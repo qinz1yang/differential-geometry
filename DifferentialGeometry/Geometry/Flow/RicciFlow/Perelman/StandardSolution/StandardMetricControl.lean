@@ -18,37 +18,37 @@ open scoped Manifold ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
 abbrev StandardMetricControl.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem initial_comparison {D : RealTimeInterval}
-    (S : SolutionOn (I := 𝓡 3) (M := StandardMetricControl.E3) D) (τ α K : ℝ) (hτ : 0 ≤ τ)
+private theorem initial_comparison
+    (S : SolutionFamily (I := 𝓡 3) (M := StandardMetricControl.E3)) (τ α K : ℝ) (hτ : 0 ≤ τ)
     (hτα : τ ≤ α) (hK : 0 ≤ K)
     (hpde : ∀ t ∈ Icc 0 τ, ∀ (x : StandardMetricControl.E3) (v w : TangentSpace (𝓡 3) x),
-      HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-        (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t)
+      HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t)
     (hRm : ∀ t ∈ Icc 0 τ, ∀ x : StandardMetricControl.E3,
-      normSq0S (S.base.metric t) x 4 (nablaKRm04Field S t 0 x) ≤ K ^ 2) :
-    ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ (S.base.metric 0) (S.base.metric t)
+      normSq0S (S.metric t) x 4 (nablaKRm04Field S t 0 x) ≤ K ^ 2) :
+    ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ (S.metric 0) (S.metric t)
       (Real.exp (18 * K * α)) := by
   have hα : 0 ≤ α := hτ.trans hτα
   let Λ := Real.exp (18 * K * α)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (by positivity)
   have hric (t : ℝ) (ht : t ∈ Icc 0 τ) (x : StandardMetricControl.E3) (v : TangentSpace (𝓡 3) x) :
-      |ricciTensor (S.base.metric t) x v v| ≤ (9 * K) * (S.base.metric t).inner x v v := by
+      |ricciTensor (S.metric t) x v v| ≤ (9 * K) * (S.metric t).inner x v v := by
     have hh := ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm t ht x)
     simpa only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
       Real.sqrt_sq (hK), show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
   have hequiv (t : ℝ) (ht : t ∈ Icc 0 τ) :
-      MetricUniformEquivalentOn univ (S.base.metric 0) (S.base.metric t) Λ := by
+      MetricUniformEquivalentOn univ (S.metric 0) (S.metric t) Λ := by
     refine ⟨hΛ, ?_⟩
     intro x _ v
-    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
       (fun s hs y u w => (hpde s hs y u w).mono Icc_subset_Ici_self) hric t ht x v
     simp only [sub_zero, show (2 : ℝ) * (9 * K) = 18 * K by ring] at hh
     have hscale : 18 * K * t ≤ 18 * K * α :=
       mul_le_mul_of_nonneg_left (ht.2.trans hτα) (by positivity)
-    have hn : 0 ≤ (S.base.metric 0).inner x v v := by
+    have hn : 0 ≤ (S.metric 0).inner x v v := by
       by_cases hv : v = 0
       · simp only [hv, map_zero, le_refl]
-      · exact ((S.base.metric 0).pos x v hv).le
+      · exact ((S.metric 0).pos x v hv).le
     constructor
     · have he : Λ⁻¹ ≤ Real.exp (-(18 * K * t)) := by
         rw [show Λ⁻¹ = Real.exp (-(18 * K * α)) from (Real.exp_neg _).symm]

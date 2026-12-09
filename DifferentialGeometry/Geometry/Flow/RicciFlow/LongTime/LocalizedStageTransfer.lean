@@ -59,7 +59,7 @@ theorem frequently_not_fineMargin (D : E.BufferedFootprintData p q ηout C1 C2 m
     (h2 : 1000 * C2 ≤ C2out)
     (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) ηfine
+    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) ηfine
       C1 C2 p, W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
   intro h
   exact hnot (spatialWitness_of_bufferedTransfer
@@ -71,7 +71,7 @@ namespace ObservedHistory
 
 theorem stageMetric_slab_heq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {t : Icc (0 : ℝ) H.horizon} (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ) :
-    HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.base.metric t) :=
+    HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.metric t) :=
   (stageMetric_heq_of_idx H (H.activeStage_eq_castSucc i t h0 h1) _).trans
     (heq_of_eq (stageMetric_castSucc_apply i _))
 
@@ -125,7 +125,7 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
   have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
   have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ ε hε
-  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
+  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < ε := by
     filter_upwards [Metric.tendsto_nhds.mp D.ratio_tendsto_one ε hε] with n hn
     rwa [Real.dist_eq] at hn

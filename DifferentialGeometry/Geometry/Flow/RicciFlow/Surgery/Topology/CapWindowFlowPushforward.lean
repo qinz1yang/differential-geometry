@@ -88,7 +88,7 @@ theorem injective_backwardSurvivorIncomingDomain_val_val
 
 theorem localPullMetric_scaleMetric_backwardSurvivorIncomingMetric (L : G.TerminalLimitMetric)
     (g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
-    (hG : ∀ v, G.flow.base.metric v = g v)
+    (hG : ∀ v, G.flow.metric v = g v)
     (hL : L.metric = (g s).restrictOpen G.terminalRegularOpen)
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G}
     (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ) {c : ℝ} (hc : 0 < c) {v : ℝ}
@@ -125,14 +125,14 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (Gk : P.IncomingSlab a s)
   [T2Space N] [Nonempty N]
 
 theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
-    (S : SolutionOn (I := ThreeModel) (M := N) (RealTimeInterval.closed 0 T' hT'))
+    (S : SolutionFamily (I := ThreeModel) (M := N))
     {Φ : N → P.Carrier} (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ) (hinj : Injective Φ)
     {q b t : ℝ} (hq : 0 < q) (hba : b ≤ a) (hat : a < t) (hts : t < s) (hT : q * (t - b) ≤ T')
     (hmetric : ∀ τ ∈ Icc 0 T', a ≤ b + τ / q →
-      S.base.metric τ = localPullMetric (scaleMetric q hq (Gk.flow.base.metric (b + τ / q))) Φ hΦ)
-    {δ κ : ℝ} {z : N} (hw : OrientedWitness S (P.orientation.pullback hΦ) δ κ z (q * (t - b)))
+      S.metric τ = localPullMetric (scaleMetric q hq (Gk.flow.metric (b + τ / q))) Φ hΦ)
+    {δ κ : ℝ} {z : N} (hw : OrientedWitness S (RealTimeInterval.closed 0 T' hT') (P.orientation.pullback hΦ) δ κ z (q * (t - b)))
     (hage : (δ * Gk.flow.scalar t (Φ z))⁻¹ ≤ t - a) :
-    OrientedWitness Gk.flow P.orientation δ κ (Φ z) t := by
+    OrientedWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) P.orientation δ κ (Φ z) t := by
   set T := q * (t - b) with hTdef
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hat.le))
   have hTmem : T ∈ (RealTimeInterval.closed 0 T' hT').carrier := ⟨hT0, hT⟩
@@ -140,11 +140,11 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
   have htT : b + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
-  have hST : S.base.metric T =
-      localPullMetric (scaleMetric q hq (Gk.flow.base.metric t)) Φ hΦ := by
+  have hST : S.metric T =
+      localPullMetric (scaleMetric q hq (Gk.flow.metric t)) Φ hΦ := by
     rw [hmetric T hTmem (by rw [htT]; exact hat.le), htT]
   have hscal : S.scalar T z = q⁻¹ * Gk.flow.scalar t (Φ z) := by
-    change metricScalarAt (S.base.metric T) z = _
+    change metricScalarAt (S.metric T) z = _
     rw [hST, metricScalarAt_localPullMetric_scaleMetric]
     rfl
   have hw0 := hw
@@ -154,18 +154,18 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     rw [hscal] at hRS
     exact pos_of_mul_pos_right hRS (inv_nonneg.mpr hq.le)
   have hδ : 0 < δ := W.eps_pos
-  have hw1 : OrientedWitness (parabolicSolution S T 1 one_pos hTmem)
+  have hw1 : OrientedWitness (parabolicSolution S T 1 one_pos) (DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closed 0 T' hT') T 1 hTmem)
       (P.orientation.pullback hΦ) δ κ z 0 := by
     refine (orientedWitness_paraSolution_iff S _ one_pos hTmem 0 z δ κ).mpr ?_
     rw [parabolicTime_zero]
     exact hw
-  have hscal1 : (parabolicSolution S T 1 one_pos hTmem).scalar 0 z = S.scalar T z := by
+  have hscal1 : (parabolicSolution S T 1 one_pos).scalar 0 z = S.scalar T z := by
     rw [parabolicSolution_scalar]
     simp
-  have hwinq : (δ * (parabolicSolution S T 1 one_pos hTmem).scalar 0 z)⁻¹ =
+  have hwinq : (δ * (parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹ =
       q * (δ * Gk.flow.scalar t (Φ z))⁻¹ := by
     rw [hscal1, hscal, mul_left_comm δ q⁻¹ _, mul_inv_rev, inv_inv, mul_comm]
-  have hlow : ∀ σ ∈ Icc (0 - (δ * (parabolicSolution S T 1 one_pos hTmem).scalar 0 z)⁻¹) 0,
+  have hlow : ∀ σ ∈ Icc (0 - (δ * (parabolicSolution S T 1 one_pos).scalar 0 z)⁻¹) 0,
       a ≤ t + σ / q ∧ σ ≤ 0 := by
     intro σ hσ
     rw [hwinq] at hσ
@@ -176,7 +176,9 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     linarith only [h1, hage]
   let Φp := partialDiffeomorphOfInjective hΦ hinj
   have hpush := OrientedWitness.ofLocalPull_of_pullback
-    (S' := parabolicSolution Gk.flow t q hq htmem) (o := P.orientation) Φp rfl hΦ hw1
+    (S' := parabolicSolution Gk.flow t q hq)
+    (DM := DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closedOpen a s Gk.lt) t q htmem)
+    (o := P.orientation) Φp rfl hΦ hw1
     (by
       change parabolicTime t q 0 ∈ Ico a s
       rw [parabolicTime_zero]
@@ -209,7 +211,7 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       simp only [parabolicSolution_metric, scaleMetric_inner, one_mul]
-      change (S.base.metric (T + σ / 1)).inner x v w = _
+      change (S.metric (T + σ / 1)).inner x v w = _
       rw [div_one, hm]
       rfl)
   have hfin := (orientedWitness_paraSolution_iff Gk.flow P.orientation hq htmem 0 (Φ z) δ κ).mp
@@ -229,7 +231,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 
 theorem window_metric_eq_localPullMetric_scaleMetric (L : G.TerminalLimitMetric)
     (g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage last).Carrier)
-    (hG : ∀ v, G.flow.base.metric v = g v)
+    (hG : ∀ v, G.flow.metric v = g v)
     (hL : L.metric = (g s).restrictOpen G.terminalRegularOpen)
     {Ξ : N → H.backwardSurvivorIncomingDomain first last hle G}
     (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
@@ -237,11 +239,11 @@ theorem window_metric_eq_localPullMetric_scaleMetric (L : G.TerminalLimitMetric)
       (H.backwardSurvivorIncomingDomain first last hle G))
     (hgflow : ∀ v ∈ Icc (H.time last) s,
       gflow v = H.backwardSurvivorIncomingMetric first last hle G L v)
-    {D : Geometry.Curvature.RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := N) D)
+    (S : SolutionFamily (I := ThreeModel) (M := N))
     {b q : ℝ} (hq : 0 < q)
-    (hS : ∀ τ, S.base.metric τ = localPullMetric (scaleMetric q hq (gflow (b + τ / q))) Ξ hΞ)
+    (hS : ∀ τ, S.metric τ = localPullMetric (scaleMetric q hq (gflow (b + τ / q))) Ξ hΞ)
     {τ : ℝ} (hτ : b + τ / q ∈ Icc (H.time last) s) :
-    S.base.metric τ = localPullMetric (scaleMetric q hq (g (b + τ / q))) (fun w => (Ξ w).val.val)
+    S.metric τ = localPullMetric (scaleMetric q hq (g (b + τ / q))) (fun w => (Ξ w).val.val)
       (H.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val first last hle G hΞ) := by
   rw [hS, hgflow _ hτ, H.localPullMetric_scaleMetric_backwardSurvivorIncomingMetric first last hle
     G L g hG hL hΞ hq hτ.2, localPullMetric_scaleMetric]

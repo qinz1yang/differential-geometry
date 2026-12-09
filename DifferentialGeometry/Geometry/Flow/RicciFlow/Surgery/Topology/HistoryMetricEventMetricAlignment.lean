@@ -20,7 +20,7 @@ theorem incoming_metric_heq_of_retainedCoreEvent_heq
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : RetainedCoreEvent P Q a s} {F : RetainedCoreEvent P' Q' a' s'}
     (h : HEq E F) (t : ℝ) :
-    HEq (E.incoming.flow.base.metric t) (F.incoming.flow.base.metric t) := by
+    HEq (E.incoming.flow.metric t) (F.incoming.flow.metric t) := by
   cases hP
   cases hQ
   cases ha
@@ -55,7 +55,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit_with_metric_al
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (v : ℝ) (F : Set E.incoming.terminalRegularOpen) (hF : IsCompact F)
     (hdebit : riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
@@ -78,7 +78,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit_with_metric_al
       K.stage i.succ = Q ∧ K.time i.succ = s ∧
       HEq (K.coreEvent i) (E.toRetainedCoreEvent hOld) ∧
       HEq (K.initialMetric i.castSucc)
-        (E.incoming.flow.base.metric (H.time (Fin.last H.eventCount))) ∧
+        (E.incoming.flow.metric (H.time (Fin.last H.eventCount))) ∧
       HEq (K.initialMetric i.succ) E.outputMetric ∧
       ∃ F' : Set (K.coreEvent i).incoming.terminalRegularOpen,
         HEq F' F ∧ IsCompact F' ∧
@@ -101,18 +101,18 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit_with_metric_al
     hi, hP, ha, hQ, hs, hE, ?_, ?_, hdebit'⟩
   · let D := E.toRetainedCoreEvent hOld
     have hsrcKD : HEq
-        ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc))
-        (D.incoming.flow.base.metric (K.time i.castSucc)) :=
+        ((K.coreEvent i).incoming.flow.metric (K.time i.castSucc))
+        (D.incoming.flow.metric (K.time i.castSucc)) :=
       incoming_metric_heq_of_retainedCoreEvent_heq hP hQ ha hs hE _
     have hsrcTime : HEq
-        (D.incoming.flow.base.metric (K.time i.castSucc))
-        (D.incoming.flow.base.metric (H.time (Fin.last H.eventCount))) :=
-      heq_of_eq (congrArg (fun t : ℝ => D.incoming.flow.base.metric t) ha)
+        (D.incoming.flow.metric (K.time i.castSucc))
+        (D.incoming.flow.metric (H.time (Fin.last H.eventCount))) :=
+      heq_of_eq (congrArg (fun t : ℝ => D.incoming.flow.metric t) ha)
     have hsrc' : HEq
-        ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc))
-        (E.incoming.flow.base.metric (H.time (Fin.last H.eventCount))) := by
+        ((K.coreEvent i).incoming.flow.metric (K.time i.castSucc))
+        (E.incoming.flow.metric (H.time (Fin.last H.eventCount))) := by
       exact hsrcKD.trans (hsrcTime.trans HEq.rfl)
-    have hsrcK : (K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc) =
+    have hsrcK : (K.coreEvent i).incoming.flow.metric (K.time i.castSucc) =
         K.initialMetric i.castSucc := K.event_initial i
     exact (heq_of_eq hsrcK.symm).trans hsrc'
   · have hout' : HEq (K.coreEvent i).outputMetric E.outputMetric :=

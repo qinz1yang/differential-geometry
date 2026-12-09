@@ -41,25 +41,25 @@ private theorem endpoint_branch_jets_of_reindex
     [∀ k, IsManifold ThreeModel ∞ (M0 k)] [∀ k, T2Space (M0 k)]
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (D0 : Tag → RealTimeInterval)
-    (S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k))
-    (hS0 : ∀ k, IsSolutionOn (S0 k)) (T : ℝ)
+    (S0 : (k : Tag) → SolutionFamily (I := ThreeModel) (M := M0 k))
+    (hS0 : ∀ k, IsSolutionOn (S0 k) (D0 k)) (T : ℝ)
     (rho : Fin (n + 1) → Tag) (k : Tag) (hk : rho (Fin.last n) = k) :
     let M : Fin (n + 1) → Type u := fun i => M0 (rho i);
     let D : Fin (n + 1) → RealTimeInterval := fun i => D0 (rho i);
-    let S : (i : Fin (n + 1)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (n + 1)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (rho i);
     ∀ (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (g0 : (k : Tag) → P × ℝ → M0 k)
     (_hfamily : ∀ i, f i = g0 (rho i))
     (_hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel (8 : ℕ) (f i))
     (a b : Fin (n + 1) → ℝ)
-    (_hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T
+    (_hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T
       (fun r => f i (0, r)) (uIcc (a i) (b i)))
     (Phi : (i : Fin n) → PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞)
     (_hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (Phi i).source →
       ∀ V W : TangentSpace ThreeModel x,
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner x V W =
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (Phi i x)
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner x V W =
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (Phi i x)
           (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x V)
           (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x W))
     (_hjoin : ∀ᶠ z in 𝓝 (0 : P), ∀ i : Fin n,
@@ -79,12 +79,12 @@ private theorem endpoint_branch_jets_of_reindex
     (_hreg : ∀ i r, r ∈ K i → T - r ^ 2 ∈ (D i).regular)
     (q : M0 k) (B : P ≃L[ℝ] ThreeSpace)
     (_hexp : (fun z => g0 k (z, b (Fin.last n))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S0 k).base.metric (T - (b (Fin.last n)) ^ 2))
+      (fun z => expMap ((S0 k).metric (T - (b (Fin.last n)) ^ 2))
         q (show TangentSpace ThreeModel q from B z)))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx ℝ P)
     (_hON : ∀ i j,
-      ((S0 k).base.metric (T - (b (Fin.last n)) ^ 2)).inner q
+      ((S0 k).metric (T - (b (Fin.last n)) ^ 2)).inner q
         (show TangentSpace ThreeModel q from B (basis i)) (show TangentSpace ThreeModel q from B (basis j)) =
           if i = j then 1 else 0)
     {U : Set (M0 k × ℝ)}
@@ -97,7 +97,7 @@ private theorem endpoint_branch_jets_of_reindex
       g0 k (psi z, z.2) = z.1 ∧
       F z = C + finiteJointAction S T f a b (psi z, z.2)),
     let v := b (Fin.last n)
-    let g := (S0 k).base.metric (T - v ^ 2)
+    let g := (S0 k).metric (T - v ^ 2)
     let velocity : TangentSpace ThreeModel q :=
       show ThreeSpace from lVelocity (I := ThreeModel) (fun r => g0 k (0, r)) v
     let clock := 2 * v ^ 2 * (S0 k).scalar (T - v ^ 2) q -
@@ -125,7 +125,7 @@ private theorem endpoint_branch_jets_of_reindex
   have hfeq : f = fun i => g0 (rho i) := funext hfamily
   subst hfeq
   have hexp' : (fun z => g0 (rho (Fin.last n)) (z, b (Fin.last n))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2))
+      (fun z => expMap ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2))
         q (show TangentSpace ThreeModel q from B z)) := by
     exact hexp
   have hdata' : ∀ z ∈ U, psi z ∈ V ∧ z.2 ∈ K (Fin.last n) ∧
@@ -169,9 +169,9 @@ theorem exists_smooth_collar_cost_support_with_jets
       (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       {N : ℕ} (j : Fin (N + 1) ≃ Jstage) (e : Fin N ≃ Eevent)
@@ -186,33 +186,30 @@ theorem exists_smooth_collar_cost_support_with_jets
       (alphaS : (i : Eevent) → ℝ → W i) (alphaT : ℝ → (H.stage first).Carrier),
     let Tag := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
     let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
-    let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
-      (Sum.elim (fun k => DS (e k)) (fun _ => DT));
-    let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let S0 : (k : Tag) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO (j k)) (Sum.rec (fun k => SS (e k)) (fun _ => ST));
     let alpha0 : (k : Tag) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO (j k)) (Sum.rec (fun k => alphaS (e k)) (fun _ => alphaT));
     let Q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (Q.symm i);
-    let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (Q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (Q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (Q.symm i);
     let a : Fin (2 * N + 2) → ℝ := fun i => s i.castSucc;
     let b : Fin (2 * N + 2) → ℝ := fun i => s i.succ;
     ∀ (f : (i : Fin (2 * N + 2)) → P × ℝ → M i)
       (_hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (f i))
-      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) T (alphaO x) (Icc (lo x) (hi x)))
-      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
-      (_hgeoT : IsLRegularizedGeodesicOn ST T alphaT (Icc (hi jf) v))
+      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alphaO x) (Icc (lo x) (hi x)))
+      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) (DS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
+      (_hgeoT : IsLRegularizedGeodesicOn ST DT T alphaT (Icc (hi jf) v))
       (_hcenter : ∀ i r, r ∈ Icc (a i) (b i) →
         (fun t => f i (0, t)) =ᶠ[nhds r] alpha i)
       (Phi : (i : Fin (2 * N + 1)) →
         PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞)
       (_hmetric : ∀ (i : Fin (2 * N + 1)) (x : M i.castSucc), x ∈ (Phi i).source →
         ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
-          ((S i.succ).base.metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
+        ((S i.castSucc).metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
+          ((S i.succ).metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x V)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x W))
       (_hjoin : ∀ z i, f i.castSucc (z, b i.castSucc) ∈ (Phi i).source ∧
@@ -231,16 +228,16 @@ theorem exists_smooth_collar_cost_support_with_jets
       (Equiv.piCongrLeft' (fun i : Eevent => P × ℝ → W i) e.symm).symm
         (fun k => g (.inr (.inl k)));
     let tail : P × ℝ → (H.stage first).Carrier := g (.inr (.inr 0));
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ (2 : ℕ)))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ (2 : ℕ)))
             (fun z : W i => FC i z.val) (hnew i)) →
     ∀ (V : Set P), IsOpen V → (0 : P) ∈ V →
@@ -265,10 +262,10 @@ theorem exists_smooth_collar_cost_support_with_jets
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
     ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[nhds (0 : P)]
-        (fun z => expMap (ST.base.metric (T - v ^ (2 : ℕ))) (gamma jf v)
+        (fun z => expMap (ST.metric (T - v ^ (2 : ℕ))) (gamma jf v)
           (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
     ∀ {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (basis : Module.Basis Idx ℝ P),
-      (∀ i j, (ST.base.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
+      (∀ i j, (ST.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis i))
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis j)) =
           if i = j then 1 else 0) →
@@ -298,7 +295,7 @@ theorem exists_smooth_collar_cost_support_with_jets
       (∀ z w, action (z, w) =
         H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
           finiteJointAction S T f a b (z, w)) ∧
-    let gphys := ST.base.metric (T - v ^ (2 : ℕ))
+    let gphys := ST.metric (T - v ^ (2 : ℕ))
     let q := gamma jf v
     let velocity : TangentSpace ThreeModel q :=
       show ThreeSpace from lVelocity (I := ThreeModel) (fun r => tail (0, r)) v
@@ -325,12 +322,15 @@ theorem exists_smooth_collar_cost_support_with_jets
   classical
   intro Jstage Eevent jo jn jf jl gamma lo hi hbounds hiv hprefixAC hInt hattain
     W FC DO DS DT SO SS ST hold hnew N j e s hs hslo hshi hsnew hsold
-    hstail hsv alphaO alphaS alphaT Tag M0 D0 S0 alpha0 Q M D S alpha a b
+    hstail hsv alphaO alphaS alphaT Tag M0 S0 alpha0 Q M S alpha a b
     f hf hgeoO hgeoS hgeoT hcenter Phi hmetric hjoin hvelocity hfirst g ordinary survivor tail
     hSO hSS hST hmetricO hmetricT hcross hmetricOld hmetricNew
     V hV h0 KO KS KT hKO hKS hKT hregO hregS hregT
     hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail
     Bframe hexp Idx _ _ basis hON action
+  let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
+    (Sum.elim (fun k => DS (e k)) (fun _ => DT))
+  let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (Q.symm i)
   have hfamily (i : Fin (2 * N + 2)) : f i = g (Q.symm i) :=
     (Equiv.piCongrLeft'_symm_apply_apply (fun k => P × ℝ → M0 k) Q f i).symm
   have hOrdinary (k : Fin (N + 1)) : ordinary (j k) = g (.inl k) :=
@@ -397,9 +397,9 @@ theorem exists_smooth_collar_cost_support_with_jets
   refine ⟨Jclock, U, psi, F, hsupport, hAction, ?_⟩
   rcases hsupport with ⟨_hJ, _hvJ, hJKT, _hJdomain, _hActionC2,
     hU, hqU, hpsi, hF, hpsi0, _hcontact, _hcostContact, hdata⟩
-  have hS0 (k : Tag) : IsSolutionOn (S0 k) :=
+  have hS0 (k : Tag) : IsSolutionOn (S0 k) (D0 k) :=
     (Q.symm_apply_apply k) ▸ hS (Q k)
-  have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) T (alpha0 k)
+  have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) (D0 k) T (alpha0 k)
       (Icc (s (Q k).castSucc) (s (Q k).succ)) := by
     rcases k with k | (k | k)
     · have h := hgeoO (j k)
@@ -418,11 +418,11 @@ theorem exists_smooth_collar_cost_support_with_jets
       rw [e1, e2]
       exact hgeoT
   have hgeoAlpha (i : Fin (2 * N + 2)) :
-      IsLRegularizedGeodesicOn (S i) T (alpha i) (Icc (a i) (b i)) := by
+      IsLRegularizedGeodesicOn (S i) (D i) T (alpha i) (Icc (a i) (b i)) := by
     simpa only [Q.apply_symm_apply] using hgeoTag (Q.symm i)
   have hab (i : Fin (2 * N + 2)) : a i < b i := hs i.castSucc_lt_succ
   have hgeo (i : Fin (2 * N + 2)) :
-      IsLRegularizedGeodesicOn (S i) T (fun r => f i (0, r)) (uIcc (a i) (b i)) := by
+      IsLRegularizedGeodesicOn (S i) (D i) T (fun r => f i (0, r)) (uIcc (a i) (b i)) := by
     rw [uIcc_of_le (hab i).le]
     exact (hgeoAlpha i).congr_of_eventuallyEq (hcenter i)
   have hpoint (i : Fin (2 * N + 2)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
@@ -482,13 +482,13 @@ theorem exists_smooth_collar_cost_support_with_jets
     rw [htailIndex]
     rfl
   have hexp' : (fun z => g (.inr (.inr 0)) (z, b (Fin.last (2 * N + 1)))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S0 (.inr (.inr 0))).base.metric
+      (fun z => expMap ((S0 (.inr (.inr 0))).metric
           (T - (b (Fin.last (2 * N + 1))) ^ 2)) (gamma jf v)
         (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) := by
     rw [hbLast]
     exact hexp
   have hON' : ∀ i j,
-      ((S0 (.inr (.inr 0))).base.metric (T - (b (Fin.last (2 * N + 1))) ^ 2)).inner
+      ((S0 (.inr (.inr 0))).metric (T - (b (Fin.last (2 * N + 1))) ^ 2)).inner
         (gamma jf v) (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis i))
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis j)) =
           if i = j then 1 else 0 := by
@@ -599,9 +599,9 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       {N : ℕ} (j : Fin (N + 1) ≃ Jstage) (e : Fin N ≃ Eevent)
@@ -618,30 +618,30 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
     let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
       (Sum.elim (fun k => DS (e k)) (fun _ => DT));
-    let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let S0 : (k : Tag) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO (j k)) (Sum.rec (fun k => SS (e k)) (fun _ => ST));
     let alpha0 : (k : Tag) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO (j k)) (Sum.rec (fun k => alphaS (e k)) (fun _ => alphaT));
     let Q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (Q.symm i);
     let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (Q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (Q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (Q.symm i);
     let a : Fin (2 * N + 2) → ℝ := fun i => s i.castSucc;
     let b : Fin (2 * N + 2) → ℝ := fun i => s i.succ;
     ∀ (f : (i : Fin (2 * N + 2)) → P × ℝ → M i)
       (_hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (f i))
-      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) T (alphaO x) (Icc (lo x) (hi x)))
-      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
-      (_hgeoT : IsLRegularizedGeodesicOn ST T alphaT (Icc (hi jf) v))
+      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alphaO x) (Icc (lo x) (hi x)))
+      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) (DS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
+      (_hgeoT : IsLRegularizedGeodesicOn ST DT T alphaT (Icc (hi jf) v))
       (_hcenter : ∀ i r, r ∈ Icc (a i) (b i) → (fun t => f i (0, t)) =ᶠ[nhds r] alpha i)
       (Phi : (i : Fin (2 * N + 1)) →
         PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞)
       (_hmetric : ∀ (i : Fin (2 * N + 1)) (x : M i.castSucc), x ∈ (Phi i).source →
         ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
-          ((S i.succ).base.metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
+        ((S i.castSucc).metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
+          ((S i.succ).metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x V)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x W))
       (_hjoin : ∀ z i, f i.castSucc (z, b i.castSucc) ∈ (Phi i).source ∧
@@ -660,16 +660,16 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       (Equiv.piCongrLeft' (fun i : Eevent => P × ℝ → W i) e.symm).symm
         (fun k => g (.inr (.inl k)));
     let tail : P × ℝ → (H.stage first).Carrier := g (.inr (.inr 0));
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ (2 : ℕ)))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ (2 : ℕ)))
             (fun z : W i => FC i z.val) (hnew i)) →
     ∀ (V : Set P), IsOpen V → (0 : P) ∈ V →
@@ -694,10 +694,10 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
     ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[nhds (0 : P)]
-        (fun z => expMap (ST.base.metric (T - v ^ (2 : ℕ))) (gamma jf v)
+        (fun z => expMap (ST.metric (T - v ^ (2 : ℕ))) (gamma jf v)
           (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
     ∀ (basis : Module.Basis (Fin (Module.finrank ℝ ThreeSpace)) ℝ P),
-      (∀ i j, (ST.base.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
+      (∀ i j, (ST.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis i))
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis j)) =
           if i = j then 1 else 0) →
@@ -719,7 +719,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
           (I := ThreeModel) (alpha i) (Pframe i k) r) r)
       (_hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (Pframe i k) (Icc (a i) (b i)))
       (_hONframe : ∀ i k l,
-        ((S i).base.metric (T - (b i) ^ (2 : ℕ))).inner (alpha i (b i))
+        ((S i).metric (T - (b i) ^ (2 : ℕ))).inner (alpha i (b i))
           (Pframe i k (b i)) (Pframe i l (b i)) = if k = l then 1 else 0)
       (_hindexInt : ∀ i k, IntervalIntegrable
         (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -765,7 +765,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       (∀ z w, action (z, w) =
         H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
           finiteJointAction S T f a b (z, w)) ∧
-    let gphys := ST.base.metric (T - v ^ (2 : ℕ))
+    let gphys := ST.metric (T - v ^ (2 : ℕ))
     let q := gamma jf v
     let velocity : TangentSpace ThreeModel q :=
       show ThreeSpace from lVelocity (I := ThreeModel) (fun r => tail (0, r)) v
@@ -874,7 +874,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     first last hle haCut.le hav.le hupperCut (H.mem_stageDomain_of_mem_Ioo hpast)
     lo hi gamma hboundsCut hloCut hInt weight hweight W FC DS SS hold hnew
     (fun i r => survivor i (0, r)) hSS hclockS hmetricOld hmetricNew hSurv1
-    hcenterOld hcenterNew DO DT SO ST (fun x r => ordinary x (0, r))
+    hcenterOld hcenterNew SO ST (fun x r => ordinary x (0, r))
     (fun r => tail (0, r)) (fun x r _ => hmetricO x (T - r ^ (2 : ℕ)))
     (fun r _ => hmetricT (T - r ^ (2 : ℕ))) hOrdEq hTailEq
   have hOrdSum :
@@ -947,14 +947,14 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
         weight r * lRegularizedLagrangian (S i) T (alpha i) r := by
     rw [hOrdSum, hSurvSum] at hphysical
     exact hphysical.trans (hsplit'.symm.trans hfiniteCenter)
-  have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) T (alpha0 k)
+  have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) (D0 k) T (alpha0 k)
       (Icc (s (Q k).castSucc) (s (Q k).succ)) := by
     rcases k with k | (k | k)
     · exact traceEnergy_icc_transport
-        (q := fun A => IsLRegularizedGeodesicOn (SO (j k)) T (alphaO (j k)) A)
+        (q := fun A => IsLRegularizedGeodesicOn (SO (j k)) (DO (j k)) T (alphaO (j k)) A)
         (hslo' k) (hshi' k) (hgeoO (j k))
     · exact traceEnergy_icc_transport
-        (q := fun A => IsLRegularizedGeodesicOn (SS (e k)) T (alphaS (e k)) A)
+        (q := fun A => IsLRegularizedGeodesicOn (SS (e k)) (DS (e k)) T (alphaS (e k)) A)
         (hsnew' k) (hsold' k) (hgeoS (e k))
     · have hk : k = 0 := Subsingleton.elim k 0
       subst k
@@ -965,10 +965,10 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
         rw [htailQ, Fin.succ_last]
         exact hsv
       exact traceEnergy_icc_transport
-        (q := fun A => IsLRegularizedGeodesicOn ST T alphaT A) e1 e2 hgeoT
+        (q := fun A => IsLRegularizedGeodesicOn ST DT T alphaT A) e1 e2 hgeoT
   have hgeoAlpha (i : Fin (2 * N + 2)) :
-      IsLRegularizedGeodesicOn (S i) T (alpha i) (Ioo (a i) (b i)) := by
-    have hc : IsLRegularizedGeodesicOn (S i) T (alpha i) (Icc (a i) (b i)) := by
+      IsLRegularizedGeodesicOn (S i) (D i) T (alpha i) (Ioo (a i) (b i)) := by
+    have hc : IsLRegularizedGeodesicOn (S i) (D i) T (alpha i) (Icc (a i) (b i)) := by
       simpa only [Q.apply_symm_apply] using hgeoTag (Q.symm i)
     exact fun r hr => hc r (Ioo_subset_Icc_self hr)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -979,10 +979,10 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     (by simp only [hsv]; exact hfield)
   have htailData (k : Tag) (hk : k = .inr (.inr 0)) :
       (S0 k).scalar (T - v ^ (2 : ℕ)) (alpha0 k v) = ST.scalar (T - v ^ (2 : ℕ)) (alphaT v) ∧
-      ((S0 k).base.metric (T - v ^ (2 : ℕ))).inner (alpha0 k v)
+      ((S0 k).metric (T - v ^ (2 : ℕ))).inner (alpha0 k v)
         (lVelocity (I := ThreeModel) (alpha0 k) v)
         (lVelocity (I := ThreeModel) (alpha0 k) v) =
-      (ST.base.metric (T - v ^ (2 : ℕ))).inner (alphaT v)
+      (ST.metric (T - v ^ (2 : ℕ))).inner (alphaT v)
         (lVelocity (I := ThreeModel) alphaT v) (lVelocity (I := ThreeModel) alphaT v) := by
     subst k
     exact ⟨rfl, rfl⟩
@@ -1004,11 +1004,11 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
   have htailScalar' : (S (Fin.last (2 * N + 1))).scalar (T - v ^ (2 : ℕ))
       (alpha (Fin.last (2 * N + 1)) v) = ST.scalar (T - v ^ (2 : ℕ)) (alphaT v) :=
     (htailData _ htailIndex).1
-  have htailSpeed' : ((S (Fin.last (2 * N + 1))).base.metric (T - v ^ (2 : ℕ))).inner
+  have htailSpeed' : ((S (Fin.last (2 * N + 1))).metric (T - v ^ (2 : ℕ))).inner
       (alpha (Fin.last (2 * N + 1)) v)
       (lVelocity (I := ThreeModel) (alpha (Fin.last (2 * N + 1))) v)
       (lVelocity (I := ThreeModel) (alpha (Fin.last (2 * N + 1))) v) =
-      (ST.base.metric (T - v ^ (2 : ℕ))).inner (alphaT v)
+      (ST.metric (T - v ^ (2 : ℕ))).inner (alphaT v)
         (lVelocity (I := ThreeModel) alphaT v) (lVelocity (I := ThreeModel) alphaT v) :=
     (htailData _ htailIndex).2
   rw [htailScalar'] at htrace
@@ -1031,7 +1031,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     have h := htrace
     rw [hAlphaEnd] at h
     simp only [hdim, Nat.cast_ofNat, hvelocityT,
-      SolutionOn.scalar, SolutionFamily.scalar, hmetricT, weight] at h
+      SolutionFamily.scalar, SolutionFamily.scalar, hmetricT, weight] at h
     exact h
   have hlapPhysical :
       laplacian (leviCivitaConnection (H.stageMetric first (T - v ^ (2 : ℕ))))
@@ -1100,9 +1100,9 @@ theorem exists_smooth_physical_collar_cost_support
       (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       {N : ℕ} (j : Fin (N + 1) ≃ Jstage) (e : Fin N ≃ Eevent)
@@ -1119,30 +1119,30 @@ theorem exists_smooth_physical_collar_cost_support
     let M0 : Tag → Type u := PieceCarrier H first last j e (fun k => W (e k));
     let D0 : Tag → RealTimeInterval := Sum.elim (fun k => DO (j k))
       (Sum.elim (fun k => DS (e k)) (fun _ => DT));
-    let S0 : (k : Tag) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let S0 : (k : Tag) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO (j k)) (Sum.rec (fun k => SS (e k)) (fun _ => ST));
     let alpha0 : (k : Tag) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO (j k)) (Sum.rec (fun k => alphaS (e k)) (fun _ => alphaT));
     let Q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (Q.symm i);
     let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (Q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (Q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (Q.symm i);
     let a : Fin (2 * N + 2) → ℝ := fun i => s i.castSucc;
     let b : Fin (2 * N + 2) → ℝ := fun i => s i.succ;
     ∀ (f : (i : Fin (2 * N + 2)) → P × ℝ → M i)
       (_hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (f i))
-      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) T (alphaO x) (Icc (lo x) (hi x)))
-      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
-      (_hgeoT : IsLRegularizedGeodesicOn ST T alphaT (Icc (hi jf) v))
+      (_hgeoO : ∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alphaO x) (Icc (lo x) (hi x)))
+      (_hgeoS : ∀ i, IsLRegularizedGeodesicOn (SS i) (DS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i))))
+      (_hgeoT : IsLRegularizedGeodesicOn ST DT T alphaT (Icc (hi jf) v))
       (_hcenter : ∀ i r, r ∈ Icc (a i) (b i) → (fun t => f i (0, t)) =ᶠ[nhds r] alpha i)
       (Phi : (i : Fin (2 * N + 1)) →
         PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞)
       (_hmetric : ∀ (i : Fin (2 * N + 1)) (x : M i.castSucc), x ∈ (Phi i).source →
         ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
-          ((S i.succ).base.metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
+        ((S i.castSucc).metric (T - (b i.castSucc) ^ (2 : ℕ))).inner x V W =
+          ((S i.succ).metric (T - (a i.succ) ^ (2 : ℕ))).inner (Phi i x)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x V)
             (mfderiv ThreeModel ThreeModel (Phi i : M i.castSucc → M i.succ) x W))
       (_hjoin : ∀ z i, f i.castSucc (z, b i.castSucc) ∈ (Phi i).source ∧
@@ -1161,16 +1161,16 @@ theorem exists_smooth_physical_collar_cost_support
       (Equiv.piCongrLeft' (fun i : Eevent => P × ℝ → W i) e.symm).symm
         (fun k => g (.inr (.inl k)));
     let tail : P × ℝ → (H.stage first).Carrier := g (.inr (.inr 0));
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ (2 : ℕ)))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ (2 : ℕ)) =
+        (SS i).metric (T - r ^ (2 : ℕ)) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ (2 : ℕ)))
             (fun z : W i => FC i z.val) (hnew i)) →
     ∀ (V : Set P), IsOpen V → (0 : P) ∈ V →
@@ -1195,10 +1195,10 @@ theorem exists_smooth_physical_collar_cost_support
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
     ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[nhds (0 : P)]
-        (fun z => expMap (ST.base.metric (T - v ^ (2 : ℕ))) (gamma jf v)
+        (fun z => expMap (ST.metric (T - v ^ (2 : ℕ))) (gamma jf v)
           (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
     ∀ (basis : Module.Basis (Fin (Module.finrank ℝ ThreeSpace)) ℝ P),
-      (∀ i j, (ST.base.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
+      (∀ i j, (ST.metric (T - v ^ (2 : ℕ))).inner (gamma jf v)
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis i))
         (show TangentSpace ThreeModel (gamma jf v) from Bframe (basis j)) =
           if i = j then 1 else 0) →
@@ -1218,7 +1218,7 @@ theorem exists_smooth_physical_collar_cost_support
           (I := ThreeModel) (alpha i) (Pframe i k) r) r)
       (_hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (Pframe i k) (Icc (a i) (b i)))
       (_hONframe : ∀ i k l,
-        ((S i).base.metric (T - (b i) ^ (2 : ℕ))).inner (alpha i (b i))
+        ((S i).metric (T - (b i) ^ (2 : ℕ))).inner (alpha i (b i))
           (Pframe i k (b i)) (Pframe i l (b i)) = if k = l then 1 else 0)
       (_hindexInt : ∀ i k, IntervalIntegrable
         (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -1397,7 +1397,7 @@ theorem exists_smooth_physical_collar_cost_support
       rfl
     exact h1.trans hvelocityT
   have hgradientOriginal : gradientFun gOriginal (fun y => F (y, v)) q = Vorig := by
-    have h : gradientFun (ST.base.metric (T - v ^ 2)) (fun y => F (y, v)) q =
+    have h : gradientFun (ST.metric (T - v ^ 2)) (fun y => F (y, v)) q =
         lVelocity (I := ThreeModel) (fun r => tail (0, r)) v := hgradient
     rw [hmetricT, hTailVelocity] at h
     exact h
@@ -1405,11 +1405,11 @@ theorem exists_smooth_physical_collar_cost_support
       (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v := by
     have h : HasDerivAt (fun w => F (q, w))
         (2 * v ^ 2 * ST.scalar (T - v ^ 2) q - (1 / 2 : ℝ) *
-          (ST.base.metric (T - v ^ 2)).inner q
+          (ST.metric (T - v ^ 2)).inner q
             (lVelocity (I := ThreeModel) (fun r => tail (0, r)) v)
             (lVelocity (I := ThreeModel) (fun r => tail (0, r)) v)) v := hclock
     rw [hTailVelocity] at h
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar, hmetricT] using h
+    simpa only [SolutionFamily.scalar, hmetricT] using h
   refine ⟨hgradientOriginal, hclockOriginal, ?_⟩
   intro Woriginal
   have htraceOriginal : laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q =

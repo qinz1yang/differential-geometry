@@ -37,7 +37,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem rmNormSq_eq_curvDerivNormSq {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) (t : ℝ) (y : (X.term i).M) :
     (X.term i).rmNormSq t y =
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y := by
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y := by
   rw [PointedFlowData.rmNormSq, curvDerivNormSq]
   congr 1
 
@@ -61,11 +61,11 @@ private theorem exists_scalar_le_of_source_bound {eps kappa sigma : ℝ} {Phi : 
     rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | heq
     · exact le_trans (hb i hlt t ht y) (le_max_left _ _)
     · subst heq
-      have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-          (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y) ≤ max C' 0 :=
+      have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+          (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y) ≤ max C' 0 :=
         le_trans (hC' t (hcarrier i ht) y) (le_max_left _ _)
       have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-        (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y
+        (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y
       have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
       rw [hdim] at hscal
       have hkey : (X.term i).S.scalar t y ≤
@@ -78,7 +78,7 @@ theorem terminalParabolicScalarBallBoundAtSameTime_of_eventually
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {start ρ : ℝ} (hcarrier : ∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier)
     (h : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in Filter.atTop, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) (X.term i).basepoint y ≤
         ENNReal.ofReal ρ →
       (X.term i).S.scalar t y ≤ C) :
     TerminalParabolicScalarBallBoundAtSameTime X start ρ := by
@@ -111,7 +111,7 @@ theorem exists_terminalParabolicScalarBallBoundAtSameTime_baseScale
     subst ht0
     refine hi y ?_
     have hmono := ENNReal.toReal_mono ENNReal.ofReal_ne_top hy
-    have hle' : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+    have hle' : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
         (X.term i).basepoint y).toReal ≤ ρ := by
       simpa only [ENNReal.toReal_ofReal hρ.le] using hmono
     simpa only [Geometry.Metric.metricDistance] using le_trans hle' hρr

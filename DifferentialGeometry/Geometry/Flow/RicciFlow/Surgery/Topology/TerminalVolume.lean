@@ -32,7 +32,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 theorem TerminalLimitMetric.tendsto_riemannianVolumeMeasure_compact
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K) :
     Tendsto (fun t => riemannianVolumeMeasure (I := ThreeModel) (M := G.terminalRegularOpen)
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) K)
+      ((G.flow.metric t).restrictOpen G.terminalRegularOpen) K)
       (𝓝[<] s) (𝓝 (riemannianVolumeMeasure (I := ThreeModel) (M := G.terminalRegularOpen) L.metric K)) := by
   let : SecondCountableTopology P.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
@@ -42,7 +42,7 @@ theorem TerminalLimitMetric.tendsto_riemannianVolumeMeasure_compact
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts L.metric
   have hmetric : TendstoUniformlyOn
       (fun t x => metricDerivNorm 0
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x)
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x)
       (fun _ => 0) (𝓝[<] s) K := by
     apply Metric.tendstoUniformlyOn_iff.mpr
     intro ε hε
@@ -50,11 +50,11 @@ theorem TerminalLimitMetric.tendsto_riemannianVolumeMeasure_compact
     filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
     intro x hx
     have hn : 0 ≤ metricDerivNorm 0
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x :=
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x :=
       Real.sqrt_nonneg _
     simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hn] using hbound t ht x hx
   have hconv := tendsto_setLIntegral_of_dominated_convergence_of_metricDerivNorm
-    (fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric
+    (fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric
     hK.measurableSet hmetric (fs := fun _ _ => (1 : ℝ≥0∞)) (f := fun _ => 1)
     (fun _ => 1)
     (Eventually.of_forall fun _ => aemeasurable_const)
@@ -68,12 +68,12 @@ theorem TerminalLimitMetric.volume_compact_le_of_eventually_volume_le
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     {V : ℝ≥0∞}
     (hV : ∀ᶠ t in 𝓝[<] s,
-      riemannianVolumeMeasure (I := ThreeModel) (M := P.Carrier) (G.flow.base.metric t) univ ≤ V) :
+      riemannianVolumeMeasure (I := ThreeModel) (M := P.Carrier) (G.flow.metric t) univ ≤ V) :
     riemannianVolumeMeasure (I := ThreeModel) (M := G.terminalRegularOpen) L.metric K ≤ V := by
   apply le_of_tendsto (L.tendsto_riemannianVolumeMeasure_compact hK)
   filter_upwards [hV] with t ht
   have hmap := congrArg (fun μ : Measure P.Carrier => μ univ)
-    (map_riemannianVolumeMeasure_restrictOpen (G.flow.base.metric t) G.terminalRegularOpen)
+    (map_riemannianVolumeMeasure_restrictOpen (G.flow.metric t) G.terminalRegularOpen)
   rw [Measure.map_apply continuous_subtype_val.measurable MeasurableSet.univ,
     preimage_univ, Measure.restrict_apply_univ] at hmap
   exact ((measure_mono (subset_univ K)).trans hmap.le).trans
@@ -103,12 +103,12 @@ theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
     (hρ : 0 < ρ) (hρR : ρ < R)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p R)) :
     ∀ᶠ t in 𝓝[<] s,
-      riemannianBallOf (G.flow.base.metric t) p.val ρ ⊆
+      riemannianBallOf (G.flow.metric t) p.val ρ ⊆
         Subtype.val '' riemannianClosedBallOf L.metric p R := by
   have hconv : ∀ eps > 0, ∀ᶠ t in 𝓝[<] s,
       ∀ y ∈ riemannianClosedBallOf L.metric p R, ∀ v : TangentSpace ThreeModel y,
         L.metric.inner y v v ≤ (1 + eps) *
-          (G.flow.base.metric t).inner (Subtype.val y)
+          (G.flow.metric t).inner (Subtype.val y)
             (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
             (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v) := by
     intro eps heps
@@ -117,7 +117,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
     intro y hy v
     have hb := hbound t ht y hy v
     change L.metric.inner y v v ≤ (1 + eps) *
-      (G.flow.base.metric t).inner y.val v v at hb
+      (G.flow.metric t).inner y.val v v at hb
     have hdf : mfderiv ThreeModel ThreeModel
         (Subtype.val : G.terminalRegularOpen → P.Carrier) y v = v :=
       DifferentialGeometry.mfderiv_subtype_val_apply G.terminalRegularOpen y v
@@ -135,8 +135,8 @@ private theorem TerminalLimitMetric.le_volume_compact_of_eventually_ball_volume_
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p R))
     {V : ℝ≥0∞}
     (hV : ∀ᶠ t in 𝓝[<] s, V ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t)
-        (riemannianBallOf (G.flow.base.metric t) p.val ρ)) :
+      riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric t)
+        (riemannianBallOf (G.flow.metric t) p.val ρ)) :
     V ≤ riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
       (riemannianClosedBallOf L.metric p R) := by
   apply ge_of_tendsto (L.tendsto_riemannianVolumeMeasure_compact hcompact)
@@ -146,7 +146,7 @@ private theorem TerminalLimitMetric.le_volume_compact_of_eventually_ball_volume_
   have hKimage : MeasurableSet ((Subtype.val : G.terminalRegularOpen → P.Carrier) '' K) :=
     (hcompact.image continuous_subtype_val).measurableSet
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    (G.flow.base.metric t) G.terminalRegularOpen hKimage (by rintro _ ⟨x, _, rfl⟩; exact x.property)
+    (G.flow.metric t) G.terminalRegularOpen hKimage (by rintro _ ⟨x, _, rfl⟩; exact x.property)
   have hpre : (Subtype.val : G.terminalRegularOpen → P.Carrier) ⁻¹'
       (Subtype.val '' K) = K := Subtype.val_injective.preimage_image K
   rw [hpre] at heq
@@ -157,8 +157,8 @@ theorem TerminalLimitMetric.volume_ball_ge_of_eventually_volume_ball_ge
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p r))
     (hvolume : ∀ ρ : ℝ, 0 < ρ → ρ < r → ∀ᶠ t in 𝓝[<] s,
       ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t)
-          (riemannianBallOf (G.flow.base.metric t) p.val ρ)) :
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric t)
+          (riemannianBallOf (G.flow.metric t) p.val ρ)) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
       riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
         (riemannianBallOf L.metric p r) := by
@@ -216,8 +216,8 @@ theorem TerminalLimitMetric.normalized_volume_ball_ge_of_eventually_volume_ball_
     (hy : y ∈ riemannianClosedBallOf (scaleMetric Q hQ L.metric) x r)
     (hvolume : ∀ b : ℝ, 0 < b → b < a / Real.sqrt Q → ∀ᶠ t in 𝓝[<] s,
       ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t)
-          (riemannianBallOf (G.flow.base.metric t) y.val b)) :
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric t)
+          (riemannianBallOf (G.flow.metric t) y.val b)) :
     ENNReal.ofReal (κ * a ^ 3) ≤
       riemannianVolumeMeasure ThreeModel G.terminalRegularOpen (scaleMetric Q hQ L.metric)
         (riemannianBallOf (scaleMetric Q hQ L.metric) y a) := by
@@ -255,8 +255,8 @@ theorem normalized_inner_ball_volume_lower_bound_of_eventually_volume_ball_ge
         ∀ y ∈ riemannianClosedBallOf (scaleMetric (Q n) (hQ n) (L n).metric) (x n) r,
         ∀ b : ℝ, 0 < b → b < a / Real.sqrt (Q n) → ∀ᶠ t in 𝓝[<] s n,
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (P n).Carrier ((G n).flow.base.metric t)
-              (riemannianBallOf ((G n).flow.base.metric t) y.val b)) :
+            riemannianVolumeMeasure ThreeModel (P n).Carrier ((G n).flow.metric t)
+              (riemannianBallOf ((G n).flow.metric t) y.val b)) :
     ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop,

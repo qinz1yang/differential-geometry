@@ -100,7 +100,7 @@ private theorem contMDiffOn_lVelocity_family_two
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem contDiffOn_lRegularizedLagrangian_family_two
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : P × Real → M} {V : Set P} {K : Set Real}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn
@@ -126,14 +126,14 @@ private theorem contDiffOn_lRegularizedLagrangian_family_two
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) 2
       (fun p ↦ TotalSpace.mk' (E →L[Real] E →L[Real] Real)
         (E := fun y ↦ TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)
-        (alpha p) ((S.base.metric (T - p.2 ^ 2)).inner (alpha p))) q := by
+        (alpha p) ((S.metric (T - p.2 ^ 2)).inner (alpha p))) q := by
     have hc := (hmetric₀.of_le h2inf).comp q harg
     change ContMDiffAt J
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) 2
       (fun p ↦ TotalSpace.mk' (E →L[Real] E →L[Real] Real)
         (E := fun y ↦ TangentSpace I y →L[Real]
           TangentSpace I y →L[Real] Real)
-        (alpha p) ((S.base.metric (T - p.2 ^ 2)).inner (alpha p))) q at hc
+        (alpha p) ((S.metric (T - p.2 ^ 2)).inner (alpha p))) q at hc
     exact hc
   have hvel := (contMDiffOn_lVelocity_family_two hVopen hKopen halpha q hq).contMDiffAt
     (hopen.mem_nhds hq)
@@ -150,7 +150,7 @@ private theorem contDiffOn_lRegularizedLagrangian_family_two
   have hlag : ContMDiffAt J 𝓘(Real, Real) 2
       (fun p : P × Real ↦
         (1 / 2 : Real) *
-            (S.base.metric (T - p.2 ^ 2)).inner (alpha p)
+            (S.metric (T - p.2 ^ 2)).inner (alpha p)
               (lVelocity (I := I) (fun s ↦ alpha (p.1, s)) p.2)
               (lVelocity (I := I) (fun s ↦ alpha (p.1, s)) p.2) +
           2 * p.2 ^ 2 * S.scalar (T - p.2 ^ 2) (alpha p)) q :=
@@ -166,7 +166,7 @@ private theorem contDiffOn_lRegularizedLagrangian_family_two
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem contDiffOn_lRegularizedAction_joint
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) {alpha : P × Real → M} {V : Set P} {K : Set Real}
     (hVopen : IsOpen V) (hKopen : IsOpen K) (hKconn : IsPreconnected K)
     (haK : a ∈ K)

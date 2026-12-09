@@ -186,7 +186,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
     rw [(sliceSlab F s).terminalRegularRegion_eq_univ _]; exact mem_univ _
   let x' : G.terminalRegularOpen := ⟨y, hyG⟩
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
-    change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
+    change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
     rw [sliceSlab_metric_time F s]
     rfl
   let z : standardCapWindow (32 * (Dcap + 1) + 1) := ⟨x.val, by
@@ -235,7 +235,7 @@ theorem pointwise_curvature_derivative_bound_of_capWindow_scalar_bound (Hp : Dif
     nlinarith only [this, hθ2']
   have hlow0 := cap_scalar_lower c hc hlap B₂ _ q hT0 hq S hS z
     (by
-      change 1 / 2 ≤ metricScalarAt (S.base.metric 0) z
+      change 1 / 2 ≤ metricScalarAt (S.metric 0) z
       rw [hS0]
       exact hinit w _ hDD (min_le_right _ _)
         ((Nat.le_max_left 2 K).trans (Nat.le_add_right _ _)) z hzD)

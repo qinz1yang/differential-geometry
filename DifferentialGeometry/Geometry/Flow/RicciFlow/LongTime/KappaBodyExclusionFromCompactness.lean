@@ -117,7 +117,7 @@ def PrefixSlabContradictionOfCompactness (ε C : ℝ) : Prop :=
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤
@@ -458,20 +458,20 @@ def lastSlabRingsBodyExpansionTruncated (ε C : ℝ) : Prop :=
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -535,7 +535,7 @@ def lastSlabRingsBodyExpansionTruncated (ε C : ℝ) : Prop :=
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤
@@ -582,20 +582,20 @@ def lastSlabRingsBodyExpansionTruncated (ε C : ℝ) : Prop :=
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -775,8 +775,7 @@ def AncientSolutionCompactnessAndControl (ε C : ℝ) : Prop :=
       ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (_ : PointedRiemannianConvergenceMaps X P f)
         (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-          ancientTimeInterval)),
+        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
         IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
         PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
@@ -1127,7 +1126,7 @@ def PrefixBodyExp (ε C : ℝ) : Prop :=
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤
@@ -1471,20 +1470,20 @@ def RingsBodyExp (ε C : ℝ) : Prop :=
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -1548,7 +1547,7 @@ def RingsBodyExp (ε C : ℝ) : Prop :=
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤
@@ -1595,20 +1594,20 @@ def RingsBodyExp (ε C : ℝ) : Prop :=
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -2124,20 +2123,20 @@ def ProdBodyExp (ε C : ℝ) : Prop :=
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -2363,20 +2362,20 @@ def ProdDecBodyT {η₁ ε : ℝ} {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))

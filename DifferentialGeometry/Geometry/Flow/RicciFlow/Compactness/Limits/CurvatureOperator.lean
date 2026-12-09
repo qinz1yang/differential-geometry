@@ -42,14 +42,14 @@ def RmPullbackTendsto
           (X.term (subseq k)).charted
         letI : IsManifold I ∞ (X.term (subseq k)).M :=
           (X.term (subseq k)).smooth
-        metricRm04StandardAt (I := I) ((X.term (subseq k)).S.family.metric t)
+        metricRm04StandardAt (I := I) ((X.term (subseq k)).S.metric t)
           (Φ.map k x)
           (mfderiv I I (Φ.map k) x U)
           (mfderiv I I (Φ.map k) x V)
           (mfderiv I I (Φ.map k) x W)
           (mfderiv I I (Φ.map k) x Z))
       atTop
-      (nhds (metricRm04StandardAt (I := I) (L.S.family.metric t) x U V W Z))
+      (nhds (metricRm04StandardAt (I := I) (L.S.metric t) x U V W Z))
 
 namespace SmoothCGHConverges
 
@@ -127,15 +127,13 @@ theorem rm_converges
     let : T2Space (X.term (subseq k)).M :=
       (X.term (subseq k)).t2
     rw [metricRm04StdAt_eq_ricci3 (I := I)
-      ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)
+      ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
     rfl
-  · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.family.metric t) x
+  · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.metric t) x
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.RicciFlow.SolutionFamily.scalar]
     rfl
 
 theorem algebraicCurvatureIdentityQuadraticEval_converges
@@ -160,12 +158,12 @@ theorem algebraicCurvatureIdentityQuadraticEval_converges
         letI : IsManifold I ∞ (X.term (subseq k)).M :=
           (X.term (subseq k)).smooth
         algebraicCurvatureIdentityQuadraticEval (I := I)
-          ((X.term (subseq k)).S.family.metric t) c
+          ((X.term (subseq k)).S.metric t) c
           (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
           (fun i => mfderiv I I (h.spatial.maps.map k) x (w i)))
       atTop
       (nhds (algebraicCurvatureIdentityQuadraticEval (I := I)
-        (L.S.family.metric t) c v w)) := by
+        (L.S.metric t) c v w)) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -226,12 +224,12 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
           (X.term (subseq k)).t2
         algebraicCurvatureOperatorQuadraticEval (I := I)
           (metricAlgebraicCurvatureTensorAt (I := I)
-            ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) c
+            ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) c
           (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
           (fun i => mfderiv I I (h.spatial.maps.map k) x (w i)))
       atTop
       (nhds (algebraicCurvatureOperatorQuadraticEval (I := I)
-        (metricAlgebraicCurvatureTensorAt (I := I) (L.S.family.metric t) x) c v w)) := by
+        (metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) x) c v w)) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -294,11 +292,11 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
         letI : T2Space (X.term (subseq k)).M :=
           (X.term (subseq k)).t2
         leastCurvatureOperatorEigenvalueAt (I := I)
-            ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)
+            ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)
             (metricAlgebraicCurvatureTensorAt (I := I)
-              ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) <
-          leastCurvatureOperatorEigenvalueAt (I := I) (L.S.family.metric t) x
-            (metricAlgebraicCurvatureTensorAt (I := I) (L.S.family.metric t) x) + ε := by
+              ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) <
+          leastCurvatureOperatorEigenvalueAt (I := I) (L.S.metric t) x
+            (metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) x) + ε := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -314,7 +312,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   let : ChartedSpace H (L.atTime 0).M := L.charted
   let : IsManifold I ∞ (L.atTime 0).M := L.smooth
   intro t ht x ε hε
-  let g := L.S.family.metric t
+  let g := L.S.metric t
   let A := metricAlgebraicCurvatureTensorAt (I := I) g x
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x
     (by change Module.finrank Real E = 3; exact hdim)
@@ -336,7 +334,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     letI : IsManifold I ∞ (X.term (subseq k)).M :=
       (X.term (subseq k)).smooth
     algebraicCurvatureIdentityQuadraticEval (I := I)
-      ((X.term (subseq k)).S.family.metric t) c
+      ((X.term (subseq k)).S.metric t) c
       (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
       (fun i => mfderiv I I (h.spatial.maps.map k) x (w i))
   let operatorSeq : Nat → Real := fun k =>
@@ -358,7 +356,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
       (X.term (subseq k)).t2
     algebraicCurvatureOperatorQuadraticEval (I := I)
       (metricAlgebraicCurvatureTensorAt (I := I)
-        ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) c
+        ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) c
       (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
       (fun i => mfderiv I I (h.spatial.maps.map k) x (w i))
   have hidentityTendsto : Tendsto identitySeq atTop
@@ -437,7 +435,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     (X.term (subseq k)).sigmaCompact
   let : T2Space (X.term (subseq k)).M :=
     (X.term (subseq k)).t2
-  let gk := (X.term (subseq k)).S.family.metric t
+  let gk := (X.term (subseq k)).S.metric t
   let xk := h.spatial.maps.map k x
   let Ak := metricAlgebraicCurvatureTensorAt (I := I) gk xk
   let vk : Fin 3 → TangentSpace I xk :=

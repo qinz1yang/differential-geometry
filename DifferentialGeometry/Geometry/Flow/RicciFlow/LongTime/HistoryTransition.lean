@@ -42,7 +42,7 @@ theorem htrans_history (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
         W.capTubeHasNeckChart ε) →
       ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-        ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
+        ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
   fun p' q hc D hnot => MetricCutCapEvent.htrans_event hc (htube p' q hc) D hε hη₁ hη hsmall
     hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2 hnot
 
@@ -67,7 +67,7 @@ theorem htrans_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
         (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-          ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
+          ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
   fun nn cc hcc i =>
     ObservedHistory.htrans_history _ i hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2
       (htube nn cc hcc i)

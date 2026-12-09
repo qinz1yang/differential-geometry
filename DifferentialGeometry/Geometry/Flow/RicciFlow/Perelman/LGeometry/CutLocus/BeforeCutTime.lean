@@ -48,7 +48,7 @@ private theorem lVelocity_eq_of_eqOn
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 private theorem lRegularizedLag_int_of_eqOn
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : Real)
     (alpha beta : Real -> M)
     (heq : EqOn alpha beta (uIoo a b))
     (hbeta : IntervalIntegrable (lRegularizedLagrangian S T beta) volume a b) :
@@ -76,15 +76,15 @@ private theorem lRegularizedLag_int_of_eqOn
   rw [hval, hvel]
 
 theorem lMinimizingVector_unique_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z W : TangentSpace I x} {sigma tau : Real}
-    (hZ : (Z, tau) ∈ lMinDomain S T x)
+    (hZ : (Z, tau) ∈ lMinDomain S D T x)
     (hsigma : 0 < sigma) (hlt : sigma < tau)
-    (hW : (W, sigma) ∈ lMinDomain S T x)
-    (hend : lExp S T x W sigma = lExp S T x Z sigma) :
+    (hW : (W, sigma) ∈ lMinDomain S D T x)
+    (hend : lExp S D T x W sigma = lExp S D T x Z sigma) :
     W = Z := by
   classical
-  have hZsigma : (Z, sigma) ∈ lMinDomain S T x :=
+  have hZsigma : (Z, sigma) ∈ lMinDomain S D T x :=
     lMinDomain_down S hS T x Z hZ hsigma hlt.le
   have hZvec := (mem_lMinDomain S T x Z tau).1 hZ
   have hZsigvec := (mem_lMinDomain S T x Z sigma).1 hZsigma
@@ -97,8 +97,8 @@ theorem lMinimizingVector_unique_lt
     ⟨_hsigmaW, _hsigmaW0, hcWDom⟩
   let c : Real := Real.sqrt sigma
   let b : Real := Real.sqrt tau
-  let gammaW : Real -> M := lRegularizedCurve S T x W
-  let gammaZ : Real -> M := lRegularizedCurve S T x Z
+  let gammaW : Real -> M := lRegularizedCurve S D T x W
+  let gammaZ : Real -> M := lRegularizedCurve S D T x Z
   have hc0 : 0 < c := by simpa only [c] using Real.sqrt_pos.2 hsigma
   have hcb : c < b := by
     simpa only [c, b] using Real.sqrt_lt_sqrt hsigma.le hlt
@@ -169,9 +169,9 @@ theorem lMinimizingVector_unique_lt
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     simpa only [b] using lExpPosDom_regularity S T x Z hZvec.1 hs
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hWint := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T 0 c hc0.le gammaW hWc1
     (fun s hs => lExpPosDom_regularity S T x W hWvec.1 (by simpa only [c] using hs))
   have hZint0 := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T 0 c hc0.le gammaZ
@@ -194,19 +194,19 @@ theorem lMinimizingVector_unique_lt
   have hprefix : lRegularizedAction S T gammaW 0 c = lRegularizedAction S T gammaZ 0 c := by
     calc
       lRegularizedAction S T gammaW 0 c =
-          lLength S T (fun r : Real => lExp S T x W r) 0 sigma := by
+          lLength S T (fun r : Real => lExp S D T x W r) 0 sigma := by
         change _ = lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x W (Real.sqrt r)) 0 sigma
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x W (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x W (Real.sqrt r)) 0 sigma
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x W (Real.sqrt r)) =
           squareRootReparametrization gammaW by rfl]
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaW sigma hsigma.le).symm
-      _ = lCost S T x (lExp S T x W sigma) sigma := hWvec.2
-      _ = lCost S T x (lExp S T x Z sigma) sigma := by rw [hend]
-      _ = lLength S T (fun r : Real => lExp S T x Z r) 0 sigma := hZsigvec.2.symm
+      _ = lCost S T x (lExp S D T x W sigma) sigma := hWvec.2
+      _ = lCost S T x (lExp S D T x Z sigma) sigma := by rw [hend]
+      _ = lLength S T (fun r : Real => lExp S D T x Z r) 0 sigma := hZsigvec.2.symm
       _ = lRegularizedAction S T gammaZ 0 c := by
         change lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 sigma = _
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 sigma = _
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
           squareRootReparametrization gammaZ by rfl]
         exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaZ sigma hsigma.le
   have haction : lRegularizedAction S T gamma 0 b = lRegularizedAction S T gammaZ 0 b := by
@@ -224,16 +224,16 @@ theorem lMinimizingVector_unique_lt
       lRegularizedCostC1 S T 0 b x (gammaZ b) := by
     calc
       lRegularizedAction S T gammaZ 0 b =
-          lLength S T (fun r : Real => lExp S T x Z r) 0 tau := by
+          lLength S T (fun r : Real => lExp S D T x Z r) 0 tau := by
         change _ = lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 tau
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 tau
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
           squareRootReparametrization gammaZ by rfl]
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaZ tau htau.le).symm
-      _ = lCost S T x (lExp S T x Z tau) tau := hZvec.2
+      _ = lCost S T x (lExp S D T x Z tau) tau := hZvec.2
       _ = lRegularizedCostC1 S T 0 b x (gammaZ b) := by
         simpa only [gammaZ, b, lExp, squareRootReparametrization] using
-          lCost_eq_regularity (I := I) S T x (lExp S T x Z tau) tau htau.le
+          lCost_eq_regularity (I := I) S T x (lExp S D T x Z tau) tau htau.le
   have hback : ∀ s ∈ Icc (0 : Real) b,
       T - s ^ 2 ∈ Icc (T - tau) T := by
     intro s hs
@@ -374,15 +374,15 @@ theorem lMinimizingVector_unique_lt
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinimizingVector_nconj_lt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {sigma tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain S T x)
-    (hlt : sigma < tau) : ¬ IsLConjugate S T x Z sigma := by
+    (hmin : (Z, tau) ∈ lMinDomain S D T x)
+    (hlt : sigma < tau) : ¬ IsLConjugate S D T x Z sigma := by
   intro hconj
-  have htau : (Z, tau) ∈ lExpPosDom S T x :=
+  have htau : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).1 hmin).1
-  have hsdom : (Z, sigma) ∈ lExpPosDom S T x :=
+  have hsdom : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((isLConjugate_iff_jacobian (I := I) S T x Z sigma).1 hconj).1
   have hspos : 0 < sigma :=
     ((mem_lExpPosDom (I := I) S T x Z sigma).1 hsdom).1
@@ -399,15 +399,15 @@ theorem lMinimizingVector_nconj_lt
       lRegularizedAction S T gamma 0 (Real.sqrt tau) ≤
         lRegularizedAction S T delta 0 (Real.sqrt tau) := by
     intro delta hdelta hd0 hdt
-    have hEq0 : gamma 0 = lRegularizedCurve S T x Z 0 :=
+    have hEq0 : gamma 0 = lRegularizedCurve S D T x Z 0 :=
       hEq ⟨le_rfl, Real.sqrt_nonneg tau⟩
     have hEqT : gamma (Real.sqrt tau) =
-        lRegularizedCurve S T x Z (Real.sqrt tau) :=
+        lRegularizedCurve S D T x Z (Real.sqrt tau) :=
       hEq ⟨Real.sqrt_nonneg tau, le_rfl⟩
     have hraw := lMinimizingVector_regularity_min (I := I) S hS T x hmin delta hdelta
       (hd0.trans hEq0) (hdt.trans hEqT)
     have haction : lRegularizedAction S T gamma 0 (Real.sqrt tau) =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
       apply lRegularizedAction_congr (I := I) S T
       intro s hs
       have hs' : s ∈ Set.Ioo (0 : Real) (Real.sqrt tau) := by

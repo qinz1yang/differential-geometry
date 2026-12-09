@@ -26,29 +26,29 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 theorem kappa_noncollapsed_below_scale_mono
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {kappa rho rho' : Real}
-    (hS : KappaNoncollapsedBelowScale S kappa rho)
+    (hS : KappaNoncollapsedBelowScale S D kappa rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    KappaNoncollapsedBelowScale S kappa rho' :=
+    KappaNoncollapsedBelowScale S D kappa rho' :=
   ⟨hrho', fun t B hBrho' hB => hS.2 t B (hBrho'.trans hscale) hB⟩
 
 theorem kappa_noncollapsed_below_scale_of_kappa_le
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {kappa kappa' rho : Real}
-    (hS : KappaNoncollapsedBelowScale S kappa' rho)
+    (hS : KappaNoncollapsedBelowScale S D kappa' rho)
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
-    KappaNoncollapsedBelowScale S kappa rho :=
+    KappaNoncollapsedBelowScale S D kappa rho :=
   ⟨hS.1, fun t B hBrho hB =>
     ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans
       (hS.2 t B hBrho hB).2⟩⟩
 
 theorem no_local_collapsing_mono
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {rho rho' : Real}
-    (hS : NoLocalCollapsing S rho)
+    (hS : NoLocalCollapsing S D rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    NoLocalCollapsing S rho' :=
+    NoLocalCollapsing S D rho' :=
   let ⟨kappa, hkappa, hbelow⟩ := hS
   ⟨kappa, hkappa, kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
 

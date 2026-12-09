@@ -29,8 +29,8 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : StrictMono s) (ha : 0 < s 0)
     (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) →
@@ -49,7 +49,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
     (hframe : ∀ i k,
       (mfderiv I I (Phi i) (alpha i.castSucc (s i.castSucc.succ))
         (P i.castSucc k (s i.castSucc.succ)) : E) = P i.succ k (s i.succ.castSucc))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Ioo (s i.castSucc) (s i.succ)))
     (hLag : ∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (alpha i))
       (Icc (s i.castSucc) (s i.succ)))
@@ -59,7 +59,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
     (hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (P i k)
       (Icc (s i.castSucc) (s i.succ)))
     (hON : ∀ i k l,
-      ((S i).base.metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
+      ((S i).metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
         (P i k (s i.succ)) (P i l (s i.succ)) = if k = l then 1 else 0)
     (hindexInt : ∀ i k, IntervalIntegrable
       (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -91,7 +91,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
         Phi i (f i.castSucc (z, s i.castSucc.succ)) =
           f i.succ (z, s i.succ.castSucc)) ∧
       ((fun z => f (Fin.last n) (z, v)) =ᶠ[𝓝 (0 : Fin (Module.finrank ℝ E) → ℝ)]
-        (fun z => expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2))
+        (fun z => expMap (I := I) ((S (Fin.last n)).metric (T - v ^ 2))
           (alpha (Fin.last n) v) (∑ k, z k • P (Fin.last n) k v))) ∧
       2 * (∑ i : Fin (n + 1), ∑ k : Fin (Module.finrank ℝ E),
         lRegularizedIndex (S i) T (fun r => f i (0, r))
@@ -105,7 +105,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
           (∑ i : Fin (n + 1), ∫ t in (s i.castSucc)..(s i.succ),
             (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
               (2 * (v - a) ^ 2) +
-          ((S (Fin.last n)).base.metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
+          ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
             (lVelocity (I := I) (alpha (Fin.last n)) v)
             (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
@@ -114,7 +114,7 @@ theorem exists_compatible_joint_variation_with_index_trace_energy
   let chi : ℝ → ℝ := fun t => (t - a) / (v - a)
   let lower (i : Fin (n + 1)) := s i.castSucc
   let upper (i : Fin (n + 1)) := s i.succ
-  let g (i : Fin (n + 1)) := (S i).base.metric (T - (upper i) ^ 2)
+  let g (i : Fin (n + 1)) := (S i).metric (T - (upper i) ^ 2)
   let Y (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) (t : ℝ) :
       TangentSpace I (alpha i t) := chi t • P i k t
   have hab (i : Fin (n + 1)) : lower i < upper i := hs i.castSucc_lt_succ

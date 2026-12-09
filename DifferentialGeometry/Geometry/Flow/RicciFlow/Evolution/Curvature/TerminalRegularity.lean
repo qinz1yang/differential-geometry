@@ -113,14 +113,14 @@ private theorem mapCInfConv_chartRmComponent_of_gram
     using h
 
 omit [SigmaCompactSpace M] in
-private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (p : M)
+private theorem chartNablaRm_eq_iterCovComp
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target) (a : ℕ) :
     ∀ y ∈ W, ∀ slots : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E,
       chartTensorComponent (nablaKRm04Field (I := I) S t a) p y slots =
         iterCovComp (I := 𝓘(ℝ, E)) (chartConstantFrame (E := E))
-          (fun z i j k => chartChristoffel (I := I) (S.base.metric t) p i j k z)
-          (chartTensorComponent (metricRm04 (I := I) (S.base.metric t)) p) a y slots := by
+          (fun z i j k => chartChristoffel (I := I) (S.metric t) p i j k z)
+          (chartTensorComponent (metricRm04 (I := I) (S.metric t)) p) a y slots := by
   classical
   induction a with
   | zero => intro y hy slots; rfl
@@ -132,10 +132,10 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
           ((extChartAt I p).map_target (hWt hy))
       have hright : extChartAt I p x = y := (extChartAt I p).right_inv (hWt hy)
       have hreal : TotalNabla0SRealizes (I := I) (4 + a)
-          (metricCov (I := I) (S.base.metric t)) (nablaKRm04Field (I := I) S t a)
+          (metricCov (I := I) (S.metric t)) (nablaKRm04Field (I := I) S t a)
           (nablaKRm04Field (I := I) S t (a + 1)) :=
         nablaKRm04Field_realizes S t a
-      have hstep := totalNabla0S_chartComponent (S.base.metric t)
+      have hstep := totalNabla0S_chartComponent (S.metric t)
         (nablaKRm04Field (I := I) S t a) (nablaKRm04Field (I := I) S t (a + 1))
         hreal p hx (slots 0) (Fin.tail slots)
       have hslots : Fin.cons (chartBasisVecFiber (I := I) p (slots 0) x)
@@ -147,15 +147,15 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
       have hev : (fun z => chartTensorComponent (nablaKRm04Field (I := I) S t a) p z
           (Fin.tail slots)) =ᶠ[𝓝 y]
             (fun z => iterCovComp (I := 𝓘(ℝ, E)) (chartConstantFrame (E := E))
-              (fun w i j k => chartChristoffel (I := I) (S.base.metric t) p i j k w)
-              (chartTensorComponent (metricRm04 (I := I) (S.base.metric t)) p) a z
+              (fun w i j k => chartChristoffel (I := I) (S.metric t) p i j k w)
+              (chartTensorComponent (metricRm04 (I := I) (S.metric t)) p) a z
               (Fin.tail slots)) :=
         Filter.eventually_of_mem (hW.mem_nhds hy) fun z hz => ih z hz (Fin.tail slots)
       calc
         _ = fderiv ℝ (fun z => chartTensorComponent (nablaKRm04Field (I := I) S t a)
               p z (Fin.tail slots)) y (chartModelBasis E (slots 0)) -
             ∑ r : Fin (4 + a), ∑ k : CoordinateIdx (𝕜 := ℝ) E,
-              chartChristoffel (I := I) (S.base.metric t) p (slots 0) (Fin.tail slots r) k y *
+              chartChristoffel (I := I) (S.metric t) p (slots 0) (Fin.tail slots r) k y *
                 chartTensorComponent (nablaKRm04Field (I := I) S t a) p y
                   (Function.update (Fin.tail slots) r k) :=
           (congrArg (fun w => nablaKRm04Field (I := I) S t (a + 1) x w) hslots).symm.trans hstep
@@ -172,17 +172,17 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
           rw [ih y hy]
 
 omit [SigmaCompactSpace M] in
-private theorem mapCInfConv_chartNablaRm_of_gram {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (τ : ℕ → ℝ) (b : ℝ) (p : M)
+private theorem mapCInfConv_chartNablaRm_of_gram
+    (S : SolutionFamily (I := I) (M := M)) (τ : ℕ → ℝ) (b : ℝ) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p i j)
-      (chartGramOnE (I := I) (S.base.metric b) p i j)) (a : ℕ) :
+      (fun n => chartGramOnE (I := I) (S.metric (τ n)) p i j)
+      (chartGramOnE (I := I) (S.metric b) p i j)) (a : ℕ) :
     MapCInfConvergenceOnCompacts W
       (fun n => chartTensorComponent (nablaKRm04Field (I := I) S (τ n) a) p)
       (chartTensorComponent (nablaKRm04Field (I := I) S b a) p) := by
   have h := DifferentialGeometry.Geometry.Metric.mapCInfConvergence_iterCovRmComponent_of_gram
-    (fun n => S.base.metric (τ n)) (S.base.metric b) p hW hWt hgram a
+    (fun n => S.metric (τ n)) (S.metric b) p hW hWt hgram a
   refine h.congr hW (fun n y hy => ?_) (fun y hy => ?_)
   · funext slots
     dsimp only [chartTensorComponent, DifferentialGeometry.Geometry.Metric.chartTensorComponent,
@@ -204,7 +204,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 private theorem solution_chartNablaRm_tendsto_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) (k : ℕ)
     (slots : Fin (4 + k) → CoordinateIdx (𝕜 := ℝ) E) :
@@ -223,35 +223,35 @@ private theorem solution_chartNablaRm_tendsto_terminal
   have hτwithin : Tendsto τ atTop (𝓝[Icc c b] b) :=
     tendsto_nhdsWithin_iff.mpr ⟨hτ.mono_right nhdsWithin_le_nhds, hτclosed⟩
   have hseq (u v : CoordinateIdx (𝕜 := ℝ) E) : MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p u v)
-      (chartGramOnE (I := I) (S.base.metric b) p u v) := by
+      (fun n => chartGramOnE (I := I) (S.metric (τ n)) p u v)
+      (chartGramOnE (I := I) (S.metric b) p u v) := by
     intro Q hQ hQW m
     apply mapCPConvergenceOn_of_tendstoUniformlyOn hW hQW
-      (fun n => ((chartGramOnE_contDiffOn (I := I) (S.base.metric (τ n)) p u v).mono hWt).of_le
+      (fun n => ((chartGramOnE_contDiffOn (I := I) (S.metric (τ n)) p u v).mono hWt).of_le
         (by exact_mod_cast le_top))
-      (((chartGramOnE_contDiffOn (I := I) (S.base.metric b) p u v).mono hWt).of_le
+      (((chartGramOnE_contDiffOn (I := I) (S.metric b) p u v).mono hWt).of_le
         (by exact_mod_cast le_top))
     intro q _hq
     have hjets := (spatial_iteratedFDeriv_contDiffOn
-      (G := fun t y => chartGramOnE (I := I) (S.base.metric t) p u v y)
+      (G := fun t y => chartGramOnE (I := I) (S.metric t) p u v y)
       hW (hgram u v) q).continuousOn
     rw [Metric.tendstoUniformlyOn_iff]
     intro epsilon hepsilon
     obtain ⟨U, hU, hclose⟩ := hQ.mem_uniformity_of_prod
-      (f := fun t y => iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.base.metric t) p u v) y)
+      (f := fun t y => iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.metric t) p u v) y)
       ((hjets).mono (prod_mono_right hQW)) ⟨hcb.le, le_rfl⟩
       (Metric.dist_mem_uniformity hepsilon)
     filter_upwards [hτwithin.eventually hU] with n hn
     intro y hy
-    have hh : dist (iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.base.metric (τ n)) p u v) y)
-        (iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.base.metric b) p u v) y) < epsilon :=
+    have hh : dist (iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.metric (τ n)) p u v) y)
+        (iteratedFDeriv ℝ q (chartGramOnE (I := I) (S.metric b) p u v) y) < epsilon :=
       hclose (τ n) hn y hy
     simpa only [dist_comm] using hh
   exact ((continuous_apply slots).tendsto _).comp
     (tendsto_of_cInf (mapCInfConv_chartNablaRm_of_gram S τ b p hW hWt hseq k) hpW)
 
 theorem solution_nablaKRm04_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (k : ℕ) (x : M) :
     ContinuousWithinAt (fun t => nablaKRm04Field (I := I) S t k x) (Set.Iio b) b := by
@@ -288,7 +288,7 @@ theorem solution_nablaKRm04_continuousWithinAt_terminal
   simpa only [B.sum_repr] using hsum
 
 theorem solution_nablaKRm04_eval_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (k : ℕ) (x : M)
     (v : Fin (4 + k) → TangentSpace I x) :
@@ -305,7 +305,7 @@ theorem solution_nablaKRm04_eval_continuousWithinAt_terminal
     ContinuousLinearEquiv.symm_apply_apply] using h
 
 theorem solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (k : ℕ) (x : M) :
     ContinuousWithinAt (fun t => nablaKRm04NormSqIntrinsic (I := I) S k t x)
@@ -313,7 +313,7 @@ theorem solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
   classical
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
-  let G (t : ℝ) := chartGramMatrix (I := I) (S.base.metric t) x x
+  let G (t : ℝ) := chartGramMatrix (I := I) (S.metric t) x x
   have hGij (i j : CoordinateIdx (𝕜 := ℝ) E) :
       ContinuousWithinAt (fun t => G t i j) (Set.Iic b) b := by
     apply (continuousWithinAt_Icc_iff_Iic hab).mp
@@ -322,7 +322,7 @@ theorem solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
         hslab) b ⟨hab.le, le_rfl⟩
   have hG : ContinuousWithinAt G (Set.Iic b) b :=
     continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr fun j => hGij i j
-  have hdet : (G b).det ≠ 0 := (chartGramMatrix_det_pos (I := I) (S.base.metric b) x hx).ne'
+  have hdet : (G b).det ≠ 0 := (chartGramMatrix_det_pos (I := I) (S.metric b) x hx).ne'
   have hRinv : ContinuousAt (Ring.inverse : ℝ → ℝ) (G b).det := by
     rw [Ring.inverse_eq_inv']
     exact continuousAt_inv₀ hdet
@@ -342,11 +342,11 @@ theorem solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
           (∏ r : Fin (4 + k), (G t)⁻¹ (slots r) (slots' r)) *
             nablaKRm04Field (I := I) S t k x (fun r => β (slots r)) *
             nablaKRm04Field (I := I) S t k x (fun r => β (slots' r)) := by
-    have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x β
+    have hinv : MetricInverseInBasis (I := I) (S.metric t) x β
         (fun i j => (G t)⁻¹ i j) := by
       simpa only [G, β, chartInvGramMatrix] using
-        chartInvGram_inverse (I := I) (S.base.metric t) x hx
-    rw [nablaKRm04NormSqIntrinsic, normSq0S_eq_coord (I := I) (S.base.metric t) x (4 + k)
+        chartInvGram_inverse (I := I) (S.metric t) x hx
+    rw [nablaKRm04NormSqIntrinsic, normSq0S_eq_coord (I := I) (S.metric t) x (4 + k)
       β (fun i j => (G t)⁻¹ i j) hinv]
     rfl
   simp only [heq]
@@ -357,7 +357,7 @@ theorem solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
   exact (hp.mul (hslots slots)).mul (hslots slots')
 
 theorem solution_nablaKRm04NormSqIntrinsic_le_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (k : ℕ) (x : M) {C : ℝ}
     (hbound : ∀ᶠ t in 𝓝[<] b, nablaKRm04NormSqIntrinsic (I := I) S k t x ≤ C) :

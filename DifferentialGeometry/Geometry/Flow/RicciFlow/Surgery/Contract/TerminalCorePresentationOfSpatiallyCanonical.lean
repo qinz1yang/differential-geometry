@@ -43,7 +43,7 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_spatiallyCanoni
     (hy : y.val ∈ connectedComponent x.val)
     (hyA : metricScalarAt L.metric y ≤ A)
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) (δ / 4) C1 C2 x.val,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) (δ / 4) C1 C2 x.val,
         W.capTubeHasNeckChart (δ / 4)) :
     ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
       (nk : Geometry.Neck.SpatialNeck L.metric δ v),
@@ -138,7 +138,7 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_core_of_spatiallyCanonical_of_no
     (hδsmall : δ ≤ 1 / 8646) (hq : 0 < q)
     (p x : G.terminalRegularOpen)
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) (δ / 4) C1 C2 x.val,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) (δ / 4) C1 C2 x.val,
         W.capTubeHasNeckChart (δ / 4))
     (hqx : q < metricScalarAt L.metric x)
     (hnoncompact : ¬ IsCompact (connectedComponent x))

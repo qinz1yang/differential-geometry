@@ -220,7 +220,7 @@ theorem exists_accuracy_threshold_false_of_noCanonicalTimeControl_terminal_slab_
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤

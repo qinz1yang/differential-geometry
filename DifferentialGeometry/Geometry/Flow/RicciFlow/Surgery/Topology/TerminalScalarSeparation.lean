@@ -266,7 +266,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
               τ - theta / D.slab.flow.scalar τ N.center.val ≤ τ' → (τ' : ℝ) ≤ τ →
                 B.radius ≤ rho → B.IsParabolicallyRmControlled →
                   B.IsKappaNoncollapsed kappa) →
-            Nonempty (StrongNeck D.slab.flow delta N.center.val τ) := by
+            Nonempty (StrongNeck D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) delta N.center.val τ) := by
   obtain ⟨eta1, heta1, hsides⟩ := exists_horn_centralSphere_side_points_of_frontier_scalar_lt.{u}
   have hα : (0 : ℝ) < 1 / 504 := by norm_num
   have hm := Geometry.Neck.neckModelTolerance_pos hα
@@ -314,7 +314,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
   have hupy := D.terminal.eventually_riemannianEDistOf_lt N.center y (hy ▸ hlt23)
   have hupz := D.terminal.eventually_riemannianEDistOf_lt N.center z (hz ▸ hlt23)
   have hscal : ∀ᶠ τ in 𝓝[<] D.endTime,
-      |metricScalarAt (D.slab.flow.base.metric τ) N.center.val - q| < q / 10 := by
+      |metricScalarAt (D.slab.flow.metric τ) N.center.val - q| < q / 10 := by
     have h := Metric.tendsto_nhds.mp (D.terminal.tendsto_metricScalarAt N.center) (q / 10)
       (div_pos hq (by norm_num))
     filter_upwards [h] with τ hτ
@@ -322,7 +322,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
   filter_upwards [hneck, hball, hlow, hupy, hupz, hscal, self_mem_nhdsWithin]
     with τ hnk hb19 hb7 hy' hz' hs hτ
   intro hQτ hwin hpinch hnc
-  set gτ := D.slab.flow.base.metric τ with hgτ
+  set gτ := D.slab.flow.metric τ with hgτ
   set Rτ := D.slab.flow.scalar τ N.center.val with hRτ
   obtain ⟨nk, hnkmap⟩ := hnk
   have hRτq : Rτ = metricScalarAt gτ N.center.val := rfl

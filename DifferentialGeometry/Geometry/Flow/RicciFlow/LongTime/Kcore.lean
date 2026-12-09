@@ -395,12 +395,13 @@ theorem hNoEscPos (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hKL : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -436,13 +437,15 @@ theorem hNoEscPos (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
               ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionOn (I := ThreeModel) (M := U)
-                    (RealTimeInterval.closed
+                  (S : SolutionFamily (I := ThreeModel) (M := U)),
+                  IsSolutionOn S (RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
-                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-                  IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
+                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                      ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
+                      (sub_le_self _ (inv_nonneg.mpr
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
       False) :
     ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -478,12 +481,13 @@ theorem exists_metricScalarAt_bound_of_recentred_witness (Hp : DifferentialGeome
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hKL : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -519,13 +523,15 @@ theorem exists_metricScalarAt_bound_of_recentred_witness (Hp : DifferentialGeome
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
               ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionOn (I := ThreeModel) (M := U)
-                    (RealTimeInterval.closed
+                  (S : SolutionFamily (I := ThreeModel) (M := U)),
+                  IsSolutionOn S (RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
-                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-                  IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
+                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                      ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
+                      (sub_le_self _ (inv_nonneg.mpr
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
       False) :
     ∀ A : ℝ, 0 < A → ∃ Q Λ T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ y : s.stage.Carrier,

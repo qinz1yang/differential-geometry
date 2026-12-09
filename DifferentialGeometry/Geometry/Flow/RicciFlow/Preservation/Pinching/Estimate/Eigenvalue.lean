@@ -34,13 +34,12 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem pinchEigen3Unordered_of_pinchTensor_nonneg
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {delta t : Real} {x : M}
     {l1 l2 l3 : Real}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-      (I := I) (S.base.metric t) x basis)
+      (I := I) (S.metric t) x basis)
     (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
       (I := I) (S.ricciAt t x) (S.scalar t x) l1 l2 l3 basis)
     (hric :
@@ -50,7 +49,7 @@ theorem pinchEigen3Unordered_of_pinchTensor_nonneg
     (hpinch :
       DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
-          (fun t : Real => S.base.metric t)
+          (fun t : Real => S.metric t)
           (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x)
     (hdelta0 : 0 <= delta) :
@@ -58,19 +57,18 @@ theorem pinchEigen3Unordered_of_pinchTensor_nonneg
   refine pinchEigen3Unordered_of_ricci_nonneg_and_shifted_pinch
     (I := I) (M := M) horth hdiag ?_ ?_ hdelta0
   · intro v
-    simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily, SolutionOn.ricciAt] using
+    simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily] using
       hric v
   · intro v
     simpa [pinchTensor, DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
-      SolutionOn.ricciAt]
+      SolutionFamily.ricciAt]
       using hpinch v
 
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem cubic_reaction_sub_pinching_term_nonneg_at
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {delta epsilon t : Real} {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (hdelta0 : 0 <= delta)
@@ -84,7 +82,7 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
       DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt
         (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
-          (fun t : Real => S.base.metric t)
+          (fun t : Real => S.metric t)
           (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x) :
     0 <=
@@ -92,23 +90,23 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
         - epsilon * ricciNorm (I := I) S t x *
           traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) t x := by
   classical
-  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
-      (S.ricciAt t x) hdim (SolutionOn.ricciAt_symm (I := I) S t x) with
+  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.metric t)
+      (S.ricciAt t x) hdim (SolutionFamily.ricciAt_symm (I := I) S t x) with
     ⟨basis, l1, l2, l3, horth, hdiag0⟩
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)
         (S.scalar t x) (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.metric t)
       (S.ricciAt t x) horth
-    simpa [SolutionOn.scalar_eq_metricTrace] using htr
+    simpa [SolutionFamily.scalar_apply] using htr
   have hscalar :
       S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
     scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag0
   have hscalarMetric :
       DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.base.ricciAt t x) =
+          (S.metric t) (S.ricciAt t x) =
         DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
-    simpa [SolutionOn.scalar_eq_metricTrace, SolutionOn.ricciAt] using hscalar
+    simpa [SolutionFamily.scalar_apply] using hscalar
   have hdiag :
       DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
         (S.scalar t x) l1 l2 l3 basis := by
@@ -121,20 +119,20 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
       ricciCube (I := I) S t x =
         DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 l1 l2 l3 := by
     simpa [ricciCube] using
-      (ricciCubeInv_diag (I := I) (S.base.metric t) horth hdiag0)
+      (ricciCubeInv_diag (I := I) (S.metric t) horth hdiag0)
   have hinv :
-      MetricInverseInBasis (I := I) (S.base.metric t) x basis
+      MetricInverseInBasis (I := I) (S.metric t) x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I)
-      (S.base.metric t) basis horth
+      (S.metric t) basis horth
   have hnorm :
       ricciNorm (I := I) S t x =
         DifferentialGeometry.Geometry.Curvature.ricciEigenNormSq3 l1 l2 l3 := by
     have hinner :
         ricciNormAt (I := I) (S.ricciAt t x) basis =
           ricciNorm (I := I) S t x := by
-      simpa [ricciNorm, SolutionOn.ricci, SolutionOn.ricciAt] using
-        (ricciNorm_inner (I := I) (S.base.metric t)
+      simpa [ricciNorm] using
+        (ricciNorm_inner (I := I) (S.metric t)
           (S.ricciAt t x) basis hinv)
     have hdiagNorm :
         ricciNormAt (I := I) (S.ricciAt t x) basis =
@@ -156,7 +154,7 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
               (DifferentialGeometry.Geometry.Curvature.ricciEigenNormSq3 l1 l2 l3) := by
     simpa [cubicQ_eigen, trace_free_ricci_norm_sq_eigenvalues] using hq
   simpa [cubicQ, traceFreeRicciNormSq, traceFreeRicciNormSqOf,
-    traceFreeRicciNormSqAtOf, SolutionOn.scalar_eq_metricTrace,
+    traceFreeRicciNormSqAtOf, SolutionFamily.scalar_apply,
     hscalarMetric, hnorm, hcube] using hq_fields
 
 end DifferentialGeometry.RicciFlow

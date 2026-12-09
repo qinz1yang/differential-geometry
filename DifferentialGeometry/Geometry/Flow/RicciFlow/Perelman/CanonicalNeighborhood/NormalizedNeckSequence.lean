@@ -43,15 +43,15 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                 ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
                   ∃ C : PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
                   (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
-                  (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.base.metric 0)
+                  (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
                     ∀ x ∈ maps.source k, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
-                        ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
+                        ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
                           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
                           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
-                      ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
+                      ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
                           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
                           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
@@ -67,16 +67,16 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
                       (s : ℕ → ℝ) (g : C(Ico 0 F.radius, L.M)),
                       StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, F.radius_pos⟩ = L.basepoint ∧
                       (∀ n,
-                        let ell := Geometry.Metric.metricDistance ((X.term (f (phi n))).S.base.metric 0)
+                        let ell := Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
                           (X.term (f (phi n))).basepoint (F.points (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
                           γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ (γ n) ∧
-                          (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.base.metric 0) (γ n) t) ∧
-                          (∀ t, ((X.term (f (phi n))).S.base.metric 0).inner (γ n t)
+                          (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.metric 0) (γ n) t) ∧
+                          (∀ t, ((X.term (f (phi n))).S.metric 0).inner (γ n t)
                             (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1)
                             (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
-                            Geometry.Metric.metricDistance ((X.term (f (phi n))).S.base.metric 0)
+                            Geometry.Metric.metricDistance ((X.term (f (phi n))).S.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
                           (X.term (f (phi n))).S.scalar 0 (γ n (s n)) = 2 ∧
                           (∀ t ∈ Ioc (s n) ell, 2 < (X.term (f (phi n))).S.scalar 0 (γ n t)) ∧

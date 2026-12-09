@@ -20,10 +20,9 @@ universe u
 
 theorem weighted_integral_eq_stage_of_eqOn
     (H : ObservedHistory) (j : Fin (H.eventCount + 1))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
+    (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier))
     (T a b : ℝ) (beta gamma : ℝ → (H.stage j).Carrier) (w : ℝ → ℝ)
-    (hmetric : ∀ r ∈ uIoo a b, S.base.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
+    (hmetric : ∀ r ∈ uIoo a b, S.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
@@ -35,9 +34,9 @@ theorem weighted_integral_eq_stage_of_eqOn
     rw [hev.mfderiv_eq]
     rfl
   change w r * ((1 / 2 : ℝ) *
-      (S.base.metric (T - r ^ 2)).inner (beta r)
+      (S.metric (T - r ^ 2)).inner (beta r)
         (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (S.base.metric (T - r ^ 2)) (beta r)) =
+      2 * r ^ 2 * metricScalarAt (S.metric (T - r ^ 2)) (beta r)) =
     w r * ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
         (lVelocity (I := ThreeModel) gamma r) (lVelocity (I := ThreeModel) gamma r) +
       2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
@@ -60,8 +59,7 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i, lRegularizedAction (S i) T (eta i) (hi (jn i)) (lo (jo i)) =
         H.stageRegularizedAction i.val.succ T (gamma (jn i)) (hi (jn i))
@@ -77,7 +75,7 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
         H.stageRegularizedAction first T (gamma ⟨first, le_rfl, hle⟩)
           (hi ⟨first, le_rfl, hle⟩) v := by
   classical
-  intro J E jo jn lo hi gamma hbounds hInt W D S eta hseam
+  intro J E jo jn lo hi gamma hbounds hInt W S eta hseam
   have hupper0 : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
     simpa only [zero_pow two_ne_zero, sub_zero] using hupper
   have hstart : H.regularizedStageStart T 0 last = 0 :=
@@ -157,25 +155,25 @@ theorem smooth_collar_action_eq_sum_stage_action
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
       (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (DS : E → RealTimeInterval)
+      (SO : (j : J) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
       (ordinary : (j : J) → ℝ → (H.stage j.val).Carrier)
       (survivor : (i : E) → ℝ → W i) (tail : ℝ → (H.stage first).Carrier),
-      (∀ i, IsSolutionOn (SS i)) →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ i, IsSolutionOn (SS i) (DS i)) →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (DS i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
       (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (survivor i)) →
@@ -193,7 +191,7 @@ theorem smooth_collar_action_eq_sum_stage_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) := by
   classical
   intro J E jo jn jf jl gamma lo hi hbounds hInt
-    W F DO DS DT SO SS ST hold hnew ordinary survivor tail hSS
+    W F DS SO SS ST hold hnew ordinary survivor tail hSS
     hmetricO hmetricT hcross hclockS hmetricOld hmetricNew hsurvivor
     hordinary hprojectOld hprojectNew htail
   have hupper0 : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
@@ -253,6 +251,6 @@ theorem smooth_collar_action_eq_sum_stage_action
       ∑ j : J, H.stageRegularizedAction j.val T (gamma j) (lo j) (hi j) from
         Finset.sum_congr rfl (fun j _ => hO j), hTail]
   exact (H.sum_stage_action_eq_prefix_add_collar_action first last hle hv hupper hpast
-    lo hi gamma hbounds hInt W DS SS survivor hseam).symm
+    lo hi gamma hbounds hInt W SS survivor hseam).symm
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

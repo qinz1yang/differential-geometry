@@ -28,16 +28,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_localCap_diagonal_slab
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
+      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Neck.Cylinder) (L : ℝ) (hp : |p.2| < L) (hL : eps⁻¹ ≤ L) :
     let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-    ∃ cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U,
+    ∃ cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U,
       cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
       cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
       (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
@@ -73,7 +73,7 @@ theorem exists_localCap_diagonal_slab
     refine ⟨hc, fun z => (hmap_eq z).trans (hneckmap z), hlo, ?_⟩
     simpa only [add_sub_cancel_left] using hhi
   let V := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1)))
-  let cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U := {
+  let cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U := {
     core := K
     core_inside := hKU
     center_inside := hpK

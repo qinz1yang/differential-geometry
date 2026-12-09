@@ -48,10 +48,10 @@ theorem exists_witness_with_margins_slab_iff {H : ObservedHistory.{u}} (i : Fin 
     {eps C1 C2 m : ℝ} :
     (∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) eps C1 C2 z,
         W.capTubeHasNeckChart eps ∧ W.HasMargins m) ↔
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t) eps C1 C2 z',
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.metric t) eps C1 C2 z',
         W.capTubeHasNeckChart eps ∧ W.HasMargins m := by
   have hact := H.activeStage_eq_castSucc i t h0 h1
-  have hg : HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.base.metric t) :=
+  have hg : HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.metric t) :=
     (stageMetric_heq_of_idx H hact _).trans (heq_of_eq (stageMetric_castSucc_apply i _))
   exact fineMargin_iff_heq (congrArg H.stage hact) hg hz
 
@@ -100,7 +100,7 @@ theorem exists_left_witness_with_margins_bad_of_not_time_control (R : GeometricC
     exact ⟨δ, hδ, fun v hv1 hv2 z => h v z hv1 hv2⟩
   obtain ⟨D⟩ := hfoot p' q hq hcross
   have hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      ((H.event i).incoming.flow.base.metric (D.v n)) ηfine C1 C2 p',
+      ((H.event i).incoming.flow.metric (D.v n)) ηfine C1 C2 p',
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
     filter_upwards [D.v_tendsto.eventually (lt_mem_nhds (sub_lt_self (H.time i.succ) hδ))]
       with n hn

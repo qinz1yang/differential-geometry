@@ -25,7 +25,7 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
 theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K))
@@ -39,10 +39,10 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
         (H.backwardSurvivorIncomingFootprint first last hle G K))
     (Ψ : M → H.backwardSurvivorIncomingFootprint first last hle G K)
     (hΨ : IsLocalDiffeomorph I ThreeModel ∞ Ψ)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {r q Q θ A : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ A * Q) (hQ : 1 ≤ Q) (hA : 1 ≤ A) (hθ : 0 < θ)
-    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.base.metric t =
+    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.metric t =
       localPullMetric (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow (s + t / Q))) Ψ hΨ)
     (z : M)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric
@@ -76,7 +76,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
       Nonempty (BackwardPointTrace H first last hle y.val))
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ * A ≤ 1) :
     let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
-    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.base.metric t) z ≤
+    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.metric t) z ≤
       shiLocalUniformBound 3 m (B * (θ / 4))
         (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
           (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m := by
@@ -94,9 +94,8 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
   obtain ⟨hrange, gBound, hBoundSlabs, hBoundLast, hterminal, hsol, hRm⟩ :=
     H.exists_backwardSurvivorIncomingFootprint_curvature_bound_window first last hle G L
       hinit K U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs' htime'
-  let T : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-      (RealTimeInterval.closed (s - θ / Q) s hcs) := { base := { metric := gBound } }
+  let T : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) := { metric := gBound }
   let f := H.backwardSurvivorIncomingFootprintMap first last hle G K
   have hf := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K
   have hrangeball : riemannianBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) ⊆ range f := by
@@ -116,7 +115,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window
   have hcurv : ∀ t ∈ Icc (s - θ / Q) s,
       ∀ y : H.backwardSurvivorIncomingFootprint first last hle G K,
         f y ∈ riemannianClosedBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) →
-          curvDerivNormSq 0 (T.base.metric t) y ≤ (B * Q) ^ 2 := by
+          curvDerivNormSq 0 (T.metric t) y ≤ (B * Q) ^ 2 := by
     intro t ht y _
     apply (hRm t ht y).trans
     exact pow_le_pow_left₀ (by positivity [hPhi.pos (4 * (A * Q)), hPhi.pos 0]) hpinchBound 2

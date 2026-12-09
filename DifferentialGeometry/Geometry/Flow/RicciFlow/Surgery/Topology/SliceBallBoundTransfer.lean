@@ -56,7 +56,7 @@ theorem exists_mem_Ioo_scalar_metric_close {t₀ ζ d : ℝ} (ht₀ : t₀ ∈ I
     ∃ σ : ℝ, σ ∈ Ioo a t₀ ∧ t₀ - d ≤ σ ∧ ∀ x : P.Carrier,
       |G.flow.scalar σ x - G.flow.scalar t₀ x| ≤ ζ ∧
       ∀ v : TangentSpace ThreeModel x,
-        (G.flow.base.metric σ).inner x v v ≤ (1 + ζ) * (G.flow.base.metric t₀).inner x v v := by
+        (G.flow.metric σ).inner x v v ≤ (1 + ζ) * (G.flow.metric t₀).inner x v v := by
   obtain ⟨δ, hδ, -, h⟩ := G.exists_forall_Icc_scalar_riemannNorm_metric_close
     ⟨ht₀.1.le, ht₀.2⟩ hζ
   set e : ℝ := min (min δ d) ((t₀ - a) / 2) with hedef
@@ -78,16 +78,16 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
     (hΛt : Λ ≤ G.flow.scalar t y * t₀)
     (hclose : ∀ x, |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ G.flow.scalar t y / 4)
     (hmet : ∀ x (v : TangentSpace ThreeModel x),
-      (G.flow.base.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.base.metric t).inner x v v)
+      (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v)
     (hρ : Λ ≤ ρ * Real.sqrt (G.flow.scalar t y)) (hA : 0 < A) (hθ : 0 < θ) (hS : 0 < S) :
     ∃ σ : ℝ, a < σ ∧ σ < t₀ ∧ S * (t₀ - σ) ≤ θ / 2 ∧
       q ≤ 2 * Cq * G.flow.scalar σ y ∧ Λ / 4 ≤ G.flow.scalar σ y ∧
       Λ / 4 ≤ G.flow.scalar σ y * σ ∧ Λ / 4 ≤ ρ * Real.sqrt (G.flow.scalar σ y) ∧
       ∀ Q : ℝ, 0 ≤ Q →
-        (∀ z ∈ riemannianBallOf (G.flow.base.metric σ) y
+        (∀ z ∈ riemannianBallOf (G.flow.metric σ) y
           (2 * Real.sqrt (Real.exp 1) * A / Real.sqrt (G.flow.scalar σ y)),
           G.flow.scalar σ z ≤ Q * G.flow.scalar σ y) →
-        ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
           G.flow.scalar t z ≤ (2 * Q + 1) * G.flow.scalar t y := by
   set R := G.flow.scalar t y with hRdef
   have hR : 0 < R := hΛ.trans_le hΛR
@@ -128,9 +128,9 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
   set Rσ := G.flow.scalar σ y with hRσdef
   have hRσ : 0 < Rσ := by linarith only [hR, hRσl]
   have hmetσ : ∀ x (v : TangentSpace ThreeModel x),
-      (G.flow.base.metric σ).inner x v v ≤ 2 * (G.flow.base.metric t₀).inner x v v := by
+      (G.flow.metric σ).inner x v v ≤ 2 * (G.flow.metric t₀).inner x v v := by
     intro x v
-    have hnn := metric_inner_self_nonneg (G.flow.base.metric t₀) x v
+    have hnn := metric_inner_self_nonneg (G.flow.metric t₀) x v
     have := (hσx x).2 v
     exact this.trans (mul_le_mul_of_nonneg_right (by linarith only [hζ1]) hnn)
   have hsqrtR : Real.sqrt R / 2 ≤ Real.sqrt Rσ := by
@@ -151,10 +151,10 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
       mul_le_mul_of_nonneg_left hsqrtR hρpos.le
     nlinarith only [hΛ, hρ, h1]
   · have hsub1 := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
-      (G.flow.base.metric t) (G.flow.base.metric t₀) y (r := A / Real.sqrt R) (Real.exp_pos 1)
+      (G.flow.metric t) (G.flow.metric t₀) y (r := A / Real.sqrt R) (Real.exp_pos 1)
       (fun x _ v => hmet x v)
     have hsub2 := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
-      (G.flow.base.metric t₀) (G.flow.base.metric σ) y
+      (G.flow.metric t₀) (G.flow.metric σ) y
       (r := Real.sqrt (Real.exp 1) * (A / Real.sqrt R)) two_pos (fun x _ v => hmetσ x v)
     have hz' := hsub2 (hsub1 hz)
     have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR

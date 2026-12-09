@@ -502,7 +502,7 @@ private theorem backwardComparison_strongNeckWitness
       HasDerivWithinAt (fun r => J b r x v) (J (b + 1) theta x v) (Icc (1 : ℝ) 3) theta)
     (hclose : StrongNeckJetControl epsilon
       (backwardForwardErrorJet epsilon (tau * F.S.scalar (-tau) q) J)) :
-    ∃ W : StrongNeckWitness F.S yStar q (-tau) epsilon, W.embedding = f := by
+    ∃ W : StrongNeckWitness F.S ancientTimeInterval yStar q (-tau) epsilon, W.embedding = f := by
   have hQ : 0 < F.S.scalar (-tau) q :=
     (mul_pos_iff_of_pos_left htau).mp
       ((half_pos (zero_lt_one : (0 : ℝ) < 1)).trans_le hfactor)
@@ -514,7 +514,7 @@ private theorem backwardComparison_strongNeckWitness
     intro theta htheta x v
     rw [Geometry.Metric.immersionInducedMetric_inner]
     exact hzero theta htheta x v
-  let W : StrongNeckWitness F.S yStar q (-tau) epsilon := {
+  let W : StrongNeckWitness F.S ancientTimeInterval yStar q (-tau) epsilon := {
     dimension_three := by simp [ThreeSpace]
     isSolution := F.isSolution
     epsilon_pos := hepsilon
@@ -565,7 +565,7 @@ private theorem backwardComparison_eventually_strongNeckWitness
         tensor02CovDerivNormWith a (J i b theta)
           (strongNeckBackgroundMetric epsilon (1 - theta))
           (strongNeckBackgroundMetric epsilon (1 - theta)) x ≤ eta) :
-    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness F.S yStar (q i) (-tau i) epsilon,
+    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness F.S ancientTimeInterval yStar (q i) (-tau i) epsilon,
       W.embedding = f i := by
   have hhalf : ∀ᶠ i in atTop, (1 : ℝ) / 2 ≤ tau i * F.S.scalar (-tau i) (q i) :=
     ((tendsto_order.1 hfactor).1 (1 / 2) (by norm_num)).mono fun _ hi => hi.le
@@ -601,7 +601,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem ancientMetricTensor_contDiffOn
     (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     {a b : ℝ} (hab : a < b) (hb : b ≤ 0) (x : F.M) :
-    ContDiffOn ℝ ∞ (fun t => metricTensorField (F.S.base.metric t) x) (Icc a b) := by
+    ContDiffOn ℝ ∞ (fun t => metricTensorField (F.S.metric t) x) (Icc a b) := by
   classical
   have hslab : Icc (a - 1) b ⊆ ancientTimeInterval.carrier := fun _ ht => ht.2.trans hb
   have hreg : Ioo (a - 1) b ⊆ ancientTimeInterval.regular := fun _ ht => ht.2.trans_le hb
@@ -613,21 +613,21 @@ private theorem ancientMetricTensor_contDiffOn
   let basis := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := Topology.Manifold.ThreeSpaceModel) x hx
   have hc (slots : Fin 2 → Fin (Module.finrank ℝ ThreeSpace)) :
       ContDiffOn ℝ ∞
-        (fun t => component0S (I := Topology.Manifold.ThreeSpaceModel) basis (metricTensorField (F.S.base.metric t) x) slots)
+        (fun t => component0S (I := Topology.Manifold.ThreeSpaceModel) basis (metricTensorField (F.S.metric t) x) slots)
         (Icc a b) := by
     have hm := (hgram (slots 0) (slots 1)).comp
       (contDiffOn_id.prodMk contDiffOn_const) (fun _ ht => ⟨ht, hxV⟩)
     apply hm.congr
     intro t _
-    change (F.S.base.metric t).inner x (basis (slots 0)) (basis (slots 1)) =
-      chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) x (slots 0) (slots 1) (extChartAt Topology.Manifold.ThreeSpaceModel x x)
+    change (F.S.metric t).inner x (basis (slots 0)) (basis (slots 1)) =
+      chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x (slots 0) (slots 1) (extChartAt Topology.Manifold.ThreeSpaceModel x x)
     dsimp only [basis]
     rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply,
       DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
     simp only [chartGramOnE, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
       (extChartAt Topology.Manifold.ThreeSpaceModel x).left_inv (mem_extChartAt_source x)]
   have hsum : ContDiffOn ℝ ∞
-      (fun t => ∑ slots, component0S (I := Topology.Manifold.ThreeSpaceModel) basis (metricTensorField (F.S.base.metric t) x) slots •
+      (fun t => ∑ slots, component0S (I := Topology.Manifold.ThreeSpaceModel) basis (metricTensorField (F.S.metric t) x) slots •
         tensor0SBasis (I := Topology.Manifold.ThreeSpaceModel) basis 2 slots) (Icc a b) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
@@ -646,9 +646,9 @@ private theorem backwardMetricComparison_hasDerivWithinAt
   let w : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel (f x) :=
     fun j => mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x (v j)
   have hsource0 : ContDiffOn ℝ ∞
-      (fun t => (F.S.base.metric t).inner (f x) (w 0) (w 1)) (Icc (-3 * tau) (-tau)) := by
+      (fun t => (F.S.metric t).inner (f x) (w 0) (w 1)) (Icc (-3 * tau) (-tau)) := by
     have hh : ContDiffOn ℝ ∞
-        (fun t => metricTensorField (F.S.base.metric t) (f x) w)
+        (fun t => metricTensorField (F.S.metric t) (f x) w)
         (Icc (-3 * tau) (-tau)) :=
       (tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (x := f x) w).contDiff.comp_contDiffOn
         (ancientMetricTensor_contDiffOn F (by linarith : -3 * tau < -tau)
@@ -745,7 +745,7 @@ private theorem backwardMetricComparisons_eventually_strongNeckWitness
         (fun theta => strongNeckBackgroundMetric epsilon (1 - theta))
         (backwardScaledMetric F.S (tau i) (htau i)) (f i) univ
         (Icc (1 : ℝ) 3) (Nat.ceil epsilon⁻¹) eta)) :
-    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness F.S yStar (q i) (-tau i) epsilon,
+    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness F.S ancientTimeInterval yStar (q i) (-tau i) epsilon,
       W.embedding = f i := by
   let c (i : ℕ) := tau i * F.S.scalar (-tau i) (q i)
   let order := Nat.ceil epsilon⁻¹
@@ -802,7 +802,7 @@ private theorem canonicalBackwardMetricComparisons_eventually_strongNeckWitness
         (fun x : spatialNeckBuffer epsilon => Phi.map i (e (x : SpatialNeckCylinder))) univ
         (Icc (1 : ℝ) 3) (Nat.ceil epsilon⁻¹) eta)) :
     ∀ᶠ i in atTop,
-      ∃ W : StrongNeckWitness F.S yStar (q (phi i)) (-tau (phi i)) epsilon,
+      ∃ W : StrongNeckWitness F.S ancientTimeInterval yStar (q (phi i)) (-tau (phi i)) epsilon,
         ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
   classical
   let U := spatialNeckBuffer epsilon
@@ -898,7 +898,7 @@ private theorem backwardCylinderLimit_eventually_strongNeckWitness
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop,
-      ∃ W : StrongNeckWitness F.S yStar (q (phi i)) (-tau (phi i)) epsilon,
+      ∃ W : StrongNeckWitness F.S ancientTimeInterval yStar (q (phi i)) (-tau (phi i)) epsilon,
         ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
   let U := spatialNeckBuffer epsilon
   let Kbuffer : Set SpatialNeckCylinder :=
@@ -945,7 +945,7 @@ private theorem asymptoticCylinder_eventually_isStrongNeckCenter
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
-    ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
+    ∀ᶠ i in atTop, IsStrongNeckCenter F.S ancientTimeInterval yStar (q (phi i)) (-tau (phi i)) epsilon := by
   have hzero : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
       Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
     simpa only [htimeOne, sub_self, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using
@@ -977,7 +977,7 @@ private theorem cylindricalAsymptoticLimit_eventually_strongNecks
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1))) :
     ∃ yStar : SpatialNeckSphere, ∀ epsilon : ℝ, 0 < epsilon → epsilon < 1 →
-      ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
+      ∀ᶠ i in atTop, IsStrongNeckCenter F.S ancientTimeInterval yStar (q (phi i)) (-tau (phi i)) epsilon := by
   let pStar := d.symm L.basepoint
   let e := (Geometry.Metric.Cylinder.cylinderLineTranslation pStar.2).trans d
   have hmarked : e (pStar.1, 0) = L.basepoint := by
@@ -1065,7 +1065,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
     e (z.1, 0) = L.basepoint ∧
       (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
       ∀ eps : ℝ, 0 < eps → eps < 1 / 11 → ∀ᶠ i in atTop,
-        ∃ nk : StrongNeck F.S eps (q (phi i)) (-tau (phi i)),
+        ∃ nk : StrongNeck F.S ancientTimeInterval eps (q (phi i)) (-tau (phi i)),
           nk.map.source = spatialNeckBuffer eps ∧
           nk.map.target = (Phi.map i ∘ e) '' (spatialNeckBuffer eps : Set SpatialNeckCylinder) ∧
           nk.center = z.1 ∧

@@ -34,36 +34,36 @@ section Scale
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X] [T2Space X]
 
-theorem nablaK_scaled {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := X) D)
-    {t : ℝ} (ht : 0 < t) (hz : t ∈ D.carrier) (k : ℕ) (τ : ℝ) (y : X) :
-    nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht) hz) k τ y =
+theorem nablaK_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
+    {t : ℝ} (ht : 0 < t) (k : ℕ) (τ : ℝ) (y : X) :
+    nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht)) k τ y =
       t ^ (2 + k) * nablaKRm04NormSqIntrinsic S' k (t + τ * t) y := by
   rw [parabolicNablaKRmNormSq, inv_inv]
   congr 2
   unfold parabolicTime
   rw [div_inv_eq_mul]
 
-theorem nablaK_zero_eq {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := X) D)
+theorem nablaK_zero_eq (S' : SolutionFamily (I := 𝓡 3) (M := X))
     (r : ℝ) (y : X) :
-    nablaKRm04NormSqIntrinsic S' 0 r y = normSq0S (S'.base.metric r) y 4 (metricRm04 (S'.base.metric r) y) := by
+    nablaKRm04NormSqIntrinsic S' 0 r y = normSq0S (S'.metric r) y 4 (metricRm04 (S'.metric r) y) := by
   rw [← curvNormSq_eq]
   unfold curvDerivNormSq
   rw [curvCovDeriv_normSq_eq]
   rfl
 
-theorem rm_scaled_le {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := X) D)
-    {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1) (hz : t ∈ D.carrier)
+theorem rm_scaled_le (S' : SolutionFamily (I := 𝓡 3) (M := X))
+    {t η : ℝ} (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ r ∈ Icc t (2 * t), ∀ (y : X) (V : TangentSpace (𝓡 3) y),
-      |2 * r * ricciTensor (S'.base.metric r) y V V + (S'.base.metric r).inner y V V| ≤
-        η * (S'.base.metric r).inner y V V)
+      |2 * r * ricciTensor (S'.metric r) y V V + (S'.metric r).inner y V V| ≤
+        η * (S'.metric r).inner y V V)
     {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) (y : X) :
-    nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht) hz) 0 τ y ≤
+    nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht)) 0 τ y ≤
       189 ^ 2 := by
-  rw [nablaK_scaled S' ht hz 0 τ y, nablaK_zero_eq]
+  rw [nablaK_scaled S' ht 0 τ y, nablaK_zero_eq]
   have hr : t + τ * t ∈ Icc t (2 * t) :=
     ⟨by nlinarith [hτ.1], by nlinarith [hτ.2]⟩
   have hr0 : 0 < t + τ * t := by nlinarith [hτ.1]
-  have h := sqrt_normSq0S_rm_le_of_defect (S'.base.metric (t + τ * t)) y hr0 hη
+  have h := sqrt_normSq0S_rm_le_of_defect (S'.metric (t + τ * t)) y hr0 hη
     (hdef _ hr y)
   have hsq := (Real.sqrt_le_iff.mp h).2
   have hle : t ≤ t + τ * t := hr.1
@@ -72,7 +72,7 @@ theorem rm_scaled_le {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M :=
     apply pow_le_pow_left₀ (by positivity)
     rw [mul_div_assoc', div_le_iff₀ hr0]
     nlinarith
-  calc t ^ (2 + 0) * normSq0S (S'.base.metric (t + τ * t)) y 4 (metricRm04 (S'.base.metric (t + τ * t)) y)
+  calc t ^ (2 + 0) * normSq0S (S'.metric (t + τ * t)) y 4 (metricRm04 (S'.metric (t + τ * t)) y)
       ≤ t ^ (2 + 0) * (189 / (t + τ * t)) ^ 2 := by
         apply mul_le_mul_of_nonneg_left hsq (by positivity)
     _ ≤ 189 ^ 2 := by simpa using h1
@@ -95,13 +95,13 @@ private theorem mul_pow_le_of_time_doubling
       mul_le_mul_of_nonneg_left hB
         (mul_nonneg hK (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) n))
 
-theorem ricTower_le_of_scaled {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := X) D)
-    {t : ℝ} (ht : 0 < t) (hz : t ∈ D.carrier) (s : ℕ) (B : ℝ) (y : X)
+theorem ricTower_le_of_scaled (S' : SolutionFamily (I := 𝓡 3) (M := X))
+    {t : ℝ} (ht : 0 < t) (s : ℕ) (B : ℝ) (y : X)
     (hB : ∀ τ ∈ Icc (0 : ℝ) 1,
-      nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht) hz) s τ y ≤ B)
+      nablaKRm04NormSqIntrinsic (parabolicSolution (I := 𝓡 3) S' t t⁻¹ (inv_pos.2 ht)) s τ y ≤ B)
     {r : ℝ} (hr : r ∈ Icc t (2 * t)) :
-    normSq0S (S'.base.metric r) y (2 + s)
-        (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) * r ^ (2 + s) ≤
+    normSq0S (S'.metric r) y (2 + s)
+        (ricCovTower (S'.metric r) (S'.metric r) s y) * r ^ (2 + s) ≤
       3 ^ (s + 4) * 2 ^ (2 + s) * B := by
   have hτ : (r - t) / t ∈ Icc (0 : ℝ) 1 :=
     ⟨div_nonneg (sub_nonneg.2 hr.1) ht.le, (div_le_one ht).2 (by linarith [hr.2])⟩
@@ -109,9 +109,9 @@ theorem ricTower_le_of_scaled {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡
     rw [div_mul_cancel₀ _ (ne_of_gt ht)]
     ring
   have h1 := hB _ hτ
-  rw [nablaK_scaled S' ht hz s _ y, hrt] at h1
-  have hric : normSq0S (S'.base.metric r) y (2 + s)
-      (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) ≤
+  rw [nablaK_scaled S' ht s _ y, hrt] at h1
+  have hric : normSq0S (S'.metric r) y (2 + s)
+      (ricCovTower (S'.metric r) (S'.metric r) s y) ≤
       3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y := by
     rw [(curvNormSq_eq S' s r y).symm]
     exact DifferentialGeometry.Geometry.Curvature.ricTower_normSq_le _ s y

@@ -130,7 +130,7 @@ theorem rfs_width_jump {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
       (G.transition.child_simplyConnected c)) ≤
       liminf (fun s => ENNReal.ofReal
-        (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.base.metric s)
+        (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s)
           (G.transition.childParent c) (hSC (G.transition.childParent c))))
         (𝓝[<] (H.time i.succ)) := by
   let := (H.stage i.castSucc).component_connected (G.transition.childParent c)
@@ -194,9 +194,9 @@ def historyStageMetric (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     ℝ → (H.stage j).Metric :=
   Fin.lastCases
     (if h : H.time (Fin.last H.eventCount) < H.horizon then
-      (H.finalSlab h).flow.base.metric
+      (H.finalSlab h).flow.metric
     else fun _ => H.initialMetric (Fin.last H.eventCount))
-    (fun i => (H.event i).incoming.flow.base.metric) j
+    (fun i => (H.event i).incoming.flow.metric) j
 
 def historyWidth (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
@@ -277,7 +277,7 @@ theorem historyWidth_incoming (H : ObservedHistory.{u})
     (i : Fin H.eventCount) (t : Icc (0 : ℝ) H.horizon)
     (ht : t.1 ∈ Ico (H.time i.castSucc) (H.time i.succ)) :
     historyWidth H h0 terminal t =
-      componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.base.metric t.1)
+      componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric t.1)
         ((finiteAncestorChain H terminal).component i.castSucc)
         (rfs_simply_connected_history H h0 i.castSucc _) := by
   let W : Fin (H.eventCount + 1) → ℝ → ℝ := fun k s =>
@@ -369,7 +369,7 @@ theorem continuousOn_historyStageComponentWidth (H : ObservedHistory.{u})
     have hc := continuousOn_componentWidth_metricFamily _ _ _
       (H.event i).incoming.equation.smoothMetric c hSC
     change ContinuousOn (fun s => componentWidth (H.stage i.castSucc)
-      ((H.event i).incoming.flow.base.metric s) c hSC)
+      ((H.event i).incoming.flow.metric s) c hSC)
       (Ico (H.time i.castSucc) (H.time i.succ)) at hc
     simpa only [historyStageMetric, historyStageDomain, Fin.lastCases_castSucc] using hc
 
@@ -482,7 +482,7 @@ theorem historyWidth_event_jump (H : ObservedHistory.{u})
   let c := chain.component i.succ
   let p := G.transition.childParent c
   let w : ℝ → ℝ≥0∞ := fun s => ENNReal.ofReal
-    (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.base.metric s) p
+    (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s) p
       (SC i.castSucc p))
   have hleft : ENNReal.ofReal (historyWidth H h0 terminal (historyStageTime H i.succ)) =
       ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
@@ -503,7 +503,7 @@ theorem historyWidth_event_jump (H : ObservedHistory.{u})
     filter_upwards [hcoe.eventually (Ioo_mem_nhdsLT (H.event i).incoming.lt)] with t ht
     rw [historyWidth_incoming H h0 terminal i t ⟨ht.1.le, ht.2⟩]
     change w t.1 = ENNReal.ofReal (componentWidth (H.stage i.castSucc)
-      ((H.event i).incoming.flow.base.metric t.1) (chain.component i.castSucc)
+      ((H.event i).incoming.flow.metric t.1) (chain.component i.castSucc)
       (SC i.castSucc _))
     rw [chain.parent_eq i]
   exact h₁.trans (h₂.trans_eq (liminf_congr heq))

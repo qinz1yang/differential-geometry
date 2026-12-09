@@ -42,15 +42,15 @@ omit [I.Boundaryless] in
 theorem pointedSurface_rmNormSq_eq_scalar_sq (hdim : Module.finrank ℝ E = 2)
     (t : ℝ) (x : F.M) : F.rmNormSq (I := I) t x = F.S.scalar t x ^ 2 := by
   have h := metricRm_normSq_eq_scalar_sq_of_finrank_two (I := I)
-    (F.S.base.metric t) hdim x
+    (F.S.metric t) hdim x
   simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family, SolutionFamily.rm04, metricRm04_apply,
-    SolutionOn.scalar, SolutionFamily.scalar] using h
+    SolutionFamily.family, SolutionFamily.rm04, metricRm04_apply,
+    SolutionFamily.scalar, SolutionFamily.scalar] using h
 
 omit [I.Boundaryless] in
 private theorem surfaceAncient_operator_nonnegative
     (hF : IsAncientKappaSolution kappa F) {t : ℝ} (ht : t ∈ D.carrier) (x : F.M) :
-    metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+    metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
@@ -62,7 +62,7 @@ private theorem surfaceAncient_operator_nonnegative
 omit [I.Boundaryless] in
 private theorem surfaceAncient_complete
     (hF : IsAncientKappaSolution kappa F) {t : ℝ} (ht : t ∈ D.regular) :
-    RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
+    RiemannianMetricComplete (I := I) (F.S.metric t) := by
   refine ⟨?_⟩
   exact hF.complete t (D.regular_subset ht)
 
@@ -90,7 +90,7 @@ private theorem surfaceAncient_regularSlabBound (hdim : Module.finrank ℝ E = 2
     (hF : IsAncientKappaSolution kappa F) :
     ∀ a b : ℝ, Set.Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : F.M,
-        normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ C := by
+        normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ C := by
   obtain ⟨C, _, hC⟩ := ancientKappaSurface_rmNormSqBounded F hdim hF
   intro a b hslab
   refine ⟨C ^ 2, ?_⟩
@@ -130,7 +130,7 @@ theorem ancientKappaSurface_past_flat_of_scalar_eq_zero
   have hsy : F.S.scalar s y = 0 := by
     rw [hmx] at hHarnack
     have he := Real.exp_pos
-      (-((riemannianEDistOf (I := I) (F.S.base.metric s) y x).toReal ^ 2 /
+      (-((riemannianEDistOf (I := I) (F.S.metric s) y x).toReal ^ 2 /
         (4 * (m - s))))
     have hn := ancientKappa_scalar_nonneg F hF (hst.le.trans ht) y
     nlinarith

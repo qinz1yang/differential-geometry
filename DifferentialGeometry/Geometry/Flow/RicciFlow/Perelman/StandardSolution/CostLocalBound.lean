@@ -33,13 +33,13 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lCost_locally_bddAbove_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K)
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
     (x y : M) :
     ∃ A : ℝ, ∀ᶠ q in 𝓝 y, lCost S T x q tau < A := by
   classical
@@ -93,13 +93,13 @@ theorem lCost_locally_bddAbove_of_rm
     norm_num
 
 theorem lCost_bddAbove_on_compact_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K)
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
     (x : M) {Cpt : Set M} (hCpt : IsCompact Cpt) :
     ∃ A : ℝ, 0 ≤ A ∧
       ∀ y ∈ Cpt, lCost S T x y tau ≤ A := by
@@ -139,21 +139,21 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lMinVec_local_bdd_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K)
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
     (x y : M) :
     ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
       ∃ C : ℝ, 0 ≤ C ∧
         ∀ Z : TangentSpace I x,
-          (Z, tau) ∈ lMinDomain S T x →
-          lExp S T x Z tau ∈ U →
+          (Z, tau) ∈ lMinDomain S D T x →
+          lExp S D T x Z tau ∈ U →
           ‖(Z : E)‖ ≤ C := by
   classical
   let b : ℝ := Real.sqrt tau
@@ -162,8 +162,8 @@ theorem lMinVec_local_bdd_of_rm
   have hregSq : Icc (T - b ^ 2) T ⊆ D.regular := by
     simpa only [hb2] using hreg
   have hRmSq : ∀ t ∈ Icc (T - b ^ 2) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K := by
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K := by
     simpa only [hb2] using hRm
   obtain ⟨A, hA⟩ :=
     lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau
@@ -174,26 +174,26 @@ theorem lMinVec_local_bdd_of_rm
   push Not at hbound
   choose Z hZmin hZend hZnorm using
     fun n : ℕ => hbound (n : ℝ) (Nat.cast_nonneg n)
-  have hdom (n : ℕ) : b ∈ lRegularizedDomain S T x (Z n) := by
-    have hn : (Z n, tau) ∈ lExpPosDom S T x :=
+  have hdom (n : ℕ) : b ∈ lRegularizedDomain S D T x (Z n) := by
+    have hn : (Z n, tau) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x (Z n) tau).1 (hZmin n)).1
     exact ((mem_lExpPosDom S T x (Z n) tau).1 hn).2.2
   have hact (n : ℕ) :
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b ≤ A := by
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b ≤ A := by
     have hn := ((mem_lMinDomain S T x (Z n) tau).1 (hZmin n)).2
     have heq :
-        lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b =
-          lCost S T x (lExp S T x (Z n) tau) tau := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
+          lCost S T x (lExp S D T x (Z n) tau) tau := by
       calc
-        lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b =
+        lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
             lLength S T
-              (squareRootReparametrization (lRegularizedCurve S T x (Z n))) 0 tau := by
+              (squareRootReparametrization (lRegularizedCurve S D T x (Z n))) 0 tau := by
           simpa only [b] using
             (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T
-              (lRegularizedCurve S T x (Z n)) tau htau.le).symm
-        _ = lCost S T x (lExp S T x (Z n) tau) tau := by
-          rw [show squareRootReparametrization (lRegularizedCurve S T x (Z n)) =
-            (fun r => lRegularizedCurve S T x (Z n) (Real.sqrt r)) by rfl]
+              (lRegularizedCurve S D T x (Z n)) tau htau.le).symm
+        _ = lCost S T x (lExp S D T x (Z n) tau) tau := by
+          rw [show squareRootReparametrization (lRegularizedCurve S D T x (Z n)) =
+            (fun r => lRegularizedCurve S D T x (Z n) (Real.sqrt r)) by rfl]
           simpa only [lExp] using hn
     rw [heq]
     exact (hUcost (hZend n)).le

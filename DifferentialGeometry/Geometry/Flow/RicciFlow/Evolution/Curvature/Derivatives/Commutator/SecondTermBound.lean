@@ -44,20 +44,19 @@ variable {n : ℕ}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T2_orthoBasis_le
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (hframe : ∀ i : Fin n, frame i x₀ = basis i)
     (horth : ∀ i j : Fin n,
-      (S.family.metric t).inner x₀ (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x₀ (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (a b c : Fin n) (m : Fin 4 → Fin n) :
-    |curvatureAction0SAt (I := I) (S.base.rm13 t) (nablaRm04Field (I := I) S t x₀)
+    |curvatureAction0SAt (I := I) (S.rm13 t) (nablaRm04Field (I := I) S t x₀)
         (frame a x₀) (frame c x₀)
         (nabla3InnerSlotsF (I := I) frame x₀ b m)| ≤
       (5 : Real) * (Fintype.card (Fin n) : Real) *
         (Real.sqrt (compNormSq4 (fun i j k l : Fin n =>
-            S.base.rm04 t x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
+            S.rm04 t x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
           Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
             nablaRm04Field (I := I) S t x₀ (fun p => basis (idx p))))) := by
   classical
@@ -72,9 +71,9 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
       simp [nabla3InnerSlotsF, frameTuple, hframe (m q), hsidx]
   rw [hframe a, hframe c, hslots]
   have hmain :=
-    abs_curvatureAction0SAt_le (I := I) (S.family.metric t)
-      (S.base.rm13 t) (S.base.rm04 t x₀)
-      (SolutionOn.rm04LowersRm13At (I := I) S t x₀)
+    abs_curvatureAction0SAt_le (I := I) (S.metric t)
+      (S.rm13 t) (S.rm04 t x₀)
+      (SolutionFamily.rm04LowersRm13At (I := I) S t x₀)
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
   simpa [Geometry.Curvature.compNormSq4,
     DifferentialGeometry.Geometry.Curvature.compNormSq4] using hmain
@@ -109,25 +108,24 @@ theorem compNormSqMulti_eq_compNormSq5
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T2_orthoFrame_le
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,
-        (S.family.metric t).inner x₀ (frame i x₀) (frame j x₀) =
+        (S.metric t).inner x₀ (frame i x₀) (frame j x₀) =
           if i = j then (1 : Real) else 0) ∧
       InverseMetricOrthonormalAt (M := M) (Idx := Fin n)
         (deltaInvMetric (M := M)) t x₀ ∧
       ∀ (a b c : Fin n) (m : Fin 4 → Fin n),
-        |curvatureAction0SAt (I := I) (S.base.rm13 t) (nablaRm04Field (I := I) S t x₀)
+        |curvatureAction0SAt (I := I) (S.rm13 t) (nablaRm04Field (I := I) S t x₀)
             (frame a x₀) (frame c x₀)
             (nabla3InnerSlotsF (I := I) frame x₀ b m)| ≤
           (5 : Real) * (Fintype.card (Fin n) : Real) *
-            (Real.sqrt (rm04NormSqInFrame (I := I) (fun s => S.base.rm04 s)
+            (Real.sqrt (rm04NormSqInFrame (I := I) (fun s => S.rm04 s)
                 (deltaInvMetric (M := M)) frame t x₀) *
               Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
                 nablaRm04Field (I := I) S t x₀ (fun p => frame (idx p) x₀)))) := by
   classical
-  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionOn.exists_orthonormal_basis_at (I := I) S t x₀
+  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionFamily.exists_orthonormal_basis_at (I := I) S t x₀
   refine ⟨n, frame, ?_, deltaInvMetric_orthonormal (M := M) t x₀, ?_⟩
   · intro i j; rw [hframe i, hframe j]; exact horth i j
   · intro a b c m
@@ -135,10 +133,10 @@ theorem abs_nablaLapComm_T2_orthoFrame_le
       abs_nablaLapComm_T2_orthoBasis_le (I := I) S t x₀ frame basis hframe horth a b c m
     have hRm :
         compNormSq4 (fun i j k l : Fin n =>
-            S.base.rm04 t x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
-          rm04NormSqInFrame (I := I) (fun s => S.base.rm04 s)
+            S.rm04 t x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
+          rm04NormSqInFrame (I := I) (fun s => S.rm04 s)
             (deltaInvMetric (M := M)) frame t x₀ := by
-      rw [rm04NormSqInFrame_eq_compNormSq4 (I := I) (fun s => S.base.rm04 s)
+      rw [rm04NormSqInFrame_eq_compNormSq4 (I := I) (fun s => S.rm04 s)
         (deltaInvMetric (M := M)) frame t x₀ (deltaInvMetric_orthonormal (M := M) t x₀)]
       refine Finset.sum_congr rfl fun i _ => ?_
       refine Finset.sum_congr rfl fun j _ => ?_

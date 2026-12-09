@@ -23,17 +23,17 @@ private theorem scalar_lt_of_stage_eq_zero {P : OrientedThreeStage.{u}} {g : P.M
     (hscalar : ∀ {Q : OrientedThreeStage.{u}} {finish : ℝ} (G : Q.IncomingSlab 0 finish)
         (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
       (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-        (G.flow.base.metric 0).inner (φ x) (mfderiv ThreeModel ThreeModel φ x v)
+        (G.flow.metric 0).inner (φ x) (mfderiv ThreeModel ThreeModel φ x v)
           (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
       ∀ t ∈ Icc 0 τ, t < finish → ∀ x : Q.Carrier, G.flow.scalar t x < Qb)
     (H : ObservedHistory.{u}) (A : InitialIdentification P g H) {k : Fin (H.eventCount + 1)}
     (hk : k = 0) {finish : ℝ} (G : (H.stage k).IncomingSlab (H.time k) finish)
-    (hG : G.flow.base.metric (H.time k) = H.initialMetric k) {t : ℝ} (ht : H.time k ≤ t)
+    (hG : G.flow.metric (H.time k) = H.initialMetric k) {t : ℝ} (ht : H.time k ≤ t)
     (htτ : t ≤ τ) (htf : t < finish) (x : (H.stage k).Carrier) :
     G.flow.scalar t x < Qb := by
   subst hk
   have key : ∀ {a : ℝ}, a = 0 → ∀ F : (H.stage 0).IncomingSlab a finish,
-      F.flow.base.metric a = H.initialMetric 0 → a ≤ t → F.flow.scalar t x < Qb := by
+      F.flow.metric a = H.initialMetric 0 → a ≤ t → F.flow.scalar t x < Qb := by
     intro a ha F hF hat
     subst ha
     refine hscalar F A.map (fun y v w => ?_) t ⟨hat, htτ⟩ htf x
@@ -46,7 +46,7 @@ private theorem le_time_of_ne_zero {P : OrientedThreeStage.{u}} {g : P.Metric} {
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → aSing ≤ s)
     (H : ObservedHistory.{u}) (A : InitialIdentification P g H)
     (hsing : ∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint)
@@ -73,7 +73,7 @@ theorem RetainedCoreHistory.exists_scalar_le_before_initial_window (P₀ : Orien
           (H.toHistory.event j).incoming.flow.scalar t y ≤ K) ∧
       ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s),
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) →
         ∀ (t : ℝ) (y : (H.stage (Fin.last H.eventCount)).Carrier),
           H.time (Fin.last H.eventCount) ≤ t → t < s → t < η₀ → G.flow.scalar t y ≤ K := by
@@ -108,7 +108,7 @@ theorem RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass
     (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ (B n) (p₀ n) (δb n) (ρb n))
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
     (ht : ∀ n, (H n).time (Fin.last (H n).eventCount) ≤ t n ∧ t n < s n)
@@ -129,7 +129,7 @@ theorem RetainedCoreHistory.tendsto_scalar_mul_earlier_time_atTop_of_inCutoffCla
     (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ (B n) (p₀ n) (δb n) (ρb n))
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
     (ht : ∀ n, (H n).time (Fin.last (H n).eventCount) ≤ t n ∧ t n < s n)

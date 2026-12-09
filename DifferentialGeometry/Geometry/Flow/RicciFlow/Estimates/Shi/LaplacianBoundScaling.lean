@@ -59,15 +59,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaRmSupWeight_curvatureScaleSolution
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) (t : Real) (x : M) :
-    nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK h0) (K * t) x =
+    (t : Real) (x : M) :
+    nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK) (K * t) x =
       nablaRmSupWeight (I := I) S t x / Real.sqrt K := by
   have hKne : K ≠ 0 := ne_of_gt hK
   have hsk : 0 < Real.sqrt K := Real.sqrt_pos.mpr hK
@@ -84,14 +79,14 @@ theorem nablaRmSupWeight_curvatureScaleSolution
   have hfun :
       (fun s : Real =>
           Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I)
-            (curvatureScaleSolution (I := I) S hK h0) 1 s x)) ∘
+            (curvatureScaleSolution (I := I) S hK) 1 s x)) ∘
           (fun u : Real => K * u) =
         (fun b : Real => K⁻¹ * b) ∘
           (fun u : Real =>
             Real.sqrt (u * nablaKRm04NormSqIntrinsic (I := I) S 1 u x)) := by
     funext u
     simp only [Function.comp_apply]
-    rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution (I := I) S hK h0 1 (K * u) x,
+    rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution (I := I) S hK 1 (K * u) x,
       mul_div_cancel_left₀ u hKne]
     have hcancel : K * (K⁻¹ : Real) ^ (2 + 1) = (K⁻¹ : Real) ^ 2 := by
       have h1 : (K⁻¹ : Real) ^ (2 + 1) = K⁻¹ * (K⁻¹ : Real) ^ 2 := by ring
@@ -109,18 +104,18 @@ theorem nablaRmSupWeight_curvatureScaleSolution
   have hset :
       (fun s : Real =>
           Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I)
-            (curvatureScaleSolution (I := I) S hK h0) 1 s x)) '' Set.Icc 0 (K * t) =
+            (curvatureScaleSolution (I := I) S hK) 1 s x)) '' Set.Icc 0 (K * t) =
         (fun b : Real => K⁻¹ * b) ''
           ((fun u : Real =>
             Real.sqrt (u * nablaKRm04NormSqIntrinsic (I := I) S 1 u x)) ''
             Set.Icc 0 t) := by
     rw [hIcc, ← Set.image_comp, hfun, Set.image_comp]
   have hdefL : nablaRmSupWeight (I := I)
-        (curvatureScaleSolution (I := I) S hK h0) (K * t) x =
+        (curvatureScaleSolution (I := I) S hK) (K * t) x =
       2 * Real.sqrt (K * t) *
         sSup ((fun s : Real =>
           Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I)
-            (curvatureScaleSolution (I := I) S hK h0) 1 s x)) ''
+            (curvatureScaleSolution (I := I) S hK) 1 s x)) ''
           Set.Icc 0 (K * t)) := rfl
   have hdefR : nablaRmSupWeight (I := I) S t x =
       2 * Real.sqrt t *
@@ -151,21 +146,15 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
 theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier)
     {T r₁ Ksec Clap Cconn : Real} {B : Set M} (p : M)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ Ksec Clap Cconn
       (nablaRmSupWeight (I := I) S)) :
     InitialDistanceFlowLaplacianBound (I := I)
-      (curvatureScaleSolution (I := I) S hK h0) (K * T) p B (Real.sqrt K * r₁)
+      (curvatureScaleSolution (I := I) S hK) (K * T) p B (Real.sqrt K * r₁)
       (Ksec / K) (Clap / Real.sqrt K) Cconn
-      (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK h0)) := by
+      (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK)) := by
   intro t' ht' x hxB rho' U hU hxU hrho'On hr₁rho' hvalue' hupper' hgrad' hhess'
   have hKne : K ≠ 0 := ne_of_gt hK
   set sk : Real := Real.sqrt K with hskdef
@@ -186,22 +175,22 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     funext y
     simp only [hrhodef, Pi.smul_apply, smul_eq_mul]
     field_simp
-  have hmet0 : (curvatureScaleSolution (I := I) S hK h0).base.metric 0 =
-      scaleMetric (I := I) K hK (S.base.metric 0) :=
-    curvatureScaleSolution_metric_zero (I := I) S hK h0
+  have hmet0 : (curvatureScaleSolution (I := I) S hK).metric 0 =
+      scaleMetric (I := I) K hK (S.metric 0) :=
+    curvatureScaleSolution_metric_zero (I := I) S hK
   have hpt : parabolicTime 0 K t' = t := by
     unfold parabolicTime
     rw [htdef]
     ring
-  have hmett : (curvatureScaleSolution (I := I) S hK h0).base.metric t' =
-      scaleMetric (I := I) K hK (S.base.metric t) := by
-    rw [curvatureScaleSolution_metric (I := I) S hK h0 t', hpt]
+  have hmett : (curvatureScaleSolution (I := I) S hK).metric t' =
+      scaleMetric (I := I) K hK (S.metric t) := by
+    rw [curvatureScaleSolution_metric (I := I) S hK t', hpt]
   have hdist : ∀ y : M,
       (riemannianEDistOf (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y).toReal =
-        sk * (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal := by
+          ((curvatureScaleSolution (I := I) S hK).metric 0) p y).toReal =
+        sk * (riemannianEDistOf (I := I) (S.metric 0) p y).toReal := by
     intro y
-    rw [hmet0, edistOf_scale (I := I) K hK (S.base.metric 0) p y,
+    rw [hmet0, edistOf_scale (I := I) K hK (S.metric 0) p y,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg K)]
   have hxnhds : U ∈ nhds x := hU.mem_nhds hxU
   have hrhoOn : ContMDiffOn I 𝓘(Real, Real) ∞ rho U := by
@@ -209,7 +198,7 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     exact contMDiffOn_const.mul hrho'On
   have hrhoDiff : MDifferentiableAt I 𝓘(Real, Real) rho x :=
     ((hrhoOn x hxU).contMDiffAt hxnhds).mdifferentiableAt (by simp)
-  have hvalue : rho x = (riemannianEDistOf (I := I) (S.base.metric 0) p x).toReal := by
+  have hvalue : rho x = (riemannianEDistOf (I := I) (S.metric 0) p x).toReal := by
     simp only [hrhodef]
     rw [hvalue', hdist x]
     field_simp
@@ -218,73 +207,73 @@ theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
     calc r₁ = sk⁻¹ * (sk * r₁) := by field_simp
       _ ≤ sk⁻¹ * rho' x := mul_le_mul_of_nonneg_left hr₁rho' hskinv.le
   have hupper : ∀ᶠ y in nhds x,
-      (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal ≤ rho y := by
+      (riemannianEDistOf (I := I) (S.metric 0) p y).toReal ≤ rho y := by
     filter_upwards [hupper'] with y hy
     rw [hdist y] at hy
     simp only [hrhodef]
-    calc (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal
-        = sk⁻¹ * (sk * (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal) := by
+    calc (riemannianEDistOf (I := I) (S.metric 0) p y).toReal
+        = sk⁻¹ * (sk * (riemannianEDistOf (I := I) (S.metric 0) p y).toReal) := by
           field_simp
       _ ≤ sk⁻¹ * rho' y := mul_le_mul_of_nonneg_left hy hskinv.le
-  have hgradEq : (S.base.metric 0).inner x
-      (gradientFun (I := I) (S.base.metric 0) rho x)
-      (gradientFun (I := I) (S.base.metric 0) rho x) = 1 := by
+  have hgradEq : (S.metric 0).inner x
+      (gradientFun (I := I) (S.metric 0) rho x)
+      (gradientFun (I := I) (S.metric 0) rho x) = 1 := by
     rw [hmet0, hrho'_eq, inner_gradientFun_self_scaleMetric_const_smul (I := I) K hK
-      (S.base.metric 0) sk hrhoDiff] at hgrad'
+      (S.metric 0) sk hrhoDiff] at hgrad'
     have hsq : sk ^ 2 / K = 1 := by
       rw [sq, hskmul, div_self hKne]
     rw [hsq, one_mul] at hgrad'
     exact hgrad'
   have hhess : ∀ Y : TangentSpace I x,
-      hessFun (I := I) (S.base.metric 0) rho x Y Y ≤
-        (2 / rho x + Real.sqrt (-Ksec)) * (S.base.metric 0).inner x Y Y := by
+      hessFun (I := I) (S.metric 0) rho x Y Y ≤
+        (2 / rho x + Real.sqrt (-Ksec)) * (S.metric 0).inner x Y Y := by
     intro Y
     have h := hhess' Y
-    rw [hmet0, hrho'_eq, hessFun_scaleMetric (I := I) K hK (S.base.metric 0),
-      hessFun_smul (I := I) (S.base.metric 0) sk rho] at h
+    rw [hmet0, hrho'_eq, hessFun_scaleMetric (I := I) K hK (S.metric 0),
+      hessFun_smul (I := I) (S.metric 0) sk rho] at h
     have hsqrtdiv : Real.sqrt (-(Ksec / K)) = Real.sqrt (-Ksec) / sk := by
       rw [← neg_div, Real.sqrt_div' (-Ksec) hK.le]
-    have hlhs : (sk • hessFun (I := I) (S.base.metric 0) rho) x Y Y =
-        sk * hessFun (I := I) (S.base.metric 0) rho x Y Y := by
+    have hlhs : (sk • hessFun (I := I) (S.metric 0) rho) x Y Y =
+        sk * hessFun (I := I) (S.metric 0) rho x Y Y := by
       simp [Pi.smul_apply, LinearMap.smul_apply, smul_eq_mul]
     have hrhs : (2 / (sk • rho) x + Real.sqrt (-(Ksec / K))) *
-          (scaleMetric (I := I) K hK (S.base.metric 0)).inner x Y Y =
-        sk * ((2 / rho x + Real.sqrt (-Ksec)) * (S.base.metric 0).inner x Y Y) := by
+          (scaleMetric (I := I) K hK (S.metric 0)).inner x Y Y =
+        sk * ((2 / rho x + Real.sqrt (-Ksec)) * (S.metric 0).inner x Y Y) := by
       simp only [Pi.smul_apply, smul_eq_mul, scaleMetric_inner, hsqrtdiv]
       rw [div_mul_eq_div_div_swap, ← hskmul]
       field_simp
     rw [hlhs, hrhs] at h
     exact le_of_mul_le_mul_left h hsk
   have hconc := hlap t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
-  have hconn : (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)).connection t' =
+  have hconn : (flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
       (flowG (I := I) S).connection t := by
-    have h1 : (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)).connection t' =
+    have h1 : (flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t' =
         leviCivitaConnection (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric t') := rfl
+          ((curvatureScaleSolution (I := I) S hK).metric t') := rfl
     have h2 : (flowG (I := I) S).connection t =
-        leviCivitaConnection (I := I) (S.base.metric t) := rfl
+        leviCivitaConnection (I := I) (S.metric t) := rfl
     rw [h1, h2, hmett, lcConn_scaleMetric]
   have hlapEq : laplacianAt (I := I)
-        (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)) t' rho' x =
+        (flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
       sk⁻¹ * laplacianAt (I := I) (flowG (I := I) S) t rho x := by
     have hLdef : laplacianAt (I := I)
-          (flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)) t' rho' x =
+          (flowG (I := I) (curvatureScaleSolution (I := I) S hK)) t' rho' x =
         laplacian (I := I)
-          ((flowG (I := I) (curvatureScaleSolution (I := I) S hK h0)).connection t')
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric t') rho' x := rfl
+          ((flowG (I := I) (curvatureScaleSolution (I := I) S hK)).connection t')
+          ((curvatureScaleSolution (I := I) S hK).metric t') rho' x := rfl
     have hRdef : laplacianAt (I := I) (flowG (I := I) S) t rho x =
-        laplacian (I := I) ((flowG (I := I) S).connection t) (S.base.metric t) rho x :=
+        laplacian (I := I) ((flowG (I := I) S).connection t) (S.metric t) rho x :=
       rfl
     rw [hLdef, hRdef, hconn, hmett, hrho'_eq,
       laplacian_scaleMetric_const_smul_of_contMDiffOn (I := I) K hK
-        ((flowG (I := I) S).connection t) (S.base.metric t) sk hU hxU hrhoOn,
+        ((flowG (I := I) S).connection t) (S.metric t) sk hU hxU hrhoOn,
       ← hskmul]
     field_simp
   have hwEq : nablaRmSupWeight (I := I)
-        (curvatureScaleSolution (I := I) S hK h0) t' x =
+        (curvatureScaleSolution (I := I) S hK) t' x =
       nablaRmSupWeight (I := I) S t x / sk := by
     rw [← hKt]
-    exact nablaRmSupWeight_curvatureScaleSolution (I := I) S hK h0 t x
+    exact nablaRmSupWeight_curvatureScaleSolution (I := I) S hK t x
   rw [hlapEq, hwEq]
   calc sk⁻¹ * laplacianAt (I := I) (flowG (I := I) S) t rho x
       ≤ sk⁻¹ * (Clap + Cconn * nablaRmSupWeight (I := I) S t x) :=
@@ -308,36 +297,35 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega))
-    (hS : IsSolutionOn (I := I) S)
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : ∀ r ∈ Set.Ioc (R / (2 * Real.sqrt K)) (R / Real.sqrt K),
       InitialDistanceFlowLaplacianBound (I := I) S T p
-        {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+        {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K)}
         r Ksec Clap Cconn (nablaRmSupWeight (I := I) S)) :
     ∀ m : ℕ, ∃ C : Real, 0 ≤ C ∧
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤
             ENNReal.ofReal (R / (2 * Real.sqrt K)) →
           Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ C * K ∧
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤
@@ -348,14 +336,14 @@ theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
     field_simp
   have hballEq : {y : M |
       riemannianEDistOf (I := I)
-        ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+        ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
           ENNReal.ofReal R} =
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)} := by
-    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.base.metric 0) p
+    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.metric 0) p
       (R / Real.sqrt K)
     rw [hradius] at h
-    rw [curvatureScaleSolution_metric_zero (I := I) S hK h0]
+    rw [curvatureScaleSolution_metric_zero (I := I) S hK]
     exact h
   refine shi_local_all_orders_curvature_scale_of_laplacianInput (I := I) S hS
     (Clap := Clap / Real.sqrt K) p halpha hK hT hTomega hR h0 hball hKsec hsec hu
@@ -369,7 +357,7 @@ theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
       simpa [div_eq_mul_inv] using h
     · have h := mul_le_mul_of_nonneg_right hr.2 (inv_pos.mpr hsk).le
       simpa [div_eq_mul_inv] using h
-  have hbase := initialDistanceFlowLaplacianBound_curvatureScaleSolution (I := I) S hK h0
+  have hbase := initialDistanceFlowLaplacianBound_curvatureScaleSolution (I := I) S hK
     p (hlap (r / Real.sqrt K) hrmem)
   have hEq : Real.sqrt K * (r / Real.sqrt K) = r := by
     field_simp

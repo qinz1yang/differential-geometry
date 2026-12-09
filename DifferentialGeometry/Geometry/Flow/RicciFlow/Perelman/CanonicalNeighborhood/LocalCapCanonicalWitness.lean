@@ -20,26 +20,26 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {x : M} {t : ℝ} {U : Set M}
 
 theorem exists_canonicalWitness_of_localCap_of_scalar_pos
     (hpositive : ∀ y ∈ U, 0 < S.scalar t y) (hxU : x ∈ interior U)
     (hcompact : IsCompact U) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, ∀ cap : LocalCap S eps x t U, ∀ r : ℝ,
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ eps : ℝ, ∀ cap : LocalCap S D eps x t U, ∀ r : ℝ,
       (Real.sqrt (S.scalar t x))⁻¹ ≤ r →
-      riemannianBallOf (S.base.metric t) x r ⊆ U →
-      U ⊆ riemannianBallOf (S.base.metric t) x (2 * r) →
+      riemannianBallOf (S.metric t) x r ⊆ U →
+      U ⊆ riemannianBallOf (S.metric t) x (2 * r) →
       (∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) →
-      ∃ K : CanonicalWitness S eps (r * Real.sqrt (S.scalar t x)) C x t,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) →
+      ∃ K : CanonicalWitness S D eps (r * Real.sqrt (S.scalar t x)) C x t,
         K.domain.carrier = U ∧ K.radius = r ∧
           ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   let : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hx : x ∈ U := interior_subset hxU
   have hUne : U.Nonempty := ⟨x, hx⟩
-  have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.base.metric t)).continuous
+  have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.metric t)).continuous
   obtain ⟨ymin, hymin, hmin⟩ := hcompact.exists_isMinOn hUne hcont.continuousOn
   obtain ⟨ymax, _, hmax⟩ := hcompact.exists_isMaxOn hUne hcont.continuousOn
   let m := S.scalar t ymin
@@ -52,16 +52,16 @@ theorem exists_canonicalWitness_of_localCap_of_scalar_pos
   have hcurvature : Continuous curvature := by
     exact Real.continuous_sqrt.comp
       (DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth
-        (S.base.metric t) (metricRm04 (S.base.metric t))).continuous
+        (S.metric t) (metricRm04 (S.metric t))).continuous
   obtain ⟨zmax, _, hcurv⟩ := hcompact.exists_isMaxOn hUne hcurvature.continuousOn
   let Bcurv := curvature zmax
   let G := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
     Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) S 1 t x)
   let T := |derivWithin (fun s => S.scalar s x) (Iic t) t|
-  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t)
+  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t)
   let : IsLocallyFiniteMeasure mu :=
-    riemannianVolumeMeasure_isLocallyFiniteMeasure (S.base.metric t)
-  let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.base.metric t)
+    riemannianVolumeMeasure_isLocallyFiniteMeasure (S.metric t)
+  let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.metric t)
   have hvol : 0 < mu U :=
     (isOpen_interior.measure_pos mu ⟨x, hxU⟩).trans_le (measure_mono interior_subset)
   have hvfin : mu U ≠ ⊤ := hcompact.measure_lt_top.ne
@@ -82,16 +82,16 @@ theorem exists_canonicalWitness_of_localCap_of_scalar_pos
     exact (inv_le_comm₀ hCp (mul_pos hV (mul_pos hQ hroot))).mpr hCV.le
   refine ⟨C, hC1.le, fun eps cap r hr hinner houter hdepth => ?_⟩
   obtain ⟨Kdomain, hKdomain, hxKdomain⟩ := cap.exists_compactDomain
-  let cap' : LocalCap S eps x t Kdomain.carrier := hKdomain.symm ▸ cap
+  let cap' : LocalCap S D eps x t Kdomain.carrier := hKdomain.symm ▸ cap
   have hcap' : HEq cap' cap := by cases hKdomain; rfl
   have hdepth' : ∀ y ∈ cap'.tube,
-      10000 / Real.sqrt Q ≤ Geometry.Metric.metricDistance (S.base.metric t) x y := by
+      10000 / Real.sqrt Q ≤ Geometry.Metric.metricDistance (S.metric t) x y := by
     cases hKdomain
     exact hdepth
   let j : Fin cap.chain.count := ⟨0, cap.chain.count_pos⟩
   have heps := (cap.chain.necks j).eps_pos
   have heps1 : eps < 1 := (cap.chain.necks j).eps_small.trans (by norm_num)
-  let K : CanonicalWitness S eps (r * Real.sqrt Q) C x t := {
+  let K : CanonicalWitness S D eps (r * Real.sqrt Q) C x t := {
     Q_pos := hQ
     time_mem := (cap.chain.necks j).time_domain ⟨by
       linarith [inv_pos.mpr (cap.chain.necks j).Q_pos], le_rfl⟩
@@ -123,15 +123,15 @@ theorem exists_canonicalWitness_of_localCap_of_scalar_pos
   exact ⟨K, hKdomain, rfl, cap', hdepth', rfl, hcap'⟩
 
 theorem LocalCap.exists_canonicalWitness_of_scalar_pos_of_ball_sandwich
-    {eps : ℝ} (cap : LocalCap S eps x t U)
+    {eps : ℝ} (cap : LocalCap S D eps x t U)
     (hpositive : ∀ y ∈ U, 0 < S.scalar t y) {r : ℝ}
     (hr : (Real.sqrt (S.scalar t x))⁻¹ ≤ r)
-    (hinner : riemannianBallOf (S.base.metric t) x r ⊆ U)
-    (houter : U ⊆ riemannianBallOf (S.base.metric t) x (2 * r))
+    (hinner : riemannianBallOf (S.metric t) x r ⊆ U)
+    (houter : U ⊆ riemannianBallOf (S.metric t) x (2 * r))
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) :
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
     1 ≤ r * Real.sqrt (S.scalar t x) ∧
-      ∃ C : ℝ, 1 ≤ C ∧ ∃ K : CanonicalWitness S eps (r * Real.sqrt (S.scalar t x)) C x t,
+      ∃ C : ℝ, 1 ≤ C ∧ ∃ K : CanonicalWitness S D eps (r * Real.sqrt (S.scalar t x)) C x t,
         K.domain.carrier = U ∧ K.radius = r ∧
           ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   have hxU : x ∈ interior U := cap.core_inside (interior_subset cap.center_inside)

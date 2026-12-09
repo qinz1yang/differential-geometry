@@ -69,18 +69,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_exists_gradient_flow_window_open
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ t₁ : ℝ} (h0 : 0 < t₀) (h01 : t₀ < t₁) (h1 : t₁ < T) :
     ∃ (Φ : ℝ → M → M) (lo hi : ℝ), 0 < lo ∧ lo < t₀ ∧ t₁ < hi ∧ hi < T ∧ (∀ x, Φ t₀ x = x) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) (Ioo lo hi ×ˢ univ) ∧
       (∀ t ∈ Ioo lo hi, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ t x)))) ∧
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (Φ t x)))) ∧
       (∀ t ∈ Ico t₀ hi, ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x, d x = Φ t x) := by
   have hint := surfaceFlow_gradient_field_contMDiffOn S hS f hf
   obtain ⟨Xt, δ, hδ, hXeq, hXsm, -⟩ := DifferentialGeometry.Analysis.ODE.interior_field_global_cutoff_extension_local
-    (fun s y => gradFun (S.family.metric s) (f s) y) T hint (a := t₀ / 2) (b := t₁)
+    (fun s y => gradFun (S.metric s) (f s) y) T hint (a := t₀ / 2) (b := t₁)
     (by positivity) h1
   let Y : ℝ → ∀ x : M, TangentSpace I x := fun s y => Xt (s + t₀) y
   have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
@@ -101,7 +101,7 @@ theorem surfaceFlow_exists_gradient_flow_window_open
   have hmem : ∀ t ∈ Ioo lo hi, t - t₀ ∈ Ioo lo₀ hi₀ := fun t ht =>
     ⟨by linarith [le_max_left (t₀ + lo₀) (t₀ / 2), ht.1],
       by linarith [min_le_left (t₀ + hi₀) (min (t₁ + δ) ((t₁ + T) / 2)), ht.2]⟩
-  have hXt : ∀ t ∈ Ioo lo hi, ∀ y, Xt t y = gradFun (S.family.metric t) (f t) y := by
+  have hXt : ∀ t ∈ Ioo lo hi, ∀ y, Xt t y = gradFun (S.metric t) (f t) y := by
     intro t ht y
     refine hXeq t ⟨?_, ?_⟩ y
     · linarith [le_max_right (t₀ + lo₀) (t₀ / 2), ht.1]
@@ -123,7 +123,7 @@ theorem surfaceFlow_exists_gradient_flow_window_open
       rwa [hfun] at h
     have hcomp := hat.comp t htrans
     have hYt : Y (t - t₀) (Φ₀ (t - t₀) x) =
-        gradFun (S.family.metric t) (f t) (Φ₀ (t - t₀) x) := by
+        gradFun (S.metric t) (f t) (Φ₀ (t - t₀) x) := by
       simp only [Y, sub_add_cancel]
       exact hXt t ht _
     rw [hYt] at hcomp
@@ -147,20 +147,20 @@ theorem surfaceFlow_exists_gradient_flow_window_open
 
 omit [CompactSpace M] in
 theorem gradient_flow_window_eq
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ c d : ℝ} (hc : 0 < c) (hct : c < t₀) (htd : t₀ < d) (hdT : d < T)
     (Φ Φ' : ℝ → M → M) (h0 : ∀ x, Φ t₀ x = x) (h0' : ∀ x, Φ' t₀ x = x)
     (hv : ∀ t ∈ Ioo c d, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ t x))))
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (Φ t x))))
     (hv' : ∀ t ∈ Ioo c d, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ' s x) t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ' t x)))) :
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (Φ' t x)))) :
     ∀ t ∈ Ioo c d, ∀ x, Φ t x = Φ' t x := by
   have hint := surfaceFlow_gradient_field_contMDiffOn S hS f hf
   obtain ⟨Xt, δ, hδ, hXeq, -, hXC1⟩ := DifferentialGeometry.Analysis.ODE.interior_field_global_cutoff_extension_local
-    (fun s y => gradFun (S.family.metric s) (f s) y) T hint (a := c) (b := d) hc hdT
-  have hXt : ∀ t ∈ Ioo c d, ∀ y, Xt t y = gradFun (S.family.metric t) (f t) y := fun t ht y =>
+    (fun s y => gradFun (S.metric s) (f s) y) T hint (a := c) (b := d) hc hdT
+  have hXt : ∀ t ∈ Ioo c d, ∀ y, Xt t y = gradFun (S.metric t) (f t) y := fun t ht y =>
     hXeq t ⟨by linarith [ht.1], by linarith [ht.2]⟩ y
   intro t ht x
   refine integral_curves_eqOn_of_jointC1 Xt hXC1 Φ Φ' x x ⟨hct, htd⟩ (fun s hs => ?_)
@@ -171,7 +171,7 @@ theorem gradient_flow_window_eq
     exact (hv' s hs x).hasMFDerivWithinAt
 
 theorem surfaceFlow_exists_gradient_flow
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
@@ -179,9 +179,9 @@ theorem surfaceFlow_exists_gradient_flow
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ) ∧
       (∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀) ∧
       (∀ t ∈ Ioo t₀ T, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => ψ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (ψ t x)))) ∧
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (ψ t x)))) ∧
       (∀ x, HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s => ψ s x) (Ici t₀) t₀
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t₀) (f t₀) x))) := by
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t₀) (f t₀) x))) := by
   classical
   let tseq : ℕ → ℝ := fun n => T - (T - t₀) / ((n : ℝ) + 2)
   have hseq0 : ∀ n, t₀ < tseq n := by
@@ -201,7 +201,7 @@ theorem surfaceFlow_exists_gradient_flow
       (∀ x, Φ t₀ x = x) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) (Ioo lo hi ×ˢ univ) ∧
       (∀ t ∈ Ioo lo hi, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ t x)))) ∧
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (Φ t x)))) ∧
       (∀ t ∈ Ico t₀ hi, ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x, d x = Φ t x) := fun n =>
     surfaceFlow_exists_gradient_flow_window_open S hS f hf ht₀.1 (hseq0 n) (hseqT n)
   choose W lo hi hlo hlot hhit hhiT hW0 hWsm hWv hWd using hwin
@@ -282,27 +282,27 @@ theorem surfaceFlow_exists_gradient_flow
     exact hv.congr_of_eventuallyEq (hnhds0 x) (by rw [hψn 0 t₀ ⟨le_rfl, hseq0 0⟩])
 
 def flowExtinctionTime
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) : ℝ :=
-  surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+    (S : SolutionFamily (I := I) (M := M)) : ℝ :=
+  surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
 
 theorem surfaceFlow_exists_potential_gauge [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ∃ ψ : ℝ → (M ≃ₘ⟮I, I⟯ M), (∀ x, ψ t₀ x = x) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ) ∧
       (∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀) ∧
       (∀ t ∈ Ioo t₀ T, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => ψ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (ψ t x)))) ∧
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (ψ t x)))) ∧
       ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t := by
   obtain ⟨ψ, hψ0, hψsm, hψc, hψv, -⟩ := surfaceFlow_exists_gradient_flow S hS f hf ht₀
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal

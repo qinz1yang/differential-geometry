@@ -32,27 +32,27 @@ theorem exists_curvature_derivative_bounds_on_compatible_window_flows
     (hm : ∀ n, Tendsto (m n) atTop atTop)
     (herror : ∀ n, ∀ᶠ i in atTop, error n i ≤ 1 / 2)
     {D : RealTimeInterval}
-    (S : ∀ n, ℕ → SolutionOn (I := ThreeModel) (M := standardCapWindow (radius n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n, ℕ → SolutionFamily (I := ThreeModel) (M := standardCapWindow (radius n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioo 0 T ⊆ D.regular)
-    (hzero : ∀ n i, (S n i).base.metric 0 = (w n i).windowMetric)
+    (hzero : ∀ n i, (S n i).metric 0 = (w n i).windowMetric)
     (hgram : ∀ n k (p : standardCapWindow (radius n)) (i j : Fin (Module.finrank ℝ ThreeSpace)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
         (fun z : ℝ × standardCapWindow (radius n) =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S n k).base.metric z.1) p z.2 i j)
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S n k).metric z.1) p z.2 i j)
         (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet))
     (N : ℕ → ℕ)
     (hcompat : ∀ n l, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T,
-      ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : standardCapWindow (radius n) ⊓ standardCapWindow (radius l) ≤ _) =
-      ((S l (i - N l)).base.metric t).restrictOpenOfSubset
+      ((S l (i - N l)).metric t).restrictOpenOfSubset
         (inf_le_right : standardCapWindow (radius n) ⊓ standardCapWindow (radius l) ≤ _))
     (K : ℕ → ℝ)
     (hcurv : ∀ n, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T, ∀ y : standardCapWindow (radius n),
       nablaKRm04NormSqIntrinsic (S n i) 0 t y ≤ K n) :
     ∀ n q, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
       ∀ t ∈ Icc 0 T, ∀ y : standardCapWindow (radius n),
-        curvDerivNorm q ((S n i).base.metric t) y ≤ B := by
+        curvDerivNorm q ((S n i).metric t) y ≤ B := by
   intro n q
   let r := max 1 (radius n + 1)
   have hr : 0 < r := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
@@ -78,8 +78,8 @@ theorem exists_curvature_derivative_bounds_on_compatible_window_flows
   rw [Nat.add_sub_cancel] at heq
   let y' : (standardCapWindow (radius n) ⊓ standardCapWindow (radius l) : Opens ThreeSpace) :=
     ⟨y.val, y.property, hsub y.property⟩
-  have hnorm : curvDerivNorm q ((S n i).base.metric t) y =
-      curvDerivNorm q ((S l k).base.metric t) (Opens.inclusion hsub y) := by
+  have hnorm : curvDerivNorm q ((S n i).metric t) y =
+      curvDerivNorm q ((S l k).metric t) (Opens.inclusion hsub y) := by
     have hh := congrArg (fun G => curvDerivNorm q G y') heq
     rw [curvDerivNorm_restrictOpenOfSubset,
       curvDerivNorm_restrictOpenOfSubset] at hh
@@ -111,20 +111,20 @@ theorem exists_standard_solution_limit_of_compatible_insertion_window_flows
     (hm : ∀ n, Tendsto (m n) atTop atTop)
     (herror : ∀ n, Tendsto (error n) atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n, ℕ → SolutionOn (I := ThreeModel) (M := standardCapWindow (radius n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n, ℕ → SolutionFamily (I := ThreeModel) (M := standardCapWindow (radius n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioo 0 T ⊆ D.regular)
-    (hzero : ∀ n i, (S n i).base.metric 0 = (w n i).windowMetric)
+    (hzero : ∀ n i, (S n i).metric 0 = (w n i).windowMetric)
     (hgram : ∀ n k (p : standardCapWindow (radius n)) (i j : Fin (Module.finrank ℝ ThreeSpace)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
         (fun z : ℝ × standardCapWindow (radius n) =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S n k).base.metric z.1) p z.2 i j)
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S n k).metric z.1) p z.2 i j)
         (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet))
     (N : ℕ → ℕ)
     (hcompat : ∀ n l, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T,
-      ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : standardCapWindow (radius n) ⊓ standardCapWindow (radius l) ≤ _) =
-      ((S l (i - N l)).base.metric t).restrictOpenOfSubset
+      ((S l (i - N l)).metric t).restrictOpenOfSubset
         (inf_le_right : standardCapWindow (radius n) ⊓ standardCapWindow (radius l) ≤ _))
     {K : ℝ}
     (hcurv : ∀ n, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T, ∀ y : standardCapWindow (radius n),
@@ -133,7 +133,7 @@ theorem exists_standard_solution_limit_of_compatible_insertion_window_flows
       ENNReal.ofReal T ≤ Q.val.lifetime ∧
       ∀ n, ∀ L : Set (standardCapWindow (radius n)), IsCompact L → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Ico 0 T,
-          metricDerivNormSupOn L p ((S n (rho i - N n)).base.metric t)
+          metricDerivNormSupOn L p ((S n (rho i - N n)).metric t)
             ((Q.val.metric t).restrictOpen (standardCapWindow (radius n)))
             (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) < e := by
   have hcover : ∀ y : ThreeSpace, ∃ n, y ∈ standardCapWindow (radius n) := by

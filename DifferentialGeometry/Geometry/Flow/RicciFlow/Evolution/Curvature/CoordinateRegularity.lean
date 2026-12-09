@@ -78,14 +78,13 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
 omit [SigmaCompactSpace M] in
 theorem solutionChartGramSmooth
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x0 : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M =>
-        chartGramMatrix (I := I) (S.base.metric p.1) x0 p.2 i j)
+        chartGramMatrix (I := I) (S.metric p.1) x0 p.2 i j)
       (Set.Ioo alpha omega ×ˢ
         (trivializationAt E (TangentSpace I) x0).baseSet) := by
   let e := trivializationAt E (TangentSpace I) x0
@@ -109,16 +108,15 @@ theorem solutionChartGramSmooth
     hS.smoothMetric.frameCompSmooth
       (e.localFrame (chartModelBasis E)) hframe i j
   refine hcomp.congr fun p hp => ?_
-  simp only [chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j,
-    SolutionOn.family]
+  simp only [chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j
+    ]
 
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem coordRmSmoothInf
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x0 : M)
     (t : RealTimeInterval.RegularTime
       (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
@@ -126,7 +124,7 @@ theorem coordRmSmoothInf
     (idx : Fin 4 -> Fin (Module.finrank Real E)) :
     ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
-      (fun p : Real × M => S.base.rm04 p.1 p.2
+      (fun p : Real × M => S.rm04 p.1 p.2
         (fun q : Fin 4 => chartBasisVecFiber (I := I) x0 (idx q) p.2))
       ((t : Real), x) := by
   let y := extChartAt I x0 x
@@ -137,15 +135,15 @@ theorem coordRmSmoothInf
   have hLower : ContDiffAt Real ∞
       (fun q : Real × E =>
         ∑ l : Fin (Module.finrank Real E),
-          chartRiemannTensor (I := I) (S.base.metric q.1) x0
+          chartRiemannTensor (I := I) (S.metric q.1) x0
               (idx 2) (idx 0) (idx 1) l q.2 *
-            chartGramOnE (I := I) (S.base.metric q.1) x0 (idx 3) l q.2)
+            chartGramOnE (I := I) (S.metric q.1) x0 (idx 3) l q.2)
       ((t : Real), y) := by
     refine ContDiffAt.sum fun l _ => (DifferentialGeometry.Geometry.Curvature.chartRiemannTensor_contDiffAt
-      (I := I) S.base.metric alpha omega x0 hsmooth t.2 hy
+      (I := I) S.metric alpha omega x0 hsmooth t.2 hy
       (idx 2) (idx 0) (idx 1) l).mul ?_
     exact (DifferentialGeometry.Geometry.Metric.chartGramOnE_jointContDiffOn
-      (I := I) S.base.metric alpha omega x0 hsmooth (idx 3) l).contDiffAt
+      (I := I) S.metric alpha omega x0 hsmooth (idx 3) l).contDiffAt
         ((isOpen_Ioo.prod isOpen_interior).mem_nhds ⟨t.2, hy⟩)
   have hxsrc : x ∈ (extChartAt I x0).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hx
@@ -177,9 +175,9 @@ theorem coordRmSmoothInf
       (modelWithCornersSelf Real Real) ∞
       (fun q : Real × E =>
         ∑ l : Fin (Module.finrank Real E),
-          chartRiemannTensor (I := I) (S.base.metric q.1) x0
+          chartRiemannTensor (I := I) (S.metric q.1) x0
               (idx 2) (idx 0) (idx 1) l q.2 *
-            chartGramOnE (I := I) (S.base.metric q.1) x0 (idx 3) l q.2)
+            chartGramOnE (I := I) (S.metric q.1) x0 (idx 3) l q.2)
       ((t : Real), y) :=
     contMDiffAt_iff_contDiffAt.mpr hLower
   have hcomp := hLowerM.comp ((t : Real), x) hmap
@@ -189,10 +187,10 @@ theorem coordRmSmoothInf
         nhds ((t : Real), x) :=
     ((chartLeviCivitaGoodSet_isOpen (I := I) x0).preimage continuous_snd).mem_nhds hx
   filter_upwards [hgoodNhd] with p hp
-  change metricRm04 (I := I) (M := M) (S.base.metric p.1) p.2
+  change metricRm04 (I := I) (M := M) (S.metric p.1) p.2
       (fun q : Fin 4 => chartBasisVecFiber (I := I) x0 (idx q) p.2) = _
   rw [metricRm04_apply,
-    coord_eq (I := I) (S.base.metric p.1) x0 idx hp]
+    coord_eq (I := I) (S.metric p.1) x0 idx hp]
   refine Finset.sum_congr rfl fun l _ => ?_
   congr 1
   rw [chartGramOnE_def, (extChartAt I x0).left_inv
@@ -202,9 +200,8 @@ omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem coordRmFinSmooth
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x0 : M)
     (t : RealTimeInterval.RegularTime
       (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
@@ -222,7 +219,7 @@ theorem coordRmFinSmooth
       (fun p : Real × M =>
         ∑ slots : Fin 4 -> Fin (Module.finrank Real E),
           (∏ q : Fin 4, coeff (idx q) (slots q)) *
-            S.base.rm04 p.1 p.2
+            S.rm04 p.1 p.2
               (fun q : Fin 4 =>
                 chartBasisVecFiber (I := I) x0 (slots q) p.2))
       ((t : Real), x) := by
@@ -237,7 +234,7 @@ theorem coordRmFinSmooth
     ((coordinateFrameSet_open (I := I) x0).preimage continuous_snd).mem_nhds hxframe
   filter_upwards [hframeNhd] with p hp
   simp only [solutionCurvatureComponents_apply]
-  let A := S.base.rm04 p.1 p.2
+  let A := S.rm04 p.1 p.2
   change A (fun q : Fin 4 => coordinateFrameAt (I := I) x0 (idx q) p.2) = _
   calc
     A (fun q : Fin 4 => coordinateFrameAt (I := I) x0 (idx q) p.2) =

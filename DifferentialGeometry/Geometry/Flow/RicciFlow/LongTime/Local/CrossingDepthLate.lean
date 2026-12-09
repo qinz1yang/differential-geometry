@@ -73,7 +73,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
     {a₀ : ℝ} (ha₀ : 0 < a₀) (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

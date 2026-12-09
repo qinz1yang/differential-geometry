@@ -217,7 +217,7 @@ structure AdaptedHistoricalNeck (D : OneStepIncoming.{u})
   pastMetric_inner : ∀ t ∈ Set.Icc (D.endTime - 2 * h ^ 2) D.endTime,
     ∀ (x : neckBuffer d) (V W : TangentSpace NeckCylinderModel x),
       (pastMetric t).inner x V W = neck.scale *
-        (D.slab.flow.base.metric t).inner (neck.chart x).1
+        (D.slab.flow.metric t).inner (neck.chart x).1
           (mfderiv NeckCylinderModel ThreeModel
             (fun y : neckBuffer d => (neck.chart y).1) x V)
           (mfderiv NeckCylinderModel ThreeModel
@@ -250,7 +250,7 @@ def backwardCylinderMetric (N : ℝ) (v : Set.Icc (-1 : ℝ) 0) :
 def normalizedFlowMetricAt (D : OneStepIncoming.{u}) (Q v : ℝ) :
     SmoothRiemannianMetric ThreeModel ↥D.slab.terminalRegularOpen :=
   if v = 0 then D.terminal.metric
-  else (D.slab.flow.base.metric (D.endTime + v / Q)).restrictOpen
+  else (D.slab.flow.metric (D.endTime + v / Q)).restrictOpen
     D.slab.terminalRegularOpen
 
 def hornCylinderLimit (ε Λ : ℝ) : Prop :=

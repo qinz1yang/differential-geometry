@@ -29,7 +29,7 @@ theorem exists_bufferedCanonical_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P)
     (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
     {alpha : ℝ} (ha : 0 < alpha) (H : ℝ) :
-    Nonempty (BufferedCanonical P.S alpha
+    Nonempty (BufferedCanonical P.S ancientTimeInterval alpha
       (max (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 + 1) H P.basepoint 0) := by
   let eps := min alpha 1 / 2
   have heps : 0 < eps := by dsimp [eps]; positivity

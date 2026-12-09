@@ -37,8 +37,8 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last (m + 2)) = b)
@@ -60,7 +60,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
           (fun r ↦ lVelocity (I := I) gamma r) c) c ∧
-      covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) gamma
+      covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma
           (fun r ↦ lVelocity (I := I) gamma r) c =
         lRegularizedAccel S T c (gamma c) (lVelocity (I := I) gamma c) := by
   classical
@@ -197,15 +197,15 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-      (I := I) (S.base.metric (T - c ^ 2))
+      (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩
   change
-    (covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) gamma X c : E) =
+    (covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma X c : E) =
       (lRegularizedAccel S T c (gamma c) (X c) : E)
   rw [← hcov]
   have hphaseE :
-      (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - c ^ 2))
           (lPhaseCurve (I := I) x z) (lPhaseVelocity (I := I) x z) c : E) =
         (lRegularizedAccel S T c (lPhaseCurve (I := I) x z c)
           (lPhaseVelocity (I := I) x z c) : E) :=
@@ -248,8 +248,8 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last (m + 2)) = b)
@@ -264,7 +264,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ J)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family (p i) (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hScalFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
@@ -279,7 +279,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
           (fun r ↦ lVelocity (I := I) gamma r) c) c ∧
-      covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) gamma
+      covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma
           (fun r ↦ lVelocity (I := I) gamma r) c =
         lRegularizedAccel S T c (gamma c) (lVelocity (I := I) gamma c) := by
   classical
@@ -416,15 +416,15 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-      (I := I) (S.base.metric (T - c ^ 2))
+      (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩
   change
-    (covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) gamma X c : E) =
+    (covDerivAlong (I := I) (S.metric (T - c ^ 2)) gamma X c : E) =
       (lRegularizedAccel S T c (gamma c) (X c) : E)
   rw [← hcov]
   have hphaseE :
-      (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - c ^ 2))
           (lPhaseCurve (I := I) x z) (lPhaseVelocity (I := I) x z) c : E) =
         (lRegularizedAccel S T c (lPhaseCurve (I := I) x z c)
           (lPhaseVelocity (I := I) x z c) : E) :=

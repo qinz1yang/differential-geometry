@@ -61,7 +61,7 @@ theorem tracked_survives_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
     (hz₀ : TrackedAt K hle J x₀ z₀)
     (hflow : ∀ᶠ t in 𝓝[<] (K.time i.succ),
-      metricScalarAt ((K.event i).incoming.flow.base.metric t) z₀ ≤ 0) :
+      metricScalarAt ((K.event i).incoming.flow.metric t) z₀ ≤ 0) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →

@@ -94,7 +94,7 @@ theorem frequently_whole_of_not_witness (D : E.BufferedFootprintData p q ηout C
     (h2 : 1000 * C2 ≤ C2out)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) η C1 C2f p,
+    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) η C1 C2f p,
       W.capTubeHasNeckChart η → W.domain.carrier = connectedComponent p := by
   have hfine : ηfine < 1 / 11 := by
     have := (hle.trans (neckModelTolerance_le _))

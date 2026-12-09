@@ -111,18 +111,18 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
     [T2Space (TangentBundle I M)] [ConnectedSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {alphaMinus alpha b C : Real}
     (hbuffer : alphaMinus < alpha)
     (halphaB : alpha < b)
     (hslab : Set.Icc alphaMinus b ⊆ D.carrier)
     (hreg : Set.Ioc alphaMinus b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric alphaMinus))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric alphaMinus))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
-    (hsec : ∀ x : M, metricRm04At (I := I) (S.base.metric alpha) x ∈
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+    (hsec : ∀ x : M, metricRm04At (I := I) (S.metric alpha) x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) :
     ∃ h : M → Real, Continuous h ∧ IsProperMap h ∧
       (∀ x, 1 ≤ h x) ∧
@@ -131,11 +131,11 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
           ContMDiffOn I 𝓘(Real, Real) ∞ hbar U ∧
           hbar x = h x ∧
           (∀ᶠ y in nhds x, h y ≤ hbar y) ∧
-          Real.sqrt ((S.base.metric t).inner x
-              (gradientFun (I := I) (S.base.metric t) hbar x)
-              (gradientFun (I := I) (S.base.metric t) hbar x)) ≤ Ch * h x ∧
-          laplacian (I := I) (leviCivitaConnection (I := I) (S.base.metric t))
-              (S.base.metric t) hbar x ≤ Ch * h x := by
+          Real.sqrt ((S.metric t).inner x
+              (gradientFun (I := I) (S.metric t) hbar x)
+              (gradientFun (I := I) (S.metric t) hbar x)) ≤ Ch * h x ∧
+          laplacian (I := I) (leviCivitaConnection (I := I) (S.metric t))
+              (S.metric t) hbar x ≤ Ch * h x := by
   classical
   cases isEmpty_or_nonempty M with
   | inl hEmpty =>
@@ -156,18 +156,18 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       have hK : 0 ≤ K := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
       have hric : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
           ∀ v : TangentSpace I x,
-            |ricciTensor (I := I) (S.base.metric t) x v v| ≤
-              K * (S.base.metric t).inner x v v := by
+            |ricciTensor (I := I) (S.metric t) x v v| ≤
+              K * (S.metric t).inner x v v := by
         intro t ht x v
         exact ricci_quadratic_form_bound_of_solution_curvature_bound
           (I := I) S x v (hcurv t ht x)
       have hcompleteAlpha :
-          RiemannianMetricComplete (I := I) (S.base.metric alpha) :=
+          RiemannianMetricComplete (I := I) (S.metric alpha) :=
         complete_of_ricBound (I := I) S hS hslab hreg hric hcomplete
           ⟨hbuffer.le, halphaB.le⟩
       obtain ⟨h, hcont, hproper, hh, C0, hC0, hsupport⟩ :=
         DifferentialGeometry.exists_proper_distance_exhaustion_with_hessian_bound
-          (I := I) (S.base.metric alpha) hcompleteAlpha hsec
+          (I := I) (S.metric alpha) hcompleteAlpha hsec
           (Classical.choice hNonempty)
       obtain ⟨Lambda, C1, hLambda, hC1, hequiv, hjet⟩ :=
         exists_uniform_metric_first_order_bound_on_slab
@@ -186,7 +186,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       obtain ⟨U, hU, hxU, hbar, hbarSmooth, hbarEq, hbarUpper,
           hbarGrad, hbarHess⟩ := hsupport x
       have htransfer := support_bounds_of_metric_first_order
-        (I := I) (S.base.metric alpha) (S.base.metric t)
+        (I := I) (S.metric alpha) (S.metric t)
         hLambda (le_trans zero_le_one hC0) hC1 (hequiv t ht) (hjet t ht)
         hU hbarSmooth hxU hbarGrad hbarHess
       have hscale : Ch ≤ Ch * h x := by

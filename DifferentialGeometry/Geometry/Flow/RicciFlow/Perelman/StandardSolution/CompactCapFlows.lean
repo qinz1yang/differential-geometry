@@ -24,19 +24,19 @@ abbrev CompactCapFlows.S3 := Metric.sphere (0 : CompactCapFlows.E4) 1
 theorem exists_uniform_compact_cap_flows :
     ∃ τ : ℝ, ∃ hτ : 0 < τ, ∃ B : ℕ → ℝ, (∀ N, 0 ≤ B N) ∧
       ∀ (north : CompactCapFlows.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
-      ∃ S : SolutionOn (I := 𝓡 3) (M := CompactCapFlows.S3) (RealTimeInterval.closed 0 τ hτ.le),
-        IsSolutionOn S ∧ S.base.metric 0 = compactDoubleMetric north R hR ∧
-        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.base.metric t)) ∧
+      ∃ S : SolutionFamily (I := 𝓡 3) (M := CompactCapFlows.S3),
+        IsSolutionOn S (RealTimeInterval.closed 0 τ hτ.le) ∧ S.metric 0 = compactDoubleMetric north R hR ∧
+        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.metric t)) ∧
         (∀ (x₀ : CompactCapFlows.S3) (i j : Fin (Module.finrank ℝ CompactCapFlows.E3)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × CompactCapFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+            (fun p : ℝ × CompactCapFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
             (Icc 0 τ ×ˢ (trivializationAt CompactCapFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
         (∀ t ∈ Icc 0 τ, ∀ (x : CompactCapFlows.S3) (v w : TangentSpace (𝓡 3) x),
-          HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-            (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t) ∧
+          HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+            (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t) ∧
         ∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : CompactCapFlows.S3,
-          Real.sqrt (normSq0S (S.base.metric t) x (4 + a)
-            (iteratedCovariantTimeDerivWithin S.base.metric
+          Real.sqrt (normSq0S (S.metric t) x (4 + a)
+            (iteratedCovariantTimeDerivWithin S.metric
               (fun r => nablaKRm04Field S r a x) (Icc 0 τ) b t)) ≤ B N := by
   obtain ⟨A, _, hA⟩ := exists_pos_bounds_iterCov_compactDoubleMetric
   let τ := compactCurvatureControlTime 3 (A 0)
@@ -50,21 +50,21 @@ theorem exists_uniform_compact_cap_flows :
   obtain ⟨T, hT, ⟨P⟩⟩ := exists_compact_flow_beyond_control_time g₀ (by simp) (A 0) hi
   have hτT : τ < T := by simpa only [finrank_euclideanSpace, Fintype.card_fin] using hT
   let D := RealTimeInterval.closed 0 τ hτ.le
-  let S : SolutionOn (I := 𝓡 3) (M := CompactCapFlows.S3) D := P.S.timeRestrict D
+  let S : SolutionFamily (I := 𝓡 3) (M := CompactCapFlows.S3) := P.S
   have hsub : Icc 0 τ ⊆ Ico 0 T := fun t ht => ⟨ht.1, ht.2.trans_lt hτT⟩
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict P.isSolution hsub
+  have hS : IsSolutionOn S D := isSolutionOn_timeRestrict P.isSolution hsub
     (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
-  have hstart : S.base.metric 0 = g₀ := P.start
+  have hstart : S.metric 0 = g₀ := P.start
   have hg (x₀ : CompactCapFlows.S3) (i j : Fin (Module.finrank ℝ CompactCapFlows.E3)) :
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × CompactCapFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × CompactCapFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 τ ×ˢ (trivializationAt CompactCapFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet) :=
     (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)
   have hcurv : ∀ t ∈ Icc 0 τ, ∀ x : CompactCapFlows.S3,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ K := by
-    have hinitial (x : CompactCapFlows.S3) : Real.sqrt (normSq0S (P.S.base.metric 0) x 4
-        (metricRm04 (P.S.base.metric 0) x)) ≤ A 0 := by
-      have he : P.S.base.metric 0 = g₀ := P.start
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K := by
+    have hinitial (x : CompactCapFlows.S3) : Real.sqrt (normSq0S (P.S.metric 0) x 4
+        (metricRm04 (P.S.metric 0) x)) ≤ A 0 := by
+      have he : P.S.metric 0 = g₀ := P.start
       rw [he]
       exact hi x
     exact curvature_bound_from_initial_compact τ hτ.le (A 0) (by simp only [τ, finrank_euclideanSpace,
@@ -75,8 +75,8 @@ theorem exists_uniform_compact_cap_flows :
       Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 y) ≤ A j := by
     unfold nablaKRm04NormSqIntrinsic
     rw [nablaKRm_eq_iterCov]
-    change Real.sqrt (normSq0S (S.base.metric 0) y (4 + j)
-      (iterCov (S.base.metric 0) 4 (metricRm04 (S.base.metric 0)) j y)) ≤ A j
+    change Real.sqrt (normSq0S (S.metric 0) y (4 + j)
+      (iterCov (S.metric 0) 4 (metricRm04 (S.metric 0)) j y)) ≤ A j
     rw [hstart]
     exact hA north R hR j y
   have hdense : D.carrier ⊆ closure D.regular := by

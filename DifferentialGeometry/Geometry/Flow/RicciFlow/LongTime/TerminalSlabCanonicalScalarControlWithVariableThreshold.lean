@@ -54,7 +54,7 @@ theorem edist_stage_eq_last (K : RetainedCoreHistory.{u})
     (hm : m = Fin.last K.eventCount) (τ : ℝ) (pm qm : (K.stage m).Carrier)
     (pS qS : (K.stage (Fin.last K.eventCount)).Carrier) (hp : HEq pm pS) (hq : HEq qm qS) :
     riemannianEDistOf (K.toHistory.stageMetric m τ) pm qm =
-      riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+      riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric
         τ) pS qS := by
   subst hm
   obtain rfl := eq_of_heq hp
@@ -68,7 +68,7 @@ theorem witness_of_stage_last (K : RetainedCoreHistory.{u})
     (h : ∃ W : SpatialCanonicalWitness (K.toHistory.stageMetric m τ) eps C1 C2 xm,
       W.capTubeHasNeckChart eps) :
     ∃ W : SpatialCanonicalWitness (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-      le_rfl).flow.base.metric τ) eps C1 C2 x,
+      le_rfl).flow.metric τ) eps C1 C2 x,
       W.capTubeHasNeckChart eps := by
   subst hm
   obtain rfl := eq_of_heq hx
@@ -100,14 +100,14 @@ theorem witness_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (h2 : Fin.last K.eventCount ≤ K.toHistory.activeStage Tn)
     (x : (K.stage (Fin.last K.eventCount)).Carrier)
     (hd : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-      le_rfl).flow.base.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
+      le_rfl).flow.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
       riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R))
     (hR : Cg * R ≤ ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x) :
     ∃ W : SpatialCanonicalWitness (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-      le_rfl).flow.base.metric τ) eps C1' C2' x,
+      le_rfl).flow.metric τ) eps C1' C2' x,
       W.capTubeHasNeckChart eps := by
   have h0 : (0 : ℝ) ≤ τ := (K.toHistory.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) K.toHistory.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
@@ -157,7 +157,7 @@ theorem abs_deriv_within_scalar_le_of_good_terminal_slab {eps C1' C2' : ℝ} {Ct
     (h2 : Fin.last K.eventCount ≤ K.toHistory.activeStage Tn)
     (x : (K.stage (Fin.last K.eventCount)).Carrier)
     (hd : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-      le_rfl).flow.base.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
+      le_rfl).flow.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
       riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
@@ -230,7 +230,7 @@ theorem gradient_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2
     (h2 : Fin.last K.eventCount ≤ K.toHistory.activeStage Tn)
     (x : (K.stage (Fin.last K.eventCount)).Carrier)
     (hd : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-      le_rfl).flow.base.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
+      le_rfl).flow.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
       riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
@@ -240,7 +240,7 @@ theorem gradient_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2
     |scalarDifferential ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow τ x ξ| ≤
       (C2'.toNNReal : ℝ) * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x
         * Real.sqrt (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x) *
-        Real.sqrt ((((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+        Real.sqrt ((((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric
           τ).inner x ξ ξ) := by
   obtain ⟨W, -⟩ := K.witness_of_hgood (Ctime' := Ctime') hfin haT hsT has seedTrace y R L
     hgood τ hτ1 haτ hτσ hLτ h1 h2 x hd hR
@@ -286,7 +286,7 @@ theorem regionalKappa_of_closure (K : RetainedCoreHistory.{u})
     (h1 : K.toHistory.activeStage aSeed ≤ Fin.last K.eventCount)
     (h2 : Fin.last K.eventCount ≤ K.toHistory.activeStage Tn)
     (hcl : ∀ τ : ℝ, a ≤ τ → τ ≤ t → K.time (Fin.last K.eventCount) < τ → τ < K.horizon → ∀ x ∈ U,
-      riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric
+      riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric
         τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
         riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
             (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
@@ -451,23 +451,23 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_with_variab
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ (Fin.last (K n).eventCount))
         (h2 : (Fin.last (K n).eventCount) ≤ (K n).toHistory.activeStage (Tn n)) (w : ((K
           n).toHistory.stage (Fin.last (K n).eventCount)).Carrier),
-        riemannianEDistOf ((G n).flow.base.metric v)
+        riemannianEDistOf ((G n).flow.metric v)
             ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n)) ((K
                 n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf ((G n).flow.base.metric v)
+        riemannianEDistOf ((G n).flow.metric v)
             (tr.point (Fin.last (K n).eventCount) le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R
               n)) →
         R n ≤ (G n).flow.scalar v w →
-          (∀ x ∈ riemannianBallOf ((G n).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n).flow.metric v) w
                 (Rad / Real.sqrt ((G n).flow.scalar v w)),
             Cg * R n < (G n).flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness ((G n).flow.metric v)
               eps C1' C2' x, W.capTubeHasNeckChart eps) ∧
-          (∀ x ∈ riemannianBallOf ((G n).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n).flow.metric v) w
                 (Rad / Real.sqrt ((G n).flow.scalar v w)),
             ∀ v' ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) v,
             v - B / (G n).flow.scalar v w ≤ v' →
@@ -476,11 +476,11 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_with_variab
               |scalarDifferential (G n).flow v' x ξ| ≤
                 (C2'.toNNReal : ℝ) * (G n).flow.scalar v' x *
                   Real.sqrt ((G n).flow.scalar v' x) *
-                  Real.sqrt (((G n).flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt (((G n).flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
             v - B / (G n).flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (K n).time (Fin.last (K n).eventCount) < τ → (τ : ℝ) < (K n).horizon →
-            ∀ z ∈ riemannianBallOf ((G n).flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf ((G n).flow.metric v) w
                   (Rad / Real.sqrt ((G n).flow.scalar v w)),
             ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →

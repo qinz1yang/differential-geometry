@@ -139,7 +139,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hpinchK := (hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
     ha₀K hT₀K1 hHIK).1
   have hGinit : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
-      le_rfl).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+      le_rfl).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n =>
     (K n).toHistory.final_initial (hfin n)
   have hpinchF : ∀ n, Perelman.PhiAlmostNonnegative
@@ -325,7 +325,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
   have hpinchK := (hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
     ha₀K hT₀K1 hHIK).1
   have hGinit : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
-      le_rfl).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+      le_rfl).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n =>
     (K n).toHistory.final_initial (hfin n)
   have hpinchF : ∀ n, Perelman.PhiAlmostNonnegative
@@ -538,7 +538,7 @@ theorem driverResidual_of_timeDerivativeDriverResidualWithThreshold {P : Oriente
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
   have hpinchK0 := hP1.1
   have hGinit : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
-      le_rfl).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+      le_rfl).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n =>
     (K n).toHistory.final_initial (hfin n)
   have hpinchF : ∀ n, Perelman.PhiAlmostNonnegative
@@ -777,7 +777,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBound_of_timeDerivative
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
   have hpinchK0 := hP1.1
   have hGinit : ∀ n, (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
-      le_rfl).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+      le_rfl).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n =>
     (K n).toHistory.final_initial (hfin n)
   have hpinchF : ∀ n, Perelman.PhiAlmostNonnegative

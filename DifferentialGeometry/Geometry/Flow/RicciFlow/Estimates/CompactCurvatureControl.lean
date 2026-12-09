@@ -45,23 +45,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hsmall : rmTowerCost (Module.finrank ℝ E) 0 * (K ^ 2 + 1) * T ≤ 1 / 2)
-    (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hslab : Icc 0 T ⊆ D.carrier)
     (hreg : ∀ t ∈ Icc 0 T, 0 < t → t ∈ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hinit : ∀ x : M, Real.sqrt (normSq0S (S.base.metric 0) x 4 (metricRm04 (S.base.metric 0) x)) ≤ K) :
+    (hinit : ∀ x : M, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
     ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
         Real.sqrt (2 * K ^ 2 + 1) := by
   let u := nablaKRm04NormSqIntrinsic S 0
   let c := rmTowerCost (Module.finrank ℝ E) 0
   have hc : 0 ≤ c := rmTowerCost_nonneg _ _
   have hg := hgram
   have hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ) := by
-    have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+    have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
       (uniqueDiffOn_Icc hT) hg 0).continuousOn
     apply hh.congr
     intro p _
@@ -113,20 +113,20 @@ private theorem curvature_bound_regular (T : ℝ) (hT : 0 < T) (K : ℝ)
 
 theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hinit : ∀ x : M, Real.sqrt (normSq0S (S.base.metric 0) x 4 (metricRm04 (S.base.metric 0) x)) ≤ K) :
+    (hinit : ∀ x : M, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
     ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
         Real.sqrt (2 * K ^ 2 + 1) := by
   by_cases hp : 0 < T
   · intro t ht x
     have hb : ∀ r ∈ Ico 0 T,
-        Real.sqrt (normSq0S (S.base.metric r) x 4 (metricRm04 (S.base.metric r) x)) ≤
+        Real.sqrt (normSq0S (S.metric r) x 4 (metricRm04 (S.metric r) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) := by
       intro r hr
       let τ := (r + T) / 2
@@ -139,8 +139,8 @@ theorem curvature_bound_from_initial_compact (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
         (hsub.trans hslab) (fun q hq hqp => hregular ⟨hqp, hq.2.trans_lt hτT⟩)
         (fun x₀ i j => (hgram x₀ i j).mono (prod_mono hsub subset_rfl)) hinit r ⟨hr.1, hrτ⟩ x
     have hc : ContinuousOn (fun r =>
-        Real.sqrt (normSq0S (S.base.metric r) x 4 (metricRm04 (S.base.metric r) x))) (Icc 0 T) := by
-      have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+        Real.sqrt (normSq0S (S.metric r) x 4 (metricRm04 (S.metric r) x))) (Icc 0 T) := by
+      have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
         (uniqueDiffOn_Icc hp) hgram 0).continuousOn.sqrt
       have hmap : Continuous (fun r : ℝ => (r, x)) := continuous_id.prodMk continuous_const
       have he := hh.comp hmap.continuousOn (fun r hr => ⟨hr, mem_univ x⟩)

@@ -29,7 +29,7 @@ variable {D : RealTimeInterval}
 
 namespace FlowMetricBall
 
-variable {S : SolutionOn (I := I) (M := M) D} {time : D.FlowTime}
+variable {S : SolutionFamily (I := I) (M := M)} {time : D.FlowTime}
 
 def IsParabolicallyRmControlled (B : FlowMetricBall S time) : Prop :=
   Set.Icc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.carrier ∧
@@ -45,24 +45,24 @@ theorem isSpatiallyRmControlled_of_isParabolicallyRmControlled
 end FlowMetricBall
 
 def ParabolicallyKappaNoncollapsedBelowScale
-    (S : SolutionOn (I := I) (M := M) D) (kappa rho : Real) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : Real) : Prop :=
   0 < rho ∧ ∀ (t : D.FlowTime) (B : FlowMetricBall S t), B.radius ≤ rho →
     B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa
 
 def ParabolicNoLocalCollapsing
-    (S : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
-  ∃ kappa : Real, 0 < kappa ∧ ParabolicallyKappaNoncollapsedBelowScale S kappa rho
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  ∃ kappa : Real, 0 < kappa ∧ ParabolicallyKappaNoncollapsedBelowScale S D kappa rho
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_spatially
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : Real}
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho) :
-    ParabolicallyKappaNoncollapsedBelowScale S kappa rho :=
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : Real}
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) :
+    ParabolicallyKappaNoncollapsedBelowScale S D kappa rho :=
   ⟨h.1, fun t B hr hB =>
     h.2 t B hr (FlowMetricBall.isSpatiallyRmControlled_of_isParabolicallyRmControlled hB)⟩
 
 theorem parabolicNoLocalCollapsing_of_spatial
-    {S : SolutionOn (I := I) (M := M) D} {rho : Real}
-    (h : SpatialNoLocalCollapsing S rho) : ParabolicNoLocalCollapsing S rho := by
+    {S : SolutionFamily (I := I) (M := M)} {rho : Real}
+    (h : SpatialNoLocalCollapsing S D rho) : ParabolicNoLocalCollapsing S D rho := by
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa, hkappa, parabolicallyKappaNoncollapsedBelowScale_of_spatially hbelow⟩
 
@@ -72,7 +72,7 @@ variable [CompleteSpace E]
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBall_isParabolicallyRmControlled
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -97,17 +97,17 @@ theorem parabolicBall_isParabolicallyRmControlled
         _ = R ^ 2 * B.radius ^ 4 * R⁻¹ ^ 2 := by rw [Real.sq_sqrt hR.le]
         _ = B.radius ^ 4 := by field_simp [ne_of_gt hR]
     change (Real.sqrt R * B.radius) ^ 4 * (R⁻¹ ^ 2 *
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric (parabolicTime tau R q)) x 4
-        (S.base.rm04 (parabolicTime tau R q) x)) ≤ 1
+      Tensor0SBundle.normSq0S (I := I) (S.metric (parabolicTime tau R q)) x 4
+        (S.rm04 (parabolicTime tau R q) x)) ≤ 1
     rw [← mul_assoc, hscale]
     exact hold
 
 omit [SigmaCompactSpace M] in
 theorem backBall_isParabolicallyRmControlled
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (hB : B.IsParabolicallyRmControlled) :
     (backBall S tau R hR htau s B).IsParabolicallyRmControlled := by
   rcases hB with ⟨hwindow, hcurv⟩
@@ -131,8 +131,8 @@ theorem backBall_isParabolicallyRmControlled
     unfold FlowMetricBall.rmNormSq at hold ⊢
     rw [parabolicRmNormSq, parabolicTime_back (ne_of_gt hR)] at hold
     change (B.radius / Real.sqrt R) ^ 4 *
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric q) x 4
-        (S.base.rm04 q x) ≤ 1
+      Tensor0SBundle.normSq0S (I := I) (S.metric q) x 4
+        (S.rm04 q x) ≤ 1
     have hscale : (B.radius / Real.sqrt R) ^ 4 = B.radius ^ 4 * R⁻¹ ^ 2 := by
       rw [div_pow]
       have hsqrt : Real.sqrt R ^ 4 = R ^ 2 := by
@@ -145,7 +145,7 @@ theorem backBall_isParabolicallyRmControlled
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBall_isParabolicallyRmControlled_iff
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
@@ -159,12 +159,12 @@ theorem parabolicBall_isParabolicallyRmControlled_iff
   · exact parabolicBall_isParabolicallyRmControlled (I := I) S tau R hR htau s B
 
 theorem parabolicallyKappaNoncollapsedBelowScale_parabolicSolution
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (kappa rho : Real)
-    (hS : ParabolicallyKappaNoncollapsedBelowScale S kappa rho) :
+    (hS : ParabolicallyKappaNoncollapsedBelowScale S D kappa rho) :
     ParabolicallyKappaNoncollapsedBelowScale
-      (parabolicSolution (I := I) S tau R hR htau) kappa (Real.sqrt R * rho) := by
+      (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau) kappa (Real.sqrt R * rho) := by
   refine ⟨mul_pos (Real.sqrt_pos.2 hR) hS.1, ?_⟩
   intro s B hscale hRm
   let B₀ := backBall S tau R hR htau s B
@@ -179,10 +179,10 @@ theorem parabolicallyKappaNoncollapsedBelowScale_parabolicSolution
   rwa [parabolicBall_back] at hk
 
 theorem parabolicNoLocalCollapsing_parabolicSolution
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
-    (rho : Real) (hS : ParabolicNoLocalCollapsing S rho) :
-    ParabolicNoLocalCollapsing (parabolicSolution (I := I) S tau R hR htau)
+    (rho : Real) (hS : ParabolicNoLocalCollapsing S D rho) :
+    ParabolicNoLocalCollapsing (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau)
       (Real.sqrt R * rho) := by
   rcases hS with ⟨kappa, hkappa, hbelow⟩
   exact ⟨kappa, hkappa,
@@ -206,7 +206,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {time : D.FlowTime}
+  {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {time : D.FlowTime}
 
 theorem isParabolicallyRmControlled_of_radius_le
     {B B' : FlowMetricBall S time} (hcenter : B'.center = B.center)
@@ -221,8 +221,8 @@ theorem isParabolicallyRmControlled_of_radius_le
   refine ⟨hinterval.trans hB.1, ?_⟩
   intro t ht x hx
   have hx' : x ∈ B.set := by
-    change riemannianEDistOf (S.base.metric time) B.center x < ENNReal.ofReal B.radius
-    change riemannianEDistOf (S.base.metric time) B'.center x < ENNReal.ofReal B'.radius at hx
+    change riemannianEDistOf (S.metric time) B.center x < ENNReal.ofReal B.radius
+    change riemannianEDistOf (S.metric time) B'.center x < ENNReal.ofReal B'.radius at hx
     rw [hcenter] at hx
     exact hx.trans_le (ENNReal.ofReal_le_ofReal hradius)
   have hnorm : 0 ≤ rmNormSq S t x := normSq0S_nonneg _ _ _ _
@@ -230,16 +230,16 @@ theorem isParabolicallyRmControlled_of_radius_le
     (pow_le_pow_left₀ B'.radius_pos.le hradius 4) hnorm).trans (hB.2 t (hinterval ht) x hx')
 
 theorem exists_larger_isParabolicallyRmControlled_of_strict_curvature_bound
-    (hS : IsSolutionOn S) (B : FlowMetricBall S time) {R : ℝ}
+    (hS : IsSolutionOn S D) (B : FlowMetricBall S time) {R : ℝ}
     (hBR : B.radius < R)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric time) B.center R))
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric time) B.center R))
     (hwindow : Icc ((time : ℝ) - R ^ 2) time ⊆ D.carrier)
     (hstrict : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) time,
-      ∀ x ∈ riemannianClosedBallOf (S.base.metric time) B.center B.radius,
+      ∀ x ∈ riemannianClosedBallOf (S.metric time) B.center B.radius,
         B.radius ^ 4 * rmNormSq S t x < 1) :
     ∃ B' : FlowMetricBall S time, B'.center = B.center ∧
       B.radius < B'.radius ∧ B'.radius < R ∧ B'.IsParabolicallyRmControlled := by
-  let K := riemannianClosedBallOf (S.base.metric time) B.center B.radius
+  let K := riemannianClosedBallOf (S.metric time) B.center B.radius
   have hR : 0 < R := B.radius_pos.trans hBR
   let clip : ℝ → ℝ := fun r => max 0 (min r R)
   have hclip : Continuous clip := continuous_const.max (continuous_id.min continuous_const)
@@ -285,7 +285,7 @@ theorem exists_larger_isParabolicallyRmControlled_of_strict_curvature_bound
     hf.exists_pos_radius_open_superset_forall_lt isCompact_Icc hK hstrict'
   obtain ⟨r₁, hBr₁, hr₁R, hball⟩ :=
     hcompact.exists_lt_lt_ofReal_sublevel_subset
-      (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric time) B.center).continuousOn
+      (Geometry.Riemannian.continuous_riemannianEDist (S.metric time) B.center).continuousOn
       hV hKV hBR
   obtain ⟨r₂, hBr₂, hr₂⟩ := exists_between
     (lt_min hBr₁ (lt_add_of_pos_right B.radius hη))
@@ -304,7 +304,7 @@ theorem exists_larger_isParabolicallyRmControlled_of_strict_curvature_bound
       ⟨by linarith, hr₂.trans_le (min_le_right _ _)⟩
     have hxV : x ∈ V := by
       apply hball
-      change riemannianEDistOf (S.base.metric time) B.center x < ENNReal.ofReal r₂ at hx
+      change riemannianEDistOf (S.metric time) B.center x < ENNReal.ofReal r₂ at hx
       exact hx.le.trans (ENNReal.ofReal_le_ofReal (hr₂.trans_le (min_le_left _ _)).le)
     have hpow : 0 < r₂ ^ 2 := sq_pos_of_pos hr₂pos
     have hu : ((time : ℝ) - t) / r₂ ^ 2 ∈ Icc (0 : ℝ) 1 := by
@@ -317,17 +317,17 @@ theorem exists_larger_isParabolicallyRmControlled_of_strict_curvature_bound
     exact hh.le
 
 theorem exists_curvature_contact_of_not_exists_larger_isParabolicallyRmControlled
-    (hS : IsSolutionOn S) (B : FlowMetricBall S time) {R : ℝ}
+    (hS : IsSolutionOn S D) (B : FlowMetricBall S time) {R : ℝ}
     (hBR : B.radius < R)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric time) B.center R))
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric time) B.center R))
     (hwindow : Icc ((time : ℝ) - R ^ 2) time ⊆ D.carrier)
     (hbound : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) time,
-      ∀ x ∈ riemannianClosedBallOf (S.base.metric time) B.center B.radius,
+      ∀ x ∈ riemannianClosedBallOf (S.metric time) B.center B.radius,
         B.radius ^ 4 * rmNormSq S t x ≤ 1)
     (hmax : ¬ ∃ B' : FlowMetricBall S time, B'.center = B.center ∧
       B.radius < B'.radius ∧ B'.radius < R ∧ B'.IsParabolicallyRmControlled) :
     ∃ t ∈ Icc ((time : ℝ) - B.radius ^ 2) time,
-      ∃ x ∈ riemannianClosedBallOf (S.base.metric time) B.center B.radius,
+      ∃ x ∈ riemannianClosedBallOf (S.metric time) B.center B.radius,
         B.radius ^ 4 * rmNormSq S t x = 1 := by
   by_contra hnone
   apply hmax

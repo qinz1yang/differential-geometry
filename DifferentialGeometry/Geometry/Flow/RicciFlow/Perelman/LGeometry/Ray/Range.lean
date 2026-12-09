@@ -23,7 +23,7 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     (g : SmoothRiemannianMetric I M) (B r A Q : ℝ)
     (hB : 0 ≤ B) (hr : 0 < r) (hA : 0 ≤ A)
@@ -31,16 +31,16 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
     (hcompact : IsCompact {y : M | riemannianEDistOf g x y ≤ ENNReal.ofReal r})
     (hcompare : ∀ q ∈ Icc (0 : ℝ) B, ∀ y : M,
       riemannianEDistOf g x y ≤ ENNReal.ofReal r → ∀ v : TangentSpace I y,
-      g.inner y v v ≤ A * (S.base.metric (T - q ^ 2)).inner y v v)
-    (hspeed : ∀ q ∈ Icc (0 : ℝ) B, q ∈ lRegularizedDomain S T x Z →
+      g.inner y v v ≤ A * (S.metric (T - q ^ 2)).inner y v v)
+    (hspeed : ∀ q ∈ Icc (0 : ℝ) B, q ∈ lRegularizedDomain S D T x Z →
       (∀ u ∈ Icc (0 : ℝ) q,
-        riemannianEDistOf g x (lRegularizedCurve S T x Z u) ≤ ENNReal.ofReal r) →
-      lRegularizedSpeedSq S T (lRegularizedCurve S T x Z) q ≤ Q)
+        riemannianEDistOf g x (lRegularizedCurve S D T x Z u) ≤ ENNReal.ofReal r) →
+      lRegularizedSpeedSq S T (lRegularizedCurve S D T x Z) q ≤ Q)
     (hreach : B * Real.sqrt (A * Q) < r) :
-    B ∈ lRegularizedDomain S T x Z ∧
+    B ∈ lRegularizedDomain S D T x Z ∧
       ∀ s ∈ Icc (0 : ℝ) B,
-        riemannianEDistOf g x (lRegularizedCurve S T x Z s) < ENNReal.ofReal r := by
-  let alpha : ℝ → M := lRegularizedCurve S T x Z
+        riemannianEDistOf g x (lRegularizedCurve S D T x Z s) < ENNReal.ofReal r := by
+  let alpha : ℝ → M := lRegularizedCurve S D T x Z
   let K : Set M := {y : M | riemannianEDistOf g x y ≤ ENNReal.ofReal r}
   let O : Set M := {y : M | riemannianEDistOf g x y < ENNReal.ofReal r}
   have hKclosed : IsClosed K := hcompact.isClosed
@@ -59,7 +59,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
   have hxKi : x ∈ interior K := (interior_maximal hOK hOopen) hxO
   have hzero : alpha 0 = x := lRegularizedCurve_zero S T x Z
   have hstrict : ∀ s ∈ Icc (0 : ℝ) B,
-      s ∈ lRegularizedDomain S T x Z →
+      s ∈ lRegularizedDomain S D T x Z →
       (∀ u ∈ Icc (0 : ℝ) s, alpha u ∈ K) → alpha s ∈ O := by
     intro s hs hsdom hstay
     have hc1 := lRegularizedCurve_c1On S hS T x Z hsdom
@@ -98,7 +98,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
       simpa only [alpha, lRegularizedCurve_zero, sub_zero] using hed
     exact hed'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hrad)
   have hstay : ∀ s ∈ Icc (0 : ℝ) B,
-      s ∈ lRegularizedDomain S T x Z → alpha s ∈ K := by
+      s ∈ lRegularizedDomain S D T x Z → alpha s ∈ K := by
     intro s hs hsdom
     by_contra hsK
     have hspos : 0 < s := lt_of_le_of_ne hs.1 (by
@@ -114,7 +114,7 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le
     have htO := hstrict t ⟨ht.1.le, ht.2.trans hs.2⟩ htdom htstay
     have htnot : alpha t ∉ interior K := htfront.2
     exact htnot ((interior_maximal hOK hOopen) htO)
-  have hbdom : B ∈ lRegularizedDomain S T x Z :=
+  have hbdom : B ∈ lRegularizedDomain S D T x Z :=
     mem_lRegularizedDomain_of_isCompact_range_of_speed_le S hS T x Z B hB hslab
       K hcompact Q hstay
       (fun s hs hsdom => hspeed s hs hsdom (fun u hu =>
@@ -139,32 +139,32 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 
 theorem mem_lRegularizedDomain_and_edist_lt_of_local_gradient_ricci_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     (g : SmoothRiemannianMetric I M) {b r A G K R : ℝ}
     (hb : 0 < b) (hr : 0 < r) (hA : 0 ≤ A) (hG : 0 ≤ G) (hK : 0 ≤ K)
     (hslab : Icc (T - b ^ 2) T ⊆ D.regular)
     (hcpt : IsCompact {y : M | riemannianEDistOf g x y ≤ ENNReal.ofReal r})
     (hcompare : ∀ q ∈ Icc (0 : ℝ) b, ∀ y : M,
       riemannianEDistOf g x y ≤ ENNReal.ofReal r → ∀ w : TangentSpace I y,
-      g.inner y w w ≤ A * (S.base.metric (T - q ^ 2)).inner y w w)
+      g.inner y w w ≤ A * (S.metric (T - q ^ 2)).inner y w w)
     (hgrad : ∀ q ∈ Icc (0 : ℝ) b, ∀ y : M,
       riemannianEDistOf g x y ≤ ENNReal.ofReal r → ∀ w : TangentSpace I y,
-      |(S.base.metric (T - q ^ 2)).inner y (gradientFun (S.base.metric (T - q ^ 2)) (S.scalar (T - q ^ 2)) y) w| ≤
-        G * Real.sqrt ((S.base.metric (T - q ^ 2)).inner y w w))
+      |(S.metric (T - q ^ 2)).inner y (gradientFun (S.metric (T - q ^ 2)) (S.scalar (T - q ^ 2)) y) w| ≤
+        G * Real.sqrt ((S.metric (T - q ^ 2)).inner y w w))
     (hric : ∀ q ∈ Icc (0 : ℝ) b, ∀ y : M,
       riemannianEDistOf g x y ≤ ENNReal.ofReal r → ∀ w : TangentSpace I y,
-      |S.ricciAt (T - q ^ 2) y (vec2 w w)| ≤ K * (S.base.metric (T - q ^ 2)).inner y w w)
+      |S.ricciAt (T - q ^ 2) y (vec2 w w)| ≤ K * (S.metric (T - q ^ 2)).inner y w w)
     (hreach : b * Real.sqrt (A * (Real.exp ((1 + 2 * G * b ^ 2 + 4 * K * b) * b) * (4 * R ^ 2 + 1))) < r)
-    (Z : TangentSpace I x) (hZ : (S.base.metric T).inner x Z Z ≤ R ^ 2) :
-    b ∈ lRegularizedDomain S T x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
-      riemannianEDistOf g x (lRegularizedCurve S T x Z q) < ENNReal.ofReal r := by
+    (Z : TangentSpace I x) (hZ : (S.metric T).inner x Z Z ≤ R ^ 2) :
+    b ∈ lRegularizedDomain S D T x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
+      riemannianEDistOf g x (lRegularizedCurve S D T x Z q) < ENNReal.ofReal r := by
   let Q := Real.exp ((1 + 2 * G * b ^ 2 + 4 * K * b) * b) * (4 * R ^ 2 + 1)
   have hT : T ∈ D.regular := hslab ⟨sub_le_self _ (sq_nonneg b), le_rfl⟩
-  have hzero : lRegularizedSpeedSq S T (lRegularizedCurve S T x Z) 0 ≤ 4 * R ^ 2 := by
+  have hzero : lRegularizedSpeedSq S T (lRegularizedCurve S D T x Z) 0 ≤ 4 * R ^ 2 := by
     unfold lRegularizedSpeedSq
     norm_num only [zero_pow, sub_zero]
     rw [lRegularizedCurve_zero, lRegularizedCurve_velocity_zero S hS T x Z hT]
-    have hh := metric_smul2 (I := I) (S.base.metric T) (2 : ℝ) Z
+    have hh := metric_smul2 (I := I) (S.metric T) (2 : ℝ) Z
     nlinarith [hZ]
   apply mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le S hS T x Z g b r A Q hb.le hr hA
     hslab hcpt hcompare ?_ hreach
@@ -203,22 +203,22 @@ theorem mem_lRegularizedDomain_and_edist_lt_of_local_gradient_ricci_bounds
 theorem exists_pos_lRegularizedCurve_mem_ball_of_local_gradient_ricci_bounds
     {B r A G K R : ℝ} (hB : 0 < B) (hr : 0 < r) (hA : 0 ≤ A) (hG : 0 ≤ G) (hK : 0 ≤ K) :
     ∃ b ∈ Ioc (0 : ℝ) B,
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (T : ℝ) (x : M) (g : SmoothRiemannianMetric I M),
       Icc (T - B ^ 2) T ⊆ D.regular →
       IsCompact {y : M | riemannianEDistOf g x y ≤ ENNReal.ofReal r} →
       (∀ q ∈ Icc (0 : ℝ) B, ∀ y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal r →
-        ∀ w : TangentSpace I y, g.inner y w w ≤ A * (S.base.metric (T - q ^ 2)).inner y w w) →
+        ∀ w : TangentSpace I y, g.inner y w w ≤ A * (S.metric (T - q ^ 2)).inner y w w) →
       (∀ q ∈ Icc (0 : ℝ) B, ∀ y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal r →
         ∀ w : TangentSpace I y,
-        |(S.base.metric (T - q ^ 2)).inner y (gradientFun (S.base.metric (T - q ^ 2)) (S.scalar (T - q ^ 2)) y) w| ≤
-          G * Real.sqrt ((S.base.metric (T - q ^ 2)).inner y w w)) →
+        |(S.metric (T - q ^ 2)).inner y (gradientFun (S.metric (T - q ^ 2)) (S.scalar (T - q ^ 2)) y) w| ≤
+          G * Real.sqrt ((S.metric (T - q ^ 2)).inner y w w)) →
       (∀ q ∈ Icc (0 : ℝ) B, ∀ y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal r →
         ∀ w : TangentSpace I y, |S.ricciAt (T - q ^ 2) y (vec2 w w)| ≤
-          K * (S.base.metric (T - q ^ 2)).inner y w w) →
-      ∀ Z : TangentSpace I x, (S.base.metric T).inner x Z Z ≤ R ^ 2 →
-        b ∈ lRegularizedDomain S T x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
-          riemannianEDistOf g x (lRegularizedCurve S T x Z q) < ENNReal.ofReal r := by
+          K * (S.metric (T - q ^ 2)).inner y w w) →
+      ∀ Z : TangentSpace I x, (S.metric T).inner x Z Z ≤ R ^ 2 →
+        b ∈ lRegularizedDomain S D T x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
+          riemannianEDistOf g x (lRegularizedCurve S D T x Z q) < ENNReal.ofReal r := by
   let Q := Real.exp ((1 + 2 * G * B ^ 2 + 4 * K * B) * B) * (4 * R ^ 2 + 1)
   let b := min B (r / (2 * (Real.sqrt (A * Q) + 1)))
   have hb : 0 < b := lt_min hB (div_pos hr (by positivity))

@@ -65,7 +65,7 @@ theorem exists_pos_clock_distance_lt_of_terminal_distance_lt
   have hnear : ∀ᶠ s in 𝓝[<] (t : ℝ),
       riemannianEDistOf (H.stageMetric (H.activeStage t) s) p x < ENNReal.ofReal R := by
     filter_upwards [L.eventually_riemannianEDistOf_lt p' x' hxy] with s hs
-    have hs' : riemannianEDistOf ((H.closedPrefixAt t hpole).flow.base.metric s) p x <
+    have hs' : riemannianEDistOf ((H.closedPrefixAt t hpole).flow.metric s) p x <
         ENNReal.ofReal R := hs
     rw [H.closedPrefixAt_metric t hpole s] at hs'
     exact hs'

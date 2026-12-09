@@ -61,13 +61,13 @@ theorem exists_eventually_pointed_extension_curvature_bound
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ F.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x w))
     (times : Set ℝ) (p : ℕ)
     (hlocal : ∀ A : ℝ, 0 < A → ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
       ∀ t ∈ times, ∀ x : (X.term i).M,
-        riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
-          ENNReal.ofReal A → curvDerivNorm p ((X.term i).S.base.metric t) x ≤ B)
+        riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
+          ENNReal.ofReal A → curvDerivNorm p ((X.term i).S.metric t) x ≤ B)
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ times,
       ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint A,
@@ -83,10 +83,10 @@ theorem exists_eventually_pointed_extension_curvature_bound
   obtain ⟨U, hU, hKU, hUF, hpair⟩ := hGi
   intro t ht x hx
   have heq := curvDerivNorm_eq_of_local_pullback (G i t)
-    ((X.term (phi i)).S.base.metric t) (F.partialDiffeomorph i) ⟨U, hU⟩
+    ((X.term (phi i)).S.metric t) (F.partialDiffeomorph i) ⟨U, hU⟩
     hUF (hpair t) p ⟨x, hKU hx⟩
   change curvDerivNorm p (G i t) x =
-    curvDerivNorm p ((X.term (phi i)).S.base.metric t) (F.map i x) at heq
+    curvDerivNorm p ((X.term (phi i)).S.metric t) (F.map i x) at heq
   rw [heq]
   exact hbi t ht (F.map i x) ((hFi.2 x hx).trans (ENNReal.ofReal_le_ofReal (by linarith)))
 
@@ -102,13 +102,13 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ F.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x w))
     {a b : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ X.D.carrier)
     (hregular : Ioo a b ⊆ X.D.regular) (hzero : (0 : ℝ) ∈ Icc a b)
     (hlocal : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 0 ≤ Q ∧ ∀ᶠ i in atTop,
       ∀ t ∈ Icc a b, ∀ x : (X.term i).M,
-        riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
+        riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
           ENNReal.ofReal A → (X.term i).rmNormSq t x ≤ Q)
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
@@ -131,7 +131,7 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
   filter_upwards [hG K hK, eventually_pointed_image_in_ball F C href hcomplete hA,
     hphi.eventually hQ, eventually_ge_atTop N] with i hGi hFi hQi hi
   obtain ⟨U, _hU, hKU, _hUF, hpair⟩ := hGi
-  let V := riemannianClosedBallOf (I := I) ((X.term (phi i)).S.base.metric 0)
+  let V := riemannianClosedBallOf (I := I) ((X.term (phi i)).S.metric 0)
     (X.term (phi i)).basepoint (2 * A + 1)
   have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => (X.term (phi i)).S)
     V a b Q (fun _ t ht x hx => hQi t ht x hx)
@@ -139,8 +139,8 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
     (X.term (phi i)).S (X.term (phi i)).isSolution hab hcarrier hregular hzero hD
     (fun t ht x hx v => hquad.2 0 t ht x hx v)
   have hEqB (t : ℝ) (ht : t ∈ Icc a b) :
-      MetricUniformEquivalentOn V ((X.term (phi i)).S.base.metric 0)
-        ((X.term (phi i)).S.base.metric t) B₀ := by
+      MetricUniformEquivalentOn V ((X.term (phi i)).S.metric 0)
+        ((X.term (phi i)).S.metric t) B₀ := by
     apply metricUniformEquivalentOn_of_le (hEq 0 t ht)
     simp only [metricEquivalenceFactor, one_mul, sub_zero]
     apply Real.exp_le_exp.mpr
@@ -154,10 +154,10 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
   have htime := (hEqB t ht).2 (F.map i x) hxV (mfderiv I I (F.map i) x v)
   have hclose := abs_le.mp ((hN i hi).2 x hx v)
   change -(1 / 2 * P.metric.inner x v v) ≤
-    ((X.term (phi i)).S.base.metric 0).inner (F.map i x)
+    ((X.term (phi i)).S.metric 0).inner (F.map i x)
       (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) -
         P.metric.inner x v v ∧
-    ((X.term (phi i)).S.base.metric 0).inner (F.map i x)
+    ((X.term (phi i)).S.metric 0).inner (F.map i x)
       (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) -
         P.metric.inner x v v ≤ 1 / 2 * P.metric.inner x v v at hclose
   have hnonneg : 0 ≤ P.metric.inner x v v := by
@@ -168,14 +168,14 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
   have htimeLower := mul_le_mul_of_nonneg_left htime.1 hB₀pos.le
   rw [← mul_assoc, mul_inv_cancel₀ hB₀pos.ne', one_mul] at htimeLower
   have hmul : P.metric.inner x v v ≤ (2 * B₀) *
-      ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+      ((X.term (phi i)).S.metric t).inner (F.map i x)
         (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
     nlinarith
   constructor
   · have hBpos : 0 < 2 * B₀ := by positivity
     calc
       _ ≤ (2 * B₀)⁻¹ * ((2 * B₀) *
-          ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v)) :=
         mul_le_mul_of_nonneg_left hmul (inv_nonneg.mpr hBpos.le)
       _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ hBpos.ne', one_mul]

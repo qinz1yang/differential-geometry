@@ -62,9 +62,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem solution_metricCovDerivNorm_continuousAt_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousAt (fun s => metricCovDerivNorm q (S.base.metric s) R x) t := by
+    ContinuousAt (fun s => metricCovDerivNorm q (S.metric s) R x) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
@@ -94,14 +94,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M)
     (basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (slots : Fin (q + 2) → Fin (Module.finrank ℝ E)) :
     ContinuousWithinAt
-      (fun t => component0S basis (metricCovDeriv (S.base.metric t) R q x) slots) (Iic b) b := by
+      (fun t => component0S basis (metricCovDeriv (S.metric t) R q x) slots) (Iic b) b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
@@ -130,13 +130,13 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   have htauVal : Tendsto (fun k => (tau k).val) atTop (𝓝 b) :=
     continuous_subtype_val.continuousAt.tendsto.comp htau
   let G : ℕ → SmoothRiemannianMetric I U :=
-    fun k => (S.base.metric (tau k).val).restrictOpen U
+    fun k => (S.metric (tau k).val).restrictOpen U
   have hbound : ∀ r : ℕ, ∀ L : Set U, IsCompact L → ∃ C : ℝ,
       ∀ k : ℕ, ∀ y ∈ L, metricCovDerivNorm r (G k) (R.restrictOpen U) y ≤ C := by
     intro r L hL
     apply cov_bdd_of_eventual hL r G (R.restrictOpen U)
     obtain ⟨C, _, hC⟩ := hbounds r
-    obtain ⟨Cb, hCb⟩ := metricCovDerivNorm_bddOn hK r (S.base.metric b) R
+    obtain ⟨Cb, hCb⟩ := metricCovDerivNorm_bddOn hK r (S.metric b) R
     obtain ⟨N, hN⟩ := eventually_atTop.mp (htauVal.eventually_const_lt hcb)
     refine ⟨N, max C Cb, fun k hk y _ => ?_⟩
     dsimp only [G]
@@ -146,8 +146,8 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     · rw [heq]
       exact (hCb y (interior_subset y.property)).trans (le_max_right _ _)
   have hinner (y : U) : Tendsto (fun k => (G k).inner y) atTop
-      (𝓝 (((S.base.metric b).restrictOpen U).inner y)) := by
-    have hc : ContinuousWithinAt (fun t => (S.base.metric t).inner (y : M)) D.carrier b := by
+      (𝓝 (((S.metric b).restrictOpen U).inner y)) := by
+    have hc : ContinuousWithinAt (fun t => (S.metric t).inner (y : M)) D.carrier b := by
       apply continuousWithinAt_clm_apply.mpr
       intro v
       apply continuousWithinAt_clm_apply.mpr
@@ -159,12 +159,12 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
     filter_upwards [htauVal.eventually_const_lt hab] with k hk
     exact hslab ⟨hk.le, (tau k).property⟩
   have hn := metricCovDeriv_component_tendsto_of_uniform_bounds G
-    ((S.base.metric b).restrictOpen U) (R.restrictOpen U) hbound hinner q
+    ((S.metric b).restrictOpen U) (R.restrictOpen U) hbound hinner q
     ⟨x, hxK (mem_singleton x)⟩ basis slots
   change Tendsto
-    (fun k => metricCovDeriv ((S.base.metric (tau k).val).restrictOpen U)
+    (fun k => metricCovDeriv ((S.metric (tau k).val).restrictOpen U)
       (R.restrictOpen U) q ⟨x, hxK (mem_singleton x)⟩ (fun i => basis (slots i))) atTop
-    (𝓝 (metricCovDeriv ((S.base.metric b).restrictOpen U) (R.restrictOpen U) q
+    (𝓝 (metricCovDeriv ((S.metric b).restrictOpen U) (R.restrictOpen U) q
       ⟨x, hxK (mem_singleton x)⟩ (fun i => basis (slots i)))) at hn
   have heq (g : SmoothRiemannianMetric I M) :
       metricCovDeriv (g.restrictOpen U) (R.restrictOpen U) q
@@ -176,11 +176,11 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   exact hn
 
 theorem solution_metricCovDerivNorm_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousWithinAt (fun t => metricCovDerivNorm q (S.base.metric t) R x) (Iic b) b := by
+    ContinuousWithinAt (fun t => metricCovDerivNorm q (S.metric t) R x) (Iic b) b := by
   classical
   obtain ⟨basis, horth⟩ := exists_orthonormal_basis R x
   have hinv := metricInverseInBasis_of_orthonormal R basis horth
@@ -197,11 +197,11 @@ theorem solution_metricCovDerivNorm_continuousWithinAt_terminal
     hregular R q x basis slots).pow 2
 
 theorem solution_metricCovDerivNorm_continuousOn_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ico a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    ContinuousOn (fun t => metricCovDerivNorm q (S.base.metric t) R x) (Icc a b) := by
+    ContinuousOn (fun t => metricCovDerivNorm q (S.metric t) R x) (Icc a b) := by
   intro t ht
   rcases ht.2.lt_or_eq with htb | htb
   · exact (solution_metricCovDerivNorm_continuousAt_regular S hS

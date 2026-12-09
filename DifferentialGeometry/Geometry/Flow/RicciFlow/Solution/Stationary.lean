@@ -22,20 +22,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [BoundarylessManifold I M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
-def SolutionOn.const (g : SmoothRiemannianMetric I M) (D : RealTimeInterval) :
-    SolutionOn (I := I) (M := M) D where
-  base.metric := fun _ => g
+def SolutionFamily.const (g : SmoothRiemannianMetric I M) :
+    SolutionFamily (I := I) (M := M) where
+  metric := fun _ => g
 
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
-@[simp] theorem SolutionOn.const_metric (g : SmoothRiemannianMetric I M)
-    (D : RealTimeInterval) (t : ℝ) :
-    (SolutionOn.const g D).base.metric t = g := rfl
+@[simp] theorem SolutionFamily.const_metric (g : SmoothRiemannianMetric I M)
+    (t : ℝ) :
+    (SolutionFamily.const g).metric t = g := rfl
 
 theorem isSolutionOn_const_of_ricciTensor_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hric : ∀ x (v w : TangentSpace I x), ricciTensor g x v w = 0)
     (D : RealTimeInterval) :
-    IsSolutionOn (SolutionOn.const g D) := by
+    IsSolutionOn (SolutionFamily.const g) D := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply isSolutionOn_of_reg (fun _ => g)
   · exact metricFamilySmoothOn_stationary g D
@@ -53,7 +53,7 @@ theorem isSolutionOn_const_of_ricciTensor_eq_zero
     simpa only [tensor0SFamilyContinuousOnSet, Function.comp_def, metricRm04_apply] using hc
 
 theorem isSolutionOn_const_euclidean_real (D : RealTimeInterval) :
-    IsSolutionOn (SolutionOn.const (euclideanMetric (E := ℝ)) D) := by
+    IsSolutionOn (SolutionFamily.const (euclideanMetric (E := ℝ))) D := by
   apply isSolutionOn_const_of_ricciTensor_eq_zero
   intro x v w
   rw [ricciTensor_apply]

@@ -61,47 +61,47 @@ local instance terminalConstantRankReactionInhabited : Inhabited F.M := ⟨F.bas
 
 abbrev terminalRmSub (x : F.M) :
     algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x :=
-  ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-    metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+  ⟨metricRm04 (I := I) (F.S.metric 0) x,
+    metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
 
 omit [I.Boundaryless] in
 theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim {kappa : ℝ}
     (hK : KLim (I := I) kappa F) :
     ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-      0 ≤ (twoFormMetricData (I := I) (F.S.base.metric 0) x).inner
-        (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+      0 ≤ (twoFormMetricData (I := I) (F.S.metric 0) x).inner
+        (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
           (terminalRmSub F x) a) a := by
   intro x a
   exact curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
-    (I := I) (M := F.M) DifferentialGeometry.Topology.Morse.finrank_morseModel_three (F.S.base.metric 0) x
+    (I := I) (M := F.M) DifferentialGeometry.Topology.Morse.finrank_morseModel_three (F.S.metric 0) x
     (terminalRmSub F x) (terminal_mem_nonnegativeCone F hK x) a
 
 theorem curvatureOperatorImageAt_finrank_ne_two_of_constantRankParallelKernel
     (hker : TerminalConstantRankParallelKernel (I := I) F) :
     ∀ x : F.M, Module.finrank ℝ
-      (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
+      (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
         (terminalRmSub F x)) ≠ 2 := by
   obtain ⟨q, hq, hconst, _⟩ := hker
   have hq2 : q ≠ 2 := by rcases hq with h | h | h <;> omega
   intro x
   change Module.finrank ℝ
-    (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-      ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+    (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+      ⟨metricRm04 (I := I) (F.S.metric 0) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I)
-          (F.S.base.metric 0) x⟩) ≠ 2
+          (F.S.metric 0) x⟩) ≠ 2
   rw [hconst x]
   exact hq2
 
 omit [I.Boundaryless] in
 theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_image_ne_two
     (hne : ∀ x : F.M, Module.finrank ℝ
-      (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
+      (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
         (terminalRmSub F x)) ≠ 2) :
     ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-      curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+      curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
           (terminalRmSub F x) a = 0 →
         curvatureOperatorReactionEndomorphism3
-          (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+          (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
             (terminalRmSub F x)).toLinearMap a = 0 := by
   intro x a ha
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
@@ -112,7 +112,7 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ima
     rw [ContinuousAlternatingMap.finrank_continuousAlternatingMap, hdimx]
     norm_num
   have hrank : Module.finrank ℝ
-      ((curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+      ((curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
         (terminalRmSub F x)).toLinearMap.range) ≠ 2 := by
     rw [← curvatureOperatorImageAt_eq_range]
     exact hne x
@@ -122,10 +122,10 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ima
 theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_constantRankParallelKernel
     (hker : TerminalConstantRankParallelKernel (I := I) F) :
     ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-      curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+      curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
           (terminalRmSub F x) a = 0 →
         curvatureOperatorReactionEndomorphism3
-          (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+          (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
             (terminalRmSub F x)).toLinearMap a = 0 :=
   curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_image_ne_two F
     (curvatureOperatorImageAt_finrank_ne_two_of_constantRankParallelKernel F hker)
@@ -134,24 +134,24 @@ theorem terminalConstantRank_derivedData_hypotheses_of_kLim {kappa : ℝ}
     (hK : KLim (I := I) kappa F)
     (hker : TerminalConstantRankParallelKernel (I := I) F) :
     (∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-        0 ≤ (twoFormMetricData (I := I) (F.S.base.metric 0) x).inner
-          (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+        0 ≤ (twoFormMetricData (I := I) (F.S.metric 0) x).inner
+          (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
             (terminalRmSub F x) a) a) ∧
       (∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-        curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+        curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
             (terminalRmSub F x) a = 0 →
           curvatureOperatorReactionEndomorphism3
-            (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
+            (curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
               (terminalRmSub F x)).toLinearMap a = 0) ∧
       (∀ x y : F.M, Module.finrank ℝ
-          (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
+          (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
             (terminalRmSub F x)) =
           Module.finrank ℝ
-            (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) y
+            (curvatureOperatorImageAt (I := I) (F.S.metric 0) y
               (terminalRmSub F y))) ∧
       DifferentialGeometry.Geometry.Connection.IsParallelContinuousAlternatingSubmoduleFamily
-        (F.S.base.metric 0)
-        (fun x => curvatureOperatorKernelAt (I := I) (F.S.base.metric 0) x
+        (F.S.metric 0)
+        (fun x => curvatureOperatorKernelAt (I := I) (F.S.metric 0) x
           (terminalRmSub F x)) := by
   have hann :=
     curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_constantRankParallelKernel F hker
@@ -198,26 +198,26 @@ local instance terminalRankSplittingSemilocallySimplyConnected :
 
 abbrev terminalCurvatureOperatorImageRank (F : PointedFlowData.{0, 0, uHF} (I := I) D)
     (x : F.M) : ℕ :=
-  Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-    ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+  Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+    ⟨metricRm04 (I := I) (F.S.metric 0) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric 0) x⟩)
+        (I := I) (F.S.metric 0) x⟩)
 
 def TerminalNullPlaneRankNeTwo : Prop :=
   ∀ (x : F.M) (a b : TangentSpace I x),
-    0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 →
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 →
+    0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 →
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 →
         terminalCurvatureOperatorImageRank (I := I) F x ≠ 2
 
 def TerminalNullPlaneRankSplitting : Prop :=
   ∀ (x : F.M) (a b : TangentSpace I x),
-    0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 →
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 →
+    0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 →
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 →
         terminalCurvatureOperatorImageRank (I := I) F x ≠ 2 →
           (∀ y : F.M, F.rmNormSq (I := I) 0 y = 0) ∨
-            Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
+            Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
 theorem terminalNullPlaneSplitting_of_rankNeTwo_and_rankSplitting
     (hne : TerminalNullPlaneRankNeTwo (I := I) F)
@@ -230,9 +230,9 @@ theorem klim_terminal_curvature_trichotomy_of_rankNeTwo_and_rankSplitting
     (hspl : TerminalNullPlaneRankSplitting (I := I) F)
     {kappa : ℝ} (hK : KLim (I := I) kappa F) :
     DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-        (F.S.base.metric 0) ∨
+        (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting (I := I) F
     (terminalNullPlaneSplitting_of_rankNeTwo_and_rankSplitting (I := I) F hne hspl)
     hK (by simp [DifferentialGeometry.Topology.Morse.MorseModel])
@@ -274,13 +274,13 @@ theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     (hK : KLim (I := I) kappa F)
     (hker : TerminalConstantRankParallelKernel (I := I) F) :
     DifferentialGeometry.RicciFlow.DimensionThree.CurvatureTimeSliceGlobalAlternative
-      (I := I) (M := F.M) (F.S.base.metric 0) := by
+      (I := I) (M := F.M) (F.S.metric 0) := by
   obtain ⟨hnonneg, hnull, hrank, hkernel⟩ :=
     terminalConstantRank_derivedData_hypotheses_of_kLim F hK hker
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hK.complete 0 (by simpa only [hK.carrier_eq, Set.mem_Iic] using le_rfl)⟩
   exact DifferentialGeometry.RicciFlow.DimensionThree.curvature_time_slice_global_trichotomy_of_derived_data
-    (I := I) (M := F.M) (F.S.base.metric 0) hcomplete hnonneg hnull hrank hkernel
+    (I := I) (M := F.M) (F.S.metric 0) hcomplete hnonneg hnull hrank hkernel
 
 theorem terminalNullPlaneRankNeTwo_of_terminalConstantRankParallelKernel
     (hker : TerminalConstantRankParallelKernel (I := I) F) :

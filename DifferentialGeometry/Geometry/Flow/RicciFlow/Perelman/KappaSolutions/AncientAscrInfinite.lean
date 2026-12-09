@@ -46,32 +46,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-variable (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
+variable (S : SolutionFamily (I := I) (M := M))
 
 omit [SigmaCompactSpace M] in
 private theorem ancientScalarDecay_derivWithin_nonneg
     (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
       0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
-        2 * (S.base.metric t).inner x
+        2 * (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
-        2 * metricRicci (I := I) (M := M) (S.base.metric t) x (vec2 V V))
+        2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     {t : ℝ} (ht : t ∈ ancientTimeInterval.carrier) (x : M) :
     0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t := by
   have h := htrace t ht x (0 : TangentSpace I x)
-  have hRicZero : metricRicci (I := I) (M := M) (S.base.metric t) x
+  have hRicZero : metricRicci (I := I) (M := M) (S.metric t) x
       (vec2 (0 : TangentSpace I x) 0) = 0 := by
-    exact (metricRicci (I := I) (M := M) (S.base.metric t) x).map_coord_zero
+    exact (metricRicci (I := I) (M := M) (S.metric t) x).map_coord_zero
       (i := 0) (by simp [vec2])
   rw [hRicZero] at h
   simpa using h
 
 omit [SigmaCompactSpace M] in
-private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S)
+private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S ancientTimeInterval)
     (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
       0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
-        2 * (S.base.metric t).inner x
+        2 * (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
-        2 * metricRicci (I := I) (M := M) (S.base.metric t) x (vec2 V V))
+        2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (x : M) :
     MonotoneOn (fun t : ℝ => S.scalar t x) (Set.Iic 0) := by
   have hmap : Continuous (fun t : ℝ => (t, x)) := continuous_id.prodMk continuous_const
@@ -95,57 +95,57 @@ private theorem ancient_scalar_monotoneOn_of_traceHarnack (hS : IsSolutionOn S)
     exact h
 
 omit [SigmaCompactSpace M] in
-private theorem ancient_scalar_slab_le_later_of_traceHarnack (hS : IsSolutionOn S)
+private theorem ancient_scalar_slab_le_later_of_traceHarnack (hS : IsSolutionOn S ancientTimeInterval)
     (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
       0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
-        2 * (S.base.metric t).inner x
+        2 * (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
-        2 * metricRicci (I := I) (M := M) (S.base.metric t) x (vec2 V V))
+        2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : ℝ} (ht₂ : t₂ ≤ 0) {t : ℝ} (ht : t ∈ Set.Icc t₁ t₂) (x : M) :
     0 ≤ S.scalar t x ∧ S.scalar t x ≤ S.scalar t₂ x := by
   have ht0 : t ≤ 0 := ht.2.trans ht₂
   constructor
   · exact metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
-      (I := I) (M := M) (S.base.metric t) x (hcurvature t ht0 x)
+      (I := I) (M := M) (S.metric t) x (hcurvature t ht0 x)
   · exact ancient_scalar_monotoneOn_of_traceHarnack S hS htrace x ht0 ht₂ ht.2
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
-private theorem ancient_scalar_decay_compact_control (hS : IsSolutionOn S)
+private theorem ancient_scalar_decay_compact_control (hS : IsSolutionOn S ancientTimeInterval)
     (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
       0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
-        2 * (S.base.metric t).inner x
+        2 * (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
-        2 * metricRicci (I := I) (M := M) (S.base.metric t) x (vec2 V V))
+        2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : ℝ} (ht₂ : t₂ ≤ 0)
-    (hcomplete : RiemannianMetricComplete (I := I) (M := M) (S.base.metric t₂))
+    (hcomplete : RiemannianMetricComplete (I := I) (M := M) (S.metric t₂))
     (p : M)
     (hdecay : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
-      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (M := M) (S.base.metric t₂) p x).toReal →
+      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (M := M) (S.metric t₂) p x).toReal →
         S.scalar t₂ x ≤ eps) :
     ∃ C : ℝ, C = sSup (Set.range (S.scalar t₂)) ∧ 0 ≤ C ∧
       (∀ t ∈ Set.Icc t₁ t₂, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ C) ∧
       (∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
-        IsCompact (riemannianClosedBallOf (I := I) (M := M) (S.base.metric t₂) p D) ∧
+        IsCompact (riemannianClosedBallOf (I := I) (M := M) (S.metric t₂) p D) ∧
         ∀ t ∈ Set.Icc t₁ t₂, ∀ x : M,
-          x ∉ riemannianClosedBallOf (I := I) (M := M) (S.base.metric t₂) p D →
+          x ∉ riemannianClosedBallOf (I := I) (M := M) (S.metric t₂) p D →
             S.scalar t x ≤ eps) := by
   have hdecayMetric : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
-      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (M := M) (S.base.metric t₂) p x).toReal →
-        metricScalarAt (I := I) (M := M) (S.base.metric t₂) x ≤ eps := hdecay
-  have hscalar : ∀ x : M, 0 ≤ metricScalarAt (I := I) (M := M) (S.base.metric t₂) x := by
+      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (M := M) (S.metric t₂) p x).toReal →
+        metricScalarAt (I := I) (M := M) (S.metric t₂) x ≤ eps := hdecay
+  have hscalar : ∀ x : M, 0 ≤ metricScalarAt (I := I) (M := M) (S.metric t₂) x := by
     intro x
     exact metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
-      (I := I) (M := M) (S.base.metric t₂) x (hcurvature t₂ ht₂ x)
+      (I := I) (M := M) (S.metric t₂) x (hcurvature t₂ ht₂ x)
   have hsup := metricScalar_sSup_bounds_of_decay
-    (I := I) (M := M) (S.base.metric t₂) hcomplete p hscalar hdecayMetric
+    (I := I) (M := M) (S.metric t₂) hcomplete p hscalar hdecayMetric
   change 0 ≤ sSup (Set.range (S.scalar t₂)) ∧
     ∀ x : M, S.scalar t₂ x ≤ sSup (Set.range (S.scalar t₂)) at hsup
   refine ⟨sSup (Set.range (S.scalar t₂)), rfl, hsup.1, ?_, ?_⟩
@@ -154,7 +154,7 @@ private theorem ancient_scalar_decay_compact_control (hS : IsSolutionOn S)
     exact ⟨hslab.1, hslab.2.trans (hsup.2 x)⟩
   · intro eps heps
     obtain ⟨D, hD, hcompact, houtside⟩ := exists_compact_exceptional_ball_of_scalar_decay
-      (I := I) (M := M) (S.base.metric t₂) hcomplete p hdecayMetric heps
+      (I := I) (M := M) (S.metric t₂) hcomplete p hdecayMetric heps
     refine ⟨D, hD, hcompact, ?_⟩
     intro t ht x hx
     have hslab := ancient_scalar_slab_le_later_of_traceHarnack S hS htrace hcurvature ht₂ ht x
@@ -180,75 +180,75 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [ConnectedSpace M]
 
 theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : 2 ≤ Module.finrank ℝ E)
-    (hcomplete : ∀ t ≤ (0 : ℝ), RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete : ∀ t ≤ (0 : ℝ), RiemannianMetricComplete (I := I) (S.metric t))
     (hcurvature : ∀ t ≤ (0 : ℝ), ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (htrace : ∀ t ∈ ancientTimeInterval.carrier, ∀ (x : M) (V : TangentSpace I x),
       0 ≤ derivWithin (fun s : ℝ => S.scalar s x) ancientTimeInterval.carrier t +
-        2 * (S.base.metric t).inner x
+        2 * (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x) V +
-        2 * metricRicci (I := I) (M := M) (S.base.metric t) x (vec2 V V))
+        2 * metricRicci (I := I) (M := M) (S.metric t) x (vec2 V V))
     {t₁ t₂ : ℝ} (ht₁₂ : t₁ < t₂) (ht₂ : t₂ ≤ 0) (p : M)
     (hdecay : ∀ eps : ℝ, 0 < eps → ∃ D : ℝ, 0 < D ∧
-      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (S.base.metric t₂) p x).toReal →
+      ∀ x : M, D ≤ (riemannianEDistOf (I := I) (S.metric t₂) p x).toReal →
         S.scalar t₂ x ≤ eps) :
-    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p =
-      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p =
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have ht₁ : t₁ ≤ 0 := ht₁₂.le.trans ht₂
   have hslab : Icc t₁ t₂ ⊆ ancientTimeInterval.carrier := fun _ hs => hs.2.trans ht₂
   have hregular : Ioo t₁ t₂ ⊆ ancientTimeInterval.regular := fun _ hs => hs.2.trans_le ht₂
   have hRicNonneg (t : ℝ) (ht : t ≤ 0) (x : M) (v : TangentSpace I x) :
       0 ≤ S.ricciAt t x (vec2 v v) := by
-    change 0 ≤ metricRicciAt (I := I) (S.base.metric t) x (vec2 v v)
+    change 0 ≤ metricRicciAt (I := I) (S.metric t) x (vec2 v v)
     exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
-      (S.base.metric t) x (hcurvature t ht x) v
-  have hRicBelow (t : ℝ) (ht : t ≤ 0) : RicciBoundedBelow (I := I) (S.base.metric t) 0 := by
+      (S.metric t) x (hcurvature t ht x) v
+  have hRicBelow (t : ℝ) (ht : t ≤ 0) : RicciBoundedBelow (I := I) (S.metric t) 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     exact hRicNonneg t ht x v
   have hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      (S.base.metric t₂).inner x v v ≤ (S.base.metric t₁).inner x v v := by
+      (S.metric t₂).inner x v v ≤ (S.metric t₁).inner x v v := by
     intro x v
     have hanti := metric_inner_antitoneOn_of_ricci_nonnegative_interior S hS
       hslab hregular (fun s hs y w => hRicNonneg s (hs.2.le.trans ht₂) y w) x v
     exact hanti ⟨le_rfl, ht₁₂.le⟩ ⟨ht₁₂.le, le_rfl⟩ ht₁₂.le
   have hdist (x : M) :
-      riemannianEDistOf (I := I) (S.base.metric t₂) p x ≤
-        riemannianEDistOf (I := I) (S.base.metric t₁) p x :=
-    edistOf_mono (S.base.metric t₂) (S.base.metric t₁) hmetric p x
+      riemannianEDistOf (I := I) (S.metric t₂) p x ≤
+        riemannianEDistOf (I := I) (S.metric t₁) p x :=
+    edistOf_mono (S.metric t₂) (S.metric t₁) hmetric p x
   obtain ⟨C, _, hC, hCslab, hexception⟩ := ancient_scalar_decay_compact_control S hS
     htrace hcurvature (t₁ := t₁) ht₂ (hcomplete t₂ ht₂) p hdecay
   have heps (eps : ℝ) (heps : 0 < eps) :
       ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E)) *
-          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p ≤
-        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
+          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p ≤
+        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p := by
     obtain ⟨D, _, hcompact, hRsmall⟩ := hexception eps heps
-    let K := riemannianClosedBallOf (I := I) (S.base.metric t₂) p D
+    let K := riemannianClosedBallOf (I := I) (S.metric t₂) p D
     have hRicSmall : ∀ s ∈ Ioo t₁ t₂, ∀ x ∈ Kᶜ, ∀ v : TangentSpace I x,
-        S.ricciAt s x (vec2 v v) ≤ eps * (S.base.metric s).inner x v v := by
+        S.ricciAt s x (vec2 v v) ≤ eps * (S.metric s).inner x v v := by
       intro s hs x hx v
-      have hR : metricScalarAt (I := I) (S.base.metric s) x ≤ eps :=
+      have hR : metricScalarAt (I := I) (S.metric s) x ≤ eps :=
         hRsmall s ⟨hs.1.le, hs.2.le⟩ x hx
-      have hhalf : metricScalarAt (I := I) (S.base.metric s) x / 2 ≤ eps := by linarith
-      have hv : 0 ≤ (S.base.metric s).inner x v v := by
+      have hhalf : metricScalarAt (I := I) (S.metric s) x / 2 ≤ eps := by linarith
+      have hv : 0 ≤ (S.metric s).inner x v v := by
         by_cases hzero : v = 0
         · simp [hzero]
-        · exact ((S.base.metric s).pos x v hzero).le
+        · exact ((S.metric s).pos x v hzero).le
       have hupper := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
-        (S.base.metric s) x (hcurvature s (hs.2.le.trans ht₂) x) v
+        (S.metric s) x (hcurvature s (hs.2.le.trans ht₂) x) v
       exact hupper.trans (mul_le_mul_of_nonneg_right hhalf hv)
     apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_mul_le_of_metric_lower_off_compact
-      (S.base.metric t₁) (S.base.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
+      (S.metric t₁) (S.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hcompact (Real.exp_pos _) hdist
     intro x hx v
     exact metric_inner_lower_bound_of_ricci_upper_interior S hS ht₁₂.le
       hslab hregular hRicSmall hx v
-  have hforward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p ≤
-      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p := by
+  have hforward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p := by
     have hc : Continuous (fun eps : ℝ =>
         ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E))) :=
       ENNReal.continuous_ofReal.comp (Real.continuous_sqrt.comp
@@ -263,8 +263,8 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
             (nhdsWithin_le_nhds : (𝓝[>] (0 : ℝ)) ≤ 𝓝 (0 : ℝ))
     have hlim : Tendsto (fun eps : ℝ =>
         ENNReal.ofReal (Real.sqrt (Real.exp (-(2 * eps * (t₂ - t₁))) ^ Module.finrank ℝ E)) *
-          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p)
-        (𝓝[>] (0 : ℝ)) (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p)) := by
+          DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p)
+        (𝓝[>] (0 : ℝ)) (𝓝 (DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p)) := by
       simpa only [one_mul] using ENNReal.Tendsto.mul_const hfactor (Or.inl one_ne_zero)
     apply le_of_tendsto hlim
     filter_upwards [self_mem_nhdsWithin] with eps hepspos
@@ -272,10 +272,10 @@ theorem ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay
   have hB : 0 ≤ (10 / 3 : ℝ) *
       Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * C) * (t₂ - t₁) :=
     mul_nonneg (by positivity) (sub_nonneg.mpr ht₁₂.le)
-  have hbackward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₂) p ≤
-      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.base.metric t₁) p := by
+  have hbackward : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₂) p ≤
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (S.metric t₁) p := by
     apply DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
-      (S.base.metric t₁) (S.base.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
+      (S.metric t₁) (S.metric t₂) (hcomplete t₁ ht₁) (hcomplete t₂ ht₂)
       (hRicBelow t₁ ht₁) (hRicBelow t₂ ht₂) p hB ?_ hmetric
     intro x
     have h := ricciFlow_additive_distance_bound_of_scalar_upper S hS hdim
@@ -484,15 +484,15 @@ local instance ancientAscrTangentT2 : T2Space (TangentBundle I F.M) := F.t2Tange
 theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnoncompact : NoncompactSpace F.M) (p : F.M) :
-    asymptoticScalarCurvatureRatio (I := I) (F.S.base.metric 0) p = ⊤ := by
+    asymptoticScalarCurvatureRatio (I := I) (F.S.metric 0) p = ⊤ := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
   by_contra hfinite
   have hcomplete (t : ℝ) (ht : t ≤ 0) :
-      RiemannianMetricComplete (I := I) (F.S.base.metric t) := ⟨hF.complete t ht⟩
+      RiemannianMetricComplete (I := I) (F.S.metric t) := ⟨hF.complete t ht⟩
   have hoperator (t : ℝ) (ht : t ≤ 0) (x : F.M) :
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -501,34 +501,34 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
       metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
       metricRm04_apply] using h
   have hRicBelow (t : ℝ) (ht : t ≤ 0) :
-      RicciBoundedBelow (I := I) (F.S.base.metric t) 0 := by
+      RicciBoundedBelow (I := I) (F.S.metric t) 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
-      (F.S.base.metric t) x (hoperator t ht x) v
+      (F.S.metric t) x (hoperator t ht x) v
   have hnc : ∀ (x : F.M) (r : ℝ), 0 < r →
-      (∀ y ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r,
-        r ^ 4 * normSq0S (I := I) (F.S.base.metric 0) y 4
-          (metricRm04At (I := I) (F.S.base.metric 0) y) ≤ 1) →
+      (∀ y ∈ riemannianBallOf (I := I) (F.S.metric 0) x r,
+        r ^ 4 * normSq0S (I := I) (F.S.metric 0) y 4
+          (metricRm04At (I := I) (F.S.metric 0) y) ≤ 1) →
       ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-          (riemannianBallOf (I := I) (F.S.base.metric 0) x r) := by
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+          (riemannianBallOf (I := I) (F.S.metric 0) x r) := by
     intro x r hr hcontrol
     let time : ancientTimeInterval.FlowTime := ⟨0, by simp⟩
     let ball : FlowMetricBall F.S time := ⟨x, r, hr⟩
     have hball : ball.IsSpatiallyRmControlled := by
       intro y hy
       simpa only [ball, time, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
-        metricRm04_apply, SolutionOn.family] using hcontrol y hy
+        metricRm04_apply, SolutionFamily.family] using hcontrol y hy
     exact (hF.noncollapsed time ball hball).2
-  let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
+  let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.metric 0) p
   have hv : 0 < v :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_pos_of_asymptoticScalarCurvatureRatio_ne_top
-      (F.S.base.metric 0) (hcomplete 0 le_rfl) (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite
-  have hdecay := scalar_decay_of_ascr_ne_top (F.S.base.metric 0) p hfinite
+      (F.S.metric 0) (hcomplete 0 le_rfl) (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite
+  have hdecay := scalar_decay_of_ascr_ne_top (F.S.metric 0) p hfinite
   have hK := ancientKappaThree_toKLim F hF hdim
   have htime (t : ℝ) (ht : t < 0) :
-      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric t) p = v := by
+      DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.metric t) p = v := by
     exact ancient_asymptoticVolumeRatio_eq_of_later_scalar_decay F.S F.isSolution
       (by omega) hcomplete hoperator hK.traceHarnack ht le_rfl p hdecay
   let tau : ℕ → ℝ := fun i => (i : ℝ) + 1
@@ -552,13 +552,13 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
       v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (M := F.M)
         ((backwardSliceSequence F tau htau q).obj i).metric (q i) := by
     change v ≤ DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I)
-      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) (q i)
+      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) (q i)
     rw [DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio_scaleMetric]
-    have hbase : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.base.metric (-tau i)) (q i) =
-        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.base.metric (-tau i)) p := by
+    have hbase : DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.metric (-tau i)) (q i) =
+        DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (F.S.metric (-tau i)) p := by
       exact
         DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_basepoint_eq
-          (F.S.base.metric (-tau i))
+          (F.S.metric (-tau i))
           (hcomplete (-tau i) (neg_nonpos.mpr (htau i).le))
           (hRicBelow (-tau i) (neg_nonpos.mpr (htau i).le)) (q i) p
     rw [hbase, htime (-tau i) (neg_lt_zero.mpr (htau i))]

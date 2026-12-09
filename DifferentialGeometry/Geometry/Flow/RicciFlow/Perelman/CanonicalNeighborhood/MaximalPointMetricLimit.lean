@@ -91,7 +91,7 @@ theorem StaticTerminalLimit.isSolutionOn_of_bumpMetricConvergence
       (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
       L.space.metric bf hsrc rho g (-width) 0) :
     IsSolutionOn (flowOn (N := L.space.M)
-      (RealTimeInterval.closed (-width) 0 (by linarith)) g) := by
+       g) (RealTimeInterval.closed (-width) 0 (by linarith)) := by
   let Y := L.windowSequence (hw.le.trans hwd.le)
   let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
   let co : FlowMetricConvergenceData Phi L.space.metric bf hsrc (-width) 0 := {
@@ -161,8 +161,8 @@ theorem StaticTerminalLimit.slabComparison_of_bumpMetricConvergence
     SlabComparison L delta rho g := by
   let Y := L.windowSequence (hw.le.trans hwd.le)
   let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
-  let S := flowOn (N := L.space.M) (RealTimeInterval.closed (-width) 0 (by linarith)) g
-  have hS : IsSolutionOn S := L.isSolutionOn_of_bumpMetricConvergence hw hwd
+  let S := flowOn (N := L.space.M) g
+  have hS : IsSolutionOn S (RealTimeInterval.closed (-width) 0 (by linarith)) := L.isSolutionOn_of_bumpMetricConvergence hw hwd
     bf hsrc htgt hrho hconv
   intro K hK a b hab hsub order epsilon hepsilon
   exact BumpMetricConvergence.eventually_metric_comparison Phi L.space.metric bf hsrc htgt
@@ -182,7 +182,7 @@ theorem StaticTerminalLimit.exists_slab_solution
     {delta : ℝ} (hd : 0 < delta) (hdd : delta < depthBound) :
     ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
       IsSlabLimit L delta hd g ∧ IsSolutionOn (flowOn (N := L.space.M)
-        (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
+         g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   let width := (delta + depthBound) / 2
   have hdw : delta < width := by dsimp only [width]; linarith
   have hw : 0 < width := hd.trans hdw
@@ -254,10 +254,10 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
       P.limit.metric bf hsrc) :
     ConvergesOn (subsequenceMaps P.maps co.φ co.strictMono)
-      (flowOn (N := P.limit.M) ancientTimeInterval co.gInf) := by
+      (flowOn (N := P.limit.M) co.gInf) ancientTimeInterval := by
   apply convergesOn_of_eventually_metricComparisonOn
     (subsequenceMaps P.maps co.φ co.strictMono)
-    (flowOn (N := P.limit.M) ancientTimeInterval co.gInf)
+    (flowOn (N := P.limit.M) co.gInf)
   · intro a b hab hsub
     have hb : b ≤ 0 := by
       simpa only [ancientTimeInterval_carrier, mem_Iic] using hsub (right_mem_Icc.mpr hab)
@@ -317,9 +317,9 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.
     {hsrc : SourceIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
     (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
       P.limit.metric bf hsrc) :
-    IsSolutionOn (flowOn (N := P.limit.M) ancientTimeInterval co.gInf) := by
+    IsSolutionOn (flowOn (N := P.limit.M) co.gInf) ancientTimeInterval := by
   apply isSolutionOn_of_closed_backward_windows
-    (flowOn (N := P.limit.M) ancientTimeInterval co.gInf)
+    (flowOn (N := P.limit.M) co.gInf)
     (T := 0) (by intro t ht; exact ht)
   intro n
   let width : ℝ := ((n + 1 : ℕ) : ℝ)
@@ -414,8 +414,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.terminal_metric_lower_
 
 theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -438,7 +438,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
   have hcomplete : SeqMetricComplete (X.atTime 0) := by
     refine ⟨fun i => ?_⟩
     let : CompactSpace (X.term i).M := ‹CompactSpace M›
-    exact (RiemannianMetricComplete.of_compact ((X.term i).S.base.metric 0)).complete
+    exact (RiemannianMetricComplete.of_compact ((X.term i).S.metric 0)).complete
   have hconn : ∀ i, ConnectedSpace ((X.atTime 0).obj i).M :=
     fun _ => ‹ConnectedSpace M›
   have hderiv := highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
@@ -493,23 +493,23 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
         (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi
           (metricScalarAt ((X.atTime 0).obj i).metric y)) := by
     intro i y
-    have hzero : 0 ∈ (highCurvatureInterval hT S x t htpos hpos i).carrier :=
+    have hzero : 0 ∈ (highCurvatureInterval S x t htpos hpos i).carrier :=
       ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩
-    have hpar := phiAlmostNonnegative_paraSolution (I := Topology.Manifold.ThreeSpaceModel) S (hpos i) (htmem i) hpinching
-    have h : curvatureOperatorLowerBoundAt ((X.term i).S.base.metric 0) y
-        ⟨(X.term i).S.base.rm04 0 y,
+    have hpar := phiAlmostNonnegative_paraSolution (tau := t i) (I := Topology.Manifold.ThreeSpaceModel) S (hpos i) hpinching
+    have h : curvatureOperatorLowerBoundAt ((X.term i).S.metric 0) y
+        ⟨(X.term i).S.rm04 0 y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y⟩
+            (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) y⟩
         (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi ((X.term i).S.scalar 0 y)) :=
       hpar 0 (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hzero) y
-    have hval : ((X.term i).S.base.rm04 (0 : ℝ)) y =
-        metricRm04At ((X.term i).S.base.metric 0) y := by
+    have hval : ((X.term i).S.rm04 (0 : ℝ)) y =
+        metricRm04At ((X.term i).S.metric 0) y := by
       simp only [SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term i).S.scalar (0 : ℝ) y =
-        metricScalarAt ((X.term i).S.base.metric 0) y := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar]
-    simp only [FlowSequence.atTime, PointedFlowData.atTime, SolutionOn.family_metric]
+        metricScalarAt ((X.term i).S.metric 0) y := by
+      simp only [SolutionFamily.scalar]
+    simp only [FlowSequence.atTime, PointedFlowData.atTime]
     intro n c v w
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
@@ -570,15 +570,15 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
     {T theta kappa : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
       S.scalar s y ≤ S.scalar (t i) (x i))
     (htheta : 0 < theta) (htlower : ∀ᶠ i in atTop, theta ≤ t i)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop)
-    (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S kappa 1)
+    (hkappa : 0 < kappa) (hbelow : SpatiallyKappaNoncollapsedBelowScale S (RealTimeInterval.closedOpen 0 T hT) kappa 1)
     (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
     (hconnected : ConnectedSpace P.M) (hcomplete : MetricComplete P)
     (f : ℕ → ℕ) (hf : StrictMono f)
@@ -586,21 +586,21 @@ theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0) P f)
     (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M) (hzero : g 0 = P.metric)
     (hbase : metricScalarAt P.metric P.basepoint = 1)
-    (hflow : IsSolutionOn (flowOn ancientTimeInterval g))
-    (hconv : ConvergesOn F (flowOn ancientTimeInterval g)) :
+    (hflow : IsSolutionOn (flowOn g) ancientTimeInterval)
+    (hconv : ConvergesOn F (flowOn g) ancientTimeInterval) :
     IsAncientKappaSolution kappa (flowOfMetric ancientTimeInterval P g hflow) ∧
       PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P g hflow) 1 ∧
       PointedFlowScalarBounded (flowOfMetric ancientTimeInterval P g hflow) 1 := by
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
   let L := flowOfMetric ancientTimeInterval P g hflow
-  let SL := flowOn ancientTimeInterval g
+  let SL := flowOn g
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       (I := Topology.Manifold.ThreeSpaceModel) hT S hS (by simp [ThreeSpace])
   have hpin : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (S.scalar (t i) (x i)) Phi) := by
     intro i s hs y
-    exact phiAlmostNonnegative_paraSolution (I := Topology.Manifold.ThreeSpaceModel) S (hpos i) (htmem i)
+    exact phiAlmostNonnegative_paraSolution (I := Topology.Manifold.ThreeSpaceModel) S (hpos i)
       hpinching s (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i hs) y
   have hbound : ∀ᶠ i in atTop, ∀ s ∈ (X.interval i).carrier,
       ∀ y : (X.term i).M, (X.term i).S.scalar s y ≤ 1 := by
@@ -642,7 +642,7 @@ theorem highCurvatureFlowSequence_isAncientKappaSolution_of_convergesOn
         MetricNoncollapsed ((X.atTime (time : ℝ)).obj i) kappa
           (Ioc 0 (Real.sqrt (S.scalar (t i) (x i)))) := by
       filter_upwards [high_curvature_interval_eventually_contains_closed_window
-        hT S x t htpos hpos htheta htlower hscalar (-(time : ℝ))] with i hi
+        S x t htpos hpos htheta htlower hscalar (-(time : ℝ))] with i hi
       have htime : (time : ℝ) ∈ (X.interval i).carrier :=
         hi.1 ⟨by simp, time.2⟩
       simpa only [mul_one] using highCurvatureFlowSequence_metricNoncollapsed
@@ -719,8 +719,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem maximal_point_slab_compactness_at_past_maximum
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactnessAtPastMaximum hT S hS o := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
@@ -739,7 +739,7 @@ theorem maximal_point_slab_compactness_at_past_maximum
   have hwindow : ∀ A : ℝ, ∀ᶠ i in atTop,
       Icc (-A) 0 ⊆ (X.interval i).carrier ∧ Ioo (-A) 0 ⊆ (X.interval i).regular :=
     high_curvature_interval_eventually_contains_closed_window
-      hT S x t htpos hpos htheta htlow hscalar
+      S x t htpos hpos htheta htlow hscalar
   have hcurv := highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
     hT S hS x t htmem htpos hpos hmax hscalar
   obtain ⟨bf, hsrc, htgt, ⟨co⟩⟩ :=
@@ -760,7 +760,7 @@ theorem maximal_point_slab_compactness_at_past_maximum
   obtain ⟨k, hk, ori, hor⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation G hGconn (fun _ => o)
   let H := subsequenceMaps G k hk
-  have hconvH : ConvergesOn H (flowOn ancientTimeInterval co.gInf) :=
+  have hconvH : ConvergesOn H (flowOn co.gInf) ancientTimeInterval :=
     convergesOn_subsequence hconv hk
   let phi : ℕ → ℕ := (P.subseq ∘ co.φ) ∘ k
   have hphi : StrictMono phi := (P.strictMono.comp co.strictMono).comp hk
@@ -809,13 +809,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem maximal_point_singularity_model [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ), (∀ i, t i ∈ Set.Ico theta T) →
         (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y, S.scalar s y ≤ S.scalar (t i) (x i)) →
         Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-        ∃ L : BlowupLimit S o kappa x t, PointedFlowScalarBounded L.model 1 := by
+        ∃ L : BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 := by
   exact maximal_point_singularity_model_of_atPastMaximum hT S hS o
     (maximal_point_slab_compactness_at_past_maximum hT S hS o)
 

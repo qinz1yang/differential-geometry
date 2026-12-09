@@ -110,22 +110,22 @@ theorem exists_contDiffAt_ext_inner (Q : OrientedThreeStage.{u}) (m : ℝ → Q.
   rw [heq s ⟨hs, hsJ⟩ x hxU i j]
 
 theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := Q.Carrier) D) (hS : IsSolutionOn S)
-    (hsm : Q.MetricSmoothUpTo S.base.metric D.carrier) {a b : ℝ} (hab : a < b)
+    (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)) (hS : IsSolutionOn S D)
+    (hsm : Q.MetricSmoothUpTo S.metric D.carrier) {a b : ℝ} (hab : a < b)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : Q.Carrier)
     (A B : TangentSpace ThreeModel x) :
-    HasDerivWithinAt (fun r : ℝ => (S.base.metric r).inner x A B)
-      (-2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B) (Ici a) a := by
+    HasDerivWithinAt (fun r : ℝ => (S.metric r).inner x A B)
+      (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B) (Ici a) a := by
   have haD : a ∈ D.carrier := hcar ⟨le_rfl, hab⟩
-  obtain ⟨F, hF, hev⟩ := exists_contDiffAt_ext_inner Q S.base.metric D.carrier hsm haD x A B
+  obtain ⟨F, hF, hev⟩ := exists_contDiffAt_ext_inner Q S.metric D.carrier hsm haD x A B
   have hFd : HasDerivAt F (deriv F a) a := (hF.differentiableAt (by simp)).hasDerivAt
   have hIco : Ico a b ∈ 𝓝[Ici a] a := Ico_mem_nhdsGE hab
-  have hevw : (fun r : ℝ => (S.base.metric r).inner x A B) =ᶠ[𝓝[Ici a] a] F := by
-    have h1 : ∀ᶠ s in 𝓝[Ici a] a, s ∈ D.carrier → (S.base.metric s).inner x A B = F s :=
+  have hevw : (fun r : ℝ => (S.metric r).inner x A B) =ᶠ[𝓝[Ici a] a] F := by
+    have h1 : ∀ᶠ s in 𝓝[Ici a] a, s ∈ D.carrier → (S.metric s).inner x A B = F s :=
       nhdsWithin_le_nhds hev
     filter_upwards [h1, hIco] with s hs hsI using hs (hcar hsI)
-  have hfa : (S.base.metric a).inner x A B = F a := hev.self_of_nhds haD
-  have h2 : deriv F a = -2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B := by
+  have hfa : (S.metric a).inner x A B = F a := hev.self_of_nhds haD
+  have h2 : deriv F a = -2 * ricciTensor (I := ThreeModel) (S.metric a) x A B := by
     have hcontF : ContinuousAt (deriv F) a := (hF.derivWithin (m := 0) (by simp)).continuousAt
     have T1 : Tendsto (deriv F) (𝓝[>] a) (𝓝 (deriv F a)) :=
       hcontF.tendsto.mono_left nhdsWithin_le_nhds
@@ -133,20 +133,20 @@ theorem hasDerivWithinAt_ricci_right {Q : OrientedThreeStage.{u}} {D : RealTimeI
     have hIoo : Ioo a b ∈ 𝓝[>] a := Ioo_mem_nhdsGT hab
     have hsub : 𝓝[>] a ≤ 𝓝[D.carrier] a :=
       nhdsWithin_le_iff.2 (mem_of_superset hIoo fun s hs => hcar ⟨hs.1.le, hs.2⟩)
-    have T2 : Tendsto (fun s => -2 * ricciTensor (I := ThreeModel) (S.base.metric s) x A B)
-        (𝓝[>] a) (𝓝 (-2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B)) :=
+    have T2 : Tendsto (fun s => -2 * ricciTensor (I := ThreeModel) (S.metric s) x A B)
+        (𝓝[>] a) (𝓝 (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B)) :=
       (hRic.tendsto.const_mul (-2)).mono_left hsub
     obtain ⟨O, hOsub, hOo, haO⟩ := mem_nhds_iff.1 hev
     have T3 : ∀ᶠ s in 𝓝[>] a,
-        deriv F s = -2 * ricciTensor (I := ThreeModel) (S.base.metric s) x A B := by
+        deriv F s = -2 * ricciTensor (I := ThreeModel) (S.metric s) x A B := by
       filter_upwards [hIoo, mem_nhdsWithin_of_mem_nhds (hOo.mem_nhds haO)] with s hs hsO
       have hd := (hS.equation ⟨s, hreg hs⟩ x A B).hasDerivAt
         (D.regular_mem_nhds (hreg hs))
       have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt s x A B =
-          ricciTensor (I := ThreeModel) (S.base.metric s) x A B :=
+          ricciTensor (I := ThreeModel) (S.metric s) x A B :=
         DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
       rw [hric] at hd
-      have hFe : F =ᶠ[𝓝 s] fun r : ℝ => (S.base.metric r).inner x A B := by
+      have hFe : F =ᶠ[𝓝 s] fun r : ℝ => (S.metric r).inner x A B := by
         filter_upwards [(hOo.inter isOpen_Ioo).mem_nhds (show s ∈ O ∩ Ioo a b from ⟨hsO, hs⟩)]
           with r hr
         exact (hOsub hr.1 (hcar ⟨hr.2.1.le, hr.2.2⟩)).symm
@@ -159,10 +159,10 @@ theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount
     {a b : ℝ} (hab : a < b) (hj : H.time j ≤ a)
     (hnext : ∀ i : Fin H.eventCount, j = i.castSucc → b ≤ H.time i.succ)
     (hlast : j = Fin.last H.eventCount → b ≤ H.horizon) :
-    ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D),
-      IsSolutionOn S ∧ (H.stage j).MetricSmoothUpTo S.base.metric D.carrier ∧
+    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier)),
+      IsSolutionOn S D ∧ (H.stage j).MetricSmoothUpTo S.metric D.carrier ∧
         Ico a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular ∧
-        ∀ s ∈ Ico a b, S.base.metric s = H.stageMetric j s := by
+        ∀ s ∈ Ico a b, S.metric s = H.stageMetric j s := by
   cases j using Fin.lastCases with
   | last =>
     have h : H.time (Fin.last H.eventCount) < H.horizon :=
@@ -188,30 +188,30 @@ theorem exists_stage_flow_right (H : ObservedHistory.{u}) (j : Fin (H.eventCount
 
 theorem exists_flow_transfer_right {Q Q' : OrientedThreeStage.{u}} (e : Q = Q')
     (J R : Set ℝ) (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
-    (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q'.Carrier) D),
-      IsSolutionOn S ∧ Q'.MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.carrier ∧
-        R ⊆ D.regular ∧ ∀ s ∈ J, S.base.metric s = m' s) →
-    (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q.Carrier) D),
-      IsSolutionOn S ∧ Q.MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.carrier ∧
-        R ⊆ D.regular ∧ ∀ s ∈ J, S.base.metric s = m s) := by
+    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q'.Carrier)),
+      IsSolutionOn S D ∧ Q'.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.carrier ∧
+        R ⊆ D.regular ∧ ∀ s ∈ J, S.metric s = m' s) →
+    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)),
+      IsSolutionOn S D ∧ Q.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.carrier ∧
+        R ⊆ D.regular ∧ ∀ s ∈ J, S.metric s = m s) := by
   subst e
   rintro ⟨D, S, hS, hsm, hJ, hR, hmeq⟩
   exact ⟨D, S, hS, hsm, hJ, hR, fun s hs => (hmeq s hs).trans (eq_of_heq (hm s hs)).symm⟩
 
 theorem exists_stageFlow_right_of_no_event (O : ObservationTower P g) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a < b) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) :
-    ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O a).Carrier) D),
-      IsSolutionOn S ∧ MetricFamilySmoothOn D S.base.metric ∧
-      (postStage O a).MetricSmoothUpTo S.base.metric D.carrier ∧
+    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (postStage O a).Carrier)),
+      IsSolutionOn S D ∧ MetricFamilySmoothOn D S.metric ∧
+      (postStage O a).MetricSmoothUpTo S.metric D.carrier ∧
       Ico a b ⊆ D.carrier ∧ Ioo a b ⊆ D.regular ∧
-      (∀ s ∈ Ico a b, S.base.metric s = postMetricAt O a s) ∧
-      S.base.metric a = postMetric O a ∧
+      (∀ s ∈ Ico a b, S.metric s = postMetricAt O a s) ∧
+      S.metric a = postMetric O a ∧
       (∀ s ∈ Ioo a b, ∀ (x : (postStage O a).Carrier) (A B : TangentSpace ThreeModel x),
-        HasDerivAt (fun r : ℝ => (S.base.metric r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (S.base.metric s) x A B) s) ∧
+        HasDerivAt (fun r : ℝ => (S.metric r).inner x A B)
+          (-2 * ricciTensor (I := ThreeModel) (S.metric s) x A B) s) ∧
       (∀ (x : (postStage O a).Carrier) (A B : TangentSpace ThreeModel x),
-        HasDerivWithinAt (fun r : ℝ => (S.base.metric r).inner x A B)
-          (-2 * ricciTensor (I := ThreeModel) (S.base.metric a) x A B) (Ici a) a) := by
+        HasDerivWithinAt (fun r : ℝ => (S.metric r).inner x A B)
+          (-2 * ricciTensor (I := ThreeModel) (S.metric a) x A B) (Ici a) a) := by
   have han : a ≤ (⌈b⌉₊ : ℕ) := hab.le.trans (Nat.le_ceil b)
   set j₀ := (O.history ⌈b⌉₊).activeStage (timeIn O ⌈b⌉₊ ha han) with hj₀
   have hpost : postStage O a = (O.history ⌈b⌉₊).stage j₀ :=
@@ -251,7 +251,7 @@ theorem exists_stageFlow_right_of_no_event (O : ObservationTower P g) {a b : ℝ
   · intro s hs x A B
     have hd := (hS.equation ⟨s, hreg hs⟩ x A B).hasDerivAt (D.regular_mem_nhds (hreg hs))
     have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt s x A B =
-        ricciTensor (I := ThreeModel) (S.base.metric s) x A B :=
+        ricciTensor (I := ThreeModel) (S.metric s) x A B :=
       DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
     rw [hric] at hd
     exact hd

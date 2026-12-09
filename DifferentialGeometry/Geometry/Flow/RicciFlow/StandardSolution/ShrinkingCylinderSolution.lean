@@ -55,9 +55,8 @@ theorem shrinkingCylinderMetric_affine {t : ℝ} (ht : t < 1) :
   ring
 
 def shrinkingCylinderSolutionOn :
-    SolutionOn (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ)
-      (RealTimeInterval.closedOpen 0 1 (by norm_num)) where
-  base := { metric := shrinkingCylinderMetric (E := E) }
+    SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ) :=
+  { metric := shrinkingCylinderMetric (E := E) }
 
 theorem shrinkingCylinderMetric_complete (t : ℝ) :
     RiemannianMetricComplete (shrinkingCylinderMetric (E := E) t) := by
@@ -84,10 +83,10 @@ theorem shrinkingCylinderMetric_scalar_zero (x : Metric.sphere (0 : E) 1 × ℝ)
   norm_num
 
 theorem shrinkingCylinderSolutionOn_initial_complete :
-    (shrinkingCylinderSolutionOn (E := E)).base.metric 0 =
+    (shrinkingCylinderSolutionOn (E := E)).metric 0 =
         roundCylinderMetric (E := E) (n := 2) ∧
       ∀ t ∈ (RealTimeInterval.closedOpen 0 1 (by norm_num)).carrier,
-        RiemannianMetricComplete ((shrinkingCylinderSolutionOn (E := E)).base.metric t) := by
+        RiemannianMetricComplete ((shrinkingCylinderSolutionOn (E := E)).metric t) := by
   constructor
   · exact shrinkingCylinderMetric_zero
   · intro t _ht

@@ -224,20 +224,20 @@ theorem exists_subseq_forall_depthExtendable_of_localEventSlab
         (tr : BackwardPointTrace (Hs n) j'.castSucc ((Hs n).activeStage (ts n)) hjσ x₁),
       ∀ (h1 : (Hs n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Hs n).activeStage (Tn n)) (w : ((Hs n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Hs n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Hs n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
               ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
                 ((Hs n).activeStage_mono (hsT n))) (ys n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Hs n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Hs n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Hs n).event j').incoming.flow.scalar v w →
-        ∀ x ∈ riemannianBallOf (((Hs n).event j').incoming.flow.base.metric v) w
+        ∀ x ∈ riemannianBallOf (((Hs n).event j').incoming.flow.metric v) w
             (Rad / Real.sqrt (((Hs n).event j').incoming.flow.scalar v w)),
         ∀ τ : ℝ, v - B / ((Hs n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
           (Hs n).time j'.castSucc < τ →
-          riemannianEDistOf (((Hs n).event j').incoming.flow.base.metric τ)
+          riemannianEDistOf (((Hs n).event j').incoming.flow.metric τ)
               ((seedTrace n).point j'.castSucc h1 h2) x ≤
             riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
                 ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
@@ -255,18 +255,18 @@ theorem exists_subseq_forall_depthExtendable_of_localEventSlab
         (tr : BackwardPointTrace (Hs n) j'.castSucc ((Hs n).activeStage (ts n)) hjσ x₁),
       ∀ (h1 : (Hs n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Hs n).activeStage (Tn n)) (w : ((Hs n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Hs n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Hs n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
               ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
                 ((Hs n).activeStage_mono (hsT n))) (ys n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Hs n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Hs n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Hs n).event j').incoming.flow.scalar v w →
         ∀ (i : Fin (Hs n).eventCount) (first : Fin ((Hs n).eventCount + 1))
           (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-        ∀ z ∈ riemannianBallOf (((Hs n).event j').incoming.flow.base.metric v) w
+        ∀ z ∈ riemannianBallOf (((Hs n).event j').incoming.flow.metric v) w
             (Rad / Real.sqrt (((Hs n).event j').incoming.flow.scalar v w)),
         ∀ Btr : BackwardPointTrace (Hs n) first j'.castSucc (hf.trans hij.le) z,
         ∀ v' ∈ Ioo ((Hs n).time i.castSucc) ((Hs n).time i.succ),
@@ -276,7 +276,7 @@ theorem exists_subseq_forall_depthExtendable_of_localEventSlab
         4 * R n < ((Hs n).event i).incoming.flow.scalar v' (Btr.point i.castSucc hf hij.le) →
         ∀ (h1' : (Hs n).activeStage (aSeed n) ≤ i.castSucc)
           (h2' : i.castSucc ≤ (Hs n).activeStage (Tn n)),
-          riemannianEDistOf (((Hs n).event i).incoming.flow.base.metric v')
+          riemannianEDistOf (((Hs n).event i).incoming.flow.metric v')
               ((seedTrace n).point i.castSucc h1' h2') (Btr.point i.castSucc hf hij.le) ≤
             riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
                 ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))

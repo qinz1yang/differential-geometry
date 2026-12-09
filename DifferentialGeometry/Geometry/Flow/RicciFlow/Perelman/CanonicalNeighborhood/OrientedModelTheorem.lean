@@ -25,9 +25,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] {D : RealTimeInterval}
 
 structure OrientedBadPointSelected (orient : OrientationDatum I) (eps kappa : Real)
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (T depth : Real) (xhat : M) (that : Real) (x : M) (t : Real) : Prop where
-  bad : ¬ IsOrientedGoodPoint (I := I) orient eps kappa S x t
+  bad : ¬ IsOrientedGoodPoint (I := I) orient eps kappa S D x t
   scalar_pos : 0 < S.scalar t x
   scalar_ge : S.scalar that xhat ≤ S.scalar t x
   time_le : t ≤ that
@@ -37,21 +37,21 @@ structure OrientedBadPointSelected (orient : OrientationDatum I) (eps kappa : Re
   window_subset : Set.Icc (t - depth / S.scalar t x) t ⊆ Set.Icc (0 : Real) T
   higher_curvature_good : ∀ (y : M) (s : Real),
     s ∈ Set.Icc (t - depth / S.scalar t x) t → 2 * S.scalar t x ≤ S.scalar s y →
-      IsOrientedGoodPoint (I := I) orient eps kappa S y s
+      IsOrientedGoodPoint (I := I) orient eps kappa S D y s
 
 theorem OrientedBadPointSelected.higher_curvature_isGoodPoint
     {orient : OrientationDatum I} {eps kappa T depth that t : Real}
-    {S : SolutionOn (I := I) (M := M) D} {xhat x : M}
-    (h : OrientedBadPointSelected orient eps kappa S T depth xhat that x t)
+    {S : SolutionFamily (I := I) (M := M)} {xhat x : M}
+    (h : OrientedBadPointSelected orient eps kappa S D T depth xhat that x t)
     {y : M} {s : Real} (hs : s ∈ Set.Icc (t - depth / S.scalar t x) t)
     (hR : 2 * S.scalar t x ≤ S.scalar s y) :
-    IsGoodPoint.{u, uE, uH} (I := I) eps kappa S y s :=
+    IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D y s :=
   isGoodPoint_of_isOrientedGoodPoint (h.higher_curvature_good y s hs hR)
 
 theorem orientedBadPointSelected_trivial_iff
-    {eps kappa T depth that t : Real} {S : SolutionOn (I := I) (M := M) D} {xhat x : M} :
-    OrientedBadPointSelected (trivialOrientationDatum I) eps kappa S T depth xhat that x t ↔
-      BadPointSelected (I := I) eps kappa S T depth xhat that x t := by
+    {eps kappa T depth that t : Real} {S : SolutionFamily (I := I) (M := M)} {xhat x : M} :
+    OrientedBadPointSelected (trivialOrientationDatum I) eps kappa S D T depth xhat that x t ↔
+      BadPointSelected (I := I) eps kappa S D T depth xhat that x t := by
   constructor
   · intro h
     exact ⟨fun hg => h.bad (isOrientedGoodPoint_trivialOrientationDatum_iff.2 hg),
@@ -64,19 +64,19 @@ theorem orientedBadPointSelected_trivial_iff
         isOrientedGoodPoint_trivialOrientationDatum_iff.2 (h.higher_curvature_good y s hs hR)⟩
 
 private theorem exists_orientedBadPoint_of_floor_weight
-    {orient : OrientationDatum I} {S : SolutionOn (I := I) (M := M) D}
+    {orient : OrientationDatum I} {S : SolutionFamily (I := I) (M := M)}
     {eps kappa T K depth : Real} (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K) :
     ∀ (n : ℕ) (y : M) (s : Real), ⌊K / S.scalar s y⌋₊ = n →
-      (¬ IsOrientedGoodPoint (I := I) orient eps kappa S y s) →
+      (¬ IsOrientedGoodPoint (I := I) orient eps kappa S D y s) →
       0 < S.scalar s y → s ≤ T → 0 ≤ s - 2 * depth / S.scalar s y →
       ∃ (x : M) (t : Real),
-        (¬ IsOrientedGoodPoint (I := I) orient eps kappa S x t) ∧ 0 < S.scalar t x ∧
+        (¬ IsOrientedGoodPoint (I := I) orient eps kappa S D x t) ∧ 0 < S.scalar t x ∧
           S.scalar s y ≤ S.scalar t x ∧ t ≤ s ∧
           s - 2 * depth / S.scalar s y ≤ t - depth / S.scalar t x ∧
           ∀ (y' : M) (s' : Real), s' ∈ Set.Icc (t - depth / S.scalar t x) t →
             2 * S.scalar t x ≤ S.scalar s' y' →
-              IsOrientedGoodPoint (I := I) orient eps kappa S y' s' := by
+              IsOrientedGoodPoint (I := I) orient eps kappa S D y' s' := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -85,7 +85,7 @@ private theorem exists_orientedBadPoint_of_floor_weight
   have hdouble : 2 * depth / S.scalar s y = 2 * (depth / S.scalar s y) := by ring
   by_cases hex : ∃ (y' : M) (s' : Real), s' ∈ Set.Icc (s - depth / S.scalar s y) s ∧
       2 * S.scalar s y ≤ S.scalar s' y' ∧
-      ¬ IsOrientedGoodPoint (I := I) orient eps kappa S y' s'
+      ¬ IsOrientedGoodPoint (I := I) orient eps kappa S D y' s'
   · obtain ⟨y', s', hs'mem, hR2, hbad'⟩ := hex
     have hR' : 0 < S.scalar s' y' := lt_of_lt_of_le (by linarith) hR2
     have hnn' : (0 : Real) ≤ 2 * depth / S.scalar s' y' :=
@@ -115,14 +115,14 @@ private theorem exists_orientedBadPoint_of_floor_weight
     exact hex ⟨y', s', hs', hRy', hcon⟩
 
 theorem exists_orientedBadPointSelected
-    {orient : OrientationDatum I} {S : SolutionOn (I := I) (M := M) D}
+    {orient : OrientationDatum I} {S : SolutionFamily (I := I) (M := M)}
     {eps kappa T K depth : Real} (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K)
     {xhat : M} {that : Real} (hthat : 1 ≤ that) (hthatT : that ≤ T)
     (hQhat : 0 < S.scalar that xhat) (hdepthQ : depth ≤ S.scalar that xhat / 4)
-    (hbad : ¬ IsOrientedGoodPoint (I := I) orient eps kappa S xhat that) :
+    (hbad : ¬ IsOrientedGoodPoint (I := I) orient eps kappa S D xhat that) :
     ∃ (x : M) (t : Real),
-      OrientedBadPointSelected orient eps kappa S T depth xhat that x t := by
+      OrientedBadPointSelected orient eps kappa S D T depth xhat that x t := by
   have hhalf : 2 * depth / S.scalar that xhat ≤ 1 / 2 := by
     rw [div_le_iff₀ hQhat]
     linarith
@@ -155,19 +155,19 @@ end PerFlow
 theorem eventually_exists_orientedBadPointSelected
     {Mi : ℕ → Type u} [∀ i, TopologicalSpace (Mi i)] [∀ i, ChartedSpace H (Mi i)]
     [∀ i, IsManifold I ∞ (Mi i)] [∀ i, IsManifold I 1 (Mi i)]
-    {Di : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := I) (M := Mi i) (Di i)}
+    {Di : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := I) (M := Mi i)}
     {orient : OrientationDatum I} {eps kappa : Real} {T K : ℕ → Real}
     (hK : ∀ (i : ℕ) (y : Mi i) (s : Real),
       s ∈ Set.Icc (0 : Real) (T i) → (S i).scalar s y ≤ K i)
     {xhat : ∀ i, Mi i} {that : ℕ → Real}
     (hthat : ∀ i, 1 ≤ that i) (hthatT : ∀ i, that i ≤ T i)
-    (hbad : ∀ i, ¬ IsOrientedGoodPoint (I := I) orient eps kappa (S i) (xhat i) (that i))
+    (hbad : ∀ i, ¬ IsOrientedGoodPoint (I := I) orient eps kappa (S i) (Di i) (xhat i) (that i))
     (hQhat : Filter.Tendsto (fun i => (S i).scalar (that i) (xhat i))
       Filter.atTop Filter.atTop) :
     Filter.Tendsto (fun i => selectionDepth ((S i).scalar (that i) (xhat i)))
         Filter.atTop Filter.atTop ∧
       ∀ᶠ i in Filter.atTop, ∃ (x : Mi i) (t : Real),
-        OrientedBadPointSelected orient eps kappa (S i) (T i)
+        OrientedBadPointSelected orient eps kappa (S i) (Di i) (T i)
           (selectionDepth ((S i).scalar (that i) (xhat i))) (xhat i) (that i) x t := by
   refine ⟨tendsto_selectionDepth hQhat, ?_⟩
   filter_upwards [hQhat.eventually_gt_atTop 0] with i hi
@@ -184,10 +184,10 @@ def OrientedModelRadiusWorks (I : ModelWithCorners Real E H)
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
     (T : Real) (hT : (0 : Real) < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
+    (S : SolutionFamily (I := I) (M := M)),
     ModelFlowHypotheses (I := I) kappa sigma Phi T hT S →
     ∀ (x0 : M) (t0 : Real), 1 ≤ t0 → t0 < T → (r0 ^ 2)⁻¹ ≤ S.scalar t0 x0 →
-      IsOrientedGoodPoint.{u, uE, uH} (I := I) orient eps kappa S x0 t0
+      IsOrientedGoodPoint.{u, uE, uH} (I := I) orient eps kappa S (RealTimeInterval.closedOpen 0 T hT) x0 t0
 
 theorem modelRadiusWorks_of_oriented
     {eps kappa sigma : Real} {Phi : Real → Real} {orient : OrientationDatum I} {r0 : Real}
@@ -213,18 +213,17 @@ def OrientedSelectedSequenceEventuallyGood (I : ModelWithCorners Real E H)
     [∀ i, IsManifold I ∞ (Mi i)] [∀ i, IsManifold I 1 (Mi i)]
     [∀ i, T2Space (Mi i)] [∀ i, SigmaCompactSpace (Mi i)]
     (T : ℕ → Real) (hT : ∀ i, (0 : Real) < T i)
-    (S : ∀ i, SolutionOn (I := I) (M := Mi i)
-      (RealTimeInterval.closedOpen 0 (T i) (hT i))),
+    (S : ∀ i, SolutionFamily (I := I) (M := Mi i)),
     0 < eps → eps < 1 → 0 < kappa → 0 < sigma →
     Module.finrank Real E = 3 → DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
     (∀ i, ModelFlowHypotheses (I := I) kappa sigma Phi (T i) (hT i) (S i)) →
     ∀ (Tsel : ℕ → Real), (∀ i, Tsel i < T i) →
     ∀ (depth : ℕ → Real) (xhat : ∀ i, Mi i) (that : ℕ → Real) (x : ∀ i, Mi i) (t : ℕ → Real),
-    (∀ᶠ i in Filter.atTop, OrientedBadPointSelected (I := I) orient eps kappa (S i) (Tsel i) (depth i)
+    (∀ᶠ i in Filter.atTop, OrientedBadPointSelected (I := I) orient eps kappa (S i) (RealTimeInterval.closedOpen 0 (T i) (hT i)) (Tsel i) (depth i)
       (xhat i) (that i) (x i) (t i)) →
     Filter.Tendsto depth Filter.atTop Filter.atTop →
     Filter.Tendsto (fun i => (S i).scalar (t i) (x i)) Filter.atTop Filter.atTop →
-    ∀ᶠ i in Filter.atTop, IsOrientedGoodPoint (I := I) orient eps kappa (S i) (x i) (t i)
+    ∀ᶠ i in Filter.atTop, IsOrientedGoodPoint (I := I) orient eps kappa (S i) (RealTimeInterval.closedOpen 0 (T i) (hT i)) (x i) (t i)
 
 theorem orientedSelectedSequenceEventuallyGood_trivial_iff
     {eps kappa sigma : Real} {Phi : Real → Real} :
@@ -257,14 +256,14 @@ private structure OrientedModelTheoremCounterexample (I : ModelWithCorners Real 
   [sigmaCompact : SigmaCompactSpace M]
   T : Real
   hT : (0 : Real) < T
-  S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)
+  S : SolutionFamily (I := I) (M := M)
   hyp : ModelFlowHypotheses (I := I) kappa sigma Phi T hT S
   x0 : M
   t0 : Real
   one_le_t0 : 1 ≤ t0
   t0_lt_T : t0 < T
   scalar_ge : (r0 ^ 2)⁻¹ ≤ S.scalar t0 x0
-  bad : ¬ IsOrientedGoodPoint.{u, uE, uH} (I := I) orient eps kappa S x0 t0
+  bad : ¬ IsOrientedGoodPoint.{u, uE, uH} (I := I) orient eps kappa S (RealTimeInterval.closedOpen 0 T hT) x0 t0
 
 private theorem nonempty_orientedModelTheoremCounterexample_of_not_orientedModelRadiusWorks
     {eps kappa sigma : Real} {Phi : Real → Real} {orient : OrientationDatum I} {r0 : Real}
@@ -354,22 +353,22 @@ theorem exists_orientedModelRadius_of_selectedSequenceEventuallyGood
       (that := fun i => (hCE i).t0) (fun i => (hCE i).one_le_t0) (fun _ => le_rfl)
       (fun i => (hCE i).bad) hQhat
   have hchoice : ∀ i : ℕ, ∃ (y : (hCE i).M) (s : Real),
-      (∃ (y' : (hCE i).M) (s' : Real), OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S)
+      (∃ (y' : (hCE i).M) (s' : Real), OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S) (RealTimeInterval.closedOpen 0 ((hCE i).T) ((hCE i).hT))
           ((hCE i).t0) (selectionDepth ((hCE i).S.scalar ((hCE i).t0) ((hCE i).x0)))
           ((hCE i).x0) ((hCE i).t0) y' s') →
-        OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S) ((hCE i).t0)
+        OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S) (RealTimeInterval.closedOpen 0 ((hCE i).T) ((hCE i).hT)) ((hCE i).t0)
           (selectionDepth ((hCE i).S.scalar ((hCE i).t0) ((hCE i).x0)))
           ((hCE i).x0) ((hCE i).t0) y s := by
     intro i
     by_cases h : ∃ (y' : (hCE i).M) (s' : Real), OrientedBadPointSelected (I := I) orient eps kappa
-        ((hCE i).S) ((hCE i).t0)
+        ((hCE i).S) (RealTimeInterval.closedOpen 0 ((hCE i).T) ((hCE i).hT)) ((hCE i).t0)
         (selectionDepth ((hCE i).S.scalar ((hCE i).t0) ((hCE i).x0)))
         ((hCE i).x0) ((hCE i).t0) y' s'
     · obtain ⟨y, s, hy⟩ := h
       exact ⟨y, s, fun _ => hy⟩
     · exact ⟨(hCE i).x0, 0, fun h' => absurd h' h⟩
   choose xsel tsel hxsel using hchoice
-  have hsel : ∀ᶠ i in Filter.atTop, OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S)
+  have hsel : ∀ᶠ i in Filter.atTop, OrientedBadPointSelected (I := I) orient eps kappa ((hCE i).S) (RealTimeInterval.closedOpen 0 ((hCE i).T) ((hCE i).hT))
       ((hCE i).t0) (selectionDepth ((hCE i).S.scalar ((hCE i).t0) ((hCE i).x0)))
       ((hCE i).x0) ((hCE i).t0) (xsel i) (tsel i) := by
     filter_upwards [hev] with i hi

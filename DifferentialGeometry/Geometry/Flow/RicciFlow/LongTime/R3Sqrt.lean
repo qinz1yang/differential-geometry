@@ -33,27 +33,27 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem defectJet0_apply {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := M) D)
+theorem defectJet0_apply (S : SolutionFamily (I := 𝓡 3) (M := M))
     (h : SmoothRiemannianMetric (𝓡 3) M) (r : ℝ) (x : M) (slots : Fin 2 → TangentSpace (𝓡 3) x) :
     defectJet S h 0 r x slots =
-      (S.base.metric r).inner x (slots 0) (slots 1) +
-        2 * r * ricciTensor (S.base.metric r) x (slots 0) (slots 1) := by
-  have e1 : CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.base.metric r) h 0 x slots =
-      (S.base.metric r).inner x (slots 0) (slots 1) := by
+      (S.metric r).inner x (slots 0) (slots 1) +
+        2 * r * ricciTensor (S.metric r) x (slots 0) (slots 1) := by
+  have e1 : CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots =
+      (S.metric r).inner x (slots 0) (slots 1) := by
     simp [CheegerGromovCompactness.metricCovDeriv, Tensor0SBundle.metricTensorField]
-  have e2 : nablaRicReal (I := 𝓡 3) (fun _ s => S.base.metric s) h 0 0 r x slots =
-      ricciTensor (S.base.metric r) x (slots 0) (slots 1) := by
+  have e2 : nablaRicReal (I := 𝓡 3) (fun _ s => S.metric s) h 0 0 r x slots =
+      ricciTensor (S.metric r) x (slots 0) (slots 1) := by
     rw [← metricRicciAt_apply_eq_ricciTensor]
     unfold nablaRicReal ricCovTower
     have hv : vec2 (slots 0) (slots 1) = slots := by
       funext a; fin_cases a <;> rfl
     rw [hv]
     change ((CovariantDerivative.ricciSection (I := 𝓡 3) (M := M)
-      (leviCivitaConnection (S.base.metric r)) _ x).domDomCongr (acEquiv 0)) slots = _
+      (leviCivitaConnection (S.metric r)) _ x).domDomCongr (acEquiv 0)) slots = _
     rw [CovariantDerivative.ricciSection_apply]
     rfl
-  have e3 : defectJet S h 0 r x slots = CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.base.metric r) h 0 x slots +
-      (2 * r) * nablaRicReal (I := 𝓡 3) (fun _ s => S.base.metric s) h 0 0 r x slots := rfl
+  have e3 : defectJet S h 0 r x slots = CheegerGromovCompactness.metricCovDeriv (I := 𝓡 3) (S.metric r) h 0 x slots +
+      (2 * r) * nablaRicReal (I := 𝓡 3) (fun _ s => S.metric s) h 0 0 r x slots := rfl
   rw [e3, e1, e2]
 
 end DifferentialGeometry.RicciFlow.LongTime
@@ -77,10 +77,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem sqrt_normSq0S_defect0_le {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := M) D)
+theorem sqrt_normSq0S_defect0_le (S : SolutionFamily (I := 𝓡 3) (M := M))
     (h : SmoothRiemannianMetric (𝓡 3) M) (r : ℝ) (x : M) {c : ℝ} (hc : 0 ≤ c)
     (hq : ∀ w : TangentSpace (𝓡 3) x,
-      |(S.base.metric r).inner x w w + 2 * r * ricciTensor (S.base.metric r) x w w| ≤
+      |(S.metric r).inner x w w + 2 * r * ricciTensor (S.metric r) x w w| ≤
         c * h.inner x w w) :
     Real.sqrt (normSq0S h x 2 (defectJet S h 0 r x)) ≤ 3 * c := by
   classical
@@ -110,13 +110,13 @@ theorem sqrt_normSq0S_defect0_le {D : RealTimeInterval} (S : SolutionOn (I := �
     OrthonormalBasis.coe_mk hon hsp
   let B : LinearMap.BilinForm ℝ (TangentSpace (𝓡 3) x) :=
     LinearMap.mk₂ ℝ
-      (fun v w => (S.base.metric r).inner x v w + 2 * r * ricciTensor (S.base.metric r) x v w)
+      (fun v w => (S.metric r).inner x v w + 2 * r * ricciTensor (S.metric r) x v w)
       (fun v v' w => by simp only [map_add, add_apply]; ring)
       (fun a v w => by simp only [map_smul, smul_apply, smul_eq_mul]; ring)
       (fun v w w' => by simp only [map_add]; ring)
       (fun a v w => by simp only [map_smul]; ring)
-  have hp := fun v w : TangentSpace (𝓡 3) x => (S.base.metric r).symm x v w
-  have hR := fun v w : TangentSpace (𝓡 3) x => ricciTensor_symm (S.base.metric r) x v w
+  have hp := fun v w : TangentSpace (𝓡 3) x => (S.metric r).symm x v w
+  have hR := fun v w : TangentSpace (𝓡 3) x => ricciTensor_symm (S.metric r) x v w
   have hBs : LinearMap.BilinForm.IsSymm B := by
     refine ⟨fun v w => ?_⟩
     simp only [B, LinearMap.mk₂_apply]
@@ -130,8 +130,8 @@ theorem sqrt_normSq0S_defect0_le {D : RealTimeInterval} (S : SolutionOn (I := �
         B (basis (slots 0)) (basis (slots 1)) := by
     intro slots
     rw [component0S_apply, defectJet0_apply]
-    change (S.base.metric r).inner x (basis (slots 0)) (basis (slots 1)) +
-      2 * r * ricciTensor (S.base.metric r) x (basis (slots 0)) (basis (slots 1)) =
+    change (S.metric r).inner x (basis (slots 0)) (basis (slots 1)) +
+      2 * r * ricciTensor (S.metric r) x (basis (slots 0)) (basis (slots 1)) =
       B (basis (slots 0)) (basis (slots 1))
     simp only [B, LinearMap.mk₂_apply]
   have hdouble : (∑ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace (𝓡 3) x)),

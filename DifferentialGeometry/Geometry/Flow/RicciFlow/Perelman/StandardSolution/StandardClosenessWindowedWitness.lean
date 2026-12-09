@@ -35,44 +35,44 @@ theorem eventually_orientedWitness_of_strict_standard_witness
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T T' : ℕ → ℝ} (hT' : ∀ n, 0 ≤ T' n)
-    (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D)
-      (RealTimeInterval.closed 0 (T' n) (hT' n)))
-    (hS : ∀ n, IsSolutionOn (S n)) (hT0 : ∀ n, 0 ≤ T n) (hTμ : ∀ n, T n + μ ≤ T' n)
+    (S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D))
+    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed 0 (T' n) (hT' n))) (hT0 : ∀ n, 0 ≤ T n) (hTμ : ∀ n, T n + μ ≤ T' n)
     (hT'Θ : ∀ n, T' n ≤ Θ)
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T' n), ∀ i ≤ p,
-      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
+      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     (hT : Tendsto T atTop (𝓝 T₀)) {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D}
     (hz : Tendsto z atTop (𝓝 z₀))
     (hT₀mem : T₀ ∈ Q'.val.domain)
     (W : WindowedModelWitness δ standardModelKappa
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem) z₀.val 0)
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
+      (parabolicInterval (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos) T₀ 1 hT₀mem) z₀.val 0)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder δ → ∀ s ∈ Icc (-modelDepth δ) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius δ),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius δ),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
-          (W.model.S.base.metric s) (W.model.S.base.metric s) y < δ)
-    (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+          (W.model.S.metric s) (W.model.S.metric s) y < δ)
+    (hU : W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace))
     (hO : ∀ o : TangentOrientationSection (standardCapWindow D),
       ∃ oN : TangentOrientationSection W.model.M,
         ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
           ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (W.toRestrictOpen hU).embedding y),
             PreservesTangentOrientationAt oN o (W.toRestrictOpen hU).embedding y hf)
-    (hmargin : 4 * (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
+    (hmargin : 4 * (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos).scalar 0
       z₀.val)⁻¹ ≤ T₀) :
     ∀ᶠ n in atTop, ∀ o : TangentOrientationSection (standardCapWindow D),
-      OrientedWitness (S n) o δ standardModelKappa (z n) (T n) := by
+      OrientedWitness (S n) (RealTimeInterval.closed 0 (T' n) (hT' n)) o δ standardModelKappa (z n) (T n) := by
   have hT₀μ : T₀ + μ ≤ Θ :=
     le_of_tendsto' (hT.add_const μ) fun n => (hTμ n).trans (hT'Θ n)
   have hR := W.scalar_pos
   obtain ⟨b, hbdef⟩ : ∃ b : ℝ, b = 2 * (δ *
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 z₀.val)⁻¹ :=
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos).scalar 0 z₀.val)⁻¹ :=
     ⟨_, rfl⟩
-  have hw0 : 0 < (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
+  have hw0 : 0 < (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos).scalar 0
       z₀.val)⁻¹ := inv_pos.mpr (mul_pos hδ hR)
   have hbT : b < T₀ := by linarith only [hw0, hbdef, hmargin]
-  have hwb : (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
+  have hwb : (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos).scalar 0
       z₀.val)⁻¹ < b := by linarith only [hw0, hbdef]
   have hbμ : -b ≤ μ := by linarith only [hw0, hbdef, hμ]
   have hcarP : (RealTimeInterval.closed (-b) μ hbμ).carrier ⊆
@@ -97,28 +97,28 @@ theorem eventually_orientedWitness_of_strict_standard_witness
     exact ⟨by linarith only [hbT, hs'.1],
       (ENNReal.ofReal_lt_one.mpr
         (by linarith only [hT₀μ, hΘ, hs'.2])).trans_eq Q'.lifetime_eq_one.symm⟩
-  have hP : IsSolutionOn (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem) :=
+  have hP : IsSolutionOn (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos) _ :=
     parabolicSolution_isSolutionOn _ Q'.val.isSolutionOn T₀ 1 one_pos hT₀mem
   have hS₀ : IsSolutionOn ((solutionOnRestrictOpen
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
-      (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)) :=
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
+      (standardCapWindow D))) _ :=
     isSolutionOn_timeRestrict (isSolutionOn_restrictOpen _ hP _) hcarP hregP
-  have hRs : (solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
+  have hRs : (solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
       (standardCapWindow D)).scalar 0 z₀ =
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 z₀.val :=
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos).scalar 0 z₀.val :=
     scalar_restrictOpen _ _ 0 z₀
   have htime : (0 : ℝ) ∈ (RealTimeInterval.closed (-b) μ hbμ).carrier :=
     show (0 : ℝ) ∈ Icc (-b) μ from ⟨by linarith only [hw0, hbdef], hμ.le⟩
   have hwinR : Icc (0 - (δ * (solutionOnRestrictOpen
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
       (standardCapWindow D)).scalar 0 z₀)⁻¹) 0 ⊆
         (RealTimeInterval.closed (-b) μ hbμ).carrier := by
     rw [hRs]
     intro u hu
     exact ⟨by linarith only [hu.1, hwb], hu.2.trans hμ.le⟩
   have hwindow : Icc (0 - (δ * ((solutionOnRestrictOpen
-      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
-      (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)).scalar 0 z₀)⁻¹)
+      (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
+      (standardCapWindow D))).scalar 0 z₀)⁻¹)
       0 ⊆ (RealTimeInterval.closed (-b) μ hbμ).regular := by
     rw [scalar_timeRestrict, hRs]
     intro u hu
@@ -141,17 +141,14 @@ theorem eventually_orientedWitness_of_strict_standard_witness
     change parabolicTime (T n) 1 s ∈ Ioo 0 (T' n)
     simp only [parabolicTime, div_one]
     exact ⟨by linarith only [hbn, hs'.1], by linarith only [hs'.2, hTμ n]⟩
-  let S' : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D)
-      (RealTimeInterval.closed (-b) μ hbμ) := fun n =>
+  let S' : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D) := fun n =>
     if h : b ≤ T n then
-      (parabolicSolution (S n) (T n) 1 one_pos (hTn n)).timeRestrict
-        (RealTimeInterval.closed (-b) μ hbμ)
-    else (solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
-      (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)
+      (parabolicSolution (S n) (T n) 1 one_pos)
+    else (solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
+      (standardCapWindow D))
   have hS'pos : ∀ n, b ≤ T n → S' n =
-      (parabolicSolution (S n) (T n) 1 one_pos (hTn n)).timeRestrict
-        (RealTimeInterval.closed (-b) μ hbμ) := fun n h => dite_eq_left h
-  have hS' : ∀ n, IsSolutionOn (S' n) := by
+      (parabolicSolution (S n) (T n) 1 one_pos) := fun n h => dite_eq_left h
+  have hS' : ∀ n, IsSolutionOn (S' n) (RealTimeInterval.closed (-b) μ hbμ) := by
     intro n
     by_cases h : b ≤ T n
     · rw [hS'pos n h]
@@ -163,43 +160,42 @@ theorem eventually_orientedWitness_of_strict_standard_witness
   have hbev : ∀ᶠ n in atTop, b ≤ T n :=
     (hT.eventually (Ioi_mem_nhds hbT)).mono fun n h => le_of_lt h
   have hclose' : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n + μ), ∀ i ≤ p,
-      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
+      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e :=
     fun p e he => (hclose p e he).mono fun n hn τ hτ => hn τ ⟨hτ.1, hτ.2.trans (hTμ n)⟩
   have hL5 := StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
     (T₀ := T₀ + μ) hΘ (show 0 < T₀ - b by linarith only [hbT]) hQ
     (T := fun n => T n + μ) (fun n => (hTμ n).trans (hT'Θ n)) (hT.add_const μ)
-    (g := fun n τ => (S n).base.metric τ) hclose' (J := Icc (T₀ - b) (T₀ + μ)) subset_rfl
+    (g := fun n τ => (S n).metric τ) hclose' (J := Icc (T₀ - b) (T₀ + μ)) subset_rfl
   have hconv : ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
       ∀ᶠ n in atTop, ∀ τ ∈ (RealTimeInterval.closed (-b) μ hbμ).carrier,
-        metricDerivNormSupOn K p ((S' n).base.metric τ)
-          (((solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
-            (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)).base.metric
+        metricDerivNormSupOn K p ((S' n).metric τ)
+          (((solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos)
+            (standardCapWindow D))).metric
               τ) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
     intro K hK p e he
     filter_upwards [hL5 K hK p e he, hbev] with n hn hbn τ hτ
     have hτ' : τ ∈ Icc (-b) μ := hτ
-    have e1 : (S' n).base.metric τ =
-        (S n).base.metric ((T₀ + τ) + ((T n + μ) - (T₀ + μ))) := by
+    have e1 : (S' n).metric τ =
+        (S n).metric ((T₀ + τ) + ((T n + μ) - (T₀ + μ))) := by
       rw [hS'pos n hbn]
-      change scaleMetric 1 one_pos ((S n).base.metric (parabolicTime (T n) 1 τ)) = _
+      change scaleMetric 1 one_pos ((S n).metric (parabolicTime (T n) 1 τ)) = _
       rw [scaleMetric_one_eq]
       congr 1
       simp only [parabolicTime, div_one]
       ring
     have e2 : ((solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos
-        hT₀mem) (standardCapWindow D)).timeRestrict
-          (RealTimeInterval.closed (-b) μ hbμ)).base.metric τ =
+        ) (standardCapWindow D))).metric τ =
         (Q'.val.metric (T₀ + τ)).restrictOpen (standardCapWindow D) := by
-      change (scaleMetric 1 one_pos (Q'.val.toSolutionOn.base.metric
+      change (scaleMetric 1 one_pos (Q'.val.toSolutionOn.metric
         (parabolicTime T₀ 1 τ))).restrictOpen _ = _
       rw [scaleMetric_one_eq]
       simp only [parabolicTime, div_one]
       rfl
     rw [e1, e2]
     exact hn (T₀ + τ) ⟨by linarith only [hτ'.1], by linarith only [hτ'.2]⟩
-  have hscalar := SolutionOn.tendsto_scalar_of_metricDerivNormSupOn
+  have hscalar := SolutionFamily.tendsto_scalar_of_metricDerivNormSupOn
     (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv htime hz
   have hL4 := ((W.toRestrictOpen hU).timeRestrict (RealTimeInterval.closed (-b) μ hbμ) htime
     hwinR).eventually_strict_of_tendsto_flows hS₀ hS' hwindow
@@ -209,7 +205,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
   obtain ⟨-, W', horient, -⟩ := hn
   obtain ⟨oN'', hO''⟩ := hO o
   obtain ⟨oN', hO'⟩ := horient o oN'' hO''
-  have hw : OrientedWitness (S' n) o δ standardModelKappa (z n) 0 := ⟨W', oN', hO'⟩
+  have hw : OrientedWitness (S' n) _ o δ standardModelKappa (z n) 0 := ⟨W', oN', hO'⟩
   rw [hS'pos n hbn] at hw
   have hw3 := (orientedWitness_paraSolution_iff (S n) o one_pos (hTn n) 0 (z n) δ
     standardModelKappa).mp (orientedWitness_of_timeRestrict (hcarS n hbn) hw)
@@ -224,24 +220,23 @@ private theorem eventually_orientedWitness_of_standard_close
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T T' : ℕ → ℝ} (hT' : ∀ n, 0 ≤ T' n)
-    (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D)
-      (RealTimeInterval.closed 0 (T' n) (hT' n)))
-    (hS : ∀ n, IsSolutionOn (S n)) (hT0 : ∀ n, 0 ≤ T n) (hTμ : ∀ n, T n + μ ≤ T' n)
+    (S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := standardCapWindow D))
+    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed 0 (T' n) (hT' n))) (hT0 : ∀ n, 0 ≤ T n) (hTμ : ∀ n, T n + μ ≤ T' n)
     (hT'Θ : ∀ n, T' n ≤ Θ)
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T' n), ∀ i ≤ p,
-      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
+      ∀ v : standardCapWindow D, metricDerivNorm i ((S n).metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     (hT : Tendsto T atTop (𝓝 T₀)) {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D}
     (hz : Tendsto z atTop (𝓝 z₀))
     (hwit : ∀ o : TangentOrientationSection ThreeSpace,
-      OrientedWitness Q'.val.toSolutionOn o (δ / 4) standardModelKappa z₀.val T₀)
+      OrientedWitness Q'.val.toSolutionOn (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos) o (δ / 4) standardModelKappa z₀.val T₀)
     (hT₀ : 0 < T₀) (hR1 : 1 ≤ Q'.val.toSolutionOn.scalar T₀ z₀.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
       Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q'.val.metric T₀).inner y v v)
     (hz₀ : ‖z₀.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     ∀ᶠ n in atTop, ∀ o : TangentOrientationSection (standardCapWindow D),
-      OrientedWitness (S n) o δ standardModelKappa (z n) (T n) := by
+      OrientedWitness (S n) (RealTimeInterval.closed 0 (T' n) (hT' n)) o δ standardModelKappa (z n) (T n) := by
   have hT₀μ : T₀ + μ ≤ Θ :=
     le_of_tendsto' (hT.add_const μ) fun n => (hTμ n).trans (hT'Θ n)
   have hT₀1 : T₀ + μ < 1 := hT₀μ.trans_lt hΘ
@@ -259,15 +254,14 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
     ∃ τQ : ℝ, 0 < τQ ∧ ∀ (Θ r μ : ℝ), Θ < 1 → 0 < μ →
     ∃ (D : ℝ) (N : ℕ) (e : ℝ), r < D ∧ 0 < e ∧
     ∀ (Q : StandardSolution) (T T' : ℝ) (hT' : 0 ≤ T'), 0 ≤ T → T + μ ≤ T' → T' ≤ Θ →
-    ∀ (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-        (RealTimeInterval.closed 0 T' hT')), IsSolutionOn S →
+    ∀ (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T' hT') →
     (∀ τ ∈ Icc 0 T', ∀ i ≤ N, ∀ v : standardCapWindow D,
-      metricDerivNorm i (S.base.metric τ)
+      metricDerivNorm i (S.metric τ)
         ((Q.val.metric τ).restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ (o : TangentOrientationSection (standardCapWindow D)) (z : standardCapWindow D),
       ‖z.val‖ < r → τQ ≤ T * S.scalar T z →
-      OrientedWitness S o δ standardModelKappa z T := by
+      OrientedWitness S (RealTimeInterval.closed 0 T' hT') o δ standardModelKappa z T := by
   obtain ⟨τQ, hτQ1, hage⟩ :=
     StandardSolution.exists_oriented_witness_of_age (ε := δ / 4) (by positivity) (by linarith)
   refine ⟨τQ, by linarith, fun Θ r μ hΘ hμ => ?_⟩
@@ -293,15 +287,15 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
   refine ⟨D, ?_⟩
   by_contra hcon
   have hex : ∀ n : ℕ, ∃ (Q : StandardSolution) (T T' : ℝ) (hT' : 0 ≤ T'),
-      0 ≤ T ∧ T + μ ≤ T' ∧ T' ≤ Θ ∧ ∃ (S : SolutionOn (I := ThreeModel)
-        (M := standardCapWindow D) (RealTimeInterval.closed 0 T' hT')), IsSolutionOn S ∧
+      0 ≤ T ∧ T + μ ≤ T' ∧ T' ≤ Θ ∧ ∃ (S : SolutionFamily (I := ThreeModel)
+        (M := standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T' hT') ∧
       (∀ τ ∈ Icc 0 T', ∀ i ≤ n, ∀ v : standardCapWindow D,
-        metricDerivNorm i (S.base.metric τ)
+        metricDerivNorm i (S.metric τ)
           ((Q.val.metric τ).restrictOpen (standardCapWindow D))
           (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < 1 / ((n : ℝ) + 1)) ∧
       ∃ (o : TangentOrientationSection (standardCapWindow D)) (z : standardCapWindow D),
         ‖z.val‖ < r ∧ τQ ≤ T * S.scalar T z ∧
-          ¬ OrientedWitness S o δ standardModelKappa z T := by
+          ¬ OrientedWitness S (RealTimeInterval.closed 0 T' hT') o δ standardModelKappa z T := by
     intro n
     by_contra h
     refine hcon ⟨n, 1 / ((n : ℝ) + 1), hrD, by positivity, ?_⟩
@@ -322,7 +316,7 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
   have hzψ : Tendsto (fun n => z (φ (ρ n))) atTop (𝓝 z₀) :=
     tendsto_subtype_rng.mpr (((continuous_snd.tendsto p).comp hlim).comp hρ.tendsto_atTop)
   have hcloseψ := DifferentialGeometry.Geometry.Metric.eventually_forall_metricDerivNorm_lt_of_tendsto
-    (g := fun n τ => (S (φ (ρ n))).base.metric τ)
+    (g := fun n τ => (S (φ (ρ n))).metric τ)
     (h := fun n τ => ((Q (φ (ρ n))).val.metric τ).restrictOpen (standardCapWindow D))
     (A := fun n => Icc 0 (T' (φ (ρ n)))) (N := fun n => φ (ρ n))
     (ε := fun n => 1 / (((φ (ρ n) : ℕ) : ℝ) + 1)) hψ.tendsto_atTop
@@ -331,7 +325,7 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
   have hTΘ : ∀ n, T (φ (ρ n)) ∈ Icc 0 Θ :=
     fun n => ⟨hT0 _, by linarith [hTμ (φ (ρ n)), hT'Θ (φ (ρ n))]⟩
   have hscal := StandardSolution.tendsto_scalar_of_close hΘ (hQ' D) hTΘ hTψ
-    (g := fun n => (S (φ (ρ n))).base.metric (T (φ (ρ n))))
+    (g := fun n => (S (φ (ρ n))).metric (T (φ (ρ n))))
     (fun p e he => (hcloseψ p e he).mono fun n hn i hi v =>
       hn _ ⟨hT0 _, by linarith [hTμ (φ (ρ n))]⟩ i hi v) hzψ
   have hagelim : τQ ≤ p.1 * Q'.val.toSolutionOn.scalar p.1 z₀.val :=

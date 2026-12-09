@@ -54,14 +54,14 @@ theorem tensorFamily_normSq_continuousOn {r : ℕ} {J : Set ℝ} {g : ℝ → P.
 
 theorem ClosedSlab.riemannNorm_continuousOn {u v : ℝ} (G : P.ClosedSlab u v) :
     ContinuousOn (fun q : ℝ × P.Carrier =>
-      Real.sqrt (normSq0S (G.flow.base.metric q.1) q.2 4 (G.flow.base.rm04 q.1 q.2)))
+      Real.sqrt (normSq0S (G.flow.metric q.1) q.2 4 (G.flow.rm04 q.1 q.2)))
       (Icc u v ×ˢ univ) :=
   (P.tensorFamily_normSq_continuousOn G.equation.smoothMetric.metricTensor_cont
     G.equation.rm04Cont).sqrt
 
 theorem ClosedSlab.curvature_bound {u v : ℝ} (G : P.ClosedSlab u v) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc u v, ∀ x : P.Carrier,
-      Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x)) ≤ K := by
+      Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x)) ≤ K := by
   have hcompact : IsCompact (Icc u v ×ˢ (univ : Set P.Carrier)) :=
     isCompact_Icc.prod isCompact_univ
   obtain ⟨K, hK⟩ := (hcompact.image_of_continuousOn (G.riemannNorm_continuousOn P)).bddAbove

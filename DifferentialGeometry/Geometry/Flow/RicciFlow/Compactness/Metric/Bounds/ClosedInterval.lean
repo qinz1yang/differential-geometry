@@ -29,14 +29,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem metric_uniform_equivalent_on_closed_interval_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b t₀ A : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (ht₀ : t₀ ∈ Icc a b)
     {K : Set M} (hA : 0 ≤ A)
     (hquad : ∀ t ∈ Icc a b, ∀ x ∈ K, ∀ v : TangentSpace I x,
-      |S.ricciAt t x (vec2 v v)| ≤ A * (S.base.metric t).inner x v v) :
-    MetricUniformEquivalentOnWindow K a b (S.base.metric t₀)
-      (fun _ t => S.base.metric t) (fun t => metricEquivalenceFactor 1 A t t₀) := by
+      |S.ricciAt t x (vec2 v v)| ≤ A * (S.metric t).inner x v v) :
+    MetricUniformEquivalentOnWindow K a b (S.metric t₀)
+      (fun _ t => S.metric t) (fun t => metricEquivalenceFactor 1 A t t₀) := by
   intro _ t ht
   have hfactor : 1 ≤ metricEquivalenceFactor 1 A t t₀ := by
     simp only [metricEquivalenceFactor, one_mul]
@@ -44,21 +44,21 @@ theorem metric_uniform_equivalent_on_closed_interval_of_solution
   refine ⟨hfactor, fun x hx v => ?_⟩
   have hderiv : ∀ r ∈ Icc a b,
       ∃ d : ℝ,
-        HasDerivWithinAt (fun u => (S.base.metric u).inner x v v) d (Icc a b) r ∧
-          |d| ≤ (2 * A) * (S.base.metric r).inner x v v := by
+        HasDerivWithinAt (fun u => (S.metric u).inner x v v) d (Icc a b) r ∧
+          |d| ≤ (2 * A) * (S.metric r).inner x v v := by
     intro r hr
     refine ⟨-2 * S.ricciAt r x (vec2 v v), ?_, ?_⟩
     · exact metric_inner_hasDerivWithinAt_on_closed_interval S hS hab hcarrier hregular hr x v v
     · rw [abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
       calc
         2 * |S.ricciAt r x (vec2 v v)|
-            ≤ 2 * (A * (S.base.metric r).inner x v v) :=
+            ≤ 2 * (A * (S.metric r).inner x v v) :=
           mul_le_mul_of_nonneg_left (hquad r hr x hx v) (by norm_num)
-        _ = (2 * A) * (S.base.metric r).inner x v v := by ring
+        _ = (2 * A) * (S.metric r).inner x v v := by ring
   have hupper := inner_le_exp_mul_inner_of_abs_deriv_le
-    (fun u => S.base.metric u) x v hderiv ht ht₀
+    (fun u => S.metric u) x v hderiv ht ht₀
   have hlower := inner_le_exp_mul_inner_of_abs_deriv_le
-    (fun u => S.base.metric u) x v hderiv ht₀ ht
+    (fun u => S.metric u) x v hderiv ht₀ ht
   have hfac : (metricEquivalenceFactor 1 A t t₀)⁻¹ =
       Real.exp (-(2 * A * |t - t₀|)) := by
     rw [metricEquivalenceFactor, one_mul, ← Real.exp_neg]
@@ -69,11 +69,11 @@ theorem metric_uniform_equivalent_on_closed_interval_of_solution
     have hmul := mul_le_mul_of_nonneg_left h
       (Real.exp_pos (-(2 * A * |t - t₀|))).le
     calc
-      Real.exp (-(2 * A * |t - t₀|)) * (S.base.metric t₀).inner x v v
+      Real.exp (-(2 * A * |t - t₀|)) * (S.metric t₀).inner x v v
           ≤ Real.exp (-(2 * A * |t - t₀|)) *
               (Real.exp (2 * A * |t - t₀|) *
-                (S.base.metric t).inner x v v) := hmul
-      _ = (S.base.metric t).inner x v v := by
+                (S.metric t).inner x v v) := hmul
+      _ = (S.metric t).inner x v v := by
         rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
   · simpa only [metricEquivalenceFactor, one_mul] using hupper
 
@@ -89,8 +89,8 @@ theorem FlowCurvatureBoundedOnCompactWindows.metric_equiv_on_closed_interval
       letI : T2Space (X.term k).M := (X.term k).t2
       letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
       letI : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-      MetricUniformEquivalentOnWindow univ a b ((X.term k).S.family.metric t₀)
-        (fun _ t => (X.term k).S.family.metric t) (fun _ => B) := by
+      MetricUniformEquivalentOnWindow univ a b ((X.term k).S.metric t₀)
+        (fun _ t => (X.term k).S.metric t) (fun _ => B) := by
   obtain ⟨C, _, hC⟩ := hcurv.bound_on_window a b hcarrier
   let A : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
   have hA : 0 ≤ A := by dsimp only [A]; positivity
@@ -135,13 +135,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_uniform_metric_equivalence_on_closed_interval_of_curvature_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b R : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b R : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hcurv : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ R) :
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ R) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn (I := I) univ (S.base.metric a) (S.base.metric t) C := by
+      MetricUniformEquivalentOn (I := I) univ (S.metric a) (S.metric t) C := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let A : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt R
   have hA : 0 ≤ A := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)

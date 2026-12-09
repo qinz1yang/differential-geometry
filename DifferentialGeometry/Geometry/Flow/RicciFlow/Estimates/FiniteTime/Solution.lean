@@ -27,27 +27,25 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private theorem initialMin_of_start
-    {T c0 : Real} {hT : 0 < T}
+    {c0 : Real}
     (g0 : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT))
-    (hstart : S.family.metric 0 = g0)
+    (S : SolutionFamily (I := I) (M := M))
+    (hstart : S.metric 0 = g0)
     (hmin : InitialScalarMinimum (M := M)
       (fun _t x => metricScalarAt (I := I) (M := M) g0 x) c0) :
     InitialScalarMinimum (M := M) S.scalar c0 := by
-  have hstart_base : S.base.metric 0 = g0 := by
+  have hstart_base : S.metric 0 = g0 := by
     simpa using hstart
   rcases hmin with ⟨x0, hx0, hlower⟩
   refine ⟨x0, ?_, ?_⟩
-  · simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using hx0
+  · simpa [SolutionFamily.scalar, hstart_base] using hx0
   · intro x
-    simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using hlower x
+    simpa [SolutionFamily.scalar, hstart_base] using hlower x
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_sq_le_ric
     (hdim : Module.finrank Real E = 3)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     (1 / 3 : Real) * (S.scalar t x) ^ 2 ≤ ricciNorm (I := I) S t x := by
   classical
@@ -62,16 +60,16 @@ private theorem scalar_sq_le_ric
         DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun k l =>
       DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-        (I := I) (S.family.metric t) x k l (extChartAt I x x)
+        (I := I) (S.metric t) x k l (extChartAt I x x)
   have hinv :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (S.family.metric t) x
+      Tensor0SBundle.MetricInverseInBasis (I := I) (S.metric t) x
         basis gInv := by
     simpa [basis, gInv] using
       DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-        (I := I) (S.family.metric t) x
+        (I := I) (S.metric t) x
   have h :=
     DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
-      (I := I) (g := S.family.metric t) (basis := basis)
+      (I := I) (g := S.metric t) (basis := basis)
       (gInv := gInv) hinv (S.ricciAt t x)
   have hcard :
       (1 / (Fintype.card
@@ -80,8 +78,8 @@ private theorem scalar_sq_le_ric
     simp [DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hdim]
   have hcoef : ((Module.finrank Real E : Real)⁻¹) = (3⁻¹ : Real) := by
     simp [hdim]
-  rw [SolutionOn.scalar_eq_metricTrace]
-  simpa [SolutionOn.scalar, SolutionFamily.scalar, ricciNorm,
+  rw [SolutionFamily.scalar_apply]
+  simpa [SolutionFamily.scalar, ricciNorm,
     DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hcard, hcoef] using h
 
 omit [SigmaCompactSpace M] in
@@ -95,24 +93,23 @@ theorem flow_end_le
     {c0 T : Real} (hT : 0 < T)
     (hmin : InitialScalarMinimum (M := M)
       (fun _t x => metricScalarAt (I := I) (M := M) g0 x) c0)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S)
-    (hstart : S.family.metric 0 = g0) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT))
+    (hstart : S.metric 0 = g0) :
     T ≤ 3 / (2 * c0) := by
   classical
   let G := flowG (I := I) S
   let scalarLap : Real → M → Real := fun t x =>
     DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (S.scalar t) x
-  have hSmooth : IsSmoothSolutionOn (I := I) (M := M) S :=
+  have hSmooth : IsSmoothSolutionOn (I := I) (M := M) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT) :=
     smoothOfSolution (I := I) S hS
   have hinit_min : InitialScalarMinimum (M := M) S.scalar c0 :=
     initialMin_of_start (I := I) (M := M) g0 S hstart hmin
-  have hstart_base : S.base.metric 0 = g0 := by
+  have hstart_base : S.metric 0 = g0 := by
     simpa using hstart
   have hinit_pos : ∀ x : M, 0 < S.scalar 0 x := by
     intro x
-    simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using
+    simpa [SolutionFamily.scalar, hstart_base] using
       hscalar_pos x
   have hc0 : 0 < c0 :=
     InitialScalarMinimum.pos_of_forall_pos (M := M) hinit_min hinit_pos
@@ -120,14 +117,14 @@ theorem flow_end_le
       ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)
         (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) U) := by
     intro U _hU hUT
-    convert! SolutionOn.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarContinuousOn U
+    convert! SolutionFamily.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarContinuousOn U
       (fun t ht => ⟨ht.1, lt_of_le_of_lt ht.2 hUT⟩) using 1
   have hevol : ScalarEvolutionEquationOn
       (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
       S.scalar scalarLap (ricciNorm (I := I) S) := by
     have hricci : ricciNorm (I := I) S = fun t x =>
-        Tensor0SBundle.inner0S (I := I) (S.base.metric t) x 2
-          (S.base.ricciAt t x) (S.base.ricciAt t x) := by
+        Tensor0SBundle.inner0S (I := I) (S.metric t) x 2
+          (S.ricciAt t x) (S.ricciAt t x) := by
       funext t x
       rw [ricciNorm, Tensor0SBundle.normSq0S_eq_inner]
       rfl

@@ -122,13 +122,13 @@ theorem limit_einstein_of_tracefree_ricci_zero
   let : SigmaCompactSpace L.N := L.sigmaCompact
   let : T2Space L.N := L.t2
   intro x v w
-  let g := L.S.base.metric t0
+  let g := L.S.metric t0
   let Ric := L.S.ricciAt t0 x
   have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
     rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
     exact hdim
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (M := L.N) Ric :=
-    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := L.N) L.S t0 x
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := L.N) L.S t0 x
   rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g Ric hdimT
     hsym with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
@@ -139,8 +139,8 @@ theorem limit_einstein_of_tracefree_ricci_zero
     calc
       L.S.scalar t0 x =
           DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (M := L.N)
-            (L.S.family.metric t0) (L.S.ricciAt t0 x) :=
-            DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace (I := I) (M := L.N)
+            (L.S.metric t0) (L.S.ricciAt t0 x) :=
+            DifferentialGeometry.RicciFlow.SolutionFamily.scalar_apply (I := I) (M := L.N)
               L.S t0 x
       _ = DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (M := L.N) g
         Ric := by
@@ -204,7 +204,7 @@ theorem limit_round_base
     simpa [hamiltonLimitConnected] using hconn
   have : I.Boundaryless := by
     simpa [hamiltonLimitBoundaryless] using hbdry
-  let g : SmoothRiemannianMetric I L.N := L.S.base.metric t0
+  let g : SmoothRiemannianMetric I L.N := L.S.metric t0
   have hEinStatic :
       ∀ y : L.N, ∀ v w : TangentSpace I y,
         DifferentialGeometry.Geometry.Curvature.metricRicciAt (I := I) (M := L.N) g y
@@ -213,10 +213,9 @@ theorem limit_round_base
             g.inner y v w := by
     intro y v w
     have h := heinstein y v w
-    simpa [g, limitEinsteinAt, DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
-      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
+    simpa [g, limitEinsteinAt, DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
         DifferentialGeometry.Geometry.Curvature.metricRicciAt,
-      DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
         DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt] using h
   have hdScalar :
@@ -231,7 +230,7 @@ theorem limit_round_base
       exact hdim
     have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I)
         (L.S.ricciAt t0 x) :=
-      DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := L.N) L.S t0 x
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := L.N) L.S t0 x
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g
         (L.S.ricciAt t0 x) hdimT hsym with
       ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩
@@ -249,8 +248,7 @@ theorem limit_round_base
   have hR0_scalar : ∀ x : L.N, L.S.scalar t0 x = R0 := by
     intro x
     have hx := hR0_metric x
-    simpa [g, DifferentialGeometry.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+    simpa [g, DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
       DifferentialGeometry.Geometry.Curvature.metricScalarAt] using hx
   have hR0_pos : 0 < R0 := by
     rw [hR0_scalar L.basepoint] at hbase
@@ -293,7 +291,7 @@ theorem limit_to_orig
     simpa [hamiltonLimitConnected] using _hconn
   have : ConnectedSpace M := hM.2.1
   have : I.Boundaryless := hM.2.2.1
-  let g : SmoothRiemannianMetric I L.N := L.S.base.metric t
+  let g : SmoothRiemannianMetric I L.N := L.S.metric t
   change exists K : Real, 0 < K /\
     (forall x : L.N, forall v : TangentSpace I x,
       (((Module.finrank Real E : Real) - 1) * K) * g.inner x v v <=

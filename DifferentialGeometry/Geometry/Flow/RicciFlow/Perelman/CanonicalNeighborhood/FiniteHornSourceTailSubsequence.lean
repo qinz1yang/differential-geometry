@@ -66,14 +66,14 @@ theorem exists_source_metric_segment
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
     (q : (X.term i).M) (hq : (X.term i).basepoint ≠ q) :
-    let g := (X.term i).S.base.metric 0
+    let g := (X.term i).S.metric 0
     let L := Geometry.Metric.metricDistance g (X.term i).basepoint q
     ∃ gamma : ℝ → (X.term i).M,
       gamma 0 = (X.term i).basepoint ∧ gamma L = q ∧
       ContinuousOn gamma (Icc 0 L) ∧
       ∀ s ∈ Icc 0 L, ∀ t ∈ Icc 0 L,
         Geometry.Metric.metricDistance g (gamma s) (gamma t) = |s - t| := by
-  let g := (X.term i).S.base.metric 0
+  let g := (X.term i).S.metric 0
   let Y := (X.term i).atTime 0
   let rb : Bundle.RiemannianBundle (fun x : (X.term i).M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Y.riemBundle
   let rc : IsContinuousRiemannianBundle ThreeSpace (fun x : (X.term i).M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := Y.riemBundle_cont
@@ -115,7 +115,7 @@ theorem exists_source_high_scalar_segment
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
     (q : (X.term i).M) (hq : 2 < (X.term i).S.scalar 0 q) :
-    let g := (X.term i).S.base.metric 0
+    let g := (X.term i).S.metric 0
     let L := Geometry.Metric.metricDistance g (X.term i).basepoint q
     ∃ (gamma : ℝ → (X.term i).M) (a : ℝ),
       gamma 0 = (X.term i).basepoint ∧ gamma L = q ∧
@@ -130,7 +130,7 @@ theorem exists_source_high_scalar_segment
     rw [heq] at hbase
     linarith
   obtain ⟨gamma, hzero, hend, hcont, hdist⟩ := exists_source_metric_segment X i q hne
-  let g := (X.term i).S.base.metric 0
+  let g := (X.term i).S.metric 0
   let L := Geometry.Metric.metricDistance g (X.term i).basepoint q
   have hL : 0 ≤ L := ENNReal.toReal_nonneg
   have hc : ContinuousOn (fun s => (X.term i).S.scalar 0 (gamma s)) (Icc 0 L) := by
@@ -174,7 +174,7 @@ theorem exists_source_tail_endpoint_distance_lower
           ∀ p q : (X.term i).M,
           (X.term i).S.scalar 0 p = 2 →
           2 * D < (X.term i).S.scalar 0 q →
-          1 / Real.sqrt 2 < Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) p q := by
+          1 / Real.sqrt 2 < Geometry.Metric.metricDistance ((X.term i).S.metric 0) p q := by
   obtain ⟨epsStar, D, hepsStar, hD, hcmp⟩ :=
     exists_scalar_le_mul_scalar_of_modelCurvatureBound hmod
   refine ⟨epsStar, D, hepsStar, hD, ?_⟩
@@ -188,10 +188,10 @@ theorem exists_source_tail_endpoint_distance_lower
     ⟨neg_nonpos.mpr (X.depth_pos i).le, le_rfl⟩
   let _ : ConnectedSpace (X.term i).M := X.connected i
   by_contra hnot
-  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) p q ≤
+  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) p q ≤
       ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar 0 p)) := by
     apply (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) p q)
+      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) p q)
       (by positivity)).mpr
     simpa only [Geometry.Metric.metricDistance, hp] using le_of_not_gt hnot
   have hp2 : 2 ≤ (X.term i).S.scalar 0 p := by
@@ -234,10 +234,10 @@ theorem exists_eventually_nontrivial_high_scalar_tail
       ∃ (gamma : ℝ → (X.term i).M) (L a : ℝ),
         0 ≤ a ∧ a ≤ L ∧ gamma 0 = (X.term i).basepoint ∧ gamma L = hX.points i ∧
         (∀ s ∈ Icc 0 L, ∀ t ∈ Icc 0 L,
-          Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (gamma s) (gamma t) = |s - t|) ∧
+          Geometry.Metric.metricDistance ((X.term i).S.metric 0) (gamma s) (gamma t) = |s - t|) ∧
         (X.term i).S.scalar 0 (gamma a) = 2 ∧
         (∀ s ∈ Icc a L, 2 ≤ (X.term i).S.scalar 0 (gamma s)) ∧
-        1 / Real.sqrt 2 < Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (gamma a) (gamma L)) := by
+        1 / Real.sqrt 2 < Geometry.Metric.metricDistance ((X.term i).S.metric 0) (gamma a) (gamma L)) := by
   obtain ⟨epsStar, D, hepsStar, hD, hcmp⟩ :=
     exists_source_tail_endpoint_distance_lower hmod
   have hcurv : ∀ᶠ i in atTop, max 2 (2 * D) < (X.term i).S.scalar 0 (hX.points i) := by
@@ -250,7 +250,7 @@ theorem exists_eventually_nontrivial_high_scalar_tail
   have hiD : 2 * D < (X.term i).S.scalar 0 (hX.points i) := lt_of_le_of_lt (le_max_right _ _) hi
   have hsep := hcmp eps heps hsmall sigma hsigma Phi hPhi X i
     (gamma a) (hX.points i) heq hiD
-  refine ⟨gamma, Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (hX.points i),
+  refine ⟨gamma, Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (hX.points i),
     a, ha.1, ha.2, hzero, hend, hdist, heq, hhigh, ?_⟩
   simpa only [hend] using hsep
 
@@ -291,7 +291,7 @@ theorem exists_positive_tail_length_subsequence
           ∃ (phi : ℕ → ℕ) (ell : ℝ)
             (gamma : ∀ i, ℝ → (X.term (phi i)).M) (a : ℕ → ℝ),
             StrictMono phi ∧ 1 / Real.sqrt 2 ≤ ell ∧ ell ≤ hX.radius ∧ 0 < ell ∧
-            let L := fun i => Geometry.Metric.metricDistance ((X.term (phi i)).S.base.metric 0)
+            let L := fun i => Geometry.Metric.metricDistance ((X.term (phi i)).S.metric 0)
               (X.term (phi i)).basepoint (hX.points (phi i))
             Tendsto L atTop (𝓝 hX.radius) ∧
             Tendsto (fun i => L i - a i) atTop (𝓝 ell) ∧
@@ -300,7 +300,7 @@ theorem exists_positive_tail_length_subsequence
               gamma i 0 = (X.term (phi i)).basepoint ∧ gamma i (L i) = hX.points (phi i) ∧
               ContinuousOn (gamma i) (Icc 0 (L i)) ∧
               (∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i),
-                Geometry.Metric.metricDistance ((X.term (phi i)).S.base.metric 0) (gamma i s) (gamma i t) =
+                Geometry.Metric.metricDistance ((X.term (phi i)).S.metric 0) (gamma i s) (gamma i t) =
                   |s - t|) ∧
               (X.term (phi i)).S.scalar 0 (gamma i (a i)) = 2 ∧
               (∀ s ∈ Icc (a i) (L i), 2 ≤ (X.term (phi i)).S.scalar 0 (gamma i s)) ∧
@@ -309,7 +309,7 @@ theorem exists_positive_tail_length_subsequence
     exists_source_tail_endpoint_distance_lower hmod
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hsmall sigma hsigma Phi hPhi X hX
-  let L : ℕ → ℝ := fun i => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0)
+  let L : ℕ → ℝ := fun i => Geometry.Metric.metricDistance ((X.term i).S.metric 0)
     (X.term i).basepoint (hX.points i)
   have hcurv := hX.curvature_limit.eventually_gt_atTop (max 2 (2 * D))
   have hupper : ∀ᶠ i in atTop, L i < hX.radius + 1 :=
@@ -320,7 +320,7 @@ theorem exists_positive_tail_length_subsequence
       gamma 0 = (X.term (i + N)).basepoint ∧ gamma (L (i + N)) = hX.points (i + N) ∧
       ContinuousOn gamma (Icc 0 (L (i + N))) ∧
       (∀ s ∈ Icc 0 (L (i + N)), ∀ t ∈ Icc 0 (L (i + N)),
-        Geometry.Metric.metricDistance ((X.term (i + N)).S.base.metric 0) (gamma s) (gamma t) = |s - t|) ∧
+        Geometry.Metric.metricDistance ((X.term (i + N)).S.metric 0) (gamma s) (gamma t) = |s - t|) ∧
       (X.term (i + N)).S.scalar 0 (gamma a) = 2 ∧
       (∀ s ∈ Icc a (L (i + N)), 2 ≤ (X.term (i + N)).S.scalar 0 (gamma s)) ∧
       1 / Real.sqrt 2 < L (i + N) - a := by

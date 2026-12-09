@@ -61,14 +61,14 @@ theorem pointedFlowRmNormSqBounded_of_scalarBounded_and_pinching
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) :=
     le_trans hrm hle
   have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y :=
-    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y)
+    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y)
   have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y ≤
       (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := by
     rw [← Real.sq_sqrt hnonneg]
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
   calc (X.term i).rmNormSq t y
-      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
+      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y :=
         rmNormSq_eq_curvDerivNormSq X i t y
     _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y := rfl
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
@@ -267,14 +267,14 @@ theorem pointedFlowRmNormSqBounded_of_scalarUpperBounded_and_pinching
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) :=
     le_trans hrm hle
   have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y :=
-    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y)
+    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y)
   have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y ≤
       (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := by
     rw [← Real.sq_sqrt hnonneg]
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
   calc (X.term i).rmNormSq t y
-      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y :=
+      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y :=
         rmNormSq_eq_curvDerivNormSq X i t y
     _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S t y := rfl
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
@@ -308,11 +308,11 @@ theorem uniformScalarUpperBoundShell_of_uniformRmNormSqBoundShell
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max K 0) + 1,
     by positivity, ?_⟩
   intro i t ht x
-  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max K 0 :=
+  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x) ≤ max K 0 :=
     le_trans (hK i t ht x) (le_max_left K 0)
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric t) x
+    ((X.term i).S.metric t) x
   have hdimT : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdimT] at hscal
   have hkey : (X.term i).S.scalar t x ≤
@@ -337,11 +337,11 @@ theorem exists_scalarUpperBound_of_source_bound
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C' 0) + 1,
     by positivity, ?_⟩
   intro t ht x
-  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x) ≤ max C' 0 :=
+  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x) ≤ max C' 0 :=
     le_trans (hC' t ht x) (le_max_left C' 0)
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric t) x
+    ((X.term i).S.metric t) x
   have hdimT : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdimT] at hscal
   have hkey : (X.term i).S.scalar t x ≤

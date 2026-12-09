@@ -16,23 +16,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem IsSolutionOn.congr_metric
     {D : RealTimeInterval} {g h : ℝ → SmoothRiemannianMetric I M}
-    (hg : IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M) D))
+    (hg : IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) D)
     (heq : EqOn g h D.carrier) :
-    IsSolutionOn ({ base.metric := h } : SolutionOn (I := I) (M := M) D) := by
+    IsSolutionOn ({ metric := h } : SolutionFamily (I := I) (M := M)) D := by
   have hscalar (t : ℝ) (ht : t ∈ D.carrier) (x : M) :
       metricScalarAt (g t) x = metricScalarAt (h t) x := by rw [heq ht]
   have hmetric : MetricFamilySmoothOn D h := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x v w
-      exact (hg.smoothMetric.coeff x v w).congr (fun t ht => by rw [← heq (D.regular_subset ht)]; rfl)
+      exact (hg.smoothMetric.coeff x v w).congr (fun t ht => by rw [← heq (D.regular_subset ht)])
     · intro x v w
-      exact (hg.smoothMetric.coeff_cont x v w).congr (fun t ht => by rw [← heq ht]; rfl)
+      exact (hg.smoothMetric.coeff_cont x v w).congr (fun t ht => by rw [← heq ht])
     · exact hg.smoothMetric.metricTensor_cont.congr (fun t ht x => by
         change Tensor0SBundle.metricTensorField (g t) x = Tensor0SBundle.metricTensorField (h t) x
         rw [heq ht])
     · intro Idx _ frame u hframe i j
       exact (hg.smoothMetric.frameCompSmooth frame hframe i j).congr
-        (fun p hp => by rw [← heq (D.regular_subset hp.1)]; rfl)
+        (fun p hp => by rw [← heq (D.regular_subset hp.1)])
   refine ⟨hmetric, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro t
     have hm := hg.smoothConnection t
@@ -44,9 +44,9 @@ theorem IsSolutionOn.congr_metric
     have hx := hg.equation t x v w
     have ht : (t : ℝ) ∈ D.carrier := D.regular_subset t.property
     have hd : RicciAtFamily.toTensorField (I := I)
-        ({ base.metric := g } : SolutionOn (I := I) (M := M) D).ricciAt t x v w =
+        ({ metric := g } : SolutionFamily (I := I) (M := M)).ricciAt t x v w =
         RicciAtFamily.toTensorField (I := I)
-        ({ base.metric := h } : SolutionOn (I := I) (M := M) D).ricciAt t x v w := by
+        ({ metric := h } : SolutionFamily (I := I) (M := M)).ricciAt t x v w := by
       change metricRicciAt (g t) x (vec2 v w) = metricRicciAt (h t) x (vec2 v w)
       rw [heq ht]
     rw [hd] at hx
@@ -63,8 +63,8 @@ theorem IsSolutionOn.congr_metric
       change metricRm04At (g t) x = metricRm04At (h t) x
       rw [heq ht])
   · intro t ht x
-    have he : ricciNorm ({ base.metric := g } : SolutionOn (I := I) (M := M) D) t =
-        ricciNorm ({ base.metric := h } : SolutionOn (I := I) (M := M) D) t := by
+    have he : ricciNorm ({ metric := g } : SolutionFamily (I := I) (M := M)) t =
+        ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t := by
       funext y
       change Tensor0SBundle.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
         Tensor0SBundle.normSq0S (h t) y 2 (metricRicciAt (h t) y)
@@ -72,15 +72,15 @@ theorem IsSolutionOn.congr_metric
     rw [← he]
     exact hg.ricciNormSpace t ht x
   · intro t ht x
-    have he : ricciNorm ({ base.metric := g } : SolutionOn (I := I) (M := M) D) t =
-        ricciNorm ({ base.metric := h } : SolutionOn (I := I) (M := M) D) t := by
+    have he : ricciNorm ({ metric := g } : SolutionFamily (I := I) (M := M)) t =
+        ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t := by
       funext y
       change Tensor0SBundle.normSq0S (g t) y 2 (metricRicciAt (g t) y) =
         Tensor0SBundle.normSq0S (h t) y 2 (metricRicciAt (h t) y)
       rw [heq ht]
     change MDifferentiableAt I I.tangent
       (fun y : M => (⟨y, DifferentialGeometry.Geometry.Operator.gradientFun (h t)
-        (ricciNorm ({ base.metric := h } : SolutionOn (I := I) (M := M) D) t) y⟩ :
+        (ricciNorm ({ metric := h } : SolutionFamily (I := I) (M := M)) t) y⟩ :
           TangentBundle I M)) x
     rw [← he, ← heq ht]
     exact hg.ricciNormGrad t ht x

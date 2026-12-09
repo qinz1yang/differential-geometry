@@ -45,14 +45,14 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_
     ∃ K₀ C N : ℝ, 0 < K₀ ∧ 0 ≤ C ∧ 0 ≤ N ∧ ∃ k₀ : ℕ, ∀ k ≥ k₀,
       let S := (X.term (subseq (co.φ k))).S
       ∀ t ∈ Icc a b, ∀ x ∈ Φ.map (co.φ k) '' K,
-        Real.sqrt (normSq0S (S.base.metric t) x 4
-          (S.base.rm04 t x)) ≤ K₀ ∧
-        Real.sqrt (normSq0S (S.base.metric t) x 2
-          (hessianSec (I := I) (S.base.connection t)
-            (metricCov_smooth (I := I) (S.base.metric t))
+        Real.sqrt (normSq0S (S.metric t) x 4
+          (S.rm04 t x)) ≤ K₀ ∧
+        Real.sqrt (normSq0S (S.metric t) x 2
+          (hessianSec (I := I) (S.connection t)
+            (metricCov_smooth (I := I) (S.metric t))
             (S.scalar t) (scalarSmoothOfSolution S t) x)) ≤ C ∧
-        Real.sqrt (normSq0S (S.base.metric t) x 3
-          (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t)
+        Real.sqrt (normSq0S (S.metric t) x 3
+          (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection t)
             (S.ricci t) x)) ≤ N := by
   obtain ⟨B₀, hB₀, k₀, hzero⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
@@ -89,14 +89,14 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds
     ∃ K₀ C N : ℝ, 0 < K₀ ∧ 0 ≤ C ∧ 0 ≤ N ∧ ∃ k₀ : ℕ, ∀ k ≥ k₀,
       let S := (X.term (subseq (co.φ k))).S
       ∀ s ∈ Icc (1 / 2 : ℝ) 1, ∀ x ∈ Φ.map (co.φ k) '' K,
-        Real.sqrt (normSq0S (S.base.metric (0 - s ^ 2)) x 4
-          (S.base.rm04 (0 - s ^ 2) x)) ≤ K₀ ∧
-        Real.sqrt (normSq0S (S.base.metric (0 - s ^ 2)) x 2
-          (hessianSec (I := I) (S.base.connection (0 - s ^ 2))
-            (metricCov_smooth (I := I) (S.base.metric (0 - s ^ 2)))
+        Real.sqrt (normSq0S (S.metric (0 - s ^ 2)) x 4
+          (S.rm04 (0 - s ^ 2) x)) ≤ K₀ ∧
+        Real.sqrt (normSq0S (S.metric (0 - s ^ 2)) x 2
+          (hessianSec (I := I) (S.connection (0 - s ^ 2))
+            (metricCov_smooth (I := I) (S.metric (0 - s ^ 2)))
             (S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution S (0 - s ^ 2)) x)) ≤ C ∧
-        Real.sqrt (normSq0S (S.base.metric (0 - s ^ 2)) x 3
-          (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection (0 - s ^ 2))
+        Real.sqrt (normSq0S (S.metric (0 - s ^ 2)) x 3
+          (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (0 - s ^ 2))
             (S.ricci (0 - s ^ 2)) x)) ≤ N := by
   obtain ⟨K₀, C, N, hK₀, hC, hN, k₀, hbound⟩ :=
     FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_time_interval

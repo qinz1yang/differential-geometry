@@ -544,7 +544,7 @@ theorem exists_lateCapWindowPoint_of_extendHorizon (H : RetainedCoreHistory.{u})
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p) {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {k : Fin ((H.extendHorizon T hT S hS).eventCount + 1)} (hk : k = Fin.last H.eventCount)
     {y' : ((H.extendHorizon T hT S hS).stage k).Carrier}
@@ -580,7 +580,7 @@ theorem exists_eventually_isTracedRegion_extendAt_late
     {a₀ : ℝ} (ha₀ : 0 < a₀) (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

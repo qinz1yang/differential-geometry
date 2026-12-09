@@ -39,7 +39,7 @@ theorem endpoint_ball_subset_of_scaled_limit_ball {P : OrientedThreeStage.{u}}
     {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
     (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
       Rad, y.val ∈ U) :
-    riemannianBallOf (A.flow.base.metric s) x.val r ⊆ U := by
+    riemannianBallOf (A.flow.metric s) x.val r ⊆ U := by
   let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
     {y | y.val ∈ U}
   have hU' : riemannianBallOf (scaleMetric Q hQ

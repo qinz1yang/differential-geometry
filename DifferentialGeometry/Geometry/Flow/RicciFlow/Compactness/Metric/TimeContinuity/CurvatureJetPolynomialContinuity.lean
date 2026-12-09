@@ -45,19 +45,19 @@ private local instance flowPolynomialC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in theorem solution_metricPair_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (x : M) (v w : TangentSpace I x) :
-    ContinuousWithinAt (fun t => (S.base.metric t).inner x v w) (Set.Iio b) b := by
+    ContinuousWithinAt (fun t => (S.metric t).inner x v w) (Set.Iio b) b := by
   have hnear : D.carrier ∈ 𝓝[<] b :=
     Filter.mem_of_superset (Ioo_mem_nhdsLT hab) (Set.Ioo_subset_Icc_self.trans hslab)
   exact ((hS.smoothMetric.coeff_cont x v w) b (hslab ⟨hab.le, le_rfl⟩)).mono_of_mem_nhdsWithin hnear
 
 omit [SigmaCompactSpace M] in theorem solution_ricciTensorPair_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (x : M) (v w : TangentSpace I x) :
-    ContinuousWithinAt (fun t => ricciTensor (I := I) (S.base.metric t) x v w)
+    ContinuousWithinAt (fun t => ricciTensor (I := I) (S.metric t) x v w)
       (Set.Iio b) b := by
   have hnear : D.carrier ∈ 𝓝[<] b :=
     Filter.mem_of_superset (Ioo_mem_nhdsLT hab) (Set.Ioo_subset_Icc_self.trans hslab)
@@ -68,14 +68,14 @@ omit [SigmaCompactSpace M] in theorem solution_ricciTensorPair_continuousWithinA
       (fun t => t.2) continuous_const
       (v := fun k _ => vec2 v w k) (fun _ => continuous_const)
   have heq (t : ℝ) : S.ricci t x (vec2 v w) =
-      ricciTensor (I := I) (S.base.metric t) x v w := by
-    change metricRicciAt (I := I) (S.base.metric t) x (vec2 v w) = _
-    exact metricRicciAt_apply_eq_ricciTensor (I := I) (S.base.metric t) x v w
+      ricciTensor (I := I) (S.metric t) x v w := by
+    change metricRicciAt (I := I) (S.metric t) x (vec2 v w) = _
+    exact metricRicciAt_apply_eq_ricciTensor (I := I) (S.metric t) x v w
   simpa only [heq] using
     (hc b (hslab ⟨hab.le, le_rfl⟩)).mono_of_mem_nhdsWithin hnear
 
 theorem solution_curvatureJetPolynomialValues_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (N : ℕ) {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
@@ -83,7 +83,7 @@ theorem solution_curvatureJetPolynomialValues_continuousWithinAt_terminal
     ContinuousWithinAt (fun t => curvatureJetPolynomialValues S N t basis i) (Set.Iio b) b := by
   cases i with
   | inl ij =>
-    exact basisInvMetric_continuousWithinAt S.base.metric basis
+    exact basisInvMetric_continuousWithinAt S.metric basis
       (fun j k => solution_metricPair_continuousWithinAt_terminal S hS hab hslab x
         (basis j) (basis k)) ij.1 ij.2
   | inr js =>
@@ -102,7 +102,7 @@ theorem solution_curvatureJetPolynomialValues_continuousWithinAt_terminal
       (fun k => basis (js.2 k))).mono Set.Iio_subset_Iic_self
 
 theorem solution_curvatureJetPolynomialTensor_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (N : ℕ) {n r : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
@@ -113,14 +113,14 @@ theorem solution_curvatureJetPolynomialTensor_continuousWithinAt_terminal
     (solution_curvatureJetPolynomialValues_continuousWithinAt_terminal S hS hab hslab hreg N basis)
 
 omit [SigmaCompactSpace M] in theorem solution_metricTimeCorrection_continuousWithinAt_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     {n r : ℕ} {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     {A : ℝ → Tensor0SSpace r I x} (hA : ContinuousWithinAt A (Set.Iio b) b) :
     ContinuousWithinAt
-      (fun t => covariantEndomorphismAction0S (A t) (ricciSharp (S.base.metric t) x))
+      (fun t => covariantEndomorphismAction0S (A t) (ricciSharp (S.metric t) x))
       (Set.Iio b) b :=
-  covariantEndomorphismAction0S_ricciSharp_continuousWithinAt S.base.metric basis hA
+  covariantEndomorphismAction0S_ricciSharp_continuousWithinAt S.metric basis hA
     (fun i j => solution_metricPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
     (fun i j => solution_ricciTensorPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
 

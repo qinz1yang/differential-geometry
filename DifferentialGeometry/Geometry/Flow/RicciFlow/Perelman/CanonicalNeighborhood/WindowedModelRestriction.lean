@@ -24,14 +24,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {U : TopologicalSpace.Opens M} [SigmaCompactSpace U]
   {eps kappa t : ℝ} {x : U}
 
 def WindowedModelWitness.ofRestrictOpen
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
-    WindowedModelWitness eps kappa S x.val t := by
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
+    WindowedModelWitness eps kappa S D x.val t := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
   let F := W.embedding.trans j
@@ -46,14 +46,14 @@ def WindowedModelWitness.ofRestrictOpen
     apply SmoothRiemannianMetric.ext_inner
     intro y V Z
     change (S.scalar t x.val) *
-      ((S.base.metric (parabolicTime t (S.scalar t x.val) v)).restrictOpen U).inner y V Z = _
+      ((S.metric (parabolicTime t (S.scalar t x.val) v)).restrictOpen U).inner y V Z = _
     rfl
   have hsource : F.source = W.embedding.source := by
     ext y
     change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set U)) ↔
       y ∈ W.embedding.source
     simp only [mem_univ, and_true]
-  have hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  have hball : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius eps ≤ modelRadius eps + 1)).trans
       W.buffered_ball
@@ -105,19 +105,19 @@ def WindowedModelWitness.ofRestrictOpen
 omit [SigmaCompactSpace ↥U] in
 @[simp] theorem WindowedModelWitness.ofRestrictOpen_model
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     (W.ofRestrictOpen hU).model = W.model := rfl
 
 omit [SigmaCompactSpace ↥U] in
 @[simp] theorem WindowedModelWitness.ofRestrictOpen_embedding_apply
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) (y : W.model.M) :
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) (y : W.model.M) :
     (W.ofRestrictOpen hU).embedding y = (W.embedding y).val := rfl
 
 omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_embedding
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     (W.ofRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
         (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩) := rfl
@@ -125,7 +125,7 @@ theorem WindowedModelWitness.ofRestrictOpen_embedding
 omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_source
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     (W.ofRestrictOpen hU).embedding.source = W.embedding.source := by
   ext y
   change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set U)) ↔
@@ -135,7 +135,7 @@ theorem WindowedModelWitness.ofRestrictOpen_source
 omit [SigmaCompactSpace ↥U] in
 theorem WindowedModelWitness.ofRestrictOpen_target
     (hU : IsClosed (U : Set M))
-    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t) :
+    (W : WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) D x t) :
     (W.ofRestrictOpen hU).embedding.target = Subtype.val '' W.embedding.target := by
   rw [← (W.ofRestrictOpen hU).embedding.toPartialEquiv.image_source_eq_target,
     (W.ofRestrictOpen_source hU)]
@@ -149,8 +149,8 @@ theorem WindowedModelWitness.ofRestrictOpen_target
 omit [SigmaCompactSpace ↥U] in
 theorem OrientedWitness.ofRestrictOpen
     (hU : IsClosed (U : Set M)) (o : TangentOrientationSection M)
-    (h : OrientedWitness (solutionOnRestrictOpen S U) (o.restrictOpen U) eps kappa x t) :
-    OrientedWitness S o eps kappa x.val t := by
+    (h : OrientedWitness (solutionOnRestrictOpen S U) D (o.restrictOpen U) eps kappa x t) :
+    OrientedWitness S D o eps kappa x.val t := by
   obtain ⟨W, oN, hO⟩ := h
   refine ⟨W.ofRestrictOpen hU, oN, ?_⟩
   intro y hy

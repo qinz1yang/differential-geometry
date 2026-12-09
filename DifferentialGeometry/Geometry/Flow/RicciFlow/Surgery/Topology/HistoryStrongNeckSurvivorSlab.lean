@@ -46,20 +46,19 @@ private local instance : SigmaCompactSpace (H.backwardSurvivorDomain first k hle
 
 theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s)
-    (hinit : G.flow.base.metric (H.time k) = H.initialMetric k) :
+    (hinit : G.flow.metric (H.time k) = H.initialMetric k) :
     ∃ gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle),
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
         ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
           gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ) ∧
       (∀ τ ∈ Ico (H.time k) s,
-        gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-          (RealTimeInterval.closedOpen (H.time first) s
-            ((H.time_strictMono.monotone hle).trans_lt G.lt))) := by
+        gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s
+            ((H.time_strictMono.monotone hle).trans_lt G.lt)) := by
   rcases eq_or_lt_of_le hle with he | hlt
   · subst he
-    refine ⟨fun τ => (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first first hle),
+    refine ⟨fun τ => (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first first hle),
       ?_, fun _ _ => rfl, ?_⟩
     · intro j hf hl
       exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
@@ -67,7 +66,7 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
         G.equation _
   obtain ⟨F, hslabs, hstages, hsm, hsol⟩ := H.exists_backwardSurvivor_isSolutionOn first k hlt
   let gR : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
-    fun τ => (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hlt.le)
+    fun τ => (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hlt.le)
   have ha : H.time first < H.time k := H.time_strictMono hlt
   have hb : H.time k < s := G.lt
   have hR : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
@@ -90,9 +89,9 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
       HasDerivAt (fun σ => (gR σ).inner x v w) (-2 * ricciTensor (gR τ) x v w) τ := by
     intro τ hτ x v w
     have hd := (G.equation.equation ⟨τ, hτ⟩ x.val v w).hasDerivAt (Ico_mem_nhds hτ.1 hτ.2)
-    change HasDerivAt (fun σ => (G.flow.base.metric σ).inner x.val v w)
-      (-2 * metricRicciAt (G.flow.base.metric τ) x.val (vec2 v w)) τ at hd
-    erw [metricRicciAt_apply_eq_ricciTensor (G.flow.base.metric τ) x.val v w] at hd
+    change HasDerivAt (fun σ => (G.flow.metric σ).inner x.val v w)
+      (-2 * metricRicciAt (G.flow.metric τ) x.val (vec2 v w)) τ at hd
+    erw [metricRicciAt_apply_eq_ricciTensor (G.flow.metric τ) x.val v w] at hd
     dsimp only [gR]
     rw [Geometry.Curvature.ricciTensor_restrictOpen]
     simpa only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] using hd
@@ -103,9 +102,8 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
   let gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hlt.le) :=
     fun τ => if τ ≤ H.time k then F τ else gR τ
   have hseam : ∀ b' : ℝ, (hb'1 : H.time k < b') → b' < s →
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hlt.le)
-          (RealTimeInterval.closed (H.time first) b' (ha.trans hb'1).le)) := by
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hlt.le)) (RealTimeInterval.closed (H.time first) b' (ha.trans hb'1).le) := by
     intro b' hb'1 hb'2
     exact isSolutionOn_ite_of_ricciFlow F gR ha hb'1 hsm
       (hR.mono (prod_mono (Icc_subset_Ico_right hb'2) subset_rfl)) hpdeL
@@ -124,10 +122,8 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     · simp only [gflow, ite_eq_right hc]
       rfl
   · apply isSolutionOn_of_local_time_restrictions
-      ({ base := { metric := gflow } } : SolutionOn (I := ThreeModel)
-        (M := H.backwardSurvivorDomain first k hlt.le)
-        (RealTimeInterval.closedOpen (H.time first) s
-          ((H.time_strictMono.monotone hle).trans_lt G.lt)))
+      ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+        (M := H.backwardSurvivorDomain first k hlt.le))
     intro t ht
     obtain ⟨b', htb', hb's⟩ : ∃ b', max t (H.time k) < b' ∧ b' < s :=
       exists_between (max_lt ht.2 hb)
@@ -141,9 +137,8 @@ theorem exists_backwardSurvivor_incomingSlab_flow {s : ℝ}
     · intro τ hτ
       exact ⟨hτ.1.1, hτ.2⟩
     · exact isSolutionOn_timeRestrict
-        (S := ({ base := { metric := gflow } } : SolutionOn (I := ThreeModel)
-          (M := H.backwardSurvivorDomain first k hlt.le)
-          (RealTimeInterval.closed (H.time first) b' (ha.trans hk_lt).le)))
+        (S := ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+          (M := H.backwardSurvivorDomain first k hlt.le)))
         (D' := RealTimeInterval.closedOpen (H.time first) b' hfirstb')
         (hseam b' hk_lt hb's)
         (fun τ hτ => ⟨hτ.1, hτ.2.le⟩) subset_rfl

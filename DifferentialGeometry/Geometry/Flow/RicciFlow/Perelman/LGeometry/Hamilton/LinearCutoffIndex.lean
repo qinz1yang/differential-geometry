@@ -22,29 +22,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {D : RealTimeInterval}
 
 theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (a b : Real)
-    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     {Omega : Set Real} (hOmega : IsOpen Omega)
     (hsegment : Icc (0 : Real) b ⊆ Omega)
     (hPsm : ∀ i, ContMDiffOn 𝓘(Real, Real) I.tangent (2 : Nat)
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (lRegularizedCurve S T x Z s) (P i s) : TangentBundle I M)) Omega)
-    (hDP : ∀ i, IsLAdapted S T (lRegularizedCurve S T x Z) (P i) (Icc a b))
+          (lRegularizedCurve S D T x Z s) (P i s) : TangentBundle I M)) Omega)
+    (hDP : ∀ i, IsLAdapted S T (lRegularizedCurve S D T x Z) (P i) (Icc a b))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
         (P i b) (P j b) = if i = j then 1 else 0) :
     2 * (∑ i : Fin (Module.finrank Real E),
-      lRegularizedIndex S T (lRegularizedCurve S T x Z)
+      lRegularizedIndex S T (lRegularizedCurve S D T x Z)
         (fun s ↦ ((s - a) / (b - a)) • P i s)
         (fun s ↦ ((s - a) / (b - a)) • P i s) a b) =
       (Module.finrank Real E : Real) / (b - a) -
-        2 * b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-        lKTail S T (lRegularizedCurve S T x Z) a b / (b - a) ^ 2 := by
-  let gamma : Real → M := lRegularizedCurve S T x Z
+        2 * b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+        lKTail S T (lRegularizedCurve S D T x Z) a b / (b - a) ^ 2 := by
+  let gamma : Real → M := lRegularizedCurve S D T x Z
   let chi : Real → Real := fun s ↦ (s - a) / (b - a)
   have hb : 0 < b := ha.trans hab
   have hba : b - a ≠ 0 := sub_ne_zero.mpr hab.ne'

@@ -30,7 +30,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (t : ℕ → ℝ) (ht : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n)
     (hts : ∀ n, t n < s n) (y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
@@ -39,7 +39,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
     (hR : Tendsto (fun n => (G n).flow.scalar (t n) (y n)) atTop atTop)
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (hW : ∀ n x, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, (G n).DerivativeBoundBefore Ctime (q n) (t n))
@@ -52,18 +52,18 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
     (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)
     (hsupply : ∀ n (N : ℕ) (p : ℕ → ((H n).stage (Fin.last (H n).eventCount)).Carrier)
       (δ : ℕ → ℝ) (M : ℝ), p 0 = y n → (∀ k ≤ N, 0 < δ k) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (p k) (δ k),
+      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((G n).flow.metric (t n)) (p k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (p k) (δ k),
         (G n).flow.scalar (t n) z ≤ M) →
       (G n).flow.scalar (t n) (y n) ≤ M →
       M ≤ D n ^ 2 * (G n).flow.scalar (t n) (y n) →
       ∑ k ∈ Finset.range (N + 1), δ k ≤ D n / Real.sqrt ((G n).flow.scalar (t n) (y n)) →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (p k) (δ k),
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (p k) (δ k),
         ∃ first : Fin ((H n).eventCount + 1), (H n).time first ≤ t n - θ / M ∧
           Nonempty (BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
             (Fin.le_last first) z)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   intro A hA
@@ -75,7 +75,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
   by_contra hcon
   push Not at hcon
   have hfreq : ∀ k : ℕ, ∃ᶠ n in atTop,
-      (∃ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      (∃ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         ((k : ℝ) + 1) * (G n).flow.scalar (t n) (y n) < (G n).flow.scalar (t n) z) ∧
       (1 ≤ (G n).flow.scalar (t n) (y n) ∧
@@ -201,7 +201,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backwar
         ENNReal.ofReal (A + 1) := by
     rw [(Asl k).scaled_endpoint_edist_eq]
     calc ENNReal.ofReal (Real.sqrt ((G (φ k)).flow.scalar (t (φ k)) (y (φ k)))) *
-          riemannianEDistOf ((G (φ k)).flow.base.metric (t (φ k))) (y (φ k)) (z k) <
+          riemannianEDistOf ((G (φ k)).flow.metric (t (φ k))) (y (φ k)) (z k) <
         ENNReal.ofReal (Real.sqrt ((G (φ k)).flow.scalar (t (φ k)) (y (φ k)))) *
           ENNReal.ofReal (A / Real.sqrt ((G (φ k)).flow.scalar (t (φ k)) (y (φ k)))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsy).ne' ENNReal.ofReal_ne_top (hz k)
@@ -260,7 +260,7 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (L : ∀ n, (G n).TerminalLimitMetric) (x : ∀ n, (G n).terminalRegularOpen)
     (q ρ : ℕ → ℝ) (hq : ∀ n, 0 < q n) (hρ0 : ∀ n, 0 < ρ n)
@@ -281,13 +281,13 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     (hsupply : ∀ᶠ n in atTop, ∀ᶠ τ in 𝓝[<] s n,
       ∀ (N : ℕ) (p : ℕ → ((H n).stage (Fin.last (H n).eventCount)).Carrier)
         (δ : ℕ → ℝ) (M : ℝ), p 0 = (x n).val → (∀ k ≤ N, 0 < δ k) →
-        (∀ k < N, p (k + 1) ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k)) →
-        (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k),
+        (∀ k < N, p (k + 1) ∈ riemannianBallOf ((G n).flow.metric τ) (p k) (δ k)) →
+        (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.metric τ) (p k) (δ k),
           (G n).flow.scalar τ z ≤ M) →
         (G n).flow.scalar τ (x n).val ≤ M →
         M ≤ D n ^ 2 * (G n).flow.scalar τ (x n).val →
         ∑ k ∈ Finset.range (N + 1), δ k ≤ D n / Real.sqrt ((G n).flow.scalar τ (x n).val) →
-        ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k),
+        ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.metric τ) (p k) (δ k),
           ∃ first : Fin ((H n).eventCount + 1), (H n).time first ≤ τ - θ / M ∧
             Nonempty (BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
               (Fin.le_last first) z)) :
@@ -319,20 +319,20 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
           Ioo (metricScalarAt (L (φ k)).metric (x (φ k)) / 2)
             (2 * metricScalarAt (L (φ k)).metric (x (φ k))) ∧
         q (φ k) < (G (φ k)).flow.scalar τ (x (φ k)).val ∧
-        riemannianEDistOf ((G (φ k)).flow.base.metric τ) (x (φ k)).val (w k).val <
+        riemannianEDistOf ((G (φ k)).flow.metric τ) (x (φ k)).val (w k).val <
           ENNReal.ofReal (A / Real.sqrt (metricScalarAt (L (φ k)).metric (x (φ k)))) ∧
         2 * ((k : ℝ) + 1) * metricScalarAt (L (φ k)).metric (x (φ k)) <
           (G (φ k)).flow.scalar τ (w k).val ∧
         ∀ (N : ℕ) (p : ℕ → ((H (φ k)).stage (Fin.last (H (φ k)).eventCount)).Carrier)
           (δ : ℕ → ℝ) (M : ℝ), p 0 = (x (φ k)).val → (∀ j ≤ N, 0 < δ j) →
-          (∀ j < N, p (j + 1) ∈ riemannianBallOf ((G (φ k)).flow.base.metric τ) (p j) (δ j)) →
-          (∀ j ≤ N, ∀ z ∈ riemannianBallOf ((G (φ k)).flow.base.metric τ) (p j) (δ j),
+          (∀ j < N, p (j + 1) ∈ riemannianBallOf ((G (φ k)).flow.metric τ) (p j) (δ j)) →
+          (∀ j ≤ N, ∀ z ∈ riemannianBallOf ((G (φ k)).flow.metric τ) (p j) (δ j),
             (G (φ k)).flow.scalar τ z ≤ M) →
           (G (φ k)).flow.scalar τ (x (φ k)).val ≤ M →
           M ≤ D (φ k) ^ 2 * (G (φ k)).flow.scalar τ (x (φ k)).val →
           ∑ j ∈ Finset.range (N + 1), δ j ≤
             D (φ k) / Real.sqrt ((G (φ k)).flow.scalar τ (x (φ k)).val) →
-          ∀ j ≤ N, ∀ z ∈ riemannianBallOf ((G (φ k)).flow.base.metric τ) (p j) (δ j),
+          ∀ j ≤ N, ∀ z ∈ riemannianBallOf ((G (φ k)).flow.metric τ) (p j) (δ j),
             ∃ first : Fin ((H (φ k)).eventCount + 1),
               (H (φ k)).time first ≤ τ - θ / M ∧
               Nonempty (BackwardPointTrace (H (φ k)).toHistory first
@@ -401,9 +401,9 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     have hRτ := (hτ k).2.1
     have hRτpos : 0 < (G (φ k)).flow.scalar (τ k) (x (φ k)).val :=
       (div_pos hRl two_pos).trans hRτ.1
-    have hball : (w k).val ∈ riemannianBallOf ((G (φ k)).flow.base.metric (τ k)) (x (φ k)).val
+    have hball : (w k).val ∈ riemannianBallOf ((G (φ k)).flow.metric (τ k)) (x (φ k)).val
         (2 * A / Real.sqrt ((G (φ k)).flow.scalar (τ k) (x (φ k)).val)) := by
-      change riemannianEDistOf ((G (φ k)).flow.base.metric (τ k)) (x (φ k)).val (w k).val < _
+      change riemannianEDistOf ((G (φ k)).flow.metric (τ k)) (x (φ k)).val (w k).val < _
       refine (hτ k).2.2.2.1.trans_le (ENNReal.ofReal_le_ofReal ?_)
       exact backwardTraces_radius_le hA hRl hRτpos hRτ.2.le
     have hle : (G (φ k)).flow.scalar (τ k) (w k).val ≤
@@ -454,7 +454,7 @@ theorem exists_eventually_terminal_scalar_bound_at_distance_of_mem_hornHalfRange
       (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
       (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
         ((H n).time (Fin.last (H n).eventCount)) (s n))
-      (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+      (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount))
       (L : ∀ n, (G n).TerminalLimitMetric) (hsing : ∀ n, (G n).SingularEndpoint)
       (parameters : ℕ → CutoffParameters) (εP Λ : ℕ → ℝ)

@@ -85,8 +85,7 @@ theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
     _ = DA x (fun i => U (slots i)) := by rw [hcons]
 
 noncomputable def uhlenbeckPulledNablaKRm04At
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (k : Nat) :
@@ -97,14 +96,13 @@ noncomputable def uhlenbeckPulledNablaKRm04At
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledNablaKRm04At_succ
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (k : Nat) :
     uhlenbeckPulledNablaKRm04At (I := I) S basisAt iota t x (k + 1) =
       uhlenbeckPulledCovariantDerivativeAt (I := I)
-        (S.family.connection t) (nablaKRm04Field (I := I) S t k) x
+        (S.connection t) (nablaKRm04Field (I := I) S t k) x
         (uhlenbeckEndomorphismAt (basisAt x) iota t) := by
   simp only [uhlenbeckPulledNablaKRm04At,
     uhlenbeckPulledCovariantDerivativeAt, nablaKRm04Field_succ]

@@ -50,11 +50,11 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} {diagonal : ℕ → ℕ}
     (hdiag : StrictMono diagonal)
     (hg0 : g 0 = L.space.metric)
-    (hagree : ∀ s ∈ J.carrier, g s = B.solution.base.metric s)
+    (hagree : ∀ s ∈ J.carrier, g s = B.solution.metric s)
     (hcomparison : ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b → b ≤ 0 →
       ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-          (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
+          (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.metric s)
           (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
           K (Set.Icc a b) order eps)) :
     IsHalfLineExtension B g := by
@@ -65,8 +65,8 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn
   refine ⟨hg0, hagree, diagonal, hdiag, ?_⟩
   refine convergesOn_of_eventually_metricComparisonOn (X := X.toFlowSequence) (P := L.space)
     (F := subsequenceMaps L.maps (B.subseq ∘ diagonal) (B.strictMono.comp hdiag))
-    (S := ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (S := ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)))
     (eventually_window_of_depth_tendsto hσ) ?_
   intro K hK a b hab hsub order eps heps
   filter_upwards [hcomparison K hK a b hab (by
@@ -102,9 +102,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem convergesOn_subsequence {X : FlowSequence.{u}}
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
-    (hconv : ConvergesOn F S) {k : ℕ → ℕ} (hk : StrictMono k) :
-    ConvergesOn (subsequenceMaps F k hk) S := by
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    (hconv : ConvergesOn F S D) {k : ℕ → ℕ} (hk : StrictMono k) :
+    ConvergesOn (subsequenceMaps F k hk) S D := by
   intro K hK a b hab hsub order eps heps
   simpa only [subsequenceMaps, Function.comp_apply] using
     hk.tendsto_atTop.eventually (hconv K hK a b hab hsub order eps heps)
@@ -125,11 +125,11 @@ theorem isHalfLineExtension_of_eventually_metricComparisonOn_subsequence
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} {diagonal : ℕ → ℕ}
     (hdiag : StrictMono diagonal)
     (hg0 : g 0 = L.space.metric)
-    (hagree : ∀ s ∈ J.carrier, g s = B.solution.base.metric s)
+    (hagree : ∀ s ∈ J.carrier, g s = B.solution.metric s)
     (hcomparison : ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b → b ≤ 0 →
       ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-          (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
+          (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.metric s)
           (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
           K (Set.Icc a b) order eps))
     {e : ℕ → ℕ} (he : StrictMono e) :

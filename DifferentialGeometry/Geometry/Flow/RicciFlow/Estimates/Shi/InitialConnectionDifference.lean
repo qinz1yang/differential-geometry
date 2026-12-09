@@ -42,47 +42,44 @@ private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_nonneg c)]
 
 def ConnectionVariationKoszulOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y)
     (NR : Real → (y : M) →
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y) :
     Prop :=
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M, ∀ u w v : TangentSpace I y,
-    (S.base.metric s).inner y (Z s y u w) v =
+    (S.metric s).inner y (Z s y u w) v =
       -(NR s y) (vec3 (I := I) u w v) - (NR s y) (vec3 (I := I) w u v)
         + (NR s y) (vec3 (I := I) v u w)
 
 def ConnectionDifferenceTimeIntegralOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y) :
     Prop :=
   ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M, ∀ u w v : TangentSpace I x,
     IntervalIntegrable
-        (fun s : Real => (S.base.metric 0).inner x (Z s x u w) v)
+        (fun s : Real => (S.metric 0).inner x (Z s x u w) v)
         MeasureTheory.volume 0 t ∧
-      (S.base.metric 0).inner x
+      (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric t))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v =
-        ∫ s in (0 : Real)..t, (S.base.metric 0).inner x (Z s x u w) v
+            (leviCivitaConnection (I := I) (S.metric t))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v =
+        ∫ s in (0 : Real)..t, (S.metric 0).inner x (Z s x u w) v
 
 def NablaRicciNormBoundOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T cn : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T cn : Real)
     (NR : Real → (y : M) →
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y) :
     Prop :=
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-    Real.sqrt (normSq0S (I := I) (S.base.metric s) y 3 (NR s y)) ≤
+    Real.sqrt (normSq0S (I := I) (S.metric s) y 3 (NR s y)) ≤
       cn * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_connectionVariation
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K cn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
@@ -114,13 +111,13 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
     rw [hCc]
     exact mul_nonneg (mul_nonneg (by norm_num) hcn) (Real.exp_pos _).le
   have hcurv0 : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
-      normSq0S (I := I) (S.base.metric s) y 4 (S.base.rm04 s y) ≤ K := by
+      normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K := by
     intro s hs y hy
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
       Nat.add_zero] using hcurv s hs y hy
   have hricQuad : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B, ∀ v : TangentSpace I y,
-      |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-        Lam * (S.base.metric s).inner y v v := by
+      |ricciTensor (I := I) (S.metric s) y v v| ≤
+        Lam * (S.metric s).inner y v v := by
     intro s hs y hy v
     rw [hLam, hdR]
     exact ricci_quadratic_form_bound_of_solution_curvature_bound
@@ -128,26 +125,26 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
   have hpde := metricPDE_Icc (I := I) S hS hslab
     (fun _ h => hreg ⟨h.1, h.2.le⟩)
   have hequiv :=
-    metric_equiv_Icc_on_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s) B hpde hricQuad
+    metric_equiv_Icc_on_of_abs_ricciTensor_le (I := I) (fun s => S.metric s) B hpde hricQuad
   have hcompare : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B, ∀ v : TangentSpace I y,
-      (S.base.metric 0).inner y v v ≤
-        Real.exp (2 * (Lam * s)) * (S.base.metric s).inner y v v := by
+      (S.metric 0).inner y v v ≤
+        Real.exp (2 * (Lam * s)) * (S.metric s).inner y v v := by
     intro s hs y hy v
-    have hlo' : Real.exp (-(2 * Lam * s)) * (S.base.metric 0).inner y v v ≤
-        (S.base.metric s).inner y v v := by
+    have hlo' : Real.exp (-(2 * Lam * s)) * (S.metric 0).inner y v v ≤
+        (S.metric s).inner y v v := by
       simpa only [sub_zero] using (hequiv s hs y hy v).1
     have hmul := mul_le_mul_of_nonneg_left hlo' (Real.exp_pos (2 * Lam * s)).le
     have heq : Real.exp (2 * Lam * s) *
-        (Real.exp (-(2 * Lam * s)) * (S.base.metric 0).inner y v v) =
-        (S.base.metric 0).inner y v v := by
+        (Real.exp (-(2 * Lam * s)) * (S.metric 0).inner y v v) =
+        (S.metric 0).inner y v v := by
       rw [← mul_assoc, ← Real.exp_add]
       simp
     rw [heq] at hmul
     rw [show (2 : Real) * (Lam * s) = 2 * Lam * s by ring]
     exact hmul
   have hupper : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B, ∀ v : TangentSpace I y,
-      (S.base.metric s).inner y v v ≤
-        Real.exp (2 * (Lam * s)) * (S.base.metric 0).inner y v v := by
+      (S.metric s).inner y v v ≤
+        Real.exp (2 * (Lam * s)) * (S.metric 0).inner y v v := by
     intro s hs y hy v
     have h := (hequiv s hs y hy v).2
     simp only [sub_zero] at h
@@ -155,13 +152,13 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
     exact h
   have hspeed : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
       ∀ a b : TangentSpace I y,
-        Real.sqrt ((S.base.metric 0).inner y (Z s y a b) (Z s y a b)) ≤
+        Real.sqrt ((S.metric 0).inner y (Z s y a b) (Z s y a b)) ≤
           Cc * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y) *
-            Real.sqrt ((S.base.metric 0).inner y a a) *
-            Real.sqrt ((S.base.metric 0).inner y b b) := by
+            Real.sqrt ((S.metric 0).inner y a a) *
+            Real.sqrt ((S.metric 0).inner y b b) := by
     intro s hs y hy a b
     have hcore := norm_connection_variation_le_of_metric_comparison (I := I)
-      (S.base.metric 0) (S.base.metric s) y (NR s y) (Z s y a b) a b
+      (S.metric 0) (S.metric s) y (NR s y) (Z s y a b) a b
       (r := cn * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y))
       (c := Lam * s)
       (fun v => hkoszul s hs y a b v)
@@ -187,57 +184,57 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
   have hThetann : 0 ≤ nablaRmTimeIntegral (I := I) S t x :=
     nablaRmTimeIntegral_nonneg (I := I) S ht0.le x
   have key : ∀ v : TangentSpace I x,
-      |(S.base.metric 0).inner x
+      |(S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric t))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v| ≤
+            (leviCivitaConnection (I := I) (S.metric t))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v| ≤
         Cc * nablaRmTimeIntegral (I := I) S t x *
-          Real.sqrt ((S.base.metric 0).inner x u u) *
-          Real.sqrt ((S.base.metric 0).inner x w w) *
-          Real.sqrt ((S.base.metric 0).inner x v v) := by
+          Real.sqrt ((S.metric 0).inner x u u) *
+          Real.sqrt ((S.metric 0).inner x w w) *
+          Real.sqrt ((S.metric 0).inner x v v) := by
     intro v
     obtain ⟨hZint, hZeq⟩ := hrep t ht x u w v
     rw [hZeq]
     have hpt : ∀ s ∈ Set.Icc (0 : Real) t,
-        |(S.base.metric 0).inner x (Z s x u w) v| ≤
-          (Cc * Real.sqrt ((S.base.metric 0).inner x u u) *
-              Real.sqrt ((S.base.metric 0).inner x w w) *
-              Real.sqrt ((S.base.metric 0).inner x v v)) *
+        |(S.metric 0).inner x (Z s x u w) v| ≤
+          (Cc * Real.sqrt ((S.metric 0).inner x u u) *
+              Real.sqrt ((S.metric 0).inner x w w) *
+              Real.sqrt ((S.metric 0).inner x v v)) *
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s x) := by
       intro s hs
       have hsT : s ∈ Set.Icc (0 : Real) T := ⟨hs.1, hs.2.trans htT⟩
-      calc |(S.base.metric 0).inner x (Z s x u w) v|
-          ≤ Real.sqrt ((S.base.metric 0).inner x (Z s x u w) (Z s x u w)) *
-              Real.sqrt ((S.base.metric 0).inner x v v) :=
+      calc |(S.metric 0).inner x (Z s x u w) v|
+          ≤ Real.sqrt ((S.metric 0).inner x (Z s x u w) (Z s x u w)) *
+              Real.sqrt ((S.metric 0).inner x v v) :=
             _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
               (I := I) (M := M)
-              (S.base.metric 0) x (Z s x u w) v
+              (S.metric 0) x (Z s x u w) v
         _ ≤ (Cc * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s x) *
-              Real.sqrt ((S.base.metric 0).inner x u u) *
-              Real.sqrt ((S.base.metric 0).inner x w w)) *
-              Real.sqrt ((S.base.metric 0).inner x v v) :=
+              Real.sqrt ((S.metric 0).inner x u u) *
+              Real.sqrt ((S.metric 0).inner x w w)) *
+              Real.sqrt ((S.metric 0).inner x v v) :=
             mul_le_mul_of_nonneg_right (hspeed s hsT x hxB u w) (Real.sqrt_nonneg _)
         _ = _ := by ring
-    calc |∫ s in (0 : Real)..t, (S.base.metric 0).inner x (Z s x u w) v|
-        ≤ ∫ s in (0 : Real)..t, |(S.base.metric 0).inner x (Z s x u w) v| :=
+    calc |∫ s in (0 : Real)..t, (S.metric 0).inner x (Z s x u w) v|
+        ≤ ∫ s in (0 : Real)..t, |(S.metric 0).inner x (Z s x u w) v| :=
           intervalIntegral.abs_integral_le_integral_abs ht0.le
       _ ≤ ∫ s in (0 : Real)..t,
-            (Cc * Real.sqrt ((S.base.metric 0).inner x u u) *
-                Real.sqrt ((S.base.metric 0).inner x w w) *
-                Real.sqrt ((S.base.metric 0).inner x v v)) *
+            (Cc * Real.sqrt ((S.metric 0).inner x u u) *
+                Real.sqrt ((S.metric 0).inner x w w) *
+                Real.sqrt ((S.metric 0).inner x v v)) *
               Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s x) :=
           intervalIntegral.integral_mono_on ht0.le hZint.abs
             ((hnablaRmInt t ht x).const_mul _) hpt
-      _ = (Cc * Real.sqrt ((S.base.metric 0).inner x u u) *
-              Real.sqrt ((S.base.metric 0).inner x w w) *
-              Real.sqrt ((S.base.metric 0).inner x v v)) *
+      _ = (Cc * Real.sqrt ((S.metric 0).inner x u u) *
+              Real.sqrt ((S.metric 0).inner x w w) *
+              Real.sqrt ((S.metric 0).inner x v v)) *
             nablaRmTimeIntegral (I := I) S t x := by
           rw [intervalIntegral.integral_const_mul]
           rfl
       _ = _ := by ring
   refine Analysis.Normed.Tensor.sqrt_le_of_le_mul_sqrt
     (DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) (S.base.metric 0) x _)
+      (I := I) (M := M) (S.metric 0) x _)
     (mul_nonneg (mul_nonneg (mul_nonneg hCc0 hThetann) (Real.sqrt_nonneg _))
       (Real.sqrt_nonneg _))
     (le_trans (le_abs_self _) (key _))

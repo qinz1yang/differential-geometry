@@ -256,8 +256,9 @@ private theorem localGood_of_end (hv : 0 < v) (Z : H.historyLExpDomain hle T v p
     have h2 : s ^ 2 < v ^ 2 := pow_lt_pow_left₀ hs.2 hspos.le two_ne_zero
     exact ⟨(H.time_le_of_mem_stageDomain hlower).trans_lt (by linarith), by linarith⟩
   have hSm : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
-      G.flow.base.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
-  have hgeo₀ := isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hgeo G.flow hSm
+      G.flow.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
+  have hgeo₀ := isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn (D := (RealTimeInterval.closedOpen _ _ G.lt)) hgeo
+    G.flow hSm
     (fun t ht => ht) hs₁pos le_rfl hin
   set b₀ := (T - v ^ 2 + H.stageEndTime first) / 2 with hb₀
   have hsq₀ : Real.sqrt (T - b₀) < v := (Real.sqrt_lt' hv).2 (by linarith)
@@ -297,8 +298,7 @@ private theorem localGood_of_end (hv : 0 < v) (Z : H.historyLExpDomain hle T v p
     have hrin := hin r ⟨hs₁₂.trans (hc.1.trans hrc.1), hrc.2⟩
     have heqL : H.stageRegularizedLagrangian first T γ₀ r =
         lRegularizedLagrangian G.flow T γ₀ r := by
-      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar,
-        SolutionFamily.scalar, hGm _ hrin]
+      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionFamily.scalar, hGm _ hrin]
     rw [heqL]
     exact hC r hrc
 

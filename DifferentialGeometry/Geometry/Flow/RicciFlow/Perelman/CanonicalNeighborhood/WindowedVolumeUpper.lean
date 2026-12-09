@@ -26,16 +26,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.normalized_ball_volume_le
-    {δ κ r : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S x t)
+    {δ κ r : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S D x t)
     (hδ : δ ≤ 1 / 4) (hr : 0 < r) (hbuffer : 3 * r ≤ modelRadius δ) :
     riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
         (riemannianBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ≤
-      3 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.base.metric 0)
-        (riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (3 * r)) := by
-  let gm := W.model.S.base.metric 0
+      3 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.metric 0)
+        (riemannianBallOf (W.model.S.metric 0) W.model.basepoint (3 * r)) := by
+  let gm := W.model.S.metric 0
   let gs := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
   let K := riemannianClosedBallOf gm W.model.basepoint (2 * r)
   let V := riemannianBallOf gm W.model.basepoint (3 * r)

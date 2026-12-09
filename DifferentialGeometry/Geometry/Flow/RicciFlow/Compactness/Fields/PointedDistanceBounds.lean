@@ -45,7 +45,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
-      riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
+      riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B := by
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance
@@ -70,7 +70,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball
   let : TopologicalSpace.MetrizableSpace (X.term (subseq (co.φ k))).M :=
     Manifold.metrizableSpace I (X.term (subseq (co.φ k))).M
   let : T3Space (X.term (subseq (co.φ k))).M := inferInstance
-  let g := (X.term (subseq (co.φ k))).S.base.metric t
+  let g := (X.term (subseq (co.φ k))).S.metric t
   let : RiemannianBundle (fun y : P.M ↦ TangentSpace I y) := ⟨R.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun y : P.M ↦ TangentSpace I y) :=
     ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
@@ -131,7 +131,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_ball_of_metr
     (hK : IsCompact {x : P.M | riemannianEDistOf R P.basepoint x ≤ ENNReal.ofReal r}) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
-      riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
+      riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B :=
   co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc
     (metricTensor_cont_restrict_of_metricFamilySmoothOn co.gInf hG hcarrier) hK
@@ -147,13 +147,13 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_map_le_on_ball
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x y : P.M,
       riemannianEDistOf R P.basepoint x < ENNReal.ofReal r →
       riemannianEDistOf R P.basepoint y < ENNReal.ofReal r →
-      riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
+      riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (Φ.map (co.φ k) x) (Φ.map (co.φ k) y) ≤ ENNReal.ofReal B := by
   obtain ⟨B, hB, N, hN⟩ :=
     co.exists_eventually_edist_map_le_on_ball Φ R bf hsrc hG hK
   refine ⟨2 * B, mul_pos (by norm_num) hB, N, ?_⟩
   intro k hk t ht x y hx hy
-  let g := (X.term (subseq (co.φ k))).S.base.metric t
+  let g := (X.term (subseq (co.φ k))).S.metric t
   let O := (X.term (subseq (co.φ k))).basepoint
   have hxB : riemannianEDistOf g O (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B :=
     hN k hk t ht x hx
@@ -185,7 +185,7 @@ theorem FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
       (fun t x ↦ Tensor0SBundle.metricTensorField (I := I) (co.gInf t) x))
     {K : Set P.M} (hK : IsCompact K) :
     ∃ B : ℝ, 0 < B ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
+      riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (X.term (subseq (co.φ k))).basepoint (Φ.map (co.φ k) x) ≤ ENNReal.ofReal B := by
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance

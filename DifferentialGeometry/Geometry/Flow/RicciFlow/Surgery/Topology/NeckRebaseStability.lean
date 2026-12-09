@@ -207,11 +207,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 private theorem metric_time_tower_chart_contDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) ∞ 2)
-    (hzero : ∀ t ∈ Icc c b, A 0 t = metricTensorField (S.base.metric t))
+    (hzero : ∀ t ∈ Icc c b, A 0 t = metricTensorField (S.metric t))
     (hA : ∀ q t, t ∈ Icc c b → ∀ x,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t)
     (p : M) :
@@ -233,13 +233,13 @@ private theorem metric_time_tower_chart_contDiffOn_closed
   let v : Fin 2 → TangentSpace I x := fun j => chartBasisVecFiber (I := I) p (slots j) x
   have hbase (s : ℝ) (hs : s ∈ Icc c b) :
       iteratedDerivWithin 0
-        (fun r => chartGramOnE (I := I) (S.base.metric r) p (slots 0) (slots 1) z)
+        (fun r => chartGramOnE (I := I) (S.metric r) p (slots 0) (slots 1) z)
         (Icc c b) s = A 0 s x v := by
     rw [iteratedDerivWithin_zero, hzero s hs, metricTensorField_apply]
     rfl
   have heq := DifferentialGeometry.Analysis.iteratedDerivWithin_eq_of_hasDerivWithinAt
     (uniqueDiffOn_Icc hcb)
-    (fun r => chartGramOnE (I := I) (S.base.metric r) p (slots 0) (slots 1) z)
+    (fun r => chartGramOnE (I := I) (S.metric r) p (slots 0) (slots 1) z)
     (fun k s => A k s x v)
     (fun k s hs => (tensor0SEvalCLM (I := I) (M := M) (x := x) v).hasFDerivAt.comp_hasDerivWithinAt
       s (hA k s hs x)) (fun s hs => by simpa only [iteratedDerivWithin_zero] using hbase s hs)
@@ -247,14 +247,14 @@ private theorem metric_time_tower_chart_contDiffOn_closed
   exact heq.symm
 
 private theorem exists_metric_time_tower_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hreg : Ioo a b ⊆ D.regular) :
     ∃ A : ℕ → ℝ → Tensor0SField (I := I) (M := M) ∞ 2,
-      (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, A 0 t = metricTensorField (S.metric t)) ∧
       (∀ q t, t ∈ Icc c b → ∀ x,
         A q t x = iteratedDerivWithin q
-          (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t ∧
+          (fun s => metricTensorField (S.metric s) x) (Icc c b) t ∧
         HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t) ∧
       ∀ p : M, ∃ V : Set E, IsOpen V ∧ extChartAt I p p ∈ V ∧
         V ⊆ (extChartAt I p).target ∧
@@ -290,26 +290,26 @@ private theorem metric_time_tower_sub_eq_iteratedDerivWithin
 
 private theorem exists_metric_difference_time_towers_on_closed_interval
     {D₁ D₂ : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D₁) (T : SolutionOn (I := I) (M := M) D₂)
-    (hS : IsSolutionOn S) (hT : IsSolutionOn T)
+    (S : SolutionFamily (I := I) (M := M)) (T : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D₁) (hT : IsSolutionOn T D₂)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrierS : Icc a b ⊆ D₁.carrier) (hregS : Ioo a b ⊆ D₁.regular)
     (hcarrierT : Icc a b ⊆ D₂.carrier) (hregT : Ioo a b ⊆ D₂.regular) :
     ∃ A B : ℕ → ℝ → Tensor0SField (I := I) (M := M) ∞ 2,
-      (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
-      (∀ t, B 0 t = metricTensorField (T.base.metric t)) ∧
+      (∀ t, A 0 t = metricTensorField (S.metric t)) ∧
+      (∀ t, B 0 t = metricTensorField (T.metric t)) ∧
       (∀ q t, t ∈ Icc c b → ∀ x,
         HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t) ∧
       (∀ q t, t ∈ Icc c b → ∀ x,
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t) ∧
       (∀ q t, t ∈ Icc c b → ∀ x,
         A q t x - B q t x = iteratedDerivWithin q
-          (fun s => metricTensorField (S.base.metric s) x -
-            metricTensorField (T.base.metric s) x) (Icc c b) t) ∧
+          (fun s => metricTensorField (S.metric s) x -
+            metricTensorField (T.metric s) x) (Icc c b) t) ∧
       ∀ p : M, ∃ V : Set E, IsOpen V ∧ extChartAt I p p ∈ V ∧
         V ⊆ (extChartAt I p).target ∧
         (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-          (fun z : ℝ × E => chartGramOnE (I := I) (T.base.metric z.1) p i j z.2)
+          (fun z : ℝ × E => chartGramOnE (I := I) (T.metric z.1) p i j z.2)
           (Icc c b ×ˢ V)) ∧
         (∀ q : ℕ, ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
           ContDiffOn ℝ ∞ (fun z : ℝ × E => A q z.1 ((extChartAt I p).symm z.2)
@@ -320,10 +320,10 @@ private theorem exists_metric_difference_time_towers_on_closed_interval
             (fun j => chartBasisVecFiber (I := I) p (slots j)
               ((extChartAt I p).symm z.2))) (Icc c b ×ˢ V)) := by
   let D := RealTimeInterval.closed a b (hac.le.trans hcb.le)
-  let S' := S.timeRestrict D
-  let T' := T.timeRestrict D
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS hcarrierS hregS
-  have hT' : IsSolutionOn T' := isSolutionOn_timeRestrict hT hcarrierT hregT
+  let S' := S
+  let T' := T
+  have hS' : IsSolutionOn S' D := isSolutionOn_timeRestrict hS hcarrierS hregS
+  have hT' : IsSolutionOn T' D := isSolutionOn_timeRestrict hT hcarrierT hregT
   obtain ⟨A, hA0, hA, hAreg⟩ := exists_metric_time_tower_on_closed_interval
     S' hS' hac hcb rfl Subset.rfl
   obtain ⟨B, hB0, hB, hBreg⟩ := exists_metric_time_tower_on_closed_interval
@@ -333,7 +333,7 @@ private theorem exists_metric_difference_time_towers_on_closed_interval
   refine ⟨A, B, hA0, hB0, hAd, hBd, ?_, ?_⟩
   · intro q t ht x
     exact metric_time_tower_sub_eq_iteratedDerivWithin (uniqueDiffOn_Icc hcb)
-      S.base.metric T.base.metric A B hA0 hB0 hAd hBd q ht x
+      S.metric T.metric A B hA0 hB0 hAd hBd q ht x
   · intro p
     obtain ⟨V₁, hV₁, hp₁, ht₁, hAr⟩ := hAreg p
     obtain ⟨V₂, hV₂, hp₂, ht₂, hBr⟩ := hBreg p
@@ -486,11 +486,10 @@ private theorem eventually_strict_reparametrized_error_norm_on_compact
 
 private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
     {δ ε c a : ℝ} (hac : a < c) (hc : c < -1) (k : ℕ)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed a 0 (by linarith))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed a 0 (by linarith)))
     (Z : ℕ → Icc c 0 → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZ : ∀ q v x, Z q v x = iteratedDerivWithin q (fun t =>
-      metricTensorField (S.base.metric t) x - metricTensorField ((shrinkingCylinderMetric
+      metricTensorField (S.metric t) x - metricTensorField ((shrinkingCylinderMetric
         ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ)) x) (Icc c 0) v.1)
     (hbound : ∃ η : ℝ, η < ε ∧ ∀ r q : ℕ, r + 2 * q ≤ k →
@@ -500,7 +499,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
         Real.sqrt (normSq0S g x (r + 2)
           (cylinderTensorCovDeriv g (Z q v) r x)) ≤ η) :
     ∃ A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
-      (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, A 0 t = metricTensorField (S.metric t)) ∧
       (∀ t, B 0 t = metricTensorField
         ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
           (neckBuffer δ))) ∧
@@ -523,15 +522,15 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
   let C : type_of% S :=
-    { S with base := { S.base with metric := fun t =>
-        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } }
+    { S with metric := fun t =>
+        (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
   have hC := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     δ a (by linarith)
   have hc0 : c < 0 := by linarith
   obtain ⟨A, B, hA0, hB0, hAd, hBd, hdiff, hregular⟩ :=
     exists_metric_difference_time_towers_on_closed_interval S C hS hC hac hc0
       Subset.rfl Subset.rfl Subset.rfl Subset.rfl
-  have hZeq := neck_time_difference_field_eq_of_metric_towers hc0 S.base.metric
+  have hZeq := neck_time_difference_field_eq_of_metric_towers hc0 S.metric
     A B hA0 hB0 hAd hBd Z hZ
   refine ⟨A, B, hA0, hB0, hAd, hBd, hZeq, ?_⟩
   intro time scale htime hscale hsource
@@ -541,7 +540,7 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
         (hx : x ∈ neckClosedTest δ) :=
       strict_tower_difference_bound hc hη A B Z hZeq r q
         (hbound r q hrq) ht x hx
-    exact eventually_strict_reparametrized_error_norm_on_compact C.base.metric (A q) (B q)
+    exact eventually_strict_reparametrized_error_norm_on_compact C.metric (A q) (B q)
       (isCompact_neckClosedTest δ) hc (fun y _hy => by
         obtain ⟨V, hV, hpV, hVt, hg, hA, hB⟩ := hregular y
         exact ⟨V, hV, hpV, hVt, hg, hA q, hB q⟩)
@@ -774,27 +773,25 @@ private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
 
 private theorem exists_rescaled_local_solution
     {δ ε : ℝ}
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (z : neckBuffer δ) {t : ℝ} (ht : t ≤ 0) (hq : 0 < S.scalar t z)
     (hwindow : MapsTo (parabolicTime t (S.scalar t z)) (Icc (-(9 / 8 : ℝ)) 0)
       (Ioc (-(5 / 4 : ℝ)) 0))
     (f : neckBuffer ε → neckBuffer δ)
     (hf : IsLocalDiffeomorph NeckCylinderModel NeckCylinderModel ∞ f)
     (x : neckBuffer ε) (hcenter : f x = z) :
-    ∃ T : SolutionOn (I := NeckCylinderModel) (M := neckBuffer ε)
-        (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)),
-      IsSolutionOn T ∧
-      (∀ r, T.base.metric r = localPullMetric
-        (scaleMetric (S.scalar t z) hq (S.base.metric (t + r / S.scalar t z))) f hf) ∧
+    ∃ T : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer ε),
+      IsSolutionOn T (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)) ∧
+      (∀ r, T.metric r = localPullMetric
+        (scaleMetric (S.scalar t z) hq (S.metric (t + r / S.scalar t z))) f hf) ∧
       T.scalar 0 x = 1 := by
   have htime : t ∈ (RealTimeInterval.closed (-2) 0 (by norm_num)).carrier := by
     have hh := hwindow (show (0 : ℝ) ∈ Icc (-(9 / 8 : ℝ)) 0 from ⟨by norm_num, le_rfl⟩)
     simp only [parabolicTime_zero] at hh
     exact ⟨by linarith only [hh.1], ht⟩
-  let U := (parabolicSolution S t (S.scalar t z) hq htime).localPullback f hf
-  let T := U.timeRestrict (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num))
-  have hT : IsSolutionOn T := by
+  let U := (parabolicSolution S t (S.scalar t z) hq).localPullback f hf
+  let T := U
+  have hT : IsSolutionOn T (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)) := by
     apply isSolutionOn_timeRestrict
       ((parabolicSolution_isSolutionOn S hS t (S.scalar t z) hq htime).localPullback f hf)
     · intro r hr
@@ -809,7 +806,7 @@ private theorem exists_rescaled_local_solution
       · exact add_neg_of_nonpos_of_neg ht (div_neg_of_neg_of_pos hr.2 hq)
   refine ⟨T, hT, fun _ => rfl, ?_⟩
   change U.scalar 0 x = 1
-  rw [SolutionOn.localPullback_scalar, hcenter, parabolicSolution_scalar]
+  rw [SolutionFamily.localPullback_scalar, hcenter, parabolicSolution_scalar]
   simp only [parabolicTime_zero]
   exact inv_mul_cancel₀ hq.ne'
 
@@ -884,14 +881,13 @@ private theorem translated_error_time_deriv {δ ε t q : ℝ}
 
 private theorem exists_rebased_neckBuffer_solution_with_error_jets
     {δ ε : ℝ} (hε : 0 < ε)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (z : neckBuffer δ) {t : ℝ} (ht : t ≤ 0)
     (hfit : |z.val.2| + ε⁻¹ ≤ δ⁻¹) (hq : 0 < S.scalar t z)
     (hwindow : MapsTo (parabolicTime t (S.scalar t z)) (Icc (-(9 / 8 : ℝ)) 0)
       (Ioc (-(5 / 4 : ℝ)) 0))
     (A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
-    (hA₀ : ∀ s ∈ Icc (-(5 / 4 : ℝ)) 0, A 0 s = metricTensorField (S.base.metric s))
+    (hA₀ : ∀ s ∈ Icc (-(5 / 4 : ℝ)) 0, A 0 s = metricTensorField (S.metric s))
     (hB₀ : ∀ s ∈ Icc (-(5 / 4 : ℝ)) 0, B 0 s = metricTensorField
       ((shrinkingCylinderMetric ⟨min s 0, (min_le_right s 0).trans_lt zero_lt_one⟩).restrictOpen
         (neckBuffer δ)))
@@ -910,11 +906,10 @@ private theorem exists_rebased_neckBuffer_solution_with_error_jets
       IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ f ∧
       (∀ x : neckBuffer ε, (f x).val = (x.val.1, x.val.2 + z.val.2)) ∧
       f '' neckClosedTest ε ⊆ neckClosedTest δ ∧
-      ∃ T : SolutionOn (I := NeckCylinderModel) (M := neckBuffer ε)
-          (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)),
-        IsSolutionOn T ∧
-        (∀ r, T.base.metric r = localPullMetric
-          (scaleMetric (S.scalar t z) hq (S.base.metric (t + r / S.scalar t z))) f hf) ∧
+      ∃ T : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer ε),
+        IsSolutionOn T (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)) ∧
+        (∀ r, T.metric r = localPullMetric
+          (scaleMetric (S.scalar t z) hq (S.metric (t + r / S.scalar t z))) f hf) ∧
         T.scalar 0 ⟨(z.val.1, 0), by
           have hi := inv_pos.mpr hε
           constructor <;> linarith⟩ = 1 ∧
@@ -922,7 +917,7 @@ private theorem exists_rebased_neckBuffer_solution_with_error_jets
           (∀ b s x v, jet b s x v =
             ((S.scalar t z * (S.scalar t z)⁻¹ ^ b) • A b (t + s / S.scalar t z) - B b s)
               (f x) (fun j => mfderiv NeckCylinderModel NeckCylinderModel f x (v j))) ∧
-          (∀ s ∈ Icc (-1 : ℝ) 0, jet 0 s = metricTensorField (T.base.metric s) -
+          (∀ s ∈ Icc (-1 : ℝ) 0, jet 0 s = metricTensorField (T.metric s) -
             metricTensorField ((shrinkingCylinderMetric
               ⟨min s 0, (min_le_right s 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer ε))) ∧
           (∀ b s, s ∈ Icc (-1 : ℝ) 0 → ∀ x,
@@ -950,7 +945,7 @@ private theorem exists_rebased_neckBuffer_solution_with_error_jets
     exact hpull (E b s) x v
   · intro s hs
     have hz := pull_metric_difference_eq hq f hf pull hpull
-      (S.base.metric (t + s / S.scalar t z))
+      (S.metric (t + s / S.scalar t z))
       ((shrinkingCylinderMetric ⟨min s 0, (min_le_right s 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
       ((shrinkingCylinderMetric ⟨min s 0, (min_le_right s 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer ε))
       (hcyl ⟨min s 0, (min_le_right s 0).trans_lt zero_lt_one⟩) (A 0 (t + s / S.scalar t z)) (B 0 s) (hA₀ _ (hmap hs)) (hB₀ _ (hsub hs))
@@ -982,8 +977,7 @@ private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
 
 private theorem eventually_scalar_normalized_time_window
     {δ : ℝ}
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (x : neckBuffer δ) (hscalar : S.scalar 0 x = 1) :
     ∀ᶠ z : neckBuffer δ × ℝ in 𝓝[univ ×ˢ Iic 0] (x, 0),
       0 < S.scalar z.2 z.1 ∧
@@ -1047,13 +1041,12 @@ private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
 
 private theorem eventually_strict_rebased_neck_time_tower_bounds
     {δ ε : ℝ} (k : ℕ)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (x : neckBuffer δ) (hscalar : S.scalar 0 x = 1)
     (Z : ℕ → Icc (-(5 / 4 : ℝ)) 0 →
       Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZ : ∀ q v y, Z q v y = iteratedDerivWithin q (fun t =>
-      metricTensorField (S.base.metric t) y - metricTensorField ((shrinkingCylinderMetric
+      metricTensorField (S.metric t) y - metricTensorField ((shrinkingCylinderMetric
         ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ)) y) (Icc (-(5 / 4 : ℝ)) 0) v.1)
     (hbound : ∃ η : ℝ, η < ε ∧ ∀ r q : ℕ, r + 2 * q ≤ k →
@@ -1063,7 +1056,7 @@ private theorem eventually_strict_rebased_neck_time_tower_bounds
         Real.sqrt (normSq0S g y (r + 2)
           (cylinderTensorCovDeriv g (Z q v) r y)) ≤ η) :
     ∃ A B : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
-      (∀ t, A 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, A 0 t = metricTensorField (S.metric t)) ∧
       (∀ t, B 0 t = metricTensorField
         ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
           (neckBuffer δ))) ∧
@@ -1152,8 +1145,7 @@ private theorem strongNeckBackgroundMetric_eq_cylinder (ε s : ℝ) (hs : s ≤ 
 
 private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
     {δ ε t η : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (hη : 0 ≤ η) (hηε : η < ε)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (z : neckBuffer δ) (hq : 0 < S.scalar t z)
     (hwindow : MapsTo (parabolicTime t (S.scalar t z)) (Icc (-(9 / 8 : ℝ)) 0)
       (Ioc (-(5 / 4 : ℝ)) 0))
@@ -1163,13 +1155,12 @@ private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
     (hcenter : f (⟨(z.val.1, 0), by
       have hi := inv_pos.mpr hε
       constructor <;> linarith⟩ : neckBuffer ε) = z)
-    (T : SolutionOn (I := NeckCylinderModel) (M := neckBuffer ε)
-      (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)))
-    (hmetric : ∀ r, T.base.metric r = localPullMetric
-      (scaleMetric (S.scalar t z) hq (S.base.metric (t + r / S.scalar t z))) f hf)
+    (T : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer ε))
+    (hmetric : ∀ r, T.metric r = localPullMetric
+      (scaleMetric (S.scalar t z) hq (S.metric (t + r / S.scalar t z))) f hf)
     (J : ℕ → ℝ → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer ε) ∞ 2)
     (hJzero : ∀ r, ∀ hr : r ∈ Icc (-1 : ℝ) 0, ∀ x v, J 0 r x v =
-      (T.base.metric r).inner x (v 0) (v 1) -
+      (T.metric r).inner x (v 0) (v 1) -
         ((shrinkingCylinderMetric ⟨r, hr.2.trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer ε)).inner x (v 0) (v 1))
     (hJderiv : ∀ b r, r ∈ Icc (-1 : ℝ) 0 → ∀ x v,
@@ -1181,20 +1172,20 @@ private theorem exists_strongNeckWitness_of_rebased_metric_and_jets
             (neckBuffer ε))
           ((shrinkingCylinderMetric ⟨r, hr.2.trans_lt zero_lt_one⟩).restrictOpen
             (neckBuffer ε)) x ≤ η) :
-    ∃ W : StrongNeckWitness S z.val.1 z t ε,
+    ∃ W : StrongNeckWitness S (RealTimeInterval.closed (-2) 0 (by norm_num)) z.val.1 z t ε,
       (∀ x : neckBuffer ε, W.embedding x = f x) ∧ W.jet = J := by
   let F : C(spatialNeckBuffer ε, neckBuffer δ) := ⟨f, hemb.contMDiff.continuous⟩
   have hF : IsSmoothEmbedding SpatialNeckCylinderModel NeckCylinderModel ∞ F := by
     exact hemb
-  have hnorm (r : ℝ) : strongNeckNormalizedMetric S z t hq (Phi := F) hF r = T.base.metric r := by
+  have hnorm (r : ℝ) : strongNeckNormalizedMetric S z t hq (Phi := F) hF r = T.metric r := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have hleft := strongNeckNormalizedMetric_inner S z t hq (Phi := F) hF r x v w
     have hright := congrArg (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer ε) =>
       g.inner x v w) (hmetric r)
     have hpull := localPullMetric_inner (I := NeckCylinderModel) (J := NeckCylinderModel)
-      (scaleMetric (S.scalar t z) hq (S.base.metric (t + r / S.scalar t z))) f hf x v w
-    have hscale := scaleMetric_inner (S.scalar t z) hq (S.base.metric (t + r / S.scalar t z))
+      (scaleMetric (S.scalar t z) hq (S.metric (t + r / S.scalar t z))) f hf x v w
+    have hscale := scaleMetric_inner (S.scalar t z) hq (S.metric (t + r / S.scalar t z))
       (f x) (mfderiv NeckCylinderModel NeckCylinderModel f x v)
       (mfderiv NeckCylinderModel NeckCylinderModel f x w)
     exact hleft.trans (hright.trans (hpull.trans hscale)).symm
@@ -1250,13 +1241,12 @@ private local instance (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
 
 theorem eventually_exists_strongNeckWitness_of_reserved_time_jets
     {δ ε : ℝ} (hδ : 0 < δ) (hδε : δ < ε) (hε1 : ε < 1)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-2) 0 (by norm_num))) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-2) 0 (by norm_num)))
     (x : neckBuffer δ) (haxial : x.val.2 = 0) (hscalar : S.scalar 0 x = 1)
     (Z : ℕ → Icc (-(5 / 4 : ℝ)) 0 →
       Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZ : ∀ q v y, Z q v y = iteratedDerivWithin q (fun t =>
-      metricTensorField (S.base.metric t) y - metricTensorField ((shrinkingCylinderMetric
+      metricTensorField (S.metric t) y - metricTensorField ((shrinkingCylinderMetric
         ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ)) y) (Icc (-(5 / 4 : ℝ)) 0) v.1)
     (hbound : ∃ η : ℝ, η < δ ∧ ∀ r q : ℕ, r + 2 * q ≤ ⌈ε⁻¹⌉₊ →
@@ -1273,18 +1263,17 @@ theorem eventually_exists_strongNeckWitness_of_reserved_time_jets
         f '' neckClosedTest ε ⊆ neckClosedTest δ ∧
         MapsTo (parabolicTime z.2 (S.scalar z.2 z.1)) (Icc (-(9 / 8 : ℝ)) 0)
           (Ioc (-(5 / 4 : ℝ)) 0) ∧
-        ∃ T : SolutionOn (I := NeckCylinderModel) (M := neckBuffer ε)
-          (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)),
-          IsSolutionOn T ∧
-          (∀ r, T.base.metric r = localPullMetric
+        ∃ T : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer ε),
+          IsSolutionOn T (RealTimeInterval.closed (-(9 / 8 : ℝ)) 0 (by norm_num)) ∧
+          (∀ r, T.metric r = localPullMetric
             (scaleMetric (S.scalar z.2 z.1) hq
-              (S.base.metric (z.2 + r / S.scalar z.2 z.1))) f hf) ∧
+              (S.metric (z.2 + r / S.scalar z.2 z.1))) f hf) ∧
           T.scalar 0 ⟨(z.1.val.1, 0), by
             have hi := inv_pos.mpr (hδ.trans hδε)
             constructor <;> linarith⟩ = 1 ∧
-          ∃ W : StrongNeckWitness S z.1.val.1 z.1 z.2 ε,
+          ∃ W : StrongNeckWitness S (RealTimeInterval.closed (-2) 0 (by norm_num)) z.1.val.1 z.1 z.2 ε,
             (∀ y : neckBuffer ε, W.embedding y = f y) ∧
-            ∀ r ∈ Icc (-1 : ℝ) 0, W.jet 0 r = metricTensorField (T.base.metric r) -
+            ∀ r ∈ Icc (-1 : ℝ) 0, W.jet 0 r = metricTensorField (T.metric r) -
               metricTensorField ((shrinkingCylinderMetric
                 ⟨min r 0, (min_le_right r 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer ε)) := by
   have hε : 0 < ε := hδ.trans hδε

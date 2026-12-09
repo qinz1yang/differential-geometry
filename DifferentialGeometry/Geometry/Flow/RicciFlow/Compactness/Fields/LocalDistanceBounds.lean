@@ -45,7 +45,7 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
     {J : Set P.M} (hJ : IsCompact J) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ k in atTop, ∀ t ∈ Icc a b, ∀ x ∈ J, ∀ y : P.M,
       riemannianEDistOf R x y < ENNReal.ofReal 1 →
-      riemannianEDistOf ((X.term (subseq (co.φ k))).S.base.metric t)
+      riemannianEDistOf ((X.term (subseq (co.φ k))).S.metric t)
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
           ENNReal.ofReal B * riemannianEDistOf R x y := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -70,7 +70,7 @@ theorem FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_co
   filter_upwards [eventually_ge_atTop N, hevent] with k hk hmetric
   intro t ht x hx y hxy
   obtain ⟨U, _hU, hKU, hUsrc, hmetric⟩ := hmetric
-  let g := (X.term (subseq (co.φ k))).S.base.metric t
+  let g := (X.term (subseq (co.φ k))).S.metric t
   let : TopologicalSpace.MetrizableSpace (X.term (subseq (co.φ k))).M :=
     Manifold.metrizableSpace I (X.term (subseq (co.φ k))).M
   let : T3Space (X.term (subseq (co.φ k))).M := inferInstance

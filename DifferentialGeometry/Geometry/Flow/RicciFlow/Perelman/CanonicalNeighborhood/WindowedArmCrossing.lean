@@ -44,11 +44,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.minimizingArm_lift_on_prefix
-    {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Icc 0 a.length)
+    {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
+    (a : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s : ℝ} (hs : s ∈ Icc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1) :
     ContinuousOn (fun v => W.embedding.symm (a.point v)) (Icc 0 s) ∧
       W.embedding.symm (a.point 0) = W.model.basepoint ∧
@@ -78,7 +78,7 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
       ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) htarget
   have hp : W.model.basepoint ∈ W.embedding.source :=
     W.buffered_ball (by
-      change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _
+      change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint W.model.basepoint ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le)
   have hstart : W.embedding.symm (a.point 0) = W.model.basepoint :=
@@ -89,8 +89,8 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
       W.embedding.right_inv' (htarget v hv)⟩⟩
 
 theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
-    {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Ioc 0 a.length)
+    {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
+    (a : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s : ℝ} (hs : s ∈ Ioc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     {T : Set W.model.M} (d : TwoSidedSeparation T)
     (hbase : W.model.basepoint ∈ d.negativeSide)
@@ -113,10 +113,10 @@ theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
   exact ⟨v, hv, hvT, (hround v ⟨hv.1.le, hv.2.le⟩).2.2⟩
 
 theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
-    {delta kappa eps : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
+    {delta kappa eps : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
-    (neck : StrongNeck S eps x t) (hmap : neck.map = F.trans W.embedding)
-    (a : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
+    (neck : StrongNeck S D eps x t) (hmap : neck.map = F.trans W.embedding)
+    (a : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
     (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (d : TwoSidedSeparation (F '' (univ ×ˢ ({h} : Set ℝ))))
     (hbase : W.model.basepoint ∈ d.negativeSide)
@@ -139,10 +139,10 @@ theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
   exact hround.symm
 
 theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
-    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
+    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
-    (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (neck : StrongNeck S D (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
+    (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -173,10 +173,10 @@ theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
   · simpa only [abs_of_pos hHpos] using hH
 
 theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
-    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
+    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
-    (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (neck : StrongNeck S D (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
+    (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -206,10 +206,10 @@ theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
     fun w hw => hbno w ⟨hv'.2.le.trans hw.1, hw.2⟩⟩
 
 theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
-    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
+    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
     (F : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞)
-    (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
-    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (neck : StrongNeck S D (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
+    (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
@@ -247,12 +247,12 @@ theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
       fun w hw => hbno w ⟨hv'.2.le.trans hw.1, hw.2⟩⟩
 
 theorem WindowedModelWitness.exists_transversePath_of_global_cylinder_axial_bounds
-    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
+    {delta kappa alpha : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S D x t)
     (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder W.model.M ∞) (p : Sphere 2)
     (hmark : e (p, 0) = W.model.basepoint)
-    (neck : StrongNeck S (2 * alpha) x t)
+    (neck : StrongNeck S D (2 * alpha) x t)
     (hmap : neck.map = e.toPartialDiffeomorph.trans W.embedding)
-    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v H : ℝ}
+    (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
     (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
     (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)

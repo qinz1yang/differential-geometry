@@ -36,7 +36,7 @@ theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
           E.outputMetric.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
             (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w) ∧
       ∀ (k : ℕ) (δ : ℝ), 0 < δ → ∀ᶠ t in 𝓝[<] s,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.metric t)
           (fun _ => E.outputMetric) J (connectedComponent p) {0} k δ) := by
   have : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
   obtain ⟨J, hJsrc, hJ, -, hiso⟩ := E.exists_survivorJ hcross

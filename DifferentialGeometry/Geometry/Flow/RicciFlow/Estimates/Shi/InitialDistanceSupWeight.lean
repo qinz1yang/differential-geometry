@@ -36,8 +36,7 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
 def nablaRmSupWeight
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Real → M → Real :=
+    (S : SolutionFamily (I := I) (M := M)) : Real → M → Real :=
   fun t x =>
     2 * Real.sqrt t *
       sSup ((fun s => Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) ''
@@ -45,8 +44,7 @@ def nablaRmSupWeight
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmSupWeight_nonneg
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     0 ≤ nablaRmSupWeight (I := I) S t x := by
   have hdef : nablaRmSupWeight (I := I) S t x =
       2 * Real.sqrt t *
@@ -74,8 +72,7 @@ theorem nablaRmSupWeight_nonneg
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_mem_Icc_nablaRmSupWeight_eq
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {t : Real} (ht : 0 ≤ t) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) {t : Real} (ht : 0 ≤ t) (x : M)
     (hcont : ContinuousOn
       (fun s => nablaKRm04NormSqIntrinsic (I := I) S 1 s x) (Set.Icc 0 t)) :
     ∃ s ∈ Set.Icc (0 : Real) t,
@@ -95,8 +92,7 @@ theorem exists_mem_Icc_nablaRmSupWeight_eq
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_mem_Icc_nablaRmSupWeight_le
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {t T : Real} (ht : 0 ≤ t) (htT : t ≤ T)
+    (S : SolutionFamily (I := I) (M := M)) {t T : Real} (ht : 0 ≤ t) (htT : t ≤ T)
     (x : M)
     (hcont : ContinuousOn
       (fun s => nablaKRm04NormSqIntrinsic (I := I) S 1 s x) (Set.Icc 0 t)) :
@@ -113,8 +109,7 @@ theorem exists_mem_Icc_nablaRmSupWeight_le
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmTimeIntegral_le_nablaRmSupWeight_of_bddAbove
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {t : Real} (ht : 0 < t) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) {t : Real} (ht : 0 < t) (x : M)
     (hbdd : BddAbove
       ((fun s => Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) ''
         Set.Icc 0 t))
@@ -137,8 +132,7 @@ theorem nablaRmTimeIntegral_le_nablaRmSupWeight_of_bddAbove
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmTimeIntegral_le_nablaRmSupWeight
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {t : Real} (ht : 0 < t) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) {t : Real} (ht : 0 < t) (x : M)
     (hcont : ContinuousOn
       (fun s => nablaKRm04NormSqIntrinsic (I := I) S 1 s x) (Set.Icc 0 t)) :
     nablaRmTimeIntegral (I := I) S t x ≤ nablaRmSupWeight (I := I) S t x := by
@@ -157,7 +151,7 @@ theorem nablaRmTimeIntegral_le_nablaRmSupWeight
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
   [IsManifold I 1 M] [T2Space M] in
 theorem InitialConnectionDifferenceBound.mono
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T Cconn : Real} {B : Set M} {Theta₁ Theta₂ : Real → M → Real}
     (h : InitialConnectionDifferenceBound (I := I) S T B Cconn Theta₁)
     (hCconn : 0 ≤ Cconn)
@@ -173,7 +167,7 @@ theorem InitialConnectionDifferenceBound.mono
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
   [T2Space M] in
 theorem InitialDistanceFlowLaplacianBound.mono
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : Real} {p : M} {B : Set M} {r₁ Ksec Clap Cconn : Real}
     {Theta₁ Theta₂ : Real → M → Real}
     (h : InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ Ksec Clap Cconn
@@ -191,7 +185,7 @@ theorem InitialDistanceFlowLaplacianBound.mono
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {T Cconn : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T Cconn : Real}
     {B : Set M}
     (h : InitialConnectionDifferenceBound (I := I) S T B Cconn
       (nablaRmTimeIntegral (I := I) S))
@@ -206,7 +200,7 @@ theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem initialDistanceFlowLaplacianBound_nablaRmSupWeight_of_nablaRmTimeIntegral
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : Real} {p : M} {B : Set M} {r₁ Ksec Clap Cconn : Real}
     (h : InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ Ksec Clap Cconn
       (nablaRmTimeIntegral (I := I) S))
@@ -222,7 +216,7 @@ theorem initialDistanceFlowLaplacianBound_nablaRmSupWeight_of_nablaRmTimeIntegra
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_connectionVariation
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {T K cn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
@@ -260,7 +254,7 @@ theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_connectionVariation
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
@@ -289,9 +283,8 @@ variable [CompleteSpace E] [IsManifold I 2 M] [BoundarylessManifold I M]
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S) (k : Nat) {A : Set Real}
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (k : Nat) {A : Set Real}
     (hsub : A ⊆ (RealTimeInterval.closedOpen alpha omega halphaomega).regular)
     (x : M) :
     ContinuousOn (fun s => nablaKRm04NormSqIntrinsic (I := I) S k s x) A := by
@@ -307,29 +300,28 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 theorem shiFirstDerivative_local_nablaRmSupWeight_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a Ksec R r₁ r₂ Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn (nablaRmSupWeight (I := I) S)) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           shiFirstDerivativeLocalConst (Module.finrank Real E) a T r₁ r₂ Clap Cconn
               (2 * Real.sqrt T) /
@@ -351,30 +343,29 @@ theorem shiFirstDerivative_local_nablaRmSupWeight_of_solution
 
 theorem exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a Ksec R r₁ r₂ Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn (nablaRmSupWeight (I := I) S)) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
             C / Real.sqrt t :=
   ⟨shiFirstDerivativeLocalConst (Module.finrank Real E) a T r₁ r₂ Clap Cconn
@@ -386,33 +377,32 @@ theorem exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution
 
 theorem exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution_of_sectional_nonneg
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a R r₁ r₂ Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
-    (hsec : ∀ y : M, metricRm04At (I := I) (S.base.metric 0) y ∈
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
+    (hsec : ∀ y : M, metricRm04At (I := I) (S.metric 0) y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ 0 Clap Cconn (nablaRmSupWeight (I := I) S)) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
             C / Real.sqrt t :=
   exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution (I := I) S hS
     (a := a) (r₂ := r₂) p halpha hT hTomega ha hball le_rfl
     (fun y _ => DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_mem_cone (I := I)
-      (S.base.metric 0) hsec y)
+      (S.metric 0) hsec y)
     hu hr₁ hr₁₂ hr₂R hClap hCconn hlap
 
 end CutoffProduction

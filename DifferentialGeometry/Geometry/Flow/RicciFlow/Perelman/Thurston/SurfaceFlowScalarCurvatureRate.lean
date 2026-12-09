@@ -62,48 +62,48 @@ private theorem le_tOf {Tm t₀ s : ℝ} (hTm : 0 < Tm) (ht₀ : t₀ < Tm) (hs 
   unfold tOf at h ⊢
   nlinarith
 
-private def nMetric {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (t : ℝ) :
+private def nMetric (Tm : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) :
     SmoothRiemannianMetric I M :=
   if h : t < Tm then
-    scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) h) (S.family.metric t)
-  else S.family.metric t
+    scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) h) (S.metric t)
+  else S.metric t
 
-omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private theorem nMetric_eq {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) {t : ℝ}
+omit [I.Boundaryless] [T2Space M] [CompactSpace M] [FiniteDimensional ℝ E] in
+private theorem nMetric_eq {Tm : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) {t : ℝ}
     (ht : t < Tm) :
-    nMetric S t =
-      scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.family.metric t) := by
+    nMetric Tm S t =
+      scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.metric t) := by
   simp [nMetric, ht]
 
-omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private theorem nMetric_tOf_inner {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (r : ℝ) (x : M)
+omit [I.Boundaryless] [T2Space M] [CompactSpace M] [FiniteDimensional ℝ E] in
+private theorem nMetric_tOf_inner {Tm : ℝ} (hTm : 0 < Tm)
+    (S : SolutionFamily (I := I) (M := M)) (r : ℝ) (x : M)
     (a b : TangentSpace I x) :
-    (nMetric S (tOf Tm r)).inner x a b =
-      Real.exp (2 * r) / (2 * Tm) * (S.family.metric (tOf Tm r)).inner x a b := by
+    (nMetric Tm S (tOf Tm r)).inner x a b =
+      Real.exp (2 * r) / (2 * Tm) * (S.metric (tOf Tm r)).inner x a b := by
   rw [nMetric_eq S (tOf_lt hTm r)]
-  change (1 / (2 * (Tm - tOf Tm r))) * (S.family.metric (tOf Tm r)).inner x a b = _
+  change (1 / (2 * (Tm - tOf Tm r))) * (S.metric (tOf Tm r)).inner x a b = _
   rw [sub_tOf]
   congr 1
   rw [show (-2 : ℝ) * r = -(2 * r) by ring, Real.exp_neg]
   field_simp
 
-private def velField {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (s : ℝ) :
+private def velField (Tm : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-  (2 : ℝ) • metricTensorField (nMetric S (tOf Tm s)) -
-    (2 : ℝ) • metricRicci (S.family.metric (tOf Tm s))
+  (2 : ℝ) • metricTensorField (nMetric Tm S (tOf Tm s)) -
+    (2 : ℝ) • metricRicci (S.metric (tOf Tm s))
 
 omit [CompactSpace M] [I.Boundaryless] in
 private theorem velField_hasDerivAt {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) {s : ℝ} (hs : 0 < tOf Tm s) (x : M) (v : Fin 2 → TangentSpace I x) :
-    HasDerivAt (fun r => (nMetric S (tOf Tm r)).inner x (v 0) (v 1)) (velField S s x v) s := by
-  have hfun : (fun r => (nMetric S (tOf Tm r)).inner x (v 0) (v 1)) =
-      fun r => Real.exp (2 * r) / (2 * Tm) * (S.family.metric (tOf Tm r)).inner x (v 0) (v 1) :=
-    funext fun r => nMetric_tOf_inner S r x _ _
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) {s : ℝ} (hs : 0 < tOf Tm s) (x : M) (v : Fin 2 → TangentSpace I x) :
+    HasDerivAt (fun r => (nMetric Tm S (tOf Tm r)).inner x (v 0) (v 1)) (velField Tm S s x v) s := by
+  have hfun : (fun r => (nMetric Tm S (tOf Tm r)).inner x (v 0) (v 1)) =
+      fun r => Real.exp (2 * r) / (2 * Tm) * (S.metric (tOf Tm r)).inner x (v 0) (v 1) :=
+    funext fun r => nMetric_tOf_inner hTm S r x _ _
   rw [hfun]
   have hreg : tOf Tm s ∈ (RealTimeInterval.closedOpen 0 Tm hTm).regular := ⟨hs, tOf_lt hTm s⟩
   have hg := metricDerivAt S hS ⟨tOf Tm s, hreg⟩ x (v 0) (v 1)
@@ -123,7 +123,7 @@ private theorem velField_hasDerivAt {Tm : ℝ} {hTm : 0 < Tm}
   · funext r; rfl
   have hv : v = vec2 (v 0) (v 1) := by funext i; fin_cases i <;> rfl
   have hric : S.ricciAt (tOf Tm s) x (vec2 (v 0) (v 1)) =
-      metricRicci (S.family.metric (tOf Tm s)) x v := by
+      metricRicci (S.metric (tOf Tm s)) x v := by
     rw [metricRicci_apply, ← hv]
     rfl
   have hexp : Real.exp (2 * s) * Real.exp (-2 * s) = 1 := by
@@ -131,22 +131,22 @@ private theorem velField_hasDerivAt {Tm : ℝ} {hTm : 0 < Tm}
   unfold velField
   simp only [ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
     Pi.smul_apply, sub_apply, smul_apply, smul_eq_mul, metricTensorField_apply,
-    nMetric_tOf_inner, hric, Function.comp_def]
+    nMetric_tOf_inner hTm, hric, Function.comp_def]
   have hT : Tm * Tm⁻¹ = 1 := mul_inv_cancel₀ hTm.ne'
-  linear_combination (2 * metricRicci (S.family.metric (tOf Tm s)) x v * Tm * Tm⁻¹) * hexp +
-    (2 * metricRicci (S.family.metric (tOf Tm s)) x v) * hT
+  linear_combination (2 * metricRicci (S.metric (tOf Tm s)) x v * Tm * Tm⁻¹) * hexp +
+    (2 * metricRicci (S.metric (tOf Tm s)) x v) * hT
 
 omit [CompactSpace M] [I.Boundaryless] in
 private theorem nMetric_joint {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) {s : ℝ} (hs : 0 < tOf Tm s) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) {s : ℝ} (hs : 0 < tOf Tm s) (x : M)
     (W : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
-      (fun q : ℝ × M => (nMetric S (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2)) (s, x) := by
-  have hfun : (fun q : ℝ × M => (nMetric S (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2)) =
+      (fun q : ℝ × M => (nMetric Tm S (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2)) (s, x) := by
+  have hfun : (fun q : ℝ × M => (nMetric Tm S (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2)) =
       fun q : ℝ × M => Real.exp (2 * q.1) / (2 * Tm) *
-        (S.family.metric (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2) :=
-    funext fun q => nMetric_tOf_inner S q.1 q.2 _ _
+        (S.metric (tOf Tm q.1)).inner q.2 (W 0 q.2) (W 1 q.2) :=
+    funext fun q => nMetric_tOf_inner hTm S q.1 q.2 _ _
   rw [hfun]
   have hreg : (RealTimeInterval.closedOpen 0 Tm hTm).regular ∈ nhds (tOf Tm s) :=
     isOpen_Ioo.mem_nhds ⟨hs, tOf_lt hTm s⟩
@@ -198,21 +198,21 @@ private theorem tensor02CovDerivNormWith_eq_sqrt (A : Tensor0SField (𝕜 := ℝ
     (metricInverseInBasis_of_orthonormal g basis hON)
 
 omit [CompactSpace M] in
-private theorem velField_norm_zero (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (s : ℝ) (x : M) :
-    normSq0S (nMetric S (tOf Tm s)) x (2 + 0)
-        (iterCov (nMetric S (tOf Tm s)) 2 (velField S s) 0 x) =
+private theorem velField_norm_zero (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
+    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M) :
+    normSq0S (nMetric Tm S (tOf Tm s)) x (2 + 0)
+        (iterCov (nMetric Tm S (tOf Tm s)) 2 (velField Tm S s) 0 x) =
       2 * (S.scalar (tOf Tm s) x * (2 * (Tm - tOf Tm s)) - 2) ^ 2 := by
   set t := tOf Tm s with htdef
   have ht : t < Tm := tOf_lt hTm s
   have hτ : 0 < Tm - t := by linarith
-  set g := S.family.metric t with hg
+  set g := S.metric t with hg
   set R := S.scalar t x with hR
-  have hV : iterCov (nMetric S t) 2 (velField S s) 0 x =
+  have hV : iterCov (nMetric Tm S t) 2 (velField Tm S s) 0 x =
       (2 * (1 / (2 * (Tm - t))) - R) • metricTensor0S g x := by
     apply tensor0SSpace_ext
     intro v
-    change velField S s x v = _
+    change velField Tm S s x v = _
     rw [smul_apply, metricTensor0S_apply]
     simp only [velField, ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
       Pi.smul_apply, sub_apply, smul_apply, smul_eq_mul, metricTensorField_apply,
@@ -231,11 +231,11 @@ private theorem velField_norm_zero (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} 
   ring
 
 omit [CompactSpace M] [I.Boundaryless] in
-private theorem velField_norm_succ (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (s : ℝ) (q : ℕ)
+private theorem velField_norm_succ (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
+    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (q : ℕ)
     (x : M) :
-    normSq0S (nMetric S (tOf Tm s)) x (2 + (q + 1))
-        (iterCov (nMetric S (tOf Tm s)) 2 (velField S s) (q + 1) x) ≤
+    normSq0S (nMetric Tm S (tOf Tm s)) x (2 + (q + 1))
+        (iterCov (nMetric Tm S (tOf Tm s)) 2 (velField Tm S s) (q + 1) x) ≤
       4 * 2 ^ (q + 1 + 4) * ((2 * (Tm - tOf Tm s)) ^ (q + 3) *
         nablaKRm04NormSqIntrinsic S (q + 1) (tOf Tm s) x) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -243,8 +243,8 @@ private theorem velField_norm_succ (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} 
   set t := tOf Tm s with htdef
   have ht : t < Tm := tOf_lt hTm s
   have hτ : 0 < Tm - t := by linarith
-  set g := S.family.metric t with hg
-  have hit : iterCov (nMetric S t) 2 (velField S s) (q + 1) =
+  set g := S.metric t with hg
+  have hit : iterCov (nMetric Tm S t) 2 (velField Tm S s) (q + 1) =
       (-2 : ℝ) • iterCov g 2 (metricRicci g) (q + 1) := by
     rw [velField, iterCov_sub, iterCov_smul, iterCov_smul, iterCov_metric_zero, nMetric_eq S ht,
       iterCov_scaleMetric]
@@ -271,7 +271,7 @@ private theorem velField_norm_succ (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} 
 
 theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
     (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
     (hrate : ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 Tm)
@@ -280,11 +280,11 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
     (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
+            (S.metric t)) (S.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
-        c * (S.family.metric 0).inner x v v ≤
+        c * (S.metric 0).inner x v v ≤
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)).inner x v v) ∧
+            (S.metric t)).inner x v v) ∧
     ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ := by
   obtain ⟨Cr, δ, hδ, hr⟩ := hrate
@@ -302,7 +302,7 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
     | zero => exact mul_pos two_pos hδ
     | succ q => exact hβ q
   have hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith q (velField S s) (nMetric S (tOf Tm s)) (nMetric S (tOf Tm s)) x ≤
+      tensor02CovDerivNormWith q (velField Tm S s) (nMetric Tm S (tOf Tm s)) (nMetric Tm S (tOf Tm s)) x ≤
         C q * Real.exp (-(γ q * s)) := by
     intro q s hs x
     rw [tensor02CovDerivNormWith_eq_sqrt]
@@ -311,7 +311,7 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
     have hτ : 0 ≤ Tm - tOf Tm s := by linarith
     cases q with
     | zero =>
-      rw [velField_norm_zero hdim S s x]
+      rw [velField_norm_zero hdim hTm S s x]
       apply sqrt_le_exp_rate hTm (by positivity)
       have h := hr (tOf Tm s) ⟨(htpos s hs).le, hlt⟩ x
       have h2 := pow_le_pow_left₀ (abs_nonneg _) h 2
@@ -324,7 +324,7 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
           ring
     | succ q =>
       apply sqrt_le_exp_rate hTm (by positivity)
-      refine (velField_norm_succ hdim S s q x).trans ?_
+      refine (velField_norm_succ hdim hTm S s q x).trans ?_
       have h := hCD q (tOf Tm s) ⟨hts', hlt⟩ x
       have hX : 0 ≤ (Tm - tOf Tm s) ^ β q := Real.rpow_nonneg hτ _
       have h' : (2 * (Tm - tOf Tm s)) ^ (q + 3) * nablaKRm04NormSqIntrinsic S (q + 1) (tOf Tm s) x
@@ -335,7 +335,7 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
           ≤ 4 * 2 ^ (q + 1 + 4) * (max (CD q) 0 * (Tm - tOf Tm s) ^ β q) := by gcongr
         _ = 4 * 2 ^ (q + 1 + 4) * max (CD q) 0 * (Tm - tOf Tm s) ^ β q := by ring
   obtain ⟨lam, hlam, kInf, hlow, -, hbd, -⟩ := exists_metric_limit_of_exp_decay_velocity
-    (S.family.metric 0) (fun s => nMetric S (tOf Tm s)) (velField S) s₀ C γ hγ
+    (S.metric 0) (fun s => nMetric Tm S (tOf Tm s)) (velField Tm S) s₀ C γ hγ
     (fun s hs x W => nMetric_joint S hS (htpos s hs) x W)
     (fun s hs x v => velField_hasDerivAt S hS (htpos s hs) x v) hV
   refine ⟨⟨t₀, ht₀.2, fun q => ?_, lam, hlam, fun t ht x v => ?_⟩, ⟨0, hTm, Cr, δ, hδ, hr⟩⟩
@@ -350,18 +350,18 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
 
 theorem surfaceFlow_ha5_of_scalar_rate [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
     (hscal : ∀ x, 0 < S.scalar 0 x)
     (hrate : ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ) :
     (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
+            (S.metric t)) (S.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
-        c * (S.family.metric 0).inner x v v ≤
+        c * (S.metric 0).inner x v v ≤
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)).inner x v v) ∧
+            (S.metric t)).inner x v v) ∧
     ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ := by
   have ht₀ : Tm / 2 ∈ Ioo 0 Tm := ⟨by linarith, by linarith⟩

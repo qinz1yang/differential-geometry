@@ -71,17 +71,17 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 section TransitionReduction
 
 end TransitionReduction
 
-structure CoOrientedNeckChain (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps t : ℝ) (V : Set M) where
+structure CoOrientedNeckChain (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (eps t : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M
-  necks : ∀ i, StrongNeck S eps (centers i) t
+  necks : ∀ i, StrongNeck S D eps (centers i) t
   lo : Fin count → ℝ
   hi : Fin count → ℝ
   lo_lt_hi : ∀ i, lo i < hi i
@@ -94,7 +94,7 @@ structure CoOrientedNeckChain (S : SolutionOn (I := Topology.Manifold.ThreeSpace
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem CoOrientedNeckChain.transition_axial_fderiv_pos {V : Set M}
-    (c : CoOrientedNeckChain S eps t V) {i j : Fin c.count} (hij : j.val = i.val + 1)
+    (c : CoOrientedNeckChain S D eps t V) {i j : Fin c.count} (hij : j.val = i.val + 1)
     {z : Cylinder} (hz : z ∈ (c.necks i).map.source)
     (hzt : (c.necks i).map z ∈ (c.necks j).map.target) :
     0 < fderiv ℝ (fun a : ℝ => ((c.necks j).map.symm ((c.necks i).map (z.1, a))).2) z.2 1 := by
@@ -107,7 +107,7 @@ theorem CoOrientedNeckChain.transition_axial_fderiv_pos {V : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 noncomputable def CoOrientedNeckChain.toOrderedNeckChain {V : Set M}
-    (c : CoOrientedNeckChain S eps t V) : OrderedNeckChain S eps t V where
+    (c : CoOrientedNeckChain S D eps t V) : OrderedNeckChain S D eps t V where
   count := c.count
   count_pos := c.count_pos
   centers := c.centers
@@ -122,8 +122,8 @@ noncomputable def CoOrientedNeckChain.toOrderedNeckChain {V : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 noncomputable def CoOrientedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
-    (nk₀ nk₁ : StrongNeck S eps x t) (h : nk₁.map = nk₀.map) :
-    CoOrientedNeckChain S eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
+    (nk₀ nk₁ : StrongNeck S D eps x t) (h : nk₁.map = nk₀.map) :
+    CoOrientedNeckChain S D eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
   count := 2
   count_pos := by norm_num
   centers := fun _ => x
@@ -163,8 +163,8 @@ noncomputable def CoOrientedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_coOrientedNeckChain_of_map_eq {eps t : ℝ} {x : M}
-    (nk₀ nk₁ : StrongNeck S eps x t) (h : nk₁.map = nk₀.map) :
-    Nonempty (CoOrientedNeckChain S eps t
+    (nk₀ nk₁ : StrongNeck S D eps x t) (h : nk₁.map = nk₀.map) :
+    Nonempty (CoOrientedNeckChain S D eps t
       (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
   ⟨CoOrientedNeckChain.pairOfMapEq nk₀ nk₁ h⟩
 

@@ -116,7 +116,7 @@ theorem scalar_comparison_on_eventSlab_ball
     (hstayLoc : ∀ Rad B c : ℝ, ∀ᶠ n in atTop,
       ∀ i : Fin ((K n).prefixAt (j n).castSucc).eventCount,
       ∀ (first : Fin (((K n).prefixAt (j n).castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ Btr : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory first
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (Fin.le_last first) z,
@@ -139,7 +139,7 @@ theorem scalar_comparison_on_eventSlab_ball
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
@@ -243,7 +243,7 @@ theorem hanchor0_eventSlab_prod_star
     (hstayLocStar : ∀ Rad B : ℝ, ∀ᶠ n in atTop,
       ∀ i : Fin ((K n).prefixAt (j n).castSucc).eventCount,
       ∀ (first : Fin (((K n).prefixAt (j n).castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ Btr : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory first
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (Fin.le_last first) z,
@@ -267,7 +267,7 @@ theorem hanchor0_eventSlab_prod_star
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤

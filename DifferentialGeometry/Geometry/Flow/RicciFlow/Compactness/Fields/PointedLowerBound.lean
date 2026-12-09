@@ -41,12 +41,12 @@ theorem eventually_pointed_pullback_lower_bound
     {times : Set ℝ} {c : ℝ} (hc : 0 ≤ c)
     (hlower : ∀ᶠ i in atTop, ∀ t ∈ times,
       ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-        c * ((X.term i).S.base.metric 0).inner x v v ≤
-          ((X.term i).S.base.metric t).inner x v v) :
+        c * ((X.term i).S.metric 0).inner x v v ≤
+          ((X.term i).S.metric t).inner x v v) :
     ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       K ⊆ F.source i ∧ ∀ t ∈ times, ∀ x ∈ K, ∀ v : TangentSpace I x,
         (c / 2) * P.metric.inner x v v ≤
-          ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro K hK
@@ -57,11 +57,11 @@ theorem eventually_pointed_pullback_lower_bound
   intro t ht x hx v
   have hclose := (abs_le.mp ((hN i hi).2 x hx v)).1
   change -(1 / 2 * P.metric.inner x v v) ≤
-    ((X.term (phi i)).S.base.metric 0).inner (F.map i x)
+    ((X.term (phi i)).S.metric 0).inner (F.map i x)
       (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) -
     P.metric.inner x v v at hclose
   have hhalf : (1 / 2) * P.metric.inner x v v ≤
-      ((X.term (phi i)).S.base.metric 0).inner (F.map i x)
+      ((X.term (phi i)).S.metric 0).inner (F.map i x)
         (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
     linarith
   have hscaled := mul_le_mul_of_nonneg_left hhalf hc
@@ -79,13 +79,13 @@ theorem exists_eventually_pointed_pullback_lower_bound_on_window
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0,
         ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
         K ⊆ F.source i ∧ ∀ t ∈ Icc (-T) 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
           c * P.metric.inner x v v ≤
-            ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+            ((X.term (phi i)).S.metric t).inner (F.map i x)
               (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x v) := by
   intro T hT
   obtain ⟨c, hc, hlow⟩ := hlower T hT
@@ -134,8 +134,8 @@ theorem exists_eventually_pointed_metric_extension_lower_bound
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
         ∀ t ∈ Icc (-T) 0, ∀ x ∈ K, ∀ v : TangentSpace I x,

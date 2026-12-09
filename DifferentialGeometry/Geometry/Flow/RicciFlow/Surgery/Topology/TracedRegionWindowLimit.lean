@@ -163,8 +163,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-T) 0 (neg_nonpos.mpr hT.le))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-T) 0 (neg_nonpos.mpr hT.le)) ∧
         (∀ s ∈ Icc (-T) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -232,8 +231,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) ∧
                 (∀ s ∈ Ioc (-T) 0, ∀ x : P.M, metricAlgebraicCurvatureTensorAt (G s) x ∈
                   algebraicCurvatureOperatorNonnegativeCone) ∧
                 (∀ s ∈ Ioc (-T) 0, RiemannianMetricComplete (G s)) ∧
@@ -243,8 +241,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
                     R n) →
                   metricScalarAt P.metric P.basepoint = 1) ∧
                 (∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                  ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                    (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
+                  ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)
                   (κ / 250) ρ') ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -301,8 +298,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
     exact ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
   have hcomplete : ∀ s ∈ Ioc (-T) 0, RiemannianMetricComplete (G s) := fun s hs =>
     complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) hGsol
+      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) hGsol
       (a := s) (b := 0) (fun r hr => ⟨hs.1.trans_le hr.1, hr.2⟩)
       (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
       (fun r hr x v => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
@@ -341,8 +337,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
       change metricScalarAt (scaleMetric (R n) (hR n) _) (y n) = 1
       rw [metricScalarAt_scaleMetric, hscal, inv_mul_cancel₀ (hR n).ne']
   have hkappa : ∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-      ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) (κ / 250) ρ' := by
+      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) (κ / 250) ρ' := by
     intro ρ' hρ'
     refine parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed hT
       (fun _ => T) (fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T) hc hcT hcT hcmono hcex

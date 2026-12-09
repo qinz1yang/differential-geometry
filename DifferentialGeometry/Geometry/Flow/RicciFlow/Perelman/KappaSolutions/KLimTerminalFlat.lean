@@ -33,7 +33,7 @@ theorem KLim.not_terminal_flat {kappa : ℝ} (hK : KLim (I := I) kappa F)
   intro hflat
   obtain ⟨t, ht, x, hx⟩ := hK.notFlat
   have ht0 : t ≤ 0 := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht
-  have hscalar := scalar_abs_le_rm (F.S.base.metric 0) x
+  have hscalar := scalar_abs_le_rm (F.S.metric 0) x
   change |F.S.scalar 0 x| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
     Real.sqrt (F.rmNormSq (I := I) 0 x) at hscalar
   rw [hflat x, Real.sqrt_zero, mul_zero] at hscalar

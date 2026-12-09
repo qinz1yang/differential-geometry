@@ -23,18 +23,18 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem exists_slab_scalar_le_add_near_end (s : RegularSlice F.observation)
     (y : ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount)).Carrier)
-    {M : ℝ} (hM : metricScalarAt ((sliceSlab F s).flow.base.metric s.time) y ≤ M) {ε : ℝ}
+    {M : ℝ} (hM : metricScalarAt ((sliceSlab F s).flow.metric s.time) y ≤ M) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ t₁ : ℝ, (sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount) ≤ t₁ ∧
-      t₁ < s.time ∧ metricScalarAt ((sliceSlab F s).flow.base.metric t₁) y ≤ M + ε := by
+      t₁ < s.time ∧ metricScalarAt ((sliceSlab F s).flow.metric t₁) y ≤ M + ε := by
   have hlt := (sliceSlab F s).lt
   have hcont : ContinuousWithinAt
-      (fun v => metricScalarAt ((sliceSlab F s).flow.base.metric v) y)
+      (fun v => metricScalarAt ((sliceSlab F s).flow.metric v) y)
       (Icc ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) s.time) s.time :=
     ((sliceSlab F s).equation.scalarTime (K := Icc _ s.time)
       ⟨hlt.le, le_rfl⟩ (fun _ hv => hv) y).continuousWithinAt
   have hnear : ∀ᶠ v in 𝓝[Icc ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount))
-      s.time] s.time, metricScalarAt ((sliceSlab F s).flow.base.metric v) y < M + ε :=
+      s.time] s.time, metricScalarAt ((sliceSlab F s).flow.metric v) y < M + ε :=
     hcont.eventually (Iio_mem_nhds (by linarith))
   have hI : Icc ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) s.time ∈
       𝓝[<] s.time := mem_of_superset (Ioo_mem_nhdsLT hlt) Ioo_subset_Icc_self
@@ -55,7 +55,7 @@ theorem initial_scalar_le_of_recent_neck_scalar_bound (Hp : DifferentialGeometry
         (y : ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount)).Carrier)
         (A : BackwardPointTrace (sliceHistory F s).toHistory first
           (Fin.last (sliceHistory F s).eventCount) hle y),
-      metricScalarAt ((sliceSlab F s).flow.base.metric t₁) y ≤ C₀ / ρ ^ 2 →
+      metricScalarAt ((sliceSlab F s).flow.metric t₁) y ≤ C₀ / ρ ^ 2 →
       4 * Ctime * (C₀ / ρ ^ 2) * (t₁ - (sliceHistory F s).time first) ≤ 1 →
       metricScalarAt ((sliceHistory F s).initialMetric first) (A.point first le_rfl hle) ≤
         4 * (C₀ / ρ ^ 2) := by

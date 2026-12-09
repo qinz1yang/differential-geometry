@@ -39,27 +39,27 @@ theorem interleaved_flow_joint_families
     (DO : Fin (N + 1) → RealTimeInterval) (DS : Fin N → RealTimeInterval)
     (DT : RealTimeInterval)
     (SO : (k : Fin (N + 1)) →
-      SolutionOn (I := ThreeModel) (M := (H.stage (j k).val).Carrier) (DO k))
-    (SS : (k : Fin N) → SolutionOn (I := ThreeModel) (M := W k) (DS k))
-    (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-    (hSO : ∀ k, IsSolutionOn (SO k)) (hSS : ∀ k, IsSolutionOn (SS k)) (hST : IsSolutionOn ST)
+      SolutionFamily (I := ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → SolutionFamily (I := ThreeModel) (M := W k))
+    (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
+    (hSO : ∀ k, IsSolutionOn (SO k) (DO k)) (hSS : ∀ k, IsSolutionOn (SS k) (DS k)) (hST : IsSolutionOn ST DT)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
     let M0 : K → Type u := PieceCarrier H first last j e W;
     let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
-    let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let S0 : (k : K) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
     let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
-    (∀ i, IsSolutionOn (S i)) ∧
+    (∀ i, IsSolutionOn (S i) (D i)) ∧
     (∀ k, HEq (S (q (.inl k))) (SO k)) ∧
     (∀ k, HEq (S (q (.inr (.inl k)))) (SS k)) ∧
     HEq (S (Fin.last (2 * N + 1))) ST ∧
@@ -89,7 +89,7 @@ theorem interleaved_flow_joint_families
           lRegularizedAction ST T (fun r => g (.inr (.inr 0)) (z, r))
             (s ⟨2 * N + 1, by omega⟩) w) := by
   intro K M0 D0 S0 alpha0 q M D S alpha
-  have hS0 (k : K) : IsSolutionOn (S0 k) := by
+  have hS0 (k : K) : IsSolutionOn (S0 k) (D0 k) := by
     rcases k with k | (k | k)
     · exact hSO k
     · exact hSS k

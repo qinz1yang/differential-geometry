@@ -20,22 +20,22 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 theorem CanonicalWitness.one_le_comparison_constant
-    (W : CanonicalWitness S eps C1 C2 x t) : 1 ≤ C2 :=
+    (W : CanonicalWitness S D eps C1 C2 x t) : 1 ≤ C2 :=
   one_le_of_le_mul_right₀ W.Q_pos
     (W.scalar_bounds x (interior_subset W.center_inside)).2
 
 theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
-    (W : CanonicalWitness S eps C1 C2 x t) (hy : y ∈ connectedComponent x)
+    (W : CanonicalWitness S D eps C1 C2 x t) (hy : y ∈ connectedComponent x)
     (hscalar : C2 * S.scalar t y < S.scalar t x) :
-    (∃ neck : LocalNeck S eps x t W.domain.carrier,
+    (∃ neck : LocalNeck S D eps x t W.domain.carrier,
       W.alternative = CanonicalAlternative.neck neck) ∨
-    ∃ cap : LocalCap S eps x t W.domain.carrier,
+    ∃ cap : LocalCap S D eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hproper : W.domain.carrier ≠ connectedComponent x := by
@@ -55,11 +55,11 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
 section
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps C1 C2 A : ℝ} {x y : M} {t : ℝ}
 
 theorem CanonicalWitness.scalar_band_at_four_mul_level
-    (W : CanonicalWitness S eps C1 C2 x t) (hA : 0 < A)
+    (W : CanonicalWitness S D eps C1 C2 x t) (hA : 0 < A)
     (hQ : S.scalar t x = 4 * C2 * A) :
     ∀ z ∈ W.domain.carrier,
       2 * A < S.scalar t z ∧ S.scalar t z ≤ 4 * C2 ^ 2 * A := by
@@ -74,14 +74,14 @@ theorem CanonicalWitness.scalar_band_at_four_mul_level
   exact ⟨by linarith [hb.1], hb.2⟩
 
 theorem CanonicalWitness.neck_or_cap_at_four_mul_level
-    (W : CanonicalWitness S eps C1 C2 x t) (hA : 0 < A)
+    (W : CanonicalWitness S D eps C1 C2 x t) (hA : 0 < A)
     (hQ : S.scalar t x = 4 * C2 * A)
     (hy : y ∈ connectedComponent x) (hyA : S.scalar t y ≤ A) :
-    (∃ nk : LocalNeck S eps x t W.domain.carrier,
+    (∃ nk : LocalNeck S D eps x t W.domain.carrier,
       W.alternative = CanonicalAlternative.neck nk) ∨
-    ∃ cap : LocalCap S eps x t W.domain.carrier,
+    ∃ cap : LocalCap S D eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   apply W.alternative_eq_neck_or_cap_of_mul_scalar_lt hy
@@ -94,15 +94,15 @@ end
 section
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
-  {D : RealTimeInterval} {flow : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {flow : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps C1 C2 time : ℝ} {x : M}
 
 theorem CanonicalWitness.neck_or_cap_on_noncompact
-    (witness : CanonicalWitness flow eps C1 C2 x time) :
-    Nonempty (Geometry.Neck.SpatialNeck (flow.base.metric time) eps x) ∨
-      ∃ cap : LocalCap flow eps x time witness.domain.carrier,
+    (witness : CanonicalWitness flow D eps C1 C2 x time) :
+    Nonempty (Geometry.Neck.SpatialNeck (flow.metric time) eps x) ∨
+      ∃ cap : LocalCap flow D eps x time witness.domain.carrier,
         ∃ depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt (flow.scalar time x) ≤
-          Geometry.Metric.metricDistance (flow.base.metric time) x z,
+          Geometry.Metric.metricDistance (flow.metric time) x z,
           witness.alternative = CanonicalAlternative.cap cap depth := by
   cases witness.alternative with
   | neck data => exact Or.inl ⟨data.strong.toSpatialNeck⟩
@@ -117,7 +117,7 @@ theorem CanonicalWitness.neck_or_cap_on_noncompact
 end
 
 theorem CanonicalWitness.strict_curvature_volume_reserves
-    (W : CanonicalWitness S eps C1 C2 x t) :
+    (W : CanonicalWitness S D eps C1 C2 x t) :
     let C := max C1 C2 + 1
     1 ≤ C ∧ C1 < C ∧ C2 < C ∧
       (∀ y ∈ W.domain.carrier,
@@ -126,7 +126,7 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
         Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
       (W.alternative.requiresVolume →
         ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) W.domain.carrier) := by
+          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) W.domain.carrier) := by
   let C := max C1 C2 + 1
   have hc1 : C1 < C := by dsimp only [C]; linarith [le_max_left C1 C2]
   have hc2 : C2 < C := by dsimp only [C]; linarith [le_max_right C1 C2]
@@ -151,8 +151,8 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
       (W.volume hvolume)
 
 def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
-    (A : CanonicalAlternative S eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
-    (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S eps C' x t U := by
+    (A : CanonicalAlternative S D eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
+    (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S D eps C' x t U := by
   cases A with
   | neck data => exact CanonicalAlternative.neck data
   | cap data deep => exact CanonicalAlternative.cap data deep
@@ -163,14 +163,14 @@ def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.mono_constant_requiresVolume
-    {C C' : ℝ} {U : Set M} (A : CanonicalAlternative S eps C x t U)
+    {C C' : ℝ} {U : Set M} (A : CanonicalAlternative S D eps C x t U)
     (hC : 0 < C) (hCC : C ≤ C') (hQ : 0 ≤ S.scalar t x) :
     (A.monoConstant hC hCC hQ).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
 
-def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
+def CanonicalWitness.enlargeConstants (W : CanonicalWitness S D eps C1 C2 x t)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    CanonicalWitness S eps C1' C2' x t := by
+    CanonicalWitness S D eps C1' C2' x t := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hinv : C2'⁻¹ ≤ C2⁻¹ := (inv_le_inv₀ (hC2.trans_le h2) hC2).mpr h2
   have hupper : C2 * S.scalar t x ≤ C2' * S.scalar t x :=
@@ -207,36 +207,36 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
 @[simp] theorem CanonicalWitness.enlarge_constants_domain
-    (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).domain = W.domain := rfl
 
 @[simp] theorem CanonicalWitness.enlarge_constants_requiresVolume
-    (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).alternative.requiresVolume = W.alternative.requiresVolume := by
   exact CanonicalAlternative.mono_constant_requiresVolume W.alternative
     (zero_lt_one.trans_le W.one_le_comparison_constant) h2 W.Q_pos.le
 
 theorem CanonicalWitness.exists_strict_reserve_witness
-    (W : CanonicalWitness S eps C1 C2 x t) :
+    (W : CanonicalWitness S D eps C1 C2 x t) :
     let C := max C1 C2 + 1
-    1 ≤ C ∧ ∃ W' : CanonicalWitness S eps C C x t,
+    1 ≤ C ∧ ∃ W' : CanonicalWitness S D eps C C x t,
       W'.domain = W.domain ∧ ∃ a b margin : ℝ,
         0 < a ∧ 0 < margin ∧ b < (2 - margin) * a ∧
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
-        W'.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b ∧
+        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier ∧
+        W'.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b ∧
         (∀ y ∈ W'.domain.carrier,
           C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
         (∀ y ∈ W'.domain.carrier,
           Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
         (W'.alternative.requiresVolume →
           ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) W'.domain.carrier) := by
+            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) W'.domain.carrier) := by
   obtain ⟨hC, h1, h2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
   let W' := W.enlargeConstants h1.le h2.le
   obtain ⟨a, b, margin, ha, har, hm, hab, _, houter⟩ := W'.exists_radial_reserve
-  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ W'.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier := by
     intro y hy
     apply W'.ball_inside
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ha.trans har)).mpr har)

@@ -27,10 +27,10 @@ omit [SigmaCompactSpace M] in
 theorem curvDerivNorm_le_of_flowTo_curvature_bound {g₀ : SmoothRiemannianMetric I M} {τ : ℝ}
     (P : FlowTo (I := I) (M := M) g₀ τ) {T B : ℝ} (hT : 0 < T) (hB : 0 < B) (hTτ : T < τ)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
-        (metricRm04 (P.S.base.metric t) x)) ≤ B) :
+      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+        (metricRm04 (P.S.metric t) x)) ≤ B) :
     ∀ m : ℕ, ∀ t ∈ Icc (T / 2) T, ∀ x : M,
-      curvDerivNorm (I := I) m (P.S.base.metric t) x ≤
+      curvDerivNorm (I := I) m (P.S.metric t) x ≤
         shiCompleteGlobalBound (Module.finrank ℝ E) m * B *
           (1 / Real.sqrt (T / 4) + Real.sqrt B) ^ m := by
   intro m t ht x
@@ -54,11 +54,11 @@ theorem exists_uniform_positive_time_curvature_derivatives
     (F : (n : ℕ) → FlowTo (I := I) (M := M) (gSeq n) (τ n))
     (hcurv : ∀ n t, t ∈ Icc 0 T → ∀ x : M,
       Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
-        ((F n).S.base.metric t) x 4
-        (metricRm04 ((F n).S.base.metric t) x)) ≤ B) :
+        ((F n).S.metric t) x 4
+        (metricRm04 ((F n).S.metric t) x)) ≤ B) :
     ∃ A : ℕ → ℝ, (∀ m, 0 ≤ A m) ∧
       ∀ m n t, t ∈ Icc (T / 2) T → ∀ x : M,
-        curvDerivNorm (I := I) m ((F n).S.base.metric t) x ≤ A m := by
+        curvDerivNorm (I := I) m ((F n).S.metric t) x ≤ A m := by
   refine ⟨fun m => shiCompleteGlobalBound (Module.finrank ℝ E) m * B *
       (1 / Real.sqrt (T / 4) + Real.sqrt B) ^ m, fun m => ?_, ?_⟩
   · have hC := shiCompleteGlobalBound_nonneg (Module.finrank ℝ E) m

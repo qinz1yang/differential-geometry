@@ -45,22 +45,22 @@ private theorem exists_rmNormSq_le_of_isAncientKappaSolution
     (hC : PointedFlowScalarBounded (I := I) F C)
     {a b : ℝ} (hb : b ≤ 0) :
     ∃ K : ℝ, ∀ t ∈ Set.Icc a b, ∀ z : F.M,
-      normSq0S (I := I) (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (F.S.metric t) z 4 (F.S.rm04 t z) ≤ K := by
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
   intro t ht z
   have htc : t ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact ht.2.trans hb
   have hnonnegC : 0 ≤ C := (hC t htc z).1.trans (hC t htc z).2
-  have hop : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric t) z ∈
+  have hop : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric t) z ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric t) z).mpr
+      (F.S.metric t) z).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator t htc z n c a b
-  have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I) (F.S.base.metric t) z hop
-  have hscalar : metricScalarAt (I := I) (F.S.base.metric t) z ≤ C := (hC t htc z).2
+  have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I) (F.S.metric t) z hop
+  have hscalar : metricScalarAt (I := I) (F.S.metric t) z ≤ C := (hC t htc z).2
   have hn2 : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 := sq_nonneg _
   have hs := hsqrt.trans (mul_le_mul_of_nonneg_left hscalar hn2)
   exact (Real.sqrt_le_left (mul_nonneg hn2 hnonnegC)).mp hs
@@ -72,7 +72,7 @@ theorem ancient_reducedVolume_antitone_of_regular_base
     AntitoneOn (intrinsicReducedVolume F.S T p) (Set.Ioi 0) := by
   have hTneg : T < 0 := by simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hT
   let _ : ConnectedSpace F.M := hF.connected
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric T) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric T) :=
     ⟨hF.complete T (by rw [ancientTimeInterval_carrier]; exact hTneg.le)⟩
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   intro (tau₁ : ℝ) (h₁ : tau₁ ∈ Set.Ioi 0) (tau₂ : ℝ) (h₂ : tau₂ ∈ Set.Ioi 0)
@@ -110,8 +110,8 @@ theorem ancient_reducedVolume_antitone_of_terminal_extension
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (D' : RealTimeInterval) (hcover : Set.Iic 0 ⊆ D'.regular)
-    (S' : SolutionOn (I := I) (M := F.M) D')
-    (hbase : S'.base = F.S.base) (hS' : IsSolutionOn (I := I) S') :
+    (S' : SolutionFamily (I := I) (M := F.M))
+    (hbase : S' = F.S) (hS' : IsSolutionOn (I := I) S' D') :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   let _ : ConnectedSpace F.M := hF.connected
   let : TopologicalSpace.MetrizableSpace F.M :=
@@ -121,7 +121,7 @@ theorem ancient_reducedVolume_antitone_of_terminal_extension
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     change (0 : ℝ) ≤ 0
     exact le_rfl
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hF.complete 0 h0⟩
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   intro (tau₁ : ℝ) (h₁ : tau₁ ∈ Set.Ioi 0) (tau₂ : ℝ) (h₂ : tau₂ ∈ Set.Ioi 0)
@@ -130,7 +130,7 @@ theorem ancient_reducedVolume_antitone_of_terminal_extension
     intro t ht
     exact hcover ht.2
   have h := DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
-    (I := I) (M := F.M) (D := ancientTimeInterval) (D' := D')
+    (I := I) (M := F.M) (D' := D')
     F.S S' hbase hS' 0 p hcomplete
     (fun sigma _ _ => exists_rmNormSq_le_of_isAncientKappaSolution F hF hC le_rfl)
     h₁ h₁₂ hslab
@@ -139,8 +139,8 @@ theorem ancient_reducedVolume_antitone_of_terminal_extension
 theorem ancient_reducedVolume_antitone_of_exists_terminal_extension
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
-    (hext : ∃ (D' : RealTimeInterval) (S' : SolutionOn (I := I) (M := F.M) D'),
-      Set.Iic 0 ⊆ D'.regular ∧ S'.base = F.S.base ∧ IsSolutionOn (I := I) S') :
+    (hext : ∃ (D' : RealTimeInterval) (S' : SolutionFamily (I := I) (M := F.M)),
+      Set.Iic 0 ⊆ D'.regular ∧ S' = F.S ∧ IsSolutionOn (I := I) S' D') :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   obtain ⟨D', S', hcover, hbase, hS'⟩ := hext
   exact ancient_reducedVolume_antitone_of_terminal_extension F hF p D' hcover S' hbase hS'

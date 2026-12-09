@@ -108,8 +108,7 @@ theorem nabla3InnerSlots_eq_tail_slotFields
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla3Rm04Field_eval_expand
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (a d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     nabla3Rm04Field (I := I) S t x₀
         (nabla3FrameTuple (I := I) (coordinateFrameAt (I := I) x₀) x₀ a d₁ d₂ m) =
@@ -124,7 +123,7 @@ theorem nabla3Rm04Field_eval_expand
             (Function.update
               (fun r : Fin 6 => nabla3SlotFields (I := I) (coordinateFrameAt (I := I) x₀) d₁ d₂ m r
                 x₀) q
-              ((S.family.connection t
+              ((S.connection t
                   (nabla3SlotFields (I := I) (coordinateFrameAt (I := I) x₀) d₁ d₂ m q) x₀)
                 (coordinateFrameAt (I := I) x₀ a x₀))) := by
   classical
@@ -176,7 +175,7 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -188,8 +187,8 @@ theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
             (fun q : Fin 6 =>
               nabla3SlotFields (I := I) (coordinateFrameAt (I := I) x₀) c b m q p)) =
       fun p : M =>
-        curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-          (S.base.rm04 (t : Real) p)
+        curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+          (S.rm04 (t : Real) p)
           (coordinateFrameAt (I := I) x₀ b p) (coordinateFrameAt (I := I) x₀ c p)
           (frameTuple (I := I) (coordinateFrameAt (I := I) x₀) p m) := by
   funext p
@@ -204,12 +203,12 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_sub_swap_eq_curvatureActionAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M) (W : Fin 6 → TangentSpace I x₀) :
     nabla2Rm04Field (I := I) S (t : Real) x₀ W -
         nabla2Rm04Field (I := I) S (t : Real) x₀ (W ∘ Equiv.swap (0 : Fin 6) 1) =
-      curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
+      curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (S.rm04 (t : Real) x₀)
         (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q))) := by
   have hR := ricciIdentityAt (I := I) S t x₀
     (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q)))
@@ -220,8 +219,7 @@ theorem nabla2Rm04Field_sub_swap_eq_curvatureActionAt
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_slotFields_mdifferentiableAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M =>
@@ -254,13 +252,12 @@ theorem nabla2Rm04Field_slotFields_mdifferentiableAt
     (nabla2Rm04Field (I := I) S t) V x₀ hV_at
 
 def nabla3CorrectedSlots
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E)
     (q : Fin 6) : Fin 6 → TangentSpace I x₀ :=
   Function.update
     (fun r : Fin 6 => nabla3SlotFields (I := I) (coordinateFrameAt (I := I) x₀) b c m r x₀) q
-    ((S.family.connection t
+    ((S.connection t
         (nabla3SlotFields (I := I) (coordinateFrameAt (I := I) x₀) b c m q) x₀)
       (coordinateFrameAt (I := I) x₀ a x₀))
 
@@ -268,7 +265,7 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -278,13 +275,13 @@ theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
         (nabla3FrameTuple (I := I) (coordinateFrameAt (I := I) x₀) x₀ a c b m) =
       mvfderiv (I := I)
           (fun p : M =>
-            curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-              (S.base.rm04 (t : Real) p)
+            curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+              (S.rm04 (t : Real) p)
               (coordinateFrameAt (I := I) x₀ b p) (coordinateFrameAt (I := I) x₀ c p)
               (frameTuple (I := I) (coordinateFrameAt (I := I) x₀) p m))
           x₀ (coordinateFrameAt (I := I) x₀ a x₀) -
         ∑ q : Fin 6,
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (S.rm04 (t : Real) x₀)
             (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 0)
             (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 1)
             (fun r : Fin 4 =>
@@ -308,19 +305,19 @@ theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
             nabla2Rm04Field (I := I) S (t : Real) x₀
               (Function.update
                 (fun r : Fin 6 => nabla3SlotFields (I := I) frame c b m r x₀) q
-                ((S.family.connection (t : Real)
+                ((S.connection (t : Real)
                     (nabla3SlotFields (I := I) frame c b m q) x₀) (frame a x₀)))) =
           ∑ q : Fin 6,
             nabla2Rm04Field (I := I) S (t : Real) x₀
               (Function.update (fun r : Fin 6 => Sbc (Equiv.swap (0 : Fin 6) 1 r)) q
-                ((S.family.connection (t : Real)
+                ((S.connection (t : Real)
                     (nabla3SlotFields (I := I) frame b c m (Equiv.swap (0 : Fin 6) 1 q)) x₀)
                   (frame a x₀))) := by
       simp only [nabla3SlotFields_swap (I := I) frame b c m, hSbc_def]
     rw [hStep1, correction_sum_swap_reindex (I := I)
       (nabla2Rm04Field (I := I) S (t : Real) x₀) Sbc
       (fun q : Fin 6 =>
-        (S.family.connection (t : Real)
+        (S.connection (t : Real)
           (nabla3SlotFields (I := I) frame b c m q) x₀) (frame a x₀))]
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun q _ => ?_
@@ -333,25 +330,25 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaLapCommReactionTerm_eq_covDeriv_curvatureAction_add_curvatureAction
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     nablaLapCommReactionTerm (I := I) S (t : Real) x₀ a b c m =
       (mvfderiv (I := I)
             (fun p : M =>
-              curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-                (S.base.rm04 (t : Real) p)
+              curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+                (S.rm04 (t : Real) p)
                 (coordinateFrameAt (I := I) x₀ b p) (coordinateFrameAt (I := I) x₀ c p)
                 (frameTuple (I := I) (coordinateFrameAt (I := I) x₀) p m))
             x₀ (coordinateFrameAt (I := I) x₀ a x₀) -
           ∑ q : Fin 6,
-            curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
+            curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (S.rm04 (t : Real) x₀)
               (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 0)
               (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 1)
               (fun r : Fin 4 =>
                 nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q (Fin.succ (Fin.succ r)))) +
-        curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
+        curvatureAction0SAt (I := I) (S.rm13 (t : Real))
           (nablaRm04Field (I := I) S (t : Real) x₀)
           (coordinateFrameAt (I := I) x₀ a x₀) (coordinateFrameAt (I := I) x₀ c x₀)
           (nabla3InnerSlots (I := I) (coordinateFrameAt (I := I) x₀) x₀ b m) := by

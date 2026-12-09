@@ -48,17 +48,17 @@ theorem goodPointBoundsOn_of_goodPointDerivativeBounds
     {kappa epsStar CStar : Real}
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (x : M) (t eps : Real),
+      {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (x : M) (t eps : Real),
       0 < eps → eps ≤ epsStar →
-      IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t →
+      IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t →
         (∀ v : TangentSpace I x,
             |scalarDifferential (I := I) S t x v| ≤
               2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
-                Real.sqrt ((S.base.metric t).inner x v v)) ∧
+                Real.sqrt ((S.metric t).inner x v v)) ∧
           |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2)
-    (S : SolutionOn (I := I) (M := M) D) {eps : Real} (heps : 0 < eps)
+    (S : SolutionFamily (I := I) (M := M)) {eps : Real} (heps : 0 < eps)
     (hle : eps ≤ epsStar) :
-    GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar :=
+    GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar :=
   fun x t hgood => h M S x t eps heps hle hgood
 
 private theorem localPropagationRadius_eq (CStar : Real) :
@@ -99,7 +99,7 @@ variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem hasDerivAt_scalar_comp (S : SolutionOn (I := I) (M := M) D) (t : Real)
+theorem hasDerivAt_scalar_comp (S : SolutionFamily (I := I) (M := M)) (t : Real)
     {gamma : Real → M} (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma) (tau : Real) :
     HasDerivAt (fun sigma : Real => S.scalar t (gamma sigma))
       (scalarDifferential (I := I) S t (gamma tau)
@@ -109,8 +109,8 @@ theorem hasDerivAt_scalar_comp (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (hgamma.mdifferentiableAt (by simp))
 
 omit [SigmaCompactSpace M] in
-theorem differentiableAt_scalar_time {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) {t : Real} (ht : t ∈ D.regular) (x : M) :
+theorem differentiableAt_scalar_time {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) {t : Real} (ht : t ∈ D.regular) (x : M) :
     DifferentiableAt Real (fun sigma : Real => S.scalar sigma x) t :=
   (hS.scalarTime ht D.regular_subset x).differentiableAt (D.regular_isOpen.mem_nhds ht)
 
@@ -128,18 +128,18 @@ variable {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_on_ball_of_gradient_bound
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q)
     (hgrad : ∀ w, 2 * Q ≤ S.scalar s w → ∀ v : TangentSpace I w,
       |scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
-          Real.sqrt ((S.base.metric s).inner w v v))
+          Real.sqrt ((S.metric s).inner w v v))
     (hz : S.scalar s z ≤ Q)
-    (hy : y ∈ riemannianClosedBallOf (S.base.metric s) z
+    (hy : y ∈ riemannianClosedBallOf (S.metric s) z
       (localPropagationRadius CStar / Real.sqrt Q)) :
     S.scalar s y ≤ 3 * Q := by
   refine DifferentialGeometry.Geometry.Comparison.scalar_le_on_ball_of_gradient_bound
-    (g := S.base.metric s) (f := fun x => S.scalar s x)
+    (g := S.metric s) (f := fun x => S.scalar s x)
     (hf := (scalarSmoothOfSolution (I := I) S s).of_le (by norm_num)) hCStar hQ
     Set.univ (by simp) ?_ hz ?_
   · intro w _ hw v
@@ -149,17 +149,17 @@ theorem scalar_le_on_ball_of_gradient_bound
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_good_locus
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {eps kappa CStar Q Hd L t0 s v : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (hL1 : 1 ≤ L)
-    (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar)
+    (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar)
     (hHd : 2 * localPropagationRadius CStar ≤ Hd)
     (hJ : Set.Icc (t0 - Hd / Q) t0 ⊆ D.regular)
     (hgood : ∀ (w : M) (t : Real), t ∈ Set.Icc (t0 - Hd / Q) t0 →
-      2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S w t)
+      2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D w t)
     (hs : s ∈ Set.Icc (t0 - Hd / (2 * Q)) t0)
     (hz : S.scalar s z ≤ Q * (L - 1))
-    (hy : y ∈ riemannianClosedBallOf (I := I) (S.base.metric s) z
+    (hy : y ∈ riemannianClosedBallOf (I := I) (S.metric s) z
       (localPropagationRadius CStar / Real.sqrt (Q * L)))
     (hv : v ∈ Set.Icc (s - localPropagationRadius CStar / (Q * L)) s) :
     S.scalar v y ≤ 4 * (Q * L) := by
@@ -194,7 +194,7 @@ theorem scalar_le_of_good_locus
     linarith only [h1, h2, hshift, hhalf]
   have hstep1 : S.scalar s y ≤ 3 * (Q * L) := by
     exact DifferentialGeometry.Geometry.Metric.le_three_mul_of_gradient_bound_on_ball
-      (g := S.base.metric s) (f := fun x => S.scalar s x)
+      (g := S.metric s) (f := fun x => S.scalar s x)
       (hf := scalarSmoothOfSolution (I := I) S s) hCStar hP
       (by
         intro w hw v
@@ -246,7 +246,7 @@ theorem scalar_le_of_good_locus
       intro w hw
       rw [Real.norm_eq_abs]
       refine abs_deriv_inv_le (hpos w hw) ?_
-      have hgp : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S y (s - w * (s - v)) :=
+      have hgp : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D y (s - w * (s - v)) :=
         hgood y (s - w * (s - v)) (hwin (htimes w (hsub hw))) (hge w hw)
       have htb := (hbnd y (s - w * (s - v)) hgp).2
       have habs : |deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v)) * -(s - v)|
@@ -310,18 +310,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem scalar_bounds_on_ball_of_threshold_gradient_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {C Q q s : ℝ} {x y : M} (hC : 0 ≤ C) (hQ : 0 < Q) (hq : q < Q / 2)
     (hgrad : ∀ z, q < S.scalar s z → ∀ v : TangentSpace I z,
       |scalarDifferential (I := I) S s z v| ≤
         C * S.scalar s z * Real.sqrt (S.scalar s z) *
-          Real.sqrt ((S.base.metric s).inner z v v))
+          Real.sqrt ((S.metric s).inner z v v))
     (hx : S.scalar s x = Q)
-    (hy : y ∈ riemannianClosedBallOf (S.base.metric s) x
+    (hy : y ∈ riemannianClosedBallOf (S.metric s) x
       (localPropagationRadius (C / 2) / Real.sqrt Q)) :
     Q / 4 ≤ S.scalar s y ∧ S.scalar s y ≤ 3 * Q := by
   exact DifferentialGeometry.Geometry.Metric.threshold_bounds_of_gradient_bound_on_ball
-    (g := S.base.metric s) (f := fun x => S.scalar s x)
+    (g := S.metric s) (f := fun x => S.scalar s x)
     (hf := scalarSmoothOfSolution (I := I) S s) hC hQ hq
     (by
       intro z hz v
@@ -343,7 +343,7 @@ variable {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem neg_six_mul_phi_zero_le_scalar
-    {S : SolutionOn (I := I) (M := M) D} {W : Set Real} {Phi : Real → Real}
+    {S : SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank Real E = 3)
@@ -352,7 +352,7 @@ theorem neg_six_mul_phi_zero_le_scalar
   have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdimT
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x hdimT
   have hscal := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
   rw [Fin.sum_univ_three] at hscal
   have h0 := neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
@@ -369,7 +369,7 @@ theorem neg_six_mul_phi_zero_le_scalar
 
 omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_of_scalar_le
-    {S : SolutionOn (I := I) (M := M) D} {W : Set Real} {Phi : Real → Real} {C3 : Real}
+    {S : SolutionFamily (I := I) (M := M)} {W : Set Real} {Phi : Real → Real} {C3 : Real}
     (hC3 : 0 ≤ C3) (hbridge : RmNormBoundOn (I := I) S C3)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
@@ -380,7 +380,7 @@ theorem sqrt_rmNormSq_le_of_scalar_le
   have hdimT : Module.finrank Real (TangentSpace I x) = 3 := by
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdimT
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x hdimT
   have hscal := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt (I := I) S basis horth
   rw [Fin.sum_univ_three] at hscal
   have h1 := neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
@@ -391,12 +391,12 @@ theorem sqrt_rmNormSq_le_of_scalar_le
   have hpos4 : 0 < Phi (4 * P) := hPhi.pos _
   have hpos0 : 0 < Phi 0 := hPhi.pos 0
   have hanti := orderedSectionalCurvaturesAt_antitone (I := I) x basis
-    (⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩ :
+    (⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩ :
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
   have hbound : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ i| ≤ 2 * P + 2 * Phi (4 * P) := by
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩ i| ≤ 2 * P + 2 * Phi (4 * P) := by
     intro i
     have hlow := neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
       (I := I) hanc ht basis horth i
@@ -452,37 +452,37 @@ theorem parabolicTime_mem_half_window {t0 Q Hd sbar : Real} (hQ : 0 < Q)
   constructor <;> nlinarith [hlow, hhigh]
 
 omit [SigmaCompactSpace M] in
-theorem rmNormSq_paraSolution (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : Real) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) (sbar : Real) (x : M) :
-    FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ ht0) sbar x =
+theorem rmNormSq_paraSolution (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : Real) (hQ : 0 < Q) (sbar : Real) (x : M) :
+    FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) sbar x =
       Q⁻¹ ^ 2 * FlowMetricBall.rmNormSq (I := I) S (parabolicTime t0 Q sbar) x :=
-  parabolicRmNormSq (I := I) S t0 Q hQ ht0 sbar x
+  parabolicRmNormSq (I := I) S t0 Q hQ sbar x
 
 omit [SigmaCompactSpace M] in
 theorem local_propagation_paraSolution
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {Phi : Real → Real} {eps kappa CStar C3 Q Hd L t0 sbar vbar : Real} {z y : M}
-    (hCStar : 0 ≤ CStar) (hC3 : 0 ≤ C3) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (hCStar : 0 ≤ CStar) (hC3 : 0 ≤ C3) (hQ : 0 < Q)
     (hdim : Module.finrank Real E = 3)
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc (t0 - Hd / Q) t0) Phi)
     (hbridge : RmNormBoundOn (I := I) S C3)
-    (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar)
+    (hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar)
     (hHd : 2 * localPropagationRadius CStar ≤ Hd)
     (hJ : Set.Icc (t0 - Hd / Q) t0 ⊆ D.regular)
     (hgood : ∀ (w : M) (t : Real), t ∈ Set.Icc (t0 - Hd / Q) t0 →
-      2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S w t)
+      2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D w t)
     (hsbar : sbar ∈ Set.Icc (-(Hd / 2)) 0)
-    (hL : L = 1 + |(parabolicSolution (I := I) S t0 Q hQ ht0).scalar sbar z|)
+    (hL : L = 1 + |(parabolicSolution (I := I) S t0 Q hQ).scalar sbar z|)
     (hmem : (y, vbar) ∈ frozenBackwardCylinder (I := I)
-      (parabolicSolution (I := I) S t0 Q hQ ht0) z sbar
+      (parabolicSolution (I := I) S t0 Q hQ) z sbar
       (localPropagationRadius CStar) (localPropagationRadius CStar) L) :
-    -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ ht0).scalar vbar y ∧
-      (parabolicSolution (I := I) S t0 Q hQ ht0).scalar vbar y ≤ 4 * L ∧
-      Real.sqrt (FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ ht0) vbar y) ≤
+    -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ∧
+      (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ≤ 4 * L ∧
+      Real.sqrt (FlowMetricBall.rmNormSq (I := I) (parabolicSolution (I := I) S t0 Q hQ) vbar y) ≤
         2 * C3 * (L + (Phi (4 * Q * L) + Phi 0) / Q) := by
   have hcpos : 0 < localPropagationRadius CStar := localPropagationRadius_pos hCStar
-  have hscalpara := parabolicSolution_scalar (I := I) S t0 Q hQ ht0
+  have hscalpara := parabolicSolution_scalar (I := I) S t0 Q hQ
   have hLz : |Q⁻¹ * S.scalar (parabolicTime t0 Q sbar) z| = Q⁻¹ * |S.scalar (parabolicTime t0 Q sbar) z| := by
     rw [abs_mul, abs_of_pos (inv_pos.2 hQ)]
   have hLval : L = 1 + Q⁻¹ * |S.scalar (parabolicTime t0 Q sbar) z| := by
@@ -504,11 +504,11 @@ theorem local_propagation_paraSolution
     linarith [hexp, habs]
   have hs := parabolicTime_mem_half_window (t0 := t0) (Q := Q) (Hd := Hd) hQ hsbar
   have hballmem : y ∈ riemannianClosedBallOf (I := I)
-      ((parabolicSolution (I := I) S t0 Q hQ ht0).base.metric sbar) z
+      ((parabolicSolution (I := I) S t0 Q hQ).metric sbar) z
       (localPropagationRadius CStar / Real.sqrt L) := hmem.1
   have htimemem : vbar ∈ Set.Icc (sbar - localPropagationRadius CStar / L) sbar := hmem.2
-  have hmetric : (parabolicSolution (I := I) S t0 Q hQ ht0).base.metric sbar =
-      scaleMetric (I := I) Q hQ (S.base.metric (parabolicTime t0 Q sbar)) := rfl
+  have hmetric : (parabolicSolution (I := I) S t0 Q hQ).metric sbar =
+      scaleMetric (I := I) Q hQ (S.metric (parabolicTime t0 Q sbar)) := rfl
   have hsqrtQL : Real.sqrt (Q * L) = Real.sqrt Q * Real.sqrt L := Real.sqrt_mul hQ.le L
   have hQs : (0 : Real) < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hLs : (0 : Real) < Real.sqrt L := Real.sqrt_pos.2 hLpos
@@ -517,9 +517,9 @@ theorem local_propagation_paraSolution
     rw [hsqrtQL]
     field_simp
   have hballeq := riemannianClosedBallOf_scaleMetric (I := I) Q hQ
-    (S.base.metric (parabolicTime t0 Q sbar)) z (localPropagationRadius CStar / Real.sqrt (Q * L))
+    (S.metric (parabolicTime t0 Q sbar)) z (localPropagationRadius CStar / Real.sqrt (Q * L))
   rw [hradeq] at hballeq
-  have hy : y ∈ riemannianClosedBallOf (I := I) (S.base.metric (parabolicTime t0 Q sbar)) z
+  have hy : y ∈ riemannianClosedBallOf (I := I) (S.metric (parabolicTime t0 Q sbar)) z
       (localPropagationRadius CStar / Real.sqrt (Q * L)) := by
     rw [← hballeq]
     rw [hmetric] at hballmem
@@ -553,7 +553,7 @@ theorem local_propagation_paraSolution
     have hQL : Q⁻¹ * (4 * (Q * L)) = 4 * L := by
       field_simp
     nlinarith [hscalar, hQinvpos, hQL]
-  · rw [rmNormSq_paraSolution (I := I) S t0 Q hQ ht0 vbar y,
+  · rw [rmNormSq_paraSolution (I := I) S t0 Q hQ vbar y,
       Real.sqrt_mul (sq_nonneg Q⁻¹), Real.sqrt_sq hQinvpos.le]
     have hPhieq : Phi (4 * (Q * L)) = Phi (4 * Q * L) := by
       rw [mul_assoc]
@@ -582,7 +582,7 @@ theorem exists_local_propagation_constants {kappa : Real}
     ∃ epsStar c C : Real, 0 < epsStar ∧ 0 < c ∧ 0 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
         [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-        (S : SolutionOn (I := I) (M := M) D), IsSolutionOn (I := I) S →
+        (S : SolutionFamily (I := I) (M := M)), IsSolutionOn (I := I) S D →
         Module.finrank Real E = 3 →
         ∀ Phi : Real → Real, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ eps : Real, 0 < eps → eps ≤ epsStar →
@@ -591,17 +591,17 @@ theorem exists_local_propagation_constants {kappa : Real}
         Set.Icc (t0 - Hd / Q) t0 ⊆ D.regular →
         PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc (t0 - Hd / Q) t0) Phi →
         (∀ (w : M) (t : Real), t ∈ Set.Icc (t0 - Hd / Q) t0 →
-          2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S w t) →
+          2 * Q ≤ S.scalar t w → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D w t) →
         ∀ (z : M) (sbar : Real), sbar ∈ Set.Icc (-(Hd / 2)) 0 →
-        ∀ L : Real, L = 1 + |(parabolicSolution (I := I) S t0 Q hQ ht0).scalar sbar z| →
+        ∀ L : Real, L = 1 + |(parabolicSolution (I := I) S t0 Q hQ).scalar sbar z| →
           Set.Icc (sbar - c / L) sbar ⊆ (parabolicInterval D t0 Q ht0).carrier ∧
             ∀ (y : M) (vbar : Real),
               (y, vbar) ∈ frozenBackwardCylinder (I := I)
-                (parabolicSolution (I := I) S t0 Q hQ ht0) z sbar c c L →
-                -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ ht0).scalar vbar y ∧
-                  (parabolicSolution (I := I) S t0 Q hQ ht0).scalar vbar y ≤ 4 * L ∧
+                (parabolicSolution (I := I) S t0 Q hQ) z sbar c c L →
+                -6 * Q⁻¹ * Phi 0 ≤ (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ∧
+                  (parabolicSolution (I := I) S t0 Q hQ).scalar vbar y ≤ 4 * L ∧
                   Real.sqrt (FlowMetricBall.rmNormSq (I := I)
-                      (parabolicSolution (I := I) S t0 Q hQ ht0) vbar y) ≤
+                      (parabolicSolution (I := I) S t0 Q hQ) vbar y) ≤
                     C * (L + (Phi (4 * Q * L) + Phi 0) / Q) := by
   obtain ⟨epsStar, CStar, hepsStar, hCStar, hGP'⟩ := hGP
   obtain ⟨C3, hC3, hRm'⟩ := hRm
@@ -611,10 +611,10 @@ theorem exists_local_propagation_constants {kappa : Real}
     eps heps hepsle Q hQ t0 ht0 Hd hHd hJ hanc hgood z sbar hsbar L hL
   have hbridge : RmNormBoundOn (I := I) S C3 := fun t x basis horth a ha =>
     hRm' M S t x basis horth a ha
-  have hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar := fun x t hgp =>
+  have hbnd : GoodPointBoundsOn.{u, uE, uH} (I := I) S D eps kappa CStar := fun x t hgp =>
     hGP' M S x t eps heps hepsle hgp
   have hL1 : (1 : Real) ≤ L := by
-    have habs := abs_nonneg ((parabolicSolution (I := I) S t0 Q hQ ht0).scalar sbar z)
+    have habs := abs_nonneg ((parabolicSolution (I := I) S t0 Q hQ).scalar sbar z)
     rw [hL]
     linarith
   refine ⟨?_, ?_⟩
@@ -623,7 +623,7 @@ theorem exists_local_propagation_constants {kappa : Real}
       (c := localPropagationRadius CStar) hQ (localPropagationRadius_pos hCStar) hL1 hHd
       hsbar hr))
   · intro y vbar hmem
-    exact local_propagation_paraSolution (I := I) hS hCStar hC3 hQ ht0 hdim hPhi hanc hbridge
+    exact local_propagation_paraSolution (I := I) hS hCStar hC3 hQ hdim hPhi hanc hbridge
       hbnd hHd hJ hgood hsbar hL hmem
 
 end Packaged

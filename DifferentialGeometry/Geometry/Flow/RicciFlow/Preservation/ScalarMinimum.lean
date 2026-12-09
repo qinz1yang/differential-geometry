@@ -27,13 +27,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M] [CompactSpace M]
 
 theorem scalar_lower_bound_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b c : ℝ}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b c : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hinit : ∀ x : M, c ≤ S.scalar a x) :
     ∀ t ∈ Icc a b, ∀ x : M, c ≤ S.scalar t x := by
   let S' := S.timeShift a
-  have hS' : IsSolutionOn S' := isSolutionOn_timeShift hS a
+  have hS' : IsSolutionOn S' (D.timeShift a) := isSolutionOn_timeShift hS a
   let T := b - a
   let G := flowG S'
   have hslab' : Icc 0 T ⊆ (D.timeShift a).carrier := by
@@ -62,7 +62,7 @@ theorem scalar_lower_bound_of_compact
     have hevolution := scalar_curvature_evolution S' hS' ⟨t, hregular' ht⟩ x
     have hd : derivWithin (fun r => S'.scalar r x) (Icc 0 T) t =
         laplacianAt G t (S'.scalar t) x +
-          2 * normSq0S (S'.family.metric t) x 2 (S'.ricci t x) :=
+          2 * normSq0S (S'.metric t) x 2 (S'.ricci t x) :=
       (hevolution.mono hslab').derivWithin huniq
     have hw := parabolic_sub_time_curve_identity G T (fun _ _ => 0)
       S'.scalar (fun _ => c) t (hspace t) x (htime t ht x)
@@ -73,7 +73,7 @@ theorem scalar_lower_bound_of_compact
       (hasDerivWithinAt_const (x := t) (s := Icc 0 T) (c := c)).derivWithin huniq
     rw [hw, hconst, sub_zero, parabolicOperatorWithDrift_eq, hd,
       heatOperatorWithDrift_zero_drift]
-    have hn := normSq0S_nonneg (S'.family.metric t) x 2 (S'.ricci t x)
+    have hn := normSq0S_nonneg (S'.metric t) x 2 (S'.ricci t x)
     change 0 ≤ laplacianAt G t (S'.scalar t) x + 2 * _ -
       laplacianAt G t (S'.scalar t) x
     linarith only [hn]
@@ -89,8 +89,8 @@ theorem scalar_lower_bound_of_compact
   simpa [w, S', sub_nonneg] using hw'
 
 theorem exists_scalar_le_at_earlier_time_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : a ≤ b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (y : M) :
     ∃ x : M, S.scalar a x ≤ S.scalar b y := by

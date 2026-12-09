@@ -24,16 +24,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M]
 
 theorem FlowMetricBall.isKappaNoncollapsed_of_restrict_connectedComponent
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {time : D.FlowTime}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {time : D.FlowTime}
     (U : Opens M) [SigmaCompactSpace U] (B : FlowMetricBall S time)
     (hU : U = connectedComponentOpen (I := I) B.center) {κ ρ : ℝ}
-    (hK : KappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) κ ρ)
+    (hK : KappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) D κ ρ)
     (hBρ : B.radius ≤ ρ) (hB : B.IsRmControlled) : B.IsKappaNoncollapsed κ := by
   subst hU
   rw [← FlowMetricBall.onConnectedComponent_noncollapsed_iff]
   refine hK.2 time _ hBρ ⟨hB.1, fun t ht x hx => ?_⟩
   have hx' : (x : M) ∈ B.setAt t := by
-    change riemannianEDistOf ((S.base.metric t).restrictOpen _)
+    change riemannianEDistOf ((S.metric t).restrictOpen _)
       (connectedComponentPoint (I := I) B.center) x < _ at hx
     rwa [DifferentialGeometry.Geometry.Metric.edistOf_restrictOpen_connCompOpen] at hx
   change B.radius ^ 4 * FlowMetricBall.rmNormSq (solutionOnRestrictOpen S _) t x ≤ 1
@@ -55,15 +55,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [T2Space M] [CompactSpace M]
 
 theorem no_local_collapsing_of_compactSpace {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S) {ρ : ℝ} (hρ : 0 < ρ) : NoLocalCollapsing S ρ := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT)) {ρ : ℝ} (hρ : 0 < ρ) : NoLocalCollapsing S (RealTimeInterval.closedOpen 0 T hT) ρ := by
   classical
   let : LocallyConnectedSpace H := I.toHomeomorph.locallyConnectedSpace
   let : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace H M
   rcases isEmpty_or_nonempty M with hM | hM
   · exact ⟨1, one_pos, hρ, fun _ B => (IsEmpty.false B.center).elim⟩
   have hcomp (p : M) :
-      NoLocalCollapsing (solutionOnRestrictOpen S (connectedComponentOpen (I := I) p)) ρ := by
+      NoLocalCollapsing (solutionOnRestrictOpen S (connectedComponentOpen (I := I) p)) (RealTimeInterval.closedOpen 0 T hT) ρ := by
     let : ConnectedSpace (connectedComponentOpen (I := I) p) :=
       connectedComponentOpen_connectedSpace p
     let : CompactSpace (connectedComponentOpen (I := I) p) :=
@@ -100,11 +100,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 
 theorem noLocalCollapsing_incomingSlab (P : OrientedThreeStage.{u}) {a s : ℝ}
-    (G : P.IncomingSlab a s) {ρ : ℝ} (hρ : 0 < ρ) : Perelman.NoLocalCollapsing G.flow ρ := by
+    (G : P.IncomingSlab a s) {ρ : ℝ} (hρ : 0 < ρ) : Perelman.NoLocalCollapsing G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ρ := by
   let D' := RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)
-  let S' := (G.flow.timeShift a).timeRestrict D'
-  have hS' : IsSolutionOn S' := by
-    apply isSolutionOn_timeRestrict _
+  let S' := (G.flow.timeShift a)
+  have hS' : IsSolutionOn S' D' := by
+    apply isSolutionOn_timeRestrict (D := (RealTimeInterval.closedOpen a s G.lt).timeShift a) _
     · rw [RealTimeInterval.timeShift_closedOpen_carrier]
       exact Subset.rfl
     · rw [RealTimeInterval.timeShift_closedOpen_regular]
@@ -127,16 +127,16 @@ theorem noLocalCollapsing_incomingSlab (P : OrientedThreeStage.{u}) {a s : ℝ}
     exact show t ∈ Ico 0 (s - a) from ⟨by linarith [h.1], by linarith [h.2]⟩
   obtain ⟨-, hvol⟩ := hK τ' B' hBρ hB'
   refine ⟨hκ, hvol.trans_eq ?_⟩
-  have hm : S'.base.metric (τ' : ℝ) = G.flow.base.metric τ := by
-    change G.flow.base.metric ((τ : ℝ) - a + a) = _
+  have hm : S'.metric (τ' : ℝ) = G.flow.metric τ := by
+    change G.flow.metric ((τ : ℝ) - a + a) = _
     rw [sub_add_cancel]
   simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-    Integral.Measure.volumeMeasureOn_eq_metric, SolutionOn.family_metric, hm]
+    Integral.Measure.volumeMeasureOn_eq_metric, hm]
   rfl
 
 theorem exists_uniform_kappaNoncollapsed_initial_of_pos (P : OrientedThreeStage.{u})
     (g : P.Metric) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ κ > 0, ∃ η > 0, ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.base.metric 0 = g →
+    ∃ κ > 0, ∃ η > 0, ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.metric 0 = g →
       ∀ (τ : (RealTimeInterval.closedOpen 0 s G.lt).FlowTime)
         (B : FlowMetricBall G.flow τ), (τ : ℝ) ≤ η → B.radius ≤ ρ →
           B.IsRmControlled → B.IsKappaNoncollapsed κ :=

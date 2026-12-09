@@ -29,7 +29,7 @@ theorem hasStrongNeckAt_of_forall_neckAlternative {ε ε₁ C1 C2 qcan : ℝ}
           (H.time (H.toHistory.activeStage v)) s),
         (v : ℝ) < s ∧
         (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-          G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+          G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
         H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s)
     (hq : qcan < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p)
     (hneck : ∀ W : SpatialCanonicalWitness
@@ -37,10 +37,10 @@ theorem hasStrongNeckAt_of_forall_neckAlternative {ε ε₁ C1 C2 qcan : ℝ}
       W.capTubeHasNeckChart ε → ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) :
     H.toHistory.HasStrongNeckAt ε₁ v p := by
   obtain ⟨s, G, hvs, hG, hbefore⟩ := H.exists_currentSlab_stronglyCanonicalBefore hclass v hterm
-  have hGv : G.flow.base.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
+  have hGv : G.flow.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
     hG v ⟨H.toHistory.activeStage_time_le v, le_rfl⟩
   have hq' : qcan < G.flow.scalar v p := by
-    change qcan < metricScalarAt (G.flow.base.metric v) p
+    change qcan < metricScalarAt (G.flow.metric v) p
     rw [hGv]
     exact hq
   obtain ⟨W, hW, himp⟩ := hbefore p v ⟨hev, hvs⟩ hq'
@@ -75,7 +75,7 @@ theorem isTracedRegion_of_forall_neckAlternative {phi : ℝ → ℝ}
             (H.time (H.toHistory.activeStage v)) s),
           (v : ℝ) < s ∧
           (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-            G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+            G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
           H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s)
     (hneck : ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p ρ,
       ∀ v : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) - T ≤ v → ∀ hvt : v ≤ t,
@@ -120,7 +120,7 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_depth_induction
             ((H n).time ((H n).toHistory.activeStage v)) s),
           (v : ℝ) < s ∧
           (∀ τ ∈ Icc ((H n).time ((H n).toHistory.activeStage v)) (v : ℝ),
-            G.flow.base.metric τ =
+            G.flow.metric τ =
               (H n).toHistory.stageMetric ((H n).toHistory.activeStage v) τ) ∧
           (H n).StronglyCanonicalBefore ((H n).toHistory.activeStage v) G ε ε₁ C1 C2 (qcan n) s)
     {Qup : ℝ}

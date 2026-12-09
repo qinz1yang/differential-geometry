@@ -43,7 +43,7 @@ universe u
 theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -133,7 +133,7 @@ private theorem exists_old_stage_at_time_window
   exact hk
 
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -170,9 +170,8 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
       gflow s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-          (RealTimeInterval.closed c s hcs.le)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs.le) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by

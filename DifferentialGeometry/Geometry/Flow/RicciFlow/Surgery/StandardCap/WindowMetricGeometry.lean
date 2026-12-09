@@ -45,19 +45,19 @@ private theorem initial_standard_cap_comparison_parameters
         (w : CanonicalStaticInsertionWitness d A hA D m ζ),
       N ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval), Icc 0 σ ⊆ J.carrier → Ioo 0 σ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i
                 j)
             (Icc 0 σ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ j ≤ N, ∀ t ∈ Icc 0 σ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 2 * r →
           nablaKRm04NormSqIntrinsic L j t x ≤ C) →
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 η,
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-            (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
+            (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
             (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   obtain ⟨η₀, ε₀, hη₀, hη₀σ, hε₀, hε₀half, hcompare⟩ :=
     exists_uniform_initial_standard_cap_comparison D r (2 * r) σ ε
@@ -136,22 +136,21 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       (∀ x, InFixedHamiltonIveyRegion gRet a x) →
       (∀ x, metricScalarAt gRet x ≤ B * Q) →
       ∃ T : ℝ, τ < T ∧ ∃ H : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
-        ∃ L : SolutionOn (I := 𝓡 3) (M := standardCapWindow D)
-          (RealTimeInterval.closedOpen 0 T H.time_pos),
-          IsSolutionOn L ∧ L.base.metric 0 = (w b).windowMetric ∧
+        ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
+          IsSolutionOn L (RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
           (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
-            (L.base.metric t).inner x v z = (H.S.base.metric t).inner ((F ∘ (w b).window) x)
+            (L.metric t).inner x v z = (H.S.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
           (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2
+                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2
                   i j)
               (Icc 0 τ ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) ∧
           ∀ S : StandardSolution, ∀ t ∈ Icc 0 τ,
             metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-              (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
+              (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
               (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < εtarget := by
   obtain ⟨σ, C, hσ, hC, hproduce⟩ :=
     exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative_bound

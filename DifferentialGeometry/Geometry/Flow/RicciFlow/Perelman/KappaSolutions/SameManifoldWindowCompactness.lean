@@ -134,23 +134,23 @@ theorem SameManifoldFlowSeq.tendsto_scalar_of_jetConvergence [I.Boundaryless]
     (gInf : SmoothRiemannianMetric I M) (subseq : Nat -> Nat) (t : Real)
     (lam B : Real) (hlam : 0 < lam) (hB : 0 <= B)
     (hlowSeq : forall k : Nat, forall ξ : TangentSpace I x,
-      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).family.metric t).inner x ξ ξ))
+      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).metric t).inner x ξ ξ))
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gRef x <= B)
+      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
       metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gInf gRef x < ε) :
+        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
     Tendsto (fun k : Nat => (Y.solution (subseq k)).scalar t x) atTop
       (nhds (metricScalarAt (I := I) gInf x)) := by
   have h := tendsto_metricScalarAt_of_jetConvergence (I := I) gRef x
-    (fun k => (Y.solution (subseq k)).family.metric t) gInf lam B hlam hB
+    (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [DifferentialGeometry.RicciFlow.SolutionOn.scalar, DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
-    DifferentialGeometry.RicciFlow.SolutionOn.family_metric] using h
+  simpa only [DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+    DifferentialGeometry.RicciFlow.SolutionFamily.family_metric] using h
 
 theorem SameManifoldFlowSeq.tendsto_ricciAt_of_jetConvergence [I.Boundaryless]
     [NeZero (Module.finrank Real E)]
@@ -158,22 +158,22 @@ theorem SameManifoldFlowSeq.tendsto_ricciAt_of_jetConvergence [I.Boundaryless]
     (gInf : SmoothRiemannianMetric I M) (subseq : Nat -> Nat) (t : Real)
     (lam B : Real) (hlam : 0 < lam) (hB : 0 <= B)
     (hlowSeq : forall k : Nat, forall ξ : TangentSpace I x,
-      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).family.metric t).inner x ξ ξ))
+      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).metric t).inner x ξ ξ))
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gRef x <= B)
+      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
       metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gInf gRef x < ε)
+        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε)
     (v w : TangentSpace I x) :
     Tendsto (fun k : Nat =>
-        metricRicciAt (I := I) ((Y.solution (subseq k)).family.metric t) x (vec2 v w)) atTop
+        metricRicciAt (I := I) ((Y.solution (subseq k)).metric t) x (vec2 v w)) atTop
       (nhds (metricRicciAt (I := I) gInf x (vec2 v w))) :=
   tendsto_metricRicciAt_of_jetConvergence (I := I) gRef x
-    (fun k => (Y.solution (subseq k)).family.metric t) gInf lam B hlam hB
+    (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv v w
 
 theorem SameManifoldFlowSeq.tendsto_ricciNorm_of_jetConvergence [I.Boundaryless]
@@ -182,22 +182,21 @@ theorem SameManifoldFlowSeq.tendsto_ricciNorm_of_jetConvergence [I.Boundaryless]
     (gInf : SmoothRiemannianMetric I M) (subseq : Nat -> Nat) (t : Real)
     (lam B : Real) (hlam : 0 < lam) (hB : 0 <= B)
     (hlowSeq : forall k : Nat, forall ξ : TangentSpace I x,
-      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).family.metric t).inner x ξ ξ))
+      lam * gRef.inner x ξ ξ <= (((Y.solution (subseq k)).metric t).inner x ξ ξ))
     (hlowInf : forall ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
     (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gRef x <= B)
+      metricCovDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gRef x <= B)
     (hbddInf : forall a : Nat, a <= 2 ->
       metricCovDerivNorm (I := I) a gInf gRef x <= B)
     (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
       forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a ((Y.solution (subseq k)).family.metric t) gInf gRef x < ε) :
+        metricDerivNorm (I := I) a ((Y.solution (subseq k)).metric t) gInf gRef x < ε) :
     Tendsto (fun k : Nat => DifferentialGeometry.RicciFlow.ricciNorm (I := I) (Y.solution (subseq k)) t x) atTop
       (nhds (normSq0S (I := I) gInf x 2 (metricRicci (I := I) (M := M) gInf x))) := by
   have h := tendsto_metricRicciNormSq_of_jetConvergence (I := I) gRef x
-    (fun k => (Y.solution (subseq k)).family.metric t) gInf lam B hlam hB
+    (fun k => (Y.solution (subseq k)).metric t) gInf lam B hlam hB
     hlowSeq hlowInf hbddSeq hbddInf hconv
-  simpa only [DifferentialGeometry.RicciFlow.ricciNorm, DifferentialGeometry.RicciFlow.SolutionOn.ricci,
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricci, DifferentialGeometry.RicciFlow.SolutionOn.family_metric] using h
+  simpa only [DifferentialGeometry.RicciFlow.ricciNorm, DifferentialGeometry.RicciFlow.SolutionFamily.ricci, DifferentialGeometry.RicciFlow.SolutionFamily.family_metric] using h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

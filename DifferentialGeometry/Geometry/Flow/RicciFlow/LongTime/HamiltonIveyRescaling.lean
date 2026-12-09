@@ -60,7 +60,7 @@ theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
           (Fin.last ((H n).rescale (c n) (hc n)).eventCount)).IncomingSlab
           (((H n).rescale (c n) (hc n)).time
             (Fin.last ((H n).rescale (c n) (hc n)).eventCount)) (s n)),
-        (∀ n, (G n).flow.base.metric (((H n).rescale (c n) (hc n)).time
+        (∀ n, (G n).flow.metric (((H n).rescale (c n) (hc n)).time
             (Fin.last ((H n).rescale (c n) (hc n)).eventCount)) =
           ((H n).rescale (c n) (hc n)).initialMetric
             (Fin.last ((H n).rescale (c n) (hc n)).eventCount)) →

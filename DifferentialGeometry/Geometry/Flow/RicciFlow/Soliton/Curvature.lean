@@ -37,13 +37,13 @@ private theorem gradientRicciSoliton_curvatureOperator_nonnegative_of_connected
     change 0 < 1 - σ * t
     have hmul : σ * t ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hσ ht
     linarith only [hmul]
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
-  have hcompleteS : ∀ t ∈ Iic 0, RiemannianMetricComplete (I := I) (S.base.metric t) :=
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  have hcompleteS : ∀ t ∈ Iic 0, RiemannianMetricComplete (I := I) (S.metric t) :=
     fun t ht => canonicalSolutionOn_complete g f σ hcomplete hsol D hD ht
   have hcone := curvatureOperator_nonnegative_of_complete_ancient S hS
     (fun _ h => h) (fun _ h => h) hcompleteS hdim x
-  change metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric 0) x ∈ _ at hcone
+  change metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric 0) x ∈ _ at hcone
   simpa only [S, canonicalSolutionOn_metric_zero] using hcone
 
 theorem gradientRicciSoliton_curvatureOperator_nonnegative

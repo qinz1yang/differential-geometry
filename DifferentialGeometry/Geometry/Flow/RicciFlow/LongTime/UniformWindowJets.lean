@@ -111,12 +111,12 @@ theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
       ζ ≤ 1/2 → N+2 ≤ m →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         ∀ x : standardCapWindow D, ‖x.val‖ + 4 < D →
         (∀ t ∈ Icc 0 θ, ∀ y : standardCapWindow D, ‖y.val‖ ≤ ‖x.val‖ + 4 →
@@ -134,10 +134,10 @@ theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
   obtain ⟨hcompact, hsub⟩ := window_intrinsic_ball_isCompact_and_subset_norm w hζ (ρ := 4)
     (by norm_num) x hxD
   have hcompactL : IsCompact {y : standardCapWindow D |
-      riemannianEDistOf (L.base.metric 0) x y ≤ ENNReal.ofReal (4/4)} := by
+      riemannianEDistOf (L.metric 0) x y ≤ ENNReal.ofReal (4/4)} := by
     rwa [hzero]
   have houter (y : standardCapWindow D)
-      (hy : riemannianEDistOf (L.base.metric 0) x y ≤ ENNReal.ofReal (4/4)) :
+      (hy : riemannianEDistOf (L.metric 0) x y ≤ ENNReal.ofReal (4/4)) :
       ‖y.val‖ ≤ ‖x.val‖ + 4 := by
     rw [hzero] at hy
     exact hsub hy

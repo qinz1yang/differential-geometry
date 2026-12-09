@@ -53,7 +53,7 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
       P.convergence.metrics hcanonical
       (c := 1) (fun k => by
         have hk := X.base_one (P.subseq k)
-        simp only [PointedFlowScalarAtBase, SolutionOn.scalar, SolutionFamily.scalar] at hk ⊢
+        simp only [PointedFlowScalarAtBase, SolutionFamily.scalar] at hk ⊢
         exact hk)
   exact {
     space := P.limit
@@ -163,7 +163,7 @@ theorem NormalizedSequence.eventually_orientedWitness_of_terminal_scalar_gt_two
     ∀ᶠ i in Filter.atTop,
       K ⊆ P.maps.source i ∧
       ∀ q ∈ K,
-        OrientedWitness (X.term (P.subseq i)).S
+        OrientedWitness (X.term (P.subseq i)).S (X.interval (P.subseq i))
           (X.orientation (P.subseq i)) eps kappa (P.maps.map i q) 0 := by
   by_cases hne : K.Nonempty
   · obtain ⟨q0, hq0, hmin⟩ := hK.exists_isMinOn hne
@@ -205,7 +205,7 @@ theorem NormalizedSequence.eventually_orientedWitness_mono_of_terminal_scalar_gt
     ∀ᶠ i in Filter.atTop,
       K ⊆ P.maps.source i ∧
       ∀ q ∈ K,
-        OrientedWitness (X.term (P.subseq i)).S
+        OrientedWitness (X.term (P.subseq i)).S (X.interval (P.subseq i))
           (X.orientation (P.subseq i)) epsTarget kappa (P.maps.map i q) 0 := by
   filter_upwards [X.eventually_orientedWitness_of_terminal_scalar_gt_two
     P hcanonical K hK hscalar] with i hi
@@ -223,14 +223,14 @@ theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_ca
     {C2 : ℝ} (K : Set P.limit.M) (hK : IsCompact K)
     (hscalar : ∀ q ∈ K, C2 < metricScalarAt P.limit.metric q) :
     ∀ᶠ i in Filter.atTop, K ⊆ P.maps.source i ∧ ∀ q ∈ K, ∀ beta C1 : ℝ,
-      ∀ W : CanonicalWitness (X.term (P.subseq i)).S beta C1 C2 (P.maps.map i q) 0,
-        (∃ neck : LocalNeck (X.term (P.subseq i)).S beta (P.maps.map i q) 0
+      ∀ W : CanonicalWitness (X.term (P.subseq i)).S (X.interval (P.subseq i)) beta C1 C2 (P.maps.map i q) 0,
+        (∃ neck : LocalNeck (X.term (P.subseq i)).S (X.interval (P.subseq i)) beta (P.maps.map i q) 0
           W.domain.carrier, W.alternative = CanonicalAlternative.neck neck) ∨
-        ∃ cap : LocalCap (X.term (P.subseq i)).S beta (P.maps.map i q) 0
+        ∃ cap : LocalCap (X.term (P.subseq i)).S (X.interval (P.subseq i)) beta (P.maps.map i q) 0
           W.domain.carrier,
           ∃ hdepth : ∀ z ∈ cap.tube,
             10000 / Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i q)) ≤
-              Geometry.Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0) (P.maps.map i q) z,
+              Geometry.Metric.metricDistance ((X.term (P.subseq i)).S.metric 0) (P.maps.map i q) z,
             W.alternative = CanonicalAlternative.cap cap hdepth := by
   by_cases hne : K.Nonempty
   · obtain ⟨q0, hq0, hmin⟩ := hK.exists_isMinOn hne

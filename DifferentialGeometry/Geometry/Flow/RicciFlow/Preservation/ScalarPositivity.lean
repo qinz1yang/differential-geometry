@@ -65,8 +65,8 @@ theorem scalar_curvature_positive_of_nonnegative_initial
     [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real} (hT : 0 < T)
     (hcarrier : Set.Icc 0 T ⊆ D.carrier)
     (hregular : Set.Ioc 0 T ⊆ D.regular)
@@ -78,7 +78,7 @@ theorem scalar_curvature_positive_of_nonnegative_initial
     flowG (I := I) S
   let X : Real → (x : M) → TangentSpace I x :=
     fun _ x ↦ (0 : TangentSpace I x)
-  have hsolution : IsSolutionOn (I := I) S := hS.isSolution
+  have hsolution : IsSolutionOn (I := I) S D := hS.isSolution
   have hmetricSmooth : MetricFamilySmoothOn (I := I) (M := M) D G.metric := by
     exact hsolution.smoothMetric
   have hscalarContinuous : ContinuousOn
@@ -110,13 +110,13 @@ theorem scalar_curvature_positive_of_nonnegative_initial
     have hderiv : derivWithin (fun s : Real ↦ S.scalar s x)
         (Set.Icc 0 T) t =
         laplacianAt (I := I) G t (S.scalar t) x +
-          2 * normSq0S (I := I) (S.family.metric t) x 2
+          2 * normSq0S (I := I) (S.metric t) x 2
             (S.ricci t x) := by
       exact hevolution.hasDerivAt
         (D.regular_mem_nhds τ.2) |>.hasDerivWithinAt.derivWithin
           ((uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht)
     rw [hderiv]
-    have hnorm : 0 ≤ normSq0S (I := I) (S.family.metric t) x 2
+    have hnorm : 0 ≤ normSq0S (I := I) (S.metric t) x 2
         (S.ricci t x) := normSq0S_nonneg (I := I) _ x 2 _
     linarith
   have hscalarSuper : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
@@ -231,7 +231,7 @@ theorem scalar_curvature_positive_of_nonnegative_initial
       (fun _ ↦ rfl) (fun _ ↦ rfl) τ x
     have htime : HasDerivAt (fun r : Real ↦ S.scalar r x)
         (laplacianAt (I := I) G (s + a) (S.scalar (s + a)) x +
-          2 * normSq0S (I := I) (S.family.metric (s + a)) x 2
+          2 * normSq0S (I := I) (S.metric (s + a)) x 2
             (S.ricci (s + a) x)) (s + a) :=
       hevolution.hasDerivAt (D.regular_mem_nhds τ.2)
     exact (htime.comp s ((hasDerivAt_id s).add_const a)).differentiableAt.differentiableWithinAt
@@ -255,13 +255,13 @@ theorem scalar_curvature_positive_of_nonnegative_initial
       (fun _ ↦ rfl) (fun _ ↦ rfl) τ x
     have htime : HasDerivAt (fun r : Real ↦ S.scalar r x)
         (laplacianAt (I := I) G (s + a) (S.scalar (s + a)) x +
-          2 * normSq0S (I := I) (S.family.metric (s + a)) x 2
+          2 * normSq0S (I := I) (S.metric (s + a)) x 2
             (S.ricci (s + a) x)) (s + a) :=
       hevolution.hasDerivAt (D.regular_mem_nhds τ.2)
     have hderiv : derivWithin (fun r : Real ↦ u' r x)
         (Set.Icc 0 T') s =
         laplacianAt (I := I) G (s + a) (S.scalar (s + a)) x +
-          2 * normSq0S (I := I) (S.family.metric (s + a)) x 2
+          2 * normSq0S (I := I) (S.metric (s + a)) x 2
             (S.ricci (s + a) x) := by
       simpa [u', Function.comp_def] using
         (htime.comp s ((hasDerivAt_id s).add_const a)).hasDerivWithinAt.derivWithin
@@ -269,10 +269,10 @@ theorem scalar_curvature_positive_of_nonnegative_initial
     rw [hderiv]
     change 0 ≤
       laplacianAt (I := I) G (s + a) (S.scalar (s + a)) x +
-          2 * normSq0S (I := I) (S.family.metric (s + a)) x 2
+          2 * normSq0S (I := I) (S.metric (s + a)) x 2
             (S.ricci (s + a) x) -
         laplacianAt (I := I) G (s + a) (S.scalar (s + a)) x
-    have hnorm : 0 ≤ normSq0S (I := I) (S.family.metric (s + a)) x 2
+    have hnorm : 0 ≤ normSq0S (I := I) (S.metric (s + a)) x 2
         (S.ricci (s + a) x) := normSq0S_nonneg (I := I) _ x 2 _
     linarith
   have hpositive :=

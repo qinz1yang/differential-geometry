@@ -51,7 +51,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       q i < (A i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
+            Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
@@ -61,15 +61,15 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       (x i) Rad, y.val ∈ U i)
     {eps C1 C2 : ℝ}
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {Kc lam θ : ℝ} (hlam : 0 ≤ lam) (hθ : 0 < θ) {Ctime : ℝ≥0} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (D : ℕ → ℝ) (hD : Tendsto D atTop atTop)
     (htime : Tendsto (fun i => (A i).flow.scalar (time i) (x i).val * time i) atTop atTop)
     (htrace : ∀ i (N : ℕ) (p : ℕ → ((H i).stage (Fin.last (H i).eventCount)).Carrier)
       (δ : ℕ → ℝ) (M τ : ℝ), p 0 = (x i).val → (∀ k ≤ N, 0 < δ k) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
+      (∀ k < N, p (k + 1) ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k),
         (A i).flow.scalar (time i) z ≤ M) →
       Kc * (A i).flow.scalar (time i) (x i).val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ time i →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
@@ -77,7 +77,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt ((A i).flow.scalar (time i) (x i).val) +
             ∑ k ∈ Finset.range (N + 1), δ k) < D i →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.base.metric (time i)) (p k) (δ k),
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((A i).flow.metric (time i)) (p k) (δ k),
         ∃ first : Fin ((H i).eventCount + 1), (H i).time first ≤ time i - τ ∧
           Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
             (Fin.le_last first) z))
@@ -105,7 +105,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
     ∃ θ₂ : ℝ, 0 < θ₂ ∧ ∀ m, ∀ᶠ n in atTop, ∃ first : Fin ((H (f n)).eventCount + 1),
       (H (f n)).time first ≤ time (f n) - θ₂ /
         (A (f n)).flow.scalar (time (f n)) (F.map n (xs m)).val ∧
-      ∀ z ∈ riemannianBallOf ((A (f n)).flow.base.metric (time (f n)))
+      ∀ z ∈ riemannianBallOf ((A (f n)).flow.metric (time (f n)))
         (F.map n (xs m)).val
         (Real.sqrt ((A (f n)).flow.scalar (time (f n)) (F.map n (xs m)).val))⁻¹,
         Nonempty (BackwardPointTrace (H (f n)).toHistory first
@@ -232,7 +232,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
       rw [hskN]
     rw [hL] at h1
     exact h1
-  have hchainU : ∀ k < N, riemannianBallOf ((A (f n)).flow.base.metric (time (f n))) (pt k).val
+  have hchainU : ∀ k < N, riemannianBallOf ((A (f n)).flow.metric (time (f n))) (pt k).val
       (2 * (2 * (localPropagationRadius Cgrad /
         Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)) * (A (f n)).flow.scalar (time (f n)) (x (f n)).val))))) ⊆
         U (f n) := by
@@ -245,7 +245,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_re
   have key : ∃ first : Fin ((H (f n)).eventCount + 1),
       (H (f n)).time first ≤ time (f n) - secondLevelTraceDepth K C2 Kc θ Ctime /
         (A (f n)).flow.scalar (time (f n)) (pt N).val ∧
-      ∀ z ∈ riemannianBallOf ((A (f n)).flow.base.metric (time (f n))) (pt N).val
+      ∀ z ∈ riemannianBallOf ((A (f n)).flow.metric (time (f n))) (pt N).val
         (Real.sqrt ((A (f n)).flow.scalar (time (f n)) (pt N).val))⁻¹,
         Nonempty (BackwardPointTrace (H (f n)).toHistory first
           (Fin.last (H (f n)).eventCount) (Fin.le_last first) z) := by

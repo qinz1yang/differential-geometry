@@ -29,14 +29,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem lHamilton_ge_neg_scalar_div_of_ancient
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (T : ℝ) {tau : ℝ} (htau : 0 < tau)
     (hregular : Iic (T - tau) ⊆ D.regular)
@@ -46,22 +46,22 @@ theorem lHamilton_ge_neg_scalar_div_of_ancient
   have h := hamilton_ancient_backward_time_trace (I := I) S hS
     hcomplete hcurv hR T ⟨tau, htau⟩ hregular x V
   change 0 ≤ -deriv (fun s : ℝ => S.scalar (T - s) x) tau -
-    2 * (S.base.metric (T - tau)).inner x
-      (gradientFun (I := I) (S.base.metric (T - tau))
+    2 * (S.metric (T - tau)).inner x
+      (gradientFun (I := I) (S.metric (T - tau))
         (S.scalar (T - tau)) x) V +
     2 * S.ricciAt (T - tau) x (vec2 V V) at h
   rw [lHamilton_eq S hS T tau ht x V]
   linarith
 
 theorem lHamSq_ge_neg_sq_mul_scalar_of_ancient
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (T : ℝ) (alpha : ℝ → M) {s : ℝ} (hs : s ≠ 0)
     (hregular : Iic (T - s ^ 2) ⊆ D.regular) :
@@ -82,14 +82,14 @@ theorem lHamSq_ge_neg_sq_mul_scalar_of_ancient
     _ = s ^ 4 * lHamilton S T (s ^ 2) (alpha s) V := by ring
 
 theorem lK_ge_neg_lRegularizedAction_of_ancient
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (T : ℝ) (alpha : ℝ → M) {b : ℝ} (hb : 0 ≤ b)
     (hregular : ∀ s ∈ Ioc 0 b, Iic (T - s ^ 2) ⊆ D.regular)
@@ -101,14 +101,14 @@ theorem lK_ge_neg_lRegularizedAction_of_ancient
       -lRegularizedLagrangian S T alpha s ≤ 2 * lHamSq S T alpha s := by
     by_cases hs0 : s = 0
     · subst s
-      have hspeed := metric_inner_self_nonneg (S.base.metric T) (alpha 0)
+      have hspeed := metric_inner_self_nonneg (S.metric T) (alpha 0)
         (lVelocity (I := I) alpha 0)
       norm_num [lRegularizedLagrangian, lHamSq]
       exact hspeed
     have hspos : 0 < s := lt_of_le_of_ne hs.1 (Ne.symm hs0)
     have hbound := lHamSq_ge_neg_sq_mul_scalar_of_ancient S hS hcomplete hcurv hR T
       alpha hs0 (hregular s ⟨hspos, hs.2⟩)
-    have hspeed : 0 ≤ (S.base.metric (T - s ^ 2)).inner (alpha s)
+    have hspeed : 0 ≤ (S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) :=
       metric_inner_self_nonneg _ _ _
     dsimp only [lRegularizedLagrangian]
@@ -119,9 +119,9 @@ theorem lK_ge_neg_lRegularizedAction_of_ancient
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lK_energy_eq_of_geodesic
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (alpha : ℝ → M) {b : ℝ} (hb : 0 ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn S T alpha (Ioo 0 b))
+    (hgeo : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b))
     (hcont : ContinuousOn (lRegularizedLagrangian S T alpha) (Icc 0 b))
     (hHam : IntervalIntegrable (lHamSq S T alpha) MeasureTheory.volume 0 b) :
     lK S T alpha b =
@@ -132,18 +132,18 @@ theorem lK_energy_eq_of_geodesic
   linarith only [h]
 
 theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (T : ℝ) (alpha : ℝ → M) {b : ℝ} (hb : 0 ≤ b)
     (hregular : ∀ s ∈ Ioo 0 b, Iic (T - s ^ 2) ⊆ D.regular)
-    (hgeo : IsLRegularizedGeodesicOn S T alpha (Ioo 0 b))
+    (hgeo : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b))
     (hcont : ContinuousOn (lRegularizedLagrangian S T alpha) (Icc 0 b)) :
     b * lRegularizedLagrangian S T alpha b ≤ 3 * lRegularizedAction S T alpha 0 b := by
   let G : ℝ → ℝ := fun s => s * lRegularizedLagrangian S T alpha s -
@@ -155,7 +155,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
       intervalIntegral.continuousOn_primitive_interval' hLag (a := 0) left_mem_uIcc
   have hGcont : ContinuousOn G (Icc 0 b) :=
     (continuousOn_id.mul hcont).sub (continuousOn_const.mul hactionCont)
-  have hcurve : IsLRegularizedCurveOn S T alpha (Ioo 0 b) (alpha 0)
+  have hcurve : IsLRegularizedCurveOn S D T alpha (Ioo 0 b) (alpha 0)
       ((1 / 2 : ℝ) • lVelocity (I := I) alpha 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
@@ -181,7 +181,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancient
       -2 * lRegularizedLagrangian S T alpha s - 4 * lHamSq S T alpha s ≤ 0 := by
     have hHam := lHamSq_ge_neg_sq_mul_scalar_of_ancient S hS hcomplete hcurv hR T
       alpha (ne_of_gt hs.1) (hregular s hs)
-    have hspeed := metric_inner_self_nonneg (S.base.metric (T - s ^ 2)) (alpha s)
+    have hspeed := metric_inner_self_nonneg (S.metric (T - s ^ 2)) (alpha s)
       (lVelocity (I := I) alpha s)
     dsimp only [lRegularizedLagrangian]
     linarith
@@ -237,18 +237,18 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {b : ℝ} (hb : 0 ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
     b * lRegularizedLagrangian F.S 0 alpha b ≤ 3 * lRegularizedAction F.S 0 alpha 0 b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric t) x (by norm_num : 0 < 4)
-      (F.S.base.rm04 t x) hx⟩
+    exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.metric t) x (by norm_num : 0 < 4)
+      (F.S.rm04 t x) hx⟩
   have hcomplete : ∀ t ∈ ancientTimeInterval.regular,
-      RiemannianMetricComplete (I := I) (F.S.base.metric t) :=
+      RiemannianMetricComplete (I := I) (F.S.metric t) :=
     fun t ht => ⟨hF.complete t (ancientTimeInterval.regular_subset ht)⟩
   have hR : ∀ t ∈ ancientTimeInterval.regular, ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro t ht x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
@@ -279,7 +279,7 @@ theorem scalar_le_three_mul_redLength_div_of_ancient
   have hsqrt : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
   have henergy := lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa F hF alpha
     halpha hsqrt.le (fun s hs => hgeo s ⟨hs.1, hs.2.le⟩)
-  have hspeed := metric_inner_self_nonneg (F.S.base.metric (-tau)) (alpha (Real.sqrt tau))
+  have hspeed := metric_inner_self_nonneg (F.S.metric (-tau)) (alpha (Real.sqrt tau))
     (lVelocity (I := I) alpha (Real.sqrt tau))
   rw [hcost] at henergy
   dsimp only [lRegularizedLagrangian] at henergy
@@ -319,7 +319,7 @@ theorem scalar_le_three_mul_action_div_cube_on_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {c s b : ℝ} (hc : 0 < c) (hcs : c ≤ s) (hsb : s ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
     F.S.scalar (-(s ^ 2)) (alpha s) ≤
       3 * lRegularizedAction F.S 0 alpha 0 b / (2 * c ^ 3) := by
   have hs : 0 < s := hc.trans_le hcs
@@ -372,7 +372,7 @@ theorem scalar_le_twenty_four_mul_redLength_div_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau) :
     F.S.scalar (-(s ^ 2)) (alpha s) ≤

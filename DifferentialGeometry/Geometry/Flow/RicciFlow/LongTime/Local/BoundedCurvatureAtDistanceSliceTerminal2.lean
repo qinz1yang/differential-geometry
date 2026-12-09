@@ -27,7 +27,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (p₀ : ℕ → CutoffParameters) (δbound ρbound : ℕ → ℝ) {p : ℕ → CutoffParameters}
     (records : ∀ n (i : Fin (H n).eventCount), GeometricCutoffRecord (H n).toHistory i (p n))
@@ -43,10 +43,10 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier)
     (hU : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ᶠ n in atTop, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -69,7 +69,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
       q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w))
+            Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ n, (H n).EventSlabsPinched phi)
     (hpinchG : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi)
@@ -91,7 +91,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (hnot : ∀ n, ¬ (H n).CapWindowPoint (records n) (Fin.last (H n).eventCount) (y n) (t n)
       (D n) (θ n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   intro A hA
@@ -118,7 +118,7 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)
@@ -137,17 +137,17 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier)
     (hU : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ᶠ n in atTop, ∀ x ∈ U n, 2 * qcan n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hgrad : ∀ᶠ n in atTop, ∀ x ∈ U n,
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       2 * qcan n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w))
+            Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ᶠ n in atTop, ∀ (T : ℝ) (hT : (H n).time (Fin.last (H n).eventCount) < T)
       (hTs : T < s n), T ≤ t n →
         let B := (H n).extendHorizon T (hend n ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
@@ -163,7 +163,7 @@ theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_
                   yy b))
     (hρ : Tendsto (fun n => ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n))) atTop atTop) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   have hq0 (n : ℕ) : 0 < qcan n := by

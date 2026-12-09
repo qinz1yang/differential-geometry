@@ -69,7 +69,7 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
     rw [hfin1] at h1
     refine h1.symm.trans ?_
     have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
-    have hfs : HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.base.metric τ := by
+    have hfs : HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.metric τ := by
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
     by_cases hlt' : HR.time (Fin.last HR.eventCount) < HR.horizon
     · have e1 : HEq (HR.stageMetric (Fin.last HR.eventCount) τ)
@@ -138,12 +138,12 @@ theorem exists_smooth_right_family {te : ℝ} (hte : te ∈ O.eventTimes) :
       exact hgap _ hmem.1 (not_le.mp hcon) hmem.2.2
   have hlt : HB.time (Fin.last HB.eventCount) < te + ε0 := by rw [htl]; linarith
   have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
-  have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.base.metric τ := by
+  have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ = (HB.finalSlab hlt).flow.metric τ := by
     intro τ
     simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
   have hsmooth : (HB.stage (Fin.last HB.eventCount)).MetricSmoothUpTo
       (HB.stageMetric (Fin.last HB.eventCount)) (Icc te (te + ε0)) := by
-    have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.base.metric :=
+    have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.metric :=
       funext hfs
     rw [hG]
     refine (HB.finalSlab hlt).smoothUpTo.mono ?_

@@ -35,11 +35,11 @@ theorem abs_redLength_sub_le_of_ancient
     (hx : redLength F.S 0 p x tau ≤ U) (hy : redLength F.S 0 p y tau ≤ U) :
     |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
       (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
-        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by
+        (riemannianEDistOf (F.S.metric (-tau)) x y).toReal := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have hnonneg (z : F.M) : 0 ≤ redLength F.S 0 p z tau := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     apply div_nonneg _ (by positivity)
@@ -54,11 +54,11 @@ theorem abs_redLength_sub_le_of_ancient
     F hF p x y htau hcont hmin
   have hyx := sqrt_redLength_sub_le_distance_of_continuous_and_minimizers
     F hF p y x htau hcont hmin
-  rw [riemannianEDistOf_comm (F.S.base.metric (-tau)) y x] at hyx
+  rw [riemannianEDistOf_comm (F.S.metric (-tau)) y x] at hyx
   have hdiff :
       |Real.sqrt (redLength F.S 0 p x tau) - Real.sqrt (redLength F.S 0 p y tau)| ≤
         Real.sqrt 3 / (2 * Real.sqrt tau) *
-          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by
+          (riemannianEDistOf (F.S.metric (-tau)) x y).toReal := by
     exact abs_le.mpr ⟨by linarith, by linarith⟩
   have hU : 0 ≤ U := (hnonneg x).trans hx
   have hmain :=
@@ -66,21 +66,21 @@ theorem abs_redLength_sub_le_of_ancient
       (x := redLength F.S 0 p x tau) (y := redLength F.S 0 p y tau)
       (U := U)
       (C := Real.sqrt 3 / (2 * Real.sqrt tau) *
-        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal)
+        (riemannianEDistOf (F.S.metric (-tau)) x y).toReal)
       (hnonneg x) (hnonneg y) hU hx hy hdiff
   calc
     |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
         2 * Real.sqrt U *
           (Real.sqrt 3 / (2 * Real.sqrt tau) *
-            (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal) := hmain
+            (riemannianEDistOf (F.S.metric (-tau)) x y).toReal) := hmain
     _ = (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
-        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by ring
+        (riemannianEDistOf (F.S.metric (-tau)) x y).toReal := by ring
 
 theorem abs_redLength_sub_le_of_time_lower_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p x y : F.M) {a tau U D : ℝ} (ha : 0 < a) (hat : a ≤ tau)
     (hx : redLength F.S 0 p x tau ≤ U) (hy : redLength F.S 0 p y tau ≤ U)
-    (hdist : (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal ≤ D) :
+    (hdist : (riemannianEDistOf (F.S.metric (-tau)) x y).toReal ≤ D) :
     |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
       (Real.sqrt 3 / Real.sqrt a * Real.sqrt U) * D := by
   have hcoefficient : Real.sqrt 3 / Real.sqrt tau ≤ Real.sqrt 3 / Real.sqrt a :=
@@ -89,10 +89,10 @@ theorem abs_redLength_sub_le_of_time_lower_bound
   calc
     |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
         (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
-          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal :=
+          (riemannianEDistOf (F.S.metric (-tau)) x y).toReal :=
       abs_redLength_sub_le_of_ancient F hF p x y (ha.trans_le hat) hx hy
     _ ≤ (Real.sqrt 3 / Real.sqrt a * Real.sqrt U) *
-          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal :=
+          (riemannianEDistOf (F.S.metric (-tau)) x y).toReal :=
       mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right hcoefficient (Real.sqrt_nonneg _)) ENNReal.toReal_nonneg
     _ ≤ _ := mul_le_mul_of_nonneg_left hdist (by positivity)
@@ -198,7 +198,7 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric s) z (by norm_num : 0 < 4) _ hz⟩
+      (((U).term 0).S.metric s) z (by norm_num : 0 < 4) _ hz⟩
   have hapos : 0 < a := zero_lt_one.trans_le ha
   obtain ⟨n, hn⟩ := exists_nat_gt c
   have hsub : Icc (1 - c) (1 - a) ⊆ Icc (-(n : ℝ)) 0 := by
@@ -232,18 +232,18 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
   have htime : 1 - t ∈ Icc (1 - c) (1 - a) :=
     ⟨sub_le_sub_left ht.2 1, sub_le_sub_left ht.1 1⟩
   have hmapY : riemannianEDistOf
-      (((Y).term (phi (co.φ k))).S.base.metric (1 - t))
+      (((Y).term (phi (co.φ k))).S.metric (1 - t))
       (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
         ENNReal.ofReal B * riemannianEDistOf R x y :=
     hdistk (1 - t) htime x hx y hxy
-  have hshift : ((Y).term (phi (co.φ k))).S.base.metric (1 - t) =
-      ((U).term (phi (co.φ k))).S.base.metric (-t) := by
+  have hshift : ((Y).term (phi (co.φ k))).S.metric (1 - t) =
+      ((U).term (phi (co.φ k))).S.metric (-t) := by
     have heq := poleEndpointRescaledFlowSeq_metric_eq_shift
       F hcar hreg b hbmem tau q hsigma (phi (co.φ k)) (1 - t)
     have htimeEq : 1 - t - 1 = -t := by ring
     exact heq.trans
-      (congrArg (((U).term (phi (co.φ k))).S.base.metric) htimeEq)
-  have hmap : riemannianEDistOf (((U).term (phi (co.φ k))).S.base.metric (-t))
+      (congrArg (((U).term (phi (co.φ k))).S.metric) htimeEq)
+  have hmap : riemannianEDistOf (((U).term (phi (co.φ k))).S.metric (-t))
       (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
         ENNReal.ofReal B * riemannianEDistOf R x y := by
     exact hshift ▸ hmapY
@@ -332,7 +332,7 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric s) z (by norm_num : 0 < 4) _ hz⟩
+      (((U).term 0).S.metric s) z (by norm_num : 0 < 4) _ hz⟩
   let : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let : T3Space P.M := inferInstance
   let : RiemannianBundle (fun x : P.M ↦ TangentSpace I x) := ⟨R.toRiemannianMetric⟩

@@ -140,8 +140,8 @@ def ClosedSlab.ofConst (g : P.Metric)
       DifferentialGeometry.Geometry.Curvature.ricciTensor (I := ThreeModel) g x v w = 0)
     {a b : ℝ} (hab : a < b) : P.ClosedSlab a b where
   lt := hab
-  flow := SolutionOn.const g
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed a b hab.le)
+  flow := SolutionFamily.const g
+
   equation := isSolutionOn_const_of_ricciTensor_eq_zero g hric _
   smoothUpTo := MetricSmoothUpTo.const P g (Icc a b)
 
@@ -150,8 +150,8 @@ def IncomingSlab.ofConst (g : P.Metric)
       DifferentialGeometry.Geometry.Curvature.ricciTensor (I := ThreeModel) g x v w = 0)
     {a b : ℝ} (hab : a < b) : P.IncomingSlab a b where
   lt := hab
-  flow := SolutionOn.const g
-    (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen a b hab)
+  flow := SolutionFamily.const g
+
   equation := isSolutionOn_const_of_ricciTensor_eq_zero g hric _
   smoothUpTo := MetricSmoothUpTo.const P g (Ico a b)
 

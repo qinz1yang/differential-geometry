@@ -378,13 +378,13 @@ theorem exists_currentSlab_stronglyCanonicalBefore {ε ε₁ C1 C2 qcan : ℝ}
           (H.time (H.toHistory.activeStage v)) s),
         (v : ℝ) < s ∧
         (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-          G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+          G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
         H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s) :
     ∃ (s : ℝ) (G : (H.stage (H.toHistory.activeStage v)).IncomingSlab
         (H.time (H.toHistory.activeStage v)) s),
       (v : ℝ) < s ∧
       (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-        G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+        G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
       H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s := by
   by_cases hl : H.toHistory.activeStage v = Fin.last H.eventCount
   · exact hterm hl
@@ -409,7 +409,7 @@ theorem exists_tolerance_hasStrongNeckAt_of_spatialNeck (C1 C2 : ℝ) :
               (H.time (H.toHistory.activeStage v)) s),
             (v : ℝ) < s ∧
             (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-              G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+              G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
             H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s) →
         qcan < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p →
         Nonempty (SpatialNeck (H.toHistory.stageMetric (H.toHistory.activeStage v) v) eps p) →
@@ -418,13 +418,13 @@ theorem exists_tolerance_hasStrongNeckAt_of_spatialNeck (C1 C2 : ℝ) :
   refine ⟨eta, heta, ?_⟩
   intro H ε ε₁ eps qcan hε heps hclass v p hev hterm hq hnk
   obtain ⟨s, G, hvs, hG, hbefore⟩ := H.exists_currentSlab_stronglyCanonicalBefore hclass v hterm
-  have hGv : G.flow.base.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
+  have hGv : G.flow.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
     hG v ⟨(H.toHistory.activeStage_time_le v), le_rfl⟩
   have hq' : qcan < G.flow.scalar v p := by
-    change qcan < metricScalarAt (G.flow.base.metric v) p
+    change qcan < metricScalarAt (G.flow.metric v) p
     rw [hGv]
     exact hq
-  have hnk' : Nonempty (SpatialNeck (G.flow.base.metric v) eps p) := by
+  have hnk' : Nonempty (SpatialNeck (G.flow.metric v) eps p) := by
     rw [hGv]
     exact hnk
   exact ⟨s, G, hvs, hG,
@@ -456,7 +456,7 @@ theorem exists_tolerance_isTracedRegion_of_spatialNecks (C1 C2 : ℝ) :
               (H.time (H.toHistory.activeStage v)) s),
             (v : ℝ) < s ∧
             (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-              G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+              G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
             H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s) →
       (∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p ρ,
         ∀ v : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) - T ≤ v → ∀ hvt : v ≤ t,

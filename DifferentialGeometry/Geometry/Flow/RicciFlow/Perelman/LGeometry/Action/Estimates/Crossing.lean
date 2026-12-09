@@ -27,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem two_mul_sqrt_mul_arcLength_le_lLength
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (gamma : Real → M)
     (gRef : SmoothRiemannianMetric I M)
     (a b c Q : Real)

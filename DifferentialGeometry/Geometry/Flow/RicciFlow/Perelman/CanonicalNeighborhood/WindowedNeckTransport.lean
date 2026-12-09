@@ -64,19 +64,19 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem WindowedModelWitness.exists_strongNeck_of_model
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    (hS : IsSolutionOn S) {delta kappa alpha : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    (hS : IsSolutionOn S D) {delta kappa alpha : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (nk : StrongNeck W.model.S (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0)
+    (nk : StrongNeck W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hdelta : delta ≤ Geometry.Neck.neckSourceTolerance alpha)
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ modelOrder delta)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta)) :
-    ∃ nk' : StrongNeck S (2 * alpha) x t,
+    ∃ nk' : StrongNeck S D (2 * alpha) x t,
       nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   have hdepth : 1 < modelDepth delta := (one_lt_inv₀ W.eps_pos).mpr W.eps_lt_one
   have htimes : Icc (-1 : ℝ) 0 ⊆ Icc (-modelDepth delta) 0 := by
@@ -84,7 +84,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
     exact ⟨by linarith [hs.1], hs.2⟩
   have hmodel (s : ℝ) :
       rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos s =
-        W.model.S.base.metric s := by
+        W.model.S.metric s := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     have hscalar : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
@@ -93,7 +93,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
   let cmp : Geometry.Metric.Comparison.MetricComparisonOn
       (rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
-      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta)) (Icc (-1 : ℝ) 0) (modelOrder delta) delta :=
     { pullback := W.comparison.pullback
       pullback_eq := W.comparison.pullback_eq
@@ -114,7 +114,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
         intro a b hab s hs y hy
         rw [hmodel s]
         exact W.comparison.close a b hab s (htimes hs) y hy }
-  have hVsource : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+  have hVsource : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
       W.buffered_ball

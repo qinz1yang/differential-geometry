@@ -123,13 +123,13 @@ theorem chartChristoffel_comp_extChartAt_jointContMDiffOn
 end MetricFamilySmoothOn
 
 theorem contDiffOn_two_metric_inner_variation_field
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (f : Real → Real → M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
+    (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hf : IsSmoothVariation (I := I) f) (u : Real) :
     ContDiffOn Real 2
       (fun p : Real × Real =>
-        (S.base.metric (T - p.1)).inner (f u p.2)
+        (S.metric (T - p.1)).inner (f u p.2)
           (lVelocity (I := I) (fun v : Real => f v p.2) u)
           (lVelocity (I := I) (fun v : Real => f v p.2) u))
       {p : Real × Real | T - p.1 ∈ D.regular} := by
@@ -184,8 +184,8 @@ theorem contDiffOn_two_metric_inner_variation_field
         TotalSpace.mk' (E →L[Real] E →L[Real] Real)
           (E := fun y => TangentSpace I y →L[Real]
             TangentSpace I y →L[Real] Real)
-          (f u q.2) ((S.base.metric (T - q.1)).inner (f u q.2))) p := by
-    simpa only [SolutionOn.family_metric, Function.comp_def] using
+          (f u q.2) ((S.metric (T - q.1)).inner (f u q.2))) p := by
+    simpa only [SolutionFamily.family_metric, Function.comp_def] using
       (hmetric₀.of_le (by
         change (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
         exact WithTop.coe_le_coe.mpr le_top)).comp p harg
@@ -205,14 +205,14 @@ theorem contDiffOn_two_metric_inner_variation_field
       (𝓘(Real, Real).prod 𝓘(Real, Real)) 𝓘(Real, Real)
       (2 : WithTop ℕ∞)
       (fun q : Real × Real =>
-        (S.base.metric (T - q.1)).inner (f u q.2)
+        (S.metric (T - q.1)).inner (f u q.2)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)) p := by
     rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     convert htotal.2 using 1 ; rfl
   have hcd : ContDiffAt Real 2
       (fun q : Real × Real =>
-        (S.base.metric (T - q.1)).inner (f u q.2)
+        (S.metric (T - q.1)).inner (f u q.2)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)
           (lVelocity (I := I) (fun v : Real => f v q.2) u)) p := by
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,

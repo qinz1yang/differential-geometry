@@ -31,15 +31,15 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
     ∃ eps : ℝ, 0 ≤ eps ∧
       ∀ (X : Type*) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
         [T2Space X] [SigmaCompactSpace X], ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D), IsSolutionOn S →
+      (S : SolutionFamily (I := I) (M := X)), IsSolutionOn S D →
       Icc 0 T ⊆ D.carrier → Ioc 0 T ⊆ D.regular →
-      RiemannianMetricComplete (I := I) (S.base.metric 0) →
+      RiemannianMetricComplete (I := I) (S.metric 0) →
       (∀ t ∈ Icc 0 T, ∀ x : X, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ p : X,
       ∃ fc : ShiFixedCutoff (flowG S) T eps,
         (∀ t : ℝ, ∀ x : X,
-          riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ → fc.chi t x = 1) ∧
-        fc.support ⊆ {x : X | riemannianEDistOf (S.base.metric 0) p x < ENNReal.ofReal r₂} := by
+          riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal r₁ → fc.chi t x = 1) ∧
+        fc.support ⊆ {x : X | riemannianEDistOf (S.metric 0) p x < ENNReal.ofReal r₂} := by
   let C : ℝ := (3 * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) *
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T)) *
       (2 * Real.sqrt ((2 : ℝ) ^ 1 *
@@ -66,17 +66,17 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
     initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       S hS hT hslab hreg hcomplete hK hcurv
   have hdiffB : InitialConnectionDifferenceBound S T
-      {x : M | riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal R}
+      {x : M | riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal R}
       C (fun t _ => Real.sqrt t) := fun t ht x _ => hdiff t ht x (mem_univ x)
   have hlap : InitialDistanceFlowLaplacianBound S T p
-      {x : M | riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal R}
+      {x : M | riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal R}
       r₁ (-Real.sqrt K) Clap Cconn (fun t _ => Real.sqrt t) := by
     simpa only [neg_neg, Clap, Cconn] using
       initialDistanceFlowLaplacianBoundOn_of_solution (Ksec := -Real.sqrt K) S hS hslab hreg
         (fun t ht x _ => hcurv t ht x) hr₁ hC
         (fun _ _ _ => Real.sqrt_nonneg _) hdiffB p
   have hsec : ∀ x : M,
-      Geometry.Riemannian.SectionalBoundedBelowAt (S.base.metric 0) x (-Real.sqrt K) := by
+      Geometry.Riemannian.SectionalBoundedBelowAt (S.metric 0) x (-Real.sqrt K) := by
     intro x
     apply sectionalBoundedBelowAt_of_curvature_bound S (Real.sqrt_nonneg K) x
     rw [Real.sq_sqrt hK]
@@ -118,21 +118,21 @@ private theorem initial_curvature_bound_normalized
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X], ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D), IsSolutionOn S →
+      (S : SolutionFamily (I := I) (M := X)), IsSolutionOn S D →
       Icc 0 T ⊆ D.carrier → Ioc 0 T ⊆ D.regular →
-      RiemannianMetricComplete (I := I) (S.base.metric 0) →
+      RiemannianMetricComplete (I := I) (S.metric 0) →
       (∀ t ∈ Icc 0 T, ∀ x : X, nablaKRm04NormSqIntrinsic S 0 t x ≤ 1) →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,
       (∀ k, 1 ≤ k → k ≤ N → ∀ x : X,
-        riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal R →
+        riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal R →
           nablaKRm04NormSqIntrinsic S k 0 x ≤ A k) →
       ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : X,
-        riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal (R / 2) →
+        riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal (R / 2) →
           nablaKRm04NormSqIntrinsic S k t x ≤ B := by
   classical
   have hcut := fun k : Fin N => exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
@@ -148,15 +148,15 @@ private theorem initial_curvature_bound_normalized
   have hcuts := fun j : Fin N => hcut j X D S hS hslab hreg hcomplete hcurv p
   choose fc hone hsupp using hcuts
   let Ω := fun j : ℕ => {y : X |
-    riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal (shiLocalRadius R j)}
+    riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal (shiLocalRadius R j)}
   have hnest : ∀ j, j < N → Ω (j+1) ⊆ Ω j := by
     intro j _ y hy
     exact hy.trans (ENNReal.ofReal_le_ofReal (shiLocalRadius_antitone hR (Nat.le_succ j)))
   have houter (y : X) (hy : y ∈ Ω 0) :
-      riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R :=
+      riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R :=
     hy.trans (ENNReal.ofReal_le_ofReal (shiLocalRadius_le hR 0))
   apply hbound X D S hS hreg hgram Ω fc hnest
-    (fun j y hy => show riemannianEDistOf (S.base.metric 0) p y ≤
+    (fun j y hy => show riemannianEDistOf (S.metric 0) p y ≤
       ENNReal.ofReal (shiLocalRadius R j.val) from (hsupp j hy).le)
     (fun j s _ y hy => hone j s y hy)
     (fun s hs y _ => hcurv s hs y)
@@ -170,21 +170,21 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X], ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D), IsSolutionOn S →
+      (S : SolutionFamily (I := I) (M := X)), IsSolutionOn S D →
       Icc 0 T ⊆ D.carrier → Ioc 0 T ⊆ D.regular →
-      RiemannianMetricComplete (I := I) (S.base.metric 0) →
+      RiemannianMetricComplete (I := I) (S.metric 0) →
       (∀ t ∈ Icc 0 T, ∀ x : X, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ p : X,
       (∀ k, 1 ≤ k → k ≤ N → ∀ x : X,
-        riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal R →
+        riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal R →
           nablaKRm04NormSqIntrinsic S k 0 x ≤ A k) →
       ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : X,
-        riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal (R / 2) →
+        riemannianEDistOf (S.metric 0) p x ≤ ENNReal.ofReal (R / 2) →
           nablaKRm04NormSqIntrinsic S k t x ≤ B := by
   let c : ℝ := max 1 K
   have hc1 : 1 ≤ c := le_max_left _ _
@@ -201,8 +201,8 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
     nlinarith
   · intro X _ _ _ _ _ D S hS hslab hreg hcomplete hcurv hgram p hinit k hk t ht x hx
     have hzero : (0 : ℝ) ∈ D.carrier := hslab ⟨le_rfl, hT.le⟩
-    let P := parabolicSolution S 0 c hc hzero
-    have hP : IsSolutionOn P := parabolicSolution_isSolutionOn S hS 0 c hc hzero
+    let P := parabolicSolution S 0 c hc
+    have hP : IsSolutionOn P (DifferentialGeometry.RicciFlow.parabolicInterval D 0 c hzero) := parabolicSolution_isSolutionOn S hS 0 c hc hzero
     have htime : ∀ s ∈ Icc 0 (c*T), s / c ∈ Icc 0 T := by
       intro s hs
       refine ⟨div_nonneg hs.1 hc.le, (div_le_iff₀ hc).mpr ?_⟩
@@ -216,15 +216,15 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
       change parabolicTime 0 c s ∈ D.regular
       simpa only [parabolicTime, zero_add] using
         hreg ⟨div_pos hs.1 hc, (htime s ⟨hs.1.le,hs.2⟩).2⟩
-    have hmetric0 : P.base.metric 0 = scaleMetric c hc (S.base.metric 0) := by
-      simp only [P, parabolicSolution, parabolicFamily, parabolicTime, zero_div, zero_add]
-    have hpcomplete : RiemannianMetricComplete (P.base.metric 0) := by
+    have hmetric0 : P.metric 0 = scaleMetric c hc (S.metric 0) := by
+      simp only [P, parabolicSolution, parabolicTime, zero_div, zero_add]
+    have hpcomplete : RiemannianMetricComplete (P.metric 0) := by
       rw [hmetric0]
       exact hcomplete.scaleMetric c hc
     have hpcurv : ∀ s ∈ Icc 0 (c*T), ∀ y : X,
         nablaKRm04NormSqIntrinsic P 0 s y ≤ 1 := by
       intro s hs y
-      rw [parabolicNablaKRmNormSq S 0 c hc hzero]
+      rw [parabolicNablaKRmNormSq S 0 c hc]
       have hraw := hcurv (s/c) (htime s hs) y
       have hK : K ≤ c^2 := by
         have hKc : K ≤ c := le_max_right _ _
@@ -235,7 +235,7 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
     have hpgram : ∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun q : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (P.base.metric q.1) x₀ q.2 i j)
+            (P.metric q.1) x₀ q.2 i j)
           (Icc 0 (c*T) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       intro x₀ i j
       have hm : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
@@ -249,34 +249,34 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_ball
         ((hgram x₀ i j).comp hm.contMDiffOn hmap)
       apply hh.congr
       intro q _
-      simp only [Function.comp_def, P, parabolicSolution, parabolicFamily,
+      simp only [Function.comp_def, P, parabolicSolution,
         parabolicTime, zero_add, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
         scaleMetric_inner, Pi.mul_apply]
-    have hball (r : ℝ) : {y : X | riemannianEDistOf (P.base.metric 0) p y ≤
+    have hball (r : ℝ) : {y : X | riemannianEDistOf (P.metric 0) p y ≤
         ENNReal.ofReal (Real.sqrt c*r)} =
-      {y : X | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal r} := by
+      {y : X | riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal r} := by
       rw [hmetric0]
-      exact riemannianClosedBallOf_scaleMetric c hc (S.base.metric 0) p r
+      exact riemannianClosedBallOf_scaleMetric c hc (S.metric 0) p r
     have hpinit : ∀ j, 1 ≤ j → j ≤ N → ∀ y : X,
-        riemannianEDistOf (P.base.metric 0) p y ≤ ENNReal.ofReal (Real.sqrt c*R) →
+        riemannianEDistOf (P.metric 0) p y ≤ ENNReal.ofReal (Real.sqrt c*R) →
           nablaKRm04NormSqIntrinsic P j 0 y ≤ A' j := by
       intro j hj hjN y hy
-      have hy' : riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R := by
-        change y ∈ {y : X | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R}
+      have hy' : riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R := by
+        change y ∈ {y : X | riemannianEDistOf (S.metric 0) p y ≤ ENNReal.ofReal R}
         rw [← hball R]
         exact hy
-      rw [parabolicNablaKRmNormSq S 0 c hc hzero]
+      rw [parabolicNablaKRmNormSq S 0 c hc]
       simpa only [A',parabolicTime,zero_div,zero_add] using
         mul_le_mul_of_nonneg_left (hinit j hj hjN y hy') (pow_nonneg (inv_pos.mpr hc).le _)
     have hpt : c*t ∈ Icc 0 (c*T) :=
       ⟨mul_nonneg hc.le ht.1,mul_le_mul_of_nonneg_left ht.2 hc.le⟩
-    have hpx : riemannianEDistOf (P.base.metric 0) p x ≤
+    have hpx : riemannianEDistOf (P.metric 0) p x ≤
         ENNReal.ofReal (Real.sqrt c*R/2) := by
-      have hx' : x ∈ {y : X | riemannianEDistOf (P.base.metric 0) p y ≤
+      have hx' : x ∈ {y : X | riemannianEDistOf (P.metric 0) p y ≤
           ENNReal.ofReal (Real.sqrt c*(R/2))} := by rw [hball];exact hx
       simpa only [Set.mem_ofPred_eq, mul_div_assoc] using hx'
     have hb := hbound X _ P hP hpslab hpreg hpcomplete hpcurv hpgram p hpinit k hk (c*t) hpt x hpx
-    rw [parabolicNablaKRmNormSq S 0 c hc hzero] at hb
+    rw [parabolicNablaKRmNormSq S 0 c hc] at hb
     simp only [parabolicTime,zero_add,mul_div_cancel_left₀ t hc.ne'] at hb
     have hmul := mul_le_mul_of_nonneg_left hb (pow_pos hc (2+k)).le
     have heq : c^(2+k) * (c⁻¹^(2+k) * nablaKRm04NormSqIntrinsic S k t x) =

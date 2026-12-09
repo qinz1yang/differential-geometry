@@ -18,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_const_le_of_scalar_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (p : M) {v C : ℝ} (hv : 0 ≤ v)
     (htime : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.carrier)
     (hupper : ∀ t ∈ Icc 0 v, S.scalar (T - t ^ 2) p ≤ C) :
@@ -48,7 +48,7 @@ theorem lRegularizedAction_const_le_of_scalar_le
   exact hle
 
 theorem exists_lRegularizedAction_const_lt_at_regular_time
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (s : ℝ) (p : M) (hs : s ∈ D.regular) {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r)
     (B : ℝ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ v ∈ Ioo 0 ε,
@@ -113,7 +113,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 private theorem exists_scalar_upper_on_compact_backward_clock
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T bmax : ℝ) (x : M)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier) :
     ∃ C : ℝ, ∀ s ∈ Icc 0 bmax, S.scalar (T - s ^ 2) x ≤ C := by
@@ -130,14 +130,14 @@ private theorem exists_scalar_upper_on_compact_backward_clock
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_const_lt_compact_barrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T B : ℝ) {bmax : ℝ} (hbmax : 0 < bmax)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier)
     (x : M) (K : Set M) (hK : IsCompact K) (hx : x ∈ interior K) :
     ∃ μ r δ : ℝ, 0 < μ ∧ 0 < r ∧ 0 < δ ∧ δ ≤ bmax ∧
       (∀ s ∈ Icc 0 bmax, ∀ z ∈ K, ∀ w : TangentSpace I z,
-        μ * (S.base.metric T).inner z w w ≤ (S.base.metric (T - s ^ 2)).inner z w w) ∧
-      (∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) x z) ∧
+        μ * (S.metric T).inner z w w ≤ (S.metric (T - s ^ 2)).inner z w w) ∧
+      (∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) x z) ∧
       ∀ b ∈ Ioc 0 δ,
         lRegularizedAction S T (fun _ => x) 0 b <
           μ * r ^ 2 / (2 * b) - (2 * B / 3) * b ^ 3 ∧
@@ -145,10 +145,10 @@ theorem exists_lRegularizedAction_const_lt_compact_barrier
   let J : Set ℝ := (fun s : ℝ => T - s ^ 2) '' Icc 0 bmax
   have hJ : IsCompact J := isCompact_Icc.image (continuous_const.sub (continuous_id.pow 2))
   have hJD : J ⊆ D.carrier := by rintro _ ⟨s, hs, rfl⟩; exact hclock s hs
-  obtain ⟨μ, hμ, hmetric⟩ := hS.smoothMetric.metric_lower_on_compact_time hJ hJD hK (S.base.metric T)
+  obtain ⟨μ, hμ, hmetric⟩ := hS.smoothMetric.metric_lower_on_compact_time hJ hJD hK (S.metric T)
   obtain ⟨r, hr, hball⟩ := exists_pos_riemannianClosedBallOf_subset_of_mem_nhds
-    (S.base.metric T) x (isOpen_interior.mem_nhds hx)
-  have hfront : ∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) x z := by
+    (S.metric T) x (isOpen_interior.mem_nhds hx)
+  have hfront : ∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) x z := by
     intro z hz
     by_contra hnot
     exact hz.2 (hball (le_of_lt (lt_of_not_ge hnot)))
@@ -184,7 +184,7 @@ theorem exists_lRegularizedAction_const_lt_compact_barrier
     nlinarith
 
 theorem exists_pos_lRegularizedAction_const_lt_linear
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {bmax : ℝ} (hbmax : 0 < bmax)
     (hclock : ∀ s ∈ Icc 0 bmax, T - s ^ 2 ∈ D.carrier)
     (x : M) {c : ℝ} (hc : 0 < c) :

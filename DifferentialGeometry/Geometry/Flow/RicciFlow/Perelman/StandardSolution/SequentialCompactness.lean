@@ -50,13 +50,13 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
           metricDerivNormSupOn K p ((S (rho i)).val.metric t)
             (Q.val.metric t) Geometry.Neck.StandardCap.metric < ε := by
   let D := RealTimeInterval.closed 0 T hT.le
-  let F : ℕ → SolutionOn (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) D := fun i =>
-    (S i).val.toSolutionOn.timeRestrict D
+  let F : ℕ → SolutionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) := fun i =>
+    (S i).val.toSolutionOn
   have hlife (i : ℕ) : ENNReal.ofReal T < (S i).val.lifetime :=
     hlt.trans_le (uniformStandardLifetime_le_lifetime (S i))
   have hslab (i : ℕ) : Icc 0 T ⊆ (S i).val.domain :=
     (Icc_subset_lifetimeInterval_iff (S i).val.lifetime (S i).val.lifetime_pos T hT.le).mpr (hlife i)
-  have hF (i : ℕ) : IsSolutionOn (F i) := by
+  have hF (i : ℕ) : IsSolutionOn (F i) D := by
     apply isSolutionOn_timeRestrict (S i).val.isSolutionOn (hslab i)
     intro t ht
     exact (mem_lifetimeInterval_regular (S i).val.lifetime (S i).val.lifetime_pos t).mpr
@@ -64,11 +64,11 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
   have hgram (n : ℕ) (x : (EuclideanSpace ℝ (Fin 3))) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) :
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          ((F n).base.metric p.1) x p.2 i j)
+          ((F n).metric p.1) x p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x).baseSet) :=
     contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric (S n).val.metric (Icc 0 T)
       ((S n).val.smooth.mono (prod_mono (hslab n) Subset.rfl)) x i j
-  have hinitial : MetricCInfConvergenceOnCompacts (fun i => (F i).base.metric 0)
+  have hinitial : MetricCInfConvergenceOnCompacts (fun i => (F i).metric 0)
       Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric := by
     intro K hK p ε hε
     refine ⟨0, fun i _ => ?_⟩
@@ -77,7 +77,7 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
     exact hε
   have hcurv : ∀ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T, ∀ x ∈ K,
-        curvDerivNorm q ((F i).base.metric t) x ≤ C := by
+        curvDerivNorm q ((F i).metric t) x ≤ C := by
     intro K _ q
     obtain ⟨C, hC, hb⟩ := uniformStandardLifetime_mixed_bounds_closed T hT.le hlt q
     refine ⟨C, hC, Eventually.of_forall fun i t ht x _ => ?_⟩
@@ -100,7 +100,7 @@ theorem exists_standard_solution_subsequence_on_shorter_interval
     exact le_of_tendsto (hp.tendsto_curvDerivNorm_zero isCompact_singleton (mem_singleton x))
       (Eventually.of_forall fun i => hb (S (rho i)) t ht x)
   obtain ⟨Q, hTQ, hQ⟩ := exists_standard_solution_extending_bounded_flow
-    ({ base.metric := G } : SolutionOn (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) D)
+    ({ metric := G } : SolutionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))))
     hflow hT Subset.rfl Subset.rfl hzero hGgram
     (C := C ^ 2) (fun t ht x => (Real.sqrt_le_iff.mp (hnorm t ht x)).2)
   refine ⟨rho, hrho, Q, hTQ, fun K hK p ε hε => ?_⟩

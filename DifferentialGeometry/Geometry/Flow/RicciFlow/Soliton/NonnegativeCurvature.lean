@@ -80,29 +80,29 @@ private theorem exists_nonnegative_canonical_slab
     (hsol : gradientRicciSoliton (I := I) g f σ)
     (hcone : ∀ y : M, metricAlgebraicCurvatureTensorAt g y ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    ∃ (D : RealTimeInterval) (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D),
-      IsSolutionOn S ∧ ∃ s : ℝ, s < 0 ∧ Icc s 0 ⊆ D.regular ∧
+    ∃ (D : RealTimeInterval) (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)),
+      IsSolutionOn S D ∧ ∃ s : ℝ, s < 0 ∧ Icc s 0 ⊆ D.regular ∧
       (∀ r ∈ Icc s 0, ∀ x : M,
-        (⟨metricRm04At (S.family.metric r) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+        (⟨metricRm04At (S.metric r) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) ∧
-      S.family.metric 0 = g := by
+      S.metric 0 = g := by
   have hopen : IsOpen (canonicalTimeDomain σ) :=
     isOpen_lt continuous_const (continuous_const.sub (continuous_const.mul continuous_id))
   obtain ⟨a, b, hzero, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
     (hopen.mem_nhds (show 0 ∈ canonicalTimeDomain σ from by simp [canonicalTimeDomain]))
   let D := RealTimeInterval.openInterval a b 0 hzero
   have hD : D.carrier ⊆ canonicalTimeDomain σ := hsub
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S D := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (a / 2) 0 ⊆ D.regular := by
     intro t ht
     change a < t ∧ t < b
     constructor <;> linarith [hzero.1, hzero.2, ht.1, ht.2]
   have hR : ∀ r ∈ Icc (a / 2) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -111,7 +111,7 @@ private theorem exists_nonnegative_canonical_slab
     rw [canonicalMetricFamily_eq g f σ hcomplete hsol hrD]
     exact canonicalMetric_curvatureOperator_nonnegative g f σ hcomplete hsol hcone hrD x
   exact ⟨D, S, hS, a / 2, by linarith [hzero.1], hreg, hR,
-    canonicalSolutionOn_metric_zero g f σ hcomplete hsol D⟩
+    canonicalSolutionOn_metric_zero g f σ hcomplete hsol⟩
 
 theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq_of_nonnegative
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (σ : ℝ)

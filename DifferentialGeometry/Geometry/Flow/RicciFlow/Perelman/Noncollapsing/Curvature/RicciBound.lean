@@ -32,7 +32,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem ricci_ge_of_rm
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real}
@@ -40,33 +40,33 @@ theorem ricci_ge_of_rm
     {x : M} (hx : x ∈ B.setAt t) (v : TangentSpace I x) :
     -((Module.finrank Real E : Real) ^ 2 *
         Real.sqrt (1 / B.radius ^ 4)) *
-          (S.base.metric t).inner x v v ≤
-      ricciTensor (I := I) (S.base.metric t) x v v := by
+          (S.metric t).inner x v v ≤
+      ricciTensor (I := I) (S.metric t) x v v := by
   have hnorm : FlowMetricBall.rmNormSq S t x ≤ 1 / B.radius ^ 4 := by
     apply (le_div_iff₀ (pow_pos B.radius_pos 4)).2
     simpa only [mul_comm] using hB.2 t ht x hx
   have hroot :
       Real.sqrt
-          (Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4
-            (metricRm04At (I := I) (M := M) (S.base.metric t) x)) ≤
+          (Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4
+            (metricRm04At (I := I) (M := M) (S.metric t) x)) ≤
         Real.sqrt (1 / B.radius ^ 4) := by
     apply Real.sqrt_le_sqrt
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using hnorm
   exact Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm
-    (I := I) (S.base.metric t) hroot v
+    (I := I) (S.metric t) hroot v
 
 omit [SigmaCompactSpace M] in
 theorem ricci_abs_of_rm
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real}
     (ht : t ∈ Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     {x : M} (hx : x ∈ B.setAt t) (v : TangentSpace I x) :
-    |ricciTensor (I := I) (S.base.metric t) x v v| ≤
+    |ricciTensor (I := I) (S.metric t) x v v| ≤
       (Module.finrank Real E : Real) ^ 2 *
           Real.sqrt (1 / B.radius ^ 4) *
-        (S.base.metric t).inner x v v := by
+        (S.metric t).inner x v v := by
   have hnorm : FlowMetricBall.rmNormSq S t x ≤ 1 / B.radius ^ 4 := by
     apply (le_div_iff₀ (pow_pos B.radius_pos 4)).2
     simpa only [mul_comm] using hB.2 t ht x hx

@@ -239,6 +239,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ball_subset_subendR
       (not_lt.mpr hxle)
   refine Set.Subset.trans ?_ ((antitone_nat_of_succ_le H.nested) hle)
   intro x hx
-  exact htip x (hinner hgood (endChart g H (ray.point (d i)) hgood) x hx).le
+  exact htip x (hinner (endChart g H (ray.point (d i)) hgood) x hx).le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

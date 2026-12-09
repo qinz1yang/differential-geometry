@@ -68,10 +68,10 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
           ENNReal.ofReal (L / (2 * Real.sqrt R)))
     {r q : ℝ} (hr : r ≤ L / (2 * Real.sqrt R)) (hq : 4 * R ≤ q) :
     ∀ᶠ t in 𝓝[<] K.time j.succ, ∀ x' : (K.stage j.castSucc).Carrier,
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) p' x' <
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) p' x' <
           ENNReal.ofReal r →
       q < (K.toHistory.event j).incoming.flow.scalar t x' →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
         ε C1 C2 x', W.capTubeHasNeckChart ε := by
   have hs : K.time j.castSucc < K.time j.succ := K.time_strictMono Fin.castSucc_lt_succ
   have hLR : 0 < L ^ (2 : ℕ) / R := by positivity
@@ -170,10 +170,10 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
               (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
               (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ x' : (K.stage j.castSucc).Carrier,
-        riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 x' <
+        riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
         (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)
@@ -240,9 +240,9 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
   have hΛρ' : Λ ≤ ρ * Real.sqrt Rt := by
     have : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) := mul_le_mul_of_nonneg_left hkt hρ0.le
     linarith only [this, hΛρ]
-  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
-        ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
+        ((K.toHistory.event j).incoming.flow.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
     intro w hw
     rcases le_or_gt 0 Rad with hRad | hRad
     · refine lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal ?_)
@@ -250,18 +250,18 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
       linarith only [mul_le_mul_of_nonneg_left hkt hRad]
     · have h0 : ENNReal.ofReal (Rad / Real.sqrt Rt) = 0 :=
         ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hRad.le hsRt.le)
-      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 w <
+      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 w <
           ENNReal.ofReal (Rad / Real.sqrt Rt) := hw
       rw [h0] at hw'
       exact absurd hw' (not_lt_zero)
-  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * A / Real.sqrt Rt) := by
     refine lt_of_lt_of_le hdt (ENNReal.ofReal_le_ofReal ?_)
     rw [div_le_div_iff₀ hsRk hsRt]
     linarith only [mul_le_mul_of_nonneg_left htk hA.le]
   have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
     (by linarith only [hRt'.1, hΛR]) hΛt' hΛρ'
-    (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+    (riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * Rad / Real.sqrt Rk)) hU
     (fun w hw hqw => hWt w hw hqw) qd hqd hslab
     (fun y' t' ht' hqy' => hder y' t' ⟨ht'.1, ht'.2.trans ht1.2⟩ hqy')

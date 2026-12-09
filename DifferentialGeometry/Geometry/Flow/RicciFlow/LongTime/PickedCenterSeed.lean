@@ -35,7 +35,7 @@ def PickedCenterStepOne (Dw Dc Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
       (Dw / Real.sqrt Rn),
   ∀ (hjσ : j'.castSucc ≤ K.toHistory.activeStage σ)
     (tr : BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁),
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.base.metric v)
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt Rn),
   ∀ (v' : Icc (0 : ℝ) K.toHistory.horizon), v - θ / Rn ≤ (v' : ℝ) → (v' : ℝ) ≤ v →
     K.time j'.castSucc < v' →
@@ -52,11 +52,11 @@ def PickedCenterWindowSeed (Dw Dc Tc θ Rn qthr : ℝ) (K : RetainedCoreHistory.
       (Dw / Real.sqrt Rn),
   ∀ (hjσ : j'.castSucc ≤ K.toHistory.activeStage σ)
     (tr : BackwardPointTrace K.toHistory j'.castSucc (K.toHistory.activeStage σ) hjσ x₁),
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.base.metric v)
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt Rn),
   ∀ v' ∈ Ioo (K.time j'.castSucc) v, v - θ / Rn ≤ v' →
     qthr < (K.toHistory.event j').incoming.flow.scalar v' x →
-    riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v') (O j') x ≤ D
+    riemannianEDistOf ((K.toHistory.event j').incoming.flow.metric v') (O j') x ≤ D
 
 theorem pickedCenterStepOne_zero (Dw Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (σ : Icc (0 : ℝ) K.toHistory.horizon)
@@ -64,7 +64,7 @@ theorem pickedCenterStepOne_zero (Dw Tc θ Rn Λ eps C1 C2 : ℝ) (Ctime : ℝ�
     PickedCenterStepOne Dw 0 Tc θ Rn Λ eps C1 C2 Ctime K σ y := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
-  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
+  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) x < ENNReal.ofReal (0 / Real.sqrt Rn) := hx
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'
@@ -75,7 +75,7 @@ theorem pickedCenterWindowSeed_zero (Dw Tc θ Rn qthr : ℝ) (K : RetainedCoreHi
     PickedCenterWindowSeed Dw 0 Tc θ Rn qthr K σ y O D := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
-  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
+  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) x < ENNReal.ofReal (0 / Real.sqrt Rn) := hx
   rw [zero_div, ENNReal.ofReal_zero] at hx'
   exact ENNReal.not_lt_zero hx'

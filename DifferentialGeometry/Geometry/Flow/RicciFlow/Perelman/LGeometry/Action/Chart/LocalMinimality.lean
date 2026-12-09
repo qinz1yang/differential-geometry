@@ -31,15 +31,15 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_eq_kinetic_add_potential
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a : Real) (p : M) {L : Real} (hL : 0 ≤ L) (u : timeH1 E L)
     (htar : ∀ r ∈ Icc (0 : Real) L, u.toFun r ∈ (extChartAt I p).target)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular) :
-    lChartAction S T a p u =
+    lChartAction S D T a p u =
       (∫ r in (0 : Real)..L, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, u.toFun r) (u.deriv r)) (u.deriv r)) +
       ∫ r in (0 : Real)..L, 2 * (a + r) ^ 2 *
         S.scalar (T - (a + r) ^ 2) ((extChartAt I p).symm (u.toFun r)) := by
@@ -59,7 +59,7 @@ theorem lChartAction_eq_kinetic_add_potential
     rintro _ ⟨r, hr, rfl⟩
     exact htar r hr
   let A : Real → E →L[Real] E := fun r ↦
-    (1 / 2 : Real) • chartGramOp (I := I) S.family p (τ r, u.toFun r)
+    (1 / 2 : Real) • chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
   have hpair : ContinuousOn (fun r ↦ (τ r, u.toFun r)) (Icc (0 : Real) L) :=
     hτc.prodMk u.continuousOn_toFun
   have hAc : ContinuousOn A (Icc (0 : Real) L) := by
@@ -115,9 +115,9 @@ theorem lChartAction_eq_kinetic_add_potential
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lRegularizedAction_eq_sum_lChartAction
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -130,7 +130,7 @@ theorem lRegularizedAction_eq_sum_lChartAction
       (Icc (0 : Real) (partitionIntervalLength t i)))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     lRegularizedAction S T gamma a b =
-      ∑ i : Fin m, lChartAction S T (t i.castSucc) (p i) (u i) := by
+      ∑ i : Fin m, lChartAction S D T (t i.castSucc) (p i) (u i) := by
   classical
   rw [lRegularizedAction_chart S hMet hSc T a b t htmono ht0 htlast p gamma u
     hsrc hrep hreg]
@@ -207,9 +207,9 @@ theorem lRegularizedAction_eq_sum_lChartAction
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -226,11 +226,11 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer
       delta a = gamma a → delta b = gamma b →
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b)
     (i : Fin m) (hpos : t i.castSucc < t i.succ) :
-    IsLocalMinOn (lChartAction S T (t i.castSucc) (p i))
+    IsLocalMinOn (lChartAction S D T (t i.castSucc) (p i))
       (sameTimeEnds (u i)) (u i) := by
   classical
   let F : (j : Fin m) → timeH1 E (partitionIntervalLength t j) → Real :=
-    fun j v => lChartAction S T (t j.castSucc) (p j) v
+    fun j v => lChartAction S D T (t j.castSucc) (p j) v
   let A : ((j : Fin m) → timeH1 E (partitionIntervalLength t j)) → Real :=
     fun v => ∑ j, F j (v j)
   let C1 : Set ((j : Fin m) → timeH1 E (partitionIntervalLength t j)) :=

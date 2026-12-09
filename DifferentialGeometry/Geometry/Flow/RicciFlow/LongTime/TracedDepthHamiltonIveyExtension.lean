@@ -29,7 +29,7 @@ namespace RetainedCoreHistory
 theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {phi : ℝ → ℝ} {w : ℝ}
     (hpinch : ∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative
@@ -54,7 +54,7 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched_window (H : RetainedCo
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric
         (Fin.last (H.extendAt hend G hG hat hts).toHistory.eventCount) v =
-          G.flow.base.metric v :=
+          G.flow.metric v :=
       H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
         hmem
     rw [hmet]
@@ -77,7 +77,7 @@ theorem RetainedCoreHistory.hanchor0_lateW
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)
@@ -104,25 +104,25 @@ theorem RetainedCoreHistory.hanchor0_lateW
     (hRt : Tendsto (fun n => ((G n).flow.scalar (t n) (y n)) * t n) atTop atTop)
     {Cq : ℝ} (q : ℕ → ℝ) (hq2 : ∀ n, 2 * qcan n ≤ q n)
     (hqC : ∀ n, q n ≤ Cq * ((G n).flow.scalar (t n) (y n)))
-    (hW : ∀ Rad : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    (hW : ∀ Rad : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), q n < (G n).flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
-    (hgrad : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    (hgrad : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
         (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
       ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
       t n - B / ((G n).flow.scalar (t n) (y n)) ≤ v →
       q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w))
+            Real.sqrt (((G n).flow.metric v).inner x w w))
     (hnc : ∀ Rad B : ℝ, ∀ᶠ n in atTop, ∀ (T : ℝ)
       (hT : (H n).time (Fin.last (H n).eventCount) < T) (hTs : T < s n), T ≤ t n →
         t n - B / ((G n).flow.scalar (t n) (y n)) ≤ T →
         let Bh := (H n).extendHorizon T (hend n ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, (H n).horizon_nonneg.trans (hend n ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         ∀ (yy : (Bh.toHistory.stageAt tm).Carrier), HEq yy z →
         ∀ (b : ℝ), 0 < b → b ≤ ρ n →
@@ -134,7 +134,7 @@ theorem RetainedCoreHistory.hanchor0_lateW
                   yy b))
     (hρ : Tendsto (fun n => ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n))) atTop atTop) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * ((G n).flow.scalar (t n) (y n)) := by
   have hq0 (n : ℕ) : 0 < qcan n := by
@@ -198,7 +198,7 @@ theorem hpinch_of_extendAt_win
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
     (hpinch : ∀ n, (∀ j : Fin (H n).eventCount, Perelman.PhiAlmostNonnegative
@@ -246,7 +246,7 @@ theorem isTracedRegion_of_extendAt_lateHamiltonIvey
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -333,7 +333,7 @@ theorem depthExtendable_of_extendAt_lateHamiltonIvey
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -407,7 +407,7 @@ theorem exists_subsequence_depthExtendable_of_extendAt_lateHamiltonIvey
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -437,7 +437,7 @@ theorem exists_subsequence_depthExtendable_of_extendAt_lateHamiltonIvey
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n))
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)

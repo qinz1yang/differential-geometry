@@ -120,7 +120,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_inner_lVelocity_map
           (X.term (subseq (co.φ k))).smooth
         let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
           (X.term (subseq (co.φ k))).sigmaCompact
-        ((X.term (subseq (co.φ k))).S.family.metric (T - s)).inner
+        ((X.term (subseq (co.φ k))).S.metric (T - s)).inner
           (Phi.map (co.φ k) (alpha s))
           (lVelocity (I := I) (fun r ↦ Phi.map (co.φ k) (alpha r)) s)
           (lVelocity (I := I) (fun r ↦ Phi.map (co.φ k) (alpha r)) s))

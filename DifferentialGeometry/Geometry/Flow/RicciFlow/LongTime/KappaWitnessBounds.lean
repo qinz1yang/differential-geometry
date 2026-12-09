@@ -76,11 +76,11 @@ theorem exists_kappa_hi (ε C1 C2 : ℝ) :
 
 theorem gradient_of_witness {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {ε C1 C2 : ℝ} {Cgrad : ℝ≥0} (hC2 : C2 ≤ (Cgrad : ℝ)) {v : ℝ}
-    {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 x)
+    {x : P.Carrier} (W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 x)
     (ξ : TangentSpace ThreeModel x) :
     |scalarDifferential G.flow v x ξ| ≤
       Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-        Real.sqrt ((G.flow.base.metric v).inner x ξ ξ) := by
+        Real.sqrt ((G.flow.metric v).inner x ξ ξ) := by
   have hR0 : 0 ≤ G.flow.scalar v x := W.Q_pos.le
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
@@ -105,7 +105,7 @@ theorem ObservedHistory.scalar_le_two_mul_forward (H : ObservedHistory.{u})
     intro t ht _
     have ht' : t ∈ Ioo (H.time j.castSucc) (H.time j.succ) :=
       ⟨lt_of_le_of_lt hs1 ht.1, lt_trans ht.2 hv2⟩
-    have hG : HasDerivAt f (scalarEvolutionRate (G.flow.base.metric t) y) t :=
+    have hG : HasDerivAt f (scalarEvolutionRate (G.flow.metric t) y) t :=
       G.hasDerivAt_scalar_scalarEvolutionRate ht' y
     change HasDerivAt f (derivWithin f (Iic t) t) t
     rw [hG.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic t)]

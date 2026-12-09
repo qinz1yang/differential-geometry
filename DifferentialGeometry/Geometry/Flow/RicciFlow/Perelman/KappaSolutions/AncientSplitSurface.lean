@@ -53,11 +53,11 @@ theorem ancientKappaSurface_simplyConnected_fixed_round_diffeomorph
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (hdim : Module.finrank ℝ E = 2) (hsimply : SimplyConnectedSpace F.M) :
     let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
-    let T := surfaceArea (F.S.family.metric 0) /
-      totalScalarCurvature (F.S.family.metric 0)
+    let T := surfaceArea (F.S.metric 0) /
+      totalScalarCurvature (F.S.metric 0)
     0 < T ∧ ∃ e : SphereTwo ≃ₘ⟮𝓡 2, I⟯ F.M,
       ∀ (t : ℝ), t ≤ 0 → ∀ (x : SphereTwo) (v w : TangentSpace (𝓡 2) x),
-        (F.S.family.metric t).inner (e x)
+        (F.S.metric t).inner (e x)
             (mfderiv (𝓡 2) I e x v) (mfderiv (𝓡 2) I e x w) =
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w := by
@@ -119,10 +119,10 @@ theorem ancientKappa_null_plane_split_surface {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
@@ -135,10 +135,10 @@ theorem ancientKappa_null_plane_split_surface {kappa : ℝ}
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
           (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c := by
+            (G.S.metric t).inner y v w + a * c := by
   let _ : ConnectedSpace F.M := hF.connected
   have hbounded : ∀ a b : ℝ, a < b → b ≤ 0 →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc a b, ∀ x : F.M,
@@ -168,15 +168,15 @@ theorem ancientKappa_null_plane_fixed_round_cylinder {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ T : ℝ, 0 < T ∧
       ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
           (v w : TangentSpace (𝓡 2) x) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, c)) =
             (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
@@ -193,7 +193,7 @@ theorem ancientKappa_null_plane_fixed_round_cylinder {kappa : ℝ}
   obtain ⟨hsimplyG, hkappaG, Phi, hproduct⟩ := hG
   have hdimG : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 := by simp
   let _ : CompactSpace G.M := ancientKappaSurface_compact G hkappaG hdimG
-  let T := surfaceArea (G.S.family.metric 0) / totalScalarCurvature (G.S.family.metric 0)
+  let T := surfaceArea (G.S.metric 0) / totalScalarCurvature (G.S.metric 0)
   obtain ⟨hT, e, hround⟩ :=
     ancientKappaSurface_simplyConnected_fixed_round_diffeomorph G hkappaG hdimG hsimplyG
   let eP : (SphereTwo × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ G.M × ℝ :=
@@ -219,12 +219,12 @@ theorem ancientKappa_null_plane_fixed_round_cylinder {kappa : ℝ}
         (congrArg (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (eP (x, s))) (heP x s v a))
   refine ⟨T, hT, Psi, ?_⟩
   intro t ht x s v w a c
-  change (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner
+  change (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner
     (Phi (e x, s))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, c)) = _
   exact (congrArg₂ (fun v' w' : TangentSpace I (Phi (e x, s)) =>
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner
         (Phi (e x, s)) v' w')
       (hPsi x s v a) (hPsi x s w c)).trans
     ((hproduct t ht (e x) s

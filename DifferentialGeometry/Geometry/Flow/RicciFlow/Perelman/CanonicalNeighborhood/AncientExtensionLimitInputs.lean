@@ -28,15 +28,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem secLower_of_pointedFlowNonnegativeCurvatureOperator {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t : ℝ)
     (h : PointedFlowNonnegativeCurvatureOperator (I := Topology.Manifold.ThreeSpaceModel) F t) :
-    SecLower (F.S.base.metric t) 0 Set.univ := by
+    SecLower (F.S.metric t) 0 Set.univ := by
   intro x _ V W
   have hquad := h x 1 (fun _ => (1 : ℝ)) (fun _ => V) (fun _ => W)
   have hvec : (fun i : Fin 4 => ![V, W, W, V] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) V W W V := by
     funext i
     fin_cases i <;> rfl
-  have hgoal : metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) x
+  have hgoal : metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x
         (fun i : Fin 4 => ![V, W, W, V] i) =
-      metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) x (vec4 (I := Topology.Manifold.ThreeSpaceModel) V W W V) := by
+      metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x (vec4 (I := Topology.Manifold.ThreeSpaceModel) V W W V) := by
     rw [hvec]
   rw [hgoal]
   simpa only [Fin.sum_univ_one, SolutionFamily.rm04, metricRm04_apply, one_mul,
@@ -45,8 +45,8 @@ theorem secLower_of_pointedFlowNonnegativeCurvatureOperator {D : RealTimeInterva
 theorem metricComplete_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
-    (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hsol : IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval)
     (hanc : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∀ t ∈ ancientTimeInterval.carrier,
@@ -61,8 +61,8 @@ theorem metricComplete_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Ph
 theorem secLower_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
-    (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hsol : IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval)
     (hanc : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∀ t ∈ ancientTimeInterval.carrier, SecLower (g t) 0 Set.univ :=
@@ -72,13 +72,13 @@ theorem secLower_slice_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : �
 theorem rmNormSq_le_of_ancientKappaSolution {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
-    (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval))
+    (hsol : IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval)
     (hanc : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa
       (flowOfMetric ancientTimeInterval L.space g hsol)) :
     ∃ C : ℝ, ∀ t ∈ ancientTimeInterval.carrier, ∀ x : L.space.M,
-      FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval) t x ≤ C := by
+      FlowMetricBall.rmNormSq ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) t x ≤ C := by
   obtain ⟨C, _hscalar, hrm⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
       (I := Topology.Manifold.ThreeSpaceModel) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc
@@ -93,7 +93,7 @@ theorem eventually_metricComparisonOn_of_halfLineExtension {eps kappa sigma : �
         Set.Icc a b ⊆ ancientTimeInterval.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
           ∀ᶠ i in Filter.atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-              (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
+              (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.metric s)
               (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
               K (Set.Icc a b) order eps) := by
   obtain ⟨_hg0, _hagree, diagonal, hdiag, hconv⟩ := hg
@@ -105,8 +105,8 @@ def HalfLineAncientLimitFrontier {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsHalfLineExtension B g ∧
-    ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
+    ∃ hsol : IsSolutionOn ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval,
       IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem halfLineAncientLimitFrontier_of_exists_ancient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -131,8 +131,8 @@ theorem ancientExtension_nonempty_of_halfLineAncientLimitFrontier {eps kappa sig
   obtain ⟨g, ⟨hg0, hagree, diagonal, hdiag, hconv⟩, hsol, hanc⟩ := h
   obtain ⟨C, hC⟩ := rmNormSq_le_of_ancientKappaSolution hsol hanc
   refine ⟨{ extension :=
-              { solution := ({ base := { metric := g } } :
-                  SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
+              { solution := ({ metric := g } :
+                  SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M))
                 isSolution := hsol
                 terminal := hg0
                 subseq := B.subseq ∘ diagonal

@@ -35,15 +35,15 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {x : M} {t : ℝ} {U : Set M}
 
 theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
-    {eps : ℝ} (nk : StrongNeck S eps x t)
+    {eps : ℝ} (nk : StrongNeck S D eps x t)
     (hpositive : ∀ y ∈ nk.region, 0 < S.scalar t y) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∃ K : CanonicalWitness S eps 9 C x t,
+    ∃ C : ℝ, 1 ≤ C ∧ ∃ K : CanonicalWitness S D eps 9 C x t,
       K.domain.carrier = nk.region ∧ K.radius = 9 / Real.sqrt (S.scalar t x) ∧
-      ∃ data : LocalNeck S eps x t K.domain.carrier,
+      ∃ data : LocalNeck S D eps x t K.domain.carrier,
         K.alternative = CanonicalAlternative.neck data ∧ data.strong = nk := by
   obtain ⟨domain, hdomain, hxDomain⟩ := nk.exists_compactDomain_region
   have hxU : x ∈ interior nk.region := hdomain ▸ hxDomain
@@ -53,7 +53,7 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hx : x ∈ U := interior_subset hxU
   have hUne : U.Nonempty := ⟨x, hx⟩
-  have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.base.metric t)).continuous
+  have hcont : Continuous (S.scalar t) := (metricScalar_smooth (S.metric t)).continuous
   obtain ⟨ymin, hymin, hmin⟩ := hcompact.exists_isMinOn hUne hcont.continuousOn
   obtain ⟨ymax, _, hmax⟩ := hcompact.exists_isMaxOn hUne hcont.continuousOn
   let m := S.scalar t ymin
@@ -66,16 +66,16 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
   have hcurvature : Continuous curvature := by
     exact Real.continuous_sqrt.comp
       (DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth
-        (S.base.metric t) (metricRm04 (S.base.metric t))).continuous
+        (S.metric t) (metricRm04 (S.metric t))).continuous
   obtain ⟨zmax, _, hcurv⟩ := hcompact.exists_isMaxOn hUne hcurvature.continuousOn
   let Bcurv := curvature zmax
   let G := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
     Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) S 1 t x)
   let T := |derivWithin (fun s => S.scalar s x) (Iic t) t|
-  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t)
+  let mu := riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t)
   let : IsLocallyFiniteMeasure mu :=
-    riemannianVolumeMeasure_isLocallyFiniteMeasure (S.base.metric t)
-  let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.base.metric t)
+    riemannianVolumeMeasure_isLocallyFiniteMeasure (S.metric t)
+  let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.metric t)
   have hvol : 0 < mu U :=
     (isOpen_interior.measure_pos mu ⟨x, hxU⟩).trans_le (measure_mono interior_subset)
   have hvfin : mu U ≠ ⊤ := hcompact.measure_lt_top.ne
@@ -101,19 +101,19 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
     calc
       9 = 10 * (9 / 10 : ℝ) := by norm_num
       _ ≤ 10 * Real.sqrt (1 - eps) := mul_le_mul_of_nonneg_left hroot (by norm_num)
-  have hinner : riemannianBallOf (S.base.metric t) x (9 / Real.sqrt Q) ⊆ nk.region :=
+  have hinner : riemannianBallOf (S.metric t) x (9 / Real.sqrt Q) ⊆ nk.region :=
     (riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hbound hroot.le)).trans nk.ball_subset_region
-  have houter : nk.region ⊆ riemannianBallOf (S.base.metric t) x (2 * (9 / Real.sqrt Q)) :=
+  have houter : nk.region ⊆ riemannianBallOf (S.metric t) x (2 * (9 / Real.sqrt Q)) :=
     nk.region_subset_ball.trans (riemannianBallOf_mono _ _ (by
       rw [← mul_div_assoc]
       exact div_le_div_of_nonneg_right (by norm_num) hroot.le))
-  let data : LocalNeck S eps x t domain.carrier := {
+  let data : LocalNeck S D eps x t domain.carrier := {
     strong := nk
     region_eq := hdomain
     boundary_eq := by
       rw [hdomain, nk.frontier_region_eq_union_boundary_spheres, ← image_union, ← prod_union]
       rfl }
-  let K : CanonicalWitness S eps 9 C x t := {
+  let K : CanonicalWitness S D eps 9 C x t := {
     Q_pos := hQ
     time_mem := nk.time_domain ⟨sub_le_self _ (inv_nonneg.mpr nk.Q_pos.le), le_rfl⟩
     eps_pos := nk.eps_pos
@@ -172,10 +172,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_trivial_cylinder_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -185,13 +185,13 @@ theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_o
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hscalar : L.S.scalar 0 L.basepoint = 1) (cover : KappaSolutions.ShrinkingCylinderCover L)
     (htrivial : cover.TrivialModel) {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ H : ℝ,
-      ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+      ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let eps := Geometry.Neck.neckModelTolerance (alpha / 4) / 2
   have heps : 0 < eps := half_pos (Geometry.Neck.neckModelTolerance_pos (by positivity))
@@ -219,10 +219,10 @@ theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_o
   cases hdepth
 
 theorem exists_eventually_buffered_of_windowed_models_of_trivial_cylinder_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -232,13 +232,13 @@ theorem exists_eventually_buffered_of_windowed_models_of_trivial_cylinder_limit
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hscalar : L.S.scalar 0 L.basepoint = 1) (cover : KappaSolutions.ShrinkingCylinderCover L)
     (htrivial : cover.TrivialModel) {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ H : ℝ,
-      Nonempty (BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
+      Nonempty (BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
   obtain ⟨C, hC, hB⟩ :=
     exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_trivial_cylinder_limit
       hS W hdelta hreg L hcomplete hphi F hcmp hL hscalar cover htrivial ha hasmall

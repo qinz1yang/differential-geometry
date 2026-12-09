@@ -247,8 +247,7 @@ theorem exists_stage_family_of_collar_pieces
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
       (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, left (jo i) (Real.sqrt (T - H.time i.val.succ)) =
@@ -289,7 +288,7 @@ theorem exists_stage_family_of_collar_pieces
           (hi ⟨first, le_rfl, hle⟩) v := by
   classical
   intro J E jo jn lo hi left middle right hbounds hleftAC hmidAC hrightAC
-    hleftInt hmidInt hrightInt hmatchL hmatchR W F D S eta hcross hnodeL hnodeR hseam
+    hleftInt hmidInt hrightInt hmatchL hmatchR W F S eta hcross hnodeL hnodeR hseam
   have hpieces (j : J) := H.exists_three_piece_stage_curve j.val T
     (left j) (middle j) (right j) (hbounds j).1 (hbounds j).2.1 (hbounds j).2.2
     (hleftAC j) (hmidAC j) (hrightAC j) (hleftInt j) (hmidInt j) (hrightInt j)
@@ -572,8 +571,7 @@ theorem regularizedCost_le_collar_piece_action
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
       (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, left (jo i) (Real.sqrt (T - H.time i.val.succ)) =
@@ -595,11 +593,11 @@ theorem regularizedCost_le_collar_piece_action
             (hi ⟨first, le_rfl, hle⟩) v : ℝ) : WithTop ℝ) := by
   classical
   intro J E jo jn lo hi left middle right hbounds hleftAC hmidAC hrightAC
-    hleftInt hmidInt hrightInt hmatchL hmatchR W F D S eta hcross hnodeL hnodeR hseam
+    hleftInt hmidInt hrightInt hmatchL hmatchR W F S eta hcross hnodeL hnodeR hseam
   obtain ⟨delta, hAC, hint, _hpieces, _hprefix, hstart, hend, hnodes, haction⟩ :=
     H.exists_stage_family_of_collar_pieces first last hle hv hupper hpast
       lo hi left middle right hbounds hleftAC hmidAC hrightAC
-      hleftInt hmidInt hrightInt hmatchL hmatchR W F D S eta hcross hnodeL hnodeR hseam
+      hleftInt hmidInt hrightInt hmatchL hmatchR W F S eta hcross hnodeL hnodeR hseam
   have hcost := H.regularizedCost_le_sum_action_of_ac_stage_family first last hle
     hv hupper hpast B hscalar delta hAC hint hnodes
   rw [hstart, hend] at hcost

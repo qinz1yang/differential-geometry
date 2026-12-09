@@ -35,15 +35,15 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lConjugateImage_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
       {y : M | ∃ Z : TangentSpace I x,
-        IsLConjugate S T x Z tau ∧ lExp S T x Z tau = y} = 0 := by
+        IsLConjugate S D T x Z tau ∧ lExp S D T x Z tau = y} = 0 := by
   classical
   change riemannianMeasure (I := I) g (chartAtlasPOU I M)
     {y : M | ∃ Z : TangentSpace I x,
-      IsLConjugate S T x Z tau ∧ lExp S T x Z tau = y} = 0
+      IsLConjugate S D T x Z tau ∧ lExp S D T x Z tau = y} = 0
   apply DifferentialGeometry.Geometry.Measure.riemannianMeasure_null_of_chartLocalMeasure
   intro alpha
   apply DifferentialGeometry.Geometry.Measure.chartLocalMeasure_null_of_chart_image_null
@@ -56,10 +56,10 @@ theorem lConjugateImage_null
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCutConj_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutConj S T x tau) = 0 := by
+      (lCutConj S D T x tau) = 0 := by
   apply measure_mono_null _ (lConjugateImage_null S hS T x tau g)
   rintro y ⟨Z, _hcut, hconj, hend⟩
   exact ⟨Z, hconj, hend⟩

@@ -59,7 +59,7 @@ private theorem differentiableAt_chartRepAt_of_mem_span
 
 omit [I.Boundaryless] in
 private theorem intervalIntegrable_integrand_of_mem_span
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (alpha : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
     (G : Set (∀ r, TangentSpace I (alpha r))) (a b : ℝ)
     (hG : ∀ X ∈ G, ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := I) alpha X s) s)
     (hGint : ∀ X ∈ G, ∀ Y ∈ G, IntervalIntegrable (lRegularizedIndexIntegrand S T alpha X Y)
@@ -116,7 +116,7 @@ private theorem intervalIntegrable_integrand_of_mem_span
     exact ix.const_mul c
 
 theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (alpha : ℝ → M) (J W : ι → ∀ r, TangentSpace I (alpha r)) (a b : ℝ)
     (ht : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular)
     (halpha : ∀ s ∈ uIcc a b, ∀ᶠ r in nhds s,
@@ -137,11 +137,11 @@ theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
       X a = 0 → X b = 0 → 0 ≤ lRegularizedIndex S T alpha X X a b)
     (hJa : ∀ i, J i a = 0) (hWa : ∀ k, W k a = 0)
     (hspan : ∀ k, W k b ∈ Submodule.span ℝ (Set.range fun i => J i b))
-    (hON : ∀ k l, (S.base.metric (T - b ^ 2)).inner (alpha b) (W k b) (W l b) =
+    (hON : ∀ k l, (S.metric (T - b ^ 2)).inner (alpha b) (W k b) (W l b) =
       if k = l then 1 else 0) :
-    trace ((Matrix.of fun i j => (S.base.metric (T - b ^ 2)).inner (alpha b) (J i b) (J j b))⁻¹ *
-        Matrix.of fun i j => (S.base.metric (T - b ^ 2)).inner (alpha b)
-          (covDerivAlong (I := I) (S.base.metric (T - b ^ 2)) alpha (J i) b) (J j b)) ≤
+    trace ((Matrix.of fun i j => (S.metric (T - b ^ 2)).inner (alpha b) (J i b) (J j b))⁻¹ *
+        Matrix.of fun i j => (S.metric (T - b ^ 2)).inner (alpha b)
+          (covDerivAlong (I := I) (S.metric (T - b ^ 2)) alpha (J i) b) (J j b)) ≤
       2 * ∑ k, lRegularizedIndex S T alpha (W k) (W k) a b := by
   let G : Set (∀ r, TangentSpace I (alpha r)) := Set.range J ∪ Set.range W
   have hG : ∀ X ∈ G, ∀ s ∈ uIcc a b,
@@ -171,13 +171,13 @@ theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
   let evb : (∀ r, TangentSpace I (alpha r)) →ₗ[ℝ] TangentSpace I (alpha b) :=
     LinearMap.proj (R := ℝ) (φ := fun r => TangentSpace I (alpha r)) b
   let gb : LinearMap.BilinForm ℝ (TangentSpace I (alpha b)) :=
-    ContinuousLinearMap.toLinearMap₁₂ ((S.base.metric (T - b ^ 2)).inner (alpha b))
+    ContinuousLinearMap.toLinearMap₁₂ ((S.metric (T - b ^ 2)).inner (alpha b))
   let Na : ι → TangentSpace I (alpha a) →ₗ[ℝ] ℝ := fun i =>
-    ((S.base.metric (T - a ^ 2)).inner (alpha a)
-      (covDerivAlong (I := I) (S.base.metric (T - a ^ 2)) alpha (J i) a)).toLinearMap
+    ((S.metric (T - a ^ 2)).inner (alpha a)
+      (covDerivAlong (I := I) (S.metric (T - a ^ 2)) alpha (J i) a)).toLinearMap
   let Nb : ι → TangentSpace I (alpha b) →ₗ[ℝ] ℝ := fun i =>
-    ((S.base.metric (T - b ^ 2)).inner (alpha b)
-      (covDerivAlong (I := I) (S.base.metric (T - b ^ 2)) alpha (J i) b)).toLinearMap
+    ((S.metric (T - b ^ 2)).inner (alpha b)
+      (covDerivAlong (I := I) (S.metric (T - b ^ 2)) alpha (J i) b)).toLinearMap
   have hJA : ∀ i, J i ∈ A := fun i => Submodule.subset_span (Or.inl ⟨i, rfl⟩)
   have hWA : ∀ k, W k ∈ A := fun k => Submodule.subset_span (Or.inr ⟨k, rfl⟩)
   exact _root_.trace_inv_gram_mul_boundary_le_sum_index
@@ -192,7 +192,7 @@ theorem trace_inv_gram_mul_covDerivAlong_le_sum_lRegularizedIndex
     hJA hWA hJa hWa hspan hON
 
 theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (alpha : ℝ → M) (J W : ι → ∀ r, TangentSpace I (alpha r)) (a : ℝ) {tau : ℝ}
     (htau : 0 < tau)
     (ht : ∀ s ∈ uIcc a (Real.sqrt tau), T - s ^ 2 ∈ D.regular)
@@ -217,7 +217,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
     (hJa : ∀ i, J i a = 0) (hWa : ∀ k, W k a = 0)
     (hspan : ∀ k, W k (Real.sqrt tau) ∈
       Submodule.span ℝ (Set.range fun i => J i (Real.sqrt tau)))
-    (hON : ∀ k l, (S.base.metric (T - tau)).inner (alpha (Real.sqrt tau))
+    (hON : ∀ k l, (S.metric (T - tau)).inner (alpha (Real.sqrt tau))
       (W k (Real.sqrt tau)) (W l (Real.sqrt tau)) = if k = l then 1 else 0) :
     (1 / 2) * trace
         ((lGram S T (fun q => alpha (Real.sqrt q)) (fun i q => J i (Real.sqrt q)) tau)⁻¹ *
@@ -229,7 +229,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hbsq : b ^ 2 = tau := Real.sq_sqrt htau.le
   have hbmem : b ∈ uIcc a b := right_mem_uIcc
-  let g := S.base.metric (T - tau)
+  let g := S.metric (T - tau)
   let x := alpha b
   let G : Matrix ι ι ℝ := Matrix.of fun i j => g.inner x (J i b) (J j b)
   let N : Matrix ι ι ℝ := Matrix.of fun i j =>
@@ -287,93 +287,93 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex
 
 theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
     [NeZero (Module.finrank ℝ E)]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (T : ℝ)
     (x : M) (Z : TangentSpace I x) {tau : ℝ} (htau : 0 < tau)
-    (hbdom : Real.sqrt tau ∈ lRegularizedDomain S T x Z)
-    (J P : Fin (Module.finrank ℝ E) → ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+    (hbdom : Real.sqrt tau ∈ lRegularizedDomain S D T x Z)
+    (J P : Fin (Module.finrank ℝ E) → ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (ht : ∀ s ∈ uIcc 0 (Real.sqrt tau), T - s ^ 2 ∈ D.regular)
     (halpha : ∀ s ∈ uIcc 0 (Real.sqrt tau), ∀ᶠ r in nhds s,
-      MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I (lRegularizedCurve S T x Z) r)
+      MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I (lRegularizedCurve S D T x Z) r)
     (hA : ∀ s ∈ uIcc 0 (Real.sqrt tau), DifferentiableAt ℝ
-      (chartRepAt (I := I) (lRegularizedCurve S T x Z)
-        (fun r ↦ lVelocity (I := I) (lRegularizedCurve S T x Z) r) s) s)
-    (hjac : ∀ i, IsLRegularizedJacobi S T (lRegularizedCurve S T x Z) (J i)
+      (chartRepAt (I := I) (lRegularizedCurve S D T x Z)
+        (fun r ↦ lVelocity (I := I) (lRegularizedCurve S D T x Z) r) s) s)
+    (hjac : ∀ i, IsLRegularizedJacobi S T (lRegularizedCurve S D T x Z) (J i)
       (uIcc 0 (Real.sqrt tau)))
     (hJ0 : ∀ i, J i 0 = 0)
     (hP : ∀ i s, s ∈ Icc (0 : ℝ) (Real.sqrt tau) →
-      DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+      DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Icc (0 : ℝ) (Real.sqrt tau) →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
-    (hON : ∀ i j, (S.base.metric (T - tau)).inner (lRegularizedCurve S T x Z (Real.sqrt tau))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
+    (hON : ∀ i j, (S.metric (T - tau)).inner (lRegularizedCurve S D T x Z (Real.sqrt tau))
       (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable (fun s : ℝ ↦ (s / Real.sqrt tau) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 (Real.sqrt tau))
     (hRint : ∀ i, IntervalIntegrable (fun s : ℝ ↦ (2 * s ^ 2 / (Real.sqrt tau) ^ 2) *
-        S.ricciAt (T - s ^ 2) (lRegularizedCurve S T x Z s) (vec2 (P i s) (P i s)))
+        S.ricciAt (T - s ^ 2) (lRegularizedCurve S D T x Z s) (vec2 (P i s) (P i s)))
       MeasureTheory.volume 0 (Real.sqrt tau))
     (hJJ : ∀ i j, IntervalIntegrable
-      (lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (J i) (J j))
+      (lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (J i) (J j))
       MeasureTheory.volume 0 (Real.sqrt tau))
     (hJW : ∀ i k, IntervalIntegrable
-      (lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (J i)
+      (lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (J i)
         (fun s ↦ (s / Real.sqrt tau) • P k s)) MeasureTheory.volume 0 (Real.sqrt tau))
     (hWW : ∀ k l, IntervalIntegrable
-      (lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z)
+      (lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z)
         (fun s ↦ (s / Real.sqrt tau) • P k s) (fun s ↦ (s / Real.sqrt tau) • P l s))
       MeasureTheory.volume 0 (Real.sqrt tau))
-    (hnonneg : ∀ X : ∀ r, TangentSpace I (lRegularizedCurve S T x Z r),
+    (hnonneg : ∀ X : ∀ r, TangentSpace I (lRegularizedCurve S D T x Z r),
       (∀ s ∈ uIcc 0 (Real.sqrt tau),
-        DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S T x Z) X s) s) →
-      IntervalIntegrable (lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) X X)
+        DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S D T x Z) X s) s) →
+      IntervalIntegrable (lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) X X)
         MeasureTheory.volume 0 (Real.sqrt tau) →
       X 0 = 0 → X (Real.sqrt tau) = 0 →
-      0 ≤ lRegularizedIndex S T (lRegularizedCurve S T x Z) X X 0 (Real.sqrt tau))
+      0 ≤ lRegularizedIndex S T (lRegularizedCurve S D T x Z) X X 0 (Real.sqrt tau))
     (hspan : ∀ k, P k (Real.sqrt tau) ∈
       Submodule.span ℝ (Set.range fun i => J i (Real.sqrt tau))) :
     (1 / 2) * trace
-        ((lGram S T (fun q => lRegularizedCurve S T x Z (Real.sqrt q))
+        ((lGram S T (fun q => lRegularizedCurve S D T x Z (Real.sqrt q))
             (fun i q => J i (Real.sqrt q)) tau)⁻¹ *
-          lGramDeriv S T (fun q => lRegularizedCurve S T x Z (Real.sqrt q))
+          lGramDeriv S T (fun q => lRegularizedCurve S D T x Z (Real.sqrt q))
             (fun i q => J i (Real.sqrt q)) tau) ≤
       (Module.finrank ℝ E : ℝ) / (2 * tau) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) /
           (2 * tau * Real.sqrt tau) := by
   let b : ℝ := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hbsq : b ^ 2 = tau := Real.sq_sqrt htau.le
   have hIcc : uIcc 0 b = Icc 0 b := uIcc_of_le hb.le
-  let W : Fin (Module.finrank ℝ E) → ∀ s, TangentSpace I (lRegularizedCurve S T x Z s) :=
+  let W : Fin (Module.finrank ℝ E) → ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s) :=
     fun k s => (s / b) • P k s
   have hWb : ∀ k, W k b = P k b := by
     intro k
     change (b / b) • P k b = P k b
     rw [div_self hb.ne', one_smul]
   have hWd : ∀ k, ∀ s ∈ uIcc 0 b,
-      DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S T x Z) (W k) s) s := by
+      DifferentiableAt ℝ (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (W k) s) s := by
     intro k s hs
     rw [show W k = fun r => (r / b) • P k r from rfl, chartRepAt_smulFun]
     exact (differentiableAt_id.div_const b).smul (hP k s (hIcc ▸ hs))
   have h1 := half_trace_inv_lGram_mul_lGramDeriv_le_sum_lRegularizedIndex S hS T
-    (lRegularizedCurve S T x Z) J W 0 htau ht halpha hA hjac hWd hJJ hJW hWW hnonneg hJ0
+    (lRegularizedCurve S D T x Z) J W 0 htau ht halpha hA hjac hWd hJJ hJW hWW hnonneg hJ0
     (fun k => by change (0 / b) • P k 0 = 0; rw [zero_div, zero_smul])
     (fun k => by rw [hWb k]; exact hspan k)
     (fun k l => by rw [hWb k, hWb l]; exact hON k l)
-  have hONb : ∀ i j, (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+  have hONb : ∀ i j, (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
       (P i b) (P j b) = if i = j then 1 else 0 := by
     rw [hbsq]
     exact hON
   have htrace := lRegularizedIndex_trace_linear_cutoff_zero (I := I) S hS T
-    (lRegularizedCurve S T x Z) P b hb (fun s hs => ht s (hIcc ▸ hs))
+    (lRegularizedCurve S D T x Z) P b hb (fun s hs => ht s (hIcc ▸ hs))
     (fun s hs => (halpha s (hIcc ▸ hs)).self_of_nhds) hP (fun i s hs => hDP i s hs) hONb
     hIint hRint
   have hint := lTraceInt_eq (I := I) S hS T x Z hb hbdom P hP hDP hONb hIint
-  have hRic : ∑ k, S.ricciAt (T - tau) (lRegularizedCurve S T x Z b) (vec2 (W k b) (W k b)) =
-      S.scalar (T - tau) (lRegularizedCurve S T x Z b) := by
-    let g := S.base.metric (T - tau)
-    let y := lRegularizedCurve S T x Z b
+  have hRic : ∑ k, S.ricciAt (T - tau) (lRegularizedCurve S D T x Z b) (vec2 (W k b) (W k b)) =
+      S.scalar (T - tau) (lRegularizedCurve S D T x Z b) := by
+    let g := S.metric (T - tau)
+    let y := lRegularizedCurve S D T x Z b
     calc ∑ k, S.ricciAt (T - tau) y (vec2 (W k b) (W k b)) =
           ∑ k, ricciTensor (I := I) g y (P k b) (P k b) := by
             refine Finset.sum_congr rfl fun k _ => ?_
@@ -383,10 +383,10 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
         (scalarCurv_eq_orthonormal_trace (I := I) g y (fun i ↦ P i b) hON).symm
       _ = S.scalar (T - tau) y := (metricScalar_eq_scal (I := I) g y).symm
   rw [hRic] at h1
-  have hsum : ∑ k, lRegularizedIndex S T (lRegularizedCurve S T x Z) (W k) (W k) 0 b =
+  have hsum : ∑ k, lRegularizedIndex S T (lRegularizedCurve S D T x Z) (W k) (W k) 0 b =
       (Module.finrank ℝ E : ℝ) / (2 * b) +
-        (-b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-          lK S T (lRegularizedCurve S T x Z) b / (2 * b ^ 2)) := by
+        (-b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+          lK S T (lRegularizedCurve S D T x Z) b / (2 * b ^ 2)) := by
     rw [← hint]
     exact htrace
   rw [hsum, hbsq] at h1

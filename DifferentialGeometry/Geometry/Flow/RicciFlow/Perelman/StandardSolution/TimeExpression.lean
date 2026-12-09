@@ -100,10 +100,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompleteSpace E]
 
-theorem CurvatureExpression.eval_ricci {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) :
-    ricci.eval S t x = metricRicciAt (S.base.metric t) x := by
-  have h := levi_civita_ricci_section_eq_riemann_trace (S.base.metric t)
+theorem CurvatureExpression.eval_ricci
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
+    ricci.eval S t x = metricRicciAt (S.metric t) x := by
+  have h := levi_civita_ricci_section_eq_riemann_trace (S.metric t)
   have hp := congrArg (fun F : Tensor02Section (I := I) (M := M) => F x) h
   exact hp.symm
 
@@ -149,11 +149,11 @@ private theorem trace_slot_component {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [hu, component0S_apply]
   ring
 
-theorem CurvatureExpression.eval_ricciAction {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) {s : ℕ} (A : CurvatureExpression s) (x : M) :
-    A.ricciAction.eval S t x = ricciTimeCorrection (S.base.metric t) (A.eval S t x) := by
+theorem CurvatureExpression.eval_ricciAction
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) {s : ℕ} (A : CurvatureExpression s) (x : M) :
+    A.ricciAction.eval S t x = ricciTimeCorrection (S.metric t) (A.eval S t x) := by
   classical
-  let g := S.base.metric t
+  let g := S.metric t
   let T := A.eval S t x
   let basis := Module.finBasis ℝ (TangentSpace I x)
   let B := basisInvMetric g x basis
@@ -194,19 +194,19 @@ theorem CurvatureExpression.eval_ricciAction {D : RealTimeInterval}
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 theorem covariantTimeDerivWithin_curvature_timeLeaf {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
-    covariantTimeDerivWithin S.base.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
+    covariantTimeDerivWithin S.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
       (CurvatureExpression.timeLeaf k).eval S (t : ℝ) x := by
   have he : (CurvatureExpression.timeLeaf k).eval S (t : ℝ) x =
-      metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+      metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + (CurvatureExpression.residual k).eval S (t : ℝ) x +
-      ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
-    change metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+      ricciTimeCorrection (S.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
+    change metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + (CurvatureExpression.residual k).eval S (t : ℝ) x +
       (CurvatureExpression.curvature k).ricciAction.eval S (t : ℝ) x = _
     exact congrArg (fun U : Tensor0SSpace (4 + k) I x =>
-      metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+      metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + (CurvatureExpression.residual k).eval S (t : ℝ) x + U)
       (CurvatureExpression.eval_ricciAction S (t : ℝ) (CurvatureExpression.curvature k) x)
   exact (covariantTimeDerivWithin_curvature_fixed_expression S hS k t x).trans he.symm
@@ -241,7 +241,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [CompleteSpace E] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 theorem CurvatureExpression.eval_differentiableWithinAt {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (t : RealTimeInterval.RegularTime D) {s : ℕ} (A : CurvatureExpression s) (x : M) :
     DifferentiableWithinAt ℝ (fun r => A.eval S r x) D.carrier (t : ℝ) := by
   have jet {q : ℕ} (F : ℝ → Tensor0SSpace q I x)
@@ -250,14 +250,14 @@ theorem CurvatureExpression.eval_differentiableWithinAt {D : RealTimeInterval}
     (tensor0SEvalCLM (I := I) v).hasFDerivAt.comp_hasDerivWithinAt (f := F) (t : ℝ)
       hF.hasDerivWithinAt
   have hRF (v w : TangentSpace I x) :
-      HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-        (-2 * ricciTensor (S.base.metric (t : ℝ)) x v w) D.carrier (t : ℝ) := by
+      HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+        (-2 * ricciTensor (S.metric (t : ℝ)) x v w) D.carrier (t : ℝ) := by
     have h := metric_derivWithin_eq_neg_two_ricci S hS t x v w
-    change HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-      (-2 * metricRicciAt (S.base.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
+    change HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+      (-2 * metricRicciAt (S.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
-  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S (t : ℝ) x
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionFamily.exists_orthonormal_basis_at S (t : ℝ) x
   induction A with
   | curvature k => exact (hasDerivWithinAt_curvature_canonical_residual S hS k t x).differentiableWithinAt
   | zero s => exact (hasDerivWithinAt_const (t : ℝ) D.carrier (0 : Tensor0SSpace s I x)).differentiableWithinAt
@@ -270,14 +270,14 @@ theorem CurvatureExpression.eval_differentiableWithinAt {D : RealTimeInterval}
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ)) e D.carrier (t : ℝ)
         (jet _ ih)).differentiableWithinAt
   | trace A ih =>
-      exact (hasDerivWithinAt_metricTrace S.base.metric (fun r => A.eval S r x)
+      exact (hasDerivWithinAt_metricTrace S.metric (fun r => A.eval S r x)
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ)) D.carrier (t : ℝ)
         basis horth hRF (jet _ ih)).differentiableWithinAt
 
 theorem CurvatureExpression.eval_timeDerivative {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (t : RealTimeInterval.RegularTime D) {s : ℕ} (A : CurvatureExpression s) (x : M) :
-    covariantTimeDerivWithin S.base.metric (fun r => A.eval S r x) D.carrier (t : ℝ) =
+    covariantTimeDerivWithin S.metric (fun r => A.eval S r x) D.carrier (t : ℝ) =
       A.timeDerivative.eval S (t : ℝ) x := by
   have hJ : UniqueDiffWithinAt ℝ D.carrier (t : ℝ) :=
     uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2)
@@ -287,28 +287,28 @@ theorem CurvatureExpression.eval_timeDerivative {D : RealTimeInterval}
     (tensor0SEvalCLM (I := I) v).hasFDerivAt.comp_hasDerivWithinAt
       (f := fun r => B.eval S r x) (t : ℝ) (B.eval_differentiableWithinAt S hS t x).hasDerivWithinAt
   have hRF (v w : TangentSpace I x) :
-      HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-        (-2 * ricciTensor (S.base.metric (t : ℝ)) x v w) D.carrier (t : ℝ) := by
+      HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+        (-2 * ricciTensor (S.metric (t : ℝ)) x v w) D.carrier (t : ℝ) := by
     have h := metric_derivWithin_eq_neg_two_ricci S hS t x v w
-    change HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-      (-2 * metricRicciAt (S.base.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
+    change HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+      (-2 * metricRicciAt (S.metric (t : ℝ)) x (vec2 v w)) D.carrier (t : ℝ) at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
-  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S (t : ℝ) x
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionFamily.exists_orthonormal_basis_at S (t : ℝ) x
   induction A with
   | curvature k => exact covariantTimeDerivWithin_curvature_timeLeaf S hS k t x
-  | zero s => exact covariantTimeDerivWithin_zero S.base.metric D.carrier (t : ℝ)
+  | zero s => exact covariantTimeDerivWithin_zero S.metric D.carrier (t : ℝ)
   | @add s A B ihA ihB =>
-      exact (covariantTimeDerivWithin_add S.base.metric (fun r => A.eval S r x)
+      exact (covariantTimeDerivWithin_add S.metric (fun r => A.eval S r x)
         (fun r => B.eval S r x) D.carrier (t : ℝ) hJ
         (A.eval_differentiableWithinAt S hS t x) (B.eval_differentiableWithinAt S hS t x)).trans
           (congrArg₂ (fun U V : Tensor0SSpace s I x => U + V) ihA ihB)
   | @smul s c A ih =>
-      exact (covariantTimeDerivWithin_const_smul S.base.metric (fun r => A.eval S r x) c
+      exact (covariantTimeDerivWithin_const_smul S.metric (fun r => A.eval S r x) c
         D.carrier (t : ℝ) hJ (A.eval_differentiableWithinAt S hS t x)).trans
           (congrArg (fun U : Tensor0SSpace s I x => c • U) ih)
   | @product s q A B ihA ihB =>
-      exact (covariantTimeDerivWithin_product S.base.metric
+      exact (covariantTimeDerivWithin_product S.metric
         (fun r => A.eval S r x) (fun r => B.eval S r x)
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ))
         (derivWithin (fun r => B.eval S r x) D.carrier (t : ℝ)) D.carrier (t : ℝ) hJ
@@ -317,33 +317,33 @@ theorem CurvatureExpression.eval_timeDerivative {D : RealTimeInterval}
             (productFun (F := E) (E := TangentSpace I) U (B.eval S (t : ℝ) x) : Tensor0SSpace (s + q) I x) +
               productFun (F := E) (E := TangentSpace I) (A.eval S (t : ℝ) x) V) ihA ihB)
   | @perm s s' e A ih =>
-      exact (covariantTimeDerivWithin_domDomCongr S.base.metric (fun r => A.eval S r x)
+      exact (covariantTimeDerivWithin_domDomCongr S.metric (fun r => A.eval S r x)
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ)) e D.carrier (t : ℝ) hJ (jet A)).trans
           (congrArg (fun U : Tensor0SSpace s I x => U.domDomCongr e) ih)
   | @trace s A ih =>
-      exact (covariantTimeDerivWithin_metricTrace S.base.metric (fun r => A.eval S r x)
+      exact (covariantTimeDerivWithin_metricTrace S.metric (fun r => A.eval S r x)
         (derivWithin (fun r => A.eval S r x) D.carrier (t : ℝ)) D.carrier (t : ℝ) hJ
         basis horth hRF (jet A)).trans
-          (congrArg (fun U : Tensor0SSpace (s + 2) I x => metricTraceFirstTwo0STensor (S.base.metric (t : ℝ)) U) ih)
+          (congrArg (fun U : Tensor0SSpace (s + 2) I x => metricTraceFirstTwo0STensor (S.metric (t : ℝ)) U) ih)
 
 theorem CurvatureExpression.eval_timeIter {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s : ℕ} (A : CurvatureExpression s) (b : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
-    iteratedCovariantTimeDerivWithin S.base.metric (fun r => A.eval S r x) D.carrier b (t : ℝ) =
+    iteratedCovariantTimeDerivWithin S.metric (fun r => A.eval S r x) D.carrier b (t : ℝ) =
       (A.timeIter b).eval S (t : ℝ) x := by
   induction b generalizing t with
   | zero => rfl
   | succ b ih =>
-      let U := iteratedCovariantTimeDerivWithin S.base.metric (fun r => A.eval S r x) D.carrier b
+      let U := iteratedCovariantTimeDerivWithin S.metric (fun r => A.eval S r x) D.carrier b
       let V := fun r => (A.timeIter b).eval S r x
       have he : U =ᶠ[𝓝 (t : ℝ)] V := by
         filter_upwards [D.regular_isOpen.mem_nhds t.2] with r hr
         exact ih ⟨r, hr⟩
       have hd : derivWithin U D.carrier (t : ℝ) = derivWithin V D.carrier (t : ℝ) :=
         he.derivWithin_eq_of_nhds
-      have hc : covariantTimeDerivWithin S.base.metric U D.carrier (t : ℝ) =
-          covariantTimeDerivWithin S.base.metric V D.carrier (t : ℝ) :=
-        congrArg₂ (fun W Z : Tensor0SSpace s I x => W + ricciTimeCorrection (S.base.metric (t : ℝ)) Z)
+      have hc : covariantTimeDerivWithin S.metric U D.carrier (t : ℝ) =
+          covariantTimeDerivWithin S.metric V D.carrier (t : ℝ) :=
+        congrArg₂ (fun W Z : Tensor0SSpace s I x => W + ricciTimeCorrection (S.metric (t : ℝ)) Z)
           hd (ih t)
       exact hc.trans ((A.timeIter b).eval_timeDerivative S hS t x)
 end DifferentialGeometry.RicciFlow

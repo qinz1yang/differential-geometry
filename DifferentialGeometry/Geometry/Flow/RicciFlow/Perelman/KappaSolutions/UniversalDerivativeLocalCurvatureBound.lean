@@ -49,7 +49,7 @@ def KLimLocalCurvatureBound (kappa : ℝ) : Prop :=
     ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
       KLim (I := I) kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A →
           ∀ t : ℝ, t ≤ 0 →
             (0 ≤ F.S.scalar t y ∧ F.S.scalar t y ≤ C A) ∧
@@ -68,9 +68,9 @@ theorem exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, 0 ≤ A → ∀ s : ℝ, s ≤ 0 → ∀ m : ℕ, ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A →
-          curvDerivNorm (I := I) m (F.S.base.metric s) y ≤
+          curvDerivNorm (I := I) m (F.S.metric s) y ≤
             shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   obtain ⟨C, hC, hbound⟩ := h
   refine ⟨fun A => 2 * C (A + 1), fun A => mul_pos (by norm_num) (hC (A + 1)), ?_⟩
@@ -85,18 +85,18 @@ theorem exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
   have hspan : s - (s - 1) = 1 := by ring
   have hacar : s - 1 ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using ha
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric (s - 1)) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (s - 1)) :=
     ⟨MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
       (hK.complete (s - 1) hacar)⟩
   have hball : IsCompact {z : F.M |
-      riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K)} := by
     rw [houter]
     exact hcomplete.closedEBall_isCompact y 1
   have hcurv : ∀ q ∈ Set.Icc (s - 1) s, ∀ z : F.M,
-      riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 (F.S.base.metric q) z ≤ K ^ 2 := by
+          curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
     intro q hq z hz
     rw [houter] at hz
     have hterminal := klim_buffered_ball_subset F hK ha hA zero_le_one
@@ -112,14 +112,14 @@ theorem exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
   have hregular : Set.Ico (s - 1) s ⊆ D.regular := by
     intro q hq
     simpa only [hK.regular_eq, Set.mem_Iio] using hq.2.trans_le hs
-  have hcenter : riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y y ≤
+  have hcenter : riemannianEDistOf (I := I) (F.S.metric (s - 1)) y y ≤
       ENNReal.ofReal (Real.sqrt K / (2 * Real.sqrt K)) :=
-    (riemannianEDistOf_self (I := I) (F.S.base.metric (s - 1)) y).le.trans bot_le
+    (riemannianEDistOf_self (I := I) (F.S.metric (s - 1)) y).le.trans bot_le
   have hb := shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
     hK.dimension_ge_two (a := s - 1) (b := s) (K := K) (R := Real.sqrt K)
     (by linarith) hKpos hsqrt hcarrier hregular y hball hcurv
     m s ⟨by linarith, le_rfl⟩ y hcenter
-  change curvDerivNorm (I := I) m (F.S.base.metric s) y ≤
+  change curvDerivNorm (I := I) m (F.S.metric s) y ≤
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
@@ -130,9 +130,9 @@ theorem exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ t : ℝ, t ≤ 0 → ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤ ENNReal.ofReal A →
-          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
-          mixedCurvatureNorm F.S p q t y ≤ C := by
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤ ENNReal.ofReal A →
+          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+          mixedCurvatureNorm F.S D p q t y ≤ C := by
   classical
   obtain ⟨K, _, hspatial⟩ :=
     exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound hdim kappa h
@@ -143,12 +143,12 @@ theorem exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
   intro D F hK hbase t ht y hy
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hdim_y : Module.finrank ℝ (TangentSpace I y) = 3 := hdim
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (F.S.base.metric t) y hdim_y
-  have hON : ∀ i j, (F.S.base.metric t).inner y (basis i) (basis j) =
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (F.S.metric t) y hdim_y
+  have hON : ∀ i j, (F.S.metric t).inner y (basis i) (basis j) =
       if i = j then 1 else 0 := horth
   have hactual : DifferentiableWithinAt ℝ
-        (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S p q t y) slots =
+        (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S D p q t y) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
     rcases lt_or_eq_of_le ht with htneg | rfl
     · have htr : t ∈ D.regular := by simpa only [hK.regular_eq, Set.mem_Iio] using htneg
@@ -162,7 +162,7 @@ theorem exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
         (fun j s hs => hP j F.S F.isSolution s (hreg hs) y basis) q
   refine ⟨hactual.1, ?_⟩
   have hbound := norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
-    (mixedCurvatureTensor F.S p q t y) hactual.2 B
+    (mixedCurvatureTensor F.S D p q t y) hactual.2 B
     (fun j _ => hspatial D F hK hbase A hA t ht j y hy)
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
@@ -178,7 +178,7 @@ theorem ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBoun
     {kappa : ℝ} (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (hP : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P) (p q : ℕ) {t : ℝ} (ht : t ≤ 0) :
     DifferentiableWithinAt ℝ
-      (fun s : ℝ => mixedCurvatureTensor P.S p q s P.basepoint) (Set.Iic 0) t := by
+      (fun s : ℝ => mixedCurvatureTensor P.S ancientTimeInterval p q s P.basepoint) (Set.Iic 0) t := by
   obtain ⟨C, hC, hrm⟩ := ancientKappa_rmNormSqBounded P Topology.Manifold.finrank_threeSpace_eq_three hP
   have hCnn : 0 ≤ C := (hC (0 : ℝ) (by simp) P.basepoint).1.trans
     (hC (0 : ℝ) (by simp) P.basepoint).2
@@ -203,7 +203,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a 
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
         ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
-          mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
+          mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
   obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound_of_localCurvatureBound
     (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b h
   refine ⟨C, hC, ?_⟩
@@ -224,7 +224,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round_of_localCurvatureBound (a 
   have hnorm := (hbound ancientTimeInterval (universalNormalizedFlow F hF ht x) hG hbase
     0 le_rfl (universalNormalizedFlow F hF ht x).basepoint
     (by simp [riemannianEDistOf_self])).2
-  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
+  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) a b 0 x ≤ C :=
     hnorm
   have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x
@@ -263,7 +263,7 @@ theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
       ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C := by
+        ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   obtain ⟨C, hC, hU⟩ :=
     exists_universal_mixed_jet_bound_of_localCurvatureBound.{u} a b hround h hgap
@@ -271,10 +271,10 @@ theorem exists_kappa_universal_derivatives_of_localCurvatureBound (a b : ℕ)
   intro kappa _ P hP hbase J
   have hdiff : ∀ (q : ℕ) (t : ℝ), t ≤ 0 →
       DifferentiableWithinAt ℝ
-        (fun s : ℝ => mixedCurvatureTensor P.S a q s P.basepoint) (Set.Iic 0) t :=
+        (fun s : ℝ => mixedCurvatureTensor P.S ancientTimeInterval a q s P.basepoint) (Set.Iic 0) t :=
     fun q t ht =>
       ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBounded P hP a q ht
-  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S a b 0 P.basepoint :=
+  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint :=
     mixedCurvatureJet_norm_eq P.S J a P.basepoint hdiff b le_rfl
   have hjet := hU kappa P hP 0 le_rfl P.basepoint
   have hscalar : P.S.scalar 0 P.basepoint = 1 := hbase
@@ -289,15 +289,15 @@ theorem exists_kappa_universal_derivatives_of_roundMixedJetBound (a b : ℕ) {C�
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P →
         IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P →
         PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C := by
+        ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C := by
   refine ⟨max C₁ 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
   intro kappa _ P hP hroundP hbase J
   have hdiff : ∀ (q : ℕ) (t : ℝ), t ≤ 0 →
       DifferentiableWithinAt ℝ
-        (fun s : ℝ => mixedCurvatureTensor P.S a q s P.basepoint) (Set.Iic 0) t :=
+        (fun s : ℝ => mixedCurvatureTensor P.S ancientTimeInterval a q s P.basepoint) (Set.Iic 0) t :=
     fun q t ht =>
       ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBounded P hP a q ht
-  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S a b 0 P.basepoint :=
+  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint :=
     mixedCurvatureJet_norm_eq P.S J a P.basepoint hdiff b le_rfl
   have hjet := hround kappa P hP hroundP 0 le_rfl P.basepoint
   have hscalar : P.S.scalar 0 P.basepoint = 1 := hbase

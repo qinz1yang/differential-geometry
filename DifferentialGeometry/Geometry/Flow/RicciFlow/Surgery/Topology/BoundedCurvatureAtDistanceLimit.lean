@@ -44,7 +44,7 @@ private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
@@ -193,7 +193,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
     let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
     let L := fun i => (A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount));
-    ∀ (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    ∀ (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount)),
     (∀ i, (H i).horizon < time i) →
     ∀ (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ), (∀ i, 0 < q i) →
@@ -210,7 +210,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_
       q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
-            Real.sqrt (((G i).flow.base.metric t).inner y v v)) →
+            Real.sqrt (((G i).flow.metric t).inner y v v)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val),
     (∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val) →
     ∀ θ₀ : ℝ, 0 < θ₀ →
@@ -406,7 +406,7 @@ theorem RetainedCoreHistory.noncollapsedBefore_closedPrefix_of_terminalNoncollap
     (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {κ ρ t₀ t : ℝ} (hnc : H.TerminalNoncollapsedBefore hend G hG κ ρ t₀)
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) (ht₀ : t ≤ t₀) :

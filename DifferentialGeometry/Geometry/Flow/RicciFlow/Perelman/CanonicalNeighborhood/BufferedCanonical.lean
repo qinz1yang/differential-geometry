@@ -28,64 +28,64 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-structure BufferedCanonical (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure BufferedCanonical (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (alpha C H : ℝ) (x : M) (t : ℝ) where
   tolerance : ℝ
   tolerance_pos : 0 < tolerance
   tolerance_lt : tolerance < alpha
-  witness : CanonicalWitness S tolerance C C x t
+  witness : CanonicalWitness S D tolerance C C x t
   a : ℝ
   b : ℝ
   margin : ℝ
   a_pos : 0 < a
   margin_pos : 0 < margin
   radial_margin : b ≤ (2 - margin) * a
-  inner_ball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ witness.domain.carrier
-  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b
+  inner_ball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ witness.domain.carrier
+  outer_ball : witness.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b
   scalar_reserve : ∀ y ∈ witness.domain.carrier,
     C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x
   rm_reserve : ∀ y ∈ witness.domain.carrier,
     Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x
   volume_reserve : witness.alternative.requiresVolume →
     ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) witness.domain.carrier
-  cap_collar : ∀ cap : LocalCap S tolerance x t witness.domain.carrier,
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) witness.domain.carrier
+  cap_collar : ∀ cap : LocalCap S D tolerance x t witness.domain.carrier,
     (∃ hdepth : ∀ y ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
       witness.alternative = CanonicalAlternative.cap cap hdepth) →
-    ∃ (v : M) (neck : StrongNeck S alpha v t),
+    ∃ (v : M) (neck : StrongNeck S D alpha v t),
       v ∈ cap.tube ∧ C⁻¹ * S.scalar t x ≤ S.scalar t v ∧ S.scalar t v ≤ C * S.scalar t x ∧
       (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-        H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
+        H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
       (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
         ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
+          Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
 
 theorem CanonicalWitness.exists_bufferedCanonical_with_witness
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
-    (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
-    (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
+    (W : CanonicalWitness S D tolerance C1 C2 x t) (htol : tolerance < alpha)
+    (hcap : ∀ cap : LocalCap S D tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
-      ∃ (v : M) (neck : StrongNeck S alpha v t),
+      ∃ (v : M) (neck : StrongNeck S D alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            Geometry.Metric.metricDistance (S.base.metric t) y z ≤
+            Geometry.Metric.metricDistance (S.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
-    ∃ B : BufferedCanonical S alpha (max C1 C2 + 1) H x t,
+    ∃ B : BufferedCanonical S D alpha (max C1 C2 + 1) H x t,
       B.tolerance = tolerance ∧ HEq B.witness
         (W.enlargeConstants
           (show C1 ≤ max C1 C2 + 1 by linarith [le_max_left C1 C2])
           (show C2 ≤ max C1 C2 + 1 by linarith [le_max_right C1 C2])) := by
   obtain ⟨hC, hC1, hC2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
-  let W' : CanonicalWitness S tolerance (max C1 C2 + 1) (max C1 C2 + 1) x t :=
+  let W' : CanonicalWitness S D tolerance (max C1 C2 + 1) (max C1 C2 + 1) x t :=
     W.enlargeConstants hC1.le hC2.le
   obtain ⟨a, b, margin, ha, har, hm, hbm, hinner, houter⟩ := W'.exists_radial_reserve
   refine ⟨{ tolerance := tolerance
@@ -129,24 +129,24 @@ theorem CanonicalWitness.exists_bufferedCanonical_with_witness
   exact hcap cap ⟨hdepth, halteq'⟩
 
 theorem CanonicalWitness.exists_bufferedCanonical
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {tolerance C1 C2 alpha H : ℝ}
-    (W : CanonicalWitness S tolerance C1 C2 x t) (htol : tolerance < alpha)
-    (hcap : ∀ cap : LocalCap S tolerance x t W.domain.carrier,
+    (W : CanonicalWitness S D tolerance C1 C2 x t) (htol : tolerance < alpha)
+    (hcap : ∀ cap : LocalCap S D tolerance x t W.domain.carrier,
       (∃ hdepth : ∀ y ∈ cap.tube,
-          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
+          10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
         W.alternative = CanonicalAlternative.cap cap hdepth) →
-      ∃ (v : M) (neck : StrongNeck S alpha v t),
+      ∃ (v : M) (neck : StrongNeck S D alpha v t),
         v ∈ cap.tube ∧
         (max C1 C2 + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
         S.scalar t v ≤ (max C1 C2 + 1) * S.scalar t x ∧
         (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
+          H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-            Geometry.Metric.metricDistance (S.base.metric t) y z ≤
+            Geometry.Metric.metricDistance (S.metric t) y z ≤
               (max C1 C2 + 1) / Real.sqrt (S.scalar t x))) :
-    Nonempty (BufferedCanonical S alpha (max C1 C2 + 1) H x t) := by
+    Nonempty (BufferedCanonical S D alpha (max C1 C2 + 1) H x t) := by
   obtain ⟨B, _, _⟩ := W.exists_bufferedCanonical_with_witness htol hcap
   exact ⟨B⟩
 
@@ -164,15 +164,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps A C alpha H : ℝ} {p : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_neck
-    (K : CanonicalWitness S eps A C p t) (heps : eps < alpha)
-    (nk : LocalNeck S eps p t K.domain.carrier) (hneck : K.alternative = CanonicalAlternative.neck nk) :
-    ∃ B : BufferedCanonical S alpha (max A C + 1) H p t,
+    (K : CanonicalWitness S D eps A C p t) (heps : eps < alpha)
+    (nk : LocalNeck S D eps p t K.domain.carrier) (hneck : K.alternative = CanonicalAlternative.neck nk) :
+    ∃ B : BufferedCanonical S D alpha (max A C + 1) H p t,
       B.tolerance = eps ∧ B.witness.domain = K.domain ∧ B.witness.radius = K.radius ∧
-      ∃ nk' : LocalNeck S B.tolerance p t B.witness.domain.carrier,
+      ∃ nk' : LocalNeck S D B.tolerance p t B.witness.domain.carrier,
         B.witness.alternative = CanonicalAlternative.neck nk' ∧ HEq nk' nk := by
   obtain ⟨_hC, hA, hC', hscalar, hrm, hvolume⟩ := K.strict_curvature_volume_reserves
   let K' := K.enlargeConstants hA.le hC'.le
@@ -181,7 +181,7 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_neck
     rw [hneck]
     rfl
   obtain ⟨a, b, margin, ha, _har, hm, hab, hinner, houter⟩ := K'.exists_radial_reserve
-  let B : BufferedCanonical S alpha (max A C + 1) H p t := {
+  let B : BufferedCanonical S D alpha (max A C + 1) H p t := {
     tolerance := eps
     tolerance_pos := K.eps_pos
     tolerance_lt := heps
@@ -206,10 +206,10 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_neck
   exact ⟨B, rfl, rfl, rfl, nk, halt, HEq.rfl⟩
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_positive
-    (K : CanonicalWitness S eps A C p t) (heps : eps < alpha)
+    (K : CanonicalWitness S D eps A C p t) (heps : eps < alpha)
     (hpositive : ∃ whole data sec,
       K.alternative = CanonicalAlternative.positive whole data sec) :
-    ∃ B : BufferedCanonical S alpha (max A C + 1) H p t,
+    ∃ B : BufferedCanonical S D alpha (max A C + 1) H p t,
       B.tolerance = eps ∧ B.witness.domain = K.domain ∧ B.witness.radius = K.radius ∧
       ∃ whole data sec,
         B.witness.alternative = CanonicalAlternative.positive whole data sec := by
@@ -223,7 +223,7 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_positive
     exact ⟨whole, data, _, rfl⟩
   obtain ⟨whole', data', sec', halt⟩ := hpositive'
   obtain ⟨a, b, margin, ha, _har, hm, hab, hinner, houter⟩ := K'.exists_radial_reserve
-  let B : BufferedCanonical S alpha (max A C + 1) H p t := {
+  let B : BufferedCanonical S D alpha (max A C + 1) H p t := {
     tolerance := eps
     tolerance_pos := K.eps_pos
     tolerance_lt := heps

@@ -252,7 +252,7 @@ theorem stageMetric_scalarLowerBarrier_of_cutoff_records
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at ht
     by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
     · have hmetric : H.stageMetric (Fin.last H.eventCount) t =
-          (H.finalSlab hfin).flow.base.metric t := by
+          (H.finalSlab hfin).flow.metric t := by
         simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hfin]
       rw [hmetric]
       exact closedSlab_scalarLowerBarrier_le hfin (H.time_nonneg _) hc (H.finalSlab hfin)
@@ -266,7 +266,7 @@ theorem stageMetric_scalarLowerBarrier_of_cutoff_records
       exact hstage _ x
   | cast i =>
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at ht
-    have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
+    have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.metric t := by
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rw [hmetric]
     exact incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming

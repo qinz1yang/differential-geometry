@@ -118,7 +118,7 @@ def IncomingBackwardNeck.monoDelta (B : IncomingBackwardNeck H i N r)
       (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := incl x)
     have hmd' := hincl.contMDiff.mdifferentiableAt
       (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := x)
-    change _ = _ * ((H.event j).incoming.flow.base.metric _).inner _
+    change _ = _ * ((H.event j).incoming.flow.metric _).inner _
       (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ incl) x V)
       (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ incl) x W)
     rw [mfderiv_comp_apply x hmd hmd' V, mfderiv_comp_apply x hmd hmd' W]

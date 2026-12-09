@@ -27,14 +27,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
     (H : RealizedFiniteHorn X) (x : H.space) :
-    Tendsto (fun i => metricScalarAt ((X.term (H.subseq i)).S.base.metric 0) (H.maps i x))
+    Tendsto (fun i => metricScalarAt ((X.term (H.subseq i)).S.metric 0) (H.maps i x))
       atTop (nhds (metricScalarAt H.metric x)) := by
   let _ : LocallyCompactSpace H.space := ChartedSpace.locallyCompactSpace ThreeSpace H.space
   obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
   obtain ⟨U, hUK, hUopen, hxU⟩ := mem_nhds_iff.1 hxK
   let V : TopologicalSpace.Opens H.space := ⟨U, hUopen⟩
   apply Geometry.Metric.Comparison.tendsto_metricScalarAt_of_comparisons (fun _ => H.metric)
-    (fun i _ => (X.term (H.subseq i)).S.base.metric 0) H.maps V
+    (fun i _ => (X.term (H.subseq i)).S.metric 0) H.maps V
     (s := 0) (times := {0}) (by simp) (order := 2) le_rfl hxU
   · filter_upwards [H.convergence K hK 2 1 one_pos] with i hi
     exact hUK.trans hi.1
@@ -65,15 +65,15 @@ theorem RealizedFiniteHorn.exists_center_scalar_threshold
     (hQ : ∀ n, 0 < metricScalarAt H.metric (x n)) (error : ℕ → ℝ)
     (herror : ∀ n, 0 < error n) :
     ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-      |metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n)) /
+      |metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n)) /
         metricScalarAt H.metric (x n) - 1| < error n := by
   have hconv (n : ℕ) : Tendsto
-      (fun j => metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n)) /
+      (fun j => metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n)) /
         metricScalarAt H.metric (x n)) atTop (𝓝 1) := by
     simpa only [div_self (hQ n).ne'] using (H.scalar_tendsto (x n)).div_const
       (metricScalarAt H.metric (x n))
   have hbound : ∀ n, ∃ threshold : ℕ, ∀ j, threshold ≤ j →
-      |metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n)) /
+      |metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n)) /
         metricScalarAt H.metric (x n) - 1| < error n := by
     intro n
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (hconv n) (error n) (herror n)

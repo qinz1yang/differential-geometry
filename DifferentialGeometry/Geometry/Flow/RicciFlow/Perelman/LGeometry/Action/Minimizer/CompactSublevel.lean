@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_ge_of_scalar_lower_on_interior
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b v B : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbv : b ≤ v) (hB : 0 ≤ B)
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b) :
@@ -37,21 +37,21 @@ theorem lRegularizedAction_ge_of_scalar_lower_on_interior
     (sq_le_sq₀ (ha.trans hs.1.le) (ha.trans (hab.trans hbv))).mpr (hs.2.le.trans hbv)
   have hsc := mul_le_mul_of_nonneg_left (hscalar s hs) (by positivity : 0 ≤ 2 * s ^ 2)
   have hsq := mul_le_mul_of_nonneg_left hs2 (by positivity : 0 ≤ 2 * B)
-  have hkin := metric_inner_self_nonneg (S.base.metric (T - s ^ 2)) (α s) (lVelocity α s)
+  have hkin := metric_inner_self_nonneg (S.metric (T - s ^ 2)) (α s) (lVelocity α s)
   dsimp only [C, lRegularizedLagrangian]
   nlinarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_subinterval_separation
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b c d v μ B r : ℝ} (ha : 0 ≤ a) (hac : a ≤ c) (hcd : c < d)
     (hdb : d ≤ b) (hbv : b ≤ v) (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (g : SmoothRiemannianMetric I M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a b))
     (hmetric : ∀ s ∈ Ioo c d,
       μ * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
@@ -86,7 +86,7 @@ theorem lRegularizedAction_ge_of_subinterval_separation
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_leaves_closed_set
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b v μ B r : ℝ} (ha : 0 ≤ a) (hbv : b ≤ v)
     (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsClosed K)
@@ -94,7 +94,7 @@ theorem lRegularizedAction_ge_of_leaves_closed_set
     (hstart : α a ∈ interior K)
     (hmetric : ∀ s ∈ Ioo a b, α s ∈ K →
       μ * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
@@ -112,7 +112,7 @@ theorem lRegularizedAction_ge_of_leaves_closed_set
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_enters_closed_set
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b v μ B r : ℝ} (ha : 0 ≤ a) (hbv : b ≤ v)
     (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsClosed K)
@@ -120,7 +120,7 @@ theorem lRegularizedAction_ge_of_enters_closed_set
     (hend : α b ∈ interior K)
     (hmetric : ∀ s ∈ Ioo a b, α s ∈ K →
       μ * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
@@ -136,7 +136,7 @@ theorem lRegularizedAction_ge_of_enters_closed_set
   exact hmetric s ⟨lt_of_le_of_lt ht.1.le hs.1, hs.2⟩ (hstay ⟨hs.1.le, hs.2.le⟩)
 
 theorem lRegularizedAction_prefix_le_of_action_le
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a d b v A B : ℝ} (ha : 0 ≤ a) (had : a ≤ d) (hdb : d ≤ b) (hbv : b ≤ v)
     (hB : 0 ≤ B)
     (hscalar : ∀ t ∈ Ioo d b, -B ≤ S.scalar (T - t ^ 2) (α t))
@@ -172,7 +172,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem action_lower_on_compact_range
-    (S : SolutionOn (I := I) (M := M) D) (T a b C : ℝ) (hab : a ≤ b)
+    (S : SolutionFamily (I := I) (M := M)) (T a b C : ℝ) (hab : a ≤ b)
     (Q : Set M) (hpot : ∀ r ∈ Icc a b, ∀ z ∈ Q, C ≤ 2 * r ^ 2 * S.scalar (T - r ^ 2) z)
     (γ : ℝ → M) (hQ : MapsTo γ (Icc a b) Q)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b) :
@@ -180,20 +180,20 @@ private theorem action_lower_on_compact_range
   have hh := intervalIntegral.integral_mono_on hab (intervalIntegrable_const (c := C)) hint
     (fun r hr => (hpot r hr (γ r) (hQ hr)).trans (by
       change _ ≤ (1 / 2 : ℝ) * _ + _
-      have hkin := metric_inner_self_nonneg (S.base.metric (T - r ^ 2)) (γ r) (lVelocity γ r)
+      have hkin := metric_inner_self_nonneg (S.metric (T - r ^ 2)) (γ r) (lVelocity γ r)
       linarith))
   simpa only [intervalIntegral.integral_const, smul_eq_mul, mul_comm, lRegularizedAction] using hh
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_to_closed_set_of_compact_action_sublevel_of_spatial_derivatives [TopologicalSpace.MetrizableSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a < b)
     (U : Set ℝ) (hU : U ⊆ D.carrier)
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -240,7 +240,7 @@ theorem exists_lRegularizedMinC1_to_closed_set_of_compact_action_sublevel_of_spa
   let J : Set ℝ := (fun r : ℝ => T - r ^ 2) '' Icc a b
   have hJ : IsCompact J := isCompact_Icc.image (continuous_const.sub (continuous_id.pow 2))
   have hJD : J ⊆ D.carrier := by rintro _ ⟨r, hr, rfl⟩; exact hcarrier r hr
-  let gRef := S.base.metric (T - a ^ 2)
+  let gRef := S.metric (T - a ^ 2)
   obtain ⟨c, hc, hmetric⟩ := hS.smoothMetric.metric_lower_on_compact_time hJ hJD hQ gRef
   let B := 2 * (A₀ - C * (b - a)) / c
   have henergy (n : ℕ) : curveEnergy gRef (α n) a b ≤ B := by
@@ -310,13 +310,13 @@ theorem exists_lRegularizedMinC1_to_closed_set_of_compact_action_sublevel_of_spa
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel_of_spatial_derivatives [TopologicalSpace.MetrizableSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a < b)
     (U : Set ℝ) (hU : U ⊆ D.carrier)
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -340,13 +340,13 @@ theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel_of_spa
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_of_compact_action_sublevel_of_spatial_derivatives [TopologicalSpace.MetrizableSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a < b)
     (U : Set ℝ) (hU : U ⊆ D.carrier)
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -372,7 +372,7 @@ theorem exists_lRegularizedMinC1_of_compact_action_sublevel_of_spatial_derivativ
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel [TopologicalSpace.MetrizableSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a < b)
     (hreg : ∀ r ∈ Icc a b, T - r ^ 2 ∈ D.regular)
     (x : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 α₀)
@@ -390,7 +390,7 @@ theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel [Topol
     ?_ ?_ x α₀ hα₀ hstart Q hQ hconf
   · intro p
     exact ((chartGramOp_smooth hS.smoothMetric p (K := interior (extChartAt I p).target) Subset.rfl).fderiv_snd
-      (G := fun t y => chartGramOp (I := I) S.family p (t, y)) isOpen_interior (m := 0) (by simp)).continuousOn
+      (G := fun t y => chartGramOp (I := I) (S.family D) p (t, y)) isOpen_interior (m := 0) (by simp)).continuousOn
   · intro p
     exact ((chartScalFun_smooth S hS p).fderiv_snd
       (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
@@ -399,7 +399,7 @@ theorem exists_lRegularizedMinC1_free_endpoint_of_compact_action_sublevel [Topol
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_of_compact_action_sublevel [TopologicalSpace.MetrizableSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a < b)
     (hreg : ∀ r ∈ Icc a b, T - r ^ 2 ∈ D.regular)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 α₀)
@@ -417,7 +417,7 @@ theorem exists_lRegularizedMinC1_of_compact_action_sublevel [TopologicalSpace.Me
     ?_ ?_ x y α₀ hα₀ hstart hend Q hQ hconf
   · intro p
     exact ((chartGramOp_smooth hS.smoothMetric p (K := interior (extChartAt I p).target) Subset.rfl).fderiv_snd
-      (G := fun t y => chartGramOp (I := I) S.family p (t, y)) isOpen_interior (m := 0) (by simp)).continuousOn
+      (G := fun t y => chartGramOp (I := I) (S.family D) p (t, y)) isOpen_interior (m := 0) (by simp)).continuousOn
   · intro p
     exact ((chartScalFun_smooth S hS p).fderiv_snd
       (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
@@ -443,7 +443,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedMinC1_of_action_lt_frontier_barrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b v μ B r : ℝ} (ha : 0 ≤ a) (hab : a < b) (hbv : b ≤ v)
     (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (hreg : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.regular)
@@ -452,7 +452,7 @@ theorem exists_lRegularizedMinC1_of_action_lt_frontier_barrier
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K)
     (hxK : x ∈ interior K)
     (hmetric : ∀ t ∈ Ioo a b, ∀ z ∈ K, ∀ w : TangentSpace I z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ t ∈ Ioo a b, ∀ z : M, -B ≤ S.scalar (T - t ^ 2) z)
     (hfront : ∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf g x z)
     (hseed : lRegularizedAction S T α₀ a b < μ * r ^ 2 / (2 * (b - a)) - 2 * B * v ^ 2 * (b - a)) :
@@ -496,7 +496,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_compact_ball_lRegularizedMinC1_of_action_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b v : ℝ} (ha : 0 ≤ a) (hab : a < b) (hbv : b ≤ v)
     (hreg : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.regular)
     (x : M) (g : SmoothRiemannianMetric I M) {U : Set M} (hU : U ∈ 𝓝 x) :

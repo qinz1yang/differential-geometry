@@ -47,7 +47,7 @@ private theorem lowerSemicontinuous_lCost_of_ancient
   have hnonneg (alpha : ℝ → F.M) : 0 ≤ lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) := by
     apply intervalIntegral.integral_nonneg (Real.sqrt_nonneg tau)
     intro s hs
-    change 0 ≤ (1 / 2 : ℝ) * (F.S.base.metric (0 - s ^ 2)).inner (alpha s)
+    change 0 ≤ (1 / 2 : ℝ) * (F.S.metric (0 - s ^ 2)).inner (alpha s)
       (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
       2 * s ^ 2 * F.S.scalar (0 - s ^ 2) (alpha s)
     exact add_nonneg (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha s))

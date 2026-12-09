@@ -34,7 +34,7 @@ theorem edist_stage_eq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = i.castSucc) (τ : ℝ) (pm qm : (H.stage m).Carrier)
     (pS qS : (H.stage i.castSucc).Carrier) (hp : HEq pm pS) (hq : HEq qm qS) :
     riemannianEDistOf (H.stageMetric m τ) pm qm =
-      riemannianEDistOf ((H.event i).incoming.flow.base.metric τ) pS qS := by
+      riemannianEDistOf ((H.event i).incoming.flow.metric τ) pS qS := by
   subst hm
   obtain rfl := eq_of_heq hp
   obtain rfl := eq_of_heq hq
@@ -44,10 +44,10 @@ theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ}
     (S : P.IncomingSlab a b) {v Rn A A' Dd D' C₁ e : ℝ} (hv : v ∈ Ico a b) (hRn : 1 ≤ Rn)
     (hA : A + 1 ≤ A') (hD : 0 < Dd) (hD' : Dd + 1 ≤ D') (he : 0 < e) (z : P.Carrier)
     (hbound : ∀ τ, v < τ → τ < v + e → τ < b → S.flow.scalar τ z ≤ A' * Rn → ∀ x : P.Carrier,
-      riemannianEDistOf (S.flow.base.metric τ) z x < ENNReal.ofReal (D' / Real.sqrt Rn) →
+      riemannianEDistOf (S.flow.metric τ) z x < ENNReal.ofReal (D' / Real.sqrt Rn) →
       S.flow.scalar τ x ≤ C₁ * Rn)
     (x : P.Carrier) (hz : S.flow.scalar v z ≤ A * Rn)
-    (hzx : riemannianEDistOf (S.flow.base.metric v) z x < ENNReal.ofReal (Dd / Real.sqrt Rn)) :
+    (hzx : riemannianEDistOf (S.flow.metric v) z x < ENNReal.ofReal (Dd / Real.sqrt Rn)) :
     S.flow.scalar v x ≤ (C₁ + 1) * Rn := by
   set ζ : ℝ := min 1 (1 / Dd) with hζdef
   have hζ : 0 < ζ := lt_min one_pos (by positivity)
@@ -67,9 +67,9 @@ theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ}
     rw [abs_le] at h
     nlinarith
   have hball := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
-    (S.flow.base.metric v) (S.flow.base.metric τ) z (r := Dd / Real.sqrt Rn)
+    (S.flow.metric v) (S.flow.metric τ) z (r := Dd / Real.sqrt Rn)
     (by linarith : (0 : ℝ) < 1 + ζ) (fun q _ w => (hclose τ hτmem v hvmem q).2.2 w)
-  have hx : x ∈ riemannianBallOf (S.flow.base.metric τ) z
+  have hx : x ∈ riemannianBallOf (S.flow.metric τ) z
       (Real.sqrt (1 + ζ) * (Dd / Real.sqrt Rn)) := hball hzx
   have hrad : Real.sqrt (1 + ζ) * (Dd / Real.sqrt Rn) ≤ D' / Real.sqrt Rn := by
     rw [← mul_div_assoc]
@@ -206,7 +206,7 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open :
       (cast_heq _ _).symm
     have hzA : ((Kh n).event i).incoming.flow.scalar v zS ≤ max A 1 * R n :=
       (scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
-    have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.base.metric v) zS xS <
+    have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.metric v) zS xS <
         ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
       (edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n

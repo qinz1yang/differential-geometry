@@ -89,7 +89,7 @@ theorem dist_trace_boot (H : ObservedHistory.{u})
       (hjt : j ≤ H.activeStage t) (b : ℝ) (hbt : b ≤ t)
       (G : (H.stage j).IncomingSlab (H.time j) b) (L : G.TerminalLimitMetric)
       (hactive : ∀ v : Icc (0 : ℝ) H.horizon, H.time j ≤ v.val → v.val < b → H.activeStage v = j)
-      (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.base.metric v)
+      (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.metric v)
       (xm ym : G.terminalRegularOpen) (hxm : xm.val = X.point j haj hjt)
       (hym : ym.val = A.point j haj hjt)
       (hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget b))
@@ -132,7 +132,7 @@ theorem dist_trace_boot (H : ObservedHistory.{u})
     let xm : G.terminalRegularOpen := ⟨p, by change p ∈ G.terminalRegularRegion; rw [hfull]; trivial⟩
     let ym : G.terminalRegularOpen := ⟨q, by change q ∈ G.terminalRegularRegion; rw [hfull]; trivial⟩
     have hL : L.metric = (H.stageMetric (H.activeStage t) t).restrictOpen G.terminalRegularOpen := by
-      change (P.flow.base.metric t).restrictOpen G.terminalRegularOpen = _
+      change (P.flow.metric t).restrictOpen G.terminalRegularOpen = _
       rw [H.closedPrefixAt_metric]
     have hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget t) := by
       rw [hL, DifferentialGeometry.riemannianEDistOf_restrictOpen_eq_of_mem_ball _ _ xm ym (ρ := ρ) (by

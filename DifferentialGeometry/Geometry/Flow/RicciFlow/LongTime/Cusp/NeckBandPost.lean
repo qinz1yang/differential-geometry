@@ -115,7 +115,7 @@ theorem postMetric_heq_event_incoming_flow (i : Fin (F.tower.history n).toHistor
     (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) :
     HEq (postMetric F.observation s)
-      (((F.tower.history n).toHistory.event i).incoming.flow.base.metric s) := by
+      (((F.tower.history n).toHistory.event i).incoming.flow.metric s) := by
   have hs : s ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon :=
     ⟨(ObservedHistory.time_nonneg _ _).trans h0,
       (h1.trans_le (ObservedHistory.time_le_horizon_at _ _)).le⟩
@@ -360,7 +360,7 @@ theorem scalar_lower_on_neckSlab_flow (R : GeometricCutoffRecord H i p)
     ∃ d : ℝ, 0 < d ∧ ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       ∀ b : (H.event i).RetainedBoundaryIndex, ∀ x ∈ neckSlab R b (Icc 0 50),
         3 / (5 * (R.nominalRadius ⟨b.1.1⟩) ^ 2) ≤
-          metricScalarAt ((H.event i).incoming.flow.base.metric s) x := by
+          metricScalarAt ((H.event i).incoming.flow.metric s) x := by
   have hex : ∀ b : (H.event i).RetainedBoundaryIndex, ∃ d : ℝ, 0 < d ∧
       ∀ s : ℝ, H.time i.succ - d ≤ s → s < H.time i.succ →
       ∀ c₀ w : ℝ, |c₀| + w ≤ (R.delta b.1.1)⁻¹ →
@@ -414,7 +414,7 @@ theorem metricScalarAt_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A
 
 theorem postMetric_heq_flow (s : ℝ) (hs0 : 0 ≤ s) (hsh : s ≤ (T.history N).horizon)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc) :
-    HEq (postMetric T s) (((T.history N).event i).incoming.flow.base.metric s) := by
+    HEq (postMetric T s) (((T.history N).event i).incoming.flow.metric s) := by
   refine (DifferentialGeometry.RicciFlow.LongTime.postMetric_heq_stageMetric T N ⟨s, hs0, hsh⟩).trans ?_
   have key : ∀ j j' : Fin ((T.history N).eventCount + 1), j = j' →
       HEq ((T.history N).stageMetric j s) ((T.history N).stageMetric j' s) := by
@@ -430,7 +430,7 @@ theorem metricScalarAt_postMetric_sliceHomeo (s : ℝ) (hs0 : 0 ≤ s)
     (hact : (T.history N).activeStage ⟨s, hs0, hsh⟩ = i.castSucc)
     (x : ((T.history N).stage i.castSucc).Carrier) :
     metricScalarAt (postMetric T s) (sliceHomeo T N i s hs0 hsh hact x) =
-      metricScalarAt (((T.history N).event i).incoming.flow.base.metric s) x := by
+      metricScalarAt (((T.history N).event i).incoming.flow.metric s) x := by
   have h : postStage T s = (T.history N).stage i.castSucc :=
     (postStage_eq_stage_active T N ⟨s, hs0, hsh⟩).trans
       (congrArg (T.history N).stage hact)

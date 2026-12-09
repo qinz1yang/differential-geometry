@@ -28,7 +28,7 @@ theorem depthExtendable_add_of_windowAnchorBound
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)

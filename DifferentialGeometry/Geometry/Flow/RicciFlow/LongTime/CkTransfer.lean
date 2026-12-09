@@ -56,12 +56,12 @@ theorem rightData (t : ℝ) (ht : 0 < t) :
   have hlt : HB.time (Fin.last HB.eventCount) < t + ε0 := by linarith
   have hlt2 : HB.time (Fin.last HB.eventCount) < HB.horizon := hlt
   have hfs : ∀ τ, HB.stageMetric (Fin.last HB.eventCount) τ =
-      (HB.finalSlab hlt).flow.base.metric τ := by
+      (HB.finalSlab hlt).flow.metric τ := by
     intro τ
     simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt2]
   have hsmooth : (HB.stage (Fin.last HB.eventCount)).MetricSmoothUpTo
       (HB.stageMetric (Fin.last HB.eventCount)) (Icc t (t + ε0)) := by
-    have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.base.metric :=
+    have hG : HB.stageMetric (Fin.last HB.eventCount) = (HB.finalSlab hlt).flow.metric :=
       funext hfs
     rw [hG]
     refine (HB.finalSlab hlt).smoothUpTo.mono ?_

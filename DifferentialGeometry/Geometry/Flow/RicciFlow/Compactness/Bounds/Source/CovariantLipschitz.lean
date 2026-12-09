@@ -151,8 +151,8 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.RicciFlow.SolutionOn
-        (I := I) (M := SourceDomain (I := I) Φ k) (D k))
+      DifferentialGeometry.RicciFlow.SolutionFamily
+        (I := I) (M := SourceDomain (I := I) Φ k))
     (hS : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
         sourceDomTop (I := I) Φ k
@@ -164,7 +164,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S k))
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (S k) (D k))
     (hmet : ∀ (k : Nat) (r : ℝ),
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
         sourceDomTop (I := I) Φ k
@@ -176,7 +176,7 @@ theorem source_metric_covariant_lipschitz_bounds_of_flow
         sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
         sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      (S k).family.metric r = sourceMetric (I := I) Φ k r)
+      (S k).metric r = sourceMetric (I := I) Φ k r)
     {β ψ t₀ : ℝ}
     (ht₀ : t₀ ∈ Set.Icc β ψ)
     (hreg : ∀ k : Nat, Set.Icc β ψ ⊆ (D k).regular)

@@ -35,14 +35,14 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-def starProd (S : SolutionOn (I := I) (M := M) D) (t : Real) (a b : ℕ) :
+def starProd (S : SolutionFamily (I := I) (M := M)) (t : Real) (a b : ℕ) :
     (r : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (((4 + a) + (4 + b)) + 2 * r)
   | 0 => tensor0SFieldProduct (𝕜 := Real) (E := E) (I := I) (n := (∞ : WithTop ℕ∞)) (s := 4 + a) (q := 4 + b)
       (nablaKRm04Field (I := I) S t a) (nablaKRm04Field (I := I) S t b)
   | (r + 1) => tensor0SFieldProduct (𝕜 := Real) (E := E) (I := I) (n := (∞ : WithTop ℕ∞))
       (s := ((4 + a) + (4 + b)) + 2 * r) (q := 2)
-      (starProd S t a b r) (metricTensorField (I := I) (S.family.metric t))
+      (starProd S t a b r) (metricTensorField (I := I) (S.metric t))
 
 def mtIter (g : SmoothRiemannianMetric I M) {s : ℕ} :
     (τ : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -69,62 +69,62 @@ theorem mtIter_add (g : SmoothRiemannianMetric I M) {s : ℕ} (τ : ℕ) :
       rfl
 
 def starBaseField
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k a b r : ℕ)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k a b r : ℕ)
     (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k) :=
-  mtIter (I := I) (S.family.metric t) (2 + r)
+  mtIter (I := I) (S.metric t) (2 + r)
     (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I) (∞ : WithTop ℕ∞) σ (starProd (I := I) S t a b r))
 
-inductive StarSum2 (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+inductive StarSum2 (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (t : Real) :
     (k : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k) → Prop
   | zero (k : ℕ) :
-      StarSum2 S t k
+      StarSum2 S D t k
         (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) (4 + k))
   | add {k : ℕ}
       {A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k)} :
-      StarSum2 S t k A → StarSum2 S t k B → StarSum2 S t k (A + B)
+      StarSum2 S D t k A → StarSum2 S D t k B → StarSum2 S D t k (A + B)
   | smul {k : ℕ} (c : Real)
       {A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k)} :
-      StarSum2 S t k A → StarSum2 S t k (c • A)
+      StarSum2 S D t k A → StarSum2 S D t k (c • A)
   | base (k a b r : ℕ)
       (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
-      StarSum2 S t k (starBaseField (I := I) S t k a b r σ)
+      StarSum2 S D t k (starBaseField (I := I) S t k a b r σ)
 
 inductive StarSum2Cost (Idx : Type*) [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (t : Real) :
     (k : ℕ) → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k) → Real → Prop
   | zero (k : ℕ) :
-      StarSum2Cost Idx S t k
+      StarSum2Cost Idx S D t k
         (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) (4 + k)) 0
   | add {k : ℕ}
       {A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k)} {Ca Cb : Real} :
-      StarSum2Cost Idx S t k A Ca → StarSum2Cost Idx S t k B Cb →
-        StarSum2Cost Idx S t k (A + B) (Ca + Cb)
+      StarSum2Cost Idx S D t k A Ca → StarSum2Cost Idx S D t k B Cb →
+        StarSum2Cost Idx S D t k (A + B) (Ca + Cb)
   | smul {k : ℕ} (c : Real)
       {A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k)} {C : Real} :
-      StarSum2Cost Idx S t k A C → StarSum2Cost Idx S t k (c • A) (|c| * C)
+      StarSum2Cost Idx S D t k A C → StarSum2Cost Idx S D t k (c • A) (|c| * C)
   | base (k a b r : ℕ)
       (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
-      StarSum2Cost Idx S t k (starBaseField (I := I) S t k a b r σ)
+      StarSum2Cost Idx S D t k (starBaseField (I := I) S t k a b r σ)
         ((Fintype.card Idx : Real) ^ (2 + r))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2Cost.mem {Idx : Type*} [Fintype Idx]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)} {C : Real}
-    (hT : StarSum2Cost (I := I) Idx S t k T C) :
-    StarSum2 (I := I) S t k T := by
+    (hT : StarSum2Cost (I := I) Idx S D t k T C) :
+    StarSum2 (I := I) S D t k T := by
   induction hT with
   | zero => exact StarSum2.zero _
   | add _ _ ihA ihB => exact StarSum2.add ihA ihB
@@ -134,10 +134,10 @@ theorem StarSum2Cost.mem {Idx : Type*} [Fintype Idx]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2Cost.nonneg {Idx : Type*} [Fintype Idx]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)} {C : Real}
-    (hT : StarSum2Cost (I := I) Idx S t k T C) : 0 ≤ C := by
+    (hT : StarSum2Cost (I := I) Idx S D t k T C) : 0 ≤ C := by
   induction hT with
   | zero => exact le_rfl
   | add _ _ ihA ihB => exact add_nonneg ihA ihB
@@ -147,11 +147,11 @@ theorem StarSum2Cost.nonneg {Idx : Type*} [Fintype Idx]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2.cost {Idx : Type*} [Fintype Idx]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)}
-    (hT : StarSum2 (I := I) S t k T) :
-    ∃ C : Real, StarSum2Cost (I := I) Idx S t k T C := by
+    (hT : StarSum2 (I := I) S D t k T) :
+    ∃ C : Real, StarSum2Cost (I := I) Idx S D t k T C := by
   induction hT with
   | zero => exact ⟨0, StarSum2Cost.zero _⟩
   | add _ _ ihA ihB =>
@@ -165,12 +165,12 @@ theorem StarSum2.cost {Idx : Type*} [Fintype Idx]
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem starSum2_sum {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+theorem starSum2_sum {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {ι : Type*} (s : Finset ι)
     (T : ι → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k))
-    (h : ∀ q ∈ s, StarSum2 (I := I) S t k (T q)) :
-    StarSum2 (I := I) S t k (∑ q ∈ s, T q) := by
+    (h : ∀ q ∈ s, StarSum2 (I := I) S D t k (T q)) :
+    StarSum2 (I := I) S D t k (∑ q ∈ s, T q) := by
   classical
   induction s using Finset.induction with
   | empty =>
@@ -184,12 +184,12 @@ theorem starSum2_sum {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem starSum2Cost_sum {Idx : Type*} [Fintype Idx]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {ι : Type*} (s : Finset ι)
     (T : ι → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) (C : ι → Real)
-    (h : ∀ q ∈ s, StarSum2Cost (I := I) Idx S t k (T q) (C q)) :
-    StarSum2Cost (I := I) Idx S t k (∑ q ∈ s, T q) (∑ q ∈ s, C q) := by
+    (h : ∀ q ∈ s, StarSum2Cost (I := I) Idx S D t k (T q) (C q)) :
+    StarSum2Cost (I := I) Idx S D t k (∑ q ∈ s, T q) (∑ q ∈ s, C q) := by
   classical
   induction s using Finset.induction with
   | empty =>
@@ -200,28 +200,28 @@ theorem starSum2Cost_sum {Idx : Type*} [Fintype Idx]
       exact StarSum2Cost.add (h a (Finset.mem_insert_self a s))
         (ih (fun q hq => h q (Finset.mem_insert_of_mem hq)))
 
-def stNabla (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
+def stNabla (S : SolutionFamily (I := I) (M := M)) (t : Real) {k : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + (k + 1)) :=
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (4 + k) (S.family.connection t) T
+    (4 + k) (S.connection t) T
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) T)
+      (4 + k) (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) T)
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
-theorem stNabla_realizes (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
+theorem stNabla_realizes (S : SolutionFamily (I := I) (M := M)) (t : Real) {k : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
     TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) T (stNabla (I := I) S t T) :=
+      (4 + k) (S.connection t) T (stNabla (I := I) S t T) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (4 + k) (S.family.connection t) T
+    (4 + k) (S.connection t) T
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) T)
+      (4 + k) (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t) T)
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -229,7 +229,7 @@ omit [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 theorem stNabla_zero
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ} :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {k : ℕ} :
     stNabla (I := I) S t
         (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (n := (∞ : WithTop ℕ∞)) (4 + k))
@@ -248,7 +248,7 @@ omit [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 theorem stNabla_add
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {k : ℕ}
     (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
     stNabla (I := I) S t (A + B) = stNabla (I := I) S t A + stNabla (I := I) S t B :=
@@ -261,7 +261,7 @@ omit [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 theorem stNabla_smul
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ} (c : Real)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {k : ℕ} (c : Real)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
     stNabla (I := I) S t (c • A) = c • stNabla (I := I) S t A :=
@@ -273,14 +273,14 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem starProdNabla
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (a b : ℕ) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (a b : ℕ) :
     ∀ r : ℕ,
       ∃ (e₁ : Fin (((4 + (a + 1)) + (4 + b)) + 2 * r)
             ≃ Fin ((((4 + a) + (4 + b)) + 2 * r) + 1))
         (e₂ : Fin (((4 + a) + (4 + (b + 1))) + 2 * r)
             ≃ Fin ((((4 + a) + (4 + b)) + 2 * r) + 1)),
         TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          (((4 + a) + (4 + b)) + 2 * r) (S.family.connection t)
+          (((4 + a) + (4 + b)) + 2 * r) (S.connection t)
           (starProd (I := I) S t a b r)
           (Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I) (∞ : WithTop ℕ∞) e₁
               (starProd (I := I) S t (a + 1) b r)
@@ -290,18 +290,18 @@ theorem starProdNabla
   induction r with
   | zero =>
       exact ⟨leibnizLeftEquiv (4 + a) (4 + b), leibnizRightEquiv (4 + a) (4 + b),
-        nabla0S_product_realizes (I := I) (M := M) (S.family.connection t)
+        nabla0S_product_realizes (I := I) (M := M) (S.connection t)
           (nablaKRm04Field (I := I) S t a) (nablaKRm04Field (I := I) S t b)
           (nablaKRm04Field (I := I) S t (a + 1)) (nablaKRm04Field (I := I) S t (b + 1))
           (nablaKRm04Field_realizes (I := I) S t a)
           (nablaKRm04Field_realizes (I := I) S t b)⟩
   | succ r ih =>
       obtain ⟨e₁, e₂, hr⟩ := ih
-      have h0 := zero_realizes_metric (I := I) (S.family.connection t)
-        (S.family.metric t) (solution_isMetricCompatible (I := I) S t)
-      have hp := nabla0S_product_realizes (I := I) (M := M) (S.family.connection t)
+      have h0 := zero_realizes_metric (I := I) (S.connection t)
+        (S.metric t) (solution_isMetricCompatible (I := I) S t)
+      have hp := nabla0S_product_realizes (I := I) (M := M) (S.connection t)
         (starProd (I := I) S t a b r)
-        (metricTensorField (I := I) (S.family.metric t)) _ 0 hr h0
+        (metricTensorField (I := I) (S.metric t)) _ 0 hr h0
       rw [tensor0SField_product_zero, Tensor0SField.domDomCongr_zero, add_zero,
         tensor0SField_product_add_left, tensor0SField_product_domDomCongr_left,
         tensor0SField_product_domDomCongr_left, Tensor0SField.domDomCongr_add,
@@ -352,7 +352,7 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem stNabla_starBase
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real)
     (k a b r : ℕ)
     (σ : Fin (((4 + a) + (4 + b)) + 2 * r) ≃ Fin ((4 + k) + 2 * (2 + r))) :
     ∃ (σL : Fin (((4 + (a + 1)) + (4 + b)) + 2 * r) ≃ Fin ((4 + (k + 1)) + 2 * (2 + r)))
@@ -362,8 +362,8 @@ theorem stNabla_starBase
         + starBaseField (I := I) S t (k + 1) a (b + 1) r σR := by
   classical
   obtain ⟨e₁, e₂, hP⟩ := starProdNabla (I := I) S t a b r
-  have h2 := totalNabla0SRealizes_domDomCongr (I := I) (S.family.connection t) σ _ _ hP
-  obtain ⟨ρ, h3⟩ := stNablaMtIter (I := I) (S.family.metric t) (S.family.connection t)
+  have h2 := totalNabla0SRealizes_domDomCongr (I := I) (S.connection t) σ _ _ hP
+  obtain ⟨ρ, h3⟩ := stNablaMtIter (I := I) (S.metric t) (S.connection t)
     (solution_isMetricCompatible (I := I) S t) (s := 4 + k) (2 + r) _ _ h2
   have heq := totalNabla0SRealizes_unique (I := I)
     (stNabla_realizes (I := I) S t (starBaseField (I := I) S t k a b r σ)) h3
@@ -379,12 +379,12 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2.nabla
     [Module.Finite ℝ E]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real}
     {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)}
-    (hT : StarSum2 (I := I) S t k T) :
-    StarSum2 (I := I) S t (k + 1) (stNabla (I := I) S t T) := by
+    (hT : StarSum2 (I := I) S D t k T) :
+    StarSum2 (I := I) S D t (k + 1) (stNabla (I := I) S t T) := by
   induction hT with
   | zero =>
       rw [stNabla_zero]
@@ -407,11 +407,11 @@ omit [SigmaCompactSpace M] in
 theorem StarSum2Cost.nabla
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real} {k : ℕ}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real} {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)} {C : Real}
-    (hT : StarSum2Cost (I := I) Idx S t k T C) :
-    StarSum2Cost (I := I) Idx S t (k + 1) (stNabla (I := I) S t T) (2 * C) := by
+    (hT : StarSum2Cost (I := I) Idx S D t k T C) :
+    StarSum2Cost (I := I) Idx S D t (k + 1) (stNabla (I := I) S t T) (2 * C) := by
   induction hT with
   | zero =>
       rw [stNabla_zero]
@@ -432,7 +432,7 @@ theorem StarSum2Cost.nabla
           (StarSum2Cost.base (I := I) (Idx := Idx) (S := S) (t := t)
             _ a (b + 1) r σR))
 
-def stNormSq (S : SolutionOn (I := I) (M := M) D) (t : Real) (j : ℕ) (x : M)
+def stNormSq (S : SolutionFamily (I := I) (M := M)) (t : Real) (j : ℕ) (x : M)
     {Idx : Type*} [Fintype Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x)) : Real :=
   compNormSqMulti (fun m : Fin (4 + j) → Idx =>
@@ -535,10 +535,10 @@ private theorem mtIterOrthoBd
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem starProdBd {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (a b : ℕ) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (a b : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
     ∀ (r : ℕ) (mm : Fin ((((4 + a) + (4 + b)) + 2 * r)) → Idx),
       |starProd (I := I) S t a b r x (fun q => basis (mm q))| ≤
         Real.sqrt (stNormSq (I := I) S t a x basis) *
@@ -567,19 +567,19 @@ private theorem starProdBd {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
         (𝕜 := Real) (B := M) (F := E) (E := TangentSpace I)
         (s := (4 + a) + (4 + b) + 2 * r) (q := 2) (x := x)
         (starProd (I := I) S t a b r x)
-        (metricTensorField (I := I) (S.family.metric t) x)
+        (metricTensorField (I := I) (S.metric t) x)
         (fun q => basis (mm q))
       refine le_trans (le_of_eq (congrArg abs hpf)) ?_
       rw [abs_mul]
       change
         |Tensor0SSpace.eval (starProd (I := I) S t a b r x)
             ((fun q => basis (mm q)) ∘ Fin.castAdd 2)| *
-          |Tensor0SSpace.eval (metricTensorField (I := I) (S.family.metric t) x)
+          |Tensor0SSpace.eval (metricTensorField (I := I) (S.metric t) x)
             ((fun q => basis (mm q)) ∘ Fin.natAdd (((4 + a) + (4 + b)) + 2 * r))| ≤ _
       rw [metricTensorField_eval]
       refine le_trans (mul_le_mul (ih _) ?_ (abs_nonneg _)
         (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) (le_of_eq (mul_one _))
-      change |(S.family.metric t).inner x
+      change |(S.metric t).inner x
           (basis (mm (Fin.natAdd (((4 + a) + (4 + b)) + 2 * r) (0 : Fin 2))))
           (basis (mm (Fin.natAdd (((4 + a) + (4 + b)) + 2 * r) (1 : Fin 2))))| ≤ 1
       rw [horth]
@@ -590,14 +590,14 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2Cost.bound
     [Module.Finite ℝ E]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)} {C : Real}
-    (hT : StarSum2Cost (I := I) Idx S t k T C) :
+    (hT : StarSum2Cost (I := I) Idx S D t k T C) :
     ∀ (x : M) (basis : Module.Basis Idx Real (TangentSpace I x)),
-      (∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j)
+      (∀ i j : Idx, (S.metric t).inner x (basis i) (basis j)
           = if i = j then (1 : Real) else 0) →
       ∀ m : Fin (4 + k) → Idx,
         |T x (fun p => basis (m p))| ≤
@@ -642,7 +642,7 @@ theorem StarSum2Cost.bound
               (fun q => basis (mm q))| ≤ _
         rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.eval_domDomCongr]
         exact starProdBd (I := I) S t a b basis horth r (fun p => mm (σ p))
-      have htop := mtIterOrthoBd (I := I) (S.family.metric t) basis horth
+      have htop := mtIterOrthoBd (I := I) (S.metric t) basis horth
         (s' := 4 + k) (2 + r) _ _ hinner m
       have hmem : a ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
       have hb : k - a = b := by omega
@@ -664,15 +664,15 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem StarSum2.bound
     [Module.Finite ℝ E]
-    {S : SolutionOn (I := I) (M := M) D} {t : Real}
+    {S : SolutionFamily (I := I) (M := M)} {t : Real}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {k : ℕ}
     {T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)}
-    (hT : StarSum2 (I := I) S t k T) :
+    (hT : StarSum2 (I := I) S D t k T) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (x : M) (basis : Module.Basis Idx Real (TangentSpace I x)),
-        (∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j)
+        (∀ i j : Idx, (S.metric t).inner x (basis i) (basis j)
             = if i = j then (1 : Real) else 0) →
         ∀ m : Fin (4 + k) → Idx,
           |T x (fun p => basis (m p))| ≤
@@ -714,10 +714,10 @@ omit [SigmaCompactSpace M] in
 theorem starBase_comp_eq
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k a b : ℕ) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k a b : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (σ : Fin (((4 + a) + (4 + b)) + 2 * 0) ≃ Fin ((4 + k) + 2 * (2 + 0)))
     (m : Fin (4 + k) → Idx) :
     starBaseField (I := I) S t k a b 0 σ x (fun p => basis (m p))
@@ -729,14 +729,14 @@ theorem starBase_comp_eq
   classical
   rw [starBaseField]
   set A := Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I) (∞ : WithTop ℕ∞) σ (starProd (I := I) S t a b 0) with hA
-  rw [show mtIter (I := I) (S.family.metric t) (2 + 0) A
-      = metricTraceFirstTwoField (I := I) (M := M) (S.family.metric t)
-          (metricTraceFirstTwoField (I := I) (M := M) (S.family.metric t) A) from rfl]
-  rw [mtfDiag (I := I) (S.family.metric t) basis horth
-    (metricTraceFirstTwoField (I := I) (M := M) (S.family.metric t) A) m]
+  rw [show mtIter (I := I) (S.metric t) (2 + 0) A
+      = metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
+          (metricTraceFirstTwoField (I := I) (M := M) (S.metric t) A) from rfl]
+  rw [mtfDiag (I := I) (S.metric t) basis horth
+    (metricTraceFirstTwoField (I := I) (M := M) (S.metric t) A) m]
   refine Finset.sum_congr rfl fun j _ => ?_
   obtain ⟨mIdx, hmIdx⟩ := mtInputBasis (I := I) basis j j m
-  rw [hmIdx, mtfDiag (I := I) (S.family.metric t) basis horth A mIdx, ← hmIdx]
+  rw [hmIdx, mtfDiag (I := I) (S.metric t) basis horth A mIdx, ← hmIdx]
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
@@ -744,10 +744,10 @@ omit [SigmaCompactSpace M] in
 theorem starBaseProd_eq
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k a b : ℕ) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k a b : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (σ : Fin (((4 + a) + (4 + b)) + 2 * 0) ≃ Fin ((4 + k) + 2 * (2 + 0)))
     (m : Fin (4 + k) → Idx) :
     starBaseField (I := I) S t k a b 0 σ x (fun p => basis (m p))
@@ -791,10 +791,10 @@ omit [SigmaCompactSpace M] in
 theorem btStar_eq
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + 0) → Idx) :
     starBaseField (I := I) S t 0 0 0 0 btPermE x (fun p => basis (m p))
       = ∑ e : Idx, ∑ f : Idx,
@@ -840,7 +840,7 @@ def σD3 : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
 def driftTermFourStarPermutation : Fin (((4 + 0) + (4 + 0)) + 2 * 0) ≃ Fin ((4 + 0) + 2 * (2 + 0)) :=
   Equiv.ofBijective ![7, 0, 2, 1, 4, 5, 6, 3] (by decide)
 
-def e0Field (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+def e0Field (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + 0) :=
   (-2 : Real) • starBaseField (I := I) S t 0 0 0 0 btPermE
@@ -854,8 +854,8 @@ def e0Field (S : SolutionOn (I := I) (M := M) D) (t : Real) :
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem e0Field_mem (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    StarSum2 (I := I) S t 0 (e0Field (I := I) S t) := by
+theorem e0Field_mem (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    StarSum2 (I := I) S D t 0 (e0Field (I := I) S t) := by
   unfold e0Field
   refine StarSum2.add (StarSum2.add (StarSum2.add (StarSum2.add (StarSum2.add
     (StarSum2.add (StarSum2.add ?_ ?_) ?_) ?_) ?_) ?_) ?_) ?_
@@ -870,8 +870,8 @@ theorem e0Field_mem (S : SolutionOn (I := I) (M := M) D) (t : Real) :
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem e0Field_cost (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    StarSum2Cost (I := I) (Fin 3) S t 0 (e0Field (I := I) S t) 108 := by
+theorem e0Field_cost (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    StarSum2Cost (I := I) (Fin 3) S D t 0 (e0Field (I := I) S t) 108 := by
   unfold e0Field
   convert StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add
     (StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add
@@ -895,11 +895,11 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem rmComp_eq_rm
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (basis : Fin 3 → TangentSpace I x)
     (horth : ∀ i j : Fin 3,
-      (S.base.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (R : Fin 3 → Fin 3 → Real)
     (hR : ∀ i j : Fin 3, R i j = S.ricciAt t x (vec2 (I := I) (basis i) (basis j)))
     (htr : S.scalar t x = sc R)
@@ -914,10 +914,10 @@ theorem rmComp_eq_rm
 
 section TermIdentities
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-variable (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+variable (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
 variable (basis : Module.Basis Idx Real (TangentSpace I x))
 variable (horth : ∀ i j : Idx,
-  (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+  (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
 variable (m : Fin (4 + 0) → Idx)
 
 include horth
@@ -1104,11 +1104,11 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem e0Field_comp
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : ∀ i j : Fin 3,
-      (S.base.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (R : Fin 3 → Fin 3 → Real)
     (hR : ∀ i j : Fin 3, R i j = S.ricciAt t x (vec2 (I := I) (basis i) (basis j)))
     (htr : S.scalar t x = sc R)
@@ -1149,15 +1149,15 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem residualStarSum_zero
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : RealTimeInterval.RegularTime D)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hbase : ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
         (_horth : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+          (S.metric (t : Real)).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
         (I0 : Fin 4 → Fin 3),
         HasDerivWithinAt
-          (fun r : Real => S.base.rm04 r x (fun p => basis (I0 p)))
+          (fun r : Real => S.rm04 r x (fun p => basis (I0 p)))
           (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
                 (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => basis i) I0
@@ -1174,10 +1174,10 @@ theorem residualStarSum_zero
           D.carrier (t : Real)) :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + 0),
-      StarSum2 (I := I) S (t : Real) 0 T ∧
+      StarSum2 (I := I) S D (t : Real) 0 T ∧
       ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
         (_horth : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+          (S.metric (t : Real)).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
         (I0 : Fin (4 + 0) → Fin 3),
         HasDerivWithinAt
           (fun r : Real =>
@@ -1199,7 +1199,7 @@ theorem residualStarSum_zero
     simp only [sc]
   have hlhs : (fun r : Real => tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r 0 x)
         (fun i => basis i) I0)
-      = (fun r : Real => S.base.rm04 r x (fun p => basis (I0 p))) := rfl
+      = (fun r : Real => S.rm04 r x (fun p => basis (I0 p))) := rfl
   have hval : tensor0SComponent (I := I)
         (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
             (nablaKRm04Field (I := I) S (t : Real) (0 + 2) x) + (e0Field (I := I) S (t : Real)) x)

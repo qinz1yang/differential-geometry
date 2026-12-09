@@ -30,8 +30,8 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem scalar_uniform
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {epsilon : Real} (hepsilon : 0 < epsilon) :
     ∀ᶠ t in 𝓝 (T : Real), ∀ x : M,
       |S.scalar t x - S.scalar (T : Real) x| < epsilon := by

@@ -25,27 +25,26 @@ theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
     [IsManifold ThreeModel ∞ X] [T2Space X]
     {Y : Type z} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
     [IsManifold ThreeModel ∞ Y] [T2Space Y]
-    {DX DY : RealTimeInterval}
-    (A : SolutionOn (I := ThreeModel) (M := X) DX)
-    (B : SolutionOn (I := ThreeModel) (M := Y) DY)
+    (A : SolutionFamily (I := ThreeModel) (M := X))
+    (B : SolutionFamily (I := ThreeModel) (M := Y))
     (f : X → Y) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (T r : ℝ) (alpha : ℝ → X) (beta : ℝ → Y)
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel alpha r)
     (hcurve : f ∘ alpha =ᶠ[𝓝 r] beta)
-    (hmetric : A.base.metric (T - r ^ 2) =
-      localPullMetric (B.base.metric (T - r ^ 2)) f hf) :
+    (hmetric : A.metric (T - r ^ 2) =
+      localPullMetric (B.metric (T - r ^ 2)) f hf) :
     ∃ F : PartialDiffeomorph ThreeModel ThreeModel X Y ∞,
       EqOn f F F.source ∧ alpha r ∈ F.source ∧ beta r ∈ F.symm.source ∧
       F (alpha r) = beta r ∧ F.symm (beta r) = alpha r ∧
       F ∘ alpha =ᶠ[𝓝 r] beta ∧ F.symm ∘ beta =ᶠ[𝓝 r] alpha ∧
       (∀ x ∈ F.source, ∀ V W : TangentSpace ThreeModel x,
-        (A.base.metric (T - r ^ 2)).inner x V W =
-          (B.base.metric (T - r ^ 2)).inner (F x)
+        (A.metric (T - r ^ 2)).inner x V W =
+          (B.metric (T - r ^ 2)).inner (F x)
             (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
             (mfderiv ThreeModel ThreeModel (F : X → Y) x W)) ∧
       (∀ y ∈ F.symm.source, ∀ V W : TangentSpace ThreeModel y,
-        (B.base.metric (T - r ^ 2)).inner y V W =
-          (A.base.metric (T - r ^ 2)).inner (F.symm y)
+        (B.metric (T - r ^ 2)).inner y V W =
+          (A.metric (T - r ^ 2)).inner (F.symm y)
             (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
             (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W)) ∧
       (mfderiv ThreeModel ThreeModel (F : X → Y) (alpha r)
@@ -56,7 +55,7 @@ theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
       lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
   obtain ⟨F, hEq, hsource, hforward, hscalarPoint⟩ :=
     DifferentialGeometry.Geometry.Riemannian.IsLocalDiffeomorph.exists_partialDiffeomorph_isometry
-      (g := A.base.metric (T - r ^ 2)) (h := B.base.metric (T - r ^ 2)) hf
+      (g := A.metric (T - r ^ 2)) (h := B.metric (T - r ^ 2)) hf
       (Eventually.of_forall fun x v w => by
         rw [hmetric, localPullMetric_inner])
   have hstay : ∀ᶠ t in 𝓝 r, alpha t ∈ F.source :=
@@ -75,8 +74,8 @@ theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
     rw [← hct]
     exact F.left_inv ht
   have hinverse (y : Y) (hy : y ∈ F.symm.source) (V W : TangentSpace ThreeModel y) :
-      (B.base.metric (T - r ^ 2)).inner y V W =
-        (A.base.metric (T - r ^ 2)).inner (F.symm y)
+      (B.metric (T - r ^ 2)).inner y V W =
+        (A.metric (T - r ^ 2)).inner (F.symm y)
           (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
           (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W) := by
     have hright : (F : X → Y) ∘ (F.symm : Y → X) =ᶠ[𝓝 y] id := by
@@ -94,7 +93,7 @@ theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
       (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
       (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W)
     rw [hcomp, hcomp] at hm
-    exact (congrArg (fun z : Y => (B.base.metric (T - r ^ 2)).inner z V W)
+    exact (congrArg (fun z : Y => (B.metric (T - r ^ 2)).inner z V W)
       (F.right_inv hy)).symm.trans hm.symm
   have hvel : (mfderiv ThreeModel ThreeModel (F : X → Y) (alpha r)
       (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) = lVelocity (I := ThreeModel) beta r := by
@@ -139,21 +138,21 @@ theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
         lVelocity (I := ThreeModel) (F.symm ∘ beta) r from by
       simpa only [lVelocity] using! hcomp.symm).trans hvelEq
   have hscalar : A.scalar (T - r ^ 2) (alpha r) = B.scalar (T - r ^ 2) (beta r) := by
-    change metricScalarAt (A.base.metric (T - r ^ 2)) (alpha r) =
-      metricScalarAt (B.base.metric (T - r ^ 2)) (beta r)
+    change metricScalarAt (A.metric (T - r ^ 2)) (alpha r) =
+      metricScalarAt (B.metric (T - r ^ 2)) (beta r)
     simpa only [hpoint] using hscalarPoint
   have hLag : lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
     calc
       lRegularizedLagrangian A T alpha r =
           lRegularizedLagrangian (B.localPullback f hf) T alpha r := by
-        simp only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
-          SolutionOn.localPullback_metric, hmetric]
+        simp only [lRegularizedLagrangian, SolutionFamily.scalar,
+          SolutionFamily.localPullback_metric, hmetric]
       _ = lRegularizedLagrangian B T (f ∘ alpha) r :=
         lRegularizedLagrangian_localPullback B f hf T halpha
       _ = lRegularizedLagrangian B T beta r := by
         simp only [lRegularizedLagrangian, lVelocity, hcurve.mfderiv_eq, hcurve.self_of_nhds]
         exact congrArg (fun y : Y =>
-          (1 / 2 : ℝ) * (B.base.metric (T - r ^ 2)).inner y
+          (1 / 2 : ℝ) * (B.metric (T - r ^ 2)).inner y
             (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
           2 * r ^ 2 * B.scalar (T - r ^ 2) (beta r)) hcurve.self_of_nhds
   exact ⟨F, hEq, hsource, htarget, hpoint, hpointInv, hcenter, hcenterInv,
@@ -163,7 +162,7 @@ theorem metric_eq_at_clocks_around_surgery_time
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
-    {DS : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) DS)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (oldMap : X → (H.stage i.castSucc).Carrier)
     (newMap : X → (H.stage i.succ).Carrier)
     (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
@@ -171,15 +170,15 @@ theorem metric_eq_at_clocks_around_surgery_time
     (C D T c w d : ℝ) (hc : 0 ≤ c) (hcw : c < w) (hwd : w < d)
     (hwclock : T - w ^ 2 = H.time i.succ)
     (hcclock : T - c ^ 2 ∈ Ioo C D) (hdclock : T - d ^ 2 ∈ Ioo C D)
-    (hOld : ∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+    (hOld : ∀ t ∈ Ico C (H.time i.succ), S.metric t =
       localPullMetric (H.stageMetric i.castSucc t) oldMap hold)
-    (hNew : ∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+    (hNew : ∀ t ∈ Icc (H.time i.succ) D, S.metric t =
       localPullMetric (H.stageMetric i.succ t) newMap hnew) :
     T - c ^ 2 ∈ Ioo (H.time i.succ) D ∧
       T - d ^ 2 ∈ Ioo C (H.time i.succ) ∧
-      S.base.metric (T - c ^ 2) =
+      S.metric (T - c ^ 2) =
         localPullMetric (H.stageMetric i.succ (T - c ^ 2)) newMap hnew ∧
-      S.base.metric (T - d ^ 2) =
+      S.metric (T - d ^ 2) =
         localPullMetric (H.stageMetric i.castSucc (T - d ^ 2)) oldMap hold := by
   have hw : 0 ≤ w := hc.trans hcw.le
   have hdc : H.time i.succ < T - c ^ 2 := by
@@ -199,17 +198,16 @@ theorem exists_smooth_survivor_directed_joins
     (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
     (FC : PartialDiffeomorph ThreeModel ThreeModel
       (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-    {DS DN DO : RealTimeInterval}
-    (SS : SolutionOn (I := ThreeModel) (M := W) DS)
-    (SN : SolutionOn (I := ThreeModel) (M := (H.stage i.succ).Carrier) DN)
-    (SO : SolutionOn (I := ThreeModel) (M := (H.stage i.castSucc).Carrier) DO)
+    (SS : SolutionFamily (I := ThreeModel) (M := W))
+    (SN : SolutionFamily (I := ThreeModel) (M := (H.stage i.succ).Carrier))
+    (SO : SolutionFamily (I := ThreeModel) (M := (H.stage i.castSucc).Carrier))
     (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
     (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => FC z.val))
-    (hMN : ∀ t, SN.base.metric t = H.stageMetric i.succ t)
-    (hMO : ∀ t, SO.base.metric t = H.stageMetric i.castSucc t)
-    (hOld : ∀ t ∈ Ico C (H.time i.succ), SS.base.metric t =
+    (hMN : ∀ t, SN.metric t = H.stageMetric i.succ t)
+    (hMO : ∀ t, SO.metric t = H.stageMetric i.castSucc t)
+    (hOld : ∀ t ∈ Ico C (H.time i.succ), SS.metric t =
       localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hold)
-    (hNew : ∀ t ∈ Icc (H.time i.succ) D, SS.base.metric t =
+    (hNew : ∀ t ∈ Icc (H.time i.succ) D, SS.metric t =
       localPullMetric (H.stageMetric i.succ t) (fun z : W => FC z.val) hnew)
     (hclockc : T - c ^ 2 ∈ Ioo C D) (hclockd : T - d ^ 2 ∈ Ioo C D)
     (eta : ℝ → W) (alphaN gammaN : ℝ → (H.stage i.succ).Carrier)
@@ -226,8 +224,8 @@ theorem exists_smooth_survivor_directed_joins
       (alphaN c ∈ Fn.symm.source ∧
         (Fn.symm : _ → _) ∘ alphaN =ᶠ[𝓝 c] eta ∧
         (∀ y ∈ Fn.symm.source, ∀ V W : TangentSpace ThreeModel y,
-          (SN.base.metric (T - c ^ 2)).inner y V W =
-            (SS.base.metric (T - c ^ 2)).inner (Fn.symm y)
+          (SN.metric (T - c ^ 2)).inner y V W =
+            (SS.metric (T - c ^ 2)).inner (Fn.symm y)
               (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) y V)
               (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) y W)) ∧
         (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) (alphaN c)
@@ -238,8 +236,8 @@ theorem exists_smooth_survivor_directed_joins
       (eta d ∈ Fo.source ∧
         (Fo : _ → _) ∘ eta =ᶠ[𝓝 d] alphaO ∧
         (∀ y ∈ Fo.source, ∀ V W : TangentSpace ThreeModel y,
-          (SS.base.metric (T - d ^ 2)).inner y V W =
-            (SO.base.metric (T - d ^ 2)).inner (Fo y)
+          (SS.metric (T - d ^ 2)).inner y V W =
+            (SO.metric (T - d ^ 2)).inner (Fo y)
               (mfderiv ThreeModel ThreeModel (Fo : _ → _) y V)
               (mfderiv ThreeModel ThreeModel (Fo : _ → _) y W)) ∧
         (mfderiv ThreeModel ThreeModel (Fo : _ → _) (eta d)
@@ -253,12 +251,12 @@ theorem exists_smooth_survivor_directed_joins
   have hclocks := H.metric_eq_at_clocks_around_surgery_time i SS
     (fun z : W => z.val.val) (fun z : W => FC z.val) hold hnew
     C D T c (Real.sqrt (T - H.time i.succ)) d hc hcw hwd hwclock hclockc hclockd hOld hNew
-  have hmN : SS.base.metric (T - c ^ 2) =
-      localPullMetric (SN.base.metric (T - c ^ 2)) (fun z : W => FC z.val) hnew := by
+  have hmN : SS.metric (T - c ^ 2) =
+      localPullMetric (SN.metric (T - c ^ 2)) (fun z : W => FC z.val) hnew := by
     rw [hMN]
     exact hclocks.2.2.1
-  have hmO : SS.base.metric (T - d ^ 2) =
-      localPullMetric (SO.base.metric (T - d ^ 2)) (fun z : W => z.val.val) hold := by
+  have hmO : SS.metric (T - d ^ 2) =
+      localPullMetric (SO.metric (T - d ^ 2)) (fun z : W => z.val.val) hold := by
     rw [hMO]
     exact hclocks.2.2.2
   obtain ⟨Fn, hEqN, _, hTarget, _, _, _, hInv, _, hInvMetric, _, hInvVel, hScalarN, hLagN⟩ :=

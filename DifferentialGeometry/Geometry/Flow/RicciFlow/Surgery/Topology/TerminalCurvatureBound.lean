@@ -50,22 +50,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M]
 
 theorem terminalRegularRegion_eq_top_of_isSolutionOn_closedInterval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ D.carrier) :
-    terminalRegularRegion S.base.metric a b = ⊤ := by
+    terminalRegularRegion S.metric a b = ⊤ := by
   obtain ⟨C, _hC, hbound⟩ :=
     exists_curvature_bound_on_carrier_interval_of_isSolutionOn (I := I) S hS hsub
-  refine terminalRegularRegion_eq_top_of_uniform_bound (I := I) S.base.metric a b hab
+  refine terminalRegularRegion_eq_top_of_uniform_bound (I := I) S.metric a b hab
     (Real.sqrt C) (Real.sqrt_nonneg C) (fun t ht y => ?_)
   refine Real.sqrt_le_sqrt ?_
-  simpa only [SolutionOn.family_metric, metricRm04_apply]
+  simpa only [SolutionFamily.family_metric, metricRm04_apply]
     using hbound t (Ico_subset_Icc_self ht) y
 
 theorem mapsTo_terminalRegularRegion_of_isSolutionOn_closedInterval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ D.carrier)
     {A : Type*} (f : A → M) (u : Set A) :
-    MapsTo f u (terminalRegularRegion S.base.metric a b) := by
+    MapsTo f u (terminalRegularRegion S.metric a b) := by
   rw [terminalRegularRegion_eq_top_of_isSolutionOn_closedInterval S hS hab hsub]
   exact fun _ _ => Set.mem_univ _
 

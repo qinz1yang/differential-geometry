@@ -25,13 +25,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
-def flowVolume (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (t : ℝ) : ℝ :=
-  (riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t) univ).toReal
+def flowVolume (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (t : ℝ) : ℝ :=
+  (riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ).toReal
 
-theorem flowVolume_hasDerivAt (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) :
+theorem flowVolume_hasDerivAt (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt (flowVolume S)
-      (∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t))) t := by
+      (∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t))) t := by
   have h := compact_ricciFlow_volumeVariation_on_regular S hS (fun _ _ => (1 : ℝ))
     (contMDiffOn_const) ht
   convert h using 1
@@ -40,11 +40,11 @@ theorem flowVolume_hasDerivAt (S : SolutionOn (I := ThreeModel) (M := P.Carrier)
   · refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp
 
-theorem integral_neg_scalar_le (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
+theorem integral_neg_scalar_le (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (t : ℝ) {k : ℝ} (hk0 : 0 ≤ k) (hk : ∀ x, -k ≤ S.scalar t x) :
-    ∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t)) ≤
+    ∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t)) ≤
       k * flowVolume S t := by
-  set μ := riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t) with hμ
+  set μ := riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) with hμ
   have hV : 0 ≤ flowVolume S t := ENNReal.toReal_nonneg
   have : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel) (M := P.Carrier) _
@@ -60,8 +60,8 @@ theorem integral_neg_scalar_le (S : SolutionOn (I := ThreeModel) (M := P.Carrier
   · rw [integral_neg, integral_undef hint]
     simpa using mul_nonneg hk0 hV
 
-theorem flowVolume_normalized_antitone (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn S) {c : ℝ} (hconv : Convex ℝ D.carrier)
+theorem flowVolume_normalized_antitone (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn S D) {c : ℝ} (hconv : Convex ℝ D.carrier)
     (hint : interior D.carrier ⊆ D.regular) (hpos : ∀ t ∈ D.carrier, 0 < t + c)
     (hR : ∀ t ∈ D.regular, ∀ x, -(3 / (2 * (t + c))) ≤ S.scalar t x) :
     AntitoneOn (fun t => flowVolume S t * (t + c) ^ (-(3 / 2 : ℝ))) D.carrier := by
@@ -78,7 +78,7 @@ theorem flowVolume_normalized_antitone (S : SolutionOn (I := ThreeModel) (M := P
     have hk := integral_neg_scalar_le S t (k := 3 / (2 * (t + c))) (by positivity)
       (hR t (hint ht))
     calc
-      (∫ x, -S.scalar t x ∂riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t)) ≤
+      (∫ x, -S.scalar t x ∂riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t)) ≤
           3 / (2 * (t + c)) * flowVolume S t := hk
       _ = 3 * flowVolume S t / (2 * (t + c)) := by ring
 

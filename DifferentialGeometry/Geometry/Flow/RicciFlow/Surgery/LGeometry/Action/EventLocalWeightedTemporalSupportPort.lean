@@ -289,23 +289,23 @@ theorem exists_smooth_collar_cost_support_at_zero_pole
       (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       (ordinary : (j : Jstage) → P × ℝ → (H.stage j.val).Carrier)
       (survivor : (i : Eevent) → P × ℝ → W i) (tail : P × ℝ → (H.stage first).Carrier),
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => FC i z.val) (hnew i)) →
       (∀ j, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (ordinary j)) →
@@ -333,7 +333,7 @@ theorem exists_smooth_collar_cost_support_at_zero_pole
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
     ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[𝓝 (0 : P)]
-        (fun z => expMap (ST.base.metric (T - v ^ 2)) (gamma jf v)
+        (fun z => expMap (ST.metric (T - v ^ 2)) (gamma jf v)
           (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
     let action : P × ℝ → ℝ := fun z =>
       H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
@@ -1904,19 +1904,19 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   obtain ⟨G, hGmetric⟩ := H.exists_stage_incomingSlab_metric first (hpast.1.trans hpast.2)
   have htG : t0 ∈ (RealTimeInterval.closedOpen (H.time first)
       (H.stageEndTime first) G.lt).regular := hpast
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.base.metric t0) :=
+  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.metric t0) :=
     RiemannianMetricComplete.of_compact _
   have hmetricCont := DifferentialGeometry.Geometry.Riemannian.continuousAt_riemannianEDistOf
-    G.flow.base.metric
+    G.flow.metric
     G.equation.smoothMetric.metricTensor_cont
     ((RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
   have hdistCont : ContinuousAt
       (fun w : ℝ => riemannianEDistOf (H.stageMetric first (t.val - w ^ 2)) O q) v := by
     have hcomp : ContinuousAt
-        (fun w : ℝ => riemannianEDistOf (G.flow.base.metric (t.val - w ^ 2)) O q) v :=
+        (fun w : ℝ => riemannianEDistOf (G.flow.metric (t.val - w ^ 2)) O q) v :=
       ContinuousAt.comp
         (g := fun p : ℝ × (H.stage first).Carrier =>
-          riemannianEDistOf (G.flow.base.metric p.1) O p.2)
+          riemannianEDistOf (G.flow.metric p.1) O p.2)
         (f := fun w : ℝ => (t.val - w ^ 2, q)) (x := v) hmetricCont
         (hclockCont.prodMk continuousAt_const)
     simpa only [hGmetric] using hcomp

@@ -76,7 +76,7 @@ theorem ClosedSlab.terminalRegularRegion_eq_univ {u v : ℝ} (G : P.ClosedSlab u
 
 theorem ClosedSlab.endpoint_terminalMetricConverges {u v : ℝ} (G : P.ClosedSlab u v) :
     (G.restrictIncoming le_rfl G.lt le_rfl).TerminalMetricConverges
-      ((G.flow.base.metric v).restrictOpen
+      ((G.flow.metric v).restrictOpen
         (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularOpen) := by
   let : SecondCountableTopology P.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
@@ -92,7 +92,7 @@ theorem ClosedSlab.endpoint_terminalMetricConverges {u v : ℝ} (G : P.ClosedSla
 
 def ClosedSlab.endpointTerminalLimitMetric {u v : ℝ} (G : P.ClosedSlab u v) :
     (G.restrictIncoming le_rfl G.lt le_rfl).TerminalLimitMetric where
-  metric := (G.flow.base.metric v).restrictOpen
+  metric := (G.flow.metric v).restrictOpen
     (G.restrictIncoming le_rfl G.lt le_rfl).terminalRegularOpen
   converges := G.endpoint_terminalMetricConverges P
 
@@ -106,7 +106,7 @@ variable {P : OrientedThreeStage.{u}}
 theorem ClosedSlab.endpointTerminalLimitMetric_extendedMetric_of_le
     {a b : ℝ} (S : P.ClosedSlab a b) {v : ℝ} (hv : v ≤ b) :
     (S.endpointTerminalLimitMetric P).extendedMetric v =
-      (S.flow.base.metric v).restrictOpen
+      (S.flow.metric v).restrictOpen
         (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen := by
   rcases lt_or_eq_of_le hv with hlt | rfl
   · rw [IncomingSlab.TerminalLimitMetric.extendedMetric_before _ hlt]
@@ -134,8 +134,8 @@ theorem ClosedSlab.riemannianEDistOf_endpointTerminalLimitMetric
     (A : P.ClosedSlab a s)
     (x y : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     riemannianEDistOf (A.endpointTerminalLimitMetric P).metric x y =
-      riemannianEDistOf (A.flow.base.metric s) x.val y.val := by
-  exact riemannianEDistOf_restrictOpen_of_isClosed (A.flow.base.metric s)
+      riemannianEDistOf (A.flow.metric s) x.val y.val := by
+  exact riemannianEDistOf_restrictOpen_of_isClosed (A.flow.metric s)
     (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen
     (by
       change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
@@ -146,7 +146,7 @@ theorem ClosedSlab.mem_scaled_endpoint_closedBall_iff
     (A : P.ClosedSlab a s) (Q : ℝ) (hQ : 0 < Q)
     (x y : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (R : ℝ) :
     y ∈ riemannianClosedBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x R ↔
-      y.val ∈ riemannianClosedBallOf (A.flow.base.metric s) x.val (R / Real.sqrt Q) := by
+      y.val ∈ riemannianClosedBallOf (A.flow.metric s) x.val (R / Real.sqrt Q) := by
   have hr : Real.sqrt Q * (R / Real.sqrt Q) = R := by
     rw [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne']
   have hball := riemannianClosedBallOf_scaleMetric Q hQ

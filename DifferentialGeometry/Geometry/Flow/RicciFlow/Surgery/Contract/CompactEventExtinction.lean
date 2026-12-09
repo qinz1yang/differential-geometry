@@ -39,13 +39,12 @@ theorem MetricCutCapEvent.exists_poincare_controlled_extinction_of_isEmpty_index
     (hmodels : ∀ C : ConnectedComponents E.discarded.Carrier,
       Nonempty (Geometry.Neck.PositiveComponent
         (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) Set.univ) ∨
-      ∃ (D' : RealTimeInterval)
-        (S : SolutionOn (I := ThreeModel)
-          (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) D')
+      ∃ (S : SolutionFamily (I := ThreeModel)
+          (M := (E.discarded.toClosedOrientedManifold.component C).Carrier))
         (ε : ℝ) (x : (E.discarded.toClosedOrientedManifold.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S ε x t Set.univ)) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold
-      (E.incoming.flow.base.metric 0)) := by
+      (E.incoming.flow.metric 0)) := by
   have hboundary : E.transition.boundaryFrameReversing := by
     intro b
     exact (hIndex.false b.1).elim
@@ -56,7 +55,7 @@ theorem MetricCutCapEvent.exists_poincare_controlled_extinction_of_isEmpty_index
     (E.toRetainedCoreEvent hOld).exists_extinctHistory E.incoming.lt hQ rfl hboundary hcontrol
   let _ : Nonempty P.Carrier := E.transition.source_nonempty
   exact exists_poincare_controlled_extinction_of_observedHistory P
-    (E.incoming.flow.base.metric 0) H.toHistory A
+    (E.incoming.flow.metric 0) H.toHistory A
     (fun i => ((H.coreEvent i).toMetricCutCapEvent_hasCutCapCompletion (hbfr i)).some)
     (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
     hctrl hempty

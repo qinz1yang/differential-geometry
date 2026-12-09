@@ -47,8 +47,7 @@ private theorem sum_weighted_stage_action_eq_collar_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (w : ℝ → ℝ), ContinuousOn w (Icc a v) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i,
         (∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (S i) T (eta i) r) =
@@ -66,7 +65,7 @@ private theorem sum_weighted_stage_action_eq_collar_action
         (∫ r in hi ⟨first, le_rfl, hle⟩..v,
           w r * H.stageRegularizedLagrangian first T (gamma ⟨first, le_rfl, hle⟩) r) := by
   classical
-  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W D S eta hseam
+  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W S eta hseam
   have hstart : H.regularizedStageStart T a last = a :=
     H.regularizedStageStart_eq_of_mem_Icc ha hupper
   have hend : H.regularizedStageEnd T v first = v :=
@@ -151,8 +150,7 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (w : ℝ → ℝ), ContinuousOn w (Icc a v) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (DS : E → RealTimeInterval)
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
+      (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i,
         (∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (SS i) T (eta i) r) =
@@ -160,14 +158,13 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
             w r * H.stageRegularizedLagrangian i.val.succ T (gamma (jn i)) r) +
           (∫ r in Real.sqrt (T - H.time i.val.succ)..lo (jo i),
             w r * H.stageRegularizedLagrangian i.val.castSucc T (gamma (jo i)) r)) →
-    ∀ (DO : J → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+    ∀ (SO : (j : J) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (beta : (j : J) → ℝ → (H.stage j.val).Carrier) (tail : ℝ → (H.stage first).Carrier),
       (∀ j, ∀ r ∈ uIoo (lo j) (hi j),
-        (SO j).base.metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
+        (SO j).metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
       (∀ r ∈ uIoo (hi ⟨first, le_rfl, hle⟩) v,
-        ST.base.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
+        ST.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
       (∀ j, EqOn (beta j) (gamma j) (uIoo (lo j) (hi j))) →
       EqOn tail (gamma ⟨first, le_rfl, hle⟩) (uIoo (hi ⟨first, le_rfl, hle⟩) v) →
       (∑ j : J,
@@ -176,10 +173,10 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
         (∑ j : J, ∫ r in lo j..hi j, w r * lRegularizedLagrangian (SO j) T (beta j) r) +
         (∑ i : E, ∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (SS i) T (eta i) r) +
         (∫ r in hi ⟨first, le_rfl, hle⟩..v, w r * lRegularizedLagrangian ST T tail r) := by
-  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W DS SS eta hseam
-    DO DT SO ST beta tail hmetricO hmetricT hbeta htail
+  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W SS eta hseam
+    SO ST beta tail hmetricO hmetricT hbeta htail
   rw [H.sum_weighted_stage_action_eq_collar_action first last hle ha hav hupper hpast
-    lo hi gamma hbounds hlo hInt w hw W DS SS eta hseam]
+    lo hi gamma hbounds hlo hInt w hw W SS eta hseam]
   have hO : (∑ j : J, ∫ r in lo j..hi j,
       w r * H.stageRegularizedLagrangian j.val T (gamma j) r) =
       ∑ j : J, ∫ r in lo j..hi j, w r * lRegularizedLagrangian (SO j) T (beta j) r := by
@@ -194,17 +191,17 @@ private theorem smooth_survivor_weighted_action_eq_of_projections
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D)
     (oldMap : X → (H.stage i.castSucc).Carrier)
     (newMap : X → (H.stage i.succ).Carrier)
     (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
     (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ newMap)
     (T : ℝ) {c clock d : ℝ} (hc : c ≤ clock) (hd : clock ≤ d)
     (hclock : ∀ r ∈ Icc c d, T - r ^ 2 ∈ D.carrier)
-    (hmetricOld : ∀ r ∈ Ioo clock d, S.base.metric (T - r ^ 2) =
+    (hmetricOld : ∀ r ∈ Ioo clock d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.castSucc (T - r ^ 2)) oldMap hold)
-    (hmetricNew : ∀ r ∈ Ioo c clock, S.base.metric (T - r ^ 2) =
+    (hmetricNew : ∀ r ∈ Ioo c clock, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.succ (T - r ^ 2)) newMap hnew)
     (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
     (gammaOld : ℝ → (H.stage i.castSucc).Carrier)
@@ -242,7 +239,7 @@ private theorem smooth_survivor_weighted_action_eq_of_projections
       (f : X → (H.stage j).Carrier)
       (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
       (gamma : ℝ → (H.stage j).Carrier) {l r : ℝ} (hlr : l ≤ r)
-      (hmetric : ∀ t ∈ Ioo l r, S.base.metric (T - t ^ 2) =
+      (hmetric : ∀ t ∈ Ioo l r, S.metric (T - t ^ 2) =
         localPullMetric (H.stageMetric j (T - t ^ 2)) f hf)
       (hproj : EqOn (f ∘ eta) gamma (Icc l r)) :
       (∫ t in l..r, weight t * lRegularizedLagrangian S T eta t) =
@@ -292,18 +289,18 @@ theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projection
       (FC : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DS : E → RealTimeInterval)
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
+      (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       (eta : (i : E) → ℝ → W i),
-      (∀ i, IsSolutionOn (SS i)) →
+      (∀ i, IsSolutionOn (SS i) (DS i)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (DS i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => FC i z.val) (hnew i)) →
       (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (eta i)) →
@@ -311,14 +308,13 @@ theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projection
         (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) →
       (∀ i, EqOn (fun r => FC i (eta i r).val) (gamma (jn i))
         (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
-    ∀ (DO : J → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+    ∀ (SO : (j : J) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (beta : (j : J) → ℝ → (H.stage j.val).Carrier) (tail : ℝ → (H.stage first).Carrier),
       (∀ j, ∀ r ∈ uIoo (lo j) (hi j),
-        (SO j).base.metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
+        (SO j).metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
       (∀ r ∈ uIoo (hi ⟨first, le_rfl, hle⟩) v,
-        ST.base.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
+        ST.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
       (∀ j, EqOn (beta j) (gamma j) (uIoo (lo j) (hi j))) →
       EqOn tail (gamma ⟨first, le_rfl, hle⟩) (uIoo (hi ⟨first, le_rfl, hle⟩) v) →
       (∑ j : J,
@@ -332,7 +328,7 @@ theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projection
           weight r * lRegularizedLagrangian ST T tail r) := by
   intro J E jo jn lo hi gamma hbounds hlo hInt weight hweight
     W FC DS SS hold hnew eta hSS hclockS hmetricOld hmetricNew heta hprojectOld hprojectNew
-    DO DT SO ST beta tail hmetricO hmetricT hbeta htail
+    SO ST beta tail hmetricO hmetricT hbeta htail
   have ho (i : E) : H.regularizedStageStart T a i.val.castSucc =
       Real.sqrt (T - H.time i.val.succ) :=
     H.regularizedStageStart_castSucc_eq_event_clock hupper i.val i.property.2
@@ -362,7 +358,7 @@ theorem sum_weighted_stage_action_eq_smooth_collar_action_of_physical_projection
       (gamma (jo i)) (gamma (jn i)) (hprojectOld i) (hprojectNew i)
       weight (hweight.mono (Icc_subset_Icc (haC i) (hdV i)))
   exact H.sum_weighted_stage_action_eq_smooth_collar_action first last hle ha hav hupper hpast
-    lo hi gamma hbounds hlo hInt weight hweight W DS SS eta hseam
-    DO DT SO ST beta tail hmetricO hmetricT hbeta htail
+    lo hi gamma hbounds hlo hInt weight hweight W SS eta hseam
+    SO ST beta tail hmetricO hmetricT hbeta htail
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

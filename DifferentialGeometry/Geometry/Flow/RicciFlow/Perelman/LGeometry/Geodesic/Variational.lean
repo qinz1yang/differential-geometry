@@ -42,7 +42,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def HasLEquationAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (tau : Real) : Prop :=
   MDifferentiableAt 𝓘(Real, Real) I gamma tau ∧
     DifferentiableAt Real
@@ -51,13 +51,13 @@ def HasLEquationAt
     ∀ Y : TangentSpace I (gamma tau), lEulerPair S T gamma tau Y = 0
 
 def IsLGeodesic
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real → M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (gamma : Real → M)
     (s : Set Real) : Prop :=
   (∀ tau ∈ s, 0 < tau ∧ T - tau ∈ D.regular) ∧
     ∀ tau ∈ s, HasLEquationAt S T gamma tau
 
 def IsLCritical
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (a b : Real) : Prop :=
   ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma ∧
     ∀ f : Real → Real → M,
@@ -73,16 +73,16 @@ def IsLCritical
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem isLCritical_of_isLGeodesic
-    {S : SolutionOn (I := I) (M := M) D} {T : Real} {gamma : Real → M} {a b : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
     (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S D)
     (ha : 0 < a) (hab : a < b)
     (hreg : ∀ tau ∈ Set.Icc a b, T - tau ∈ D.regular)
-    (hgeo : IsLGeodesic S T gamma (Set.Ioo a b)) :
+    (hgeo : IsLGeodesic S D T gamma (Set.Ioo a b)) :
     IsLCritical S T gamma a b := by
   refine ⟨hgamma, ?_⟩
   intro f hf hcentral hfixa hfixb
-  have hgeo0 : IsLGeodesic S T (f 0) (Set.Ioo a b) := by
+  have hgeo0 : IsLGeodesic S D T (f 0) (Set.Ioo a b) := by
     rw [hcentral]
     exact hgeo
   have hpos : 0 < min a b := lt_min ha (ha.trans hab)
@@ -117,13 +117,13 @@ private theorem isLCritical_of_isLGeodesic
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem isLGeodesic_of_isLCritical
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : Real} {gamma : Real → M} {a b : Real}
     (hcrit : IsLCritical S T gamma a b)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S D)
     (ha : 0 < a) (hab : a < b)
     (ht : ∀ tau ∈ Set.Icc a b, T - tau ∈ D.regular) :
-    IsLGeodesic S T gamma (Set.Ioo a b) := by
+    IsLGeodesic S D T gamma (Set.Ioo a b) := by
   rcases hcrit with ⟨hgamma, hstationary⟩
   have hpos : 0 < min a b := by
     rw [min_eq_left hab.le]
@@ -338,10 +338,10 @@ private theorem isLGeodesic_of_isLCritical
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem firstVariation_zero_of_isLGeodesic
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
-    (hgeo : IsLGeodesic S T (f 0) (Set.uIcc a b))
+    (hgeo : IsLGeodesic S D T (f 0) (Set.uIcc a b))
     (hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0)
     (hYb : lVelocity (I := I) (fun u : Real => f u b) 0 = 0) :
     HasDerivAt
@@ -365,15 +365,15 @@ theorem firstVariation_zero_of_isLGeodesic
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLCritical_of_isLGeodesic_uIcc
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : Real} {gamma : Real → M} {a b : Real}
-    (hgeo : IsLGeodesic S T gamma (Set.uIcc a b))
-    (hS : IsSolutionOn (I := I) S)
+    (hgeo : IsLGeodesic S D T gamma (Set.uIcc a b))
+    (hS : IsSolutionOn (I := I) S D)
     (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma) :
     IsLCritical S T gamma a b := by
   refine ⟨hgamma, ?_⟩
   intro f hf hcentral hfixa hfixb
-  have hgeo' : IsLGeodesic S T (f 0) (Set.uIcc a b) := by
+  have hgeo' : IsLGeodesic S D T (f 0) (Set.uIcc a b) := by
     rw [hcentral]
     exact hgeo
   have hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0 := by
@@ -395,12 +395,12 @@ theorem isLCritical_of_isLGeodesic_uIcc
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLCritical_iff_isLGeodesic
-    {S : SolutionOn (I := I) (M := M) D} {T : Real} {gamma : Real → M} {a b : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T : Real} {gamma : Real → M} {a b : Real}
     (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S D)
     (ha : 0 < a) (hab : a < b)
     (hreg : ∀ tau ∈ Set.Icc a b, T - tau ∈ D.regular) :
-    IsLCritical S T gamma a b ↔ IsLGeodesic S T gamma (Set.Ioo a b) := by
+    IsLCritical S T gamma a b ↔ IsLGeodesic S D T gamma (Set.Ioo a b) := by
   constructor
   · intro hcrit
     exact isLGeodesic_of_isLCritical hcrit hS ha hab hreg

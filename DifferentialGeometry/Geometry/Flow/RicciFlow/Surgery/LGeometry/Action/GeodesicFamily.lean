@@ -48,14 +48,14 @@ theorem exists_survivor_geodesic_family_to_time
     (W : Opens E.incoming.terminalRegularOpen)
     (F : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier ∞)
     (hsource : F.source = W)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := W) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := W)) (hS : IsSolutionOn S D)
     (hcross : ∀ z : W, E.RegularCrossing z.val.val (F z.val))
     (T : ℝ) {t₀ t₁ : ℝ}
     {α : A × ℝ → Q.Carrier} {V : Set A} {K : Set ℝ} {a0 : A}
     (hV : IsOpen V) (hK : IsOpen K) (ha0 : a0 ∈ V) (ht₀K : t₀ ∈ K)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K))
     {η : ℝ → W} {L : Set ℝ} (hL : IsOpen L) (hLconn : IsPreconnected L)
-    (ht₀L : t₀ ∈ L) (ht₁L : t₁ ∈ L) (hη : IsLRegularizedGeodesicOn S T η L)
+    (ht₀L : t₀ ∈ L) (ht₁L : t₁ ∈ L) (hη : IsLRegularizedGeodesicOn S D T η L)
     (hcenter : (fun r => α (a0, r)) =ᶠ[𝓝 t₀] (fun z : W => F z.val) ∘ η) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ C : Set ℝ, IsOpen C ∧ IsPreconnected C ∧ t₀ ∈ C ∧ t₁ ∈ C ∧
@@ -65,7 +65,7 @@ theorem exists_survivor_geodesic_family_to_time
             mfderiv ThreeModel ThreeModel (fun q : W => F q.val) (β (z, t₀))
               (lVelocity (I := ThreeModel) (fun r => β (z, r)) t₀) =
               lVelocity (I := ThreeModel) (fun r => α (z, r)) t₀ ∧
-            IsLRegularizedGeodesicOn S T (fun r => β (z, r)) C) ∧
+            IsLRegularizedGeodesicOn S D T (fun r => β (z, r)) C) ∧
           EqOn (fun r => β (a0, r)) η (C ∩ L) ∧
           (∀ z ∈ U, ∀ r ∈ C,
             E.RegularCrossing (β (z, r)).val.val (F (β (z, r)).val)) ∧
@@ -106,32 +106,32 @@ theorem exists_survivor_geodesic_family_across_event_of_germ
     (W : Opens E.incoming.terminalRegularOpen)
     (F : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier ∞)
     (hsource : F.source = W)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := W) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := W)) (hS : IsSolutionOn S D)
     (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val))
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
     (hcross : ∀ z : W, E.RegularCrossing z.val.val (F z.val))
     (T : ℝ) {c w d t₀ t₁ : ℝ} (ht₀ : t₀ ∈ Ioo c w) (ht₁ : t₁ ∈ Ioo w d)
     (hnewClock : ∀ r ∈ Ioo c w, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).regular)
     (holdClock : ∀ r ∈ Ioo w d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).regular)
-    (hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
-    (holdMetric : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
+    (hnewMetric : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
+    (holdMetric : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
     {α : A × ℝ → Q.Carrier} {V : Set A} {K : Set ℝ} {a0 : A}
     (hV : IsOpen V) (hK : IsOpen K) (hKconn : IsPreconnected K) (ha0 : a0 ∈ V) (ht₀K : t₀ ∈ K)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K))
-    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun r => α (z, r)) K)
-    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S T η (Ioo c d))
+    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => α (z, r)) K)
+    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S D T η (Ioo c d))
     (hcenter : (fun r => α (a0, r)) =ᶠ[𝓝 t₀] (fun z : W => F z.val) ∘ η) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ C : Set ℝ, IsOpen C ∧ IsPreconnected C ∧ t₀ ∈ C ∧ t₁ ∈ C ∧ w ∈ C ∧
         ∃ β : A × ℝ → W,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ C) ∧
-          (∀ z ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (z, r)) C) ∧
+          (∀ z ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (z, r)) C) ∧
           EqOn (fun r => β (a0, r)) η (C ∩ Ioo c d) ∧
           EqOn (fun p : A × ℝ => F (β p).val) α (U ×ˢ (C ∩ K ∩ Ioo c w)) ∧
           (∀ z ∈ U, E.RegularCrossing (β (z, w)).val.val (F (β (z, w)).val)) ∧
-          (∀ z ∈ U, IsLRegularizedGeodesicOn E.incoming.flow T
+          (∀ z ∈ U, IsLRegularizedGeodesicOn E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) T
             (fun r => (β (z, r)).val.val) (C ∩ Ioo w d)) := by
   have ht₀L : t₀ ∈ Ioo c d := ⟨ht₀.1, ht₀.2.trans (ht₁.1.trans ht₁.2)⟩
   have ht₁L : t₁ ∈ Ioo c d := ⟨ht₀.1.trans (ht₀.2.trans ht₁.1), ht₁.2⟩
@@ -152,7 +152,7 @@ theorem exists_survivor_geodesic_family_across_event_of_germ
   refine ⟨U, hU, haU, hUV, C, hC, hCconn, ht₀C, ht₁C, hwC, β, hβ,
     (fun z hz => (hphase z hz).2.2), hβcenter, heq, (fun z _ => hcross _), ?_⟩
   intro z hz
-  exact (show IsLRegularizedGeodesicOn S T (fun r => β (z, r)) (C ∩ Ioo w d) from
+  exact (show IsLRegularizedGeodesicOn S D T (fun r => β (z, r)) (C ∩ Ioo w d) from
     fun r hr => (hphase z hz).2.2 r hr.1).comp_of_localPullMetric
       (S' := E.incoming.flow) hf (fun r hr => holdMetric r hr.2)
       (fun r hr _ => holdClock r hr.2) (fun r hr => by
@@ -164,32 +164,32 @@ theorem exists_survivor_geodesic_family_across_event
     (W : Opens E.incoming.terminalRegularOpen)
     (F : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier ∞)
     (hsource : F.source = W)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := W) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := W)) (hS : IsSolutionOn S D)
     (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val))
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
     (hcross : ∀ z : W, E.RegularCrossing z.val.val (F z.val))
     (T : ℝ) {c w d t₀ t₁ : ℝ} (ht₀ : t₀ ∈ Ioo c w) (ht₁ : t₁ ∈ Ioo w d)
     (hnewClock : ∀ r ∈ Ioo c w, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).regular)
     (holdClock : ∀ r ∈ Ioo w d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).regular)
-    (hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
-    (holdMetric : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
+    (hnewMetric : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
+    (holdMetric : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
     {α : A × ℝ → Q.Carrier} {V : Set A} {K : Set ℝ} {a0 : A}
     (hV : IsOpen V) (hK : IsOpen K) (hKconn : IsPreconnected K) (ha0 : a0 ∈ V) (ht₀K : t₀ ∈ K)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K))
-    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun r => α (z, r)) K)
-    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S T η (Ioo c d))
+    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => α (z, r)) K)
+    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S D T η (Ioo c d))
     (hcenter : EqOn (fun r => α (a0, r)) ((fun z : W => F z.val) ∘ η) (Ioo c w)) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ C : Set ℝ, IsOpen C ∧ IsPreconnected C ∧ t₀ ∈ C ∧ t₁ ∈ C ∧ w ∈ C ∧
         ∃ β : A × ℝ → W,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ C) ∧
-          (∀ z ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (z, r)) C) ∧
+          (∀ z ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (z, r)) C) ∧
           EqOn (fun r => β (a0, r)) η (C ∩ Ioo c d) ∧
           EqOn (fun p : A × ℝ => F (β p).val) α (U ×ˢ (C ∩ K ∩ Ioo c w)) ∧
           (∀ z ∈ U, E.RegularCrossing (β (z, w)).val.val (F (β (z, w)).val)) ∧
-          (∀ z ∈ U, IsLRegularizedGeodesicOn E.incoming.flow T
+          (∀ z ∈ U, IsLRegularizedGeodesicOn E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) T
             (fun r => (β (z, r)).val.val) (C ∩ Ioo w d)) := by
   exact E.exists_survivor_geodesic_family_across_event_of_germ G W F hsource S hS hg hf
     hcross T ht₀ ht₁ hnewClock holdClock hnewMetric holdMetric hV hK hKconn ha0 ht₀K
@@ -200,7 +200,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_germ
     (W : Opens E.incoming.terminalRegularOpen)
     (F : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier ∞)
     (hsource : F.source = W)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := W) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := W)) (hS : IsSolutionOn S D)
     (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val))
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
     (hcross : ∀ z : W, E.RegularCrossing z.val.val (F z.val))
@@ -208,29 +208,29 @@ theorem exists_survivor_geodesic_family_to_older_time_of_germ
     (ht₀ : t₀ ∈ Ioo c w) (ht₁ : t₁ ∈ Ioo w d) (hde : d ≤ e) (hz : z ∈ Ioo w e)
     (hnewClock : ∀ r ∈ Ioo c w, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).regular)
     (holdClock : ∀ r ∈ Ioo w d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).regular)
-    (hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
-    (holdMetric : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
+    (hnewMetric : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) (fun z : W => F z.val) hg)
+    (holdMetric : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) (fun z : W => z.val.val) hf)
     {α : A × ℝ → Q.Carrier} {V : Set A} {K : Set ℝ} {a0 : A}
     (hV : IsOpen V) (hK : IsOpen K) (hKconn : IsPreconnected K) (ha0 : a0 ∈ V) (ht₀K : t₀ ∈ K)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K))
-    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun r => α (z, r)) K)
-    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S T η (Ioo c d))
+    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => α (z, r)) K)
+    {η : ℝ → W} (hη : IsLRegularizedGeodesicOn S D T η (Ioo c d))
     (hcenter : (fun r => α (a0, r)) =ᶠ[𝓝 t₀] (fun z : W => F z.val) ∘ η)
-    {γ : ℝ → P.Carrier} (hγ : IsLRegularizedGeodesicOn E.incoming.flow T γ (Ioo w e))
+    {γ : ℝ → P.Carrier} (hγ : IsLRegularizedGeodesicOn E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) T γ (Ioo w e))
     (hηold : EqOn (fun r => (η r).val.val) γ (Icc w d)) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ J : Set ℝ, IsOpen J ∧ IsPreconnected J ∧ w ∈ J ∧ z ∈ J ∧
         ∃ β : A × ℝ → P.Carrier,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ J) ∧
-          (∀ p ∈ U, IsLRegularizedGeodesicOn E.incoming.flow T (fun r => β (p, r)) (J ∩ Ioo w e)) ∧
+          (∀ p ∈ U, IsLRegularizedGeodesicOn E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) T (fun r => β (p, r)) (J ∩ Ioo w e)) ∧
           EqOn (fun r => β (a0, r)) γ (J ∩ Icc w e) ∧
           ∃ U₁ : Set A, IsOpen U₁ ∧ U ⊆ U₁ ∧ U₁ ⊆ V ∧ a0 ∈ U₁ ∧
             ∃ C : Set ℝ, IsOpen C ∧ IsPreconnected C ∧ t₀ ∈ C ∧ t₁ ∈ C ∧ w ∈ C ∧
               ∃ θ : A × ℝ → W,
                 ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U₁ ×ˢ C) ∧
-                (∀ p ∈ U₁, IsLRegularizedGeodesicOn S T (fun r => θ (p, r)) C) ∧
+                (∀ p ∈ U₁, IsLRegularizedGeodesicOn S D T (fun r => θ (p, r)) C) ∧
                 EqOn (fun p : A × ℝ => F (θ p).val) α (U₁ ×ˢ (C ∩ K ∩ Ioo c w)) ∧
                 EqOn (fun r => θ (a0, r)) η (C ∩ Ioo c d) ∧
                 EqOn β (fun p : A × ℝ => (θ p).val.val) (U ×ˢ (C ∩ Ioo c d ∩ Iio e)) ∧
@@ -249,7 +249,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_germ
   have hβ₀ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β₀ (U₁ ×ˢ J₀) :=
     contMDiff_subtype_val.comp_contMDiffOn
       (contMDiff_subtype_val.comp_contMDiffOn (hθ.mono (prod_mono subset_rfl inter_subset_left)))
-  have hgeo : ∀ p ∈ U₁, IsLRegularizedGeodesicOn E.incoming.flow T (fun r => β₀ (p, r)) (J₀ ∩ Ioo w e) := by
+  have hgeo : ∀ p ∈ U₁, IsLRegularizedGeodesicOn E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) T (fun r => β₀ (p, r)) (J₀ ∩ Ioo w e) := by
     intro p hp r hr
     exact hθoldgeo p hp r ⟨hr.1.1, hr.2.1, hr.1.2.2⟩
   have hcenterOld : EqOn (fun r => β₀ (a0, r)) γ (J₀ ∩ Icc w e) := by
@@ -315,30 +315,29 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
       (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
         (Real.sqrt (T - H.time i.succ)))) :
     ∃ G : (H.stage i.succ).IncomingSlab (H.time i.succ) (H.stageEndTime i.succ),
-      (∀ t, G.flow.base.metric t = H.stageMetric i.succ t) ∧
+      (∀ t, G.flow.metric t = H.stageMetric i.succ t) ∧
     ∃ (C D : ℝ) (hCs : C < H.time i.succ) (hsD : H.time i.succ < D)
       (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
       (F : PartialDiffeomorph ThreeModel ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-      (S : SolutionOn (I := ThreeModel) (M := W)
-        (RealTimeInterval.closed C D (hCs.trans hsD).le))
+      (S : SolutionFamily (I := ThreeModel) (M := W))
       (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
       (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
       H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧
-      IsSolutionOn S ∧
+      IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
       (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
-      (∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+      (∀ t ∈ Ico C (H.time i.succ), S.metric t =
         localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
-      (∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+      (∀ t ∈ Icc (H.time i.succ) D, S.metric t =
         localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew) ∧
-      S.base.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
+      S.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
       ∃ c d : ℝ, u < c ∧ c < Real.sqrt (T - H.time i.succ) ∧
         Real.sqrt (T - H.time i.succ) < d ∧ d < v ∧
         H.regularizedStageStart T u i.succ < c ∧
         d < H.regularizedStageEnd T v i.castSucc ∧
         (∀ r ∈ Icc c d, T - r ^ 2 ∈ Ioo C D) ∧
       ∃ eta : ℝ → W,
-        IsLRegularizedGeodesicOn S T eta (Ioo c d) ∧
+        IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c d) ∧
         EqOn ((fun z : W => F z.val) ∘ eta)
           (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
           (Icc c (Real.sqrt (T - H.time i.succ))) ∧
@@ -350,7 +349,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
       ∀ (α : A × ℝ → (H.stage i.succ).Carrier) (V : Set A) (K : Set ℝ) (a0 : A),
         IsOpen V → IsOpen K → IsPreconnected K → a0 ∈ V → t₀ ∈ K →
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K) →
-        (∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun r => α (z, r))
+        (∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => α (z, r))
           (K ∩ Ioo (H.regularizedStageStart T u i.succ)
             (H.regularizedStageEnd T v i.succ))) →
         EqOn (fun r => α (a0, r))
@@ -362,7 +361,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
             Real.sqrt (T - H.time i.succ) ∈ J ∧ q ∈ J ∧
             ∃ β : A × ℝ → (H.stage i.castSucc).Carrier,
               ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ J) ∧
-              (∀ p ∈ U, IsLRegularizedGeodesicOn (H.event i).incoming.flow T
+              (∀ p ∈ U, IsLRegularizedGeodesicOn (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) T
                 (fun r => β (p, r))
                 (J ∩ Ioo (Real.sqrt (T - H.time i.succ))
                   (H.regularizedStageEnd T v i.castSucc))) ∧
@@ -375,7 +374,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
                   Real.sqrt (T - H.time i.succ) ∈ L ∧
                   ∃ θ : A × ℝ → W,
                     ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U₁ ×ˢ L) ∧
-                    (∀ p ∈ U₁, IsLRegularizedGeodesicOn S T (fun r => θ (p, r)) L) ∧
+                    (∀ p ∈ U₁, IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T (fun r => θ (p, r)) L) ∧
                     EqOn (fun p : A × ℝ => F (θ p).val) α
                       (U₁ ×ˢ (L ∩ K ∩ Ioo c (Real.sqrt (T - H.time i.succ)))) ∧
                     EqOn (fun r => θ (a0, r)) eta (L ∩ Ioo c d) ∧
@@ -430,7 +429,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
   have hηold := hlf₂₀.1
   have hout (j : Fin (H.eventCount + 1)) (hj : H.time j < H.stageEndTime j) :
       ∃ G : (H.stage j).IncomingSlab (H.time j) (H.stageEndTime j),
-        ∀ t, G.flow.base.metric t = H.stageMetric j t := by
+        ∀ t, G.flow.metric t = H.stageMetric j t := by
     cases j using Fin.lastCases with
     | last =>
       rw [H.stageEndTime_last]
@@ -481,14 +480,14 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
     have hsq := (sq_lt_sq₀ hw.le (hw.le.trans hr.1.le)).mpr hr.1
     change H.time i.castSucc < T - r ^ 2 ∧ T - r ^ 2 < H.time i.succ
     exact ⟨haC.trans (hclock r hrcd).1, hwclock ▸ sub_lt_sub_left hsq T⟩
-  have hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
+  have hnewMetric : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
     intro r hr
     rw [hGmetric]
     exact hpullNew _ ⟨(hnewClock r hr).1.le,
       (hclock r ⟨hr.1.le, hr.2.le.trans hwd.le⟩).2.le⟩
-  have holdMetric : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
-      localPullMetric ((H.event i).incoming.flow.base.metric (T - r ^ 2))
+  have holdMetric : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
+      localPullMetric ((H.event i).incoming.flow.metric (T - r ^ 2))
         (fun z : W => z.val.val) hlocalOld := by
     intro r hr
     have hh := hpullOld _ ⟨(hclock r ⟨hcw.le.trans hr.1.le, hr.2.le⟩).1.le,
@@ -501,7 +500,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
   have ht₀K₀ : t₀ ∈ K₀ := ⟨ht₀K, ht₀⟩
   have hα₀ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K₀) :=
     hα.mono (prod_mono subset_rfl inter_subset_left)
-  have hαgeo₀ : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun r => α (z, r)) K₀ := by
+  have hαgeo₀ : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => α (z, r)) K₀ := by
     intro z hz r hr
     apply hαgeo z hz r
     exact ⟨hr.1, hnc.trans hr.2.1, hNewEnd.symm ▸ hr.2.2⟩
@@ -510,7 +509,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
     exact (hcenter ⟨hr.1, (hnc.trans hr.2.1).le, hNewEnd.symm ▸ hr.2.2.le⟩).trans
       (hηnew ⟨hr.2.1.le, hr.2.2.le⟩).symm
   obtain ⟨t₁, ht₁⟩ := exists_between hwd
-  have hγ : IsLRegularizedGeodesicOn (H.event i).incoming.flow T
+  have hγ : IsLRegularizedGeodesicOn (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) T
       (gamma ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩)
       (Ioo w (H.regularizedStageEnd T v i.castSucc)) := by
     rw [← hOldStart]
@@ -596,8 +595,8 @@ private theorem event_clock_strict_bounds
 private theorem stage_geodesic_of_minimizer
     (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
-    (hmetric : ∀ t, S.base.metric t = H.stageMetric j t)
+    (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier))
+    (hmetric : ∀ t, S.metric t = H.stageMetric j t)
     (hregular : D.regular = Ioo (H.time j) (H.stageEndTime j))
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T B u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
@@ -618,7 +617,7 @@ private theorem stage_geodesic_of_minimizer
     (hmin : H.regularizedExtendedAction first last T B u v gamma =
       H.regularizedCost first last hle T B u v (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (hj : first ≤ j) (hjlast : j ≤ last) :
-    IsLRegularizedGeodesicOn S T (gamma ⟨j, hj, hjlast⟩)
+    IsLRegularizedGeodesicOn S D T (gamma ⟨j, hj, hjlast⟩)
       (Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) := by
   cases j using Fin.lastCases with
   | cast i =>
@@ -628,10 +627,10 @@ private theorem stage_geodesic_of_minimizer
       have h := hg r hr
       refine ⟨by rw [hregular]; exact H.mapsTo_regularizedStage_Ioo_Ioo T u v i.castSucc hr,
         h.2.1, h.2.2.1, ?_⟩
-      have hm : S.base.metric (T - r ^ 2) = (H.event i).incoming.flow.base.metric (T - r ^ 2) := by
+      have hm : S.metric (T - r ^ 2) = (H.event i).incoming.flow.metric (T - r ^ 2) := by
         simpa only [stageMetric, Fin.lastCases_castSucc] using hmetric (T - r ^ 2)
       have hsc : S.scalar (T - r ^ 2) = (H.event i).incoming.flow.scalar (T - r ^ 2) := by
-        change (fun x => metricScalarAt (S.base.metric (T - r ^ 2)) x) = _
+        change (fun x => metricScalarAt (S.metric (T - r ^ 2)) x) = _
         rw [hm]
         rfl
       simpa only [lRegularizedAccel, hm, hsc] using h.2.2.2
@@ -647,10 +646,10 @@ private theorem stage_geodesic_of_minimizer
         gamma hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
       have h := hg r hr
       refine ⟨by rw [hregular]; exact htimes, h.2.1, h.2.2.1, ?_⟩
-      have hm : S.base.metric (T - r ^ 2) = (H.finalSlab hfinal).flow.base.metric (T - r ^ 2) := by
+      have hm : S.metric (T - r ^ 2) = (H.finalSlab hfinal).flow.metric (T - r ^ 2) := by
         simpa only [stageMetric, Fin.lastCases_last, dite_eq_left hfinal] using hmetric (T - r ^ 2)
       have hsc : S.scalar (T - r ^ 2) = (H.finalSlab hfinal).flow.scalar (T - r ^ 2) := by
-        change (fun x => metricScalarAt (S.base.metric (T - r ^ 2)) x) = _
+        change (fun x => metricScalarAt (S.metric (T - r ^ 2)) x) = _
         rw [hm]
         rfl
       simpa only [lRegularizedAccel, hm, hsc] using h.2.2.2
@@ -661,19 +660,19 @@ variable {Q : OrientedThreeStage.{u}} {s b : ℝ}
 private theorem exists_recent_family_patch
     (G : Q.IncomingSlab s b) {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (g : X → Q.Carrier) (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ g)
     (T : ℝ) {r c w d t₀ : ℝ} (hrc : r < c) (ht₀ : t₀ ∈ Ioo c w) (hwd : w < d)
     (hclock : ∀ q ∈ Ioo c w, T - q ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).regular)
-    (hmetric : ∀ q ∈ Ioo c w, S.base.metric (T - q ^ 2) = localPullMetric (G.flow.base.metric (T - q ^ 2)) g hg)
+    (hmetric : ∀ q ∈ Ioo c w, S.metric (T - q ^ 2) = localPullMetric (G.flow.metric (T - q ^ 2)) g hg)
     {α : A × ℝ → Q.Carrier} {θ : A × ℝ → X} {V U : Set A} {K L : Set ℝ} {a0 : A}
     (hU : IsOpen U) (hUV : U ⊆ V) (haU : a0 ∈ U)
     (hK : IsOpen K) (hKconn : IsPreconnected K) (hrK : r ∈ K) (ht₀K : t₀ ∈ K)
     (hL : IsOpen L) (hLconn : IsPreconnected L) (ht₀L : t₀ ∈ L) (hwL : w ∈ L)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K))
     (hθ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U ×ˢ L))
-    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow T (fun q => α (z, q)) (K ∩ Ioo r w))
-    (hθgeo : ∀ z ∈ U, IsLRegularizedGeodesicOn S T (fun q => θ (z, q)) L)
+    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun q => α (z, q)) (K ∩ Ioo r w))
+    (hθgeo : ∀ z ∈ U, IsLRegularizedGeodesicOn S D T (fun q => θ (z, q)) L)
     (heq : EqOn (fun p : A × ℝ => g (θ p)) α (U ×ˢ (L ∩ K ∩ Ioo c w)))
     {γ : ℝ → Q.Carrier}
     (hαcenter : EqOn (fun q => α (a0, q)) γ (K ∩ Icc r w))
@@ -683,7 +682,7 @@ private theorem exists_recent_family_patch
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ δ (U ×ˢ J) ∧
         EqOn δ α (U ×ˢ (K ∩ Iio w)) ∧
         (∀ z ∈ U, δ (z, w) = g (θ (z, w))) ∧
-        (∀ z ∈ U, IsLRegularizedGeodesicOn G.flow T (fun q => δ (z, q)) (J ∩ Ioo r w)) ∧
+        (∀ z ∈ U, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun q => δ (z, q)) (J ∩ Ioo r w)) ∧
         EqOn (fun q => δ (a0, q)) γ (J ∩ Icc r w) ∧
         EqOn δ (fun p : A × ℝ => g (θ p)) (U ×ˢ (L ∩ Ioo c d)) := by
   exact DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
@@ -699,21 +698,21 @@ private def seamFamily (H : ObservedHistory.{u}) (i : Fin H.eventCount) (T : ℝ
     (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
     (F : PartialDiffeomorph ThreeModel ThreeModel
       (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-    (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
+    (S : SolutionFamily (I := ThreeModel) (M := W))
     (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
     (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
-    H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S ∧
+    H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
     (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
-    (∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+    (∀ t ∈ Ico C (H.time i.succ), S.metric t =
       localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
-    (∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+    (∀ t ∈ Icc (H.time i.succ) D, S.metric t =
       localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew) ∧
-    S.base.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
+    S.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
     ∃ L : Set ℝ, IsOpen L ∧ IsConnected L ∧ Real.sqrt (T - H.time i.succ) ∈ L ∧
       (∀ r ∈ L, T - r ^ 2 ∈ Ioo C D) ∧
       ∃ θ : A × ℝ → W,
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U ×ˢ L) ∧
-        (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => θ (a, r)) L) ∧
+        (∀ a ∈ U, IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T (fun r => θ (a, r)) L) ∧
         EqOn α (fun p : A × ℝ => (θ p).val.val) (U ×ˢ L) ∧
         EqOn β (fun p : A × ℝ => F (θ p).val) (U ×ˢ L)
 
@@ -749,7 +748,7 @@ private def stageFamily
     H.regularizedStageStart T u j.val ∈ J j ∧
     (f < j.val → H.regularizedStageEnd T v j.val ∈ J j) ∧
     ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (α j) (U ×ˢ J j) ∧
-    (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow T (fun r => α j (a, r))
+    (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G j).lt) T (fun r => α j (a, r))
       (J j ∩ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
     EqOn (fun r => α j (a0, r)) (gamma j)
       (J j ∩ Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
@@ -770,19 +769,19 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 private theorem exists_lRegularizedGeodesicFamily_extension_preserving_boundary_germ
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {w b e : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀)
     (hwJ₀ : w ∈ J₀) (hb : b ∈ Ioo w e)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ J₀))
-    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
-    {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S T γ (Ioo w e))
+    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
+    {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S D T γ (Ioo w e))
     (hcenter : EqOn (fun r => α (a0, r)) γ (J₀ ∩ Icc w e)) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ w ∈ K ∧ b ∈ K ∧
         ∃ β : A × ℝ → M,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ β (U ×ˢ K) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (a, r)) (K ∩ Ioo w e)) ∧
+          (∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) (K ∩ Ioo w e)) ∧
           EqOn (fun r => β (a0, r)) γ (K ∩ Icc w e) ∧
           ∀ a ∈ U, (fun r => β (a, r)) =ᶠ[𝓝 w] (fun r => α (a, r)) := by
   obtain ⟨l, u, hwlu, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hJ₀.mem_nhds hwJ₀)
@@ -815,7 +814,7 @@ private theorem stage_family_update
     (hstartβ : H.regularizedStageStart T u i.castSucc ∈ Kβ)
     (hsmoothβ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ Kβ))
     (hgeoβ : ∀ a ∈ U, IsLRegularizedGeodesicOn
-      (G ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩).flow T (fun r => β (a, r))
+      (G ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩).lt) T (fun r => β (a, r))
       (Kβ ∩ Ioo (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)))
     (hcenterβ : EqOn (fun r => β (a0, r)) (gamma ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩)
       (Kβ ∩ Icc (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)))
@@ -824,7 +823,7 @@ private theorem stage_family_update
     (hendδ : H.regularizedStageEnd T v i.succ ∈ Kδ)
     (hsmoothδ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ δ (U ×ˢ Kδ))
     (hgeoδ : ∀ a ∈ U, IsLRegularizedGeodesicOn
-      (G ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩).flow T (fun r => δ (a, r))
+      (G ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩).lt) T (fun r => δ (a, r))
       (Kδ ∩ Ioo (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)))
     (hcenterδ : EqOn (fun r => δ (a0, r)) (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
       (Kδ ∩ Icc (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)))
@@ -986,7 +985,7 @@ private theorem stage_family_last
     (hK : IsOpen K) (hconn : IsPreconnected K)
     (hstart : H.regularizedStageStart T u last ∈ K)
     (hsmooth : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (U ×ˢ K))
-    (hgeo : ∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T (fun r => β (a, r))
+    (hgeo : ∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T (fun r => β (a, r))
       (K ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
     (hcenter : EqOn (fun r => β (a0, r)) (gamma ⟨last, hle, le_rfl⟩)
       (K ∩ Icc (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
@@ -1038,7 +1037,7 @@ private theorem exists_stage_family_step
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val))
-    (hGmetric : ∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t)
+    (hGmetric : ∀ j t, (G j).flow.metric t = H.stageMetric j.val t)
     (a0 : A) (α0 : A × ℝ → (H.stage last).Carrier) (V : Set A)
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
     (hcross : (H.event i).RegularCrossing
@@ -1110,7 +1109,7 @@ private theorem exists_stage_family_step
   obtain ⟨U₀, hU₀, haU₀, hU₀V, J₀, α, ht₀J, hfamily⟩ :=
     hIH t₀ ⟨hnc.trans ht₀.1, hend.symm ▸ ht₀.2⟩
   obtain ⟨hK, hKconn, hrK, _, hα, hαgeo, hαcenter⟩ := hfamily.1 jn le_rfl
-  have hαgeo₁ : ∀ z ∈ U₀, IsLRegularizedGeodesicOn G₁.flow T (fun r => α jn (z, r))
+  have hαgeo₁ : ∀ z ∈ U₀, IsLRegularizedGeodesicOn G₁.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G₁.lt) T (fun r => α jn (z, r))
       (J₀ jn ∩ Ioo (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)) := by
     intro z hz
     exact IsLRegularizedGeodesicOn.congr_metric (hαgeo z hz)
@@ -1178,8 +1177,8 @@ private theorem exists_stage_family_step
     have hsq := (sq_lt_sq₀ (hu.trans (huc.le.trans hr.1.le)) hw.le).mpr hr.2
     change H.time i.succ < T - r ^ 2 ∧ T - r ^ 2 < H.stageEndTime i.succ
     exact ⟨hwclock ▸ sub_lt_sub_left hsq T, (hclock r ⟨hr.1.le, hr.2.le.trans hwd.le⟩).2.trans hDb⟩
-  have hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
-      localPullMetric (G₁.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
+  have hnewMetric : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
+      localPullMetric (G₁.flow.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
     intro r hr
     rw [hG₁]
     exact hpullNew _ ⟨(hnewClock r hr).1.le, (hclock r ⟨hr.1.le, hr.2.le.trans hwd.le⟩).2.le⟩
@@ -1200,7 +1199,7 @@ private theorem exists_stage_family_step
       (fun z hz r hr => hθgeo z (hUU₁ hz) r hr.1)
       (fun p hp => hθeq ⟨hUU₁ hp.1, ⟨hp.2.1.1.1, hp.2.1.2⟩, hp.2.2⟩)
       (by simpa only [jn, hend] using hαcenter) hθcenter₁
-  have hβgeo₁ : ∀ z ∈ U, IsLRegularizedGeodesicOn (G jo).flow T (fun r => β (z, r))
+  have hβgeo₁ : ∀ z ∈ U, IsLRegularizedGeodesicOn (G jo).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G jo).lt) T (fun r => β (z, r))
       (Kβ ∩ Ioo (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hstart] using hβgeo z hz)
@@ -1208,7 +1207,7 @@ private theorem exists_stage_family_step
     intro r _
     rw [hGmetric]
     simp only [jo, stageMetric, Fin.lastCases_castSucc]
-  have hδgeo₁ : ∀ z ∈ U, IsLRegularizedGeodesicOn (G jn).flow T (fun r => δ (z, r))
+  have hδgeo₁ : ∀ z ∈ U, IsLRegularizedGeodesicOn (G jn).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G jn).lt) T (fun r => δ (z, r))
       (Kδ ∩ Ioo (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hend] using hδgeo z hz)
@@ -1292,11 +1291,11 @@ private theorem exists_stage_family
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val))
-    (hGmetric : ∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t)
+    (hGmetric : ∀ j t, (G j).flow.metric t = H.stageMetric j.val t)
     (a0 : A) (α0 : A × ℝ → (H.stage last).Carrier) (V : Set A) (K₀ : Set ℝ)
     (hV : IsOpen V) (haV : a0 ∈ V) (hK₀ : IsOpen K₀) (huK₀ : u ∈ K₀)
     (hα0 : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α0 (V ×ˢ K₀))
-    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T (fun r => α0 (a, r))
+    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T (fun r => α0 (a, r))
       (K₀ ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
     (hα0center : EqOn (fun r => α0 (a0, r)) (gamma ⟨last, hle, le_rfl⟩)
       (K₀ ∩ Icc (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
@@ -1319,7 +1318,7 @@ private theorem exists_stage_family
   have hbase : P last := by
     intro _ _ b hb
     let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩
-    have hγ := stage_geodesic_of_minimizer H last (G jl).flow (hGmetric jl) rfl
+    have hγ := stage_geodesic_of_minimizer H last (D := (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G jl).lt)) (G jl).flow (hGmetric jl) rfl
       first last hle hu huv.le ⟨hupper.1.le, hupper.2.le⟩ (H.mem_stageDomain_of_mem_Ioo hpast)
       hscalar gamma hgammaAC hgammaInt hgammaNodes hmin hle le_rfl
     have hstart : H.regularizedStageStart T u last = u :=
@@ -1367,11 +1366,11 @@ private theorem exists_stage_family_on_prefix
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val))
-    (hGmetric : ∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t)
+    (hGmetric : ∀ j t, (G j).flow.metric t = H.stageMetric j.val t)
     (a0 : A) (α0 : A × ℝ → (H.stage last).Carrier) (V : Set A) (K₀ : Set ℝ)
     (hV : IsOpen V) (haV : a0 ∈ V) (hK₀ : IsOpen K₀) (huK₀ : u ∈ K₀)
     (hα0 : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α0 (V ×ˢ K₀))
-    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T (fun r => α0 (a, r))
+    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T (fun r => α0 (a, r))
       (K₀ ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
     (hα0center : EqOn (fun r => α0 (a0, r)) (gamma ⟨last, hle, le_rfl⟩)
       (K₀ ∩ Icc (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
@@ -1388,7 +1387,7 @@ private theorem exists_stage_family_on_prefix
           IsOpen (J j) ∧ IsConnected (J j) ∧
           (first < j.val → Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ⊆ J j) ∧
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (α j) (U ×ˢ J j) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow T (fun r => α j (a, r))
+          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G j).lt) T (fun r => α j (a, r))
             (J j ∩ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
           EqOn (fun r => α j (a0, r)) (gamma j)
             (J j ∩ Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
@@ -1444,11 +1443,11 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (G₀ : (H.stage last).IncomingSlab (H.time last) (H.stageEndTime last))
-    (hG₀metric : ∀ t, G₀.flow.base.metric t = H.stageMetric last t)
+    (hG₀metric : ∀ t, G₀.flow.metric t = H.stageMetric last t)
     (a0 : A) (α0 : A × ℝ → (H.stage last).Carrier) (V : Set A) (K₀ : Set ℝ)
     (hV : IsOpen V) (haV : a0 ∈ V) (hK₀ : IsOpen K₀) (huK₀ : u ∈ K₀)
     (hα0 : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α0 (V ×ˢ K₀))
-    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn G₀.flow T (fun r => α0 (a, r))
+    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn G₀.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G₀.lt) T (fun r => α0 (a, r))
       (K₀ ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
     (hα0center : EqOn (fun r => α0 (a0, r)) (gamma ⟨last, hle, le_rfl⟩)
       (K₀ ∩ Icc (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
@@ -1458,7 +1457,7 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
         (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ))))
     {q : ℝ} (hq : q ∈ Ioo (H.regularizedStageStart T u first) (H.regularizedStageEnd T v first)) :
     ∃ G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val),
-      (∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t) ∧
+      (∀ j t, (G j).flow.metric t = H.stageMetric j.val t) ∧
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ (J : H.StageInterval first last → Set ℝ)
         (α : (j : H.StageInterval first last) → A × ℝ → (H.stage j.val).Carrier),
@@ -1467,7 +1466,7 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
           IsOpen (J j) ∧ IsConnected (J j) ∧
           (first < j.val → Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ⊆ J j) ∧
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (α j) (U ×ˢ J j) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow T (fun r => α j (a, r))
+          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G j).lt) T (fun r => α j (a, r))
             (J j ∩ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
           EqOn (fun r => α j (a0, r)) (gamma j)
             (J j ∩ Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
@@ -1487,21 +1486,21 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
             (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
             (F : PartialDiffeomorph ThreeModel ThreeModel
               (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-            (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
+            (S : SolutionFamily (I := ThreeModel) (M := W))
             (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
             (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
-            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S ∧
+            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
             (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
-            (∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+            (∀ t ∈ Ico C (H.time i.succ), S.metric t =
               localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
-            (∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+            (∀ t ∈ Icc (H.time i.succ) D, S.metric t =
               localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew) ∧
-            S.base.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
+            S.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
             ∃ L : Set ℝ, IsOpen L ∧ IsConnected L ∧ Real.sqrt (T - H.time i.succ) ∈ L ∧
               (∀ r ∈ L, T - r ^ 2 ∈ Ioo C D) ∧
               ∃ θ : A × ℝ → W,
                 ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U ×ˢ L) ∧
-                (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => θ (a, r)) L) ∧
+                (∀ a ∈ U, IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T (fun r => θ (a, r)) L) ∧
                 EqOn αold (fun p : A × ℝ => (θ p).val.val) (U ×ˢ L) ∧
                 EqOn αnew (fun p : A × ℝ => F (θ p).val) (U ×ˢ L) := by
   have hgammaNodes : ∀ (k : Fin H.eventCount) (hf : first ≤ k.castSucc) (hl : k.succ ≤ last),
@@ -1520,7 +1519,7 @@ theorem exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtended
       simpa only [hlast, H.stageEndTime_last] using hupper.1.trans hupper.2
     | cast i => simpa only [hjeq, H.stageEndTime_castSucc] using H.time_strictMono i.castSucc_lt_succ
   choose G hGmetric using fun j : H.StageInterval first last => exists_stage_incomingSlab_metric H j.val (hstageTime j)
-  have hgeo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T (fun r => α0 (a, r))
+  have hgeo : ∀ a ∈ V, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T (fun r => α0 (a, r))
       (K₀ ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)) := by
     intro a ha
     exact IsLRegularizedGeodesicOn.congr_metric (hα0geo a ha)
@@ -1562,14 +1561,14 @@ theorem exists_regularizedGeodesic_extension_at_ordinary_endpoint_of_regularized
         (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ)))
     (hmin : H.regularizedExtendedAction first last T B u v gamma =
       H.regularizedCost first last hle T B u v (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D)
-    (hS : IsSolutionOn S) (hmetric : ∀ t, S.base.metric t = H.stageMetric first t)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
+    (hS : IsSolutionOn S D) (hmetric : ∀ t, S.metric t = H.stageMetric first t)
     (hregular : D.regular = Ioo (H.time first) (H.stageEndTime first)) :
     ∃ c ∈ Ioo (H.regularizedStageStart T u first) v,
       ∃ U : Set ℝ, IsOpen U ∧ Icc c v ⊆ U ∧
         ∃ β : ℝ → (H.stage first).Carrier,
           ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ β U ∧
-          IsLRegularizedGeodesicOn S T β U ∧
+          IsLRegularizedGeodesicOn S D T β U ∧
           EqOn β (gamma ⟨first, le_rfl, hle⟩) (Icc c v) := by
   let j : H.StageInterval first last := ⟨first, le_rfl, hle⟩
   have hpast' : T - v ^ 2 ∈ H.stageDomain first := H.mem_stageDomain_of_mem_Ioo hpast
@@ -1581,7 +1580,7 @@ theorem exists_regularizedGeodesic_extension_at_ordinary_endpoint_of_regularized
     linarith
   have hend : H.regularizedStageEnd T v first = v := H.regularizedStageEnd_eq_of_mem_stageDomain hv0.le hpast'
   obtain ⟨c, hsc, hcv⟩ := exists_between hinterval
-  have hwhole : IsLRegularizedGeodesicOn S T (gamma j)
+  have hwhole : IsLRegularizedGeodesicOn S D T (gamma j)
       (Ioo (H.regularizedStageStart T u first) v) := by
     have hh := stage_geodesic_of_minimizer H first S hmetric hregular first last hle hu huv.le
       hupper hpast' hscalar gamma hgammaAC hgammaInt hgammaNodes hmin le_rfl hle
@@ -1593,7 +1592,7 @@ theorem exists_regularizedGeodesic_extension_at_ordinary_endpoint_of_regularized
     · exact H.mapsTo_regularizedStage_Ioo_Ioo T u v first ⟨hsc.trans_le hr.1, by simpa only [hend] using hlt⟩
   have hlag (α : ℝ → (H.stage first).Carrier) : H.stageRegularizedLagrangian first T α = lRegularizedLagrangian S T α := by
     funext r
-    unfold stageRegularizedLagrangian lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+    unfold stageRegularizedLagrangian lRegularizedLagrangian SolutionFamily.scalar
     rw [hmetric]
   have hact (α : ℝ → (H.stage first).Carrier) (p q : ℝ) : H.stageRegularizedAction first T α p q = lRegularizedAction S T α p q := by
     unfold stageRegularizedAction lRegularizedAction
@@ -1660,11 +1659,11 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
       H.regularizedCost first last hle T B u v
         (gamma ⟨last, hle, le_rfl⟩ u) (gamma ⟨first, le_rfl, hle⟩ v))
     (G₀ : (H.stage last).IncomingSlab (H.time last) (H.stageEndTime last))
-    (hG₀metric : ∀ t, G₀.flow.base.metric t = H.stageMetric last t)
+    (hG₀metric : ∀ t, G₀.flow.metric t = H.stageMetric last t)
     (a0 : A) (α0 : A × ℝ → (H.stage last).Carrier) (V : Set A) (K₀ : Set ℝ)
     (hV : IsOpen V) (haV : a0 ∈ V) (hK₀ : IsOpen K₀) (huK₀ : u ∈ K₀)
     (hα0 : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α0 (V ×ˢ K₀))
-    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn G₀.flow T (fun r => α0 (a, r))
+    (hα0geo : ∀ a ∈ V, IsLRegularizedGeodesicOn G₀.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G₀.lt) T (fun r => α0 (a, r))
       (K₀ ∩ Ioo (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
     (hα0center : EqOn (fun r => α0 (a0, r)) (gamma ⟨last, hle, le_rfl⟩)
       (K₀ ∩ Icc (H.regularizedStageStart T u last) (H.regularizedStageEnd T v last)))
@@ -1673,7 +1672,7 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
         (gamma ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (Real.sqrt (T - H.time i.succ)))
         (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ))))
     : ∃ G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val),
-      (∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t) ∧
+      (∀ j t, (G j).flow.metric t = H.stageMetric j.val t) ∧
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ (J : H.StageInterval first last → Set ℝ)
         (α : (j : H.StageInterval first last) → A × ℝ → (H.stage j.val).Carrier),
@@ -1681,7 +1680,7 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
           IsOpen (J j) ∧ IsConnected (J j) ∧
           Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) ⊆ J j ∧
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (α j) (U ×ˢ J j) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow T (fun r => α j (a, r))
+          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G j).lt) T (fun r => α j (a, r))
             (J j ∩ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
           EqOn (fun r => α j (a0, r)) (gamma j)
             (J j ∩ Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))) ∧
@@ -1689,7 +1688,7 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
           ∀ a ∈ U, (H.event i).RegularCrossing
             (α ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (a, Real.sqrt (T - H.time i.succ)))
             (α ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (a, Real.sqrt (T - H.time i.succ)))) ∧
-        (∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨first, le_rfl, hle⟩).flow T
+        (∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨first, le_rfl, hle⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨first, le_rfl, hle⟩).lt) T
           (fun r => α ⟨first, le_rfl, hle⟩ (a, r)) (J ⟨first, le_rfl, hle⟩ ∩ Ioi (H.regularizedStageStart T u first))) ∧
         (∀ a ∈ U,
           α ⟨last, hle, le_rfl⟩ (a, u) = α0 (a, u) ∧
@@ -1703,21 +1702,21 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
             (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
             (F : PartialDiffeomorph ThreeModel ThreeModel
               (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-            (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
+            (S : SolutionFamily (I := ThreeModel) (M := W))
             (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
             (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
-            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S ∧
+            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
             (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
-            (∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+            (∀ t ∈ Ico C (H.time i.succ), S.metric t =
               localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
-            (∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+            (∀ t ∈ Icc (H.time i.succ) D, S.metric t =
               localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew) ∧
-            S.base.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
+            S.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
             ∃ L : Set ℝ, IsOpen L ∧ IsConnected L ∧ Real.sqrt (T - H.time i.succ) ∈ L ∧
               (∀ r ∈ L, T - r ^ 2 ∈ Ioo C D) ∧
               ∃ θ : A × ℝ → W,
                 ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U ×ˢ L) ∧
-                (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => θ (a, r)) L) ∧
+                (∀ a ∈ U, IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T (fun r => θ (a, r)) L) ∧
                 EqOn αold (fun p : A × ℝ => (θ p).val.val) (U ×ˢ L) ∧
                 EqOn αnew (fun p : A × ℝ => F (θ p).val) (U ×ˢ L) := by
   have hgammaNodes : ∀ (k : Fin H.eventCount) (hf : first ≤ k.castSucc) (hl : k.succ ≤ last),
@@ -1766,7 +1765,7 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
   have hsJ : H.regularizedStageStart T u first ∈ J jf := hprefix ⟨le_rfl, (hc.1.trans hq.1).le⟩
   have hqJ : q ∈ J jf := hprefix ⟨(hc.1.trans hq.1).le, le_rfl⟩
   obtain ⟨hJf, hJfconn, _, hαf, hαfgeo, hαfcenter⟩ := hfamily jf
-  have hτgeo₁ : IsLRegularizedGeodesicOn (G jf).flow T τ W :=
+  have hτgeo₁ : IsLRegularizedGeodesicOn (G jf).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G jf).lt) T τ W :=
     hτgeo.congr_metric (fun r hr => (hτgeo r hr).1)
       (fun r _ => (hGf _).trans (hGmetric jf _).symm)
   have hbd₀ :=
@@ -1942,8 +1941,8 @@ private theorem exists_initial_family_of_history_minimum
     (hmin : H.regularizedExtendedAction first last T B 0 v gamma =
       H.regularizedCost first last hle T B 0 v
         (gamma ⟨last, hle, le_rfl⟩ 0) (gamma ⟨first, le_rfl, hle⟩ v))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := (H.stage last).Carrier) D)
-    (hS : IsSolutionOn S) (hmetric : ∀ t, S.base.metric t = H.stageMetric last t)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := (H.stage last).Carrier))
+    (hS : IsSolutionOn S D) (hmetric : ∀ t, S.metric t = H.stageMetric last t)
     (hregular : D.regular = Ioo (H.time last) (H.stageEndTime last)) :
     ∃ Z : ThreeSpace, ∃ V : Set ThreeSpace, IsOpen V ∧ Z ∈ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsConnected K ∧ (0 : ℝ) ∈ K ∧
@@ -1952,7 +1951,7 @@ private theorem exists_initial_family_of_history_minimum
           ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ α (V ×ˢ K) ∧
           (∀ z ∈ V, α (z, 0) = gamma ⟨last, hle, le_rfl⟩ 0 ∧
             lVelocity (I := ThreeModel) (fun r => α (z, r)) 0 = (2 : ℝ) • z ∧
-            IsLRegularizedGeodesicOn S T (fun r => α (z, r)) K) ∧
+            IsLRegularizedGeodesicOn S D T (fun r => α (z, r)) K) ∧
           EqOn (fun r => α (Z, r)) (gamma ⟨last, hle, le_rfl⟩) (K ∩ Ici 0) := by
   let j : H.StageInterval first last := ⟨last, hle, le_rfl⟩
   have hupper' : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
@@ -1973,7 +1972,7 @@ private theorem exists_initial_family_of_history_minimum
   have hlag (α : ℝ → (H.stage last).Carrier) :
       H.stageRegularizedLagrangian last T α = lRegularizedLagrangian S T α := by
     funext r
-    unfold stageRegularizedLagrangian lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+    unfold stageRegularizedLagrangian lRegularizedLagrangian SolutionFamily.scalar
     rw [hmetric]
   have hact (α : ℝ → (H.stage last).Carrier) (p q : ℝ) :
       H.stageRegularizedAction last T α p q = lRegularizedAction S T α p q := by
@@ -2050,7 +2049,7 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
         (gamma ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (Real.sqrt (T - H.time i.succ)))
         (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ))))
     : ∃ G : (j : H.StageInterval first last) → (H.stage j.val).IncomingSlab (H.time j.val) (H.stageEndTime j.val),
-      (∀ j t, (G j).flow.base.metric t = H.stageMetric j.val t) ∧
+      (∀ j t, (G j).flow.metric t = H.stageMetric j.val t) ∧
     ∃ Z : ThreeSpace, ∃ U : Set ThreeSpace, IsOpen U ∧ Z ∈ U ∧
       ∃ (J : H.StageInterval first last → Set ℝ)
         (α : (j : H.StageInterval first last) → ThreeSpace × ℝ → (H.stage j.val).Carrier),
@@ -2058,7 +2057,7 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
           IsOpen (J j) ∧ IsConnected (J j) ∧
           Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) ⊆ J j ∧
           ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (α j) (U ×ˢ J j) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow T (fun r => α j (a, r))
+          (∀ a ∈ U, IsLRegularizedGeodesicOn (G j).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G j).lt) T (fun r => α j (a, r))
             (J j ∩ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))) ∧
           EqOn (fun r => α j (Z, r)) (gamma j)
             (J j ∩ Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))) ∧
@@ -2066,9 +2065,9 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
           ∀ a ∈ U, (H.event i).RegularCrossing
             (α ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (a, Real.sqrt (T - H.time i.succ)))
             (α ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (a, Real.sqrt (T - H.time i.succ)))) ∧
-        (∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨first, le_rfl, hle⟩).flow T
+        (∀ a ∈ U, IsLRegularizedGeodesicOn (G ⟨first, le_rfl, hle⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨first, le_rfl, hle⟩).lt) T
           (fun r => α ⟨first, le_rfl, hle⟩ (a, r)) (J ⟨first, le_rfl, hle⟩ ∩ Ioi (H.regularizedStageStart T 0 first))) ∧
-        (∀ z ∈ U, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T
+        (∀ z ∈ U, IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T
           (fun r => α ⟨last, hle, le_rfl⟩ (z, r))
           (J ⟨last, hle, le_rfl⟩ ∩ Ico 0 (H.regularizedStageEnd T v last))) ∧
         (∀ z ∈ U,
@@ -2081,21 +2080,21 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
             (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
             (F : PartialDiffeomorph ThreeModel ThreeModel
               (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-            (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
+            (S : SolutionFamily (I := ThreeModel) (M := W))
             (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
             (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val)),
-            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S ∧
+            H.time i.castSucc < C ∧ D < H.stageEndTime i.succ ∧ F.source = W ∧ IsSolutionOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) ∧
             (∀ z : W, (H.event i).RegularCrossing z.val.val (F z.val)) ∧
-            (∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+            (∀ t ∈ Ico C (H.time i.succ), S.metric t =
               localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld) ∧
-            (∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+            (∀ t ∈ Icc (H.time i.succ) D, S.metric t =
               localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew) ∧
-            S.base.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
+            S.metric (H.time i.succ) = (H.event i).terminal.metric.restrictOpen W ∧
             ∃ L : Set ℝ, IsOpen L ∧ IsConnected L ∧ Real.sqrt (T - H.time i.succ) ∈ L ∧
               (∀ r ∈ L, T - r ^ 2 ∈ Ioo C D) ∧
               ∃ θ : ThreeSpace × ℝ → W,
                 ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ θ (U ×ˢ L) ∧
-                (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => θ (a, r)) L) ∧
+                (∀ a ∈ U, IsLRegularizedGeodesicOn S (RealTimeInterval.closed C D (hCs.trans hsD).le) T (fun r => θ (a, r)) L) ∧
                 EqOn αold (fun p : ThreeSpace × ℝ => (θ p).val.val) (U ×ˢ L) ∧
                 EqOn αnew (fun p : ThreeSpace × ℝ => F (θ p).val) (U ×ˢ L) := by
   have hgammaNodes : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -2124,7 +2123,7 @@ theorem exists_regularizedGeodesic_pole_family_of_regularizedExtendedAction_eq_r
     rcases hr.2.1.eq_or_lt with hzero | hpositive
     · have hrzero : r = 0 := hzero.symm
       subst r
-      have hαgeo : IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow T (fun r => α0 (z, r)) K₀ :=
+      have hαgeo : IsLRegularizedGeodesicOn (G ⟨last, hle, le_rfl⟩).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G ⟨last, hle, le_rfl⟩).lt) T (fun r => α0 (z, r)) K₀ :=
         ((hcurves z (hUV hz)).2.2).congr_metric
           (fun r hr => ((hcurves z (hUV hz)).2.2 r hr).1)
           (fun r _ => (hG₀metric _).trans (hGmetric ⟨last, hle, le_rfl⟩ _).symm)

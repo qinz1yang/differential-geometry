@@ -161,7 +161,7 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
@@ -174,7 +174,7 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.base.metric t) ε C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.metric t) ε C1 C2 y,
         W.capTubeHasNeckChart ε := by
   have radiusBound (r a s B : ℝ) (hr : 0 ≤ r) (hs : (1 / 2 : ℝ) ≤ s)
       (hup : r * s ≤ a) (hB : B = 4 * a + 1) : 2 * r < B := by
@@ -244,14 +244,14 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
   have hlow' : ∀ y' : standardCapWindow DW,
       (∀ v : TangentSpace (𝓡 3) y',
         (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow DW)).inner y' v v ≤
-          (S.base.metric T).inner y' v v) ∧
+          (S.metric T).inner y' v v) ∧
       (1 / 2) * metricScalarAt ((Q.val.metric T).restrictOpen (standardCapWindow DW)) y' ≤
-        metricScalarAt (S.base.metric T) y' := fun y' =>
+        metricScalarAt (S.metric T) y' := fun y' =>
     hlower Q _ _ T hTΘ y' fun i hi => (hclT.2 i hi y').le
   have hz : ‖z.val‖ < D + 1 := by rw [hzx]; exact hxD
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by
     linarith only [hz, hrD]
-  obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.base.metric T) (fun y' v => (hlow' y').1 v)
+  obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.metric T) (fun y' v => (hlow' y').1 v)
   clear hplace hlower
   have hCgC2 : Cg ≤ C2 := (le_max_right _ _).trans hC2
   have hCwC2 : Cw ≤ C2 := (le_max_left _ _).trans hC2
@@ -260,37 +260,37 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
     hδb hdelta hHI hlow
   subst hyz
   have hgradOut : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel ((fun v => (Ξ v).val.val) z),
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.metric t))
           ((fun v => (Ξ v).val.val) z) w)| ≤
-        C2 * metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z) *
-          Real.sqrt (metricScalarAt (Gk.flow.base.metric t) ((fun v => (Ξ v).val.val) z)) *
-          Real.sqrt ((Gk.flow.base.metric t).inner ((fun v => (Ξ v).val.val) z) w w) := by
+        C2 * metricScalarAt (Gk.flow.metric t) ((fun v => (Ξ v).val.val) z) *
+          Real.sqrt (metricScalarAt (Gk.flow.metric t) ((fun v => (Ξ v).val.val) z)) *
+          Real.sqrt ((Gk.flow.metric t).inner ((fun v => (Ξ v).val.val) z) w w) := by
     intro w
     refine (hgradG w).trans ?_
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hCgC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hgradS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
-    (Gk.flow.base.metric t) (fun v => (Ξ v).val.val) hΦ hq z hgradOut
+    (Gk.flow.metric t) (fun v => (Ξ v).val.val) hΦ hq z hgradOut
   have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
-      (Gk.flow.base.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cw C2 z,
+      (Gk.flow.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST] at hgradS ⊢
-    obtain ⟨W, hW⟩ := hwin Q T hTΘ (S.base.metric T) (fun i hi v => hclT.1 i hi v) z hz C2
+    obtain ⟨W, hW⟩ := hwin Q T hTΘ (S.metric T) (fun i hi v => hclT.1 i hi v) z hz C2
       hCwC2 hgradS
     refine ⟨W, hW, ?_⟩
     have hQ1 : 1 ≤ metricScalarAt (Q.val.metric T) z.val :=
       Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘ1 hTΘ) z.val
     have hlowz := (hlow' z).2
     rw [metricScalarAt_restrictOpen] at hlowz
-    have hRS : 1 / 2 ≤ metricScalarAt (S.base.metric T) z := by
+    have hRS : 1 / 2 ≤ metricScalarAt (S.metric T) z := by
       calc
         (1 / 2 : ℝ) = (1 / 2) * 1 := (mul_one _).symm
         _ ≤ (1 / 2) * metricScalarAt (Q.val.metric T) z.val :=
           mul_le_mul_of_nonneg_left hQ1 (by norm_num)
-        _ ≤ metricScalarAt (S.base.metric T) z := hlowz
-    have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.base.metric T) z) := by
+        _ ≤ metricScalarAt (S.metric T) z := hlowz
+    have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.metric T) z) := by
       have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤
-        metricScalarAt (S.base.metric T) z from
+        metricScalarAt (S.metric T) z from
           (by norm_num : (1 / 2 : ℝ) ^ 2 ≤ 1 / 2).trans hRS)
       rwa [Real.sqrt_sq (by norm_num)] at h
     have hr0 : 0 ≤ W.radius :=
@@ -301,8 +301,8 @@ theorem capWindow_trace_spatialWitness_theta {ε : ℝ} (hε : 0 < ε) (hε' : �
     exact radiusBound _ _ _ _ hr0 hs hup hLdef
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
-  have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =
-      Gk.flow.base.metric t :=
+  have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.metric t)) =
+      Gk.flow.metric t :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner, ← mul_assoc, inv_mul_cancel₀ hq.ne', one_mul]
   have hC1' : Cw ≤ C1 := (le_max_left _ _).trans hC1
@@ -316,7 +316,7 @@ theorem spatialWitness_stage_of_incoming (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage m).Carrier) (zG : (K.stage j.castSucc).Carrier) (hz : HEq z zG)
     {ε C1 C2 : ℝ}
-    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+    (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
       ε C1 C2 zG, W.capTubeHasNeckChart ε) :
     ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
@@ -388,7 +388,7 @@ theorem hcww_of_uniformCapWindow {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) 
     ((K n).event_initial (j n)) (hder n) (t n) (hjt n) (htj n) (hcur n) i hi hl (yG n) A b x hx
     hage hxn (hbirth n i hi b hl hage) (hbirthA n i hi b hl hage) C1' C2' hC1 hC2
   have hW' : ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      (((K n).toHistory.event (j n)).incoming.flow.base.metric (σ n : ℝ)) ε C1' C2' (yG n),
+      (((K n).toHistory.event (j n)).incoming.flow.metric (σ n : ℝ)) ε C1' C2' (yG n),
       W.capTubeHasNeckChart ε := by
     rw [hσ n]
     exact hW

@@ -63,14 +63,14 @@ theorem wbCoreBall (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [Topologic
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     (k : ℕ) {R B ε t : ℝ} (hR : 0 < R) (hB : 1 ≤ B) (hε : 0 < ε) (ht : 0 < t)
-    {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := U) D) (hS : IsSolutionOn S')
+    {D : RealTimeInterval} (S' : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
     (hreg : Icc t (2 * t) ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S'.base.metric p.1) x₀ p.2 i j)
+          (S'.metric p.1) x₀ p.2 i j)
         (Icc t (2 * t) ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hmet : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict H (g r) f U hF hinj)
+    (hmet : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj)
     (hRef : ∀ j ≤ k + 1, ∀ r ∈ Ioo t (2 * t), ∀ x ∈ ballLevel H U R k 0,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
         (defectJet S' (H.metric.restrictOpen U) j r x)) ≤ B * r)

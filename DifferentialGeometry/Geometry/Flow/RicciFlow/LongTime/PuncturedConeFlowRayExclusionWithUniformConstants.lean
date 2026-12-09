@@ -94,8 +94,7 @@ theorem not_exists_punctured_cone_flow_ray
                   (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
                   (g : ℝ → SmoothRiemannianMetric ThreeModel V),
                   g 0 = P₂.metric.restrictOpen V ∧
-                  IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-                    (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+                  IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
                   (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
                     algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
                   metricScalarAt P₂.metric P₂.basepoint = 1 ∧

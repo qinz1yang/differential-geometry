@@ -21,11 +21,11 @@ universe u
 
 def PickedBallWindowSeedAll (β Rad : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ τ : ℝ, v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ τ → τ ≤ v →
       K.time j.castSucc < τ →
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric τ) O x ≤ D
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric τ) O x ≤ D
 
 theorem pickedBallWindowSeedAll_zero (β : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
@@ -169,14 +169,14 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_kappa
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallWindowSeedAll θ₀ Rad (K n) j' v w

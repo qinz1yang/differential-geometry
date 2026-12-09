@@ -41,7 +41,7 @@ def IncomingBackwardNeck.sliceHeight (B : IncomingBackwardNeck H i neck r) :
 def IncomingBackwardNeck.sliceMetric (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
     SmoothRiemannianMetric ThreeModel (H.stage i.castSucc).Carrier :=
   scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2))
-    ((H.event i).incoming.flow.base.metric s)
+    ((H.event i).incoming.flow.metric s)
 
 theorem IncomingBackwardNeck.slice_band_estimates (B : IncomingBackwardNeck H i neck r)
     (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :

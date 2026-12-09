@@ -128,7 +128,7 @@ theorem ObservedHistory.incomingBall_scalarComparison_of_parabolicNoncollapsing_
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤
@@ -327,7 +327,7 @@ theorem ObservedHistory.incomingBall_scalarComparison_of_parabolicNoncollapsing_
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤
@@ -477,7 +477,7 @@ theorem incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤
@@ -565,7 +565,7 @@ theorem incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_
       rw [hmax]
       exact h) A hA
   exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := fun n =>
-    ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+    ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
         (yG n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       (G n).flow.scalar (t n) z ≤
@@ -680,7 +680,7 @@ theorem last_slab_scalar_le_mul_of_mem_ball {ε C1' C2' : ℝ} {Ctime' Ctime : �
     (hsmall : ∀ n, DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (Kh n) (Tn n) (pT n) 1)
     (ha₀ : ∀ n, 0 < a₀ n) (hRa1 : ∀ n, 1 ≤ (aSeed n : ℝ)) (hRQ : ∀ n, R n ≤ Q n) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤

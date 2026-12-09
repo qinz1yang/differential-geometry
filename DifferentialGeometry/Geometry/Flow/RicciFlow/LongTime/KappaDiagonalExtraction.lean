@@ -281,8 +281,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
       ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (_ : PointedRiemannianConvergenceMaps X P f)
         (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-          ancientTimeInterval)),
+        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
         IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
         PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,

@@ -67,12 +67,12 @@ theorem isAncientKappaSolution_of_pointed_limit_of_terminal_scalar_bound
   have hoperator : ∀ t ∈ X.D.carrier, PointedFlowNonnegativeCurvatureOperator L t := by
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
-    have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.base.metric t) x ∈
+    have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Eventually.of_forall fun i y _hy _hs => ?_
-      change metricAlgebraicCurvatureTensorAt ((X.term (phi i)).S.base.metric t)
+      change metricAlgebraicCurvatureTensorAt ((X.term (phi i)).S.metric t)
         (Phi.map i y) ∈ algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w

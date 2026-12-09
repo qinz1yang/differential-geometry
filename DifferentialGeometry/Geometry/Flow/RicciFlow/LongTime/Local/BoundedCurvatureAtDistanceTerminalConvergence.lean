@@ -33,7 +33,7 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_sc
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)

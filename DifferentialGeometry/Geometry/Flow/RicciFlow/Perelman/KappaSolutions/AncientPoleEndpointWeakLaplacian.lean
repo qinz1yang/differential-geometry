@@ -46,57 +46,57 @@ theorem Iic_subset_parabolicInterval_regular_of_neg
   exact add_neg_of_neg_of_nonpos hb (div_nonpos_of_nonpos_of_nonneg hs hQ.le)
 
 theorem exists_contMDiffOn_curvatureNormalizedSolution_redLength_upper_support_hess_trace_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hregD : D.regular = Iio 0) (b Q K : Real)
     (hb : b < 0) (hQ : 0 < Q) (hbmem : b ∈ D.carrier)
     (x : M) {Z : TangentSpace I x} {tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain (parabolicSolution S b Q hQ hbmem) 0 x)
+    (hmin : (Z, tau) ∈ lMinDomain (parabolicSolution S b Q hQ) (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x)
     (hRm : ∀ q ∈ Icc (b - tau / Q) b, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     {epsilon : Real} (hepsilon : 0 < epsilon) :
-    let Sraw := parabolicSolution S b Q hQ hbmem
-    let Sres := curvatureNormalizedSolution S b Q hQ hbmem
-    let y := lExp Sraw 0 x Z tau
+    let Sraw := parabolicSolution S b Q hQ
+    let Sres := curvatureNormalizedSolution S b Q hQ
+    let y := lExp Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z tau
     ∃ (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve Sraw 0 x Z s)) (Omega : Set Real),
+      ∀ s, TangentSpace I (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z s)) (Omega : Set Real),
       IsOpen Omega ∧ Icc (0 : Real) (Real.sqrt tau) ⊆ Omega ∧
       (∀ i, ContMDiffOn 𝓘(Real, Real) I.tangent ∞
         (fun s : Real ↦
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-            (lRegularizedCurve Sraw 0 x Z s) (P i s) : TangentBundle I M)) Omega) ∧
-      (∀ i, IsLAdapted Sraw 0 (lRegularizedCurve Sraw 0 x Z) (P i) Omega) ∧
-      (∀ i j, (Sres.base.metric (-tau)).inner y
+            (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z s) (P i s) : TangentBundle I M)) Omega) ∧
+      (∀ i, IsLAdapted Sraw 0 (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z) (P i) Omega) ∧
+      (∀ i j, (Sres.metric (-tau)).inner y
         (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) = if i = j then 1 else 0) ∧
       ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
         ∃ phi : M → Real, ContMDiffOn I 𝓘(Real, Real) ∞ phi U ∧
           phi y = redLength Sres 0 x y tau ∧
           (∀ y ∈ U, redLength Sres 0 x y tau ≤ phi y) ∧
-          gradientFun (I := I) (Sres.base.metric (-tau)) phi
+          gradientFun (I := I) (Sres.metric (-tau)) phi
             y = (2 * Real.sqrt tau)⁻¹ •
-              lVelocity (I := I) (lRegularizedCurve Sraw 0 x Z) (Real.sqrt tau) ∧
+              lVelocity (I := I) (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z) (Real.sqrt tau) ∧
           (∑ i : Fin (Module.finrank Real E),
-            hessFun (I := I) (Sres.base.metric (-tau)) phi y
+            hessFun (I := I) (Sres.metric (-tau)) phi y
               (P i (Real.sqrt tau)) (P i (Real.sqrt tau))) <
-            (1 / 2 : Real) * (Sres.base.metric (-tau)).inner y
-              (gradientFun (I := I) (Sres.base.metric (-tau)) phi y)
-              (gradientFun (I := I) (Sres.base.metric (-tau)) phi y) -
+            (1 / 2 : Real) * (Sres.metric (-tau)).inner y
+              (gradientFun (I := I) (Sres.metric (-tau)) phi y)
+              (gradientFun (I := I) (Sres.metric (-tau)) phi y) -
               (1 / 2 : Real) * Sres.scalar (-tau) y +
               ((Module.finrank Real E : Real) -
                 redLength Sres 0 x y tau) / (2 * tau) + epsilon := by
   dsimp only
-  let Sraw := parabolicSolution S b Q hQ hbmem
-  have hraw : IsSolutionOn (I := I) Sraw :=
+  let Sraw := parabolicSolution S b Q hQ
+  have hraw : IsSolutionOn (I := I) Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) :=
     parabolicSolution_isSolutionOn S hS b Q hQ hbmem
   have hreg : Icc (0 - tau) 0 ⊆ (parabolicInterval D b Q hbmem).regular := by
     intro s hs
     exact Iic_subset_parabolicInterval_regular_of_neg hregD hb hQ hbmem hs.2
   have hRmRaw : ∀ s ∈ Icc (0 - tau) 0, ∀ z : M,
-      normSq0S (I := I) (Sraw.base.metric s) z 4 (Sraw.base.rm04 s z) ≤
+      normSq0S (I := I) (Sraw.metric s) z 4 (Sraw.rm04 s z) ≤
         Q⁻¹ ^ 2 * K := by
     intro s hs z
     change normSq0S (I := I)
-      ((parabolicSolution S b Q hQ hbmem).base.metric s) z 4
-      ((parabolicSolution S b Q hQ hbmem).base.rm04 s z) ≤ _
+      ((parabolicSolution S b Q hQ).metric s) z 4
+      ((parabolicSolution S b Q hQ).rm04 s z) ≤ _
     rw [parabolicRmNormSq]
     have htime : parabolicTime b Q s ∈ Icc (b - tau / Q) b := by
       constructor
@@ -108,8 +108,8 @@ theorem exists_contMDiffOn_curvatureNormalizedSolution_redLength_upper_support_h
       · exact add_le_of_nonpos_right
           (div_nonpos_of_nonpos_of_nonneg hs.2 hQ.le)
     exact mul_le_mul_of_nonneg_left (hRm _ htime z) (sq_nonneg _)
-  have hscalar : (curvatureNormalizedSolution S b Q hQ hbmem).scalar = Sraw.scalar := rfl
-  have hredLength : redLength (curvatureNormalizedSolution S b Q hQ hbmem) =
+  have hscalar : (curvatureNormalizedSolution S b Q hQ).scalar = Sraw.scalar := rfl
+  have hredLength : redLength (curvatureNormalizedSolution S b Q hQ) =
       redLength Sraw := rfl
   obtain ⟨P, Omega, hOmega, hsegment, hPsm, hDP, hON,
       U, hUopen, hyU, phi, hphism, hcontact, hupper, hgrad, htrace⟩ :=
@@ -117,12 +117,12 @@ theorem exists_contMDiffOn_curvatureNormalizedSolution_redLength_upper_support_h
       (I := I) Sraw hraw (Q⁻¹ ^ 2 * K) 0 x hmin hreg hRmRaw hepsilon
   refine ⟨P, Omega, hOmega, hsegment, hPsm, hDP, ?_,
     U, hUopen, hyU, phi, hphism, hcontact, hupper, ?_, ?_⟩
-  · simpa only [curvatureNormalizedSolution, SolutionOn.timeRestrict, Sraw, zero_sub]
+  · simpa only [curvatureNormalizedSolution, Sraw, zero_sub]
       using hON
-  · simpa only [curvatureNormalizedSolution, SolutionOn.timeRestrict, Sraw, zero_sub]
+  · simpa only [curvatureNormalizedSolution, Sraw, zero_sub]
       using hgrad
   · rw [hscalar, hredLength]
-    simpa only [curvatureNormalizedSolution, SolutionOn.timeRestrict, Sraw, zero_sub]
+    simpa only [curvatureNormalizedSolution, Sraw, zero_sub]
       using htrace
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -148,67 +148,67 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem exists_lMinimizingVector_curvatureNormalizedSolution_redLength_upper_support_hess_trace_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hregD : D.regular = Iio 0) (b Q K : Real)
     (hb : b < 0) (hQ : 0 < Q) (hbmem : b ∈ D.carrier)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric b))
+    (hg : RiemannianMetricComplete (I := I) (S.metric b))
     (x y : M) (tau : Real) (htau : 0 < tau)
     (hRm : ∀ q ∈ Icc (b - tau / Q) b, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha0 : Real → M) (halpha0 : ContMDiff 𝓘(Real, Real) I 1 alpha0)
     (h00 : alpha0 0 = x) (h0t : alpha0 (Real.sqrt tau) = y) :
-    let Sraw := parabolicSolution S b Q hQ hbmem
-    let Sres := curvatureNormalizedSolution S b Q hQ hbmem
+    let Sraw := parabolicSolution S b Q hQ
+    let Sres := curvatureNormalizedSolution S b Q hQ
     ∃ Z : TangentSpace I x,
-      (Z, tau) ∈ lMinDomain Sraw 0 x ∧ lExp Sraw 0 x Z tau = y ∧
+      (Z, tau) ∈ lMinDomain Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x ∧ lExp Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z tau = y ∧
       ∀ epsilon : Real, 0 < epsilon →
         ∃ (P : Fin (Module.finrank Real E) →
-          ∀ s, TangentSpace I (lRegularizedCurve Sraw 0 x Z s)) (Omega : Set Real),
+          ∀ s, TangentSpace I (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z s)) (Omega : Set Real),
           IsOpen Omega ∧ Icc (0 : Real) (Real.sqrt tau) ⊆ Omega ∧
           (∀ i, ContMDiffOn 𝓘(Real, Real) I.tangent ∞
             (fun s : Real ↦
               (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-                (lRegularizedCurve Sraw 0 x Z s) (P i s) : TangentBundle I M)) Omega) ∧
-          (∀ i, IsLAdapted Sraw 0 (lRegularizedCurve Sraw 0 x Z) (P i) Omega) ∧
-          (∀ i j, (Sres.base.metric (-tau)).inner y
+                (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z s) (P i s) : TangentBundle I M)) Omega) ∧
+          (∀ i, IsLAdapted Sraw 0 (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z) (P i) Omega) ∧
+          (∀ i j, (Sres.metric (-tau)).inner y
             (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) = if i = j then 1 else 0) ∧
           ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
             ∃ phi : M → Real, ContMDiffOn I 𝓘(Real, Real) ∞ phi U ∧
               phi y = redLength Sres 0 x y tau ∧
               (∀ y ∈ U, redLength Sres 0 x y tau ≤ phi y) ∧
-              gradientFun (I := I) (Sres.base.metric (-tau)) phi
+              gradientFun (I := I) (Sres.metric (-tau)) phi
                 y = (2 * Real.sqrt tau)⁻¹ •
-                  lVelocity (I := I) (lRegularizedCurve Sraw 0 x Z) (Real.sqrt tau) ∧
+                  lVelocity (I := I) (lRegularizedCurve Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) 0 x Z) (Real.sqrt tau) ∧
               (∑ i : Fin (Module.finrank Real E),
-                hessFun (I := I) (Sres.base.metric (-tau)) phi y
+                hessFun (I := I) (Sres.metric (-tau)) phi y
                   (P i (Real.sqrt tau)) (P i (Real.sqrt tau))) <
-                (1 / 2 : Real) * (Sres.base.metric (-tau)).inner y
-                  (gradientFun (I := I) (Sres.base.metric (-tau)) phi y)
-                  (gradientFun (I := I) (Sres.base.metric (-tau)) phi y) -
+                (1 / 2 : Real) * (Sres.metric (-tau)).inner y
+                  (gradientFun (I := I) (Sres.metric (-tau)) phi y)
+                  (gradientFun (I := I) (Sres.metric (-tau)) phi y) -
                   (1 / 2 : Real) * Sres.scalar (-tau) y +
                   ((Module.finrank Real E : Real) -
                     redLength Sres 0 x y tau) / (2 * tau) + epsilon := by
   dsimp only
   let _ : T2Space (TangentBundle I M) := inferInstance
-  let Sraw := parabolicSolution S b Q hQ hbmem
-  have hraw : IsSolutionOn (I := I) Sraw :=
+  let Sraw := parabolicSolution S b Q hQ
+  have hraw : IsSolutionOn (I := I) Sraw (DifferentialGeometry.RicciFlow.parabolicInterval D b Q hbmem) :=
     parabolicSolution_isSolutionOn S hS b Q hQ hbmem
-  have hgRaw : RiemannianMetricComplete (I := I) (Sraw.base.metric 0) := by
+  have hgRaw : RiemannianMetricComplete (I := I) (Sraw.metric 0) := by
     have hbase : RiemannianMetricComplete (I := I)
-        (S.base.metric (parabolicTime b Q 0)) := by
+        (S.metric (parabolicTime b Q 0)) := by
       simpa only [parabolicTime_zero] using hg
-    simpa only [curvatureNormalizedSolution, SolutionOn.timeRestrict, Sraw] using
-      curvatureNormalizedSolution_complete S b Q hQ hbmem 0 hbase
+    simpa only [curvatureNormalizedSolution, Sraw] using
+      curvatureNormalizedSolution_complete S b Q hQ 0 hbase
   have hreg : Icc (0 - tau) 0 ⊆ (parabolicInterval D b Q hbmem).regular := by
     intro s hs
     exact Iic_subset_parabolicInterval_regular_of_neg hregD hb hQ hbmem hs.2
   have hRmRaw : ∀ s ∈ Icc (0 - tau) 0, ∀ z : M,
-      normSq0S (I := I) (Sraw.base.metric s) z 4 (Sraw.base.rm04 s z) ≤
+      normSq0S (I := I) (Sraw.metric s) z 4 (Sraw.rm04 s z) ≤
         Q⁻¹ ^ 2 * K := by
     intro s hs z
     change normSq0S (I := I)
-      ((parabolicSolution S b Q hQ hbmem).base.metric s) z 4
-      ((parabolicSolution S b Q hQ hbmem).base.rm04 s z) ≤ _
+      ((parabolicSolution S b Q hQ).metric s) z 4
+      ((parabolicSolution S b Q hQ).rm04 s z) ≤ _
     rw [parabolicRmNormSq]
     have htime : parabolicTime b Q s ∈ Icc (b - tau / Q) b := by
       constructor
@@ -253,38 +253,38 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [SigmaCompactSpace M] {D : RealTimeInterval}
 
 theorem exists_curvatureNormalizedSolution_redLength_upper_support_laplacian_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hregD : D.regular = Iio 0) (b Q K : Real)
     (hb : b < 0) (hQ : 0 < Q) (hbmem : b ∈ D.carrier)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric b))
+    (hg : RiemannianMetricComplete (I := I) (S.metric b))
     (x y : M) (tau : Real) (htau : 0 < tau)
     (hRm : ∀ q ∈ Icc (b - tau / Q) b, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha0 : Real → M) (halpha0 : ContMDiff 𝓘(Real, Real) I 1 alpha0)
     (h00 : alpha0 0 = x) (h0t : alpha0 (Real.sqrt tau) = y)
     (hdiff : MDifferentiableAt I 𝓘(Real, Real)
-      (fun z ↦ redLength (curvatureNormalizedSolution S b Q hQ hbmem) 0 x z tau) y)
+      (fun z ↦ redLength (curvatureNormalizedSolution S b Q hQ) 0 x z tau) y)
     {epsilon : Real} (hepsilon : 0 < epsilon) :
-    let Sres := curvatureNormalizedSolution S b Q hQ hbmem
+    let Sres := curvatureNormalizedSolution S b Q hQ
     ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
       ∃ phi : M → Real, ContMDiffOn I 𝓘(Real, Real) ∞ phi U ∧
         phi y = redLength Sres 0 x y tau ∧
         (∀ z ∈ U, redLength Sres 0 x z tau ≤ phi z) ∧
-        gradientFun (I := I) (Sres.base.metric (-tau)) phi y =
-          gradientFun (I := I) (Sres.base.metric (-tau))
+        gradientFun (I := I) (Sres.metric (-tau)) phi y =
+          gradientFun (I := I) (Sres.metric (-tau))
             (fun z ↦ redLength Sres 0 x z tau) y ∧
-        laplacian (I := I) (leviCivitaConnection (I := I) (Sres.base.metric (-tau)))
-          (Sres.base.metric (-tau)) phi y <
-          (1 / 2 : Real) * (Sres.base.metric (-tau)).inner y
-            (gradientFun (I := I) (Sres.base.metric (-tau))
+        laplacian (I := I) (leviCivitaConnection (I := I) (Sres.metric (-tau)))
+          (Sres.metric (-tau)) phi y <
+          (1 / 2 : Real) * (Sres.metric (-tau)).inner y
+            (gradientFun (I := I) (Sres.metric (-tau))
               (fun z ↦ redLength Sres 0 x z tau) y)
-            (gradientFun (I := I) (Sres.base.metric (-tau))
+            (gradientFun (I := I) (Sres.metric (-tau))
               (fun z ↦ redLength Sres 0 x z tau) y) -
             (1 / 2 : Real) * Sres.scalar (-tau) y +
             ((Module.finrank Real E : Real) - redLength Sres 0 x y tau) / (2 * tau) +
             epsilon := by
   dsimp only
-  let Sres := curvatureNormalizedSolution S b Q hQ hbmem
+  let Sres := curvatureNormalizedSolution S b Q hQ
   obtain ⟨Z, hmin, hExp, hsupports⟩ :=
     exists_lMinimizingVector_curvatureNormalizedSolution_redLength_upper_support_hess_trace_lt
       (I := I) S hS hregD b Q K hb hQ hbmem hg x y tau htau hRm
@@ -297,11 +297,11 @@ theorem exists_curvatureNormalizedSolution_redLength_upper_support_laplacian_lt
   have hupperEv : ∀ᶠ z in nhds y, redLength Sres 0 x z tau ≤ phi z :=
     Filter.eventually_of_mem (hUopen.mem_nhds hyU) (fun z hz => hupper z hz)
   have hgradEq := gradientFun_eq_of_touching_upper_support
-    (I := I) (Sres.base.metric (-tau)) hdiff
+    (I := I) (Sres.metric (-tau)) hdiff
     (hphiAt.mdifferentiableAt (by simp)) hphicontact hupperEv
   refine ⟨U, hUopen, hyU, phi, hphism, hphicontact, hupper, hgradEq.symm, ?_⟩
   rw [laplacian_eq_sum_hessFun_of_contMDiffOn_orthonormal
-    (I := I) (Sres.base.metric (-tau)) hUopen hphism hyU
+    (I := I) (Sres.metric (-tau)) hUopen hphism hyU
     (fun i ↦ P i (Real.sqrt tau)) hON]
   rw [← hgradEq] at htrace
   exact htrace
@@ -348,12 +348,12 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 private theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian_lt
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
+    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.metric b))
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop, ∀ (p : F.M) (y : P.M), y ∈ K → ∀ s : ℝ, 0 < s →
       ∀ B : ℝ,
       (∀ t ∈ Icc (b - s / (tau (phi k) + b)⁻¹) b, ∀ z : F.M,
-        normSq0S (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ B) →
+        normSq0S (F.S.metric t) z 4 (F.S.rm04 t z) ≤ B) →
       ∀ alpha : ℝ → F.M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
         alpha 0 = p → alpha (Real.sqrt s) = Phi.map k y →
       MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -389,8 +389,8 @@ private theorem eventually_exists_poleEndpoint_redLength_upper_support_laplacian
       F.S F.isSolution hreg b (tau (phi k) + b)⁻¹ B hb
       (inv_pos.mpr (hsigma (phi k))) hbmem hg p (Phi.map k y) s hs hB
       alpha halpha hstart hend htarget hepsilon
-  have hmetric : ((Y).term (phi k)).S.base.metric (1 - s) =
-      ((U).term (phi k)).S.base.metric (-s) := by
+  have hmetric : ((Y).term (phi k)).S.metric (1 - s) =
+      ((U).term (phi k)).S.metric (-s) := by
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
     congr 1
     ring
@@ -453,13 +453,13 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 private theorem eventually_exists_poleEndpoint_redLength_chart_upper_contacts
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
-    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
+    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.metric b))
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ k in atTop, ∀ {κ : Type uκ} [Fintype κ], ∀ (p : F.M) (a : P.M) (z : E),
       z ∈ (extChartAt I a).target → (extChartAt I a).symm z ∈ K →
       ∀ s : ℝ, 0 < s → ∀ B : ℝ,
       (∀ t ∈ Icc (b - s / (tau (phi k) + b)⁻¹) b, ∀ y : F.M,
-        normSq0S (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ B) →
+        normSq0S (F.S.metric t) y 4 (F.S.rm04 t y) ≤ B) →
       ∀ alpha : ℝ → F.M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
         alpha 0 = p → alpha (Real.sqrt s) = Phi.map k ((extChartAt I a).symm z) →
       MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -565,7 +565,7 @@ private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M)
-    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
+    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.metric b))
     {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
@@ -583,7 +583,7 @@ private theorem eventually_ae_exists_poleEndpoint_redLength_chart_upper_contacts
       J ⊆ Ioi 0 → V ⊆ (extChartAt I a).target →
       MapsTo (extChartAt I a).symm V K →
       (∀ s ∈ J, ∃ L : ℝ, ∀ t ∈ Icc (b - s / (tau (phi k) + b)⁻¹) b, ∀ y : F.M,
-        normSq0S (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ L) →
+        normSq0S (F.S.metric t) y 4 (F.S.rm04 t y) ≤ L) →
       (∀ s ∈ J, ∀ z ∈ V, ∃ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = p0 ∧
           alpha (Real.sqrt s) = Phi.map k ((extChartAt I a).symm z)) →
@@ -640,7 +640,7 @@ private theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_nonne
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M)
-    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
+    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.metric b))
     {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
@@ -658,7 +658,7 @@ private theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_nonne
       J ⊆ Ioi 0 → V ⊆ (extChartAt I a).target →
       MapsTo (extChartAt I a).symm V K →
       (∀ s ∈ J, ∃ L : ℝ, ∀ t ∈ Icc (b - s / (tau (phi k) + b)⁻¹) b, ∀ y : F.M,
-        normSq0S (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ L) →
+        normSq0S (F.S.metric t) y 4 (F.S.rm04 t y) ≤ L) →
       (∀ s ∈ J, ∀ z ∈ V, ∃ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = p0 ∧
           alpha (Real.sqrt s) = Phi.map k ((extChartAt I a).symm z)) →
@@ -698,7 +698,7 @@ private theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_lap
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
     (p0 : F.M) (a : P.M)
-    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.base.metric b))
+    (hb : b < 0) (hg : RiemannianMetricComplete (F.S.metric b))
     {K : Set P.M} (hK : IsCompact K)
     {μ : Measure E} [Measure.IsAddHaarMeasure μ] :
     ∀ᶠ k in atTop,
@@ -716,7 +716,7 @@ private theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_lap
       J ⊆ Ioi 1 → V ⊆ (extChartAt I a).target →
       MapsTo (extChartAt I a).symm V K →
       (∀ s ∈ J, ∃ L : ℝ, ∀ t ∈ Icc (b - s / (tau (phi k) + b)⁻¹) b, ∀ y : F.M,
-        normSq0S (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ L) →
+        normSq0S (F.S.metric t) y 4 (F.S.rm04 t y) ≤ L) →
       (∀ s ∈ J, ∀ z ∈ V, ∃ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = p0 ∧
           alpha (Real.sqrt s) = Phi.map k ((extChartAt I a).symm z)) →
@@ -854,9 +854,9 @@ theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_n
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
     exact ⟨finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
-  have hg : RiemannianMetricComplete (F.S.base.metric b) := ⟨hF.complete b hbmem⟩
+  have hg : RiemannianMetricComplete (F.S.metric b) := ⟨hF.complete b hbmem⟩
   obtain ⟨L, hL⟩ := hF.exists_rmNormSq_le
   filter_upwards [eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_nonneg
     F hcar hreg b hbmem tau q hsigma Phi R bf hsrc htgt p0 a hb hg hK (μ := μ)] with k hk
@@ -870,7 +870,7 @@ theorem eventually_exists_nhds_integral_poleEndpoint_redLength_chart_laplacian_n
     exact ht.2.trans hb.le
   · intro s hs z hz
     exact DifferentialGeometry.exists_contMDiff_curve_endpoints
-      (F.S.base.metric b) p0 (Phi.map k ((extChartAt I a).symm z))
+      (F.S.metric b) p0 (Phi.map k ((extChartAt I a).symm z))
       (ne_of_lt (Real.sqrt_pos.mpr (lt_trans zero_lt_one (hJpos hs))))
 
 end DifferentialGeometry.CheegerGromovCompactness

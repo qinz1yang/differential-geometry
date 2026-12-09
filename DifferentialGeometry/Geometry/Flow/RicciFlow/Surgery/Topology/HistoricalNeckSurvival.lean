@@ -182,9 +182,8 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed c (H.time i.succ) hcs.le)) ∧
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs.le) ∧
       (∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       IsCompact (riemannianClosedBallOf (G (H.time i.succ)) p
@@ -393,11 +392,10 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first.castSucc i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first.castSucc i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel)
-          (M := H.backwardSurvivorFootprintInterior first.castSucc i hle K)
-          (RealTimeInterval.closed c (H.time i.succ)
-            (hc.2.le.trans (H.time_strictMono.monotone (Fin.succ_le_succ_iff.mpr hle))))) ∧
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel)
+          (M := H.backwardSurvivorFootprintInterior first.castSucc i hle K)) (RealTimeInterval.closed c (H.time i.succ)
+            (hc.2.le.trans (H.time_strictMono.monotone (Fin.succ_le_succ_iff.mpr hle)))) ∧
       (∀ t ∈ Icc c (H.time i.succ),
         ∀ x : H.backwardSurvivorFootprintInterior first.castSucc i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧

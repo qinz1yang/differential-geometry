@@ -110,8 +110,7 @@ theorem false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection 
       ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (_ : PointedRiemannianConvergenceMaps X P f)
         (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-          ancientTimeInterval)),
+        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
         IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
         PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
@@ -178,7 +177,7 @@ theorem false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection 
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
             (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤

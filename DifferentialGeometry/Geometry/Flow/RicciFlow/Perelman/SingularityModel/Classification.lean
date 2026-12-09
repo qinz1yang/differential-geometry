@@ -23,8 +23,8 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT))
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
     (htimeMem : ∀ i, time i ∈ (RealTimeInterval.closedOpen 0 T hT).carrier)
@@ -59,7 +59,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     letI : SigmaCompactSpace L.M := L.sigmaCompact
     letI : T2Space L.M := L.t2
     ∀ (Phi : N ≃ₘ⟮J, I⟯ L.M),
-      Diffeomorph.pullbackMetricCross (L.S.family.metric 0) Phi = h →
+      Diffeomorph.pullbackMetricCross (L.S.metric 0) Phi = h →
     let gaussian := ∃ e : N ≃ₘ⟮J, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
       Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = h ∧
       Fpot = gaussianPotential.comp e.toContMDiffMap
@@ -111,7 +111,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
   refine fun Phi hPhi => ?_
-  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
+  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
     SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
       hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
@@ -123,7 +123,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     rw [← hPhi]
     simp_rw [metricRm04Standard_pullbackCross]
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (L.S.family.metric 0) (Phi x)).mp (hcone (Phi x)) n c
+      (L.S.metric 0) (Phi x)).mp (hcone (Phi x)) n c
       (fun i => mfderiv J I Phi x (v i)) (fun i => mfderiv J I Phi x (w i))
   exact normalizedGradientRicciSoliton_isometry_classification_of_nonnegative hsol hdim hpull
 
@@ -150,8 +150,8 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT))
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
     (htimeMem : ∀ i, time i ∈ (RealTimeInterval.closedOpen 0 T hT).carrier)
@@ -187,7 +187,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     letI : SigmaCompactSpace L.M := L.sigmaCompact
     letI : T2Space L.M := L.t2
     ∀ (Phi : N ≃ₘ⟮J, I⟯ L.M),
-      Diffeomorph.pullbackMetricCross (L.S.family.metric 0) Phi = h →
+      Diffeomorph.pullbackMetricCross (L.S.metric 0) Phi = h →
     let gaussian := ∃ e : N ≃ₘ⟮J, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
       Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = h ∧
       Fpot = gaussianPotential.comp e.toContMDiffMap
@@ -237,13 +237,13 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
   refine fun Phi hPhi => ?_
-  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
+  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
     SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
       hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
   have hpull : ∀ x : N, metricAlgebraicCurvatureTensorAt h x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) :=
-    curvatureOperatorNonnegative_of_pullbackCross (L.S.family.metric 0) h Phi hPhi hcone
+    curvatureOperatorNonnegative_of_pullbackCross (L.S.metric 0) h Phi hPhi hcone
   exact normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonflat
     (I := J) (M := N) (g := h) (f := Fpot) hsol hdim hpull hnonflat
 
@@ -251,8 +251,8 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT))
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
     (htimeMem : ∀ i, time i ∈ (RealTimeInterval.closedOpen 0 T hT).carrier)
@@ -288,7 +288,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
     letI : SigmaCompactSpace L.M := L.sigmaCompact
     letI : T2Space L.M := L.t2
     ∀ (Phi : N ≃ₘ⟮J, I⟯ L.M),
-      Diffeomorph.pullbackMetricCross (L.S.family.metric 0) Phi = h →
+      Diffeomorph.pullbackMetricCross (L.S.metric 0) Phi = h →
     let gaussian := ∃ e : N ≃ₘ⟮J, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
       Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = h ∧
       Fpot = gaussianPotential.comp e.toContMDiffMap
@@ -332,13 +332,13 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
   refine fun Phi hPhi => ?_
-  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
+  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
     SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
       hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
   have hpull : ∀ x : N, metricAlgebraicCurvatureTensorAt h x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) :=
-    curvatureOperatorNonnegative_of_pullbackCross (L.S.family.metric 0) h Phi hPhi hcone
+    curvatureOperatorNonnegative_of_pullbackCross (L.S.metric 0) h Phi hPhi hcone
   exact
     normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonvanishing_top_form
       hsol hdim hpull hΩ

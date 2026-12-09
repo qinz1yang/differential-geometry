@@ -28,14 +28,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_exists_ball_volume_lower (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t ∈ Ioo 0 T, ∀ (x : M) (r : ℝ), 0 < r → r ≤ ρ → r ^ 2 ≤ t →
       (∀ u ∈ Icc (t - r ^ 2) t, ∀ y,
-        r ^ 4 * normSq0S (S.family.metric u) y 4 (metricRm04At (S.family.metric u) y) ≤ 1) →
+        r ^ 4 * normSq0S (S.metric u) y 4 (metricRm04At (S.metric u) y) ≤ 1) →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 2 ≤
-        riemannianVolumeMeasure I M (S.family.metric t)
-          {y | riemannianEDistOf (S.family.metric t) x y < ENNReal.ofReal r} := by
+        riemannianVolumeMeasure I M (S.metric t)
+          {y | riemannianEDistOf (S.metric t) x y < ENNReal.ofReal r} := by
   obtain ⟨κ, hκ, -, hcol⟩ := no_local_collapsing hT S hS hρ
   refine ⟨κ, hκ, fun t ht x r hr hrρ hrt hcurv => ?_⟩
   let tt : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 T hT) :=
@@ -74,19 +74,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_normalized_scalar_upper (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ C : ℝ, ∀ t ∈ Ico 0 T, ∀ x, S.scalar t x *
-      (2 * (surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) - t)) ≤
+      (2 * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t)) ≤
         C := by
   obtain ⟨κ, hκ, hvol⟩ := surfaceFlow_exists_ball_volume_lower hdim S hS one_pos
   set b := harnackBallConstant
   have hb : 0 < b := harnackBallConstant_pos
   set K₁ := max (1 / b)
-    (Real.exp (4 * (surfaceEntropy (S.family.metric 0) + 1) / (b * κ)) / b) with hK₁
+    (Real.exp (4 * (surfaceEntropy (S.metric 0) + 1) / (b * κ)) / b) with hK₁
   have hK₁pos : 0 < K₁ := lt_of_lt_of_le (by positivity) (le_max_left _ _)
-  set C₀ := totalScalarCurvature (S.family.metric 0)
-  set A₀ := surfaceArea (S.family.metric 0)
+  set C₀ := totalScalarCurvature (S.metric 0)
+  set A₀ := surfaceArea (S.metric 0)
   have hC₀ : 0 < C₀ := totalScalarCurvature_pos _ hscal
   set Tst := A₀ / C₀ with hTst
   have hTT : T ≤ Tst := surfaceFlow_le_extinctionTime hT S hS hdim hscal
@@ -134,7 +134,7 @@ theorem surfaceFlow_normalized_scalar_upper (hdim : Module.finrank ℝ E = 2)
   push Not at hQs
   have hmain := surfaceFlow_area_bound_main hdim S hS hscal hκ
     (fun s hs y r hr hr1 hrs hc => hvol s hs y r hr hr1 hrs hc) htpos ht.2 hmax hQt hQs
-  have hA : surfaceArea (S.family.metric t) = C₀ * (Tst - t) := by
+  have hA : surfaceArea (S.metric t) = C₀ * (Tst - t) := by
     rw [surfaceFlow_area_eq_initial_sub hT S hS hdim ht, hTst]
     field_simp
     ring

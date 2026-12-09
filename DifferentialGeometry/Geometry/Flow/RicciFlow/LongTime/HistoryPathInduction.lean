@@ -45,7 +45,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
   have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η :=
     (contMDiff_subtypeVal_comp_iff G.terminalRegularOpen η).mp hγ
   have hL : L.metric = (H.stageMetric (H.activeStage t) t).restrictOpen G.terminalRegularOpen := by
-    change (C.flow.base.metric t).restrictOpen G.terminalRegularOpen = _
+    change (C.flow.metric t).restrictOpen G.terminalRegularOpen = _
     rw [H.closedPrefixAt_metric]
   have hcurv : ∀ z ∈ Icc (0 : ℝ) 1,
       Real.sqrt (normSq0S (H.stageMetric (H.activeStage t) t) (γ z) 4

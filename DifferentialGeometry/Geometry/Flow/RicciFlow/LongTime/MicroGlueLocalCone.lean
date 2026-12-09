@@ -39,7 +39,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_local_volume_test
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (_ : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
@@ -146,7 +146,7 @@ theorem exists_nonnegative_local_flow_with_comparison_of_local_volume_test
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hinit : ∀ n, (A n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (A n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)
     (hderiv : ∀ n (j : Fin (H n).eventCount) (y : ((H n).stage j.castSucc).Carrier),
@@ -227,8 +227,7 @@ theorem exists_nonnegative_local_flow_with_comparison_of_local_volume_test
       (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
       (g : ℝ → SmoothRiemannianMetric ThreeModel V),
       g 0 = P₂.metric.restrictOpen V ∧ metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-        (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
       (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
       ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V N ∞,
@@ -330,7 +329,7 @@ theorem exists_nonnegative_local_flow_with_comparison_of_local_volume_test
       (hzero j)).trans
         (localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w)
   have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
-      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
+      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=

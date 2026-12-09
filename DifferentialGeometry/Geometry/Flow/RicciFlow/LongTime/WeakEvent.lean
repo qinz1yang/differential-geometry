@@ -88,9 +88,9 @@ theorem weak_surv_event (K : ObservedHistory.{u}) {i : Fin K.eventCount} {pr : C
   have hV := isOpen_tracked K hj0 J B hJo
   have hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt K hj0 J x z}, ∀ t' ∈ Ico a' (K.time i.succ),
       ∀ V : TangentSpace ThreeModel z,
-        |2 * t' * ricciTensor ((K.event i).incoming.flow.base.metric t') z V V +
-            ((K.event i).incoming.flow.base.metric t').inner z V V| ≤
-          η * ((K.event i).incoming.flow.base.metric t').inner z V V := by
+        |2 * t' * ricciTensor ((K.event i).incoming.flow.metric t') z V V +
+            ((K.event i).incoming.flow.metric t').inner z V V| ≤
+          η * ((K.event i).incoming.flow.metric t').inner z V V := by
     rintro z ⟨x, hx, hz⟩ t' ht' V
     have h := defectAllAt_transport K j0 J B (hact t' ht') (hW t' ⟨hta.trans ht'.1, ht'.2⟩).2
       hj0 x hx z hz V

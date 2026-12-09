@@ -24,14 +24,14 @@ namespace OrientedThreeStage
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ℝ}
 
 theorem smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
-    P.MetricSmoothUpTo F.S.family.metric (Ico 0 T) := by
+    P.MetricSmoothUpTo F.S.metric (Ico 0 T) := by
   have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on
-    F.S.family.metric (Ico 0 T) F.joint
+    F.S.metric (Ico 0 T) F.joint
   intro p t ht
   obtain ⟨b, htb, hbT⟩ := exists_between ht.2
   have hb : 0 < b := ht.1.trans_lt htb
   obtain ⟨U, hU, hpU, hUbase, V, hV, htV, A, hA, hEq⟩ :=
-    MetricSmoothUpTo.of_contMDiffOn_Ico P F.S.family.metric hb hbT hj p t ⟨ht.1, htb.le⟩
+    MetricSmoothUpTo.of_contMDiffOn_Ico P F.S.metric hb hbT hj p t ⟨ht.1, htb.le⟩
   refine ⟨U, hU, hpU, hUbase, V ∩ Iio b, hV.inter isOpen_Iio,
     ⟨htV, htb⟩, A, ?_, ?_⟩
   · intro i j
@@ -47,13 +47,13 @@ def incomingSlabOfFlowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
   smoothUpTo := smoothUpTo_flowTo F
 
 theorem incomingSlabOfFlowTo_metric (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T)
-    (t : ℝ) : (incomingSlabOfFlowTo F).flow.base.metric t = F.S.base.metric t := rfl
+    (t : ℝ) : (incomingSlabOfFlowTo F).flow.metric t = F.S.metric t := rfl
 
 theorem incomingSlabOfFlowTo_initial (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
-    (incomingSlabOfFlowTo F).flow.base.metric 0 = g := F.start
+    (incomingSlabOfFlowTo F).flow.metric 0 = g := F.start
 
 theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
-    (G : P.IncomingSlab a s) (hmax : isMaximalAtTerminalTime G.lt G.flow) :
+    (G : P.IncomingSlab a s) (hmax : isMaximalAtTerminalTime G.flow a s) :
     G.SingularEndpoint := by
   intro L hL d hd
   obtain ⟨b, hdb, hbs⟩ := exists_between hd.2
@@ -62,43 +62,43 @@ theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
   have hunbounded := rmUnbounded_of_maximal (I := ThreeModel) (by simp)
     G.equation hmax (rm04Realizes_metric G.flow)
   obtain ⟨t, x, hat, hts, hN⟩ := hunbounded (max (L ^ 2) (K ^ 2))
-  have hN0 : 0 ≤ curvatureNormSq G.flow G.flow.base.rm04 t x :=
+  have hN0 : 0 ≤ curvatureNormSq G.flow G.flow.rm04 t x :=
     (sq_nonneg L).trans ((le_max_left _ _).trans hN.le)
-  have hroot : Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x) ^ 2 =
-      curvatureNormSq G.flow G.flow.base.rm04 t x := Real.sq_sqrt hN0
+  have hroot : Real.sqrt (curvatureNormSq G.flow G.flow.rm04 t x) ^ 2 =
+      curvatureNormSq G.flow G.flow.rm04 t x := Real.sq_sqrt hN0
   have hlate : b < t := by
     by_contra ht
     have hB := hbound t ⟨hat, le_of_not_gt ht⟩ x
-    change Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x) ≤ K at hB
+    change Real.sqrt (curvatureNormSq G.flow G.flow.rm04 t x) ≤ K at hB
     have hNK := (le_max_right (L ^ 2) (K ^ 2)).trans_lt hN
-    have hNsq : curvatureNormSq G.flow G.flow.base.rm04 t x ≤ K ^ 2 := by
-      calc curvatureNormSq G.flow G.flow.base.rm04 t x
-          = Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x) ^ 2 :=
+    have hNsq : curvatureNormSq G.flow G.flow.rm04 t x ≤ K ^ 2 := by
+      calc curvatureNormSq G.flow G.flow.rm04 t x
+          = Real.sqrt (curvatureNormSq G.flow G.flow.rm04 t x) ^ 2 :=
             (Real.sq_sqrt hN0).symm
         _ ≤ K ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hB 2
     exact (not_le_of_gt hNK) hNsq
   refine ⟨t, ⟨hdb.trans hlate, hts⟩, x, ?_⟩
-  change L < Real.sqrt (curvatureNormSq G.flow G.flow.base.rm04 t x)
+  change L < Real.sqrt (curvatureNormSq G.flow G.flow.rm04 t x)
   have hNL := (le_max_left (L ^ 2) (K ^ 2)).trans_lt hN
   exact Real.lt_sqrt_of_sq_lt hNL
 
 theorem exists_closedSlab_or_maximal_incomingSlab
     (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
-    (∃ G : P.ClosedSlab 0 B, G.flow.base.metric 0 = g) ∨
+    (∃ G : P.ClosedSlab 0 B, G.flow.metric 0 = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab 0 s), s ≤ B ∧
-        G.flow.base.metric 0 = g ∧ isMaximalAtTerminalTime G.lt G.flow := by
+        G.flow.metric 0 = g ∧ isMaximalAtTerminalTime G.flow 0 s := by
   rcases exists_flowTo_beyond_or_maximal_before g B with ⟨T, hBT, F⟩ | ⟨s, F, hsB, hmax⟩
   · let Q := F.some
     have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on
-      Q.S.family.metric (Ico 0 T) Q.joint
+      Q.S.metric (Ico 0 T) Q.joint
     exact Or.inl ⟨ClosedSlab.ofClosedOpen P Q.time_pos Q.S Q.isSolution hj hB hBT, Q.start⟩
   · exact Or.inr ⟨s, incomingSlabOfFlowTo F, hsB, F.start, hmax⟩
 
 theorem exists_closedSlab_or_singular_incomingSlab
     (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
-    (∃ G : P.ClosedSlab 0 B, G.flow.base.metric 0 = g) ∨
+    (∃ G : P.ClosedSlab 0 B, G.flow.metric 0 = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab 0 s), s ≤ B ∧
-        G.flow.base.metric 0 = g ∧ G.SingularEndpoint := by
+        G.flow.metric 0 = g ∧ G.SingularEndpoint := by
   rcases exists_closedSlab_or_maximal_incomingSlab P g hB with h | ⟨s, G, hs, hinit, hmax⟩
   · exact Or.inl h
   · exact Or.inr ⟨s, G, hs, hinit, G.singularEndpoint_of_maximal hmax⟩
@@ -107,21 +107,21 @@ end OrientedThreeStage
 
 theorem OrientedThreeStage.exists_closedSlab_or_singular_incomingSlab_from_time
     (P : OrientedThreeStage.{u}) (g : P.Metric) {a B : ℝ} (haB : a < B) :
-    (∃ G : P.ClosedSlab a B, G.flow.base.metric a = g) ∨
+    (∃ G : P.ClosedSlab a B, G.flow.metric a = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab a s), s ≤ B ∧
-        G.flow.base.metric a = g ∧ G.SingularEndpoint := by
+        G.flow.metric a = g ∧ G.SingularEndpoint := by
   obtain h | ⟨s, G, hs, hinit, hsing⟩ :=
     P.exists_closedSlab_or_singular_incomingSlab g (sub_pos.mpr haB)
   · obtain ⟨G, hinit⟩ := h
     have hout : ∃ H : P.ClosedSlab (0 + a) ((B - a) + a),
-        H.flow.base.metric a = g := by
+        H.flow.metric a = g := by
       refine ⟨G.timeTranslate a, ?_⟩
       rw [OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
       exact hinit
     rw [zero_add, sub_add_cancel] at hout
     exact Or.inl hout
   · have hout : ∃ H : P.IncomingSlab (0 + a) (s + a),
-        H.flow.base.metric a = g ∧ H.SingularEndpoint := by
+        H.flow.metric a = g ∧ H.SingularEndpoint := by
       refine ⟨G.timeTranslate a, ?_, (G.timeTranslate_singularEndpoint_iff a).mpr hsing⟩
       rw [OrientedThreeStage.IncomingSlab.timeTranslate_metric, sub_self]
       exact hinit
@@ -137,7 +137,7 @@ theorem RetainedCoreHistory.exists_extension_or_singular_incomingSlab
       H.toHistory.IsPrefixOf K.toHistory ∧ K.eventCount = H.eventCount) ∨
       ∃ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s),
-        s ≤ B ∧ G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        s ≤ B ∧ G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) ∧ G.SingularEndpoint := by
   have hab : H.time (Fin.last H.eventCount) < B := htime.trans_lt hB
   obtain ⟨G, hinit⟩ | ⟨s, G, hs, hinit, hsing⟩ :=
@@ -158,12 +158,12 @@ theorem RetainedCoreHistory.exists_extension_or_oneStepIncoming
           (H.time (Fin.last H.eventCount)) s)
         (L : G.TerminalLimitMetric) (D : OneStepIncoming.{u}),
         H.horizon < s ∧ s ≤ B ∧
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) ∧
         D.stage = H.stage (Fin.last H.eventCount) ∧
         D.startTime = H.time (Fin.last H.eventCount) ∧ D.endTime = s ∧
         HEq D.slab G ∧ HEq D.terminal L ∧ D.parameters = parameters ∧
-        HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) := by
+        HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) := by
   rcases H.exists_extension_or_singular_incomingSlab htime hB with h | ⟨s, G, hs, hinit, hsing⟩
   · exact Or.inl h
   · obtain ⟨L⟩ := G.nonempty_terminalLimitMetric

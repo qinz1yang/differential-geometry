@@ -226,7 +226,7 @@ theorem exists_anchored_scalar_bound_of_cutoff_records {P : OrientedThreeStage.{
               (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
           (∀ k, max (Trec k) (2 * Tδ) ≤ c k * (Tn k : ℝ)) → (∀ k : ℕ, 2 * (k : ℝ) + 2 ≤ R k) →
       ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf (((Kh n).event (i n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((Kh n).event (i n)).incoming.flow.metric (t n))
             (pm n)
             (A / Real.sqrt (((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n))),
           ((Kh n).event (i n)).incoming.flow.scalar (t n) z ≤

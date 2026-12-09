@@ -62,7 +62,7 @@ theorem exists_extension_after_metricCutCapEvent_with_source (H : RetainedCoreHi
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ (K : RetainedCoreHistory.{u}) (B : InitialIdentification P g K.toHistory),
       A.IsPrefixOf B ∧ s < K.horizon ∧ K.eventCount = H.eventCount + 1 ∧
@@ -121,7 +121,7 @@ theorem exists_extension_after_metricCutCapEvent (H : RetainedCoreHistory.{u})
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ (K : RetainedCoreHistory.{u}) (B : InitialIdentification P g K.toHistory),
       A.IsPrefixOf B ∧ s < K.horizon ∧ K.eventCount = H.eventCount + 1 ∧
@@ -140,7 +140,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (v : ℝ) (F : Set E.incoming.terminalRegularOpen) (hF : IsCompact F)
     (hdebit : riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
@@ -226,7 +226,7 @@ theorem RetainedCoreHistory.appendEvent_compact_volume_debit
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (v : ℝ)
     (hdebit : ∀ i : Fin H.eventCount,

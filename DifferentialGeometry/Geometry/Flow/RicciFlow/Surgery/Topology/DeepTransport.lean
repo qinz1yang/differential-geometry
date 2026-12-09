@@ -68,7 +68,7 @@ theorem deep_pullback_metric_on_slab (D : IncomingBackwardNeckDeep H i N r θ)
     (hthi : H.time i.succ + r ^ 2 * v < H.time j.succ)
     (x : neckBuffer δ) (V W : TangentSpace NeckCylinderModel x) :
     (Diffeomorph.pullbackMetricCross (D.metric v) Φ).inner x V W = (r ^ 2)⁻¹ *
-      ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+      ((H.event j).incoming.flow.metric (H.time i.succ + r ^ 2 * v)).inner
         (D.deepChart j hj ha (Φ x))
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x V)
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x W) := by
@@ -84,7 +84,7 @@ theorem deep_pullback_metric_on_slab (D : IncomingBackwardNeckDeep H i N r θ)
       (mfderiv NeckCylinderModel NeckCylinderModel Φ x V)
       (mfderiv NeckCylinderModel NeckCylinderModel Φ x W)).trans
       (congrArg₂ (fun V' W' => (r ^ 2)⁻¹ *
-        ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+        ((H.event j).incoming.flow.metric (H.time i.succ + r ^ 2 * v)).inner
           (D.deepChart j hj ha (Φ x)) V' W') hV.symm hW.symm))
 
 def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
@@ -292,7 +292,7 @@ def IncomingBackwardNeckDeep.monoDelta (D : IncomingBackwardNeckDeep H i N r θ)
         (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     have hmd' : MDifferentiableAt NeckCylinderModel NeckCylinderModel incl x :=
       hincl.contMDiff.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    change _ = _ * ((H.event j).incoming.flow.base.metric _).inner _
+    change _ = _ * ((H.event j).incoming.flow.metric _).inner _
       (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ incl) x V)
       (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ incl) x W)
     rw [mfderiv_comp_apply x hmd hmd' V, mfderiv_comp_apply x hmd hmd' W]

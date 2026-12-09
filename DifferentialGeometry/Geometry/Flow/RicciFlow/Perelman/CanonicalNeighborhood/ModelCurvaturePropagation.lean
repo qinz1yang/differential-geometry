@@ -45,7 +45,7 @@ theorem NormalizedSequence.local_propagation_of_bounds
       2 ≤ (X.term i).S.scalar t w →
       (∀ a : TangentSpace Topology.Manifold.ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
-          Real.sqrt (((X.term i).S.base.metric t).inner w a a)) ∧
+          Real.sqrt (((X.term i).S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
         CStar * (X.term i).S.scalar t w ^ 2)
     {s : ℝ} (hs : s ∈ Icc (-(X.depth i / 2)) 0) (z : (X.term i).M) :
@@ -137,7 +137,7 @@ theorem local_propagation_of_modelBound
       2 ≤ (X.term i).S.scalar t w →
       (∀ a : TangentSpace Topology.Manifold.ThreeSpaceModel w, |scalarDifferential (X.term i).S t w a| ≤
         2 * CStar * ((X.term i).S.scalar t w * Real.sqrt ((X.term i).S.scalar t w)) *
-          Real.sqrt (((X.term i).S.base.metric t).inner w a a)) ∧
+          Real.sqrt (((X.term i).S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : ℝ => (X.term i).S.scalar rho w) (Iic t) t| ≤
         CStar * (X.term i).S.scalar t w ^ 2 := by
     intro w t ht hw
@@ -172,7 +172,7 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} :
             ∀ (s : ℕ → ℝ) (z y : ∀ i, (X.term i).M) (A : ℝ),
               (∀ᶠ i in atTop, s i ∈ Icc (-(X.depth i / 2)) 0) →
               (∀ᶠ i in atTop, |(X.term i).S.scalar (s i) (z i)| ≤ A) →
-              Tendsto (fun i => riemannianEDistOf ((X.term i).S.base.metric (s i))
+              Tendsto (fun i => riemannianEDistOf ((X.term i).S.metric (s i))
                 (z i) (y i)) atTop (𝓝 0) →
               ∀ᶠ i in atTop, (X.term i).S.scalar (s i) (y i) ≤ 4 * (1 + A) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
@@ -207,7 +207,7 @@ theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} :
               Tendsto (fun i => (X.term i).S.scalar (s i) (y i)) atTop atTop →
               ∀ᶠ i in atTop,
                 ENNReal.ofReal (c / Real.sqrt (1 + A)) <
-                  riemannianEDistOf ((X.term i).S.base.metric (s i)) (z i) (y i) := by
+                  riemannianEDistOf ((X.term i).S.metric (s i)) (z i) (y i) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
   refine ⟨epsStar, c, hepsStar, hc, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X s z y A hs hA hy
@@ -235,7 +235,7 @@ theorem exists_curvature_radius_lower_bound_of_scalar_tendsto_atTop {r : ℝ} (h
         Tendsto (fun i => (X.term i).S.scalar (s i) (z i)) atTop (𝓝 R) →
         Tendsto (fun i => (X.term i).S.scalar (s i) (y i)) atTop atTop →
         Tendsto ell atTop (𝓝 d) →
-        (∀ᶠ i in atTop, riemannianEDistOf ((X.term i).S.base.metric (s i)) (z i) (y i) ≤
+        (∀ᶠ i in atTop, riemannianEDistOf ((X.term i).S.metric (s i)) (z i) (y i) ≤
           ENNReal.ofReal (ell i)) → r / Real.sqrt R ≤ d := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop.{u} hr
@@ -322,7 +322,7 @@ theorem exists_local_curvature_cylinder_at_scale
               |(X.term i).S.scalar 0 z| ≤ 2 * Q →
               Icc (-(c / (3 * Q))) 0 ⊆ (X.interval i).carrier ∧
               ∀ y : (X.term i).M, ∀ t ∈ Icc (-(c / (3 * Q))) 0,
-                y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) z
+                y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) z
                   (c / Real.sqrt (3 * Q)) →
                 (X.term i).S.scalar t y ≤ 12 * Q ∧
                 Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t y) ≤
@@ -367,11 +367,11 @@ theorem exists_rescaled_local_curvature_cylinder
             ∀ Q : ℝ, ∀ hQ : 0 < Q, 1 ≤ Q → ∀ z : (X.term i).M,
               |(X.term i).S.scalar 0 z| ≤ 2 * Q →
               ∀ hzero : (0 : ℝ) ∈ (X.interval i).carrier,
-                let S := parabolicSolution (X.term i).S 0 Q hQ hzero
+                let S := parabolicSolution (X.term i).S 0 Q hQ
                 Icc (-(c / 3)) 0 ⊆
                   (parabolicInterval (X.interval i) 0 Q hzero).carrier ∧
                 ∀ y : (X.term i).M, ∀ t ∈ Icc (-(c / 3)) 0,
-                  y ∈ riemannianClosedBallOf (S.base.metric 0) z (c / Real.sqrt 3) →
+                  y ∈ riemannianClosedBallOf (S.metric 0) z (c / Real.sqrt 3) →
                   S.scalar t y ≤ 12 ∧
                   Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hbound⟩ :=
@@ -380,7 +380,7 @@ theorem exists_rescaled_local_curvature_cylinder
   intro eps heps hle sigma hsigma Phi hPhi X
   filter_upwards [hbound eps heps hle sigma hsigma Phi hPhi X] with i hi
   intro Q hQ hQone z hz hzero
-  let S := parabolicSolution (X.term i).S 0 Q hQ hzero
+  let S := parabolicSolution (X.term i).S 0 Q hQ
   obtain ⟨hwindow, hlocal⟩ := hi Q hQone z hz
   have htime : ∀ t ∈ Icc (-(c / 3)) 0,
       parabolicTime 0 Q t ∈ Icc (-(c / (3 * Q))) 0 := by
@@ -402,12 +402,12 @@ theorem exists_rescaled_local_curvature_cylinder
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3)]
       field_simp
     have hball := riemannianClosedBallOf_scaleMetric Q hQ
-      ((X.term i).S.base.metric 0) z (c / Real.sqrt (3 * Q))
+      ((X.term i).S.metric 0) z (c / Real.sqrt (3 * Q))
     rw [hrad] at hball
-    have hy' : y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) z
+    have hy' : y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) z
         (c / Real.sqrt (3 * Q)) := by
       change y ∈ riemannianClosedBallOf (scaleMetric Q hQ
-        ((X.term i).S.base.metric (parabolicTime 0 Q 0))) z _ at hy
+        ((X.term i).S.metric (parabolicTime 0 Q 0))) z _ at hy
       rw [parabolicTime_zero] at hy
       rwa [← hball]
     obtain ⟨hsc, hrm⟩ := hlocal y _ (htime t ht) hy'
@@ -448,15 +448,15 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, 12 < (X.term i).S.scalar 0 y →
-              let L := Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
+              let L := Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
               ∃ (γ : ℝ → (X.term i).M) (s : ℝ), s ∈ Ico 0 L ∧
                 γ 0 = (X.term i).basepoint ∧ γ L = y ∧
                 ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ γ ∧
-                (∀ t, IsGeodesicAt ((X.term i).S.base.metric 0) γ t) ∧
-                (∀ t, ((X.term i).S.base.metric 0).inner (γ t)
+                (∀ t, IsGeodesicAt ((X.term i).S.metric 0) γ t) ∧
+                (∀ t, ((X.term i).S.metric 0).inner (γ t)
                   (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) (mfderiv 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel γ t 1) = 1) ∧
                 (∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-                  Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v|) ∧
+                  Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v|) ∧
                 (X.term i).S.scalar 0 (γ s) = 2 ∧
                 (∀ t ∈ Ioc s L, 2 < (X.term i).S.scalar 0 (γ t)) ∧ c < L - s := by
   obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
@@ -465,7 +465,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X] with i hi
   intro y hy
   let _ : ConnectedSpace (X.term i).M := X.connected i
-  let L := Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
+  let L := Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
@@ -476,20 +476,20 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
     linarith
   obtain ⟨γ, hstart, hend, hsmooth, hgeo, hunit, hdist⟩ :=
     DifferentialGeometry.Geometry.exists_unitSpeed_minimizing_geodesic_of_complete
-      ((X.term i).S.base.metric 0) ⟨X.complete i 0 hzero⟩ (X.term i).basepoint y hpq
+      ((X.term i).S.metric 0) ⟨X.complete i 0 hzero⟩ (X.term i).basepoint y hpq
   change γ L = y at hend
   change ∀ t ∈ Icc 0 L, ∀ v ∈ Icc 0 L,
-    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v| at hdist
+    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ t) (γ v) = |t - v| at hdist
   have hL : 0 ≤ L := ENNReal.toReal_nonneg
   have hcont : Continuous (fun t => (X.term i).S.scalar 0 (γ t)) :=
-    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)).continuous.comp hsmooth.continuous
+    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)).continuous.comp hsmooth.continuous
   obtain ⟨s, hs, hscalar, htail⟩ := hcont.continuousOn.exists_eq_and_forall_gt hL
     (show (X.term i).S.scalar 0 (γ 0) ≤ 2 by rw [hstart, X.base_one]; norm_num)
     (show 2 < (X.term i).S.scalar 0 (γ L) by rw [hend]; linarith)
   refine ⟨γ, s, hs, hstart, hend, hsmooth, hgeo, hunit, hdist, hscalar, htail, ?_⟩
   by_contra h
   change ¬ c / Real.sqrt 3 < L - s at h
-  have hnear : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
+  have hnear : Geometry.Metric.metricDistance ((X.term i).S.metric 0) (γ s) y ≤ c / Real.sqrt 3 := by
     rw [← hend, hdist s ⟨hs.1, hs.2.le⟩ L ⟨hL, le_rfl⟩,
       abs_of_nonpos (sub_nonpos.mpr hs.2.le)]
     linarith [le_of_not_gt h]
@@ -499,7 +499,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
     rw [hthree]
     refine ⟨?_, ⟨by linarith [div_pos hc (by norm_num : (0 : ℝ) < 3)], le_rfl⟩⟩
     exact (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top ((X.term i).S.base.metric 0) (γ s) y)
+      (riemannianEDistOf_ne_top ((X.term i).S.metric 0) (γ s) y)
       (by positivity)).mpr hnear
   have hbound := (hi 0 ⟨by linarith [X.depth_pos i], le_rfl⟩ (γ s)).2 y 0 hmem
   have hh := hbound.2.1

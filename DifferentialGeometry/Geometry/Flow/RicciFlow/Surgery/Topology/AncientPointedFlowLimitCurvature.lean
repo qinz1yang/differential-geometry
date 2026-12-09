@@ -26,16 +26,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem riemannianMetricComplete_of_ancient_curvatureOperator_nonnegative
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric I M}
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
+    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl))
     (hcone : ∀ t ≤ 0, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone)
     (h0 : RiemannianMetricComplete (G 0)) :
     ∀ t ≤ 0, RiemannianMetricComplete (G t) := by
   intro t ht
   exact complete_at_earlier_time_of_ricci_nonnegative
-    ({ base.metric := G } : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) hG
+    ({ metric := G } : SolutionFamily (I := I) (M := M)) hG
     (a := t) (b := 0) (fun _ hs => hs.2) (fun _ hs => hs.2)
     (fun r hr x v => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       (G r) x (hcone r hr.2.le x) v) h0 ⟨le_rfl, ht⟩
@@ -60,8 +58,7 @@ theorem ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
     {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I I ∞ (φ k j hj)}
     {G : ℝ → SmoothRiemannianMetric I P.M} (hG0 : G 0 = P.metric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := P.M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
+    (hGsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
@@ -116,8 +113,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 theorem isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     (P : PointedRiemannianManifold.{v, 0, 0} Topology.Manifold.ThreeSpaceModel) {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}
-    (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      ancientTimeInterval))
+    (hsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval)
     (hG0 : G 0 = P.metric) (hconn : ConnectedSpace P.M)
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ≤ 0, ∀ x : P.M,
@@ -125,7 +121,7 @@ theorem isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     {C : ℝ} (hbound : ∀ t ≤ 0, ∀ x : P.M, metricScalarAt (G t) x ≤ C)
     {kappa : ℝ} (hkappa0 : 0 < kappa)
     (hkappa : ∀ rho : ℝ, 0 < rho → ParabolicallyKappaNoncollapsedBelowScale
-      ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) kappa rho)
+      ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval kappa rho)
     (hbase : metricScalarAt P.metric P.basepoint = 1) :
     IsAncientKappaSolution (kappa / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hsol) ∧
       PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hsol) 1 := by

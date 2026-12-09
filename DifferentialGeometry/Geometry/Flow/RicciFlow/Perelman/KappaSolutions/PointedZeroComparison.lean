@@ -43,7 +43,7 @@ theorem eventually_pointed_zero_order_comparison
           (I := Topology.Manifold.ThreeSpaceModel) (Phi.atTime (L := L) t) k)
     (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-      (fun s => L.S.base.metric s) (fun s => (X.term (phi i)).S.base.metric s)
+      (fun s => L.S.metric s) (fun s => (X.term (phi i)).S.metric s)
       (Phi.map i) K (Icc a b) 0 ε) := by
   classical
   obtain ⟨G, J, hJzero, hJderiv, hG⟩ := exists_pointed_metric_error_time_jets
@@ -57,16 +57,16 @@ theorem eventually_pointed_zero_order_comparison
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
       (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-      |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
-        δ * (L.S.base.metric t).inner x v v := by
+      |(G i t).inner x v v - (L.S.metric t).inner x v v| ≤
+        δ * (L.S.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hi.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hδ.le)
   have hzeroBound (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K) :
       tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) 0 (J i 0 t)
-        (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
+        (L.S.metric t) (L.S.metric t) x ≤ ε := by
     rw [hJzero i t]
-    have h := DifferentialGeometry.Geometry.Metric.metric_error_norm_le_of_quadratic_control (G i t) (L.S.base.metric t) x
+    have h := DifferentialGeometry.Geometry.Metric.metric_error_norm_le_of_quadratic_control (G i t) (L.S.metric t) x
       hδ.le (hquadratic t ht x hx)
     have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel x) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
@@ -112,12 +112,12 @@ theorem eventually_pointed_zero_order_comparison
       exact DifferentialGeometry.Analysis.Calculus.tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
   · intro t ht x hx v
     have h := abs_le.mp (hquadratic t ht x hx v)
-    have hnn : 0 ≤ (L.S.base.metric t).inner x v v := by
+    have hnn : 0 ≤ (L.S.metric t).inner x v v := by
       by_cases hv : v = 0
       · subst v; simp
-      · exact ((L.S.base.metric t).pos x v hv).le
-    change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧
-      (G i t).inner x v v ≤ (1 + ε) * (L.S.base.metric t).inner x v v
+      · exact ((L.S.metric t).pos x v hv).le
+    change (1 - ε) * (L.S.metric t).inner x v v ≤ (G i t).inner x v v ∧
+      (G i t).inner x v v ≤ (1 + ε) * (L.S.metric t).inner x v v
     have hmul := mul_le_mul_of_nonneg_right hδε hnn
     constructor
     · linarith only [h.1, hmul]

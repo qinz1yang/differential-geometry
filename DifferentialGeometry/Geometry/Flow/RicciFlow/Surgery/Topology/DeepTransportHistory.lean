@@ -81,10 +81,10 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
       (hE : HEq E F) {δ₀ : ℝ}
       (f : C(neckBuffer δ₀, P.Carrier)) (t : ℝ) (x : neckBuffer δ₀)
       (V W : TangentSpace NeckCylinderModel x) :
-      (F.incoming.flow.base.metric t).inner (castStageMap hP f x)
+      (F.incoming.flow.metric t).inner (castStageMap hP f x)
         (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x V)
         (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x W) =
-      (E.incoming.flow.base.metric t).inner (f x)
+      (E.incoming.flow.metric t).inner (f x)
         (mfderiv NeckCylinderModel ThreeModel f x V)
         (mfderiv NeckCylinderModel ThreeModel f x W) := by
     cases hP
@@ -150,7 +150,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding
     have hhi₀ : H.time i.succ + r ^ 2 * v < H.time j₀.succ := by
       rwa [htimeSucc, htimeOldSucc j hj] at hhi
     change (D.metric v).inner x V W = (r ^ 2)⁻¹ *
-      ((J.event j).incoming.flow.base.metric (J.time (i.castLE hcount).succ + r ^ 2 * v)).inner
+      ((J.event j).incoming.flow.metric (J.time (i.castLE hcount).succ + r ^ 2 * v)).inner
       (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀) x)
       (mfderiv NeckCylinderModel ThreeModel
         (castStageMap (hstage j₀.castSucc).symm (D.deepChart j₀ hj ha₀)) x V)
@@ -168,7 +168,7 @@ def IncomingBackwardNeckDeep.appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {δ r θ : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}

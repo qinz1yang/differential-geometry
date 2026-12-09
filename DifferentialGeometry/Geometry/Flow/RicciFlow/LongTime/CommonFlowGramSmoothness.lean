@@ -32,7 +32,7 @@ theorem stageMetric_smoothUpTo (H : ObservedHistory.{u}) (j : Fin (H.eventCount 
   cases j using Fin.lastCases with
   | last =>
     have h := hj rfl
-    have hm : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab h).flow.base.metric := by
+    have hm : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab h).flow.metric := by
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
     have hd : H.stageDomain (Fin.last H.eventCount) =
         Icc (H.time (Fin.last H.eventCount)) H.horizon := by
@@ -40,7 +40,7 @@ theorem stageMetric_smoothUpTo (H : ObservedHistory.{u}) (j : Fin (H.eventCount 
     rw [hm, hd]
     exact (H.finalSlab h).smoothUpTo
   | cast i =>
-    have hm : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+    have hm : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     have hd : H.stageDomain i.castSucc = Ico (H.time i.castSucc) (H.time i.succ) := by
       simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
@@ -81,40 +81,39 @@ theorem commonFlow_closedGram (H : ObservedHistory.{u})
     [T2Space M]
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → M → (H.stage j.val).Carrier)
     (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
-    (S : SolutionOn (I := ThreeModel) (M := M) (RealTimeInterval.closed a.val t.val hat))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat))
     (hmetric : ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
       ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-        S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j))
+        S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j))
     (x₀ : M) (i k : Fin (Module.finrank ℝ ThreeSpace)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k)
+      (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
       (Icc a.val t.val ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) := by
   classical
   set B := (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet with hB
   have piece : ∀ jj : H.StageInterval (H.activeStage a) (H.activeStage t),
       (jj.val = Fin.last H.eventCount → H.time jj.val < H.horizon) →
       ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k)
+        (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
         ((Icc a.val t.val ∩ H.stageDomain jj.val) ×ˢ B) := by
     intro jj hjj
-    let S' : SolutionOn (I := ThreeModel) (M := (H.stage jj.val).Carrier)
-        (RealTimeInterval.closed a.val t.val hat) := { base := { metric := H.stageMetric jj.val } }
+    let S' : SolutionFamily (I := ThreeModel) (M := (H.stage jj.val).Carrier) := { metric := H.stageMetric jj.val }
     have hsm := stageMetric_smoothUpTo H jj.val hjj
-    have hpb := SolutionOn.localPullback_chartGramMatrix_joint_contMDiffOn S' (f jj) (hf jj)
+    have hpb := SolutionFamily.localPullback_chartGramMatrix_joint_contMDiffOn S' (f jj) (hf jj)
       (H.stageDomain jj.val)
       (fun y₀ i' k' => chartGramMatrix_joint_contMDiffOn (H.stageMetric jj.val)
         (H.stageDomain jj.val) hsm.jointContMDiffOn y₀ i' k') x₀ i k
     refine (hpb.mono (prod_mono inter_subset_right subset_rfl)).congr ?_
     intro q hq
-    change Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k =
+    change Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k =
       Tensor.Coordinates.chartGramMatrix
         (localPullMetric (H.stageMetric jj.val q.1) (f jj) (hf jj)) x₀ q.2 i k
     rw [hmetric jj q.1 hq.1.1 hq.1.2]
   have hint : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) x₀ q.2 i k)
+      (fun q : ℝ × M => Tensor.Coordinates.chartGramMatrix (S.metric q.1) x₀ q.2 i k)
       (Ioo a.val t.val ×ˢ B) :=
-    hS.smoothMetric.chartGramMatrix_contDiffOn (G := S.family) (fun _ h => h) x₀ i k
+    hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (RealTimeInterval.closed a.val t.val hat))) (fun _ h => h) x₀ i k
   let ja : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage a, le_rfl, H.activeStage_mono hat⟩
   let jt : H.StageInterval (H.activeStage a) (H.activeStage t) :=
@@ -128,7 +127,7 @@ theorem commonFlow_closedGram (H : ObservedHistory.{u})
     rw [H.activeStage_stageTime] at h
     exact h
   refine DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartGramMatrix_of_closedWindow
-    (B := B) S.base.metric x₀ i k hint ?_ ?_
+    (B := B) S.metric x₀ i k hint ?_ ?_
   · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
     refine ⟨O, hO, haO, (piece ja hja).mono (prod_mono ?_ subset_rfl)⟩

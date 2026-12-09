@@ -27,7 +27,7 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : Fin (n + 1) → RealTimeInterval}
 
 def finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
     (T : ℝ) (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) (z : P × ℝ) : ℝ :=
   (∑ i : Fin n, lRegularizedAction (S i.castSucc) T
@@ -37,8 +37,8 @@ def finiteJointAction
 
 omit [I.Boundaryless] in
 theorem contDiffOn_finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) {V : Set P} (hV : IsOpen V)
     (K : Fin (n + 1) → Set ℝ) (hK : ∀ i, IsOpen (K i))
@@ -60,8 +60,8 @@ theorem contDiffOn_finiteJointAction
 
 theorem exists_finiteJointAction_endpoint_branch
     [FiniteDimensional ℝ P]
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T C : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T C : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (a b : Fin (n + 1) → ℝ) {V : Set P} (hV : IsOpen V) (h0 : (0 : P) ∈ V)
     (K : Fin (n + 1) → Set ℝ) (hK : ∀ i, IsOpen (K i))
@@ -72,7 +72,7 @@ theorem exists_finiteJointAction_endpoint_branch
     (hreg : ∀ i r, r ∈ K i → T - r ^ 2 ∈ (D i).regular)
     (q : M (Fin.last n)) (B : P ≃L[ℝ] E)
     (hexp : (fun z => f (Fin.last n) (z, b (Fin.last n))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2))
+      (fun z => expMap ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2))
         q (show TangentSpace I q from B z))) :
     ∃ (U : Set (M (Fin.last n) × ℝ)) (psi : M (Fin.last n) × ℝ → P)
       (F : M (Fin.last n) × ℝ → ℝ),
@@ -90,7 +90,7 @@ theorem exists_finiteJointAction_endpoint_branch
       (by norm_num)
   obtain ⟨hcenter, hloc⟩ :=
     DifferentialGeometry.Coordinates.isLocalDiffeomorphAt_parameter_graph_of_exponential_germ_two
-      ((S last).base.metric (T - (b last) ^ 2)) q B hlast2 hexp
+      ((S last).metric (T - (b last) ^ 2)) q B hlast2 hexp
   let W : Set (P × ℝ) := V ×ˢ K last
   let U : Set (M last × ℝ) := hloc.localInverse.source ∩ hloc.localInverse ⁻¹' W
   have hWopen : IsOpen W := hV.prod (hK last)

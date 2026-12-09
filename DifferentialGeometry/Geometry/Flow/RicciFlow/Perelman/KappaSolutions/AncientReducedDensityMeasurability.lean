@@ -54,7 +54,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem upperSemicontinuous_lCost_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau : ℝ} (htau : 0 < tau) (x : M)
     {K : Set ℝ} (hK : IsOpen K) (hslab : [[0, Real.sqrt tau]] ⊆ K)
     (hcarrier : ∀ s ∈ K, T - s ^ 2 ∈ D.carrier)

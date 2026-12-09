@@ -61,9 +61,9 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
     (N : ℕ) (C : ℕ → ℝ) {K : ℝ} (hK : 0 ≤ K) :
     ∀ q ≤ N, ∃ L : ℝ, 0 ≤ L ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M)
-        (D : RealTimeInterval) (S : SolutionOn (I := I) (M := U) D),
-      IsSolutionOn S →
-      (∀ t, S.family.metric t = (g t).restrictOpen U) →
+        (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := U)),
+      IsSolutionOn S D →
+      (∀ t, S.metric t = (g t).restrictOpen U) →
       ∀ {a b : ℝ}, a < b → (Icc a b ⊆ D.carrier) → (Ico a b ⊆ D.regular) →
       (∀ t ∈ Ico a b, MetricUniformEquivalentOn U gRef (g t) B) →
       (∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico a b, ∀ x ∈ U,
@@ -99,7 +99,7 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
         normSq0S_identity_eq_sum_sq R y (q + 2) basis hinv]
       congr 1
     have hc : ContinuousWithinAt
-        (fun t => metricDerivNorm q ((g s).restrictOpen U) (S.base.metric t) R y)
+        (fun t => metricDerivNorm q ((g s).restrictOpen U) (S.metric t) R y)
         (Iic b) b := by
       simp only [hnorm]
       apply ContinuousWithinAt.sqrt
@@ -108,10 +108,9 @@ theorem exists_metric_time_lipschitz_constant_of_local_solution
       exact (continuousWithinAt_const.sub
         (solution_metricCovDeriv_component_continuousWithinAt_terminal S hS hab hslab
           (Ioo_subset_Ico_self.trans hreg) R q y basis slots)).pow 2
-    have heq : (fun t => metricDerivNorm q ((g s).restrictOpen U) (S.base.metric t) R y) =
+    have heq : (fun t => metricDerivNorm q ((g s).restrictOpen U) (S.metric t) R y) =
         (fun t => metricDerivNorm q (g s) (g t) gRef x) := by
       funext t
-      change metricDerivNorm q ((g s).restrictOpen U) (S.family.metric t) R y = _
       rw [hmet t]
       exact metricDerivNorm_restrictOpen (g s) (g t) gRef U q y
     rwa [heq] at hc

@@ -129,9 +129,9 @@ private theorem coverVerticalUnit_eq_orbit_derivative (A : QuotientProductAtlas 
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_eq_iterCov {D : RealTimeInterval}
-    (F : SolutionOn (I := I) (M := M) D) (t : ℝ) (m : ℕ) :
-    nablaKRm04Field F t m = iterCov (F.base.metric t) 4 (metricRm04 (F.base.metric t)) m := by
+theorem nablaKRm04Field_eq_iterCov
+    (F : SolutionFamily (I := I) (M := M)) (t : ℝ) (m : ℕ) :
+    nablaKRm04Field F t m = iterCov (F.metric t) 4 (metricRm04 (F.metric t)) m := by
   simpa only [SolutionFamily.rm04] using nablaKRm_eq_iterCov F t m
 
 

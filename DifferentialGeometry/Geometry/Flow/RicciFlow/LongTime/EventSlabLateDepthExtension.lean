@@ -42,7 +42,7 @@ theorem exists_subseq_htraced_extendAt_late_cond
     {a₀ : ℝ} (ha₀ : 0 < a₀) (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -69,7 +69,7 @@ theorem exists_subseq_htraced_extendAt_late_cond
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n))
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
@@ -231,7 +231,7 @@ theorem false_of_selection_eventSlab_late_prefix_cond :
       (hRt : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) *
         t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤

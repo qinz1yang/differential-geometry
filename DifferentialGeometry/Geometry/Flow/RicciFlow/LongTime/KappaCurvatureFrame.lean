@@ -234,7 +234,7 @@ theorem exists_kappa_volume_lower_bound_of_freshness :
         (2 * D / Real.sqrt (R k)) :=
       riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsR) hx
     have hP : ∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq x z →
-        z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric (t k)) (pm k)
+        z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric (t k)) (pm k)
           (2 * D / Real.sqrt (R k)) := by
       intro z hz
       have h1 := (ObservedHistory.ball_transport he rfl x (y' k) z (pm k) hz (hy' k)).mp hx2

@@ -41,7 +41,7 @@ def timeRestrict (F : PointedFlowData.{u, uE, uH} I D)
     t2 := F.t2
     t2TangentBundle := F.t2TangentBundle
     basepoint := F.basepoint
-    S := F.S.timeRestrict D'
+    S := F.S
     isSolution := isSolutionOn_timeRestrict F.isSolution hcarrier hregular }
 
 @[simp]

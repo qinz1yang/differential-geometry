@@ -30,8 +30,7 @@ section TraceRoute
 variable {Idx : Type*} [Fintype Idx]
 
 def ScalarRmRicciTraceInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
@@ -47,7 +46,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -66,7 +65,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i) :
-    ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame := by
+    ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame := by
   classical
   intro t x
   let basis := hframe.toBasisAt (hcover x)
@@ -80,7 +79,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace
       hRicSym (t : Real) x i j
   have hinvAt :
       MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric (t : Real)) x
+        (I := I) (M := M) (S.metric (t : Real)) x
         basis (fun i j : Idx => gInv (t : Real) x i j) :=
     scalar_metricInverseInBasis_of_solution_frame
       (I := I) S gInv frame hframe hinv (t : Real)
@@ -103,7 +102,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -119,8 +118,8 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
     (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S frame) :
-    ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame := by
+    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S D frame) :
+    ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame := by
   classical
   intro t x
   let basis := hframe.toBasisAt (hcover x)
@@ -134,7 +133,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
       hRicSym t x i j
   have hinvAt :
       MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric (t : Real)) x
+        (I := I) (M := M) (S.metric (t : Real)) x
         basis (fun i j : Idx => gInv (t : Real) x i j) :=
     scalar_metricInverseInBasis_of_solution_frame
       (I := I) S gInv frame hframe hinv (t : Real)
@@ -154,8 +153,7 @@ theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_inverseMetricEvolutionTerm_eq_two_ricciNormSq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (t : Real) (x : M) :
@@ -250,8 +248,7 @@ private theorem scalarTrace_ricciQuadraticTerm_sum_eq
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_of_symm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
@@ -269,8 +266,7 @@ theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_of_symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_at
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (t : Real) (x : M)
@@ -347,7 +343,7 @@ theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_at
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -358,7 +354,7 @@ theorem scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS
     (hRicSym : ∀ t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i)
-    (hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame)
+    (hRmTrace : ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M) :
     scalarTraceDerivRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
         (t : Real) x =
@@ -402,7 +398,7 @@ theorem scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS_regular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -412,8 +408,8 @@ theorem scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS_regular
     (hInvSym : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       x i j,
       gInv (t : Real) x i j = gInv (t : Real) x j i)
-    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S frame)
-    (hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame)
+    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S D frame)
+    (hRmTrace : ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M) :
     scalarTraceDerivRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
         (t : Real) x =

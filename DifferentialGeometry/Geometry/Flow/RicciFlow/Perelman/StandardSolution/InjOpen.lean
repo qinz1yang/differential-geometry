@@ -148,31 +148,31 @@ private theorem velocity_eq_of_interval_agreement
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem min_ray_action_eq_cost
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     {Z : TangentSpace I x} {tau : ℝ} (htau : 0 < tau)
-    (hmin : (Z, tau) ∈ lMinDomain S T x) :
-    lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) =
-      lCost S T x (lExp S T x Z tau) tau := by
+    (hmin : (Z, tau) ∈ lMinDomain S D T x) :
+    lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
+      lCost S T x (lExp S D T x Z tau) tau := by
   calc
-    lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) =
-        lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau :=
-      (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau htau.le).symm
-    _ = lCost S T x (lExp S T x Z tau) tau :=
+    lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
+        lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 tau :=
+      (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau htau.le).symm
+    _ = lCost S T x (lExp S D T x Z tau) tau :=
       ((mem_lMinDomain S T x Z tau).mp hmin).2
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinVec_unique_lt_of_bdd
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z W : TangentSpace I x} {sigma tau : ℝ}
-    (hZ : (Z, tau) ∈ lMinDomain S T x)
+    (hZ : (Z, tau) ∈ lMinDomain S D T x)
     (hlt : sigma < tau)
-    (hW : (W, sigma) ∈ lMinDomain S T x)
-    (hend : lExp S T x W sigma = lExp S T x Z sigma)
+    (hW : (W, sigma) ∈ lMinDomain S D T x)
+    (hend : lExp S D T x W sigma = lExp S D T x Z sigma)
     (hbddTau : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = x ∧
-        alpha (Real.sqrt tau) = lExp S T x Z tau ∧
+        alpha (Real.sqrt tau) = lExp S D T x Z tau ∧
         lRegularizedAction S T alpha 0 (Real.sqrt tau) = r}) :
     W = Z := by
   by_cases hzero : Module.finrank ℝ E = 0
@@ -183,23 +183,23 @@ theorem lMinVec_unique_lt_of_bdd
     have hsigma : 0 < sigma := lMinDomain_pos S T x W sigma hW
     have hbddSigma := lRegularizedCosts_prefix_bdd_of_min S hS T x Z hZ hsigma hlt.le hbddTau
     have htau : 0 < tau := hsigma.trans hlt
-    have hZsmall : (Z, sigma) ∈ lMinDomain S T x :=
+    have hZsmall : (Z, sigma) ∈ lMinDomain S D T x :=
       lMinDomain_down_of_bdd S hS T x Z hZ hsigma hlt.le hbddSigma hbddTau
     have hZpos := ((mem_lMinDomain S T x Z tau).mp hZ).1
     have hZsmallPos := ((mem_lMinDomain S T x Z sigma).mp hZsmall).1
     have hWpos := ((mem_lMinDomain S T x W sigma).mp hW).1
     let b : ℝ := Real.sqrt tau
     let c : ℝ := Real.sqrt sigma
-    let alpha : ℝ → M := lRegularizedCurve S T x W
-    let beta : ℝ → M := lRegularizedCurve S T x Z
+    let alpha : ℝ → M := lRegularizedCurve S D T x W
+    let beta : ℝ → M := lRegularizedCurve S D T x Z
     have hc : 0 < c := Real.sqrt_pos.mpr hsigma
     have hcb : c < b := Real.sqrt_lt_sqrt hsigma.le hlt
     have hb : 0 < b := hc.trans hcb
-    have hbZ : b ∈ lRegularizedDomain S T x Z :=
+    have hbZ : b ∈ lRegularizedDomain S D T x Z :=
       ((mem_lExpPosDom S T x Z tau).mp hZpos).2.2
-    have hcZ : c ∈ lRegularizedDomain S T x Z :=
+    have hcZ : c ∈ lRegularizedDomain S D T x Z :=
       ((mem_lExpPosDom S T x Z sigma).mp hZsmallPos).2.2
-    have hcW : c ∈ lRegularizedDomain S T x W :=
+    have hcW : c ∈ lRegularizedDomain S D T x W :=
       ((mem_lExpPosDom S T x W sigma).mp hWpos).2.2
     have hclock (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
         T - s ^ 2 ∈ D.regular :=
@@ -248,9 +248,9 @@ theorem lMinVec_unique_lt_of_bdd
       exact hgammaRight ⟨hs'.1.le, hs'.2.le⟩
     have hprefix : lRegularizedAction S T alpha 0 c = lRegularizedAction S T beta 0 c := by
       calc
-        lRegularizedAction S T alpha 0 c = lCost S T x (lExp S T x W sigma) sigma :=
+        lRegularizedAction S T alpha 0 c = lCost S T x (lExp S D T x W sigma) sigma :=
           min_ray_action_eq_cost S T x hsigma hW
-        _ = lCost S T x (lExp S T x Z sigma) sigma := by rw [hend]
+        _ = lCost S T x (lExp S D T x Z sigma) sigma := by rw [hend]
         _ = lRegularizedAction S T beta 0 c :=
           (min_ray_action_eq_cost S T x hsigma hZsmall).symm
     have haction : lRegularizedAction S T gamma 0 b = lRegularizedAction S T beta 0 b := by
@@ -262,10 +262,10 @@ theorem lMinVec_unique_lt_of_bdd
     have hbetaCost : lRegularizedAction S T beta 0 b =
         lRegularizedCostC1 S T 0 b x (beta b) := by
       calc
-        lRegularizedAction S T beta 0 b = lCost S T x (lExp S T x Z tau) tau :=
+        lRegularizedAction S T beta 0 b = lCost S T x (lExp S D T x Z tau) tau :=
           min_ray_action_eq_cost S T x htau hZ
         _ = lRegularizedCostC1 S T 0 b x (beta b) :=
-          lCost_eq_regularity (I := I) S T x (lExp S T x Z tau) tau htau.le
+          lCost_eq_regularity (I := I) S T x (lExp S D T x Z tau) tau htau.le
     have hmin : ∀ delta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
         delta 0 = gamma 0 → delta b = gamma b →
         lRegularizedAction S T gamma 0 b ≤ lRegularizedAction S T delta 0 b := by
@@ -326,17 +326,17 @@ theorem lMinVec_unique_lt_of_bdd
     exact lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq S hS T x hcW hcZ hnode (hvelLeft.trans hvelRight)
 
 theorem lMinVec_unique_lt_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M)
     {Z W : TangentSpace I x} {sigma tau : ℝ}
-    (hZ : (Z, tau) ∈ lMinDomain S T x)
+    (hZ : (Z, tau) ∈ lMinDomain S D T x)
     (hsigma : 0 < sigma) (hlt : sigma < tau)
-    (hW : (W, sigma) ∈ lMinDomain S T x)
-    (hend : lExp S T x W sigma = lExp S T x Z sigma)
+    (hW : (W, sigma) ∈ lMinDomain S D T x)
+    (hend : lExp S D T x W sigma = lExp S D T x Z sigma)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K) :
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K) :
     W = Z := by
   let _ : NeZero (Module.finrank ℝ E) := inferInstance
   have htau : 0 < tau := hsigma.trans hlt
@@ -355,7 +355,7 @@ theorem lMinVec_unique_lt_of_rm
   exact lRegularizedCosts_bdd_rm S hS K T 0 (Real.sqrt tau)
     le_rfl (Real.sqrt_nonneg tau)
     (by simpa only [Real.sq_sqrt htau.le] using hreg)
-    (by simpa only [Real.sq_sqrt htau.le] using hRm) x (lExp S T x Z tau)
+    (by simpa only [Real.sq_sqrt htau.le] using hRm) x (lExp S D T x Z tau)
 
 end DifferentialGeometry.RicciFlow
 
@@ -387,22 +387,22 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lInj_isOpen_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) :
-    IsOpen (lInjDomain S T x tau) := by
+    IsOpen (lInjDomain S D T x tau) := by
   classical
   rw [isOpen_iff_mem_nhds]
   intro Z hZ
   obtain ⟨sigma, hsigma, hZmin⟩ := hZ
   have hsigmaPos : 0 < sigma := lMinDomain_pos S T x Z sigma hZmin
-  have hZsigmaDom : (Z, sigma) ∈ lExpPosDom S T x :=
+  have hZsigmaDom : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z sigma).1 hZmin).1
   have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
     intro t ht
@@ -427,9 +427,9 @@ theorem lInj_isOpen_of_rm
   have hrho : 0 < rho := by
     dsimp only [rho]
     linarith [le_max_right tau 0, hmaxS]
-  have hZrho : (Z, rho) ∈ lMinDomain S T x :=
+  have hZrho : (Z, rho) ∈ lMinDomain S D T x :=
     lMinDomain_down_of_rm S hS K T x Z hZmin hrho hRhoS.le hK
-  have hZdom : (Z, rho) ∈ lExpPosDom S T x :=
+  have hZdom : (Z, rho) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z rho).1 hZrho).1
   have hsub : Icc (T - rho) T ⊆ Icc (T - sigma) T := by
     intro t ht
@@ -437,15 +437,15 @@ theorem lInj_isOpen_of_rm
   have hregRho : Icc (T - rho) T ⊆ D.regular :=
     fun _ ht ↦ hregSigma (hsub ht)
   have hKRho : ∀ t ∈ Icc (T - rho) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K :=
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K :=
     fun t ht y ↦ hK t (hsub ht) y
   by_contra hnot
-  have hcl : Z ∈ closure (lInjDomain S T x tau)ᶜ := by
+  have hcl : Z ∈ closure (lInjDomain S D T x tau)ᶜ := by
     rw [mem_closure_iff_nhds]
     intro U hU
     by_contra hempty
-    have hsub : U ⊆ lInjDomain S T x tau := by
+    have hsub : U ⊆ lInjDomain S D T x tau := by
       intro q hq
       by_contra hqnot
       exact hempty ⟨q, hq, hqnot⟩
@@ -459,7 +459,7 @@ theorem lInj_isOpen_of_rm
     · exact Filter.Eventually.of_forall fun n ↦ by
         simpa only [dist_comm] using (hQdist n).le
     · exact tendsto_one_div_add_atTop_nhds_zero_nat
-  let U : Set E := (fun W : E ↦ (W, rho)) ⁻¹' lExpPosDom S T x
+  let U : Set E := (fun W : E ↦ (W, rho)) ⁻¹' lExpPosDom S D T x
   have hUopen : IsOpen U := by
     apply (lExpPosDom_open S hS T x).preimage
     exact continuous_id.prodMk continuous_const
@@ -472,22 +472,22 @@ theorem lInj_isOpen_of_rm
   have hVlim : Tendsto V atTop (nhds Z) := by
     simpa only [V, Function.comp_def] using
       hQlim.comp (tendsto_add_atTop_nat N)
-  have hVnot (n : Nat) : V n ∉ lInjDomain S T x tau :=
+  have hVnot (n : Nat) : V n ∉ lInjDomain S D T x tau :=
     hQnot (n + N)
-  have hVdom (n : Nat) : (V n, rho) ∈ lExpPosDom S T x := by
+  have hVdom (n : Nat) : (V n, rho) ∈ lExpPosDom S D T x := by
     have hmem := hNU (n + N) (by omega)
     simpa only [U, V, mem_preimage] using hmem
   have hminExists (n : Nat) :
       ∃ W : TangentSpace I x,
-        (W, rho) ∈ lMinDomain S T x ∧
-          lExp S T x W rho = lExp S T x (V n) rho :=
+        (W, rho) ∈ lMinDomain S D T x ∧
+          lExp S D T x W rho = lExp S D T x (V n) rho :=
     exists_lMinVec_ray_of_rm S hS K T hg x (V n) rho
       (hVdom n) hregRho hKRho
   let W : Nat → TangentSpace I x := fun n ↦ (hminExists n).choose
-  have hWmin (n : Nat) : (W n, rho) ∈ lMinDomain S T x :=
+  have hWmin (n : Nat) : (W n, rho) ∈ lMinDomain S D T x :=
     (hminExists n).choose_spec.1
   have hWend (n : Nat) :
-      lExp S T x (W n) rho = lExp S T x (V n) rho :=
+      lExp S D T x (W n) rho = lExp S D T x (V n) rho :=
     (hminExists n).choose_spec.2
   let b : Real := Real.sqrt rho
   have hb : 0 < b := by
@@ -497,8 +497,8 @@ theorem lInj_isOpen_of_rm
   have hslab : Icc (T - b ^ 2) T ⊆ D.regular := by
     simpa only [hb2] using hregRho
   have hKslab : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K := by
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K := by
     simpa only [hb2] using hKRho
   have hbdd (y : M) :
       BddBelow {r : Real | ∃ alpha : Real → M,
@@ -507,53 +507,53 @@ theorem lInj_isOpen_of_rm
           lRegularizedAction S T alpha 0 b = r} :=
     lRegularizedCosts_bdd_rm (I := I) S hS K T 0 b (by norm_num)
       hb.le hslab hKslab x y
-  have hWdom (n : Nat) : b ∈ lRegularizedDomain S T x (W n) := by
+  have hWdom (n : Nat) : b ∈ lRegularizedDomain S D T x (W n) := by
     have hdata := (mem_lExpPosDom S T x (W n) rho).1
       ((mem_lMinDomain S T x (W n) rho).1 (hWmin n)).1
     simpa only [b] using hdata.2.2
-  have hVreg (n : Nat) : b ∈ lRegularizedDomain S T x (V n) := by
+  have hVreg (n : Nat) : b ∈ lRegularizedDomain S D T x (V n) := by
     have hdata := (mem_lExpPosDom S T x (V n) rho).1 (hVdom n)
     simpa only [b] using hdata.2.2
   let aV : Nat → Real := fun n ↦
-    lRegularizedAction S T (lRegularizedCurve S T x (V n)) 0 b
+    lRegularizedAction S T (lRegularizedCurve S D T x (V n)) 0 b
   have haVlim : Tendsto aV atTop
-      (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b)) := by
-    have hbDom : b ∈ lRegularizedDomain S T x Z := by
+      (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b)) := by
+    have hbDom : b ∈ lRegularizedDomain S D T x Z := by
       simpa only [b] using ((mem_lExpPosDom S T x Z rho).1 hZdom).2.2
     have hpair : Tendsto (fun n ↦ (V n, b)) atTop (nhds (Z, b)) :=
       hVlim.prodMk_nhds tendsto_const_nhds
     change Tendsto
       ((fun p : E × ℝ ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2) ∘
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2) ∘
           fun n ↦ (V n, b)) atTop
-        (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b))
+        (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b))
     exact (continuousAt_lRegularizedAction_lRegularizedCurve
       (I := I) S hS T x hb hbDom).tendsto.comp hpair
   obtain ⟨A, hA⟩ := (Metric.isBounded_range_of_tendsto aV haVlim).bddAbove
   have hWact (n : Nat) :
-      lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b ≤ A := by
+      lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b ≤ A := by
     have hminEq := ((mem_lMinDomain S T x (W n) rho).1 (hWmin n)).2
     have hcostEq :
-        lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b =
-          lCost S T x (lExp S T x (W n) rho) rho := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b =
+          lCost S T x (lExp S D T x (W n) rho) rho := by
       calc
-        lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b =
-            lLength S T (squareRootReparametrization (lRegularizedCurve S T x (W n))) 0 rho := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b =
+            lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (W n))) 0 rho := by
           simpa only [b] using
-            (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x (W n)) rho hrho.le).symm
-        _ = lCost S T x (lExp S T x (W n) rho) rho := by
-          change lLength S T (squareRootReparametrization (lRegularizedCurve S T x (W n))) 0 rho =
-            lCost S T x (lRegularizedCurve S T x (W n) (Real.sqrt rho)) rho
+            (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x (W n)) rho hrho.le).symm
+        _ = lCost S T x (lExp S D T x (W n) rho) rho := by
+          change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (W n))) 0 rho =
+            lCost S T x (lRegularizedCurve S D T x (W n) (Real.sqrt rho)) rho
           exact hminEq
     have hcostLe := lCost_le_ray_bdd (I := I) S hS T x (V n) b hb
-      (hVreg n) (hbdd (lRegularizedCurve S T x (V n) b))
+      (hVreg n) (hbdd (lRegularizedCurve S D T x (V n) b))
     have hcostLe' :
-        lCost S T x (lExp S T x (V n) rho) rho ≤ aV n := by
+        lCost S T x (lExp S D T x (V n) rho) rho ≤ aV n := by
       simpa only [lExp, b, aV, Real.sq_sqrt hrho.le] using hcostLe
     calc
-      lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b =
-          lCost S T x (lExp S T x (W n) rho) rho := hcostEq
-      _ = lCost S T x (lExp S T x (V n) rho) rho := by rw [hWend n]
+      lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b =
+          lCost S T x (lExp S D T x (W n) rho) rho := hcostEq
+      _ = lCost S T x (lExp S D T x (V n) rho) rho := by rw [hWend n]
       _ ≤ aV n := hcostLe'
       _ ≤ A := hA (Set.mem_range_self n)
   have hWbounded : Bornology.IsBounded (Set.range W) :=
@@ -562,13 +562,13 @@ theorem lInj_isOpen_of_rm
   let : ProperSpace (TangentSpace I x) := FiniteDimensional.proper Real _
   obtain ⟨W0, _hW0cl, phi, hphi, hWlim⟩ :=
     tendsto_subseq_of_bounded hWbounded (fun n ↦ Set.mem_range_self n)
-  have hW0reg : b ∈ lRegularizedDomain S T x W0 :=
+  have hW0reg : b ∈ lRegularizedDomain S D T x W0 :=
     lRegDomain_lim_of_rm (I := I) S hS K T hg x b A hb
       hslab hKslab (fun n ↦ hWdom (phi n))
       (fun n ↦ hWact (phi n)) hWlim
-  have hW0dom : (W0, rho) ∈ lExpPosDom S T x :=
+  have hW0dom : (W0, rho) ∈ lExpPosDom S D T x :=
     (mem_lExpPosDom S T x W0 rho).2 ⟨hrho, hrho.le, hW0reg⟩
-  have hW0min : (W0, rho) ∈ lMinDomain S T x :=
+  have hW0min : (W0, rho) ∈ lMinDomain S D T x :=
     lMinVec_lim_of_bdd S hS T x (fun n ↦ hWmin (phi n)) hWlim hW0dom hbdd
   have hVsub : Tendsto (fun n ↦ V (phi n)) atTop (nhds Z) :=
     hVlim.comp hphi.tendsto_atTop
@@ -577,26 +577,26 @@ theorem lInj_isOpen_of_rm
   have hVpair : Tendsto (fun n ↦ (V (phi n), rho)) atTop
       (nhds (Z, rho)) := hVsub.prodMk_nhds tendsto_const_nhds
   have hWExpAt : ContinuousAt
-      (fun p : E × Real ↦ lExp S T x p.1 p.2) (W0, rho) :=
+      (fun p : E × Real ↦ lExp S D T x p.1 p.2) (W0, rho) :=
     ((lExp_smoothOn S hS T x) (W0, rho) hW0dom).continuousWithinAt.continuousAt
       ((lExpPosDom_open S hS T x).mem_nhds hW0dom)
   have hVExpAt : ContinuousAt
-      (fun p : E × Real ↦ lExp S T x p.1 p.2) (Z, rho) :=
+      (fun p : E × Real ↦ lExp S D T x p.1 p.2) (Z, rho) :=
     ((lExp_smoothOn S hS T x) (Z, rho) hZdom).continuousWithinAt.continuousAt
       ((lExpPosDom_open S hS T x).mem_nhds hZdom)
-  have hWExpLim : Tendsto (fun n ↦ lExp S T x (W (phi n)) rho) atTop
-      (nhds (lExp S T x W0 rho)) := by
+  have hWExpLim : Tendsto (fun n ↦ lExp S D T x (W (phi n)) rho) atTop
+      (nhds (lExp S D T x W0 rho)) := by
     change Tendsto
-      ((fun p : E × Real ↦ lExp S T x p.1 p.2) ∘
-        fun n ↦ (W (phi n), rho)) atTop (nhds (lExp S T x W0 rho))
+      ((fun p : E × Real ↦ lExp S D T x p.1 p.2) ∘
+        fun n ↦ (W (phi n), rho)) atTop (nhds (lExp S D T x W0 rho))
     exact hWExpAt.tendsto.comp hWpair
-  have hVExpLim : Tendsto (fun n ↦ lExp S T x (V (phi n)) rho) atTop
-      (nhds (lExp S T x Z rho)) := by
+  have hVExpLim : Tendsto (fun n ↦ lExp S D T x (V (phi n)) rho) atTop
+      (nhds (lExp S D T x Z rho)) := by
     change Tendsto
-      ((fun p : E × Real ↦ lExp S T x p.1 p.2) ∘
-        fun n ↦ (V (phi n), rho)) atTop (nhds (lExp S T x Z rho))
+      ((fun p : E × Real ↦ lExp S D T x p.1 p.2) ∘
+        fun n ↦ (V (phi n), rho)) atTop (nhds (lExp S D T x Z rho))
     exact hVExpAt.tendsto.comp hVpair
-  have hend0 : lExp S T x W0 rho = lExp S T x Z rho := by
+  have hend0 : lExp S D T x W0 rho = lExp S D T x Z rho := by
     apply tendsto_nhds_unique hWExpLim
     exact hVExpLim.congr'
       (Filter.Eventually.of_forall fun n ↦ (hWend (phi n)).symm)
@@ -622,7 +622,7 @@ theorem lInj_isOpen_of_rm
   apply hVnot (phi n)
   refine ⟨rho, htRho, ?_⟩
   have hm := hWmin (phi n)
-  change (show E from W (phi n), rho) ∈ lMinDomain S T x at hm
+  change (show E from W (phi n), rho) ∈ lMinDomain S D T x at hm
   rw [hEq] at hm
   exact hm
 
@@ -644,33 +644,33 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 
 private theorem exists_minimizing_vector_in_compact_of_ray_action_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
     {ρ A : ℝ} (hρ : 0 < ρ)
     (K : Set M) (hK : IsCompact K)
-    (V : TangentSpace I x) (hV : (V, ρ) ∈ lExpPosDom S T x)
+    (V : TangentSpace I x) (hV : (V, ρ) ∈ lExpPosDom S D T x)
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x →
-      α (Real.sqrt ρ) = lExp S T x V ρ →
+      α (Real.sqrt ρ) = lExp S D T x V ρ →
       lRegularizedAction S T α 0 (Real.sqrt ρ) ≤ A → MapsTo α (Icc 0 (Real.sqrt ρ)) K)
-    (hact : lRegularizedAction S T (lRegularizedCurve S T x V) 0 (Real.sqrt ρ) < A) :
-    ∃ W : TangentSpace I x, (W, ρ) ∈ lMinDomain S T x ∧
-      lExp S T x W ρ = lExp S T x V ρ ∧
-      MapsTo (lRegularizedCurve S T x W) (Icc 0 (Real.sqrt ρ)) K ∧
-      lRegularizedAction S T (lRegularizedCurve S T x W) 0 (Real.sqrt ρ) ≤
-        lRegularizedAction S T (lRegularizedCurve S T x V) 0 (Real.sqrt ρ) := by
+    (hact : lRegularizedAction S T (lRegularizedCurve S D T x V) 0 (Real.sqrt ρ) < A) :
+    ∃ W : TangentSpace I x, (W, ρ) ∈ lMinDomain S D T x ∧
+      lExp S D T x W ρ = lExp S D T x V ρ ∧
+      MapsTo (lRegularizedCurve S D T x W) (Icc 0 (Real.sqrt ρ)) K ∧
+      lRegularizedAction S T (lRegularizedCurve S D T x W) 0 (Real.sqrt ρ) ≤
+        lRegularizedAction S T (lRegularizedCurve S D T x V) 0 (Real.sqrt ρ) := by
   have hb := Real.sqrt_pos.mpr hρ
   have hbdom := ((mem_lExpPosDom S T x V ρ).mp hV).2.2
   obtain ⟨α, hα, hαeq⟩ := DifferentialGeometry.Topology.exists_contMDiff_extension_Icc
     (lRegularizedCurve_c1On S hS T x V hbdom)
   have hα0 : α 0 = x := (hαeq ⟨le_rfl, hb.le⟩).trans (lRegularizedCurve_zero S T x V)
-  have hαb : α (Real.sqrt ρ) = lExp S T x V ρ := hαeq ⟨hb.le, le_rfl⟩
+  have hαb : α (Real.sqrt ρ) = lExp S D T x V ρ := hαeq ⟨hb.le, le_rfl⟩
   have hαact : lRegularizedAction S T α 0 (Real.sqrt ρ) =
-      lRegularizedAction S T (lRegularizedCurve S T x V) 0 (Real.sqrt ρ) := by
+      lRegularizedAction S T (lRegularizedCurve S D T x V) 0 (Real.sqrt ρ) := by
     apply lRegularizedAction_congr
     intro t ht
     rw [uIoo_of_le hb.le] at ht
     exact hαeq (Ioo_subset_Icc_self ht)
   obtain ⟨η, hη, hη0, hηb, hηK, hmin⟩ := exists_lRegularizedMinC1_of_compact_action_sublevel
-    S hS T hb (fun t ht => lExpPosDom_regularity S T x V hV ht) x (lExp S T x V ρ) α hα hα0 hαb K hK
+    S hS T hb (fun t ht => lExpPosDom_regularity S T x V hV ht) x (lExp S D T x V ρ) α hα hα0 hαb K hK
     (fun β hβ hβ0 hβb hβact => hconf β hβ hβ0 hβb (hβact.trans (hαact.le.trans hact.le)))
   have hm : ∀ β : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 β → β 0 = η 0 → β (Real.sqrt ρ) = η (Real.sqrt ρ) →
       lRegularizedAction S T η 0 (Real.sqrt ρ) ≤ lRegularizedAction S T β 0 (Real.sqrt ρ) :=
@@ -686,18 +686,18 @@ private theorem exists_minimizing_vector_in_compact_of_ray_action_lt
   · exact heqact.trans_le ((hmin α hα hα0 hαb).trans_eq hαact)
 
 theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S T x)
-    (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S T x → lExp S T x W ρ = lExp S T x Z ρ → W = Z)
-    (hnconj : ¬ IsLConjugate S T x Z ρ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S D T x)
+    (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S D T x → lExp S D T x W ρ = lExp S D T x Z ρ → W = Z)
+    (hnconj : ¬ IsLConjugate S D T x Z ρ)
     (hbdd : ∀ y : M, BddBelow {c : ℝ | ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α ∧
       α 0 = x ∧ α (Real.sqrt ρ) = y ∧ lRegularizedAction S T α 0 (Real.sqrt ρ) = c})
-    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S T x Z ρ))
+    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S D T x Z ρ))
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x →
       α (Real.sqrt ρ) ∈ U → lRegularizedAction S T α 0 (Real.sqrt ρ) ≤ A →
       MapsTo α (Icc 0 (Real.sqrt ρ)) K)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) < A) :
-    ∀ᶠ W : E in 𝓝 Z, (W, ρ) ∈ lMinDomain S T x := by
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) < A) :
+    ∀ᶠ W : E in 𝓝 Z, (W, ρ) ∈ lMinDomain S D T x := by
   classical
   have hρ := lMinDomain_pos S T x Z ρ hmin
   have hZdom := ((mem_lMinDomain S T x Z ρ).mp hmin).1
@@ -711,20 +711,20 @@ theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_subleve
     have hh : T - t ≤ ρ := by linarith [ht.1]
     have hc := lExpPosDom_regularity S T x Z hZdom ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hh⟩
     simpa only [Real.sq_sqrt hn, sub_sub_cancel] using hc
-  have hnear : ∀ᶠ W : E in 𝓝 Z, (W, ρ) ∈ lExpPosDom S T x ∧
-      lRegularizedAction S T (lRegularizedCurve S T x W) 0 b < A ∧ lExp S T x W ρ ∈ U := by
-    have hd : {W : E | (W, ρ) ∈ lExpPosDom S T x} ∈ 𝓝 Z :=
+  have hnear : ∀ᶠ W : E in 𝓝 Z, (W, ρ) ∈ lExpPosDom S D T x ∧
+      lRegularizedAction S T (lRegularizedCurve S D T x W) 0 b < A ∧ lExp S D T x W ρ ∈ U := by
+    have hd : {W : E | (W, ρ) ∈ lExpPosDom S D T x} ∈ 𝓝 Z :=
       ((lExpPosDom_open S hS T x).preimage (continuous_id.prodMk continuous_const)).mem_nhds hZdom
     have ha := (continuousAt_lRegularizedAction_lRegularizedCurve S hS T x hb
       (((mem_lExpPosDom S T x Z ρ).mp hZdom).2.2)).comp (f := fun W : E => (W, b))
       (continuousAt_id.prodMk continuousAt_const)
     have hend := ((lExp_smoothOn S hS T x) (Z, ρ) hZdom).continuousWithinAt.continuousAt
       ((lExpPosDom_open S hS T x).mem_nhds hZdom)
-    have hpoint : ContinuousAt (fun W : E => lExp S T x W ρ) Z :=
+    have hpoint : ContinuousAt (fun W : E => lExp S D T x W ρ) Z :=
       hend.comp (f := fun W : E => (W, ρ)) (continuousAt_id.prodMk continuousAt_const)
     exact Filter.inter_mem hd ((ha.eventually (Iio_mem_nhds hA)).and (hpoint.eventually hU))
   by_contra hn
-  have hcl : (Z : E) ∈ closure {W : E | (W, ρ) ∉ lMinDomain S T x} := by
+  have hcl : (Z : E) ∈ closure {W : E | (W, ρ) ∉ lMinDomain S D T x} := by
     rw [mem_closure_iff_nhds]
     intro U hU
     by_contra he
@@ -738,30 +738,30 @@ theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_subleve
   obtain ⟨N, hN⟩ := eventually_atTop.mp hQnear
   let V := fun n : ℕ => Q (n + N)
   have hVlim : Tendsto V atTop (𝓝 Z) := hQlim.comp (tendsto_add_atTop_nat N)
-  have hVdom (n : ℕ) : (V n, ρ) ∈ lExpPosDom S T x := (hN (n + N) (by omega)).1
-  have hVact (n : ℕ) : lRegularizedAction S T (lRegularizedCurve S T x (V n)) 0 b < A :=
+  have hVdom (n : ℕ) : (V n, ρ) ∈ lExpPosDom S D T x := (hN (n + N) (by omega)).1
+  have hVact (n : ℕ) : lRegularizedAction S T (lRegularizedCurve S D T x (V n)) 0 b < A :=
     (hN (n + N) (by omega)).2.1
-  have hVmem (n : ℕ) : lExp S T x (V n) ρ ∈ U := (hN (n + N) (by omega)).2.2
-  have hVnot (n : ℕ) : (V n, ρ) ∉ lMinDomain S T x := hQnot (n + N)
+  have hVmem (n : ℕ) : lExp S D T x (V n) ρ ∈ U := (hN (n + N) (by omega)).2.2
+  have hVnot (n : ℕ) : (V n, ρ) ∉ lMinDomain S D T x := hQnot (n + N)
   choose W hWmin hWend hWrange hWact using fun n =>
     exists_minimizing_vector_in_compact_of_ray_action_lt S hS T x hρ K hK (V n) (hVdom n)
       (fun α hα hα0 hαend hαact => hconf α hα hα0 (hαend.symm ▸ hVmem n) hαact) (hVact n)
-  have hWdom (n : ℕ) : b ∈ lRegularizedDomain S T x (W n) :=
+  have hWdom (n : ℕ) : b ∈ lRegularizedDomain S D T x (W n) :=
     ((mem_lExpPosDom S T x (W n) ρ).mp (((mem_lMinDomain S T x (W n) ρ).mp (hWmin n)).1)).2.2
   have hWbound : Bornology.IsBounded (range (fun n => (W n : E))) := lRegInit_bound_of_compact_range S hS T x b A hb hreg hK W
     hWdom (fun n => (hWact n).trans (hVact n).le) (fun n => image_subset_iff.mpr (hWrange n))
   let : ProperSpace E := FiniteDimensional.proper ℝ _
   obtain ⟨W₀, _, φ, hφ, hWlim⟩ := tendsto_subseq_of_bounded hWbound (fun n => mem_range_self n)
-  have hW₀reg : b ∈ lRegularizedDomain S T x W₀ :=
+  have hW₀reg : b ∈ lRegularizedDomain S D T x W₀ :=
     lRegDomain_lim_of_compact_range S hS T x b hb hreg K hK (fun n => hWrange (φ n)) hWlim
-  have hW₀dom : (W₀, ρ) ∈ lExpPosDom S T x := (mem_lExpPosDom S T x W₀ ρ).mpr ⟨hρ, hρ.le, hW₀reg⟩
+  have hW₀dom : (W₀, ρ) ∈ lExpPosDom S D T x := (mem_lExpPosDom S T x W₀ ρ).mpr ⟨hρ, hρ.le, hW₀reg⟩
   have hW₀min := lMinVec_lim_of_bdd S hS T x (fun n => hWmin (φ n)) hWlim hW₀dom hbdd
   have hVsub := hVlim.comp hφ.tendsto_atTop
   have hWExp := ((lExp_smoothOn S hS T x) (W₀, ρ) hW₀dom).continuousWithinAt.continuousAt
     ((lExpPosDom_open S hS T x).mem_nhds hW₀dom)
   have hZExp := ((lExp_smoothOn S hS T x) (Z, ρ) hZdom).continuousWithinAt.continuousAt
     ((lExpPosDom_open S hS T x).mem_nhds hZdom)
-  have heqend : lExp S T x W₀ ρ = lExp S T x Z ρ :=
+  have heqend : lExp S D T x W₀ ρ = lExp S D T x Z ρ :=
     tendsto_nhds_unique (hWExp.tendsto.comp (hWlim.prodMk_nhds tendsto_const_nhds))
       ((hZExp.tendsto.comp (hVsub.prodMk_nhds tendsto_const_nhds)).congr'
         (Eventually.of_forall fun n => (hWend (φ n)).symm))
@@ -779,16 +779,16 @@ theorem eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_subleve
   exact hVnot (φ n) (hWV ▸ hWmin (φ n))
 
 theorem eventually_mem_lMinDomain_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S T x)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
-    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S T x Z ρ))
+    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S D T x Z ρ))
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x →
       α (Real.sqrt ρ) ∈ U → lRegularizedAction S T α 0 (Real.sqrt ρ) ≤ A →
       MapsTo α (Icc 0 (Real.sqrt ρ)) K)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) < A) :
-    ∀ᶠ W : E in 𝓝 (Z : E), (W, ρ) ∈ lMinDomain S T x := by
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) < A) :
+    ∀ᶠ W : E in 𝓝 (Z : E), (W, ρ) ∈ lMinDomain S D T x := by
   classical
   have hσ : 0 < σ := hρ.trans hρσ
   have hdomσ := ((mem_lMinDomain S T x Z σ).mp hmin).1
@@ -808,7 +808,7 @@ theorem eventually_mem_lMinDomain_of_compact_action_sublevel
     · intro t ht z
       have ht2 : t ^ 2 ≤ r := (Real.le_sqrt ht.1.le hr.le).mp ht.2.le
       exact hscalar (T - t ^ 2) ⟨by linarith, sub_le_self _ (sq_nonneg t)⟩ z
-  have hZmin : (Z, ρ) ∈ lMinDomain S T x := lMinDomain_down_of_bdd S hS T x Z hmin hρ hρσ.le
+  have hZmin : (Z, ρ) ∈ lMinDomain S D T x := lMinDomain_down_of_bdd S hS T x Z hmin hρ hρσ.le
     (hbounded hρ hρσ.le _) (hbounded hσ le_rfl _)
   exact eventually_mem_lMinDomain_of_unique_of_nonconj_of_compact_action_sublevel S hS T x hZmin
     (fun W hW heq => lMinVec_unique_lt_of_bdd S hS T x hmin hρσ hW heq (hbounded hσ le_rfl _))
@@ -816,16 +816,16 @@ theorem eventually_mem_lMinDomain_of_compact_action_sublevel
     (hbounded hρ hρσ.le) K hK hU hconf hA
 
 theorem exists_open_lMinDomain_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S T x)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : E} {σ ρ A B : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
-    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S T x Z ρ))
+    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S D T x Z ρ))
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x →
       α (Real.sqrt ρ) ∈ U → lRegularizedAction S T α 0 (Real.sqrt ρ) ≤ A →
       MapsTo α (Icc 0 (Real.sqrt ρ)) K)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) < A) :
-    ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧ ∀ W ∈ V, (W, ρ) ∈ lMinDomain S T x := by
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) < A) :
+    ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧ ∀ W ∈ V, (W, ρ) ∈ lMinDomain S D T x := by
   obtain ⟨V, hVsub, hVopen, hZV⟩ := mem_nhds_iff.mp
     (eventually_mem_lMinDomain_of_compact_action_sublevel S hS T x hmin hρ hρσ hscalar K hK hU hconf hA)
   exact ⟨V, hVopen, hZV, hVsub⟩
@@ -848,20 +848,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 
 theorem exists_open_lMinDomain_of_action_lt_frontier_barrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : E} {σ ρ μ B r : ℝ} (hmin : (Z, σ) ∈ lMinDomain S T x)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : E} {σ ρ μ B r : ℝ} (hmin : (Z, σ) ∈ lMinDomain S D T x)
     (hρ : 0 < ρ) (hρσ : ρ < σ) (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (hscalar : ∀ t ∈ Icc (T - σ) T, ∀ y : M, -B ≤ S.scalar t y)
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (hxK : x ∈ interior K)
     (hmetric : ∀ t ∈ Ioo 0 (Real.sqrt ρ), ∀ y ∈ K, ∀ w : TangentSpace I y,
-      μ * g.inner y w w ≤ (S.base.metric (T - t ^ 2)).inner y w w)
+      μ * g.inner y w w ≤ (S.metric (T - t ^ 2)).inner y w w)
     (hfront : ∀ y ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf g x y)
-    (hact : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) <
+    (hact : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) <
       μ * r ^ 2 / (2 * Real.sqrt ρ) - 2 * B * (Real.sqrt ρ) ^ 3) :
-    ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧ ∀ W ∈ V, (W, ρ) ∈ lMinDomain S T x := by
+    ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧ ∀ W ∈ V, (W, ρ) ∈ lMinDomain S D T x := by
   let threshold := μ * r ^ 2 / (2 * Real.sqrt ρ) - 2 * B * (Real.sqrt ρ) ^ 3
-  let A := (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) + threshold) / 2
-  have hlow : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) < A := by
+  let A := (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) + threshold) / 2
+  have hlow : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) < A := by
     dsimp only [A, threshold]
     linarith
   have hA : A < threshold := by dsimp only [A, threshold]; linarith
@@ -871,7 +871,7 @@ theorem exists_open_lMinDomain_of_action_lt_frontier_barrier
     exact D.regular_subset (lExpPosDom_regularity S T x Z hdom
       ⟨ht.1, ht.2.trans (Real.sqrt_le_sqrt hρσ.le)⟩)
   apply exists_open_lMinDomain_of_compact_action_sublevel S hS T x hmin hρ hρσ hscalar K hK
-    (show (univ : Set M) ∈ 𝓝 (lExp S T x Z ρ) from Filter.univ_mem) _ hlow
+    (show (univ : Set M) ∈ 𝓝 (lExp S D T x Z ρ) from Filter.univ_mem) _ hlow
   intro α hα hα0 _ hαact
   by_contra hescape
   have hint : IntervalIntegrable (lRegularizedLagrangian S T α) volume 0 (Real.sqrt ρ) := by
@@ -906,19 +906,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
  [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
  [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S T x)
-    (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S T x → lExp S T x W ρ = lExp S T x Z ρ → W = Z)
-    (hnconj : ¬ IsLConjugate S T x Z ρ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : E} {ρ A : ℝ} (hmin : (Z, ρ) ∈ lMinDomain S D T x)
+    (hunique : ∀ W : E, (W, ρ) ∈ lMinDomain S D T x → lExp S D T x W ρ = lExp S D T x Z ρ → W = Z)
+    (hnconj : ¬ IsLConjugate S D T x Z ρ)
     (hbdd : ∀ y : M, BddBelow {c : ℝ | ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α ∧
       α 0 = x ∧ α (Real.sqrt ρ) = y ∧ lRegularizedAction S T α 0 (Real.sqrt ρ) = c})
-    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S T x Z ρ))
+    (K : Set M) (hK : IsCompact K) {U : Set M} (hU : U ∈ 𝓝 (lExp S D T x Z ρ))
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x →
       α (Real.sqrt ρ) ∈ U → lRegularizedAction S T α 0 (Real.sqrt ρ) ≤ A →
       MapsTo α (Icc 0 (Real.sqrt ρ)) K)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt ρ) < A) :
-    ∀ᶠ V : E in 𝓝 Z, (V, ρ) ∈ lMinDomain S T x ∧
-      ∀ W : E, (W, ρ) ∈ lMinDomain S T x → lExp S T x W ρ = lExp S T x V ρ → W = V := by
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt ρ) < A) :
+    ∀ᶠ V : E in 𝓝 Z, (V, ρ) ∈ lMinDomain S D T x ∧
+      ∀ W : E, (W, ρ) ∈ lMinDomain S D T x → lExp S D T x W ρ = lExp S D T x V ρ → W = V := by
   classical
   have hρ := lMinDomain_pos S T x Z ρ hmin
   have hZdom := ((mem_lMinDomain S T x Z ρ).mp hmin).1
@@ -939,14 +939,14 @@ theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
     (continuousAt_id.prodMk continuousAt_const)
   have hend := ((lExp_smoothOn S hS T x) (Z, ρ) hZdom).continuousWithinAt.continuousAt
     ((lExpPosDom_open S hS T x).mem_nhds hZdom)
-  have hpoint : ContinuousAt (fun W : E => lExp S T x W ρ) Z :=
+  have hpoint : ContinuousAt (fun W : E => lExp S D T x W ρ) Z :=
     hend.comp (f := fun W : E => (W,ρ)) (continuousAt_id.prodMk continuousAt_const)
   have hnear := hnearmin.and ((ha.eventually (Iio_mem_nhds hA)).and (hpoint.eventually hU))
-  suffices hh : ∀ᶠ V : E in 𝓝 Z, ∀ W : E, (W,ρ) ∈ lMinDomain S T x →
-      lExp S T x W ρ = lExp S T x V ρ → W = V from hnearmin.and hh
+  suffices hh : ∀ᶠ V : E in 𝓝 Z, ∀ W : E, (W,ρ) ∈ lMinDomain S D T x →
+      lExp S D T x W ρ = lExp S D T x V ρ → W = V from hnearmin.and hh
   by_contra hn
-  have hcl : Z ∈ closure {V : E | ∃ W : E, (W,ρ) ∈ lMinDomain S T x ∧
-      lExp S T x W ρ = lExp S T x V ρ ∧ W ≠ V} := by
+  have hcl : Z ∈ closure {V : E | ∃ W : E, (W,ρ) ∈ lMinDomain S D T x ∧
+      lExp S D T x W ρ = lExp S D T x V ρ ∧ W ≠ V} := by
     rw [mem_closure_iff_nhds]
     intro V hV
     by_contra he
@@ -963,22 +963,22 @@ theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
   have hVact (n : ℕ) := (hN (n+N) (by omega)).2.1
   have hVU (n : ℕ) := (hN (n+N) (by omega)).2.2
   choose W hWmin hWend hWne using fun n => hQbad (n+N)
-  have hWdom (n : ℕ) : b ∈ lRegularizedDomain S T x (W n) :=
+  have hWdom (n : ℕ) : b ∈ lRegularizedDomain S D T x (W n) :=
     ((mem_lExpPosDom S T x (W n) ρ).mp (((mem_lMinDomain S T x (W n) ρ).mp (hWmin n)).1)).2.2
-  have hWact (n : ℕ) : lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b < A := by
+  have hWact (n : ℕ) : lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b < A := by
     have hw := ((mem_lMinDomain S T x (W n) ρ).mp (hWmin n)).2
     have hv := ((mem_lMinDomain S T x (V n) ρ).mp (hVmin n)).2
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x (W n))) 0 ρ = _ at hw
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x (V n))) 0 ρ = _ at hv
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (W n))) 0 ρ = _ at hw
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (V n))) 0 ρ = _ at hv
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T _ ρ hρ.le] at hw hv
     rw [hw, hWend n, ← hv]
     exact hVact n
-  have hWrange (n : ℕ) : MapsTo (lRegularizedCurve S T x (W n)) (Icc 0 b) K := by
+  have hWrange (n : ℕ) : MapsTo (lRegularizedCurve S D T x (W n)) (Icc 0 b) K := by
     obtain ⟨α,hα,heq⟩ := DifferentialGeometry.Topology.exists_contMDiff_extension_Icc
       (lRegularizedCurve_c1On S hS T x (W n) (hWdom n))
     have hα0 := (heq ⟨le_rfl,hb.le⟩).trans (lRegularizedCurve_zero S T x (W n))
-    have hαb : α b = lExp S T x (W n) ρ := heq ⟨hb.le,le_rfl⟩
-    have ha : lRegularizedAction S T α 0 b = lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b := by
+    have hαb : α b = lExp S D T x (W n) ρ := heq ⟨hb.le,le_rfl⟩
+    have ha : lRegularizedAction S T α 0 b = lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b := by
       apply lRegularizedAction_congr
       rw [uIoo_of_le hb.le]
       exact heq.mono Ioo_subset_Icc_self
@@ -991,12 +991,12 @@ theorem eventually_unique_lMinimizingVector_of_compact_action_sublevel
   let _ : ProperSpace E := FiniteDimensional.proper ℝ _
   obtain ⟨W₀,_,φ,hφ,hWlim⟩ := tendsto_subseq_of_bounded hbnd (fun n => mem_range_self n)
   have hW₀reg := lRegDomain_lim_of_compact_range S hS T x b hb hreg K hK (fun n => hWrange (φ n)) hWlim
-  have hW₀dom : (W₀,ρ) ∈ lExpPosDom S T x := (mem_lExpPosDom S T x W₀ ρ).mpr ⟨hρ,hρ.le,hW₀reg⟩
+  have hW₀dom : (W₀,ρ) ∈ lExpPosDom S D T x := (mem_lExpPosDom S T x W₀ ρ).mpr ⟨hρ,hρ.le,hW₀reg⟩
   have hW₀min := lMinVec_lim_of_bdd S hS T x (fun n => hWmin (φ n)) hWlim hW₀dom hbdd
   have hWExp := ((lExp_smoothOn S hS T x) (W₀,ρ) hW₀dom).continuousWithinAt.continuousAt
     ((lExpPosDom_open S hS T x).mem_nhds hW₀dom)
   have hVsub := hVlim.comp hφ.tendsto_atTop
-  have heqend : lExp S T x W₀ ρ = lExp S T x Z ρ :=
+  have heqend : lExp S D T x W₀ ρ = lExp S D T x Z ρ :=
     tendsto_nhds_unique (hWExp.tendsto.comp (hWlim.prodMk_nhds tendsto_const_nhds))
       ((hend.tendsto.comp (hVsub.prodMk_nhds tendsto_const_nhds)).congr'
         (Eventually.of_forall fun n => (hWend (φ n)).symm))
@@ -1025,30 +1025,30 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eventually_not_isLConjugate
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    {Z : TangentSpace I x} {τ : ℝ} (hdom : (Z, τ) ∈ lExpPosDom S T x)
-    (hnconj : ¬ IsLConjugate S T x Z τ) :
-    ∀ᶠ W : E in 𝓝 Z, ¬ IsLConjugate S T x W τ := by
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M)
+    {Z : TangentSpace I x} {τ : ℝ} (hdom : (Z, τ) ∈ lExpPosDom S D T x)
+    (hnconj : ¬ IsLConjugate S D T x Z τ) :
+    ∀ᶠ W : E in 𝓝 Z, ¬ IsLConjugate S D T x W τ := by
   obtain ⟨Φ, hZ, hEq⟩ := lExp_localDiffeo S hS T x Z τ hdom hnconj
   filter_upwards [Φ.open_source.mem_nhds hZ] with W hW
-  have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞ (fun V : E => lExp S T x V τ) W :=
+  have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞ (fun V : E => lExp S D T x V τ) W :=
     ⟨Φ, hW, hEq⟩
-  have hinj : Function.Injective (mfderiv 𝓘(ℝ, E) I (fun V : E => lExp S T x V τ) W) := by
+  have hinj : Function.Injective (mfderiv 𝓘(ℝ, E) I (fun V : E => lExp S D T x V τ) W) := by
     rw [← hloc.mfderivToContinuousLinearEquiv_coe (by simp)]
     exact (hloc.mfderivToContinuousLinearEquiv (by simp)).injective
   exact fun hc => hc.2 hinj
 
 theorem isOpen_setOf_unique_nonconjugate_minimizer_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M) {τ A : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (x : M) {τ A : ℝ}
     (K : Set M) (hK : IsCompact K) (U : Set M) (hU : IsOpen U)
     (hbdd : ∀ y : M, BddBelow {a : ℝ | ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α ∧
       α 0 = x ∧ α (Real.sqrt τ) = y ∧ lRegularizedAction S T α 0 (Real.sqrt τ) = a})
     (hconf : ∀ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α → α 0 = x → α (Real.sqrt τ) ∈ U →
       lRegularizedAction S T α 0 (Real.sqrt τ) ≤ A → MapsTo α (Icc 0 (Real.sqrt τ)) K) :
-    IsOpen {Z : E | (Z, τ) ∈ lMinDomain S T x ∧
-      (∀ W : E, (W, τ) ∈ lMinDomain S T x → lExp S T x W τ = lExp S T x Z τ → W = Z) ∧
-      ¬ IsLConjugate S T x Z τ ∧ lExp S T x Z τ ∈ U ∧
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt τ) < A} := by
+    IsOpen {Z : E | (Z, τ) ∈ lMinDomain S D T x ∧
+      (∀ W : E, (W, τ) ∈ lMinDomain S D T x → lExp S D T x W τ = lExp S D T x Z τ → W = Z) ∧
+      ¬ IsLConjugate S D T x Z τ ∧ lExp S D T x Z τ ∈ U ∧
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt τ) < A} := by
   apply isOpen_iff_mem_nhds.mpr
   intro Z hZ
   have hd := ((mem_lMinDomain S T x Z τ).mp hZ.1).1

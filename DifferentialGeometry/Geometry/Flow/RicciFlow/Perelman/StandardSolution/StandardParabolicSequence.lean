@@ -47,8 +47,7 @@ def standardNormalizedSource (S : PartialStandardSolution) (t B : ℝ)
     PointedFlowData (𝓡 3) (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) := {
   M := StandardParabolicSequence.E3
   basepoint := p
-  S := (parabolicSolution S.toSolutionOn t B hB ht).timeRestrict
-    (RealTimeInterval.closed (-(B / 2)) 0 (by linarith))
+  S := (parabolicSolution S.toSolutionOn t B hB)
   isSolution := isSolutionOn_timeRestrict
     (parabolicSolution_isSolutionOn S.toSolutionOn S.isSolutionOn t B hB ht)
     (standard_parabolic_window S ht hB htlate).1 (standard_parabolic_window S ht hB htlate).2 }
@@ -67,7 +66,7 @@ def standardParabolicSequence (B : ℝ) (hB : 0 < B)
 @[simp] theorem standardParabolicSequence_metric (B : ℝ) (hB : 0 < B)
     (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardParabolicSequence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) :
-    ((standardParabolicSequence B hB S time point htime).term i).S.base.metric s =
+    ((standardParabolicSequence B hB S time point htime).term i).S.metric s =
       scaleMetric B hB ((S i).metric (time i + s / B)) := rfl
 
 @[simp] theorem standardParabolicSequence_carrier (B : ℝ) (hB : 0 < B)
@@ -87,7 +86,7 @@ def standardParabolicSequence (B : ℝ) (hB : 0 < B)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) (i : ℕ) (s : ℝ) (x : StandardParabolicSequence.E3) :
     ((standardParabolicSequence B hB S time point htime).term i).S.scalar s x =
       B⁻¹ * metricScalarAt ((S i).metric (time i + s / B)) x := by
-  change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar s x = _
+  change (parabolicSolution (S i).toSolutionOn (time i) B hB).scalar s x = _
   rw [parabolicSolution_scalar]
   rfl
 
@@ -100,7 +99,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) ∧
     (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) ∧
     (∀ i, PointedFlowScalarAtBase (X.term i) 1) ∧
-    (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S
+    (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
     (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction B (fun _ => 1))) := by
@@ -124,10 +123,10 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     have hold := hK (time i + s / B)
       ⟨((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp hsdom).1,
         by have hh := div_nonpos_of_nonpos_of_nonneg hs.2 hB.le; linarith only [hh]⟩ x
-    have heq := parabolicRmNormSq (S i).toSolutionOn (time i) B hB (htime i).1 s x
+    have heq := parabolicRmNormSq (S i).toSolutionOn (time i) B hB s x
     exact heq.le.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_iff.mp hold).2 (sq_nonneg B⁻¹))
   · intro i
-    change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar 0 (point i) = 1
+    change (parabolicSolution (S i).toSolutionOn (time i) B hB).scalar 0 (point i) = 1
     rw [parabolicSolution_scalar]
     change B⁻¹ * metricScalarAt ((S i).metric (time i + 0 / B)) (point i) = 1
     rw [zero_div, add_zero, hpoint i, inv_mul_cancel₀ hB.ne']
@@ -136,7 +135,8 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     have ha : 0 < time i - 1 / 2 := by linarith only [(htime i).2.1]
     have hn := standard_late_slab_spatial_noncollapse (S i) ha
       (by linarith only : time i - 1 / 2 ≤ time i) (htime i).1 (htime i).2.2
-    have hn' := parabolic_spatial_noncollapse ((S i).toSolutionOn.timeRestrict D)
+    have hn' := parabolic_spatial_noncollapse (D := D)
+      (S i).toSolutionOn
       (time i) B hB ⟨by linarith only, le_rfl⟩
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * (time i - 1 / 2))) hn
     refine ⟨mul_pos (Real.sqrt_pos.mpr hB) (Real.sqrt_pos.mpr (by norm_num)), ?_⟩
@@ -151,7 +151,7 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
         (Real.sqrt_nonneg B)))
   · intro i s hs x
     have hp := PartialStandardSolution.phiAlmostNonnegative (S i) (Phi := fun _ => 1) (fun _ => zero_le_one)
-    have hh := phiAlmostNonnegative_paraSolution (S i).toSolutionOn hB (htime i).1 hp
+    have hh := phiAlmostNonnegative_paraSolution (tau := time i) (S i).toSolutionOn hB hp
     exact hh s (hdom i s hs) x
 
 private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSolution)
@@ -159,9 +159,9 @@ private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSol
     (o : Surgery.Topology.TangentOrientationSection StandardParabolicSequence.E3) {eps s : ℝ}
     (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : StandardParabolicSequence.E3)
     (hx : 2 ≤ (standardNormalizedSource S t B ht hB htlate p).S.scalar s x)
-    (hw : OrientedWitness S.toSolutionOn o eps standardModelKappa x (t + s / B)) :
+    (hw : OrientedWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) o eps standardModelKappa x (t + s / B)) :
     OrientedWitness (standardNormalizedSource S t B ht hB htlate p).S
-      o eps standardModelKappa x s := by
+      (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) o eps standardModelKappa x s := by
   let Y := standardNormalizedSource S t B ht hB htlate p
   have hsfull : s ∈ Icc (-(B / 2)) 0 := ⟨by linarith only [hs.1, hB], hs.2⟩
   have hp := (orientedWitness_paraSolution_iff S.toSolutionOn o hB ht
@@ -197,14 +197,14 @@ theorem exists_standard_parabolic_sequence_model_threshold
           (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) ∧
           (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) ∧
           (∀ i, PointedFlowScalarAtBase (X.term i) 1) ∧
-          (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S
+          (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
             (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
           (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
             (DifferentialGeometry.Analysis.rescalePinchingFunction B (fun _ => 1))) ∧
           ∃ orientation : ∀ i, Surgery.Topology.TangentOrientationSection (X.term i).M,
             ∀ i s, s ∈ Icc (-(B / 4)) 0 → ∀ x,
               2 ≤ (X.term i).S.scalar s x →
-                OrientedWitness (X.term i).S (orientation i) eps standardModelKappa x s := by
+                OrientedWitness (X.term i).S (X.interval i) (orientation i) eps standardModelKappa x s := by
   obtain ⟨Q₀, hQ₀, hmodel⟩ := exists_standard_high_scalar_model_threshold heps heps1
     (by norm_num : (0 : ℝ) < 1 / 2)
   let B₀ := max Q₀ (2 / eps) + 1

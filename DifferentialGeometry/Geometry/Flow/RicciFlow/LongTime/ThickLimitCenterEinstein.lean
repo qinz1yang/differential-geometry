@@ -29,8 +29,8 @@ variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
 omit [SigmaCompactSpace V] in
 theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b σ₀ : ℝ}
     (hab : a < b) (hpos : 0 < σ₀ + a)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
-      (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab.le)))
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ metric := g } : DifferentialGeometry.RicciFlow.SolutionFamily
+      (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab.le))
     (hR : ∀ s ∈ Icc a b, ∀ x, metricScalarAt (g s) x = -3 / (2 * (σ₀ + s))) :
     ∀ s ∈ Icc a b, RicciEqualsMetricMultiple (g s) (-(2 * (σ₀ + s))⁻¹) := by
   intro s hs
@@ -40,8 +40,8 @@ theorem ricci_of_scalar_eq_flow (g : ℝ → SmoothRiemannianMetric ThreeModel V
 omit [SigmaCompactSpace V] in
 theorem continuousOn_scalar_time (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ}
     (hab : a ≤ b)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
-      (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab))) (y : V) :
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn ({ metric := g } : DifferentialGeometry.RicciFlow.SolutionFamily
+      (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab)) (y : V) :
     ContinuousOn (fun r => metricScalarAt (g r) y) (Icc a b) := by
   have h : ContinuousOn (fun q : ℝ × V => metricScalarAt (g q.1) q.2) (Icc a b ×ˢ univ) :=
     hS.scalarCont

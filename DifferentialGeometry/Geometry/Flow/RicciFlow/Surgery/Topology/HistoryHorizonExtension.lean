@@ -28,7 +28,7 @@ theorem mem_Icc_zero_horizon_of_mem_stageDomain {k : Fin (H.eventCount + 1)} {T 
 
 theorem stageDomain_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (k : Fin (H.eventCount + 1)) :
     H.toHistory.stageDomain k ⊆ (H.extendHorizon T' hT' G hG).toHistory.stageDomain k := by
   intro τ hτ
@@ -46,7 +46,7 @@ theorem stageDomain_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem stageEndTime_extendHorizon_last {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T' hT' G hG).toHistory.stageEndTime (Fin.last H.eventCount) = T' := by
   unfold ObservedHistory.stageEndTime
@@ -55,7 +55,7 @@ theorem stageEndTime_extendHorizon_last {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem stageEndTime_extendHorizon_castSucc {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin H.eventCount) :
     (H.extendHorizon T' hT' G hG).toHistory.stageEndTime i.castSucc =
       H.toHistory.stageEndTime i.castSucc := by
@@ -65,7 +65,7 @@ theorem stageEndTime_extendHorizon_castSucc {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem activeStage_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (s : Icc (0 : ℝ) T') (t : Icc (0 : ℝ) H.horizon)
     (hst : (s : ℝ) = t) :
     (H.extendHorizon T' hT' G hG).toHistory.activeStage s = H.toHistory.activeStage t := by
@@ -75,11 +75,11 @@ theorem activeStage_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem stageMetric_extendHorizon_last_of_mem_Icc {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {τ : ℝ}
     (hτ : τ ∈ Icc (H.time (Fin.last H.eventCount)) T') :
     (H.extendHorizon T' hT' G hG).toHistory.stageMetric (Fin.last H.eventCount) τ =
-      G.flow.base.metric τ := by
+      G.flow.metric τ := by
   unfold ObservedHistory.stageMetric
   erw [Fin.lastCases_last]
   split_ifs with hlt
@@ -91,10 +91,10 @@ theorem stageMetric_extendHorizon_last_of_mem_Icc {T' : ℝ} (hT' : H.horizon �
 
 theorem stageMetric_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (j : Fin (H.eventCount + 1)) {τ : ℝ} (hτ : τ ∈ H.toHistory.stageDomain j) :
     (H.extendHorizon T' hT' G hG).toHistory.stageMetric j τ = H.toHistory.stageMetric j τ := by
   cases j using Fin.lastCases with
@@ -109,7 +109,7 @@ theorem stageMetric_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem lt_stageEndTime_extendHorizon {T' : ℝ} (hT' : H.horizon < T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (t : Icc (0 : ℝ) H.horizon) :
     (t : ℝ) < (H.extendHorizon T' hT'.le G hG).toHistory.stageEndTime
       (H.toHistory.activeStage t) := by
@@ -126,7 +126,7 @@ theorem lt_stageEndTime_extendHorizon {T' : ℝ} (hT' : H.horizon < T')
 
 theorem mem_Ico_extendHorizon_of_mem_stageDomain {T' : ℝ} (hT' : H.horizon < T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {k : Fin (H.eventCount + 1)} {T : ℝ}
     (hT : T ∈ H.toHistory.stageDomain k) :
     T ∈ Ico ((H.extendHorizon T' hT'.le G hG).toHistory.time k)
@@ -144,34 +144,34 @@ theorem mem_Ico_extendHorizon_of_mem_stageDomain {T' : ℝ} (hT' : H.horizon < T
 private theorem exists_closedSlab_extension_past_right_endpoint
     {P : OrientedThreeStage.{u}} {a b : ℝ} (S : P.ClosedSlab a b) :
     ∃ (T' : ℝ) (_ : b < T') (G : P.ClosedSlab a T'),
-      ∀ τ ≤ b, G.flow.base.metric τ = S.flow.base.metric τ := by
+      ∀ τ ≤ b, G.flow.metric τ = S.flow.metric τ := by
   obtain ⟨d, hbd, S', hS', heq, hjoint⟩ :=
     exists_isSolutionOn_extension_past_right_endpoint S.lt S.flow S.equation
       S.smoothUpTo.jointContMDiffOn
   obtain ⟨T', h1, h2⟩ := exists_between hbd
   have ha : a < T' := S.lt.trans h1
   let G : P.ClosedSlab a T' :=
-    ⟨ha, S'.timeRestrict (Geometry.Curvature.RealTimeInterval.closed _ T' ha.le),
+    ⟨ha, S',
       isSolutionOn_timeRestrict hS' (fun _ ht => ⟨ht.1, ht.2.trans h2.le⟩)
         (fun _ ht => ⟨ht.1, ht.2.trans h2⟩),
-      OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.base.metric ha h2
+      OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.metric ha h2
         (hjoint.mono (prod_mono Ico_subset_Icc_self subset_rfl))⟩
   refine ⟨T', h1, G, fun τ hτ => ?_⟩
-  change S'.base.metric τ = _
+  change S'.metric τ = _
   exact heq τ hτ
 
 theorem exists_extendHorizon_gt :
     ∃ (T' : ℝ) (_ : H.horizon < T')
       (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
       ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-        G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
+        G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
   by_cases hlt : H.time (Fin.last H.eventCount) < H.horizon
   · let S := H.finalSlab hlt
     obtain ⟨T', h1, G, heq⟩ := exists_closedSlab_extension_past_right_endpoint S
     have hmet : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-        H.toHistory.stageMetric (Fin.last H.eventCount) τ = S.flow.base.metric τ := by
+        H.toHistory.stageMetric (Fin.last H.eventCount) τ = S.flow.metric τ := by
       intro τ _
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
       rfl
@@ -199,7 +199,7 @@ section ReducedVolume
 
 variable {T' : ℝ} (hT' : H.horizon ≤ T')
   (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-  (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem regularizedStageStart_extendHorizon {T : ℝ} (hT : T ≤ H.horizon) (u : ℝ)
@@ -218,7 +218,7 @@ theorem regularizedStageStart_extendHorizon {T : ℝ} (hT : T ≤ H.horizon) (u 
 
 theorem stageRegularizedExtendedAction_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     {T : ℝ} (hT : T ≤ H.horizon) (B u v : ℝ) (j : Fin (H.eventCount + 1))
     (α : ℝ → (H.stage j).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.stageRegularizedExtendedAction j T B α
@@ -237,7 +237,7 @@ theorem stageRegularizedExtendedAction_extendHorizon
 
 theorem regularizedExtendedAction_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) {T : ℝ} (hT : T ≤ H.horizon) (B u v : ℝ)
     (α : (j : H.toHistory.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedExtendedAction first last T B u v α =
@@ -247,7 +247,7 @@ theorem regularizedExtendedAction_extendHorizon
 
 theorem regularizedActionValues_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B u v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedActionValues first last hle T B u v p q =
@@ -293,7 +293,7 @@ theorem regularizedActionValues_extendHorizon
 
 theorem regularizedCost_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B u v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedCost first last hle T B u v p q =
@@ -303,7 +303,7 @@ theorem regularizedCost_extendHorizon
 
 theorem regularizedDensity_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedDensity first last hle T B v p q =
@@ -313,7 +313,7 @@ theorem regularizedDensity_extendHorizon
 
 theorem regularMinimizerEndpoints_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B v : ℝ) (p : (H.stage last).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularMinimizerEndpoints first last hle T B v p =
@@ -366,10 +366,10 @@ private theorem reducedVolume_eq_zero (K : RetainedCoreHistory.{u})
 
 theorem reducedVolume_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) {T v : ℝ} (hT : T ≤ H.horizon) :
     (H.extendHorizon T' hT' G hG).reducedVolume k p T v = H.reducedVolume k p T v := by
   have hlow : T - v ^ 2 ≤ H.horizon := (sub_le_self _ (sq_nonneg v)).trans hT
@@ -396,10 +396,10 @@ theorem reducedVolume_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem isParabolicallyRmControlledBall_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hball : H.toHistory.isParabolicallyRmControlledBall t p r) :
     (H.extendHorizon T' hT' G hG).toHistory.isParabolicallyRmControlledBall

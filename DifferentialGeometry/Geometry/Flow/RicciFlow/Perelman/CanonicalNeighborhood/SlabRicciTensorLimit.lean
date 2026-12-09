@@ -35,7 +35,7 @@ variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
 private def mappedMetricQuadraticField (L : StaticTerminalLimit X depthBound) (k : ℕ → ℕ)
     (V : ∀ x : L.space.M, TangentSpace Topology.Manifold.ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
-  ((X.term (L.subseq (k i))).S.base.metric p.1).inner
+  ((X.term (L.subseq (k i))).S.metric p.1).inner
     (L.maps.partialDiffeomorph (k i) p.2)
     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) p.2 (V p.2))
@@ -69,7 +69,7 @@ private theorem mappedMetricQuadraticField_continuousOn
     (fun _ => hv)
   refine hev.congr (fun q => ?_)
   exact metricTensorField_apply (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term (L.subseq (k i))).S.base.metric (q : ℝ × L.space.M).1)
+    ((X.term (L.subseq (k i))).S.metric (q : ℝ × L.space.M).1)
     (F (q : ℝ × L.space.M).2)
     (fun _ => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
 
@@ -286,7 +286,6 @@ private theorem mappedRicciQuadraticField_continuousOn
     (v := fun _ q => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F (q : ℝ × L.space.M).2 (V (q : ℝ × L.space.M).2))
     (fun _ => hv)
   refine hev.congr (fun q => ?_)
-  simp only [SolutionOn.ricci]
   exact slabRicciTensor_eval_slots _ _ _
 
 private theorem slabComparison_ricciQuadraticField_uniform

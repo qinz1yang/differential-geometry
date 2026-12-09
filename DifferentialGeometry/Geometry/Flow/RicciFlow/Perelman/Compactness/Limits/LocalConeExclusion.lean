@@ -78,26 +78,26 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V) [PathConnectedSpace V]
     (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ioo (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric 0 = (X.obj (f n)).metric)
+    (hterminal : ∀ n, (S n).metric 0 = (X.obj (f n)).metric)
     (hbaseOne : ∀ n, metricScalarAt (X.obj (f n)).metric (X.obj (f n)).basepoint = 1)
     (K r : ℝ) (hK : 0 < K) (hr : 0 < r)
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r))
     (hflowBound : ∀ n, ∀ t ∈ Icc (-tau) 0,
-      ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
-    (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
+      ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r,
+        curvDerivNormSq 0 ((S n).metric t) x ≤ K ^ 2)
+    (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
-      curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
-        (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
+      curvatureOperatorLowerBoundAt ((S n).metric t) (F.partialDiffeomorph n x)
+        (metricAlgebraicCurvatureTensorAt ((S n).metric t) (F.partialDiffeomorph n x))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
-          (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
+          (metricScalarAt ((S n).metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
@@ -121,7 +121,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q /
       (1 / Real.sqrt (scale n)) ∈ Icc lower upper) : False := by
   have hbound (n m : ℕ) (t : ℝ) (ht : t ∈ Icc (-(tau/2)) 0) (z : V) :
-      curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n z) ≤
+      curvDerivNorm m ((S n).metric t) (F.partialDiffeomorph n z) ≤
         shiLocalUniformBound 3 m (K * (tau/4))
           ((r / (4 * Real.exp (9*K*tau))) * Real.sqrt K /
             (4 * Real.exp (9*K*(tau/4)))) * K / Real.sqrt (tau/4)^m := by
@@ -151,26 +151,26 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V) [PathConnectedSpace V]
     (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ioo (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric 0 = (X.obj (f n)).metric)
+    (hterminal : ∀ n, (S n).metric 0 = (X.obj (f n)).metric)
     (hbaseOne : ∀ n, metricScalarAt (X.obj (f n)).metric (X.obj (f n)).basepoint = 1)
     (K r : ℝ) (hK : 0 < K)
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r))
     (hflowBound : ∀ n, ∀ t ∈ Icc (-tau) 0,
-      ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
-    (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).base.metric 0)
+      ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r,
+        curvDerivNormSq 0 ((S n).metric t) x ≤ K ^ 2)
+    (himage : ∀ n, ∀ z : V, riemannianEDistOf ((S n).metric 0)
       (X.obj (f n)).basepoint (F.partialDiffeomorph n z) ≤ ENNReal.ofReal (r/4))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
-      curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
-        (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
+      curvatureOperatorLowerBoundAt ((S n).metric t) (F.partialDiffeomorph n x)
+        (metricAlgebraicCurvatureTensorAt ((S n).metric t) (F.partialDiffeomorph n x))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
-          (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
+          (metricScalarAt ((S n).metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
@@ -253,24 +253,24 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
     {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ioo (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric 0 = (X.obj (f n)).metric)
+    (hterminal : ∀ n, (S n).metric 0 = (X.obj (f n)).metric)
     (hbaseOne : ∀ n, metricScalarAt (X.obj (f n)).metric (X.obj (f n)).basepoint = 1)
     (K r : ℝ) (hK : 0 < K) (hr : 0 < r)
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r))
     (hflowBound : ∀ n, ∀ t ∈ Icc (-tau) 0,
-      ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
+      ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r,
+        curvDerivNormSq 0 ((S n).metric t) x ≤ K ^ 2)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj (f n)).basepoint r,
-        curvatureOperatorLowerBoundAt ((S n).base.metric t) z
-          (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
+      ∀ z ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj (f n)).basepoint r,
+        curvatureOperatorLowerBoundAt ((S n).metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S n).metric t) z)
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) z)))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
@@ -314,7 +314,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
     rfl
   have hsrc : ∀ n, (V : Set P.M) ⊆ (F'.partialDiffeomorph n).source :=
     fun n => subset_closure.trans (hN (shift n) (Nat.le_add_left N n)).1
-  have himage : ∀ n, ∀ z : V, riemannianEDistOf ((S (shift n)).base.metric 0)
+  have himage : ∀ n, ∀ z : V, riemannianEDistOf ((S (shift n)).metric 0)
       (X.obj (f (shift n))).basepoint (F'.partialDiffeomorph n z) ≤ ENNReal.ofReal (r / 4) := by
     intro n z
     rw [hterminal]
@@ -336,17 +336,17 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
     ((himage n z).trans (ENNReal.ofReal_le_ofReal (div_le_self hr.le (by norm_num))))
 theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     (X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ioo (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric 0 = (X.obj n).metric)
+    (hterminal : ∀ n, (S n).metric 0 = (X.obj n).metric)
     (hbaseOne : ∀ n, metricScalarAt (X.obj n).metric (X.obj n).basepoint = 1)
     (K r : ℝ) (hK : 0 < K) (hr : 0 < r)
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (X.obj n).basepoint r))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (X.obj n).basepoint r))
     (hflowBound : ∀ n, ∀ t ∈ Icc (-tau) 0,
-      ∀ x ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj n).basepoint r,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ K ^ 2)
+      ∀ x ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj n).basepoint r,
+        curvDerivNormSq 0 ((S n).metric t) x ≤ K ^ 2)
     {a₀ κ : ℝ} (ha₀ : 0 < a₀) (hκ : 0 < κ)
     (hvolume : ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ᶠ n in atTop,
       ∀ z ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (r / 4),
@@ -356,10 +356,10 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (X.obj n).basepoint r,
-        curvatureOperatorLowerBoundAt ((S n).base.metric t) z
-          (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z)))
+      ∀ z ∈ riemannianClosedBallOf ((S n).metric 0) (X.obj n).basepoint r,
+        curvatureOperatorLowerBoundAt ((S n).metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S n).metric t) z)
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) z)))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)

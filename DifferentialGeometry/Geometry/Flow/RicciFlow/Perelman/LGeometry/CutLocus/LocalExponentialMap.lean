@@ -99,19 +99,19 @@ private theorem written_prod_inv
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExpTime_local
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     IsLocalDiffeomorphAt
       (𝓘(Real, E).prod 𝓘(Real, Real))
       (I.prod 𝓘(Real, Real)) ∞
-      (fun p : E × Real => (lExp S T x p.1 p.2, p.2)) (Z, tau) := by
+      (fun p : E × Real => (lExp S D T x p.1 p.2, p.2)) (Z, tau) := by
   let J := 𝓘(Real, E).prod 𝓘(Real, Real)
   let K := I.prod 𝓘(Real, Real)
-  let f : E × Real → M := fun p => lExp S T x p.1 p.2
+  let f : E × Real → M := fun p => lExp S D T x p.1 p.2
   let F : E × Real → M × Real := fun p => (f p, p.2)
-  let U : Set (E × Real) := lExpPosDom S T x
+  let U : Set (E × Real) := lExpPosDom S D T x
   let z : E := Z
   have hUopen : IsOpen U := lExpPosDom_open S hS T x
   have hZU : (z, tau) ∈ U := by
@@ -182,27 +182,27 @@ theorem lExpTime_local
         rw [hprod]
         rfl
       have hfix :
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             mfderiv J I f (z, tau) (v.1, 0) := by
         have hcompVal := congrArg (fun L => L v.1) hcomp
-        have hfun : f ∘ g = fun W : E => lExp S T x W tau := by
+        have hfun : f ∘ g = fun W : E => lExp S D T x W tau := by
           funext W
           rfl
         have hgz : g z = (z, tau) := rfl
         rw [hfun, hgz] at hcompVal
         change
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             ((mfderiv J I f (z, tau)).comp
               (mfderiv 𝓘(Real, E) J g z)) v.1 at hcompVal
         with_unfolding_all
           change mfderiv 𝓘(Real, E) I
-              (fun W : E => lExp S T x W tau) z v.1 =
+              (fun W : E => lExp S D T x W tau) z v.1 =
             mfderiv J I f (z, tau)
               (mfderiv 𝓘(Real, E) J g z v.1) at hcompVal
         rw [hgderiv] at hcompVal
         exact hcompVal
       have hzero :
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             0 := hfix.trans hfirst
       have hv1 : v.1 = 0 := by
         apply lExpDeriv_inj S T x z tau (by simpa only [z] using hdom)

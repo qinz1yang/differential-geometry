@@ -36,7 +36,7 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
 theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K))
@@ -50,10 +50,10 @@ theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
         (H.backwardSurvivorIncomingFootprint first last hle G K))
     (Ψ : M → H.backwardSurvivorIncomingFootprint first last hle G K)
     (hΨ : IsLocalDiffeomorph I ThreeModel ∞ Ψ)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {r q Q θ A : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ A * Q) (hQ : 1 ≤ Q) (hA : 1 ≤ A) (hθ : 0 < θ)
-    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.base.metric t =
+    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.metric t =
       localPullMetric (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow (s + t / Q))) Ψ hΨ)
     (z : M)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric
@@ -84,7 +84,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
       Nonempty (BackwardPointTrace H first last hle y.val))
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ * A ≤ 1) :
     let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
-    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.base.metric t) z ≤
+    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.metric t) z ≤
       shiLocalUniformBound 3 m (B * (θ / 4))
         (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
           (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m := by
@@ -101,9 +101,8 @@ theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
   obtain ⟨hrange, gBound, hBoundSlabs, hBoundLast, hterminal, hsol, hRm⟩ :=
     H.exists_survivor_footprint_flow_curvature_bound first last hle G L hinit K
       U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime'
-  let T : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-      (RealTimeInterval.closed (s - θ / Q) s hcs) := { base := { metric := gBound } }
+  let T : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) := { metric := gBound }
   let f := H.backwardSurvivorIncomingFootprintMap first last hle G K
   have hf := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K
   have hrangeball : riemannianBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) ⊆ range f := by
@@ -122,7 +121,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
     nlinarith
   have hcurv : ∀ t ∈ Icc (s - θ / Q) s,
       ∀ y : H.backwardSurvivorIncomingFootprint first last hle G K,
-        f y ∈ riemannianClosedBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) → curvDerivNormSq 0 (T.base.metric t) y ≤ (B * Q) ^ 2 := by
+        f y ∈ riemannianClosedBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) → curvDerivNormSq 0 (T.metric t) y ≤ (B * Q) ^ 2 := by
     intro t ht y _
     apply (hRm t ht y).trans
     exact pow_le_pow_left₀ (by positivity [hPhi.pos (4 * (A * Q)), hPhi.pos 0]) hpinchBound 2
@@ -184,7 +183,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (q Q : ℕ → ℝ) (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
     (hQ : ∀ i, 1 ≤ Q i)
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {phi : ℕ → ℕ}
@@ -250,8 +249,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
           ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))))
-        (S : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))),
+        (S : SolutionFamily (I := ThreeModel) (M := V)),
         (V : Set P.M) ⊆ F.source i ∧
         IsCompact (riemannianClosedBallOf
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
@@ -268,11 +266,11 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
           (G (phi i)) (riemannianClosedBallOf
             (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)) ∘ Ψ =
               (fun z : V => F.map i z.val) ∧
-        IsSolutionOn S ∧
-        S.base.metric 0 = localPullMetric
+        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        S.metric 0 = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
           (fun z : V => F.map i z.val) hFv ∧
-        (∀ t, S.base.metric t = localPullMetric
+        (∀ t, S.metric t = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (gflow (s (phi i) + t / Q (phi i)))) Ψ hΨ) ∧
         (∀ (j : Fin (H (phi i)).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi i)),
           ∀ t ∈ Icc ((H (phi i)).time j.castSucc) ((H (phi i)).time j.succ),
@@ -295,7 +293,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))) ∧
         ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z : V,
-          curvDerivNorm m (S.base.metric t) z ≤ B m := by
+          curvDerivNorm m (S.metric t) z ≤ B m := by
   obtain ⟨R, hR, hRrho, hmaps⟩ :=
     F.exists_eventually_image_compact_subset_inner_ball hrho hradial hcompact hupper hV
   obtain ⟨r, A, θ, hr, hRr, hA, hθ, htime, hbuffer⟩ := hbuffer R hR hRrho
@@ -391,7 +389,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hinit : ∀ n, (A n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (A n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)
     (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier)
@@ -483,8 +481,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
       (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
       (g : ℝ → SmoothRiemannianMetric ThreeModel V),
       g 0 = P₂.metric.restrictOpen V ∧ metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-        (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
       (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
       ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V N ∞,
@@ -584,7 +581,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
       rw [hcanonical (j + N)]
       rfl
     have hterm : ∀ j (z : V) (v w : TangentSpace ThreeModel z),
-        ((S j).base.metric 0).inner z v w =
+        ((S j).metric 0).inner z v w =
           (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
             (L (f₂ (j + N))).metric).inner (F₃.partialDiffeomorph j z)
             (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z v)
@@ -594,7 +591,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
         (hzero j)).trans ?_
       exact localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
     have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
-        ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
+        ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).metric t) z ≤ B' :=
       fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
     have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
@@ -608,10 +605,10 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_dis
         (zero_lt_one.trans_le (hQ (f₂ (j + N)))) (hstart j) (Ψ j) (hΨ j) (S j)
         (fun v _ => hmetric j v)
     have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
-        curvatureOperatorLowerBoundAt ((S j).base.metric t) z
-          (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
+        curvatureOperatorLowerBoundAt ((S j).metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S j).metric t) z)
           (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
-            (metricScalarAt ((S j).base.metric t) z)) := by
+            (metricScalarAt ((S j).metric t) z)) := by
       intro t ht
       exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
     have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,

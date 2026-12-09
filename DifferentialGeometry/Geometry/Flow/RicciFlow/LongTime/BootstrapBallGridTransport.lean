@@ -127,9 +127,9 @@ theorem hstopE_deep_tower :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -177,7 +177,7 @@ theorem hstopE_deep_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -232,7 +232,7 @@ theorem hstopE_deep_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -418,9 +418,9 @@ theorem hderivL_of_hgood_firstExit_deep :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -468,7 +468,7 @@ theorem hderivL_of_hgood_firstExit_deep :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -519,7 +519,7 @@ theorem hderivL_of_hgood_firstExit_deep :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -531,7 +531,7 @@ theorem hderivL_of_hgood_firstExit_deep :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -712,7 +712,7 @@ theorem hgridTr_of_ballGrid {P : OrientedThreeStage.{u}} {g : P.Metric}
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -769,7 +769,7 @@ theorem hgridTr_of_ballGrid {P : OrientedThreeStage.{u}} {g : P.Metric}
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -894,9 +894,9 @@ theorem hderivL_of_hgood_firstExit_deepBall :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -995,7 +995,7 @@ theorem hderivL_of_hgood_firstExit_deepBall :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -1048,7 +1048,7 @@ theorem hderivL_of_hgood_firstExit_deepBall :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -1060,7 +1060,7 @@ theorem hderivL_of_hgood_firstExit_deepBall :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1168,7 +1168,7 @@ theorem hgridTr_of_tracedRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -1303,9 +1303,9 @@ theorem scalar_derivWithin_abs_le_of_first_exit_deep_traced_region :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -1392,7 +1392,7 @@ theorem scalar_derivWithin_abs_le_of_first_exit_deep_traced_region :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -1404,7 +1404,7 @@ theorem scalar_derivWithin_abs_le_of_first_exit_deep_traced_region :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1509,9 +1509,9 @@ theorem hballT_of_tracedRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 9 * Ktr r 1 * R k := by
   intro r hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi

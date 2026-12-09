@@ -298,19 +298,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
-    {D : RealTimeInterval} (S₁ S₂ : SolutionOn (I := I) (M := M) D)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂)
+    {D : RealTimeInterval} (S₁ S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D) (hS₂ : IsSolutionOn S₂ D)
     {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
-    (hcomplete₁ : RiemannianMetricComplete (S₁.base.metric a₀))
-    (hcomplete₂ : RiemannianMetricComplete (S₂.base.metric a₀))
+    (hcomplete₁ : RiemannianMetricComplete (S₁.metric a₀))
+    (hcomplete₂ : RiemannianMetricComplete (S₂.metric a₀))
     (hcurv₁ : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S₁.base.metric t) x 4 (S₁.base.rm04 t x) ≤ K)
+      normSq0S (S₁.metric t) x 4 (S₁.rm04 t x) ≤ K)
     (hcurv₂ : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S₂.base.metric t) x 4 (S₂.base.rm04 t x) ≤ K)
-    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S₁.base.metric a) 0)
-    (hinitial : S₁.base.metric a = S₂.base.metric a) :
-    ∀ t ∈ Icc a b, S₁.base.metric t = S₂.base.metric t := by
+      normSq0S (S₂.metric t) x 4 (S₂.rm04 t x) ≤ K)
+    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S₁.metric a) 0)
+    (hinitial : S₁.metric a = S₂.metric a) :
+    ∀ t ∈ Icc a b, S₁.metric t = S₂.metric t := by
   classical
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K₁, hK₁, hcurv₁⟩ := hcurv₁
@@ -324,7 +324,7 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
     (metricUniformEquivalentOn_symm (heq₁ t ht)).trans (heq₂ t ht)
   have hsub : Icc a b ⊆ Icc a₀ b := fun t ht => ⟨hbuffer.le.trans ht.1, ht.2⟩
   have hregular : Icc a b ⊆ D.regular := fun t ht => hreg ⟨hbuffer.trans_le ht.1, ht.2⟩
-  have hcomplete : RiemannianMetricComplete (S₁.base.metric a) :=
+  have hcomplete : RiemannianMetricComplete (S₁.metric a) :=
     complete_of_ricBound S₁ hS₁ hslab hreg
       (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K₁)
       (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S₁ x v (hcurv₁ t ht x))
@@ -341,20 +341,20 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
     S := S₂
     isSolution := hS₂ }
   have hshi := movingRm_of_bound F hbuffer hab.le hslab hreg hcomplete₂.complete hK₂ hcurv₂ 2
-  have hgram (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+  have hgram (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
       ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (S.base.metric p.1) α p.2 i j)
+        (fun p : ℝ × M => chartGramMatrix (S.metric p.1) α p.2 i j)
         (Ico a b ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-    apply chartGramMatrix_joint_contMDiffOn S.family.metric (Ico a b)
+    apply chartGramMatrix_joint_contMDiffOn S.metric (Ico a b)
     intro p hp
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hregular (Ico_subset_Icc_self hp.1)))).contMDiffWithinAt
-  have hpde (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+  have hpde (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
       (t : ℝ) (ht : t ∈ Icc a b) (x : M) (v w : TangentSpace I x) :
-      HasDerivAt (fun s => (S.base.metric s).inner x v w)
-        (-2 * ricciTensor (S.base.metric t) x v w) t := by
-    simpa only [SolutionOn.family_metric, SolutionOn.ricciAt, SolutionFamily.ricciAt,
+      HasDerivAt (fun s => (S.metric s).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) t := by
+    simpa only [SolutionFamily.family_metric, SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using
       metricDerivAt S hS ⟨t, hregular ht⟩ x v w
   let A := Real.sqrt L₁ ^ 3 * (3 / 2 * L₂ ^ 3 * J₂ + 3 / 2 * L₁ ^ 3 * J₁)
@@ -363,19 +363,19 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
   let B := 2 * n + 2 * (L₁ * L₂) ^ 2 * n + n ^ 3 * A ^ 2 +
     2 * K₁ + 2 * n ^ 7 * (L₁ * L₂) ^ 6 * K₂
   have hbound : ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Ico a b, ∀ x,
-      forwardUniqueDensity S₁.base.metric S₂.base.metric t x ≤ B := by
+      forwardUniqueDensity S₁.metric S₂.metric t x ≤ B := by
     refine ⟨max B 0, le_max_right _ _, fun t ht x => ?_⟩
     have htc := Ico_subset_Icc_self ht
-    have hc := connection_sq_bound (S₁.base.metric t) (S₂.base.metric t) x hA
-      (connectionDifference_norm_le_of_reference_metric_bounds (S₁.base.metric a)
-        (S₁.base.metric t) (S₂.base.metric t) (heq₁ t htc) (heq₂ t htc)
+    have hc := connection_sq_bound (S₁.metric t) (S₂.metric t) x hA
+      (connectionDifference_norm_le_of_reference_metric_bounds (S₁.metric a)
+        (S₁.metric t) (S₂.metric t) (heq₁ t htc) (heq₂ t htc)
         (hjet₁ t htc) (hjet₂ t htc) (mem_univ x))
-    exact (density_bound S₁.base.metric S₂.base.metric t x (heq t htc).1
+    exact (density_bound S₁.metric S₂.metric t x (heq t htc).1
       (fun v => (heq t htc).2 x (mem_univ x) v)
       (hcurv₁ t (hsub htc) x) (hcurv₂ t (hsub htc) x) hc).trans (le_max_left _ _)
-  have hhalf : ∀ t ∈ Ico a b, S₁.base.metric t = S₂.base.metric t := by
+  have hhalf : ∀ t ∈ Ico a b, S₁.metric t = S₂.metric t := by
     apply forward_unique_of_bounded_density_of_ricci_nonnegative
-      S₁.base.metric S₂.base.metric (hgram S₁ hS₁) (hgram S₂ hS₂)
+      S₁.metric S₂.metric (hgram S₁ hS₁) (hgram S₂ hS₂)
       (fun t ht x v w => (hpde S₁ hS₁ t (Ico_subset_Icc_self ht) x v w).hasDerivWithinAt)
       (fun t ht x v w => (hpde S₂ hS₂ t (Ico_subset_Icc_self ht) x v w).hasDerivWithinAt)
       (C := L₁ * L₂) (heq a ⟨le_rfl, hab.le⟩).1
@@ -394,8 +394,8 @@ private theorem forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
   intro t ht
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  have he : EqOn (fun s => (S₁.base.metric s).inner x v w)
-      (fun s => (S₂.base.metric s).inner x v w) (Ico a b) := by
+  have he : EqOn (fun s => (S₁.metric s).inner x v w)
+      (fun s => (S₂.metric s).inner x v w) (Ico a b) := by
     intro s hs
     dsimp only
     rw [hhalf s hs]
@@ -421,43 +421,43 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem forward_unique_on_slab_of_ricci_nonnegative
-    {D : RealTimeInterval} (S₁ S₂ : SolutionOn (I := I) (M := M) D)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂)
+    {D : RealTimeInterval} (S₁ S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D) (hS₂ : IsSolutionOn S₂ D)
     {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
-    (hcomplete₁ : RiemannianMetricComplete (S₁.base.metric a₀))
-    (hcomplete₂ : RiemannianMetricComplete (S₂.base.metric a₀))
+    (hcomplete₁ : RiemannianMetricComplete (S₁.metric a₀))
+    (hcomplete₂ : RiemannianMetricComplete (S₂.metric a₀))
     (hcurv₁ : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S₁.base.metric t) x 4 (S₁.base.rm04 t x) ≤ K)
+      normSq0S (S₁.metric t) x 4 (S₁.rm04 t x) ≤ K)
     (hcurv₂ : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S₂.base.metric t) x 4 (S₂.base.rm04 t x) ≤ K)
-    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S₁.base.metric a) 0)
-    (hinitial : S₁.base.metric a = S₂.base.metric a) :
-    ∀ t ∈ Icc a b, S₁.base.metric t = S₂.base.metric t := by
+      normSq0S (S₂.metric t) x 4 (S₂.rm04 t x) ≤ K)
+    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S₁.metric a) 0)
+    (hinitial : S₁.metric a = S₂.metric a) :
+    ∀ t ∈ Icc a b, S₁.metric t = S₂.metric t := by
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (Module.finBasis ℝ E).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Phi := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U₁ : SolutionOn (I := J) (M := M) D := S₁.pullback Phi.symm
-  let U₂ : SolutionOn (I := J) (M := M) D := S₂.pullback Phi.symm
+  let U₁ : SolutionFamily (I := J) (M := M) := S₁.pullback Phi.symm
+  let U₂ : SolutionFamily (I := J) (M := M) := S₂.pullback Phi.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
-  have hcurv (S : SolutionOn (I := I) (M := M) D)
+  have hcurv (S : SolutionFamily (I := I) (M := M))
       (h : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-        normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K) :
+        normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K) :
       ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-        normSq0S ((S.pullback Phi.symm).base.metric t) x 4
-          ((S.pullback Phi.symm).base.rm04 t x) ≤ K := by
+        normSq0S ((S.pullback Phi.symm).metric t) x 4
+          ((S.pullback Phi.symm).rm04 t x) ≤ K := by
     obtain ⟨K, hK, h⟩ := h
     refine ⟨K, hK, fun t ht x => ?_⟩
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.base.metric t) Phi.symm) x 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.base.metric t) Phi.symm) x) ≤ K
+    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) x 4
+      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) Phi.symm) x) ≤ K
     rw [riemannNormSq_cross]
     exact h t ht x
-  have hRicU : BonnetMyers.RicciBoundedBelow (U₁.base.metric a) 0 := by
+  have hRicU : BonnetMyers.RicciBoundedBelow (U₁.metric a) 0 := by
     intro x v
-    change 0 * _ ≤ ricciTensor (Diffeomorph.pullbackMetricCross (S₁.base.metric a) Phi.symm) x v v
+    change 0 * _ ≤ ricciTensor (Diffeomorph.pullbackMetricCross (S₁.metric a) Phi.symm) x v v
     rw [zero_mul, ricciTensor_cross]
     simpa only [zero_mul] using hRic (Phi.symm x) (mfderiv J I Phi.symm x v)
   have he := forward_unique_on_slab_of_ricci_nonnegative_of_innerProductSpace
@@ -469,9 +469,9 @@ theorem forward_unique_on_slab_of_ricci_nonnegative
   intro t ht
   have h := congrArg (fun g => Diffeomorph.pullbackMetricCross g Phi) (he t ht)
   change Diffeomorph.pullbackMetricCross
-      (Diffeomorph.pullbackMetricCross (S₁.base.metric t) Phi.symm) Phi =
+      (Diffeomorph.pullbackMetricCross (S₁.metric t) Phi.symm) Phi =
     Diffeomorph.pullbackMetricCross
-      (Diffeomorph.pullbackMetricCross (S₂.base.metric t) Phi.symm) Phi at h
+      (Diffeomorph.pullbackMetricCross (S₂.metric t) Phi.symm) Phi at h
   simpa only [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
     Diffeomorph.pullbackMetricCross_refl] using h
 

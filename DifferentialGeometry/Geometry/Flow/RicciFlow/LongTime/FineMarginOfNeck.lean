@@ -155,7 +155,7 @@ theorem frequently_neck_free (D : E.BufferedFootprintData p q ηout C1' C2 m k)
     (h2 : 1000 * C2 ≤ C2out)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
-    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n)) η C1 C2 p,
+    ∃ᶠ n in atTop, ∀ W : SpatialCanonicalWitness (E.incoming.flow.metric (D.v n)) η C1 C2 p,
       ¬ ∃ nn, W.alternative = SpatialCanonicalAlternative.neck nn := by
   have hfine : ηfine < 1 / 11 := by
     have := (hle.trans (neckModelTolerance_le _))

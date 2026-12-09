@@ -70,12 +70,12 @@ theorem volume_mul_exp_le_lintegral_eventRegularizedC1Density
     (T d : ℝ) {v L : ℝ} (hv : 0 < v) (p : Q.Carrier) {U : Set P.Carrier}
     (hU : MeasurableSet U)
     (haccess : ∀ q ∈ U, ∃ A ∈ E.eventRegularizedC1ActionValues G T d v p q, A ≤ L) :
-    riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) U *
+    riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U *
       ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
       ∫⁻ q in U, E.eventRegularizedC1Density G T d v p q
-        ∂riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) := by
-  let μ := riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2))
+        ∂riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) := by
+  let μ := riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2))
   let c := ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
     (3 / 2 : ℝ) * Real.log (4 * Real.pi)))
   have hh : (∫⁻ _q in U, c ∂μ) ≤ ∫⁻ q in U, E.eventRegularizedC1Density G T d v p q ∂μ := by
@@ -115,31 +115,31 @@ include hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_pos_eventRegularizedC1Density_mass_of_survivor_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v L : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v L : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (hcarrier : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hseed : lRegularizedAction S T η 0 v < L) :
     ∃ U : Set P.Carrier, IsOpen U ∧ f (η v) ∈ U ∧ U ⊆ range f ∧
-      0 < riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) U ∧
-      riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) U *
+      0 < riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U ∧
+      riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U *
         ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
           (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
         ∫⁻ q in U, E.eventRegularizedC1Density G T d v (g (η 0)) q
-          ∂riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) := by
+          ∂riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) := by
   obtain ⟨V, hV, hηV, α, hα, hstart, hend, _, hact⟩ :=
     exists_open_endpoint_family_of_lRegularizedAction_lt S hS T (hd.trans hdv) hcarrier η hη hseed
   have hopen : IsOpen (f '' V) := hf.isOpenMap V hV
   refine ⟨f '' V, hopen, ⟨η v, hηV, rfl⟩, image_subset_range _ _, ?_, ?_⟩
   · let _ : (riemannianVolumeMeasure ThreeModel P.Carrier
-        (E.incoming.flow.base.metric (T - v ^ 2))).IsOpenPosMeasure :=
+        (E.incoming.flow.metric (T - v ^ 2))).IsOpenPosMeasure :=
       riemannianVolumeMeasure_isOpenPosMeasure _
     exact hopen.measure_pos _ ⟨_, ⟨η v, hηV, rfl⟩⟩
   · apply E.volume_mul_exp_le_lintegral_eventRegularizedC1Density G T d (hd.trans hdv)
@@ -251,7 +251,7 @@ theorem regularizedC1Density_eq_eventRegularizedC1Density
     (hT : T ∈ H.stageDomain i.succ) (hpast : T - v ^ 2 ∈ H.stageDomain i.castSucc)
     (htimePlus : ∀ t ∈ Icc 0 d,
       T - t ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.succ) b G.lt).carrier)
-    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.base.metric (T - t ^ 2))
+    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.metric (T - t ^ 2))
     (p : (H.stage i.succ).Carrier) (q : (H.stage i.castSucc).Carrier) :
     H.regularizedC1Density i.castSucc i.succ i.castSucc_le_succ T v p q =
       (H.event i).eventRegularizedC1Density G T d v p q := by
@@ -272,14 +272,14 @@ theorem exists_open_pos_regularizedC1Density_mass_of_survivor_seed
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {v L : ℝ} (hv : 0 < v)
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hcarrier : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hseed : lRegularizedAction S T η 0 v < L) :
     ∃ U : Set (H.stage first).Carrier, IsOpen U ∧ f ⟨first, le_rfl, hle⟩ (η v) ∈ U ∧

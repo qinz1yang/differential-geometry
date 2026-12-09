@@ -28,32 +28,32 @@ open DifferentialGeometry.Geometry.Neck.NeckFrontierState (region compact nonemp
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+  {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
   (eps C1 C2 t : ℝ) (ι : Type v)
 
 open scoped Classical in
 private theorem canonical_frontier_step
-    (W : NeckFrontierState (S.base.metric t) eps ι)
+    (W : NeckFrontierState (S.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W)))
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (i : ι) (hi : i ∈ (NeckFrontierState.alive W))
-    (witness : CanonicalWitness S eps C1 C2
+    (witness : CanonicalWitness S D eps C1 C2
       ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center, (RecordedNeckSphere.level (NeckFrontierState.sphere W i)))) t)
     (anchor : M) (ha : anchor ∈ (NeckFrontierState.region W))
     (hgap : C2 * S.scalar t anchor <
       S.scalar t ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center, (RecordedNeckSphere.level (NeckFrontierState.sphere W i))))) :
-    ∃ V : NeckFrontierState (S.base.metric t) eps ι,
+    ∃ V : NeckFrontierState (S.metric t) eps ι,
       (NeckFrontierState.region W) ⊆ (NeckFrontierState.region V) ∧ IsConnected (interior (NeckFrontierState.region V)) ∧
-      (OrdinaryNeckMoveAt (S.base.metric t) eps ι W V i ∨
+      (OrdinaryNeckMoveAt (S.metric t) eps ι W V i ∨
         ((NeckFrontierState.alive V) ⊂ (NeckFrontierState.alive W) ∧ (NeckFrontierState.sphere V) = (NeckFrontierState.sphere W))) ∧
-      ((∃ localNeck : LocalNeck S eps
+      ((∃ localNeck : LocalNeck S D eps
           ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
             ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
               RecordedNeckSphere.level (NeckFrontierState.sphere W i))) t witness.domain.carrier,
           witness.alternative = CanonicalAlternative.neck localNeck) ∨
-        ∃ (cap : LocalCap S eps
+        ∃ (cap : LocalCap S D eps
             ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
               ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
                 RecordedNeckSphere.level (NeckFrontierState.sphere W i))) t witness.domain.carrier)
@@ -62,7 +62,7 @@ private theorem canonical_frontier_step
               ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
                 ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
                   RecordedNeckSphere.level (NeckFrontierState.sphere W i)))) ≤
-              Geometry.Metric.metricDistance (S.base.metric t)
+              Geometry.Metric.metricDistance (S.metric t)
                 ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).map
                   ((RecordedNeckSphere.neck (NeckFrontierState.sphere W i)).center,
                     RecordedNeckSphere.level (NeckFrontierState.sphere W i))) z),
@@ -71,7 +71,7 @@ private theorem canonical_frontier_step
             NeckFrontierState.region V = NeckFrontierState.region W ∪ K ∧
             NeckFrontierState.alive V = (NeckFrontierState.alive W).erase i ∧
             K ∩ NeckFrontierState.region W = range (RecordedNeckSphere.map
-              (S.base.metric t) eps (NeckFrontierState.sphere W i))) := by
+              (S.metric t) eps (NeckFrontierState.sphere W i))) := by
   classical
   have hfront : frontier (NeckFrontierState.region W) = ⋃ j ∈ (NeckFrontierState.alive W),
       range (fun z : Sphere 2 => (RecordedNeckSphere.neck (NeckFrontierState.sphere W j)).map (z, (RecordedNeckSphere.level (NeckFrontierState.sphere W j)))) := by
@@ -87,7 +87,7 @@ private theorem canonical_frontier_step
     (NeckFrontierState.compact W) (NeckFrontierState.regular W) hconn hfront anchor ha hgap with hn | hc
   · obtain ⟨localNeck, htag⟩ := hn
     obtain ⟨V, hWV, _, hVI, _, hm | hr⟩ :=
-      NeckFrontierState.exists_step_at_of_neck_central (S.base.metric t) eps ι W i hi
+      NeckFrontierState.exists_step_at_of_neck_central (S.metric t) eps ι W i hi
         heps hepsstep ⟨localNeck.strong.toSpatialNeck⟩
     · rcases hm with ⟨halive, hia, p, nk, P, hsource, hregion, hP0, hP1, hother,
         hinter, hfill, hcontrolled, hband, hpoint, hcentral⟩
@@ -96,7 +96,7 @@ private theorem canonical_frontier_step
         Or.inl ⟨localNeck, htag⟩⟩
     · exact ⟨V, hWV, hVI hconn, Or.inr hr, Or.inl ⟨localNeck, htag⟩⟩
   · obtain ⟨cap, depth, htag, K, hK, _, hKin, _, hinter, hVK, hVI, hVR, hVF, _, _, _, _, _⟩ := hc
-    let V : NeckFrontierState (S.base.metric t) eps ι :=
+    let V : NeckFrontierState (S.metric t) eps ι :=
       NeckFrontierState.mk ((NeckFrontierState.region W) ∪ K) hVK
         ((NeckFrontierState.nonempty W).mono subset_union_left) hVR
         ((NeckFrontierState.alive W).erase i) (NeckFrontierState.sphere W)
@@ -108,17 +108,17 @@ private theorem canonical_frontier_step
     simpa only [RecordedNeckSphere.range_map] using hinter
 
 private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
-    (W₀ : NeckFrontierState (S.base.metric t) eps ι) (schedule : ℕ → ι)
+    (W₀ : NeckFrontierState (S.metric t) eps ι) (schedule : ℕ → ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
     (hcanonical : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
-      Nonempty (CanonicalWitness S eps C1 C2 x t))
+      Nonempty (CanonicalWitness S D eps C1 C2 x t))
     (hgap : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
       C2 * S.scalar t anchor < S.scalar t x) :
-    ∃ (seq : ℕ → NeckFrontierState (S.base.metric t) eps ι) (selected : ℕ → ι),
+    ∃ (seq : ℕ → NeckFrontierState (S.metric t) eps ι) (selected : ℕ → ι),
       seq 0 = W₀ ∧ Monotone (fun n => NeckFrontierState.region (seq n)) ∧
       Antitone (fun n => NeckFrontierState.alive (seq n)) ∧
       (∀ n, IsPreconnected (interior (NeckFrontierState.region (seq n))) ∧
@@ -127,26 +127,26 @@ private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
           C2 * S.scalar t anchor < S.scalar t x) ∧
       (∀ n, selected n ∈ NeckFrontierState.alive (seq n)) ∧
       (∀ n, schedule n ∈ NeckFrontierState.alive (seq n) → selected n = schedule n) ∧
-      (∀ n, OrdinaryNeckMoveAt (S.base.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
+      (∀ n, OrdinaryNeckMoveAt (S.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
         (NeckFrontierState.alive (seq (n + 1)) ⊂ NeckFrontierState.alive (seq n) ∧
           NeckFrontierState.sphere (seq (n + 1)) = NeckFrontierState.sphere (seq n))) ∧
       ∃ N : ℕ, ∀ n, N ≤ n →
-        OrdinaryNeckMoveAt (S.base.metric t) eps ι (seq n) (seq (n + 1)) (selected n) := by
+        OrdinaryNeckMoveAt (S.metric t) eps ι (seq n) (seq (n + 1)) (selected n) := by
   classical
-  let State := {W : NeckFrontierState (S.base.metric t) eps ι //
+  let State := {W : NeckFrontierState (S.metric t) eps ι //
     NeckFrontierState.region W₀ ⊆ NeckFrontierState.region W ∧
       IsPreconnected (interior (NeckFrontierState.region W))}
   let pick (n : ℕ) (W : State) : ι :=
     if schedule n ∈ NeckFrontierState.alive W.val then schedule n
-    else (NeckFrontierState.alive_nonempty (S.base.metric t) eps ι W.val).choose
+    else (NeckFrontierState.alive_nonempty (S.metric t) eps ι W.val).choose
   have hpick (n : ℕ) (W : State) : pick n W ∈ NeckFrontierState.alive W.val := by
     dsimp only [pick]
     split
     · assumption
-    · exact (NeckFrontierState.alive_nonempty (S.base.metric t) eps ι W.val).choose_spec
+    · exact (NeckFrontierState.alive_nonempty (S.metric t) eps ι W.val).choose_spec
   have hnext (n : ℕ) (W : State) : ∃ V : State,
       NeckFrontierState.region W.val ⊆ NeckFrontierState.region V.val ∧
-      (OrdinaryNeckMoveAt (S.base.metric t) eps ι W.val V.val (pick n W) ∨
+      (OrdinaryNeckMoveAt (S.metric t) eps ι W.val V.val (pick n W) ∨
         (NeckFrontierState.alive V.val ⊂ NeckFrontierState.alive W.val ∧
           NeckFrontierState.sphere V.val = NeckFrontierState.sphere W.val)) := by
     let f := NeckFrontierState.sphere W.val (pick n W)
@@ -172,7 +172,7 @@ private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
   let selected (n : ℕ) := pick n (states n)
   have hmono : Monotone (fun n => NeckFrontierState.region (seq n)) :=
     monotone_nat_of_le_succ (fun n => (hnext n (states n)).1)
-  have hsteps (n : ℕ) : OrdinaryNeckMoveAt (S.base.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
+  have hsteps (n : ℕ) : OrdinaryNeckMoveAt (S.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
       (NeckFrontierState.alive (seq (n + 1)) ⊂ NeckFrontierState.alive (seq n) ∧
         NeckFrontierState.sphere (seq (n + 1)) = NeckFrontierState.sphere (seq n)) :=
     (hnext n (states n)).2
@@ -193,51 +193,51 @@ private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
     exact ite_eq_left hn
 
 private theorem canonical_frontier_process [NoncompactSpace M]
-    (W₀ : NeckFrontierState (S.base.metric t) eps ι)
+    (W₀ : NeckFrontierState (S.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
     (hcanonical : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
-      Nonempty (CanonicalWitness S eps C1 C2 x t))
+      Nonempty (CanonicalWitness S D eps C1 C2 x t))
     (hgap : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
       C2 * S.scalar t anchor < S.scalar t x) :
-    ∃ seq : ℕ → NeckFrontierState (S.base.metric t) eps ι,
+    ∃ seq : ℕ → NeckFrontierState (S.metric t) eps ι,
       seq 0 = W₀ ∧ Monotone (fun n => NeckFrontierState.region (seq n)) ∧
       Antitone (fun n => NeckFrontierState.alive (seq n)) ∧
       (∀ n, IsPreconnected (interior (NeckFrontierState.region (seq n))) ∧
         anchor ∈ NeckFrontierState.region (seq n) ∧
         ∀ x ∉ interior (NeckFrontierState.region (seq n)),
           C2 * S.scalar t anchor < S.scalar t x) ∧
-      (∀ n, OrdinaryNeckMove (S.base.metric t) eps ι (seq n) (seq (n + 1)) ∨
+      (∀ n, OrdinaryNeckMove (S.metric t) eps ι (seq n) (seq (n + 1)) ∨
         (NeckFrontierState.alive (seq (n + 1)) ⊂ NeckFrontierState.alive (seq n) ∧
           NeckFrontierState.sphere (seq (n + 1)) = NeckFrontierState.sphere (seq n))) ∧
       ∃ N : ℕ, ∀ n, N ≤ n →
-        OrdinaryNeckMove (S.base.metric t) eps ι (seq n) (seq (n + 1)) := by
+        OrdinaryNeckMove (S.metric t) eps ι (seq n) (seq (n + 1)) := by
   classical
-  let i := (NeckFrontierState.alive_nonempty (S.base.metric t) eps ι W₀).choose
+  let i := (NeckFrontierState.alive_nonempty (S.metric t) eps ι W₀).choose
   obtain ⟨seq, selected, hzero, hmono, hanti, hinv, _, _, hsteps, N, hN⟩ :=
     canonical_scheduled_frontier_process S eps C1 C2 t ι W₀ (fun _ => i)
       hconn heps hepsstep hepscap anchor ha hcanonical hgap
-  have hordinary {W V : NeckFrontierState (S.base.metric t) eps ι} {j : ι}
-      (h : OrdinaryNeckMoveAt (S.base.metric t) eps ι W V j) :
-      OrdinaryNeckMove (S.base.metric t) eps ι W V := ⟨h.1, j, h.2⟩
+  have hordinary {W V : NeckFrontierState (S.metric t) eps ι} {j : ι}
+      (h : OrdinaryNeckMoveAt (S.metric t) eps ι W V j) :
+      OrdinaryNeckMove (S.metric t) eps ι W V := ⟨h.1, j, h.2⟩
   exact ⟨seq, hzero, hmono, hanti, hinv,
     fun n => (hsteps n).imp_left hordinary, N, fun n hn => hordinary (hN n hn)⟩
 
 private theorem canonical_fair_frontier_process [NoncompactSpace M]
-    (W₀ : NeckFrontierState (S.base.metric t) eps ι)
+    (W₀ : NeckFrontierState (S.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
     (hcanonical : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
-      Nonempty (CanonicalWitness S eps C1 C2 x t))
+      Nonempty (CanonicalWitness S D eps C1 C2 x t))
     (hgap : ∀ x : M, x ∉ interior (NeckFrontierState.region W₀) →
       C2 * S.scalar t anchor < S.scalar t x) :
-    ∃ (seq : ℕ → NeckFrontierState (S.base.metric t) eps ι) (selected : ℕ → ι),
+    ∃ (seq : ℕ → NeckFrontierState (S.metric t) eps ι) (selected : ℕ → ι),
       seq 0 = W₀ ∧ Monotone (fun n => NeckFrontierState.region (seq n)) ∧
       Antitone (fun n => NeckFrontierState.alive (seq n)) ∧
       (∀ n, IsPreconnected (interior (NeckFrontierState.region (seq n))) ∧
@@ -245,18 +245,18 @@ private theorem canonical_fair_frontier_process [NoncompactSpace M]
         ∀ x ∉ interior (NeckFrontierState.region (seq n)),
           C2 * S.scalar t anchor < S.scalar t x) ∧
       (∀ n, selected n ∈ NeckFrontierState.alive (seq n)) ∧
-      (∀ n, OrdinaryNeckMoveAt (S.base.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
+      (∀ n, OrdinaryNeckMoveAt (S.metric t) eps ι (seq n) (seq (n + 1)) (selected n) ∨
         (NeckFrontierState.alive (seq (n + 1)) ⊂ NeckFrontierState.alive (seq n) ∧
           NeckFrontierState.sphere (seq (n + 1)) = NeckFrontierState.sphere (seq n))) ∧
       ∃ N : ℕ, (NeckFrontierState.alive (seq N)).Nonempty ∧
         (∀ n, N ≤ n → NeckFrontierState.alive (seq n) = NeckFrontierState.alive (seq N)) ∧
         (∀ n, N ≤ n →
-          OrdinaryNeckMoveAt (S.base.metric t) eps ι (seq n) (seq (n + 1)) (selected n)) ∧
+          OrdinaryNeckMoveAt (S.metric t) eps ι (seq n) (seq (n + 1)) (selected n)) ∧
         ∀ i ∈ NeckFrontierState.alive (seq N), {n | selected n = i}.Infinite := by
   classical
   obtain ⟨schedule, _, hfair⟩ :=
     (NeckFrontierState.alive W₀).finite_toSet.countable.exists_sequence_cofinal_fibers
-      (NeckFrontierState.alive_nonempty (S.base.metric t) eps ι W₀)
+      (NeckFrontierState.alive_nonempty (S.metric t) eps ι W₀)
   obtain ⟨seq, selected, hzero, hmono, hanti, hinv, hselected, hschedule, hsteps, N, hN⟩ :=
     canonical_scheduled_frontier_process S eps C1 C2 t ι W₀ schedule
       hconn heps hepsstep hepscap anchor ha hcanonical hgap
@@ -266,7 +266,7 @@ private theorem canonical_fair_frontier_process [NoncompactSpace M]
     | base => rfl
     | succ n hn ih => exact (hN n hn).1.trans ih
   refine ⟨seq, selected, hzero, hmono, hanti, hinv, hselected, hsteps, N,
-    NeckFrontierState.alive_nonempty (S.base.metric t) eps ι (seq N), hstable, hN, ?_⟩
+    NeckFrontierState.alive_nonempty (S.metric t) eps ι (seq N), hstable, hN, ?_⟩
   intro i hi
   apply Set.infinite_of_forall_exists_gt
   intro a
@@ -283,17 +283,17 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
         [SigmaCompactSpace M] (D : RealTimeInterval)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ) (W : Set M),
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
         IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
         ∀ (ι : Type v) [Finite ι] (point : ι → M)
-          (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ),
+          (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ),
           (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint
             (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
           frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ anchor ∈ W,
-            (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S eps C1 C2 x t)) →
+            (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S D eps C1 C2 x t)) →
             (∀ x : M, x ∉ interior W → C2 * S.scalar t anchor < S.scalar t x) →
             (∀ B : ℝ, IsCompact {x : M | S.scalar t x ≤ B}) →
             ∃ (i : ι) (Θ : Geometry.Neck.Cylinder → M),
@@ -308,7 +308,7 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
               (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ (z, s.val))) ∧
-              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p)
+              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
                 (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => (neck i).map (z, level i)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
@@ -327,10 +327,10 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
   intro eps heps M _ _ _ _ _ _ _ D S C1 C2 t W hW hreg hconn ι _ point neck level
     hlevel hpair hfront anchor ha hcanonical hgap hcompact
   let _ : Fintype ι := Fintype.ofFinite ι
-  let sphere : ι → RecordedNeckSphere (S.base.metric t) eps := fun i =>
+  let sphere : ι → RecordedNeckSphere (S.metric t) eps := fun i =>
     RecordedNeckSphere.mk (point i) (neck i) (level i) (hlevel i)
       (Diffeomorph.refl SphereModel (Sphere 2) ∞)
-  let W₀ : NeckFrontierState (S.base.metric t) eps ι :=
+  let W₀ : NeckFrontierState (S.metric t) eps ι :=
     NeckFrontierState.mk W hW ⟨anchor, ha⟩ hreg Finset.univ sphere
       (by
         change frontier W = ⋃ i ∈ Finset.univ, range (fun q => (neck i).map (q, level i))
@@ -344,7 +344,7 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
       (heps.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hrec.trans (by norm_num)) anchor ha hcanonical hgap
   obtain ⟨i, _, Θ, hsm, hinj, hproper, hembed, hinter, hbase, hdiverge, hfirst⟩ :=
-    NeckFrontierState.exists_proper_end_of_process (S.base.metric t) eps ι W₀ hrec hcompact
+    NeckFrontierState.exists_proper_end_of_process (S.metric t) eps ι W₀ hrec hcompact
       seq hseq0 hmono hanti hsteps N hN
   exact ⟨i, Θ, hsm, hinj, hproper, hembed, hinter, hbase, hdiverge, hfirst⟩
 
@@ -354,15 +354,15 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
           [SigmaCompactSpace M] (D : RealTimeInterval)
-          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ) (W : Set M),
+          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
           IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
-          ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i))
+          ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
           frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ anchor ∈ W,
-          (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S eps C1 C2 x t)) →
+          (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S D eps C1 C2 x t)) →
           (∀ x : M, x ∉ interior W → C2 * S.scalar t anchor < S.scalar t x) →
           (∀ B : ℝ, IsCompact {x : M | S.scalar t x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Geometry.Neck.Cylinder → M),
@@ -378,7 +378,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ i (z, s.val))) ∧
-              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p)
+              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
                 (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
@@ -400,10 +400,10 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
   intro eps heps M _ _ _ _ _ _ _ D S C1 C2 t W hW hreg hconn ι _ point neck level
     hlevel hpair hfront anchor ha hcanonical hgap hcompact
   let _ : Fintype ι := Fintype.ofFinite ι
-  let sphere : ι → RecordedNeckSphere (S.base.metric t) eps := fun i =>
+  let sphere : ι → RecordedNeckSphere (S.metric t) eps := fun i =>
     RecordedNeckSphere.mk (point i) (neck i) (level i) (hlevel i)
       (Diffeomorph.refl SphereModel (Sphere 2) ∞)
-  let W₀ : NeckFrontierState (S.base.metric t) eps ι :=
+  let W₀ : NeckFrontierState (S.metric t) eps ι :=
     NeckFrontierState.mk W hW ⟨anchor, ha⟩ hreg Finset.univ sphere
       (by
         change frontier W = ⋃ i ∈ Finset.univ, range (fun q => (neck i).map (q, level i))
@@ -417,15 +417,15 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
       (heps.trans ((min_le_right _ _).trans (min_le_left _ _)))
       (hrec.trans (by norm_num)) anchor ha hcanonical hgap
   obtain ⟨T, hsub, halive, hspheres, hconnect, Θ, hends, hdisjoint, hfull, _⟩ :=
-    NeckFrontierState.exists_saved_end_family_of_fair_process (S.base.metric t) eps ι W₀
+    NeckFrontierState.exists_saved_end_family_of_fair_process (S.metric t) eps ι W₀
       hrec hcompact seq selected hzero hmono hanti hselected hsteps N hne hstable hN hfair
   let Ind := {i // i ∈ (NeckFrontierState.alive T)}
   let _ : Fintype Ind := (NeckFrontierState.alive T).fintypeCoeSort
   let e : Ind ≃ Fin (Fintype.card Ind) := Fintype.equivFin Ind
   let ends (i : Fin (Fintype.card Ind)) := Θ (e.symm i)
-  have hneI : Nonempty Ind := (NeckFrontierState.alive_nonempty (S.base.metric t) eps ι T).to_subtype
+  have hneI : Nonempty Ind := (NeckFrontierState.alive_nonempty (S.metric t) eps ι T).to_subtype
   let _ : Nonempty Ind := hneI
-  have hbase (i : Ind) : range (fun z => Θ i (z, 0)) = range (RecordedNeckSphere.map (S.base.metric t) eps (NeckFrontierState.sphere T i.val)) := by
+  have hbase (i : Ind) : range (fun z => Θ i (z, 0)) = range (RecordedNeckSphere.map (S.metric t) eps (NeckFrontierState.sphere T i.val)) := by
     rw [hspheres]
     exact congrArg range (funext (hends i).2.2.2.2.2.1)
   have hindices : (⋃ i : Fin (Fintype.card Ind), ends i '' (univ ×ˢ Ici (0 : ℝ))) =
@@ -457,7 +457,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
     refine ⟨hsm, hinj, hp, he, hi.trans (by rw [hspheres] at hbase; exact (hbase _).symm),
       hd, p, nk, P, ?_,
       hsource, hfirst, hcontrolled⟩
-    have hbaseS : range (fun z => Θ (e.symm i) (z, 0)) = range (RecordedNeckSphere.map (S.base.metric t) eps (NeckFrontierState.sphere W₀ (e.symm i).val)) := by
+    have hbaseS : range (fun z => Θ (e.symm i) (z, 0)) = range (RecordedNeckSphere.map (S.metric t) eps (NeckFrontierState.sphere W₀ (e.symm i).val)) := by
       simpa only [hspheres] using hbase (e.symm i)
     exact hbaseS.symm ▸ hpoint
   · intro i j hij
@@ -474,7 +474,7 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
       exact hxi
     · intro hx
       obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
-      rw [show range (fun z => ends i (z, 0)) = range (RecordedNeckSphere.map (S.base.metric t) eps (NeckFrontierState.sphere T (e.symm i).val)) from
+      rw [show range (fun z => ends i (z, 0)) = range (RecordedNeckSphere.map (S.metric t) eps (NeckFrontierState.sphere T (e.symm i).val)) from
         hbase (e.symm i)] at hxi
       exact mem_iUnion₂.mpr ⟨(e.symm i).val, (e.symm i).property, hxi⟩
   · rw [hindices]
@@ -503,15 +503,15 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
           [SigmaCompactSpace M] (D : Geometry.Curvature.RealTimeInterval)
-          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ) (W : Set M),
+          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ) (W : Set M),
           IsCompact W → closure (interior W) = W → IsPreconnected (interior W) →
-          ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i))
+          ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
           Pairwise (fun i j => Disjoint (range (fun q => (neck i).map (q, level i)))
             (range (fun q => (neck j).map (q, level j)))) →
           frontier W = ⋃ i, range (fun q => (neck i).map (q, level i)) →
           ∀ anchor ∈ W,
-          (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S eps C1 C2 x t)) →
+          (∀ x : M, x ∉ interior W → Nonempty (CanonicalWitness S D eps C1 C2 x t)) →
           (∀ x : M, x ∉ interior W → C2 * S.scalar t anchor < S.scalar t x) →
           (∀ B : ℝ, IsCompact {x : M | S.scalar t x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (origin : Fin m → ι) (Θ : Fin m → Geometry.Neck.Cylinder → M)
@@ -530,7 +530,7 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (s : ℝ≥0),
                 T ≤ s → B < S.scalar t (Θ i (z, s.val))) ∧
-              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p)
+              ∃ (p : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
                 (P : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
@@ -570,7 +570,7 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesse
     hproduce eps heps M D S C1 C2 t W hW hreg hconn ι point neck level hlevel hpair
       hfront anchor ha hcanonical hgap hscalar
   obtain ⟨charts, collar, hends', hcharts, hcollar⟩ :=
-    exists_smooth_saved_end_charts (S.base.metric t) eps K m Θ hKreg hends hdisjoint hfrontK
+    exists_smooth_saved_end_charts (S.metric t) eps K m Θ hKreg hends hdisjoint hfrontK
   exact ⟨K, m, origin, Θ, charts, collar, hWK, hK, hKconn, hKreg, hm, horigin,
     hfrontW, hzero, hends', hdisjoint, hfrontK, hcover, hcharts, hcollar⟩
 

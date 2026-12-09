@@ -29,18 +29,18 @@ omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedSpeedSq_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) : 0 ≤ lRegularizedSpeedSq S T alpha s := by
   unfold lRegularizedSpeedSq
   by_cases hzero : lVelocity (I := I) alpha s = 0
   · rw [hzero]
     simp
-  · exact ((S.base.metric (T - s ^ 2)).pos (alpha s) _ hzero).le
+  · exact ((S.metric (T - s ^ 2)).pos (alpha s) _ hzero).le
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_add
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b c : Real)
     (hab : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hbc : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume b c) :
@@ -51,7 +51,7 @@ theorem lRegularizedAction_add
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_sum
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) {t : ℕ → Real} {n : ℕ}
     (hint : ∀ k < n,
       IntervalIntegrable (lRegularizedLagrangian S T alpha) volume (t k) (t (k + 1))) :
@@ -62,7 +62,7 @@ theorem lRegularizedAction_sum
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_congr
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha beta : Real → M) (a b : Real)
     (h : Set.EqOn alpha beta (Set.uIoo a b)) :
     lRegularizedAction S T alpha a b = lRegularizedAction S T beta a b := by
@@ -91,7 +91,7 @@ theorem lRegularizedAction_congr
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_const
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (a b : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (a b : ℝ) :
     lRegularizedAction S T (fun _ => p) a b =
       ∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) p := by
   have hv (s : ℝ) : lVelocity (I := I) (fun _ : ℝ => p) s = 0 := by

@@ -30,7 +30,7 @@ theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_a
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
@@ -110,7 +110,7 @@ theorem RetainedCoreHistory.normalized_incomingFootprint_volume_ball_ge_of_teste
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
@@ -197,7 +197,7 @@ theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_r
     ∀ (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     , H.horizon < s → ∀ (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)

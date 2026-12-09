@@ -143,12 +143,13 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hKL70 : ∃ (Dcap : ℝ → ℝ) (hD : ∀ A : ℝ, StandardCap.transitionEnd < Dcap A),
       ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
@@ -185,13 +186,15 @@ theorem exists_lateCutFamily_of_model_families_and_cap_windows {P : OrientedThre
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
               ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionOn (I := ThreeModel) (M := U)
-                    (RealTimeInterval.closed
+                  (S : SolutionFamily (I := ThreeModel) (M := U)),
+                  IsSolutionOn S (RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
-                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-                  IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
+                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                      ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
+                      (sub_le_self _ (inv_nonneg.mpr
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
       False)
     (hZT : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 → StandardCap.transitionEnd + 3 < Dcap →
       ∃ (b T a τ C ε₀ : ℝ), 0 < b ∧ 0 < a ∧ 0 < τ ∧ 0 < C ∧ 0 < ε₀ ∧

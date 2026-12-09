@@ -31,12 +31,12 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
     (p q x : F.M) {tau A D : ℝ} (htau : 0 < tau) (hD : 0 ≤ D)
     (hbase : redLength F.S 0 p q tau ≤ A)
     (hdist : riemannianEDistOf
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) q x ≤
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) q x ≤
       ENNReal.ofReal D) (m : ℕ) :
     let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
       (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2)
     curvDerivNorm (I := I) m
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) x ≤
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) x ≤
       shiLocalUniformBound (Module.finrank ℝ E) m K (Real.sqrt K) * K := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
@@ -45,7 +45,7 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by decide : 0 < 4) (F.S.base.rm04 t z) hz⟩
+      (F.S.metric t) z (by decide : 0 < 4) (F.S.rm04 t z) hz⟩
   let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
     (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2)
   have hK : 0 < K := by dsimp only [K]; positivity
@@ -53,9 +53,9 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
     change -2 * tau ≤ 0
     nlinarith
   let J := RealTimeInterval.closedOpen (-1) (3 / 2) (by norm_num : (-1 : ℝ) < 3 / 2)
-  let S : SolutionOn (I := I) (M := F.M) J :=
-    (parabolicSolution F.S (-2 * tau) tau⁻¹ (inv_pos.mpr htau) hstart).timeRestrict J
-  have hS : IsSolutionOn S := by
+  let S : SolutionFamily (I := I) (M := F.M) :=
+    (parabolicSolution F.S (-2 * tau) tau⁻¹ (inv_pos.mpr htau))
+  have hS : IsSolutionOn S J := by
     apply isSolutionOn_timeRestrict
       (parabolicSolution_isSolutionOn F.S F.isSolution (-2 * tau) tau⁻¹
         (inv_pos.mpr htau) hstart)
@@ -69,35 +69,35 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
       change -2 * tau + s / tau⁻¹ < 0
       rw [div_inv_eq_mul]
       nlinarith [hs.2]
-  have hmetric (s : ℝ) : S.base.metric s =
-      scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (tau * (s - 2))) := by
-    change scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-2 * tau + s / tau⁻¹)) = _
+  have hmetric (s : ℝ) : S.metric s =
+      scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (tau * (s - 2))) := by
+    change scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-2 * tau + s / tau⁻¹)) = _
     congr 2
     rw [div_inv_eq_mul]
     ring
-  have hmetricOne : S.base.metric 1 =
-      scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau)) := by
+  have hmetricOne : S.metric 1 =
+      scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau)) := by
     rw [hmetric]
     congr 2
     ring
-  have hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := I) (S.metric 0) := by
     rw [hmetric]
     apply RiemannianMetricComplete.of_lower
-      (g := F.S.base.metric (tau * (0 - 2)))
+      (g := F.S.metric (tau * (0 - 2)))
       ⟨hF.complete _ (by change tau * (0 - 2) ≤ 0; nlinarith)⟩
       (inv_pos.mpr htau)
     intro y v
     exact le_rfl
-  have hball : IsCompact {y : F.M | riemannianEDistOf (S.base.metric 0) x y ≤
+  have hball : IsCompact {y : F.M | riemannianEDistOf (S.metric 0) x y ≤
       ENNReal.ofReal (Real.sqrt K / Real.sqrt K)} := by
     exact hcomplete.closedEBall_isCompact x _
   have hcurv : ∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ y : F.M,
-      riemannianEDistOf (S.base.metric 0) x y ≤
+      riemannianEDistOf (S.metric 0) x y ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K) →
       nablaKRm04NormSqIntrinsic S 0 s y ≤ K ^ 2 := by
     intro s hs y hy
     have hxy : riemannianEDistOf
-        (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) x y ≤
+        (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) x y ≤
         ENNReal.ofReal 1 := by
       rw [div_self (ne_of_gt (Real.sqrt_pos.mpr hK))] at hy
       refine le_trans ?_ hy
@@ -109,7 +109,7 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
         (by change tau * (0 - 2) ≤ 0; nlinarith)
         (neg_nonpos.mpr htau.le) (by nlinarith)
     have hqy : riemannianEDistOf
-        (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) q y ≤
+        (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) q y ≤
         ENNReal.ofReal (D + 1) := by
       calc
         _ ≤ riemannianEDistOf _ q x + riemannianEDistOf _ x y :=
@@ -123,8 +123,8 @@ theorem curvDerivNorm_le_of_rescaled_distance_le
       apply le_trans ?_ (show (Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2) ≤ K by dsimp only [K]; linarith)
       rw [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero]
-      change Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric s) y 4
-        (metricRm04At (S.base.metric s) y)) ≤ _
+      change Real.sqrt (Tensor0SBundle.normSq0S (S.metric s) y 4
+        (metricRm04At (S.metric s) y)) ≤ _
       rw [hmetric]
       exact hbound
     nlinarith [Real.sq_sqrt (nablaKRm04NormSqIntrinsic_nonneg S 0 s y),

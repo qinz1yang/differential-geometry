@@ -46,11 +46,11 @@ namespace Perelman
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 def parabolicBall
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
-    FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s where
+    FlowMetricBall (parabolicSolution (I := I) S tau R hR) s where
   center := B.center
   radius := Real.sqrt R * B.radius
   radius_pos := mul_pos (Real.sqrt_pos.2 hR) B.radius_pos
@@ -58,7 +58,7 @@ def parabolicBall
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem parabolicBall_setAt
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -67,12 +67,12 @@ theorem parabolicBall_setAt
       B.setAt (parabolicTime tau R q) := by
   simpa only [FlowMetricBall.setAt, parabolicBall, parabolicSolution_metric] using
     (_root_.DifferentialGeometry.edistBall_scale (I := I) R hR
-      (S.base.metric (parabolicTime tau R q)) B.center B.radius)
+      (S.metric (parabolicTime tau R q)) B.center B.radius)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem parabolicBall_set
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
@@ -83,7 +83,7 @@ theorem parabolicBall_set
 
 omit [CompleteSpace E] in
 theorem parabolicBall_volume
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
@@ -93,20 +93,20 @@ theorem parabolicBall_volume
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
         (I := I) (M := M)
         (scaleMetric (I := I) R hR
-          (S.base.metric (parabolicTime tau R (s : Real))))
+          (S.metric (parabolicTime tau R (s : Real))))
         (parabolicBall S tau R hR htau s B).set =
       ENNReal.ofReal (Real.sqrt R) ^ Module.finrank Real E *
         DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
           (I := I) (M := M)
-          (S.base.metric (parabolicTime tau R (s : Real))) B.set
+          (S.metric (parabolicTime tau R (s : Real))) B.set
   rw [parabolicBall_set (I := I) S tau R hR htau s B]
   exact DifferentialGeometry.Integral.Measure.volume_scale_apply
     (I := I) (M := M) R hR
-      (S.base.metric (parabolicTime tau R (s : Real))) B.set
+      (S.metric (parabolicTime tau R (s : Real))) B.set
 
 omit [CompleteSpace E] in
 theorem parabolicBall_kappa
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -151,7 +151,7 @@ theorem parabolicTime_mapsTo_Icc
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBall_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -183,23 +183,23 @@ theorem parabolicBall_rm
       (Real.sqrt R * B.radius) ^ 4 *
           (R⁻¹ ^ 2 *
             Tensor0SBundle.normSq0S (I := I)
-              (S.base.metric (parabolicTime tau R q)) x 4
-              (S.base.rm04 (parabolicTime tau R q) x)) =
+              (S.metric (parabolicTime tau R q)) x 4
+              (S.rm04 (parabolicTime tau R q) x)) =
           ((Real.sqrt R * B.radius) ^ 4 * R⁻¹ ^ 2) *
             Tensor0SBundle.normSq0S (I := I)
-              (S.base.metric (parabolicTime tau R q)) x 4
-              (S.base.rm04 (parabolicTime tau R q) x) := by ring
+              (S.metric (parabolicTime tau R q)) x 4
+              (S.rm04 (parabolicTime tau R q) x) := by ring
       _ = B.radius ^ 4 *
             Tensor0SBundle.normSq0S (I := I)
-              (S.base.metric (parabolicTime tau R q)) x 4
-              (S.base.rm04 (parabolicTime tau R q) x) := by rw [hscale]
+              (S.metric (parabolicTime tau R q)) x 4
+              (S.rm04 (parabolicTime tau R q) x) := by rw [hscale]
       _ ≤ 1 := hold
 
 def backBall
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s) :
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s) :
     FlowMetricBall S (parabolicFlowTime tau R htau s) where
   center := B.center
   radius := B.radius / Real.sqrt R
@@ -208,10 +208,10 @@ def backBall
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem parabolicBall_back
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s) :
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s) :
     parabolicBall S tau R hR htau s (backBall S tau R hR htau s B) = B := by
   cases B with
   | mk center radius radius_pos =>
@@ -222,10 +222,10 @@ theorem parabolicBall_back
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem backBall_setAt
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (q : Real) :
     (backBall S tau R hR htau s B).setAt (parabolicTime tau R q) =
       B.setAt q := by
@@ -236,10 +236,10 @@ theorem backBall_setAt
 
 omit [CompleteSpace E] in
 theorem backBall_volume
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s) :
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s) :
     B.volume = ENNReal.ofReal (Real.sqrt R) ^ Module.finrank Real E *
       (backBall S tau R hR htau s B).volume := by
   have h := parabolicBall_volume (I := I) S tau R hR htau s
@@ -249,10 +249,10 @@ theorem backBall_volume
 
 omit [CompleteSpace E] in
 theorem backBall_kappa
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (kappa : Real) (hB : B.IsKappaNoncollapsed kappa) :
     (backBall S tau R hR htau s B).IsKappaNoncollapsed kappa := by
   refine ⟨hB.1, ?_⟩
@@ -302,10 +302,10 @@ theorem parabolicBackward_mapsTo_Icc
 
 omit [SigmaCompactSpace M] in
 theorem backBall_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (hB : B.IsRmControlled) :
     (backBall S tau R hR htau s B).IsRmControlled := by
   rcases hB with ⟨hwindow, hcurv⟩
@@ -330,8 +330,8 @@ theorem backBall_rm
     unfold FlowMetricBall.rmNormSq at hold ⊢
     rw [parabolicRmNormSq, parabolicTime_back (ne_of_gt hR)] at hold
     change (B.radius / Real.sqrt R) ^ 4 *
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric q) x 4
-        (S.base.rm04 q x) ≤ 1
+      Tensor0SBundle.normSq0S (I := I) (S.metric q) x 4
+        (S.rm04 q x) ≤ 1
     have hscale :
         (B.radius / Real.sqrt R) ^ 4 = B.radius ^ 4 * R⁻¹ ^ 2 := by
       rw [div_pow]
@@ -346,7 +346,7 @@ theorem backBall_rm
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem backBall_parabolic
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
@@ -359,7 +359,7 @@ theorem backBall_parabolic
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBall_rm_iff
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s)) :
@@ -374,7 +374,7 @@ theorem parabolicBall_rm_iff
 
 omit [CompleteSpace E] in
 theorem parabolicBall_kappa_iff
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -390,12 +390,12 @@ theorem parabolicBall_kappa_iff
   · exact parabolicBall_kappa (I := I) S tau R hR htau s B kappa
 
 theorem parabolic_noncollapse
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (kappa rho : Real)
-    (hS : KappaNoncollapsedBelowScale S kappa rho) :
+    (hS : KappaNoncollapsedBelowScale S D kappa rho) :
     KappaNoncollapsedBelowScale
-      (parabolicSolution (I := I) S tau R hR htau) kappa
+      (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau) kappa
       (Real.sqrt R * rho) := by
   refine ⟨mul_pos (Real.sqrt_pos.2 hR) hS.1, ?_⟩
   intro s B hscale hRm
@@ -412,10 +412,10 @@ theorem parabolic_noncollapse
   exact hk
 
 theorem parabolic_no_local
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
-    (rho : Real) (hS : NoLocalCollapsing S rho) :
-    NoLocalCollapsing (parabolicSolution (I := I) S tau R hR htau)
+    (rho : Real) (hS : NoLocalCollapsing S D rho) :
+    NoLocalCollapsing (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau)
       (Real.sqrt R * rho) := by
   rcases hS with ⟨kappa, hkappa, hbelow⟩
   exact ⟨kappa, hkappa,

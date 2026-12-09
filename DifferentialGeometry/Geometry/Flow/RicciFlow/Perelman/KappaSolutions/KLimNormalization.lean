@@ -39,12 +39,12 @@ variable {kappa : ℝ}
 private theorem normalized_trace_harnack (hK : KLim kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (s : ℝ) (hs : s ≤ 0) (x : F.M) (V : TangentSpace I x) :
-    let S := curvatureNormalizedSolution F.S t0 Q hQ ht0
+    let S := curvatureNormalizedSolution F.S t0 Q hQ
     0 ≤ derivWithin (fun u : ℝ => S.scalar u x) ancientTimeInterval.carrier s +
-      2 * (S.base.metric s).inner x
+      2 * (S.metric s).inner x
         (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V +
-      2 * metricRicci (I := I) (M := F.M) (S.base.metric s) x (vec2 V V) := by
-  let S := curvatureNormalizedSolution F.S t0 Q hQ ht0
+      2 * metricRicci (I := I) (M := F.M) (S.metric s) x (vec2 V V) := by
+  let S := curvatureNormalizedSolution F.S t0 Q hQ
   have ht0le : t0 ≤ 0 := by simpa only [hK.carrier_eq, Set.mem_Iic] using ht0
   have hmaps : Set.MapsTo (parabolicTime t0 Q) (Set.Iic 0) D.carrier := by
     intro u hu
@@ -61,59 +61,59 @@ private theorem normalized_trace_harnack (hK : KLim kappa F)
       Q⁻¹ * (derivWithin (fun u : ℝ => F.S.scalar u x) D.carrier
         (parabolicTime t0 Q s) * Q⁻¹) := by
     change derivWithin (fun u : ℝ =>
-      (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar u x) (Set.Iic 0) s = _
+      (curvatureNormalizedSolution F.S t0 Q hQ).scalar u x) (Set.Iic 0) s = _
     rw [curvatureNormalizedSolution_scalar]
     exact ((hdSource.comp s htime.hasDerivWithinAt hmaps).const_mul Q⁻¹).derivWithin
       (uniqueDiffOn_Iic 0 s hs)
   have hscalar : S.scalar s = fun y => Q⁻¹ * F.S.scalar (parabolicTime t0 Q s) y := by
-    change (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar s = _
+    change (curvatureNormalizedSolution F.S t0 Q hQ).scalar s = _
     rw [curvatureNormalizedSolution_scalar]
-  have hgradient : (S.base.metric s).inner x
+  have hgradient : (S.metric s).inner x
       (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V =
-      Q⁻¹ * (F.S.base.metric (parabolicTime t0 Q s)).inner x
+      Q⁻¹ * (F.S.metric (parabolicTime t0 Q s)).inner x
         (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
           (F.S.scalar (parabolicTime t0 Q s)) x) V := by
-    change (S.base.metric s).inner x
-      (gradientFun (I := I) (S.base.metric s) (S.scalar s) x) V =
-      Q⁻¹ * (F.S.base.metric (parabolicTime t0 Q s)).inner x
-        (gradientFun (I := I) (F.S.base.metric (parabolicTime t0 Q s))
+    change (S.metric s).inner x
+      (gradientFun (I := I) (S.metric s) (S.scalar s) x) V =
+      Q⁻¹ * (F.S.metric (parabolicTime t0 Q s)).inner x
+        (gradientFun (I := I) (F.S.metric (parabolicTime t0 Q s))
           (F.S.scalar (parabolicTime t0 Q s)) x) V
     rw [inner_gradientFun, inner_gradientFun, hscalar]
     exact mvfderiv_const_mul_apply (I := I) Q⁻¹ V
       ((scalarSmoothOfSolution F.S (parabolicTime t0 Q s)).contMDiffAt.mdifferentiableAt (by simp))
-  have hricci : metricRicci (I := I) (M := F.M) (S.base.metric s) =
-      metricRicci (I := I) (M := F.M) (F.S.base.metric (parabolicTime t0 Q s)) := by
-    change (parabolicSolution F.S t0 Q hQ ht0).base.ricci s =
-      F.S.base.ricci (parabolicTime t0 Q s)
-    exact congrFun (parabolicSolution_ricci F.S t0 Q hQ ht0) s
+  have hricci : metricRicci (I := I) (M := F.M) (S.metric s) =
+      metricRicci (I := I) (M := F.M) (F.S.metric (parabolicTime t0 Q s)) := by
+    change (parabolicSolution F.S t0 Q hQ).ricci s =
+      F.S.ricci (parabolicTime t0 Q s)
+    exact congrFun (parabolicSolution_ricci F.S t0 Q hQ) s
   have htrace := hK.traceHarnack (parabolicTime t0 Q s) hmem x (Q • V)
-  have hinner : (F.S.base.metric (parabolicTime t0 Q s)).inner x
+  have hinner : (F.S.metric (parabolicTime t0 Q s)).inner x
       (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
         (F.S.scalar (parabolicTime t0 Q s)) x) (Q • V) =
-      Q * (F.S.base.metric (parabolicTime t0 Q s)).inner x
+      Q * (F.S.metric (parabolicTime t0 Q s)).inner x
         (gradientAt (I := I) (flowG (I := I) F.S) (parabolicTime t0 Q s)
           (F.S.scalar (parabolicTime t0 Q s)) x) V := by
     rw [map_smul]
     simp only [smul_eq_mul]
   have hricScale : metricRicci (I := I) (M := F.M)
-      (F.S.base.metric (parabolicTime t0 Q s)) x (vec2 (Q • V) (Q • V)) =
+      (F.S.metric (parabolicTime t0 Q s)) x (vec2 (Q • V) (Q • V)) =
       Q ^ 2 * metricRicci (I := I) (M := F.M)
-        (F.S.base.metric (parabolicTime t0 Q s)) x (vec2 V V) := by
+        (F.S.metric (parabolicTime t0 Q s)) x (vec2 V V) := by
     have hvectors : vec2 (I := I) (Q • V) (Q • V) =
         fun j : Fin 2 => Q • vec2 (I := I) V V j := by
       funext j
       fin_cases j <;> rfl
     rw [hvectors]
     have h := (metricRicci (I := I) (M := F.M)
-      (F.S.base.metric (parabolicTime t0 Q s)) x).map_smul_univ
+      (F.S.metric (parabolicTime t0 Q s)) x).map_smul_univ
         (fun _ : Fin 2 => Q) (vec2 (I := I) V V)
     simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] using h
   rw [hinner, hricScale] at htrace
   have hscaled := mul_nonneg (sq_nonneg Q⁻¹) htrace
   change 0 ≤ derivWithin (fun u : ℝ => S.scalar u x) (Set.Iic 0) s +
-    2 * (S.base.metric s).inner x
+    2 * (S.metric s).inner x
       (gradientAt (I := I) (flowG (I := I) S) s (S.scalar s) x) V +
-    2 * metricRicci (I := I) (M := F.M) (S.base.metric s) x (vec2 V V)
+    2 * metricRicci (I := I) (M := F.M) (S.metric s) x (vec2 V V)
   have halgebra (a b c : ℝ) :
       Q⁻¹ * (a * Q⁻¹) + 2 * (Q⁻¹ * b) + 2 * c =
         Q⁻¹ ^ 2 * (a + 2 * (Q * b) + 2 * (Q ^ 2 * c)) := by
@@ -155,9 +155,9 @@ theorem KLim.curvatureRescaledFlow (hK : KLim kappa F)
       traceHarnack := ?_ }
   · intro s hs
     have hsource : RiemannianMetricComplete (I := I)
-        (F.S.base.metric (parabolicTime t0 Q s)) :=
+        (F.S.metric (parabolicTime t0 Q s)) :=
       ⟨hK.complete (parabolicTime t0 Q s) (hmem s hs)⟩
-    exact (curvatureNormalizedSolution_complete F.S t0 Q hQ ht0 s hsource).complete
+    exact (curvatureNormalizedSolution_complete F.S t0 Q hQ s hsource).complete
   · intro s hs
     exact curvatureNormalizedFlow_nonnegativeCurvatureOperator
       F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0 s
@@ -167,7 +167,7 @@ theorem KLim.curvatureRescaledFlow (hK : KLim kappa F)
   · apply pointedFlowNotFlat_of_scalar_ne_zero
       (KappaSolutions.curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq t0 Q hQ ht0 x0)
       (t := 0) (by simp) x0
-    change (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar 0 x0 ≠ 0
+    change (curvatureNormalizedSolution F.S t0 Q hQ).scalar 0 x0 ≠ 0
     rw [curvatureNormalizedSolution_scalar]
     change Q⁻¹ * F.S.scalar (parabolicTime t0 Q 0) x0 ≠ 0
     rw [parabolicTime_zero]

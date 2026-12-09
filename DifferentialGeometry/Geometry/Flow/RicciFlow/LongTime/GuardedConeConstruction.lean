@@ -57,7 +57,7 @@ theorem
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (q Q : ℕ → ℝ) (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
     (hQ : ∀ i, 1 ≤ Q i)
     (Rtop : ∀ i, ((H i).stage (last i)).Carrier → ℝ)
@@ -134,8 +134,7 @@ theorem
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x
                   (phi i)) (R + r))))
-        (S : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))),
+        (S : SolutionFamily (I := ThreeModel) (M := V)),
         (V : Set P.M) ⊆ F.source i ∧
         IsCompact (riemannianClosedBallOf
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
@@ -154,11 +153,11 @@ theorem
             (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x
                 (phi i)) (R + r)) ∘ Ψ =
               (fun z : V => F.map i z.val) ∧
-        IsSolutionOn S ∧
-        S.base.metric 0 = localPullMetric
+        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        S.metric 0 = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
           (fun z : V => F.map i z.val) hFv ∧
-        (∀ t, S.base.metric t = localPullMetric
+        (∀ t, S.metric t = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (gflow (s (phi i) + t / Q
               (phi i)))) Ψ hΨ) ∧
         (∀ (j : Fin (H (phi i)).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi i)),
@@ -188,7 +187,7 @@ theorem
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x
                   (phi i)) (R + r))) ∧
         ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z : V,
-          curvDerivNorm m (S.base.metric t) z ≤ B m := by
+          curvDerivNorm m (S.metric t) z ≤ B m := by
   obtain ⟨R, hR, hRrho, hmaps⟩ :=
     F.exists_eventually_image_compact_subset_inner_ball hrho hradial hcompact hupper hV
   obtain ⟨r, A, θ, hr, hRr, hA, hθ, htime, hbuffer⟩ := hbuffer R hR hRrho
@@ -340,7 +339,7 @@ theorem
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
@@ -558,7 +557,7 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
     rw [hcanonical (j + N)]
     rfl
   have hterm : ∀ j (z : V) (v w : TangentSpace ThreeModel z),
-      ((S j).base.metric 0).inner z v w =
+      ((S j).metric 0).inner z v w =
         (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
           (L (f₂ (j + N))).metric).inner (F₃.partialDiffeomorph j z)
           (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z v)
@@ -568,7 +567,7 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
       (hzero j)).trans ?_
     exact localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
   have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
-      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
+      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
@@ -586,10 +585,10 @@ theorem guardedCone3Leaf : GuardedCone3Leaf.{u, v} := by
       (zero_lt_one.trans_le (hQ (f₂ (j + N)))) le_rfl (Ψ j) (hΨ j) (S j)
       (fun v _ => hmetric j v)
   have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
-      curvatureOperatorLowerBoundAt ((S j).base.metric t) z
-        (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
+      curvatureOperatorLowerBoundAt ((S j).metric t) z
+        (metricAlgebraicCurvatureTensorAt ((S j).metric t) z)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
-          (metricScalarAt ((S j).base.metric t) z)) := by
+          (metricScalarAt ((S j).metric t) z)) := by
     intro t ht
     exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
   have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,

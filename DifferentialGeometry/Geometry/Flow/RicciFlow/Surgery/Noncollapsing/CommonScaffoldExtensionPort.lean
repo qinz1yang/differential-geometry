@@ -84,7 +84,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -95,14 +95,14 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
           (q : CutoffParameters),
           E.incoming = G ∧
@@ -409,7 +409,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -420,14 +420,14 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
           (q : CutoffParameters),
           E.incoming = G ∧
@@ -536,7 +536,7 @@ theorem exists_uniform_scaffold_surgery_step :
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -547,14 +547,14 @@ theorem exists_uniform_scaffold_surgery_step :
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
           (q : CutoffParameters),
           E.incoming = G ∧
@@ -651,7 +651,7 @@ private theorem common_scaffold_distance_scalars_append
     (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (Cdist : ℝ≥0)
     (hDistanceOld : ∀ i : Fin H.eventCount,
@@ -781,12 +781,12 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         RecordHypFar (5 / 4) H old →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
           ∃ (Q : OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+            (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
               H.initialMetric (Fin.last H.eventCount))
             (A' : InitialIdentification P g (H.appendEvent E.incoming.lt E hinit).toHistory)
             (q : CutoffParameters)
@@ -856,7 +856,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (G.spatiallyCanonicalBefore_of_threshold_le (le_max_right _ _) hspatG) hncG
     let E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
         (H.time (Fin.last H.eventCount)) s := E
-    have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount) := hinitE
     obtain ⟨new, hwinNew, hcoordinatesNew, hdeepNew, hδnew, hρnew⟩ := hrecord
     let new : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinitE).toHistory
@@ -970,12 +970,12 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
-        G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
-          (hi : E.incoming.flow.base.metric (K.time (Fin.last K.eventCount)) =
+          (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
             K.initialMetric (Fin.last K.eventCount)),
           E.incoming = G ∧ K.appendEvent E.incoming.lt E hi ∈ S := by
     intro K hK hKB s G hs hG hsing

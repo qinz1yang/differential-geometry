@@ -16,7 +16,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -31,7 +31,6 @@ noncomputable def sourceFlowOf
     {P : PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S :
       letI : TopologicalSpace (X.term (subseq k)).M :=
         (X.term (subseq k)).topology
@@ -39,7 +38,7 @@ noncomputable def sourceFlowOf
         (X.term (subseq k)).charted
       letI : IsManifold I ∞ (X.term (subseq k)).M :=
         (X.term (subseq k)).smooth
-      SolutionOn (I := I) (M := (X.term (subseq k)).M) D) :
+      SolutionFamily (I := I) (M := (X.term (subseq k)).M)) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
@@ -50,7 +49,7 @@ noncomputable def sourceFlowOf
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    SolutionOn (I := I) (M := SourceDomain (I := I) Φ k) D := by
+    SolutionFamily (I := I) (M := SourceDomain (I := I) Φ k) := by
   letI : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   letI : ChartedSpace H (X.term (subseq k)).M :=
@@ -110,7 +109,7 @@ noncomputable def sourceFlow
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    SolutionOn (I := I) (M := SourceDomain (I := I) Φ k) X.D := by
+    SolutionFamily (I := I) (M := SourceDomain (I := I) Φ k) := by
   letI : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   letI : ChartedSpace H (X.term (subseq k)).M :=
@@ -174,7 +173,7 @@ theorem isSolutionOn_sourceFlowOf
         (X.term (subseq k)).charted
       letI : IsManifold I ∞ (X.term (subseq k)).M :=
         (X.term (subseq k)).smooth
-      SolutionOn (I := I) (M := (X.term (subseq k)).M) D)
+      SolutionFamily (I := I) (M := (X.term (subseq k)).M))
     (hS :
       letI : TopologicalSpace (X.term (subseq k)).M :=
         (X.term (subseq k)).topology
@@ -186,7 +185,7 @@ theorem isSolutionOn_sourceFlowOf
         (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M :=
         (X.term (subseq k)).sigmaCompact
-      IsSolutionOn (I := I) S) :
+      IsSolutionOn (I := I) S D) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
     letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
@@ -199,7 +198,7 @@ theorem isSolutionOn_sourceFlowOf
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    IsSolutionOn (I := I) (sourceFlowOf (I := I) Φ k S) := by
+    IsSolutionOn (I := I) (sourceFlowOf (I := I) Φ k S) D := by
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -286,7 +285,7 @@ theorem isSolutionOn_sourceFlow
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    IsSolutionOn (I := I) (sourceFlow (I := I) Φ k) := by
+    IsSolutionOn (I := I) (sourceFlow (I := I) Φ k) X.D := by
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -379,7 +378,7 @@ theorem sourceFlow_metric_eq
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
       change IsManifold I ∞ (SourceDomain (I := I) Φ k)
       infer_instance
-    (sourceFlow (I := I) Φ k).family.metric t
+    (sourceFlow (I := I) Φ k).metric t
       = (SourceDomainMetricData.ofRestrictPullback (I := I) hσsource referenceMetric
         gInf).pullbackMetric t := by
   rfl

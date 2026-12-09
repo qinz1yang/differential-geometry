@@ -40,7 +40,7 @@ theorem ancientModel_metric_inner_antitoneOn
     let : SigmaCompactSpace L.M := L.sigmaCompact
     let : T2Space L.M := L.t2
     ∀ (x : L.M) (v : TangentSpace I x),
-      AntitoneOn (fun t => (L.S.base.metric t).inner x v v) (Set.Iic 0) := by
+      AntitoneOn (fun t => (L.S.metric t).inner x v v) (Set.Iic 0) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -50,7 +50,7 @@ theorem ancientModel_metric_inner_antitoneOn
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : T2Space L.M := L.t2
   change ∀ (x : L.M) (v : TangentSpace I x),
-    AntitoneOn (fun t => (L.S.base.metric t).inner x v v) (Set.Iic 0)
+    AntitoneOn (fun t => (L.S.metric t).inner x v v) (Set.Iic 0)
   intro x v s hs t ht hst
   have hRic : ∀ q ∈ Set.Ioo s t, ∀ y : L.M, ∀ w : TangentSpace I y,
       0 ≤ L.S.ricciAt q y (vec2 w w) := by
@@ -59,7 +59,7 @@ theorem ancientModel_metric_inner_antitoneOn
       simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using hq.2.le.trans ht
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (L.S.base.metric q) y).mpr
+      (I := I) (L.S.metric q) y).mpr
     intro n c a b
     simpa [SolutionFamily.rm04, metricRm04StandardAt_apply, vec4] using
       hL.nonnegativeCurvatureOperator q hqmem y n c a b
@@ -82,7 +82,7 @@ theorem ancientModel_metric_zero_le
     let : SigmaCompactSpace L.M := L.sigmaCompact
     let : T2Space L.M := L.t2
     ∀ (x : L.M) (v : TangentSpace I x),
-      (L.S.base.metric 0).inner x v v ≤ (L.S.base.metric s).inner x v v := by
+      (L.S.metric 0).inner x v v ≤ (L.S.metric s).inner x v v := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -91,7 +91,7 @@ theorem ancientModel_metric_zero_le
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : T2Space L.M := L.t2
   change ∀ (x : L.M) (v : TangentSpace I x),
-    (L.S.base.metric 0).inner x v v ≤ (L.S.base.metric s).inner x v v
+    (L.S.metric 0).inner x v v ≤ (L.S.metric s).inner x v v
   intro x v
   exact ancientModel_metric_inner_antitoneOn L hL x v hs (by simp) hs
 
@@ -121,7 +121,7 @@ theorem IsAncientKappaSolution.metric_inner_antitoneOn
     {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x : F.M) (v : TangentSpace I x) :
-    AntitoneOn (fun s : ℝ => (F.S.base.metric s).inner x v v) (Set.Iic 0) := by
+    AntitoneOn (fun s : ℝ => (F.S.metric s).inner x v v) (Set.Iic 0) := by
   let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   intro s _ t ht hst
   have hRic : ∀ r ∈ Set.Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
@@ -132,7 +132,7 @@ theorem IsAncientKappaSolution.metric_inner_antitoneOn
       exact hr.2.le.trans ht
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (F.S.base.metric r) y).mpr
+      (I := I) (F.S.metric r) y).mpr
     intro n c a b
     simpa [SolutionFamily.rm04, metricRm04StandardAt_apply, vec4] using
       hF.nonnegativeCurvatureOperator r hrmem y n c a b
@@ -173,7 +173,7 @@ theorem IsAncientKappaSolution.metric_inner_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0)
     (x : F.M) (v : TangentSpace I x) :
-    (F.S.base.metric t).inner x v v ≤ (F.S.base.metric s).inner x v v := by
+    (F.S.metric t).inner x v v ≤ (F.S.metric s).inner x v v := by
   exact (hF.metric_inner_antitoneOn F x v) (hst.trans ht) ht hst
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

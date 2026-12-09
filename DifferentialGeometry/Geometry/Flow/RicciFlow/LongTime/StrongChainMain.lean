@@ -42,7 +42,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
               (∀ τ ∈ Icc ((S.state n).history.time
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
-                G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
+                G.flow.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
@@ -54,7 +54,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-              G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+              G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
             s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G C.epsilon x
               s.time := by
   obtain ⟨Ftower, Fctrl⟩ := F
@@ -140,7 +140,7 @@ theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
               (∀ τ ∈ Icc ((S.state n).history.time
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
-                G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
+                G.flow.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
@@ -169,7 +169,7 @@ theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConst
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
               (∀ τ ∈ Icc ((S.state n).history.time
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
-                G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
+                G.flow.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :

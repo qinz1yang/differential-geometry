@@ -85,8 +85,7 @@ theorem exists_ancientKappa_pointed_limit_of_isTracedRegion :
           ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
         MetricComplete P ∧ ConnectedSpace P.M ∧ Nonempty (TangentOrientationSection P.M) ∧
         ∃ (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-          (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-            ancientTimeInterval)),
+          (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
           G 0 = P.metric ∧
           IsAncientKappaSolution (κ / 250 / 30 ^ 3)
             (flowOfMetric ancientTimeInterval P G hG) ∧

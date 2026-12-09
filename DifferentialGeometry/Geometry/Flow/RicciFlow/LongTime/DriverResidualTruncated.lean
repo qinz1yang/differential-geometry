@@ -382,7 +382,7 @@ theorem exists_cutoffRecords_and_forall_subseq_depthExtendable_of_driverResidual
   have hpinchK0 : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
       ((K n).toHistory.event i).incoming.flow
       (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₁ n)) Phi := hP1.1
-  have hGinit : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).toHistory.final_initial (hfin n)

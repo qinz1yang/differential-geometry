@@ -106,17 +106,17 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := CurvGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
+      IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
       (∀ t ∈ Icc 0 T, ∀ x : CurvGRet,
-        Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) →
+        Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T,
         ENNReal.ofReal (Real.exp (-(27 * K * T))) * (ENNReal.ofReal (1 / 4 : ℝ) *
           riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
             (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4))) ≤
-        riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
-          (riemannianBallOf (S.base.metric t) (F ((w b).data.tip)) ρ) := by
+        riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric t)
+          (riemannianBallOf (S.metric t) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace FullMetricBallVolume.EuclideanAmbientSpace CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -140,8 +140,8 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
   have hinit : ENNReal.ofReal (1 / 4 : ℝ) *
       riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
         (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4)) ≤
-      riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric 0)
-        (riemannianBallOf (S.base.metric 0) (F ((w b).data.tip))
+      riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric 0)
+        (riemannianBallOf (S.metric 0) (F ((w b).data.tip))
           (Real.exp (-(9 * K * T)) * ρ)) := by
     rw [hstart]
     exact hv
@@ -211,17 +211,17 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
       (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.EuclideanAmbientSpace StandardCap.metric
         (Metric.closedBall (0 : FullMetricBallVolume.EuclideanAmbientSpace) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
     0 < ν ∧
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := CurvGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := CurvGRet)),
+      IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
       (∀ t ∈ Icc 0 T, ∀ x : CurvGRet,
-        Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) →
+        Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T, ∀ q : CurvGRet, ∀ r : ℝ, 0 < r → r ≤ Rmax →
-        riemannianEDistOf (S.base.metric t) q (F ((w b).data.tip)) + ENNReal.ofReal ρ ≤
+        riemannianEDistOf (S.metric t) q (F ((w b).data.tip)) + ENNReal.ofReal ρ ≤
           ENNReal.ofReal r →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
-            (riemannianBallOf (S.base.metric t) q r) := by
+          riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric t)
+            (riemannianBallOf (S.metric t) q r) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace FullMetricBallVolume.EuclideanAmbientSpace CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -240,8 +240,8 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
     I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     b heps hρ hρD T K hT hK Δ S hS hstart hcarrier hregular hRm t ht
   have htip' : ENNReal.ofReal (Real.exp (-(27 * K * T)) / 4 * V.toReal) ≤
-      riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
-        (riemannianBallOf (S.base.metric t)
+      riemannianVolumeMeasure (𝓡 3) CurvGRet (S.metric t)
+        (riemannianBallOf (S.metric t)
           ((finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
             ((w b).data.tip)) ρ) := by
     apply le_trans _ htip
@@ -254,7 +254,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
         rw [show (4 : ℝ)⁻¹ = 1 / 4 by norm_num]
         exact mul_assoc _ _ _
   exact cubic_volume_bound_of_le_reserve hr.le hRmax hrR hv.le
-    (captured_ball_volume_lower_bound (S.base.metric t) _ q hcapture htip')
+    (captured_ball_volume_lower_bound (S.metric t) _ q hcapture htip')
 
 section
 
@@ -410,17 +410,17 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-      ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3)
-        (M := finiteCapRetained transitionEnd_pos hδ f hf hdisj R) Δ),
-        IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
+      ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3)
+        (M := finiteCapRetained transitionEnd_pos hδ f hf hdisj R)),
+        IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       ∀ T K : ℝ, 0 ≤ T → 0 ≤ K → Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
         (∀ t ∈ Icc 0 T, ∀ x : finiteCapRetained transitionEnd_pos hδ f hf hdisj R,
-          Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) →
+          Real.sqrt (Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T, ∀ p : standardCapWindow D, ‖p.val‖ ≤ R₀ →
       ∀ r : ℝ, 0 < r → r ≤ 1 → ‖p.val‖ + r < D →
         ENNReal.ofReal (Real.exp (-(54 * K * T)) * ν) * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R)
-            (S.base.metric t) (riemannianBallOf (S.base.metric t) (F ((w b).window p)) r) := by
+            (S.metric t) (riemannianBallOf (S.metric t) (F ((w b).window p)) r) := by
   obtain ⟨ν, hν, hνbound⟩ := exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower R₀
   refine ⟨ν, hν, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w b heps
@@ -441,7 +441,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
   have hinitial : ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
       ENNReal.ofReal ν * ENNReal.ofReal ρ ^ Module.finrank ℝ FullMetricBallVolume.EuclideanAmbientSpace ≤
         riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R)
-          (S.base.metric 0) (riemannianBallOf (S.base.metric 0) (F ((w b).window p)) ρ) := by
+          (S.metric 0) (riemannianBallOf (S.metric 0) (F ((w b).window p)) ρ) := by
     intro ρ hρ hρr
     rw [hstart]
     have hmargin' : ‖p.val‖ + ρ < D := (add_le_add_right hρr _).trans_lt hmargin

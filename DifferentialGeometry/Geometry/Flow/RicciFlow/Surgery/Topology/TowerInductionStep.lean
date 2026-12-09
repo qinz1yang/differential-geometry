@@ -32,7 +32,7 @@ theorem heq_transport {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
 
 theorem heq_incomingMetric {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (h : HEq E F) (τ : ℝ) :
-    HEq (E.incoming.flow.base.metric τ) (F.incoming.flow.base.metric τ) := by
+    HEq (E.incoming.flow.metric τ) (F.incoming.flow.metric τ) := by
   cases h
   exact HEq.rfl
 
@@ -58,7 +58,7 @@ end MetricCutCapEvent
 namespace ObservedHistory
 
 theorem stageMetric_castSucc_apply {H : ObservedHistory.{u}} (i : Fin H.eventCount) (t : ℝ) :
-    H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
+    H.stageMetric i.castSucc t = (H.event i).incoming.flow.metric t := by
   rw [ObservedHistory.stageMetric]
   simp only [Fin.lastCases_castSucc]
 
@@ -88,8 +88,8 @@ theorem transport_toMetricCutCapEvent (hP : P = P') (hQ : Q = Q') (ha : a = a') 
 
 theorem transport_incoming_metric_heq (hP : P = P') (hQ : Q = Q') (ha : a = a')
     (hs : s = s') (E : RetainedCoreEvent P Q a s) (u : ℝ) :
-    HEq ((transport hP hQ ha hs E).incoming.flow.base.metric u)
-      (E.incoming.flow.base.metric u) := by
+    HEq ((transport hP hQ ha hs E).incoming.flow.metric u)
+      (E.incoming.flow.metric u) := by
   cases hP
   cases hQ
   cases ha
@@ -165,7 +165,7 @@ def appendEvent (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : 
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) : RetainedCoreHistory.{u} where
   horizon := s
   horizon_nonneg := (ObservedHistory.time_nonneg (H.toHistory) (Fin.last H.eventCount)).trans hs.le
@@ -195,9 +195,9 @@ def appendEvent (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : 
       rw [extendCoreEventFamily_castSucc, extendCoreEventCast,
         RetainedCoreEvent.transport_toMetricCutCapEvent]
       refine eq_of_heq ?_
-      have htime : ((H.toHistory).event i).incoming.flow.base.metric
+      have htime : ((H.toHistory).event i).incoming.flow.metric
             ((H.toHistory).extendTime s (i.castSucc).castSucc) =
-          ((H.toHistory).event i).incoming.flow.base.metric (H.time i.castSucc) := by
+          ((H.toHistory).event i).incoming.flow.metric (H.time i.castSucc) := by
         rw [ObservedHistory.extendTime_castSucc (H.toHistory) s (i.castSucc)]
       exact (MetricCutCapEvent.transport_incoming_metric_heq _ _ _ _ ((H.toHistory).event i)
           ((H.toHistory).extendTime s (i.castSucc).castSucc)).trans
@@ -208,9 +208,9 @@ def appendEvent (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : 
       rw [extendCoreEventFamily_last, extendCoreEventLast,
         RetainedCoreEvent.transport_toMetricCutCapEvent]
       refine eq_of_heq ?_
-      have htime : E.toMetricCutCapEvent.incoming.flow.base.metric
+      have htime : E.toMetricCutCapEvent.incoming.flow.metric
             ((H.toHistory).extendTime s (Fin.last H.eventCount).castSucc) =
-          E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) := by
+          E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) := by
         rw [ObservedHistory.extendTime_castSucc (H.toHistory) s (Fin.last H.eventCount)]
       exact (MetricCutCapEvent.transport_incoming_metric_heq _ _ _ _ E.toMetricCutCapEvent
           ((H.toHistory).extendTime s (Fin.last H.eventCount).castSucc)).trans
@@ -242,7 +242,7 @@ theorem appendEvent_horizon (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStag
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).horizon = s := rfl
 
@@ -250,7 +250,7 @@ theorem appendEvent_eventCount (H : RetainedCoreHistory.{u}) {Q : OrientedThreeS
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).eventCount = H.eventCount + 1 := rfl
 
@@ -258,7 +258,7 @@ theorem appendEvent_time_apply (H : RetainedCoreHistory.{u}) {Q : OrientedThreeS
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (j : Fin (H.eventCount + 2)) :
     (H.appendEvent hs E hinit).time j = (H.toHistory).extendTime s j := rfl
 
@@ -266,7 +266,7 @@ theorem appendEvent_time_castSucc (H : RetainedCoreHistory.{u}) {Q : OrientedThr
     {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     (H.appendEvent hs E hinit).time i.castSucc = H.time i := by
   rw [appendEvent_time_apply, ObservedHistory.extendTime_castSucc]
@@ -275,7 +275,7 @@ theorem appendEvent_time_last (H : RetainedCoreHistory.{u}) {Q : OrientedThreeSt
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).time (Fin.last (H.eventCount + 1)) = s := by
   rw [appendEvent_time_apply, ObservedHistory.extendTime_last]
@@ -284,7 +284,7 @@ theorem appendEvent_stage_apply (H : RetainedCoreHistory.{u}) {Q : OrientedThree
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (j : Fin (H.eventCount + 2)) :
     (H.appendEvent hs E hinit).stage j = (H.toHistory).extendStage Q E.outputMetric j := rfl
 
@@ -292,7 +292,7 @@ theorem appendEvent_stage_castSucc (H : RetainedCoreHistory.{u}) {Q : OrientedTh
     {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     (H.appendEvent hs E hinit).stage i.castSucc = H.stage i := by
   rw [appendEvent_stage_apply, ObservedHistory.extendStage_castSucc]
@@ -301,7 +301,7 @@ theorem appendEvent_stage_last (H : RetainedCoreHistory.{u}) {Q : OrientedThreeS
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).stage (Fin.last (H.eventCount + 1)) = Q := by
   rw [appendEvent_stage_apply, ObservedHistory.extendStage_last]
@@ -310,7 +310,7 @@ theorem appendEvent_initialMetric_castSucc_heq (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     HEq ((H.appendEvent hs E hinit).initialMetric i.castSucc) (H.initialMetric i) :=
   ObservedHistory.extendMetric_castSucc_heq (H.toHistory) Q E.outputMetric i
@@ -319,7 +319,7 @@ theorem appendEvent_initialMetric_last_heq (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     HEq ((H.appendEvent hs E hinit).initialMetric (Fin.last (H.eventCount + 1)))
       E.outputMetric :=
@@ -329,7 +329,7 @@ theorem appendEvent_coreEvent_castSucc (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin H.eventCount) :
     (H.appendEvent hs E hinit).coreEvent i.castSucc = H.extendCoreEventCast E i :=
   extendCoreEventFamily_castSucc H E i
@@ -338,7 +338,7 @@ theorem appendEvent_coreEvent_last (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).coreEvent (Fin.last H.eventCount) = H.extendCoreEventLast E :=
   extendCoreEventFamily_last H E
@@ -347,7 +347,7 @@ theorem appendEvent_toHistory_eventCount (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).toHistory.eventCount = H.eventCount + 1 := rfl
 
@@ -373,7 +373,7 @@ theorem appendEvent_toHistory_time (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).toHistory.time = (H.toHistory).extendTime s := rfl
 
@@ -381,7 +381,7 @@ theorem appendEvent_toHistory_time_castSucc (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     (H.appendEvent hs E hinit).toHistory.time i.castSucc = H.time i := by
   rw [appendEvent_toHistory_time H hs E hinit, ObservedHistory.extendTime_castSucc]
@@ -390,7 +390,7 @@ theorem appendEvent_toHistory_time_last (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.appendEvent hs E hinit).toHistory.time (Fin.last (H.eventCount + 1)) = s := by
   rw [appendEvent_toHistory_time H hs E hinit, ObservedHistory.extendTime_last]
@@ -399,7 +399,7 @@ theorem activeStage_appendEvent_toHistory (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (hhor : H.horizon < s) :
     (H.appendEvent hs E hinit).toHistory.activeStage
         ⟨H.horizon, H.horizon_nonneg, hhor.le⟩ = (Fin.last H.eventCount).castSucc := by
@@ -426,7 +426,7 @@ theorem appendEvent_toHistory_restrict_eventCount (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (hhor : H.horizon < s) :
     ((H.appendEvent hs E hinit).toHistory.restrict
         ⟨H.horizon, H.horizon_nonneg, hhor.le⟩).eventCount = H.eventCount := by
@@ -435,7 +435,7 @@ theorem appendEvent_toHistory_restrict_eventCount (H : RetainedCoreHistory.{u})
 
 def extendHorizon (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) : RetainedCoreHistory.{u} where
   horizon := T
   horizon_nonneg := H.horizon_nonneg.trans hT
@@ -454,31 +454,31 @@ def extendHorizon (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
 
 theorem extendHorizon_eventCount (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).eventCount = H.eventCount := rfl
 
 theorem extendHorizon_horizon (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).horizon = T := rfl
 
 theorem extendHorizon_time (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     (H.extendHorizon T hT S hS).time i = H.time i := rfl
 
 theorem extendHorizon_stage (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin (H.eventCount + 1)) :
     (H.extendHorizon T hT S hS).stage i = H.stage i := rfl
 
 theorem extendHorizon_coreEvent (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin H.eventCount) :
     (H.extendHorizon T hT S hS).coreEvent i = H.coreEvent i := rfl
 
@@ -487,7 +487,7 @@ def appendEventCompatible (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.
       (H.time (Fin.last H.eventCount)) s) : Prop :=
   ∀ (h : H.time (Fin.last H.eventCount) < H.horizon) (τ : ℝ),
     τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon →
-    E.incoming.flow.base.metric τ = (H.finalSlab h).flow.base.metric τ
+    E.incoming.flow.metric τ = (H.finalSlab h).flow.metric τ
 
 theorem appendEventCompatible_of_time_eq_horizon (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ}
@@ -516,7 +516,7 @@ theorem exists_retainedCoreHistory_eventCount_zero (P : OrientedThreeStage.{u}) 
 
 theorem exists_retainedCoreHistory_eventCount_one (P : OrientedThreeStage.{u}) (g : P.Metric)
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s) (E : RetainedCoreEvent P Q 0 s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric 0 = g) :
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric 0 = g) :
     ∃ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P g H.toHistory) ∧
       H.eventCount = 1 ∧ H.horizon = s := by
   refine ⟨(RetainedCoreHistory.atZero P g).appendEvent hs E hinit, ?_, rfl, rfl⟩
@@ -535,7 +535,7 @@ theorem exists_retainedCoreHistory_eventCount_one (P : OrientedThreeStage.{u}) (
 theorem exists_retainedCoreHistory_eventCount_one_of_isEmpty_output
     (P : OrientedThreeStage.{u}) (g : P.Metric) {Q D N : OrientedThreeStage.{u}} {s : ℝ}
     (hs : 0 < s) (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
-    (G : P.IncomingSlab 0 s) (L : G.TerminalLimitMetric) (hinit : G.flow.base.metric 0 = g) :
+    (G : P.IncomingSlab 0 s) (L : G.TerminalLimitMetric) (hinit : G.flow.metric 0 = g) :
     ∃ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P g H.toHistory) ∧
       H.eventCount = 1 ∧ H.horizon = s :=
   exists_retainedCoreHistory_eventCount_one P g hs
@@ -548,12 +548,12 @@ namespace ObservedHistory
 theorem appendEvent_isPrefixOf (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hhor : H.horizon < s)
     (hslab : ∀ (h : H.time (Fin.last H.eventCount) < H.horizon) (τ : ℝ),
       τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon →
-      E.incoming.flow.base.metric τ = (H.finalSlab h).flow.base.metric τ) :
+      E.incoming.flow.metric τ = (H.finalSlab h).flow.metric τ) :
     H.IsPrefixOf (H.appendEvent hs E hinit) := by
   let K := H.appendEvent hs E hinit
   let b : Icc (0 : ℝ) K.horizon := ⟨H.horizon, H.horizon_nonneg, hhor.le⟩
@@ -663,7 +663,7 @@ theorem appendEvent_toHistory_samePresentation (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ObservedHistory.SamePresentation (H.appendEvent hs E hinit).toHistory
       ((H.toHistory).appendEvent hs E.toMetricCutCapEvent hinit) := by
@@ -768,7 +768,7 @@ theorem appendEvent_isPrefixOf (H : RetainedCoreHistory.{u}) {Q : OrientedThreeS
     {s : ℝ} (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hhor : H.horizon < s) (hcompat : H.appendEventCompatible E) :
     (H.toHistory).IsPrefixOf (H.appendEvent hs E hinit).toHistory := by
@@ -782,7 +782,7 @@ theorem appendEvent_isPrefixOf (H : RetainedCoreHistory.{u}) {Q : OrientedThreeS
 theorem atZero_appendEvent_isPrefixOf (P : OrientedThreeStage.{u}) (g : P.Metric)
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
     (E : RetainedCoreEvent P Q 0 s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric 0 = g) :
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric 0 = g) :
     (RetainedCoreHistory.atZero P g).toHistory.IsPrefixOf
       ((RetainedCoreHistory.atZero P g).appendEvent hs E hinit).toHistory :=
   appendEvent_isPrefixOf (RetainedCoreHistory.atZero P g) hs E hinit hs

@@ -34,8 +34,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaKReactionAt_le
     [Module.Finite ℝ E]
     {k : ℕ} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv ric : Idx → Idx → Real)
@@ -43,7 +42,7 @@ theorem nablaKReactionAt_le
       (4 + k) x)
     (w : ℕ → Real → M → Real)
     (horth : ∀ i j : Idx,
-      (S.base.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (hgInv : gInv = identityInvMetric (Idx := Idx))
     (hlevel : compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
         tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
@@ -83,8 +82,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaKReaction_le
     [Module.Finite ℝ E]
     {k : ℕ} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basis : (x : M) → Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real → M → Idx → Idx → Real)
     (ric : Real → M → Idx → Idx → Real)
@@ -92,7 +90,7 @@ theorem nablaKReaction_le
       x)
     (t : Real) (x : M) (w : ℕ → Real → M → Real)
     (horth : ∀ i j : Idx,
-      (S.base.metric t).inner x (basis x i) (basis x j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis x i) (basis x j) = if i = j then (1 : Real) else 0)
     (hgInv : gInv t x = identityInvMetric (Idx := Idx))
     (hlevel : compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
         tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x) (fun i => basis x i) I0)

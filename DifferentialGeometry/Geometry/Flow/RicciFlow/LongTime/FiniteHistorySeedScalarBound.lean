@@ -172,7 +172,7 @@ theorem exists_finite_history_low_base_scalar_bound
   have hcan (j : Fin V.eventCount) (x : (V.stage j.castSucc).Carrier) (t : ℝ)
       (ht : t ∈ Ico (V.time j.castSucc) (V.time j.succ))
       (hR : q < (V.toHistory.event j).incoming.flow.scalar t x) :
-      ∃ W : CanonicalWitness (V.toHistory.event j).incoming.flow eps C C x t,
+      ∃ W : CanonicalWitness (V.toHistory.event j).incoming.flow _ eps C C x t,
         W.capTubeHasNeckChart eps :=
     hcanj j x t ht ((hqjle j).trans hR.le)
   have hder (j : Fin V.eventCount) :
@@ -246,7 +246,7 @@ theorem exists_finite_history_low_base_scalar_bound
       rw [ObservedHistory.stageMetric_castSucc_apply] at hseed hx ⊢
       let G := (V.toHistory.event j).incoming
       change G.flow.scalar t p ≤ 3 * (r ^ 2)⁻¹ at hseed
-      change x ∈ riemannianBallOf (G.flow.base.metric t) p (A * r) at hx
+      change x ∈ riemannianBallOf (G.flow.metric t) p (A * r) at hx
       change G.flow.scalar t x ≤ K * (r ^ 2)⁻¹
       by_cases hearly : t ≤ (V.time j.castSucc + V.time j.succ) / 2
       · exact scalar_seed_bound_of_compact_bound (hMj j)
@@ -263,7 +263,7 @@ theorem exists_finite_history_low_base_scalar_bound
       let H := V.prefixAt j.castSucc
       let Sl : (H.stage (Fin.last H.eventCount)).ClosedSlab
           (H.time (Fin.last H.eventCount)) t := G.closedPrefix t hage ht'.2
-      have hinit : Sl.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinit : Sl.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := V.event_initial j
       have hncG := V.terminalNoncollapsedBefore_prefixAt j hnc
       have hncSl : H.TerminalNoncollapsedBefore rfl
@@ -290,16 +290,16 @@ theorem exists_finite_history_low_base_scalar_bound
         intro v hv y
         exact hpin j v ⟨hv.1, hv.2.trans ht'.2⟩ y
       have hSlW : ∀ y, q < Sl.flow.scalar t y →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (Sl.flow.base.metric t) eps C C y,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (Sl.flow.metric t) eps C C y,
             W.capTubeHasNeckChart eps := by
         intro y hRy
         obtain ⟨W, hchart⟩ := hcan j y t ht' hRy
         exact ⟨W.toSpatial, W.capTubeHasNeckChart_toSpatial hchart⟩
       have hr2 : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (sq_pos_of_pos hr)
-      have hseed4 : metricScalarAt (G.flow.base.metric t) p ≤ 4 * (r ^ 2)⁻¹ := by
+      have hseed4 : metricScalarAt (G.flow.metric t) p ≤ 4 * (r ^ 2)⁻¹ := by
         change G.flow.scalar t p ≤ 4 * (r ^ 2)⁻¹
         linarith only [hseed, hr2.le]
-      have hbound := metricScalarAt_le_max_of_threshold_points (G.flow.base.metric t) p
+      have hbound := metricScalarAt_le_max_of_threshold_points (G.flow.metric t) p
         (q := 4 * (r ^ 2)⁻¹) (K := B) (mul_pos hA hr) hseed4
         (fun y _hy hyQ z hz => by
           have hyQ' : Sl.flow.scalar t y = 4 * (r ^ 2)⁻¹ := hyQ
@@ -316,7 +316,7 @@ theorem exists_finite_history_low_base_scalar_bound
           have hthreshold : L * q < Sl.flow.scalar t y := hscale.trans_eq hyQ'.symm
           have htest : L ≤ rho * Real.sqrt (Sl.flow.scalar t y) :=
             hrscale.trans_eq (congrArg (fun z => rho * Real.sqrt z) hyQ').symm
-          have hzSl : z ∈ riemannianBallOf (Sl.flow.base.metric t) y
+          have hzSl : z ∈ riemannianBallOf (Sl.flow.metric t) y
               ((4 * A) / Real.sqrt (Sl.flow.scalar t y)) := by
             rw [hrad]
             exact hz

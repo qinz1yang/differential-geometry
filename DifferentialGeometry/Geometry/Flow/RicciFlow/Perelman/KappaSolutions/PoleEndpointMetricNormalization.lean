@@ -74,24 +74,24 @@ theorem backwardSliceSequence_metric_eq_scale_poleEndpoint
     ((backwardSliceSequence F tau htau q).obj i).metric =
       scaleMetric ((tau i + b) / tau i) (div_pos (hsigma i) (htau i))
         (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem
-          tau q hsigma).term i).S.base.metric 0) := by
+          tau q hsigma).term i).S.metric 0) := by
   rw [backwardSliceSequence_metric, poleEndpointRescaledFlowSeq_metric_zero]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  change (tau i)⁻¹ * (F.S.base.metric (-tau i)).inner x v w =
+  change (tau i)⁻¹ * (F.S.metric (-tau i)).inner x v w =
     ((tau i + b) / tau i) *
-      ((tau i + b)⁻¹ * (F.S.base.metric (-tau i)).inner x v w)
+      ((tau i + b)⁻¹ * (F.S.metric (-tau i)).inner x v w)
   field_simp [(htau i).ne', (hsigma i).ne']
 
 theorem backwardSliceSequence_metricDerivNorm_poleEndpoint
     (i m : ℕ) (x : F.M) :
     metricDerivNorm m ((backwardSliceSequence F tau htau q).obj i).metric
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
         (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem
-          tau q hsigma).term i).S.base.metric 0) x =
+          tau q hsigma).term i).S.metric 0) x =
       if m = 0 then |b / tau i| * Real.sqrt (Module.finrank ℝ E : ℝ) else 0 := by
   let g : SmoothRiemannianMetric I F.M :=
-    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0
+    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0
   change metricDerivNorm (I := I) (M := F.M) m
     ((backwardSliceSequence F tau htau q).obj i).metric g g x = _
   have hmetric : (((backwardSliceSequence F tau htau q).obj i).metric :
@@ -107,11 +107,11 @@ theorem backwardSliceSequence_metricDerivNorm_poleEndpoint
 theorem backwardSliceSequence_metricDerivENormSupOn_poleEndpoint
     {K : Set F.M} (hK : K.Nonempty) (i m : ℕ) :
     metricDerivENormSupOn K m ((backwardSliceSequence F tau htau q).obj i).metric
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0) =
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0) =
       ENNReal.ofReal (|b / tau i| * Real.sqrt (Module.finrank ℝ E : ℝ)) := by
   let g : SmoothRiemannianMetric I F.M :=
-    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0
+    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0
   change metricDerivENormSupOn (I := I) (M := F.M) K m
     ((backwardSliceSequence F tau htau q).obj i).metric g g = _
   have hmetric : (((backwardSliceSequence F tau htau q).obj i).metric :
@@ -128,15 +128,15 @@ theorem backwardSliceSequence_metricDerivENormSupOn_poleEndpoint_tendsto_zero
     (hescape : Tendsto tau atTop atTop) (K : Set F.M) (m : ℕ) :
     Tendsto (fun i =>
       metricDerivENormSupOn K m ((backwardSliceSequence F tau htau q).obj i).metric
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
         (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem
-          tau q hsigma).term i).S.base.metric 0)) atTop (𝓝 0) := by
+          tau q hsigma).term i).S.metric 0)) atTop (𝓝 0) := by
   rcases K.eq_empty_or_nonempty with rfl | hK
   · have hempty (i : ℕ) : metricDerivENormSupOn (I := I) (M := F.M) ∅ m
         ((backwardSliceSequence F tau htau q).obj i).metric
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
         (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem
-          tau q hsigma).term i).S.base.metric 0) = 0 := by
+          tau q hsigma).term i).S.metric 0) = 0 := by
       simp only [metricDerivENormSupOn, Set.mem_empty_iff_false, iSup_false,
         ENNReal.bot_eq_zero, ENNReal.iSup_zero]
     simpa only [hempty] using
@@ -237,7 +237,7 @@ theorem eventually_poleEndpoint_scaled_extension_eq_backwardSlice_pullback
   let w' : TangentSpace I y := mfderiv I I (Phi.map i) x w
   let g : SmoothRiemannianMetric I F.M :=
     ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem
-      tau q hsigma).term (phi i)).S.base.metric 0
+      tau q hsigma).term (phi i)).S.metric 0
   let gBack : SmoothRiemannianMetric I F.M :=
     ((backwardSliceSequence F tau htau q).obj (phi i)).metric
   have hmetric : gBack =

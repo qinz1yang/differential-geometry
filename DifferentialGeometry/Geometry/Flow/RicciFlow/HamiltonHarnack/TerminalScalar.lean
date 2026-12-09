@@ -25,15 +25,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [NeZero (Module.finrank ℝ E)]
 
-variable {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-  (hS : IsSolutionOn S)
+variable {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+  (hS : IsSolutionOn S D)
   (hcomplete : ∀ t ∈ D.regular,
-    RiemannianMetricComplete (I := I) (S.base.metric t))
+    RiemannianMetricComplete (I := I) (S.metric t))
   (hcurv : ∀ c d : ℝ, Set.Icc c d ⊆ D.regular →
     ∃ C : ℝ, ∀ t ∈ Set.Icc c d, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
   (hR : ∀ t ∈ D.regular, ∀ x : M,
-    metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+    metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
 
 include hS hcomplete hcurv hR
@@ -50,9 +50,9 @@ private theorem scalar_trace_finite_left
         exact hregular ⟨(lt_add_of_pos_right a hα.1).trans_le hs.1, hs.2⟩
       have h := hamilton_trace_harnack (I := I) S hS hcomplete hcurv hR
         clock hclock x (0 : TangentSpace I x)
-      have hRicZero : metricRicci (I := I) (S.base.metric t) x
+      have hRicZero : metricRicci (I := I) (S.metric t) x
           (vec2 (0 : TangentSpace I x) 0) = 0 :=
-        (metricRicci (I := I) (S.base.metric t) x).map_coord_zero
+        (metricRicci (I := I) (S.metric t) x).map_coord_zero
           (i := 0) (by simp [vec2])
       change 0 ≤ deriv (fun s : ℝ => S.scalar s x) t +
         S.scalar t x / (t - (a + α)) + _ + _ at h

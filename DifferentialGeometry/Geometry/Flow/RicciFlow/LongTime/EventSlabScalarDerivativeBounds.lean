@@ -180,7 +180,7 @@ theorem stay_cstar_prefix_sepRho {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (i : Fin (K.prefixAt j.castSucc).eventCount)
     (first : Fin ((K.prefixAt j.castSucc).eventCount + 1)) (hf : first ≤ i.castSucc)
     (z : (K.stage j.castSucc).Carrier)
-    (hz : z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) yG
+    (hz : z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) yG
       (D / Real.sqrt R))
     (Btr : BackwardPointTrace (K.prefixAt j.castSucc).toHistory first
       (Fin.last (K.prefixAt j.castSucc).eventCount) (Fin.le_last first) z)
@@ -354,7 +354,7 @@ theorem hslabs_of_sepRho_supply {eps C1' C2' : ℝ}
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
       ∀ i : Fin ((K n).prefixAt (j n).castSucc).eventCount,
       ∀ (first : Fin (((K n).prefixAt (j n).castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ Btr : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory first
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (Fin.le_last first) z,

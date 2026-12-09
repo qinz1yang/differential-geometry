@@ -30,23 +30,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M] {D : RealTimeInterval}
 
 theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b ell : ℝ} (hab : a ≤ b) (hell : 0 < ell)
     (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (p x : M)
-    (hfin : riemannianEDistOf (S.base.metric b) p x ≠ ⊤)
+    (hfin : riemannianEDistOf (S.metric b) p x ≠ ⊤)
     (hRic : ∀ t ∈ Ioo a b, ∀ z : M, ∀ ξ : TangentSpace I z,
-      (riemannianEDistOf (S.base.metric t) p z < ENNReal.ofReal ell ∨
-        riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal ell) →
-      ricciTensor (S.base.metric t) z ξ ξ ≤
-        (3 / ell ^ 2) * (S.base.metric t).inner z ξ ξ) :
-    (∀ t ∈ Icc a b, riemannianEDistOf (S.base.metric t) p x ≠ ⊤) ∧
-      riemannianEDistOf (S.base.metric a) p x ≤
-        riemannianEDistOf (S.base.metric b) p x +
+      (riemannianEDistOf (S.metric t) p z < ENNReal.ofReal ell ∨
+        riemannianEDistOf (S.metric t) x z < ENNReal.ofReal ell) →
+      ricciTensor (S.metric t) z ξ ξ ≤
+        (3 / ell ^ 2) * (S.metric t).inner z ξ ξ) :
+    (∀ t ∈ Icc a b, riemannianEDistOf (S.metric t) p x ≠ ⊤) ∧
+      riemannianEDistOf (S.metric a) p x ≤
+        riemannianEDistOf (S.metric b) p x +
           ENNReal.ofReal ((8 / ell) * (b - a)) := by
   classical
   rcases hab.eq_or_lt with rfl | hab
@@ -65,46 +65,46 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
   let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) U := by
     simpa using (inferInstance : IsManifold I ∞ U)
   have hxU : x ∈ U := by
-    apply edistOf_ball_subset_connCompOpen (S.base.metric b) p
-      ((riemannianEDistOf (S.base.metric b) p x).toReal + 1)
+    apply edistOf_ball_subset_connCompOpen (S.metric b) p
+      ((riemannianEDistOf (S.metric b) p x).toReal + 1)
     calc
-      riemannianEDistOf (S.base.metric b) p x =
-          ENNReal.ofReal (riemannianEDistOf (S.base.metric b) p x).toReal :=
+      riemannianEDistOf (S.metric b) p x =
+          ENNReal.ofReal (riemannianEDistOf (S.metric b) p x).toReal :=
         (ENNReal.ofReal_toReal hfin).symm
-      _ < ENNReal.ofReal ((riemannianEDistOf (S.base.metric b) p x).toReal + 1) :=
+      _ < ENNReal.ofReal ((riemannianEDistOf (S.metric b) p x).toReal + 1) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
   let pU : U := connectedComponentPoint (I := I) p
   let xU : U := ⟨x, hxU⟩
   have hpU : (pU : M) = p := rfl
   have hxUval : (xU : M) = x := rfl
   let SU := solutionOnRestrictOpen S U
-  have hSU : IsSolutionOn SU := isSolutionOn_restrictOpen S hS U
+  have hSU : IsSolutionOn SU D := isSolutionOn_restrictOpen S hS U
   have hdist (t : ℝ) (y z : U) :
-      riemannianEDistOf (SU.base.metric t) y z =
-        riemannianEDistOf (S.base.metric t) (y : M) (z : M) :=
-    edistOf_restrictOpen_connCompOpen (S.base.metric t) p y z
-  have hfinite (t : ℝ) : riemannianEDistOf (S.base.metric t) p x ≠ ⊤ := by
-    change riemannianEDistOf (S.base.metric t) (pU : M) (xU : M) ≠ ⊤
+      riemannianEDistOf (SU.metric t) y z =
+        riemannianEDistOf (S.metric t) (y : M) (z : M) :=
+    edistOf_restrictOpen_connCompOpen (S.metric t) p y z
+  have hfinite (t : ℝ) : riemannianEDistOf (S.metric t) p x ≠ ⊤ := by
+    change riemannianEDistOf (S.metric t) (pU : M) (xU : M) ≠ ⊤
     rw [← hdist t pU xU]
     exact riemannianEDistOf_ne_top _ _ _
   refine ⟨fun t _ => hfinite t, ?_⟩
   have hRicU (t : ℝ) (ht : t ∈ Ioo a b) (z : U) (ξ : TangentSpace I z)
-      (hz : riemannianEDistOf (SU.base.metric t) pU z < ENNReal.ofReal ell ∨
-        riemannianEDistOf (SU.base.metric t) xU z < ENNReal.ofReal ell) :
-      ricciTensor (SU.base.metric t) z ξ ξ ≤
-        (3 / ell ^ 2) * (SU.base.metric t).inner z ξ ξ := by
-    have hz' : riemannianEDistOf (S.base.metric t) p (z : M) <
+      (hz : riemannianEDistOf (SU.metric t) pU z < ENNReal.ofReal ell ∨
+        riemannianEDistOf (SU.metric t) xU z < ENNReal.ofReal ell) :
+      ricciTensor (SU.metric t) z ξ ξ ≤
+        (3 / ell ^ 2) * (SU.metric t).inner z ξ ξ := by
+    have hz' : riemannianEDistOf (S.metric t) p (z : M) <
           ENNReal.ofReal ell ∨
-        riemannianEDistOf (S.base.metric t) x (z : M) < ENNReal.ofReal ell := by
+        riemannianEDistOf (S.metric t) x (z : M) < ENNReal.ofReal ell := by
       simpa only [hdist, hpU, hxUval] using hz
     have hh := hRic t ht (z : M) (mfderiv I I (Subtype.val : U → M) z ξ) hz'
-    change ricciTensor ((S.base.metric t).restrictOpen U) z ξ ξ ≤
-      (3 / ell ^ 2) * ((S.base.metric t).restrictOpen U).inner z ξ ξ
+    change ricciTensor ((S.metric t).restrictOpen U) z ξ ξ ≤
+      (3 / ell ^ 2) * ((S.metric t).restrictOpen U).inner z ξ ξ
     simpa only [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
       SmoothRiemannianMetric.restrictOpen_inner,
       mfderiv_subtype_val_apply] using hh
   let d : ℝ → ℝ := fun τ =>
-    (riemannianEDistOf (S.base.metric (b + 1 - τ)) p x).toReal
+    (riemannianEDistOf (S.metric (b + 1 - τ)) p x).toReal
   have hDini (τ : ℝ) (hτ : τ ∈ Ioo 1 (b + 1 - a)) :
       UpperRightDiniLE d τ (8 / ell) := by
     have hτpos : 0 < τ := lt_trans zero_lt_one hτ.1
@@ -121,7 +121,7 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
       SU hSU hdim (T := b + 1) (t := τ) (B := Real.sqrt τ / ell)
       (vx := 0) (vy := 0) hτpos (div_pos hroot hell) (hregular ht)
       (riemannianMetricComplete_restrictOpen_connCompOpen
-        (S.base.metric (b + 1 - τ)) p (hcomplete _ ⟨ht.1.le, ht.2.le⟩))
+        (S.metric (b + 1 - τ)) p (hcomplete _ ⟨ht.1.le, ht.2.le⟩))
       (fun _ => pU) (fun _ => xU) contMDiffAt_const contMDiffAt_const
       (by simp) (by simp) (by
         intro z ξ hz
@@ -131,16 +131,16 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
     rw [hslope, add_zero, add_zero] at hh
     simpa only [d, hdist, hpU, hxUval] using hh
   have hmetric := metricTensor_cont_restrict_of_metricFamilySmoothOn
-    S.base.metric hS.smoothMetric hcarrier
+    S.metric hS.smoothMetric hcarrier
   have hedist := Geometry.Riemannian.continuousOn_riemannianEDistOf
-    S.base.metric (J := Icc a b) ordConnected_Icc hmetric hcomplete p
+    S.metric (J := Icc a b) ordConnected_Icc hmetric hcomplete p
   have hedistTime : ContinuousOn
-      (fun t => riemannianEDistOf (S.base.metric t) p x) (Icc a b) := by
+      (fun t => riemannianEDistOf (S.metric t) p x) (Icc a b) := by
     simpa only [Function.comp_def, id_eq] using hedist.comp
       (continuous_id.prodMk continuous_const).continuousOn
       (fun t ht => ⟨ht, mem_univ x⟩)
   have hrealTime : ContinuousOn
-      (fun t => (riemannianEDistOf (S.base.metric t) p x).toReal) (Icc a b) :=
+      (fun t => (riemannianEDistOf (S.metric t) p x).toReal) (Icc a b) :=
     ENNReal.continuousOn_toReal.comp hedistTime (fun t _ => hfinite t)
   have hd : ContinuousOn d (Icc 1 (b + 1 - a)) := by
     apply hrealTime.comp (continuous_const.sub continuous_id).continuousOn
@@ -174,8 +174,8 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
       (fun τ hτ => (hf τ ⟨hτ.1.le, hτ.2.le⟩).continuousAt
         (Icc_mem_nhds hτ.1 hτ.2))
       hfDini hfleft (fun r hr => hfright (Ioi_mem_nhds hr))
-  have hreal : (riemannianEDistOf (S.base.metric a) p x).toReal ≤
-      (riemannianEDistOf (S.base.metric b) p x).toReal + (8 / ell) * (b - a) := by
+  have hreal : (riemannianEDistOf (S.metric a) p x).toReal ≤
+      (riemannianEDistOf (S.metric b) p x).toReal + (8 / ell) * (b - a) := by
     dsimp only [f, d] at hbound
     rw [show b + 1 - (b + 1 - a) = a by ring,
       show b + 1 - 1 = b by ring] at hbound
@@ -183,13 +183,13 @@ theorem riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
   have hinc : 0 ≤ (8 / ell) * (b - a) :=
     mul_nonneg (by positivity) (sub_nonneg.mpr hab.le)
   calc
-    riemannianEDistOf (S.base.metric a) p x =
-        ENNReal.ofReal (riemannianEDistOf (S.base.metric a) p x).toReal :=
+    riemannianEDistOf (S.metric a) p x =
+        ENNReal.ofReal (riemannianEDistOf (S.metric a) p x).toReal :=
       (ENNReal.ofReal_toReal (hfinite a)).symm
     _ ≤ ENNReal.ofReal
-        ((riemannianEDistOf (S.base.metric b) p x).toReal + (8 / ell) * (b - a)) :=
+        ((riemannianEDistOf (S.metric b) p x).toReal + (8 / ell) * (b - a)) :=
       ENNReal.ofReal_le_ofReal hreal
-    _ = riemannianEDistOf (S.base.metric b) p x +
+    _ = riemannianEDistOf (S.metric b) p x +
         ENNReal.ofReal ((8 / ell) * (b - a)) := by
       rw [ENNReal.ofReal_add ENNReal.toReal_nonneg hinc,
         ENNReal.ofReal_toReal (hfinite b)]

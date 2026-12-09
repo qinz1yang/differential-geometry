@@ -74,24 +74,24 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [Nonempty M]
 
 theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) {t₀ : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) {t₀ : ℝ}
     (ht₀ : t₀ < Tm)
     (hbdd : ∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
       metricCovDerivNorm q
-        (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2) (S.family.metric t))
-        (S.family.metric 0) z ≤ C)
+        (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2) (S.metric t))
+        (S.metric 0) z ≤ C)
     (hlow : ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
-      c * (S.family.metric 0).inner x v v ≤
+      c * (S.metric 0).inner x v v ≤
         (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-          (S.family.metric t)).inner x v v) :
+          (S.metric t)).inner x v v) :
     ∃ (τ : ℕ → ℝ) (hτ : ∀ k, τ k ∈ Ico (max t₀ 0) Tm) (hlim : SmoothRiemannianMetric I M),
       Tendsto τ atTop (𝓝[<] Tm) ∧
       (∀ x (v w : TangentSpace I x), Tendsto (fun k => 1 / (2 * (Tm - τ k)) *
-        (S.family.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
+        (S.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
       ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k → ∀ a : ℕ, a ≤ 2 → ∀ x,
         metricDerivNorm a (scaleMetric (1 / (2 * (Tm - τ k)))
-          ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2) (S.family.metric (τ k))) hlim
-          (S.family.metric 0) x < ε := by
+          ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2) (S.metric (τ k))) hlim
+          (S.metric 0) x < ε := by
   set s₀ := max t₀ 0 with hs₀
   have hs₀T : s₀ < Tm := max_lt ht₀ hTm
   let tk : ℕ → ℝ := fun k => Tm - (Tm - s₀) / ((k : ℝ) + 2)
@@ -107,20 +107,20 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
     ⟨le_trans (le_max_left _ _) (htk k).1, (htk k).2⟩
   let gSeq : ℕ → SmoothRiemannianMetric I M := fun k =>
     scaleMetric (1 / (2 * (Tm - tk k))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hmem k).2)
-      (S.family.metric (tk k))
+      (S.metric (tk k))
   have hbdd' : ∀ q : ℕ, ∀ K' : Set M, IsCompact K' → ∃ C : ℝ, ∀ k : ℕ, ∀ z, z ∈ K' →
-      metricCovDerivNorm (I := I) q (gSeq k) (S.family.metric 0) z ≤ C := by
+      metricCovDerivNorm (I := I) q (gSeq k) (S.metric 0) z ≤ C := by
     intro q K' _
     obtain ⟨C, hC⟩ := hbdd q
     exact ⟨C, fun k z _ => hC (tk k) (hmem k) z⟩
   have hlow' : ∀ x : M, ∃ c : ℝ, 0 < c ∧ ∀ᶠ k in atTop, ∀ v : TangentSpace I x,
-      c * (S.family.metric 0).inner x v v ≤ (gSeq k).inner x v v := by
+      c * (S.metric 0).inner x v v ≤ (gSeq k).inner x v v := by
     intro x
     obtain ⟨c, hc, hcl⟩ := hlow
     exact ⟨c, hc, Eventually.of_forall fun k v => hcl (tk k) (hmem k) x v⟩
   obtain ⟨phi, hphi, hlim, hconv, hderiv⟩ :=
     exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower (I := I)
-      inferInstance univ isCompact_univ 2 (S.family.metric 0) gSeq hbdd' hlow'
+      inferInstance univ isCompact_univ 2 (S.metric 0) gSeq hbdd' hlow'
   refine ⟨fun k => tk (phi k), fun k => htk (phi k), hlim, ?_, ?_, ?_⟩
   · have hden : Tendsto (fun k : ℕ => (k : ℝ) + 2) atTop atTop :=
       tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop
@@ -139,31 +139,31 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
     exact ⟨k₀, fun k hk a ha x => hk₀ k hk a ha x (mem_univ x)⟩
 
 theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
+    (S : SolutionFamily (I := I) (M := M))
     (hfixed : ∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
+            (S.metric t)) (S.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
-        c * (S.family.metric 0).inner x v v ≤
+        c * (S.metric 0).inner x v v ≤
           (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-            (S.family.metric t)).inner x v v)
+            (S.metric t)).inner x v v)
     (hdecay : ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ) :
     ∃ (τ : ℕ → ℝ) (hlim : SmoothRiemannianMetric I M), (∀ k, 0 ≤ τ k) ∧
       Tendsto τ atTop (𝓝[<] Tm) ∧
       (∀ x (v w : TangentSpace I x), Tendsto (fun k => (1 / (2 * (Tm - τ k))) *
-        (S.family.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
+        (S.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
       ∀ (y : M) (X Y : TangentSpace I y), metricRm04StandardAt hlim y X Y Y X =
         1 * (hlim.inner y X X * hlim.inner y Y Y - hlim.inner y X Y * hlim.inner y X Y) := by
   obtain ⟨t₀, ht₀, hbdd, c, hc, hlow⟩ := hfixed
   obtain ⟨t₁, ht₁, Cd, δ, hδ, hdec⟩ := hdecay
   obtain ⟨τ, hτ, hlim, hτT, hconv, hderiv⟩ :=
     surfaceFlow_exists_normalized_limit hTm S ht₀ hbdd ⟨c, hc, hlow⟩
-  set g0 := S.family.metric 0
+  set g0 := S.metric 0
   let gk : ℕ → SmoothRiemannianMetric I M := fun k =>
     scaleMetric (1 / (2 * (Tm - τ k))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2)
-      (S.family.metric (τ k))
+      (S.metric (τ k))
   have hτt₀ : ∀ k, τ k ∈ Ico t₀ Tm := fun k =>
     ⟨le_trans (le_max_left _ _) (hτ k).1, (hτ k).2⟩
   obtain ⟨C₀, hC₀⟩ := hbdd 0
@@ -228,7 +228,7 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
       filter_upwards [hev] with k hk
       rw [Real.norm_eq_abs]
       have hscale : metricScalarAt (gk k) y = S.scalar (τ k) y * (2 * (Tm - τ k)) := by
-        change metricScalarAt (scaleMetric _ _ (S.family.metric (τ k))) y = _
+        change metricScalarAt (scaleMetric _ _ (S.metric (τ k))) y = _
         rw [metricScalarAt_scaleMetric, one_div, inv_inv, mul_comm]
         rfl
       rw [hscale]

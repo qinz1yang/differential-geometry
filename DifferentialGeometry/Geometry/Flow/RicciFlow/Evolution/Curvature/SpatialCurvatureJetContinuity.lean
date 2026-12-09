@@ -27,14 +27,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (p : M)
+private theorem chartNablaRm_eq_iterCovComp
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target) (a : ℕ) :
     ∀ y ∈ W, ∀ slots : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E,
       chartTensorComponent (nablaKRm04Field (I := I) S t a) p y slots =
         iterCovComp (I := 𝓘(ℝ, E)) (chartConstantFrame (E := E))
-          (fun z i j k => chartChristoffel (I := I) (S.base.metric t) p i j k z)
-          (chartTensorComponent (metricRm04 (I := I) (S.base.metric t)) p) a y slots := by
+          (fun z i j k => chartChristoffel (I := I) (S.metric t) p i j k z)
+          (chartTensorComponent (metricRm04 (I := I) (S.metric t)) p) a y slots := by
   classical
   induction a with
   | zero => intro y hy slots; rfl
@@ -46,10 +46,10 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
           ((extChartAt I p).map_target (hWt hy))
       have hright : extChartAt I p x = y := (extChartAt I p).right_inv (hWt hy)
       have hreal : TotalNabla0SRealizes (I := I) (4 + a)
-          (metricCov (I := I) (S.base.metric t)) (nablaKRm04Field (I := I) S t a)
+          (metricCov (I := I) (S.metric t)) (nablaKRm04Field (I := I) S t a)
           (nablaKRm04Field (I := I) S t (a + 1)) :=
         nablaKRm04Field_realizes S t a
-      have hstep := totalNabla0S_chartComponent (S.base.metric t)
+      have hstep := totalNabla0S_chartComponent (S.metric t)
         (nablaKRm04Field (I := I) S t a) (nablaKRm04Field (I := I) S t (a + 1))
         hreal p hx (slots 0) (Fin.tail slots)
       have hslots : Fin.cons (chartBasisVecFiber (I := I) p (slots 0) x)
@@ -61,15 +61,15 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
       have hev : (fun z => chartTensorComponent (nablaKRm04Field (I := I) S t a) p z
           (Fin.tail slots)) =ᶠ[𝓝 y]
             (fun z => iterCovComp (I := 𝓘(ℝ, E)) (chartConstantFrame (E := E))
-              (fun w i j k => chartChristoffel (I := I) (S.base.metric t) p i j k w)
-              (chartTensorComponent (metricRm04 (I := I) (S.base.metric t)) p) a z
+              (fun w i j k => chartChristoffel (I := I) (S.metric t) p i j k w)
+              (chartTensorComponent (metricRm04 (I := I) (S.metric t)) p) a z
               (Fin.tail slots)) :=
         Filter.eventually_of_mem (hW.mem_nhds hy) fun z hz => ih z hz (Fin.tail slots)
       calc
         _ = fderiv ℝ (fun z => chartTensorComponent (nablaKRm04Field (I := I) S t a)
               p z (Fin.tail slots)) y (chartModelBasis E (slots 0)) -
             ∑ r : Fin (4 + a), ∑ k : CoordinateIdx (𝕜 := ℝ) E,
-              chartChristoffel (I := I) (S.base.metric t) p (slots 0) (Fin.tail slots r) k y *
+              chartChristoffel (I := I) (S.metric t) p (slots 0) (Fin.tail slots r) k y *
                 chartTensorComponent (nablaKRm04Field (I := I) S t a) p y
                   (Function.update (Fin.tail slots) r k) :=
           (congrArg (fun w => nablaKRm04Field (I := I) S t (a + 1) x w) hslots).symm.trans hstep
@@ -88,13 +88,13 @@ private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
 export DifferentialGeometry.Tensor.Coordinates (tensor_field_chart_components_contDiffOn)
 
 omit [SigmaCompactSpace M] in
-theorem spatial_curvature_jets_mapCInf_of_gram {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (S₀ : SolutionOn (I := I) (M := M) D₀)
+theorem spatial_curvature_jets_mapCInf_of_gram
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (S₀ : SolutionFamily (I := I) (M := M))
     (τ : ℕ → ℝ) (t₀ : ℝ) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) p i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) p i j)) (a : ℕ) :
+      (fun n => chartGramOnE (I := I) ((S n).metric (τ n)) p i j)
+      (chartGramOnE (I := I) (S₀.metric t₀) p i j)) (a : ℕ) :
     MapCInfConvergenceOnCompacts W
       (fun n y (slots : Fin (4 + a) → CoordinateIdx (𝕜 := ℝ) E) =>
         nablaKRm04Field (S n) (τ n) a ((extChartAt I p).symm y)
@@ -103,7 +103,7 @@ theorem spatial_curvature_jets_mapCInf_of_gram {D D₀ : RealTimeInterval}
         nablaKRm04Field S₀ t₀ a ((extChartAt I p).symm y)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))) := by
   have h := mapCInfConvergence_iterCovRmComponent_of_gram
-    (fun n => (S n).base.metric (τ n)) (S₀.base.metric t₀) p hW hWt hgram a
+    (fun n => (S n).metric (τ n)) (S₀.metric t₀) p hW hWt hgram a
   exact h.congr hW
     (fun n y hy => funext fun slots => chartNablaRm_eq_iterCovComp (S n) (τ n) p hW hWt a y hy slots)
     (fun y hy => funext fun slots => chartNablaRm_eq_iterCovComp S₀ t₀ p hW hWt a y hy slots)

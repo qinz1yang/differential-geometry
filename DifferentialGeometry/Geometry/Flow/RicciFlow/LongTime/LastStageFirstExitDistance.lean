@@ -55,7 +55,7 @@ theorem ObservedHistory.firstExit_distance_last_stage (H : ObservedHistory.{u})
   · intro s hs hX
     have hlt : H.time (Fin.last H.eventCount) < H.horizon :=
       lt_of_lt_of_le ha (hat.trans ht.le)
-    have hX' : riemannianEDistOf ((H.finalSlab hlt).flow.base.metric s) p q < X := by
+    have hX' : riemannianEDistOf ((H.finalSlab hlt).flow.metric s) p q < X := by
       rwa [ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hX
     obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.finalSlab hlt).flow
       (H.finalSlab hlt).equation hs.1

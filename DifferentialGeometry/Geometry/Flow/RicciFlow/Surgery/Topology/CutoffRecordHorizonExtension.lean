@@ -13,7 +13,7 @@ universe u
 variable {H : RetainedCoreHistory.{u}}
   (T : ℝ) (hT : H.horizon ≤ T)
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-  (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+  (hS : S.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
 
 def IncomingBackwardNeck.extendHorizon
     {i : Fin H.eventCount} {δ r : ℝ} {k : ℕ}

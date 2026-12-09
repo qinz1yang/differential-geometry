@@ -177,7 +177,7 @@ private theorem historyLCurve_last_zero (Z : H.historyLExpDomain hle T v p) :
   have h0 : (0 : ℝ) ∈ Icc (H.regularizedStageStart T 0 last) (H.regularizedStageEnd T W.b last) :=
     ⟨(H.regularizedStageStart_eq_of_mem_Icc le_rfl hupper).le, Real.sqrt_nonneg _⟩
   have e := heqB ⟨last, W.le, le_rfl⟩ h0
-  have hc : lRegularizedCurve W.S T x Zx 0 = x :=
+  have hc : lRegularizedCurve W.S W.D T x Zx 0 = x :=
     (lRegularizedCurve_eqOn W.S W.solution T hJo hJc h0J hcurve h0J).trans hcurve.1
   simp only [Function.comp_apply, hc, hx] at e
   exact e.symm

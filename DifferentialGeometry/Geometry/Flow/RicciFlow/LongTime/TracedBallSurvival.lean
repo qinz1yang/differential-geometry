@@ -141,7 +141,7 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
   · rw [hB]
     exact hqz
   · have h1 := hRm t' ht'I q
-    have hrm : S.base.rm04 t' q = metricRm04At (S.base.metric t') q := metricRm04_apply _ _
+    have hrm : S.rm04 t' q = metricRm04At (S.metric t') q := metricRm04_apply _ _
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 

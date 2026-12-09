@@ -152,9 +152,8 @@ private theorem shrinkingCylinderMetric_jointGram
   exact shrinkingCylinderMetric_interpolate (hp.1.2.trans_le hbone) p.2 _ _
 
 theorem shrinkingCylinderMetric_isSolutionOn_interval {a b : ℝ} (hab : a < b) (hbone : b ≤ 1) :
-    IsSolutionOn ({ base.metric := shrinkingCylinderMetric (E := E) } :
-      SolutionOn (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ)
-        (RealTimeInterval.closedOpen a b hab)) := by
+    IsSolutionOn ({ metric := shrinkingCylinderMetric (E := E) } :
+      SolutionFamily (I := (𝓡 2).prod 𝓘(ℝ)) (M := Metric.sphere (0 : E) 1 × ℝ)) (RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab (shrinkingCylinderMetric (E := E))
     (shrinkingCylinderMetric_jointGram hbone)
   intro t ht x v w

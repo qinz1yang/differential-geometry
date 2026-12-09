@@ -24,7 +24,7 @@ universe u
 theorem terminal_edist_approx {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric) (x y : G.terminalRegularOpen)
     {δ : ℝ} (hδ : 0 < δ) :
-    ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (G.flow.base.metric t) (x : P.Carrier) (y : P.Carrier) ≤
+    ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (G.flow.metric t) (x : P.Carrier) (y : P.Carrier) ≤
       riemannianEDistOf L.metric x y + ENNReal.ofReal δ := by
   by_cases htop : riemannianEDistOf L.metric x y = ⊤
   · refine Filter.Eventually.of_forall fun t => ?_

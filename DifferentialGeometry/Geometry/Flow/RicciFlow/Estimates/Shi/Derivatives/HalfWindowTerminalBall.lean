@@ -55,14 +55,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem shi_curvDerivNorm_half_window
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b τ K r₀ : ℝ} (hτ : 0 < τ) (hK : 0 < K) (hr₀ : 0 < r₀)
     (hcarrier : Icc (b - τ) b ⊆ D.carrier) (hregular : Ioo (b - τ) b ⊆ D.regular)
-    (x : M) (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric b) x r₀))
-    (hcurv : ∀ s ∈ Icc (b - τ) b, ∀ y ∈ riemannianClosedBallOf (S.base.metric b) x r₀,
-      curvDerivNormSq (I := I) 0 (S.base.metric s) y ≤ K ^ 2) (m : ℕ) :
+    (x : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) x r₀))
+    (hcurv : ∀ s ∈ Icc (b - τ) b, ∀ y ∈ riemannianClosedBallOf (S.metric b) x r₀,
+      curvDerivNormSq (I := I) 0 (S.metric s) y ≤ K ^ 2) (m : ℕ) :
     ∀ s ∈ Icc (b - τ / 2) b,
-      curvDerivNorm (I := I) m (S.base.metric s) x ≤
+      curvDerivNorm (I := I) m (S.metric s) x ≤
         shiLocalUniformBound (Module.finrank ℝ E) m (K * (τ / 4))
             ((r₀ / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * τ))) * Real.sqrt K /
               (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * (τ / 4)))) *
@@ -74,7 +74,7 @@ theorem shi_curvDerivNorm_half_window
   dsimp only at key
   have h1 : b - (b - τ) = τ := by ring
   have h2 : (b - τ + b) / 2 = b - τ / 2 := by ring
-  have hx : x ∈ riemannianClosedBallOf (S.base.metric b) x (r₀ / 4) := by
+  have hx : x ∈ riemannianClosedBallOf (S.metric b) x (r₀ / 4) := by
     rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]
     exact bot_le
   have hb := key m s (by rw [h2]; exact hs) x hx
@@ -88,8 +88,7 @@ theorem exists_half_window_curvDerivNorm_bound {τ K r₀ : ℝ} (hτ : 0 < τ) 
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
         (g : ℝ → SmoothRiemannianMetric ThreeModel M),
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := M)
-          (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le))) →
+        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := M)) (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
         ∀ x : M, IsCompact (riemannianClosedBallOf (g 0) x r₀) →
         (∀ s ∈ Icc (-τ) 0, ∀ y ∈ riemannianClosedBallOf (g 0) x r₀,
           curvDerivNormSq 0 (g s) y ≤ K ^ 2) →
@@ -107,9 +106,8 @@ theorem exists_half_window_curvDerivNorm_bound {τ K r₀ : ℝ} (hτ : 0 < τ) 
     rw [← sq_abs K]
     exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
   have h0 : (0 : ℝ) - τ = -τ := by ring
-  exact shi_curvDerivNorm_half_window ({ base.metric := g } :
-      SolutionOn (I := ThreeModel) (M := M)
-        (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le))) hsol (b := 0) hτ hK' hr₀
+  exact shi_curvDerivNorm_half_window ({ metric := g } :
+      SolutionFamily (I := ThreeModel) (M := M)) hsol (b := 0) hτ hK' hr₀
     (fun v hv => ⟨by linarith [hv.1], hv.2⟩) (fun v hv => ⟨by linarith [hv.1], hv.2⟩) x
     hcompact (fun v hv y hy => (hcurv v ⟨by linarith [hv.1], hv.2⟩ y hy).trans hKK) m s
     ⟨by linarith [hs.1], hs.2⟩

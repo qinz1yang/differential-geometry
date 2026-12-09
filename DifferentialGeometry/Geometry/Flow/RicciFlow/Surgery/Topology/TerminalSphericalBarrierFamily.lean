@@ -26,7 +26,7 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
     (L : G.TerminalLimitMetric) {δ C1 C2 q : ℝ}
     (hδsmall : δ < 1 / 20000)
     (hcanonical : ∀ (x : P.Carrier) (t : ℝ), t ∈ Ioo a s → q < G.flow.scalar t x →
-      ∃ W : CanonicalWitness G.flow (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
     (A : ℝ) (y : G.terminalRegularOpen) (hA : 0 < A) (hqA : q < 4 * C2 * A)
     (hyA : metricScalarAt L.metric y ≤ A) (hnoncompact : ¬ IsCompact (connectedComponent y)) :
     ∃ (s : Finset {z : G.terminalRegularOpen //
@@ -333,7 +333,7 @@ theorem TerminalLimitMetric.exists_finite_recorded_spherical_barriers_of_canonic
     (L : G.TerminalLimitMetric) {δ C1 C2 q : ℝ}
     (hδsmall : δ < 1 / 20000)
     (hcanonical : ∀ (x : P.Carrier) (t : ℝ), t ∈ Ioo a s → q < G.flow.scalar t x →
-      ∃ W : CanonicalWitness G.flow (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t, W.capTubeHasNeckChart (δ / 4))
     (A : ℝ) (y : G.terminalRegularOpen) (hA : 0 < A) (hqA : q < 4 * C2 * A)
     (hyA : metricScalarAt L.metric y ≤ A) (hnoncompact : ¬ IsCompact (connectedComponent y)) :
     ∃ (s : Finset {z : G.terminalRegularOpen //

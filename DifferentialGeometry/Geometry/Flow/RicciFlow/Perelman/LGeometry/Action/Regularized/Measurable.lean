@@ -19,15 +19,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {D : RealTimeInterval}
 
 theorem aestronglyMeasurable_lRegularizedLagrangian
-    (S : SolutionOn (I := I) (M := M) D) (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S) {μ : Measure ℝ} {Ω : Set ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D) {μ : Measure ℝ} {Ω : Set ℝ}
     (hΩ : IsOpen Ω) (T : ℝ) (γ : ℝ → M) (hγ : ContinuousOn γ Ω)
     (hd : ∀ᵐ t ∂μ.restrict Ω, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (hclock : ∀ t ∈ Ω, T - t ^ 2 ∈ D.carrier) :
     AEStronglyMeasurable (lRegularizedLagrangian S T γ) (μ.restrict Ω) := by
   have hτ : ContinuousOn (fun t : ℝ => T - t ^ 2) Ω :=
     (continuous_const.sub (continuous_id.pow 2)).continuousOn
-  have hkin : AEMeasurable (fun t => (S.family.metric (T - t ^ 2)).inner (γ t)
+  have hkin : AEMeasurable (fun t => (S.metric (T - t ^ 2)).inner (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
       (μ.restrict Ω) :=
     MetricFamilySmoothOn.aemeasurable_metricQuadratic_mfderiv
@@ -43,10 +43,10 @@ theorem aestronglyMeasurable_lRegularizedLagrangian
   have hweight : AEMeasurable (fun t : ℝ => 2 * t ^ 2) (μ.restrict Ω) :=
     (continuous_const.mul (continuous_id.pow 2)).measurable.aemeasurable
   have hkinScalar : AEMeasurable (fun t => (1 / 2 : ℝ) *
-      (S.base.metric (T - t ^ 2)).inner (γ t) (lVelocity γ t) (lVelocity γ t))
+      (S.metric (T - t ^ 2)).inner (γ t) (lVelocity γ t) (lVelocity γ t))
       (μ.restrict Ω) := by
     change AEMeasurable (fun t => (1 / 2 : ℝ) *
-      (S.family.metric (T - t ^ 2)).inner (γ t)
+      (S.metric (T - t ^ 2)).inner (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) (μ.restrict Ω)
     exact aemeasurable_const.mul hkin
   have hsc' : AEMeasurable (fun t => 2 * t ^ 2 * S.scalar (T - t ^ 2) (γ t))
@@ -57,8 +57,8 @@ theorem aestronglyMeasurable_lRegularizedLagrangian
   exact hlag.aestronglyMeasurable
 
 theorem aestronglyMeasurable_lRegularizedLagrangian_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D) (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S) (T : ℝ) (γ : ℝ → M) {a b : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D) (T : ℝ) (γ : ℝ → M) {a b : ℝ}
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hclock : ∀ t ∈ Ioo a b, T - t ^ 2 ∈ D.carrier) :
     AEStronglyMeasurable (lRegularizedLagrangian S T γ) (volume.restrict (Ioo a b)) := by

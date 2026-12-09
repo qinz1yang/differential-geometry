@@ -31,8 +31,8 @@ theorem pinch_quotient_evolution_of_solution
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hdim : forall (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     {epsilon : Real}
@@ -62,7 +62,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_diagonal_frame_components
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionOn (I := I) (M := M) D)
+    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -74,9 +74,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_diagonal_frame_components
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -128,7 +128,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionOn (I := I) (M := M) D)
+    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -142,9 +142,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -152,7 +152,7 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
       basis t x i = frame i x)
     (htrace : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RiemannFromRicci3DTraceDataAt
-        (I := I) (S.base.metric t) (-(S.ricciAt t x))
+        (I := I) (S.metric t) (-(S.ricciAt t x))
         (-(scalar t x)) (Rm04 t x) (basis t x))
     (hscalar : ∀ t x,
       scalar t x =
@@ -197,7 +197,7 @@ omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_frame
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] (S : SolutionOn (I := I) (M := M) D)
+    [CompleteSpace E] (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -211,9 +211,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_frame
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -221,7 +221,7 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_frame
       basis t x i = frame i x)
     (horth : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (basis t x))
+        (I := I) (S.metric t) x (basis t x))
     (hcurv : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
         (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) (basis t x) (Rm04 t x)))

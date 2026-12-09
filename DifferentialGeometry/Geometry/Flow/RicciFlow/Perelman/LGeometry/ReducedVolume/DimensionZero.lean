@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [T2Space M] in
 theorem redDensity_eq_one_of_finrank_eq_zero
     (hdim : Module.finrank ℝ E = 0)
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M) (tau : ℝ) :
     redDensity S T x y tau = 1 := by
   simp [redDensity, redLength, lCost_eq_zero_of_finrank_eq_zero hdim, hdim]
 
@@ -33,9 +33,9 @@ variable [SigmaCompactSpace M]
 
 theorem redVolume_eq_volume_of_finrank_eq_zero
     (hdim : Module.finrank ℝ E = 0)
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) :
     redVolume S T x tau =
-      riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) Set.univ := by
+      riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) Set.univ := by
   simp only [redVolume, redDensity_eq_one_of_finrank_eq_zero hdim,
     ENNReal.ofReal_one, lintegral_const, one_mul]
 

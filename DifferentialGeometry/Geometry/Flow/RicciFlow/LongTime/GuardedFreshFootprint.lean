@@ -213,7 +213,7 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -227,7 +227,7 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Cder * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -276,7 +276,7 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -287,7 +287,7 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
                     Cgrad * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ))
     (hkappaL :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -345,7 +345,7 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
               t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
               (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
               ∀ (b : ℝ), 0 < b → b ≤ ρ k →
@@ -480,9 +480,9 @@ theorem local_terminal_scalar_bound_of_local_supplies {P : OrientedThreeStage.{u
       _ = R k * 1 := (mul_one _).symm
       _ ≤ R k * (σ k : ℝ) := mul_le_mul_of_nonneg_left hσ1 hRk.le
   have hball : ∀ (t : ℝ) (z' : ((Kh k).stage (i k).castSucc).Carrier),
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (2 * Rad / Real.sqrt (R k)) →
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (max (2 * Rad) 1 / Real.sqrt (R k)) := fun t z' hz' =>
     lt_of_lt_of_le hz' (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le))
@@ -699,7 +699,7 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -713,7 +713,7 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Cder * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -762,7 +762,7 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -773,7 +773,7 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
                     Cgrad * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ))
     (hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
         KappaSeedWindowFwd
@@ -836,11 +836,11 @@ theorem hfootE_of_fresh_late_guarded {P : OrientedThreeStage.{u}} {g : P.Metric}
             (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1)
     (hscaleSep :
       ∀ QA : ℝ, 0 < QA →
@@ -1132,7 +1132,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -1146,7 +1146,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Cder * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1195,7 +1195,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1206,7 +1206,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P :
                     Cgrad * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ))
     {pB : CutoffParameters} {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0}
     {εReserve εP6 : ℝ}
     (hεP6 : εP6 ≤ min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
@@ -1282,11 +1282,11 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshLateCanonicalCore {P :
             (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1)
     (hscaleSep :
       ∀ QA : ℝ, 0 < QA →
@@ -1536,7 +1536,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalC
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -1550,7 +1550,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalC
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Cder * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1599,7 +1599,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalC
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -1610,7 +1610,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalC
                     Cgrad * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ))
     {pB : CutoffParameters} {Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {Cdist : ℝ≥0}
     {εReserve εP6 : ℝ}
     (hεP6 : εP6 ≤ min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
@@ -1686,11 +1686,11 @@ theorem eventually_nonempty_bufferedFootprintData_of_freshHamiltonIveyCanonicalC
             (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1)
     (hscaleSep :
       ∀ QA : ℝ, 0 < QA →

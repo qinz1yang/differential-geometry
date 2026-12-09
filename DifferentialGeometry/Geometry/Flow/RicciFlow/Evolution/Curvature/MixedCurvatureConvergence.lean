@@ -45,19 +45,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [BoundarylessManifold I M] in
 private theorem polynomial_on_ancient_carrier {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : ℕ) {n : ℕ}
     (P : (q : ℕ) → (Fin (4 + p) → Fin n) →
       MvPolynomial (CurvatureJetPolynomialVariable n (p + 2 * q)) ℝ)
     (hP : ∀ q t, t ∈ D.regular → ∀ x : M,
       ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
-      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S p q s x) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S D p q s x) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots))
     (q : ℕ) {t : ℝ} (ht : t ≤ b) (x : M)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin (4 + p) → Fin n) :
-    component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+    component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots) := by
   rcases ht.lt_or_eq with ht | htb
   · exact (hP q t (by rwa [hregular]) x basis).2 slots
@@ -72,11 +72,11 @@ private theorem polynomial_on_ancient_carrier {D : RealTimeInterval}
 
 omit [BoundarylessManifold I M] in
 theorem mixed_curvature_components_contDiffOn {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) (ht : t ≤ b)
     (p q : ℕ) (x₀ : M) {W : Set E} (hWt : W ⊆ (extChartAt I x₀).target)
     (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
-    ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S p q t ((extChartAt I x₀).symm y)
+    ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S D p q t ((extChartAt I x₀).symm y)
       (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) W := by
   obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular p
   apply (tensor_field_chart_components_contDiffOn (A q t) x₀ hWt slots).congr
@@ -85,31 +85,31 @@ theorem mixed_curvature_components_contDiffOn {D : RealTimeInterval}
 
 omit [BoundarylessManifold I M] in
 theorem mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D₀)
     {b b₀ : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (hcarrier₀ : D₀.carrier = Iic b₀) (hregular₀ : D₀.regular = Iio b₀)
     (τ : ℕ → ℝ) (hτ : ∀ n, τ n ≤ b) (t₀ : ℝ) (ht₀ : t₀ ≤ b₀) (x₀ : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I x₀).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) x₀ i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) x₀ i j)) (p q : ℕ)
+      (fun n => chartGramOnE (I := I) ((S n).metric (τ n)) x₀ i j)
+      (chartGramOnE (I := I) (S₀.metric t₀) x₀ i j)) (p q : ℕ)
     (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
     MapCInfConvergenceOnCompacts W
-      (fun n y => mixedCurvatureTensor (S n) p q (τ n) ((extChartAt I x₀).symm y)
+      (fun n y => mixedCurvatureTensor (S n) D p q (τ n) ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)))
-      (fun y => mixedCurvatureTensor S₀ p q t₀ ((extChartAt I x₀).symm y)
+      (fun y => mixedCurvatureTensor S₀ D₀ p q t₀ ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) := by
   classical
   choose P hP using fun q : ℕ =>
     exists_mixed_curvature_jet_polynomials (Module.finrank ℝ E) p q
   have hpoly := curvature_jet_polynomial_mapCInf_of_gram S S₀ τ t₀ x₀ hW hWt hgram
     (p + 2 * q) (P q slots)
-  have hcomp {D' : RealTimeInterval} (T : SolutionOn (I := I) (M := M) D')
-      (hT : IsSolutionOn T) {c s : ℝ}
+  have hcomp {D' : RealTimeInterval} (T : SolutionFamily (I := I) (M := M))
+      (hT : IsSolutionOn T D') {c s : ℝ}
       (hcar : D'.carrier = Iic c) (hreg : D'.regular = Iio c) (hs : s ≤ c)
       (y : E) (hy : y ∈ W) :
-      mixedCurvatureTensor T p q s ((extChartAt I x₀).symm y)
+      mixedCurvatureTensor T D' p q s ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)) =
       MvPolynomial.eval (chartCurvatureJetPolynomialValues T (p + 2 * q) s x₀ y) (P q slots) := by
     have hb : (extChartAt I x₀).symm y ∈
@@ -128,7 +128,7 @@ theorem mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
 
 omit [BoundarylessManifold I M] in
 private theorem polynomial_on_closedWindow {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     (p : ℕ) {n : ℕ}
@@ -136,12 +136,12 @@ private theorem polynomial_on_closedWindow {D : RealTimeInterval}
       MvPolynomial (CurvatureJetPolynomialVariable n (p + 2 * q)) ℝ)
     (hP : ∀ q t, t ∈ D.regular → ∀ x : M,
       ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
-      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S p q s x) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S D p q s x) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots))
     (q : ℕ) {t : ℝ} (ht : t ∈ Icc c b) (x : M)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin (4 + p) → Fin n) :
-    component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+    component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots) := by
   rcases ht.2.lt_or_eq with htb | htb
   · exact (hP q t (hregular ⟨hac.trans_le ht.1, htb⟩) x basis).2 slots
@@ -152,12 +152,12 @@ private theorem polynomial_on_closedWindow {D : RealTimeInterval}
 
 omit [BoundarylessManifold I M] in
 theorem closedWindow_mixed_curvature_components_contDiffOn {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b t : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular) (ht : t ∈ Icc c b)
     (p q : ℕ) (x₀ : M) {W : Set E} (hWt : W ⊆ (extChartAt I x₀).target)
     (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
-    ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S p q t ((extChartAt I x₀).symm y)
+    ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S D p q t ((extChartAt I x₀).symm y)
       (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) W := by
   obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular p
   apply (tensor_field_chart_components_contDiffOn (A q t) x₀ hWt slots).congr
@@ -166,8 +166,8 @@ theorem closedWindow_mixed_curvature_components_contDiffOn {D : RealTimeInterval
 
 omit [BoundarylessManifold I M] in
 theorem closedWindow_mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D₀)
     {a c b a₀ c₀ b₀ : ℝ} (hac : a < c) (hcb : c < b)
     (ha₀c₀ : a₀ < c₀) (hc₀b₀ : c₀ < b₀)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
@@ -175,26 +175,26 @@ theorem closedWindow_mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTi
     (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Icc c b) (t₀ : ℝ) (ht₀ : t₀ ∈ Icc c₀ b₀) (x₀ : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I x₀).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) x₀ i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) x₀ i j)) (p q : ℕ)
+      (fun n => chartGramOnE (I := I) ((S n).metric (τ n)) x₀ i j)
+      (chartGramOnE (I := I) (S₀.metric t₀) x₀ i j)) (p q : ℕ)
     (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
     MapCInfConvergenceOnCompacts W
-      (fun n y => mixedCurvatureTensor (S n) p q (τ n) ((extChartAt I x₀).symm y)
+      (fun n y => mixedCurvatureTensor (S n) D p q (τ n) ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)))
-      (fun y => mixedCurvatureTensor S₀ p q t₀ ((extChartAt I x₀).symm y)
+      (fun y => mixedCurvatureTensor S₀ D₀ p q t₀ ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) := by
   classical
   choose P hP using fun q : ℕ =>
     exists_mixed_curvature_jet_polynomials (Module.finrank ℝ E) p q
   have hpoly := curvature_jet_polynomial_mapCInf_of_gram S S₀ τ t₀ x₀ hW hWt hgram
     (p + 2 * q) (P q slots)
-  have hcomp {D' : RealTimeInterval} (T : SolutionOn (I := I) (M := M) D')
-      (hT : IsSolutionOn T) {a' c' b' s : ℝ}
+  have hcomp {D' : RealTimeInterval} (T : SolutionFamily (I := I) (M := M))
+      (hT : IsSolutionOn T D') {a' c' b' s : ℝ}
       (hac' : a' < c') (hcb' : c' < b')
       (hcar : D'.carrier = Icc a' b') (hreg : Ioo a' b' ⊆ D'.regular)
       (hs : s ∈ Icc c' b')
       (y : E) (hy : y ∈ W) :
-      mixedCurvatureTensor T p q s ((extChartAt I x₀).symm y)
+      mixedCurvatureTensor T D' p q s ((extChartAt I x₀).symm y)
         (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)) =
       MvPolynomial.eval (chartCurvatureJetPolynomialValues T (p + 2 * q) s x₀ y) (P q slots) := by
     have hb : (extChartAt I x₀).symm y ∈

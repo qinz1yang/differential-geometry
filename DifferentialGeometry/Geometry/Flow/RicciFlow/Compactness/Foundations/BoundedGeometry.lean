@@ -41,7 +41,7 @@ def HasSpacetimeCurvDerivBound
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
   forall t : Real, t ∈ D.carrier ->
-    forall x : F.M, curvDerivNorm (I := I) k (F.S.family.metric t) x <= C
+    forall x : F.M, curvDerivNorm (I := I) k (F.S.metric t) x <= C
 
 structure SpacetimeCurvBound
     (X : PointedFlowSeq.{u, uE, uH} (I := I)) where

@@ -28,15 +28,15 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on
     {Kc lam θ D : ℝ} {Ctime Cgrad : ℝ≥0} {Phi : ℝ → ℝ}
     (htrace : ∀ (N : ℕ) (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ)
       (M τ : ℝ), p 0 = x.val → (∀ k ≤ N, 0 < δ k) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k),
+      (∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
         A.flow.scalar T z ≤ M) →
       Kc * A.flow.scalar T x.val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ T →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
       2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt (A.flow.scalar T x.val) + ∑ k ∈ Finset.range (N + 1), δ k) < D →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k),
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ T - τ ∧
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z))
@@ -45,16 +45,16 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on
       ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
-            Real.sqrt ((A.flow.base.metric t).inner y v v))
+            Real.sqrt ((A.flow.metric t).inner y v v))
     {N : ℕ} (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (hp0 : p 0 = x.val)
     {Mb C2 M θ₂ : ℝ} (hMb : 0 < Mb) (hqMb : q ≤ Mb)
     (hpR : ∀ k < N, A.flow.scalar T (p k) ≤ Mb)
-    (hchainU : ∀ k < N, riemannianBallOf (A.flow.base.metric T) (p k)
+    (hchainU : ∀ k < N, riemannianBallOf (A.flow.metric T) (p k)
       (2 * (2 * (localPropagationRadius Cgrad / Real.sqrt (2 * Mb)))) ⊆ U)
-    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.base.metric T) (p k)
+    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.metric T) (p k)
       (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * Mb))))
     (hRN : 0 < A.flow.scalar T (p N))
-    (hlast : ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N)
+    (hlast : ∀ z ∈ riemannianBallOf (A.flow.metric T) (p N)
       (Real.sqrt (A.flow.scalar T (p N)))⁻¹, A.flow.scalar T z ≤ C2 * A.flow.scalar T (p N))
     (hM6 : 6 * Mb ≤ M) (hMC : C2 * A.flow.scalar T (p N) ≤ M)
     (hMK : Kc * A.flow.scalar T x.val ≤ M) (hM1 : 1 ≤ M) (hθ₂ : 0 ≤ θ₂)
@@ -68,7 +68,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on
           (N * (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * Mb))) +
             (Real.sqrt (A.flow.scalar T (p N)))⁻¹)) < D) :
     ∃ first : Fin (H.eventCount + 1), H.time first ≤ T - θ₂ / A.flow.scalar T (p N) ∧
-      ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N) (Real.sqrt (A.flow.scalar T (p N)))⁻¹,
+      ∀ z ∈ riemannianBallOf (A.flow.metric T) (p N) (Real.sqrt (A.flow.scalar T (p N)))⁻¹,
         Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
           (Fin.le_last first) z) := by
   classical
@@ -99,7 +99,7 @@ theorem RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on
         exact (hlast z hz).trans hMC)
     hMK hM1 hτ0 hτT hCτ h4 (by rw [hsum]; exact hD)
   obtain ⟨first, hfirst, hS⟩ := ObservedHistory.exists_uniform_backwardPointTrace_of_forall
-    H.toHistory {z | z ∈ riemannianBallOf (A.flow.base.metric T) (p N)
+    H.toHistory {z | z ∈ riemannianBallOf (A.flow.metric T) (p N)
       (Real.sqrt (A.flow.scalar T (p N)))⁻¹}
     (c := T - θ₂ / A.flow.scalar T (p N)) (by linarith) (fun z hz => by
       refine htr N le_rfl z ?_

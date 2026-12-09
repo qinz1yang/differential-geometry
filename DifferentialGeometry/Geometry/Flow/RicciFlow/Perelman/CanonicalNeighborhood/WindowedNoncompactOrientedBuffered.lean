@@ -39,10 +39,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_diagonal_cylinder_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -52,12 +52,12 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_di
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) (cover : KappaSolutions.ShrinkingCylinderCover L)
     (hdiagonal : cover.DiagonalModel) {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
-      ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+      ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let eps := Geometry.Neck.neckModelTolerance (alpha / 4) / 2
   have heps : 0 < eps := half_pos (Geometry.Neck.neckModelTolerance_pos (by positivity))
@@ -77,10 +77,10 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_di
   exact ⟨B, hcharts⟩
 
 theorem exists_eventually_buffered_of_windowed_models_of_diagonal_cylinder_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -90,12 +90,12 @@ theorem exists_eventually_buffered_of_windowed_models_of_diagonal_cylinder_limit
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) (cover : KappaSolutions.ShrinkingCylinderCover L)
     (hdiagonal : cover.DiagonalModel) {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
-      Nonempty (BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
+      Nonempty (BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
   obtain ⟨C, hC, hB⟩ := exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_diagonal_cylinder_limit
     hS W hdelta hreg L hcomplete hphi F hcmp hscalar cover hdiagonal ha hasmall H
   exact ⟨C, hC, hB.mono (fun _ ⟨B, _⟩ => ⟨B⟩)⟩
@@ -137,14 +137,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_localCap_at_base_of_noncompact_ancient_positive
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
-    (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
+    (hsec : HasPositiveSectionalCurvature (F.S.metric 0)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hepsilonSmall : epsilon < 1 / 11)
     (K : Set F.M) (hK : IsCompact K) :
-    ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S mark v 0 epsilon)
-      (nk : StrongNeck F.S epsilon v 0),
+    ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S ancientTimeInterval mark v 0 epsilon)
+      (nk : StrongNeck F.S ancientTimeInterval epsilon v 0),
       nk.map.source = spatialNeckBuffer epsilon ∧ nk.map.target = range strong.embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer epsilon, nk.map z.val = strong.embedding z) ∧
-      ∃ (neck : StrongNeck F.S epsilon v 0) (U : Set F.M) (cap : LocalCap F.S epsilon p 0 U),
+      ∃ (neck : StrongNeck F.S ancientTimeInterval epsilon v 0) (U : Set F.M) (cap : LocalCap F.S ancientTimeInterval epsilon p 0 U),
         (neck = nk ∨ neck = nk.axialReflection) ∧ K ⊆ interior cap.core.carrier ∧
         U = cap.core.carrier ∪ neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
         cap.tube = neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧ cap.tubeMap = neck.map ∧
@@ -153,7 +153,7 @@ theorem exists_localCap_at_base_of_noncompact_ancient_positive
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
@@ -188,30 +188,30 @@ theorem exists_localCap_at_base_of_noncompact_ancient_positive
 theorem exists_deep_localCap_at_base_of_noncompact_ancient_positive
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
-    (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
+    (hsec : HasPositiveSectionalCurvature (F.S.metric 0)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hepsilonSmall : epsilon < 1 / 11)
     (H : ℝ) :
-    ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S mark v 0 epsilon)
-      (nk : StrongNeck F.S epsilon v 0),
+    ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S ancientTimeInterval mark v 0 epsilon)
+      (nk : StrongNeck F.S ancientTimeInterval epsilon v 0),
       nk.map.source = spatialNeckBuffer epsilon ∧ nk.map.target = range strong.embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer epsilon, nk.map z.val = strong.embedding z) ∧
-      ∃ (neck : StrongNeck F.S epsilon v 0) (U : Set F.M) (cap : LocalCap F.S epsilon p 0 U),
-        (neck = nk ∨ neck = nk.axialReflection) ∧ (∀ y ∈ cap.tube, H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
+      ∃ (neck : StrongNeck F.S ancientTimeInterval epsilon v 0) (U : Set F.M) (cap : LocalCap F.S ancientTimeInterval epsilon p 0 U),
+        (neck = nk ∨ neck = nk.axialReflection) ∧ (∀ y ∈ cap.tube, H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.metric 0) p y) ∧
         U = cap.core.carrier ∪ neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
         cap.tube = neck.map '' (univ ×ˢ Icc (0 : ℝ) 1) ∧ cap.tubeMap = neck.map ∧
         ∃ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
           cap.chain.lo j = 0 ∧ cap.chain.hi j = 1 ∧ v ∈ cap.tube := by
   let _ : ConnectedSpace F.M := hF.connected
-  have hcomplete : RiemannianMetricComplete (F.S.base.metric 0) := ⟨hF.complete 0 (by simp)⟩
+  have hcomplete : RiemannianMetricComplete (F.S.metric 0) := ⟨hF.complete 0 (by simp)⟩
   let R := H / Real.sqrt (F.S.scalar 0 p)
-  let K := riemannianClosedBallOf (F.S.base.metric 0) p R
+  let K := riemannianClosedBallOf (F.S.metric 0) p R
   have hK : IsCompact K := hcomplete.closedEBall_isCompact p R
   obtain ⟨mark, v, strong, nk, hsrc, htgt, hcenter, hmap, neck, U, cap, hneck,
     hinside, hU, htube, hcapmap, hchain⟩ := exists_localCap_at_base_of_noncompact_ancient_positive
       F hF hnoncompact hsec p hepsilon hepsilonSmall K hK
-  have hdepth := cap.tube_depth_of_ball_subset_core_interior (F.S.base.metric 0)
+  have hdepth := cap.tube_depth_of_ball_subset_core_interior (F.S.metric 0)
     (fun y hy => hinside (show y ∈ K from
-      (show riemannianEDistOf (F.S.base.metric 0) p y < ENNReal.ofReal R from hy).le))
+      (show riemannianEDistOf (F.S.metric 0) p y < ENNReal.ofReal R from hy).le))
   exact ⟨mark, v, strong, nk, hsrc, htgt, hcenter, hmap, neck, U, cap, hneck,
     hdepth, hU, htube, hcapmap, hchain⟩
 
@@ -244,26 +244,26 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
-    (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
+    (hsec : HasPositiveSectionalCurvature (F.S.metric 0)) (p : F.M)
     {alpha : ℝ} (ha : 0 < alpha) (H : ℝ) :
     ∃ eps : ℝ, 0 < eps ∧ eps < alpha ∧
-      ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S mark v 0 eps)
-        (nk : StrongNeck F.S eps v 0),
+      ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S ancientTimeInterval mark v 0 eps)
+        (nk : StrongNeck F.S ancientTimeInterval eps v 0),
         nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range strong.embedding ∧
         nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = strong.embedding z) ∧
-        ∃ (neck : StrongNeck F.S eps v 0) (U : Set F.M) (cap : LocalCap F.S eps p 0 U) (r : ℝ),
+        ∃ (neck : StrongNeck F.S ancientTimeInterval eps v 0) (U : Set F.M) (cap : LocalCap F.S ancientTimeInterval eps p 0 U) (r : ℝ),
           (neck = nk ∨ neck = nk.axialReflection) ∧
           (Real.sqrt (F.S.scalar 0 p))⁻¹ ≤ r ∧
-          riemannianBallOf (F.S.base.metric 0) p r ⊆ U ∧
-          U ⊆ riemannianBallOf (F.S.base.metric 0) p (2 * r) ∧
-          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
+          riemannianBallOf (F.S.metric 0) p r ⊆ U ∧
+          U ⊆ riemannianBallOf (F.S.metric 0) p (2 * r) ∧
+          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.metric 0) p y) ∧
           cap.tubeMap = neck.map ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧ v ∈ cap.tube := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
@@ -279,7 +279,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     exact ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top z w)⟩
   obtain ⟨_soul, psi, _hsoul⟩ := Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
     g hEnorm hsec (by simp [ThreeSpace])
-  have hintrinsic (x y : F.M) : dist x y = Metric.metricDistance (F.S.base.metric 0) x y := by
+  have hintrinsic (x y : F.M) : dist x y = Metric.metricDistance (F.S.metric 0) x y := by
     rw [HopfRinow.riemMetric_dist_eq (I := Topology.Manifold.ThreeSpaceModel), Metric.metricDistance, riemannianEDistOf_eq_riemannianEDist g hEnorm]
   obtain ⟨eta0, Cout, heta0, hCout, houter⟩ := exists_localCapOfCompactSide_outer_radius.{u}
   obtain ⟨Cd, hCd, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound.{u} neckCoreDiameterBound_holds
@@ -333,7 +333,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   let r := (3 / 4 : ℝ) * l
   have hrpos : 0 < r := by dsimp only [r]; positivity
   have hrR : R ≤ r := by dsimp only [r]; linarith only [hl, hdiamB, hl0]
-  have hfront (y : F.M) (hy : y ∈ frontier cap.core.carrier) : r ≤ Metric.metricDistance (F.S.base.metric 0) p y := by
+  have hfront (y : F.M) (hy : y ∈ frontier cap.core.carrier) : r ≤ Metric.metricDistance (F.S.metric 0) p y := by
     have hy0 : y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := cap.inner_boundary.symm ▸ hy
     have hycore : y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10) := by
       obtain ⟨z, hz, rfl⟩ := hy0
@@ -351,22 +351,22 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     change l ≤ dist p y + dist y (centers (tail i)) at htri
     dsimp only [r]
     linarith only [hh, htri, hCdsmall, hl0]
-  have hballcore : riemannianBallOf (F.S.base.metric 0) p r ⊆ interior cap.core.carrier :=
-    Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance (F.S.base.metric 0) cap.center_inside
-      (fun y hy => (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (F.S.base.metric 0) p y)).mpr (hfront y hy))
-  have hdepth := cap.tube_depth_of_ball_subset_core_interior (F.S.base.metric 0) hballcore
+  have hballcore : riemannianBallOf (F.S.metric 0) p r ⊆ interior cap.core.carrier :=
+    Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance (F.S.metric 0) cap.center_inside
+      (fun y hy => (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (F.S.metric 0) p y)).mpr (hfront y hy))
+  have hdepth := cap.tube_depth_of_ball_subset_core_interior (F.S.metric 0) hballcore
   have hout := (houter F.M ancientTimeInterval F.S eps 0 (centers (tail i)) neck psi ho core p hp
     heps0 hintrinsic hsec.toNonnegative c hc hc0).2
-  have houterball : U ⊆ riemannianBallOf (F.S.base.metric 0) p (2 * r) := by
+  have houterball : U ⊆ riemannianBallOf (F.S.metric 0) p (2 * r) := by
     intro y hy
     have hh := hout y hy
     change dist p y ≤ l + Cout / qroot + diamB at hh
-    have hlt : Metric.metricDistance (F.S.base.metric 0) p y < 2 * r := by
+    have hlt : Metric.metricDistance (F.S.metric 0) p y < 2 * r := by
       rw [← hintrinsic]
       dsimp only [r]
       linarith only [hh, hCsmall, hBsmall, hl0]
-    change riemannianEDistOf (F.S.base.metric 0) p y < ENNReal.ofReal (2 * r)
-    rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.base.metric 0) p y)]
+    change riemannianEDistOf (F.S.metric 0) p y < ENNReal.ofReal (2 * r)
+    rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.metric 0) p y)]
     exact (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < 2 * r)).mpr hlt
   have hcapdata := neck.localCapOfCompactSide_selected_neck psi ho core p hp
   exact ⟨eps, heps, hepsa, mark, centers (tail i), strong (tail i), nk, hsrc, htgt, hcenter, hmap,
@@ -408,26 +408,26 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_bufferedCanonical_of_noncompact_ancient_positive
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
-    (hsec : HasPositiveSectionalCurvature (F.S.base.metric 0)) (p : F.M)
+    (hsec : HasPositiveSectionalCurvature (F.S.metric 0)) (p : F.M)
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ eps : ℝ, 0 < eps ∧ eps < alpha ∧
-      ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S mark v 0 eps)
-        (nk : StrongNeck F.S eps v 0),
+      ∃ (mark : SpatialNeckSphere) (v : F.M) (strong : StrongNeckWitness F.S ancientTimeInterval mark v 0 eps)
+        (nk : StrongNeck F.S ancientTimeInterval eps v 0),
         nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range strong.embedding ∧
         nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = strong.embedding z) ∧
-        ∃ (neck : StrongNeck F.S eps v 0) (U : Set F.M) (cap : LocalCap F.S eps p 0 U) (r : ℝ),
+        ∃ (neck : StrongNeck F.S ancientTimeInterval eps v 0) (U : Set F.M) (cap : LocalCap F.S ancientTimeInterval eps p 0 U) (r : ℝ),
           (neck = nk ∨ neck = nk.axialReflection) ∧
           (Real.sqrt (F.S.scalar 0 p))⁻¹ ≤ r ∧
-          riemannianBallOf (F.S.base.metric 0) p r ⊆ U ∧
-          U ⊆ riemannianBallOf (F.S.base.metric 0) p (2 * r) ∧
-          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y) ∧
+          riemannianBallOf (F.S.metric 0) p r ⊆ U ∧
+          U ⊆ riemannianBallOf (F.S.metric 0) p (2 * r) ∧
+          (∀ y ∈ cap.tube, max 10000 H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.metric 0) p y) ∧
           cap.tubeMap = neck.map ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧ v ∈ cap.tube ∧
-          ∃ A C : ℝ, 1 ≤ A ∧ 1 ≤ C ∧ ∃ K : CanonicalWitness F.S eps A C p 0,
+          ∃ A C : ℝ, 1 ≤ A ∧ 1 ≤ C ∧ ∃ K : CanonicalWitness F.S ancientTimeInterval eps A C p 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             (∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
-            ∃ C' : ℝ, 1 ≤ C' ∧ ∃ B : BufferedCanonical F.S alpha C' H p 0,
+            ∃ C' : ℝ, 1 ≤ C' ∧ ∃ B : BufferedCanonical F.S ancientTimeInterval alpha C' H p 0,
               B.tolerance = eps ∧ B.witness.domain.carrier = U ∧ B.witness.radius = r ∧
               ∃ cap' depth, B.witness.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   obtain ⟨eps, heps, hepsa, mark, v, strong, nk, hsrc, htgt, hcenter, hmap, neck, U, cap, r,
@@ -436,7 +436,7 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
   have hpositive (y : F.M) (_hy : y ∈ U) : 0 < F.S.scalar 0 y :=
     ancientKappa_scalar_pos F hF le_rfl y
   have h10000 (y : F.M) (hy : y ∈ cap.tube) :
-      10000 / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y :=
+      10000 / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.metric 0) p y :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans (hdepth y hy)
   obtain ⟨hA, C, hC, K, hKU, hKr, capK, depthK, hKalt, hcapK⟩ :=
     cap.exists_canonicalWitness_of_scalar_pos_of_ball_sandwich hpositive hr hinner houter h10000
@@ -448,7 +448,7 @@ theorem exists_bufferedCanonical_of_noncompact_ancient_positive
     have hz0 : z.2 = 0 := hz.2
     exact ⟨hz.1, by rw [hz0]; norm_num⟩
   have hfar (y : F.M) (hy : y ∈ neckAlpha.map '' (univ ×ˢ ({0} : Set ℝ))) :
-      H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.base.metric 0) p y :=
+      H / Real.sqrt (F.S.scalar 0 p) ≤ Metric.metricDistance (F.S.metric 0) p y :=
     (div_le_div_of_nonneg_right (le_max_right _ _) (Real.sqrt_nonneg _)).trans (hdepth y (hcentralTube hy))
   have hvK : v ∈ capK.tube := by
     cases hKU
@@ -493,35 +493,35 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncompact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M)
-    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0))
+    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.metric 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) {alpha : ℝ}
     (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < Geometry.Neck.neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
-      ∃ K : CanonicalWitness L.S eps A C0 L.basepoint 0,
-        ∃ (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier) (v : L.M)
-          (neck : StrongNeck L.S eps v 0),
+      ∃ K : CanonicalWitness L.S ancientTimeInterval eps A C0 L.basepoint 0,
+        ∃ (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier) (v : L.M)
+          (neck : StrongNeck L.S ancientTimeInterval eps v 0),
           (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
           cap.tubeMap = neck.map ∧ v ∈ cap.tube ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
           ∀ᶠ i in atTop,
-            ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max A 2)
+            ∃ Ki : CanonicalWitness (S (phi i)) (D (phi i)) (2 * (alpha / 4)) (max A 2)
                 (max (sourceCurvatureBound 3 C0)
                   (max (4 * C0) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
@@ -532,10 +532,10 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
                 capi.core.carrier = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
                 capi.tubeMap = cap.tubeMap.trans
                   (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
-                ∃ ni : StrongNeck (S (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
+                ∃ ni : StrongNeck (S (phi i)) (D (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
                   ni.map = neck.map.trans
                     (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
-                  ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+                  ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
                     B.tolerance = 2 * (alpha / 4) ∧ B.witness.domain.carrier = Ki.domain.carrier ∧
                     B.witness.radius = Ki.radius ∧
                     (∃ capB depthB, B.witness.alternative = CanonicalAlternative.cap capB depthB ∧ HEq capB capi) ∧
@@ -567,7 +567,7 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
     rw [eq_of_heq hcapK]
     exact ⟨_hcount, _hchain⟩
   have hdepthK : ∀ y ∈ capK.tube,
-      max 40000 (2 * max H 0) ≤ Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y := by
+      max 40000 (2 * max H 0) ≤ Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y := by
     cases hKU
     rw [eq_of_heq hcapK]
     intro y hy
@@ -581,35 +581,35 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
     hcapKmap, hvK, hmodelchain.1, hmodelchain.2, hsource⟩
 
 theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M)
-    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0))
+    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.metric 0))
     {phi : ℕ → ℕ} (hphi : Tendsto phi atTop atTop)
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) {alpha : ℝ}
     (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ (eps A C0 C : ℝ), 0 < eps ∧ eps < Geometry.Neck.neckModelTolerance (alpha / 4) ∧ 1 ≤ C ∧
-      ∃ K : CanonicalWitness L.S eps A C0 L.basepoint 0,
-        ∃ (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier) (v : L.M)
-          (neck : StrongNeck L.S eps v 0),
+      ∃ K : CanonicalWitness L.S ancientTimeInterval eps A C0 L.basepoint 0,
+        ∃ (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier) (v : L.M)
+          (neck : StrongNeck L.S ancientTimeInterval eps v 0),
           (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
           cap.tubeMap = neck.map ∧ v ∈ cap.tube ∧ cap.chain.count = 1 ∧
           (∀ j : Fin cap.chain.count, cap.chain.centers j = v ∧ HEq (cap.chain.necks j) neck ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
           ∀ᶠ i in atTop,
-            ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max A 2)
+            ∃ Ki : CanonicalWitness (S (phi i)) (D (phi i)) (2 * (alpha / 4)) (max A 2)
                 (max (sourceCurvatureBound 3 C0)
                   (max (4 * C0) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
@@ -620,10 +620,10 @@ theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
                 capi.core.carrier = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' cap.core.carrier ∧
                 capi.tubeMap = cap.tubeMap.trans
                   (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
-                ∃ ni : StrongNeck (S (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
+                ∃ ni : StrongNeck (S (phi i)) (D (phi i)) alpha ((W (phi i)).embedding (F.map i v)) (t (phi i)),
                   ni.map = neck.map.trans
                     (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
-                  ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+                  ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
                     B.tolerance = 2 * (alpha / 4) ∧ B.witness.domain.carrier = Ki.domain.carrier ∧
                     B.witness.radius = Ki.radius ∧
                     ∃ capB depthB, B.witness.alternative = CanonicalAlternative.cap capB depthB ∧ HEq capB capi := by
@@ -668,10 +668,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_noncompact_oriented_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -680,22 +680,22 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_no
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M) (hscalar : L.S.scalar 0 L.basepoint = 1)
     (orient : ∀ i, TangentOrientationSection (W i).model.M)
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
-      ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+      ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let _ : ConnectedSpace L.M := hL.connected
   have hcomplete : MetricComplete (L.atTime 0) := hL.complete 0 (by simp)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rcases (KappaSolutions.ancientKappa_three_dimensional_split_branch L hL hdim).or with hpositive | ⟨cover, hcases⟩
-  · have hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0) :=
+  · have hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.metric 0) :=
       (DifferentialGeometry.Geometry.Curvature.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
-        (L.S.base.metric 0) hdim).mpr (hpositive 0 le_rfl)
+        (L.S.metric 0) hdim).mpr (hpositive 0 le_rfl)
     obtain ⟨_eps, _A, _C0, C, _heps, _hepsTol, hC, _K, _cap, _v, _neck,
         _hKcap, _hmap, _hv, _hcount, _hchain, hsource⟩ :=
       exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncompact_positive_limit
@@ -714,10 +714,10 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_no
         hS W hdelta hreg L hcomplete hphi F hcmp hscalar cover hdiagonal ha hasmall H
 
 theorem exists_eventually_buffered_of_windowed_models_of_noncompact_oriented_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -726,14 +726,14 @@ theorem exists_eventually_buffered_of_windowed_models_of_noncompact_oriented_lim
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     {kappaL : ℝ} (hL : IsAncientKappaSolution kappaL L)
     (hnoncompact : NoncompactSpace L.M) (hscalar : L.S.scalar 0 L.basepoint = 1)
     (orient : ∀ i, TangentOrientationSection (W i).model.M)
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
-      Nonempty (BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
+      Nonempty (BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
   obtain ⟨C, hC, hB⟩ := exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_noncompact_oriented_limit
     hS W hdelta hreg L hphi F hcmp hL hnoncompact hscalar orient ha hasmall H
   exact ⟨C, hC, hB.mono (fun _ ⟨B, _⟩ => ⟨B⟩)⟩

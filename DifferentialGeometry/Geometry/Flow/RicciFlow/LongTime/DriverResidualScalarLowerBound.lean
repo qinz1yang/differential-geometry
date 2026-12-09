@@ -308,7 +308,7 @@ theorem hDrvJ_of_drvRes2_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
   have hpinchK0 := hP1.1
-  have hGinit : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).toHistory.final_initial (hfin n)

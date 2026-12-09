@@ -205,20 +205,21 @@ def strongCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
           (a : Icc (0 : ℝ) s.history.horizon)
           (E : RegularOpenBackwardTrace s.history (s.history.activeStage a) U)
-          (S : SolutionOn (I := ThreeModel) (M := U)
-            (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-              (sub_le_self _ (inv_nonneg.mpr
-                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+          (S : SolutionFamily (I := ThreeModel) (M := U)),
           (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ ∧
-          IsSolutionOn S ∧
+          IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+              (sub_le_self _ (inv_nonneg.mpr
+                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧
           (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-            S.base.metric v =
+            S.metric v =
               localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
                 (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                   (Fin.le_last _))
                 (E.atStage_isLocalDiffeomorph _ _ _)) ∧
-          S.base.metric s.time = s.metric.restrictOpen U ∧
-          Nonempty (StrongNeck S ε ⟨x, hxU⟩ s.time)
+          S.metric s.time = s.metric.restrictOpen U ∧
+          Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+              (sub_le_self _ (inv_nonneg.mpr
+                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ε ⟨x, hxU⟩ s.time)
 
 def sliceIndexR {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (s : RegularSlice F.observation) : ℕ :=

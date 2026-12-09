@@ -87,13 +87,13 @@ variable {E H M : Type*}
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem curvature_norm_continuous_regular
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (L : ℝ) (hL : 0 < L) (hreg : Icc 0 L ⊆ D.regular) (k : ℕ) :
     ContinuousOn (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S k p.1 p.2)
       (Icc 0 L ×ˢ (univ : Set M)) := by
   have hgram : ∀ (y₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1) y₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) y₀ p.2 i j)
         (Icc 0 L ×ˢ (trivializationAt E (TangentSpace I) y₀).baseSet) := by
     intro y₀ i j
     let e := trivializationAt E (TangentSpace I : M → Type _) y₀
@@ -113,9 +113,9 @@ private theorem curvature_norm_continuous_regular
         e.symmL ℝ p.2 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
       dsimp only [basis]
       rw [e.linearEquivAt_symm_apply, e.symmL_apply hp.2]
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, SolutionOn.family_metric]
+    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
     rw [hframe_eq i, hframe_eq j]
-  have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 L)
+  have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 L)
     (uniqueDiffOn_Icc hL) hgram k).continuousOn
   apply hh.congr
   intro p _
@@ -126,7 +126,7 @@ private theorem curvature_norm_continuous_regular
 
 omit [SigmaCompactSpace M] in
 private theorem curvature_energy_of_finite_cutoff
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (R : ℝ) (hR : 0 < R) (hreg : Icc 0 (R ^ 2) ⊆ D.regular)
     (χ : ℝ → M → ℝ) (Cpt : Set M) (hCpt : IsCompact Cpt)
     (hχcont : ContinuousOn (fun p : ℝ × M => χ p.1 p.2)
@@ -177,8 +177,8 @@ private theorem curvature_energy_of_finite_cutoff
       (nablaKNorm_smooth S s j).contMDiffAt.mdifferentiableAt (by simp)
   have hgrad (j : ℕ) (s : ℝ) (x : M) :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (T% (gradientFun (I := I) (S.base.metric s) (W j s))) x :=
-    gradientFun_mdiffAt (S.base.metric s) (nablaKNorm_smooth S s j) x
+        (T% (gradientFun (I := I) (S.metric s) (W j s))) x :=
+    gradientFun_mdiffAt (S.metric s) (nablaKNorm_smooth S s j) x
   have hheat (j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 L) (x : M) :
       parabolicOperatorWithDrift (flowG S) L (fun _ _ => 0) (W j) s x ≤
         -2 * W (j + 1) s x + towerReactionSum W (rmTowerCost n j) j s x := by
@@ -235,36 +235,36 @@ private theorem curvature_energy_of_finite_cutoff
 variable [T2Space (TangentBundle I M)]
 
 theorem fixed_ball_curvature_and_scalar_gradient_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       ∀ x ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S s x ≤ 1)
     (hcomplete : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hqual : ∃ Kqual : ℝ, 0 ≤ Kqual ∧
       ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ x : M,
-        normSq0S (I := I) (S.base.metric s) x 4 (S.base.rm04 s x) ≤ Kqual)
+        normSq0S (I := I) (S.metric s) x 4 (S.rm04 s x) ≤ Kqual)
     (O : M)
-    (hO : riemannianEDistOf (I := I) (S.base.metric (time : ℝ)) B.center O <
+    (hO : riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center O <
       ENNReal.ofReal (B.radius / 2))
     (b : RealTimeInterval.FlowTime D)
     (hb : (b : ℝ) ∈ Icc ((time : ℝ) - B.radius ^ 2 / 2) (time : ℝ)) :
     nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O ≤
         fixedBallCurvatureGradientConstant (Module.finrank ℝ E) / B.radius ^ 6 ∧
       ∀ v : TangentSpace I O,
-        |(S.base.metric (b : ℝ)).inner O
-          (gradientFun (I := I) (S.base.metric (b : ℝ)) (S.scalar (b : ℝ)) O) v| ≤
+        |(S.metric (b : ℝ)).inner O
+          (gradientFun (I := I) (S.metric (b : ℝ)) (S.scalar (b : ℝ)) O) v| ≤
           (fixedBallScalarGradientConstant (Module.finrank ℝ E) / B.radius ^ 3) *
-            Real.sqrt ((S.base.metric (b : ℝ)).inner O v v) := by
+            Real.sqrt ((S.metric (b : ℝ)).inner O v v) := by
   let n := Module.finrank ℝ E
   let R := B.radius / (4 * Real.exp ((n : ℝ) ^ 2))
   let a := (b : ℝ) - R ^ 2
   let S0 := S.timeShift a
   let χ := finiteDistanceCutoff S0 R O
   let Cpt : Set M := {x | riemannianEDistOf (I := I)
-    (S.base.metric (time : ℝ)) B.center x ≤ ENNReal.ofReal B.radius}
+    (S.metric (time : ℝ)) B.center x ≤ ENNReal.ofReal B.radius}
   have hR : 0 < R := div_pos B.radius_pos (mul_pos (by norm_num) (Real.exp_pos _))
   have hRquarter : R ≤ B.radius / 4 := by
     have he : 1 ≤ Real.exp ((n : ℝ) ^ 2) := Real.one_le_exp (sq_nonneg _)
@@ -290,7 +290,7 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
         (finiteDistanceCutoffConstant n / R ^ 2) χ s x)) ∧
     (∀ s x, χ s x = DifferentialGeometry.Analysis.CutoffProfile.evalue
       (ENNReal.ofReal ((8 / R) * Real.exp (((n : ℝ) ^ 2 / R ^ 2) * s)) *
-        riemannianEDistOf (I := I) (S.base.metric (s + a)) O x)) ∧
+        riemannianEDistOf (I := I) (S.metric (s + a)) O x)) ∧
     (∀ s ∈ Icc 0 (R ^ 2), s + a ∈ Icc ((b : ℝ) - R ^ 2) (b : ℝ) ∧
       s + a ∈ D.regular) at hcutoff
   obtain ⟨hCpt, hχrange, hχcenter, hχcont, hχout, hχset, hcut, _hformula, hclock⟩ := hcutoff
@@ -317,9 +317,9 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
       nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O := by
     unfold nablaKRm04NormSqIntrinsic
     rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
-    change normSq0S (I := I) (S.base.metric (R ^ 2 + a)) O 5
-      (iterCov (I := I) (S.base.metric (R ^ 2 + a)) 4
-        (S.base.rm04 (R ^ 2 + a)) 1 O) = _
+    change normSq0S (I := I) (S.metric (R ^ 2 + a)) O 5
+      (iterCov (I := I) (S.metric (R ^ 2 + a)) 4
+        (S.rm04 (R ^ 2 + a)) 1 O) = _
     rw [htime]
   rw [hsame] at henergy
   have hscale : curvatureCutoffEnergyConstant n / R ^ 6 =
@@ -331,10 +331,10 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
   refine ⟨hderiv, ?_⟩
   intro v
   have hpair := DifferentialGeometry.Geometry.Curvature.scalar_gradient_inner_le_nablaRm
-    (S.base.metric (b : ℝ)) O v
-  have hnorm : normSq0S (I := I) (S.base.metric (b : ℝ)) O 5
-      (iterCov (I := I) (S.base.metric (b : ℝ)) 4
-        (metricRm04 (I := I) (S.base.metric (b : ℝ))) 1 O) =
+    (S.metric (b : ℝ)) O v
+  have hnorm : normSq0S (I := I) (S.metric (b : ℝ)) O 5
+      (iterCov (I := I) (S.metric (b : ℝ)) 4
+        (metricRm04 (I := I) (S.metric (b : ℝ))) 1 O) =
       nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O := by
     unfold nablaKRm04NormSqIntrinsic
     rw [nablaKRm_eq_iterCov]
@@ -353,10 +353,10 @@ theorem fixed_ball_curvature_and_scalar_gradient_bound
     exact hs
   calc
     _ ≤ (n : ℝ) ^ 3 * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 (b : ℝ) O) *
-        Real.sqrt ((S.base.metric (b : ℝ)).inner O v v) := hpair
+        Real.sqrt ((S.metric (b : ℝ)).inner O v v) := hpair
     _ ≤ (n : ℝ) ^ 3 *
         (Real.sqrt (fixedBallCurvatureGradientConstant n) / B.radius ^ 3) *
-          Real.sqrt ((S.base.metric (b : ℝ)).inner O v v) :=
+          Real.sqrt ((S.metric (b : ℝ)).inner O v v) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hroot (by positivity))
         (Real.sqrt_nonneg _)
     _ = _ := by dsimp only [fixedBallScalarGradientConstant]; ring
@@ -424,34 +424,34 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lRegCurve_speedSq_le_of_local_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (p : M) (Z : TangentSpace I p)
     (r : ℝ) (hr : 0 < r) (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (hepsilonSmall : epsilon ≤ originalRaySpeedEpsilon (Module.finrank ℝ E))
     (b : ℝ) (hb : 0 < b) (hbscale : b ≤ Real.sqrt epsilon * r)
-    (hdom : b ∈ lRegularizedDomain S T p Z)
-    (hZ : Real.sqrt ((S.base.metric T).inner p Z Z) ≤
+    (hdom : b ∈ lRegularizedDomain S D T p Z)
+    (hZ : Real.sqrt ((S.metric T).inner p Z Z) ≤
       1 / (10 * Real.sqrt epsilon))
     (hgrad : ∀ s ∈ Icc (0 : ℝ) b,
-      |(S.base.metric (T - s ^ 2)).inner (lRegularizedCurve S T p Z s)
-        (gradientFun (I := I) (S.base.metric (T - s ^ 2))
-          (S.scalar (T - s ^ 2)) (lRegularizedCurve S T p Z s))
-        (lVelocity (I := I) (lRegularizedCurve S T p Z) s)| ≤
+      |(S.metric (T - s ^ 2)).inner (lRegularizedCurve S D T p Z s)
+        (gradientFun (I := I) (S.metric (T - s ^ 2))
+          (S.scalar (T - s ^ 2)) (lRegularizedCurve S D T p Z s))
+        (lVelocity (I := I) (lRegularizedCurve S D T p Z) s)| ≤
       (fixedBallScalarGradientConstant (Module.finrank ℝ E) / r ^ 3) *
-        Real.sqrt (lRegularizedSpeedSq S T (lRegularizedCurve S T p Z) s))
+        Real.sqrt (lRegularizedSpeedSq S T (lRegularizedCurve S D T p Z) s))
     (hric : ∀ s ∈ Icc (0 : ℝ) b,
-      |S.ricciAt (T - s ^ 2) (lRegularizedCurve S T p Z s)
-        (vec2 (lVelocity (I := I) (lRegularizedCurve S T p Z) s)
-          (lVelocity (I := I) (lRegularizedCurve S T p Z) s))| ≤
+      |S.ricciAt (T - s ^ 2) (lRegularizedCurve S D T p Z s)
+        (vec2 (lVelocity (I := I) (lRegularizedCurve S D T p Z) s)
+          (lVelocity (I := I) (lRegularizedCurve S D T p Z) s))| ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 / r ^ 2) *
-        lRegularizedSpeedSq S T (lRegularizedCurve S T p Z) s) :
+        lRegularizedSpeedSq S T (lRegularizedCurve S D T p Z) s) :
     ∀ s ∈ Icc (0 : ℝ) b,
-      lRegularizedSpeedSq S T (lRegularizedCurve S T p Z) s ≤ 1 / (15 * epsilon) := by
-  let alpha : ℝ → M := lRegularizedCurve S T p Z
+      lRegularizedSpeedSq S T (lRegularizedCurve S D T p Z) s ≤ 1 / (15 * epsilon) := by
+  let alpha : ℝ → M := lRegularizedCurve S D T p Z
   let U : ℝ → ℝ := lRegularizedSpeedSq S T alpha
   let G : ℝ → ℝ := fun s ↦
-    (S.base.metric (T - s ^ 2)).inner (alpha s)
-      (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+    (S.metric (T - s ^ 2)).inner (alpha s)
+      (gradientFun (I := I) (S.metric (T - s ^ 2))
         (S.scalar (T - s ^ 2)) (alpha s)) (lVelocity (I := I) alpha s)
   let Q : ℝ → ℝ := fun s ↦ S.ricciAt (T - s ^ 2) (alpha s)
     (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
@@ -480,20 +480,20 @@ theorem lRegCurve_speedSq_le_of_local_bounds
   have hT : T ∈ D.regular := by
     have hzero := lRegularizedDomain_segment S T p Z hdom le_rfl hb.le
     simpa using lRegularizedDomain_regularity S T p Z hzero
-  have hU0 : U 0 = 4 * (S.base.metric T).inner p Z Z := by
+  have hU0 : U 0 = 4 * (S.metric T).inner p Z Z := by
     dsimp only [U, alpha, lRegularizedSpeedSq]
     norm_num only [zero_pow, sub_zero]
     rw [lRegularizedCurve_zero, lRegularizedCurve_velocity_zero S hS T p Z hT]
-    rw [((S.base.metric T).inner p).map_smul, smul_apply,
-      ((S.base.metric T).inner p Z).map_smul]
+    rw [((S.metric T).inner p).map_smul, smul_apply,
+      ((S.metric T).inner p Z).map_smul]
     simp only [smul_eq_mul]
     ring
-  have hZnonneg : 0 ≤ (S.base.metric T).inner p Z Z := by
+  have hZnonneg : 0 ≤ (S.metric T).inner p Z Z := by
     by_cases hzero : Z = 0
     · rw [hzero]
       simp
-    · exact ((S.base.metric T).pos p Z hzero).le
-  have hZsq : (S.base.metric T).inner p Z Z ≤ (1 / (10 * Real.sqrt epsilon)) ^ 2 := by
+    · exact ((S.metric T).pos p Z hzero).le
+  have hZsq : (S.metric T).inner p Z Z ≤ (1 / (10 * Real.sqrt epsilon)) ^ 2 := by
     rw [← Real.sq_sqrt hZnonneg]
     exact (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mpr hZ
   have hinit : F 0 ≤ 1 / (25 * epsilon) := by

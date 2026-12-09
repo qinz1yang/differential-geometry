@@ -58,20 +58,20 @@ theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
     (G : P.IncomingSlab a s) {x : P.Carrier} (hx : x ∈ G.terminalRegularRegion) (N : ℕ) :
     ∃ (V : Set P.Carrier) (c L : ℝ), IsOpen V ∧ x ∈ V ∧ c ∈ Ioo a s ∧ 0 ≤ L ∧
       ∀ q ≤ N, ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ V,
-        metricDerivNorm q (G.flow.base.metric t) (G.flow.base.metric u)
-          (G.flow.base.metric a) y ≤ L * |t - u| := by
+        metricDerivNorm q (G.flow.metric t) (G.flow.metric u)
+          (G.flow.metric a) y ≤ L * |t - u| := by
   classical
   obtain ⟨V, c, B, A, C, hV, hxV, _, _, hc, hB, _, hC, heq, hcurv, hjets⟩ :=
     G.exists_terminalRegular_fixed_reference_metric_jets hx
-  let gRef := G.flow.base.metric a
-  let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.base.metric t
+  let gRef := G.flow.metric a
+  let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.metric t
   obtain ⟨KShi, hKShi, hShiOf⟩ :=
     exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
       (I := ThreeModel) (M := P.Carrier) N A
-  have heqV : ∀ t ∈ Ico c s, MetricUniformEquivalentOn V gRef (G.flow.base.metric t) B :=
+  have heqV : ∀ t ∈ Ico c s, MetricUniformEquivalentOn V gRef (G.flow.metric t) B :=
     fun t ht => ⟨hB, fun y hy v => (heq t ht).2 y (subset_closure hy) v⟩
   have hjetsV : ∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico c s, ∀ y ∈ V,
-      metricCovDerivNorm r (G.flow.base.metric t) gRef y ≤ C r := by
+      metricCovDerivNorm r (G.flow.metric t) gRef y ≤ C r := by
     intro r _ _ t ht y hy
     exact hjets r r le_rfl t ht y (subset_closure hy)
   have hshiW : ∀ ψ ∈ Ico c s, MovingShiBoundOn V c ψ gSeq N KShi := by
@@ -80,11 +80,11 @@ theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
       hcurv m t ⟨ht.1, ht.2.trans_lt hψ.2⟩ y (subset_closure hy))
   have hqLip : ∀ q : ℕ, q ≤ N → ∃ L : ℝ, 0 ≤ L ∧
       ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ V,
-        metricDerivNorm q (G.flow.base.metric t) (G.flow.base.metric u) gRef y ≤ L * |t - u| := by
+        metricDerivNorm q (G.flow.metric t) (G.flow.metric u) gRef y ≤ L * |t - u| := by
     intro q hq
     obtain ⟨L, hL, hbound⟩ := exists_metric_time_lipschitz_constant_of_local_evolution
       hV gRef hB N C hKShi q hq
-    refine ⟨L, hL, hbound G.flow.base.metric heqV hjetsV hshiW ?_⟩
+    refine ⟨L, hL, hbound G.flow.metric heqV hjetsV hshiW ?_⟩
     intro t ht y hy slots
     have he := hevComp_of_solutions (I := ThreeModel) (β := c) (ψ := t) (N := q)
       (gSeq := gSeq) (gRef := gRef)
@@ -97,7 +97,7 @@ theorem IncomingSlab.exists_terminalRegular_metric_time_lipschitz
     exact he 0 y t ⟨ht.1, le_rfl⟩ slots
   have hall : ∀ q : ℕ, ∃ L : ℝ, 0 ≤ L ∧ (q ≤ N →
       ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ V,
-        metricDerivNorm q (G.flow.base.metric t) (G.flow.base.metric u) gRef y ≤ L * |t - u|) := by
+        metricDerivNorm q (G.flow.metric t) (G.flow.metric u) gRef y ≤ L * |t - u|) := by
     intro q
     by_cases hq : q ≤ N
     · obtain ⟨L, hL, hlip⟩ := hqLip q hq
@@ -116,14 +116,14 @@ theorem IncomingSlab.exists_metric_time_lipschitz_on_compact_regularRegion
     (hKreg : K ⊆ G.terminalRegularRegion) (N : ℕ) :
     ∃ c ∈ Ioo a s, ∃ L : ℝ, 0 ≤ L ∧
       ∀ q ≤ N, ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ K,
-        metricDerivNorm q (G.flow.base.metric t) (G.flow.base.metric u)
-          (G.flow.base.metric a) y ≤ L * |t - u| := by
+        metricDerivNorm q (G.flow.metric t) (G.flow.metric u)
+          (G.flow.metric a) y ≤ L * |t - u| := by
   classical
   have hlocal : ∀ x : K, ∃ (V : Set P.Carrier) (c L : ℝ),
       IsOpen V ∧ (x : P.Carrier) ∈ V ∧ c ∈ Ioo a s ∧ 0 ≤ L ∧
       ∀ q ≤ N, ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ V,
-        metricDerivNorm q (G.flow.base.metric t) (G.flow.base.metric u)
-          (G.flow.base.metric a) y ≤ L * |t - u| :=
+        metricDerivNorm q (G.flow.metric t) (G.flow.metric u)
+          (G.flow.metric a) y ≤ L * |t - u| :=
     fun x => G.exists_terminalRegular_metric_time_lipschitz (hKreg x.2) N
   choose V c L hV hxV hc hL hLb using hlocal
   obtain ⟨F, hF⟩ := hK.elim_finite_subcover V hV
@@ -160,9 +160,9 @@ theorem IncomingSlab.exists_metric_time_lipschitz_on_terminalRegularOpen
     (G : P.IncomingSlab a s) {K : Set G.terminalRegularOpen} (hK : IsCompact K) (N : ℕ) :
     ∃ c ∈ Ioo a s, ∃ L : ℝ, 0 ≤ L ∧
       ∀ q ≤ N, ∀ t ∈ Ico c s, ∀ u ∈ Ico c s, ∀ y ∈ K,
-        metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-          ((G.flow.base.metric u).restrictOpen G.terminalRegularOpen)
-          ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) y ≤ L * |t - u| := by
+        metricDerivNorm q ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
+          ((G.flow.metric u).restrictOpen G.terminalRegularOpen)
+          ((G.flow.metric a).restrictOpen G.terminalRegularOpen) y ≤ L * |t - u| := by
   obtain ⟨c, hc, L, hL, hb⟩ := G.exists_metric_time_lipschitz_on_compact_regularRegion
     (hK.image continuous_subtype_val) (by rintro _ ⟨x, _, rfl⟩; exact x.property) N
   refine ⟨c, hc, L, hL, ?_⟩
@@ -175,9 +175,9 @@ theorem IncomingSlab.metric_sequence_cauchy_on_compacts
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) (N : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ m, n₀ ≤ m → ∀ n, n₀ ≤ n →
       ∀ q ≤ N, ∀ x ∈ K,
-        metricDerivNorm q ((G.flow.base.metric (τ m)).restrictOpen G.terminalRegularOpen)
-          ((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen)
-          ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) x < ε := by
+        metricDerivNorm q ((G.flow.metric (τ m)).restrictOpen G.terminalRegularOpen)
+          ((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen)
+          ((G.flow.metric a).restrictOpen G.terminalRegularOpen) x < ε := by
   obtain ⟨c, hc, L, hL, hlip⟩ := G.exists_metric_time_lipschitz_on_terminalRegularOpen hK N
   have hcauchy : CauchySeq τ := Filter.Tendsto.cauchySeq (hτ.mono_right nhdsWithin_le_nhds)
   intro ε hε
@@ -198,9 +198,9 @@ theorem IncomingSlab.metric_sequence_cauchy_on_compacts
 theorem IncomingSlab.metric_sequence_inner_cauchy
     (G : P.IncomingSlab a s) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (v w : TangentSpace ThreeModel x) :
-    CauchySeq (fun n => ((G.flow.base.metric (τ n)).restrictOpen
+    CauchySeq (fun n => ((G.flow.metric (τ n)).restrictOpen
       G.terminalRegularOpen).inner x v w) := by
-  apply metricInner_cauchy _ ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) x v w
+  apply metricInner_cauchy _ ((G.flow.metric a).restrictOpen G.terminalRegularOpen) x v w
   intro ε hε
   obtain ⟨n₀, hn₀⟩ := G.metric_sequence_cauchy_on_compacts hτ
     (isCompact_singleton (x := x)) 0 ε hε

@@ -37,26 +37,26 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.eventually_recentered_model
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t) :
     ∀ᶠ z in 𝓝 W.model.basepoint, ∃ hQ : 0 < W.model.S.scalar 0 z,
       let A := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
         W.model_ancient.regular_eq 0 (W.model.S.scalar 0 z) hQ
         (by change (0 : ℝ) ≤ 0; exact le_rfl) z
       IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.base.metric 0)
+        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.metric 0)
           A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hscalar : ContinuousAt (fun z => W.model.S.scalar 0 z) W.model.basepoint := by
-    exact (metricScalar_smooth (W.model.S.base.metric 0)).continuous.continuousAt
+    exact (metricScalar_smooth (W.model.S.metric 0)).continuous.continuousAt
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
-  filter_upwards [Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0)
+  filter_upwards [Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.metric 0)
     hcomplete W.model.basepoint (by unfold modelRadius; positivity)
     W.embedding.open_source W.buffered_ball (fun z => W.model.S.scalar 0 z)
     hscalar hbase] with z hz
@@ -73,7 +73,7 @@ theorem WindowedModelWitness.eventually_recentered_model
   simpa only [rescaledMetric, parabolicTime_zero] using hball
 
 theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t) :
     ∀ᶠ y in 𝓝 x, 0 < S.scalar t y ∧
       ∃ hQ : 0 < W.model.S.scalar 0 (W.embedding.symm y),
         let A := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
@@ -81,11 +81,11 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
           (by change (0 : ℝ) ≤ 0; exact le_rfl) (W.embedding.symm y)
         IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
           W.embedding A.basepoint = y ∧
-          riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.base.metric 0)
+          riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (A.S.metric 0)
             A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint W.model.basepoint ≤ _
     rw [riemannianEDistOf_self]
     exact zero_le
   have hx : x ∈ W.embedding.target := by
@@ -98,7 +98,7 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
   have htend : Tendsto (W.embedding.symm : M → W.model.M) (𝓝 x) (𝓝 W.model.basepoint) := by
     simpa only [hinv] using hcontinuous.tendsto
   have hsourcePositive : ∀ᶠ y in 𝓝 x, 0 < S.scalar t y :=
-    (metricScalar_smooth (S.base.metric t)).continuous.continuousAt.eventually
+    (metricScalar_smooth (S.metric t)).continuous.continuousAt.eventually
       (Ioi_mem_nhds W.scalar_pos)
   filter_upwards [htend.eventually W.eventually_recentered_model,
     W.embedding.open_target.mem_nhds hx, hsourcePositive] with y hy hyt hpos

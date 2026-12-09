@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
 theorem sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
-    {S : SolutionOn (I := I) (M := M) D} {W : Set ℝ} {Phi : ℝ → ℝ}
+    {S : SolutionFamily (I := I) (M := M)} {W : Set ℝ} {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hanc : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t ∈ W) (x : M) :
@@ -38,18 +38,18 @@ theorem sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
   rw [div_one] at hquot₀
   have hquot : Phi (max (S.scalar t x) 1) ≤ Phi 1 * max (S.scalar t x) 1 :=
     (div_le_iff₀ (zero_lt_one.trans_le (le_max_right (S.scalar t x) 1))).mp hquot₀
-  have hrm : S.base.rm04 t x = metricRm04At (S.base.metric t) x := by
+  have hrm : S.rm04 t x = metricRm04At (S.metric t) x := by
     simp [SolutionFamily.rm04, metricRm04_apply]
-  have hanc' : curvatureOperatorLowerBoundAt (I := I) (M := M) (S.base.metric t) x
-      (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x)
+  have hanc' : curvatureOperatorLowerBoundAt (I := I) (M := M) (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x)
       (Phi (S.scalar t x)) := by
     simpa [PhiAlmostNonnegative, metricAlgebraicCurvatureTensorAt, hrm]
       using hanc t ht x
   have hmain := DifferentialGeometry.Geometry.Curvature.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
-    (g := S.base.metric t) (x := x) (Phi := Phi) hPhi.mono hPhi.pos hquot hanc' hdim
+    (g := S.metric t) (x := x) (Phi := Phi) hPhi.mono hPhi.pos hquot hanc' hdim
   rw [FlowMetricBall.rmNormSq, hrm]
-  change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x)) ≤
-    4 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (metricScalarAt (S.base.metric t) x) 1
+  change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x)) ≤
+    4 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * max (metricScalarAt (S.metric t) x) 1
   exact hmain
 
 
@@ -84,12 +84,12 @@ theorem exists_forall_Icc_riemannNorm_le {b : ℝ} (hb : b < s) :
 theorem exists_noncanonical_point_with_canonical_above_double {ε C1 C2 q T η : ℝ}
     (hq : 0 ≤ q) (hT : a ≤ T)
     (hbad : ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t < T + η ∧ t < s ∧ q < G.flow.scalar t x ∧
-      ¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) :
+      ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) :
     ∃ (x' : P.Carrier) (t' : ℝ), T ≤ t' ∧ t' < T + η ∧ t' < s ∧ q < G.flow.scalar t' x' ∧
-      (¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
+      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε := by
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
   obtain ⟨x₀, t₀, hT₀, hη₀, hs₀, hq₀, hbad₀⟩ := hbad
   let B := (t₀ + min (T + η) s) / 2
   have ht₀B : t₀ < B := by
@@ -111,7 +111,7 @@ theorem exists_noncanonical_point_with_canonical_above_double {ε C1 C2 q T η :
   obtain ⟨x', t', hTt', ht'B, hq', hbad', habove⟩ :=
     DifferentialGeometry.Analysis.Calculus.exists_maximal_bad_point_good_above_double
       (u := fun x t => G.flow.scalar t x)
-      (Good := fun x t => ∃ W : CanonicalWitness G.flow ε C1 C2 x t,
+      (Good := fun x t => ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t,
         W.capTubeHasNeckChart ε)
       (q := q) (T := T) (η := B - T) (K := K) hq hbound
       ⟨x₀, t₀, hT₀, by linarith [ht₀B], hq₀, hbad₀⟩

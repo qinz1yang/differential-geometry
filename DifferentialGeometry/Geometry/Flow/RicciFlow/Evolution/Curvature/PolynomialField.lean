@@ -34,15 +34,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance polynomialFieldC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-private def chartCurvatureValues {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (x₀ x : M) :
+private def chartCurvatureValues
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (x₀ x : M) :
     CurvatureJetPolynomialVariable (Module.finrank ℝ E) N → ℝ
-  | Sum.inl ij => (chartGramMatrix (S.base.metric t) x₀ x)⁻¹ ij.1 ij.2
+  | Sum.inl ij => (chartGramMatrix (S.metric t) x₀ x)⁻¹ ij.1 ij.2
   | Sum.inr js => nablaKRm04Field S t js.1.val x
       (fun k => chartBasisVecFiber (I := I) x₀ (js.2 k) x)
 
-private theorem chartCurvatureValues_contMDiffAt {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (x₀ : M)
+private theorem chartCurvatureValues_contMDiffAt
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (x₀ : M)
     (v : CurvatureJetPolynomialVariable (Module.finrank ℝ E) N) :
     ContMDiffAt I 𝓘(ℝ) ∞ (fun x => chartCurvatureValues S N t x₀ x v) x₀ := by
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
@@ -50,7 +50,7 @@ private theorem chartCurvatureValues_contMDiffAt {D : RealTimeInterval}
   cases v with
   | inl ij =>
     exact (Tensor.Tensor0SRiemannian.chartGramMatrix_inv_entry_contMDiffOn
-      (I := I) (S.base.metric t) x₀ ij.1 ij.2 x₀ hx₀).contMDiffAt
+      (I := I) (S.metric t) x₀ ij.1 ij.2 x₀ hx₀).contMDiffAt
       (e.open_baseSet.mem_nhds hx₀)
   | inr js =>
     exact TensorMultilinear.contMDiffAt_section_apply
@@ -60,8 +60,8 @@ private theorem chartCurvatureValues_contMDiffAt {D : RealTimeInterval}
       (fun k => (chartBasisVec_contMDiffOn (I := I) x₀ (js.2 k) x₀ hx₀).contMDiffAt
         (e.open_baseSet.mem_nhds hx₀))
 
-private theorem curvatureValues_eq_chartValues {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (x₀ : M) {x : M}
+private theorem curvatureValues_eq_chartValues
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     curvatureJetPolynomialValues S N t (chartBasisFamily (I := I) x₀ hx) =
       chartCurvatureValues S N t x₀ x := by
@@ -70,9 +70,9 @@ private theorem curvatureValues_eq_chartValues {D : RealTimeInterval}
   | inl ij =>
     simp only [curvatureJetPolynomialValues, chartCurvatureValues,
       basisInvMetric_eq_matrix_inv]
-    have hGram : Matrix.of (fun i j => (S.base.metric t).inner x
+    have hGram : Matrix.of (fun i j => (S.metric t).inner x
         (chartBasisFamily (I := I) x₀ hx i) (chartBasisFamily (I := I) x₀ hx j)) =
-        chartGramMatrix (S.base.metric t) x₀ x := by
+        chartGramMatrix (S.metric t) x₀ x := by
       ext i j
       simp only [Matrix.of_apply, chartBasisFamily_apply, chartGramMatrix_apply]
     rw [hGram]
@@ -80,8 +80,8 @@ private theorem curvatureValues_eq_chartValues {D : RealTimeInterval}
     simp only [curvatureJetPolynomialValues, chartCurvatureValues,
       component0S_apply, chartBasisFamily_apply]
 
-theorem exists_curvature_polynomial_field {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N r : ℕ) (t : ℝ)
+theorem exists_curvature_polynomial_field
+    (S : SolutionFamily (I := I) (M := M)) (N r : ℕ) (t : ℝ)
     (P : (Fin r → Fin (Module.finrank ℝ E)) →
       MvPolynomial (CurvatureJetPolynomialVariable (Module.finrank ℝ E) N) ℝ)
     (T : (x : M) → Tensor0SSpace r I x)

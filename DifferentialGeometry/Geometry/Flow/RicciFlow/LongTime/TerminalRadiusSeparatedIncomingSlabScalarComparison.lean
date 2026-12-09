@@ -148,7 +148,7 @@ theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_te
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤
@@ -239,7 +239,7 @@ theorem incomingBall_scalarComparison_of_freshSeed_noCapWindow_and_separation_te
       rw [hmax]
       exact h) A hA
   exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := fun n =>
-    ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+    ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
         (yG n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       (G n).flow.scalar (t n) z ≤

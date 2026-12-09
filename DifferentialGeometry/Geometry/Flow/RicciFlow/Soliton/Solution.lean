@@ -243,23 +243,22 @@ def canonicalSolutionOn
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) : SolutionOn (I := I) (M := M) D where
-  base := { metric := canonicalMetricFamily (I := I) g f sigma hcomplete hsol }
+  : SolutionFamily (I := I) (M := M) :=
+  { metric := canonicalMetricFamily (I := I) g f sigma hcomplete hsol }
 
 @[simp] theorem canonicalSolutionOn_metric
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) (t : Real) :
-    (canonicalSolutionOn (I := I) g f sigma hcomplete hsol D).base.metric t =
+    (t : Real) :
+    (canonicalSolutionOn (I := I) g f sigma hcomplete hsol).metric t =
       canonicalMetricFamily (I := I) g f sigma hcomplete hsol t := rfl
 
 theorem canonicalSolutionOn_metric_zero
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) :
-    (canonicalSolutionOn (I := I) g f sigma hcomplete hsol D).base.metric 0 = g :=
+    (hsol : gradientRicciSoliton (I := I) g f sigma) :
+    (canonicalSolutionOn (I := I) g f sigma hcomplete hsol).metric 0 = g :=
   canonicalMetricFamily_zero (I := I) g f sigma hcomplete hsol
 
 theorem canonicalSolutionOn_complete
@@ -269,7 +268,7 @@ theorem canonicalSolutionOn_complete
     (D : RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma)
     {t : Real} (ht : t ∈ D.carrier) :
     RiemannianMetricComplete (I := I)
-      ((canonicalSolutionOn (I := I) g f sigma hcomplete hsol D).base.metric t) :=
+      ((canonicalSolutionOn (I := I) g f sigma hcomplete hsol).metric t) :=
   canonicalMetricFamily_complete (I := I) g f sigma hcomplete hsol (hD ht)
 
 theorem canonicalSolutionOn_isSolutionOn
@@ -278,7 +277,7 @@ theorem canonicalSolutionOn_isSolutionOn
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (D : RealTimeInterval) (hD : D.carrier ⊆ canonicalTimeDomain sigma) :
     IsSolutionOn (I := I)
-      (canonicalSolutionOn (I := I) g f sigma hcomplete hsol D) := by
+      (canonicalSolutionOn (I := I) g f sigma hcomplete hsol) D := by
   let G := canonicalMetricFamily (I := I) g f sigma hcomplete hsol
   have hopen : IsOpen (canonicalTimeDomain sigma) :=
     isOpen_lt continuous_const

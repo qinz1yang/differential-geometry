@@ -27,14 +27,14 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta kappa : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta kappa : ℝ) (x : M) (t : ℝ)
+        (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
         (∀ s ∈ Ioo (-modelDepth delta) 0,
           parabolicTime t (S.scalar t x) s ∈ D.regular) →
-        ∀ nk : StrongNeck W.model.S (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0,
-          ∃ nk' : StrongNeck S (2 * alpha) x t,
+        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) W.model.basepoint 0,
+          ∃ nk' : StrongNeck S D (2 * alpha) x t,
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
     (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
@@ -61,14 +61,14 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     have hh := Nat.ceil_le_ceil (inv_anti₀ W.eps_pos hdalpha)
     exact hh.trans (Nat.le_add_right _ 1)
   have hmodel : rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos 0 =
-      W.model.S.base.metric 0 := by
+      W.model.S.metric 0 := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     have hscalar : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
     simp only [rescaledMetric, scaleMetric_inner, hscalar, parabolicTime, div_one, zero_add,
       one_mul]
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+      nk.map y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta) := by
     intro y hy
     have hh := hR W.model.M ancientTimeInterval W.model.S W.model.basepoint 0 nk y hy

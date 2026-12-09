@@ -48,19 +48,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
-    {D : RealTimeInterval} (S : SolutionOn (I := I.prod 𝓘(ℝ)) (M := M × ℝ) D)
-    (hS : IsSolutionOn S) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I.prod 𝓘(ℝ)) (M := M × ℝ))
+    (hS : IsSolutionOn S D) {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (S.base.metric a₀))
+    (hcomplete : RiemannianMetricComplete (S.metric a₀))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K)
     (hRic : ∀ t ∈ Icc a b, ∀ x (v : TangentSpace (I.prod 𝓘(ℝ)) x),
-      0 ≤ ricciTensor (S.base.metric t) x v v)
+      0 ≤ ricciTensor (S.metric t) x v v)
     (hdim : Module.finrank ℝ E = 2)
-    (g : SmoothRiemannianMetric I M) (hinitial : S.base.metric a = cylinderMetric g) :
+    (g : SmoothRiemannianMetric I M) (hinitial : S.metric a = cylinderMetric g) :
     ∀ t ∈ Icc a b, ∀ x,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
-        (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) ≤ 1 := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        (metricAlgebraicCurvatureTensorAt (S.metric t) x)) ≤ 1 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hnorm := normGradSqFun_height_eq_one_of_initial_cylinder S hS hbuffer hab hslab hreg
     hcomplete hcurv hRic g hinitial
@@ -69,28 +69,28 @@ theorem curvatureOperatorImageAt_finrank_le_one_of_initial_cylinder
   intro t ht x
   have hdim3 : Module.finrank ℝ (E × ℝ) = 3 := by
     rw [Module.finrank_prod, hdim, Module.finrank_self]
-  have hnull : gradFun (S.base.metric t) Prod.snd x ∈
-      curvatureOperatorImageAnnihilatorAt (S.base.metric t) x
-        (metricAlgebraicCurvatureTensorAt (S.base.metric t) x) := by
+  have hnull : gradFun (S.metric t) Prod.snd x ∈
+      curvatureOperatorImageAnnihilatorAt (S.metric t) x
+        (metricAlgebraicCurvatureTensorAt (S.metric t) x) := by
     apply (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero _ _ _ _).mpr
     intro u v w
     unfold tensor04StandardAt metricAlgebraicCurvatureTensorAt
     rw [metricRm04At_inner]
-    change (S.base.metric t).inner x
-      (riemannOp (leviCivitaConnection (S.base.metric t)) x u v
-        (gradFun (S.base.metric t) Prod.snd x)) w = 0
+    change (S.metric t).inner x
+      (riemannOp (leviCivitaConnection (S.metric t)) x u v
+        (gradFun (S.metric t) Prod.snd x)) w = 0
     have hz := riemannOp_apply_eq_zero_of_covApply_eq_smul
-      (cov := leviCivitaConnection (S.base.metric t))
-      (leviCivitaConnection_torsion_eq_zero (S.base.metric t))
-      (Z := fun y => gradFun (S.base.metric t) Prod.snd y)
+      (cov := leviCivitaConnection (S.metric t))
+      (leviCivitaConnection_torsion_eq_zero (S.metric t))
+      (Z := fun y => gradFun (S.metric t) Prod.snd y)
       (by simpa only [gradient_eq_gradFun] using
-        gradientFun_smooth (S.base.metric t) contMDiff_snd) (c := 0)
+        gradientFun_smooth (S.metric t) contMDiff_snd) (c := 0)
       (fun z q => by rw [hparallel t ht z]; simp) x u v
     rw [hz]
     simp
   unfold metricAlgebraicCurvatureTensorAt
   rw [DimensionThree.curvatureOperatorImageAt_finrank_eq_of_unit_curvature_nullity
-    (S.base.metric t) x hdim3 (gradFun (S.base.metric t) Prod.snd x) hnull (hnorm t ht x)]
+    (S.metric t) x hdim3 (gradFun (S.metric t) Prod.snd x) hnull (hnorm t ht x)]
   split <;> omega
 
 end DifferentialGeometry.RicciFlow

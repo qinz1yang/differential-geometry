@@ -21,9 +21,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem hasDerivAt_deriv_lRegularizedAction_div_of_initial_germ
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
-    (a b : ℝ) (hgeo : IsLRegularizedGeodesicOn S T (f 0) (uIcc a b))
+    (a b : ℝ) (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (uIcc a b))
     {p : M} (hinitial : (fun u ↦ f u a) =ᶠ[𝓝 (0 : ℝ)] fun _ ↦ p)
     {beta : ℝ → M} (hterminal : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta)
     (head : ℝ) :
@@ -33,19 +33,19 @@ theorem hasDerivAt_deriv_lRegularizedAction_div_of_initial_germ
       (lRegularizedIndex S T (f 0)
           (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0)
           (fun s ↦ lVelocity (I := I) (fun u ↦ f u s) 0) a b / b +
-        (S.base.metric (T - b ^ 2)).inner (beta 0)
-          (covDerivAlong (S.base.metric (T - b ^ 2)) beta
+        (S.metric (T - b ^ 2)).inner (beta 0)
+          (covDerivAlong (S.metric (T - b ^ 2)) beta
             (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I beta u (1 : ℝ)) 0)
           (lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
   have ha := centralVariationAcceleration_eq_zero_of_eventually_constant
-    (I := I) (S.base.metric (T - a ^ 2)) f a p hinitial
+    (I := I) (S.metric (T - a ^ 2)) f a p hinitial
   have hb := centralVariationAcceleration_eq_of_endpoint_germ
-    (I := I) (S.base.metric (T - b ^ 2)) f b hterminal
-  change covDerivAlong (S.base.metric (T - a ^ 2))
+    (I := I) (S.metric (T - b ^ 2)) f b hterminal
+  change covDerivAlong (S.metric (T - a ^ 2))
     (fun u ↦ f u a) (fun u ↦ lVelocity (I := I) (fun v ↦ f v a) u) 0 = 0 at ha
-  change covDerivAlong (S.base.metric (T - b ^ 2))
+  change covDerivAlong (S.metric (T - b ^ 2))
       (fun u ↦ f u b) (fun u ↦ lVelocity (I := I) (fun v ↦ f v b) u) 0 =
-    covDerivAlong (S.base.metric (T - b ^ 2)) beta
+    covDerivAlong (S.metric (T - b ^ 2)) beta
       (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I beta u (1 : ℝ)) 0 at hb
   have hsecond := lRegularizedAction_second_variation_moving_endpoints
     S hS T f hf a b hgeo

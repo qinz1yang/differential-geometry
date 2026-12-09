@@ -49,9 +49,8 @@ theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRo
     (h : ∀ C : ConnectedComponents E.discarded.Carrier,
       Nonempty (Neck.PositiveComponent
         (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) Set.univ) ∨
-      ∃ (D' : RealTimeInterval)
-        (S : SolutionOn (I := ThreeModel)
-          (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) D')
+      ∃ (S : SolutionFamily (I := ThreeModel)
+          (M := (E.discarded.toClosedOrientedManifold.component C).Carrier))
         (ε : ℝ) (x : (E.discarded.toClosedOrientedManifold.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S ε x t Set.univ)) : E.poincareStandardDiscarded := by
   apply MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
@@ -66,7 +65,7 @@ theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveOrRo
   rcases h C with hpositive | hround
   · obtain ⟨R⟩ := hpositive
     exact admitsConstantPositiveSectionalCurvature_of_positiveComponent _ R
-  · obtain ⟨D', S, ε, x, t, ⟨R⟩⟩ := hround
+  · obtain ⟨S, ε, x, t, ⟨R⟩⟩ := hround
     exact admitsConstantPositiveSectionalCurvature_of_roundComponent _ R
 
 open Set in

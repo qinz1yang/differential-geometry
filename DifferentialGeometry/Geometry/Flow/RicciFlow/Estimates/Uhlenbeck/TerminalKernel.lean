@@ -47,16 +47,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (hdim : Module.finrank ℝ F = 3)
     (hcone : ∀ t ∈ Set.Icc a b, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric b).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
+    (h₀ : ∀ x v w, (S.metric b).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
@@ -66,13 +66,13 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι₀ y).toLinearEquiv)
       (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (leviCivitaConnection (S.family.metric b))
-    let T := fun x => (S.base.rm04 b x).compContinuousLinearMap
+      (leviCivitaConnection (S.metric b))
+    let T := fun x => (S.rm04 b x).compContinuousLinearMap
       (fun _ => (ι₀ x).toContinuousLinearMap)
     let R := fun x => exteriorPower.traceNormalizedCurvatureEndomorphism (T x)
       (by
         have hT := mem_algebraicCurvatureTensorSubmodule.mp
-          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric b) x)
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric b) x)
         exact hT.compContinuousLinearMap (ι₀ x).toContinuousLinearMap)
     IsCovariantlyInvariantSubmoduleFamily (cov.exteriorPower 2) (fun x => (R x).ker) := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
@@ -84,13 +84,13 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι₀ y).toLinearEquiv)
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (leviCivitaConnection (S.family.metric b))
+    (leviCivitaConnection (S.metric b))
   obtain ⟨ι, hinit, A, hA, hpos, hsmooth, hmetric, hevo⟩ :=
     exists_nonnegative_curvatureOperator_sections_terminal_evolution
       (F := F) (V := V) S hS hab hslab hreg hdim hcone ι₀ hι₀ h₀
   let _ : ContMDiffCovariantDerivative (cov.exteriorPower 2) ∞ := hsmooth
   have hinv := PositiveSystem.kernel_isCovariantlyInvariant_at_right_endpoint
-    (S.family.metric b) (cov.exteriorPower 2) hmetric A hab hpos
+    (S.metric b) (cov.exteriorPower 2) hmetric A hab hpos
     (fun _ => 0)
     (fun x => (curvatureOperatorReactionEndomorphism3 (A b x).toLinearMap).toContinuousLinearMap)
     (fun x v _ => (curvatureOperatorReactionEndomorphism3_isPositive

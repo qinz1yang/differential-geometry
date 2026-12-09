@@ -30,18 +30,18 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
     (P : MetricCompactLimit (X.atTime 0))
     (U : ℕ → TopologicalSpace.Opens P.limit.M)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
     (hslab : ∀ n, Set.Icc (a n) (b n) ⊆ (D n).carrier)
     (hreg : ∀ n, Set.Ico (a n) (b n) ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric (b n)) (R n) (R n))
+      (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
         ∀ t ∈ Set.Icc (a n) (b n), ∀ x ∈ K,
-          curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+          curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
@@ -49,8 +49,8 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
       t ∈ Icc (a n) (b n) →
       (x : P.limit.M) ∈
         (P.maps.partialDiffeomorph (j + N n)).source →
-      ((S n j).base.metric t).inner x v w =
-        ((X.term (P.subseq (j + N n))).S.base.metric t).inner
+      ((S n j).metric t).inner x v w =
+        ((X.term (P.subseq (j + N n))).S.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
@@ -59,7 +59,7 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
         (∀ n, g n (b n) = R n) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Set.Icc (a n) (b n),
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g n t) (R n) < epsilon) ∧
         (∀ n m : ℕ, ∀ W : TopologicalSpace.Opens P.limit.M,
           (hWn : W ≤ U n) → (hWm : W ≤ U m) →
@@ -83,18 +83,18 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
   let _ : SigmaCompactSpace (U m) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (U m).isOpen)
   have hconvN : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (rho i - N n)).base.metric t) (g n t) (R n) := by
+      (fun i => (S n (rho i - N n)).metric t) (g n t) (R n) := by
     intro K hK p epsilon hepsilon
     obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
     exact ⟨j, fun i hi => hj i hi t htn⟩
   have hconvM : MetricCInfConvergenceOnCompacts
-      (fun i => (S m (rho i - N m)).base.metric t) (g m t) (R m) := by
+      (fun i => (S m (rho i - N m)).metric t) (g m t) (R m) := by
     intro K hK p epsilon hepsilon
     obtain ⟨j, hj⟩ := hconv m K hK p epsilon hepsilon
     exact ⟨j, fun i hi => hj i hi t htm⟩
   have heq : (fun i =>
-      ((S n (rho i - N n)).base.metric t).restrictOpenOfSubset hWn) =ᶠ[atTop]
-      (fun i => ((S m (rho i - N m)).base.metric t).restrictOpenOfSubset hWm) := by
+      ((S n (rho i - N n)).metric t).restrictOpenOfSubset hWn) =ᶠ[atTop]
+      (fun i => ((S m (rho i - N m)).metric t).restrictOpenOfSubset hWm) := by
     filter_upwards [eventually_ge_atTop (N n), eventually_ge_atTop (N m)] with i hin him
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -117,18 +117,18 @@ theorem exists_common_solution_subsequence_on_terminal_maps_of_terminal_converge
     (U : ℕ → TopologicalSpace.Opens P.limit.M)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
     (hslab : ∀ n, Set.Icc (a n) (b n) ⊆ (D n).carrier)
     (hreg : ∀ n, Set.Ico (a n) (b n) ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric (b n)) (R n) (R n))
+      (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
         ∀ t ∈ Set.Icc (a n) (b n), ∀ x ∈ K,
-          curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+          curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
@@ -136,19 +136,18 @@ theorem exists_common_solution_subsequence_on_terminal_maps_of_terminal_converge
       t ∈ Icc (a n) (b n) →
       (x : P.limit.M) ∈
         (P.maps.partialDiffeomorph (j + N n)).source →
-      ((S n j).base.metric t).inner x v w =
-        ((X.term (P.subseq (j + N n))).S.base.metric t).inner
+      ((S n j).metric t).inner x v w =
+        ((X.term (P.subseq (j + N n))).S.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n : ℕ, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (U n),
         (∀ n, g n (b n) = R n) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
-          (RealTimeInterval.closed (a n) (b n) (hab n).le))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Set.Icc (a n) (b n),
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g n t) (R n) < epsilon) ∧
         (∀ n m : ℕ, ∀ W : TopologicalSpace.Opens P.limit.M,
           (hWn : W ≤ U n) → (hWm : W ≤ U m) →
@@ -190,35 +189,34 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_terminal_converg
     (hcover : ∀ x : P.limit.M, ∃ n, x ∈ U n)
     (hpU : ∀ n, P.limit.basepoint ∈ U n)
     (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (hslab : ∀ n, Icc (-((n + 1 : ℕ) : ℝ)) 0 ⊆ (D n).carrier)
     (hreg : ∀ n, Ico (-((n + 1 : ℕ) : ℝ)) 0 ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric 0)
+      (fun i => (S n i).metric 0)
       (P.limit.metric.restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
         ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0, ∀ x ∈ K,
-          curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+          curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hsource : ∀ n i, (U n : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N n)).source)
     (hmetric : ∀ n j t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0 →
       (x : P.limit.M) ∈ (P.maps.partialDiffeomorph (j + N n)).source →
-      ((S n j).base.metric t).inner x v w =
-        ((X.term (P.subseq (j + N n))).S.base.metric t).inner
+      ((S n j).metric t).inner x v w =
+        ((X.term (P.subseq (j + N n))).S.metric t).inner
           (P.maps.partialDiffeomorph (j + N n) x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N n)) x w)) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M,
       G 0 = P.limit.metric ∧
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
-        (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
-          metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+          metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
             ((G t).restrictOpen (U n)) (P.limit.metric.restrictOpen (U n)) < epsilon := by
   obtain ⟨rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩ :=
     exists_common_solution_subsequence_on_terminal_maps_of_terminal_convergence X P U hpU

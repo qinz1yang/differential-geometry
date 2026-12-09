@@ -304,7 +304,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
     ∃ theta r eta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧ 0 < eta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := N) D)
+      ∀ (S : SolutionFamily (I := 𝓡 3) (M := N))
         (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (Ξ : U → N) (hΞ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ξ)
         (alpha : ℝ → U) (T b s q : ℝ) (hq : 0 < q),
@@ -314,7 +314,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
         IntervalIntegrable (lRegularizedLagrangian S T (Ξ ∘ alpha)) volume
           (Real.sqrt (T - s)) (Real.sqrt (T - b)) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
-          metricDerivNorm j (localPullMetric (scaleMetric q hq (S.base.metric (b + t / q))) Ξ hΞ)
+          metricDerivNorm j (localPullMetric (scaleMetric q hq (S.metric (b + t / q))) Ξ hΞ)
             ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
             (alpha (Real.sqrt (T - (b + t / q)))) ≤ eta) →
         (q * (s - b) = theta ∨
@@ -328,7 +328,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
   obtain ⟨eta₂, heta₂, hcompare⟩ :=
     exists_uniform_standard_scaled_pullback_scalar_nonneg theta htheta.1.le htheta.2
   refine ⟨theta, r, min eta₁ eta₂, htheta, hr, lt_min heta₁ heta₂, ?_⟩
-  intro N _ _ _ _ D S Q U Ξ hΞ alpha T b s q hq hbs hsT horizon halpha hint hclose halt
+  intro N _ _ _ _ S Q U Ξ hΞ alpha T b s q hq hbs hsT horizon halpha hint hclose halt
   let beta := fun t => alpha (Real.sqrt (T - t))
   have hclock : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1
       (fun t : ℝ => Real.sqrt (T - t)) (Icc b s) := by
@@ -342,7 +342,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       Real.sqrt_le_sqrt (sub_le_sub_left ht.1 T)⟩
   have hbeta : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 beta (Icc b s) :=
     halpha.comp hclock hclockMaps
-  have hlarge := haction N Q U S.base.metric Ξ hΞ beta b s q hq hbs horizon hbeta
+  have hlarge := haction N Q U S.metric Ξ hΞ beta b s q hq hbs horizon hbeta
     (fun t ht j hj => (hclose t ht j hj).trans (min_le_left _ _)) halt
   have hscalar : ∀ t ∈ Ioo b s, 0 ≤ S.scalar t ((Ξ ∘ alpha) (Real.sqrt (T - t))) := by
     intro t ht
@@ -356,13 +356,13 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       rw [mul_div_cancel_left₀ _ (ne_of_gt hq)]
       abel
     have hjets : ∀ j : ℕ, j ≤ 2 →
-        metricDerivNorm j (localPullMetric (scaleMetric q hq (S.base.metric t)) Ξ hΞ)
+        metricDerivNorm j (localPullMetric (scaleMetric q hq (S.metric t)) Ξ hΞ)
           ((Q.val.metric z).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
           (alpha (Real.sqrt (T - t))) ≤ eta₂ := by
       intro j hj
       have hh := (hclose z hzage j hj).trans (min_le_right _ _)
       rwa [hclockeq] at hh
-    exact hcompare N Q U (S.base.metric t) Ξ hΞ q hq z hztheta
+    exact hcompare N Q U (S.metric t) Ξ hΞ q hq z hztheta
       (alpha (Real.sqrt (T - t))) hjets
   have hweighted := sqrt_mul_unweighted_action_le_lRegularizedAction S T b s hbs.le hsT.le
     (Ξ ∘ alpha) hint hscalar

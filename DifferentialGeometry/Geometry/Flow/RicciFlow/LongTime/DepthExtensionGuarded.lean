@@ -280,7 +280,7 @@ theorem exists_subseq_forall_depthExtendable_of_guardedWindow
           (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) →
         ∀ (h1' : (Hs n).activeStage (aSeed n) ≤ i.castSucc)
           (h2' : i.castSucc ≤ (Hs n).activeStage (Tn n)),
-          riemannianEDistOf (((Hs n).event i).incoming.flow.base.metric v')
+          riemannianEDistOf (((Hs n).event i).incoming.flow.metric v')
               ((seedTrace n).point i.castSucc h1' h2')
               (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) ≤
             riemannianEDistOf ((Hs n).stageMetric ((Hs n).activeStage (ts n))

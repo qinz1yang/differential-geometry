@@ -37,10 +37,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -50,19 +50,19 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1) :
     ∀ᶠ i in atTop, ∃ r : ℝ,
       (Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))⁻¹ ≤ r ∧
       r ≤ max C1 2 / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∧
-      riemannianBallOf ((S (phi i)).base.metric (t (phi i))) (x (phi i)) r ⊆
+      riemannianBallOf ((S (phi i)).metric (t (phi i))) (x (phi i)) r ⊆
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier ∧
       (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
           K.domain.carrier ⊆
-        riemannianBallOf ((S (phi i)).base.metric (t (phi i))) (x (phi i)) (2 * r) := by
+        riemannianBallOf ((S (phi i)).metric (t (phi i))) (x (phi i)) (2 * r) := by
   obtain ⟨a, b, margin, ha, haC, hm, hreserve, hinner, houter⟩ :=
     K.exists_normalized_radial_reserve hscalar
   let eta := min (1 / 8 : ℝ) (margin / 8)
@@ -93,17 +93,17 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i))
     ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 L.M := IsManifold.of_le (n := ∞) (by decide)
-  have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
+  have hc : RiemannianMetricComplete (L.S.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
   have hcompare := WindowedModelWitness.eventually_composed_comparison hS W hdelta
     (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
     (hc.closedEBall_isCompact L.basepoint b) zero_lt_one 0 heta
   filter_upwards [hcompare] with i hi
   obtain ⟨hsource, ⟨cmp⟩⟩ := hi
-  have hball : riemannianBallOf (L.S.base.metric 0) L.basepoint b ⊆
-      riemannianClosedBallOf (L.S.base.metric 0) L.basepoint b := by
+  have hball : riemannianBallOf (L.S.metric 0) L.basepoint b ⊆
+      riemannianClosedBallOf (L.S.metric 0) L.basepoint b := by
     intro y hy
-    exact (show riemannianEDistOf (L.S.base.metric 0) L.basepoint y <
+    exact (show riemannianEDistOf (L.S.metric 0) L.basepoint y <
       ENNReal.ofReal b from hy).le
   obtain ⟨_, _, _, hin, hout⟩ := cmp.map_strict_ball_sandwich
     (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num) K.domain L.basepoint
@@ -124,11 +124,11 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_windowed_models
     hout.trans (riemannianBallOf_mono _ _ (by simpa only [div_inv_eq_mul] using htrans.le))
   have hQ := Real.sqrt_pos.mpr (W (phi i)).scalar_pos
   have hscale (r : ℝ) :
-      riemannianBallOf ((S (phi i)).base.metric (t (phi i))) (x (phi i))
+      riemannianBallOf ((S (phi i)).metric (t (phi i))) (x (phi i))
           (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))) =
         riemannianBallOf (g i 0) (x (phi i)) r := by
     have heq := riemannianBallOf_scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i)))
-      (W (phi i)).scalar_pos ((S (phi i)).base.metric (t (phi i))) (x (phi i))
+      (W (phi i)).scalar_pos ((S (phi i)).metric (t (phi i))) (x (phi i))
       (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))))
     have hprod : Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
         (r / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))) = r := by
@@ -181,10 +181,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 theorem CanonicalWitness.eventually_positive_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -194,13 +194,13 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hpositive : ∃ whole data sec, K.alternative = CanonicalAlternative.positive whole data sec) :
     ∀ᶠ i in atTop, ∀ tolerance : ℝ, 0 < tolerance → tolerance < 1 →
-      ∃ K' : CanonicalWitness (S (phi i)) tolerance (max C1 2)
+      ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) tolerance (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -285,27 +285,27 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
   let V : TopologicalSpace.Opens L.M := ⊤
   have hVsrc : (V : Set L.M) ⊆ (Psi i).source := by rw [show (V : Set L.M) = univ from rfl, ← hKuniv]; exact hsrc
   have hVK : (V : Set L.M) ⊆ K.domain.carrier := by rw [hKuniv]; exact subset_univ _
-  have hsecmodel : SecLower (L.S.base.metric 0) c V := by
-    change SecLower (L.S.base.metric 0) C2⁻¹ univ
+  have hsecmodel : SecLower (L.S.metric 0) c V := by
+    change SecLower (L.S.metric 0) C2⁻¹ univ
     simpa only [hscalar, mul_one, hKuniv] using sec
-  have hrmmodel : ∀ y ∈ (V : Set L.M), normSq0S (L.S.base.metric 0) y 4
-      (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
+  have hrmmodel : ∀ y ∈ (V : Set L.M), normSq0S (L.S.metric 0) y 4
+      (metricRm04At (L.S.metric 0) y) ≤ C2 ^ 2 := by
     intro y hy
     have hh := K.rm_bound y (hVK hy)
     rw [hscalar, mul_one] at hh
     exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hsecimage := cmp.secLower_image V hVsrc hVK
     (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0) (by linarith only [heta4]) le_rfl hc.le hC2.le hsecmodel hrmmodel
-  have hsecsource : SecLower ((S (phi i)).base.metric (t (phi i)))
+  have hsecsource : SecLower ((S (phi i)).metric (t (phi i)))
       (C⁻¹ * (S (phi i)).scalar (t (phi i)) (x (phi i))) U.carrier := by
     have hh := hsecimage.mono (hCinv2.trans hmargin)
     simp only [rescaledMetric, parabolicTime_zero] at hh
     apply (secLower_scaleMetric_iff (W (phi i)).scalar_pos _ U.carrier).mp
     change SecLower (scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i)))
-      (W (phi i)).scalar_pos ((S (phi i)).base.metric (t (phi i)))) C⁻¹
+      (W (phi i)).scalar_pos ((S (phi i)).metric (t (phi i)))) C⁻¹
       (Psi i '' K.domain.carrier)
     simpa only [show (V : Set L.M) = univ from rfl, hKuniv] using hh
-  let K' : CanonicalWitness (S (phi i)) tolerance (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) tolerance (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := htol
@@ -370,10 +370,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_component
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -383,13 +383,13 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hpositive : ∃ whole data sec, K.alternative = CanonicalAlternative.positive whole data sec)
     (ha : 0 < alpha) (ha1 : alpha < 1) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) alpha (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) alpha (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -461,7 +461,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
   obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data (Psi i) hsrc
-  have hsrcsec : SecLower ((S (phi i)).base.metric (t (phi i)))
+  have hsrcsec : SecLower ((S (phi i)).metric (t (phi i)))
       (C⁻¹ * (S (phi i)).scalar (t (phi i)) (x (phi i))) U.carrier := by
     let V : TopologicalSpace.Opens L.M := ⊤
     have hVsource : (V : Set L.M) ⊆ (Psi i).source := by
@@ -470,11 +470,11 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
     have hVA : (V : Set L.M) ⊆ K.domain.carrier := by
       rw [hKuniv]
       exact subset_univ _
-    have hsecmodel : SecLower (L.S.base.metric 0) c V := by
-      change SecLower (L.S.base.metric 0) C2⁻¹ univ
+    have hsecmodel : SecLower (L.S.metric 0) c V := by
+      change SecLower (L.S.metric 0) C2⁻¹ univ
       simpa only [hscalar, mul_one, hKuniv] using sec
-    have hrmmodel : ∀ y ∈ (V : Set L.M), normSq0S (L.S.base.metric 0) y 4
-        (metricRm04At (L.S.base.metric 0) y) ≤ C2 ^ 2 := by
+    have hrmmodel : ∀ y ∈ (V : Set L.M), normSq0S (L.S.metric 0) y 4
+        (metricRm04At (L.S.metric 0) y) ≤ C2 ^ 2 := by
       intro y _
       have hb := K.rm_bound y (by rw [hKuniv]; exact mem_univ y)
       rw [hscalar, mul_one] at hb
@@ -492,21 +492,21 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
       linarith
     have hscaled : SecLower
         (scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos
-          ((S (phi i)).base.metric (t (phi i)))) C⁻¹ U.carrier := by
+          ((S (phi i)).metric (t (phi i)))) C⁻¹ U.carrier := by
       have hm := hh.mono hbound
       simp only [rescaledMetric, parabolicTime_zero] at hm
       change SecLower
         (scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos
-          ((S (phi i)).base.metric (t (phi i)))) C⁻¹ (Psi i '' univ) at hm
+          ((S (phi i)).metric (t (phi i)))) C⁻¹ (Psi i '' univ) at hm
       change SecLower _ C⁻¹ (Psi i '' K.domain.carrier)
       simpa only [hKuniv] using hm
     exact (secLower_scaleMetric_iff (W (phi i)).scalar_pos
-      ((S (phi i)).base.metric (t (phi i))) U.carrier).mp hscaled
+      ((S (phi i)).metric (t (phi i))) U.carrier).mp hscaled
   have hcenter : x (phi i) ∈ interior U.carrier := by
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  let K' : CanonicalWitness (S (phi i)) alpha (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) alpha (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := ha
@@ -571,10 +571,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_positive
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -584,13 +584,13 @@ theorem CanonicalWitness.exists_eventually_buffered_with_cap_tube_neck_chart_of_
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hpositive : ∃ whole data sec, K.alternative = CanonicalAlternative.positive whole data sec) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ (alpha : ℝ), 0 < alpha → ∀ (H : ℝ),
-      ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+      ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let C0 := max (sourceCurvatureBound 3 C2)
     (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
@@ -613,10 +613,10 @@ theorem CanonicalWitness.exists_eventually_buffered_with_cap_tube_neck_chart_of_
   cases hcap
 
 theorem CanonicalWitness.exists_eventually_buffered_of_windowed_models_of_positive
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -626,13 +626,13 @@ theorem CanonicalWitness.exists_eventually_buffered_of_windowed_models_of_positi
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hpositive : ∃ whole data sec, K.alternative = CanonicalAlternative.positive whole data sec) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ (alpha : ℝ), 0 < alpha → ∀ (H : ℝ),
-      Nonempty (BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
+      Nonempty (BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
   obtain ⟨C, hC, hB⟩ :=
     K.exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_positive
       hS W hdelta hreg L hcomplete hphi F hcmp hscalar hpositive
@@ -643,10 +643,10 @@ theorem CanonicalWitness.exists_eventually_buffered_of_windowed_models_of_positi
   exact ⟨B⟩
 
 theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_compact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -656,11 +656,11 @@ theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_o
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) (data : Geometry.Neck.PositiveComponent (univ : Set L.M)) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ (alpha : ℝ), 0 < alpha → ∀ (H : ℝ),
-      ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
+      ∃ B : BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let _ : ConnectedSpace L.M := hL.connected
   obtain ⟨A, C0, _hA, _hC0, hK⟩ := exists_positive_canonicalWitness_of_compact_ancientKappa
@@ -670,10 +670,10 @@ theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_o
     (hL.complete 0 (by simp)) hphi F hcmp hscalar hpositive
 
 theorem exists_eventually_buffered_of_windowed_models_of_compact_positive_limit
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -683,11 +683,11 @@ theorem exists_eventually_buffered_of_windowed_models_of_compact_positive_limit
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
     (hscalar : L.S.scalar 0 L.basepoint = 1) (data : Geometry.Neck.PositiveComponent (univ : Set L.M)) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop, ∀ (alpha : ℝ), 0 < alpha → ∀ (H : ℝ),
-      Nonempty (BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
+      Nonempty (BufferedCanonical (S (phi i)) (D (phi i)) alpha C H (x (phi i)) (t (phi i))) := by
   obtain ⟨C, hC, hB⟩ :=
     exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_of_compact_positive_limit
       hS W hdelta hreg L hL hphi F hcmp hscalar data

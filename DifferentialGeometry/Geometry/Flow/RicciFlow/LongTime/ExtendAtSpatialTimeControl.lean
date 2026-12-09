@@ -35,7 +35,7 @@ theorem false_of_not_good_extendAt :
       {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier} →
       (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory)) →
       (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) →
-      (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+      (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount)) →
       (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n)) →
       (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n) →
@@ -54,7 +54,7 @@ theorem false_of_not_good_extendAt :
         (D n) (θcap n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
           (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n)) →
       (Hs : ℕ → ObservedHistory.{u}) → (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) →

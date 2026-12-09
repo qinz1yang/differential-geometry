@@ -63,11 +63,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [I.Boundaryless] [FiniteDimensional ℝ E] [T2Space M] in
-theorem qSeq_equiv {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem qSeq_equiv (S : SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) {t u Λ : ℝ} (ht : 0 < t) (hΛ : 1 ≤ Λ) {V : Set M}
     (hequiv : ∀ r ∈ Icc t u, ∀ x ∈ V, ∀ v : TangentSpace I x,
-      Λ⁻¹ * (r * h.inner x v v) ≤ (S.base.metric r).inner x v v ∧
-        (S.base.metric r).inner x v v ≤ Λ * (r * h.inner x v v))
+      Λ⁻¹ * (r * h.inner x v v) ≤ (S.metric r).inner x v v ∧
+        (S.metric r).inner x v v ≤ Λ * (r * h.inner x v v))
     {τ : ℝ} (hτ1 : 1 ≤ τ) (hτ2 : τ ≤ 2) (htτ : t * τ ∈ Icc t u) :
     MetricUniformEquivalentOn (I := I) V h (qSeq S t ht 0 τ) (2 * Λ) := by
   refine ⟨by linarith, fun x hx v => ?_⟩
@@ -84,20 +84,20 @@ theorem qSeq_equiv {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
       _ ≤ Λ⁻¹ * τ * h.inner x v v :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith) hΛi) hh
       _ = t⁻¹ * (Λ⁻¹ * (t * τ * h.inner x v v)) := by field_simp
-      _ ≤ t⁻¹ * (S.base.metric (t * τ)).inner x v v :=
+      _ ≤ t⁻¹ * (S.metric (t * τ)).inner x v v :=
           mul_le_mul_of_nonneg_left h1 (inv_nonneg.2 ht.le)
-  · calc t⁻¹ * (S.base.metric (t * τ)).inner x v v ≤ t⁻¹ * (Λ * (t * τ * h.inner x v v)) :=
+  · calc t⁻¹ * (S.metric (t * τ)).inner x v v ≤ t⁻¹ * (Λ * (t * τ * h.inner x v v)) :=
           mul_le_mul_of_nonneg_left h2 (inv_nonneg.2 ht.le)
       _ = Λ * τ * h.inner x v v := by field_simp
       _ ≤ 2 * Λ * h.inner x v v :=
           mul_le_mul_of_nonneg_right (by nlinarith) hh
 
 omit [CompleteSpace E] [I.Boundaryless] in
-theorem qSeq_shi {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem qSeq_shi (S : SolutionFamily (I := I) (M := M))
     {t u KShi : ℝ} (ht : 0 < t) (hKShi : 0 ≤ KShi) {V : Set M} (N : ℕ)
     (hShi : ∀ s ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ V,
-      normSq0S (S.base.metric r) x (2 + s)
-        (ricCovTower (I := I) (S.base.metric r) (S.base.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2)
+      normSq0S (S.metric r) x (2 + s)
+        (ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2)
     {τ : ℝ} (hτ1 : 1 ≤ τ) (htτ : t * τ ∈ Icc t u) {s : ℕ} (hs : s ≤ N) {x : M} (hx : x ∈ V) :
     Real.sqrt (normSq0S (qSeq S t ht 0 τ) x (2 + s)
       (ricCovTower (I := I) (qSeq S t ht 0 τ) (qSeq S t ht 0 τ) s x)) ≤ KShi := by
@@ -106,16 +106,16 @@ theorem qSeq_shi {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
   rw [ricCovTower_scaleMetric_left, ricCovTower_scaleMetric_right, normSq0S_scale]
   rw [Real.sqrt_le_iff]
   refine ⟨hKShi, ?_⟩
-  have h0 : 0 ≤ normSq0S (S.base.metric (t * τ)) x (2 + s)
-      (ricCovTower (I := I) (S.base.metric (t * τ)) (S.base.metric (t * τ)) s x) :=
+  have h0 : 0 ≤ normSq0S (S.metric (t * τ)) x (2 + s)
+      (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
     normSq0S_nonneg _ _ _ _
   have hpow : (t⁻¹)⁻¹ ^ (2 + s) ≤ (t * τ) ^ (2 + s) := by
     rw [inv_inv]
     exact pow_le_pow_left₀ ht.le (by nlinarith) _
-  calc (t⁻¹)⁻¹ ^ (2 + s) * normSq0S (S.base.metric (t * τ)) x (2 + s)
-        (ricCovTower (I := I) (S.base.metric (t * τ)) (S.base.metric (t * τ)) s x)
-      ≤ (t * τ) ^ (2 + s) * normSq0S (S.base.metric (t * τ)) x (2 + s)
-        (ricCovTower (I := I) (S.base.metric (t * τ)) (S.base.metric (t * τ)) s x) :=
+  calc (t⁻¹)⁻¹ ^ (2 + s) * normSq0S (S.metric (t * τ)) x (2 + s)
+        (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x)
+      ≤ (t * τ) ^ (2 + s) * normSq0S (S.metric (t * τ)) x (2 + s)
+        (ricCovTower (I := I) (S.metric (t * τ)) (S.metric (t * τ)) s x) :=
         mul_le_mul_of_nonneg_right hpow h0
     _ ≤ KShi ^ 2 := by rw [mul_comm]; exact hshi
 
@@ -137,16 +137,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V) (N : ℕ) {Λ : ℝ} (hΛ : 1 ≤ Λ) {KShi : ℝ} (hKShi : 0 ≤ KShi)
     (Cinit : ℕ → ℝ) (hC : ∀ q, 0 ≤ Cinit q) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ {t u : ℝ}, 0 < t → u ≤ 2 * t → Icc t u ⊆ D.regular →
       (∀ r ∈ Icc t u, ∀ x ∈ V, ∀ v : TangentSpace I x,
-        Λ⁻¹ * (r * h.inner x v v) ≤ (S.base.metric r).inner x v v ∧
-          (S.base.metric r).inner x v v ≤ Λ * (r * h.inner x v v)) →
+        Λ⁻¹ * (r * h.inner x v v) ≤ (S.metric r).inner x v v ∧
+          (S.metric r).inner x v v ≤ Λ * (r * h.inner x v v)) →
       (∀ s ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ V,
-        normSq0S (S.base.metric r) x (2 + s)
-          (ricCovTower (I := I) (S.base.metric r) (S.base.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2) →
+        normSq0S (S.metric r) x (2 + s)
+          (ricCovTower (I := I) (S.metric r) (S.metric r) s x) * r ^ (2 + s) ≤ KShi ^ 2) →
       (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ V,
-        Real.sqrt (normSq0S h x (q + 2) (metricCovDeriv (I := I) (S.base.metric t) h q x)) ≤
+        Real.sqrt (normSq0S h x (q + 2) (metricCovDeriv (I := I) (S.metric t) h q x)) ≤
           Cinit q * t) →
       ∀ j ≤ N, ∀ r ∈ Icc t u, ∀ x ∈ K,
         Real.sqrt (normSq0S h x (j + 2) (defectJet S h j r x)) ≤ B * r := by
@@ -196,7 +196,7 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       have := hinit q hq1 hqN x hx
       simp only [qSeq, mul_one, metricCovDerivNorm_scaleMetric_left]
       change t⁻¹ * Real.sqrt (normSq0S h x (q + 2)
-        (metricCovDeriv (I := I) (S.base.metric t) h q x)) ≤ _
+        (metricCovDeriv (I := I) (S.metric t) h q x)) ≤ _
       calc _ ≤ t⁻¹ * (Cinit q * t) := mul_le_mul_of_nonneg_left this (inv_nonneg.2 ht.le)
         _ = Cinit q := by field_simp
     · intro τ hτ
@@ -211,7 +211,7 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
   have hr0 : 0 < r := lt_of_lt_of_le ht hr.1
   have hQeq := qSeq_equiv S h ht hΛ hequiv hτr.1 (hτr.2.trans hψ2) (hmem _ hτr)
   have hnormQ : metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x =
-      t⁻¹ * metricCovDerivNorm (I := I) j (S.base.metric r) h x := by
+      t⁻¹ * metricCovDerivNorm (I := I) j (S.metric r) h x := by
     simp only [qSeq, metricCovDerivNorm_scaleMetric_left, htτ]
   have hQnorm : metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ cj j := by
     by_cases hj0 : j = 0
@@ -220,25 +220,25 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       exact covOrder_zero_le (I := I) (qSeq S t ht 0 (r / t)) h hQeq x hxV
     · simp only [cj, hj0, ite_false]
       exact hW j (by omega) hj 0 (r / t) hτr x hxL
-  have hA : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.base.metric r) h j x)) ≤
+  have hA : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.metric r) h j x)) ≤
       r * |cj j| := by
-    have e : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.base.metric r) h j x)) =
-        metricCovDerivNorm (I := I) j (S.base.metric r) h x := rfl
+    have e : Real.sqrt (normSq0S h x (j + 2) (metricCovDeriv (I := I) (S.metric r) h j x)) =
+        metricCovDerivNorm (I := I) j (S.metric r) h x := rfl
     rw [e]
-    have e2 : metricCovDerivNorm (I := I) j (S.base.metric r) h x =
+    have e2 : metricCovDerivNorm (I := I) j (S.metric r) h x =
         t * metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x := by
       rw [hnormQ]; field_simp
     rw [e2]
     calc t * metricCovDerivNorm (I := I) j (qSeq S t ht 0 (r / t)) h x ≤ t * |cj j| :=
           mul_le_mul_of_nonneg_left (hQnorm.trans (le_abs_self _)) ht.le
       _ ≤ r * |cj j| := mul_le_mul_of_nonneg_right hr.1 (abs_nonneg _)
-  have hric : nablaRicReal (I := I) (fun _ s => S.base.metric s) h j 0 r x =
+  have hric : nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x =
       nablaRicReal (I := I) (qSeq S t ht) h j 0 (r / t) x := by
     have e := nablaRicReal_qSeq S h ht j 0 (r / t) x
     rw [htτ] at e
     exact e.symm
   have hB : Real.sqrt (normSq0S h x (j + 2)
-      (nablaRicReal (I := I) (fun _ s => S.base.metric s) h j 0 r x)) ≤ |rj j| := by
+      (nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x)) ≤ |rj j| := by
     rw [hric]
     by_cases hj0 : j = 0
     · subst hj0
@@ -267,13 +267,13 @@ theorem refJets_window (h : SmoothRiemannianMetric I M) {K V : Set M} (hKc : IsC
       have := mul_le_mul_of_nonneg_left hc2 hco.1
       linarith
   have hdef : defectJet S h j r x =
-      metricCovDeriv (I := I) (S.base.metric r) h j x +
-        (2 * r) • nablaRicReal (I := I) (fun _ s => S.base.metric s) h j 0 r x := rfl
+      metricCovDeriv (I := I) (S.metric r) h j x +
+        (2 * r) • nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x := rfl
   rw [hdef]
   refine (sqrt_normSq0S_add_le h x (j + 2) _ _).trans ?_
   rw [sqrt_normSq0S_smul, abs_of_nonneg (by positivity)]
   have h2 : 2 * r * Real.sqrt (normSq0S h x (j + 2)
-      (nablaRicReal (I := I) (fun _ s => S.base.metric s) h j 0 r x)) ≤ 2 * r * |rj j| :=
+      (nablaRicReal (I := I) (fun _ s => S.metric s) h j 0 r x)) ≤ 2 * r * |rj j| :=
     mul_le_mul_of_nonneg_left hB (by positivity)
   calc _ ≤ r * |cj j| + 2 * r * |rj j| := add_le_add hA h2
     _ = r * (|cj j| + 2 * |rj j|) := by ring
@@ -314,9 +314,9 @@ theorem hReferenceJets (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrie
         Real.sqrt (normSq0S (H.metric.restrictOpen U) x (q + 2)
           (metricCovDeriv (pullbackRestrict H (g t) f U hF hinj) (H.metric.restrictOpen U) q x)) ≤
           Cinit q * t) →
-      ∀ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := U) D),
-      IsSolutionOn S' → Icc t u ⊆ D.regular →
-      (∀ r ∈ Icc t u, S'.base.metric r = pullbackRestrict H (g r) f U hF hinj) →
+      ∀ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := U)),
+      IsSolutionOn S' D → Icc t u ⊆ D.regular →
+      (∀ r ∈ Icc t u, S'.metric r = pullbackRestrict H (g r) f U hF hinj) →
       ∀ j ≤ Nord + 1, ∀ r ∈ Ioo t u, ∀ x ∈ K 0,
         Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
           (defectJet S' (H.metric.restrictOpen U) j r x)) ≤ B * r := by

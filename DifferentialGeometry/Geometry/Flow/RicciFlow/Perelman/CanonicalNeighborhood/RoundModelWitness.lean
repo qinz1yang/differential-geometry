@@ -45,12 +45,12 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric Topology
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2))
     (hscalar : ∀ z : M, metricScalarAt g z = 1)
     {eps : ℝ} (heps : 0 < eps) (x : M) :
-    Nonempty (RoundComponent (SolutionOn.const g (RealTimeInterval.univ 0))
+    Nonempty (RoundComponent (SolutionFamily.const g)
       eps x 0 Set.univ) := by
-  have hsx : (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x = 1 := by
+  have hsx : (SolutionFamily.const g).scalar 0 x = 1 := by
     change metricScalarAt g x = 1
     exact hscalar x
-  have hQ : 0 < (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x := by
+  have hQ : 0 < (SolutionFamily.const g).scalar 0 x := by
     rw [hsx]
     norm_num
   refine ⟨{
@@ -83,7 +83,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric Topology
     funext s
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    change (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x *
+    change (SolutionFamily.const g).scalar 0 x *
         g.inner y v w = g.inner y v w
     rw [hsx, one_mul]
   · intro z v
@@ -92,7 +92,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric Topology
       funext y
       rfl
     rw [hmap]
-    simp only [SolutionOn.const_metric, mfderiv_id, ContinuousLinearMap.id_apply, id_eq]
+    simp only [SolutionFamily.const_metric, mfderiv_id, ContinuousLinearMap.id_apply, id_eq]
     rw [hsx, one_mul]
     have hnn : 0 ≤ g.inner z v v := metric_inner_self_nonneg g z v
     constructor <;> linarith
@@ -109,17 +109,17 @@ theorem exists_canonicalWitness_of_constantCurvature
     (hscalar : ∀ z : M, metricScalarAt g z = 1)
     (x : M) {eps : ℝ} (heps : 0 < eps) (heps_one : eps < 1) :
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      Nonempty (CanonicalWitness (SolutionOn.const g (RealTimeInterval.univ 0))
+      Nonempty (CanonicalWitness (SolutionFamily.const g) (RealTimeInterval.univ 0)
         eps C1 C2 x 0) := by
   obtain ⟨R, hRpos, hRball⟩ := DifferentialGeometry.Geometry.Metric.exists_ball_eq_univ_of_compact g x
   obtain ⟨RC⟩ := roundComponent_of_constantCurvature g hcurv hscalar heps x
-  have hsx : (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x = 1 := by
+  have hsx : (SolutionFamily.const g).scalar 0 x = 1 := by
     change metricScalarAt g x = 1
     exact hscalar x
-  have hQ : 0 < (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x := by
+  have hQ : 0 < (SolutionFamily.const g).scalar 0 x := by
     rw [hsx]
     exact zero_lt_one
-  have hsall : ∀ y : M, (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 y = 1 := by
+  have hsall : ∀ y : M, (SolutionFamily.const g).scalar 0 y = 1 := by
     intro y
     change metricScalarAt g y = 1
     exact hscalar y
@@ -178,21 +178,21 @@ theorem exists_canonicalWitness_of_constantCurvature
     · simpa only [mul_one, one_mul] using _root_.DifferentialGeometry.Geometry.Curvature.one_le_sqrt_three
   · intro y hy
     have hnn : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel)
-        ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y
+        ((SolutionFamily.const g).metric 0) y
         (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-          ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y) 0 := by
+          ((SolutionFamily.const g).metric 0) y) 0 := by
       change curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) g y
         (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y) 0
       exact curvatureOperatorLowerBoundAt_of_constantCurvature g hcurv y
     have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-      (S := SolutionOn.const g (RealTimeInterval.univ 0)) (by simp [ThreeSpace]) 0 y hnn
+      (S := SolutionFamily.const g) (by simp [ThreeSpace]) 0 y hnn
     simpa only [hsall x, hsall y, one_mul] using hbound
   · intro v
     have h0 : scalarDifferential (I := Topology.Manifold.ThreeSpaceModel)
-        (SolutionOn.const g (RealTimeInterval.univ 0)) 0 x v = 0 := by
+        (SolutionFamily.const g) 0 x v = 0 := by
       simp only [scalarDifferential]
       have h : (fun y : M =>
-          (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 y) = fun _ => 1 := by
+          (SolutionFamily.const g).scalar 0 y) = fun _ => 1 := by
         funext y
         change metricScalarAt g y = 1
         exact hscalar y
@@ -204,7 +204,7 @@ theorem exists_canonicalWitness_of_constantCurvature
     positivity
   · rw [hsall x]
     have h : (fun s : ℝ =>
-        (SolutionOn.const g (RealTimeInterval.univ 0)).scalar s x) = fun _ => 1 := by
+        (SolutionFamily.const g).scalar s x) = fun _ => 1 := by
       funext s
       exact hsall x
     rw [h]
@@ -223,7 +223,7 @@ theorem exists_canonicalWitness_roundSphereQuotient
     (x : Dq.Q) {eps : ℝ} (heps : 0 < eps) (heps_one : eps < 1) :
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
       Nonempty (CanonicalWitness
-        (SolutionOn.const (roundSphereQuotientUnitMetric Dq) (RealTimeInterval.univ 0))
+        (SolutionFamily.const (roundSphereQuotientUnitMetric Dq)) (RealTimeInterval.univ 0)
         eps C1 C2 x 0) := by
   have hsurj : Function.Surjective Dq.proj := fun y =>
     ⟨_, (Dq.sectionAt y).proj_localSection ⟨y, (Dq.sectionAt y).mem_baseNeighborhood⟩⟩
@@ -281,11 +281,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P) :
-    SecLower (P.S.base.metric 0) 0 Set.univ := by
+    SecLower (P.S.metric 0) 0 Set.univ := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
   intro y _ v w
   have ha : 0 < 4 * (T - 0) := by positivity
-  have hm : P.S.base.metric 0 = scaleMetric (4 * (T - 0)) ha
+  have hm : P.S.metric 0 = scaleMetric (4 * (T - 0)) ha
       (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric 0 le_rfl
   have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
     funext i
@@ -302,7 +302,7 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P)
     (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
-    ∃ W : CanonicalWitness P.S eps
+    ∃ W : CanonicalWitness P.S ancientTimeInterval eps
       (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 P.basepoint 0, W.domain.carrier = Set.univ := by
   let Dia : ℝ := Real.pi / Real.sqrt (1 / 6)
   have hDia : 0 ≤ Dia := by dsimp [Dia]; positivity
@@ -332,7 +332,7 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     simpa using scalar_eq_of_normalized_shrinking_spherical_space_form_flow P hround hbase
       le_rfl y
   have hball : (Set.univ : Set P.M) ⊆
-      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (2 * C1) := by
+      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.metric 0) P.basepoint (2 * C1) := by
     intro y _
     obtain ⟨z, rfl⟩ := hsurj y
     have hd := metricDistance_le_of_roundComponent_edistDiameter
@@ -343,17 +343,17 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
       constructor
       · norm_num
       · linarith only [heps1]
-    have hD : Metric.metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) ≤ 2 * Dia :=
+    have hD : Metric.metricDistance (P.S.metric 0) P.basepoint (RC.map z) ≤ 2 * Dia :=
       hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)
-    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (RC.map z) < _
+    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.metric 0) P.basepoint (RC.map z) < _
     apply (ENNReal.lt_ofReal_iff_toReal_lt (riemannianEDistOf_ne_top
-      (I := Topology.Manifold.ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (RC.map z))).mpr
-    change Metric.metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) < 2 * C1
+      (I := Topology.Manifold.ThreeSpaceModel) (P.S.metric 0) P.basepoint (RC.map z))).mpr
+    change Metric.metricDistance (P.S.metric 0) P.basepoint (RC.map z) < 2 * C1
     dsimp [C1]
     linarith only [hD, hDia]
-  have hsec : SecLower (P.S.base.metric 0) 0 Set.univ :=
+  have hsec : SecLower (P.S.metric 0) 0 Set.univ :=
     secLower_zero_of_shrinkingSphericalSpaceFormFlow P hround
-  have hop := (secLower_iff_curvatureOperatorLowerBoundAt (P.S.base.metric 0)
+  have hop := (secLower_iff_curvatureOperatorLowerBoundAt (P.S.metric 0)
     (by simp [ThreeSpace]) 0 Set.univ).mp hsec
   have hrm : ∀ y : P.M, Real.sqrt (FlowMetricBall.rmNormSq P.S 0 y) ≤ 2 := by
     intro y
@@ -414,7 +414,7 @@ theorem exists_canonicalWitness_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P)
     (hbase : PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
-    Nonempty (CanonicalWitness P.S eps
+    Nonempty (CanonicalWitness P.S ancientTimeInterval eps
       (2 * (Real.pi / Real.sqrt (1 / 6)) + 1) 2 P.basepoint 0) := by
   obtain ⟨W, _⟩ := exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     P hround hbase heps heps1

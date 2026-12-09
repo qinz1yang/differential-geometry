@@ -42,12 +42,12 @@ abbrev backwardSliceSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : 
     t2 := F.t2
     t2TangentBundle := F.t2TangentBundle
     basepoint := q i
-    metric := scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) }
+    metric := scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i)) }
 
 theorem backwardSliceSequence_metric
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     ((backwardSliceSequence F tau htau q).obj i).metric =
-      scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) := rfl
+      scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i)) := rfl
 
 theorem backwardSliceSequence_basepoint
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
@@ -59,9 +59,9 @@ theorem backwardSliceSequence_edist
     riemannianEDistOf (I := I) (M := F.M)
       ((backwardSliceSequence F tau htau q).obj i).metric x y =
       (ENNReal.ofReal (Real.sqrt (tau i)))⁻¹ *
-        riemannianEDistOf (I := I) (F.S.base.metric (-tau i)) x y := by
+        riemannianEDistOf (I := I) (F.S.metric (-tau i)) x y := by
   change riemannianEDistOf (I := I)
-    (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) x y = _
+    (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) x y = _
   rw [edistOf_scale, Real.sqrt_inv, ENNReal.ofReal_inv_of_pos (Real.sqrt_pos.mpr (htau i))]
 
 theorem backwardSliceSequence_dist
@@ -70,7 +70,7 @@ theorem backwardSliceSequence_dist
     (riemannianEDistOf (I := I) (M := F.M)
       ((backwardSliceSequence F tau htau q).obj i).metric x y).toReal =
       (Real.sqrt (tau i))⁻¹ *
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau i)) x y).toReal := by
+        (riemannianEDistOf (I := I) (F.S.metric (-tau i)) x y).toReal := by
   rw [backwardSliceSequence_edist, ENNReal.toReal_mul, ENNReal.toReal_inv,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg (tau i))]
 
@@ -79,16 +79,17 @@ theorem backwardSliceSequence_scalar
     metricScalarAt (I := I) (M := F.M)
       ((backwardSliceSequence F tau htau q).obj i).metric x =
       tau i * F.S.scalar (-tau i) x := by
-  let S : SolutionOn (I := I) (M := F.M) ancientTimeInterval :=
-    ⟨⟨fun _ => F.S.base.metric (-tau i)⟩⟩
-  have h := congrFun (congrFun (parabolicSolution_scalar (I := I) S 0 (tau i)⁻¹
-    (inv_pos.mpr (htau i)) (by change (0 : ℝ) ≤ 0; exact le_rfl)) 0) x
+  let S : SolutionFamily (I := I) (M := F.M) :=
+    ⟨fun _ => F.S.metric (-tau i)⟩
+  have h := congrFun (congrFun (parabolicSolution_scalar (I := I)
+    S 0 (tau i)⁻¹
+    (inv_pos.mpr (htau i))) 0) x
   change metricScalarAt (I := I)
-      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) x =
-    ((tau i)⁻¹)⁻¹ * metricScalarAt (I := I) (F.S.base.metric (-tau i)) x at h
+      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) x =
+    ((tau i)⁻¹)⁻¹ * metricScalarAt (I := I) (F.S.metric (-tau i)) x at h
   change metricScalarAt (I := I)
-      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) x =
-    tau i * metricScalarAt (I := I) (F.S.base.metric (-tau i)) x
+      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) x =
+    tau i * metricScalarAt (I := I) (F.S.metric (-tau i)) x
   simpa only [inv_inv] using h
 
 theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -98,10 +99,10 @@ theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolutio
   intro i
   have ht : -tau i ∈ D.carrier := by
     simpa only [hF.carrier_eq, Set.mem_Iic] using (neg_nonpos.mpr (htau i).le)
-  have hslice : RiemannianMetricComplete (I := I) (F.S.base.metric (-tau i)) :=
+  have hslice : RiemannianMetricComplete (I := I) (F.S.metric (-tau i)) :=
     ⟨hF.complete (-tau i) ht⟩
   have hscaled : RiemannianMetricComplete (I := I)
-      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) :=
+      (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) :=
     hslice.of_lower (inv_pos.mpr (htau i)) (fun _ _ => le_rfl)
   exact hscaled.complete
 

@@ -38,8 +38,8 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a b : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a b : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     {Ω : Set Real} (hΩ : IsOpen Ω) (hseg : uIcc a b ⊆ Ω)
     (hY : ContMDiffOn (modelWithCornersSelf Real Real) I.tangent 2
@@ -64,9 +64,9 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
   let A : (z : P) → TangentSpace I (base z) := fun z ↦
     lVelocity (I := I) alpha z
   let DY : (z : P) → TangentSpace I (base z) := fun z ↦
-    covDerivAlong (I := I) (S.base.metric (tau z)) alpha Y z
+    covDerivAlong (I := I) (S.metric (tau z)) alpha Y z
   let DW : (z : P) → TangentSpace I (base z) := fun z ↦
-    covDerivAlong (I := I) (S.base.metric (tau z)) alpha W z
+    covDerivAlong (I := I) (S.metric (tau z)) alpha W z
   have hz : Continuous (fun z : P ↦ (z : Real)) := continuous_subtype_val
   have htau : Continuous tau := by
     have hconst : Continuous (fun _ : P ↦ T) := continuous_const
@@ -114,7 +114,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
   have hDYsec : Continuous (fun z : P ↦
       (TotalSpace.mk' E (base z) (DY z) : TangentBundle I M)) := by
     have h := DifferentialGeometry.Geometry.Connection.continuousOn_covDerivAlong_of_contMDiff
-      (I := I) (M := M) (D := D) (g := S.family.metric)
+      (I := I) (M := M) (D := D) (g := S.metric)
       hS.smoothMetric
       (τ := fun s : Real => T - s ^ 2) (α := alpha) (Y := Y)
       (K := K) (Ω := Ω)
@@ -126,7 +126,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
   have hDWsec : Continuous (fun z : P ↦
       (TotalSpace.mk' E (base z) (DW z) : TangentBundle I M)) := by
     have h := DifferentialGeometry.Geometry.Connection.continuousOn_covDerivAlong_of_contMDiff
-      (I := I) (M := M) (D := D) (g := S.family.metric)
+      (I := I) (M := M) (D := D) (g := S.metric)
       hS.smoothMetric
       (τ := fun s : Real => T - s ^ 2) (α := alpha) (Y := W)
       (K := K) (Ω := Ω)
@@ -136,7 +136,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
     have h' := h.domRestrict
     with_unfolding_all exact h'
   have hInner : Continuous (fun z : P ↦
-      (S.base.metric (tau z)).inner (base z) (DY z) (DW z)) := by
+      (S.metric (tau z)).inner (base z) (DY z) (DW z)) := by
     have h := hS.smoothMetric.metricTensor_cont.eval_continuous
       (P := P) htau
       (fun z ↦ D.regular_subset (hreg z (by simpa only [K] using z.2))) hbase
@@ -149,9 +149,9 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
             simpa [vec2] using hDWsec)
     refine h.congr (fun z ↦ ?_)
     rw [Tensor0SBundle.metricTensorField_apply]
-    simp [SolutionOn.family_metric, vec2]
+    simp [vec2]
   have hRm : Continuous (fun z : P ↦
-      S.base.rm04 (tau z) (base z) (vec4 (Y z) (A z) (A z) (W z))) := by
+      S.rm04 (tau z) (base z) (vec4 (Y z) (A z) (A z) (W z))) := by
     apply hS.rm04Cont.eval_continuous (P := P) htau
       (fun z ↦ D.regular_subset (hreg z (by simpa only [K] using z.2))) hbase
     intro i
@@ -165,8 +165,8 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
     · with_unfolding_all
         simpa [vec4] using hWsec
   have hHess : Continuous (fun z : P ↦
-      hessianSec (I := I) (S.base.connection (tau z))
-        (metricCov_smooth (I := I) (S.base.metric (tau z)))
+      hessianSec (I := I) (S.connection (tau z))
+        (metricCov_smooth (I := I) (S.metric (tau z)))
         (S.scalar (tau z)) (scalarSmoothOfSolution (I := I) S (tau z)) (base z)
         (vec2 (Y z) (W z))) := by
     apply (scalarHess_cont (I := I) S hS).eval_continuous
@@ -179,7 +179,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
         simpa [vec2] using hWsec
   have hRic1 : Continuous (fun z : P ↦
       totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (S.base.connection (tau z)) (S.ricci (tau z)) (base z)
+        (S.connection (tau z)) (S.ricci (tau z)) (base z)
         (vec3 (A z) (Y z) (W z))) := by
     apply (nablaRicci_cont (I := I) S hS).eval_continuous
       (P := P) htau (fun z ↦ hreg z (by simpa only [K] using z.2)) hbase
@@ -193,7 +193,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
         simpa [vec3] using hWsec
   have hRic2 : Continuous (fun z : P ↦
       totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (S.base.connection (tau z)) (S.ricci (tau z)) (base z)
+        (S.connection (tau z)) (S.ricci (tau z)) (base z)
         (vec3 (Y z) (A z) (W z))) := by
     apply (nablaRicci_cont (I := I) S hS).eval_continuous
       (P := P) htau (fun z ↦ hreg z (by simpa only [K] using z.2)) hbase
@@ -207,7 +207,7 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
         simpa [vec3] using hWsec
   have hRic3 : Continuous (fun z : P ↦
       totalNabla0SFun (𝕜 := Real) (I := I) 2
-        (S.base.connection (tau z)) (S.ricci (tau z)) (base z)
+        (S.connection (tau z)) (S.ricci (tau z)) (base z)
         (vec3 (W z) (A z) (Y z))) := by
     apply (nablaRicci_cont (I := I) S hS).eval_continuous
       (P := P) htau (fun z ↦ hreg z (by simpa only [K] using z.2)) hbase
@@ -233,8 +233,8 @@ theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a b : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a b : Real)
     (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
     (hY : ContMDiff (modelWithCornersSelf Real Real) I.tangent 2
       (fun s : Real ↦

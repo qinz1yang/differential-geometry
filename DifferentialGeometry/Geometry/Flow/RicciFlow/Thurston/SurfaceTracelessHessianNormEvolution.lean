@@ -48,24 +48,24 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_normSq_evolution
     [CompactSpace M] [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
       (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x) :
-    ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => normSq0S (S.family.metric s) x 2 (Mf s x))
-      (laplacianAt (flowG S) t (fun y => normSq0S (S.family.metric t) y 2 (Mf t y)) x +
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) :
+    ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => normSq0S (S.metric s) x 2 (Mf s x))
+      (laplacianAt (flowG S) t (fun y => normSq0S (S.metric t) y 2 (Mf t y)) x +
         (2 / (flowExtinctionTime S - t) - 2 * S.scalar t x) *
-          normSq0S (S.family.metric t) x 2 (Mf t x) -
-        2 * normSq0S (S.family.metric t) x (2 + 1)
-          (iterCov (S.family.metric t) 2 (Mf t) 1 x)) t := by
+          normSq0S (S.metric t) x 2 (Mf t x) -
+        2 * normSq0S (S.metric t) x (2 + 1)
+          (iterCov (S.metric t) 2 (Mf t) 1 x)) t := by
   intro t ht x
-  set g := S.family.metric t with hgdef
+  set g := S.metric t with hgdef
   set c := 1 / (flowExtinctionTime S - t) - 2 * S.scalar t x with hc
   set Mdot : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x :=
     roughLap0STensor g (iterCov g 2 (Mf t) 2 x) + c • Mf t x with hMdot
@@ -78,16 +78,16 @@ theorem surfaceFlow_tracelessHess_normSq_evolution
     rw [hMdot, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     exact h.hasDerivWithinAt
   have hflow : ∀ v w : TangentSpace I x, HasDerivWithinAt
-      (fun r => (S.family.metric r).inner x v w) (-2 * ricciTensor g x v w) univ t := by
+      (fun r => (S.metric r).inner x v w) (-2 * ricciTensor g x v w) univ t := by
     intro v w
     have h := metricDerivAt S hS ⟨t, hreg⟩ x v w
-    simp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
-      SolutionOn.family_metric] at h
+    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
+      ] at h
     exact h.hasDerivWithinAt
   obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hd := hasDerivWithinAt_normSq0S_covariantTime S.family.metric (fun r => Mf r x) Mdot univ
+  have hd := hasDerivWithinAt_normSq0S_covariantTime S.metric (fun r => Mf r x) Mdot univ
     t uniqueDiffWithinAt_univ b hb hflow hT'
-  have he : covariantTimeDerivWithin S.family.metric (fun r => Mf r x) univ t =
+  have he : covariantTimeDerivWithin S.metric (fun r => Mf r x) univ t =
       Mdot + metricScalarAt g x • Mf t x := by
     have hh : derivWithin (fun r => Mf r x) univ t = Mdot :=
       (hasDerivWithinAt_tensor0S_of_eval (fun r => Mf r x) Mdot univ t hT').derivWithin

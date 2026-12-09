@@ -118,9 +118,8 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -182,8 +181,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -192,8 +190,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   (∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) (κ / 250) ρ') ∧
+                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB11⟩ :=
     exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz.{u}

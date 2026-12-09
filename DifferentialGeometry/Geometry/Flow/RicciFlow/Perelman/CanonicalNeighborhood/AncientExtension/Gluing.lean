@@ -38,7 +38,7 @@ theorem BackwardExtension.parabolicallyKappaNoncollapsedBelowScale
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) {rho : ℝ} (hrho : 0 < rho) :
-    ParabolicallyKappaNoncollapsedBelowScale B.solution (modelNoncollapseFactor * kappa / 250)
+    ParabolicallyKappaNoncollapsedBelowScale B.solution J (modelNoncollapseFactor * kappa / 250)
       rho := by
   have hsigma : 0 < sigma := pos_of_mul_pos_right (X.noncollapse 0).1 (Real.sqrt_nonneg _)
   exact B.convergence.parabolicallyKappaNoncollapsedBelowScale
@@ -54,11 +54,11 @@ theorem BackwardExtension.isAncientKappaSolution
     IsManifold.of_le (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hop : ∀ t ≤ 0, ∀ x : L.space.M,
-      metricAlgebraicCurvatureTensorAt (B.solution.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (B.solution.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
     intro t ht x
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (B.solution.base.metric t) x (by simp [ThreeSpace])).mpr
+      (B.solution.metric t) x (by simp [ThreeSpace])).mpr
     intro v w
     have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
       funext i
@@ -66,12 +66,12 @@ theorem BackwardExtension.isAncientKappaSolution
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
       B.nonnegative t ht x (mem_univ x) v w
   have hcomplete : ∀ t ∈ ancientTimeInterval.regular,
-      RiemannianMetricComplete (B.solution.base.metric t) :=
+      RiemannianMetricComplete (B.solution.metric t) :=
     fun t ht => ⟨(B.complete t (show t ≤ 0 from le_of_lt ht)).complete⟩
   have hcurv : ∀ c d : ℝ, Icc c d ⊆ ancientTimeInterval.regular →
       ∃ C : ℝ, ∀ t ∈ Icc c d, ∀ x : L.space.M,
-        Tensor0SBundle.normSq0S (B.solution.base.metric t) x 4
-          (B.solution.base.rm04 t x) ≤ C := by
+        Tensor0SBundle.normSq0S (B.solution.metric t) x 4
+          (B.solution.rm04 t x) ≤ C := by
     intro c d hsub
     by_cases hcd : c ≤ d
     · exact B.compact_time_bound c d hcd (fun t ht => show t ≤ 0 from le_of_lt (hsub ht))
@@ -80,11 +80,11 @@ theorem BackwardExtension.isAncientKappaSolution
   have hscalar : PointedFlowScalarBounded B.pointed Q := by
     intro t ht x
     refine ⟨metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
-      (B.solution.base.metric t) x (hop t ht x), ?_⟩
+      (B.solution.metric t) x (hop t ht x), ?_⟩
     have h := hamilton_ancient_scalar_le_terminal B.solution B.isSolution hcomplete hcurv
       (fun s hs => hop s (le_of_lt hs)) ht (show (0 : ℝ) ≤ 0 from le_rfl) Subset.rfl x
     exact h.trans (by
-      change metricScalarAt (B.solution.base.metric 0) x ≤ Q
+      change metricScalarAt (B.solution.metric 0) x ≤ Q
       rw [B.terminal]
       exact hQ x)
   have hnonneg : ∀ t ∈ ancientTimeInterval.carrier,
@@ -103,7 +103,7 @@ theorem BackwardExtension.isAncientKappaSolution
     rwa [hk] at h
   apply isAncientKappaSolution_of_limit B.pointed hkappa rfl rfl L.connected
     (fun t ht => B.complete t ht) hnonneg hscalar hnc
-  change metricScalarAt (B.solution.base.metric 0) L.space.basepoint = 1
+  change metricScalarAt (B.solution.metric 0) L.space.basepoint = 1
   rw [B.terminal]
   exact L.scalar_one
 
@@ -138,24 +138,24 @@ theorem exists_isHalfLineExtension_of_compatible_slabs
     (htimes : ∀ n, (D n).carrier ⊆ Set.Iic 0)
     (hcover : ∀ a b : ℝ, a ≤ b → b ≤ 0 → ∃ n, Set.Icc a b ⊆ (D n).carrier)
     (hcompat : ∀ n m t, t ∈ (D n).carrier → t ∈ (D m).carrier →
-      (F n).solution.base.metric t = (F m).solution.base.metric t)
+      (F n).solution.metric t = (F m).solution.metric t)
     (hJ : J.carrier ⊆ Set.Iic 0)
     (hagree : ∀ n t, t ∈ J.carrier → t ∈ (D n).carrier →
-      (F n).solution.base.metric t = B.solution.base.metric t)
+      (F n).solution.metric t = B.solution.metric t)
     (diagonal : ℕ → ℕ) (hdiag : StrictMono diagonal)
     (hfactor : ∀ n, ∃ k : ℕ, ∃ r : ℕ → ℕ, StrictMono r ∧
       ∀ i, B.subseq (diagonal (k + i)) = (F n).subseq (r i)) :
     ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
       IsHalfLineExtension B g ∧
-      ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
+      ∀ n, Set.EqOn g (F n).solution.metric (D n).carrier := by
   classical
   have hc : ∀ t : ℝ, t ≤ 0 → ∃ n, t ∈ (D n).carrier := by
     intro t ht
     obtain ⟨n, hn⟩ := hcover t t le_rfl ht
     exact ⟨n, hn ⟨le_rfl, le_rfl⟩⟩
   let g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M := fun t =>
-    if ht : t ≤ 0 then (F (hc t ht).choose).solution.base.metric t else L.space.metric
-  have hgn : ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
+    if ht : t ≤ 0 then (F (hc t ht).choose).solution.metric t else L.space.metric
+  have hgn : ∀ n, Set.EqOn g (F n).solution.metric (D n).carrier := by
     intro n t ht
     have ht0 : t ≤ 0 := htimes n ht
     dsimp [g]
@@ -174,7 +174,7 @@ theorem exists_isHalfLineExtension_of_compatible_slabs
     obtain ⟨k, r, hr, hfactor⟩ := hfactor n
     have htail : ∀ᶠ i in Filter.atTop,
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn g
-          (fun s => (X.term (L.subseq (B.subseq (diagonal (k + i))))).S.base.metric s)
+          (fun s => (X.term (L.subseq (B.subseq (diagonal (k + i))))).S.metric s)
           (L.maps.partialDiffeomorph (B.subseq (diagonal (k + i))))
           K (Set.Icc a b) order tolerance) := by
       filter_upwards [hr.tendsto_atTop.eventually
@@ -195,16 +195,16 @@ theorem exists_isHalfLineExtension_of_nested_compatible_slabs
     (htimes : ∀ n, (D n).carrier ⊆ Set.Iic 0)
     (hcover : ∀ a b : ℝ, a ≤ b → b ≤ 0 → ∃ n, Set.Icc a b ⊆ (D n).carrier)
     (hcompat : ∀ n m t, t ∈ (D n).carrier → t ∈ (D m).carrier →
-      (F n).solution.base.metric t = (F m).solution.base.metric t)
+      (F n).solution.metric t = (F m).solution.metric t)
     (hJ : J.carrier ⊆ Set.Iic 0)
     (hagree : ∀ n t, t ∈ J.carrier → t ∈ (D n).carrier →
-      (F n).solution.base.metric t = B.solution.base.metric t)
+      (F n).solution.metric t = B.solution.metric t)
     (q : ℕ → ℕ → ℕ) (hq : ∀ n, StrictMono (q n))
     (hsubseq : ∀ n, (F n).subseq = B.subseq ∘ q n)
     (hnest : ∀ n, Set.range (q (n + 1)) ⊆ Set.range (q n)) :
     ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
       IsHalfLineExtension B g ∧
-      ∀ n, Set.EqOn g (F n).solution.base.metric (D n).carrier := by
+      ∀ n, Set.EqOn g (F n).solution.metric (D n).carrier := by
   obtain ⟨diagonal, hd, hr⟩ := Topology.Sequences.exists_strictMono_diagonal_of_nested_ranges q hq hnest
   apply exists_isHalfLineExtension_of_compatible_slabs B D F htimes hcover hcompat
     hJ hagree diagonal hd
@@ -244,9 +244,9 @@ theorem exists_ancientExtension_of_cofinal_backwardExtensions
     (B : ∀ n, BackwardExtension L (RealTimeInterval.closed (a n) 0 (ha n).le))
     (hcofinal : Tendsto a atTop atBot)
     (hcompatible : ∀ n m t, t ∈ Icc (a n) 0 → t ∈ Icc (a m) 0 →
-      (B n).solution.base.metric t = (B m).solution.base.metric t)
+      (B n).solution.metric t = (B m).solution.metric t)
     (hagree : ∀ n t, t ∈ J.carrier → t ∈ Icc (a n) 0 →
-      (B n).solution.base.metric t = B₀.solution.base.metric t)
+      (B n).solution.metric t = B₀.solution.metric t)
     (q : ℕ → ℕ → ℕ) (hq : ∀ n, StrictMono (q n))
     (hsubseq : ∀ n, (B n).subseq = B₀.subseq ∘ q n)
     (hnest : ∀ n, range (q (n + 1)) ⊆ range (q n)) :
@@ -258,8 +258,8 @@ theorem exists_ancientExtension_of_cofinal_backwardExtensions
   obtain ⟨g, hlim, hgn⟩ := exists_isHalfLineExtension_of_nested_compatible_slabs
     B₀ (fun n => RealTimeInterval.closed (a n) 0 (ha n).le) B
     (fun _ => Icc_subset_Iic_self) hcover hcompatible hJ hagree q hq hsubseq hnest
-  let S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval := { base.metric := g }
-  have hsol : IsSolutionOn S := by
+  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) := { metric := g }
+  have hsol : IsSolutionOn S ancientTimeInterval := by
     apply isSolutionOn_of_local_time_restrictions S
     intro t ht
     obtain ⟨n, hn⟩ := (hcofinal.eventually_lt_atBot t).exists

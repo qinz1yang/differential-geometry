@@ -33,12 +33,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem integrableOn_inner_lVelocity_lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (g : SmoothRiemannianMetric I M)
-    {a b : Real} (hdom : Icc a b ⊆ lRegularizedDomain S T x Z) :
-    IntegrableOn (fun s ↦ g.inner (lRegularizedCurve S T x Z s)
-      (lVelocity (I := I) (lRegularizedCurve S T x Z) s)
-      (lVelocity (I := I) (lRegularizedCurve S T x Z) s)) (Icc a b) := by
+    {a b : Real} (hdom : Icc a b ⊆ lRegularizedDomain S D T x Z) :
+    IntegrableOn (fun s ↦ g.inner (lRegularizedCurve S D T x Z s)
+      (lVelocity (I := I) (lRegularizedCurve S D T x Z) s)
+      (lVelocity (I := I) (lRegularizedCurve S D T x Z) s)) (Icc a b) := by
   apply Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
   intro s hs
   have hpair : ContMDiffAt 𝓘(Real, Real) (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
@@ -52,13 +52,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {B : Real}
-    (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S T x Z) :
-    IntervalIntegrable (lRegularizedSpeedSq S T (lRegularizedCurve S T x Z)) volume 0 B := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
-  have halpha : IsLRegularizedCurveOn S T alpha (Set.Icc (0 : Real) B) x Z := by
+    (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S D T x Z) :
+    IntervalIntegrable (lRegularizedSpeedSq S T (lRegularizedCurve S D T x Z)) volume 0 B := by
+  let alpha : Real → M := lRegularizedCurve S D T x Z
+  have halpha : IsLRegularizedCurveOn S D T alpha (Set.Icc (0 : Real) B) x Z := by
     simpa only [alpha, Set.uIcc_of_le hB.le] using
       lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hB hdom
   have hcontinuous : ContinuousOn (lRegularizedSpeedSq S T alpha)
@@ -75,16 +75,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {B : Real}
-    (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S T x Z) :
-    IntervalIntegrable (lRegularizedLagrangian S T (lRegularizedCurve S T x Z)) volume 0 B := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
+    (hB : 0 < B) (hdom : B ∈ lRegularizedDomain S D T x Z) :
+    IntervalIntegrable (lRegularizedLagrangian S T (lRegularizedCurve S D T x Z)) volume 0 B := by
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   have hkin : IntervalIntegrable (lRegularizedSpeedSq S T alpha) volume 0 B := by
     simpa only [alpha] using
       intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve (I := I) S hS T x Z hB hdom
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have halpha : ContinuousOn alpha (Set.Icc (0 : Real) B) :=
     (lRegularizedCurve_c1On (I := I) S hS T x Z hdom).continuousOn
   have hpair : ContinuousOn (fun s : Real ↦ (T - s ^ 2, alpha s))

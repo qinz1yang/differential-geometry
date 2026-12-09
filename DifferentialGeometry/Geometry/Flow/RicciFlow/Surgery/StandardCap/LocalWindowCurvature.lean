@@ -24,12 +24,12 @@ theorem exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature
         {m : ℕ} {ζ : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ζ),
       ζ ≤ 1/2 → N+2 ≤ m → ρ < D →
       ∀ (J : RealTimeInterval), Icc 0 T ⊆ J.carrier → Ioc 0 T ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 T, ∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →

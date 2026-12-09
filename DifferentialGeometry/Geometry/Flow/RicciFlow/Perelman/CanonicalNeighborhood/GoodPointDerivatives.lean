@@ -40,14 +40,14 @@ section WitnessData
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {x : M}
+variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M}
 variable {t eps kappa : ℝ}
 
-def witnessGhat (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) :
+def witnessGhat (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S D x t) :
     ℝ → SmoothRiemannianMetric I M :=
   rescaledMetric (I := I) S t (S.scalar t x) W.scalar_pos
 
-def witnessModelBall (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) :
+def witnessModelBall (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S D x t) :
     Set W.model.M :=
   letI : TopologicalSpace W.model.M := W.model.topology
   letI : ChartedSpace H W.model.M := W.model.charted
@@ -60,16 +60,16 @@ def witnessModelBall (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t
     infer_instance
   letI : SigmaCompactSpace W.model.M := W.model.sigmaCompact
   letI : T2Space W.model.M := W.model.t2
-  riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps)
+  riemannianClosedBallOf (I := I) (W.model.S.metric 0) W.model.basepoint (modelRadius eps)
 
-def witnessImage (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) : Set M :=
+def witnessImage (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S D x t) : Set M :=
   letI : TopologicalSpace W.model.M := W.model.topology
   letI : ChartedSpace H W.model.M := W.model.charted
   (W.embedding : W.model.M → M) '' witnessModelBall (I := I) W
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem scalar_pos_of_isGoodPoint
-    (hgood : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t) : 0 < S.scalar t x :=
+    (hgood : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t) : 0 < S.scalar t x :=
   hgood.elim fun W => W.scalar_pos
 
 end WitnessData
@@ -94,14 +94,14 @@ def ModelCurvatureBoundNearBase (I : ModelWithCorners ℝ E H) (kappa : ℝ) : P
                infer_instance
              letI : SigmaCompactSpace L.M := L.sigmaCompact
              letI : T2Space L.M := L.t2
-             y ∈ riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint 3) →
+             y ∈ riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint 3) →
               L.rmNormSq (I := I) s y ≤ K ^ 2
 
 def WitnessSourceBallCapture (I : ModelWithCorners ℝ E H) (kappa : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {x : M} {t : ℝ}
-    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S x t),
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
+    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S D x t),
     IsCompact (riemannianClosedBallOf (I := I) (witnessGhat (I := I) W (-2)) x 1) ∧
       riemannianClosedBallOf (I := I) (witnessGhat (I := I) W (-2)) x 1 ⊆
         witnessImage (I := I) W
@@ -113,18 +113,17 @@ def LocalShiUniformConstant (I : ModelWithCorners ℝ E H) : Prop :=
         [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
         [VectorBundle ℝ E (TangentSpace I : M → Type _)]
         {alpha omega : ℝ} {halphaomega : alpha < omega}
-        (Sc : SolutionOn (I := I) (M := M)
-          (RealTimeInterval.closedOpen alpha omega halphaomega)),
-        IsSolutionOn (I := I) Sc → ∀ p : M, alpha < 0 → T < omega →
+        (Sc : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn (I := I) Sc (RealTimeInterval.closedOpen alpha omega halphaomega) → ∀ p : M, alpha < 0 → T < omega →
         IsCompact {y : M |
-          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.base.metric 0) p y ≤
+          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.metric 0) p y ≤
             ENNReal.ofReal (R / Real.sqrt K)} →
         (∀ s ∈ Set.Icc (0 : ℝ) T, ∀ y : M,
-          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.base.metric 0) p y ≤
+          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.metric 0) p y ≤
               ENNReal.ofReal (R / Real.sqrt K) →
             nablaKRm04NormSqIntrinsic (I := I) Sc 0 s y ≤ K ^ 2) →
         ∀ tau ∈ Set.Ioc (0 : ℝ) T, ∀ z : M,
-          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.base.metric 0) p z ≤
+          DifferentialGeometry.riemannianEDistOf (I := I) (Sc.metric 0) p z ≤
               ENNReal.ofReal (R / (2 * Real.sqrt K)) →
             Real.sqrt (tau ^ m * nablaKRm04NormSqIntrinsic (I := I) Sc m tau z) ≤ C * K
 
@@ -132,8 +131,8 @@ def ScalarLaplacianCurvatureJetBound (I : ModelWithCorners ℝ E H) (c : ℝ) :
     Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (Sc : SolutionOn (I := I) (M := M) D),
-    IsSolutionOn (I := I) Sc → ∀ tau ∈ D.carrier, ∀ z : M,
+    {D : RealTimeInterval} (Sc : SolutionFamily (I := I) (M := M)),
+    IsSolutionOn (I := I) Sc D → ∀ tau ∈ D.carrier, ∀ z : M,
       |laplacianAt (I := I) (flowG (I := I) Sc) tau (Sc.scalar tau) z| ≤
         c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) Sc 2 tau z)
 
@@ -206,18 +205,18 @@ variable [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem scalarDifferential_eq_frame_trace (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
+theorem scalarDifferential_eq_frame_trace (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
     scalarDifferential (I := I) S t x v =
       ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
         nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) v
-            (smoothOrthoFrame (I := I) (S.base.metric t) x i x)
-            (smoothOrthoFrame (I := I) (S.base.metric t) x k x)
-            (smoothOrthoFrame (I := I) (S.base.metric t) x k x)
-            (smoothOrthoFrame (I := I) (S.base.metric t) x i x)) := by
+            (smoothOrthoFrame (I := I) (S.metric t) x i x)
+            (smoothOrthoFrame (I := I) (S.metric t) x k x)
+            (smoothOrthoFrame (I := I) (S.metric t) x k x)
+            (smoothOrthoFrame (I := I) (S.metric t) x i x)) := by
   classical
-  set g := S.base.metric t with hgdef
+  set g := S.metric t with hgdef
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g x i with hBdef
   have hBsm : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)) :=
@@ -265,14 +264,14 @@ theorem scalarDifferential_eq_frame_trace (S : SolutionOn (I := I) (M := M) D) (
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => hterm k i
 
 omit [SigmaCompactSpace M] in
-theorem abs_scalarDifferential_le (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
+theorem abs_scalarDifferential_le (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
     |scalarDifferential (I := I) S t x v| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
-        Real.sqrt ((S.base.metric t).inner x v v) := by
+        Real.sqrt ((S.metric t).inner x v v) := by
   classical
-  set g := S.base.metric t with hgdef
+  set g := S.metric t with hgdef
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g x i with hBdef
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
@@ -325,7 +324,7 @@ section Transport
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {x : M} {t : ℝ}
+variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} {x : M} {t : ℝ}
 
 def sourceCurvatureBound (n : ℕ) (K : ℝ) : ℝ := (n : ℝ) ^ 2 * (10 + 2 * K) + 1
 
@@ -337,7 +336,7 @@ theorem sourceCurvatureBound_pos (n : ℕ) {K : ℝ} (hK : 0 ≤ K) :
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
-    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S x t)
+    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S D x t)
     (hmodel : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y : W.model.M,
       y ∈ witnessModelBall (I := I) W → W.model.rmNormSq (I := I) s y ≤ K ^ 2)
     {s : ℝ} (hs : s ∈ Set.Icc (-(4 : ℝ)) 0) {z : M} (hz : z ∈ witnessImage (I := I) W) :
@@ -358,7 +357,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
   let : T2Space W.model.M := W.model.t2
   obtain ⟨y, hyball, hyz⟩ := hz
   set F := W.embedding with hF
-  set h : ℝ → SmoothRiemannianMetric I W.model.M := fun sigma => W.model.S.base.metric sigma
+  set h : ℝ → SmoothRiemannianMetric I W.model.M := fun sigma => W.model.S.metric sigma
     with hh
   set ghat := witnessGhat (I := I) W with hghat
   have hC : ModelComparison (I := I) (M := M) (N := W.model.M) (1 / 4) h ghat
@@ -486,13 +485,13 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [SigmaCompactSpace M]
         [VectorBundle ℝ E (TangentSpace I : M → Type _)]
         {T : ℝ} {hT : (0 : ℝ) < T}
-        (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
-        IsSolutionOn (I := I) S → ∀ (x : M) (t eps : ℝ), 0 < eps → eps ≤ 1 / 4 →
-          IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t →
+        (S : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT) → ∀ (x : M) (t eps : ℝ), 0 < eps → eps ≤ 1 / 4 →
+          IsGoodPoint.{u, uE, uH} (I := I) eps kappa S (RealTimeInterval.closedOpen 0 T hT) x t →
             (∀ v : TangentSpace I x,
                 |scalarDifferential (I := I) S t x v| ≤
                   2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
-                    Real.sqrt ((S.base.metric t).inner x v v)) ∧
+                    Real.sqrt ((S.metric t).inner x v v)) ∧
               |deriv (fun tau : ℝ => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2 := by
   classical
   obtain ⟨K, hK0, hKmodel⟩ := hmod
@@ -533,8 +532,8 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     refine hwin ⟨by rw [htaudef]; linarith only [h24],
       by rw [htaudef]; linarith only [h2Q]⟩
   clear h2Q h24 hwin hinv4
-  set P := parabolicSolution (I := I) S tau Q hQpos htau_mem with hPdef
-  have hPsol : IsSolutionOn (I := I) P := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
+  set P := parabolicSolution (I := I) S tau Q hQpos with hPdef
+  have hPsol : IsSolutionOn (I := I) P (DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem) := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
   set alpha := -(Q * tau) with halphadef
   set omega := Q * (T - tau) with homegadef
   have halpha : alpha < 0 := by
@@ -558,16 +557,16 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       (RealTimeInterval.closedOpen alpha omega hao).regular := by
     rw [parabolicInterval_closedOpen_regular hT hQpos htau_mem]
     rfl
-  set S' := P.timeRestrict (RealTimeInterval.closedOpen alpha omega hao) with hS'def
-  have hS'sol : IsSolutionOn (I := I) S' := isSolutionOn_cast hPsol hcarrier hregular
+  set S' := P with hS'def
+  have hS'sol : IsSolutionOn (I := I) S' _ := isSolutionOn_cast hPsol hcarrier hregular
   clear hPsol hcarrier hregular
-  have hmetric : ∀ s : ℝ, S'.base.metric s = witnessGhat (I := I) W (s - 2) := by
+  have hmetric : ∀ s : ℝ, S'.metric s = witnessGhat (I := I) W (s - 2) := by
     intro s
     have hpt : parabolicTime tau Q s = parabolicTime t Q (s - 2) := by
       unfold parabolicTime
       rw [htaudef, sub_div]
       ring
-    simp only [hS'def, SolutionOn.timeRestrict_base, hPdef, parabolicSolution_metric, witnessGhat,
+    simp only [hPdef, parabolicSolution_metric, witnessGhat,
       rescaledMetric, hpt]
     rfl
   have hmodelball : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y : W.model.M,
@@ -585,11 +584,11 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     let : SigmaCompactSpace W.model.M := W.model.sigmaCompact
     let : T2Space W.model.M := W.model.t2
     refine hKmodel W.model W.model_ancient W.model_scalar_base s hs y ?_
-    refine riemannianClosedBallOf_mono (I := I) (W.model.S.base.metric 0) W.model.basepoint ?_ hy
+    refine riemannianClosedBallOf_mono (I := I) (W.model.S.metric 0) W.model.basepoint ?_ hy
     rw [modelRadius_quarter]
     norm_num
   obtain ⟨hcompact, hsub⟩ := hcap M W
-  have hballeq : {y : M | DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x y ≤
+  have hballeq : {y : M | DifferentialGeometry.riemannianEDistOf (I := I) (S'.metric 0) x y ≤
       ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0)} =
       riemannianClosedBallOf (I := I) (witnessGhat (I := I) W (-2)) x 1 := by
     have hone : Real.sqrt K0 / Real.sqrt K0 = 1 := div_self (ne_of_gt hsqrtK0)
@@ -597,12 +596,12 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     rw [hone, hmetric 0, hz]
     rfl
   have hcompact' : IsCompact {y : M |
-      DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x y ≤
+      DifferentialGeometry.riemannianEDistOf (I := I) (S'.metric 0) x y ≤
         ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0)} := by
     rw [hballeq]
     exact hcompact
   have hu : ∀ s ∈ Set.Icc (0 : ℝ) 2, ∀ y : M,
-      DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x y ≤
+      DifferentialGeometry.riemannianEDistOf (I := I) (S'.metric 0) x y ≤
           ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0) →
         nablaKRm04NormSqIntrinsic (I := I) S' 0 s y ≤ K0 ^ 2 := by
     intro s hs y hy
@@ -614,18 +613,18 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         normSq0S (I := I) (witnessGhat (I := I) W (s - 2)) y 4
           (metricRm04At (I := I) (witnessGhat (I := I) W (s - 2)) y) := by
       have hzero : nablaKRm04NormSqIntrinsic (I := I) S' 0 s y =
-          normSq0S (I := I) (S'.base.metric s) y 4
-            (metricRm04At (I := I) (S'.base.metric s) y) := rfl
+          normSq0S (I := I) (S'.metric s) y 4
+            (metricRm04At (I := I) (S'.metric s) y) := rfl
       rw [hzero, hmetric s]
     rw [hconv]
     exact witnessSourceCurvature (I := I) hK0 W hmodelball
       ⟨by linarith only [hs.1], by linarith only [hs.2]⟩ hyimg
   clear hcap hmetric hmodelball hcompact hsub hballeq W hKmodel hgood heps0 heps4
-  have hxdist : DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x x ≤
+  have hxdist : DifferentialGeometry.riemannianEDistOf (I := I) (S'.metric 0) x x ≤
       ENNReal.ofReal (Real.sqrt K0 / (2 * Real.sqrt K0)) := by
     rw [riemannianEDistOf_self]
     simp
-  have hxdist0 : DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x x ≤
+  have hxdist0 : DifferentialGeometry.riemannianEDistOf (I := I) (S'.metric 0) x x ≤
       ENNReal.ofReal (Real.sqrt K0 / Real.sqrt K0) := by
     rw [riemannianEDistOf_self]
     simp
@@ -639,8 +638,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hcast : nablaKRm04NormSqIntrinsic (I := I) S' k 2 x =
         nablaKRm04NormSqIntrinsic (I := I) P k 2 x := by
       rw [hS'def]
-      exact nablaKRm04NormSqIntrinsic_cast (I := I) P k 2 x
-    have hpara := parabolicNablaKRmNormSq (I := I) S tau Q hQpos htau_mem k 2 x
+    have hpara := parabolicNablaKRmNormSq (I := I) S tau Q hQpos k 2 x
     have hpt : parabolicTime tau Q 2 = t := by
       unfold parabolicTime
       rw [htaudef]
@@ -711,7 +709,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         rw [h3, Real.sqrt_mul (pow_nonneg hQpos.le 2), Real.sqrt_sq hQpos.le]
       rw [h2] at h1
       exact h1
-    have hnn : 0 ≤ Real.sqrt ((S.base.metric t).inner x v v) := Real.sqrt_nonneg _
+    have hnn : 0 ≤ Real.sqrt ((S.metric t).inner x v v) := Real.sqrt_nonneg _
     have hCle : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤ 2 * CStar := by
       have h : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤ CStar := by
         rw [hCStardef, hK0def]
@@ -720,22 +718,22 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     calc |scalarDifferential (I := I) S t x v|
         ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
-            Real.sqrt ((S.base.metric t).inner x v v) := hgrad
+            Real.sqrt ((S.metric t).inner x v v) := hgrad
       _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (Q * Real.sqrt Q * (C1 * K0)) *
-            Real.sqrt ((S.base.metric t).inner x v v) := by
+            Real.sqrt ((S.metric t).inner x v v) := by
           have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by positivity
           have := mul_le_mul_of_nonneg_left hroot hfr
           exact mul_le_mul_of_nonneg_right this hnn
       _ ≤ 2 * CStar * (Q * Real.sqrt Q) *
-            Real.sqrt ((S.base.metric t).inner x v v) := by
+            Real.sqrt ((S.metric t).inner x v v) := by
           have hq : (0 : ℝ) ≤ Q * Real.sqrt Q :=
             mul_nonneg hQpos.le (Real.sqrt_nonneg Q)
           have hmul := mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hCle hq) hnn
           have e1 : (Module.finrank ℝ E : ℝ) ^ 2 * (Q * Real.sqrt Q * (C1 * K0)) *
-              Real.sqrt ((S.base.metric t).inner x v v) =
+              Real.sqrt ((S.metric t).inner x v v) =
               (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) * (Q * Real.sqrt Q) *
-                Real.sqrt ((S.base.metric t).inner x v v) := by ring
+                Real.sqrt ((S.metric t).inner x v v) := by ring
           rw [e1]
           exact hmul
   · clear hjet1 hCStar_nonneg
@@ -747,14 +745,14 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       (RealTimeInterval.closedOpen 0 T hT).regular_mem_nhds hreg
     have hderiv : deriv (fun tau : ℝ => S.scalar tau x) t =
         laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
-          2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) :=
+          2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) :=
       (hevol.hasDerivAt hnhds).deriv
     have hlapbound : |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
         clap * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) :=
       hlap M S hS t (RealTimeInterval.regular_subset _ hreg) x
-    have hric : normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) ≤
+    have hric : normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) ≤
         (Module.finrank ℝ E : ℝ) ^ 4 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x :=
-      ricciSq_le_riemannCurvature04At (I := I) (S.base.metric t) (S.base.metric t) x
+      ricciSq_le_riemannCurvature04At (I := I) (S.metric t) (S.metric t) x
     have hroot2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) ≤
         Q ^ 2 * (C2 * K0) := by
       have h1 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) ≤
@@ -773,18 +771,18 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hfr4 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 4 := by positivity
     rw [hderiv]
     calc |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x +
-            2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)|
+            2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)|
         ≤ |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| +
-            |2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)| := abs_add_le _ _
+            |2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)| := abs_add_le _ _
       _ ≤ clap * (Q ^ 2 * (C2 * K0)) +
             2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) := by
           have hb1 : |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
               clap * (Q ^ 2 * (C2 * K0)) := by
             refine le_trans hlapbound ?_
             exact mul_le_mul_of_nonneg_left hroot2 hclap
-          have hric0 : 0 ≤ normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) :=
+          have hric0 : 0 ≤ normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) :=
             normSq0S_nonneg (I := I) _ _ _ _
-          have hb2 : |2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)| ≤
+          have hb2 : |2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)| ≤
               2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) := by
             rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
             have h3 : (Module.finrank ℝ E : ℝ) ^ 4 *
@@ -810,16 +808,16 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem inverseCurvatureDerivatives_of_goodPointBounds
-    {S : SolutionOn (I := I) (M := M) D} {x : M} {t eps kappa CStar : ℝ}
-    (hgood : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t)
+    {S : SolutionFamily (I := I) (M := M)} {x : M} {t eps kappa CStar : ℝ}
+    (hgood : IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
     (hgrad : ∀ v : TangentSpace I x, |scalarDifferential (I := I) S t x v| ≤
       2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
-        Real.sqrt ((S.base.metric t).inner x v v))
+        Real.sqrt ((S.metric t).inner x v v))
     (htime : |deriv (fun tau : ℝ => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2) :
     (∀ v : TangentSpace I x,
         1 / 2 * |scalarDifferential (I := I) S t x v| /
             (S.scalar t x * Real.sqrt (S.scalar t x)) ≤
-          CStar * Real.sqrt ((S.base.metric t).inner x v v)) ∧
+          CStar * Real.sqrt ((S.metric t).inner x v v)) ∧
       |deriv (fun tau : ℝ => S.scalar tau x) t| / S.scalar t x ^ 2 ≤ CStar :=
   inverse_curvature_derivative_bounds (I := I)
     (scalar_pos_of_isGoodPoint (I := I) hgood) hgrad htime

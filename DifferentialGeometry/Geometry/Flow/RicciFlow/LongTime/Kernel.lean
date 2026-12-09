@@ -89,7 +89,7 @@ theorem exists_kernelFrame_hanchor0 (Hs : ℕ → ObservedHistory.{u})
       (∀ n, (ts n : ℝ) < (K n).time (j n).succ) ∧ (∀ n, HEq (ys n) (yG n)) ∧
       (∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n)) ∧
       ((∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (ts n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (ts n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))),
           ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) z ≤
@@ -118,7 +118,7 @@ theorem hanchor0_driver_of_kernel_traced (Hs : ℕ → ObservedHistory.{u})
     (htr : ∀ᶠ n in atTop,
       (Hs n).isTracedRegion (ts n) (ys n) (ρ n) (τ n) (K₀ * R n))
     (hK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (ts n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (ts n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) z ≤
@@ -269,7 +269,7 @@ theorem exists_subseq_forall_depthExtendable_ofKernel
       (∀ n, (ts n : ℝ) < (K n).time (j n).succ) → (∀ n, HEq (ys n) (yG n)) →
       (∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n)) →
       ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (ts n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (ts n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))),
           ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) z ≤

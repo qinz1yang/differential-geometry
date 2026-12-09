@@ -40,7 +40,7 @@ theorem terminalCurvatureNormalizedFlowSeq_klim_three_rmNormSq_bound
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -57,29 +57,29 @@ theorem terminalCurvatureNormalizedFlowSeq_klim_three_smallBall_volume
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (y : F.M) (rho : ℝ) (hrho : 0 < rho) (hrhoQuarter : rho ≤ 1 / 4)
     (hdomain : riemannianBallOf (I := I)
-        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)) y rho ⊆
+        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) y rho ⊆
       {z : F.M | (riemannianEDistOf (I := I)
-        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)) z (x i)).toReal <
+        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) z (x i)).toReal <
           r * Real.sqrt (F.S.scalar 0 (x i))}) :
     ENNReal.ofReal kappa * ENNReal.ofReal rho ^ 3 ≤
       riemannianVolumeMeasure (I := I) (M := F.M)
-        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0))
+        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0))
         (riemannianBallOf (I := I)
-          (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)) y rho) := by
-  let S : SolutionOn (I := I) (M := F.M) ancientTimeInterval :=
+          (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) y rho) := by
+  let S : SolutionFamily (I := I) (M := F.M) :=
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S
   let g0 : SmoothRiemannianMetric I F.M :=
-    scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)
-  have hmetric : S.base.metric 0 = g0 :=
+    scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)
+  have hmetric : S.metric 0 = g0 :=
     terminalCurvatureNormalizedFlowSeq_metric F hK x hQ i
   let time : ancientTimeInterval.FlowTime := ⟨0, by simp⟩
   let B : FlowMetricBall S time := ⟨y, rho, hrho⟩
   have hset : B.set = riemannianBallOf (I := I) g0 y rho := by
-    change {z : F.M | riemannianEDistOf (I := I) (S.base.metric 0) y z <
+    change {z : F.M | riemannianEDistOf (I := I) (S.metric 0) y z <
       ENNReal.ofReal rho} = _
     rw [hmetric]
     rfl
@@ -105,7 +105,7 @@ theorem terminalCurvatureNormalizedFlowSeq_klim_three_smallBall_volume
   have hvolume := (terminalCurvatureNormalizedFlowSeq_noncollapsed
     F hK x hQ i time B hcontrol).2
   change ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
-    riemannianVolumeMeasure (I := I) (M := F.M) (S.base.metric 0) B.set at hvolume
+    riemannianVolumeMeasure (I := I) (M := F.M) (S.metric 0) B.set at hvolume
   rw [hdim, hmetric, hset] at hvolume
   exact hvolume
 
@@ -159,7 +159,7 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hlarge : ∀ i, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
     FlowScaleInjectivityBound (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) := by
@@ -208,8 +208,8 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (Y.obj i).metric y v
   let g : @SmoothRiemannianMetric E _ _ H _ I F.M F.topology F.charted F.smooth :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
-  have hmetric : g = scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0) := by
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+  have hmetric : g = scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0) := by
     dsimp only [g]
     rw [parabolicTime_zero]
   have hRm : ∀ y : (Y.obj i).M,
@@ -270,9 +270,9 @@ def terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound
     exact (congrArg ENNReal.toReal (klimSelectedInj_edist_comm F g z (x i))).trans_lt
       (((ENNReal.toReal_lt_of_lt_ofReal hz).trans_le hsQuarter).trans (hlarge i))
   have hdomainScaled : riemannianBallOf (I := I)
-      (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)) (x i) (R / 8) ⊆
+      (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) (x i) (R / 8) ⊆
       {z : F.M | (riemannianEDistOf (I := I)
-        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0)) z (x i)).toReal <
+        (scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0)) z (x i)).toReal <
           r i * Real.sqrt (F.S.scalar 0 (x i))} := by
     simpa only [hmetric] using hdomain
   have hvolScaled := terminalCurvatureNormalizedFlowSeq_klim_three_smallBall_volume
@@ -308,7 +308,7 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_klim_three_baseInjBound_tail
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop) :
     ∃ N : ℕ, Nonempty (FlowScaleInjectivityBound (I := I)

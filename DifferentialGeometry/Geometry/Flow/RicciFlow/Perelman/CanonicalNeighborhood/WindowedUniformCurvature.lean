@@ -27,8 +27,8 @@ theorem exists_uniform_windowed_source_curvature_bounds :
       ∃ epsStar : ℝ, 0 < epsStar ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
-          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness eps kappa S x t), eps ≤ epsStar →
+          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (eps kappa : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness eps kappa S D x t), eps ≤ epsStar →
           ∀ a ∈ Icc (-modelDepth eps) 0,
             IsCompact (riemannianClosedBallOf
               (rescaledMetric S t (S.scalar t x) W.scalar_pos a) x r) ∧
@@ -67,9 +67,9 @@ theorem exists_uniform_windowed_source_scalar_bounds :
       ∃ epsStar : ℝ, 0 < epsStar ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] (D : RealTimeInterval)
-          (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps kappa : ℝ) (x : M) (t : ℝ),
-          WindowedModelWitness eps kappa S x t → eps ≤ epsStar →
-          ∀ y : M, riemannianEDistOf (S.base.metric t) x y ≤
+          (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (eps kappa : ℝ) (x : M) (t : ℝ),
+          WindowedModelWitness eps kappa S D x t → eps ≤ epsStar →
+          ∀ y : M, riemannianEDistOf (S.metric t) x y ≤
             ENNReal.ofReal (r / Real.sqrt (S.scalar t x)) →
             |S.scalar t y| ≤ C r * S.scalar t x := by
   obtain ⟨B, hB, hbounds⟩ := exists_uniform_windowed_source_curvature_bounds.{u}
@@ -83,7 +83,7 @@ theorem exists_uniform_windowed_source_scalar_bounds :
   have hzero : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hres : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
-      scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t) := by
+      scaleMetric (S.scalar t x) W.scalar_pos (S.metric t) := by
     simp only [rescaledMetric, parabolicTime_zero]
   have hy' : y ∈ riemannianClosedBallOf
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r := by
@@ -116,14 +116,14 @@ theorem exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i))
+        (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i))
         (eps kappa t : ℕ → ℝ) (x y : ∀ i, M i) (Q d : ℝ) (ell : ℕ → ℝ),
-        (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (x i) (t i))) →
+        (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (D i) (x i) (t i))) →
         (∀ᶠ i in atTop, eps i ≤ epsStar) → 0 < Q →
         Tendsto (fun i => (S i).scalar (t i) (x i)) atTop (𝓝 Q) →
         Tendsto (fun i => (S i).scalar (t i) (y i)) atTop atTop →
         Tendsto ell atTop (𝓝 d) →
-        (∀ᶠ i in atTop, riemannianEDistOf ((S i).base.metric (t i)) (x i) (y i) ≤
+        (∀ᶠ i in atTop, riemannianEDistOf ((S i).metric (t i)) (x i) (y i) ≤
           ENNReal.ofReal (ell i)) → r / Real.sqrt Q ≤ d := by
   obtain ⟨C, hC, hbounds⟩ := exists_uniform_windowed_source_scalar_bounds.{u}
   obtain ⟨epsStar, hepsStar, hbound⟩ := hbounds r hr
@@ -135,7 +135,7 @@ theorem exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop
       hy.eventually_gt_atTop (C r * (Q + 1)), hdist] with i hwi hepsi hxi hyi hdi
     obtain ⟨W⟩ := hwi
     have hfar : ENNReal.ofReal (r / Real.sqrt ((S i).scalar (t i) (x i))) <
-        riemannianEDistOf ((S i).base.metric (t i)) (x i) (y i) := by
+        riemannianEDistOf ((S i).metric (t i)) (x i) (y i) := by
       by_contra hh
       have hb := hbound (M i) (D i) (S i) (eps i) (kappa i) (x i) (t i)
         W hepsi (y i) (not_lt.mp hh)
@@ -156,14 +156,14 @@ theorem exists_windowed_scalar_mul_sq_distance_limit_lower_bound {r : ℝ} (hr :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i))
+        (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i))
         (eps kappa t : ℕ → ℝ) (x y : ∀ i, M i) (Q d : ℝ) (ell : ℕ → ℝ),
-        (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (x i) (t i))) →
+        (∀ᶠ i in atTop, Nonempty (WindowedModelWitness (eps i) (kappa i) (S i) (D i) (x i) (t i))) →
         (∀ᶠ i in atTop, eps i ≤ epsStar) → 0 < Q →
         Tendsto (fun i => (S i).scalar (t i) (x i)) atTop (𝓝 Q) →
         Tendsto (fun i => (S i).scalar (t i) (y i)) atTop atTop →
         Tendsto ell atTop (𝓝 d) →
-        (∀ᶠ i in atTop, riemannianEDistOf ((S i).base.metric (t i)) (x i) (y i) ≤
+        (∀ᶠ i in atTop, riemannianEDistOf ((S i).metric (t i)) (x i) (y i) ≤
           ENNReal.ofReal (ell i)) → r ^ 2 ≤ Q * d ^ 2 := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_windowed_curvature_radius_lower_bound_of_scalar_tendsto_atTop.{u} hr

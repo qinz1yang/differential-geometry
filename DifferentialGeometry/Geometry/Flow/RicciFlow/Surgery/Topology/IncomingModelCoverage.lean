@@ -22,8 +22,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted Poin
 theorem OrientedWitness.ofComponentTimeShift
     {P : OrientedThreeStage} {a s : ℝ} {G : P.IncomingSlab a s}
     {c : ConnectedComponents P.Carrier} {eps kappa t : ℝ} {x : P.componentOpen c}
-    (h : OrientedWitness (G.componentTimeShift c) (P.componentOrientation c) eps kappa x t) :
-    OrientedWitness G.flow P.orientation eps kappa x.val (t + a) := by
+    (h : OrientedWitness (G.componentTimeShift c)
+      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) (P.componentOrientation c) eps kappa x t) :
+    OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) P.orientation eps kappa x.val (t + a) := by
   obtain ⟨W, oN, hO⟩ := h
   refine ⟨W.ofComponentTimeShift, oN, ?_⟩
   intro y hy
@@ -55,7 +56,8 @@ theorem exists_component_high_curvature_models (c : ConnectedComponents P.Carrie
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ Q : ℝ, 0 < Q ∧ ∀ (x : P.componentOpen c) (t : ℝ), t ∈ Ico a s →
         Q ≤ G.flow.scalar t x.val →
-        OrientedWitness (G.componentTimeShift c) (P.componentOrientation c)
+        OrientedWitness (G.componentTimeShift c)
+      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) (P.componentOrientation c)
           eps kappa x (t - a) := by
   let _ : CompactSpace (P.componentOpen c) := P.component_compact c
   let _ : ConnectedSpace (P.componentOpen c) := P.component_connected c
@@ -73,7 +75,7 @@ theorem exists_all_point_high_curvature_model_coverage :
     ∃ kappa : ConnectedComponents P.Carrier → ℝ, (∀ c, 0 < kappa c) ∧
       ∀ eps : ℝ, 0 < eps → eps < 1 → ∃ Q : ℝ, 0 < Q ∧
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
-          OrientedWitness G.flow P.orientation eps (kappa (ConnectedComponents.mk x)) x t := by
+          OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) P.orientation eps (kappa (ConnectedComponents.mk x)) x t := by
   classical
   let _ : LocallyConnectedSpace P.Carrier :=
     ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
@@ -97,14 +99,14 @@ theorem exists_all_point_high_curvature_model_coverage :
     dsimp [Qmax]
     linarith
   have W := hmodel c xc t ht (hQle.trans hscalar)
-  have hW : OrientedWitness G.flow P.orientation eps (kappa c) x ((t - a) + a) :=
+  have hW : OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) P.orientation eps (kappa c) x ((t - a) + a) :=
     W.ofComponentTimeShift
   simpa only [sub_add_cancel] using hW
 
 theorem exists_uniform_high_curvature_models :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ Q : ℝ, 0 < Q ∧ ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s →
-        Q ≤ G.flow.scalar t x → OrientedWitness G.flow P.orientation eps kappa x t := by
+        Q ≤ G.flow.scalar t x → OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) P.orientation eps kappa x t := by
   classical
   let _ : LocallyConnectedSpace P.Carrier :=
     ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
@@ -135,7 +137,7 @@ theorem exists_uniform_canonical_constants_with_cap_neck_charts
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (P : OrientedThreeStage.{u}) (a s : ℝ)
       (G : P.IncomingSlab a s), ∃ Q : ℝ, 0 < Q ∧
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
-          ∃ K : CanonicalWitness G.flow eps C C x t, K.capTubeHasNeckChart eps := by
+          ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C C x t, K.capTubeHasNeckChart eps := by
   obtain ⟨C, delta, hC, hd, hd1, htransfer⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{u} heps hsmall 1
   refine ⟨C, hC, ?_⟩
@@ -159,7 +161,7 @@ theorem exists_all_point_canonical_neighborhoods_with_cap_neck_charts :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 Q : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < Q ∧
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
-          ∃ K : CanonicalWitness G.flow eps C1 C2 x t, K.capTubeHasNeckChart eps := by
+          ∃ K : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t, K.capTubeHasNeckChart eps := by
   refine ⟨1 / 44, by norm_num, ?_⟩
   intro eps heps hsmall
   obtain ⟨C, hC, hcanonical⟩ :=
@@ -172,7 +174,7 @@ theorem exists_all_point_canonical_neighborhoods :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 Q : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < Q ∧
         ∀ (x : P.Carrier) (t : ℝ), t ∈ Ico a s → Q ≤ G.flow.scalar t x →
-          Nonempty (CanonicalWitness G.flow eps C1 C2 x t) := by
+          Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t) := by
   obtain ⟨epsCan, hepsCan, hmain⟩ := G.exists_all_point_canonical_neighborhoods_with_cap_neck_charts
   refine ⟨epsCan, hepsCan, ?_⟩
   intro eps heps hsmall
@@ -188,7 +190,8 @@ theorem exists_component_canonical_neighborhoods_with_cap_neck_charts
     ∃ C Q : ℝ, 1 ≤ C ∧ 0 < Q ∧
       ∀ (c : ConnectedComponents P.Carrier) (x : P.componentOpen c) (t : ℝ),
         t ∈ Ico a s → Q ≤ G.flow.scalar t x.val →
-          ∃ K : CanonicalWitness (G.componentTimeShift c) eps C C x (t - a),
+          ∃ K : CanonicalWitness (G.componentTimeShift c)
+            (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) eps C C x (t - a),
             K.capTubeHasNeckChart eps := by
   classical
   obtain ⟨C, delta, hC, hd, hd1, htransfer⟩ :=

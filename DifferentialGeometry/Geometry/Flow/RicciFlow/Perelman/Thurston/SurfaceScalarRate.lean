@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [CompactSpace M] [ConnectedSpace M] in
 theorem surfaceFlow_scalar_heatSupersolution (hdim : Module.finrank ℝ E = 2)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     IsHeatPotSupersolutionOn D (flowG S) (fun s x => S.scalar s x) (fun s x => S.scalar s x) where
   jointSmooth := scalar_joint S hS
   jointCont := hS.scalarCont
@@ -46,22 +46,22 @@ theorem surfaceFlow_scalar_heatSupersolution (hdim : Module.finrank ℝ E = 2)
     intro t ht x
     rw [(surfaceScalar_hasDerivAt S hS hdim ht x).deriv]
     have hlap : laplacianAt (flowG S) t (S.scalar t) x =
-        ΔG (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
-      laplacian_levi_eq (S.family.metric t) (scalarSmoothOfSolution S t) x
+        ΔG (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
+      laplacian_levi_eq (S.metric t) (scalarSmoothOfSolution S t) x
     rw [hlap]
     nlinarith
 
 omit [ConnectedSpace M] in
 theorem surfaceFlow_scalar_ge_of_initial (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     {m : ℝ} (hm : ∀ x, m ≤ S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) (x : M) :
     m ≤ S.scalar t x := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases ht.1.eq_or_lt with h0 | _
   · rw [← h0]
     exact hm x
-  let U := S.timeRestrict (RealTimeInterval.closed 0 t ht.1)
-  have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS
+  let U := S
+  have hU : IsSolutionOn U (RealTimeInterval.closed 0 t ht.1) := isSolutionOn_timeRestrict hS
     (fun s hs => (⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩ : s ∈ Ico 0 T))
     (fun s hs => (⟨hs.1, hs.2.trans ht.2⟩ : s ∈ Ioo 0 T))
   have hcmp := scalar_weak_maximum_principle_ode_compare_supersolution_autonomous_of_heat_pot
@@ -75,17 +75,17 @@ theorem surfaceFlow_scalar_ge_of_initial (hdim : Module.finrank ℝ E = 2)
   exact hcmp t ⟨ht.1, le_rfl⟩ x
 
 theorem surfaceFlow_normalized_diam_le (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ D : ℝ, 0 < D ∧ ∀ t ∈ Ico 0 T,
-      surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) / 2 ≤ t →
-      ∀ x y : M, riemannianEDistOf (S.family.metric t) x y ≤
-        ENNReal.ofReal (D * Real.sqrt (surfaceArea (S.family.metric 0) /
-          totalScalarCurvature (S.family.metric 0) - t)) := by
+      surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) / 2 ≤ t →
+      ∀ x y : M, riemannianEDistOf (S.metric t) x y ≤
+        ENNReal.ofReal (D * Real.sqrt (surfaceArea (S.metric 0) /
+          totalScalarCurvature (S.metric 0) - t)) := by
   obtain ⟨C, hC⟩ := surfaceFlow_normalized_scalar_upper hdim S hS hscal
   obtain ⟨κ, hκ, hvol⟩ := surfaceFlow_exists_ball_volume_lower hdim S hS one_pos
-  set C₀ := totalScalarCurvature (S.family.metric 0)
-  set A₀ := surfaceArea (S.family.metric 0)
+  set C₀ := totalScalarCurvature (S.metric 0)
+  set A₀ := surfaceArea (S.metric 0)
   have hC₀ : 0 < C₀ := totalScalarCurvature_pos _ hscal
   set Tst := A₀ / C₀ with hTst
   have hTT : T ≤ Tst := surfaceFlow_le_extinctionTime hT S hS hdim hscal
@@ -119,7 +119,7 @@ theorem surfaceFlow_normalized_diam_le (hdim : Module.finrank ℝ E = 2)
     calc ε * s ≤ 1 * s := mul_le_mul_of_nonneg_right hε1 hs.le
       _ ≤ t := by rw [hsdef]; linarith
   have hcurv : ∀ u ∈ Icc (t - r ^ 2) t, ∀ z,
-      r ^ 4 * normSq0S (S.family.metric u) z 4 (metricRm04At (S.family.metric u) z) ≤ 1 := by
+      r ^ 4 * normSq0S (S.metric u) z 4 (metricRm04At (S.metric u) z) ≤ 1 := by
     intro u hu z
     rw [Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two _ hdim]
     have hu0 : u ∈ Ico 0 T := ⟨by linarith [hu.1], lt_of_le_of_lt hu.2 ht.2⟩
@@ -135,20 +135,20 @@ theorem surfaceFlow_normalized_diam_le (hdim : Module.finrank ℝ E = 2)
       calc ε * (S.scalar u z * (2 * s)) ≤ ε * C' := mul_le_mul_of_nonneg_left hRs hε.le
         _ ≤ 1 := hεC
     have hnn : 0 ≤ r ^ 2 * S.scalar u z := by positivity
-    have : r ^ 4 * metricScalarAt (S.family.metric u) z ^ 2 = (r ^ 2 * S.scalar u z) ^ 2 := by
+    have : r ^ 4 * metricScalarAt (S.metric u) z ^ 2 = (r ^ 2 * S.scalar u z) ^ 2 := by
       change r ^ 4 * S.scalar u z ^ 2 = _
       ring
     rw [this]
     nlinarith
   have hball : ∀ z, ENNReal.ofReal (κ * r ^ 2) ≤
-      riemannianVolumeMeasure I M (S.family.metric t)
-        {w | riemannianEDistOf (S.family.metric t) z w < ENNReal.ofReal r} := by
+      riemannianVolumeMeasure I M (S.metric t)
+        {w | riemannianEDistOf (S.metric t) z w < ENNReal.ofReal r} := by
     intro z
     rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hr.le]
     exact hvol t ⟨htpos, ht.2⟩ z r hr hr1 hrt hcurv
-  have hpack := riemannianEDistOf_toReal_lt_of_ball_volume (S.family.metric t) hr
+  have hpack := riemannianEDistOf_toReal_lt_of_ball_volume (S.metric t) hr
     (by positivity) hball x y
-  have hA : surfaceArea (S.family.metric t) = C₀ * s := by
+  have hA : surfaceArea (S.metric t) = C₀ * s := by
     rw [surfaceFlow_area_eq_initial_sub hT S hS hdim ht, hsdef, hTst]
     field_simp
     ring
@@ -162,17 +162,17 @@ theorem surfaceFlow_normalized_diam_le (hdim : Module.finrank ℝ E = 2)
     field_simp
     rw [hss]
   rw [heq] at hpack
-  rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (S.family.metric t) x y)]
+  rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (S.metric t) x y)]
   exact ENNReal.ofReal_le_ofReal hpack.le
 
 theorem surfaceFlow_normalized_scalar_lower (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∃ c : ℝ, 0 < c ∧ ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x *
-      (2 * (surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) - t)) := by
+      (2 * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t)) := by
   obtain ⟨D, hD, hdiam⟩ := surfaceFlow_normalized_diam_le hdim S hS hscal
-  set C₀ := totalScalarCurvature (S.family.metric 0)
-  set A₀ := surfaceArea (S.family.metric 0)
+  set C₀ := totalScalarCurvature (S.metric 0)
+  set A₀ := surfaceArea (S.metric 0)
   have hC₀ : 0 < C₀ := totalScalarCurvature_pos _ hscal
   set Tst := A₀ / C₀ with hTst
   have hTT : T ≤ Tst := surfaceFlow_le_extinctionTime hT S hS hdim hscal
@@ -201,7 +201,7 @@ theorem surfaceFlow_normalized_scalar_lower (hdim : Module.finrank ℝ E = 2)
   have ht₁ : t₁ ∈ Ico 0 T := ⟨ht₁pos.le, ht₁t.trans ht.2⟩
   have hgap₁ : Tst - t₁ = 2 * (Tst - t) := by rw [ht₁def]; ring
   have hdt : t - t₁ = Tst - t := by rw [ht₁def]; ring
-  obtain ⟨x₁, hx₁⟩ := exists_totalScalarCurvature_le_scalar_mul_area (S.family.metric t₁)
+  obtain ⟨x₁, hx₁⟩ := exists_totalScalarCurvature_le_scalar_mul_area (S.metric t₁)
   rw [surfaceFlow_totalScalarCurvature_eq_initial hT S hS hdim ht₁,
     surfaceFlow_area_eq_initial_sub hT S hS hdim ht₁] at hx₁
   have hA₁ : A₀ - C₀ * t₁ = C₀ * (Tst - t₁) := by
@@ -217,7 +217,7 @@ theorem surfaceFlow_normalized_scalar_lower (hdim : Module.finrank ℝ E = 2)
   have ho : 0 < o := by positivity
   have ho₁ : o < t₁ := by rw [hodef]; linarith
   have hh := surfaceFlow_harnack hdim S hS hscal ho ho₁ ht₁t ht.2 x₁ x
-  set d := (riemannianEDistOf (S.family.metric t₁) x₁ x).toReal with hddef
+  set d := (riemannianEDistOf (S.metric t₁) x₁ x).toReal with hddef
   have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
   have hdD : d ≤ D * Real.sqrt (Tst - t₁) := by
     have hle := hdiam t₁ ht₁ ht₁low x₁ x
@@ -269,7 +269,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] in
 theorem surfaceFlow_rate_extend_to_zero {T : ℝ} {hT : 0 < T}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     [CompactSpace M] {t₀ C δ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (hδ : 0 < δ)
     (h : ∀ t ∈ Ico t₀ T, ∀ x, |S.scalar t x * (2 * (T - t)) - 2| ≤ C * (T - t) ^ δ) :
     ∃ C' : ℝ, ∀ t ∈ Ico 0 T, ∀ x, |S.scalar t x * (2 * (T - t)) - 2| ≤ C' * (T - t) ^ δ := by
@@ -301,84 +301,84 @@ theorem surfaceFlow_rate_extend_to_zero {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
     [ConnectedSpace M] {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (hTeq : T = flowExtinctionTime S)
     (hshi : ∀ t₀ ∈ Ioo 0 T, ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
-      normSq0S (S.family.metric t) x (4 + q)
-          (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) ≤
+      normSq0S (S.metric t) x (4 + q)
+          (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) ≤
         B * (flowExtinctionTime S - t) ^ (-(2 + q : ℝ)))
     (hpot : ∃ f : ℝ → C^∞⟮I, M; ℝ⟯,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 T ×ˢ univ) ∧
-      (∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-        ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t)) ∧
+      (∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+        ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t)) ∧
       ∃ a : ℝ → ℝ, ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
     (hiii : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 T ×ˢ univ))
       (_ : ∀ t ∈ Ioo 0 T, ∀ x,
-        ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+        ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (a : ℝ → ℝ) (_ : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
       (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
-      (_ : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+      (_ : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ C₀ c : ℝ) (_ : t₀ ∈ Ioo 0 T) (_ : 0 < c)
       (_ : ∀ t ∈ Ico t₀ T, ∀ x,
-        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x) ≤
+        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.metric t) x 2 (Mf t x) ≤
           C₀ * (flowExtinctionTime S - t) ^ c)
       (_ : ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
-        normSq0S (S.family.metric t) x (4 + q)
-            (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) ≤
+        normSq0S (S.metric t) x (4 + q)
+            (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) ≤
           B * (flowExtinctionTime S - t) ^ (-(2 + q : ℝ))),
       ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
         (flowExtinctionTime S - t) ^ (2 + q) *
-            normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+            normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
           C * (flowExtinctionTime S - t) ^ γ)
     (hgauge : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 T ×ˢ univ))
-      (_ : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-        ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      (_ : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+        ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
-      (_ : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+      (_ : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ : ℝ) (_ : t₀ ∈ Ioo 0 T)
       (_ : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
         (flowExtinctionTime S - t) ^ (2 + q) *
-            normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+            normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
           C * (flowExtinctionTime S - t) ^ γ)
       (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M)) (_ : ∀ x, ψ t₀ x = x)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
       (_ : ∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀)
       (_ : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
       (c : ℝ) (_ : 0 < c)
       (_ : ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t))),
       ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
-        (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
+        (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
           (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v) ∧
         (∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x, metricCovDerivNorm q
-          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.family.metric 0) x ≤
+          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤
             B) ∧
         (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ t ∈ Ico t₀ T, ∀ q ≤ N, ∀ x,
           metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
-            (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
+            (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
         ∀ x, metricScalarAt kInf x = 2) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 T, ∀ x,
       |S.scalar t x * (2 * (T - t)) - 2| ≤ C * (T - t) ^ δ := by
   obtain ⟨c, hc, hlowA⟩ := surfaceFlow_normalized_scalar_lower hdim S hS hscal
   obtain ⟨f, hf, hfeq0, a, hft⟩ := hpot
   have hfeqI : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t) :=
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t) :=
     fun t ht => (hfeq0 t (Ioo_subset_Ico_self ht)).2
-  set Mf := fun t => tracelessHessField (S.family.metric t) (f t) with hMfdef
-  have hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x :=
+  set Mf := fun t => tracelessHessField (S.metric t) (f t) with hMfdef
+  have hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x :=
     fun t _ x => tracelessHessField_apply _ _ x
   set t₀ := T / 2 with ht₀def
   have ht₀ : t₀ ∈ Ioo 0 T := ⟨by positivity, by linarith⟩
@@ -398,7 +398,7 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
   have hTT : t₀ < flowExtinctionTime S := hTeq ▸ ht₀.2
   set k := fun t => Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t) with hkdef
   have hbddm : ∀ t ∈ Ico t₀ (flowExtinctionTime S), ∀ x, ∀ q ≤ 2,
-      metricCovDerivNorm q (k t) (S.family.metric 0) x ≤ Bm := by
+      metricCovDerivNorm q (k t) (S.metric 0) x ≤ Bm := by
     intro t ht x q hq
     rw [← hTeq] at ht
     interval_cases q
@@ -408,7 +408,7 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
         (le_trans (le_max_left _ _) (le_max_left _ _)))
     · exact (hB2 t ht x).trans (le_trans (le_max_right _ _) (le_max_left _ _))
   have hratem : ∀ t ∈ Ico t₀ (flowExtinctionTime S), ∀ q ≤ 2, ∀ x,
-      metricDerivNorm q (k t) kInf (S.family.metric 0) x ≤
+      metricDerivNorm q (k t) kInf (S.metric 0) x ≤
         Bm * (flowExtinctionTime S - t) ^ β := by
     intro t ht q hq x
     have ht' : t ∈ Ico t₀ T := hTeq ▸ ht
@@ -417,9 +417,9 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
     exact (hBr t ht' q hq x).trans (mul_le_mul_of_nonneg_right
       (le_trans (le_max_left _ _) (le_max_right _ _)) hτ)
   have hlowm : ∀ t ∈ Ico t₀ (flowExtinctionTime S), ∀ x (v : TangentSpace I x),
-      lam * (S.family.metric 0).inner x v v ≤ (k t).inner x v v := fun t ht =>
+      lam * (S.metric 0).inner x v v ≤ (k t).inner x v v := fun t ht =>
     hlowk t (hTeq ▸ ht)
-  obtain ⟨hlowInf, hbddInf⟩ := kInf_bounds_of_rate (S.family.metric 0) kInf k hTT hlam hβ
+  obtain ⟨hlowInf, hbddInf⟩ := kInf_bounds_of_rate (S.metric 0) kInf k hTT hlam hβ
     hlowm hbddm hratem
   set Bf := Bm + Bm * (flowExtinctionTime S - t₀) ^ β with hBf
   have hτ₀ : 0 ≤ Bm * (flowExtinctionTime S - t₀) ^ β :=
@@ -427,7 +427,7 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
   obtain ⟨C, hC⟩ := normalizedFlowMetric_scalar_rate_of_gauge hdim S hS hscal (t₀ := t₀) ψ
     (lam := lam / 2) (B := Bf) (by positivity) kInf
     (fun t ht x v => le_trans (by
-        have := (S.family.metric 0).pos x v
+        have := (S.metric 0).pos x v
         by_cases hv : v = 0
         · simp [hv]
         · nlinarith [this hv]) (hlowk t ht x v))
@@ -448,71 +448,71 @@ theorem surfaceFlow_normalized_scalar_rate [CompactSpace M]
 
 theorem a5_decay [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)
-    (hmax : isMaximalAtTerminalTime (I := I) hTm S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
+    (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm)
     (hpot : ∃ f : ℝ → C^∞⟮I, M; ℝ⟯,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 Tm ×ˢ univ) ∧
-      (∀ t ∈ Ico 0 Tm, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-        ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t)) ∧
+      (∀ t ∈ Ico 0 Tm, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+        ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t)) ∧
       ∃ a : ℝ → ℝ, ∀ t ∈ Ioo 0 Tm, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
     (hiii : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 Tm ×ˢ univ))
       (_ : ∀ t ∈ Ioo 0 Tm, ∀ x,
-        ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+        ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (a : ℝ → ℝ) (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
       (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
-      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ C₀ c : ℝ) (_ : t₀ ∈ Ioo 0 Tm) (_ : 0 < c)
       (_ : ∀ t ∈ Ico t₀ Tm, ∀ x,
-        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x) ≤
+        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.metric t) x 2 (Mf t x) ≤
           C₀ * (flowExtinctionTime S - t) ^ c)
       (_ : ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x,
-        normSq0S (S.family.metric t) x (4 + q)
-            (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) ≤
+        normSq0S (S.metric t) x (4 + q)
+            (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) ≤
           B * (flowExtinctionTime S - t) ^ (-(2 + q : ℝ))),
       ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
         (flowExtinctionTime S - t) ^ (2 + q) *
-            normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+            normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
           C * (flowExtinctionTime S - t) ^ γ)
     (hgauge : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 Tm ×ˢ univ))
-      (_ : ∀ t ∈ Ico 0 Tm, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-        ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      (_ : ∀ t ∈ Ico 0 Tm, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+        ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
-      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ : ℝ) (_ : t₀ ∈ Ioo 0 Tm)
       (_ : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
         (flowExtinctionTime S - t) ^ (2 + q) *
-            normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+            normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
           C * (flowExtinctionTime S - t) ^ γ)
       (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M)) (_ : ∀ x, ψ t₀ x = x)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ Tm ×ˢ univ))
       (_ : ∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀)
       (_ : ∀ t ∈ Ioo t₀ Tm, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
       (c : ℝ) (_ : 0 < c)
       (_ : ∀ t ∈ Ico 0 Tm, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t))),
       ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
-        (∀ t ∈ Ico t₀ Tm, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
+        (∀ t ∈ Ico t₀ Tm, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
           (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v) ∧
         (∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x, metricCovDerivNorm q
-          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.family.metric 0) x ≤
+          (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤
             B) ∧
         (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ t ∈ Ico t₀ Tm, ∀ q ≤ N, ∀ x,
           metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
-            (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
+            (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
         ∀ x, metricScalarAt kInf x = 2) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ :=

@@ -22,7 +22,7 @@ open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -92,7 +92,7 @@ theorem sourceEquivOn
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -130,7 +130,7 @@ theorem sourceEquivOn
   let : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   have h1 := metricUniformEquivalentOnWindow_restrictOpen (I := I)
     (K := Φ.target k) (β := β) (ψ := ψ) (gRef := gRefT k)
-    (gSeq := fun _ t => (X.term (subseq k)).S.family.metric t) (B := B)
+    (gSeq := fun _ t => (X.term (subseq k)).S.metric t) (B := B)
     (hequivT k) (targetOpen (I := I) Φ k)
     (V := (Set.univ : Set ↥(targetOpen (I := I) Φ k)))
     (fun x _ => x.2)
@@ -139,7 +139,7 @@ theorem sourceEquivOn
     (β := β) (ψ := ψ)
     (gRef := (gRefT k).restrictOpen (I := I) (targetOpen (I := I) Φ k))
     (gSeq := fun _ t =>
-      ((X.term (subseq k)).S.family.metric t).restrictOpen (I := I) (targetOpen (I := I) Φ k))
+      ((X.term (subseq k)).S.metric t).restrictOpen (I := I) (targetOpen (I := I) Φ k))
     (B := B) h1 (sourceTargetDiff (I := I) Φ k)
     (V := (Set.univ : Set (SourceDomain (I := I) Φ k)))
     (fun _ _ => Set.mem_univ _)
@@ -157,7 +157,7 @@ theorem sourceShi
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MovingShiBoundOn (I := I) (Φ.target k) β ψ
-        (fun _ t => (X.term (subseq k)).S.family.metric t) N KShi)
+        (fun _ t => (X.term (subseq k)).S.metric t) N KShi)
     (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -211,13 +211,13 @@ theorem sourceShi
   let : SigmaCompactSpace (TargetDomain (I := I) Φ k) := targetDomSigmaOf (I := I) Φ k (htgt k)
   let : T2Space (TargetDomain (I := I) Φ k) := targetDomT2 (I := I) Φ k
   have h1 := movingShiBoundOn_restrictOpen (I := I)
-    (gSeq := fun _ t => (X.term (subseq k)).S.family.metric t)
+    (gSeq := fun _ t => (X.term (subseq k)).S.metric t)
     (targetOpen (I := I) Φ k) (Φ.target k) β ψ N KShi
     (Set.univ : Set ↥(targetOpen (I := I) Φ k))
     (fun x _ => x.2) (hShiT k)
   have h2 := movingShiBoundOn_pullback (I := I)
     (gSeq := fun _ t =>
-      ((X.term (subseq k)).S.family.metric t).restrictOpen (I := I) (targetOpen (I := I) Φ k))
+      ((X.term (subseq k)).S.metric t).restrictOpen (I := I) (targetOpen (I := I) Φ k))
     (sourceTargetDiff (I := I) Φ k)
     (Set.univ : Set (TargetDomain (I := I) Φ k)) β ψ N KShi
     (Set.univ : Set (SourceDomain (I := I) Φ k))
@@ -246,7 +246,7 @@ theorem hbound_of_equiv
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -699,7 +699,7 @@ theorem lipschitz_source_of_solution
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -717,7 +717,7 @@ theorem lipschitz_source_of_solution
         letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
         letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Φ.target k) β ψ
-          (fun _ t => (X.term (subseq k)).S.family.metric t) N KShi) :
+          (fun _ t => (X.term (subseq k)).S.metric t) N KShi) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
@@ -781,10 +781,10 @@ theorem lipschitz_source_of_solution
       (fun _ t => sourceMetric (I := I) Φ k t) N (KShiF N) :=
     fun N => sourceShi (I := I) Φ hsrc htgt β ψ N (KShiF N) (hKShiF N) k
   have hS : forall _i : Nat, IsSolutionOn (I := I)
-      (sourceFlow (I := I) Φ k) :=
+      (sourceFlow (I := I) Φ k) _ :=
     fun _ => isSolutionOn_sourceFlow (I := I) Φ k (hsrc k) (htgt k)
   have hmet : forall (_i : Nat) (r : Real),
-      (sourceFlow (I := I) Φ k).family.metric r
+      (sourceFlow (I := I) Φ k).metric r
         = sourceMetric (I := I) Φ k r := fun _ _ => rfl
   have hreg : forall _i : Nat, Set.Icc β ψ ⊆ X.D.regular := fun _ => hwin
   have hDreg : forall {t : Real}, t ∈ X.D.regular -> X.D.regular ∈ nhds t :=

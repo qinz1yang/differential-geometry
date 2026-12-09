@@ -63,8 +63,8 @@ def flowOfMetric
         change IsManifold I ∞ P.M
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
-        ({ base := { metric := g } } :
-          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D)) :
+        ({ metric := g } :
+          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M)) D) :
     PointedFlowData.{u, uE, uH} (I := I) D where
   M := P.M
   topology := P.topology
@@ -86,8 +86,8 @@ def flowOfMetric
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) P.M := by
       change IsManifold I ∞ P.M
       infer_instance
-    ({ base := { metric := g } } :
-      DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D)
+    ({ metric := g } :
+      DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M))
   isSolution := hsol
 
 theorem flowOfMetric_atTime
@@ -111,8 +111,8 @@ theorem flowOfMetric_atTime
         change IsManifold I ∞ P.M
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
-        ({ base := { metric := g } } :
-          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := P.M) D))
+        ({ metric := g } :
+          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := P.M)) D)
     (t : Real)
     (h : g t = P.metric) :
     (flowOfMetric (I := I) D P g hsol).atTime t = P := by

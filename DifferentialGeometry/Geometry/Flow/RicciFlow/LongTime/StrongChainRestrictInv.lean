@@ -69,9 +69,9 @@ theorem incomingAgree_of_restrict (H : ObservedHistory.{u}) (b : Icc (0 : ℝ) H
     (G : ((H.restrict b).stage k).IncomingSlab ((H.restrict b).time k) s) {t : ℝ}
     (hdom : ∀ τ ∈ Icc ((H.restrict b).time k) t, τ ∈ (H.restrict b).stageDomain k)
     (hagree : ∀ τ ∈ Icc ((H.restrict b).time k) t,
-      G.flow.base.metric τ = (H.restrict b).stageMetric k τ) :
+      G.flow.metric τ = (H.restrict b).stageMetric k τ) :
     ∀ τ ∈ Icc (H.time (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k)) t,
-      G.flow.base.metric τ =
+      G.flow.metric τ =
         H.stageMetric (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b)) k) τ := by
   intro τ hτ
   rw [hagree τ hτ]
@@ -82,8 +82,8 @@ theorem incomingAgree_of_samePresentation {H K : ObservedHistory.{u}}
     (hk : k.val = k'.val) {s t : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
     {G' : (K.stage k').IncomingSlab (K.time k') s} (hG : HEq G G')
     (hdom : ∀ τ ∈ Icc (H.time k) t, τ ∈ H.stageDomain k)
-    (hagree : ∀ τ ∈ Icc (H.time k) t, G.flow.base.metric τ = H.stageMetric k τ) :
-    ∀ τ ∈ Icc (K.time k') t, G'.flow.base.metric τ = K.stageMetric k' τ := by
+    (hagree : ∀ τ ∈ Icc (H.time k) t, G.flow.metric τ = H.stageMetric k τ) :
+    ∀ τ ∈ Icc (K.time k') t, G'.flow.metric τ = K.stageMetric k' τ := by
   rcases H with ⟨T, hT, n, times, htimes, hzero, hlast, stages, initH, evH, hinitH, houtH,
     finH, hfinH⟩
   rcases K with ⟨T', hT', n', times', htimes', hzero', hlast', stages', initK, evK, hinitK,

@@ -25,7 +25,7 @@ theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHisto
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
     (zG : (K.stage (Fin.last K.eventCount)).Carrier) (hz : HEq z zG) {ε C1 C2 : ℝ}
     (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      (((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.base.metric v) ε C1 C2 zG,
+      (((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.metric v) ε C1 C2 zG,
       W.capTubeHasNeckChart ε) :
     ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
@@ -124,7 +124,7 @@ theorem hnotK_cww {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hK : (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     (hfin n).1.trans (hfin n).2
   set G := ((K n).finalSlab hK).restrictIncoming le_rfl hK le_rfl with hGdef
-  have hGi : G.flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGi : G.flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := (K n).horizon_slab_initial_metric hK
   have hder : (K n).EventSlabsDerivative C (Q n) (Fin.last (K n).eventCount) := by
     intro j _

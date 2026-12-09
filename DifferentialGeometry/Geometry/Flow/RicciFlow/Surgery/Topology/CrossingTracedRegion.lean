@@ -43,7 +43,7 @@ theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
 theorem derivativeBound_inputs_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {Ctime : ℝ≥0} {q : ℝ}
     (hq : 0 ≤ q) (hslab : H.EventSlabsDerivative Ctime q (Fin.last H.eventCount))
@@ -83,7 +83,7 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)

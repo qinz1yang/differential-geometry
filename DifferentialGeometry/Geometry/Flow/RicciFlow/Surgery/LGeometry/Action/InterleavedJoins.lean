@@ -73,19 +73,18 @@ theorem interleavedJoinEquiv_values (N : ℕ) :
 
 private theorem exists_stage_identity_join
     (H : ObservedHistory.{u}) (j k : Fin (H.eventCount + 1)) (hjk : j = k)
-    {DJ DK : RealTimeInterval}
-    (SJ : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) DJ)
-    (SK : SolutionOn (I := ThreeModel) (M := (H.stage k).Carrier) DK)
-    (hJ : ∀ t, SJ.base.metric t = H.stageMetric j t)
-    (hK : ∀ t, SK.base.metric t = H.stageMetric k t)
+    (SJ : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier))
+    (SK : SolutionFamily (I := ThreeModel) (M := (H.stage k).Carrier))
+    (hJ : ∀ t, SJ.metric t = H.stageMetric j t)
+    (hK : ∀ t, SK.metric t = H.stageMetric k t)
     (alpha : ℝ → (H.stage j).Carrier) (beta : ℝ → (H.stage k).Carrier)
     (T r : ℝ) (hcurve : (hjk ▸ alpha) =ᶠ[𝓝 r] beta) :
     ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.stage j).Carrier (H.stage k).Carrier ∞,
       F.source = univ ∧ (∀ x, HEq (F x) x) ∧
       alpha r ∈ F.source ∧ F (alpha r) = beta r ∧ F ∘ alpha =ᶠ[𝓝 r] beta ∧
       (∀ x ∈ F.source, ∀ V W : TangentSpace ThreeModel x,
-        (SJ.base.metric (T - r ^ 2)).inner x V W =
-          (SK.base.metric (T - r ^ 2)).inner (F x)
+        (SJ.metric (T - r ^ 2)).inner x V W =
+          (SK.metric (T - r ^ 2)).inner (F x)
             (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x V)
             (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x W)) ∧
       (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) (alpha r)
@@ -96,7 +95,7 @@ private theorem exists_stage_identity_join
   change alpha =ᶠ[𝓝 r] beta at hcurve
   let F := (Diffeomorph.refl ThreeModel (H.stage j).Carrier ∞).toPartialDiffeomorph
   have hcoe : (F : (H.stage j).Carrier → (H.stage j).Carrier) = id := rfl
-  have hmetric (t : ℝ) : SJ.base.metric t = SK.base.metric t := (hJ t).trans (hK t).symm
+  have hmetric (t : ℝ) : SJ.metric t = SK.metric t := (hJ t).trans (hK t).symm
   have hvel : lVelocity (I := ThreeModel) alpha r = lVelocity (I := ThreeModel) beta r := by
     unfold lVelocity
     rw [hcurve.mfderiv_eq]
@@ -109,15 +108,15 @@ private theorem exists_stage_identity_join
       congrArg (fun g => g.inner x V W) (hmetric (T - r ^ 2))
   · rw [hcoe, mfderiv_id]
     exact hvel
-  · change metricScalarAt (SJ.base.metric (T - r ^ 2)) (alpha r) =
-      metricScalarAt (SK.base.metric (T - r ^ 2)) (beta r)
+  · change metricScalarAt (SJ.metric (T - r ^ 2)) (alpha r) =
+      metricScalarAt (SK.metric (T - r ^ 2)) (beta r)
     rw [hmetric, hcurve.self_of_nhds]
-  · simp only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
+  · simp only [lRegularizedLagrangian, SolutionFamily.scalar,
       hmetric, hvel, hcurve.self_of_nhds]
     exact congrArg (fun x =>
-      (1 / 2 : ℝ) * (SK.base.metric (T - r ^ 2)).inner x
+      (1 / 2 : ℝ) * (SK.metric (T - r ^ 2)).inner x
         (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (SK.base.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
+      2 * r ^ 2 * metricScalarAt (SK.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
 
 theorem exists_interleaved_joins
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
@@ -125,14 +124,12 @@ theorem exists_interleaved_joins
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
     (hfirst : (j (Fin.last N)).val = first)
     (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
-    (DO : Fin (N + 1) → RealTimeInterval) (DS : Fin N → RealTimeInterval)
-    (DT : RealTimeInterval)
     (SO : (k : Fin (N + 1)) →
-      SolutionOn (I := ThreeModel) (M := (H.stage (j k).val).Carrier) (DO k))
-    (SS : (k : Fin N) → SolutionOn (I := ThreeModel) (M := W k) (DS k))
-    (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-    (hmetricO : ∀ t, (SO (Fin.last N)).base.metric t = H.stageMetric (j (Fin.last N)).val t)
-    (hmetricT : ∀ t, ST.base.metric t = H.stageMetric first t)
+      SolutionFamily (I := ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → SolutionFamily (I := ThreeModel) (M := W k))
+    (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
+    (hmetricO : ∀ t, (SO (Fin.last N)).metric t = H.stageMetric (j (Fin.last N)).val t)
+    (hmetricT : ∀ t, ST.metric t = H.stageMetric first t)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ)
@@ -150,8 +147,8 @@ theorem exists_interleaved_joins
       (alphaO k.castSucc) c ∈ (Fn k).symm.source ∧
       ((Fn k).symm : _ → _) ∘ (alphaO k.castSucc) =ᶠ[𝓝 c] (alphaS k) ∧
       (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace ThreeModel x,
-        ((SO k.castSucc).base.metric (T - c ^ 2)).inner x V W =
-          ((SS k).base.metric (T - c ^ 2)).inner ((Fn k).symm x)
+        ((SO k.castSucc).metric (T - c ^ 2)).inner x V W =
+          ((SS k).metric (T - c ^ 2)).inner ((Fn k).symm x)
             (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x V)
             (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) ((alphaO k.castSucc) c)
@@ -164,8 +161,8 @@ theorem exists_interleaved_joins
       (alphaS k) d ∈ (Fo k).source ∧
       ((Fo k) : _ → _) ∘ (alphaS k) =ᶠ[𝓝 d] (alphaO k.succ) ∧
       (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace ThreeModel x,
-        ((SS k).base.metric (T - d ^ 2)).inner x V W =
-          ((SO k.succ).base.metric (T - d ^ 2)).inner ((Fo k) x)
+        ((SS k).metric (T - d ^ 2)).inner x V W =
+          ((SO k.succ).metric (T - d ^ 2)).inner ((Fo k) x)
             (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x V)
             (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) ((alphaS k) d)
@@ -175,16 +172,14 @@ theorem exists_interleaved_joins
       lRegularizedLagrangian (SS k) T (alphaS k) d = lRegularizedLagrangian (SO k.succ) T (alphaO k.succ) d) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
     let M0 : K → Type u := PieceCarrier H first last j e W;
-    let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
-    let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let S0 : (k : K) → SolutionFamily (I := ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let z := interleavedJoinEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
-    let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → SolutionFamily (I := ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
     ∃ F : (i : Fin (2 * N + 1)) →
@@ -195,8 +190,8 @@ theorem exists_interleaved_joins
       (F i) ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       ((F i) : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
       (∀ x ∈ (F i).source, ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - r ^ 2)).inner x V W =
-          ((S i.succ).base.metric (T - r ^ 2)).inner ((F i) x)
+        ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
+          ((S i.succ).metric (T - r ^ 2)).inner ((F i) x)
             (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x V)
             (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel ((F i) : _ → _) ((alpha i.castSucc) r)
@@ -224,7 +219,7 @@ theorem exists_interleaved_joins
             g (.inl k.succ) epsilon (s ⟨2 * k.val + 2, by omega⟩)) ∧
         HEq (g (.inl (Fin.last N)) epsilon (s ⟨2 * N + 1, by omega⟩))
           (g (.inr (.inr 0)) epsilon (s ⟨2 * N + 1, by omega⟩))) := by
-  intro K M0 D0 S0 alpha0 q z M D S alpha
+  intro K M0 S0 alpha0 q z M S alpha
   let J := Fin N ⊕ (Fin N ⊕ Fin 1)
   let b := s ⟨2 * N + 1, by omega⟩
   obtain ⟨FT, hFTsource, hFTid, hFTmem, hFTpoint, hFTcenter, hFTmetric,
@@ -250,8 +245,8 @@ theorem exists_interleaved_joins
       (alpha0 (L k)) (rho k) ∈ (F0 k).source ∧
       ((F0 k) : _ → _) ∘ (alpha0 (L k)) =ᶠ[𝓝 (rho k)] (alpha0 (R k)) ∧
       (∀ x ∈ (F0 k).source, ∀ V W : TangentSpace ThreeModel x,
-        ((S0 (L k)).base.metric (T - (rho k) ^ 2)).inner x V W =
-          ((S0 (R k)).base.metric (T - (rho k) ^ 2)).inner ((F0 k) x)
+        ((S0 (L k)).metric (T - (rho k) ^ 2)).inner x V W =
+          ((S0 (R k)).metric (T - (rho k) ^ 2)).inner ((F0 k) x)
             (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x V)
             (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) ((alpha0 (L k)) (rho k))
@@ -272,8 +267,8 @@ theorem exists_interleaved_joins
       Fi ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       (Fi : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
       (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - r ^ 2)).inner x V W =
-          ((S i.succ).base.metric (T - r ^ 2)).inner (Fi x)
+        ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
+          ((S i.succ).metric (T - r ^ 2)).inner (Fi x)
             (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
             (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha i.castSucc) r)
@@ -289,8 +284,8 @@ theorem exists_interleaved_joins
       Fi ((alpha0 kl) r) = (alpha0 kr) r ∧
       (Fi : _ → _) ∘ (alpha0 kl) =ᶠ[𝓝 r] (alpha0 kr) ∧
       (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
-        ((S0 kl).base.metric (T - r ^ 2)).inner x V W =
-          ((S0 kr).base.metric (T - r ^ 2)).inner (Fi x)
+        ((S0 kl).metric (T - r ^ 2)).inner x V W =
+          ((S0 kr).metric (T - r ^ 2)).inner (Fi x)
             (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
             (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
       (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha0 kl) r)

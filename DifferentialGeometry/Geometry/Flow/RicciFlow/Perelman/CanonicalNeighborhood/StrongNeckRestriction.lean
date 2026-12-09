@@ -20,13 +20,13 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {U : TopologicalSpace.Opens M} {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U) D}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U)}
   {eps t : ℝ} {x : U}
 
-def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
-    (hS : ∀ τ, S'.base.metric τ = (S.base.metric τ).restrictOpen U)
+def StrongNeck.restrictOpen (nk : StrongNeck S D eps (x : M) t)
+    (hS : ∀ τ, S'.metric τ = (S.metric τ).restrictOpen U)
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
-    StrongNeck S' eps x t := by
+    StrongNeck S' D eps x t := by
   let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   let F := nk.map.trans i.symm
@@ -60,7 +60,7 @@ def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by
-    change metricScalarAt (S'.base.metric t) x = metricScalarAt (S.base.metric t) (x : M)
+    change metricScalarAt (S'.metric t) x = metricScalarAt (S.metric t) (x : M)
     rw [hS t]
     exact metricScalarAt_restrictOpen _ U x
   have hQ : 0 < S'.scalar t x := hR.symm ▸ nk.Q_pos
@@ -90,7 +90,7 @@ def StrongNeck.restrictOpen (nk : StrongNeck S eps (x : M) t)
     rw [nk.comparison.pullback_eq τ y hy v]
     simp only [rescaledMetric, scaleMetric_inner, hS, SmoothRiemannianMetric.restrictOpen_inner,
       hR, hdf y hy]
-    exact congrArg (fun w => S.scalar t (x : M) * ((S.base.metric (parabolicTime t
+    exact congrArg (fun w => S.scalar t (x : M) * ((S.metric (parabolicTime t
       (S.scalar t (x : M)) τ)).inner w) _ _) (hval y hy).symm
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

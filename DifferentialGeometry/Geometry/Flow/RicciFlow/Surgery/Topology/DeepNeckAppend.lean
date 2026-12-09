@@ -32,8 +32,7 @@ private local instance deepNeckBufferSigmaCompact {δ : ℝ} :
 
 private theorem solution_metric_smooth_on_neckBuffer_deep {δ θ θS : ℝ} (hθ : 0 < θ)
     (hθS : θ < θS)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-θS) 0 (by linarith))) (hS : IsSolutionOn S) :
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-θS) 0 (by linarith))) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
         U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
@@ -44,7 +43,7 @@ private theorem solution_metric_smooth_on_neckBuffer_deep {δ θ θS : ℝ} (hθ
         (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
           (fun z => A z v w) (V ×ˢ U)) ∧
         ∀ s ∈ V ∩ Icc (-θ) 0, ∀ x ∈ U, ∀ v w,
-          A (s, x) v w = (S.base.metric s).inner x
+          A (s, x) v w = (S.metric s).inner x
             ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
               (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
             ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
@@ -57,7 +56,7 @@ private theorem solution_metric_smooth_on_neckBuffer_deep {δ θ θS : ℝ} (hθ
     (show Ioo (-θS) 0 ⊆ (RealTimeInterval.closed (-θS) 0 (by linarith)).regular from
       Subset.rfl)
   obtain ⟨U, hU, hp, hUb, A, hA, hEq⟩ :=
-    Geometry.Metric.exists_local_metric_coefficient_extension S.base.metric
+    Geometry.Metric.exists_local_metric_coefficient_extension S.metric
       (show -θ < (0 : ℝ) by linarith) hg p
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun s hs x hx v w => hEq s hs.2 x hx v w⟩
@@ -67,7 +66,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (hle : first ≤ Fin.last H.eventCount) {Q : OrientedThreeStage.{u}} {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k)
     (K : Set E.incoming.terminalRegularOpen)
@@ -79,10 +78,9 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (G : ℝ → SmoothRiemannianMetric ThreeModel
       (H.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount) hle E.incoming K))
     {θ θS : ℝ} (hθ : 1 < θ) (hθS : θ < θS)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-θS) 0 (by linarith))) (hS : IsSolutionOn S)
-    (hterminal : S.base.metric 0 = N.normalizedMetric)
-    (hmetric : ∀ t ∈ Ico (-θ) 0, S.base.metric t = localPullMetric
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ)) (hS : IsSolutionOn S (RealTimeInterval.closed (-θS) 0 (by linarith)))
+    (hterminal : S.metric 0 = N.normalizedMetric)
+    (hmetric : ∀ t ∈ Ico (-θ) 0, S.metric t = localPullMetric
       (scaleMetric N.scale N.scale_pos (G (s + t / N.scale))) Φ hΦ)
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
       (hl : j.succ ≤ Fin.last H.eventCount),
@@ -100,7 +98,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (Z : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
       Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZ : ∀ b v x, Z b v x = iteratedDerivWithin b
-      (fun t => metricTensorField (S.base.metric t) x -
+      (fun t => metricTensorField (S.metric t) x -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x)
       (Icc (-1 : ℝ) 0) v.1)
@@ -112,7 +110,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     (Zd : (b : ℕ) → (v : Icc (-θ) 0) →
       Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZd : ∀ b v x, Zd b v x = iteratedDerivWithin b
-      (fun t => metricTensorField (S.base.metric t) x -
+      (fun t => metricTensorField (S.metric t) x -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x)
       (Icc (-θ) 0) v.1)
@@ -125,7 +123,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
       ((H.appendEvent E.incoming.lt E hinit).event (Fin.last H.eventCount)).terminal.metric δ k,
       HEq N' N ∧ ∃ D : IncomingBackwardNeckDeep (H.appendEvent E.incoming.lt E hinit)
         (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹) θ,
-        D.metric = S.base.metric := by
+        D.metric = S.metric := by
   let J := H.appendEvent E.incoming.lt E hinit
   let r := Real.sqrt N.scale⁻¹
   have hrsq : r ^ 2 = N.scale⁻¹ := Real.sq_sqrt (inv_nonneg.mpr N.scale_pos.le)
@@ -214,8 +212,8 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
       (htlo : J.time j.castSucc ≤ J.time (Fin.last H.eventCount).succ + r ^ 2 * v)
       (hthi : J.time (Fin.last H.eventCount).succ + r ^ 2 * v < J.time j.succ)
       (x : neckBuffer δ) (V W : TangentSpace NeckCylinderModel x) :
-      (S.base.metric v).inner x V W = (r ^ 2)⁻¹ *
-        ((J.event j).incoming.flow.base.metric
+      (S.metric v).inner x V W = (r ^ 2)⁻¹ *
+        ((J.event j).incoming.flow.metric
           (J.time (Fin.last H.eventCount).succ + r ^ 2 * v)).inner
           (castStageMap (hstage j).symm (baseChart j hfj) x)
           (mfderiv NeckCylinderModel ThreeModel
@@ -255,7 +253,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
         (s + v / N.scale) x V W
       exact hm.trans (congrArg (N.scale * ·) hc.symm)
   change ∃ D : IncomingBackwardNeckDeep J (Fin.last H.eventCount) N' r θ,
-    D.metric = S.base.metric
+    D.metric = S.metric
   refine ⟨{
     radius_pos := Real.sqrt_pos.mpr hinvpos
     left_nonneg := by erw [htime, hrsq]; exact (H.time_nonneg first).trans hstart1
@@ -263,7 +261,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     stageChart_smooth := ?_
     terminal_chart := ?_
     crossing := ?_
-    metric := S.base.metric
+    metric := S.metric
     terminal_metric := hterminal.trans ?_
     metric_on_slab := ?_
     timeDifferenceJet := Z

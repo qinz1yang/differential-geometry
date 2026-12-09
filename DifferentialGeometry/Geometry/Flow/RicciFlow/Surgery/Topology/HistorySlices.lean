@@ -77,7 +77,7 @@ theorem restrict_stageMetric (a : Icc (0 : ℝ) H.horizon)
     change H.time (H.activeStage a) ≤ τ ∧ τ ≤ a.1 at hτ
     change HEq
       ((if h : H.time (H.activeStage a) < a.1 then
-        (H.closedPrefixAt a h).flow.base.metric
+        (H.closedPrefixAt a h).flow.metric
       else fun _ => H.initialMetric (H.activeStage a)) τ)
       (H.stageMetric (H.activeStage a) τ)
     split_ifs with h
@@ -184,12 +184,12 @@ theorem exists_uniform_stage_window_protection (K : ℝ) :
   have hδ : 0 < τ * r ^ 2 := mul_pos hτ (sq_pos_of_pos hr)
   have hbirth : birth < (t : ℝ) := by linarith [hage, hδ]
   let S := (H.closedPrefixAt t hbirth).flow
-  have hS : IsSolutionOn S := (H.closedPrefixAt t hbirth).equation
-  have hmetric (v : ℝ) : S.base.metric v = H.stageMetric k v :=
+  have hS : IsSolutionOn S _ := (H.closedPrefixAt t hbirth).equation
+  have hmetric (v : ℝ) : S.metric v = H.stageMetric k v :=
     H.closedPrefixAt_metric t hbirth v
   have hRm' : ∀ u ∈ Icc ((t : ℝ) - τ * r ^ 2) t.val,
-      ∀ x ∈ riemannianClosedBallOf (S.base.metric t) p (3 * r),
-        normSq0S (S.base.metric u) x 4 (metricRm04At (S.base.metric u) x) ≤ K / r ^ 4 := by
+      ∀ x ∈ riemannianClosedBallOf (S.metric t) p (3 * r),
+        normSq0S (S.metric u) x 4 (metricRm04At (S.metric u) x) ≤ K / r ^ 4 := by
     intro u hu x hx
     rw [hmetric t] at hx
     rw [hmetric u]

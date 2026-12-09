@@ -112,7 +112,7 @@ noncomputable def toFiniteSurgeryHistory (E : MetricCutCapEvent M Q 0 s) :
     · exact absurd hij (by decide)
   time_zero := rfl
   stage := Fin.cases M (fun _ => Q)
-  initialMetric := Fin.cases (E.incoming.flow.base.metric 0) (fun _ => E.outputMetric)
+  initialMetric := Fin.cases (E.incoming.flow.metric 0) (fun _ => E.outputMetric)
   event := fun i => Fin.cases E (fun j => Fin.elim0 j) i
   event_initial := by
     intro i

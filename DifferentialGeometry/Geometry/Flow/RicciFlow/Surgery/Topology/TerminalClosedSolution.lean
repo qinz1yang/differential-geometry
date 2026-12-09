@@ -66,31 +66,29 @@ theorem TerminalLimitMetric.extendedMetric_restrictOpen_hasDerivAt
 
 def TerminalLimitMetric.closedSolution
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c : ℝ} (hcs : c ≤ s) : SolutionOn (I := ThreeModel) (M := W)
-      (RealTimeInterval.closed c s hcs) where
-  base := { metric := fun t => (L.extendedMetric t).restrictOpen W }
+  : SolutionFamily (I := ThreeModel) (M := W) :=
+  { metric := fun t => (L.extendedMetric t).restrictOpen W }
 
 @[simp] theorem TerminalLimitMetric.closedSolution_metric
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c : ℝ} (hcs : c ≤ s) (t : ℝ) :
-    (L.closedSolution W hcs).base.metric t = (L.extendedMetric t).restrictOpen W := rfl
+    (t : ℝ) :
+    (L.closedSolution W).metric t = (L.extendedMetric t).restrictOpen W := rfl
 
 theorem TerminalLimitMetric.closedSolution_before
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c : ℝ} (hcs : c ≤ s) {t : ℝ} (ht : t < s) :
-    (L.closedSolution W hcs).base.metric t =
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).restrictOpen W := by
+    {t : ℝ} (ht : t < s) :
+    (L.closedSolution W).metric t =
+      ((G.flow.metric t).restrictOpen G.terminalRegularOpen).restrictOpen W := by
   rw [L.closedSolution_metric, L.extendedMetric_before ht]
 
 theorem TerminalLimitMetric.closedSolution_terminal
-    (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c : ℝ} (hcs : c ≤ s) :
-    (L.closedSolution W hcs).base.metric s = L.metric.restrictOpen W := by
+    (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen) :
+    (L.closedSolution W).metric s = L.metric.restrictOpen W := by
   rw [L.closedSolution_metric, L.extendedMetric_terminal]
 
 theorem TerminalLimitMetric.closedSolution_isSolutionOn
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c : ℝ} (hac : a ≤ c) (hcs : c < s) : IsSolutionOn (L.closedSolution W hcs.le) := by
+    {c : ℝ} (hac : a ≤ c) (hcs : c < s) : IsSolutionOn (L.closedSolution W) (RealTimeInterval.closed c s hcs.le) := by
   apply isSolutionOn_of_joint_metric (RealTimeInterval.closed c s hcs.le)
     (uniqueDiffOn_Icc hcs) (fun t => (L.extendedMetric t).restrictOpen W)
     (L.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs)
@@ -105,7 +103,7 @@ theorem TerminalLimitMetric.extendedMetric_restrictOpen_hasDerivWithinAt
     HasDerivWithinAt (fun u => ((L.extendedMetric u).restrictOpen W).inner x v w)
       (-2 * ricciTensor ((L.extendedMetric t).restrictOpen W) x v w) (Icc c s) t := by
   rw [← metricRicciAt_apply_eq_ricciTensor]
-  exact metric_inner_hasDerivWithinAt_on_closed_interval (L.closedSolution W hcs.le)
+  exact metric_inner_hasDerivWithinAt_on_closed_interval (L.closedSolution W)
     (L.closedSolution_isSolutionOn W hac hcs) hcs Subset.rfl Subset.rfl ht x v w
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
@@ -128,9 +126,10 @@ theorem TerminalLimitMetric.closedSolution_chartGram_spatial_fderiv_continuousOn
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
     {c : ℝ} (hac : a ≤ c) (hcs : c < s) (p : W) :
     ContinuousOn (fun z : ℝ × ThreeSpace => fderiv ℝ
-      (fun y : ThreeSpace => chartGramOp (I := ThreeModel) (L.closedSolution W hcs.le).family p (z.1, y)) z.2)
+      (fun y : ThreeSpace => chartGramOp (I := ThreeModel)
+        ((L.closedSolution W).family (RealTimeInterval.closed c s hcs.le)) p (z.1, y)) z.2)
       (Icc c s ×ˢ interior (extChartAt ThreeModel p).target) := by
-  exact (L.closedSolution W hcs.le).chartGram_spatial_fderiv_continuousOn_of_joint_metric
+  exact (L.closedSolution W).chartGram_spatial_fderiv_continuousOn_of_joint_metric
     (Icc c s) (L.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs) p
 
 theorem TerminalLimitMetric.closedSolution_scalarOnE_spatial_fderiv_continuousOn
@@ -138,9 +137,9 @@ theorem TerminalLimitMetric.closedSolution_scalarOnE_spatial_fderiv_continuousOn
     {c : ℝ} (hac : a ≤ c) (hcs : c < s) (p : W) :
     ContinuousOn (fun z : ℝ × ThreeSpace => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) p
-        ((L.closedSolution W hcs.le).scalar z.1)) z.2)
+        ((L.closedSolution W).scalar z.1)) z.2)
       (Icc c s ×ˢ interior (extChartAt ThreeModel p).target) := by
-  exact (L.closedSolution W hcs.le).scalarOnE_spatial_fderiv_continuousOn_of_joint_metric
+  exact (L.closedSolution W).scalarOnE_spatial_fderiv_continuousOn_of_joint_metric
     (Icc c s) (L.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs) p
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

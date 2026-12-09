@@ -29,18 +29,18 @@ private theorem exists_compact_ricci_flow_at_zero
     ∃ (d : ℝ) (hd : 0 < d),
       ∃ Q : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen 0 d hd),
-        Q.solution.base.metric 0 = g₀ ∧
+        Q.solution.metric 0 = g₀ ∧
         (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico 0 d, ∀ x : M,
-          normSq0S (Q.solution.base.metric t) x 4
-            (metricRm04At (Q.solution.base.metric t) x) ≤ C) ∧
+          normSq0S (Q.solution.metric t) x 4
+            (metricRm04At (Q.solution.metric t) x) ≤ C) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-          (fun p : ℝ × M => (⟨p.2, (Q.solution.base.metric p.1).inner p.2⟩ :
+          (fun p : ℝ × M => (⟨p.2, (Q.solution.metric p.1).inner p.2⟩ :
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
               (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
           (Ico 0 d ×ˢ (Set.univ : Set M)) ∧
         (∀ t ∈ Ico 0 d, ∀ x : M, ∀ v w : TangentSpace I x,
-          HasDerivWithinAt (fun r => (Q.solution.base.metric r).inner x v w)
-            (-2 * ricciTensor (Q.solution.base.metric t) x v w) (Ici 0) t) := by
+          HasDerivWithinAt (fun r => (Q.solution.metric r).inner x v w)
+            (-2 * ricciTensor (Q.solution.metric t) x v w) (Ici 0) t) := by
   obtain ⟨T, hT, g, hinit, hjoint, hpde⟩ := ricci_flow_short_time_existence g₀
   obtain ⟨d, hd, hdT⟩ := exists_between hT
   have hgram (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :=
@@ -70,23 +70,23 @@ private theorem exists_compact_ricci_flow_from_time
     ∃ (d : ℝ) (hsd : s < d),
       ∃ Q : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen s d hsd),
-        Q.solution.base.metric s = g₀ ∧
+        Q.solution.metric s = g₀ ∧
         (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ x : M,
-          normSq0S (Q.solution.base.metric t) x 4
-            (metricRm04At (Q.solution.base.metric t) x) ≤ C) ∧
+          normSq0S (Q.solution.metric t) x 4
+            (metricRm04At (Q.solution.metric t) x) ≤ C) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-          (fun p : ℝ × M => (⟨p.2, (Q.solution.base.metric p.1).inner p.2⟩ :
+          (fun p : ℝ × M => (⟨p.2, (Q.solution.metric p.1).inner p.2⟩ :
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
               (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
           (Ico s d ×ˢ (Set.univ : Set M)) ∧
         (∀ t ∈ Ico s d, ∀ x : M, ∀ v w : TangentSpace I x,
-          HasDerivWithinAt (fun r => (Q.solution.base.metric r).inner x v w)
-            (-2 * ricciTensor (Q.solution.base.metric t) x v w) (Ici s) t) := by
+          HasDerivWithinAt (fun r => (Q.solution.metric r).inner x v w)
+            (-2 * ricciTensor (Q.solution.metric t) x v w) (Ici s) t) := by
   obtain ⟨d, hd, P, hinit, ⟨C, hC, hbound⟩, hjoint, hpde⟩ :=
     exists_compact_ricci_flow_at_zero g₀
   have hsd : s < s + d := by linarith
   let D := RealTimeInterval.closedOpen s (s + d) hsd
-  let S : SolutionOn (I := I) (M := M) D := (P.solution.timeShift (-s)).timeRestrict D
+  let S : SolutionFamily (I := I) (M := M) := P.solution.timeShift (-s)
   have hcar : D.carrier ⊆ ((RealTimeInterval.closedOpen 0 d hd).timeShift (-s)).carrier := by
     intro t ht
     change 0 ≤ t + -s ∧ t + -s < d
@@ -105,7 +105,7 @@ private theorem exists_compact_ricci_flow_from_time
     complete := fun t ht => P.complete (t + -s) (htranslate t ht)
     curvatureBound := fun t ht => ⟨C, hC, hbound (t + -s) (htranslate t ht)⟩ }
   refine ⟨s + d, hsd, Q, ?_, ⟨C, hC, ?_⟩, ?_, ?_⟩
-  · change P.solution.base.metric (s + -s) = g₀
+  · change P.solution.metric (s + -s) = g₀
     simpa only [add_neg_cancel] using hinit
   · intro t ht x
     exact hbound (t + -s) (htranslate t ht) x
@@ -119,8 +119,8 @@ private theorem exists_compact_ricci_flow_from_time
       (show Set.MapsTo (fun r : ℝ => r + -s) (Ici s) (Ici 0) from
         fun r hr => by change 0 ≤ r + -s; change s ≤ r at hr; linarith)
     change HasDerivWithinAt
-      (fun r => (P.solution.base.metric (r + -s)).inner x v w)
-      (-2 * ricciTensor (P.solution.base.metric (t + -s)) x v w) (Ici s) t
+      (fun r => (P.solution.metric (r + -s)).inner x v w)
+      (-2 * ricciTensor (P.solution.metric (t + -s)) x v w) (Ici s) t
     dsimp only [Function.comp_def, id_eq] at h
     rw [mul_one] at h
     exact h
@@ -138,18 +138,18 @@ theorem exists_completeBoundedCurvatureSolutionOn_from_time_of_compact
     ∃ (d : ℝ) (hsd : s < d),
       ∃ Q : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen s d hsd),
-        Q.solution.base.metric s = g₀ ∧
+        Q.solution.metric s = g₀ ∧
         (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ x : M,
-          normSq0S (Q.solution.base.metric t) x 4
-            (metricRm04At (Q.solution.base.metric t) x) ≤ C) ∧
+          normSq0S (Q.solution.metric t) x 4
+            (metricRm04At (Q.solution.metric t) x) ≤ C) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-          (fun p : ℝ × M => (⟨p.2, (Q.solution.base.metric p.1).inner p.2⟩ :
+          (fun p : ℝ × M => (⟨p.2, (Q.solution.metric p.1).inner p.2⟩ :
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
               (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
           (Ico s d ×ˢ (Set.univ : Set M)) ∧
         (∀ t ∈ Ico s d, ∀ x : M, ∀ v w : TangentSpace I x,
-          HasDerivWithinAt (fun r => (Q.solution.base.metric r).inner x v w)
-            (-2 * ricciTensor (Q.solution.base.metric t) x v w) (Ici s) t) := by
+          HasDerivWithinAt (fun r => (Q.solution.metric r).inner x v w)
+            (-2 * ricciTensor (Q.solution.metric t) x v w) (Ici s) t) := by
   by_cases hE : Module.finrank ℝ E = 0
   · let _ : Subsingleton E := Module.finrank_zero_iff.mp hE
     have hric : ∀ x (v w : TangentSpace I x), ricciTensor g₀ x v w = 0 := by
@@ -161,7 +161,7 @@ theorem exists_completeBoundedCurvatureSolutionOn_from_time_of_compact
     have hsd : s < s + 1 := by linarith
     let D := RealTimeInterval.closedOpen s (s + 1) hsd
     let Q : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D) := {
-      solution := SolutionOn.const g₀ D
+      solution := SolutionFamily.const g₀
       isSolution := isSolutionOn_const_of_ricciTensor_eq_zero g₀ hric D
       complete := fun _ _ => RiemannianMetricComplete.of_compact g₀
       curvatureBound := fun _ _ => ⟨0, le_rfl, fun x => by
@@ -191,23 +191,23 @@ theorem exists_completeBoundedCurvatureSolutionOn_from_time_of_compact
     obtain ⟨d, hsd, P, hinit, ⟨C, hC, hbound⟩, hjoint, hpde⟩ := exists_compact_ricci_flow_from_time k s
     let Q := P.pullback Φ
     refine ⟨d, hsd, Q, ?_, ⟨C, hC, ?_⟩, ?_, ?_⟩
-    · change Diffeomorph.pullbackMetricCross (P.solution.base.metric s) Φ = g₀
+    · change Diffeomorph.pullbackMetricCross (P.solution.metric s) Φ = g₀
       rw [hinit]
       exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g₀ e
     · intro t ht x
-      change normSq0S (Diffeomorph.pullbackMetricCross (P.solution.base.metric t) Φ) x 4
-        (metricRm04At (Diffeomorph.pullbackMetricCross (P.solution.base.metric t) Φ) x) ≤ C
+      change normSq0S (Diffeomorph.pullbackMetricCross (P.solution.metric t) Φ) x 4
+        (metricRm04At (Diffeomorph.pullbackMetricCross (P.solution.metric t) Φ) x) ≤ C
       rw [DifferentialGeometry.CheegerGromovCompactness.riemannNormSq_cross]
       exact hbound t ht (Φ x)
     · apply metricCLMSection_jointContMDiffOn_of_chartGram_on
-        Q.solution.base.metric (Ico s d)
-      exact chartGramMatrix_joint_contMDiffOn_of_pullback P.solution.base.metric (Ico s d)
-        hjoint Q.solution.base.metric Φ Φ.contMDiff
-        (fun t _ x v w => Diffeomorph.pullbackMetricCross_inner (P.solution.base.metric t) Φ x v w)
+        Q.solution.metric (Ico s d)
+      exact chartGramMatrix_joint_contMDiffOn_of_pullback P.solution.metric (Ico s d)
+        hjoint Q.solution.metric Φ Φ.contMDiff
+        (fun t _ x v w => Diffeomorph.pullbackMetricCross_inner (P.solution.metric t) Φ x v w)
     · intro t ht x v w
       change HasDerivWithinAt
-        (fun r => (Diffeomorph.pullbackMetricCross (P.solution.base.metric r) Φ).inner x v w)
-        (-2 * ricciTensor (Diffeomorph.pullbackMetricCross (P.solution.base.metric t) Φ) x v w)
+        (fun r => (Diffeomorph.pullbackMetricCross (P.solution.metric r) Φ).inner x v w)
+        (-2 * ricciTensor (Diffeomorph.pullbackMetricCross (P.solution.metric t) Φ) x v w)
         (Ici s) t
       simpa only [Diffeomorph.pullbackMetricCross_inner,
         DifferentialGeometry.CheegerGromovCompactness.ricciTensor_cross] using
@@ -218,18 +218,18 @@ theorem exists_completeBoundedCurvatureSolutionOn_of_compact
     ∃ (d : ℝ) (hd : 0 < d),
       ∃ Q : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen 0 d hd),
-        Q.solution.base.metric 0 = g₀ ∧
+        Q.solution.metric 0 = g₀ ∧
         (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico 0 d, ∀ x : M,
-          normSq0S (Q.solution.base.metric t) x 4
-            (metricRm04At (Q.solution.base.metric t) x) ≤ C) ∧
+          normSq0S (Q.solution.metric t) x 4
+            (metricRm04At (Q.solution.metric t) x) ≤ C) ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-          (fun p : ℝ × M => (⟨p.2, (Q.solution.base.metric p.1).inner p.2⟩ :
+          (fun p : ℝ × M => (⟨p.2, (Q.solution.metric p.1).inner p.2⟩ :
             TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
               (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
           (Ico 0 d ×ˢ (Set.univ : Set M)) ∧
         (∀ t ∈ Ico 0 d, ∀ x : M, ∀ v w : TangentSpace I x,
-          HasDerivWithinAt (fun r => (Q.solution.base.metric r).inner x v w)
-            (-2 * ricciTensor (Q.solution.base.metric t) x v w) (Ici 0) t) :=
+          HasDerivWithinAt (fun r => (Q.solution.metric r).inner x v w)
+            (-2 * ricciTensor (Q.solution.metric t) x v w) (Ici 0) t) :=
   exists_completeBoundedCurvatureSolutionOn_from_time_of_compact g₀ 0
 
 end DifferentialGeometry.RicciFlow

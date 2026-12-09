@@ -93,17 +93,17 @@ theorem enlarged_rm_bound_along_seed_trace
   exact henlarge s v yv r hr (hsize v hlv).1 (hsize v hlv).2 hseedv hvolv q hq'
 
 theorem smooth_path_first_exit_scaled (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {a b K τ r : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hr : 0 < r)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (htime : b - a ≤ τ * r ^ 2) (hτ : Real.exp (9 * K * τ) < 2)
     (γ : ℝ → P.Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Icc (0 : ℝ) 1))
-    (hlen : metricPathELength (S.base.metric b) γ 0 1 ≤ ENNReal.ofReal (3 * r))
-    (hRm : ∀ t ∈ Icc a b, ∀ x ∈ riemannianBallOf (S.base.metric t) (γ 0) (20 * r),
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K / r ^ 2) :
+    (hlen : metricPathELength (S.metric b) γ 0 1 ≤ ENNReal.ofReal (3 * r))
+    (hRm : ∀ t ∈ Icc a b, ∀ x ∈ riemannianBallOf (S.metric t) (γ 0) (20 * r),
+      Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K / r ^ 2) :
     ∀ t ∈ Icc a b, ∀ s ∈ Icc (0 : ℝ) 1,
-      γ s ∈ riemannianBallOf (S.base.metric t) (γ 0) (20 * r) ∧
-      Real.sqrt (normSq0S (S.base.metric t) (γ s) 4 (S.base.rm04 t (γ s))) ≤ K / r ^ 2 := by
+      γ s ∈ riemannianBallOf (S.metric t) (γ 0) (20 * r) ∧
+      Real.sqrt (normSq0S (S.metric t) (γ s) 4 (S.rm04 t (γ s))) ≤ K / r ^ 2 := by
   have hroom : Real.exp (9 * (K / r ^ 2) * (b - a)) * (3 * r) < 20 * r := by
     have he : 9 * (K / r ^ 2) * (b - a) ≤ 9 * K * τ := by
       have heq : 9 * (K / r ^ 2) * (τ * r ^ 2) = 9 * K * τ := by

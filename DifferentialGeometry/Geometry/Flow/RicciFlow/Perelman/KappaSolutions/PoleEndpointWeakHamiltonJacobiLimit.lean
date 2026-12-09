@@ -97,8 +97,8 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy⟩
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy⟩
   let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
     (volume : Measure ℝ)
   let C : Set (E × ℝ) := K ×ˢ Icc a' c'
@@ -185,7 +185,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     have hscalarEq (z : E × ℝ) :
         ((Y).term (phi (co.φ (rho k)))).S.scalar (1 - z.2)
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) = S k z := by
-      change metricScalarAt (((Y).term (phi (co.φ (rho k)))).S.base.metric (1 - z.2))
+      change metricScalarAt (((Y).term (phi (co.φ (rho k)))).S.metric (1 - z.2))
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) = _
       rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
       have ht : 1 - z.2 - 1 = -z.2 := by ring

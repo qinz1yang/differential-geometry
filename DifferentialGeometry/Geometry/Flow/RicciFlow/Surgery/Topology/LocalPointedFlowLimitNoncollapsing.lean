@@ -38,9 +38,8 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)}
     {T : ℝ} (hT : 0 < T) (τ c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (hcτ : ∀ k, c k < τ k)
     (hcT : ∀ k, c k < T) (hcmono : Monotone c) (hcex : ∀ s < T, ∃ k, s < c k)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     {κ : ℝ} (hκ : 0 < κ) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop)
     (hnc : ∀ k : ℕ, ∀ σ ∈ Icc (-c k) 0, σ < 0 → ∀ᶠ n in atTop, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ radii n → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -57,8 +56,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
+    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
     (hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -67,8 +65,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
           (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     {time : (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩).FlowTime}
-    (B : FlowMetricBall ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) time)
+    (B : FlowMetricBall ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) time)
     (hB : B.IsParabolicallyRmControlled) (htime : (time : ℝ) < 0) :
     B.IsKappaNoncollapsed (κ / 250) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -105,9 +102,8 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
   have htk : t ∈ Icc (-c k) 0 := ⟨by linarith only [hk, hr2], ht0⟩
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
-      IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))
-          (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))) ∧
+      IsSolutionOn ({ metric := h k (f (ψ i)) } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)) ∧
       r / 5 ≤ radii (f (ψ i)) ∧
       ∀ z : W k (f (ψ i)),
         ∀ r' : ℝ, 0 < r' → r' ≤ radii (f (ψ i)) →
@@ -158,21 +154,19 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     linarith only [hmin1]
   have ha0 : a ≤ 0 := by linarith only [hac, hc k]
   let Da := RealTimeInterval.closed a 0 ha0
-  let Sw : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V k) Da := fun i =>
-    (({ base.metric := h k (f (m i)) } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
-      (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))).localPullback
-      (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).timeRestrict Da
-  have hSw : ∀ i, IsSolutionOn (Sw i) := fun i =>
+  let Sw : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V k) := fun i =>
+    (({ metric := h k (f (m i)) } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))).localPullback
+      (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)))
+  have hSw : ∀ i, IsSolutionOn (Sw i) Da := fun i =>
     isSolutionOn_timeRestrict (((hi₀ _ (hm i)).2.1).localPullback _ _)
       (fun s hs => ⟨haτ.trans hs.1, hs.2⟩) (fun s hs => ⟨haτ.trans_lt hs.1, hs.2⟩)
-  let Glim : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) Da :=
-    ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)).timeRestrict Da
-  have hGlim : IsSolutionOn Glim :=
+  let Glim : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) :=
+    ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
+  have hGlim : IsSolutionOn Glim Da :=
     isSolutionOn_timeRestrict hG (fun s hs => ⟨haT.trans_le hs.1, hs.2⟩)
       (fun s hs => ⟨haT.trans hs.1, hs.2⟩)
   have hpair : ∀ i s, ∀ x : V k, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-      ((Sw i).base.metric s).inner x v w =
+      ((Sw i).metric s).inner x v w =
         (h k (f (m i)) s).inner (E i x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) w) := by
     intro i s x v w
@@ -184,8 +178,8 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     rfl
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ q : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-c k) 0,
-        metricDerivNormSupOn K q ((Sw i).base.metric s)
-          ((Glim.base.metric s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < e := by
+        metricDerivNormSupOn K q ((Sw i).metric s)
+          ((Glim.metric s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < e := by
     intro K hK q e he
     obtain ⟨j₀, hj⟩ := hconv k K hK q e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
@@ -223,9 +217,8 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClos
     {h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)}
     {T : ℝ} (hT : 0 < T) (τ c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (hcτ : ∀ k, c k < τ k)
     (hcT : ∀ k, c k < T) (hcmono : Monotone c) (hcex : ∀ s < T, ∃ k, s < c k)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     {κ : ℝ} (hκ : 0 < κ) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop)
     (hnc : ∀ k : ℕ, ∀ σ ∈ Icc (-c k) 0, σ < 0 → ∀ᶠ n in atTop, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ radii n → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
@@ -242,8 +235,7 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClos
     (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
       ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
     {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
+    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
     (hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
@@ -252,9 +244,8 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClos
           (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
     (ρ : ℝ) (hρ : 0 < ρ) :
-    ParabolicallyKappaNoncollapsedBelowScale ({ base.metric := G } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) (κ / 250) ρ := by
+    ParabolicallyKappaNoncollapsedBelowScale ({ metric := G } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) (κ / 250) ρ := by
   refine parabolicallyKappaNoncollapsedBelowScale_of_forall_time_lt hG ?_ hρ
     (T := 0) (fun _ hs => hs.2) fun time B htime _ hB =>
       isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt hT τ c hc hcτ hcT hcmono

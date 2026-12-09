@@ -34,8 +34,8 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-theorem phiAlmostNonnegative_mono {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D} {W W' : Set ℝ} {phi : ℝ → ℝ}
+theorem phiAlmostNonnegative_mono {P : OrientedThreeStage.{u}}
+    {S : SolutionFamily (I := ThreeModel) (M := P.Carrier)} {W W' : Set ℝ} {phi : ℝ → ℝ}
     (h : Perelman.PhiAlmostNonnegative S W phi) (hW : W' ⊆ W) :
     Perelman.PhiAlmostNonnegative S W' phi :=
   fun t ht x => h t (hW ht) x

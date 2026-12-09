@@ -28,10 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [ConnectedSpace M]
 
 theorem surfaceFlow_maximal_time_eq (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
-    (hscal : ∀ x, 0 < S.scalar 0 x) (hmax : isMaximalAtTerminalTime (I := I) hTm S) :
-    Tm = surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) := by
-  set Tst := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
+    (hscal : ∀ x, 0 < S.scalar 0 x) (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm) :
+    Tm = surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) := by
+  set Tst := surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
   have hle : Tm ≤ Tst := surfaceFlow_le_extinctionTime hTm S hS hdim hscal
   refine le_antisymm hle (not_lt.mp fun hlt => hmax ?_)
   obtain ⟨C, hC⟩ := surfaceFlow_normalized_scalar_upper hdim S hS hscal
@@ -48,12 +48,12 @@ theorem surfaceFlow_maximal_time_eq (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
 theorem exists_maximal_surfaceFlow (hdim : Module.finrank ℝ E = 2)
     (g0 : SmoothRiemannianMetric I M) (hscal : ∀ x, 0 < metricScalarAt g0 x) :
     ∃ Tm : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 Tm,
-      isMaximalAtTerminalTime (I := I) P.time_pos P.S ∧
+      isMaximalAtTerminalTime (I := I) P.S 0 Tm ∧
         Tm = surfaceArea g0 / totalScalarCurvature g0 := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   have hscalP : ∀ {T : ℝ} (P : FlowTo (I := I) (M := M) g0 T), ∀ x, 0 < P.S.scalar 0 x := by
     intro T P x
-    change 0 < metricScalarAt (P.S.family.metric 0) x
+    change 0 < metricScalarAt (P.S.metric 0) x
     rw [P.start]
     exact hscal x
   have hbdd : BddAbove {T : ℝ | Nonempty (FlowTo (I := I) (M := M) g0 T)} := by
@@ -89,17 +89,17 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace MM2 N] [IsManifold 𝓘(
 
 theorem exists_isometryInvariant_roundMetric_of_a5
     (ha5 : ∀ {Tm : ℝ} (hTm : 0 < Tm)
-      (S : SolutionOn (I := surfaceModel) (M := N) (RealTimeInterval.closedOpen 0 Tm hTm)),
-      IsSolutionOn S → (∀ x, 0 < S.scalar 0 x) →
-      isMaximalAtTerminalTime (I := surfaceModel) hTm S →
+      (S : SolutionFamily (I := surfaceModel) (M := N)),
+      IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm) → (∀ x, 0 < S.scalar 0 x) →
+      isMaximalAtTerminalTime (I := surfaceModel) S 0 Tm →
       (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
           metricCovDerivNorm q
             (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-              (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
+              (S.metric t)) (S.metric 0) z ≤ C) ∧
         ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace surfaceModel x),
-          c * (S.family.metric 0).inner x v v ≤
+          c * (S.metric 0).inner x v v ≤
             (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
-              (S.family.metric t)).inner x v v) ∧
+              (S.metric t)).inner x v v) ∧
       ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
         |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ)
     (h : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (hscal : ∀ y, 0 < metricScalarAt h y) :
@@ -118,7 +118,7 @@ theorem exists_isometryInvariant_roundMetric_of_a5
   obtain ⟨Tm, P, hmax, -⟩ := exists_maximal_surfaceFlow (I := surfaceModel) hdim _ hscal'
   have hscalP : ∀ x, 0 < P.S.scalar 0 x := by
     intro x
-    change 0 < metricScalarAt (P.S.family.metric 0) x
+    change 0 < metricScalarAt (P.S.metric 0) x
     rw [P.start]
     exact hscal' x
   obtain ⟨hfixed, hdecay⟩ := ha5 P.time_pos P.S P.isSolution hscalP hmax
@@ -126,19 +126,19 @@ theorem exists_isometryInvariant_roundMetric_of_a5
     surfaceFlow_limit_round_of_a5 hdim P.time_pos P.S hfixed hdecay
   let Φ := toSurfaceModel N
   let g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, MM2) N := fun t =>
-    Diffeomorph.pullbackMetricCross (P.S.family.metric t) Φ
+    Diffeomorph.pullbackMetricCross (P.S.metric t) Φ
   have hinner : ∀ t x (u v : TangentSpace 𝓘(ℝ, MM2) x), (g t).inner x u v =
-      (P.S.family.metric t).inner (Φ x) (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x u)
+      (P.S.metric t).inner (Φ x) (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x u)
         (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x v) := fun t x u v =>
     Diffeomorph.pullbackMetricCross_inner _ _ x u v
   have hg0 : g 0 = h := by
-    change Diffeomorph.pullbackMetricCross (P.S.family.metric 0) Φ = h
+    change Diffeomorph.pullbackMetricCross (P.S.metric 0) Φ = h
     rw [P.start]
     exact pullback_toSurfaceModel_metric h
   have hjoint' := metricCLMSection_jointContMDiffOn_of_chartGram_on
-    (fun t => P.S.family.metric t) (Ico 0 Tm) P.joint
+    (fun t => P.S.metric t) (Ico 0 Tm) P.joint
   have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on g (Ico 0 Tm)
-    (fun x₀ i j => chartGramMatrix_joint_contMDiffOn_of_pullback (fun t => P.S.family.metric t)
+    (fun x₀ i j => chartGramMatrix_joint_contMDiffOn_of_pullback (fun t => P.S.metric t)
       (Ico 0 Tm) hjoint' g Φ Φ.contMDiff (fun t _ x u v => hinner t x u v) x₀ i j)
   have hpde : ∀ t ∈ Ico 0 Tm, ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, MM2) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w)
@@ -146,7 +146,7 @@ theorem exists_isometryInvariant_roundMetric_of_a5
     intro t ht x v w
     have hp := P.pde t ht (Φ x) (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x v)
       (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x w)
-    have hric : ricciTensor (g t) x v w = ricciTensor (P.S.family.metric t) (Φ x)
+    have hric : ricciTensor (g t) x v w = ricciTensor (P.S.metric t) (Φ x)
         (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x v) (mfderiv 𝓘(ℝ, MM2) surfaceModel Φ x w) :=
       ricciTensor_cross _ Φ x v w
     rw [hric]

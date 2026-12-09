@@ -139,19 +139,19 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
     have hPoint : HEq y z := (overlapCastPoint_heq hStage y).symm
     let f := fun u => metricScalarAt (R.history.toHistory.stageMetric j u) y
     let gK := fun u => metricScalarAt
-      ((W.oldNative.toHistory.event iK).incoming.flow.base.metric u) z
+      ((W.oldNative.toHistory.event iK).incoming.flow.metric u) z
     have hMetric (u : ℝ)
         (hu : u ∈ Ioo (R.history.time j) (R.history.toHistory.stageEndTime j)) :
         HEq (R.history.toHistory.stageMetric j u)
-          ((W.oldNative.toHistory.event iK).incoming.flow.base.metric (u - L.shift)) := by
+          ((W.oldNative.toHistory.event iK).incoming.flow.metric (u - L.shift)) := by
       have hPrefix := hPresent.incomingMetric_heq u
         (by simpa only [hjFull, R.history.toHistory.stageEndTime_castSucc] using
           (show u ∈ Ico (R.history.time j) (R.history.toHistory.stageEndTime j) from
             ⟨hu.1.le, hu.2⟩))
       have hAff := L.affine.incoming_metric_heq i u
       change HEq
-        ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.base.metric u)
-        ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hAff
+        ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.metric u)
+        ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hAff
       rw [hiOld] at hAff
       have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.incoming_metric_heq_of_retainedCoreEvent_heq
         (W.oldNativeRawPrefix.stage_eq i.castSucc)
@@ -159,10 +159,10 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
         (W.oldNativeRawPrefix.time_eq i.castSucc)
         (W.oldNativeRawPrefix.time_eq i.succ)
         (W.oldNativeRawPrefix.event_heq i) (u - L.shift)
-      change HEq ((W.oldNative.toHistory.event iK).incoming.flow.base.metric (u - L.shift))
-        ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hRaw
+      change HEq ((W.oldNative.toHistory.event iK).incoming.flow.metric (u - L.shift))
+        ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hRaw
       have hFull : HEq (R.history.toHistory.stageMetric j u)
-          ((R.history.toHistory.event iFull).incoming.flow.base.metric u) := by
+          ((R.history.toHistory.event iFull).incoming.flow.metric u) := by
         rw [hjFull, ObservedHistory.stageMetric_castSucc_apply]
       exact hFull.trans (hPrefix.trans (hAff.trans hRaw.symm))
     have hGerm : f =ᶠ[𝓝 s] (fun u => gK (u - L.shift)) := by

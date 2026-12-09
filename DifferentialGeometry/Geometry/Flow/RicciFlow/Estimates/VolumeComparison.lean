@@ -32,29 +32,28 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
     {D : RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b k : ℝ} (hab : a ≤ b)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D) {a b k : ℝ} (hab : a ≤ b)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     {A : Set M} (hA : MeasurableSet A)
     (hRic : ∀ t ∈ Icc a b, ∀ x ∈ A, ∀ v : TangentSpace I x,
-      -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
-    riemannianVolumeMeasure I M (S.base.metric b) A ≤
+      -k * (S.metric t).inner x v v ≤ ricciTensor (S.metric t) x v v) :
+    riemannianVolumeMeasure I M (S.metric b) A ≤
       ENNReal.ofReal (Real.exp ((Module.finrank ℝ E : ℝ) * k * (b - a))) *
-        riemannianVolumeMeasure I M (S.base.metric a) A := by
+        riemannianVolumeMeasure I M (S.metric a) A := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hinner : ∀ x ∈ A, ∀ v : TangentSpace I x,
-      (S.base.metric b).inner x v v ≤
-        Real.exp (2 * k * (b - a)) * (S.base.metric a).inner x v v :=
+      (S.metric b).inner x v v ≤
+        Real.exp (2 * k * (b - a)) * (S.metric a).inner x v v :=
     fun x hx v =>
       DifferentialGeometry.RicciFlow.metric_inner_le_exp_mul_of_ricci_lower_bound
         (I := I) (M := M) S hS hab hcar hreg x v
         (fun t ht => by
-          simpa only [DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
-            DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
+          simpa only [DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
             metricRicciAt_apply_eq_ricciTensor] using
             hRic t (Ioo_subset_Icc_self ht) x hx v)
   have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    (I := I) (M := M) (S.base.metric a) (S.base.metric b)
+    (I := I) (M := M) (S.metric a) (S.metric b)
     (Real.exp_pos (2 * k * (b - a))) hA hinner
   have hroot : Real.sqrt ((Real.exp (2 * k * (b - a))) ^ Module.finrank ℝ E) =
       Real.exp ((Module.finrank ℝ E : ℝ) * k * (b - a)) := by

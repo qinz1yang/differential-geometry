@@ -56,12 +56,13 @@ theorem strongCanonicalWitnesses_of_supply (Hp : AnalyticSurgeryProfile F δ) (h
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time) := h
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time) := h
 
 theorem modelConstraints_of_profile (Hp : AnalyticSurgeryProfile F δ) (h : hasModelConstraints Hp εProf.{u}) :
     Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧

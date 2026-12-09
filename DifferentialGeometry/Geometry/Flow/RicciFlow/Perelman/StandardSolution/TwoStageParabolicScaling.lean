@@ -51,15 +51,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem parabolicFamily_twoStage_metric
+theorem parabolicSolution_twoStage_metric
     (G : SolutionFamily (I := I) (M := M))
     {tau0 Q : ℝ} (htau0 : 0 < tau0) (hQ : 0 < Q) (t u : ℝ) :
-    (parabolicFamily (parabolicFamily G 0 tau0⁻¹ (inv_pos.mpr htau0))
+    (parabolicSolution (parabolicSolution G 0 tau0⁻¹ (inv_pos.mpr htau0))
       (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)).metric u =
         scaleMetric Q hQ (G.metric (t + u / Q)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  simp only [parabolicFamily, scaleMetric_inner]
+  simp only [parabolicSolution, scaleMetric_inner]
   rw [parabolicTime_initialScalar htau0 hQ]
   change (tau0 * Q) * (tau0⁻¹ * (G.metric (t + u / Q)).inner x v w) =
     Q * (G.metric (t + u / Q)).inner x v w
@@ -69,10 +69,10 @@ variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [BoundarylessManifold I M] in
-theorem metricScalarAt_parabolicFamily_initial
+theorem metricScalarAt_parabolicSolution_initial
     (G : SolutionFamily (I := I) (M := M))
     {tau0 : ℝ} (htau0 : 0 < tau0) (t : ℝ) (x : M) :
-    metricScalarAt ((parabolicFamily G 0 tau0⁻¹ (inv_pos.mpr htau0)).metric (t / tau0)) x =
+    metricScalarAt ((parabolicSolution G 0 tau0⁻¹ (inv_pos.mpr htau0)).metric (t / tau0)) x =
       tau0 * metricScalarAt (G.metric t) x := by
   have htime : parabolicTime 0 tau0⁻¹ (t / tau0) = t := by
     simp [parabolicTime, div_inv_eq_mul, htau0.ne']
@@ -88,8 +88,8 @@ theorem PartialStandardSolution.twoStage_parabolic_normalization
     (x : EuclideanSpace ℝ (Fin 3)) :
     let Q := metricScalarAt (S.metric t) x
     let hQ : 0 < Q := lt_of_lt_of_le zero_lt_one (S.one_le_scalar t ht x)
-    let G₁ := parabolicFamily S.toSolutionOn.base 0 tau0⁻¹ (inv_pos.mpr htau0)
-    let G₂ := parabolicFamily G₁ (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)
+    let G₁ := parabolicSolution S.toSolutionOn 0 tau0⁻¹ (inv_pos.mpr htau0)
+    let G₂ := parabolicSolution G₁ (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)
     1 ≤ t / tau0 ∧
       metricScalarAt (G₁.metric (t / tau0)) x = tau0 * Q ∧
       metricScalarAt (G₂.metric 0) x = 1 ∧
@@ -98,12 +98,12 @@ theorem PartialStandardSolution.twoStage_parabolic_normalization
           G₂.metric u = scaleMetric Q hQ (S.metric (t + u / Q)) := by
   let Q := metricScalarAt (S.metric t) x
   have hQ : 0 < Q := lt_of_lt_of_le zero_lt_one (S.one_le_scalar t ht x)
-  let G₁ := parabolicFamily S.toSolutionOn.base 0 tau0⁻¹ (inv_pos.mpr htau0)
-  let G₂ := parabolicFamily G₁ (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)
+  let G₁ := parabolicSolution S.toSolutionOn 0 tau0⁻¹ (inv_pos.mpr htau0)
+  let G₂ := parabolicSolution G₁ (t / tau0) (tau0 * Q) (mul_pos htau0 hQ)
   have hmetric (u : ℝ) : G₂.metric u = scaleMetric Q hQ (S.metric (t + u / Q)) :=
-    parabolicFamily_twoStage_metric S.toSolutionOn.base htau0 hQ t u
+    parabolicSolution_twoStage_metric S.toSolutionOn htau0 hQ t u
   refine ⟨(le_div_iff₀ htau0).mpr (by simpa using htau0t), ?_, ?_, ?_⟩
-  · exact metricScalarAt_parabolicFamily_initial S.toSolutionOn.base htau0 t x
+  · exact metricScalarAt_parabolicSolution_initial S.toSolutionOn htau0 t x
   · have hmetric0 : G₂.metric 0 = scaleMetric Q hQ (S.metric t) := by
       simpa only [zero_div, add_zero] using hmetric 0
     change metricScalarAt (G₂.metric 0) x = 1

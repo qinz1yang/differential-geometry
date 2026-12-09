@@ -39,7 +39,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t p htr
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
-  have hterminal : S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U :=
+  have hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U :=
     hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t)
   have hmemU : ∀ y, riemannianEDistOf (H.stageMetric (H.activeStage t) t) p y <
       ENNReal.ofReal (2 * s) → y ∈ U := by
@@ -59,7 +59,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
       _ ≤ ENNReal.ofReal s + ENNReal.ofReal (s / 2) := add_le_add hq.le hy
       _ = ENNReal.ofReal (s + s / 2) := (ENNReal.ofReal_add hs.le hR.le).symm
       _ < ENNReal.ofReal (2 * s) := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
-  have hcpt : IsCompact (riemannianClosedBallOf (S.base.metric t) qU (s / 2)) := by
+  have hcpt : IsCompact (riemannianClosedBallOf (S.metric t) qU (s / 2)) := by
     rw [hterminal]
     exact DifferentialGeometry.Geometry.Metric.isCompact_riemannianClosedBallOf_restrictOpen
       _ U qU (s / 2)
@@ -76,8 +76,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
     intro u hu
     exact ⟨by rw [ha]; linarith [hu.1], hu.2⟩
   have hcurv : ∀ u ∈ Icc (t.val - τ * s ^ 2 / 2) t.val,
-      ∀ y ∈ riemannianClosedBallOf (S.base.metric t) qU (s / 2),
-        curvDerivNormSq 0 (S.base.metric u) y ≤ (C₀ / s ^ 2) ^ 2 := by
+      ∀ y ∈ riemannianClosedBallOf (S.metric t) qU (s / 2),
+        curvDerivNormSq 0 (S.metric u) y ≤ (C₀ / s ^ 2) ^ 2 := by
     intro u hu y _
     rw [FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
     exact hRm u (hcarrier hu) y

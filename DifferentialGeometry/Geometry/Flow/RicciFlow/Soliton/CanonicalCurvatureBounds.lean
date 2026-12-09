@@ -115,13 +115,13 @@ theorem canonicalSolutionOn_riemannNormSq_le
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
     (sigma : ℝ) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma)
-    (D : RealTimeInterval) {c K : ℝ} (hc : 0 < 1 - sigma * c) (hK : 0 ≤ K)
+    {c K : ℝ} (hc : 0 < 1 - sigma * c) (hK : 0 ≤ K)
     (hbound : ∀ x : M, Tensor0SBundle.normSq0S g x 4 (metricRm04At g x) ≤ K)
     {t : ℝ} (ht : t ∈ Icc 0 c) (x : M) :
     Tensor0SBundle.normSq0S
-        ((canonicalSolutionOn g f sigma hcomplete hsol D).base.metric t) x 4
+        ((canonicalSolutionOn g f sigma hcomplete hsol).metric t) x 4
         (metricRm04At
-          ((canonicalSolutionOn g f sigma hcomplete hsol D).base.metric t) x) ≤
+          ((canonicalSolutionOn g f sigma hcomplete hsol).metric t) x) ≤
       K / (min 1 (1 - sigma * c)) ^ 2 :=
   canonicalMetricFamily_riemannNormSq_le g f sigma hcomplete hsol hc hK hbound ht x
 

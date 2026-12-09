@@ -327,7 +327,7 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v))
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v))
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)
     (hy : 0 < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y)
     (hr : (Cgrad : ℝ) * r *
@@ -341,7 +341,7 @@ theorem scalar_le_four_mul_max_on_ball_of_gradient_bound (t : Icc (0 : ℝ) H.to
   rw [hi]
   intro y hy hr x hx
   rw [ObservedHistory.stageMetric_castSucc_apply] at hy hr hx ⊢
-  have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.base.metric t) y r :=
+  have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.metric t) y r :=
     le_of_lt (α := ENNReal) hx
   exact (H.toHistory.event i).incoming.scalar_le_four_mul_max_of_gradient_bound_at_time hgrad hy
     hr hx'
@@ -367,7 +367,7 @@ theorem isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace_of
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v))
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v))
     (htrace : ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y
         (c / Real.sqrt
           (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y)),

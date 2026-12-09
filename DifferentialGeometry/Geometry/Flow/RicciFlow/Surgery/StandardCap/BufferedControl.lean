@@ -125,7 +125,7 @@ structure AdmissibleDatum (c : CapClass) where
 def ProtectedSurvives {c : CapClass} (D : AdmissibleDatum.{u} c) (a : ℝ)
     (i : Fin D.history.eventCount) : Prop :=
   Nonempty (BackwardRealization
-    (fun u => (D.history.event i).incoming.flow.base.metric u) (D.history.time i.succ) (a / 4))
+    (fun u => (D.history.event i).incoming.flow.metric u) (D.history.time i.succ) (a / 4))
 
 def IsLossEvent {c : CapClass} (D : AdmissibleDatum.{u} c) (a : ℝ)
     (i : Fin D.history.eventCount) : Prop :=
@@ -191,9 +191,9 @@ def isOldTubeInput (d : OldData) : Prop :=
           P.delta t ≤ dOld →
           H.time i.castSucc + (H.time i.succ - H.time i.castSucc) / 3 ≤ t →
           t ≤ H.time i.castSucc + 2 * (H.time i.succ - H.time i.castSucc) / 3 →
-          metricScalarAt ((H.event i).incoming.flow.base.metric t) x ≤ ρ →
+          metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ ρ →
           Nonempty (BackwardRealization
-            (fun u => (H.event i).incoming.flow.base.metric u) t s)
+            (fun u => (H.event i).incoming.flow.metric u) t s)
 
 theorem nonempty_oldData : Nonempty OldData :=
   ⟨{ horizon := 1, horizon_pos := one_pos
@@ -252,9 +252,9 @@ def isOldTubeInputWithoutCutoff (d : OldData) : Prop :=
           (x : (H.stage i.castSucc).Carrier),
           H.time i.castSucc + (H.time i.succ - H.time i.castSucc) / 3 ≤ t →
           t ≤ H.time i.castSucc + 2 * (H.time i.succ - H.time i.castSucc) / 3 →
-          metricScalarAt ((H.event i).incoming.flow.base.metric t) x ≤ ρ →
+          metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ ρ →
           Nonempty (BackwardRealization
-            (fun u => (H.event i).incoming.flow.base.metric u) t s)
+            (fun u => (H.event i).incoming.flow.metric u) t s)
 
 theorem isOldTubeInput_of_withoutCutoff {d : OldData}
     (h : isOldTubeInputWithoutCutoff.{u} d) : isOldTubeInput.{u} d := by

@@ -45,7 +45,7 @@ structure ShiSelfCoupledCutoff
           (fun _ y => chi y) t x)
 
 def ShiInitialDistanceCutoff.toSelfCoupledCutoff
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T r₁ r₂ A B Dcoef : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta) :
     ShiSelfCoupledCutoff (I := I) (flowG (I := I) S) T A B Dcoef Theta where

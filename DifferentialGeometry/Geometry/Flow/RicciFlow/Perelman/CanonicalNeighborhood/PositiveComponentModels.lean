@@ -117,16 +117,16 @@ theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeSpaceModel) (M := M))
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)
     (e : Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)
     (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
     (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
-      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y
+      (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
       (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M)
-        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y)) :
-    Nonempty (CanonicalAlternative S eps C x t Set.univ) :=
+        (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    Nonempty (CanonicalAlternative S D eps C x t Set.univ) :=
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
     (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
 

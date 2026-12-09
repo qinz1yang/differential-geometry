@@ -21,15 +21,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem solution_metric_eq_of_eqOn_Ioo
     {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (S₂ : SolutionOn (I := I) (M := M) D₂)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂)
+    (S₁ : SolutionFamily (I := I) (M := M))
+    (S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hslab₁ : Set.Icc a b ⊆ D₁.carrier)
     (hslab₂ : Set.Icc a b ⊆ D₂.carrier)
-    (heq : ∀ t ∈ Set.Ioo a b, S₁.base.metric t = S₂.base.metric t) :
-    S₁.base.metric b = S₂.base.metric b := by
-  have hin : (S₁.base.metric b).inner = (S₂.base.metric b).inner := by
+    (heq : ∀ t ∈ Set.Ioo a b, S₁.metric t = S₂.metric t) :
+    S₁.metric b = S₂.metric b := by
+  have hin : (S₁.metric b).inner = (S₂.metric b).inner := by
     funext x
     ext v w
     have hnear₁ : D₁.carrier ∈ 𝓝[<] b :=
@@ -40,15 +40,15 @@ theorem solution_metric_eq_of_eqOn_Ioo
       (hslab₁ ⟨hab.le, le_rfl⟩)).mono_of_mem_nhdsWithin hnear₁
     have h₂ := ((hS₂.smoothMetric.coeff_cont x v w) b
       (hslab₂ ⟨hab.le, le_rfl⟩)).mono_of_mem_nhdsWithin hnear₂
-    have hev : (fun t => (S₁.base.metric t).inner x v w) =ᶠ[𝓝[Set.Iio b] b]
-        (fun t => (S₂.base.metric t).inner x v w) := by
+    have hev : (fun t => (S₁.metric t).inner x v w) =ᶠ[𝓝[Set.Iio b] b]
+        (fun t => (S₂.metric t).inner x v w) := by
       filter_upwards [Ioo_mem_nhdsLT hab] with t ht
       rw [heq t ht]
-    have h₁' : Tendsto (fun t => (S₂.base.metric t).inner x v w)
-        (𝓝[Set.Iio b] b) (𝓝 ((S₁.base.metric b).inner x v w)) := h₁.congr' hev
+    have h₁' : Tendsto (fun t => (S₂.metric t).inner x v w)
+        (𝓝[Set.Iio b] b) (𝓝 ((S₁.metric b).inner x v w)) := h₁.congr' hev
     exact tendsto_nhds_unique h₁' h₂
-  generalize S₁.base.metric b = g₁ at hin ⊢
-  generalize S₂.base.metric b = g₂ at hin ⊢
+  generalize S₁.metric b = g₁ at hin ⊢
+  generalize S₂.metric b = g₂ at hin ⊢
   cases g₁
   cases g₂
   cases hin
@@ -56,14 +56,14 @@ theorem solution_metric_eq_of_eqOn_Ioo
 
 theorem solution_metric_eqOn_Icc_of_eqOn_Ico
     {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (S₂ : SolutionOn (I := I) (M := M) D₂)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂)
+    (S₁ : SolutionFamily (I := I) (M := M))
+    (S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hslab₁ : Icc a b ⊆ D₁.carrier)
     (hslab₂ : Icc a b ⊆ D₂.carrier)
-    (heq : EqOn S₁.base.metric S₂.base.metric (Ico a b)) :
-    EqOn S₁.base.metric S₂.base.metric (Icc a b) := by
+    (heq : EqOn S₁.metric S₂.metric (Ico a b)) :
+    EqOn S₁.metric S₂.metric (Icc a b) := by
   intro t ht
   rcases ht.2.eq_or_lt with htb | htb
   · subst t

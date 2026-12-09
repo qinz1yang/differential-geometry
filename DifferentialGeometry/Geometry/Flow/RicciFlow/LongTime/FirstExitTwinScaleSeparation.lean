@@ -36,7 +36,7 @@ theorem hceil_of_firstExit_extendAt_sepT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     (hC2 : 0 ≤ C2') (hr : 0 < r)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
     (Kh : ℕ → ObservedHistory.{u})
@@ -138,7 +138,7 @@ theorem hceilQ_of_firstExit_sepT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : 
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     (hC2 : 0 ≤ C2') (hr : 0 < r)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
     (Kh : ℕ → ObservedHistory.{u})
@@ -242,7 +242,7 @@ theorem depthExtendable_of_lateHamiltonIvey
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -500,7 +500,7 @@ theorem exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

@@ -19,10 +19,10 @@ universe u
 theorem ObservedHistory.phiAlmostNonnegative_rescale {Phi : ℝ → ℝ}
     (hphi : ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X],
-        ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := X) D)
+        ∀ (S : SolutionFamily (I := ThreeModel) (M := X))
           (W : Set ℝ) (a : ℝ → ℝ),
           (∀ t ∈ W, 1 ≤ a t) →
-          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.base.metric t) (a t) x) →
+          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.metric t) (a t) x) →
           Perelman.PhiAlmostNonnegative S W Phi)
     (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c) {pF : CutoffParameters}
     (recordsF : ∀ i, GeometricCutoffRecord H i pF) {a₀ : ℝ} (ha₀ : 0 < a₀)
@@ -47,10 +47,10 @@ theorem ObservedHistory.phiAlmostNonnegative_rescale {Phi : ℝ → ℝ}
     (fun x => by rw [hinit]; exact (hstage x).1)
     (fun x => by
       change -3 / (a₀ + H.time i.castSucc) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x
+        metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) x
       rw [hinit]
       exact (hstage x).2)
-  refine hphi _ _ ((H.event i).incoming.rescale c hc).flow _ (fun t => a₀ / c + t) ?_ ?_
+  refine hphi _ ((H.event i).incoming.rescale c hc).flow _ (fun t => a₀ / c + t) ?_ ?_
   · intro t ht
     have h1 : T₀ ≤ t := ht.2
     have h2 : 0 < a₀ / c := div_pos ha₀ hc
@@ -114,7 +114,7 @@ theorem exists_rescaled_history_extension_pinching :
             Ici T₀) Phi) ∧
       ∀ {s : ℝ} (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
-        G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) →
       ∀ (T₀ : ℝ), 1 ≤ T₀ →
         Perelman.PhiAlmostNonnegative (G.rescale c hc).flow
@@ -148,10 +148,10 @@ theorem exists_rescaled_history_extension_pinching :
       (fun x => by rw [hinit]; exact (hstage x).1)
       (fun x => by
         change -3 / (a₀ + K.time (Fin.last K.eventCount)) ≤
-          metricScalarAt (G.flow.base.metric (K.time (Fin.last K.eventCount))) x
+          metricScalarAt (G.flow.metric (K.time (Fin.last K.eventCount))) x
         rw [hinit]
         exact (hstage x).2)
-    refine hphi _ _ (G.rescale c hc).flow _ (fun t => a₀ / c + t) ?_ ?_
+    refine hphi _ (G.rescale c hc).flow _ (fun t => a₀ / c + t) ?_ ?_
     · intro t ht
       have hlo : T₀ ≤ t := ht.2
       have hpos : 0 < a₀ / c := div_pos ha₀ hc

@@ -64,7 +64,7 @@ theorem HalfLineMetricConvergenceData.isSolutionOn
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
     (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular) :
-    IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
+    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (X.D) := by
   apply HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz (htgt := htgt)
     Phi co hcarrier hregular
   intro n K hK p

@@ -31,9 +31,9 @@ local instance instMeasurableSpaceSpanDefs : MeasurableSpace M := borel M
 private local instance instBorelSpaceSpanDefs : BorelSpace M := ⟨rfl⟩
 
 noncomputable def flowW
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t theta : Real) (v : M → Real) : Real :=
-  let g := S.family.metric t
+  let g := S.metric t
   let f := perelmanPotential (Module.finrank Real E) theta v
   wFunctional (riemannianVolumeMeasure (I := I) (M := M) g)
     (Module.finrank Real E) theta (S.scalar t)

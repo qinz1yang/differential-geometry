@@ -83,10 +83,10 @@ theorem scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball
 private theorem scalar_le_on_ball_extendHorizon_of_final_slab
     (H : RetainedCoreHistory.{u}) {t : ℝ} (hT : H.horizon ≤ t)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (y : (H.stage (Fin.last H.eventCount)).Carrier) {ρ M : ℝ}
-    (hball : ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y ρ, S.flow.scalar t z ≤ M)
+    (hball : ∀ z ∈ riemannianBallOf (S.flow.metric t) y ρ, S.flow.scalar t z ≤ M)
     (tt : Icc (0 : ℝ) (H.extendHorizon t hT S hS).toHistory.horizon) (htt : (tt : ℝ) = t)
     (k : Fin (H.eventCount + 1)) (hk : k = Fin.last H.eventCount)
     (y' : ((H.extendHorizon t hT S hS).toHistory.stage k).Carrier) (hy : HEq y' y) :
@@ -105,14 +105,14 @@ theorem exists_scalar_le_along_backward_traces_of_slab_window
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
           ∃ W : Geometry.Neck.SpatialCanonicalWitness
-              (S.flow.base.metric t) ε C1 C2 x,
+              (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →

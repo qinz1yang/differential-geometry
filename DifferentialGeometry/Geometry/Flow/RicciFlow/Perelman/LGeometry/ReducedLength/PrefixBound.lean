@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem redLength_squareRootReparametrization_le_of_action_eq_lCost
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (alpha : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) (x y : M)
     {s tau : ℝ} (hs : 0 < s) (hst : s ≤ tau)
     (hstart : alpha 0 = x) (hend : alpha (Real.sqrt tau) = y)

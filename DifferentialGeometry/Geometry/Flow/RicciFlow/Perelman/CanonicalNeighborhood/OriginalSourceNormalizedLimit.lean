@@ -108,16 +108,15 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M)
-                      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                    (∀ n, IsSolutionOn (S n)) ∧
-                    (∀ n t, (S n).base.metric t =
+                    ∃ S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M),
+                    (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-(c / 6)) 0 (by linarith))) ∧
+                    (∀ n t, (S n).metric t =
                       scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hq n)
-                        ((X.term (H.subseq (j (psi n)))).S.base.metric
+                        ((X.term (H.subseq (j (psi n)))).S.metric
                           (t / metricScalarAt H.metric (ray.point (d (N + n)))))) ∧
-                    (∀ n, (S n).base.metric 0 = (Y.obj n).metric) ∧
+                    (∀ n, (S n).metric 0 = (Y.obj n).metric) ∧
                     (∀ n, ∀ t ∈ Icc (-(c / 6)) 0,
-                      RiemannianMetricComplete ((S n).base.metric t)) ∧
+                      RiemannianMetricComplete ((S n).metric t)) ∧
                     (∀ n, |(S n).scalar 0 (Y.obj n).basepoint - 1| < 1 / ((n : ℝ) + 2)) ∧
                     (∀ n, ∀ y : (Y.obj n).M, ∀ t ∈ Icc (-(c / 6)) 0,
                       y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
@@ -127,7 +126,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
@@ -162,28 +161,26 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
                                   (Y.obj (phi (k + offset))).basepoint y <
                                     ENNReal.ofReal (c / (2 * Real.sqrt 3))}) ∧
                             ∃ hVU : V ≤ U,
-                              ∃ T : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-                                (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                              (∀ k, IsSolutionOn (T k)) ∧
+                              ∃ T : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V),
+                              (∀ k, IsSolutionOn (T k) (RealTimeInterval.closed (-(c / 6)) 0 (by linarith))) ∧
                               (∀ k t (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
-                                ((T k).base.metric t).inner z v w =
-                                  ((S (phi (k + offset))).base.metric t).inner (f k z)
+                                ((T k).metric t).inner z v w =
+                                  ((S (phi (k + offset))).metric t).inner (f k z)
                                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z w)) ∧
-                              (∀ k, (T k).base.metric 0 =
+                              (∀ k, (T k).metric 0 =
                                 (G (k + offset)).restrictOpenOfSubset hVU) ∧
                               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                                 StrictMono (fun k => H.subseq (j (psi (phi (rho k + offset))))) ∧
                                 ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V,
                                   g 0 = gQ.restrictOpen V ∧
-                                  IsSolutionOn ({ base.metric := g } : SolutionOn
-                                    (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-                                    (RealTimeInterval.closed (-(c / 24)) 0 (by linarith))) ∧
+                                  IsSolutionOn ({ metric := g } : SolutionFamily
+                                    (I := Topology.Manifold.ThreeSpaceModel) (M := V)) (RealTimeInterval.closed (-(c / 24)) 0 (by linarith)) ∧
                                   (∀ hqV : q ∈ V, metricScalarAt (g 0) ⟨q, hqV⟩ = 1) ∧
                                   (∀ t ∈ Icc (-(c / 24)) 0, SecLower (g t) 0 univ) ∧
                                   ∀ K : Set V, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ,
                                     0 < epsilon → ∃ k0 : ℕ, ∀ k ≥ k0,
                                       ∀ t ∈ Icc (-(c / 24)) 0,
-                                        metricDerivNormSupOn K p ((T (rho k)).base.metric t)
+                                        metricDerivNormSupOn K p ((T (rho k)).metric t)
                                           (g t) (gQ.restrictOpen V) < epsilon := by
   classical
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -226,26 +223,26 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   have hVsource : ∀ k, (V : Set Q) ⊆ (f k).source :=
     fun k _ hz => (hf k).1 (subset_closure (hVU hz))
   have hscalar (k : ℕ) (t : ℝ) (z : V) :
-      metricScalarAt ((T (rho k)).base.metric t) z =
-        metricScalarAt ((S (nseq k)).base.metric t) (f (rho k) z) :=
+      metricScalarAt ((T (rho k)).metric t) z =
+        metricScalarAt ((S (nseq k)).metric t) (f (rho k) z) :=
     metricScalarAt_eq_of_partialDiffeomorph_restriction (f (rho k)) V
-      (hVsource (rho k)) ((T (rho k)).base.metric t) ((S (nseq k)).base.metric t)
+      (hVsource (rho k)) ((T (rho k)).metric t) ((S (nseq k)).metric t)
       (hTmetric (rho k) t) z
   have hslice (t : ℝ) (ht : t ∈ Icc (-(c / 24)) 0) :
-      MetricCInfConvergenceOnCompacts (fun k => (T (rho k)).base.metric t)
+      MetricCInfConvergenceOnCompacts (fun k => (T (rho k)).metric t)
         (g t) (gQ.restrictOpen V) := by
     intro K hK p epsilon hepsilon
     obtain ⟨k0, hk0⟩ := hconv K hK p epsilon hepsilon
     exact ⟨k0, fun k hk => hk0 k hk t ht⟩
   have hnormalized : metricScalarAt (g 0) ⟨q, hqV⟩ = 1 := by
     have hlim := metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
-      (fun k => (T (rho k)).base.metric 0) (g 0) (gQ.restrictOpen V)
+      (fun k => (T (rho k)).metric 0) (g 0) (gQ.restrictOpen V)
       (hslice 0 ⟨neg_nonpos.mpr (div_nonneg hc.le (by norm_num)), le_rfl⟩) ⟨q, hqV⟩
     have herr : Tendsto (fun k => 1 / ((nseq k : ℝ) + 2)) atTop (𝓝 0) := by
       simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp
         (tendsto_atTop_add_const_right atTop 2
           (tendsto_natCast_atTop_atTop.comp hnseq.tendsto_atTop))
-    have hone : Tendsto (fun k => metricScalarAt ((T (rho k)).base.metric 0) ⟨q, hqV⟩)
+    have hone : Tendsto (fun k => metricScalarAt ((T (rho k)).metric 0) ⟨q, hqV⟩)
         atTop (𝓝 1) := by
       apply Metric.tendsto_atTop.mpr
       intro epsilon hepsilon
@@ -257,7 +254,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   have hsec : ∀ t ∈ Icc (-(c / 24)) 0, SecLower (g t) 0 univ := by
     intro t ht
     apply secLower_zero_of_metricCInf_admissible_pinching
-      (fun k => (T (rho k)).base.metric t) (g t) (gQ.restrictOpen V)
+      (fun k => (T (rho k)).metric t) (g t) (gQ.restrictOpen V)
       (hslice t ht) hPhi A hA hescape
     filter_upwards [(X.depth_tendsto.comp hJ.tendsto_atTop).eventually_ge_atTop (-t)]
       with k hk
@@ -276,16 +273,16 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
           le_mul_of_one_le_left (X.depth_pos (J k)).le (by norm_num)
         exact (neg_le_neg htwodepth).trans (by simpa only [neg_neg] using neg_le_neg hk)
       exact ⟨hdepth.trans htdiv, div_nonpos_of_nonpos_of_nonneg ht.2 hq.le⟩
-    have hpin : curvatureOperatorLowerBoundAt ((S (nseq k)).base.metric t) (f (rho k) z)
-        (metricAlgebraicCurvatureTensorAt ((S (nseq k)).base.metric t) (f (rho k) z))
+    have hpin : curvatureOperatorLowerBoundAt ((S (nseq k)).metric t) (f (rho k) z)
+        (metricAlgebraicCurvatureTensorAt ((S (nseq k)).metric t) (f (rho k) z))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (A k) Phi
-          (metricScalarAt ((S (nseq k)).base.metric t) (f (rho k) z))) := by
+          (metricScalarAt ((S (nseq k)).metric t) (f (rho k) z))) := by
       rw [hmetric (nseq k) t]
       exact X.curvatureOperatorLowerBoundAt_scaleMetric (J k) hq t htime (f (rho k) z)
     rw [hscalar k t z]
     exact curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
-      (f (rho k)) V (hVsource (rho k)) ((T (rho k)).base.metric t)
-      ((S (nseq k)).base.metric t) (hTmetric (rho k) t) z _ hpin
+      (f (rho k)) V (hVsource (rho k)) ((T (rho k)).metric t)
+      ((S (nseq k)).metric t) (hTmetric (rho k) t) z _ hpin
   refine ⟨psi, hpsi, horiginal, S, hS, hmetric, hmetric0, hcomplete, hcenter,
     hcurv, hderiv, hinj, ?_⟩
   refine ⟨phi, hphi, horiginal', Q, top, charts, hman, hT2, hsecond, ?_⟩

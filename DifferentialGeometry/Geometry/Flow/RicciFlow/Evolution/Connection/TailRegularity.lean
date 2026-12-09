@@ -34,21 +34,20 @@ theorem tailChristoffel
     {Idx : Type} [Fintype Idx]
     {u : Set M}
     {alpha t₀ omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (hαt₀ : alpha < t₀) (ht₀ω : t₀ < omega)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
     (hu : IsOpen u) :
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       ChristoffelEvolutionEquationInFrameOn (I := I)
-        (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω))
+        (S) (RealTimeInterval.closedOpen t₀ omega ht₀ω)
         (localFrameInv (E := E) (I := I)
-          (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω)) frame hframe)
+          (S) frame hframe)
         frame hframe1
         (fun (t : Real) (x : M) (d a b : Idx) => ricciCovDerivCompInFrame (I := I)
-          (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω))
+          (S)
           frame t x d a b) := by
   classical
   let hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u :=
@@ -58,19 +57,19 @@ theorem tailChristoffel
         (by decide : (1 : WithTop ℕ∞) ≤ ∞) }
   refine ⟨hframe1, ?_⟩
   let D' := RealTimeInterval.closedOpen t₀ omega ht₀ω
-  let S' := S.timeRestrict D'
-  have hS' : IsSolutionOn (I := I) S' := by
+  let S' := S
+  have hS' : IsSolutionOn (I := I) S' D' := by
     simpa [S', D'] using isSolutionOn_tailRestrict (I := I) hS hαt₀ ht₀ω
   have htime :
       MetricFrameTimeRegularityInFrameOnLocal
-        (I := I) S'
+        (I := I) S' D'
         (localFrameInv (E := E) (I := I) S' frame hframe)
-        (localFrameInvDt (E := E) (I := I) S' frame hframe) frame u := by
+        (localFrameInvDt (E := E) (I := I) S' D' frame hframe) frame u := by
     simpa [S', D'] using tailFrameTimeRegularity (I := I) hS hαt₀ ht₀ω frame hframe
   have hSmooth : ∀ a b : Idx, ∀ t, t ∈ D'.regular -> ∀ x : M, x ∈ u ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
         (fun p : Real × M =>
-          (S'.family.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) (t, x) := by
+          (S'.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) (t, x) := by
     intro a b t ht x hx
     have hcomp := hS'.smoothMetric.frameCompSmooth (Idx := Idx) frame hframe a b
     have hmem : (t, x) ∈ D'.regular ×ˢ u := ⟨ht, hx⟩
@@ -80,7 +79,7 @@ theorem tailChristoffel
     exact hat.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hFdiff : ∀ a b : Idx, ∀ s, s ∈ D'.carrier -> ∀ x : M, x ∈ u ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S'.family.metric s).inner y (frame a y) (frame b y)) x := by
+        (fun y : M => (S'.metric s).inner y (frame a y) (frame b y)) x := by
     intro a b s hs x hx
     have hsOld : s ∈ (RealTimeInterval.closedOpen alpha omega hαω).regular :=
       ⟨lt_of_lt_of_le hαt₀ hs.1, hs.2⟩
@@ -91,23 +90,23 @@ theorem tailChristoffel
     have hcomp :
         ContMDiffOn I 𝓘(Real, Real) ∞
           ((fun p : Real × M =>
-              (S.family.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) ∘
+              (S.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) ∘
             fun y : M => (s, y)) u :=
       (hS.smoothMetric.frameCompSmooth (Idx := Idx) frame hframe a b).comp hslice
         (fun y hy => ⟨hsOld, hy⟩)
     have hdiff := (hcomp.contMDiffAt (hu.mem_nhds hx)).mdifferentiableAt (by simp)
-    simpa [Function.comp_def, S', SolutionOn.timeRestrict, SolutionOn.family] using hdiff
+    simpa [Function.comp_def, S', SolutionFamily.family] using hdiff
   have hFtdiff : ∀ a b : Idx, ∀ t, t ∈ D'.regular -> ∀ x : M, x ∈ u ->
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => ricciCompInFrame (I := I) S' frame t y a b) x := by
     intro a b t _ht x hx
-    simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
-      DifferentialGeometry.Geometry.Curvature.ricciFrame_mdifferentiableAt (I := I) (g := S'.family.metric t)
+    simpa [ricciCompInFrame, SolutionFamily.ricciAt] using
+      DifferentialGeometry.Geometry.Curvature.ricciFrame_mdifferentiableAt (I := I) (g := S'.metric t)
         frame hframe hu hx a b
   simpa [S', D'] using
     christoffelEvolution_of_solution (I := I) (Idx := Idx) S' hS'
       (localFrameInv (E := E) (I := I) S' frame hframe)
-      (localFrameInvDt (E := E) (I := I) S' frame hframe)
+      (localFrameInvDt (E := E) (I := I) S' D' frame hframe)
       frame hframe1 hu htime hSmooth hFdiff hFtdiff
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -116,9 +115,8 @@ theorem tailChristoffelRegularized
     {Idx : Type} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0) (hT0Omega : t0 < omega)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
@@ -126,20 +124,20 @@ theorem tailChristoffelRegularized
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       MetricFrameSpacetimeRegularityInFrameOnLocal
           (I := I)
-          (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega))
+          (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
           (localFrameInv (E := E) (I := I)
-            (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega)) frame hframe)
+            (S) frame hframe)
           (localFrameInvDt (E := E) (I := I)
-            (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega)) frame hframe)
+            (S) (RealTimeInterval.closedOpen t0 omega hT0Omega) frame hframe)
           frame u ∧
         ChristoffelEvolutionEquationInFrameOn (I := I)
-          (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega))
+          (S) (RealTimeInterval.closedOpen t0 omega hT0Omega)
           (localFrameInv (E := E) (I := I)
-            (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega)) frame hframe)
+            (S) frame hframe)
           frame hframe1
           (fun (t : Real) (x : M) (d a b : Idx) =>
             ricciCovDerivCompInFrame (I := I)
-              (S.timeRestrict (RealTimeInterval.closedOpen t0 omega hT0Omega))
+              (S)
               frame t x d a b) := by
   obtain ⟨hframe1, hchr⟩ :=
     tailChristoffel (I := I) (Idx := Idx) hS hAlphaT0 hT0Omega frame hframe hu
@@ -152,9 +150,8 @@ theorem tailChrOrtho
     {Idx : Type} [Finite Idx] [DecidableEq Idx]
     {u : Set M}
     {alpha t₀ omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (hαt₀ : alpha < t₀) (ht₀ω : t₀ < omega)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
@@ -162,7 +159,7 @@ theorem tailChrOrtho
     (t : RealTimeInterval.RegularTime
       (RealTimeInterval.closedOpen t₀ omega ht₀ω))
     (horth : ∀ y : M, y ∈ u -> ∀ i j : Idx,
-      ((S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω)).base.metric
+      ((S).metric
           (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0) :
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
@@ -171,25 +168,24 @@ theorem tailChrOrtho
           HasDerivWithinAt
             (fun s : Real =>
               DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-                ((S.timeRestrict
-                  (RealTimeInterval.closedOpen t₀ omega ht₀ω)).family.connection s)
+                ((S).connection s)
                 frame hframe1 y i j k)
             (chrDt (t : Real) y i j k)
             (RealTimeInterval.closedOpen t₀ omega ht₀ω).carrier (t : Real)) ∧
         (∀ y : M, y ∈ u -> ∀ i j k : Idx,
           chrDt (t : Real) y i j k =
             -ricciCovDerivCompInFrame (I := I)
-                (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω))
+                (S)
                 frame (t : Real) y i j k
             -ricciCovDerivCompInFrame (I := I)
-                (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω))
+                (S)
                 frame (t : Real) y j i k
             +ricciCovDerivCompInFrame (I := I)
-                (S.timeRestrict (RealTimeInterval.closedOpen t₀ omega ht₀ω))
+                (S)
                 frame (t : Real) y k i j) := by
   classical
   let D' := RealTimeInterval.closedOpen t₀ omega ht₀ω
-  let S' := S.timeRestrict D'
+  let S' := S
   obtain ⟨hframe1, hgamma⟩ :=
     tailChristoffel (I := I) (Idx := Idx) hS hαt₀ ht₀ω frame hframe hu
   let gInv := localFrameInv (E := E) (I := I) S' frame hframe
@@ -210,7 +206,7 @@ theorem tailChrOrtho
           metricCompInFrame (I := I) S' frame (t : Real) y a b =
             if a = b then (1 : Real) else 0 := by
         intro a b
-        simpa only [metricCompInFrame, SolutionOn.family_metric, S', D'] using
+        simpa only [metricCompInFrame, SolutionFamily.family_metric, S', D'] using
           horth y hy a b
       simpa only [horth', mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
         Finset.mem_univ, ite_true] using hleft

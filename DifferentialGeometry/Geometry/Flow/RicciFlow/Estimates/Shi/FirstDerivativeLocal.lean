@@ -50,8 +50,8 @@ variable [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
 theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta)
     (hT : 0 < T) (ha : 32 ≤ a)
@@ -67,7 +67,7 @@ theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
         Theta t x ≤
           cn * Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           shiFirstDerivativeLocalBound (Module.finrank Real E) a T A B Dcoef cn /
             Real.sqrt t := by
@@ -156,8 +156,8 @@ theorem shiFirstDerivative_local_of_cutoff_of_positive_time_regular
   exact Real.sqrt_le_sqrt hkey
 
 theorem shiFirstDerivative_local_of_cutoff
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta)
     (hT : 0 < T) (ha : 32 ≤ a)
@@ -173,7 +173,7 @@ theorem shiFirstDerivative_local_of_cutoff
         Theta t x ≤
           cn * Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           shiFirstDerivativeLocalBound (Module.finrank Real E) a T A B Dcoef cn /
             Real.sqrt t :=
@@ -186,26 +186,25 @@ variable [SigmaCompactSpace M]
 
 theorem shiFirstDerivative_local_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a cn Ksec R r₁ r₂ Clap Cconn : Real} (p : M) {Theta : Real → M → Real}
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn) (hcn : 0 ≤ cn)
     (hThetaNonneg : ∀ t : Real, ∀ y : M, 0 ≤ Theta t y)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn Theta)
     (hTheta : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
@@ -213,7 +212,7 @@ theorem shiFirstDerivative_local_of_solution
         Theta t x ≤
           cn * Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           shiFirstDerivativeLocalConst (Module.finrank Real E) a T r₁ r₂ Clap Cconn cn /
             Real.sqrt t := by
@@ -236,7 +235,7 @@ theorem shiFirstDerivative_local_of_solution
       by_contra hns
       rw [cut.support_zero y hns] at hy
       exact lt_irrefl 0 hy
-    have hlt : riemannianEDistOf (I := I) (S.base.metric 0) p y <
+    have hlt : riemannianEDistOf (I := I) (S.metric 0) p y <
         ENNReal.ofReal r₂ := cut.support_subset_ball hsupp
     exact hlt.le.trans (ENNReal.ofReal_le_ofReal hr₂R)
   exact shiFirstDerivative_local_of_cutoff (I := I) S hS cut hT ha
@@ -248,26 +247,25 @@ theorem shiFirstDerivative_local_of_solution
 
 theorem exists_shiFirstDerivative_local_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     {T a cn Ksec R r₁ r₂ Clap Cconn : Real} (p : M) {Theta : Real → M → Real}
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn) (hcn : 0 ≤ cn)
     (hThetaNonneg : ∀ t : Real, ∀ y : M, 0 ≤ Theta t y)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn Theta)
     (hTheta : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
@@ -276,7 +274,7 @@ theorem exists_shiFirstDerivative_local_of_solution
           cn * Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
             C / Real.sqrt t :=
   ⟨shiFirstDerivativeLocalConst (Module.finrank Real E) a T r₁ r₂ Clap Cconn cn,
@@ -289,12 +287,12 @@ end CutoffProduction
 section Unnormalized
 
 theorem shiFirstDerivative_local_unnormalized_of_cutoff
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K a A B Dcoef cn r₁ r₂ : Real} {p : M} {Theta : Real → M → Real}
     (hK : 0 < K) (h0 : (0 : Real) ∈ D.carrier)
     (cut : ShiInitialDistanceCutoff (I := I)
-      (parabolicSolution (I := I) S 0 K hK h0) (K * T) p r₁ r₂ A B Dcoef Theta)
+      (parabolicSolution (I := I) S 0 K hK) (K * T) p r₁ r₂ A B Dcoef Theta)
     (hT : 0 < T) (ha : 32 ≤ a)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hD : 0 ≤ Dcoef) (hcn : 0 ≤ cn)
     (hreg : Set.Icc 0 T ⊆ D.regular)
@@ -302,15 +300,15 @@ theorem shiFirstDerivative_local_unnormalized_of_cutoff
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2)
     (hcont : ContinuousOn
       (fun q : Real × M => shiFirstBernsteinTimeQuantity (I := I)
-        (parabolicSolution (I := I) S 0 K hK h0) a q.1 q.2)
+        (parabolicSolution (I := I) S 0 K hK) a q.1 q.2)
       (spacetimeSlab (M := M) (K * T)))
     (hTheta : ∀ t ∈ Set.Ioc (0 : Real) (K * T), ∀ x : M, 0 < cut.chi x →
       ∃ s ∈ Set.Icc (0 : Real) t,
         Theta t x ≤ cn * Real.sqrt (s *
           nablaKRm04NormSqIntrinsic (I := I)
-            (parabolicSolution (I := I) S 0 K hK h0) 1 s x)) :
+            (parabolicSolution (I := I) S 0 K hK) 1 s x)) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤
           ENNReal.ofReal (r₁ / Real.sqrt K) →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤
           shiFirstDerivativeLocalBound (Module.finrank Real E) a (K * T)
@@ -333,32 +331,32 @@ theorem shiFirstDerivative_local_unnormalized_of_cutoff
       (parabolicInterval D 0 K h0).regular := fun s hs => hreg (hparaMem s hs)
   have hup : ∀ s ∈ Set.Icc (0 : Real) (K * T), ∀ y : M, 0 < cut.chi y →
       nablaKRm04NormSqIntrinsic (I := I)
-        (parabolicSolution (I := I) S 0 K hK h0) 0 s y ≤ 1 := by
+        (parabolicSolution (I := I) S 0 K hK) 0 s y ≤ 1 := by
     intro s hs y hy
     have hexp0 : (2 + 0 : Nat) = 2 := rfl
-    rw [parabolicNablaKRmNormSq (I := I) S 0 K hK h0 0 s y, hexp0]
+    rw [parabolicNablaKRmNormSq (I := I) S 0 K hK 0 s y, hexp0]
     have hb := hu (parabolicTime 0 K s) (hparaMem s hs) y hy
     have hid : ((K⁻¹ : Real) ^ 2) * K ^ 2 = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ hKne, one_pow]
     have hp2 : (0 : Real) < (K⁻¹ : Real) ^ 2 := pow_pos hKinv 2
     nlinarith [hb, hp2, hid]
   have hmain := shiFirstDerivative_local_of_cutoff (I := I)
-    (parabolicSolution (I := I) S 0 K hK h0)
+    (parabolicSolution (I := I) S 0 K hK)
     (parabolicSolution_isSolutionOn (I := I) S hS 0 K hK h0) cut
     hKT ha hA hB hD hcn hregp hup hcont hTheta
   intro t ht x hball
   have hKt : K * t ∈ Set.Ioc (0 : Real) (K * T) :=
     ⟨mul_pos hK ht.1, mul_le_mul_of_nonneg_left ht.2 hK.le⟩
-  have hmetric : (parabolicSolution (I := I) S 0 K hK h0).base.metric 0 =
-      scaleMetric (I := I) K hK (S.base.metric 0) := by
-    have h := congrFun (parabolicSolution_metric (I := I) S 0 K hK h0) 0
+  have hmetric : (parabolicSolution (I := I) S 0 K hK).metric 0 =
+      scaleMetric (I := I) K hK (S.metric 0) := by
+    have h := congrFun (parabolicSolution_metric (I := I) S 0 K hK) 0
     rw [h, parabolicTime_zero]
   have hball' : riemannianEDistOf (I := I)
-      ((parabolicSolution (I := I) S 0 K hK h0).base.metric 0) p x ≤
+      ((parabolicSolution (I := I) S 0 K hK).metric 0) p x ≤
         ENNReal.ofReal r₁ := by
-    rw [hmetric, edistOf_scale K hK (S.base.metric 0) p x]
+    rw [hmetric, edistOf_scale K hK (S.metric 0) p x]
     calc ENNReal.ofReal (Real.sqrt K) *
-          riemannianEDistOf (I := I) (S.base.metric 0) p x
+          riemannianEDistOf (I := I) (S.metric 0) p x
         ≤ ENNReal.ofReal (Real.sqrt K) *
             ENNReal.ofReal (r₁ / Real.sqrt K) := mul_le_mul' le_rfl hball
       _ = ENNReal.ofReal r₁ := by
@@ -371,7 +369,7 @@ theorem shiFirstDerivative_local_unnormalized_of_cutoff
     unfold parabolicTime
     field_simp
     ring
-  rw [parabolicNablaKRmNormSq (I := I) S 0 K hK h0 1 (K * t) x, hexp1, hptime] at hkey
+  rw [parabolicNablaKRmNormSq (I := I) S 0 K hK 1 (K * t) x, hexp1, hptime] at hkey
   have hv := nablaKRm04NormSqIntrinsic_nonneg (I := I) S 1 t x
   have hp3 : (0 : Real) < (K⁻¹ : Real) ^ 3 := pow_pos hKinv 3
   have hsplit : Real.sqrt ((K⁻¹ : Real) ^ 3 *

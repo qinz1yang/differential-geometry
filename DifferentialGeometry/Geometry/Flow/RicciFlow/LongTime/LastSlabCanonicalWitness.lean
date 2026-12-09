@@ -45,7 +45,7 @@ private theorem mem_ball_final_fs_P6M (K : RetainedCoreHistory.{u})
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v r : ℝ)
     (z yG : (K.stage (Fin.last K.eventCount)).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
-    (hy : HEq y yG) (h : z ∈ riemannianBallOf (G.flow.base.metric v) yG r) :
+    (hy : HEq y yG) (h : z ∈ riemannianBallOf (G.flow.metric v) yG r) :
     x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r := by
   subst hG
   subst hm
@@ -75,7 +75,7 @@ private theorem witness_final_fs_P6M (K : RetainedCoreHistory.{u})
     (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
     (h : ∃ W : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
+    ∃ W : SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
@@ -103,7 +103,7 @@ theorem tested_kappa_window (K : RetainedCoreHistory.{u})
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time (Fin.last K.eventCount) < τ →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) yG Rad,
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) yG Rad,
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
@@ -178,7 +178,7 @@ theorem hnc_window
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         ∀ (yy : (Bh.toHistory.stageAt tm).Carrier), HEq yy z →
         ∀ (b : ℝ), 0 < b → b ≤ ρnc n →
@@ -193,15 +193,15 @@ theorem hnc_window
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hsingle := (K n).tested_kappa_window (hfin n) (G n) (hG n) (htl n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n) hκ.le hn
-  have hU : ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+  have hU : ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
-      z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n) (max Rad 1 / Real.sqrt (R n)) := by
+      z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n) (max Rad 1 / Real.sqrt (R n)) := by
     intro z hz
     rw [← hRn n] at hz
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hz
   have hbridge := (K n).tested_noncollapse (hfin n) (a := t n - max B 1 / R n)
     (t := t n) (ρ := ρnc n)
-    (riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+    (riemannianBallOf ((G n).flow.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))))
     (fun τ haτ hτt hjτ _hτj z hz zz hzz b hb hbρ hball =>
       hsingle τ haτ hτt hjτ z (hU z hz) zz hzz b hb hbρ hball) ((K n).prefixAt_time_last _)
@@ -249,10 +249,10 @@ theorem exists_spatialCanonicalWitness_of_canonical_control_terminal {eps C1' C2
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z) :
     ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       4 * R n < (G n).flow.scalar (t n) x →
-        ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) eps C1' C2' x,
+        ∃ W : SpatialCanonicalWitness ((G n).flow.metric (t n)) eps C1' C2' x,
           W.capTubeHasNeckChart eps := by
   intro Rad
   filter_upwards [hL.eventually_ge_atTop (max Rad 1)] with n hLn
@@ -333,7 +333,7 @@ theorem hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
       t n - B / (G n).flow.scalar (t n) (yG n) ≤ v →
@@ -341,7 +341,7 @@ theorem hgrad {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2 : 0 ≤ C2')
       ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w) := by
+            Real.sqrt (((G n).flow.metric v).inner x w w) := by
   intro Rad B
   filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]

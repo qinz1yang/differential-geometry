@@ -38,16 +38,16 @@ theorem ancientKappaThree_exists_ascr_normalized_sequence {kappa : ℝ}
     (hnoncompact : NoncompactSpace F.M) (p : F.M) :
     let hK := ancientKappaThree_toKLim F hF hdim
     let d := fun y z : F.M =>
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) y z).toReal
+      (riemannianEDistOf (I := I) (F.S.metric 0) y z).toReal
     ∃ (x : ℕ → F.M) (r eps : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)),
       (∀ i, 0 < r i ∧ r i ≤ d p (x i) / 6) ∧
       (∀ i, 0 < eps i ∧ eps i < 1) ∧ StrictAnti eps ∧
       Tendsto eps atTop (𝓝 0) ∧
       Pairwise (fun i j =>
         Disjoint
-          {z : F.M | riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i) <
+          {z : F.M | riemannianEDistOf (I := I) (F.S.metric 0) z (x i) <
             ENNReal.ofReal (r i)}
-          {z : F.M | riemannianEDistOf (I := I) (F.S.base.metric 0) z (x j) <
+          {z : F.M | riemannianEDistOf (I := I) (F.S.metric 0) z (x j) <
             ENNReal.ofReal (r j)}) ∧
       Tendsto (fun i => d p (x i)) atTop atTop ∧
       Tendsto (fun i => F.S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
@@ -74,11 +74,11 @@ theorem ancientKappaThree_exists_ascr_normalized_sequence {kappa : ℝ}
         0 ≤ (Y.term i).S.scalar s z ∧ (Y.term i).S.scalar s z ≤ 4) := by
   let hK : KLim kappa F := ancientKappaThree_toKLim F hF hdim
   let _ : ConnectedSpace F.M := hF.connected
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hF.complete 0 (by simp)⟩
   have hASCR := ancientKappaThree_terminal_ascr_eq_top F hF hdim hnoncompact p
   obtain ⟨x, r, eps, hr, heps, hanti, hepsLimit, hdisjoint, hescape, hQr, hratio, hcontrol⟩ :=
-    exists_scalarAscrPointSelection (I := I) (F.S.base.metric 0) hcomplete p hASCR
+    exists_scalarAscrPointSelection (I := I) (F.S.metric 0) hcomplete p hASCR
   obtain ⟨N, hN⟩ := ((tendsto_order.1 hepsLimit).2 1 zero_lt_one).exists_forall_of_atTop
   let shift : ℕ → ℕ := fun i => N + i
   have hshift : StrictMono shift := by
@@ -89,7 +89,7 @@ theorem ancientKappaThree_exists_ascr_normalized_sequence {kappa : ℝ}
   let eps' : ℕ → ℝ := eps ∘ shift
   let hQ : ∀ i, 0 < F.S.scalar 0 (x' i) := fun i => (hr (shift i)).2.2
   have hr' (i : ℕ) : 0 < r' i ∧
-      r' i ≤ (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x' i)).toReal / 6 :=
+      r' i ≤ (riemannianEDistOf (I := I) (F.S.metric 0) p (x' i)).toReal / 6 :=
     ⟨(hr (shift i)).1, (hr (shift i)).2.1⟩
   have heps' (i : ℕ) : 0 < eps' i ∧ eps' i < 1 := by
     refine ⟨heps (shift i), hN (shift i) ?_⟩
@@ -107,24 +107,24 @@ theorem ancientKappaThree_exists_ascr_normalized_sequence {kappa : ℝ}
     rw [heq] at hsqrt
     exact hsqrt
   have hscaledEscape : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x' i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x' i)).toReal)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x' i)).toReal)
       atTop atTop := by
     apply tendsto_atTop_mono (f := fun i => r' i * Real.sqrt (F.S.scalar 0 (x' i)))
       ?_ hexpand
     intro i
     have hrd : r' i ≤
-        (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x' i)).toReal := by
+        (riemannianEDistOf (I := I) (F.S.metric 0) p (x' i)).toReal := by
       have hp := (hr' i).1
       have hb := (hr' i).2
       linarith
     simpa only [mul_comm] using
       mul_le_mul_of_nonneg_right hrd (Real.sqrt_nonneg (F.S.scalar 0 (x' i)))
   have hlocal (i : ℕ) (z : F.M)
-      (hz : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x' i)).toReal < r' i) :
+      (hz : (riemannianEDistOf (I := I) (F.S.metric 0) z (x' i)).toReal < r' i) :
       F.S.scalar 0 z ≤ (1 + eps' i) * F.S.scalar 0 (x' i) :=
     hcontrol (shift i) z hz
   have hlocal4 (i : ℕ) (z : F.M)
-      (hz : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x' i)).toReal < r' i) :
+      (hz : (riemannianEDistOf (I := I) (F.S.metric 0) z (x' i)).toReal < r' i) :
       F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x' i) := by
     exact (hlocal i z hz).trans (mul_le_mul_of_nonneg_right
       (by linarith [(heps' i).2]) (hQ i).le)
@@ -202,7 +202,7 @@ theorem eventually_terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     {A : ℝ} (hA : 0 ≤ A) :
@@ -216,7 +216,7 @@ theorem eventually_terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound
   intro s hs z hz
   let g : @SmoothRiemannianMetric E _ _ H _ I F.M F.topology F.charted F.smooth :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
   have hdist : (riemannianEDistOf (I := I) g z (x i)).toReal <
       r i * Real.sqrt (F.S.scalar 0 (x i)) := by
     exact (congrArg ENNReal.toReal (ascrFlow_edist_comm F g z (x i))).trans_lt
@@ -229,7 +229,7 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     (hlarge : ∀ i, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
@@ -271,7 +271,7 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
         let _ : ChartedSpace H (Y.term i).M := (Y.term i).charted
         let _ : IsManifold I ∞ (Y.term i).M := (Y.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (Y.term i).M,
-          riemannianEDistOf (I := I) ((Y.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((Y.term i).S.metric 0)
               (Y.term i).basepoint z ≤ ENNReal.ofReal A →
             (Y.term i).rmNormSq (I := I) t z ≤ K := by
     intro A hA T _hT
@@ -287,8 +287,8 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_ancient_limit
         let _ : ChartedSpace H (Y.term i).M := (Y.term i).charted
         let _ : IsManifold I ∞ (Y.term i).M := (Y.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (Y.term i).M, ∀ v : TangentSpace I z,
-          c * ((Y.term i).S.base.metric 0).inner z v v ≤
-            ((Y.term i).S.base.metric t).inner z v v := by
+          c * ((Y.term i).S.metric 0).inner z v v ≤
+            ((Y.term i).S.metric t).inner z v v := by
     intro T _hT
     refine ⟨1, zero_lt_one, Filter.Eventually.of_forall ?_⟩
     intro i
@@ -312,16 +312,16 @@ theorem ancientKappaThree_exists_ascr_ancient_limit
     (hnoncompact : NoncompactSpace F.M) (p : F.M) :
     let hK := ancientKappaThree_toKLim F hF hdim
     let d := fun y z : F.M =>
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) y z).toReal
+      (riemannianEDistOf (I := I) (F.S.metric 0) y z).toReal
     ∃ (x : ℕ → F.M) (r eps : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)),
       (∀ i, 0 < r i ∧ r i ≤ d p (x i) / 6) ∧
       (∀ i, 0 < eps i ∧ eps i < 1) ∧ StrictAnti eps ∧
       Tendsto eps atTop (𝓝 0) ∧
       Pairwise (fun i j =>
         Disjoint
-          {z : F.M | riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i) <
+          {z : F.M | riemannianEDistOf (I := I) (F.S.metric 0) z (x i) <
             ENNReal.ofReal (r i)}
-          {z : F.M | riemannianEDistOf (I := I) (F.S.base.metric 0) z (x j) <
+          {z : F.M | riemannianEDistOf (I := I) (F.S.metric 0) z (x j) <
             ENNReal.ofReal (r j)}) ∧
       Tendsto (fun i => d p (x i)) atTop atTop ∧
       Tendsto (fun i => F.S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
@@ -381,7 +381,7 @@ theorem ancientKappaThree_exists_ascr_ancient_limit
   have hexpand' : Tendsto (fun i => r' i * Real.sqrt (F.S.scalar 0 (x' i)))
       atTop atTop := hexpand.comp hshift.tendsto_atTop
   have hlocal4 (i : ℕ) (z : F.M)
-      (hz : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x' i)).toReal < r' i) :
+      (hz : (riemannianEDistOf (I := I) (F.S.metric 0) z (x' i)).toReal < r' i) :
       F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x' i) := by
     exact (hlocal (shift i) z hz).trans (mul_le_mul_of_nonneg_right
       (by linarith [(heps (shift i)).2]) (hQ' i).le)

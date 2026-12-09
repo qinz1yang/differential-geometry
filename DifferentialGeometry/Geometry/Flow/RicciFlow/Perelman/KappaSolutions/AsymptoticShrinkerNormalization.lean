@@ -78,9 +78,9 @@ omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 theorem ancient_reducedVolume_antitone_of_redVolume_antitone
     (hgap : ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := F.M) D)
+      (S : SolutionFamily (I := I) (M := F.M))
       (T : ℝ) (x : F.M) {tau1 tau2 : ℝ},
-      IsSolutionOn (I := I) S →
+      IsSolutionOn (I := I) S D →
       0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
       Set.Ico (T - tau2) T ⊆ D.regular →
       redVolume S T x tau2 ≤ redVolume S T x tau1)
@@ -96,10 +96,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [T2Space M] [SigmaCompactSpace M]
 
 omit [I.Boundaryless] in
-def redVolumeIcoSlabAntitone {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Prop :=
+def redVolumeIcoSlabAntitone
+    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) : Prop :=
   ∀ (T : ℝ) (x : M) {tau1 tau2 : ℝ},
-    IsSolutionOn (I := I) S →
+    IsSolutionOn (I := I) S D →
     0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
     Set.Ico (T - tau2) T ⊆ D.regular →
     redVolume S T x tau2 ≤ redVolume S T x tau1
@@ -108,8 +108,8 @@ end IcoSlab
 
 omit [I.Boundaryless] in
 theorem ancient_reducedVolume_antitone_of_icoSlabAntitone
-    (h : ∀ (D : RealTimeInterval) (S : SolutionOn (I := I) (M := F.M) D),
-      redVolumeIcoSlabAntitone (I := I) (D := D) S)
+    (h : ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := F.M)),
+      redVolumeIcoSlabAntitone (I := I) S D)
     (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) :=
   ancient_reducedVolume_antitone_of_redVolume_antitone F

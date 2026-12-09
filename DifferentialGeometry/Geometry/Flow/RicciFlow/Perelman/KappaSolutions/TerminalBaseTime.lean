@@ -56,15 +56,15 @@ local instance terminalBaseTimeT2 : T2Space F.M := F.t2
 local instance terminalBaseTimeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem lExpPosDom_terminal_eq_empty (x : F.M) :
-    lExpPosDom F.S 0 x = ∅ :=
+    lExpPosDom F.S ancientTimeInterval 0 x = ∅ :=
   lExpPosDom_eq_empty_of_notMem_regular F.S 0 x (by simp)
 
 theorem lMinDomain_terminal_eq_empty (x : F.M) :
-    lMinDomain F.S 0 x = ∅ :=
+    lMinDomain F.S ancientTimeInterval 0 x = ∅ :=
   lMinDomain_eq_empty_of_notMem_regular F.S 0 x (by simp)
 
 theorem lInjDomain_terminal_eq_empty (x : F.M) (tau : ℝ) :
-    lInjDomain F.S 0 x tau = ∅ :=
+    lInjDomain F.S ancientTimeInterval 0 x tau = ∅ :=
   lInjDomain_eq_empty_of_notMem_regular F.S 0 x tau (by simp)
 
 end Terminal

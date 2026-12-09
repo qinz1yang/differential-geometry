@@ -102,7 +102,7 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_eventually_strongNeck
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x) {εc : ℝ} (hεc : 0 < εc)
     (hεc2 : εc < 1 / 2)
-    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (εc / 8) x.1 τ)) :
+    (hev : ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (εc / 8) x.1 τ)) :
     ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τs, hτs⟩ := (𝓝[<] s).exists_seq_tendsto
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp (hτs.eventually hev)
@@ -141,7 +141,7 @@ theorem exists_terminal_scalar_bound_on_ball_of_slab :
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
         (L : G.TerminalLimitMetric)
-        (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount)) {q ρ : ℝ}, 1 ≤ q → 0 < ρ →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         G.DerivativeBoundBefore Ctime q s → G.GradientBoundBefore Cgrad q s →
@@ -178,7 +178,7 @@ theorem exists_terminal_scalar_bound_on_ball_of_slab :
   have hΛR : 0 < 2 * Λ / R := by positivity
   have hT : H.time (Fin.last H.eventCount) < t := by linarith only [hlate.1, hΛR]
   have hRt1 := abs_lt.mp ht
-  set Rt := metricScalarAt (G.flow.base.metric t) (x : (H.stage (Fin.last H.eventCount)).Carrier)
+  set Rt := metricScalarAt (G.flow.metric t) (x : (H.stage (Fin.last H.eventCount)).Carrier)
     with hRt
   have hRtlo : 9 / 10 * R ≤ Rt := by linarith only [hRt1.1]
   have hRthi : Rt ≤ 11 / 10 * R := by linarith only [hRt1.2]
@@ -200,9 +200,9 @@ theorem exists_terminal_scalar_bound_on_ball_of_slab :
       have hρRt := mul_le_mul_of_nonneg_left hRtlo (sq_nonneg ρ)
       nlinarith only [hxρ, hρRt]
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
-  have hzball : z.1 ∈ riemannianBallOf (S.flow.base.metric t) x.1
+  have hzball : z.1 ∈ riemannianBallOf (S.flow.metric t) x.1
       (6 * A / Real.sqrt (S.flow.scalar t x.1)) := by
-    change riemannianEDistOf (G.flow.base.metric t) x.1 z.1 <
+    change riemannianEDistOf (G.flow.metric t) x.1 z.1 <
       ENNReal.ofReal (6 * A / Real.sqrt Rt)
     have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRtpos
     have hsqrt : Real.sqrt Rt ≤ 6 / 5 * Real.sqrt R := by
@@ -220,10 +220,10 @@ theorem exists_terminal_scalar_bound_on_ball_of_slab :
     (fun y t' ht' hy => hgradG y t' ⟨ht'.1, ht'.2.trans hts⟩ hy) hpinchH
     (fun t' ht' => hpinchG t' ⟨ht'.1, ht'.2.trans hts⟩)
     (fun T hT' hTs hTle => hnc t ⟨hT, hts⟩ T hT' (hTs.trans hts) hTle) hρt z.1 hzball
-  change metricScalarAt (G.flow.base.metric t) z.1 ≤ Q * Rt at hball
-  change metricScalarAt (G.flow.base.metric t) z.1 ≤ 2 * Q * R
+  change metricScalarAt (G.flow.metric t) z.1 ≤ Q * Rt at hball
+  change metricScalarAt (G.flow.metric t) z.1 ≤ 2 * Q * R
   calc
-    metricScalarAt (G.flow.base.metric t) z.1 ≤ Q * Rt := hball
+    metricScalarAt (G.flow.metric t) z.1 ≤ Q * Rt := hball
     _ ≤ Q * (2 * R) := mul_le_mul_of_nonneg_left
       (by linarith only [hRthi, hR]) (by linarith only [hQ1])
     _ = 2 * Q * R := by ring
@@ -232,7 +232,7 @@ theorem eventually_strongNeck_of_terminal_window
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {κ ρ δ Q₀ θ : ℝ} (hκ : 0 < κ) {phi : ℝ → ℝ}
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi)
     (hnc : ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
@@ -247,8 +247,8 @@ theorem eventually_strongNeck_of_terminal_window
         (B : Perelman.FlowMetricBall G.flow τ'),
         τ - θ / G.flow.scalar τ x.1 ≤ τ' → (τ' : ℝ) ≤ τ → B.radius ≤ ρ →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
-      Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow δ x.1 τ)) :
-    ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow δ x.1 τ) := by
+      Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ)) :
+    ∀ᶠ τ in 𝓝[<] s, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) δ x.1 τ) := by
   set R := metricScalarAt L.metric x with hRdef
   have hlate : H.time (Fin.last H.eventCount) + 2 * θ / R < s := by
     have h : 2 * θ / R < s - H.time (Fin.last H.eventCount) := by
@@ -260,7 +260,7 @@ theorem eventually_strongNeck_of_terminal_window
   rw [Real.dist_eq] at hτ
   have hτ1 := abs_lt.mp hτ
   have hRτlo : 9 / 10 * R ≤ G.flow.scalar τ x.1 := by
-    change 9 / 10 * R ≤ metricScalarAt (G.flow.base.metric τ) x.1
+    change 9 / 10 * R ≤ metricScalarAt (G.flow.metric τ) x.1
     linarith only [hτ1.1]
   have hRτpos : 0 < G.flow.scalar τ x.1 := by linarith only [hRτlo, hR]
   have hθ' : θ / G.flow.scalar τ x.1 ≤ 2 * θ / R := by
@@ -332,7 +332,7 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint) (parameters : CutoffParameters)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)) (q : ℝ),
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       G.DerivativeBoundBefore Ctime q s → G.GradientBoundBefore Cgrad q s →

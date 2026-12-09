@@ -49,7 +49,7 @@ theorem RetainedCoreHistory.kappa_noncollapsed_on_window (K : RetainedCoreHistor
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time (Fin.last K.eventCount) < τ → (τ : ℝ) < K.horizon →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) yG Rad,
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) yG Rad,
       (t - τ) * max qg (G.flow.scalar t z) ≤ cg →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -128,7 +128,7 @@ theorem ObservedHistory.noncollapsed_on_window_of_same_stage {K : ℕ → Retain
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (t n - T) * max (Cg * R n) ((G n).flow.scalar (t n) z) ≤
           1 / (2 * max (Ctime' : ℝ) 1) →
@@ -147,9 +147,9 @@ theorem ObservedHistory.noncollapsed_on_window_of_same_stage {K : ℕ → Retain
   have hsingle := (K n).kappa_noncollapsed_on_window hfin (G n) (hG n) (htl n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n)
     (qg := Cg * R n) (cg := 1 / (2 * max (Ctime' : ℝ) 1)) hκ.le hn
-  have hU : ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+  have hU : ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
-      z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
         (max Rad 1 / Real.sqrt (R n)) := by
     intro z hz
     rw [← hRn n] at hz
@@ -161,7 +161,7 @@ theorem ObservedHistory.noncollapsed_on_window_of_same_stage {K : ℕ → Retain
     linarith
   have hbridge := (K n).tested_noncollapse hfin (a := T) (t := t n)
     (ρ := ρnc n)
-    {z | z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+    {z | z ∈ riemannianBallOf ((G n).flow.metric (t n))
         (yG n) (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n)))
       ∧ (t n - T) * max (Cg * R n) ((G n).flow.scalar (t n) z) ≤
         1 / (2 * max (Ctime' : ℝ) 1)}
@@ -246,7 +246,7 @@ theorem ObservedHistory.noncollapsed_on_window_of_fresh_data {K : ℕ → Retain
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (t n - T) * max (Cg * R n) ((G n).flow.scalar (t n) z) ≤
           1 / (2 * max (Ctime' : ℝ) 1) →
@@ -461,10 +461,10 @@ theorem ObservedHistory.hW_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
           z →
         (K n).toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z) :
     ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       Cg * R n < (G n).flow.scalar (t n) x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) eps C1' C2' x,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) eps C1' C2' x,
           W.capTubeHasNeckChart eps := by
   intro Rad
   filter_upwards [hL.eventually_ge_atTop (max Rad 1)] with n hLn
@@ -557,7 +557,7 @@ theorem ObservedHistory.parabolicNoncollapsing_on_ball_of_freshKappaSeed {K : �
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (Fin.last (K n).eventCount)).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (t n - T) * max (Cg * R n) ((G n).flow.scalar (t n) z) ≤
           1 / (2 * max (Ctime' : ℝ) 1) →
@@ -680,7 +680,7 @@ theorem ObservedHistory.incomingBall_scalarComparison_of_freshSeed_noCapWindow_t
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤
@@ -873,7 +873,7 @@ theorem ObservedHistory.incomingBall_scalarComparison_of_freshSeed_noCapWindow_a
     (hpre2 : ∀ n, (G n).DerivativeBoundBefore Ctime'
       (max ((n : ℝ) + 1) (ρs n (t n) ^ 2)⁻¹) (t n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n))
           (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤

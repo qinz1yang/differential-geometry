@@ -326,8 +326,8 @@ theorem contMDiffOn_stage_of_regularizedExtendedAction_eq_regularizedCost
       rw [hclocks.2]
       exact le_max_right _ _
     exact ⟨hB.trans (sub_le_sub_left hsqB T), (sub_le_sub_left hsqA T).trans hA⟩
-  have hminimum {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D)
+  have hminimum
+      (S : SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
       (hlag : ∀ beta : ℝ → (H.stage j.val).Carrier,
         H.stageRegularizedLagrangian j.val T beta = lRegularizedLagrangian S T beta) :
       ∀ beta : ℝ → (H.stage j.val).Carrier,

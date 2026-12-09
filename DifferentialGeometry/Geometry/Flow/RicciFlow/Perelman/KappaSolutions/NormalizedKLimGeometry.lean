@@ -56,13 +56,13 @@ theorem klim_buffered_ball_subset {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ}
     (hK : KLim kappa F) {s A rho : ℝ} (hs : s ≤ 0)
     (hA : 0 ≤ A) (hrho : 0 ≤ rho) (x y z : F.M)
-    (hy : riemannianEDistOf (I := I) (F.S.base.metric 0) x y ≤ ENNReal.ofReal A)
-    (hz : riemannianEDistOf (I := I) (F.S.base.metric s) y z ≤ ENNReal.ofReal rho) :
-    riemannianEDistOf (I := I) (F.S.base.metric 0) x z ≤
+    (hy : riemannianEDistOf (I := I) (F.S.metric 0) x y ≤ ENNReal.ofReal A)
+    (hz : riemannianEDistOf (I := I) (F.S.metric s) y z ≤ ENNReal.ofReal rho) :
+    riemannianEDistOf (I := I) (F.S.metric 0) x z ≤
       ENNReal.ofReal (A + rho) := by
   calc
-    _ ≤ riemannianEDistOf (I := I) (F.S.base.metric 0) x y +
-        riemannianEDistOf (I := I) (F.S.base.metric 0) y z :=
+    _ ≤ riemannianEDistOf (I := I) (F.S.metric 0) x y +
+        riemannianEDistOf (I := I) (F.S.metric 0) y z :=
       normalizedKLim_edist_triangle F _ x y z
     _ ≤ ENNReal.ofReal A + ENNReal.ofReal rho :=
       add_le_add hy ((hK.edist_le hs le_rfl y z).trans hz)
@@ -76,7 +76,7 @@ theorem exists_normalized_klim_local_curvature_constants
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A → ∀ t : ℝ, t ≤ 0 →
           (0 ≤ F.S.scalar t y ∧ F.S.scalar t y ≤ C A) ∧
             F.rmNormSq (I := I) t y ≤ 3 * (C A) ^ 2 := by
@@ -95,9 +95,9 @@ theorem exists_normalized_klim_buffered_curvature_constants
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, 0 ≤ A → ∀ t : ℝ, t ≤ 0 → ∀ y z : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A →
-          riemannianEDistOf (I := I) (F.S.base.metric t) y z ≤ ENNReal.ofReal 1 →
+          riemannianEDistOf (I := I) (F.S.metric t) y z ≤ ENNReal.ofReal 1 →
           (0 ≤ F.S.scalar t z ∧ F.S.scalar t z ≤ C A) ∧
             F.rmNormSq (I := I) t z ≤ 3 * (C A) ^ 2 := by
   obtain ⟨C, hC, hbound⟩ :=
@@ -134,7 +134,7 @@ theorem exists_normalized_klim_base_injectivity [NeZero (Module.finrank ℝ E)]
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint z < ENNReal.ofReal 1 → (X.term i).S.scalar 0 z ≤ C := by
     intro i
     dsimp only [X]

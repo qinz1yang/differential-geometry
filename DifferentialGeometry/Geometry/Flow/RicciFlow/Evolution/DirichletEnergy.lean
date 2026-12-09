@@ -33,24 +33,24 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D)
     {u : ℝ → M → ℝ} {ut : M → ℝ} {t : ℝ} (ht : t ∈ D.regular)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (D.regular ×ˢ univ))
     (hut : ContMDiff I 𝓘(ℝ, ℝ) ∞ ut)
     (htime : ∀ x, HasDerivAt (fun s => u s x) (ut x) t) :
     HasDerivAt
-      (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
-      (∫ x, 2 * (S.family.metric t).inner x
-          (gradientFun (I := I) (S.family.metric t) ut x)
-          (gradientFun (I := I) (S.family.metric t) (u t) x) +
-        2 * ricciTensor (I := I) (S.family.metric t) x
-          (gradientFun (I := I) (S.family.metric t) (u t) x)
-          (gradientFun (I := I) (S.family.metric t) (u t) x) -
-        S.scalar t x * normGradSqFun (I := I) (S.family.metric t) (u t) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
+      (fun s => ∫ x, normGradSqFun (I := I) (S.metric s) (u s) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s)))
+      (∫ x, 2 * (S.metric t).inner x
+          (gradientFun (I := I) (S.metric t) ut x)
+          (gradientFun (I := I) (S.metric t) (u t) x) +
+        2 * ricciTensor (I := I) (S.metric t) x
+          (gradientFun (I := I) (S.metric t) (u t) x)
+          (gradientFun (I := I) (S.metric t) (u t) x) -
+        S.scalar t x * normGradSqFun (I := I) (S.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) t := by
   have hslice (s : ℝ) (hs : s ∈ D.regular) :
       ContMDiff I 𝓘(ℝ, ℝ) ∞ (u s) := by
     intro x
@@ -75,24 +75,24 @@ theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
         exact (htime x).hasDerivWithinAt)
   have hgram := fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn
     (Set.Subset.rfl) α i j
-  have hgrad := gradSq_joint (I := I) S.family.metric D.regular_isOpen hgram u hu
+  have hgrad := gradSq_joint (I := I) S.metric D.regular_isOpen hgram u hu
   have hfirst := first_var_joint (I := I) (M := M)
-    (f := fun s x => (S.family.metric s).inner x
-      (gradientFun (I := I) (S.family.metric s) (u s) x)
-      (gradientFun (I := I) (S.family.metric s) (u s) x))
+    (f := fun s x => (S.metric s).inner x
+      (gradientFun (I := I) (S.metric s) (u s) x)
+      (gradientFun (I := I) (S.metric s) (u s) x))
     D.regular_isOpen ht hgram hgrad
   change HasDerivAt
-    (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
-      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s))) _ t at hfirst
+    (fun s => ∫ x, normGradSqFun (I := I) (S.metric s) (u s) x
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s))) _ t at hfirst
   have hpde (x : M) (v w : TangentSpace I x) :
-      HasDerivAt (fun s => (S.family.metric s).inner x v w)
-        (-2 * ricciTensor (I := I) (S.family.metric t) x v w) t := by
+      HasDerivAt (fun s => (S.metric s).inner x v w)
+        (-2 * ricciTensor (I := I) (S.metric t) x v w) t := by
     have h := DifferentialGeometry.RicciFlow.metricDerivAt S hS ⟨t, ht⟩ x v w
     change HasDerivAt _
-      (-2 * metricRicciAt (I := I) (S.family.metric t) x (vec2 v w)) t at h
+      (-2 * metricRicciAt (I := I) (S.metric t) x (vec2 v w)) t at h
     simpa only [metricRicciAt_apply_eq_ricciTensor] using h
   have htrace := DifferentialGeometry.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
-    (I := I) S.family.metric hpde
+    (I := I) S.metric hpde
   refine hfirst.congr_deriv ?_
   apply integral_congr_ae
   filter_upwards [] with x
@@ -101,24 +101,23 @@ theorem hasDerivAt_integral_normGradSqFun_of_ricciFlow
         (mvfderiv (I := I) ut x v) t :=
     (hswap t (mem_singleton t) x (mem_univ x) v).hasDerivAt
       (D.regular_isOpen.mem_nhds ht)
-  have hnorm := Geometry.hasDerivAt_normGradSq (I := I) S.family.metric u ut (S.ricciAt t x)
+  have hnorm := Geometry.hasDerivAt_normGradSq (I := I) S.metric u ut (S.ricciAt t x)
     (DifferentialGeometry.RicciFlow.metricDerivAt S hS ⟨t, ht⟩ x) hdf
   rw [hnorm.deriv, htrace x]
-  simp only [DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
-    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
-    DifferentialGeometry.RicciFlow.SolutionOn.scalar,
+  simp only [DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
     DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
-    DifferentialGeometry.RicciFlow.SolutionOn.family_metric]
+    DifferentialGeometry.RicciFlow.SolutionFamily.scalar
+    ]
   rw [show (fun a : Fin 2 => if a = 0 then
-      gradientFun (I := I) (S.base.metric t) (u t) x
-    else gradientFun (I := I) (S.base.metric t) (u t) x) =
-      vec2 (gradientFun (I := I) (S.base.metric t) (u t) x)
-        (gradientFun (I := I) (S.base.metric t) (u t) x) from rfl]
+      gradientFun (I := I) (S.metric t) (u t) x
+    else gradientFun (I := I) (S.metric t) (u t) x) =
+      vec2 (gradientFun (I := I) (S.metric t) (u t) x)
+        (gradientFun (I := I) (S.metric t) (u t) x) from rfl]
   rw [metricRicciAt_apply_eq_ricciTensor]
-  rw [show (S.base.metric t).inner x
-      (gradientFun (I := I) (S.base.metric t) (u t) x)
-      (gradientFun (I := I) (S.base.metric t) (u t) x) =
-    normGradSqFun (I := I) (S.base.metric t) (u t) x from rfl]
+  rw [show (S.metric t).inner x
+      (gradientFun (I := I) (S.metric t) (u t) x)
+      (gradientFun (I := I) (S.metric t) (u t) x) =
+    normGradSqFun (I := I) (S.metric t) (u t) x from rfl]
   ring
 
 end DifferentialGeometry.RicciFlow

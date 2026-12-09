@@ -26,13 +26,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance defsMeasurableSpace : MeasurableSpace M := borel M
 private local instance defsBorelSpace : BorelSpace M := ⟨rfl⟩
 
-def intrinsicReducedVolume {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
+def intrinsicReducedVolume
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
   ∫⁻ x, ENNReal.ofReal (Real.exp
     (-(lCost S T p x tau / (2 * Real.sqrt tau)) -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
       ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
-    ∂riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
+    ∂riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau))
 
 def IsHamiltonNormalizedPotential (g : SmoothRiemannianMetric I M) (f : M → ℝ) : Prop :=
   ∀ x : M, metricScalarAt g x +

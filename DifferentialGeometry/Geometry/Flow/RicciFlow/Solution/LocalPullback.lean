@@ -47,24 +47,24 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   {D : RealTimeInterval}
 
-def SolutionOn.localPullback
-    (S : SolutionOn (I := J) (M := N) D) (p : M → N)
-    (hp : IsLocalDiffeomorph I J ∞ p) : SolutionOn (I := I) (M := M) D where
-  base := { metric := fun t => localPullMetric (S.base.metric t) p hp }
+def SolutionFamily.localPullback
+    (S : SolutionFamily (I := J) (M := N)) (p : M → N)
+    (hp : IsLocalDiffeomorph I J ∞ p) : SolutionFamily (I := I) (M := M) :=
+  { metric := fun t => localPullMetric (S.metric t) p hp }
 
 omit [FiniteDimensional ℝ F] in
-@[simp] theorem SolutionOn.localPullback_metric
-    (S : SolutionOn (I := J) (M := N) D) (p : M → N)
+@[simp] theorem SolutionFamily.localPullback_metric
+    (S : SolutionFamily (I := J) (M := N)) (p : M → N)
     (hp : IsLocalDiffeomorph I J ∞ p) (t : ℝ) :
-    (S.localPullback p hp).base.metric t = localPullMetric (S.base.metric t) p hp := rfl
+    (S.localPullback p hp).metric t = localPullMetric (S.metric t) p hp := rfl
 
 variable [T2Space N] [I.Boundaryless] [J.Boundaryless]
 
-theorem SolutionOn.localPullback_scalar
-    (S : SolutionOn (I := J) (M := N) D) (p : M → N)
+theorem SolutionFamily.localPullback_scalar
+    (S : SolutionFamily (I := J) (M := N)) (p : M → N)
     (hp : IsLocalDiffeomorph I J ∞ p) (t : ℝ) (x : M) :
     (S.localPullback p hp).scalar t x = S.scalar t (p x) := by
-  exact metricScalarAt_localPull (S.base.metric t) p hp x
+  exact metricScalarAt_localPull (S.metric t) p hp x
 
 end DifferentialGeometry.RicciFlow
 
@@ -89,15 +89,15 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-theorem IsSolutionOn.localPullback
-    {D : RealTimeInterval} {S : SolutionOn (I := J) (M := N) D}
-    (hS : IsSolutionOn S) (p : M → N) (hp : IsLocalDiffeomorph I J ∞ p) :
-    IsSolutionOn (S.localPullback p hp) := by
+theorem IsSolutionOn.localPullback {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {S : SolutionFamily (I := J) (M := N)}
+    (hS : IsSolutionOn S D) (p : M → N) (hp : IsLocalDiffeomorph I J ∞ p) :
+    IsSolutionOn (S.localPullback p hp) D := by
   classical
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   choose Φ hΦmem hΦeq using fun x => hp x
   let U (x : M) : Opens M := ⟨(Φ x).source,(Φ x).open_source⟩
-  apply isSolutionOn_of_open_cover (fun t => localPullMetric (S.base.metric t) p hp) U
+  apply isSolutionOn_of_open_cover (fun t => localPullMetric (S.metric t) p hp) U
     (fun x => ⟨x,hΦmem x⟩)
   intro x
   let e := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo (Φ x) (U := U x) (show (U x : Set M) ⊆ (Φ x).source from Subset.rfl)
@@ -105,15 +105,15 @@ theorem IsSolutionOn.localPullback
     DifferentialGeometry.image_opens_isOpen (Φ x) (show (U x : Set M) ⊆ (Φ x).source from Subset.rfl)⟩
   let : SigmaCompactSpace V' := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen J V'.isOpen)
-  have heq (t : ℝ) : ((solutionOnRestrictOpen S V').pullback e).base.metric t =
-      (localPullMetric (S.base.metric t) p hp).restrictOpen (U x) := by
+  have heq (t : ℝ) : ((solutionOnRestrictOpen S V').pullback e).metric t =
+      (localPullMetric (S.metric t) p hp).restrictOpen (U x) := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    change (Diffeomorph.pullbackMetricCross ((S.base.metric t).restrictOpen V') e).inner y v w = _
+    change (Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V') e).inner y v w = _
     rw [Diffeomorph.pullbackMetricCross_inner]
-    change (S.base.metric t).inner ((Φ x) (y : M))
+    change (S.metric t).inner ((Φ x) (y : M))
       (mfderiv I J (e : U x → V') y v) (mfderiv I J (e : U x → V') y w) =
-      (localPullMetric (S.base.metric t) p hp).inner (y : M) v w
+      (localPullMetric (S.metric t) p hp).inner (y : M) v w
     have hgerm : p =ᶠ[𝓝 (y : M)] (Φ x : M → N) :=
       Filter.eventuallyEq_of_mem ((Φ x).open_source.mem_nhds y.property) (hΦeq x)
     have hdv := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo (Φ x)
@@ -121,15 +121,15 @@ theorem IsSolutionOn.localPullback
     have hdw := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo (Φ x)
       (show (U x : Set M) ⊆ (Φ x).source from Subset.rfl) y w
     calc
-      _ = (S.base.metric t).inner ((Φ x) (y : M))
+      _ = (S.metric t).inner ((Φ x) (y : M))
           (mfderiv I J (Φ x : M → N) (y : M) v)
           (mfderiv I J (Φ x : M → N) (y : M) w) :=
-        congrArg₂ (fun V W => (S.base.metric t).inner ((Φ x) (y : M)) V W) hdv hdw
-      _ = (S.base.metric t).inner (p (y : M))
+        congrArg₂ (fun V W => (S.metric t).inner ((Φ x) (y : M)) V W) hdv hdw
+      _ = (S.metric t).inner (p (y : M))
           (mfderiv I J p (y : M) v) (mfderiv I J p (y : M) w) := by
         rw [hgerm.eq_of_nhds, hgerm.mfderiv_eq]
         rfl
-      _ = _ := (localPullMetric_inner (S.base.metric t) p hp (y : M) v w).symm
+      _ = _ := (localPullMetric_inner (S.metric t) p hp (y : M) v w).symm
   exact (IsSolutionOn.pullback (solutionOnRestrictOpen S V')
     (isSolutionOn_restrictOpen S hS V') e).congr_metric (fun t _ => heq t)
 
@@ -156,23 +156,23 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   {D : RealTimeInterval}
 
-theorem SolutionOn.localPullback_chartGramMatrix_joint_contMDiffOn
-    (S : SolutionOn (I := J) (M := N) D) (p : M → N)
+theorem SolutionFamily.localPullback_chartGramMatrix_joint_contMDiffOn
+    (S : SolutionFamily (I := J) (M := N)) (p : M → N)
     (hp : IsLocalDiffeomorph I J ∞ p) (A : Set ℝ)
     (hg : ∀ (y₀ : N) (i j : Fin (Module.finrank ℝ F)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ) ∞
-        (fun q : ℝ × N => chartGramMatrix (S.base.metric q.1) y₀ q.2 i j)
+        (fun q : ℝ × N => chartGramMatrix (S.metric q.1) y₀ q.2 i j)
         (A ×ˢ (trivializationAt F (TangentSpace J) y₀).baseSet))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun q : ℝ × M => chartGramMatrix
-        ((S.localPullback p hp).base.metric q.1) x₀ q.2 i j)
+        ((S.localPullback p hp).metric q.1) x₀ q.2 i j)
       (A ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on S.base.metric A hg
-  exact chartGramMatrix_joint_contMDiffOn_of_pullback S.base.metric A hj
-    (fun t => (S.localPullback p hp).base.metric t) p hp.contMDiff
+  have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on S.metric A hg
+  exact chartGramMatrix_joint_contMDiffOn_of_pullback S.metric A hj
+    (fun t => (S.localPullback p hp).metric t) p hp.contMDiff
     (fun _ _ x v w => localPullMetric_inner _ p hp x v w) x₀ i j
 
 end DifferentialGeometry.RicciFlow

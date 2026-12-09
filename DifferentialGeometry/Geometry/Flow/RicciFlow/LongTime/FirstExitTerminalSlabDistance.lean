@@ -43,7 +43,7 @@ theorem ObservedHistory.first_exit_distance_backward_on_terminal_slab (H : Obser
     have hmid : a < (a + s) / 2 := by linarith [hs.1]
     have hmidlt : (a + s) / 2 < s := by linarith [hs.1]
     have hmidreg : H.time (Fin.last H.eventCount) < (a + s) / 2 := lt_of_le_of_lt ha hmid
-    have hX' : riemannianEDistOf ((H.finalSlab hlt).flow.base.metric s) p q < X := by
+    have hX' : riemannianEDistOf ((H.finalSlab hlt).flow.metric s) p q < X := by
       rwa [ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hX
     obtain ⟨s₁, has₁, hs₁, hnear⟩ := edist_lt_near_left (H.finalSlab hlt).flow
       (H.finalSlab hlt).equation hmidlt

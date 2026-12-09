@@ -36,23 +36,23 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lRegInit_shrink_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (K T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (Z : ℕ → TangentSpace I x) (B : ℕ → ℝ)
     (R A : ℝ)
     (hB : ∀ n, 0 < B n) (hBR : ∀ n, B n ≤ R)
     (hslab : Icc (T - R ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - R ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K)
-    (hdom : ∀ n, B n ∈ lRegularizedDomain S T x (Z n))
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K)
+    (hdom : ∀ n, B n ∈ lRegularizedDomain S D T x (Z n))
     (hact : ∀ n,
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 (B n) ≤ A * B n) :
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 (B n) ≤ A * B n) :
     Bornology.IsBounded (range Z) := by
   classical
   have hR : 0 ≤ R := (hB 0).le.trans (hBR 0)
-  let alpha : ℕ → ℝ → M := fun n ↦ lRegularizedCurve S T x (Z n)
+  let alpha : ℕ → ℝ → M := fun n ↦ lRegularizedCurve S D T x (Z n)
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   have hP : 0 ≤ P := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K)
   let Hkin : ℝ := 2 * (|A| + 2 * R ^ 2 * P)
@@ -71,17 +71,17 @@ theorem lRegInit_shrink_of_rm
   have hclock (n : ℕ) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) (B n)) :
       T - s ^ 2 ∈ D.regular := hslab (hback n s hs)
   have hcurve (n : ℕ) :
-      IsLRegularizedCurveOn S T (alpha n) (Icc (0 : ℝ) (B n)) x (Z n) := by
+      IsLRegularizedCurveOn S D T (alpha n) (Icc (0 : ℝ) (B n)) x (Z n) := by
     simpa only [alpha, uIcc_of_le (hB n).le] using
       lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x (Z n) (hB n) (hdom n)
   have hc1 (n : ℕ) :
       ContMDiffOn 𝓘(ℝ, ℝ) I 1 (alpha n) (Icc (0 : ℝ) (B n)) :=
     lRegularizedCurve_c1On (I := I) S hS T x (Z n) (hdom n)
   have hE (n : ℕ) : IntegrableOn
-      (fun s ↦ (S.base.metric T).inner (alpha n s)
+      (fun s ↦ (S.metric T).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
       (Icc (0 : ℝ) (B n)) :=
-    lRegCurve_reference_integrable (S.base.metric T) (hcurve n)
+    lRegCurve_reference_integrable (S.metric T) (hcurve n)
   have hkinInt (n : ℕ) :
       IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume 0 (B n) :=
     intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
@@ -105,9 +105,9 @@ theorem lRegInit_shrink_of_rm
       (-2 * R ^ 2 * P) (hB n).le (hpot n)
       (hkinInt n) (hLag n) (hact n)).trans (hbudget n)
   have henergy (n : ℕ) :
-      curveEnergy (I := I) (S.base.metric T) (alpha n) 0 (B n) ≤
+      curveEnergy (I := I) (S.metric T) (alpha n) 0 (B n) ≤
         F * (Hkin * B n) := by
-    have hraw := lRegularizedEnergy_le (I := I) S (S.base.metric T) T (alpha n)
+    have hraw := lRegularizedEnergy_le (I := I) S (S.metric T) T (alpha n)
       0 (B n) (A * B n) (-2 * R ^ 2 * P) F (hB n).le hF.le
       (fun s hs v ↦ lRegularizedMetric_le_rm (I := I) S hS K T R hR hslab hRm
         s ⟨hs.1, hs.2.trans (hBR n)⟩ (alpha n s) v)
@@ -116,7 +116,7 @@ theorem lRegInit_shrink_of_rm
   let Qenergy : ℝ := F * (Hkin * R)
   let radius : ℝ := Real.sqrt R * Real.sqrt Qenergy
   let Cpt : Set M :=
-    {y : M | riemannianEDistOf (I := I) (S.base.metric T) x y ≤
+    {y : M | riemannianEDistOf (I := I) (S.metric T) x y ≤
       ENNReal.ofReal radius}
   have hCpt : IsCompact Cpt :=
     RiemannianMetricComplete.closedEBall_isCompact (I := I) hg x radius
@@ -125,12 +125,12 @@ theorem lRegInit_shrink_of_rm
     have hsub : Icc (0 : ℝ) s ⊆ Icc (0 : ℝ) (B n) :=
       fun t ht ↦ ⟨ht.1, ht.2.trans hs.2⟩
     have henergyTotal :
-        curveEnergy (I := I) (S.base.metric T) (alpha n) 0 (B n) ≤ Qenergy :=
+        curveEnergy (I := I) (S.metric T) (alpha n) 0 (B n) ≤ Qenergy :=
       (henergy n).trans (mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left (hBR n) hHkin) hF.le)
-    have hdist := edistOf_le_budget (I := I) (S.base.metric T) hs.1
+    have hdist := edistOf_le_budget (I := I) (S.metric T) hs.1
       ((hc1 n).mono hsub) ((hE n).mono_set hsub)
-      ((curveEnergy_mono (I := I) (S.base.metric T)
+      ((curveEnergy_mono (I := I) (S.metric T)
         le_rfl hs.1 hs.2 (hE n)).trans henergyTotal)
     have hstart : alpha n 0 = x := by simp only [alpha, lRegularizedCurve_zero]
     rw [hstart, sub_zero] at hdist
@@ -148,12 +148,12 @@ theorem lRegInit_shrink_of_rm
   have he : 0 < e := Real.exp_pos _
   let Qinit : ℝ := e * (Hkin + 1)
   have hmetric (n : ℕ) :
-      4 * (S.base.metric T).inner x (Z n) (Z n) ≤ Qinit := by
+      4 * (S.metric T).inner x (Z n) (Z n) ≤ Qinit := by
     let b : ℝ := B n
     have hb : 0 < b := hB n
     have hbR : b ≤ R := hBR n
     have hinit :
-        4 * b * (S.base.metric T).inner x (Z n) (Z n) ≤
+        4 * b * (S.metric T).inner x (Z n) (Z n) ≤
           Real.exp ((1 + 2 * C * b ^ 2 + 4 * C * b) * b) *
             (Hkin * b + b * ((1 + 2 * C * b ^ 2) /
               (1 + 2 * C * b ^ 2 + 4 * C * b))) := by
@@ -209,8 +209,8 @@ theorem lRegInit_shrink_of_rm
         _ = b * (Hkin + 1) := by ring
     apply (mul_le_mul_iff_of_pos_left hb).mp
     calc
-      b * (4 * (S.base.metric T).inner x (Z n) (Z n)) =
-          4 * b * (S.base.metric T).inner x (Z n) (Z n) := by ring
+      b * (4 * (S.metric T).inner x (Z n) (Z n)) =
+          4 * b * (S.metric T).inner x (Z n) (Z n) := by ring
       _ ≤ Real.exp ((1 + 2 * C * b ^ 2 + 4 * C * b) * b) *
           (Hkin * b + b * (d / k)) := by
         simpa only [d, k] using hinit
@@ -219,20 +219,20 @@ theorem lRegInit_shrink_of_rm
       _ = b * Qinit := by
         dsimp only [Qinit]
         ring
-  let c : ℝ := metricCoerciveConst (I := I) (S.base.metric T) x
-  have hc : 0 < c := metricCoerciveConst_pos (I := I) (S.base.metric T) x
+  let c : ℝ := metricCoerciveConst (I := I) (S.metric T) x
+  have hc : 0 < c := metricCoerciveConst_pos (I := I) (S.metric T) x
   let den : ℝ := 4 * c
   have hden : 0 < den := mul_pos (by norm_num) hc
   have hnorm (n : ℕ) : ‖(Z n : E)‖ ≤ Real.sqrt (Qinit / den) := by
     have hcoerc : c * ‖(Z n : E)‖ ^ 2 ≤
-        (S.base.metric T).inner x (Z n) (Z n) :=
-      metricCoerciveConst_le (I := I) (S.base.metric T) x (Z n)
+        (S.metric T).inner x (Z n) (Z n) :=
+      metricCoerciveConst_le (I := I) (S.metric T) x (Z n)
     have hscaled : den * ‖(Z n : E)‖ ^ 2 ≤ Qinit := by
       calc
         den * ‖(Z n : E)‖ ^ 2 = 4 * (c * ‖(Z n : E)‖ ^ 2) := by
           dsimp only [den]
           ring
-        _ ≤ 4 * (S.base.metric T).inner x (Z n) (Z n) :=
+        _ ≤ 4 * (S.metric T).inner x (Z n) (Z n) :=
           mul_le_mul_of_nonneg_left hcoerc (by norm_num)
         _ ≤ Qinit := hmetric n
     have hsq : ‖(Z n : E)‖ ^ 2 ≤ Qinit / den := by
@@ -276,18 +276,18 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lInj_eventually_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (Z : TangentSpace I x) (hT : T ∈ D.regular) :
     ∀ᶠ tau in 𝓝[>] (0 : ℝ),
-      Z ∈ lInjDomain (E := E) S T x tau := by
-  let P : Set Real := {tau | Z ∈ lInjDomain (E := E) S T x tau}
+      Z ∈ lInjDomain (E := E) S D T x tau := by
+  let P : Set Real := {tau | Z ∈ lInjDomain (E := E) S D T x tau}
   change P ∈ 𝓝[>] (0 : Real)
   by_contra hP
   have hbad : ∀ n : Nat, ∃ tau : Real,
@@ -331,15 +331,15 @@ theorem lInj_eventually_of_rm
     refine tendsto_nhdsWithin_iff.2 ⟨hBLim, ?_⟩
     exact Filter.Eventually.of_forall hBPos
   let qact : Nat → Real := fun n ↦
-    lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (B n) / (2 * B n)
+    lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (B n) / (2 * B n)
   have hqactLim : Tendsto qact atTop
-      (𝓝 ((S.base.metric T).inner x Z Z)) := by
+      (𝓝 ((S.metric T).inner x Z Z)) := by
     simpa only [qact, Function.comp_def] using
       (tendsto_lRegularizedAction_div_at_zero S hS T x Z hT).comp hBLimGT
   obtain ⟨A, hA⟩ := (Metric.isBounded_range_of_tendsto qact hqactLim).bddAbove
   let A0 : Real := 2 * A
   have hZact (n : Nat) :
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (B n) ≤ A0 * B n := by
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (B n) ≤ A0 * B n := by
     have hq := hA (Set.mem_range_self n)
     rw [div_le_iff₀ (mul_pos (by norm_num) (hBPos n))] at hq
     dsimp only [A0]
@@ -362,12 +362,12 @@ theorem lInj_eventually_of_rm
     (tendsto_order.1 hBLim).2 R hR |>.mono fun _ h ↦ h.le
   obtain ⟨K, hK⟩ := hRm (R ^ 2) (sq_pos_of_pos hR) hslab
   let z : E := Z
-  have hZzero : (z, (0 : Real)) ∈ lRegularizedJointDom S T x :=
+  have hZzero : (z, (0 : Real)) ∈ lRegularizedJointDom S D T x :=
     zero_mem_lRegularizedDomain S hS T x Z hT
   have hZpair : Tendsto (fun n : Nat ↦ (z, B n)) atTop
       (𝓝 (z, (0 : Real))) :=
     tendsto_const_nhds.prodMk_nhds hBLim
-  have hBZ : ∀ᶠ n in atTop, B n ∈ lRegularizedDomain S T x Z :=
+  have hBZ : ∀ᶠ n in atTop, B n ∈ lRegularizedDomain S D T x Z :=
     hZpair.eventually ((lRegularizedJointDom_open S hS T x).mem_nhds hZzero)
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hBR.and hBZ)
   let Bt : Nat → Real := fun n ↦ B (n + N)
@@ -384,71 +384,71 @@ theorem lInj_eventually_of_rm
       (sq_le_sq₀ (hBtPos n).le hR.le).2 (hBtR n)
     exact ⟨by linarith [ht.1], ht.2⟩
   have hKslabBt (n : Nat) : ∀ t ∈ Icc (T - (Bt n) ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K := by
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K := by
     intro t ht y
     have hsq : (Bt n) ^ 2 ≤ R ^ 2 :=
       (sq_le_sq₀ (hBtPos n).le hR.le).2 (hBtR n)
     exact hK t ⟨by linarith only [ht.1, hsq], ht.2⟩ y
-  have hZdom (n : Nat) : Bt n ∈ lRegularizedDomain S T x Z :=
+  have hZdom (n : Nat) : Bt n ∈ lRegularizedDomain S D T x Z :=
     (hN (n + N) (by omega)).2
-  have hZexp (n : Nat) : (Z, sigmat n) ∈ lExpPosDom S T x := by
+  have hZexp (n : Nat) : (Z, sigmat n) ∈ lExpPosDom S D T x := by
     apply (mem_lExpPosDom S T x Z (sigmat n)).2
     refine ⟨hsigmatPos n, (hsigmatPos n).le, ?_⟩
     simpa only [Bt, sigmat, B, Real.sqrt_sq_eq_abs,
       abs_of_nonneg (hsigmatPos n).le] using hZdom n
   have hWexists (n : Nat) : ∃ W : TangentSpace I x,
-      (W, sigmat n) ∈ lMinDomain S T x ∧
-        lExp S T x W (sigmat n) = lExp S T x Z (sigmat n) :=
+      (W, sigmat n) ∈ lMinDomain S D T x ∧
+        lExp S D T x W (sigmat n) = lExp S D T x Z (sigmat n) :=
     exists_lMinVec_ray_of_rm S hS K T hg x Z (sigmat n) (hZexp n)
       (by simpa only [hBtSq n] using hslabBt n)
       (by simpa only [hBtSq n] using hKslabBt n)
   let W : Nat → TangentSpace I x := fun n ↦ (hWexists n).choose
-  have hWmin (n : Nat) : (W n, sigmat n) ∈ lMinDomain S T x :=
+  have hWmin (n : Nat) : (W n, sigmat n) ∈ lMinDomain S D T x :=
     (hWexists n).choose_spec.1
   have hWend (n : Nat) :
-      lExp S T x (W n) (sigmat n) = lExp S T x Z (sigmat n) :=
+      lExp S D T x (W n) (sigmat n) = lExp S D T x Z (sigmat n) :=
     (hWexists n).choose_spec.2
-  have hWdom (n : Nat) : Bt n ∈ lRegularizedDomain S T x (W n) := by
+  have hWdom (n : Nat) : Bt n ∈ lRegularizedDomain S D T x (W n) := by
     have hdata := (mem_lExpPosDom S T x (W n) (sigmat n)).1
       ((mem_lMinDomain S T x (W n) (sigmat n)).1 (hWmin n)).1
     simpa only [Bt, sigmat, B, Real.sqrt_sq_eq_abs,
       abs_of_nonneg (hsigmatPos n).le] using hdata.2.2
   have hWact (n : Nat) :
-      lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 (Bt n) ≤ A0 * Bt n := by
+      lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 (Bt n) ≤ A0 * Bt n := by
     have hminEq := ((mem_lMinDomain S T x (W n) (sigmat n)).1 (hWmin n)).2
     have hcostEq :
-        lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 (Bt n) =
-          lCost S T x (lExp S T x (W n) (sigmat n)) (sigmat n) := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 (Bt n) =
+          lCost S T x (lExp S D T x (W n) (sigmat n)) (sigmat n) := by
       calc
-        lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 (Bt n) =
-            lLength S T (squareRootReparametrization (lRegularizedCurve S T x (W n))) 0 (sigmat n) := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 (Bt n) =
+            lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (W n))) 0 (sigmat n) := by
           rw [← hBtSq n]
           simpa only [Real.sqrt_sq_eq_abs, abs_of_nonneg (hBtPos n).le] using
-            (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x (W n))
+            (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x (W n))
               ((Bt n) ^ 2) (sq_nonneg (Bt n))).symm
-        _ = lCost S T x (lExp S T x (W n) (sigmat n)) (sigmat n) := by
+        _ = lCost S T x (lExp S D T x (W n) (sigmat n)) (sigmat n) := by
           change lLength S T
-            (fun r : Real ↦ lRegularizedCurve S T x (W n) (Real.sqrt r))
+            (fun r : Real ↦ lRegularizedCurve S D T x (W n) (Real.sqrt r))
               0 (sigmat n) =
-            lCost S T x (lRegularizedCurve S T x (W n) (Real.sqrt (sigmat n)))
+            lCost S T x (lRegularizedCurve S D T x (W n) (Real.sqrt (sigmat n)))
               (sigmat n)
           exact hminEq
     have hbdd := lRegularizedCosts_bdd_rm (I := I) S hS K T 0 (Bt n)
       (by norm_num) (hBtPos n).le (hslabBt n) (hKslabBt n) x
-      (lRegularizedCurve S T x Z (Bt n))
+      (lRegularizedCurve S D T x Z (Bt n))
     have hcostLe := lCost_le_ray_bdd (I := I) S hS T x Z (Bt n)
       (hBtPos n) (hZdom n) hbdd
     have hcostLe' :
-        lCost S T x (lExp S T x Z (sigmat n)) (sigmat n) ≤
-          lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Bt n) := by
+        lCost S T x (lExp S D T x Z (sigmat n)) (sigmat n) ≤
+          lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Bt n) := by
       rw [← hBtSq n]
       simpa only [lExp, Real.sqrt_sq_eq_abs, abs_of_nonneg (hBtPos n).le] using hcostLe
     calc
-      lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 (Bt n) =
-          lCost S T x (lExp S T x (W n) (sigmat n)) (sigmat n) := hcostEq
-      _ = lCost S T x (lExp S T x Z (sigmat n)) (sigmat n) := by rw [hWend n]
-      _ ≤ lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Bt n) := hcostLe'
+      lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 (Bt n) =
+          lCost S T x (lExp S D T x (W n) (sigmat n)) (sigmat n) := hcostEq
+      _ = lCost S T x (lExp S D T x Z (sigmat n)) (sigmat n) := by rw [hWend n]
+      _ ≤ lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Bt n) := hcostLe'
       _ ≤ A0 * Bt n := hZact (n + N)
   have hWbounded : Bornology.IsBounded (Set.range W) :=
     lRegInit_shrink_of_rm (I := I) S hS K T hg x W Bt R A0
@@ -473,9 +473,9 @@ theorem lInj_eventually_of_rm
     have hend := hWend n
     rw [← hBtSq n] at hend
     simpa only [lExp, Real.sqrt_sq_eq_abs, abs_of_nonneg (hBtPos n).le] using hend
-  have hZmin : (Z, sigmat n) ∈ lMinDomain S T x := by
+  have hZmin : (Z, sigmat n) ∈ lMinDomain S D T x := by
     simpa only [hEq] using hWmin n
-  have hmem : Z ∈ lInjDomain (E := E) S T x (taut n) := by
+  have hmem : Z ∈ lInjDomain (E := E) S D T x (taut n) := by
     refine ⟨sigmat n, ?_, hZmin⟩
     dsimp only [sigmat, sigma, taut]
     have ht := htauPos (n + N)
@@ -518,34 +518,34 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] in
 private theorem original_inj_min_nonconj
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (tau : ℝ) (htau : 0 < tau) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x tau) :
-    (Z, tau) ∈ lMinDomain S T x ∧ ¬ IsLConjugate S T x Z tau := by
+    (hZ : Z ∈ lInjDomain S D T x tau) :
+    (Z, tau) ∈ lMinDomain S D T x ∧ ¬ IsLConjugate S D T x Z tau := by
   obtain ⟨sigma, hlt, hmin⟩ := hZ
   obtain ⟨K, hK⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hmin
   exact ⟨lMinDomain_down_of_rm S hS K T x Z hmin htau hlt.le hK,
     lMinVec_nconj_lt_of_rm S hS K T x hmin hlt hK⟩
 
 theorem lRedJac_mul_src_contOn_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (tau : ℝ) (htau : 0 < tau) :
     ContinuousOn
-      (fun Z : E ↦ lReducedJacobian S T x Z tau * lSourceDensity S T x)
-      (lInjDomain S T x tau) := by
-  let U : Set E := lInjDomain S T x tau
+      (fun Z : E ↦ lReducedJacobian S D T x Z tau * lSourceDensity S T x)
+      (lInjDomain S D T x tau) := by
+  let U : Set E := lInjDomain S D T x tau
   obtain ⟨Φ, hsource, _himage, hmap⟩ :=
     exists_lExpPartial_of_rm S hS T hg x hRm tau htau
   let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
@@ -555,63 +555,63 @@ theorem lRedJac_mul_src_contOn_of_rm
       contMDiffOn_toFun := Φ.contMDiffOn_toFun.of_le (by norm_num)
       contMDiffOn_invFun := Φ.contMDiffOn_invFun.of_le (by norm_num) }
   have hΨsource : Ψ.source = U := hsource
-  have hΨmap : EqOn Ψ (fun Z : E ↦ lExp S T x Z tau) Ψ.source := by
+  have hΨmap : EqOn Ψ (fun Z : E ↦ lExp S D T x Z tau) Ψ.source := by
     intro Z hZ
     apply hmap
     change Z ∈ U
     rw [← hΨsource]
     exact hZ
   have hmin (Z : E) (hZ : Z ∈ U) :
-      (Z, tau) ∈ lMinDomain S T x ∧ ¬ IsLConjugate S T x Z tau :=
+      (Z, tau) ∈ lMinDomain S D T x ∧ ¬ IsLConjugate S D T x Z tau :=
     original_inj_min_nonconj S hS T x hRm tau htau hZ
   have hdom (Z : E) (hZ : Z ∈ U) :
-      (Z, tau) ∈ lExpPosDom S T x :=
+      (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).mp (hmin Z hZ).1).1
-  have hden : ContinuousOn (fun Z : E ↦ lExpDensity S T x Z tau) U := by
+  have hden : ContinuousOn (fun Z : E ↦ lExpDensity S D T x Z tau) U := by
     have hpd : ContinuousOn
-        (paramDensity (I := I) (S.base.metric (T - tau)) Ψ) U := by
+        (paramDensity (I := I) (S.metric (T - tau)) Ψ) U := by
       simpa only [hΨsource] using
-        paramDensity_contOn (I := I) (S.base.metric (T - tau)) Ψ
+        paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ
     apply hpd.congr
     intro Z hZ
     exact (paramDensity_eq_lExpDensity_of_eqOn S T x tau Ψ hΨmap Z
       (by simpa only [hΨsource] using hZ)).symm
   have hact : ContinuousOn
-      (fun Z : E ↦ lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau)) U := by
+      (fun Z : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau)) U := by
     intro Z hZ
-    have hreg : Real.sqrt tau ∈ lRegularizedDomain S T x Z :=
+    have hreg : Real.sqrt tau ∈ lRegularizedDomain S D T x Z :=
       ((mem_lExpPosDom S T x Z tau).mp (hdom Z hZ)).2.2
     have hjoint := continuousAt_lRegularizedAction_lRegularizedCurve
       (I := I) S hS T x (Real.sqrt_pos.mpr htau) hreg
     change ContinuousWithinAt
       ((fun p : E × ℝ ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2) ∘
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2) ∘
           fun W : E ↦ (W, Real.sqrt tau)) U Z
     exact (ContinuousAt.comp (f := fun W : E ↦ (W, Real.sqrt tau))
       hjoint (continuousAt_id.prodMk continuousAt_const)).continuousWithinAt
   have hl : ContinuousOn
-      (fun Z : E ↦ redLength S T x (lExp S T x Z tau) tau) U := by
+      (fun Z : E ↦ redLength S T x (lExp S D T x Z tau) tau) U := by
     apply (hact.div_const (2 * Real.sqrt tau)).congr
     intro Z hZ
     have hcost := ((mem_lMinDomain S T x Z tau).mp (hmin Z hZ).1).2
-    have hlen : lLength S T (fun r : ℝ ↦ lExp S T x Z r) 0 tau =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
-      change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau = _
-      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau htau.le
-    change lCost S T x (lExp S T x Z tau) tau / (2 * Real.sqrt tau) = _
+    have hlen : lLength S T (fun r : ℝ ↦ lExp S D T x Z r) 0 tau =
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
+      change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 tau = _
+      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau htau.le
+    change lCost S T x (lExp S D T x Z tau) tau / (2 * Real.sqrt tau) = _
     exact congrArg (fun q : ℝ ↦ q / (2 * Real.sqrt tau))
       (hcost.symm.trans hlen)
   have hcore : ContinuousOn
       (fun Z : E ↦
-        -redLength S T x (lExp S T x Z tau) tau -
+        -redLength S T x (lExp S D T x Z tau) tau -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) U :=
     (hl.neg.sub continuousOn_const).sub continuousOn_const
   have hred : ContinuousOn
-      (fun Z : E ↦ redDensity S T x (lExp S T x Z tau) tau) U := by
+      (fun Z : E ↦ redDensity S T x (lExp S D T x Z tau) tau) U := by
     change ContinuousOn
       (Real.exp ∘ fun Z : E ↦
-        -redLength S T x (lExp S T x Z tau) tau -
+        -redLength S T x (lExp S D T x Z tau) tau -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) U
     exact Real.continuous_exp.comp_continuousOn hcore
@@ -621,22 +621,22 @@ theorem lRedJac_mul_src_contOn_of_rm
 variable [ConnectedSpace M]
 
 theorem redVolume_zero_lim_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (hT : T ∈ D.regular) :
     Tendsto (fun tau : ℝ ↦ DifferentialGeometry.RicciFlow.redVolume S T x tau)
       (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ≥0∞)) := by
   classical
   let F : ℝ → E → ℝ≥0∞ := fun tau Z ↦
-    (lInjDomain S T x tau).indicator
+    (lInjDomain S D T x tau).indicator
       (fun W ↦ ENNReal.ofReal
-        (lReducedJacobian S T x W tau * lSourceDensity S T x)) Z
+        (lReducedJacobian S D T x W tau * lSourceDensity S T x)) Z
   let G : E → ℝ≥0∞ := fun Z ↦ ENNReal.ofReal (lSourceGaussian S T x Z)
   obtain ⟨a, b, hTab, hreg⟩ := D.exists_Icc_regular hT
   have hsmall : ∀ᶠ tau in 𝓝[>] (0 : ℝ), tau < T - a := by
@@ -650,8 +650,8 @@ theorem redVolume_zero_lim_of_rm
     filter_upwards [self_mem_nhdsWithin] with tau htau
     have hU := (lInj_isOpen_of_rm S hS T hg x hRm tau).measurableSet
     have hcont := lRedJac_mul_src_contOn_of_rm S hS T hg x hRm tau htau
-    change Measurable ((lInjDomain S T x tau).piecewise
-      (ENNReal.ofReal ∘ fun Z ↦ lReducedJacobian S T x Z tau * lSourceDensity S T x) 0)
+    change Measurable ((lInjDomain S D T x tau).piecewise
+      (ENNReal.ofReal ∘ fun Z ↦ lReducedJacobian S D T x Z tau * lSourceDensity S T x) 0)
     exact ContinuousOn.measurable_piecewise
       (ENNReal.continuous_ofReal.comp_continuousOn hcont)
       continuous_zero.continuousOn hU
@@ -660,7 +660,7 @@ theorem redVolume_zero_lim_of_rm
     filter_upwards [self_mem_nhdsWithin] with tau htau
     apply ae_of_all
     intro Z
-    by_cases hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau
+    by_cases hZ : Z ∈ lInjDomain (E := E) (I := I) S D T x tau
     · simp only [F, G, Set.indicator_of_mem hZ]
       exact lRedJac_src_le_of_rm S hS T x hRm tau htau hZ
     · simp only [F, Set.indicator_of_notMem hZ, zero_le]
@@ -682,11 +682,11 @@ theorem redVolume_zero_lim_of_rm
     have hof := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hraw
     have hFeq : (fun tau : ℝ ↦ F tau Z) =ᶠ[𝓝[>] (0 : ℝ)]
         (fun tau ↦ ENNReal.ofReal
-          (lReducedJacobian S T x Z tau * lSourceDensity S T x)) := by
+          (lReducedJacobian S D T x Z tau * lSourceDensity S T x)) := by
       filter_upwards [hZev] with tau hZ
-      change (lInjDomain S T x tau).indicator
+      change (lInjDomain S D T x tau).indicator
           (fun W ↦ ENNReal.ofReal
-            (lReducedJacobian S T x W tau * lSourceDensity S T x)) Z = _
+            (lReducedJacobian S D T x W tau * lSourceDensity S T x)) Z = _
       exact Set.indicator_of_mem hZ _
     simpa only [G, lSourceGaussian_eq_metric_norm, Function.comp_apply, mul_assoc,
       mul_comm, mul_left_comm] using hof.congr' hFeq.symm

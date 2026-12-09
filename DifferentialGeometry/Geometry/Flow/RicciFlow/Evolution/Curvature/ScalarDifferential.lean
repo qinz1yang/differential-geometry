@@ -20,7 +20,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-def scalarDifferential (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+def scalarDifferential (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (v : TangentSpace I x) : Real :=
   mfderiv I (modelWithCornersSelf Real Real) (fun y : M => S.scalar t y) x v
 

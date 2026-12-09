@@ -438,7 +438,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
       ∃ C Λ : ℝ, 1 ≤ C ∧ 1 ≤ Λ ∧ ∀ q : ℝ, 0 < q →
       ∀ D : OneStepIncoming.{u},
         (∀ x t, t ∈ Ioo D.startTime D.endTime → q < D.slab.flow.scalar t x →
-          ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t,
+          ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t,
             W.capTubeHasNeckChart εcan) →
         ∀ q' : ℝ, q ≤ q' →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
@@ -665,7 +665,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
         originalCoreFloor ≤ D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime →
         protectedFloor ≤ D.parameters.protectedRadius D.endTime →
         (∀ x t, t ∈ Ioo D.startTime D.endTime → q < D.slab.flow.scalar t x →
-          ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t,
+          ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t,
             W.capTubeHasNeckChart εcan) →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧

@@ -31,7 +31,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
     (hs : ∀ i, (H i).horizon < time i) (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
+            Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
@@ -80,7 +80,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_slab_window
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps) :
     ∀ R : ℝ, 0 < R → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -174,13 +174,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -190,7 +190,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   have hmin : 0 < min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (Geometry.Neck.neckModelTolerance_pos (by norm_num)) (by norm_num)
@@ -265,9 +265,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window
         ENNReal.ofReal (A + 1) := by
     rw [DifferentialGeometry.edistOf_scale, (S n).riemannianEDistOf_endpointTerminalLimitMetric]
     change ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
-      riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) < _
+      riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) < _
     calc ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
+          riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsq).ne' ENNReal.ofReal_ne_top (hz n)

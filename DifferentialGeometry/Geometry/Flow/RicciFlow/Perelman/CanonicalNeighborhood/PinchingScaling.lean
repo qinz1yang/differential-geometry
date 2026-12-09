@@ -23,12 +23,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 
-theorem parabolicRescale {S S' : SolutionOn (I := I) (M := M) D} {Phi : ℝ → ℝ}
+theorem parabolicRescale {S S' : SolutionFamily (I := I) (M := M)} {Phi : ℝ → ℝ}
     {Q θ a s : ℝ} (hQ : 0 < Q)
     (hpinch : DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S (Icc a s) Phi)
     (hleft : a ≤ s - θ / Q)
     (hmetric : ∀ t ∈ Icc (-θ) 0,
-      S'.base.metric t = scaleMetric Q hQ (S.base.metric (s + t / Q))) :
+      S'.metric t = scaleMetric Q hQ (S.metric (s + t / Q))) :
     DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S' (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
   intro t ht x
@@ -40,12 +40,12 @@ theorem parabolicRescale {S S' : SolutionOn (I := I) (M := M) D} {Phi : ℝ → 
       exact hleft.trans hlow
     · have hdiv : t / Q ≤ 0 := div_nonpos_of_nonpos_of_nonneg ht.2 hQ.le
       simpa only [add_comm, add_left_comm, add_assoc, add_zero] using add_le_add_left hdiv s
-  let g := S.base.metric (s + t / Q)
+  let g := S.metric (s + t / Q)
   have hp : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x)
       (Phi (metricScalarAt g x)) := hpinch (s + t / Q) ht' x
-  change curvatureOperatorLowerBoundAt (S'.base.metric t) x
-    (metricAlgebraicCurvatureTensorAt (S'.base.metric t) x)
-    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S'.base.metric t) x))
+  change curvatureOperatorLowerBoundAt (S'.metric t) x
+    (metricAlgebraicCurvatureTensorAt (S'.metric t) x)
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S'.metric t) x))
   rw [hmetric t ht, metricScalarAt_scaleMetric]
   have hcoef : DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi
       (Q⁻¹ * metricScalarAt g x) = Q⁻¹ * Phi (metricScalarAt g x) := by

@@ -130,7 +130,7 @@ theorem RetainedCoreHistory.mem_ball_rev (K : RetainedCoreHistory.{u})
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v r : ℝ)
     (z yG : (K.stage (Fin.last K.eventCount)).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
     (hy : HEq y yG) (h : x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r) :
-    z ∈ riemannianBallOf (G.flow.base.metric v) yG r := by
+    z ∈ riemannianBallOf (G.flow.metric v) yG r := by
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
@@ -150,7 +150,7 @@ theorem ObservedHistory.eventual_scalar_bound_of_terminal_slab_bound {K : ℕ �
     (yG : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).Carrier) (hyG : ∀ n, HEq (y n) (yG n))
     (R : ℕ → ℝ) (hRn : ∀ n, R n = (G n).flow.scalar (t n) (yG n))
     (hK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (yG n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,

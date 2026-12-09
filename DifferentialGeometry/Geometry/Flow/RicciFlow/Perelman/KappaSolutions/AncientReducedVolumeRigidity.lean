@@ -41,7 +41,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem redLength_self_le_of_scalar_bounds [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) (K : ℝ)
     (htime : ∀ s ∈ Icc 0 tau, T - s ∈ D.carrier)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ z : M, 0 ≤ S.scalar (T - s) z)
@@ -88,7 +88,7 @@ theorem redLength_self_le_of_scalar_bounds [T2Space M]
       ring
 
 theorem exists_redLength_self_lt_scalar_mul [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (p : M) {delta : ℝ} (hdelta : 0 < delta)
     (htime : ∀ s ∈ Icc 0 delta, T - s ∈ D.carrier)
     (hscalar : ∀ s ∈ Icc 0 delta, ∀ z : M, 0 ≤ S.scalar (T - s) z)
@@ -128,13 +128,13 @@ theorem exists_redLength_self_lt_scalar_mul [T2Space M]
     _ < tau * S.scalar (T - tau) p := mul_lt_mul_of_pos_left hlower htau.1
 
 theorem scalar_eq_zero_of_hamiltonNormalized_redLength [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (p : M) {delta : ℝ} (hdelta : 0 < delta)
     (htime : ∀ s ∈ Icc 0 delta, T - s ∈ D.carrier)
     (hscalar : ∀ s ∈ Icc 0 delta, ∀ z : M, 0 ≤ S.scalar (T - s) z)
     (hnormal : ∀ tau ∈ Ioo 0 delta,
       ∃ hf : ContMDiff I 𝓘(ℝ) ∞ (fun x => redLength S T p x tau),
-        Geometry.hamiltonNormalized (S.base.metric (T - tau))
+        Geometry.hamiltonNormalized (S.metric (T - tau))
           ⟨(fun x => redLength S T p x tau), hf⟩ (1 / tau)) :
     S.scalar T p = 0 := by
   have hn : 0 ≤ S.scalar T p := by
@@ -148,13 +148,13 @@ theorem scalar_eq_zero_of_hamiltonNormalized_redLength [T2Space M]
   obtain ⟨hf, hh⟩ := hnormal (epsilon / 2) ⟨ht.1, ht.2.trans_le he⟩
   have hnorm := hh p
   change S.scalar (T - epsilon / 2) p +
-    (S.base.metric (T - epsilon / 2)).inner p
-      (Geometry.Operator.gradFun (S.base.metric (T - epsilon / 2))
+    (S.metric (T - epsilon / 2)).inner p
+      (Geometry.Operator.gradFun (S.metric (T - epsilon / 2))
         (fun x => redLength S T p x (epsilon / 2)) p)
-      (Geometry.Operator.gradFun (S.base.metric (T - epsilon / 2))
+      (Geometry.Operator.gradFun (S.metric (T - epsilon / 2))
         (fun x => redLength S T p x (epsilon / 2)) p) =
       1 / (epsilon / 2) * redLength S T p p (epsilon / 2) at hnorm
-  have hg := Geometry.Operator.normGradSqFun_nonneg (S.base.metric (T - epsilon / 2))
+  have hg := Geometry.Operator.normGradSqFun_nonneg (S.metric (T - epsilon / 2))
     (fun x => redLength S T p x (epsilon / 2)) p
   rw [Geometry.Operator.normGradSqFun_def] at hg
   have hle : (epsilon / 2) * S.scalar (T - epsilon / 2) p ≤
@@ -192,13 +192,13 @@ private theorem integrable_ancient_perelmanDensity
     {a b : ℝ} (ha : 0 < a) (μ : Measure (Icc a b)) [IsFiniteMeasure μ]
     (R : SmoothRiemannianMetric I F.M) :
     Integrable (fun z : Icc a b × F.M =>
-      riemannianVolumeDensity R (F.S.base.metric (-z.1)) z.2 *
+      riemannianVolumeDensity R (F.S.metric (-z.1)) z.2 *
         perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1) z.2)
       (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) R)) := by
-  have hρ := riemannianVolumeDensity_family_continuousOn R F.S.base.metric
+  have hρ := riemannianVolumeDensity_family_continuousOn R F.S.metric
     F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier
   have hρc : Continuous (fun z : Icc a b × F.M =>
-      riemannianVolumeDensity R (F.S.base.metric (-z.1)) z.2) :=
+      riemannianVolumeDensity R (F.S.metric (-z.1)) z.2) :=
     hρ.comp_continuous ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
       (fun z => ⟨show -(z.1 : ℝ) ≤ 0 from neg_nonpos.mpr (ha.le.trans z.1.property.1), mem_univ _⟩)
   have hl : Continuous (fun z : Icc a b × F.M => redLength F.S 0 p z.2 z.1) :=
@@ -217,7 +217,7 @@ private theorem integrable_ancient_perelmanDensity
   have hw := (hρc.mul hu).aestronglyMeasurable
     (μ := μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) R))
   apply integrable_prod_volumeDensity_smul_of_lintegral_norm_le μ R
-    (fun tau => F.S.base.metric (-tau))
+    (fun tau => F.S.metric (-tau))
     (fun z => perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1) z.2)
     hw (C := 1) ENNReal.one_ne_top
   filter_upwards [] with tau
@@ -257,23 +257,23 @@ private theorem ancient_cutoff_flux_integrable_and_tendsto
     {a b : ℝ} (ha : 0 < a)
     (μ : Measure (Icc a b)) [IsFiniteMeasure μ] (ψ : C(Icc a b, ℝ)) :
     let f : ℝ≥0 → Icc a b × F.M → ℝ := fun r z =>
-      riemannianVolumeDensity (F.S.base.metric (-a)) (F.S.base.metric (-z.1)) z.2 * ψ z.1 *
-        (F.S.base.metric (-z.1)).inner z.2
-          (gradFun (F.S.base.metric (-z.1))
+      riemannianVolumeDensity (F.S.metric (-a)) (F.S.metric (-z.1)) z.2 * ψ z.1 *
+        (F.S.metric (-z.1)).inner z.2
+          (gradFun (F.S.metric (-z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1)) z.2)
-          (gradFun (F.S.base.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((r : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) z.2)
+          (gradFun (F.S.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((r : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) z.2)
     (∀ r, Integrable (f r)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a))))) ∧
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a))))) ∧
       ∀ {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
         (r : ι → ℝ≥0), Tendsto r l (𝓝 0) →
           Tendsto (fun i => ∫ z, |f (r i) z|
-            ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a))))) l (𝓝 0) := by
+            ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a))))) l (𝓝 0) := by
   intro f
   let _ : SecondCountableTopology H := I.secondCountableTopology
   let _ : SecondCountableTopology F.M := ChartedSpace.secondCountable_of_sigmaCompact H F.M
-  let g := F.S.base.metric (-a)
-  let h : Icc a b → SmoothRiemannianMetric I F.M := fun t => F.S.base.metric (-t)
+  let g := F.S.metric (-a)
+  let h : Icc a b → SmoothRiemannianMetric I F.M := fun t => F.S.metric (-t)
   let ρ : Icc a b × F.M → ℝ := fun z => riemannianVolumeDensity g (h z.1) z.2
   let u : Icc a b → F.M → ℝ := fun t =>
     perelmanDensity (Module.finrank ℝ E) t (fun y => redLength F.S 0 p y t)
@@ -301,7 +301,7 @@ private theorem ancient_cutoff_flux_integrable_and_tendsto
       (neg_le_neg t.property.1)
   obtain ⟨C, hC⟩ := exists_ancient_perelmanDensity_gradient_le_linear_distance F hF p o (b := b) ha
   have hρc : Continuous ρ :=
-    (riemannianVolumeDensity_family_continuousOn g F.S.base.metric
+    (riemannianVolumeDensity_family_continuousOn g F.S.metric
       F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier).comp_continuous
       ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
       (fun z => ⟨show -(z.1 : ℝ) ≤ 0 from neg_nonpos.mpr (ha.le.trans z.1.property.1), mem_univ _⟩)
@@ -343,13 +343,13 @@ private theorem integrable_ancient_perelmanDensity_cutoff_flux
     (ψ : C(Icc a b, ℝ))
     (r : NNReal) :
     Integrable (fun z : Icc a b × F.M =>
-      riemannianVolumeDensity (F.S.base.metric (-a)) (F.S.base.metric (-z.1)) z.2 * ψ z.1 *
-        (F.S.base.metric (-z.1)).inner z.2
-          (gradFun (F.S.base.metric (-z.1))
+      riemannianVolumeDensity (F.S.metric (-a)) (F.S.metric (-z.1)) z.2 * ψ z.1 *
+        (F.S.metric (-z.1)).inner z.2
+          (gradFun (F.S.metric (-z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1)) z.2)
-          (gradFun (F.S.base.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((r : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) z.2))
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) := by
+          (gradFun (F.S.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((r : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) z.2))
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) := by
   exact (ancient_cutoff_flux_integrable_and_tendsto.{u, uE, uH, 0} F hF p o ha μ ψ).1 r
 
 private theorem tendsto_integral_abs_ancient_perelmanDensity_cutoff_flux
@@ -360,13 +360,13 @@ private theorem tendsto_integral_abs_ancient_perelmanDensity_cutoff_flux
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (r : ι → ℝ≥0) (hr : Tendsto r l (𝓝 0)) :
     Tendsto (fun i => ∫ z : Icc a b × F.M,
-      |riemannianVolumeDensity (F.S.base.metric (-a)) (F.S.base.metric (-z.1)) z.2 * ψ z.1 *
-        (F.S.base.metric (-z.1)).inner z.2
-          (gradFun (F.S.base.metric (-z.1))
+      |riemannianVolumeDensity (F.S.metric (-a)) (F.S.metric (-z.1)) z.2 * ψ z.1 *
+        (F.S.metric (-z.1)).inner z.2
+          (gradFun (F.S.metric (-z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1)) z.2)
-          (gradFun (F.S.base.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) z.2)|
-      ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a))))) l (𝓝 0) := by
+          (gradFun (F.S.metric (-z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) z.2)|
+      ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a))))) l (𝓝 0) := by
   exact (ancient_cutoff_flux_integrable_and_tendsto F hF p o ha μ ψ).2 r hr
 
 private theorem tendsto_integral_ancient_perelmanDensity_cutoff_flux
@@ -377,50 +377,50 @@ private theorem tendsto_integral_ancient_perelmanDensity_cutoff_flux
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (r : ι → ℝ≥0) (hr : Tendsto r l (𝓝 0)) :
     Tendsto (fun i => ∫ theta : Icc a b, ψ theta *
-      ∫ x : F.M, (F.S.base.metric (-theta)).inner x
-        (gradFun (F.S.base.metric (-theta))
+      ∫ x : F.M, (F.S.metric (-theta)).inner x
+        (gradFun (F.S.metric (-theta))
           (perelmanDensity (Module.finrank ℝ E) theta (fun y => redLength F.S 0 p y theta)) x)
-        (gradFun (F.S.base.metric (-theta)) (fun y => Analysis.CutoffProfile.evalue
-          ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) x)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-theta)) ∂μ)
+        (gradFun (F.S.metric (-theta)) (fun y => Analysis.CutoffProfile.evalue
+          ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) x)
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-theta)) ∂μ)
       l (𝓝 0) := by
-  let g : Icc a b → SmoothRiemannianMetric I F.M := fun theta => F.S.base.metric (-theta)
+  let g : Icc a b → SmoothRiemannianMetric I F.M := fun theta => F.S.metric (-theta)
   let V : ι → Icc a b × F.M → ℝ := fun i z =>
     (g z.1).inner z.2
       (gradFun (g z.1) (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => redLength F.S 0 p y z.1)) z.2)
       (gradFun (g z.1) (fun y => Analysis.CutoffProfile.evalue
-        ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) z.2)
+        ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) z.2)
   let w : ι → Icc a b × F.M → ℝ := fun i z =>
-    riemannianVolumeDensity (F.S.base.metric (-a)) (g z.1) z.2 * ψ z.1 * V i z
+    riemannianVolumeDensity (F.S.metric (-a)) (g z.1) z.2 * ψ z.1 * V i z
   have hi (i : ι) : Integrable (w i)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) :=
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) :=
     integrable_ancient_perelmanDensity_cutoff_flux F hF p o ha μ ψ (r i)
   have habs : Tendsto (fun i => ∫ z, |w i z|
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) l (𝓝 0) :=
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) l (𝓝 0) :=
     tendsto_integral_abs_ancient_perelmanDensity_cutoff_flux F hF p o ha μ ψ r hr
   have hlimw : Tendsto (fun i => ∫ z, w i z
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) l (𝓝 0) := by
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) l (𝓝 0) := by
     apply squeeze_zero_norm (fun i => ?_) habs
     simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (w i)
   have heq (i : ι) : (∫ z, w i z
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) =
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) =
       ∫ theta, ψ theta * ∫ x, V i (theta, x)
         ∂riemannianVolumeMeasure (I := I) (M := F.M) (g theta) ∂μ := by
     have hf : Integrable (fun z : Icc a b × F.M =>
-        riemannianVolumeDensity (F.S.base.metric (-a)) (g z.1) z.2 • (ψ z.1 * V i z))
-        (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a)))) := by
+        riemannianVolumeDensity (F.S.metric (-a)) (g z.1) z.2 • (ψ z.1 * V i z))
+        (μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a)))) := by
       convert hi i using 1
       funext z
       simp only [w, smul_eq_mul, mul_assoc]
     calc
-      _ = ∫ z, riemannianVolumeDensity (F.S.base.metric (-a)) (g z.1) z.2 • (ψ z.1 * V i z)
-          ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-a))) := by
+      _ = ∫ z, riemannianVolumeDensity (F.S.metric (-a)) (g z.1) z.2 • (ψ z.1 * V i z)
+          ∂μ.prod (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-a))) := by
         apply integral_congr_ae
         filter_upwards [] with z
         simp only [w, smul_eq_mul, mul_assoc]
       _ = ∫ theta, ∫ x, ψ theta * V i (theta, x)
           ∂riemannianVolumeMeasure (I := I) (M := F.M) (g theta) ∂μ :=
-        integral_prod_volumeDensity_smul μ (F.S.base.metric (-a)) g (fun z => ψ z.1 * V i z) hf
+        integral_prod_volumeDensity_smul μ (F.S.metric (-a)) g (fun z => ψ z.1 * V i z) hf
       _ = _ := by simp only [integral_const_mul]
   simp_rw [heq] at hlimw
   exact hlimw
@@ -452,16 +452,16 @@ private theorem ancient_perelmanDensity_upper_test_in_chart
     IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (F.S.base.metric (-z.1)) a i j z.2 *
+          chartInvGramOnE (F.S.metric (-z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (F.S.base.metric (-z.1)) a i j k z.2 *
+                chartChristoffel (F.S.metric (-z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         F.S.scalar (-z.1) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
   let n := Module.finrank ℝ E
   let f := fun w : ℝ × E => redLength F.S 0 p ((extChartAt I a).symm w.2) w.1
-  let A := fun i j => chartInvGramOnE (I := I) (F.S.base.metric (-z.1)) a i j z.2
-  let B := fun i j k => chartChristoffel (I := I) (F.S.base.metric (-z.1)) a i j k z.2
+  let A := fun i j => chartInvGramOnE (I := I) (F.S.metric (-z.1)) a i j z.2
+  let B := fun i j k => chartChristoffel (I := I) (F.S.metric (-z.1)) a i j k z.2
   let d : E := ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, (A i j * B i j k) • chartModelBasis E k
   have htime : 0 < z.1 := hz.1
   have hD (P : (ℝ × E) →L[ℝ] ℝ) : P (1, d) = P (1, 0) +
@@ -524,17 +524,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem exists_redLength_spacetime_lipschitz_bound_on_ball
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p o : F.M)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (R : ℝ) :
-    ∃ K : ℝ≥0, ∀ x ∈ riemannianClosedBallOf (F.S.base.metric (-b)) o R,
-      ∀ y ∈ riemannianClosedBallOf (F.S.base.metric (-b)) o R,
+    ∃ K : ℝ≥0, ∀ x ∈ riemannianClosedBallOf (F.S.metric (-b)) o R,
+      ∀ y ∈ riemannianClosedBallOf (F.S.metric (-b)) o R,
       ∀ s t : Icc a b,
         |redLength F.S 0 p x s - redLength F.S 0 p y t| ≤
-          (K : ℝ) * ((riemannianEDistOf (F.S.base.metric (-b)) x y).toReal + |(s : ℝ) - t|) := by
+          (K : ℝ) * ((riemannianEDistOf (F.S.metric (-b)) x y).toReal + |(s : ℝ) - t|) := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   let _ : ConnectedSpace F.M := hF.connected
-  let g := F.S.base.metric (-b)
+  let g := F.S.metric (-b)
   have hb : 0 < b := ha.trans_le hab
   have hg : RiemannianMetricComplete g :=
     ⟨MetricComplete.complete (F.atTime (-b)) (hF.complete (-b) (neg_nonpos.mpr hb.le))⟩
@@ -564,7 +564,7 @@ private theorem exists_redLength_spacetime_lipschitz_bound_on_ball
   have hspace : |Real.sqrt (redLength F.S 0 p x s) - Real.sqrt (redLength F.S 0 p y s)| ≤
       Ks * (riemannianEDistOf g x y).toReal := by
     have hs : 0 < (s : ℝ) := ha.trans_le s.2.1
-    have hd := edistOf_mono (F.S.base.metric (-(s : ℝ))) g
+    have hd := edistOf_mono (F.S.metric (-(s : ℝ))) g
       (fun z v => ancientModel_metric_inner_antitoneOn F hF z v
         (neg_nonpos.mpr hb.le) (neg_nonpos.mpr hs.le) (neg_le_neg s.2.2)) x y
     have hdr := ENNReal.toReal_mono (riemannianEDistOf_ne_top g x y) hd
@@ -573,7 +573,7 @@ private theorem exists_redLength_spacetime_lipschitz_bound_on_ball
       Real.sqrt_inv] at hh
     calc
       _ ≤ Real.sqrt 3 / 2 * ((Real.sqrt (s : ℝ))⁻¹ *
-          (riemannianEDistOf (F.S.base.metric (-(s : ℝ))) x y).toReal) := hh
+          (riemannianEDistOf (F.S.metric (-(s : ℝ))) x y).toReal) := hh
       _ ≤ Real.sqrt 3 / 2 * ((Real.sqrt a)⁻¹ * (riemannianEDistOf g x y).toReal) :=
         mul_le_mul_of_nonneg_left
           (mul_le_mul (inv_anti₀ (Real.sqrt_pos.mpr ha) (Real.sqrt_le_sqrt s.2.1)) hdr
@@ -630,7 +630,7 @@ private theorem ancient_redLength_locallyLipschitzOn_in_chart
   have hab : a ≤ b := (haz.trans hzb).le
   let ell : F.M × Icc a b → ℝ := fun w => redLength F.S 0 p w.1 w.2
   have hLip := Geometry.Riemannian.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
-    (F.S.base.metric (-b)) p hab ell
+    (F.S.metric (-b)) p hab ell
     (fun R _ => exists_redLength_spacetime_lipschitz_bound_on_ball F hF p p ha hab R) alpha
   obtain ⟨K, U, hU, hKU⟩ := hLip ⟨mem_univ _, hz.2⟩
   have hUn : U ∈ 𝓝[Ioi 0 ×ˢ (extChartAt I alpha).target] z :=
@@ -682,9 +682,9 @@ private theorem ancient_perelmanDensity_weak_le_in_chart
     (hφ0 : ∀ x, 0 ≤ φ x) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
       (fun x => redLength F.S 0 p x w.1) ((extChartAt I a).symm w.2)
-    let ρ := fun w : ℝ × E => chartDensityOnE (F.S.base.metric (-w.1)) a w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (F.S.metric (-w.1)) a w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (F.S.base.metric (-w.1)) a i j w.2;
+      chartInvGramOnE (F.S.metric (-w.1)) a i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂μ) ≤
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂μ := by
@@ -711,7 +711,7 @@ private theorem ancient_perelmanDensity_tensor_weak_le
     (hψs : tsupport ψ ⊆ Ioi 0) (hψ0 : ∀ t, 0 ≤ ψ t) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => redLength F.S 0 p x t)
-    let g := fun t => F.S.base.metric (-t)
+    let g := fun t => F.S.metric (-t)
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
       ∂riemannianVolumeMeasure (I := I) (M := F.M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * χ x
@@ -735,7 +735,7 @@ private theorem ancient_perelmanDensity_tensor_weak_le
   let u : ℝ → C(F.M, ℝ) := fun t =>
     ⟨perelmanDensity (Module.finrank ℝ E) t (fun x => redLength F.S 0 p x t), hc t⟩
   apply Analysis.Parabolic.integral_tensor_test_le_of_chart_weak_le isOpen_Ioi
-    (fun t => F.S.base.metric (-t)) u
+    (fun t => F.S.metric (-t)) u
     (fun alpha => ancient_perelmanDensity_locallyLipschitzOn_in_chart F hF p alpha)
     (fun alpha i j => ?_)
     (fun alpha phi hphi hphic hphis hphi0 => ancient_perelmanDensity_weak_le_in_chart F hF p alpha
@@ -782,12 +782,12 @@ private theorem tendsto_ancient_cutoff_tensor_mass
     Tendsto (fun i => ∫ t : Icc a b, ψ t *
       ∫ x : F.M, perelmanDensity (Module.finrank ℝ E) t (fun y => redLength F.S 0 p y t) x *
         Analysis.CutoffProfile.evalue
-          ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o x)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-t)) ∂μ)
+          ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o x)
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-t)) ∂μ)
       l (𝓝 ((∫ t, ψ t ∂μ) * c.toReal)) := by
   let _ : ConnectedSpace F.M := hF.connected
-  let R := F.S.base.metric (-a)
-  let g : Icc a b → SmoothRiemannianMetric I F.M := fun t => F.S.base.metric (-t)
+  let R := F.S.metric (-a)
+  let g : Icc a b → SmoothRiemannianMetric I F.M := fun t => F.S.metric (-t)
   let u : Icc a b → F.M → ℝ := fun t =>
     perelmanDensity (Module.finrank ℝ E) t (fun y => redLength F.S 0 p y t)
   let χ : ι → F.M → ℝ := fun i x => Analysis.CutoffProfile.evalue
@@ -888,9 +888,9 @@ private theorem tendsto_ancient_cutoff_defect
     (r : ι → ℝ≥0) (hr : Tendsto r l (𝓝 0)) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => redLength F.S 0 p x t)
-    let g := fun t => F.S.base.metric (-t)
+    let g := fun t => F.S.metric (-t)
     let χ := fun i x => Analysis.CutoffProfile.evalue
-      ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o x)
+      ((r i : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o x)
     Tendsto (fun i =>
       (∫ t, deriv ψ t * ∫ x, u t x * χ i x
         ∂riemannianVolumeMeasure (I := I) (M := F.M) (g t)) -
@@ -940,20 +940,20 @@ private theorem tendsto_ancient_cutoff_defect
 private theorem integrable_ancient_cutoff_flux_slice
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p o : F.M)
     {a b : ℝ} (ha : 0 < a) (r : ℝ≥0) (t : Icc a b) :
-    Integrable (fun x : F.M => (F.S.base.metric (-t)).inner x
-      (gradFun (F.S.base.metric (-t))
+    Integrable (fun x : F.M => (F.S.metric (-t)).inner x
+      (gradFun (F.S.metric (-t))
         (perelmanDensity (Module.finrank ℝ E) t (fun y => redLength F.S 0 p y t)) x)
-      (gradFun (F.S.base.metric (-t)) (fun y => Analysis.CutoffProfile.evalue
-        ((r : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) o y)) x))
-      (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-t))) := by
-  let _ := riemannianVolumeMeasure_sigmaFinite (F.S.base.metric (-a))
+      (gradFun (F.S.metric (-t)) (fun y => Analysis.CutoffProfile.evalue
+        ((r : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) o y)) x))
+      (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-t))) := by
+  let _ := riemannianVolumeMeasure_sigmaFinite (F.S.metric (-a))
   let ψ : C(Icc a b, ℝ) := ⟨fun _ => 1, continuous_const⟩
   have hi := integrable_ancient_perelmanDensity_cutoff_flux F hF p o ha (Measure.dirac t) ψ r
   simp only [ψ, ContinuousMap.coe_mk, mul_one] at hi
   have hi' := hi.prod_right_ae
   rw [ae_dirac_eq] at hi'
-  exact (integrable_riemannianVolumeMeasure_iff (F.S.base.metric (-a))
-    (F.S.base.metric (-t)) _).mpr hi'
+  exact (integrable_riemannianVolumeMeasure_iff (F.S.metric (-a))
+    (F.S.metric (-t)) _).mpr hi'
 
 private theorem continuous_ancient_density_slice
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) (t : ℝ) :
@@ -993,7 +993,7 @@ private theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_redu
     (hψs : tsupport ψ ⊆ Ioo a b) (hψ0 : ∀ t, 0 ≤ ψ t) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => redLength F.S 0 p x t)
-    let g := fun t => F.S.base.metric (-t)
+    let g := fun t => F.S.metric (-t)
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
       ∂riemannianVolumeMeasure (I := I) (M := F.M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * χ x
@@ -1005,20 +1005,20 @@ private theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_redu
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace F.M := ChartedSpace.locallyCompactSpace H F.M
   let _ : ConnectedSpace F.M := hF.connected
   let u : ℝ → C(F.M, ℝ) := fun t =>
     ⟨perelmanDensity (Module.finrank ℝ E) t (fun x => redLength F.S 0 p x t),
       continuous_ancient_density_slice F hF p t⟩
-  let g : ℝ → SmoothRiemannianMetric I F.M := fun t => F.S.base.metric (-t)
-  have hR : RiemannianMetricComplete (F.S.base.metric (-a)) :=
+  let g : ℝ → SmoothRiemannianMetric I F.M := fun t => F.S.metric (-t)
+  have hR : RiemannianMetricComplete (F.S.metric (-a)) :=
     ⟨MetricComplete.complete (F.atTime (-a)) (hF.complete (-a) (neg_nonpos.mpr ha.le))⟩
   obtain ⟨Cχ, hCχ⟩ := Geometry.Riemannian.exists_lipschitz_constant_of_smooth_compact_support
-    (F.S.base.metric (-a)) hR hχsm hχc
+    (F.S.metric (-a)) hR hχsm hχc
   have hψpos : tsupport ψ ⊆ Ioi 0 := fun t ht => ha.trans (hψs ht).1
-  have hwχ := ancient_perelmanDensity_tensor_weak_le F hF p (F.S.base.metric (-a))
+  have hwχ := ancient_perelmanDensity_tensor_weak_le F hF p (F.S.metric (-a))
     χ hχc hχ0 hCχ hψ hψc hψpos hψ0
   refine ⟨hwχ.1, hwχ.2.1, ?_⟩
   let r : ℕ → ℝ≥0 := fun n => 1 / ((n : ℝ≥0) + 1)
@@ -1026,10 +1026,10 @@ private theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_redu
   have hr0 (n : ℕ) : 0 < r n := by dsimp only [r]; positivity
   let ζ : ℕ → C(F.M, ℝ) := fun n =>
     ⟨fun x => Analysis.CutoffProfile.evalue
-      ((r n : ℝ≥0∞) * riemannianEDistOf (F.S.base.metric (-a)) F.basepoint x),
+      ((r n : ℝ≥0∞) * riemannianEDistOf (F.S.metric (-a)) F.basepoint x),
       Analysis.CutoffProfile.continuous_evalue.comp
         ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp
-          (Geometry.Riemannian.continuous_riemannianEDist (F.S.base.metric (-a)) F.basepoint))⟩
+          (Geometry.Riemannian.continuous_riemannianEDist (F.S.metric (-a)) F.basepoint))⟩
   have hu : LocallyLipschitzOn (Ioo a b ×ˢ (extChartAt I α).target)
       (fun z : ℝ × E => u z.1 ((extChartAt I α).symm z.2)) :=
     (ancient_perelmanDensity_locallyLipschitzOn_in_chart F hF p α).mono
@@ -1055,20 +1055,20 @@ private theorem ancient_perelmanDensity_tensor_weak_eq_in_chart_of_constant_redu
       (scalarOnE_contDiffOn α hχsm).of_le (by simp)
     exact Analysis.integrable_inner_gradFun_of_locallyLipschitzOn_chart (g t) α (u t) χ hus
       (hχchart.locallyLipschitzOn_of_isOpen (isOpen_extChartAt_target (I := I) α)) hχc hχs
-  apply Analysis.Parabolic.integral_tensor_test_eq_of_exhaustion (F.S.base.metric (-a)) g u hψs
+  apply Analysis.Parabolic.integral_tensor_test_eq_of_exhaustion (F.S.metric (-a)) g u hψs
     (fun η hηc hη0 hηL => by
       obtain ⟨Cη, hCη⟩ := hηL
-      exact ancient_perelmanDensity_tensor_weak_le F hF p (F.S.base.metric (-a))
+      exact ancient_perelmanDensity_tensor_weak_le F hF p (F.S.metric (-a))
         η hηc hη0 hCη hψ hψc hψpos hψ0)
     χ hχc hχ0 ⟨Cχ, hCχ⟩ hχi ζ
     (fun n => Geometry.Riemannian.hasCompactSupport_distance_cutoff
-      (F.S.base.metric (-a)) hR F.basepoint (hr0 n))
+      (F.S.metric (-a)) hR F.basepoint (hr0 n))
     (fun n x => (Analysis.CutoffProfile.evalue_mem_Icc _).1)
     (fun n => ⟨⟨Analysis.CutoffProfile.derivBound, Analysis.CutoffProfile.derivBound_nonneg⟩ * r n,
-      Geometry.Riemannian.edist_distance_cutoff_le (F.S.base.metric (-a)) F.basepoint (r n)⟩)
+      Geometry.Riemannian.edist_distance_cutoff_le (F.S.metric (-a)) F.basepoint (r n)⟩)
     (fun n t ht => ?_)
     (Geometry.Riemannian.eventually_distance_cutoff_eq_one_on_isCompact
-      (F.S.base.metric (-a)) F.basepoint hχc r hr)
+      (F.S.metric (-a)) F.basepoint hχc r hr)
     (tendsto_ancient_cutoff_defect F hF p F.basepoint ha hab hmass hψ hψs r hr)
   have ht' : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
   have hi := integrable_ancient_cutoff_flux_slice F hF p F.basepoint ha (r n) ⟨t, ht'⟩
@@ -1085,16 +1085,16 @@ private theorem ancient_perelmanDensity_weak_eq_in_chart_of_constant_reducedVolu
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ (extChartAt I α).target) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
       (fun x => redLength F.S 0 p x w.1) ((extChartAt I α).symm w.2)
-    let ρ := fun w : ℝ × E => chartDensityOnE (F.S.base.metric (-w.1)) α w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (F.S.metric (-w.1)) α w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (F.S.base.metric (-w.1)) α i j w.2;
+      chartInvGramOnE (F.S.metric (-w.1)) α i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂volume.prod (modelHaar (E := E))) =
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂volume.prod (modelHaar (E := E)) := by
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace F.M := ChartedSpace.locallyCompactSpace H F.M
   let u : ℝ → C(F.M, ℝ) := fun t =>
@@ -1102,7 +1102,7 @@ private theorem ancient_perelmanDensity_weak_eq_in_chart_of_constant_reducedVolu
       continuous_ancient_density_slice F hF p t⟩
   apply Analysis.Parabolic.integral_chart_test_eq_of_tensor_test
     (I := I) (M := F.M) (J := Ioo a b) isOpen_Ioo
-    (fun t => F.S.base.metric (-t)) α u
+    (fun t => F.S.metric (-t)) α u
     ((ancient_perelmanDensity_locallyLipschitzOn_in_chart F hF p α).mono
       (fun _ hw => ⟨ha.trans hw.1.1, hw.2⟩))
     (fun i j => ?_)
@@ -1122,7 +1122,7 @@ private theorem ancient_perelmanDensity_weak_eq_in_chart_of_constant_reducedVolu
       (ancientTimeInterval.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     fun z hz => ⟨show -z.1 ≤ 0 from neg_nonpos.mpr (ha.trans hz.1.1).le, hz.2⟩
   have hc : ContinuousOn
-      ((fun z : ℝ × F.M => chartGramMatrix (F.S.base.metric z.1) α z.2 i j) ∘
+      ((fun z : ℝ × F.M => chartGramMatrix (F.S.metric z.1) α z.2 i j) ∘
         (fun z : ℝ × F.M => (-z.1, z.2)))
       (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     (F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier α i j).comp hmap hmaps
@@ -1161,7 +1161,7 @@ private theorem ancient_density_contDiffOn_in_chart_of_constant_reducedVolume
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace F.M := ChartedSpace.locallyCompactSpace H F.M
   let Dr := RealTimeInterval.openInfinite 0 1 zero_lt_one
-  have hGrev : MetricFamilySmoothOn Dr (fun t => F.S.base.metric (-t)) :=
+  have hGrev : MetricFamilySmoothOn Dr (fun t => F.S.metric (-t)) :=
     F.isSolution.smoothMetric.comp_time contDiff_id.neg.contDiffOn continuous_id.neg.continuousOn
       (fun t ht => show -t < 0 from neg_neg_of_pos ht)
       (fun t ht => show -t ≤ 0 from neg_nonpos.mpr ht.le)
@@ -1242,9 +1242,9 @@ private theorem ancient_redLength_gradientRicciSoliton_and_hamiltonNormalized_of
     (hmass : ∀ t ∈ Icc a b, intrinsicReducedVolume F.S 0 p t = c)
     {t : ℝ} (ht : t ∈ Ioo a b) :
     ∃ hf : ContMDiff I 𝓘(ℝ) ∞ (fun x => redLength F.S 0 p x t),
-      Geometry.gradientRicciSoliton (I := I) (F.S.base.metric (-t))
+      Geometry.gradientRicciSoliton (I := I) (F.S.metric (-t))
         ⟨fun x => redLength F.S 0 p x t, hf⟩ (1 / t) ∧
-      Geometry.hamiltonNormalized (I := I) (F.S.base.metric (-t))
+      Geometry.hamiltonNormalized (I := I) (F.S.metric (-t))
         ⟨fun x => redLength F.S 0 p x t, hf⟩ (1 / t) := by
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     neZero_finrank_of_isAncientKappaSolution F hF
@@ -1270,15 +1270,15 @@ private theorem ancient_redLength_gradientRicciSoliton_and_hamiltonNormalized_of
           (by simp)
       have hj := ancient_redLength_hamilton_jacobi_of_mdifferentiableAt_terminal F hF hrpos p x hmd
       change 2 * deriv (fun q => redLength F.S 0 p x q) r +
-        (F.S.base.metric (0 - r)).inner x
-          (gradientFun (F.S.base.metric (0 - r)) (fun y => redLength F.S 0 p y r) x)
-          (gradientFun (F.S.base.metric (0 - r)) (fun y => redLength F.S 0 p y r) x) -
+        (F.S.metric (0 - r)).inner x
+          (gradientFun (F.S.metric (0 - r)) (fun y => redLength F.S 0 p y r) x)
+          (gradientFun (F.S.metric (0 - r)) (fun y => redLength F.S 0 p y r) x) -
         F.S.scalar (0 - r) x + redLength F.S 0 p x r / r = 0
       simpa only [zero_sub] using hj)
   change ∃ hf : ContMDiff I 𝓘(ℝ) ∞ (fun x => redLength F.S 0 p x t),
-    Geometry.gradientRicciSoliton (I := I) (F.S.base.metric (0 - t))
+    Geometry.gradientRicciSoliton (I := I) (F.S.metric (0 - t))
       ⟨fun x => redLength F.S 0 p x t, hf⟩ (1 / t) ∧
-    Geometry.hamiltonNormalized (I := I) (F.S.base.metric (0 - t))
+    Geometry.hamiltonNormalized (I := I) (F.S.metric (0 - t))
       ⟨fun x => redLength F.S 0 p x t, hf⟩ (1 / t) at h
   simpa only [zero_sub] using h
 

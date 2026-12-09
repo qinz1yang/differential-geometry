@@ -26,13 +26,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant_of_interior_bounds
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b c C : ℝ} (hab : a < b) (hc : 0 ≤ c)
     (g : SmoothRiemannianMetric I M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a b))
     (hmetric : ∀ s ∈ Ioo a b,
       c * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hpotential : ∀ s ∈ Ioo a b, C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b) :
@@ -45,21 +45,21 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant_of_interior_
     simpa only [uIcc_of_le hab.le, lVelocity] using hE
   simpa only [lRegularizedAction, lRegularizedLagrangian, lVelocity] using
     riemannianEDistOf_sq_div_add_integral_le (g := g)
-      (h := fun s => S.base.metric (T - s ^ 2))
+      (h := fun s => S.metric (T - s ^ 2))
       (V := fun s x => S.scalar (T - s ^ 2) x) (alpha := α)
       hab hc hα hmetric hpotential href hLag
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_endpoint_separation_of_interior_bounds
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b v μ B r : ℝ} (ha : 0 ≤ a) (hab : a < b) (hbv : b ≤ v)
     (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 ≤ r)
     (g : SmoothRiemannianMetric I M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a b))
     (hmetric : ∀ s ∈ Ioo a b,
       μ * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
@@ -124,19 +124,19 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedPot_lower_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (K T b : Real) (hb : 0 ≤ b)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     (s : Real) (hs : s ∈ Icc 0 b) (x : M) :
     -2 * b ^ 2 * lRmFactor E K ≤
       2 * s ^ 2 * S.scalar (T - s ^ 2) x := by
   have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).2 hs.2
   have ht : T - s ^ 2 ∈ Icc (T - b ^ 2) T := by
     constructor <;> linarith [sq_nonneg s]
-  have hscalar := scalar_abs_le_rm (I := I) (S.base.metric (T - s ^ 2)) x
+  have hscalar := scalar_abs_le_rm (I := I) (S.metric (T - s ^ 2)) x
   have hscalar' : |S.scalar (T - s ^ 2) x| ≤ lRmFactor E K := by
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04,
+    simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
       metricRm04_apply, lRmFactor,
       show Module.finrank Real (TangentSpace I x) = Module.finrank Real E by rfl] using hscalar.trans
         (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm _ ht x)) (sq_nonneg _))
@@ -157,19 +157,19 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedPot_upper_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (K T b : Real) (hb : 0 ≤ b)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     (s : Real) (hs : s ∈ Icc 0 b) (x : M) :
     2 * s ^ 2 * S.scalar (T - s ^ 2) x ≤
       2 * b ^ 2 * lRmFactor E K := by
   have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).2 hs.2
   have ht : T - s ^ 2 ∈ Icc (T - b ^ 2) T := by
     constructor <;> linarith [sq_nonneg s]
-  have hscalar := scalar_abs_le_rm (I := I) (S.base.metric (T - s ^ 2)) x
+  have hscalar := scalar_abs_le_rm (I := I) (S.metric (T - s ^ 2)) x
   have hscalar' : |S.scalar (T - s ^ 2) x| ≤ lRmFactor E K := by
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04,
+    simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
       metricRm04_apply, lRmFactor,
       show Module.finrank Real (TangentSpace I x) = Module.finrank Real E by rfl] using hscalar.trans
         (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm _ ht x)) (sq_nonneg _))
@@ -187,16 +187,16 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedMetric_le_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T b : Real) (hb : 0 ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     (s : Real) (hs : s ∈ Icc 0 b) (x : M)
     (v : TangentSpace I x) :
-    (S.base.metric T).inner x v v ≤
+    (S.metric T).inner x v v ≤
       Real.exp (2 * lRmFactor E K * b ^ 2) *
-        (S.base.metric (T - s ^ 2)).inner x v v := by
+        (S.metric (T - s ^ 2)).inner x v v := by
   let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let A : Real := lRmFactor E K
   have hA : 0 ≤ A := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K)
@@ -205,7 +205,7 @@ theorem lRegularizedMetric_le_rm
   have hquad : ∀ i : Nat, ∀ t : Real, t ∈ Icc (T - b ^ 2) T →
       ∀ y : M, y ∈ (Set.univ : Set M) → ∀ w : TangentSpace I y,
         |S.ricciAt t y (vec2 (I := I) w w)| ≤
-          A * (S.base.metric t).inner y w w := by
+          A * (S.metric t).inner y w w := by
     have hbound := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
       (fun _ : Nat ↦ S) Set.univ (T - b ^ 2) T K
       (fun _ t ht y _ ↦ hRm t ht y)
@@ -213,7 +213,7 @@ theorem lRegularizedMetric_le_rm
     exact hbound.2 i t ht y hy w
   have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
     (fun _ : Nat ↦ S) (fun _ ↦ hS) Set.univ (T - b ^ 2) T T 1 A
-    (S.base.metric T) hreg ht0 (by norm_num) hA
+    (S.metric T) hreg ht0 (by norm_num) hA
     (fun _ ↦ by
       refine ⟨by norm_num, ?_⟩
       intro y _hy w
@@ -236,39 +236,39 @@ theorem lRegularizedMetric_le_rm
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonneg_left ((sq_le_sq₀ hs.1 hb).2 hs.2)
       (mul_nonneg (by norm_num) hA)
-  have hmov : 0 ≤ (S.base.metric (T - s ^ 2)).inner x v v := by
+  have hmov : 0 ≤ (S.metric (T - s ^ 2)).inner x v v := by
     by_cases hv : v = 0
     · subst v
       simp
-    · exact ((S.base.metric (T - s ^ 2)).pos x v hv).le
+    · exact ((S.metric (T - s ^ 2)).pos x v hv).le
   calc
-    (S.base.metric T).inner x v v =
-        F * (F⁻¹ * (S.base.metric T).inner x v v) := by
+    (S.metric T).inner x v v =
+        F * (F⁻¹ * (S.metric T).inner x v v) := by
       field_simp [ne_of_gt hFpos]
-    _ ≤ F * (S.base.metric (T - s ^ 2)).inner x v v :=
+    _ ≤ F * (S.metric (T - s ^ 2)).inner x v v :=
       mul_le_mul_of_nonneg_left hlow hFpos.le
     _ ≤ Real.exp (2 * A * b ^ 2) *
-        (S.base.metric (T - s ^ 2)).inner x v v :=
+        (S.metric (T - s ^ 2)).inner x v v :=
       mul_le_mul_of_nonneg_right hFB hmov
 
 theorem lRegularizedRange_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (alpha : Real → M) (a b A : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hE : IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha s)
+      (S.metric T).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) (Icc a b))
     (hkin : IntervalIntegrable (lRegularizedSpeedSq S T alpha) volume a b)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hact : lRegularizedAction S T alpha a b ≤ A) :
     ∃ Cpt : Set M, IsCompact Cpt ∧ alpha '' Icc a b ⊆ Cpt := by
   have hb : 0 ≤ b := ha.trans hab
-  apply lRegularizedRange_compact (I := I) S (S.base.metric T) hg T alpha a b A
+  apply lRegularizedRange_compact (I := I) S (S.metric T) hg T alpha a b A
     (-2 * b ^ 2 * lRmFactor E K)
     (Real.exp (2 * lRmFactor E K * b ^ 2)) hab (Real.exp_pos _).le
   · intro s hs v
@@ -284,19 +284,19 @@ theorem lRegularizedRange_of_rm
   · exact hact
 
 theorem lRegularizedRanges_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (alpha : Nat → Real → M) (x : M) (a b A : Real)
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K)
+      normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K)
     (hstart : ∀ n, alpha n a = x)
     (halpha : ∀ n,
       ContMDiffOn (modelWithCornersSelf Real Real) I 1 (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
+      (S.metric T).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
       (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
@@ -304,7 +304,7 @@ theorem lRegularizedRanges_of_rm
     (hact : ∀ n, lRegularizedAction S T (alpha n) a b ≤ A) :
     ∃ Cpt : Set M, IsCompact Cpt ∧ ∀ n, alpha n '' Icc a b ⊆ Cpt := by
   have hb : 0 ≤ b := ha.trans hab
-  apply lRegularizedRanges_compact (I := I) S (S.base.metric T) hg T alpha x a b A
+  apply lRegularizedRanges_compact (I := I) S (S.metric T) hg T alpha x a b A
     (-2 * b ^ 2 * lRmFactor E K)
     (Real.exp (2 * lRmFactor E K * b ^ 2)) hab (Real.exp_pos _).le hstart
   · intro n s hs v
@@ -335,13 +335,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (α : ℝ → M)
     {a b c C : ℝ} (hab : a < b) (hc : 0 ≤ c)
     (g : SmoothRiemannianMetric I M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a b))
     (hmetric : ∀ s ∈ Icc a b,
       c * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hpotential : ∀ s ∈ Icc a b, C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b) :
@@ -354,13 +354,13 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_add_constant
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_sub_scalar_bound [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (α : ℝ → M)
     {a b c K : ℝ} (ha : 0 ≤ a) (hab : a < b) (hc : 0 ≤ c) (hK : 0 ≤ K)
     (g : SmoothRiemannianMetric I M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc a b,
       c * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Icc a b, -K ≤ S.scalar (T - s ^ 2) (α s)) :
     c * (riemannianEDistOf g (α a) (α b)).toReal ^ 2 / (2 * (b - a)) -
@@ -384,13 +384,13 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div_sub_scalar_bound [T2Space
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_endpoint_separation [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (α : ℝ → M)
     {a b c K d : ℝ} (ha : 0 ≤ a) (hab : a < b) (hc : 0 ≤ c) (hK : 0 ≤ K) (hd : 0 ≤ d)
     (g : SmoothRiemannianMetric I M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc a b,
       c * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Icc a b, -K ≤ S.scalar (T - s ^ 2) (α s))
     (hseparation : ENNReal.ofReal d ≤ riemannianEDistOf g (α a) (α b)) :
@@ -425,13 +425,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedAction_ge_of_initial_segment_separation [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (α : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ) (α : ℝ → M)
     {b τ c K d : ℝ} (hτ : 0 < τ) (hτb : τ ≤ b) (hc : 0 ≤ c) (hK : 0 ≤ K) (hd : 0 ≤ d)
     (g : SmoothRiemannianMetric I M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc 0 τ,
       c * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) ≤
-        (S.base.metric (T - s ^ 2)).inner (α s)
+        (S.metric (T - s ^ 2)).inner (α s)
           (lVelocity (I := I) α s) (lVelocity (I := I) α s))
     (hscalar : ∀ s ∈ Icc 0 b, -K ≤ S.scalar (T - s ^ 2) (α s))
     (hseparation : ENNReal.ofReal d ≤ riemannianEDistOf g (α 0) (α τ)) :

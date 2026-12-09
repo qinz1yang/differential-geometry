@@ -27,7 +27,7 @@ variable {D : RealTimeInterval}
 
 omit [I.Boundaryless] in
 private theorem sub_field_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r)) (a b : Real)
     (hJd : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real (chartRepAt (I := I) alpha J s) s)
     (hV : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real (chartRepAt (I := I) alpha V s) s)
@@ -96,8 +96,8 @@ private theorem sub_field_regular
       ((hVV.sub (hJV.const_mul 2)).add hJJ)
 
 theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)
@@ -117,11 +117,11 @@ theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
       MeasureTheory.volume a b) :
     lRegularizedIndex S T alpha V V a b =
       lRegularizedIndex S T alpha J J a b +
-        ((S.base.metric (T - b ^ 2)).inner (alpha b)
-            (covDerivAlong (I := I) (S.base.metric (T - b ^ 2)) alpha J b)
+        ((S.metric (T - b ^ 2)).inner (alpha b)
+            (covDerivAlong (I := I) (S.metric (T - b ^ 2)) alpha J b)
             (V b - J b) -
-          (S.base.metric (T - a ^ 2)).inner (alpha a)
-            (covDerivAlong (I := I) (S.base.metric (T - a ^ 2)) alpha J a)
+          (S.metric (T - a ^ 2)).inner (alpha a)
+            (covDerivAlong (I := I) (S.metric (T - a ^ 2)) alpha J a)
             (V a - J a)) +
         lRegularizedIndex S T alpha (fun s ↦ V s - J s) (fun s ↦ V s - J s) a b := by
   have hJd : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
@@ -140,8 +140,8 @@ theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
   ring
 
 theorem lRegularizedIndex_self_eq_add_sub_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)
@@ -168,8 +168,8 @@ theorem lRegularizedIndex_self_eq_add_sub_of_isLRegularizedJacobi
   simp only [sub_self, map_zero, add_zero]
 
 theorem lRegularizedIndex_le_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)

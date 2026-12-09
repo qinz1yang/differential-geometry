@@ -34,7 +34,7 @@ variable {D : RealTimeInterval}
 
 namespace FlowMetricBall
 
-variable {S : SolutionOn (I := I) (M := M) D}
+variable {S : SolutionFamily (I := I) (M := M)}
 variable {time : RealTimeInterval.FlowTime D}
 
 def shrink (B : FlowMetricBall S time) (q : ℝ) (hq : 0 < q) :
@@ -104,7 +104,7 @@ theorem shrink_rm
     have hrpow : (q * B.radius) ^ 4 ≤ B.radius ^ 4 := by
       exact pow_le_pow_left₀ hqr0 hqr 4
     have hRm0 : 0 ≤ rmNormSq S t x := by
-      exact normSq0S_nonneg (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)
+      exact normSq0S_nonneg (I := I) (S.metric t) x 4 (S.rm04 t x)
     exact (mul_le_mul_of_nonneg_right hrpow hRm0).trans hcurv
 
 theorem exists_coll_scale
@@ -117,15 +117,15 @@ theorem exists_coll_scale
       B'.volume.toReal / B'.radius ^ Module.finrank ℝ E ≤
         B.volume.toReal / B.radius ^ Module.finrank ℝ E ∧
       B'.volume.toReal < (2 : ℝ) ^ (Module.finrank ℝ E + 1) *
-        (volumeMeasureOn (I := I) (M := M) S.family time
+        (volumeMeasureOn (I := I) (M := M) (S.family D) time
           {x : M | DifferentialGeometry.riemannianEDistOf
-            (I := I) (S.base.metric (time : ℝ)) B'.center x <
+            (I := I) (S.metric (time : ℝ)) B'.center x <
               ENNReal.ofReal (B'.radius / 2)}).toReal := by
   let n : ℕ := Module.finrank ℝ E
-  let g : SmoothRiemannianMetric I M := S.base.metric (time : ℝ)
+  let g : SmoothRiemannianMetric I M := S.metric (time : ℝ)
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
-  let mu : Measure M := volumeMeasureOn (I := I) (M := M) S.family time
+  let mu : Measure M := volumeMeasureOn (I := I) (M := M) (S.family D) time
   let p : M := B.center
   let r : ℝ := B.radius
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -149,7 +149,7 @@ theorem exists_coll_scale
     rw [Manifold.riemannianEDist_comm]
   have : IsFiniteMeasure mu :=
     DifferentialGeometry.Integral.Measure.volumeMeasureOn_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) S.family time
+      (I := I) (M := M) (S.family D) time
   obtain ⟨ε, ρ, hε, hρ, hvol⟩ :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_edist_vol
       (I := I) (g := g) p
@@ -170,7 +170,7 @@ theorem exists_coll_scale
     have hjpos : 0 < r / (2 : ℝ) ^ j := div_pos hr (pow_pos (by norm_num) j)
     have h := hvol (r / (2 : ℝ) ^ j) hjpos hj
     rw [hball]
-    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionOn.family_metric] using h
+    simpa only [n, g, mu, p, volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using h
   obtain ⟨j, hjbase, hjdrop⟩ :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_dyadic_ball_volume_drop
       mu p hr n
@@ -209,7 +209,7 @@ theorem exists_coll_scale
       ring]
     change (B.dyadic j).volume.toReal <
       (2 : ℝ) ^ (n + 1) *
-        (volumeMeasureOn (I := I) (M := M) S.family time
+        (volumeMeasureOn (I := I) (M := M) (S.family D) time
           {x : M | riemannianEDistOf g p x <
             ENNReal.ofReal (r / (2 : ℝ) ^ (j + 1))}).toReal
     rw [← hball (r / (2 : ℝ) ^ (j + 1))]

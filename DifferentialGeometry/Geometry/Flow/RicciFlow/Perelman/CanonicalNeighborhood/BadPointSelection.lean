@@ -28,9 +28,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-structure BadPointSelected (eps kappa : Real) (S : SolutionOn (I := I) (M := M) D)
+structure BadPointSelected (eps kappa : Real) (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (T depth : Real) (xhat : M) (that : Real) (x : M) (t : Real) : Prop where
-  bad : IsBadPoint.{u, uE, uH} (I := I) eps kappa S x t
+  bad : IsBadPoint.{u, uE, uH} (I := I) eps kappa S D x t
   scalar_pos : 0 < S.scalar t x
   scalar_ge : S.scalar that xhat ≤ S.scalar t x
   time_le : t ≤ that
@@ -40,22 +40,22 @@ structure BadPointSelected (eps kappa : Real) (S : SolutionOn (I := I) (M := M) 
   window_subset : Set.Icc (t - depth / S.scalar t x) t ⊆ Set.Icc (0 : Real) T
   higher_curvature_good : ∀ (y : M) (s : Real),
     s ∈ Set.Icc (t - depth / S.scalar t x) t → 2 * S.scalar t x ≤ S.scalar s y →
-      IsGoodPoint.{u, uE, uH} (I := I) eps kappa S y s
+      IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D y s
 
 theorem exists_isBadPoint_of_floor_weight
-    {S : SolutionOn (I := I) (M := M) D} {eps kappa T K depth : Real}
+    {S : SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
     (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K) :
     ∀ (n : ℕ) (y : M) (s : Real), ⌊K / S.scalar s y⌋₊ = n →
-      IsBadPoint.{u, uE, uH} (I := I) eps kappa S y s → 0 < S.scalar s y → s ≤ T →
+      IsBadPoint.{u, uE, uH} (I := I) eps kappa S D y s → 0 < S.scalar s y → s ≤ T →
         0 ≤ s - 2 * depth / S.scalar s y →
         ∃ (x : M) (t : Real),
-          IsBadPoint.{u, uE, uH} (I := I) eps kappa S x t ∧ 0 < S.scalar t x ∧
+          IsBadPoint.{u, uE, uH} (I := I) eps kappa S D x t ∧ 0 < S.scalar t x ∧
             S.scalar s y ≤ S.scalar t x ∧ t ≤ s ∧
             s - 2 * depth / S.scalar s y ≤ t - depth / S.scalar t x ∧
             ∀ (y' : M) (s' : Real), s' ∈ Set.Icc (t - depth / S.scalar t x) t →
               2 * S.scalar t x ≤ S.scalar s' y' →
-                IsGoodPoint.{u, uE, uH} (I := I) eps kappa S y' s' := by
+                IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D y' s' := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -64,7 +64,7 @@ theorem exists_isBadPoint_of_floor_weight
   have hdouble : 2 * depth / S.scalar s y = 2 * (depth / S.scalar s y) := by ring
   by_cases hex : ∃ (y' : M) (s' : Real), s' ∈ Set.Icc (s - depth / S.scalar s y) s ∧
       2 * S.scalar s y ≤ S.scalar s' y' ∧
-      IsBadPoint.{u, uE, uH} (I := I) eps kappa S y' s'
+      IsBadPoint.{u, uE, uH} (I := I) eps kappa S D y' s'
   · obtain ⟨y', s', hs'mem, hR2, hbad'⟩ := hex
     have hR' : 0 < S.scalar s' y' := lt_of_lt_of_le (by linarith) hR2
     have hnn' : (0 : Real) ≤ 2 * depth / S.scalar s' y' :=
@@ -91,20 +91,20 @@ theorem exists_isBadPoint_of_floor_weight
   · refine ⟨y, s, hbad, hR, le_rfl, le_rfl, by linarith, ?_⟩
     intro y' s' hs' hRy'
     by_contra hcon
-    have hcon' : IsBadPoint.{u, uE, uH} (I := I) eps kappa S y' s' := hcon
+    have hcon' : IsBadPoint.{u, uE, uH} (I := I) eps kappa S D y' s' := hcon
     exact hex ⟨y', s', hs', hRy', hcon'⟩
 
 theorem exists_badPointSelected
-    {S : SolutionOn (I := I) (M := M) D} {eps kappa T K depth : Real}
+    {S : SolutionFamily (I := I) (M := M)} {eps kappa T K depth : Real}
     (hdepth : 0 ≤ depth)
     (hK : ∀ (y : M) (s : Real), s ∈ Set.Icc (0 : Real) T → S.scalar s y ≤ K)
     {xhat : M} {that : Real}
     (hthat : 1 ≤ that) (hthatT : that ≤ T)
     (hQhat : 0 < S.scalar that xhat)
     (hdepthQ : depth ≤ S.scalar that xhat / 4)
-    (hbad : IsBadPoint.{u, uE, uH} (I := I) eps kappa S xhat that) :
+    (hbad : IsBadPoint.{u, uE, uH} (I := I) eps kappa S D xhat that) :
     ∃ (x : M) (t : Real),
-      BadPointSelected (I := I) eps kappa S T depth xhat that x t := by
+      BadPointSelected (I := I) eps kappa S D T depth xhat that x t := by
   have hhalf : 2 * depth / S.scalar that xhat ≤ 1 / 2 := by
     rw [div_le_iff₀ hQhat]
     linarith
@@ -132,7 +132,7 @@ theorem exists_badPointSelected
       higher_curvature_good := hgood }⟩
 
 theorem window_subset_carrier_of_two_mul_scalar_le
-    {S : SolutionOn (I := I) (M := M) D} {eps T depth Q t : Real}
+    {S : SolutionFamily (I := I) (M := M)} {eps T depth Q t : Real}
     (heps : 0 < eps) (hQ : 2 / eps ≤ Q) (hratio : depth / Q ≤ 1 / 4)
     (ht : 1 / 2 ≤ t) (htT : t ≤ T)
     (hslab : Set.Icc (0 : Real) T ⊆ D.carrier)
@@ -185,19 +185,19 @@ theorem eventually_exists_badPointSelected
     {Mi : ℕ → Type u} [∀ i, TopologicalSpace (Mi i)] [∀ i, ChartedSpace H (Mi i)]
     [∀ i, IsManifold I ∞ (Mi i)] [∀ i, IsManifold I 1 (Mi i)]
     {Di : ℕ → DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : ∀ i, SolutionOn (I := I) (M := Mi i) (Di i)}
+    {S : ∀ i, SolutionFamily (I := I) (M := Mi i)}
     {eps kappa : Real} {T K : ℕ → Real}
     (hK : ∀ (i : ℕ) (y : Mi i) (s : Real),
       s ∈ Set.Icc (0 : Real) (T i) → (S i).scalar s y ≤ K i)
     {xhat : ∀ i, Mi i} {that : ℕ → Real}
     (hthat : ∀ i, 1 ≤ that i) (hthatT : ∀ i, that i ≤ T i)
-    (hbad : ∀ i, IsBadPoint.{u, uE, uH} (I := I) eps kappa (S i) (xhat i) (that i))
+    (hbad : ∀ i, IsBadPoint.{u, uE, uH} (I := I) eps kappa (S i) (Di i) (xhat i) (that i))
     (hQhat : Filter.Tendsto (fun i => (S i).scalar (that i) (xhat i))
       Filter.atTop Filter.atTop) :
     Filter.Tendsto (fun i => selectionDepth ((S i).scalar (that i) (xhat i)))
         Filter.atTop Filter.atTop ∧
       ∀ᶠ i in Filter.atTop, ∃ (x : Mi i) (t : Real),
-        BadPointSelected (I := I) eps kappa (S i) (T i)
+        BadPointSelected (I := I) eps kappa (S i) (Di i) (T i)
           (selectionDepth ((S i).scalar (that i) (xhat i))) (xhat i) (that i) x t := by
   refine ⟨tendsto_selectionDepth hQhat, ?_⟩
   filter_upwards [hQhat.eventually_gt_atTop 0] with i hi

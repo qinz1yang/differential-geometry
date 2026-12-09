@@ -20,7 +20,7 @@ variable {n : ℕ} (time : Fin (n + 1) → ℝ) (htime : StrictMono time) (hzero
   (stage : Fin (n + 1) → OrientedThreeStage.{u}) (metric : (j : Fin (n + 1)) → (stage j).Metric)
   (event : (j : Fin n) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
     (time j.castSucc) (time j.succ))
-  (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+  (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
   (houtput : ∀ j, (event j).outputMetric = metric j.succ)
   (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore)
 
@@ -156,7 +156,7 @@ theorem ofEvents_append_samePresentation
     (metric : (j : Fin (n + 2)) → (stage j).Metric)
     (event : (j : Fin (n + 1)) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
       (time j.castSucc) (time j.succ))
-    (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+    (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
     (houtput : ∀ j, (event j).outputMetric = metric j.succ)
     (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore) :
     let H := ofEvents (fun k => time k.castSucc) (htime.comp Fin.strictMono_castSucc)
@@ -222,7 +222,7 @@ theorem ofEvents_prefix
     (metric : (j : Fin (n + 2)) → (stage j).Metric)
     (event : (j : Fin (n + 1)) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
       (time j.castSucc) (time j.succ))
-    (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+    (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
     (houtput : ∀ j, (event j).outputMetric = metric j.succ)
     (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore) :
     let H := ofEvents (fun k => time k.castSucc) (htime.comp Fin.strictMono_castSucc)

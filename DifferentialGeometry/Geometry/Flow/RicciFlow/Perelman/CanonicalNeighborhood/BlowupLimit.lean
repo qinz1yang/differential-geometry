@@ -29,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-structure BlowupLimit (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure BlowupLimit (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (o : TangentOrientationSection M) (kappa : ℝ) (x : ℕ → M) (t : ℕ → ℝ) where
   model : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval
   ancient : IsAncientKappaSolution kappa model
@@ -53,20 +53,20 @@ structure BlowupLimit (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (
     ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
       Set.Icc (t (subseq i) - A / S.scalar (t (subseq i)) (x (subseq i))) (t (subseq i)) ⊆
         D.carrier ∧ K ⊆ (map i).source ∧
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => model.S.base.metric s)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => model.S.metric s)
         (rescaledMetric S (t (subseq i)) (S.scalar (t (subseq i)) (x (subseq i))) (scale_pos i))
         (map i) K (Set.Icc (-A) 0) order eta)
 
-def BlowupLimit.ofSubsequence {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+def BlowupLimit.ofSubsequence {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {o : TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
     (phi : ℕ → ℕ) (hphi : StrictMono phi)
-    (L : BlowupLimit S o kappa (x ∘ phi) (t ∘ phi)) : BlowupLimit S o kappa x t :=
+    (L : BlowupLimit S D o kappa (x ∘ phi) (t ∘ phi)) : BlowupLimit S D o kappa x t :=
   { L with subseq := phi ∘ L.subseq, strictMono := hphi.comp L.strictMono }
 
 noncomputable def blowupLimitOfSlabCompactness
     {T theta : ℝ} (hT : 0 < T) (htheta : 0 < theta)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     {kappa : ℝ} (x : ℕ → M) (t : ℕ → ℝ)
     (htpos : ∀ i, 0 < t i) (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T)
     (httheta : ∀ i, theta ≤ t i)
@@ -83,9 +83,9 @@ noncomputable def blowupLimitOfSlabCompactness
     (hcompact : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
         K ⊆ (F.partialDiffeomorph i).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.base.metric s)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
           (fun s =>
-            ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term (phi i)).S.base.metric s)
+            ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term (phi i)).S.metric s)
           (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta))
     (hcap : ∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
       riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
@@ -95,7 +95,7 @@ noncomputable def blowupLimitOfSlabCompactness
     (hor : ∀ i y, y ∈ (F.partialDiffeomorph i).source →
       ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y),
         PreservesTangentOrientationAt hori o (F.partialDiffeomorph i) y hf) :
-    BlowupLimit S o kappa x t := by
+    BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t := by
   exact { model := L
           ancient := hanc
           normalized := hnorm
@@ -156,8 +156,8 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalar_le_one
 
 theorem maximal_point_singularity_model_of_slab_compactness
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (hgap : ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
         (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T)
@@ -179,10 +179,10 @@ theorem maximal_point_singularity_model_of_slab_compactness
         (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
           ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
             K ⊆ (F.partialDiffeomorph i).source ∧
-            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.base.metric s)
+            Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
               (fun s =>
                 ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
-                  (phi i)).S.base.metric s)
+                  (phi i)).S.metric s)
               (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) ∧
         (∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
           riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
@@ -198,7 +198,7 @@ theorem maximal_point_singularity_model_of_slab_compactness
         (∀ i s, s ∈ Set.Icc 0 (t i) → ∀ y, S.scalar s y ≤ S.scalar (t i) (x i)) →
         (∀ i, 0 < S.scalar (t i) (x i)) →
         Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop →
-        ∃ L : BlowupLimit S o kappa x t, PointedFlowScalarBounded L.model 1 := by
+        ∃ L : BlowupLimit S (RealTimeInterval.closedOpen 0 T hT) o kappa x t, PointedFlowScalarBounded L.model 1 := by
   obtain ⟨kappa, hkpos, hmain⟩ := hgap
   refine ⟨kappa, hkpos, fun theta htheta x t htmem hmax hpos hscalar => ?_⟩
   have htthe : ∀ i, theta ≤ t i := fun i => (htmem i).1
@@ -227,13 +227,13 @@ theorem maximal_point_singularity_model_of_slab_compactness
         linarith
     change metricScalarAt (I := Topology.Manifold.ThreeSpaceModel)
       (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar (t k) (x k)) (hpos k)
-        (S.base.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s))) y ≤ 1
+        (S.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s))) y ≤ 1
     have hscale := DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric
       (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.scalar (t k) (x k)) (hpos k)
-      (S.base.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s)) y
+      (S.metric (parabolicTime (t k) (S.scalar (t k) (x k)) s)) y
     rw [hscale]
     refine (mul_le_mul_of_nonneg_left ?_ (inv_nonneg.mpr hQ.le)).trans_eq (inv_mul_cancel₀ hQ.ne')
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family_metric] using
+    simpa only [SolutionFamily.scalar, SolutionFamily.family_metric] using
       hmax k (parabolicTime (t k) (S.scalar (t k) (x k)) s) htime y
   have hlim : PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) L 1 := by
     intro t' ht' y
@@ -260,7 +260,7 @@ theorem maximal_point_singularity_model_of_slab_compactness
       filter_upwards [hdeep'] with k hk
       intro z
       simpa only [FlowSequence.atTime, PointedFlowData.atTime, highCurvatureFlowSequence,
-        SolutionOn.family_metric, SolutionOn.scalar, SolutionFamily.scalar] using
+        SolutionFamily.family_metric, SolutionFamily.scalar, SolutionFamily.scalar] using
         hsource k t' ⟨hk, ht0⟩ z
   refine ⟨blowupLimitOfSlabCompactness hT htheta S hS o
     x t htpos htmem0 htthe hscalar hpos L hanc hnorm ori phi hphi F hcmp hcap hor, ?_⟩

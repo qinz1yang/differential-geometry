@@ -33,10 +33,10 @@ theorem nablaRicField_apply (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
   rw [nablaRicField, Tensor0SField.domDomCongr_apply]
   rfl
 
-theorem defectJet_eq_field {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem defectJet_eq_field (S : SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
-    defectJet S h j r x = defectJetField (S.base.metric r) h j r x := by
-  have := nablaRicField_apply (I := I) (fun _ s => S.base.metric s) h j 0 r x
+    defectJet S h j r x = defectJetField (S.metric r) h j r x := by
+  have := nablaRicField_apply (I := I) (fun _ s => S.metric s) h j 0 r x
   simp only [defectJet, defectJetField, this]
   rfl
 

@@ -44,9 +44,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lHamilton
-    (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T tau : Real)
     (x : M) (X : TangentSpace I x) : Real :=
-  let g := S.base.metric (T - tau)
+  let g := S.metric (T - tau)
   laplacian (I := I) (leviCivitaConnection (I := I) g) g
       (S.scalar (T - tau)) x +
     2 * normSq0S (I := I) g x 2 (S.ricci (T - tau) x) -
@@ -58,14 +58,14 @@ noncomputable def lHamilton
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lHamilton_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T tau : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T tau : Real)
     (ht : T - tau ∈ D.regular) (x : M) (X : TangentSpace I x) :
     lHamilton S T tau x X =
       -deriv (fun r : Real ↦ S.scalar (T - r) x) tau -
         S.scalar (T - tau) x / tau -
-        2 * (S.base.metric (T - tau)).inner x
-          (gradientFun (I := I) (S.base.metric (T - tau))
+        2 * (S.metric (T - tau)).inner x
+          (gradientFun (I := I) (S.metric (T - tau))
             (S.scalar (T - tau)) x) X +
         2 * S.ricciAt (T - tau) x (vec2 X X) := by
   let G := flowG (I := I) S
@@ -85,20 +85,20 @@ theorem lHamilton_eq
   have hderiv :
       deriv (fun r : Real ↦ S.scalar (T - r) x) tau =
         -(laplacian (I := I) (leviCivitaConnection (I := I)
-              (S.base.metric (T - tau))) (S.base.metric (T - tau))
+              (S.metric (T - tau))) (S.metric (T - tau))
             (S.scalar (T - tau)) x +
-          2 * normSq0S (I := I) (S.base.metric (T - tau)) x 2
+          2 * normSq0S (I := I) (S.metric (T - tau)) x 2
             (S.ricci (T - tau) x)) := by
     have h :
         deriv (fun r : Real ↦ S.scalar (T - r) x) tau =
           (laplacian (I := I) (leviCivitaConnection (I := I)
-                (S.base.metric (T - tau))) (S.base.metric (T - tau))
+                (S.metric (T - tau))) (S.metric (T - tau))
               (S.scalar (T - tau)) x +
-            2 * normSq0S (I := I) (S.base.metric (T - tau)) x 2
+            2 * normSq0S (I := I) (S.metric (T - tau)) x 2
               (S.ricci (T - tau) x)) * (-1) := by
       have hr := hrev.deriv
       change deriv (fun r : Real ↦ S.scalar (T - r) x) tau = _ at hr
-      simpa only [G, laplacianAt, flowG, SolutionOn.family,
+      simpa only [G, laplacianAt, flowG, SolutionFamily.family,
         SolutionFamily.connection, leviCivitaConnection] using hr
     calc
       deriv (fun r : Real ↦ S.scalar (T - r) x) tau = _ := h
@@ -108,11 +108,11 @@ theorem lHamilton_eq
   ring
 
 noncomputable def lHamSq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) : Real :=
   let t := T - s ^ 2
   let x := alpha s
-  let g := S.base.metric t
+  let g := S.metric t
   let A := lVelocity (I := I) alpha s
   s ^ 4 *
       (laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x +
@@ -123,7 +123,7 @@ noncomputable def lHamSq
 
 omit [InnerProductSpace Real E] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lHamSq_eq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) (X : TangentSpace I (alpha s))
     (hA : lVelocity (I := I) alpha s = (2 * s) • X) :
     lHamSq S T alpha s =
@@ -133,7 +133,7 @@ theorem lHamSq_eq
     simp [lHamSq, lHamilton]
   let t := T - s ^ 2
   let x := alpha s
-  let g := S.base.metric t
+  let g := S.metric t
   have hinner :
       g.inner x (gradientFun (I := I) g (S.scalar t) x) ((2 * s) • X) =
         (2 * s) * g.inner x
@@ -161,20 +161,20 @@ theorem lHamSq_eq
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lScalar_path_deriv
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) {s : Real}
     (ht : T - s ^ 2 ∈ D.regular)
     (halpha : MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s) :
     HasDerivAt (fun r : Real ↦ S.scalar (T - r ^ 2) (alpha r))
       (-2 * s *
           (laplacian (I := I) (leviCivitaConnection (I := I)
-              (S.base.metric (T - s ^ 2))) (S.base.metric (T - s ^ 2))
+              (S.metric (T - s ^ 2))) (S.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s) +
-            2 * normSq0S (I := I) (S.base.metric (T - s ^ 2))
+            2 * normSq0S (I := I) (S.metric (T - s ^ 2))
               (alpha s) 2 (S.ricci (T - s ^ 2) (alpha s))) +
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
-          (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+        (S.metric (T - s ^ 2)).inner (alpha s)
+          (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
           (lVelocity (I := I) alpha s)) s := by
   let time : Real → Real := fun r ↦ T - r ^ 2
@@ -347,16 +347,16 @@ theorem lScalar_path_deriv
                   (T - s ^ 2)) 1)
       _ = -2 * s *
           (laplacian (I := I) (leviCivitaConnection (I := I)
-              (S.base.metric (T - s ^ 2))) (S.base.metric (T - s ^ 2))
+              (S.metric (T - s ^ 2))) (S.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s) +
-            2 * normSq0S (I := I) (S.base.metric (T - s ^ 2))
+            2 * normSq0S (I := I) (S.metric (T - s ^ 2))
               (alpha s) 2 (S.ricci (T - s ^ 2) (alpha s))) := by
         rw [← hd]
-        simpa only [F, laplacianAt, flowG, SolutionOn.family,
+        simpa only [F, laplacianAt, flowG, SolutionFamily.family,
           SolutionFamily.connection, leviCivitaConnection] using
           congrArg (fun q : Real ↦ (-2 * s) * q) hbase.deriv
   · have hinner := inner_gradientFun (I := I)
-        (S.base.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s)
+        (S.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s)
         (lVelocity (I := I) alpha s)
     symm
     rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv] at hinner
@@ -366,19 +366,19 @@ omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lTrace_deriv
     [NeZero (Module.finrank Real E)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (s : Real)
     (ht : T - s ^ 2 ∈ D.regular)
     (halpha : MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s)
     (hDP : ∀ i,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (alpha s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0) :
     HasDerivAt
       (fun r : Real ↦ r ^ 3 * S.scalar (T - r ^ 2) (alpha r))
@@ -391,17 +391,17 @@ theorem lTrace_deriv
   have htrace := lRegularizedIndexIntegrand_trace S T alpha P s hDP hON
   apply hF.congr_deriv
   rw [htrace]
-  simp only [lHamSq, ricciNorm, SolutionOn.family_metric]
+  simp only [lHamSq, ricciNorm]
   ring
 
 noncomputable def lK
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (b : Real) : Real :=
   2 * ∫ s in (0 : Real)..b, lHamSq S T alpha s
 
 omit [InnerProductSpace Real E] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lK_sq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (b : Real) (hb : 0 ≤ b) :
     lK S T (squareReparametrization gamma) b =
       ∫ rho in (0 : Real)..b ^ 2,
@@ -450,11 +450,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lLagMul_deriv
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : Real → M} {J : Set Real} {x : M}
     {Z : TangentSpace I x}
-    (halpha : IsLRegularizedCurveOn S T alpha J x Z)
+    (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
     {s : Real} (hs : s ∈ J) :
     HasDerivAt (fun r ↦ r * lRegularizedLagrangian S T alpha r)
       (lRegularizedLagrangian S T alpha s - 4 * lHamSq S T alpha s) s := by
@@ -486,11 +486,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lK_energy_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : Real → M} {x : M} {Z : TangentSpace I x}
     (b : Real)
-    (halpha : IsLRegularizedCurveOn S T alpha (Set.uIcc (0 : Real) b) x Z)
+    (halpha : IsLRegularizedCurveOn S D T alpha (Set.uIcc (0 : Real) b) x Z)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha)
       MeasureTheory.volume 0 b)
     (hHam : IntervalIntegrable (lHamSq S T alpha)
@@ -515,14 +515,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lRayHam_int
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
     IntervalIntegrable
-      (lHamSq S T (lRegularizedCurve S T x Z)) MeasureTheory.volume 0 b := by
-  let U : Set Real := lRegularizedDomain S T x Z
-  let alpha : Real → M := lRegularizedCurve S T x Z
+      (lHamSq S T (lRegularizedCurve S D T x Z)) MeasureTheory.volume 0 b := by
+  let U : Set Real := lRegularizedDomain S D T x Z
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   let z : E := Z
   let F : Real → Real := fun s ↦ s * lRegularizedLagrangian S T alpha s
   have hpair : ContDiff Real ∞ (fun s : Real ↦ (z, s)) :=
@@ -530,12 +530,12 @@ theorem lRayHam_int
   have hlag : ContDiffOn Real ∞ (lRegularizedLagrangian S T alpha) U := by
     change ContDiffOn Real ∞
       ((fun q : E × Real ↦
-        lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S T x q.1 s) q.2) ∘
+        lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S D T x q.1 s) q.2) ∘
           fun s : Real ↦ (z, s)) U
     exact (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).comp hpair.contDiffOn
       (fun s (hs : s ∈ U) ↦ by
-        change s ∈ lRegularizedDomain S T x z
-        change s ∈ lRegularizedDomain S T x Z at hs
+        change s ∈ lRegularizedDomain S D T x z
+        change s ∈ lRegularizedDomain S D T x Z at hs
         exact hs)
   have hF : ContDiffOn Real ∞ F U := by
     simpa only [F, id_eq] using contDiff_id.contDiffOn.mul hlag
@@ -576,13 +576,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lK_ray_energy
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
-    lK S T (lRegularizedCurve S T x Z) b =
-      (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b -
-        b * lRegularizedLagrangian S T (lRegularizedCurve S T x Z) b) / 2 := by
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
+    lK S T (lRegularizedCurve S D T x Z) b =
+      (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b -
+        b * lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) b) / 2 := by
   exact lK_energy_eq S hS T b
     (lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb hbdom)
     (intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom)
@@ -604,15 +604,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 theorem integral_lHamSq_eq_boundary_of_geodesic
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (α : ℝ → M) {a b : ℝ} (hab : a ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn S T α (Ioo a b))
+    (hgeo : IsLRegularizedGeodesicOn S D T α (Ioo a b))
     (hcont : ContinuousOn (lRegularizedLagrangian S T α) (Icc a b))
     (hHam : IntervalIntegrable (lHamSq S T α) volume a b) :
     4 * ∫ r in a..b, lHamSq S T α r =
       lRegularizedAction S T α a b -
         (b * lRegularizedLagrangian S T α b - a * lRegularizedLagrangian S T α a) := by
-  have hcurve : IsLRegularizedCurveOn S T α (Ioo a b) (α 0)
+  have hcurve : IsLRegularizedCurveOn S D T α (Ioo a b) (α 0)
       ((1 / 2 : ℝ) • lVelocity (I := I) α 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
@@ -649,9 +649,9 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {D D' : RealTimeInterval}
 
 private theorem lRegularizedLagrangian_eq_of_localPullMetric_of_eventuallyEq
-    (g : SmoothRiemannianMetric I M) (Q : SolutionOn (I := I) (M := N) D')
+    (g : SmoothRiemannianMetric I M) (Q : SolutionFamily (I := I) (M := N))
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (T s : ℝ)
-    (hmetric : g = localPullMetric (Q.base.metric (T - s ^ 2)) f hf)
+    (hmetric : g = localPullMetric (Q.metric (T - s ^ 2)) f hf)
     {α : ℝ → M} {β : ℝ → N} (hα : MDifferentiableAt 𝓘(ℝ, ℝ) I α s)
     (hmatch : β =ᶠ[𝓝 s] f ∘ α) :
     (1 / 2 : ℝ) * g.inner (α s) (lVelocity (I := I) α s) (lVelocity (I := I) α s) +
@@ -661,7 +661,7 @@ private theorem lRegularizedLagrangian_eq_of_localPullMetric_of_eventuallyEq
     unfold lVelocity
     rw [hmatch.mfderiv_eq, mfderiv_comp s ((hf _).contMDiffAt.mdifferentiableAt (by simp)) hα]
     rfl
-  unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+  unfold lRegularizedLagrangian SolutionFamily.scalar
   rw [hmetric, localPullMetric_inner, metricScalarAt_localPull, hpoint, hvel]
   rfl
 
@@ -694,11 +694,11 @@ theorem sum_integral_lHamSq_eq_boundary_of_local_isometries
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ) (ht : Monotone t)
     (α : (i : Fin (n + 1)) → ℝ → M i)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (α i) (Ioo (t i.castSucc) (t i.succ)))
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (α i) (Ioo (t i.castSucc) (t i.succ)))
     (hLag : ∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (α i)) (Icc (t i.castSucc) (t i.succ)))
     (hHam : ∀ i, IntervalIntegrable (lHamSq (S i) T (α i)) volume (t i.castSucc) (t i.succ))
     (X : Fin n → Type*) [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
@@ -711,10 +711,10 @@ theorem sum_integral_lHamSq_eq_boundary_of_local_isometries
     (hright : ∀ i, IsLocalDiffeomorph I I ∞ (rightMap i))
     (hmetricLeft : ∀ i : Fin n,
       g i =
-        localPullMetric ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
+        localPullMetric ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
     (hmetricRight : ∀ i : Fin n,
       g i =
-        localPullMetric ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
+        localPullMetric ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
     (hη : ∀ i : Fin n, MDifferentiableAt 𝓘(ℝ, ℝ) I (η i) (t i.castSucc.succ))
     (hmatchLeft : ∀ i : Fin n, α i.castSucc =ᶠ[𝓝 (t i.castSucc.succ)] (leftMap i) ∘ η i)
     (hmatchRight : ∀ i : Fin n, α i.succ =ᶠ[𝓝 (t i.castSucc.succ)] (rightMap i) ∘ η i) :
@@ -771,71 +771,71 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lSpeedSq_lExp_eq_of_lLength_eq_lCost
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
-    (hdom : (Z, tau) ∈ lExpPosDom (I := I) S T x)
-    (hcost : lLength S T (fun r : Real => lExp S T x Z r) 0 tau =
-      lCost S T x (lExp S T x Z tau) tau) :
-    lSpeedSq S T (fun r : Real => lExp S T x Z r) tau =
-      redLength S T x (lExp S T x Z tau) tau / tau -
-        S.scalar (T - tau) (lExp S T x Z tau) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
+    (hdom : (Z, tau) ∈ lExpPosDom (I := I) S D T x)
+    (hcost : lLength S T (fun r : Real => lExp S D T x Z r) 0 tau =
+      lCost S T x (lExp S D T x Z tau) tau) :
+    lSpeedSq S T (fun r : Real => lExp S D T x Z r) tau =
+      redLength S T x (lExp S D T x Z tau) tau / tau -
+        S.scalar (T - tau) (lExp S D T x Z tau) -
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) /
           (tau * Real.sqrt tau) := by
   have htau : 0 < tau := ((mem_lExpPosDom S T x Z tau).1 hdom).1
-  have hExpDom : tau ∈ lExpDomain S T x Z :=
+  have hExpDom : tau ∈ lExpDomain S D T x Z :=
     ((mem_lExpPosDom S T x Z tau).1 hdom).2
-  have hregDom : Real.sqrt tau ∈ lRegularizedDomain S T x Z := hExpDom.2
+  have hregDom : Real.sqrt tau ∈ lRegularizedDomain S D T x Z := hExpDom.2
   have hs : 0 < Real.sqrt tau := Real.sqrt_pos.2 htau
   have hlen :
-      lLength S T (fun r : Real => lExp S T x Z r) 0 tau =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau = _
-    exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau htau.le
+      lLength S T (fun r : Real => lExp S D T x Z r) 0 tau =
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 tau = _
+    exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau htau.le
   have hact :
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) =
-        (2 * Real.sqrt tau) * redLength S T x (lExp S T x Z tau) tau := by
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
+        (2 * Real.sqrt tau) * redLength S T x (lExp S D T x Z tau) tau := by
     calc
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) =
-          lLength S T (fun r : Real => lExp S T x Z r) 0 tau := hlen.symm
-      _ = lCost S T x (lExp S T x Z tau) tau := hcost
-      _ = (2 * Real.sqrt tau) * redLength S T x (lExp S T x Z tau) tau :=
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
+          lLength S T (fun r : Real => lExp S D T x Z r) 0 tau := hlen.symm
+      _ = lCost S T x (lExp S D T x Z tau) tau := hcost
+      _ = (2 * Real.sqrt tau) * redLength S T x (lExp S D T x Z tau) tau :=
         by
           dsimp only [redLength]
           field_simp [hs.ne']
   have hK := lK_ray_energy S hS T x Z hs hregDom
   rw [hact] at hK
-  have hvel := lExp_velocity_sqrt (I := I) S T x Z htau
+  have hvel := lExp_velocity_sqrt (I := I) (D := D) S T x Z htau
   have hmetric :
-      (S.base.metric (T - tau)).inner (lExp S T x Z tau)
+      (S.metric (T - tau)).inner (lExp S D T x Z tau)
           ((2 * Real.sqrt tau) •
-            lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau)
+            lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau)
           ((2 * Real.sqrt tau) •
-            lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau) =
+            lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau) =
         4 * tau *
-          (S.base.metric (T - tau)).inner (lExp S T x Z tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau) := by
+          (S.metric (T - tau)).inner (lExp S D T x Z tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau) := by
     calc
       _ = (2 * Real.sqrt tau) * (2 * Real.sqrt tau) *
-          (S.base.metric (T - tau)).inner (lExp S T x Z tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau) :=
-        metric_smul2 (I := I) (S.base.metric (T - tau))
+          (S.metric (T - tau)).inner (lExp S D T x Z tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau) :=
+        metric_smul2 (I := I) (S.metric (T - tau))
           (2 * Real.sqrt tau)
-          (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau)
+          (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau)
       _ = 4 * (Real.sqrt tau) ^ 2 *
-          (S.base.metric (T - tau)).inner (lExp S T x Z tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau)
-            (lVelocity (I := I) (fun r : Real => lExp S T x Z r) tau) := by
+          (S.metric (T - tau)).inner (lExp S D T x Z tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau)
+            (lVelocity (I := I) (fun r : Real => lExp S D T x Z r) tau) := by
         ring
       _ = _ := by rw [Real.sq_sqrt htau.le]
   have hlag :
-      lRegularizedLagrangian S T (lRegularizedCurve S T x Z) (Real.sqrt tau) =
+      lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) =
         2 * tau *
-          (S.scalar (T - tau) (lExp S T x Z tau) +
-            lSpeedSq S T (fun r : Real => lExp S T x Z r) tau) := by
+          (S.scalar (T - tau) (lExp S D T x Z tau) +
+            lSpeedSq S T (fun r : Real => lExp S D T x Z r) tau) := by
     simp only [lRegularizedLagrangian]
-    rw [show lRegularizedCurve S T x Z (Real.sqrt tau) = lExp S T x Z tau from rfl]
+    rw [show lRegularizedCurve S D T x Z (Real.sqrt tau) = lExp S D T x Z tau from rfl]
     rw [hvel, Real.sq_sqrt htau.le, hmetric]
     simp only [lSpeedSq]
     ring
@@ -855,13 +855,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lSpeedSq_lExp_eq_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain S T x) :
-    lSpeedSq S T (fun r : Real => lExp S T x Z r) tau =
-      redLength S T x (lExp S T x Z tau) tau / tau -
-        S.scalar (T - tau) (lExp S T x Z tau) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
+    (hmin : (Z, tau) ∈ lMinDomain S D T x) :
+    lSpeedSq S T (fun r : Real => lExp S D T x Z r) tau =
+      redLength S T x (lExp S D T x Z tau) tau / tau -
+        S.scalar (T - tau) (lExp S D T x Z tau) -
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) /
           (tau * Real.sqrt tau) :=
   lSpeedSq_lExp_eq_of_lLength_eq_lCost S hS T x
     ((mem_lMinDomain S T x Z tau).1 hmin).1

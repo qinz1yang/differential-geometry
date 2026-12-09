@@ -34,12 +34,12 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioc 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b)) :
     ∃ c ∈ Ioo 0 b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
-        IsLRegularizedGeodesicOn S T beta U ∧ EqOn beta alpha (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) ∧
         lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
   let A := lVelocity (I := I) alpha b
   obtain ⟨epsilon, hepsilon, V, hV, hAV, family, hfamily, hcurves⟩ :=
@@ -49,7 +49,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail
   have hbU : b ∈ U := ⟨by linarith, by linarith⟩
   have hbeta := hcurves A hAV
   change beta b = alpha b ∧ lVelocity (I := I) beta b = A ∧
-    IsLRegularizedGeodesicOn S T beta U at hbeta
+    IsLRegularizedGeodesicOn S D T beta U at hbeta
   have hbetaSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U := by
     apply hfamily.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn
     intro r hr
@@ -144,12 +144,12 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_global_lRegularizedGeodesic_smooth_tail
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioc 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b)) :
     ∃ c ∈ Ioo 0 b, ∃ gamma : ℝ → M,
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma ∧
-        IsLRegularizedGeodesicOn S T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
         lVelocity (I := I) gamma b = lVelocity (I := I) alpha b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, heq, hvel⟩ :=
@@ -204,15 +204,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_tail_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha beta : ℝ → M} {b : ℝ} (hb : 0 < b)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioc 0 b))
-    (hbeta : IsGeodesicAt (I := I) (S.base.metric (T - b ^ 2)) beta 0)
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b))
+    (hbeta : IsGeodesicAt (I := I) (S.metric (T - b ^ 2)) beta 0)
     (hbeta0 : beta 0 = alpha b) :
     ∃ c ∈ Ioo 0 b, ∃ f : ℝ → ℝ → M,
       IsSmoothVariation (I := I) f ∧
       EqOn (f 0) alpha (Icc c b) ∧
-      IsLRegularizedGeodesicOn S T (f 0) (Icc c b) ∧
+      IsLRegularizedGeodesicOn S D T (f 0) (Icc c b) ∧
       (∀ u, f u c = alpha c) ∧
       f 0 =ᶠ[𝓝 c] alpha ∧
       (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
@@ -231,7 +231,7 @@ theorem exists_lRegularizedGeodesic_tail_variation
   have hcmem : c ∈ Icc c b := ⟨le_rfl, hc.2.le⟩
   obtain ⟨f, hf, hcenter, hfix, hterminal⟩ :=
     exists_smooth_tail_variation_with_geodesic_endpoint
-      (S.base.metric (T - b ^ 2)) gamma beta hc.2 hgamma hbeta
+      (S.metric (T - b ^ 2)) gamma beta hc.2 hgamma hbeta
       (hbeta0.trans (hgammaEq (hsub hbmem)).symm)
   refine ⟨c, hc, f, hf, ?_, ?_, ?_, (hcenter c hcmem).trans hgammaGerm,
     hterminal, ?_⟩

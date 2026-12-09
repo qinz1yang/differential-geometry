@@ -33,25 +33,22 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 noncomputable def solutionMetricField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (r : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (r : Real) :
     Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-  Tensor0SBundle.metricTensorField (I := I) (S.family.metric r)
+  Tensor0SBundle.metricTensorField (I := I) (S.metric r)
 
 noncomputable def solutionRicField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   CovariantDerivative.ricciSection (I := I) (M := M)
-    (leviCivitaConnection (I := I) (S.family.metric t))
+    (leviCivitaConnection (I := I) (S.metric t))
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally
-      (I := I) (M := M) (S.family.metric t))
+      (I := I) (M := M) (S.metric t))
 
 noncomputable def solutionEvolutionField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   (-2 : Real) • solutionRicField (I := I) S t
@@ -60,13 +57,12 @@ omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionRicField_eq_ricciAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     (solutionRicField (I := I) S t) x = S.ricciAt t x := by
   have h := CovariantDerivative.ricciSection_apply (I := I) (M := M)
-    (leviCivitaConnection (I := I) (S.family.metric t))
+    (leviCivitaConnection (I := I) (S.metric t))
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally
-      (I := I) (M := M) (S.family.metric t)) x
+      (I := I) (M := M) (S.metric t)) x
   exact h
 
 omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -74,8 +70,8 @@ omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M
 omit [SigmaCompactSpace M] in
 theorem solutionMetricDeriv
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     ∀ t ∈ D.regular, ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       HasDerivWithinAt
         (fun r : Real => (solutionMetricField (I := I) S r) x v)
@@ -88,9 +84,9 @@ theorem solutionMetricDeriv
     fin_cases i <;> simp [vec2]
   rw [hvec] at heq
   have hfun : (fun r : Real => (solutionMetricField (I := I) S r) x v)
-      = fun s : Real => (S.family.metric s).inner x (v 0) (v 1) := by
+      = fun s : Real => (S.metric s).inner x (v 0) (v 1) := by
     funext r
-    exact Tensor0SBundle.metricTensorField_apply (I := I) (S.family.metric r) x v
+    exact Tensor0SBundle.metricTensorField_apply (I := I) (S.metric r) x v
   have hval : (solutionEvolutionField (I := I) S t) x v
       = (-2 : Real) * S.ricciAt t x v := by
     simp only [solutionEvolutionField]
@@ -105,8 +101,8 @@ omit [SigmaCompactSpace M] in
 theorem solutionTower_hasDerivAt
     {D : RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hswap : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -136,8 +132,8 @@ omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_of_smooth
     {D : RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hSmooth : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -180,8 +176,8 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem solutionMetricJointAt
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t : Real} {x : M}
     (hDreg : D.regular ∈ 𝓝 t)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -202,7 +198,7 @@ theorem solutionMetricJointAt
   have hcompAt : ∀ i j, ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real)
       (∞ : WithTop ℕ∞)
       (fun q : Real × M =>
-        (S.family.metric q.1).inner q.2 (e.localFrame b i q.2) (e.localFrame b j q.2))
+        (S.metric q.1).inner q.2 (e.localFrame b i q.2) (e.localFrame b j q.2))
       (t, x) := fun i j =>
     (hcompOn i j).contMDiffAt hmemProd
   have hcoeff : ∀ (a : Fin 2) i, ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
@@ -214,7 +210,7 @@ theorem solutionMetricJointAt
         ∑ i, ∑ j,
           (e.localFrameCoeff I b i q.2 ((V 0) q.2)) *
             (e.localFrameCoeff I b j q.2 ((V 1) q.2)) *
-            (S.family.metric q.1).inner q.2 (e.localFrame b i q.2)
+            (S.metric q.1).inner q.2 (e.localFrame b i q.2)
               (e.localFrame b j q.2)) (t, x) := by
     refine ContMDiffAt.sum fun i _ => ContMDiffAt.sum fun j _ => ?_
     exact (((hcoeff 0 i).comp (t, x) contMDiffAt_snd).mul
@@ -232,10 +228,10 @@ theorem solutionMetricJointAt
   have h0 := hq.1
   have h1 := hq.2
   have happ : (solutionMetricField (I := I) S q.1) q.2 (fun a : Fin 2 => V a q.2)
-      = (S.family.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2) :=
-    Tensor0SBundle.metricTensorField_apply (I := I) (S.family.metric q.1) q.2 _
-  have hexp : (S.family.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2)
-      = (S.family.metric q.1).inner q.2
+      = (S.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2) :=
+    Tensor0SBundle.metricTensorField_apply (I := I) (S.metric q.1) q.2 _
+  have hexp : (S.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2)
+      = (S.metric q.1).inner q.2
           (∑ i, (Trivialization.localFrameCoeff I e b i q.2) ((V 0) q.2)
             • e.localFrame b i q.2)
           (∑ j, (Trivialization.localFrameCoeff I e b j q.2) ((V 1) q.2)
@@ -252,8 +248,8 @@ omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_of_joint
     {D : RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hSmooth : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -281,8 +277,8 @@ omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_regularity
     {D : RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hDreg : ∀ {t : Real}, t ∈ D.regular → D.regular ∈ 𝓝 t) :
     ∀ p : ℕ, p < N →

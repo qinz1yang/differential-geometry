@@ -27,15 +27,15 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
-theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D)
+theorem scalar_le_four_mul_of_gradient_bound (S : SolutionFamily (I := I) (M := M))
     {Cgrad : ℝ≥0} {qcan N t r : ℝ} {x y : M}
     (hgrad : ∀ w, qcan < S.scalar t w → ∀ v : TangentSpace I w,
       |scalarDifferential (I := I) S t w v| ≤
         Cgrad * S.scalar t w * Real.sqrt (S.scalar t w) *
-          Real.sqrt ((S.base.metric t).inner w v v))
+          Real.sqrt ((S.metric t).inner w v v))
     (hN : 0 < N) (hxN : S.scalar t x ≤ N) (hqN : qcan ≤ N)
     (hr : (Cgrad : ℝ) * r * Real.sqrt N ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I) (S.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := I) (S.metric t) x r) :
     S.scalar t y ≤ 4 * N := by
   set m := Real.sqrt N with hmdef
   have hm : 0 < m := Real.sqrt_pos.2 hN
@@ -43,7 +43,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
   have hC : (0 : ℝ) ≤ Cgrad := Cgrad.coe_nonneg
   set r0 := max r 0 with hr0def
   have hr0 : 0 ≤ r0 := le_max_right _ _
-  have hy0 : y ∈ riemannianClosedBallOf (I := I) (S.base.metric t) x r0 :=
+  have hy0 : y ∈ riemannianClosedBallOf (I := I) (S.metric t) x r0 :=
     riemannianClosedBallOf_mono (I := I) _ _ (le_max_left _ _) hy
   have hr0b : (Cgrad : ℝ) * r0 * m ≤ 1 / 4 := by
     rcases le_total r 0 with h | h
@@ -59,7 +59,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
     nlinarith
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
     DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
-      (I := I) (S.base.metric t) hr0 hη hy0
+      (I := I) (S.metric t) hr0 hη hy0
   have hcont : ContinuousOn (fun sig : ℝ => S.scalar t (gam sig)) (Icc 0 1) :=
     (((scalarSmoothOfSolution (I := I) S t).continuous).comp hgam.continuous).continuousOn
   have hkey : ∀ τ ∈ Icc (0 : ℝ) 1, (fun sig : ℝ => S.scalar t (gam sig)) τ ≤ 4 * N := by
@@ -82,7 +82,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
             scalarDifferential (I := I) S t (gam w)
               (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))) /
             Real.sqrt (S.scalar t (gam w)) ^ 2| ≤
-          (Cgrad : ℝ) / 2 * Real.sqrt ((S.base.metric t).inner (gam w)
+          (Cgrad : ℝ) / 2 * Real.sqrt ((S.metric t).inner (gam w)
             (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
             (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))) := by
       intro w hw
@@ -93,7 +93,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
     have hbud := Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
       (f := fun sig : ℝ => (Real.sqrt (S.scalar t (gam sig)))⁻¹)
       (a := uu) (b := vv)
-      (v := fun w : ℝ => Real.sqrt ((S.base.metric t).inner (gam w)
+      (v := fun w : ℝ => Real.sqrt ((S.metric t).inner (gam w)
         (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
         (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))))
       huv hsub (by positivity) (by positivity) hderiv hbdd hspeed.le
@@ -148,7 +148,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound (t : Icc (0 : ℝ) 
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v))
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v))
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (hN : 0 < N)
     (hyN : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y ≤ N)
     (hqN : qcan ≤ N) (hr : (Cgrad : ℝ) * r * Real.sqrt N ≤ 1 / 4) :
@@ -158,7 +158,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound (t : Icc (0 : ℝ) 
   rw [hi]
   intro y hyN x hx
   rw [ObservedHistory.stageMetric_castSucc_apply] at hyN hx ⊢
-  have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.base.metric t) y r :=
+  have hx' : x ∈ riemannianClosedBallOf ((H.toHistory.event i).incoming.flow.metric t) y r :=
     le_of_lt (α := ENNReal) hx
   have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (H.stage i.castSucc).Carrier := IsManifold.of_le (n := ∞) (by decide)
   exact Perelman.CanonicalNeighborhood.scalar_le_four_mul_of_gradient_bound
@@ -173,7 +173,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound_of_activeStage_eq_l
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
-            Real.sqrt (((H.finalSlab h).flow.base.metric t).inner w v v))
+            Real.sqrt (((H.finalSlab h).flow.metric t).inner w v v))
     (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (hN : 0 < N)
     (hyN : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y ≤ N)
     (hqN : qcan ≤ N) (hr : (Cgrad : ℝ) * r * Real.sqrt N ≤ 1 / 4) :
@@ -183,7 +183,7 @@ private theorem scalar_le_four_mul_on_ball_of_gradient_bound_of_activeStage_eq_l
   rw [hlastA]
   intro y hyN x hx
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)] at hyN hx ⊢
-  have hx' : x ∈ riemannianClosedBallOf ((H.finalSlab h).flow.base.metric t) y r :=
+  have hx' : x ∈ riemannianClosedBallOf ((H.finalSlab h).flow.metric t) y r :=
     le_of_lt (α := ENNReal) hx
   have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
     IsManifold.of_le (n := ∞) (by decide)
@@ -256,7 +256,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v))
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v))
     {Dstar : ℝ} (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 16 * c ^ 2 ≤ θcap)
     (hwin : 2 * StandardCap.transitionEnd +
@@ -328,7 +328,7 @@ theorem exists_isParabolicallyRmControlledBall_or_capWindowPoint_of_scalar_le_of
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
-            Real.sqrt (((H.finalSlab h).flow.base.metric t).inner w v v))
+            Real.sqrt (((H.finalSlab h).flow.metric t).inner w v v))
     {Dstar : ℝ} (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 16 * c ^ 2 ≤ θcap)
     (hwin : 2 * StandardCap.transitionEnd +

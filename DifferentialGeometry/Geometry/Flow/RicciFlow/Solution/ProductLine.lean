@@ -19,8 +19,8 @@ namespace DifferentialGeometry.RicciFlow
 
 theorem isSolutionOn_const_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
     (D : RealTimeInterval) :
-    IsSolutionOn (SolutionOn.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
-      (DifferentialGeometry.euclideanMetric (E := ℝ))) D) := by
+    IsSolutionOn (SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+      (DifferentialGeometry.euclideanMetric (E := ℝ)))) D := by
   refine isSolutionOn_const_of_ricciTensor_eq_zero (DifferentialGeometry.scaleMetric
     (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))) ?_ D
   intro y v w
@@ -37,10 +37,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem isSolutionOn_prod_scaleMetric_euclideanMetric [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (c : ℝ) (hc : 0 < c) :
-    IsSolutionOn (S.prod (SolutionOn.const (DifferentialGeometry.scaleMetric
-      (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))) D)) :=
+    IsSolutionOn (S.prod (SolutionFamily.const (DifferentialGeometry.scaleMetric
+      (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))))) D :=
   isSolutionOn_prod S hS _ (isSolutionOn_const_scaleMetric_euclideanMetric c hc D)
 
 end Product

@@ -19,22 +19,22 @@ universe u
 theorem ObservedHistory.firstExit_distance_closed (H : ObservedHistory.{u})
     (e : Fin H.eventCount) {a t ℓ : ℝ} (hℓ : 0 < ℓ) (hat : a ≤ t) (ha : H.time e.castSucc ≤ a)
     (ht : t < H.time e.succ) (p q : (H.stage e.castSucc).Carrier) {X : ℝ≥0∞}
-    (hmargin : riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
+    (hmargin : riemannianEDistOf ((H.event e).incoming.flow.metric t) p q +
       ENNReal.ofReal ((8 / ℓ) * (t - a)) < X)
     (hRic : ∀ s ∈ Ioo a t,
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q < X →
+      riemannianEDistOf ((H.event e).incoming.flow.metric s) p q < X →
       ∀ z : (H.stage e.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf ((H.event e).incoming.flow.base.metric s) q z < ENNReal.ofReal ℓ) →
-      ricciTensor ((H.event e).incoming.flow.base.metric s) z ξ ξ ≤
-        (3 / ℓ ^ 2) * ((H.event e).incoming.flow.base.metric s).inner z ξ ξ) :
-    ∀ s ∈ Icc a t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
+      (riemannianEDistOf ((H.event e).incoming.flow.metric s) p z < ENNReal.ofReal ℓ ∨
+        riemannianEDistOf ((H.event e).incoming.flow.metric s) q z < ENNReal.ofReal ℓ) →
+      ricciTensor ((H.event e).incoming.flow.metric s) z ξ ξ ≤
+        (3 / ℓ ^ 2) * ((H.event e).incoming.flow.metric s).inner z ξ ξ) :
+    ∀ s ∈ Icc a t, riemannianEDistOf ((H.event e).incoming.flow.metric s) p q ≤
+      riemannianEDistOf ((H.event e).incoming.flow.metric t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
   have hdist : ∀ s, a ≤ s → s ≤ t →
-      (∀ s' ∈ Ioo s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X) →
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
-        riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
+      (∀ s' ∈ Ioo s t, riemannianEDistOf ((H.event e).incoming.flow.metric s') p q < X) →
+      riemannianEDistOf ((H.event e).incoming.flow.metric s) p q ≤
+        riemannianEDistOf ((H.event e).incoming.flow.metric t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
     exact edist_le_add_of_local_ricci_upper_bound (H.event e).incoming.flow
@@ -43,7 +43,7 @@ theorem ObservedHistory.firstExit_distance_closed (H : ObservedHistory.{u})
       (fun _ hr => ⟨(ha.trans has).trans_lt hr.1, hr.2.trans ht⟩) p q
       (fun r hr z ξ hz => hRic r ⟨has.trans_lt hr.1, hr.2⟩ (hgood r hr) z ξ hz)
   let S : Set ℝ := {s | a ≤ s ∧ s ≤ t ∧
-    ∀ s' ∈ Icc s t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X}
+    ∀ s' ∈ Icc s t, riemannianEDistOf ((H.event e).incoming.flow.metric s') p q < X}
   have htS : t ∈ S := by
     refine ⟨hat, le_rfl, fun s' hs' => ?_⟩
     have h : s' = t := le_antisymm hs'.2 hs'.1
@@ -54,13 +54,13 @@ theorem ObservedHistory.firstExit_distance_closed (H : ObservedHistory.{u})
   have hastar : a ≤ sInf S := le_csInf hne fun s hs => hs.1
   have hstart : sInf S ≤ t := csInf_le hbdd htS
   have hup : ∀ s' ∈ Ioc (sInf S) t,
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric s') p q < X := by
+      riemannianEDistOf ((H.event e).incoming.flow.metric s') p q < X := by
     intro s' hs'
     obtain ⟨s, hsS, hss'⟩ := exists_lt_of_csInf_lt hne hs'.1
     exact hsS.2.2 s' ⟨hss'.le, hs'.2⟩
   have hℓ8 : (8 / ℓ) * (t - sInf S) ≤ (8 / ℓ) * (t - a) :=
     mul_le_mul_of_nonneg_left (by linarith) (div_pos (by norm_num) hℓ).le
-  have hstar_lt : riemannianEDistOf ((H.event e).incoming.flow.base.metric (sInf S)) p q < X :=
+  have hstar_lt : riemannianEDistOf ((H.event e).incoming.flow.metric (sInf S)) p q < X :=
     lt_of_le_of_lt ((hdist (sInf S) hastar hstart fun s' hs' => hup s' ⟨hs'.1, hs'.2.le⟩).trans
       (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hℓ8))) hmargin
   have hstarS : sInf S ∈ S := by
@@ -106,19 +106,19 @@ theorem ObservedHistory.seed_window_firstExit (H : ObservedHistory.{u})
     (hRr : 2500 * max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) ≤ R * r ^ 2)
     (hL : max D 0 +
       8 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) * max T 0 ≤ L)
-    (hyO : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+    (hyO : riemannianEDistOf ((H.event e).incoming.flow.metric σ)
       (seedTrace.point e.castSucc h1 h2) y ≤ dσ)
-    (hxy : x ∈ riemannianBallOf ((H.event e).incoming.flow.base.metric σ) y (D / Real.sqrt R))
+    (hxy : x ∈ riemannianBallOf ((H.event e).incoming.flow.metric σ) y (D / Real.sqrt R))
     (hτT : σ - T / R ≤ τ) (hτσ : τ ≤ σ) (hτ1 : H.time e.castSucc ≤ τ)
     (hσ2 : σ < H.time e.succ) (haτ : (aSeed : ℝ) ≤ τ) (hσT : σ ≤ Tn) (hRτ : 1 ≤ R * τ)
     (hscal : ∀ s : ℝ, σ - T / R < s → s < σ → H.time e.castSucc < s →
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric s)
+      riemannianEDistOf ((H.event e).incoming.flow.metric s)
           (seedTrace.point e.castSucc h1 h2) x ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) →
       ∀ z : (H.stage e.castSucc).Carrier,
-        riemannianEDistOf ((H.event e).incoming.flow.base.metric s) x z <
+        riemannianEDistOf ((H.event e).incoming.flow.metric s) x z <
           ENNReal.ofReal (1 / Real.sqrt (C * R)) →
         (H.event e).incoming.flow.scalar s z ≤ C * R) :
-    riemannianEDistOf ((H.event e).incoming.flow.base.metric τ)
+    riemannianEDistOf ((H.event e).incoming.flow.metric τ)
         (seedTrace.point e.castSucc h1 h2) x ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := by
   set K := max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) with hKdef
   have hK1 : 1 ≤ K := le_max_left _ _
@@ -151,15 +151,15 @@ theorem ObservedHistory.seed_window_firstExit (H : ObservedHistory.{u})
   have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR le_rfl hτT
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ) :=
     mul_nonneg (by positivity) (by linarith)
-  have hyx : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ) y x <
+  have hyx : riemannianEDistOf ((H.event e).incoming.flow.metric σ) y x <
       ENNReal.ofReal (max D 0 / Real.sqrt R) :=
     lt_of_lt_of_le hxy (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le))
-  have hyO' : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+  have hyO' : riemannianEDistOf ((H.event e).incoming.flow.metric σ)
       (seedTrace.point e.castSucc h1 h2) y ≤ ENNReal.ofReal A := hdσ ▸ hyO
-  have hd2 : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+  have hd2 : riemannianEDistOf ((H.event e).incoming.flow.metric σ)
         (seedTrace.point e.castSucc h1 h2) y +
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric σ) y x <
+      riemannianEDistOf ((H.event e).incoming.flow.metric σ) y x <
       ENNReal.ofReal A + ENNReal.ofReal (max D 0 / Real.sqrt R) :=
     ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hyO') hyO' hyx
   have hd3 : ENNReal.ofReal A + ENNReal.ofReal (max D 0 / Real.sqrt R) +
@@ -173,16 +173,16 @@ theorem ObservedHistory.seed_window_firstExit (H : ObservedHistory.{u})
     have hle : (max D 0 + 8 * Real.sqrt K * max T 0) / Real.sqrt R ≤ L / Real.sqrt R :=
       div_le_div_of_nonneg_right hL hsR.le
     linarith
-  have hmargin : riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+  have hmargin : riemannianEDistOf ((H.event e).incoming.flow.metric σ)
         (seedTrace.point e.castSucc h1 h2) x +
       ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ)) <
       dσ + ENNReal.ofReal (L / Real.sqrt R) :=
-    calc riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+    calc riemannianEDistOf ((H.event e).incoming.flow.metric σ)
           (seedTrace.point e.castSucc h1 h2) x +
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ)) ≤
-        (riemannianEDistOf ((H.event e).incoming.flow.base.metric σ)
+        (riemannianEDistOf ((H.event e).incoming.flow.metric σ)
             (seedTrace.point e.castSucc h1 h2) y +
-          riemannianEDistOf ((H.event e).incoming.flow.base.metric σ) y x) +
+          riemannianEDistOf ((H.event e).incoming.flow.metric σ) y x) +
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ)) :=
           add_le_add (riemannianEDistOf_triangle _ _ _ _) le_rfl
       _ < ENNReal.ofReal A + ENNReal.ofReal (max D 0 / Real.sqrt R) +

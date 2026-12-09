@@ -44,7 +44,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
       (eventually_mem_tail g H ray d hd hzero)).and
       (hlarge.eventually_ge_atTop (max 1 ((L / (3 / 4)) ^ 2 + 1)))).exists
   obtain ⟨⟨⟨hpair, hb⟩, hgood⟩, hbig⟩ := hrest
-  obtain ⟨hxle, hyeq, hdist⟩ := hpair hgood (endChart g H (ray.point (d i)) hgood)
+  obtain ⟨hxle, hyeq, hdist⟩ := hpair (endChart g H (ray.point (d i)) hgood)
   have hle := hb hgood (endChart g H (ray.point (d i)) hgood)
     (ray.point ((1 - 3 / 4) * d i)) (ray.point (d i)) hxle hyeq.le
   have hdpos : 0 < d i := (hd i).1

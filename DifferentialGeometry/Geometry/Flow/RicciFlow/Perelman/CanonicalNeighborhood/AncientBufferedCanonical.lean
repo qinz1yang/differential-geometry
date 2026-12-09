@@ -25,31 +25,31 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_strongNeck_of_inv_eleven_le {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
-    (h : 1 / 11 ≤ eps) : IsEmpty (StrongNeck S eps x t) :=
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (h : 1 / 11 ≤ eps) : IsEmpty (StrongNeck S D eps x t) :=
   ⟨fun neck => absurd neck.eps_small (not_lt.mpr h)⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem isEmpty_strongNeck_two_mul_of_inv_twentytwo_le {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
-    (h : 1 / 22 ≤ alpha) : IsEmpty (StrongNeck S (2 * alpha) x t) :=
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {alpha : ℝ} {x : M} {t : ℝ}
+    (h : 1 / 22 ≤ alpha) : IsEmpty (StrongNeck S D (2 * alpha) x t) :=
   isEmpty_strongNeck_of_inv_eleven_le (by linarith)
 
 theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : CanonicalWitness S eps C1 C2 x t) (cap : LocalCap S eps x t W.domain.carrier)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) (cap : LocalCap S D eps x t W.domain.carrier)
     {v : M} (hv : v ∈ cap.tube) :
-    Geometry.Metric.metricDistance (S.base.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
+    Geometry.Metric.metricDistance (S.metric t) x v < 2 * (C1 / Real.sqrt (S.scalar t x)) := by
   have hQ : 0 < S.scalar t x := W.Q_pos
   have hrpos : 0 < W.radius :=
     lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr hQ)) W.radius_lower
   have htube : cap.tube ⊆ W.domain.carrier :=
     fun _ hy => cap.union_eq.symm ▸ (Or.inr hy)
-  have hball : riemannianEDistOf (S.base.metric t) x v < ENNReal.ofReal (2 * W.radius) :=
+  have hball : riemannianEDistOf (S.metric t) x v < ENNReal.ofReal (2 * W.radius) :=
     W.inside_ball (htube hv)
-  have hfinite : riemannianEDistOf (S.base.metric t) x v ≠ ⊤ :=
+  have hfinite : riemannianEDistOf (S.metric t) x v ≠ ⊤ :=
     ne_top_of_lt hball
-  have hreal : (riemannianEDistOf (S.base.metric t) x v).toReal < 2 * W.radius := by
+  have hreal : (riemannianEDistOf (S.metric t) x v).toReal < 2 * W.radius := by
     rw [← ENNReal.toReal_ofReal (by linarith : (0 : ℝ) ≤ 2 * W.radius)]
     exact (ENNReal.toReal_lt_toReal hfinite ENNReal.ofReal_ne_top).mpr hball
   have hupper : 2 * W.radius ≤ 2 * (C1 / Real.sqrt (S.scalar t x)) :=
@@ -57,10 +57,10 @@ theorem localCap_tube_metricDistance_lt_two_mul_radiusUpper {D : RealTimeInterva
   exact hreal.trans_le hupper
 
 theorem localCap_tube_depth_lt_two_mul_comparisonConstant {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : CanonicalWitness S eps C1 C2 x t) (cap : LocalCap S eps x t W.domain.carrier)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) (cap : LocalCap S D eps x t W.domain.carrier)
     {H : ℝ} (hdepth : ∀ y ∈ cap.tube,
-      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
     {v : M} (hv : v ∈ cap.tube) : H < 2 * C1 := by
   have hsqrt : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.Q_pos
   have h1 : H / Real.sqrt (S.scalar t x) < 2 * (C1 / Real.sqrt (S.scalar t x)) :=
@@ -115,18 +115,18 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
-        (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
+        (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
-        ∃ B : BufferedCanonical P.S alpha C H P.basepoint t,
+        ∃ B : BufferedCanonical P.S D alpha C H P.basepoint t,
           B.witness.capTubeHasNeckChart alpha := by
   classical
   by_contra hnone
   have hbad (n : ℕ) : ∃ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
-      (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
+      (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
       delta ≤ 1 / ((n : ℝ) + 2) ∧ Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular ∧
       (¬ IsShrinkingSphericalSpaceFormFlow W.model) ∧ Nonempty (TangentOrientationSection W.model.M) ∧
-      ¬ ∃ B : BufferedCanonical P.S alpha ((n : ℝ) + 1) H P.basepoint t,
+      ¬ ∃ B : BufferedCanonical P.S D alpha ((n : ℝ) + 1) H P.basepoint t,
         B.witness.capTubeHasNeckChart alpha := by
     by_contra hn
     push Not at hn
@@ -138,7 +138,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     · intro kappa D P delta t W hd hreg hnc o
       exact hn kappa D P delta t W hd hreg hnc ⟨o⟩
   choose kappa D P delta t W hdelta hregular hnotround horient hfail using hbad
-  let W0 (i : ℕ) : WindowedModelWitness (delta i) universalKappaConstant (P i).S (P i).basepoint (t i) :=
+  let W0 (i : ℕ) : WindowedModelWitness (delta i) universalKappaConstant (P i).S _ (P i).basepoint (t i) :=
     { W i with model_ancient := ((ancientKappaThree_universal_kappa_gap (W i).model (W i).model_ancient (by simp [ThreeSpace])).resolve_left (hnotround i)) }
   have hzero : Tendsto delta atTop (𝓝 0) := by
     have hbound : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) := by
@@ -153,7 +153,7 @@ theorem exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts
     Phi.atTime (X := ancientPointedFlowSeq models) (L := L) 0
   have hcmp' : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W0 (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W0 (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta) :=
     fun K hK A hA order eta heta => hcmp (-A) 0 (by linarith) le_rfl K hK order eta heta
   obtain ⟨C, _hC, hbuffer⟩ := exists_eventually_buffered_with_cap_neck_charts_of_nonround_oriented_windowed_models
@@ -172,10 +172,10 @@ theorem exists_universal_nonround_windowed_buffer_constant
     {alpha : ℝ} (ha : 0 < alpha) (hasmall : alpha < 1 / 11) (H : ℝ) :
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
-        (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S P.basepoint t),
+        (delta t : ℝ) (W : WindowedModelWitness delta kappa P.S D P.basepoint t),
         delta ≤ delta0 → Ioo (t - (delta * P.S.scalar t P.basepoint)⁻¹) t ⊆ D.regular →
         (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
-        Nonempty (BufferedCanonical P.S alpha C H P.basepoint t) := by
+        Nonempty (BufferedCanonical P.S D alpha C H P.basepoint t) := by
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ :=
     exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts.{u} ha hasmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩
@@ -188,12 +188,12 @@ theorem exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_chart
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness delta kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
-          ∃ B : BufferedCanonical S alpha C H x t, B.witness.capTubeHasNeckChart alpha := by
+          ∃ B : BufferedCanonical S D alpha C H x t, B.witness.capTubeHasNeckChart alpha := by
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ := exists_universal_nonround_windowed_buffer_constant_with_cap_neck_charts.{u} ha hasmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩
   intro kappa M _ _ _ _ _ D S hS delta x t W hdelta hreg hnc orient
@@ -205,12 +205,12 @@ theorem exists_universal_nonround_windowed_bufferedCanonical
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness delta kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
-          Nonempty (BufferedCanonical S alpha C H x t) := by
+          Nonempty (BufferedCanonical S D alpha C H x t) := by
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ :=
     exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_charts.{u} ha hasmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩
@@ -224,11 +224,11 @@ theorem exists_universal_nonround_windowed_canonicalWitness
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-          IsSolutionOn S → ∀ (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S x t),
+          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+          IsSolutionOn S D → ∀ (x : M) (t : ℝ) (W : WindowedModelWitness delta kappa S D x t),
           Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           (¬ IsShrinkingSphericalSpaceFormFlow W.model) → TangentOrientationSection W.model.M →
-          Nonempty (CanonicalWitness S eps C1 C2 x t) := by
+          Nonempty (CanonicalWitness S D eps C1 C2 x t) := by
   obtain ⟨C, delta, hC, hd, hd1, hmain⟩ := exists_universal_nonround_windowed_bufferedCanonical.{u} heps hsmall 1
   refine ⟨C, C, hC, hC, fun kappa => ⟨delta, hd, hd1, ?_⟩⟩
   intro M _ _ _ _ _ D S hS x t W hreg hnc orient

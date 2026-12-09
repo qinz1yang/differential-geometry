@@ -128,22 +128,22 @@ private theorem hasDerivAt_nodePair
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem lRegularizedIndex_eq_boundary_sub_integral_variation
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (uIcc a b) x Z) :
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (uIcc a b) x Z) :
     lRegularizedIndex S T (f 0)
         (fun s : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u s) 0)
         (fun s : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u s) 0) a b =
       (1 / 2 : Real) *
-        ((S.base.metric (T - b ^ 2)).inner (f 0 b)
-            (covDerivAlong (I := I) (S.base.metric (T - b ^ 2)) (f 0)
+        ((S.metric (T - b ^ 2)).inner (f 0 b)
+            (covDerivAlong (I := I) (S.metric (T - b ^ 2)) (f 0)
               (fun s : Real ↦
                 lVelocity (I := I) (fun u : Real ↦ f u s) 0) b)
             (lVelocity (I := I) (fun u : Real ↦ f u b) 0) -
-          (S.base.metric (T - a ^ 2)).inner (f 0 a)
-            (covDerivAlong (I := I) (S.base.metric (T - a ^ 2)) (f 0)
+          (S.metric (T - a ^ 2)).inner (f 0 a)
+            (covDerivAlong (I := I) (S.metric (T - a ^ 2)) (f 0)
               (fun s : Real ↦
                 lVelocity (I := I) (fun u : Real ↦ f u s) 0) a)
             (lVelocity (I := I) (fun u : Real ↦ f u a) 0) -
@@ -206,7 +206,7 @@ private theorem lRegularizedIndex_eq_boundary_sub_integral_variation
   have hZ : ∀ s ∈ uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
         (fun r ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) alpha Y r) s) s := by
+          (S.metric (T - s ^ 2)) alpha Y r) s) s := by
     intro s hs
     simpa only [alpha, Y] using
       (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.2
@@ -229,14 +229,14 @@ private theorem lRegularizedIndex_eq_boundary_sub_integral_variation
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f0 f1 : Real → Real → M)
     (hf0 : IsSmoothVariation (I := I) f0)
     (hf1 : IsSmoothVariation (I := I) f1)
     (a c b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo0 : IsLRegularizedCurveOn S T (f0 0) (uIcc a c) x Z)
-    (hgeo1 : IsLRegularizedCurveOn S T (f1 0) (uIcc c b) x Z)
+    (hgeo0 : IsLRegularizedCurveOn S D T (f0 0) (uIcc a c) x Z)
+    (hgeo1 : IsLRegularizedCurveOn S D T (f1 0) (uIcc c b) x Z)
     (hcenter : f0 0 = f1 0)
     (hfixa : ∀ u : Real, f0 u a = f0 0 a)
     (hfixb : ∀ u : Real, f1 u b = f1 0 b)
@@ -259,11 +259,11 @@ private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
   let L : Real → Real := fun u ↦
     lRegularizedAction S T (f0 u) a c + lRegularizedAction S T (f1 u) c b
   let P0 : Real → Real := fun u ↦
-    (S.base.metric (T - c ^ 2)).inner (f0 u c)
+    (S.metric (T - c ^ 2)).inner (f0 u c)
       (lVelocity (I := I) (fun v : Real ↦ f0 v c) u)
       (lVelocity (I := I) (f0 u) c)
   let P1 : Real → Real := fun u ↦
-    (S.base.metric (T - c ^ 2)).inner (f1 u c)
+    (S.metric (T - c ^ 2)).inner (f1 u c)
       (lVelocity (I := I) (fun v : Real ↦ f1 v c) u)
       (lVelocity (I := I) (f1 u) c)
   let E0 : Real → Real := fun u ↦
@@ -340,17 +340,17 @@ private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
         lRegularizedAction S T (f0 v) a c + lRegularizedAction S T (f1 v) c b) u) =
       (fun u : Real ↦ deriv L u) by rfl, hfun]
   have hpair0 := hasDerivAt_nodePair (I := I)
-    (S.base.metric (T - c ^ 2)) f0 hf0 c
+    (S.metric (T - c ^ 2)) f0 hf0 c
   have hpair1 := hasDerivAt_nodePair (I := I)
-    (S.base.metric (T - c ^ 2)) f1 hf1 c
+    (S.metric (T - c ^ 2)) f1 hf1 c
   have hpairs : HasDerivAt (fun u : Real ↦ P0 u - P1 u)
-      ((S.base.metric (T - c ^ 2)).inner (f0 0 c)
-          (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      ((S.metric (T - c ^ 2)).inner (f0 0 c)
+          (covDerivAlong (I := I) (S.metric (T - c ^ 2))
             (f0 0) (fun s : Real ↦
               lVelocity (I := I) (fun u : Real ↦ f0 u s) 0) c)
           (lVelocity (I := I) (fun u : Real ↦ f0 u c) 0) -
-        (S.base.metric (T - c ^ 2)).inner (f1 0 c)
-          (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+        (S.metric (T - c ^ 2)).inner (f1 0 c)
+          (covDerivAlong (I := I) (S.metric (T - c ^ 2))
             (f1 0) (fun s : Real ↦
               lVelocity (I := I) (fun u : Real ↦ f1 u s) 0) c)
           (lVelocity (I := I) (fun u : Real ↦ f1 u c) 0)) 0 := by
@@ -365,11 +365,11 @@ private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
         lVelocity (I := I) (fun v : Real ↦ f1 v c) u := by
       rw [hnodeFun]
     have hnodeCov :
-        covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+        covDerivAlong (I := I) (S.metric (T - c ^ 2))
             (fun u : Real ↦ f0 u c)
             (fun u : Real ↦
               lVelocity (I := I) (fun v : Real ↦ f0 v c) u) 0 =
-          covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+          covDerivAlong (I := I) (S.metric (T - c ^ 2))
             (fun u : Real ↦ f1 u c)
             (fun u : Real ↦
               lVelocity (I := I) (fun v : Real ↦ f1 v c) u) 0 := by
@@ -377,24 +377,24 @@ private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
     have hbase : f0 0 c = f1 0 c := hnode 0
     have hpairEq : (fun u : Real ↦ P0 u - P1 u) =ᶠ[nhds 0]
         (fun u : Real ↦
-          (S.base.metric (T - c ^ 2)).inner (f0 u c)
+          (S.metric (T - c ^ 2)).inner (f0 u c)
               (lVelocity (I := I) (fun v : Real ↦ f0 v c) u)
               (lVelocity (I := I) (f0 u) c) -
-            (S.base.metric (T - c ^ 2)).inner (f1 u c)
+            (S.metric (T - c ^ 2)).inner (f1 u c)
               (lVelocity (I := I) (fun v : Real ↦ f1 v c) u)
               (lVelocity (I := I) (f1 u) c)) :=
       Eventually.of_forall fun _ ↦ rfl
     have hraw' := hraw.congr_of_eventuallyEq hpairEq
     apply hraw'.congr_deriv
     rw [hbase, hvel, hnodeFun]
-    have hsym0 := (S.base.metric (T - c ^ 2)).symm (f1 0 c)
+    have hsym0 := (S.metric (T - c ^ 2)).symm (f1 0 c)
       (lVelocity (I := I) (fun u : Real ↦ f1 u c) 0)
-      (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - c ^ 2))
         (f0 0) (fun s : Real ↦
           lVelocity (I := I) (fun u : Real ↦ f0 u s) 0) c)
-    have hsym1 := (S.base.metric (T - c ^ 2)).symm (f1 0 c)
+    have hsym1 := (S.metric (T - c ^ 2)).symm (f1 0 c)
       (lVelocity (I := I) (fun u : Real ↦ f1 u c) 0)
-      (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - c ^ 2))
         (f1 0) (fun s : Real ↦
           lVelocity (I := I) (fun u : Real ↦ f1 u s) 0) c)
     rw [hsym0, hsym1]
@@ -426,11 +426,11 @@ private theorem hasDerivAt_deriv_piecewise_lRegularizedAction
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_piecewise_nonneg
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (gamma : Real → M) (a c b : Real) (hac : a < c) (hcb : c < b)
     (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T gamma (uIcc a b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T gamma (uIcc a b) x Z)
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
       delta a = gamma a → delta b = gamma b →
@@ -449,19 +449,19 @@ theorem lRegularizedIndex_piecewise_nonneg
       lRegularizedIndex S T gamma Y1 Y1 c b := by
   obtain ⟨f0, f1, hf0, hf1, hf00, hf10, hfield0, hfield1,
       hsame, hzero0, hzero1⟩ :=
-    exists_var_pair (I := I) (S.base.metric T) gamma Y0 Y1 a b hY0 hY1
+    exists_var_pair (I := I) (S.metric T) gamma Y0 Y1 a b hY0 hY1
   have hcenter0 : f0 0 = gamma := funext hf00
   have hcenter1 : f1 0 = gamma := funext hf10
   have hcenter : f0 0 = f1 0 := hcenter0.trans hcenter1.symm
   have hab : a < b := hac.trans hcb
-  have hgeo0 : IsLRegularizedCurveOn S T (f0 0) (uIcc a c) x Z := by
+  have hgeo0 : IsLRegularizedCurveOn S D T (f0 0) (uIcc a c) x Z := by
     rw [hcenter0]
     refine ⟨hgeo.1, hgeo.2.1, fun s hs ↦ hgeo.2.2 s ?_⟩
     have hs' : s ∈ Icc a c := by
       simpa only [uIcc_of_le hac.le] using hs
     rw [uIcc_of_le hab.le]
     exact ⟨hs'.1, hs'.2.trans hcb.le⟩
-  have hgeo1 : IsLRegularizedCurveOn S T (f1 0) (uIcc c b) x Z := by
+  have hgeo1 : IsLRegularizedCurveOn S D T (f1 0) (uIcc c b) x Z := by
     rw [hcenter1]
     refine ⟨hgeo.1, hgeo.2.1, fun s hs ↦ hgeo.2.2 s ?_⟩
     have hs' : s ∈ Icc c b := by

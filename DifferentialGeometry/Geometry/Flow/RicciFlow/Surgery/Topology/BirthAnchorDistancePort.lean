@@ -59,7 +59,7 @@ private theorem eventually_incoming_scalar_le_at_normalized_distance_before_birt
       ∀ τ : ℝ, (H n).time j.castSucc < τ → τ < (H n).time j.succ → Λ ≤ R n * τ →
       ∀ z x : ((H n).stage j.castSucc).Carrier,
         ((H n).toHistory.event j).incoming.flow.scalar τ z ≤ A * R n →
-        riemannianEDistOf (((H n).toHistory.event j).incoming.flow.base.metric τ) z x <
+        riemannianEDistOf (((H n).toHistory.event j).incoming.flow.metric τ) z x <
           ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         ((H n).toHistory.event j).incoming.flow.scalar τ x ≤ C * R n := by
   let AB : ℝ := 2 * Dd * Real.sqrt A + 1
@@ -118,7 +118,7 @@ private theorem eventually_incoming_scalar_le_at_normalized_distance_before_birt
   have hgrad : ((H n).toHistory.event j).incoming.GradientBoundBefore Cgrad (q n) τ :=
     fun y v hv hR => (hslabs n).2.2 j hj y v ⟨hv.1, hv.2.trans hτj⟩ hR
   refine scalar_le_of_rebase_capWindow_dichotomy
-    (((H n).toHistory.event j).incoming.flow.base.metric τ)
+    (((H n).toHistory.event j).incoming.flow.metric τ)
     (fun w => (H n).CapWindowPoint (records n) j.castSucc w τ Dcap (1 / 2))
     (Rn := R n) (A := A) (D := Dd) (QB := QB) (AB := AB) (D₁ := Dcap) (D₂ := D₂) (r := r)
     (η₃ := η₃) (Cup := Cup) (Lc := Lc) hR0 hA hD (by linarith) hCup hLc

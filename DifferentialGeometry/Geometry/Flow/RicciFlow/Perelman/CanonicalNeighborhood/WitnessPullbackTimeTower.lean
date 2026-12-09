@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem exists_closedWindow_pullback_metric_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph I I N M ∞)
@@ -41,7 +41,7 @@ theorem exists_closedWindow_pullback_metric_time_tower
     (hsupp : tsupport chi ⊆ Phi.source) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2,
       (∀ t, ∀ y ∈ Phi.source, ∀ v : Fin 2 → TangentSpace I y,
-        B 0 t y v = chi y * (S.base.metric t).inner (Phi y)
+        B 0 t y v = chi y * (S.metric t).inner (Phi y)
           (mfderiv I I Phi y (v 0)) (mfderiv I I Phi y (v 1))) ∧
       (∀ q t, ∀ y : N, y ∉ Phi.source → B q t y = 0) ∧
       ∀ q t, t ∈ Icc c b → ∀ y : N,

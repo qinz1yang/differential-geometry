@@ -65,15 +65,15 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨t, htb, ht, y, hy⟩ := exists_rmNormSq_ne_zero_before hF b
   let _ : NeZero (Module.finrank ℝ E) :=
-    ⟨finrank_ne_zero_of_normSq0S_ne_zero (I := I) (F.S.base.metric t) y
-      (by decide : 0 < 4) (F.S.base.rm04 t y) hy⟩
+    ⟨finrank_ne_zero_of_normSq0S_ne_zero (I := I) (F.S.metric t) y
+      (by decide : 0 < 4) (F.S.rm04 t y) hy⟩
   let _ : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
   have hsqrt_t : 0 < Real.sqrt (F.rmNormSq (I := I) t y) := by
     apply Real.sqrt_pos.2
     exact lt_of_le_of_ne
       (by
-        simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
-          normSq0S_nonneg (I := I) (F.S.base.metric t) y 4 (F.S.base.rm04 t y))
+        simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+          normSq0S_nonneg (I := I) (F.S.metric t) y 4 (F.S.rm04 t y))
       (Ne.symm hy)
   have hscalar_t : 0 < F.S.scalar t y := by
     have hbound := hF.rmNorm_le_scalar t ht y
@@ -82,17 +82,17 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
       mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (le_of_not_gt h)
     exact (not_lt_of_ge (hbound.trans hnonpos)) hsqrt_t
   have hcomplete : ∀ s ∈ D.regular,
-      RiemannianMetricComplete (I := I) (F.S.base.metric s) := by
+      RiemannianMetricComplete (I := I) (F.S.metric s) := by
     intro s hs
     exact ⟨hF.complete s (D.regular_subset hs)⟩
   obtain ⟨K, hK⟩ := hF.exists_rmNormSq_le
   have hcurv : ∀ a c : ℝ, Icc a c ⊆ D.regular →
       ∃ C : ℝ, ∀ s ∈ Icc a c, ∀ z : F.M,
-        normSq0S (I := I) (F.S.base.metric s) z 4 (F.S.base.rm04 s z) ≤ C := by
+        normSq0S (I := I) (F.S.metric s) z 4 (F.S.rm04 s z) ≤ C := by
     intro a c hslab
     exact ⟨K, fun s hs z => hK s (D.regular_subset (hslab hs)) z⟩
   have hR : ∀ s ∈ D.regular, ∀ z : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric s) z ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric s) z ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro s hs z
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
@@ -111,9 +111,9 @@ theorem exists_rmNormSq_ne_zero_at_of_negative
   refine ⟨y, ?_⟩
   intro hzero
   have hbound := scalar_abs_le_rm (I := I) (M := F.M)
-    (F.S.base.metric b) y
-  have hz : normSq0S (I := I) (F.S.base.metric b) y 4
-      (metricRm04At (I := I) (F.S.base.metric b) y) = 0 := hzero
+    (F.S.metric b) y
+  have hz : normSq0S (I := I) (F.S.metric b) y 4
+      (metricRm04At (I := I) (F.S.metric b) y) = 0 := hzero
   rw [hz, Real.sqrt_zero, mul_zero] at hbound
   have habs : |F.S.scalar b y| = 0 := le_antisymm hbound (abs_nonneg _)
   exact (ne_of_gt hscalar_b) (abs_eq_zero.mp habs)
@@ -168,7 +168,7 @@ theorem poleEndpoint_lintegral_original_redLength
       (((Module.finrank ℝ E : ℝ) / 2) * (Real.log (tau i + b) - Real.log (tau i)))
     ENNReal.ofReal (c * Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) *
       (∫⁻ x : F.M, ENNReal.ofReal (Real.exp (-redLength F.S 0 p x (tau i)))
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)) =
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)) =
       intrinsicReducedVolume F.S 0 p (tau i) := by
   dsimp only
   rw [poleEndpointRescaledFlowSeq_volume_zero F hcar hreg b hbmem tau q hsigma i,
@@ -204,7 +204,7 @@ theorem poleEndpoint_lintegral_pole_redLength
     let Y := poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
     ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) *
       (∫⁻ x : F.M, ENNReal.ofReal (Real.exp (-redLength (U.term i).S 0 p x 1))
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)) =
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)) =
       intrinsicReducedVolume F.S b p (tau i + b) := by
   dsimp only
   simp_rw [poleRescaledFlowSeq_redLength_one F hcar hreg b hbmem tau q hsigma i p]
@@ -308,14 +308,14 @@ theorem poleEndpoint_exp_redLength_integrable
     let U := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
     let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
     (∀ i, Integrable (fun x : F.M => Real.exp (-redLength (U.term i).S 0 p x 1))
-      (riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0))) ∧
+      (riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0))) ∧
     ∀ᶠ i in atTop, Integrable (fun x : F.M => Real.exp (-redLength F.S 0 p x (tau i)))
-      (riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)) := by
+      (riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)) := by
   dsimp only
   let U := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let mu (i : ℕ) : Measure F.M :=
-    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)
+    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)
   let g (i : ℕ) (x : F.M) := redLength (U.term i).S 0 p x 1
   have hgEq (i : ℕ) (x : F.M) : g i x = redLength F.S b p x (tau i + b) :=
     poleRescaledFlowSeq_redLength_one F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma i p x
@@ -426,15 +426,15 @@ theorem poleEndpoint_integral_exp_redLength_sub_tendsto_zero
     let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
     Tendsto (fun i =>
       (∫ x : F.M, Real.exp (-redLength F.S 0 p x (tau i))
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)) -
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)) -
       ∫ x : F.M, Real.exp (-redLength (U.term i).S 0 p x 1)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0))
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0))
       atTop (𝓝 0) := by
   dsimp only
   let U := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let mu (i : ℕ) : Measure F.M :=
-    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)
+    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)
   let f (i : ℕ) (x : F.M) := redLength F.S 0 p x (tau i)
   let g (i : ℕ) (x : F.M) := redLength (U.term i).S 0 p x 1
   have hgEq (i : ℕ) (x : F.M) : g i x = redLength F.S b p x (tau i + b) :=
@@ -556,7 +556,7 @@ private theorem asymptoticReducedVolume_pole_eq_of_ancient
   let U := poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let Y := poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hb.le tau q hsigma
   let mu (i : ℕ) : Measure F.M :=
-    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)
+    riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)
   let V0 (i : ℕ) : ℝ := ∫ x : F.M, Real.exp (-redLength F.S 0 p x (tau i)) ∂mu i
   let Vb (i : ℕ) : ℝ := ∫ x : F.M, Real.exp (-redLength (U.term i).S 0 p x 1) ∂mu i
   let k0 : ℝ := Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
@@ -652,7 +652,7 @@ private theorem asymptoticReducedVolume_eq_terminal_of_nonflat_pole
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) {b : ℝ} (hb : b < 0)
     (x : F.M)
-    (hx : Tensor0SBundle.normSq0S (F.S.base.metric b) x 4 (F.S.base.rm04 b x) ≠ 0)
+    (hx : Tensor0SBundle.normSq0S (F.S.metric b) x 4 (F.S.rm04 b x) ≠ 0)
     (p : F.M) :
     asymptoticReducedVolume F.S b p = asymptoticReducedVolume F.S 0 p := by
   let tau : ℕ → ℝ := fun i => (i : ℝ) + 1 - b

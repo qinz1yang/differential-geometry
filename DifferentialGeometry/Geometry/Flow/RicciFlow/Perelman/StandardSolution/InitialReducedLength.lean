@@ -126,18 +126,18 @@ variable {E H M : Type*}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem redLength_initial_ball_early
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hsmall : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hinit : ∀ z : M,
-      normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z) ≤ K ^ 2)
     (x : M) (r : ℝ) (hr : 0 < r) (y : M)
-    (hy : riemannianEDistOf (I := I) (S.base.metric 0) x y <
+    (hy : riemannianEDistOf (I := I) (S.metric 0) x y <
       ENNReal.ofReal (min r (Real.sqrt T))) :
     redLength S T x y T ≤
       Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt (2 * K ^ 2 + 1)) *
@@ -166,7 +166,7 @@ theorem redLength_initial_ball_early
     exact ⟨by linarith only [hs2, hb2], sub_le_self T (sq_nonneg s)⟩
   obtain ⟨B, hB⟩ := hbounded
   have hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     simpa only [hb2, sub_self] using hB
   have hcostSet := lCost_competitors_bddBelow_of_rm_on_carrier
     S hS B T b hb.le x y hback hRm
@@ -184,19 +184,19 @@ theorem redLength_initial_ball_early
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_redLength_initial_ball_late [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T K : ℝ)
     (hlate : compactCurvatureControlTime (Module.finrank ℝ E) K ≤ T)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hinit : ∀ z : M,
-      normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z) ≤ K ^ 2)
     (x : M) :
     ∃ q : M, ∀ r : ℝ, 0 < r → ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal r →
+      riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal r →
       redLength S T x y T ≤ (Module.finrank ℝ E : ℝ) / 2 +
         Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt (2 * K ^ 2 + 1)) *
           compactCurvatureControlTime (Module.finrank ℝ E) K) * r ^ 2 /
@@ -217,12 +217,12 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
   have hQ : 0 ≤ Q := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨B, hB⟩ := hbounded
   have hRic : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M, ∀ v : TangentSpace I z,
-      |ricciTensor (I := I) (S.base.metric t) z v v| ≤
+      |ricciTensor (I := I) (S.metric t) z v v| ≤
         ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B) *
-          (S.base.metric t).inner z v v :=
+          (S.metric t).inner z v v :=
     fun t ht z v ↦ ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S z v (hB t ht z)
-  have hcompleteT : RiemannianMetricComplete (I := I) (S.base.metric T) :=
+  have hcompleteT : RiemannianMetricComplete (I := I) (S.metric T) :=
     complete_of_ricBound S hS hslab hregular
       hRic hcomplete ⟨hT.le, le_rfl⟩
   have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
@@ -232,7 +232,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     dsimp only [sigma] at ht
     linarith only [ht.1, hδ]
   have hRmSigma : ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     intro t ht z
     apply hB t ⟨?_, ht.2⟩ z
     dsimp only [sigma] at ht
@@ -249,7 +249,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     (hminimum q0).trans hq0
   let a := Real.sqrt tau
   let b := Real.sqrt T
-  let alpha := lRegularizedCurve S T x Z
+  let alpha := lRegularizedCurve S D T x Z
   have ha : 0 < a := Real.sqrt_pos.mpr htau
   have hb : 0 < b := Real.sqrt_pos.mpr hT
   have ha2 : a ^ 2 = tau := Real.sq_sqrt htau.le
@@ -270,7 +270,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
   have hheadEq : lRegularizedAction S T alpha 0 a = lCost S T x q tau := by
     calc
       lRegularizedAction S T alpha 0 a =
-          lLength S T (fun s : ℝ ↦ lExp S T x Z s) 0 tau := by
+          lLength S T (fun s : ℝ ↦ lExp S D T x Z s) 0 tau := by
         change lRegularizedAction S T alpha 0 (Real.sqrt tau) =
           lLength S T (squareRootReparametrization alpha) 0 tau
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T alpha tau htau.le).symm
@@ -285,7 +285,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     apply hslab
     exact ⟨by linarith only [hs2, hb2], sub_le_self T (sq_nonneg s)⟩
   have hRmBack : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     refine ⟨B, ?_⟩
     simpa only [hb2, sub_self] using hB
   refine ⟨q, ?_⟩

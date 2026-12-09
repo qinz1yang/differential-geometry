@@ -37,16 +37,15 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M)
-                      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                    (∀ n, IsSolutionOn (S n)) ∧
-                    (∀ n t, (S n).base.metric t =
+                    ∃ S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M),
+                    (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-(c / 6)) 0 (by linarith))) ∧
+                    (∀ n t, (S n).metric t =
                       scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hq n)
-                        ((X.term (H.subseq (j (psi n)))).S.base.metric
+                        ((X.term (H.subseq (j (psi n)))).S.metric
                           (t / metricScalarAt H.metric (ray.point (d (N + n)))))) ∧
-                    (∀ n, (S n).base.metric 0 = (Y.obj n).metric) ∧
+                    (∀ n, (S n).metric 0 = (Y.obj n).metric) ∧
                     (∀ n, ∀ t ∈ Icc (-(c / 6)) 0,
-                      RiemannianMetricComplete ((S n).base.metric t)) ∧
+                      RiemannianMetricComplete ((S n).metric t)) ∧
                     (∀ n, |(S n).scalar 0 (Y.obj n).basepoint - 1| < 1 / ((n : ℝ) + 2)) ∧
                     (∀ n, ∀ y : (Y.obj n).M, ∀ t ∈ Icc (-(c / 6)) 0,
                       y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
@@ -56,7 +55,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
@@ -91,26 +90,24 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
                                   (Y.obj (phi (k + offset))).basepoint y <
                                     ENNReal.ofReal (c / (2 * Real.sqrt 3))}) ∧
                             ∃ hVU : V ≤ U,
-                              ∃ T : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-                                (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                              (∀ k, IsSolutionOn (T k)) ∧
+                              ∃ T : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V),
+                              (∀ k, IsSolutionOn (T k) (RealTimeInterval.closed (-(c / 6)) 0 (by linarith))) ∧
                               (∀ k t (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
-                                ((T k).base.metric t).inner z v w =
-                                  ((S (phi (k + offset))).base.metric t).inner (f k z)
+                                ((T k).metric t).inner z v w =
+                                  ((S (phi (k + offset))).metric t).inner (f k z)
                                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (f k) z w)) ∧
-                              (∀ k, (T k).base.metric 0 =
+                              (∀ k, (T k).metric 0 =
                                 (G (k + offset)).restrictOpenOfSubset hVU) ∧
                               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                                 StrictMono (fun k => H.subseq (j (psi (phi (rho k + offset))))) ∧
                                 ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V,
                                   g 0 = gQ.restrictOpen V ∧
-                                  IsSolutionOn ({ base.metric := g } : SolutionOn
-                                    (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-                                    (RealTimeInterval.closed (-(c / 24)) 0 (by linarith))) ∧
+                                  IsSolutionOn ({ metric := g } : SolutionFamily
+                                    (I := Topology.Manifold.ThreeSpaceModel) (M := V)) (RealTimeInterval.closed (-(c / 24)) 0 (by linarith)) ∧
                                   ∀ K : Set V, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ,
                                     0 < epsilon → ∃ k0 : ℕ, ∀ k ≥ k0,
                                       ∀ t ∈ Icc (-(c / 24)) 0,
-                                        metricDerivNormSupOn K p ((T (rho k)).base.metric t)
+                                        metricDerivNormSupOn K p ((T (rho k)).metric t)
                                           (g t) (gQ.restrictOpen V) < epsilon := by
   classical
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -158,7 +155,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
   have hTspec := fun k => Classical.choose_spec (hpullback k)
   have hT := fun k => (hTspec k).1
   have hTmetric := fun k => (hTspec k).2
-  have hterminal : ∀ k, (T k).base.metric 0 =
+  have hterminal : ∀ k, (T k).metric 0 =
       (G (k + offset)).restrictOpenOfSubset hVU := by
     intro k
     apply SmoothRiemannianMetric.ext_inner
@@ -171,10 +168,10 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
       hnear.eq_of_nhds, hnear.mfderiv_eq, SmoothRiemannianMetric.restrictSubset_inner]
     exact ((htail k).1 (TopologicalSpace.Opens.inclusion hVU z) v w).symm
   have hTcurv : ∀ k m, ∀ t ∈ Icc (-(c / 24)) 0, ∀ z : V,
-      curvDerivNorm m ((T k).base.metric t) z ≤ B m := by
+      curvDerivNorm m ((T k).metric t) z ≤ B m := by
     intro k m t ht z
     rw [curvDerivNorm_eq_of_partialDiffeomorph_restriction
-      (f k) V (hVsource k) ((T k).base.metric t) ((S (phi (k + offset))).base.metric t)
+      (f k) V (hVsource k) ((T k).metric t) ((S (phi (k + offset))).metric t)
       (hTmetric k t) m z]
     have himage := hfimage k ⟨(z : Q), subset_closure z.property, rfl⟩
     change riemannianEDistOf (Y.obj (phi (k + offset))).metric
@@ -183,7 +180,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
     apply hderiv (phi (k + offset)) m t ht (f k z)
     exact le_of_lt himage
   have hshift : StrictMono (fun k : ℕ => k + offset) := fun _ _ h => Nat.add_lt_add_right h _
-  have hTterminal : MetricCInfConvergenceOnCompacts (fun k => (T k).base.metric 0)
+  have hTterminal : MetricCInfConvergenceOnCompacts (fun k => (T k).metric 0)
       (gQ.restrictOpen V) (gQ.restrictOpen V) := by
     have h := (hGconv.comp_subseq hshift).restrictOpenOfSubset hVU
     simp only [SmoothRiemannianMetric.restrictOpen_flat] at h
@@ -212,8 +209,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
     t2TangentBundle := inferInstance
     basepoint := ⟨q, hqV⟩
     metric := gQ.restrictOpen V }
-  have hflow : IsSolutionOn ({ base.metric := g } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-      (RealTimeInterval.closed (-(c / 24)) 0 hab.le)) := by
+  have hflow : IsSolutionOn ({ metric := g } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V)) (RealTimeInterval.closed (-(c / 24)) 0 hab.le) := by
     apply isSolutionOn_of_fixed_domain_metric_convergence P T hT hab hslab
       (Ioo_subset_Ico_self.trans hreg) rho hrho g hconv
     intro K hK p

@@ -57,17 +57,17 @@ theorem
     (hJ : IsCompact J) (hchart : J ⊆ (chartAt H a).source)
     (hK : IsCompact K) (hJK : J ⊆ K) {W : ℝ}
     (hcost : ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J,
-      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
         (Φ.map (co.φ k) y) tau ≤ W)
     (hcapture : ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J, ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2 _
-        ((U).term (phi (co.φ k))).S 0 alpha (Ioc 0 (Real.sqrt tau)) →
+      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2
+        ((U).term (phi (co.φ k))).S (U).D 0 alpha (Ioc 0 (Real.sqrt tau)) →
       alpha 0 = p → alpha (Real.sqrt tau) = Φ.map (co.φ k) y →
-      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 alpha 0 (Real.sqrt tau) =
-        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p (Φ.map (co.φ k) y) tau →
       alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
         (Real.sqrt tau) ⊆ Φ.map (co.φ k) '' K)
@@ -75,14 +75,14 @@ theorem
     (hLip : ∀ᶠ k in atTop, ∀ t ∈ Icc δ T, ∀ y ∈ J, ∃ s : Set E,
       s ∈ 𝓝 (extChartAt I a y) ∧
       LipschitzOnWith L
-        (fun v => @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        (fun v => @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
           ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) ((extChartAt I a).symm v)) t) s) :
     ∃ D : ℝ, 0 ≤ D ∧ ∃ n : ℕ, ∀ k ≥ n, ∀ t ∈ Icc δ T,
       ∀ y ∈ J, ∀ w : E, ∃ ψ : ℝ → ℝ, ContDiffAt ℝ 2 ψ 0 ∧
-        ψ 0 = @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        ψ 0 = @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
           ((U).term (phi (co.φ k))).S 0 p (Φ.map (co.φ k) y) t ∧
-        (fun r => @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        (fun r => @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
           ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) ((extChartAt I a).symm (extChartAt I a y + r • w))) t)
           ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧
@@ -99,7 +99,7 @@ theorem
   have hk₁ : n₁ ≤ k := (le_max_left _ _).trans hk
   have hk₂ : n₂ ≤ k := (le_max_right _ _).trans hk
   let f : P.M → ℝ := fun z =>
-    @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+    @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
       ((U).term (phi (co.φ k))).S 0 p (Φ.map (co.φ k) z) t
   have hsupp : ∀ γ : ℝ → P.M, IsGeodesicAt (I := I) R γ 0 → γ 0 ∈ J →
       Real.sqrt (R.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)

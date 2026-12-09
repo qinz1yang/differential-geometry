@@ -28,11 +28,11 @@ theorem TerminalLimitMetric.exists_normalizedNeck_of_frequently_spatialNeck
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     (hx : 0 < metricScalarAt L.metric x) {εc eps : ℝ} (hεc : 0 < εc) (hεc1 : εc < 1)
     (hfit : εc⁻¹ + 1 ≤ eps⁻¹)
-    (h : ∃ᶠ t in 𝓝[<] s, Nonempty (Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x.val)) :
+    (h : ∃ᶠ t in 𝓝[<] s, Nonempty (Geometry.Neck.SpatialNeck (G.flow.metric t) eps x.val)) :
     ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp h
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
-  let neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ (φ n))) eps x.val := fun n => (hφP n).some
+  let neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.metric (τ (φ n))) eps x.val := fun n => (hφP n).some
   have heps : 0 < eps := (neck 0).eps_pos
   have hinv : εc⁻¹ < eps⁻¹ := by linarith
   have hepsδ : eps < εc := (inv_lt_inv₀ hεc heps).mp hinv
@@ -64,7 +64,7 @@ theorem fineCutNecks_of_frequently_spatialNeck {εc eps Qc : ℝ} (hεc : 0 < ε
       x ∈ interior (range fun p : HalfNeckCylinder => P.horn c e p.1) →
       Qc ≤ metricScalarAt D.terminal.metric x →
       ∃ᶠ t in 𝓝[<] D.endTime,
-        Nonempty (Geometry.Neck.SpatialNeck (D.slab.flow.base.metric t) eps x.val)) :
+        Nonempty (Geometry.Neck.SpatialNeck (D.slab.flow.metric t) eps x.val)) :
     P.FineCutNecks εc Qc := by
   intro c e x hx hQ
   obtain ⟨⟨⟨y, u⟩, hu⟩, hpx⟩ := interior_subset hx
@@ -334,12 +334,12 @@ theorem exists_strongNeck_threshold_of_separating_centralSphere
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
+        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps x), eps ≤ 1 / 252 →
         ∀ y z : P.Carrier,
-          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.base.metric t) x y →
-          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.base.metric t) x z →
+          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.metric t) x y →
+          D ≤ Real.sqrt (G.flow.scalar t x) * Geometry.Metric.metricDistance (G.flow.metric t) x z →
           z ∉ connectedComponentIn (nk.map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ y →
-          Nonempty (StrongNeck G.flow delta x t) := by
+          Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi

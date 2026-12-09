@@ -41,8 +41,8 @@ theorem scalar_slice_zero_of_nonnegative_slab
     (hnonnegative : ∀ s ∈ Set.Icc a b, ∀ y : F.M, 0 ≤ F.S.scalar s y)
     (x : F.M) (hzero : F.S.scalar t x = 0) :
     ∀ y : F.M, F.S.scalar t y = 0 := by
-  let S' : SolutionOn (I := I) (M := F.M) (D.timeShift a) := F.S.timeShift a
-  have hS' : IsSolutionOn (I := I) S' := isSolutionOn_timeShift (I := I) F.isSolution a
+  let S' : SolutionFamily (I := I) (M := F.M) := F.S.timeShift a
+  have hS' : IsSolutionOn (I := I) S' (D.timeShift a) := isSolutionOn_timeShift (I := I) F.isSolution a
   let G : MetricConnectionFamily (I := I) (M := F.M) ℝ := flowG (I := I) S'
   let T : ℝ := t - a
   have hT : 0 < T := by
@@ -69,7 +69,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
       refine ⟨by linarith only [hs.1], ?_⟩
       dsimp only [T] at hs
       linarith only [hs.2, htb]
-    simpa only [hu, S', SolutionOn.timeShift_scalar] using hnonnegative (s + a) hsab z
+    simpa only [hu, S', SolutionFamily.timeShift_scalar] using hnonnegative (s + a) hsab z
   have hu_time : ∀ s ∈ Set.Icc 0 T, 0 < s → ∀ z : F.M,
       DifferentiableWithinAt ℝ (fun q => u q z) (Set.Icc 0 T) s := by
     intro s hs _ z
@@ -85,7 +85,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
         (fun w : F.M => Bundle.TotalSpace.mk' E w
           (gradientFun (I := I) (G.metric s) (u s) w)) z := by
     intro s hs _ z
-    simpa only [hu, G, flowG, SolutionOn.family_metric] using
+    simpa only [hu, G, flowG, SolutionFamily.family_metric] using
       hreg'.scalar_grad s (hslabcar hs) z
   have hu_super : ∀ s ∈ Set.Icc 0 T, 0 < s → ∀ z : F.M,
       0 ≤ parabolicOperatorWithDrift (I := I) G T
@@ -96,7 +96,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
       (fun _ => rfl) (fun _ => rfl) ⟨s, hsreg⟩ z
     have hderiv_eq : derivWithin (fun q => u q z) (Set.Icc 0 T) s =
         laplacianAt (I := I) G s (u s) z +
-          2 * normSq0S (I := I) (S'.family.metric s) z 2 (S'.ricci s z) := by
+          2 * normSq0S (I := I) (S'.metric s) z 2 (S'.ricci s z) := by
       have h := hderiv.hasDerivAt ((D.timeShift a).regular_mem_nhds hsreg)
       have h2 := h.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT).uniqueDiffWithinAt hs)
       simpa only [hu] using h2
@@ -106,12 +106,12 @@ theorem scalar_slice_zero_of_nonnegative_slab
         laplacianAt (I := I) G s (u s) z := by
       simp only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
     rw [hzero_drift]
-    have hnorm : 0 ≤ 2 * normSq0S (I := I) (S'.family.metric s) z 2 (S'.ricci s z) :=
+    have hnorm : 0 ≤ 2 * normSq0S (I := I) (S'.metric s) z 2 (S'.ricci s z) :=
       mul_nonneg (by norm_num) (normSq0S_nonneg (I := I) _ z 2 _)
     linarith only [hnorm]
   have huT : ∀ z : F.M, u T z = F.S.scalar t z := by
     intro z
-    simp only [hu, S', T, SolutionOn.timeShift_scalar]
+    simp only [hu, S', T, SolutionFamily.timeShift_scalar]
     congr 1
     ring
   have hmain : ∀ z : F.M, u T z = 0 := by

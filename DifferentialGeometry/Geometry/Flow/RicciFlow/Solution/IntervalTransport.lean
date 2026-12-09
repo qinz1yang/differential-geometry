@@ -84,31 +84,14 @@ theorem parabolicInterval_eq_closedOpen
 
 end Interval
 
-namespace SolutionOn
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
-    [T2Space M] in
-@[simp] theorem cast_metric
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    (S.timeRestrict D').base.metric t = S.base.metric t := rfl
-
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-@[simp] theorem cast_family_connection
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    (S.timeRestrict D').family.connection t = S.family.connection t := rfl
-
-end SolutionOn
-
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_cast
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     (hcarrier : D.carrier = D'.carrier)
     (hregular : D.regular = D'.regular) :
-    IsSolutionOn (I := I) (S.timeRestrict D') where
+    IsSolutionOn (I := I) (S) D' where
   smoothMetric := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x X Y
@@ -151,14 +134,13 @@ theorem isSolutionOn_cast
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_paraSolution_cast_closedOpen
     {a b : Real} (hab : a < b)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen a b hab))
     {τ R : Real} (hR : 0 < R)
     (hτ : τ ∈ (RealTimeInterval.closedOpen a b hab).carrier)
     (hlt : R * (a - τ) < R * (b - τ)) :
-    IsSolutionOn (I := I)
-      ((parabolicSolution (I := I) S τ R hR hτ).timeRestrict
-        (RealTimeInterval.closedOpen (R * (a - τ)) (R * (b - τ)) hlt)) :=
+    IsSolutionOn (I := I) (parabolicSolution (I := I) S τ R hR)
+      (RealTimeInterval.closedOpen (R * (a - τ)) (R * (b - τ)) hlt) :=
   isSolutionOn_cast (I := I) (parabolicSolution_isSolutionOn (I := I) S hS τ R hR hτ)
     (parabolicInterval_closedOpen_carrier_eq hab hR hτ)
     (parabolicInterval_closedOpen_regular_eq hab hR hτ)

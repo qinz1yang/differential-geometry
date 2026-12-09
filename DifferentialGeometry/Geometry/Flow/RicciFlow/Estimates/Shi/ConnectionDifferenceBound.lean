@@ -24,11 +24,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T K : ℝ} (hT : 0 < T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hK : 0 ≤ K)
     (hcurv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       nablaKRm04NormSqIntrinsic S 0 t x ≤ K) :
@@ -39,16 +39,16 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       (Analysis.Parabolic.BernsteinTower.towerConst (max 0 (∑ j ∈ Finset.range 3, rmTowerCost (Module.finrank ℝ E) j))
         (max 1 K * T) 1) ^ 2 * (max 1 K) ^ 2))) (fun t _ => Real.sqrt t) := by
   have hcurvNorm : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K := by
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K := by
     intro t ht x
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
       using hcurv t ht x
   have hinitial : ∀ (x : M) (u w v : TangentSpace I x),
       ContinuousWithinAt
-        (fun r : ℝ => (S.base.metric 0).inner x
+        (fun r : ℝ => (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric r))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.metric r))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
         (Icc (0 : ℝ) T) 0 :=
     continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvature
       S hS hT hcarrier hregular hcomplete hK hcurvNorm
@@ -70,7 +70,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
       (fun s hs => hbound s ⟨hs.1, hs.2.trans ht.2⟩ x)
   have hspeed : ∀ (x : M) (u w v : TangentSpace I x),
       IntervalIntegrable
-        (fun s => (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v)
+        (fun s => (S.metric 0).inner x (connectionVariationSpeed S s x u w) v)
         volume 0 T := by
     intro x u w v
     exact intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
@@ -101,11 +101,11 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
   ring
 
 theorem exists_initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T K : ℝ} (hT : 0 < T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hK : 0 ≤ K)
     (hcurv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       nablaKRm04NormSqIntrinsic S 0 t x ≤ K) :
@@ -139,23 +139,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem InitialConnectionDifferenceBound.timeShift
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {a b C : ℝ} {B : Set M} {Theta : ℝ → M → ℝ}
     (h : InitialConnectionDifferenceBound (S.timeShift a) (b - a) B C Theta) :
     ∀ t ∈ Ioc a b, ∀ x ∈ B, ∀ u w : TangentSpace I x,
-      Real.sqrt ((S.base.metric a).inner x
+      Real.sqrt ((S.metric a).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)
+          (leviCivitaConnection (S.metric t)) (leviCivitaConnection (S.metric a)) x u w)
         (CovariantDerivative.difference
-          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)) ≤
+          (leviCivitaConnection (S.metric t)) (leviCivitaConnection (S.metric a)) x u w)) ≤
         C * Theta (t - a) x *
-          Real.sqrt ((S.base.metric a).inner x u u) *
-          Real.sqrt ((S.base.metric a).inner x w w) := by
+          Real.sqrt ((S.metric a).inner x u u) *
+          Real.sqrt ((S.metric a).inner x w w) := by
   intro t ht x hx u w
   have htshift : t - a ∈ Ioc (0 : ℝ) (b - a) := by
     constructor <;> linarith [ht.1, ht.2]
   have hbound := h (t - a) htshift x hx u w
-  simpa only [SolutionOn.timeShift_base_metric, zero_add, sub_add_cancel] using hbound
+  simpa only [SolutionFamily.timeShift_metric, zero_add, sub_add_cancel] using hbound
 
 end DifferentialGeometry.RicciFlow
 
@@ -178,22 +178,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b K : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b K : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hK : 0 ≤ K)
     (hcurv : ∀ t ∈ Icc a b, ∀ x : M, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ioc a b, ∀ x : M, ∀ u w : TangentSpace I x,
-      Real.sqrt ((S.base.metric a).inner x
+      Real.sqrt ((S.metric a).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)
+          (leviCivitaConnection (S.metric t)) (leviCivitaConnection (S.metric a)) x u w)
         (CovariantDerivative.difference
-          (leviCivitaConnection (S.base.metric t)) (leviCivitaConnection (S.base.metric a)) x u w)) ≤
+          (leviCivitaConnection (S.metric t)) (leviCivitaConnection (S.metric a)) x u w)) ≤
         C * Real.sqrt (t - a) *
-          Real.sqrt ((S.base.metric a).inner x u u) *
-          Real.sqrt ((S.base.metric a).inner x w w) := by
+          Real.sqrt ((S.metric a).inner x u u) *
+          Real.sqrt ((S.metric a).inner x w w) := by
   have hcarrier' : Icc (0 : ℝ) (b - a) ⊆ (D.timeShift a).carrier := by
     intro s hs
     change s + a ∈ D.carrier
@@ -204,8 +204,8 @@ theorem exists_connection_difference_sqrt_bound_of_complete_bounded_curvature
     change s + a ∈ D.regular
     apply hregular
     constructor <;> linarith [hs.1, hs.2]
-  have hcomplete' : RiemannianMetricComplete (I := I) ((S.timeShift a).base.metric 0) := by
-    simpa only [SolutionOn.timeShift_base_metric, zero_add] using hcomplete
+  have hcomplete' : RiemannianMetricComplete (I := I) ((S.timeShift a).metric 0) := by
+    simpa only [SolutionFamily.timeShift_metric, zero_add] using hcomplete
   have hcurv' : ∀ s ∈ Icc (0 : ℝ) (b - a), ∀ x : M,
       nablaKRm04NormSqIntrinsic (S.timeShift a) 0 s x ≤ K := by
     intro s hs x

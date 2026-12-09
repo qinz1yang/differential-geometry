@@ -131,13 +131,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   set G := (H.toHistory.event j).incoming with hG
   have hyσ := hsc1 y'
   rw [abs_lt] at hyσ
-  change -(R / 8) < metricScalarAt (G.flow.base.metric σ) (Φ y') -
+  change -(R / 8) < metricScalarAt (G.flow.metric σ) (Φ y') -
       metricScalarAt (H.initialMetric j.succ) y ∧ _ at hyσ
   have hRσlo : R / 2 ≤ G.flow.scalar σ (Φ y') := by
-    change R / 2 ≤ metricScalarAt (G.flow.base.metric σ) (Φ y')
+    change R / 2 ≤ metricScalarAt (G.flow.metric σ) (Φ y')
     linarith only [hRay.1, hRay.2, hyσ.1, hyσ.2, hR0]
   have hRσhi : G.flow.scalar σ (Φ y') ≤ 2 * R := by
-    change metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ 2 * R
+    change metricScalarAt (G.flow.metric σ) (Φ y') ≤ 2 * R
     linarith only [hRay.1, hRay.2, hyσ.1, hyσ.2, hR0]
   have hRσ0 : 0 < G.flow.scalar σ (Φ y') := by linarith only [hRσlo, hR0]
   have hCq : 0 ≤ Cq := by
@@ -190,7 +190,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
         ENNReal.ofReal d :=
       Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset _ U y' w'
         hsub hw
-    have h3 : riemannianEDistOf (G.flow.base.metric σ) (Φ y') (Φ w') <
+    have h3 : riemannianEDistOf (G.flow.metric σ) (Φ y') (Φ w') <
         ENNReal.ofReal (Real.sqrt 2 * d) := by
       have hm := ENNReal.mul_lt_mul_left
         (ENNReal.ofReal_pos.mpr (by positivity : (0 : ℝ) < Real.sqrt 2)).ne'
@@ -204,12 +204,12 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     have h5 := hBσ (Φ w') (lt_of_lt_of_le h3 (ENNReal.ofReal_le_ofReal h4))
     have h6 := hsc1 w'
     rw [abs_lt] at h6
-    change metricScalarAt (G.flow.base.metric σ) (Φ w') ≤
-      QB * metricScalarAt (G.flow.base.metric σ) (Φ y') at h5
-    change metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ 2 * R at hRσhi
-    change -(R / 8) < metricScalarAt (G.flow.base.metric σ) (Φ w') -
+    change metricScalarAt (G.flow.metric σ) (Φ w') ≤
+      QB * metricScalarAt (G.flow.metric σ) (Φ y') at h5
+    change metricScalarAt (G.flow.metric σ) (Φ y') ≤ 2 * R at hRσhi
+    change -(R / 8) < metricScalarAt (G.flow.metric σ) (Φ w') -
       metricScalarAt (H.initialMetric j.succ) w ∧ _ at h6
-    have h7 : QB * metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ QB * (2 * R) :=
+    have h7 : QB * metricScalarAt (G.flow.metric σ) (Φ y') ≤ QB * (2 * R) :=
       mul_le_mul_of_nonneg_left hRσhi (by linarith only [hQB])
     change metricScalarAt (H.initialMetric j.succ) w ≤ (2 * QB + 1) * R
     linarith only [h5, h7, h6.1, h6.2, hR0]

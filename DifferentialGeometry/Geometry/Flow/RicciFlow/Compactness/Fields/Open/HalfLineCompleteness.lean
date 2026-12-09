@@ -37,8 +37,8 @@ theorem metric_lower_on_window_of_pointed_convergence
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v)
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v)
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (pointedCGHMapsOfManifold X P phi F)}
     {hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}
@@ -74,8 +74,8 @@ theorem metric_complete_of_pointed_convergence
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v)
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v)
     {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily (pointedCGHMapsOfManifold X P phi F)}
     {hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold X P phi F)}

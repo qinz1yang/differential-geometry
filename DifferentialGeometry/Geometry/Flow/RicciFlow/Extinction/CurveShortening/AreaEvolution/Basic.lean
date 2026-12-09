@@ -512,9 +512,9 @@ variable {D : RealTimeInterval} {a b : ℝ}
 include hBoundary hT2 hCompact hNonempty
 
 omit hBoundary hNonempty [SigmaCompactSpace M] in
-theorem continuousOn_scalarMinimum_of_isSolutionOn (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (hreg : Icc a b ⊆ D.regular) :
-    ContinuousOn (scalarMinimum S.base) (Icc a b) := by
+theorem continuousOn_scalarMinimum_of_isSolutionOn (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (hreg : Icc a b ⊆ D.regular) :
+    ContinuousOn (scalarMinimum S) (Icc a b) := by
   have hj := scalar_joint (I := I) S hS
   have hincl : ContinuousOn (fun p : Set.Icc a b × M => ((p.1 : ℝ), p.2)) univ := by
     fun_prop
@@ -533,14 +533,14 @@ theorem continuousOn_scalarMinimum_of_isSolutionOn (S : SolutionOn (I := I) (M :
     isCompact_univ.continuous_sInf hcont
   apply continuousOn_iff_continuous_domRestrict.mpr
   refine hsinf.congr fun t => ?_
-  simp only [scalarMinimum, SolutionOn.scalar, Set.image_univ, Set.domRestrict_apply]
+  simp only [scalarMinimum, Set.image_univ, Set.domRestrict_apply]
 
 omit hBoundary hNonempty [SigmaCompactSpace M] in
 theorem RicciBackground.continuousOn_scalarMinimum
     (B : RicciBackground (I := I) (M := M) D a b) :
     ContinuousOn (scalarMinimum B.family) (Icc a b) :=
   continuousOn_scalarMinimum_of_isSolutionOn (I := I)
-    (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) B.equation B.regular
+    (show SolutionFamily (I := I) (M := M) from B.family) B.equation B.regular
 
 omit [SigmaCompactSpace M] in
 theorem continuousOn_loopFamilyLeastArea_of_continuousRegularFamily

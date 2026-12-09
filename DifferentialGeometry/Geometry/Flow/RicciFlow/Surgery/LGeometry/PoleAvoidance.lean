@@ -215,7 +215,7 @@ universe u
 
 theorem stageMetric_eq_closedPrefixAt {H : ObservedHistory.{u}} (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) :
-    H.stageMetric (H.activeStage t) = (H.closedPrefixAt t h).flow.base.metric := by
+    H.stageMetric (H.activeStage t) = (H.closedPrefixAt t h).flow.metric := by
   funext τ
   exact (H.closedPrefixAt_metric t h τ).symm
 

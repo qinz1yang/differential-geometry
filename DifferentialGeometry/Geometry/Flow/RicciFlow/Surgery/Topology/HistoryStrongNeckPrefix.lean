@@ -33,13 +33,12 @@ private def neckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s :
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
         gflow τ = localPullMetric ((K.event j).terminal.extendedMetric τ) (f j hj hl)
           (hf j hj hl)) ∧
-    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.base.metric τ).restrictOpen O) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen (K.time first) s hts)) ∧
+    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
+    IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
-      Nonempty (TruncatedNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := O)
-          (RealTimeInterval.closedOpen (K.time first) s hts)) eps (1 / 5) z t)
+      Nonempty (TruncatedNeck ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
 
 end ObservedHistory
 

@@ -162,7 +162,7 @@ theorem hnc_window_of_fresh_seq {K : ℕ → RetainedCoreHistory.{u}}
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (j n).castSucc).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
             (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)
               (yG n))),
         ∀ (yy : (Bh.toHistory.stageAt tm).Carrier), HEq yy z →
@@ -314,7 +314,7 @@ theorem event_scalar_comparison_of_thetaSeparatedNeckScales
             ((Kh n).activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (Aκ * r)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
@@ -525,7 +525,7 @@ theorem event_scalar_comparison_of_separatedNeckScales
       t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ →
       2 * (2 * (max (max 1 Cg) 1 * R n)) < ((recordsK n i hi).static b).neck.scale) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤

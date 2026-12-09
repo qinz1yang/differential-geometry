@@ -45,7 +45,7 @@ theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.M
       (W : Set (s.history.stage j).Carrier) =
         riemannianBallOf (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
           (s.history.stageMetric j s.time)) p (2 * b) ∧
-      IsSolutionOn (flowOn g θ hθ.le) ∧
+      IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
       g 0 = (scaleMetric s.time⁻¹ (inv_pos.mpr s.positive)
         (s.history.stageMetric j s.time)).restrictOpen W ∧
       (∀ σ ∈ Icc (-θ) 0, ∀ x : W, curvDerivNormSq 0 (g σ) x ≤ K ^ 2) ∧
@@ -65,7 +65,7 @@ theorem survivor_realizations_of_traced {P : OrientedThreeStage.{u}} {g₀ : P.M
     simpa only [div_inv_eq_mul, div_eq_mul_inv, inv_inv] using htr p HEq.rfl
   obtain ⟨W, g, hW, hsol, hzero, hcurv, -, a, hat, ha, f, hf, hinj, -, -, hpull⟩ :=
     ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion s.history (sliceTop s) p
-      (inv_pos.mpr ht) hθ htr'
+      (inv_pos.mpr ht) htr'
   refine ⟨W, g, ?_, hsol θ hθ.le le_rfl, hzero, hcurv, ?_⟩
   · rw [hW]
     have hsqrt : 0 < Real.sqrt s.time := Real.sqrt_pos.mpr ht

@@ -21,25 +21,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem metric_eq_of_ricci_flat_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b u v : ℝ} (hu : u ∈ Ioo a b) (hv : v ∈ Ioo a b) (huv : u ≤ v)
     (hreg : Ioo a b ⊆ D.regular)
-    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.family.metric t))
+    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ r s, a < r → r < s → s < b →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc r s, ∀ x : M,
-        normSq0S (I := I) (S.family.metric t) x 4
-          (metricRm04At (S.family.metric t) x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4
+          (metricRm04At (S.metric t) x) ≤ C)
     (hRicci : ∀ (x : M) (w z : TangentSpace I x),
-      ricciTensor (S.family.metric u) x w z = 0) :
-    S.family.metric v = S.family.metric u := by
+      ricciTensor (S.metric u) x w z = 0) :
+    S.metric v = S.metric u := by
   obtain ⟨c, hvc, hcb⟩ := exists_between hv.2
   have huc : u < c := huv.trans_lt hvc
-  let U := SolutionOn.const (S.family.metric u) (RealTimeInterval.closedOpen u c huc)
-  have hU : IsSolutionOn U :=
-    isSolutionOn_const_of_ricciTensor_eq_zero (S.family.metric u) hRicci _
+  let U := SolutionFamily.const (S.metric u)
+  have hU : IsSolutionOn U (RealTimeInterval.closedOpen u c huc) :=
+    isSolutionOn_const_of_ricciTensor_eq_zero (S.metric u) hRicci _
   obtain ⟨C, hC, hcurv⟩ := hbound u c hu.1 huc hcb
   have hUbound : ∀ t ∈ Ico u c, ∀ x : M,
-      normSq0S (U.base.metric t) x 4 (U.base.rm04 t x) ≤ C := by
+      normSq0S (U.metric t) x 4 (U.rm04 t x) ≤ C := by
     intro t _ x
     exact hcurv u ⟨le_rfl, huc.le⟩ x
   have heq := forward_unique_on_closedOpen_of_complete_bounded_curvature_of_buffered_reference

@@ -34,7 +34,7 @@ theorem rmNorm_le_scalar {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht x
   have hoperator :
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -42,13 +42,13 @@ theorem rmNorm_le_scalar {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   have hbound := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
-    (F.S.base.metric t) x hoperator
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
-    metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound
+    (F.S.metric t) x hoperator
+  simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
+    metricRm04_apply, SolutionFamily.scalar, SolutionFamily.scalar] using hbound
 
 theorem exists_rmNormSq_le {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     ∃ K : ℝ, ∀ t ∈ D.carrier, ∀ x : F.M,
-      normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ K := by
+      normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ K := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
@@ -59,14 +59,14 @@ theorem exists_rmNormSq_le {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
       (Module.finrank ℝ E : ℝ) ^ 2 * C :=
     hle.trans (mul_le_mul_of_nonneg_left hscalar (sq_nonneg _))
   have hnonneg : 0 ≤ F.rmNormSq (I := I) t x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
-      normSq0S_nonneg (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x)
+    simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+      normSq0S_nonneg (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
   have hsq : Real.sqrt (F.rmNormSq (I := I) t x) ^ 2 = F.rmNormSq (I := I) t x :=
     Real.sq_sqrt hnonneg
   have hfinal : F.rmNormSq (I := I) t x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2 := by
     nlinarith [Real.sqrt_nonneg (F.rmNormSq (I := I) t x)]
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
+  simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
     metricRm04_apply] using hfinal
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution

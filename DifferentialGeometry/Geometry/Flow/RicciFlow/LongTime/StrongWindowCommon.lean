@@ -36,7 +36,7 @@ def HwinYoung (ε D₀ θ₀ Cu : ℝ) : Prop :=
     ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
       H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
@@ -103,10 +103,9 @@ structure SurvivorNeckPackage (H : ObservedHistory.{u}) (k : Fin (H.eventCount +
     ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
       gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ
   cur_eq : ∀ τ ∈ Ico (H.time k) s,
-    gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)
-  sol : IsSolutionOn ({ base := { metric := gflow } } :
-    SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)))
+    gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)
+  sol : IsSolutionOn ({ metric := gflow } :
+    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle))
 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {first : Fin (H.eventCount + 1)} {hle : first ≤ k}
@@ -114,28 +113,27 @@ variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
 theorem nonempty_survivorNeckPackage (H : ObservedHistory.{u})
     {k : Fin (H.eventCount + 1)} {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ k)
-    (hinit : G.flow.base.metric (H.time k) = H.initialMetric k) :
+    (hinit : G.flow.metric (H.time k) = H.initialMetric k) :
     Nonempty (H.SurvivorNeckPackage k G first hle) := by
   obtain ⟨gflow, hslab, hcur, hsol⟩ :=
     H.exists_backwardSurvivor_incomingSlab_flow first k hle G hinit
   exact ⟨⟨gflow, hslab, hcur, hsol⟩⟩
 
 def SurvivorNeckPackage.flow (P : H.SurvivorNeckPackage k G first hle) :
-    SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-      (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) :=
-  { base := { metric := P.gflow } }
+    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle) :=
+  { metric := P.gflow }
 
 theorem SurvivorNeckPackage.full_of_strongNeck (P : H.SurvivorNeckPackage k G first hle)
     {eps t : ℝ} {y : (H.stage k).Carrier} (z : H.backwardSurvivorDomain first k hle)
     (hz : z.val = y) (htk : H.time k ≤ t) (hdepth : H.time first ≤ t - (G.flow.scalar t y)⁻¹)
-    (nk : StrongNeck P.flow eps z t) : H.HistoryStrongNeckFull k G eps y t :=
+    (nk : StrongNeck P.flow (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps z t) : H.HistoryStrongNeckFull k G eps y t :=
   ⟨first, hle, H.time_lt_of_le G hle, P.gflow, htk, hdepth, P.slab_eq, P.cur_eq, P.sol, z,
     hz, ⟨nk⟩⟩
 
 theorem SurvivorNeckPackage.scalar_eq (P : H.SurvivorNeckPackage k G first hle) {t : ℝ}
     (ht : t ∈ Ico (H.time k) s) (z : H.backwardSurvivorDomain first k hle) :
     P.flow.scalar t z = G.flow.scalar t z.val := by
-  change metricScalarAt (P.gflow t) z = metricScalarAt (G.flow.base.metric t) z.val
+  change metricScalarAt (P.gflow t) z = metricScalarAt (G.flow.metric t) z.val
   rw [P.cur_eq t ht, metricScalarAt_restrictOpen]
 
 end ObservedHistory
@@ -170,10 +168,10 @@ def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   equivalence := C.equivalence
   close := C.close
 
-def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {ι : N → M} (hι : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
-    {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) eps x t) :
-    StrongNeck S eps (ι x) t := by
+    {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) D eps x t) :
+    StrongNeck S D eps (ι x) t := by
   have hex : ∃ e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
     obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hι.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
@@ -182,10 +180,10 @@ def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topol
   let buildStrongNeck_C12X : ∀ (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞),
       (∀ y : N, y ∈ e.source) →
       ((e : N → M) = ι) →
-      StrongNeck S eps (ι x) t := by
+      StrongNeck S D eps (ι x) t := by
     intro e hmem he
     have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x :=
-      (SolutionOn.localPullback_scalar S ι hι t x).symm
+      (SolutionFamily.localPullback_scalar S ι hι t x).symm
     have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
     let g₁ : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N :=
       rescaledMetric (S.localPullback ι hι) t ((S.localPullback ι hι).scalar t x) nk.Q_pos
@@ -198,9 +196,9 @@ def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topol
         localPullMetric (rescaledMetric S t (S.scalar t (ι x)) hQpos s) ι hι
       rw [DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
       simp only [rescaledMetric]
-      rw [SolutionOn.localPullback_metric]
+      rw [SolutionFamily.localPullback_metric]
       exact (DifferentialGeometry.localPullMetric_scaleMetric
-        (S.base.metric (parabolicTime t ((S.localPullback ι hι).scalar t x) s)) ι hι
+        (S.metric (parabolicTime t ((S.localPullback ι hι).scalar t x) s)) ι hι
         ((S.localPullback ι hι).scalar t x) nk.Q_pos).symm
     have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
         (g₂ s).inner (e z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel e z w) =
@@ -243,9 +241,9 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
     {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
     [T2Space N] (Ξ : N → H.backwardSurvivorDomain first k hle) (hΞ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Ξ)
     (hinj : Function.Injective Ξ) {q t₀ : ℝ} (hq : 0 < q) (ht₀ : t₀ ∈ Ico (H.time first) s)
-    {DS : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) DS)
-    (hS : ∀ τ, S.base.metric τ = localPullMetric (scaleMetric q hq (P.gflow (t₀ + τ / q))) Ξ hΞ)
-    {eps T : ℝ} {z : N} (nk : StrongNeck S eps z T) {y : (H.stage k).Carrier}
+    {DS : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N))
+    (hS : ∀ τ, S.metric τ = localPullMetric (scaleMetric q hq (P.gflow (t₀ + τ / q))) Ξ hΞ)
+    {eps T : ℝ} {z : N} (nk : StrongNeck S DS eps z T) {y : (H.stage k).Carrier}
     (hyz : (Ξ z).val = y) (htk : H.time k ≤ t₀ + T / q) (hts : t₀ + T / q < s)
     (hdepth : H.time first ≤ t₀ + T / q - (G.flow.scalar (t₀ + T / q) y)⁻¹) :
     H.HistoryStrongNeckFull k G eps y (t₀ + T / q) := by
@@ -259,7 +257,7 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
   have hscal : P.flow.scalar t (Ξ z) = G.flow.scalar t y := by
     rw [P.scalar_eq ⟨htk, hts⟩, hyz]
   have hSscal : S.scalar T z = q⁻¹ * G.flow.scalar t y := by
-    change metricScalarAt (S.base.metric T) z = _
+    change metricScalarAt (S.metric T) z = _
     rw [hS T, metricScalarAt_localPull, metricScalarAt_scaleMetric, ← ht, ← hscal]
     rfl
   have hRpos : 0 < G.flow.scalar t y := by
@@ -277,12 +275,12 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
     have h2 : σ / q ≤ T / q := div_le_div_of_nonneg_right hσ.2 hq.le
     rw [sub_div, mul_div_cancel_left₀ _ hq.ne'] at h1
     constructor <;> linarith
-  let nk₁ : StrongNeck (parabolicSolution (P.flow.localPullback Ξ hΞ) t₀ q hq ht₀D) eps z T :=
+  let nk₁ : StrongNeck (parabolicSolution (P.flow.localPullback Ξ hΞ) t₀ q hq) _ eps z T :=
     nk.ofMetricEq (fun τ => by
       rw [parabolicSolution_metric, hS τ, localPullMetric_scaleMetric]
       rfl) hD
   let nk₂ := (nk₁.ofParabolic t₀ q hq ht₀D T).castTime (show parabolicTime t₀ q T = t from rfl)
-  let nk₃ : StrongNeck P.flow eps (Ξ z) t := Topology.strongNeckOfLocalPullback hΞ hinj nk₂
+  let nk₃ : StrongNeck P.flow (RealTimeInterval.closedOpen (H.time first) s (H.time_lt_of_le G hle)) eps (Ξ z) t := Topology.strongNeckOfLocalPullback hΞ hinj nk₂
   exact P.full_of_strongNeck (Ξ z) hyz htk hdepth nk₃
 
 end ObservedHistory

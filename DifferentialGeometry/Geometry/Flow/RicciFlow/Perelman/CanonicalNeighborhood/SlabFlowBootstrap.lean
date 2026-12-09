@@ -175,7 +175,7 @@ theorem IsSlabLimit.isSolutionOn_of_spatialJets
         (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (g q.1) p i j) q.2)
         (Icc (-delta) 0 ×ˢ (extChartAt Topology.Manifold.ThreeSpaceModel p).target)) :
     IsSolutionOn (flowOn (N := L.space.M)
-      (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
+       g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   have hpde : ∀ t ∈ Ioo (-delta) 0, ∀ (x : L.space.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       HasDerivAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x v w) t :=

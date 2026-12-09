@@ -80,7 +80,7 @@ theorem postMetric_contDiffAt (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤
     (ht₁ : t₁ ∈ Ioo a b) (x : (postStage O t₀).Carrier) (v w : TangentSpace ThreeModel x) :
     ContDiffAt ℝ ∞ (fun s : ℝ => (postMetricAt O t₀ s).inner x v w) t₁ := by
   obtain ⟨D, S, _, hsm, hreg, hmeq⟩ := exists_stageFlow_of_no_event O ha hno ht₀
-  have hat := contDiffAt_inner_of_metricSmoothUpTo (postStage O t₀) S.base.metric D.carrier
+  have hat := contDiffAt_inner_of_metricSmoothUpTo (postStage O t₀) S.metric D.carrier
     hsm (D.regular_mem_nhds (hreg ht₁)) x v w
   refine hat.congr_of_eventuallyEq ?_
   filter_upwards [isOpen_Ioo.mem_nhds ht₁] with s hs
@@ -88,15 +88,15 @@ theorem postMetric_contDiffAt (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤
 
 theorem postMetric_hasDerivAt_ricci (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
-    ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O t₀).Carrier) D),
-      IsSolutionOn S ∧ (∀ s ∈ Ioo a b, S.base.metric s = postMetricAt O t₀ s) ∧
+    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (postStage O t₀).Carrier)),
+      IsSolutionOn S D ∧ (∀ s ∈ Ioo a b, S.metric s = postMetricAt O t₀ s) ∧
       ∀ s ∈ Ioo a b, ∀ (x : (postStage O t₀).Carrier) (X Y : TangentSpace ThreeModel x),
         HasDerivAt (fun r : ℝ => (postMetricAt O t₀ r).inner x X Y)
           ((-2 : ℝ) * S.ricciAt s x (vec2 X Y)) s := by
   obtain ⟨D, S, hS, _, hreg, hmeq⟩ := exists_stageFlow_of_no_event O ha hno ht₀
   refine ⟨D, S, hS, hmeq, fun s hs x X Y => ?_⟩
   have hd := hS.equation ⟨s, hreg hs⟩ x X Y
-  have hd' : HasDerivAt (fun r : ℝ => (S.base.metric r).inner x X Y)
+  have hd' : HasDerivAt (fun r : ℝ => (S.metric r).inner x X Y)
       ((-2 : ℝ) * S.ricciAt s x (vec2 X Y)) s :=
     hd.hasDerivAt (D.regular_mem_nhds (hreg hs))
   refine hd'.congr_of_eventuallyEq ?_

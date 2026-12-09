@@ -139,10 +139,10 @@ theorem translated_metric_transport
     (hE : HEq E' (translateRetainedCoreEvent E c)) {δ : ℝ}
     (f : C(neckBuffer δ, P.Carrier)) (t : ℝ) (x : neckBuffer δ)
     (V W : TangentSpace NeckCylinderModel x) :
-    (E'.incoming.flow.base.metric t).inner (castStageMap hP.symm f x)
+    (E'.incoming.flow.metric t).inner (castStageMap hP.symm f x)
       (mfderiv NeckCylinderModel ThreeModel (castStageMap hP.symm f) x V)
       (mfderiv NeckCylinderModel ThreeModel (castStageMap hP.symm f) x W) =
-    (E.incoming.flow.base.metric (t - c)).inner (f x)
+    (E.incoming.flow.metric (t - c)).inner (f x)
       (mfderiv NeckCylinderModel ThreeModel f x V)
       (mfderiv NeckCylinderModel ThreeModel f x W) := by
   cases hP
@@ -370,7 +370,7 @@ private theorem append_core_event_old_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin H.eventCount) :
     HEq ((H.appendEvent hs E hi).coreEvent i.castSucc) (H.coreEvent i) := by
   change HEq (H.extendCoreEventFamily E i.castSucc) (H.coreEvent i)
@@ -382,7 +382,7 @@ private theorem append_core_event_last_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     HEq ((H.appendEvent hs E hi).coreEvent (Fin.last H.eventCount)) E := by
   change HEq (H.extendCoreEventFamily E (Fin.last H.eventCount)) E
@@ -409,8 +409,8 @@ theorem AffineEventPrefix.incoming_metric_heq
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
     (j : Fin n.val) (t : ℝ) :
-    HEq ((J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩).incoming.flow.base.metric t)
-      ((K.coreEvent (j.castLE (by omega))).incoming.flow.base.metric (t - c)) := by
+    HEq ((J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩).incoming.flow.metric t)
+      ((K.coreEvent (j.castLE (by omega))).incoming.flow.metric (t - c)) := by
   exact incoming_metric_heq_of_retainedCoreEvent_heq
     (E := J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩)
     (F := translateRetainedCoreEvent (K.coreEvent (j.castLE (by omega))) c)
@@ -651,7 +651,7 @@ private theorem RawInitialPrefix.append
     (hs : J.time (Fin.last J.eventCount) < s)
     (E : RetainedCoreEvent (J.stage (Fin.last J.eventCount)) Q
       (J.time (Fin.last J.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (J.time (Fin.last J.eventCount)) =
+    (hi : E.incoming.flow.metric (J.time (Fin.last J.eventCount)) =
       J.initialMetric (Fin.last J.eventCount)) : RawInitialPrefix H (J.appendEvent hs E hi) where
   count_le := I.count_le.trans (Nat.le_succ _)
   time_eq j := (J.appendEvent_time_castSucc hs E hi _).trans (I.time_eq j)
@@ -662,7 +662,7 @@ private theorem RawInitialPrefix.extendHorizon
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (T : ℝ) (hT : J.horizon ≤ T)
     (S : (J.stage (Fin.last J.eventCount)).ClosedSlab (J.time (Fin.last J.eventCount)) T)
-    (hi : S.flow.base.metric (J.time (Fin.last J.eventCount)) =
+    (hi : S.flow.metric (J.time (Fin.last J.eventCount)) =
       J.initialMetric (Fin.last J.eventCount)) : RawInitialPrefix H (J.extendHorizon T hT S hi) where
   count_le := I.count_le
   time_eq := I.time_eq
@@ -703,7 +703,7 @@ private abbrev concatStepEvent {H K : RetainedCoreHistory.{u}} (i : Fin K.eventC
 
 private theorem concatStepEvent_init {H K : RetainedCoreHistory.{u}} (i : Fin K.eventCount)
     (L : ConcatenationLayer H K i.castSucc) :
-    (concatStepEvent i L).incoming.flow.base.metric
+    (concatStepEvent i L).incoming.flow.metric
       (L.history.time (Fin.last L.history.eventCount)) =
       L.history.initialMetric (Fin.last L.history.eventCount) := by
   let c := H.time (Fin.last H.eventCount)
@@ -711,7 +711,7 @@ private theorem concatStepEvent_init {H K : RetainedCoreHistory.{u}} (i : Fin K.
   apply eq_of_heq
   exact (RetainedCoreEvent.transport_incoming_metric_heq L.stage_eq.symm rfl
     L.time_eq.symm rfl E₀ (L.history.time (Fin.last L.history.eventCount))).trans
-    ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.base.metric t) L.time_eq)).trans
+    ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.metric t) L.time_eq)).trans
     ((heq_of_eq (translated_event_initial (K.coreEvent i) c)).trans
     ((heq_of_eq (K.event_initial i)).trans L.metric_heq.symm)))
 
@@ -832,7 +832,7 @@ private theorem AffineEventPrefix.extendHorizon
     {n : Fin (K.eventCount + 1)} (A : AffineEventPrefix K J c offset n)
     (T : ℝ) (hT : J.horizon ≤ T)
     (S : (J.stage (Fin.last J.eventCount)).ClosedSlab (J.time (Fin.last J.eventCount)) T)
-    (hi : S.flow.base.metric (J.time (Fin.last J.eventCount)) =
+    (hi : S.flow.metric (J.time (Fin.last J.eventCount)) =
       J.initialMetric (Fin.last J.eventCount)) :
     AffineEventPrefix K (J.extendHorizon T hT S hi) c offset n where
   count_eq := A.count_eq
@@ -865,11 +865,11 @@ private theorem finite_history_concatenation_with_presentations
   rcases K.time_le_horizon.lt_or_eq with ht | ht
   · let S₀ := (K.finalSlab ht).timeTranslate c
     let S := castClosedSlab L.stage_eq.symm L.time_eq.symm rfl S₀
-    have hi : S.flow.base.metric (L.history.time (Fin.last L.history.eventCount)) =
+    have hi : S.flow.metric (L.history.time (Fin.last L.history.eventCount)) =
         L.history.initialMetric (Fin.last L.history.eventCount) := by
       apply eq_of_heq
       exact (transport_closed_metric L.stage_eq.symm L.time_eq.symm rfl S₀ _).trans
-        ((heq_of_eq (congrArg (fun t => S₀.flow.base.metric t) L.time_eq)).trans
+        ((heq_of_eq (congrArg (fun t => S₀.flow.metric t) L.time_eq)).trans
         ((heq_of_eq ((K.finalSlab ht).timeTranslate_initial_metric c)).trans
         ((heq_of_eq (K.horizon_slab_initial_metric ht)).trans L.metric_heq.symm)))
     let J := L.history.extendHorizon (K.horizon + c) hhor S hi
@@ -1326,13 +1326,13 @@ private theorem concatenation_event_time_gt_horizon
   let c := H.time (Fin.last H.eventCount)
   let E₀ := translateRetainedCoreEvent (K.coreEvent i) c
   let E := RetainedCoreEvent.transport L.stage_eq.symm rfl L.time_eq.symm rfl E₀
-  have hinit : E.incoming.flow.base.metric
+  have hinit : E.incoming.flow.metric
       (L.history.time (Fin.last L.history.eventCount)) =
       L.history.initialMetric (Fin.last L.history.eventCount) := by
     apply eq_of_heq
     exact (RetainedCoreEvent.transport_incoming_metric_heq L.stage_eq.symm rfl
       L.time_eq.symm rfl E₀ (L.history.time (Fin.last L.history.eventCount))).trans
-      ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.base.metric t) L.time_eq)).trans
+      ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.metric t) L.time_eq)).trans
       ((heq_of_eq (translated_event_initial (K.coreEvent i) c)).trans
       ((heq_of_eq (K.event_initial i)).trans L.metric_heq.symm)))
   have hE : SurgeryEventControl E := event_control_transport _ _ _ _ E₀

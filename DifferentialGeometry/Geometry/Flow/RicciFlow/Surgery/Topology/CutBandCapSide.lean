@@ -48,15 +48,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem exists_capCore_in_cutCore_of_spatialNeck_center_close
     [IsManifold Manifold.ThreeSpaceModel ∞ M]
-    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
-    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
     ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
@@ -84,15 +84,15 @@ section
 variable [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
 theorem exists_capCore_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
-    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
     ∃ (side : Bool) (K : Set M), Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ interior cap.core.carrier ∧
@@ -107,17 +107,17 @@ theorem exists_capCore_component_of_spatialNeck_center_close
 variable [SigmaCompactSpace M]
 
 theorem exists_capCore_discarded_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
     {eps epsc C1 C2 t : ℝ} {x p : M}
-    (W : CanonicalWitness S epsc C1 C2 x t)
-    (cap : LocalCap S epsc x t W.domain.carrier)
+    (W : CanonicalWitness S J epsc C1 C2 x t)
+    (cap : LocalCap S J epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier)
     (R : Set (ConnectedComponents T.core))

@@ -42,9 +42,9 @@ namespace ShrinkingCylinderCover
 variable (C : ShrinkingCylinderCover F)
 
 theorem metricScalarAt_eq_inv_sub (t : ℝ) (ht : t ≤ 0) (x : F.M) :
-    metricScalarAt (I := I) (F.S.base.metric t) x = 1 / (C.extinctionTime - t) := by
+    metricScalarAt (I := I) (F.S.metric t) x = 1 / (C.extinctionTime - t) := by
   let gPull : SmoothRiemannianMetric CylinderI Cylinder :=
-    localPullMetric (F.S.base.metric t) C.projection C.projection_local
+    localPullMetric (F.S.metric t) C.projection C.projection_local
   have hpositive : 0 < C.extinctionTime - t := by
     have hT := C.extinctionTime_pos
     linarith
@@ -53,18 +53,18 @@ theorem metricScalarAt_eq_inv_sub (t : ℝ) (ht : t ≤ 0) (x : F.M) :
       gPull.inner (y, s) (v, a) (w, b) =
         (2 * (C.extinctionTime - t)) * (sphereMetric).inner y v w + a * b := by
     intro y s v w a b
-    exact (localPullMetric_inner (F.S.base.metric t) C.projection C.projection_local
+    exact (localPullMetric_inner (F.S.metric t) C.projection C.projection_local
       (y, s) (v, a) (w, b)).trans (C.projection_metric t ht y s v w a b)
   obtain ⟨p, hp⟩ := C.surjective x
   change C.projection p = x at hp
   have hvalue := metricScalarAt_roundCylinder_of_inner_eq gPull
     (2 * (C.extinctionTime - t)) (mul_pos (by norm_num) hpositive) hinner p
-  have hnatural := metricScalarAt_localPull (F.S.base.metric t)
+  have hnatural := metricScalarAt_localPull (F.S.metric t)
     C.projection C.projection_local p
   have hscalar := hnatural.symm.trans hvalue
   rw [hp] at hscalar
   calc
-    metricScalarAt (I := I) (F.S.base.metric t) x =
+    metricScalarAt (I := I) (F.S.metric t) x =
         2 / (2 * (C.extinctionTime - t)) := hscalar
     _ = 1 / (C.extinctionTime - t) := by
       rw [div_mul_eq_div_div]
@@ -72,8 +72,8 @@ theorem metricScalarAt_eq_inv_sub (t : ℝ) (ht : t ≤ 0) (x : F.M) :
 
 theorem extinctionTime_eq_one_of_scalar_at_base_one
     (hbase : PointedFlowScalarAtBase F 1) : C.extinctionTime = 1 := by
-  have hscalar : metricScalarAt (I := I) (F.S.base.metric 0) F.basepoint = 1 := by
-    simpa only [PointedFlowScalarAtBase, SolutionOn.scalar, SolutionFamily.scalar]
+  have hscalar : metricScalarAt (I := I) (F.S.metric 0) F.basepoint = 1 := by
+    simpa only [PointedFlowScalarAtBase, SolutionFamily.scalar]
       using hbase
   have hvalue := C.metricScalarAt_eq_inv_sub 0 le_rfl F.basepoint
   rw [hscalar, sub_zero] at hvalue
@@ -83,7 +83,7 @@ theorem extinctionTime_eq_one_of_scalar_at_base_one
 include C in
 theorem metricScalarAt_zero_eq_one_of_scalar_at_base_one
     (hbase : PointedFlowScalarAtBase F 1) (x : F.M) :
-    metricScalarAt (I := I) (F.S.base.metric 0) x = 1 := by
+    metricScalarAt (I := I) (F.S.metric 0) x = 1 := by
   rw [C.metricScalarAt_eq_inv_sub 0 le_rfl x,
     C.extinctionTime_eq_one_of_scalar_at_base_one hbase, sub_zero, div_self one_ne_zero]
 

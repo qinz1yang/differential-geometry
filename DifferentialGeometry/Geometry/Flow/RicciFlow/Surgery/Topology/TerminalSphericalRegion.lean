@@ -33,7 +33,7 @@ theorem exists_uniform_disjoint_spherical_region_of_canonical_neighborhoods :
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (L : G.TerminalLimitMetric),
         (∀ x t, t ∈ Ioo a s → q < G.flow.scalar t x →
-          ∃ W : CanonicalWitness G.flow (δ / 4) C1 C2 x t,
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x t,
             W.capTubeHasNeckChart (δ / 4)) →
         ∀ (A : ℝ) (y : G.terminalRegularOpen), 0 < A → q < 4 * C2 * A →
           metricScalarAt L.metric y ≤ A → ¬ IsCompact (connectedComponent y) →

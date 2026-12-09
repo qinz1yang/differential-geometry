@@ -280,7 +280,7 @@ private theorem RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_
     ∀ (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     , H.horizon < s → ∀ (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
       (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
@@ -360,7 +360,7 @@ theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (first : ∀ n, Fin ((H n).eventCount + 1)) (K : ∀ n, Set (G n).terminalRegularOpen) :
@@ -378,12 +378,11 @@ theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
       gflow n v = ((H n).toHistory.backwardSurvivorIncomingMetric (first n)
         (Fin.last (H n).eventCount) (Fin.le_last (first n)) (G n) (L n) v).restrictOpen (W n)) →
     (∀ n, (H n).time (first n) ≤ s n - θ / Q n) →
-    let S := fun n => ({ base.metric := fun v => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n + v / Q n)) } : SolutionOn (I := ThreeModel) (M := W n)
-        (RealTimeInterval.closed (-θ) 0 (by linarith)))
-    (∀ n, IsSolutionOn (S n)) →
-    (∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (p n) R)) →
+    let S := fun n => ({ metric := fun v => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n + v / Q n)) } : SolutionFamily (I := ThreeModel) (M := W n))
+    (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (by linarith))) →
+    (∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (p n) R)) →
     (∀ n, ∀ v ∈ Icc (-θ) 0, ∀ z : W n,
-      normSq0S ((S n).base.metric v) z 4 (metricRm04At ((S n).base.metric v) z) ≤ C ^ 2) →
+      normSq0S ((S n).metric v) z 4 (metricRm04At ((S n).metric v) z) ≤ C ^ 2) →
     (∀ n (t : ℝ) (ht : (H n).horizon < t) (hts : t < s n),
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
@@ -395,7 +394,7 @@ theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) →
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
-      {obj := fun n => { M := W n, basepoint := p n, metric := (S n).base.metric 0 }}
+      {obj := fun n => { M := W n, basepoint := p n, metric := (S n).metric 0 }}
     ∃ (f : ℕ → ℕ), StrictMono f ∧
       ∃ (r : ℕ → ℝ), (∀ n, 0 < r n ∧ r n < (R / 4)) ∧ Tendsto r atTop (𝓝 (R / 4)) ∧
       ∃ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
@@ -419,7 +418,7 @@ theorem exists_pointed_convergence_of_tested_incomingFootprint_flows
   obtain ⟨a₀, ha₀, hvol⟩ :=
     RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_radius_of_scaled_bound
       hR hθ (sq_nonneg C) hσ
-  have hz (n) : (S n).base.metric 0 = scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n)) := by
+  have hz (n) : (S n).metric 0 = scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n)) := by
     simp only [S, zero_div, add_zero]
   apply exists_pointed_terminal_metric_convergence_of_local_curvature_and_volume_lower_bound
     X S hS hR hC (by linarith : -θ < 0) Subset.rfl Subset.rfl (fun _ => rfl)
@@ -448,7 +447,7 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (first : ∀ n, Fin ((H n).eventCount + 1)) (K : ∀ n, Set (G n).terminalRegularOpen) :
@@ -466,12 +465,11 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
       gflow n v = ((H n).toHistory.backwardSurvivorIncomingMetric (first n)
         (Fin.last (H n).eventCount) (Fin.le_last (first n)) (G n) (L n) v).restrictOpen (W n)) →
     (∀ n, (H n).time (first n) ≤ s n - θ / Q n) →
-    let S := fun n => ({ base.metric := fun v => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n + v / Q n)) } : SolutionOn (I := ThreeModel) (M := W n)
-        (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
-    (∀ n, IsSolutionOn (S n)) →
-    (∀ n, IsCompact (riemannianClosedBallOf ((S n).base.metric 0) (p n) R)) →
+    let S := fun n => ({ metric := fun v => scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n + v / Q n)) } : SolutionFamily (I := ThreeModel) (M := W n))
+    (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (by linarith))) →
+    (∀ n, IsCompact (riemannianClosedBallOf ((S n).metric 0) (p n) R)) →
     (∀ n, ∀ v ∈ Icc (-θ) 0, ∀ z : W n,
-      normSq0S ((S n).base.metric v) z 4 (metricRm04At ((S n).base.metric v) z) ≤ C ^ 2) →
+      normSq0S ((S n).metric v) z 4 (metricRm04At ((S n).metric v) z) ≤ C ^ 2) →
     (∀ n (t : ℝ) (ht : (H n).horizon < t) (hts : t < s n),
       let A := (H n).extendHorizon t ht.le
         ((G n).closedPrefix t ((H n).time_le_horizon.trans_lt ht) hts) (hinit n)
@@ -482,36 +480,36 @@ theorem tested_incomingFootprint_flow_rescaled_cone_exclusion
             Integral.Measure.riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
               (A.toHistory.stageMetric (A.toHistory.activeStage time) time)
               (riemannianBallOf (A.toHistory.stageMetric (A.toHistory.activeStage time) time) q ρ)) →
-    (∀ n, metricScalarAt ((S n).base.metric 0) (p n) = 1) →
+    (∀ n, metricScalarAt ((S n).metric 0) (p n) = 1) →
     ∀ {Phi : ℝ → ℝ}, (DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) →
     (Tendsto Q atTop atTop) →
     (∀ t ∈ Icc (-θ) 0, ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianClosedBallOf ((S n).base.metric 0) (p n) R,
-        curvatureOperatorLowerBoundAt ((S n).base.metric t) z
-          (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+      ∀ z ∈ riemannianClosedBallOf ((S n).metric 0) (p n) R,
+        curvatureOperatorLowerBoundAt ((S n).metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S n).metric t) z)
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) z))) →
     ∀ (Bmap : ∀ n, PartialDiffeomorph ThreeModel ThreeModel End (W n) ∞),
     (∀ n, riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) Rcmp ⊆ (Bmap n).source) →
     (∀ n, Bmap n (x n) = (p n)) →
-    (∀ n, riemannianClosedBallOf ((S n).base.metric 0) (p n) (Rcmp/4) ⊆
+    (∀ n, riemannianClosedBallOf ((S n).metric 0) (p n) (Rcmp/4) ⊆
       (Bmap n) '' riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) Rcmp) →
     (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ y ∈ riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) Rcmp,
       ∀ v : TangentSpace ThreeModel y,
         (1-eta)*(scaleMetric (scale n) (hscale n) gW).inner y v v ≤
-          ((S n).base.metric 0).inner (Bmap n y) (mfderiv ThreeModel ThreeModel (Bmap n) y v) (mfderiv ThreeModel ThreeModel (Bmap n) y v) ∧
-        ((S n).base.metric 0).inner (Bmap n y) (mfderiv ThreeModel ThreeModel (Bmap n) y v) (mfderiv ThreeModel ThreeModel (Bmap n) y v) ≤
+          ((S n).metric 0).inner (Bmap n y) (mfderiv ThreeModel ThreeModel (Bmap n) y v) (mfderiv ThreeModel ThreeModel (Bmap n) y v) ∧
+        ((S n).metric 0).inner (Bmap n y) (mfderiv ThreeModel ThreeModel (Bmap n) y v) (mfderiv ThreeModel ThreeModel (Bmap n) y v) ≤
           (1+eta)*(scaleMetric (scale n) (hscale n) gW).inner y v v) →
     (∀ᶠ n in atTop, dist (x n : UniformSpace.Completion End) q /
       (1 / Real.sqrt (scale n)) ∈ Icc lower upper) → False := by
   intro W gflow p Q hQ hslabs hlast hroom S hS hcompact hcurv htested hbaseOne
     Phi hPhi hQtop hpinching Bmap hBsource hBbase hcapture hBconv hcenter
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
-    {obj := fun n => { M := W n, basepoint := p n, metric := (S n).base.metric 0 }}
+    {obj := fun n => { M := W n, basepoint := p n, metric := (S n).metric 0 }}
   obtain ⟨a₀, ha₀, hvol⟩ :=
     RetainedCoreHistory.exists_uniform_normalized_incomingFootprint_volume_radius_of_scaled_bound
       hR hθ (sq_nonneg C) hσ
-  have hz (n) : (S n).base.metric 0 = scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n)) := by
+  have hz (n) : (S n).metric 0 = scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (gflow n (s n)) := by
     simp only [S, zero_div, add_zero]
   apply source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     X S hS hθ Subset.rfl Subset.rfl (fun _ => rfl) hbaseOne C R hC hR hcompact

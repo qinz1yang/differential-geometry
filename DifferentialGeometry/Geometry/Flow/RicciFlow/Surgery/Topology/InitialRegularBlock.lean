@@ -42,44 +42,44 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
     ∃ η K : ℝ, 0 < η ∧ 0 ≤ K ∧
       ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
       ∀ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e),
-        G.flow.base.metric 0 = H.initialMetric 0 →
+        G.flow.metric 0 = H.initialMetric 0 →
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
-          normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2 := by
+          normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2 := by
   obtain ⟨η, K, hη, -, hK⟩ :=
     DifferentialGeometry.RicciFlow.exists_uniform_short_time_curvature_bound P g
   refine ⟨η, max K 0, hη, le_max_right _ _, ?_⟩
   intro H A e G hG τ hτ0 hτe hτη x
   let F := G.pullback A.map
-  have hinit : F.flow.base.metric 0 = g := by
+  have hinit : F.flow.metric 0 = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [OrientedThreeStage.IncomingSlab.pullback_metric, Diffeomorph.pullbackMetricCross_inner, hG]
     exact A.metric_eq y v w
   obtain ⟨y, rfl⟩ := A.map.surjective x
   have hbound := (hK F hinit τ ⟨hτ0, hτη⟩ hτe y).1
-  have hlocal : F.flow.base.metric τ =
-      localPullMetric (G.flow.base.metric τ) A.map A.map.isLocalDiffeomorph := by
+  have hlocal : F.flow.metric τ =
+      localPullMetric (G.flow.metric τ) A.map A.map.isLocalDiffeomorph := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     rw [OrientedThreeStage.IncomingSlab.pullback_metric, Diffeomorph.pullbackMetricCross_inner,
       localPullMetric_inner]
-  have hnat := normSq0S_metricRm04At_localPullMetric (G.flow.base.metric τ) A.map
+  have hnat := normSq0S_metricRm04At_localPullMetric (G.flow.metric τ) A.map
     A.map.isLocalDiffeomorph y
   rw [← hlocal] at hnat
-  have hF : normSq0S (F.flow.base.metric τ) y 4 (metricRm04At (F.flow.base.metric τ) y) ≤
+  have hF : normSq0S (F.flow.metric τ) y 4 (metricRm04At (F.flow.metric τ) y) ≤
       (max K 0) ^ 2 := by
-    have hsq : Real.sqrt (normSq0S (F.flow.base.metric τ) y 4
-        (metricRm04At (F.flow.base.metric τ) y)) ≤ max K 0 := by
+    have hsq : Real.sqrt (normSq0S (F.flow.metric τ) y 4
+        (metricRm04At (F.flow.metric τ) y)) ≤ max K 0 := by
       rw [← metricRm04_apply]
       exact hbound.trans (le_max_left _ _)
-    have hnn : 0 ≤ normSq0S (F.flow.base.metric τ) y 4
-        (metricRm04At (F.flow.base.metric τ) y) := normSq0S_nonneg _ _ _ _
-    calc _ = (Real.sqrt (normSq0S (F.flow.base.metric τ) y 4
-            (metricRm04At (F.flow.base.metric τ) y))) ^ 2 := (Real.sq_sqrt hnn).symm
+    have hnn : 0 ≤ normSq0S (F.flow.metric τ) y 4
+        (metricRm04At (F.flow.metric τ) y) := normSq0S_nonneg _ _ _ _
+    calc _ = (Real.sqrt (normSq0S (F.flow.metric τ) y 4
+            (metricRm04At (F.flow.metric τ) y))) ^ 2 := (Real.sq_sqrt hnn).symm
       _ ≤ (max K 0) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hsq 2
   rw [hnat] at hF
-  change normSq0S (G.flow.base.metric τ) (A.map y) 4
-    (metricRm04 (G.flow.base.metric τ) (A.map y)) ≤ _
+  change normSq0S (G.flow.metric τ) (A.map y) 4
+    (metricRm04 (G.flow.metric τ) (A.map y)) ≤ _
   rw [metricRm04_apply]
   exact hF
 
@@ -271,12 +271,12 @@ variable {P : OrientedThreeStage.{u}} {e : ℝ} (G : P.IncomingSlab 0 e)
 theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {K θ : ℝ}
     (hK : 0 ≤ K) (hθ : 0 < θ) (hθe : θ < e)
     (hRm : ∀ τ ∈ Icc 0 θ, ∀ x : P.Carrier,
-      normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2)
+      normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2)
     (τ : ℝ) (hτ : τ ∈ Icc 0 θ) (x : P.Carrier) (w : TangentSpace ThreeModel x) :
-    (Real.exp (18 * K * θ))⁻¹ * (G.flow.base.metric 0).inner x w w ≤
-        (G.flow.base.metric τ).inner x w w ∧
-      (G.flow.base.metric τ).inner x w w ≤
-        Real.exp (18 * K * θ) * (G.flow.base.metric 0).inner x w w := by
+    (Real.exp (18 * K * θ))⁻¹ * (G.flow.metric 0).inner x w w ≤
+        (G.flow.metric τ).inner x w w ∧
+      (G.flow.metric τ).inner x w w ≤
+        Real.exp (18 * K * θ) * (G.flow.metric 0).inner x w w := by
   have hcarrier : Icc (0 : ℝ) θ ⊆ (RealTimeInterval.closedOpen 0 e G.lt).carrier :=
     fun τ hτ => ⟨hτ.1, hτ.2.trans_lt hθe⟩
   have hregular : Ioo (0 : ℝ) θ ⊆ (RealTimeInterval.closedOpen 0 e G.lt).regular :=
@@ -287,7 +287,7 @@ theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {
   rw [hdim, Real.sqrt_sq hK, sub_zero, abs_of_nonneg hτ.1] at hbd
   have hexp : 2 * (3 : ℝ) ^ 2 * K * τ ≤ 18 * K * θ := by
     linarith only [mul_le_mul_of_nonneg_left hτ.2 hK]
-  have hnn := metric_inner_self_nonneg (G.flow.base.metric 0) x w
+  have hnn := metric_inner_self_nonneg (G.flow.metric 0) x w
   constructor
   · refine le_trans ?_ hbd.1
     apply mul_le_mul_of_nonneg_right _ hnn
@@ -299,18 +299,18 @@ theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {
 
 theorem OrientedThreeStage.IncomingSlab.scalar_le_of_curvature_bound {K τ : ℝ} (hK : 0 ≤ K)
     (x : P.Carrier)
-    (hRm : normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2) :
+    (hRm : normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2) :
     G.flow.scalar τ x ≤ 9 * K := by
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by norm_num [ThreeSpace]
-  have hh := scalar_abs_le_rm (G.flow.base.metric τ) x
-  have hn : Real.sqrt (normSq0S (G.flow.base.metric τ) x 4
-      (metricRm04At (G.flow.base.metric τ) x)) ≤ K := by
+  have hh := scalar_abs_le_rm (G.flow.metric τ) x
+  have hn : Real.sqrt (normSq0S (G.flow.metric τ) x 4
+      (metricRm04At (G.flow.metric τ) x)) ≤ K := by
     rw [← metricRm04_apply]
     exact Real.sqrt_le_iff.mpr ⟨hK, hRm⟩
-  change metricScalarAt (G.flow.base.metric τ) x ≤ 9 * K
+  change metricScalarAt (G.flow.metric τ) x ≤ 9 * K
   have hdim' : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := hdim
   rw [hdim'] at hh
-  linarith only [hh, hn, le_abs_self (metricScalarAt (G.flow.base.metric τ) x)]
+  linarith only [hh, hn, le_abs_self (metricScalarAt (G.flow.metric τ) x)]
 
 theorem OrientedThreeStage.IncomingSlab.intervalIntegrable_lRegularizedLagrangian_of_contMDiff
     (T c b : ℝ) (hcb : c ≤ b) (γ : ℝ → P.Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
@@ -333,10 +333,10 @@ theorem regularizedCost_le_of_initial_tail_replacement
     (hθdom : θ ∈ H.stageDomain 0)
     (hscalar : ∀ (j : Fin (H.eventCount + 1)), ∀ s ∈ H.stageDomain j,
       ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j s) x)
-    (G : (H.stage 0).IncomingSlab 0 e) (hG0 : G.flow.base.metric 0 = H.initialMetric 0)
-    (hGstage : ∀ s ∈ Ioo 0 e, H.stageMetric 0 s = G.flow.base.metric s)
+    (G : (H.stage 0).IncomingSlab 0 e) (hG0 : G.flow.metric 0 = H.initialMetric 0)
+    (hGstage : ∀ s ∈ Ioo 0 e, H.stageMetric 0 s = G.flow.metric s)
     (hRm : ∀ τ ∈ Icc 0 θ, ∀ x : (H.stage 0).Carrier,
-      normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2)
+      normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2)
     (p : (H.stage last).Carrier) (q₀ q : (H.stage 0).Carrier)
     (hL : L ∈ H.regularizedC1ActionValues 0 last hle T 0 (Real.sqrt T) p q₀)
     (hq : riemannianEDistOf (H.initialMetric 0) q₀ q < ENNReal.ofReal ρ)
@@ -385,8 +385,7 @@ theorem regularizedCost_le_of_initial_tail_replacement
   have hlag (γ : ℝ → (H.stage 0).Carrier) (s : ℝ) (hs : s ∈ Ioo c b) :
       H.stageRegularizedLagrangian 0 T γ s = Perelman.lRegularizedLagrangian G.flow T γ s := by
     have hτ := hclockIoo s hs
-    unfold stageRegularizedLagrangian Perelman.lRegularizedLagrangian SolutionOn.scalar
-      SolutionFamily.scalar
+    unfold stageRegularizedLagrangian Perelman.lRegularizedLagrangian SolutionFamily.scalar
     rw [hGstage (T - s ^ 2) ⟨hτ.1, hτ.2.trans hθe⟩]
   have hcompare := G.metric_inner_le_exp_of_curvature_bound hK hθ hθe hRm
   rw [hG0, ← hldef] at hcompare
@@ -414,7 +413,7 @@ theorem regularizedCost_le_of_initial_tail_replacement
         have hR := hscalar 0 (T - s ^ 2) (hmid _ hτ.1 hτ.2) (α₀ s)
         rw [hGstage (T - s ^ 2) ⟨hτ.1, hτ.2.trans hθe⟩] at hR
         have hs2 : s ^ 2 ≤ T := by linarith only [hτ.1]
-        change -(2 * T * B) ≤ 2 * s ^ 2 * metricScalarAt (G.flow.base.metric (T - s ^ 2)) (α₀ s)
+        change -(2 * T * B) ≤ 2 * s ^ 2 * metricScalarAt (G.flow.metric (T - s ^ 2)) (α₀ s)
         linarith only [mul_le_mul_of_nonneg_left hR (by positivity : 0 ≤ 2 * s ^ 2),
           mul_le_mul_of_nonneg_right hs2 (by positivity : 0 ≤ 2 * B)])
       hLagG
@@ -509,7 +508,7 @@ universe u
 
 private theorem incomingSlab_cast_metric' {P : OrientedThreeStage.{u}} {a b finish : ℝ}
     (h : a = b) (G : P.IncomingSlab a finish) :
-    (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
+    (h ▸ G : P.IncomingSlab b finish).flow.metric = G.flow.metric := by
   cases h
   rfl
 
@@ -581,7 +580,7 @@ private theorem time_succ_ge_of_initialIdentification {P₀ : OrientedThreeStage
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → aS ≤ s)
     (H : ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
     (hsingH : ∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint)
@@ -598,21 +597,21 @@ theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeS
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → aS ≤ s)
     (hcurv : ∀ (H : ObservedHistory.{u}), InitialIdentification P₀ g₀ H →
       ∀ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e),
-        G.flow.base.metric 0 = H.initialMetric 0 →
+        G.flow.metric 0 = H.initialMetric 0 →
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
-          normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2)
+          normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2)
     (H : ObservedHistory.{u}) (A : InitialIdentification P₀ g₀ H)
     (hsingH : ∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint)
     {t θ : ℝ} (ht : t ≤ H.horizon) (hθ : 0 < θ) (hθt : θ < t) (hθaS : θ < aS) (hθη : θ ≤ η) :
     ∃ (e : ℝ) (G : (H.stage 0).IncomingSlab 0 e), θ < e ∧ θ ∈ H.stageDomain 0 ∧
-      G.flow.base.metric 0 = H.initialMetric 0 ∧
-      (∀ s ∈ Ioo 0 e, H.stageMetric 0 s = G.flow.base.metric s) ∧
+      G.flow.metric 0 = H.initialMetric 0 ∧
+      (∀ s ∈ Ioo 0 e, H.stageMetric 0 s = G.flow.metric s) ∧
       ∀ τ ∈ Icc 0 θ, ∀ x : (H.stage 0).Carrier,
-        normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2 := by
+        normSq0S (G.flow.metric τ) x 4 (G.flow.rm04 τ x) ≤ K ^ 2 := by
   have hgap : min aS H.horizon ≤ H.stageEndTime 0 :=
     stageEndTime_zero_ge_min H (time_succ_ge_of_initialIdentification hsing H A hsingH)
   have hθe : θ < H.stageEndTime 0 := lt_of_lt_of_le (lt_min hθaS (hθt.trans_le ht)) hgap
@@ -620,8 +619,8 @@ theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeS
   have he0 : H.time 0 < H.stageEndTime 0 := by rw [htime0]; exact hθ.trans hθe
   obtain ⟨G, hG0, hGstage⟩ := ObservedHistory.exists_incomingSlab_stageMetric (H := H) 0 he0
   let G' : (H.stage 0).IncomingSlab 0 (H.stageEndTime 0) := htime0 ▸ G
-  have hG'metric : G'.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric' htime0 G
-  have hG'0 : G'.flow.base.metric 0 = H.initialMetric 0 := by
+  have hG'metric : G'.flow.metric = G.flow.metric := incomingSlab_cast_metric' htime0 G
+  have hG'0 : G'.flow.metric 0 = H.initialMetric 0 := by
     rw [hG'metric, ← htime0]
     exact hG0
   refine ⟨H.stageEndTime 0, G', hθe,
@@ -927,7 +926,7 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_of_eventSlabsDeri
     exact absurd hend (ne_of_lt (hs.1.trans hs.2))
   | cast i =>
     have hmetric : H.toHistory.stageMetric i.castSucc =
-        (H.toHistory.event i).incoming.flow.base.metric := by
+        (H.toHistory.event i).incoming.flow.metric := by
       funext τ
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rw [H.toHistory.stageEndTime_castSucc] at hs
@@ -943,7 +942,7 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_extendHorizon
     (H : RetainedCoreHistory.{u}) {Ctime : ℝ≥0} {qcan : ℝ}
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hder : H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount)) {t₀ : ℝ}
     (hdb : G.DerivativeBoundBefore Ctime qcan t₀) (T : ℝ)
@@ -960,7 +959,7 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_extendHorizon
     have hmem : r ∈ Icc (H.time (Fin.last H.eventCount)) T := ⟨hr.1.le, hr.2.le⟩
     have hmetric : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) T,
         (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).toHistory.stageMetric
-          (Fin.last H.eventCount) τ = G.flow.base.metric τ :=
+          (Fin.last H.eventCount) τ = G.flow.metric τ :=
       fun τ hτ => H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hT.le)
         (G.closedPrefix T hT hTs) hG hτ
     have hfun : (fun z => metricScalarAt
@@ -983,7 +982,7 @@ theorem RetainedCoreHistory.historyScalarDerivativeBoundBefore_extendHorizon
     rw [H.stageEndTime_extendHorizon_castSucc (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG i,
       H.toHistory.stageEndTime_castSucc] at hr
     have hmetric : (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).toHistory.stageMetric
-        i.castSucc = (H.toHistory.event i).incoming.flow.base.metric := by
+        i.castSucc = (H.toHistory.event i).incoming.flow.metric := by
       funext τ
       unfold ObservedHistory.stageMetric
       erw [Fin.lastCases_castSucc]

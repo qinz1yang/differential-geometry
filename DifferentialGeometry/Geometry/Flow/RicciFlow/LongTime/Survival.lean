@@ -76,18 +76,18 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 theorem event_survival {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     (hslab : ∀ {u w : P.Carrier} {Kb ℓ R : ℝ}, 0 ≤ Kb → 0 ≤ ℓ →
       Real.exp (9 * Kb * (s - a)) * ℓ < R →
-      (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.base.metric t) u R,
-        Real.sqrt (normSq0S (E.incoming.flow.base.metric t) x 4 (E.incoming.flow.base.rm04 t x)) ≤ Kb) →
-      riemannianEDistOf (E.incoming.flow.base.metric a) u w < ENNReal.ofReal ℓ →
+      (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.metric t) u R,
+        Real.sqrt (normSq0S (E.incoming.flow.metric t) x 4 (E.incoming.flow.rm04 t x)) ≤ Kb) →
+      riemannianEDistOf (E.incoming.flow.metric a) u w < ENNReal.ofReal ℓ →
       ∃ u' w' : E.incoming.terminalRegularOpen, u'.val = u ∧ w'.val = w ∧
         riemannianEDistOf E.terminal.metric u' w' ≤ ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ))
     {u : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing u q) {Kb ℓ R A : ℝ}
     (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ) (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
-    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.base.metric t) u R,
-      Real.sqrt (normSq0S (E.incoming.flow.base.metric t) x 4 (E.incoming.flow.base.rm04 t x)) ≤ Kb)
+    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (E.incoming.flow.metric t) u R,
+      Real.sqrt (normSq0S (E.incoming.flow.metric t) x 4 (E.incoming.flow.rm04 t x)) ≤ Kb)
     (hprot : riemannianBallOf E.outputMetric q A ⊆ interior (range E.oldOutput))
     (hA : Real.exp (9 * Kb * (s - a)) * ℓ < A)
-    {w : P.Carrier} (hw : riemannianEDistOf (E.incoming.flow.base.metric a) u w < ENNReal.ofReal ℓ) :
+    {w : P.Carrier} (hw : riemannianEDistOf (E.incoming.flow.metric a) u w < ENNReal.ofReal ℓ) :
     ∃ y, E.RegularCrossing w y ∧
       riemannianEDistOf E.outputMetric q y ≤ ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
   obtain ⟨u', w', hu', hw', hd⟩ := hslab hK hℓ hroom hRm hw

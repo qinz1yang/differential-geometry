@@ -251,16 +251,13 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
             DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
             DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
             DifferentialGeometry.RicciFlow.ricciNorm,
-            DifferentialGeometry.RicciFlow.SolutionOn.scalar,
-            DifferentialGeometry.RicciFlow.SolutionOn.ricci,
-            DifferentialGeometry.RicciFlow.SolutionOn.family_metric,
             DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
             DifferentialGeometry.RicciFlow.SolutionFamily.ricci]
           rw [hreal.metric_eq i 0 h0]
           exact
             trace_free_ricci_norm_sq_cross (I := I) (J := I)
               ((hamiltonRescaledSolution (I := I) P Q hsel
-                (L.origIndex i)).base.metric 0)
+                (L.origIndex i)).metric 0)
               (L.sourceToOrig i) (L.cgh.spatial.maps.map k x)
         rw [hcross]
         simpa [i, HamiltonCGHLimit.subseq] using
@@ -377,7 +374,7 @@ theorem smooth_flow_limit_converges
        infer_instance
      letI : SigmaCompactSpace d.limit.L.M := d.limit.L.sigmaCompact
      letI : T2Space d.limit.L.M := d.limit.L.t2
-     d.limit.L.S.family.metric) d.limit.convergence⟩
+     d.limit.L.S.metric) d.limit.convergence⟩
 
 omit [SigmaCompactSpace M] in
 theorem constant_positive_sectional_curvature_of_smooth_cgh

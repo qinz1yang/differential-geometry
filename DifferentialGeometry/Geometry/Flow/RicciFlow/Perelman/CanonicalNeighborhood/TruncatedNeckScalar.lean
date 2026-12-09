@@ -37,9 +37,9 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps depth t : ℝ} {x : M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps depth t : ℝ} {x : M}
 
-theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x t) {r : ℝ}
+theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S D eps depth x t) {r : ℝ}
     (hr : r ∈ Icc (-depth) 0) :
     |(S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) x - (1 - r)⁻¹| ≤ 2400 * eps := by
   let Q : ℝ := S.scalar t x
@@ -112,7 +112,7 @@ theorem TruncatedNeck.abs_scalar_center_sub_le (nk : TruncatedNeck S eps depth x
   have hGscalar : metricScalarAt G y = Q⁻¹ * S.scalar (t + r / Q) x := by
     change metricScalarAt (localPullMetric (rescaledMetric S t Q hQ r) f hf) y = _
     rw [metricScalarAt_localPull]
-    change metricScalarAt (scaleMetric Q hQ (S.base.metric (parabolicTime t Q r)))
+    change metricScalarAt (scaleMetric Q hQ (S.metric (parabolicTime t Q r)))
       (nk.map (nk.center, 0)) = _
     rw [metricScalarAt_scaleMetric, nk.center_eq]
     rfl

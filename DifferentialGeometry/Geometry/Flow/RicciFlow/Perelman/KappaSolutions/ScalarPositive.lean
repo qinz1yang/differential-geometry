@@ -52,9 +52,9 @@ theorem ancientKappa_rmNormLeScalar (hdim : Module.finrank Real E = 3)
     (hF : IsAncientKappaSolution kappa F) :
     PointedFlowRmNormLeScalar (I := I) F (Real.sqrt 3) := by
   intro t ht x
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.base.metric t) x
-      ⟨F.S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric t) x⟩ 0 := by
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.metric t) x
+      ⟨F.S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric t) x⟩ 0 := by
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator t ht x n c v w
     simpa [algebraicCurvatureOperatorQuadraticEval,
@@ -62,7 +62,7 @@ theorem ancientKappa_rmNormLeScalar (hdim : Module.finrank Real E = 3)
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
   simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family] using hbound
+    SolutionFamily.family] using hbound
 
 omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded (hdim : Module.finrank Real E = 3)
@@ -95,7 +95,7 @@ theorem ancientKappa_past_flat_of_scalar_eq_zero
   let : NeZero (Module.finrank Real E) := by
     obtain ⟨r, _hr, y, hy⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric r) y (by decide : 0 < 4) (F.S.base.rm04 r y) hy⟩
+      (F.S.metric r) y (by decide : 0 < 4) (F.S.rm04 r y) hy⟩
   let : ConnectedSpace F.M := hF.connected
   let m : Real := (s + t) / 2
   have hsm : s < m := by dsimp only [m]; linarith

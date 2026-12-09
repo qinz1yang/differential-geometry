@@ -17,7 +17,7 @@ theorem exists_stage_incomingSlab_metric
     (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (hj : H.time j < H.stageEndTime j) :
     ∃ G : (H.stage j).IncomingSlab (H.time j) (H.stageEndTime j),
-      ∀ t, G.flow.base.metric t = H.stageMetric j t := by
+      ∀ t, G.flow.metric t = H.stageMetric j t := by
   cases j using Fin.lastCases with
   | last =>
       rw [H.stageEndTime_last]

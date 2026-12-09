@@ -33,20 +33,20 @@ theorem exists_chartGramMatrix_right_endpoint_bound
     (hchart : K ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     (B C : ℝ) :
     ∃ L : ℝ, 0 ≤ L ∧
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ {a b : ℝ}, a < b → Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
       (∀ t ∈ Icc a b, ∀ x ∈ K, ∀ v : TangentSpace I x,
-        (S.family.metric t).inner x v v ≤ B * R.inner x v v) →
-      MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0 C →
+        (S.metric t).inner x v v ≤ B * R.inner x v v) →
+      MovingShiBoundOn K a b (fun _ t => S.metric t) 0 C →
       ∀ t ∈ Icc a b, ∀ x ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
-        dist (chartGramMatrix (S.family.metric b) α x i j)
-          (chartGramMatrix (S.family.metric t) α x i j) ≤ L * (b - t) := by
+        dist (chartGramMatrix (S.metric b) α x i j)
+          (chartGramMatrix (S.metric t) α x i j) ≤ L * (b - t) := by
   obtain ⟨Rf, _, hframe⟩ := exists_pos_bound_chartBasisVec_on_compact R α hK hchart
   refine ⟨max 0 (2 * C * max 0 B * (Rf * Rf)), le_max_left _ _, ?_⟩
   intro D S hS a b hab hcarrier hregular hmetric hShi t ht x hx i j
   have hsub : Icc t b ⊆ Icc a b := Icc_subset_Icc ht.1 le_rfl
   have hderiv (s : ℝ) (hs : s ∈ Icc t b) :
-      HasDerivWithinAt (fun r => chartGramMatrix (S.family.metric r) α x i j)
+      HasDerivWithinAt (fun r => chartGramMatrix (S.metric r) α x i j)
         (-2 * S.ricciAt s x
           (vec2 (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)))
         (Icc t b) s :=
@@ -58,10 +58,10 @@ theorem exists_chartGramMatrix_right_endpoint_bound
         (vec2 (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x))‖ ≤
       max 0 (2 * C * max 0 B * (Rf * Rf)) := by
     have hs' : s ∈ Icc a b := ⟨ht.1.trans hs.1, hs.2.le⟩
-    have hRic : Real.sqrt (normSq0S (S.family.metric s) x 2 (S.ricciAt s x)) ≤ C :=
+    have hRic : Real.sqrt (normSq0S (S.metric s) x 2 (S.ricciAt s x)) ≤ C :=
       hShi 0 le_rfl 0 s hs' x hx
     have h := abs_ricci_pairing_le_of_metric_le (I := I) (M := M)
-      (S.base.metric s) R x
+      (S.metric s) R x
       (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)
       (le_max_left 0 B)
       (fun v => (hmetric s hs' x hx v).trans
@@ -69,7 +69,7 @@ theorem exists_chartGramMatrix_right_endpoint_bound
       hRic (hframe x hx i) (hframe x hx j)
     have h' : |S.ricciAt s x (vec2 (chartBasisVecFiber (I := I) α i x)
         (chartBasisVecFiber (I := I) α j x))| ≤ C * max 0 B * (Rf * Rf) := by
-      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+      simpa only [SolutionFamily.ricciAt] using h
     have hnorm : ‖-2 * S.ricciAt s x (vec2 (chartBasisVecFiber (I := I) α i x)
         (chartBasisVecFiber (I := I) α j x))‖ ≤
         2 * C * max 0 B * (Rf * Rf) := by
@@ -84,19 +84,19 @@ theorem exists_chartGramMatrix_right_endpoint_bound
     norm_image_sub_le_of_norm_deriv_le_segment' hderiv hbound b (right_mem_Icc.mpr ht.2)
 
 theorem tendstoUniformlyOn_chartGramOnE_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
     (hchart : K ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     {B C : ℝ}
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0 C)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 0 C)
     {U : Set E} (hU : MapsTo (extChartAt I α).symm U K)
     (i j : Fin (Module.finrank ℝ E)) :
-    TendstoUniformlyOn (fun t => chartGramOnE (S.family.metric t) α i j)
-      (chartGramOnE (S.family.metric b) α i j) (𝓝[Ioo a b] b) U := by
+    TendstoUniformlyOn (fun t => chartGramOnE (S.metric t) α i j)
+      (chartGramOnE (S.metric b) α i j) (𝓝[Ioo a b] b) U := by
   obtain ⟨L, _, hL⟩ := exists_chartGramMatrix_right_endpoint_bound R α hK hchart B C
   have hmod : Tendsto (fun t : ℝ => L * (b - t)) (𝓝[Ioo a b] b) (𝓝 0) := by
     have hc : ContinuousAt (fun t : ℝ => L * (b - t)) b := by fun_prop
@@ -127,19 +127,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem tendstoUniformlyOn_chartGramOnE_left_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
     (hchart : K ⊆ (trivializationAt E (TangentSpace I) α).baseSet)
     {B C : ℝ}
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0 C)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 0 C)
     {U : Set E} (hU : MapsTo (extChartAt I α).symm U K)
     (i j : Fin (Module.finrank ℝ E)) :
-    TendstoUniformlyOn (fun t : ℝ => chartGramOnE (S.family.metric t) α i j)
-      (chartGramOnE (S.family.metric a) α i j) (𝓝[Ioo a b] a) U := by
+    TendstoUniformlyOn (fun t : ℝ => chartGramOnE (S.metric t) α i j)
+      (chartGramOnE (S.metric a) α i j) (𝓝[Ioo a b] a) U := by
   obtain ⟨L, _, hL⟩ := exists_chartGramMatrix_right_endpoint_bound R α hK hchart B C
   have hmod : Tendsto (fun t : ℝ => L * (t - a)) (𝓝[Ioo a b] a) (𝓝 0) := by
     have hc : ContinuousAt (fun t : ℝ => L * (t - a)) a := by fun_prop
@@ -156,10 +156,10 @@ theorem tendstoUniformlyOn_chartGramOnE_left_endpoint
     exact hregular ⟨hs.1, hs.2.trans ht.2⟩
   have hmetric' : ∀ s ∈ Icc a t,
       ∀ x ∈ K, ∀ v : TangentSpace I x,
-        (S.family.metric s).inner x v v ≤ B * R.inner x v v := by
+        (S.metric s).inner x v v ≤ B * R.inner x v v := by
     intro s hs x hx v
     exact ((hmetric s ⟨hs.1, hs.2.trans ht.2.le⟩).2 x hx v).2
-  have hShi' : MovingShiBoundOn K a t (fun _ s => S.family.metric s) 0 C := by
+  have hShi' : MovingShiBoundOn K a t (fun _ s => S.metric s) 0 C := by
     intro n hn q s hs x hx
     exact hShi n hn q s ⟨hs.1, hs.2.trans ht.2.le⟩ x hx
   have hbound := hL S hS ht.1 hcarrier' hregular' hmetric' hShi' a

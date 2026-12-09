@@ -58,17 +58,17 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ F.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x w))
     (hlocal : ∀ A : ℝ, 0 < A → ∀ T : ℝ, 0 < T → ∃ Q : ℝ, 0 ≤ Q ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
-        riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
+        riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
           ENNReal.ofReal A → (X.term i).rmNormSq t x ≤ Q)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (X.term i).M,
         ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ T : ℝ, 0 < T → ∀ p : ℕ, ∀ K : Set P.M, IsCompact K →
       ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀ᶠ i in atTop,
         (∀ q ≤ p, ∀ t ∈ Icc (-T) 0, ∀ x ∈ K,

@@ -49,7 +49,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalOn {ε C1 C2 C1s C2s qcan qs 
     (hcan : G.CanonicalOn ε C1 C2 qcan τmin t₀ η) {y : P.Carrier} {t : ℝ} (hat : a < t)
     (ht₀ : t₀ ≤ t) (htη : t < t₀ + η) (hts : t < s) (hR : qs < G.flow.scalar t y)
     (hold : τmin ≤ G.flow.scalar t y * (t - a)) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1s C2s y, W.capTubeHasNeckChart ε := by
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1s C2s y, W.capTubeHasNeckChart ε := by
   obtain ⟨W, hW⟩ := hcan y t hat ht₀ htη hts (hq.trans_lt hR) hold
   exact ⟨W.toSpatial.enlargeConstants h1 h2,
     (W.capTubeHasNeckChart_toSpatial hW).enlarge_constants h1 h2⟩
@@ -172,7 +172,7 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
     ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
       Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y (H.time k) Dw θcap →
@@ -271,11 +271,11 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
   clear hgradBirth hRy
   set C2 := max Cw (Cgrad : ℝ) with hC2def
   have hgradY : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel (Ξ z).val.val,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric (H.time k)))
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.metric (H.time k)))
         (Ξ z).val.val w)| ≤
-        C2 * metricScalarAt (Gk.flow.base.metric (H.time k)) (Ξ z).val.val *
-          Real.sqrt (metricScalarAt (Gk.flow.base.metric (H.time k)) (Ξ z).val.val) *
-          Real.sqrt ((Gk.flow.base.metric (H.time k)).inner (Ξ z).val.val w w) := by
+        C2 * metricScalarAt (Gk.flow.metric (H.time k)) (Ξ z).val.val *
+          Real.sqrt (metricScalarAt (Gk.flow.metric (H.time k)) (Ξ z).val.val) *
+          Real.sqrt ((Gk.flow.metric (H.time k)).inner (Ξ z).val.val w w) := by
     intro w
     refine (hgradBirthZ w).trans ?_
     have hRpos : 0 ≤ Gk.flow.scalar (H.time k) (Ξ z).val.val := (hqcan.trans hRyZ).le
@@ -285,13 +285,13 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
       | exact le_rfl
       | exact mul_nonneg ((NNReal.coe_nonneg Cgrad).trans (le_max_right Cw _)) hRpos
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
-    (Gk.flow.base.metric (H.time k)) (fun w => (Ξ w).val.val) hΦ hq z hgradY
+    (Gk.flow.metric (H.time k)) (fun w => (Ξ w).val.val) hΦ hq z hgradY
   have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace Topology.Manifold.ThreeSpaceModel v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
-        (S.base.metric T).inner v w w := fun v w =>
-    (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ v
+        (S.metric T).inner v w w := fun v w =>
+    (hlower Q (standardCapWindow D) (S.metric T) T hTΘ v
       (fun i hi => ((hclose T hTmem).2 i hi v).le)).1 w
-  have hlow := (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ z
+  have hlow := (hlower Q (standardCapWindow D) (S.metric T) T hTΘ z
     (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
   rw [metricScalarAt_restrictOpen] at hlow
   have hQ1 : 1 ≤ metricScalarAt (Q.val.metric T) z.val :=
@@ -299,27 +299,27 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < D + 1 := by
     rw [hzx]
     linarith only [hxD, hrD]
-  obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.base.metric T) hinner
-  let Sshort := S.timeRestrict (RealTimeInterval.closed 0 T hT0)
-  have hSshort : IsSolutionOn Sshort := by
+  obtain ⟨hcpt, -⟩ := hplace D L z hL0 hzr Q T hTΘ (S.metric T) hinner
+  let Sshort := S
+  have hSshort : IsSolutionOn Sshort (RealTimeInterval.closed 0 T hT0) := by
     apply isSolutionOn_timeRestrict hS3
     · intro τ hτ
       exact ⟨hτ.1, hτ.2.trans hTmem.2⟩
     · intro τ hτ
       exact ⟨hτ.1, hτ.2.trans_le hTmem.2⟩
   have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
-      (Gk.flow.base.metric (H.time k))) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
+      (Gk.flow.metric (H.time k))) (fun w => (Ξ w).val.val) hΦ) ε Cw C2 z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
     have hgS' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
-            Real.sqrt ((S.base.metric T).inner z v v) := by
+            Real.sqrt ((S.metric T).inner z v v) := by
       change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
-          C2 * metricScalarAt (S.base.metric T) z *
-            Real.sqrt (metricScalarAt (S.base.metric T) z) *
-            Real.sqrt ((S.base.metric T).inner z v v)
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
+          C2 * metricScalarAt (S.metric T) z *
+            Real.sqrt (metricScalarAt (S.metric T) z) *
+            Real.sqrt ((S.metric T).inner z v v)
       rw [hST]
       exact hgS
     obtain ⟨W, hW⟩ := hwin Q T hT0 (hTθ.trans hθΘ) Sshort hSshort
@@ -327,32 +327,32 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
       z (by rw [hzx]; linarith only [hxD, hΛL]) C2
       (le_max_left _ _) hgS'
     refine ⟨W, hW, ?_⟩
-    have hRS : 1 / 2 ≤ metricScalarAt (S.base.metric T) z := by linarith only [hlow, hQ1]
-    have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.base.metric T) z) := by
-      have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤ metricScalarAt (S.base.metric T) z by
+    have hRS : 1 / 2 ≤ metricScalarAt (S.metric T) z := by linarith only [hlow, hQ1]
+    have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.metric T) z) := by
+      have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤ metricScalarAt (S.metric T) z by
         linarith only [hRS])
       rwa [Real.sqrt_sq (by norm_num)] at h
     have hr0 : 0 ≤ W.radius :=
       (inv_nonneg.mpr (Real.sqrt_nonneg _)).trans W.radius_lower
     have hup := W.radius_upper
-    have hSS : metricScalarAt (Sshort.base.metric T) z = metricScalarAt (S.base.metric T) z := rfl
+    have hSS : metricScalarAt (Sshort.metric T) z = metricScalarAt (S.metric T) z := rfl
     rw [hSS, le_div_iff₀ (Real.sqrt_pos.mpr (by linarith only [hRS]))] at hup
     linarith only [mul_le_mul_of_nonneg_left hs hr0, hup, hLdef]
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
   have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq)
-      (scaleMetric q hq (Gk.flow.base.metric (H.time k))) =
-      Gk.flow.base.metric (H.time k) :=
+      (scaleMetric q hq (Gk.flow.metric (H.time k))) =
+      Gk.flow.metric (H.time k) :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
       field_simp
   have outputScaled : ∃ W : Geometry.Neck.SpatialCanonicalWitness (scaleMetric q⁻¹ (inv_pos.mpr hq)
-      (scaleMetric q hq (Gk.flow.base.metric (H.time k))))
+      (scaleMetric q hq (Gk.flow.metric (H.time k))))
       ε Cw C2 (Ξ z).val.val, W.capTubeHasNeckChart ε := by
     exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
       Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
         (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
-  have output : ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.base.metric (H.time k))
+  have output : ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.metric (H.time k))
       ε Cw C2 (Ξ z).val.val, W.capTubeHasNeckChart ε :=
     Eq.mp (congrArg (fun g => ∃ W : Geometry.Neck.SpatialCanonicalWitness g ε Cw C2 (Ξ z).val.val,
       W.capTubeHasNeckChart ε) hscale) outputScaled

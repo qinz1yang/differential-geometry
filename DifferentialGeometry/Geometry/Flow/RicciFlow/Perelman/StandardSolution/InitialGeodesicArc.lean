@@ -175,17 +175,17 @@ private theorem initialArc_exists_geodesic
 variable {D : RealTimeInterval}
 
 theorem exists_initial_geodesic_arc_action_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ B)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ B)
     (hinit : ∀ x : M,
-      normSq0S (I := I) (S.base.metric 0) x 4 (S.base.rm04 0 x) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) x 4 (S.rm04 0 x) ≤ K ^ 2)
     (q y : M) (r : ℝ) (hr : 0 < r)
-    (hy : riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal r)
+    (hy : riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal r)
     (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) (hbT : b ^ 2 ≤ T)
     (hearly : T - a ^ 2 ≤ compactCurvatureControlTime (Module.finrank ℝ E) K) :
     ∃ beta : ℝ → M,
@@ -201,12 +201,12 @@ theorem exists_initial_geodesic_arc_action_le
   let Λ := Real.exp (2 * Q * δ)
   have hΛ : 0 < Λ := Real.exp_pos _
   have hdelta : 0 < b - a := sub_pos.mpr hab
-  have hfin : riemannianEDistOf (I := I) (S.base.metric 0) q y ≠ (⊤ : ENNReal) :=
+  have hfin : riemannianEDistOf (I := I) (S.metric 0) q y ≠ (⊤ : ENNReal) :=
     (hy.trans (ENNReal.ofReal_lt_top)).ne
-  have hd : (riemannianEDistOf (I := I) (S.base.metric 0) q y).toReal ≤ r :=
+  have hd : (riemannianEDistOf (I := I) (S.metric 0) q y).toReal ≤ r :=
     ENNReal.toReal_le_of_le_ofReal hr.le hy.le
   obtain ⟨beta, hbeta, hstart, hend, hspeed⟩ :=
-    initialArc_exists_geodesic (S.base.metric 0) hcomplete q y hfin a b hab
+    initialArc_exists_geodesic (S.metric 0) hcomplete q y hfin a b hab
   have hgeometry := metric_scalar_bounds_from_initial_complete S hS T hT K
     hcomplete hslab hregular hbounded hinit
   have hback : ∀ s ∈ Icc a b,
@@ -229,7 +229,7 @@ theorem exists_initial_geodesic_arc_action_le
   have hpoint : ∀ s ∈ Icc a b, lRegularizedLagrangian S T beta s ≤ C + 2 * s ^ 2 * Q := by
     intro s hs
     have hgeom := hgeometry (T - s ^ 2) (hback s hs)
-    have hspeedle : (S.base.metric 0).inner (beta s)
+    have hspeedle : (S.metric 0).inner (beta s)
         (lVelocity (I := I) beta s) (lVelocity (I := I) beta s) ≤ r ^ 2 / (b - a) ^ 2 := by
       rw [hspeed s]
       exact div_le_div_of_nonneg_right

@@ -67,7 +67,7 @@ theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
     (hthi : H.time i.succ + r ^ 2 * v < H.time j.succ)
     (x : neckBuffer δ) (V W : TangentSpace NeckCylinderModel x) :
     (Diffeomorph.pullbackMetricCross (B.metric v) Φ).inner x V W = (r ^ 2)⁻¹ *
-      ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+      ((H.event j).incoming.flow.metric (H.time i.succ + r ^ 2 * v)).inner
         (B.stageChart j hj ha (Φ x))
         (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ Φ) x V)
         (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ Φ) x W) := by
@@ -89,7 +89,7 @@ theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
       (congrArg (fun z : ℝ => (r ^ 2)⁻¹ * z)
         (congrArg₂
           (fun a b : TangentSpace ThreeModel (B.stageChart j hj ha (Φ x)) =>
-            ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+            ((H.event j).incoming.flow.metric (H.time i.succ + r ^ 2 * v)).inner
               (B.stageChart j hj ha (Φ x)) a b) hV.symm hW.symm)))
 
 def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)

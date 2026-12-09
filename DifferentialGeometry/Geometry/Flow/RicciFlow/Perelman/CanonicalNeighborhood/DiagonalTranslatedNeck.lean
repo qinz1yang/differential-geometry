@@ -91,45 +91,45 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_proje
 
 omit [SigmaCompactSpace M] in
 theorem exists_strongNeck_diagonal_projection_translate
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
+      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Sphere 2) (a : ℝ) (ha : eps⁻¹ ≤ a) :
-    ∃ nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, a))) 0,
+    ∃ nk : StrongNeck S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap (p, a))) 0,
       nk.center = p ∧ nk.map.source = univ ×ˢ Ioi (-a) ∧
       ∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + a)) := by
   let j : Neck.Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ Metric.Cylinder.cylinderLineTranslation a
   let hj := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (Metric.Cylinder.cylinderLineTranslation a).isLocalDiffeomorph
-  have hlocal (t : ℝ) (ht : t ≤ 0) : localPullMetric (S.base.metric t) j hj =
+  have hlocal (t : ℝ) (ht : t ≤ 0) : localPullMetric (S.metric t) j hj =
       Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) :=
-    DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_projection_translate (S.base.metric t) d a t _ (hmetric t ht)
+    DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_projection_translate (S.metric t) d a t _ (hmetric t ht)
   have hscalar : S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) = 1 := by
-    have hh := metricScalarAt_localPull (S.base.metric 0) j hj (p, 0)
+    have hh := metricScalarAt_localPull (S.metric 0) j hj (p, 0)
     rw [hlocal 0 le_rfl, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero,
       DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_scalar] at hh
-    change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap (p, a))) = 1
+    change metricScalarAt (S.metric 0) (d (cylinderDiagonalQuotientMap (p, a))) = 1
     simpa only [j, Function.comp_apply, Metric.Cylinder.cylinderLineTranslation_apply, zero_add] using hh.symm
   have hQ : 0 < S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) := by rw [hscalar]; norm_num
   obtain ⟨e, he_source, _he_target, he⟩ := DifferentialGeometry.Geometry.Neck.exists_partialDiffeomorph_diagonal_projection_translate d a
   have hmap : (e : Neck.Cylinder → M) = j := funext he
   let C : Neck.CylinderReference := {
-    metric := fun t => localPullMetric (S.base.metric t) j hj
+    metric := fun t => localPullMetric (S.metric t) j hj
     inner_eq := fun t ht y v w => by
       rw [hlocal t ht]
       exact Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t _ y.1 y.2 v.1 w.1 v.2 w.2 }
   have hscale : rescaledMetric S 0 (S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a)))) hQ =
-      S.base.metric := by
+      S.metric := by
     funext s
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     simp only [rescaledMetric, hscalar, parabolicTime, zero_add, div_one, scaleMetric_inner, one_mul]
-  let nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, a))) 0 := {
+  let nk : StrongNeck S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap (p, a))) 0 := {
     eps_pos := heps
     eps_small := hsmall
     Q_pos := hQ
@@ -146,7 +146,7 @@ theorem exists_strongNeck_diagonal_projection_translate
       pullback_eq := by
         intro s y _hy v
         rw [metricTensorField_apply, hscale, hmap]
-        exact localPullMetric_inner (S.base.metric s) j hj y (v 0) (v 1)
+        exact localPullMetric_inner (S.metric s) j hj y (v 0) (v 1)
       jet := fun _ _ => 0
       jet_zero := by intro s y v; simp [metricTensorField_apply]
       jet_succ := by intro b s hs y hy v; simp

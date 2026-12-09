@@ -126,7 +126,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem pieceAction_local_of_family {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (j : H.StageInterval first last) {V : Set ThreeSpace} {K : Set ℝ} (hV : IsOpen V)
     (hK : IsOpen K) {β : ThreeSpace × ℝ → X}
     (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
@@ -176,7 +176,7 @@ private theorem pieceAction_local_of_window {lo hi : Fin (H.eventCount + 1)} (hl
     (hhi : hi ≤ last) (W : H.LWindow lo hi T) {V : Set ThreeSpace} {K : Set ℝ} (hV : IsOpen V)
     (hK : IsOpen K) (hKW : K ⊆ Ioo W.a W.b) {β : ThreeSpace × ℝ → W.X}
     (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
-    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K)
+    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K)
     (hVdom : ∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p)
     (hrep : ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
       ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val),
@@ -318,7 +318,7 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
         (fun q : ThreeSpace × ℝ => (L q.1, q.2)) :=
       (L.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd
     exact hfam.comp hmap.contMDiffOn fun q hq => ⟨hq.1.1, hq.2⟩
-  have hcurveZ : ∀ Z ∈ V, IsLRegularizedCurveOn W₀.S T (fun s => β₀ (Z, s)) K x (L Z) :=
+  have hcurveZ : ∀ Z ∈ V, IsLRegularizedCurveOn W₀.S W₀.D T (fun s => β₀ (Z, s)) K x (L Z) :=
     fun Z hZ => hfamc (L Z) hZ.1
   let W'' := W₀.restrict hk₀.1 le_rfl hk₀.2 (by rw [ha₀]) hc₁.1 hc₁b.le hTup hdown
   let B : ThreeSpace → (j : H.StageInterval k₀ last) → ℝ → (H.stage j.val).Carrier :=
@@ -338,7 +338,7 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
       have hrI : r ∈ Icc 0 c₁ := LWindow.piece_subset W'' j hr
       have hcur := lRegularizedCurve_eqOn W₀.S W₀.solution T hK hKc h0K (hcurveZ Z hZ)
         (hIcc ⟨hrI.1, hrI.2.trans hc₁b.le⟩)
-      change W₀.f _ (lRegularizedCurve W₀.S T x (L Z) r) = W₀.f _ (β₀ (Z, r))
+      change W₀.f _ (lRegularizedCurve W₀.S W₀.D T x (L Z) r) = W₀.f _ (β₀ (Z, r))
       rw [hcur]
   have hVdom : ∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p :=
     fun Z hZ => hV₃dom Z hZ.2
@@ -478,13 +478,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn
     {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
     (hα : H.IsHistoryLGeodesicOn hle T v α) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D)
+    (S : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
     (hSm : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
-      S.base.metric t = H.stageMetric first t)
+      S.metric t = H.stageMetric first t)
     (hSreg : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first), t ∈ D.regular)
     {s₁ s₂ : ℝ} (hs₁ : 0 < s₁) (hs₂v : s₂ ≤ v)
     (hin : ∀ s ∈ Ioo s₁ s₂, T - s ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first)) :
-    IsLRegularizedGeodesicOn S T (α ⟨first, le_rfl, hle⟩) (Ioo s₁ s₂) := by
+    IsLRegularizedGeodesicOn S D T (α ⟨first, le_rfl, hle⟩) (Ioo s₁ s₂) := by
   intro s hs
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heq⟩ :=
     hα.2.2.1 s ⟨hs₁.trans hs.1, hs.2.trans_le hs₂v⟩
@@ -552,13 +552,13 @@ private theorem hasHistoryLInitialVector_of_eq_of_le {c : ℝ}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem exists_stage_window_lift {k : Fin (H.eventCount + 1)} {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage k).Carrier) D)
-    (hSm : ∀ t ∈ Ioo (H.time k) (H.stageEndTime k), S.base.metric t = H.stageMetric k t)
+    (S : SolutionFamily (I := ThreeModel) (M := (H.stage k).Carrier))
+    (hSm : ∀ t ∈ Ioo (H.time k) (H.stageEndTime k), S.metric t = H.stageMetric k t)
     {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hstart : H.time k < T - b ^ 2)
     (hend : T - a ^ 2 < H.stageEndTime k) {δ : ℝ → (H.stage k).Carrier}
-    (hδ : IsLRegularizedGeodesicOn S T δ (Ioo a b)) :
+    (hδ : IsLRegularizedGeodesicOn S D T δ (Ioo a b)) :
     ∃ W : H.LWindow k k T, W.a = a ∧ W.b = b ∧ ∃ γ : ℝ → W.X,
-      IsLRegularizedGeodesicOn W.S T γ (Ioo W.a W.b) ∧
+      IsLRegularizedGeodesicOn W.S W.D T γ (Ioo W.a W.b) ∧
       ∀ r, W.f ⟨k, le_rfl, le_rfl⟩ (γ r) = δ r := by
   classical
   obtain ⟨W, hWa, hWb, hr⟩ := LWindow.exists_stage (T := T) k ha hab hstart hend
@@ -576,10 +576,10 @@ private theorem exists_stage_window_lift {k : Fin (H.eventCount + 1)} {D : RealT
     have h1 : a ^ 2 < s ^ 2 := pow_lt_pow_left₀ hs.1 ha two_ne_zero
     have h2 : s ^ 2 < b ^ 2 := pow_lt_pow_left₀ hs.2 (ha.trans hs.1.le) two_ne_zero
     exact ⟨by linarith, by linarith⟩
-  have hδ' : IsLRegularizedGeodesicOn S T δ (Ioo W.a W.b) := by
+  have hδ' : IsLRegularizedGeodesicOn S D T δ (Ioo W.a W.b) := by
     rw [hWa, hWb]
     exact hδ
-  have hcomp : IsLRegularizedGeodesicOn S T (W.f ⟨k, le_rfl, le_rfl⟩ ∘ γ) (Ioo W.a W.b) :=
+  have hcomp : IsLRegularizedGeodesicOn S D T (W.f ⟨k, le_rfl, le_rfl⟩ ∘ γ) (Ioo W.a W.b) :=
     hδ'.congr_of_eventuallyEq fun r _ => Eventually.of_forall fun r' => hγf r'
   have hinv := (W.contMDiffOn_invFun ⟨k, le_rfl, le_rfl⟩).continuousOn
   rw [hrange] at hinv
@@ -603,7 +603,7 @@ private theorem actionGoodNear_of_window_of_le {c : ℝ} (hc : 0 < c) (hcv : c �
     (W : H.LWindow lo hi T) {K : Set ℝ} (hK : IsOpen K) (hs₀K : s₀ ∈ K) (hKW : K ⊆ Ioo W.a W.b)
     {β : ThreeSpace × ℝ → W.X}
     (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
-    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K)
+    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K)
     (hrep : ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
       ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val),
         H.historyLCurve hle T c p ⟨Z, hVdomc Z hZ⟩
@@ -648,7 +648,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   obtain ⟨G, -, hGm⟩ := exists_incomingSlab_stageMetric first htf
   have hmetric := G.smoothUpTo.jointContMDiffOn
   have hSm : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
-      G.flow.base.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
+      G.flow.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
   have hSreg : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
       t ∈ (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).regular :=
     fun t ht => ht
@@ -754,7 +754,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   have hJ₁in : ∀ r ∈ J₁, r ∈ Ioo s₁ v := fun r hr =>
     ⟨(le_max_left _ _).trans_lt (hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
   have hJ₁L : J₁ ⊆ Ioo (max s₁ (v - ε)) v := fun r hr => ⟨(hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
-  have hF₁geo : ∀ Z ∈ V₁, IsLRegularizedGeodesicOn G.flow T (fun r => F₁ (Z, r)) J₁ :=
+  have hF₁geo : ∀ Z ∈ V₁, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => F₁ (Z, r)) J₁ :=
     fun Z hZ => LWindow.isLRegularizedGeodesicOn_comp W₂ ⟨first, hj₁⟩ G.flow isOpen_Ioo
       (fun r hr => (hJ₁ hr).1.2) (fun r hr => hSm _ (hin r (hJ₁in r hr)))
       (fun r hr => hSreg _ (hin r (hJ₁in r hr))) (fun r hr => hgeo₁ Z hZ r (hJ₁ hr).1.1)
@@ -820,13 +820,13 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
       (And.intro (hSreg _ (hin r (hLsub r hr).2))
         (hΨd _ hZ.2 r (hLsub r hr).1).2.2)
   have hβtgeo : ∀ Z ∈ V₂,
-      IsLRegularizedGeodesicOn G.flow T (βt Z) (Ioo (max s₁ (v - ε)) v) :=
+      IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (βt Z) (Ioo (max s₁ (v - ε)) v) :=
     fun Z hZ => isLRegularizedGeodesicOn_lPhaseCurve G.flow T x0 isOpen_Ioo (hzd Z hZ)
   have hagreeJ : ∀ Z ∈ V₂, ∀ r ∈ J₁, F₁ (Z, r) = βt Z r := fun Z hZ r hr =>
     eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn G.flow G.equation T x0 isOpen_Ioo
       isPreconnected_Ioo (hF₁geo Z hZ.1.1) isOpen_Ioo isPreconnected_Ioo (hzd Z hZ) hc₀J₁
       (hJ₁L hc₀J₁) hZ.1.2 ((hΨ0 _ hZ.2).trans (hσv Z hZ.1)) ⟨hr, hJ₁L hr⟩
-  have hαcgeo : ∀ Z (hZ : Z ∈ V₁), IsLRegularizedGeodesicOn G.flow T
+  have hαcgeo : ∀ Z (hZ : Z ∈ V₁), IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T
       (H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ⟩ fZ) (Ioo s₁ c) := fun Z hZ =>
     isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn (isHistoryLGeodesicOn_historyLCurve _)
       G.flow hSm hSreg hs₁pos le_rfl fun s hs => hin s ⟨hs.1, hs.2.trans hcv⟩
@@ -1011,8 +1011,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
           (⟨hr.1.1, hrv⟩ : r ∈ Ioo (max s₁ (v - ε)) v)] with r' hr'
         exact hhist Z hZ.2 r' ⟨hr'.1, hr'.2.le⟩
       rw [stageRegularizedLagrangian_congr_nhds first T hev]
-      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar,
-        SolutionFamily.scalar, hSm _ hrin]
+      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionFamily.scalar, hSm _ hrin]
   have hgoodMid : ∀ s₀ ∈ Ioo 0 c, H.ActionGoodNear hle T v p Z₀ s₀ := by
     intro s₀ hs₀
     obtain ⟨V₅, hV₅, hZ₀V₅, -, hV₅dom, lo₅, hi₅, hlo₅, hhi₅, W₅, K₅, hK₅, hs₀K₅, hK₅W, β₅, hβ₅,

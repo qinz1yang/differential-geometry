@@ -153,14 +153,14 @@ private theorem cylindricalNormalizedMetric_inner
     (hQ : 0 < F.S.scalar 0 F.basepoint) (s : ℝ)
     (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
     (strongNeckNormalizedMetric F.S F.basepoint 0 hQ hf s).inner x v w =
-      (F.S.base.metric s).inner (f x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x v)
+      (F.S.metric s).inner (f x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x v)
         (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x w) := by
   rw [strongNeckNormalizedMetric_inner, hscalar, zero_add, div_one, one_mul]
 
 private theorem cylindricalComparison_jet_zero
     {D : RealTimeInterval} {F L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) D}
     {phi : L.M → F.M} {K : Set L.M} {epsilon eta : ℝ} {order : ℕ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric F.S.base.metric phi K
+    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric F.S.metric phi K
       (Icc (-1 : ℝ) 0) order eta)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (hscalar : F.S.scalar 0 F.basepoint = 1) (hQ : 0 < F.S.scalar 0 F.basepoint)
@@ -172,7 +172,7 @@ private theorem cylindricalComparison_jet_zero
       mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel f x w =
         mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel phi (e x) (mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) w))
     (hmetric : strongNeckBackgroundMetric epsilon s =
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e).restrictOpen
+      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e).restrictOpen
         (spatialNeckBuffer epsilon)) :
     cylindricalJet (L := L) e (spatialNeckBuffer epsilon) (C.jet 0 s) x v =
       (strongNeckNormalizedMetric F.S F.basepoint 0 hQ hf s).inner x (v 0) (v 1) -
@@ -188,14 +188,14 @@ private theorem cylindricalComparison_jet_zero
     Prod.ext (hd (v 0)) (hd (v 1))
   have hsource := (cylindricalNormalizedMetric_inner F hscalar hf hQ s x (v 0) (v 1)).trans
     (congrArg₂ (fun (y : F.M) (vw : ThreeSpace × ThreeSpace) =>
-      (F.S.base.metric s).inner y vw.1 vw.2) hfmap hpair)
+      (F.S.metric s).inner y vw.1 vw.2) hfmap hpair)
   have hreference := (congrArg (fun g : SmoothRiemannianMetric SpatialNeckCylinderModel
       (spatialNeckBuffer epsilon) => g.inner x (v 0) (v 1)) hmetric).trans
     ((SmoothRiemannianMetric.restrictOpen_inner
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e)
+      (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e)
       (spatialNeckBuffer epsilon) x (v 0) (v 1)).trans
         (DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
-          (L.S.base.metric s) e (x : SpatialNeckCylinder) (v 0) (v 1)))
+          (L.S.metric s) e (x : SpatialNeckCylinder) (v 0) (v 1)))
   exact congrArg₂ (fun a b : ℝ => a - b) hsource.symm hreference.symm
 
 private theorem cylindricalComparison_witness
@@ -208,16 +208,16 @@ private theorem cylindricalComparison_witness
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
+      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (K : Set SpatialNeckCylinder) (hUK : (spatialNeckBuffer epsilon : Set SpatialNeckCylinder) ⊆ K)
     (i : ℕ)
-    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (X.term (phi i)).S.base.metric
+    (C : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (X.term (phi i)).S.metric
       (Phi.map i) (e '' K) (Icc (-1 : ℝ) 0) (Nat.ceil epsilon⁻¹) (epsilon / 2))
     (hU : e '' (spatialNeckBuffer epsilon : Set SpatialNeckCylinder) ⊆
       (Phi.atTime (L := L) 0).source i) :
-    ∃ W : StrongNeckWitness (X.term (phi i)).S yStar
+    ∃ W : StrongNeckWitness (X.term (phi i)).S X.D yStar
         (X.term (phi i)).basepoint 0 epsilon,
       ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
   let U := spatialNeckBuffer epsilon
@@ -248,7 +248,7 @@ private theorem cylindricalComparison_witness
       jet b s x v = C.jet b s (e x)
         (fun j => mfderiv SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
     cylindricalJet_apply (L := L) e U (C.jet b s) x v
-  let W : StrongNeckWitness (X.term (phi i)).S yStar (X.term (phi i)).basepoint 0 epsilon := {
+  let W : StrongNeckWitness (X.term (phi i)).S X.D yStar (X.term (phi i)).basepoint 0 epsilon := {
     dimension_three := by simp [ThreeSpace]
     isSolution := (X.term (phi i)).isSolution
     epsilon_pos := hepsilon
@@ -278,7 +278,7 @@ private theorem cylindricalComparison_witness
       intro a b hab s hs x _hx
       rw [strongNeckBackgroundMetric_of_nonpos epsilon s hs.2, ← hmetric s hs.2]
       exact (cylindricalJet_norm (L := L) e U (C.jet b s)
-        (L.S.base.metric s) (L.S.base.metric s) a x).le.trans
+        (L.S.metric s) (L.S.metric s) a x).le.trans
           (C.close a b hab s hs (e x) (hpoint x)) }
   exact ⟨W, hfmap⟩
 
@@ -289,16 +289,16 @@ theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
-      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
-        (X.term (phi i)).S.base.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
+      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
+        (X.term (phi i)).S.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
+      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
-    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness (X.term (phi i)).S yStar
+    ∀ᶠ i in atTop, ∃ W : StrongNeckWitness (X.term (phi i)).S X.D yStar
         (X.term (phi i)).basepoint 0 epsilon,
       ∀ x : spatialNeckBuffer epsilon, W.embedding x = Phi.map i (e (x : SpatialNeckCylinder)) := by
   let U := spatialNeckBuffer epsilon
@@ -329,16 +329,16 @@ theorem pointedCylinderFlowLimit_eventually_isStrongNeckCenter
     (hD : X.D = ancientTimeInterval)
     (hscalar : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
     (hconvergence : ∀ K : Set L.M, IsCompact K → ∀ order : ℕ, ∀ eta : ℝ, 0 < eta →
-      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
-        (X.term (phi i)).S.base.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
+      ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
+        (X.term (phi i)).S.metric (Phi.map i) K (Icc (-1 : ℝ) 0) order eta))
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, Topology.Manifold.ThreeSpaceModel⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
-      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
+      DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.metric s) e =
         Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
-    ∀ᶠ i in atTop, IsStrongNeckCenter (X.term (phi i)).S yStar
+    ∀ᶠ i in atTop, IsStrongNeckCenter (X.term (phi i)).S X.D yStar
       (X.term (phi i)).basepoint 0 epsilon := by
   filter_upwards [pointedCylinderFlowLimit_eventually_strongNeckWitness Phi hD hscalar
     hconvergence yStar e hmarked hmetric epsilon hepsilon hepsilon_one] with i hi
@@ -366,12 +366,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
   {yStar : SpatialNeckSphere} {p : M} {t epsilon : ℝ}
 
 namespace StrongNeckWitness
 
-theorem exists_partialDiffeomorph (W : StrongNeckWitness S yStar p t epsilon) :
+theorem exists_partialDiffeomorph (W : StrongNeckWitness S D yStar p t epsilon) :
     ∃ F : PartialDiffeomorph SpatialNeckCylinderModel I SpatialNeckCylinder M ∞,
       F.source = spatialNeckBuffer epsilon ∧
       F.target = range W.embedding ∧

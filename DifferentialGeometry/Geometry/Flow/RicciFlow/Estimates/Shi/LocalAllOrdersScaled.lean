@@ -39,109 +39,68 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaKRm04Field_cast
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
-    nablaKRm04Field (I := I) (S.timeRestrict D') t k = nablaKRm04Field (I := I) S t k := by
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
+    nablaKRm04Field (I := I) (S) t k = nablaKRm04Field (I := I) S t k := by
   induction k with
-  | zero => simp only [nablaKRm04Field_zero, SolutionOn.timeRestrict_base]
+  | zero => simp only [nablaKRm04Field_zero]
   | succ k ih =>
-      simp only [nablaKRm04Field_succ, ih, SolutionOn.cast_family_connection]
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
-    [BoundarylessManifold I M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)] in
-theorem nablaKRm04NormSqIntrinsic_cast
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (S.timeRestrict D') k t x =
-      nablaKRm04NormSqIntrinsic (I := I) S k t x := by
-  simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_cast (I := I) S t k,
-    SolutionOn.cast_metric]
+      simp only [nablaKRm04Field_succ]
 
 def curvatureScaleSolution
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
-    {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) :
-    SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
-        (K * alpha) (K * omega) (mul_lt_mul_of_pos_left halphaomega hK)) :=
-  (parabolicSolution (I := I) S 0 K hK h0).timeRestrict _
+    (S : SolutionFamily (I := I) (M := M))
+    {K : Real} (hK : 0 < K) :
+    SolutionFamily (I := I) (M := M) :=
+  (parabolicSolution (I := I) S 0 K hK)
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M]
     [T2Space M] [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 @[simp] theorem curvatureScaleSolution_metric
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) (s : Real) :
-    (curvatureScaleSolution (I := I) S hK h0).base.metric s =
-      scaleMetric (I := I) K hK (S.base.metric (parabolicTime 0 K s)) := rfl
+    (s : Real) :
+    (curvatureScaleSolution (I := I) S hK).metric s =
+      scaleMetric (I := I) K hK (S.metric (parabolicTime 0 K s)) := rfl
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M]
     [T2Space M] [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem curvatureScaleSolution_metric_zero
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
-    {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) :
-    (curvatureScaleSolution (I := I) S hK h0).base.metric 0 =
-      scaleMetric (I := I) K hK (S.base.metric 0) := by
+    (S : SolutionFamily (I := I) (M := M))
+    {K : Real} (hK : 0 < K) :
+    (curvatureScaleSolution (I := I) S hK).metric 0 =
+      scaleMetric (I := I) K hK (S.metric 0) := by
   rw [curvatureScaleSolution_metric, parabolicTime_zero]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaKRm04NormSqIntrinsic_curvatureScaleSolution_eq_paraSolution
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) (k : ℕ) (s : Real) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK h0) k s x =
-      nablaKRm04NormSqIntrinsic (I := I) (parabolicSolution (I := I) S 0 K hK h0) k s x := by
+    (k : ℕ) (s : Real) (x : M) :
+    nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK) k s x =
+      nablaKRm04NormSqIntrinsic (I := I) (parabolicSolution (I := I) S 0 K hK) k s x := by
   unfold curvatureScaleSolution
-  exact nablaKRm04NormSqIntrinsic_cast (I := I) (parabolicSolution (I := I) S 0 K hK h0) k s x
+  rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem nablaKRm04NormSqIntrinsic_curvatureScaleSolution
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {K : Real} (hK : 0 < K)
-    (h0 : (0 : Real) ∈
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
-        halphaomega).carrier) (k : ℕ) (s : Real) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK h0) k s x =
+    (k : ℕ) (s : Real) (x : M) :
+    nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK) k s x =
       (K⁻¹) ^ (2 + k) * nablaKRm04NormSqIntrinsic (I := I) S k (s / K) x := by
-  have h := parabolicNablaKRmNormSq (I := I) S 0 K hK h0 k s x
+  have h := parabolicNablaKRmNormSq (I := I) S 0 K hK k s x
   have hpt : parabolicTime 0 K s = s / K := by
     unfold parabolicTime
     ring
   rw [hpt] at h
-  rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution_eq_paraSolution (I := I) S hK h0 k s x]
+  rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution_eq_paraSolution (I := I) S hK k s x]
   exact h
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 2 M]
@@ -149,15 +108,16 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 2 M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem isSolutionOn_curvatureScaleSolution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega))
-    (hS : IsSolutionOn (I := I) S)
     {K : Real} (hK : 0 < K)
     (h0 : (0 : Real) ∈
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier) :
-    IsSolutionOn (I := I) (curvatureScaleSolution (I := I) S hK h0) := by
+    IsSolutionOn (I := I) (curvatureScaleSolution (I := I) S hK)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+        (K * alpha) (K * omega) (mul_lt_mul_of_pos_left halphaomega hK)) := by
   refine isSolutionOn_cast (I := I) (parabolicSolution_isSolutionOn (I := I) S hS 0 K hK h0) ?_ ?_
   · rw [parabolicInterval_closedOpen_carrier_eq halphaomega hK h0]
     simp only [sub_zero]
@@ -182,38 +142,37 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega))
-    (hS : IsSolutionOn (I := I) S)
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : ∀ r ∈ Set.Ioc (R / 2) R,
       InitialDistanceFlowLaplacianBound (I := I)
-        (curvatureScaleSolution (I := I) S hK h0) (K * T) p
+        (curvatureScaleSolution (I := I) S hK) (K * T) p
         {y : M | riemannianEDistOf (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+          ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
             ENNReal.ofReal R}
         r (Ksec / K) Clap Cconn
-        (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK h0))) :
+        (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK))) :
     ∀ m : ℕ, ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤
           ENNReal.ofReal (R / (2 * Real.sqrt K)) →
         Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤
             shiLocalAllOrdersConst (Module.finrank Real E) m (K * T) R Clap Cconn * K ∧
@@ -225,38 +184,38 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
   have hsk : (0 : Real) < Real.sqrt K := Real.sqrt_pos.mpr hK
   have hradius : Real.sqrt K * (R / Real.sqrt K) = R := by
     field_simp
-  have hmet0 : (curvatureScaleSolution (I := I) S hK h0).base.metric 0 =
-      scaleMetric (I := I) K hK (S.base.metric 0) :=
-    curvatureScaleSolution_metric_zero (I := I) S hK h0
+  have hmet0 : (curvatureScaleSolution (I := I) S hK).metric 0 =
+      scaleMetric (I := I) K hK (S.metric 0) :=
+    curvatureScaleSolution_metric_zero (I := I) S hK
   have hballEq : {y : M |
       riemannianEDistOf (I := I)
-        ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+        ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
           ENNReal.ofReal R} =
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)} := by
-    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.base.metric 0) p
+    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.metric 0) p
       (R / Real.sqrt K)
     rw [hradius] at h
     rw [hmet0]
     exact h
   have hball' : IsCompact {y : M |
       riemannianEDistOf (I := I)
-        ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+        ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
           ENNReal.ofReal R} := by
     rw [hballEq]
     exact hball
   have hsec' : ∀ y : M,
       riemannianEDistOf (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+          ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
             ENNReal.ofReal R →
         Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) y (Ksec / K) := by
+          ((curvatureScaleSolution (I := I) S hK).metric 0) y (Ksec / K) := by
     intro y hy
     have hmem : y ∈ {z : M | riemannianEDistOf (I := I)
-        ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p z ≤
+        ((curvatureScaleSolution (I := I) S hK).metric 0) p z ≤
           ENNReal.ofReal R} := hy
     rw [hballEq] at hmem
-    have hy' : riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+    have hy' : riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K) := hmem
     rw [hmet0]
     exact sectionalBoundedBelowAt_scaleMetric (I := I) (hsec y hy') K hK
@@ -270,18 +229,18 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
   have hTomega' : K * T < K * omega := mul_lt_mul_of_pos_left hTomega hK
   have hu' : ∀ s ∈ Set.Icc (0 : Real) (K * T), ∀ y : M,
       riemannianEDistOf (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+          ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
             ENNReal.ofReal R →
-        nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK h0) 0 s y
+        nablaKRm04NormSqIntrinsic (I := I) (curvatureScaleSolution (I := I) S hK) 0 s y
           ≤ 1 := by
     intro s hs y hy
     have hmemy : y ∈ {z : M | riemannianEDistOf (I := I)
-        ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p z ≤
+        ((curvatureScaleSolution (I := I) S hK).metric 0) p z ≤
           ENNReal.ofReal R} := hy
     rw [hballEq] at hmemy
-    have hy' : riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+    have hy' : riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K) := hmemy
-    rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution (I := I) S hK h0 0 s y]
+    rw [nablaKRm04NormSqIntrinsic_curvatureScaleSolution (I := I) S hK 0 s y]
     have hsK : s / K ∈ Set.Icc (0 : Real) T := by
       refine ⟨div_nonneg hs.1 hK.le, ?_⟩
       rw [div_le_iff₀ hK]
@@ -296,23 +255,23 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
           rw [h2, ← mul_pow, inv_mul_cancel₀ hKne, one_pow]
   have hC :=
     shi_local_all_orders_norm_explicit_of_laplacianInput (I := I)
-      (curvatureScaleSolution (I := I) S hK h0)
+      (curvatureScaleSolution (I := I) S hK)
       (isSolutionOn_curvatureScaleSolution (I := I) S hS hK h0) p halpha' hT' hTomega' hR
       hball' hKsec' hsec' hu' hClap hCconn hlap m
   set C : Real := shiLocalAllOrdersConst (Module.finrank Real E) m (K * T) R Clap Cconn
     with hCdef
   have hnorm : ∀ s ∈ Set.Ioc (0 : Real) (K * T), ∀ x : M,
       riemannianEDistOf (I := I)
-          ((parabolicSolution (I := I) S 0 K hK h0).base.metric 0) p x ≤
+          ((parabolicSolution (I := I) S 0 K hK).metric 0) p x ≤
             ENNReal.ofReal (R / 2) →
         Real.sqrt (s ^ m * nablaKRm04NormSqIntrinsic (I := I)
-          (parabolicSolution (I := I) S 0 K hK h0) m s x) ≤ C := by
+          (parabolicSolution (I := I) S 0 K hK) m s x) ≤ C := by
     intro s hs x hball
     have hb := (hC s hs x hball).1
     rwa [nablaKRm04NormSqIntrinsic_curvatureScaleSolution_eq_paraSolution
-      (I := I) S hK h0 m s x] at hb
+      (I := I) S hK m s x] at hb
   have hmain :=
-    shi_local_all_orders_unnormalized_of_normalized (I := I) S (m := m) p hK h0 hnorm
+    shi_local_all_orders_unnormalized_of_normalized (I := I) S (m := m) p hK hnorm
   intro t ht x hball
   have h1 := hmain t ht x hball
   refine ⟨h1, ?_⟩
@@ -326,39 +285,38 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
 
 theorem shi_local_all_orders_curvature_scale_of_laplacianInput
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega))
-    (hS : IsSolutionOn (I := I) S)
     {T K R Ksec Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hK : 0 < K) (hT : 0 < T) (hTomega : T < omega) (hR : 0 < R)
     (h0 : (0 : Real) ∈
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega
         halphaomega).carrier)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+        Geometry.Riemannian.SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : ∀ r ∈ Set.Ioc (R / 2) R,
       InitialDistanceFlowLaplacianBound (I := I)
-        (curvatureScaleSolution (I := I) S hK h0) (K * T) p
+        (curvatureScaleSolution (I := I) S hK) (K * T) p
         {y : M | riemannianEDistOf (I := I)
-          ((curvatureScaleSolution (I := I) S hK h0).base.metric 0) p y ≤
+          ((curvatureScaleSolution (I := I) S hK).metric 0) p y ≤
             ENNReal.ofReal R}
         r (Ksec / K) Clap Cconn
-        (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK h0))) :
+        (nablaRmSupWeight (I := I) (curvatureScaleSolution (I := I) S hK))) :
     ∀ m : ℕ, ∃ C : Real, 0 ≤ C ∧
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤
             ENNReal.ofReal (R / (2 * Real.sqrt K)) →
           Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ C * K ∧
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤

@@ -67,10 +67,10 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) :
     normalizedShrinkerMass
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (T - tau)))
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (T - tau)))
       (fun x => lCost S T p x tau / (2 * Real.sqrt tau)) =
         intrinsicReducedVolume S T p tau := by
   rw [normalizedShrinkerMass_scaleMetric]
@@ -90,7 +90,7 @@ theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
   ring
 
 theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) :
@@ -99,7 +99,7 @@ theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
   DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hmono htau hescape ha
 
 theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) {b : ℝ≥0∞} (hb : asymptoticReducedVolume S T p < b) :
@@ -109,7 +109,7 @@ theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
   eventually_antitoneOn_mul_le hmono htau hescape ha hb
 
 theorem intrinsicReducedVolume_sub_tendsto_zero_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :

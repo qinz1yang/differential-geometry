@@ -30,12 +30,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lCost_le_riemannianEDistOf_sq_div_add_of_metric_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     {T r R : ℝ} (hr : 0 < r)
     (htime : ∀ u ∈ Icc 0 r, T - u ^ 2 ∈ D.carrier)
     (hmetric : ∀ u ∈ Icc 0 r, ∀ z : M, ∀ v : TangentSpace I z,
-      (S.base.metric (T - u ^ 2)).inner z v v ≤ g.inner z v v)
+      (S.metric (T - u ^ 2)).inner z v v ≤ g.inner z v v)
     (hscalar : ∀ u ∈ Icc 0 (r ^ 2), ∀ z : M,
       0 ≤ S.scalar (T - u) z ∧ S.scalar (T - u) z ≤ R)
     (p q : M) :

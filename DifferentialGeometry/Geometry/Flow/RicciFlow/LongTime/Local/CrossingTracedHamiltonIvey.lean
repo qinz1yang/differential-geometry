@@ -21,7 +21,7 @@ namespace RetainedCoreHistory
 
 theorem extendHorizon_finalSlab_phiAlmostNonnegative_window {H : RetainedCoreHistory.{u}}
     {s : ℝ} {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
-    {hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    {hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)}
     {T : ℝ} {hHT : H.horizon ≤ T} {hT : H.time (Fin.last H.eventCount) < T} {hTs : T < s}
     {phi : ℝ → ℝ} {w : ℝ}
@@ -70,7 +70,7 @@ theorem exists_eventually_isTracedRegion_extendAt_lateHamiltonIvey
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

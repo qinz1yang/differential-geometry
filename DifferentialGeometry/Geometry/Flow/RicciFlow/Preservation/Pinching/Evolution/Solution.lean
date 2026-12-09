@@ -35,59 +35,54 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 
 def scalarGradientNormSq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : SolutionFamily (I := I) (M := M)) :
     Real -> M -> Real :=
   fun t x =>
-    (S.family.metric t).inner x
+    (S.metric t).inner x
       (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) (flowG (I := I) S) t
         (S.scalar t) x)
       (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) (flowG (I := I) S) t
         (S.scalar t) x)
 
 def traceFreeRicciNormLaplacian
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : SolutionFamily (I := I) (M := M)) :
     Real -> M -> Real :=
   fun t x =>
     DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
       (fun y : M => traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) t y) x
 
 noncomputable def ricciCovariantDerivativeSection
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3 :=
   (CanonicalSpatialDerivs0S.ofSmoothConnection
     (E := E) (H := H) (I := I) (M := M)
-    (S.base.connection t)
+    (S.connection t)
     (by
       simpa [SolutionFamily.connection, metricCov] using
-        metricCov_smooth (I := I) (M := M) (S.base.metric t))
+        metricCov_smooth (I := I) (M := M) (S.metric t))
     (S.ricci t)).nablaA
 
 noncomputable def ricciNormDifferentialSection
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
   DifferentialGeometry.Geometry.Operator.duSec (I := I)
     (fun y : M =>
-      DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y (S.ricci t y))
+      DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.metric t) y (S.ricci t y))
     (by
       exact DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
-        (S.base.metric t) (S.ricci t))
+        (S.metric t) (S.ricci t))
 
 def ricciGradientCouplingNormSq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : SolutionFamily (I := I) (M := M)) :
     Real -> M -> Real :=
   ricciGradCoupleSq (I := I)
-    (fun t : Real => S.family.metric t) S.scalar
+    (fun t : Real => S.metric t) S.scalar
     (fun t y => S.ricci t y)
     (fun t y => ricciCovariantDerivativeSection (I := I) S t y)
 
@@ -96,7 +91,7 @@ theorem pinch_quotient_evolution_of_solution_sections
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (epsilon : Real)
     (hsetup : PinchEvolutionOn (I := I) (D := D) (flowG (I := I) S)
       S.scalar (ricciNorm (I := I) S) (ricciGradSq (I := I) S)
@@ -164,11 +159,11 @@ theorem pinch_quotient_evolution_of_solution_sections
     simpa [ricciCovariantDerivativeSection, flowG] using
       (CanonicalSpatialDerivs0S.ofSmoothConnection
         (E := E) (H := H) (I := I) (M := M)
-        (S.base.connection (t : Real))
+        (S.connection (t : Real))
         (by
           simpa [SolutionFamily.connection, metricCov] using
             metricCov_smooth (I := I) (M := M)
-              (S.base.metric (t : Real)))
+              (S.metric (t : Real)))
         (S.ricci (t : Real))).first
   · intro t
     simpa [ricciNormDifferentialSection, flowG] using
@@ -180,7 +175,7 @@ theorem pinch_quotient_evolution_of_solution_sections
         (by
           simpa [flowG] using
             DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
-              (S.base.metric (t : Real)) (S.ricci (t : Real)))
+              (S.metric (t : Real)) (S.ricci (t : Real)))
   · intro t y
     simp [ricciNorm, DifferentialGeometry.Geometry.Curvature.tensorNormSqAt,
       DifferentialGeometry.Geometry.Curvature.inner02, flowG]
@@ -193,15 +188,14 @@ theorem pinch_quotient_evolution_of_solution_sections
               (S.ricci (t : Real) y)) := by
       simpa [flowG] using
         DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M)
-          (S.base.metric (t : Real)) (S.ricci (t : Real))
+          (S.metric (t : Real)) (S.ricci (t : Real))
     exact hf.contMDiffAt.mdifferentiableAt (by simp)
 
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_reaction_relation_of_smooth_solution
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     TraceFreeRicciReactionRelation
@@ -211,15 +205,15 @@ theorem trace_free_ricci_reaction_relation_of_smooth_solution
       (ricciReact (I := I) S) := by
   classical
   intro t x hR
-  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
-      (S.ricciAt t x) (hdim t x) (SolutionOn.ricciAt_symm (I := I) S t x) with
+  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.metric t)
+      (S.ricciAt t x) (hdim t x) (SolutionFamily.ricciAt_symm (I := I) S t x) with
     ⟨basis, l1, l2, l3, horth, hdiag0⟩
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (S.scalar t x)
         (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.metric t)
       (S.ricciAt t x) horth
-    simpa [SolutionOn.scalar_eq_metricTrace] using htr
+    simpa [SolutionFamily.scalar_apply] using htr
   have hscalar :
       S.scalar t x =
         DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
@@ -231,37 +225,37 @@ theorem trace_free_ricci_reaction_relation_of_smooth_solution
   have hcube :
       ricciCube (I := I) S t x =
         DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 l1 l2 l3 :=
-    ricciCubeInv_diag (I := I) (S.base.metric t) horth hdiag0
-  have hrel := trace_free_ricci_reaction_relation_of_trace_data (I := I) (g := S.base.metric t)
-    (Ric := S.ricciAt t x) (Rm04 := S.base.rm04 t x)
-    (basis := basis) (SolutionOn.riemannFromRicci3DTraceDataAt (I := I) S horth) hdiag hcube hR
+    ricciCubeInv_diag (I := I) (S.metric t) horth hdiag0
+  have hrel := trace_free_ricci_reaction_relation_of_trace_data (I := I) (g := S.metric t)
+    (Ric := S.ricciAt t x) (Rm04 := S.rm04 t x)
+    (basis := basis) (SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) S horth) hdiag hcube hR
   have hinv :
-      MetricInverseInBasis (I := I) (S.base.metric t) x basis
+      MetricInverseInBasis (I := I) (S.metric t) x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
-    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.base.metric t) basis
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.metric t) basis
       horth
   have hnorm :
-      ricciNormAt (I := I) (S.base.ricciAt t x) basis =
+      ricciNormAt (I := I) (S.ricciAt t x) basis =
         ricciNorm (I := I) S t x := by
-    simpa [ricciNorm, SolutionOn.ricci, SolutionOn.ricciAt] using
-      (ricciNorm_inner (I := I) (S.base.metric t)
-        (S.base.ricciAt t x) basis hinv)
+    simpa [ricciNorm] using
+      (ricciNorm_inner (I := I) (S.metric t)
+        (S.ricciAt t x) basis hinv)
   have hreact :
-      reactAt (I := I) (S.base.ricciAt t x) (S.base.rm04 t x) basis =
+      reactAt (I := I) (S.ricciAt t x) (S.rm04 t x) basis =
         ricciReact (I := I) S t x := by
-    simpa [SolutionOn.ricciAt] using
+    simpa [] using
       (reactAt_eq_react (I := I) S horth)
   unfold traceFreeRicciNormSq traceFreeRicciNormSqOf traceFreeRicciNormSqAtOf
   simpa [traceFreeRicciNormSqAt, traceFreeRicciNormSqAtOf, cubicQ,
-    SolutionOn.scalar_eq_metricTrace, hnorm, hreact] using hrel
+    SolutionFamily.scalar_apply, hnorm, hreact] using hrel
 
 omit [Module.Finite ℝ E] in
 theorem ricci_norm_heat_equation_and_laplacian_identity_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (_hS : IsSmoothSolutionOn (I := I) (M := M) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (_hS : IsSmoothSolutionOn (I := I) (M := M) S D) :
     RicciNormHeatEquationOn
       (D := D) (ricciNorm (I := I) S) (ricciNormLap (I := I) S)
       (ricciGradSq (I := I) S) (ricciReact (I := I) S) ∧
@@ -285,8 +279,8 @@ theorem trace_free_ricci_norm_laplacian_eq
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D) :
     ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
       traceFreeRicciNormLaplacian (I := I) S (t : Real) x =
         traceFreeRicciNormSqLaplacian S.scalar
@@ -301,8 +295,8 @@ theorem exists_trace_free_ricci_reaction_relation_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (_hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (_hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (_hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     ∃ reaction : Real -> M -> Real,
@@ -329,8 +323,8 @@ theorem exists_trace_free_ricci_norm_sq_heat_equation
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (_hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (_hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (_hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     ∃ (ricciNormLap reaction : Real -> M -> Real),
@@ -357,8 +351,8 @@ private theorem exists_trace_free_ricci_heat_data_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     ∃ (scalarLap ricciNormLap reaction : Real -> M -> Real),
@@ -381,18 +375,18 @@ private theorem exists_trace_free_ricci_heat_data_of_smooth_solution
   let scalarLap : Real -> M -> Real :=
     fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (S.scalar t) x
   have hmetric : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.metric (t : Real) = S.family.metric (t : Real) := by
+      G.metric (t : Real) = S.metric (t : Real) := by
     intro t
     rfl
   have hconnection : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.connection (t : Real) = S.family.connection (t : Real) := by
+      G.connection (t : Real) = S.connection (t : Real) := by
     intro t
     rfl
   have hscalar :
       ScalarEvolutionEquationOn (D := D) S.scalar scalarLap
         (ricciNorm (I := I) S) := by
     unfold ricciNorm
-    simpa [scalarLap, normSq0S, SolutionOn.ricci] using
+    simpa [scalarLap, normSq0S] using
       (scalar_evolution_of_smooth_solution
         (I := I) (M := M) S hS G hmetric hconnection)
   obtain ⟨ricciNormLap, reaction, hRic, hLap, hRel⟩ :=
@@ -405,8 +399,8 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_smooth_solution
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     TraceFreeRicciNormSqHeatEquationOn
@@ -443,8 +437,8 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hdim : forall (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     TraceFreeRicciNormSqHeatEquationOn
@@ -479,45 +473,43 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_solution
 omit [Module.Finite ℝ E] in
 theorem trace_free_ricci_norm_sq_nonneg
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (hdim : forall (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3) :
     forall t x,
       0 <= traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) t x := by
   classical
   intro t x
-  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
-      (S.ricciAt t x) (hdim t x) (SolutionOn.ricciAt_symm (I := I) S t x) with
+  rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.metric t)
+      (S.ricciAt t x) (hdim t x) (SolutionFamily.ricciAt_symm (I := I) S t x) with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
   have hscalarTrace :=
-    scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t) (S.ricciAt t x) horth
+    scalarRealizesRicciTraceAt_delta3 (I := I) (S.metric t) (S.ricciAt t x) horth
   have hscalar :
       S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
     calc
       S.scalar t x =
-          DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.family.metric t)
-            (S.ricciAt t x) := SolutionOn.scalar_eq_metricTrace (I := I) S t x
-      _ = DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.base.metric t)
+          DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.metric t)
+            (S.ricciAt t x) := SolutionFamily.scalar_apply (I := I) S t x
+      _ = DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.metric t)
             (S.ricciAt t x) := by rfl
       _ = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 := by
             exact scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hscalarTrace hdiag
   have hinv :
-      MetricInverseInBasis (I := I) (S.base.metric t) x basis
+      MetricInverseInBasis (I := I) (S.metric t) x basis
         DifferentialGeometry.Geometry.Curvature.delta3 :=
-    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.base.metric t)
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.metric t)
       basis horth
   have hnorm :
       ricciNorm (I := I) S t x =
         ricciNormAt (I := I) (S.ricciAt t x) basis := by
     calc
       ricciNorm (I := I) S t x =
-          normSq0S (I := I) (S.base.metric t) x 2 (S.ricciAt t x) := by
-            simp [ricciNorm, SolutionOn.family, SolutionOn.ricci,
-              SolutionOn.ricciAt]
+          normSq0S (I := I) (S.metric t) x 2 (S.ricciAt t x) := by
+            simp [ricciNorm, SolutionFamily.ricciAt]
       _ = ricciNormAt (I := I) (S.ricciAt t x) basis := by
-            exact (ricciNorm_inner (I := I) (S.base.metric t)
+            exact (ricciNorm_inner (I := I) (S.metric t)
               (S.ricciAt t x) basis hinv).symm
   have htf :
       traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) t x =
@@ -538,8 +530,8 @@ theorem trace_free_ricci_norm_sq_mdifferentiable
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
       MDifferentiableAt I 𝓘(Real, Real)
         (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) (t : Real)) x := by
@@ -556,8 +548,8 @@ theorem gradient_trace_free_ricci_norm_sq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
       MDiffAt (T% fun y : M =>
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
@@ -588,12 +580,12 @@ theorem gradient_trace_free_ricci_norm_sq
   have hnormGrad : MDiffAt (T% fun y : M =>
       DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
         ((flowG (I := I) S).metric (t : Real)) f y) x := by
-    simpa [f, flowG, SolutionOn.family] using
+    simpa [f, flowG, SolutionFamily.family] using
       hSmooth.ricciRegular.ricci_norm_grad (t : Real) ht x
   have hthirdGrad : MDiffAt (T% fun y : M =>
       DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
         ((flowG (I := I) S).metric (t : Real)) h y) x := by
-    simpa [h, flowG, SolutionOn.family] using
+    simpa [h, flowG, SolutionFamily.family] using
       hSmooth.scalarRegular.scalar_sq_div_grad (t : Real) ht x
   have hcombined : MDiffAt (T% fun y : M =>
       DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
@@ -622,8 +614,8 @@ theorem gradient_scalar_rpow
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (epsilon : Real)
     (hscalar : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       x,
@@ -667,7 +659,7 @@ theorem gradient_scalar_rpow
   have hscalarGrad : MDiffAt (T% fun z : M =>
       DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
         ((flowG (I := I) S).metric (t : Real)) f z) y := by
-    simpa [f, flowG, SolutionOn.family] using
+    simpa [f, flowG, SolutionFamily.family] using
       hSmooth.scalarRegular.scalar_grad (t : Real) ht y
   have hsmul : MDiffAt (T% (coeff • fun z : M =>
       DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
@@ -693,8 +685,8 @@ theorem pinch_quotient_evolution_of_solution_components
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hdim : forall (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (epsilon : Real)

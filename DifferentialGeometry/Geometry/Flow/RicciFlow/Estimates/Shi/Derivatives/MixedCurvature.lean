@@ -48,18 +48,18 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
         {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
         [I.Boundaryless] {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D),
-        IsSolutionOn S → Module.finrank ℝ E = n →
+        {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn S D → Module.finrank ℝ E = n →
         ∀ a : ℝ, Set.Icc a (a + tau) ⊆ D.regular → ∀ x : M,
-        IsCompact {y : M | riemannianEDistOf (I := I) (S.base.metric a) x y ≤
+        IsCompact {y : M | riemannianEDistOf (I := I) (S.metric a) x y ≤
           ENNReal.ofReal (R / Real.sqrt K)} →
         (∀ t ∈ Set.Icc a (a + tau), ∀ y : M,
-          riemannianEDistOf (I := I) (S.base.metric a) x y ≤
+          riemannianEDistOf (I := I) (S.metric a) x y ≤
             ENNReal.ofReal (R / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 (S.base.metric t) y ≤ K ^ 2) →
-        ∀ y : M, riemannianEDistOf (I := I) (S.base.metric a) x y ≤
+          curvDerivNormSq (I := I) 0 (S.metric t) y ≤ K ^ 2) →
+        ∀ y : M, riemannianEDistOf (I := I) (S.metric a) x y ≤
           ENNReal.ofReal (R / (2 * Real.sqrt K)) →
-        mixedCurvatureNorm S p q (a + tau) y ≤ C := by
+        mixedCurvatureNorm S D p q (a + tau) y ≤ C := by
   classical
   obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials.{u, uE, uH} n p q
   let B : ℕ → ℝ := fun j => shiLocalUniformBound n j (K * tau) R * K /
@@ -74,12 +74,12 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
     hregular.trans D.regular_subset
   have hb : a + tau ∈ D.regular := hregular ⟨hab.le, le_rfl⟩
   have hdim_y : Module.finrank ℝ (TangentSpace I y) = n := hdim
-  have hbasis := exists_orthonormal_basis (I := I) (S.base.metric (a + tau)) y
+  have hbasis := exists_orthonormal_basis (I := I) (S.metric (a + tau)) y
   rw [hdim_y] at hbasis
   obtain ⟨basis, horth⟩ := hbasis
   have hpoly := (hP S hS (a + tau) hb y basis).2
   have hspatial : ∀ j ≤ p + 2 * q,
-      curvDerivNorm (I := I) j (S.base.metric (a + tau)) y ≤ B j := by
+      curvDerivNorm (I := I) j (S.metric (a + tau)) y ≤ B j := by
     intro j _
     have h := shi_local_curvDerivNorm_terminal_of_solution_jets S hS
       (by simpa only [hdim] using hn) hab hK hR hcarrier
@@ -87,7 +87,7 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
       j (a + tau) ⟨hab, le_rfl⟩ y hy
     simpa only [hdim, add_sub_cancel_left, B] using h
   have hbound := norm_le_curvatureJetPolynomialNormBound S (a + tau) basis horth P
-    (mixedCurvatureTensor S p q (a + tau) y) hpoly B hspatial
+    (mixedCurvatureTensor S D p q (a + tau) y) hpoly B hspatial
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

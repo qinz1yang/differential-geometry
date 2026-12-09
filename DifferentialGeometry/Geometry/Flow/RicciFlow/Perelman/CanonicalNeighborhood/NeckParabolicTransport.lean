@@ -50,7 +50,7 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_neckWindow_start (tau A s Q : ℝ)
     (hA : 0 < A) (hQ : 0 < Q) :
@@ -61,9 +61,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_neckWindow_start
 
 def StrongNeck.parabolic {eps : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
-    (nk : StrongNeck S eps x (parabolicTime tau A s)) :
-    StrongNeck (parabolicSolution S tau A hA htau) eps x s := by
-  have hscalar : 0 < (parabolicSolution S tau A hA htau).scalar s x := by
+    (nk : StrongNeck S D eps x (parabolicTime tau A s)) :
+    StrongNeck (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) eps x s := by
+  have hscalar : 0 < (parabolicSolution S tau A hA).scalar s x := by
     rw [parabolicSolution_scalar]
     exact mul_pos (inv_pos.mpr hA) nk.Q_pos
   refine {
@@ -85,25 +85,25 @@ def StrongNeck.parabolic {eps : ℝ} {x : M}
       (S.scalar (parabolicTime tau A s) x) hA nk.Q_pos
     rw [parabolicSolution_scalar] at hr
     exact ⟨hstart ▸ hmono hr.1, hmono hr.2⟩
-  · have hmetric : rescaledMetric (parabolicSolution S tau A hA htau) s
-        ((parabolicSolution S tau A hA htau).scalar s x) hscalar =
+  · have hmetric : rescaledMetric (parabolicSolution S tau A hA) s
+        ((parabolicSolution S tau A hA).scalar s x) hscalar =
         rescaledMetric S (parabolicTime tau A s)
           (S.scalar (parabolicTime tau A s) x) nk.Q_pos := by
       calc
-        _ = rescaledMetric (parabolicSolution S tau A hA htau) s
+        _ = rescaledMetric (parabolicSolution S tau A hA) s
             (A⁻¹ * S.scalar (parabolicTime tau A s) x)
             (mul_pos (inv_pos.mpr hA) nk.Q_pos) := by
           congr 1
-          exact congrFun (congrFun (parabolicSolution_scalar S tau A hA htau) s) x
-        _ = _ := rescaledMetric_paraSolution S tau A hA htau s
+          exact congrFun (congrFun (parabolicSolution_scalar S tau A hA) s) x
+        _ = _ := rescaledMetric_paraSolution S tau A hA s
           (S.scalar (parabolicTime tau A s) x) nk.Q_pos
     rw [hmetric]
     exact nk.comparison
 
 def StrongNeck.ofParabolic {eps : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
-    (nk : StrongNeck (parabolicSolution S tau A hA htau) eps x s) :
-    StrongNeck S eps x (parabolicTime tau A s) := by
+    (nk : StrongNeck (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) eps x s) :
+    StrongNeck S D eps x (parabolicTime tau A s) := by
   have hscalar : 0 < S.scalar (parabolicTime tau A s) x := by
     have h := nk.Q_pos
     rw [parabolicSolution_scalar] at h
@@ -131,35 +131,35 @@ def StrongNeck.ofParabolic {eps : ℝ} {x : M}
     have hright : parabolicBackward tau A (parabolicTime tau A s) = s :=
       parabolicBackward_time hA.ne'
     have hmem : parabolicBackward tau A r ∈ Icc
-        (s - ((parabolicSolution S tau A hA htau).scalar s x)⁻¹) s := by
+        (s - ((parabolicSolution S tau A hA).scalar s x)⁻¹) s := by
       rw [parabolicSolution_scalar]
       exact ⟨hleft ▸ hmono hr.1, hright ▸ hmono hr.2⟩
     have hh := nk.time_domain hmem
     change parabolicTime tau A (parabolicBackward tau A r) ∈ D.carrier at hh
     simpa only [parabolicTime_back hA.ne'] using hh
-  · have hmetric : rescaledMetric (parabolicSolution S tau A hA htau) s
-        ((parabolicSolution S tau A hA htau).scalar s x) nk.Q_pos =
+  · have hmetric : rescaledMetric (parabolicSolution S tau A hA) s
+        ((parabolicSolution S tau A hA).scalar s x) nk.Q_pos =
         rescaledMetric S (parabolicTime tau A s)
           (S.scalar (parabolicTime tau A s) x) hscalar := by
       calc
-        _ = rescaledMetric (parabolicSolution S tau A hA htau) s
+        _ = rescaledMetric (parabolicSolution S tau A hA) s
             (A⁻¹ * S.scalar (parabolicTime tau A s) x)
             (mul_pos (inv_pos.mpr hA) hscalar) := by
           congr 1
-          exact congrFun (congrFun (parabolicSolution_scalar S tau A hA htau) s) x
-        _ = _ := rescaledMetric_paraSolution S tau A hA htau s
+          exact congrFun (congrFun (parabolicSolution_scalar S tau A hA) s) x
+        _ = _ := rescaledMetric_paraSolution S tau A hA s
           (S.scalar (parabolicTime tau A s) x) hscalar
     rw [← hmetric]
     exact nk.comparison
 
 @[simp] theorem StrongNeck.parabolic_map {eps : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
-    (nk : StrongNeck S eps x (parabolicTime tau A s)) :
+    (nk : StrongNeck S D eps x (parabolicTime tau A s)) :
     (nk.parabolic tau A hA htau s).map = nk.map := rfl
 
 @[simp] theorem StrongNeck.ofParabolic_map {eps : ℝ} {x : M}
     (tau A : ℝ) (hA : 0 < A) (htau : tau ∈ D.carrier) (s : ℝ)
-    (nk : StrongNeck (parabolicSolution S tau A hA htau) eps x s) :
+    (nk : StrongNeck (parabolicSolution S tau A hA) (DifferentialGeometry.RicciFlow.parabolicInterval D tau A htau) eps x s) :
     (nk.ofParabolic tau A hA htau s).map = nk.map := rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

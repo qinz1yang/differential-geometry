@@ -43,18 +43,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a T : ℝ} (ha : a < 0) (hT : 0 < T)
     (hcarrier : Icc a T ⊆ D.carrier) (hregular : Ioo a T ⊆ D.regular)
     (hdim : Module.finrank ℝ E = 3)
     (hR : ∀ t ∈ Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    let rank := fun t x => Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+    let rank := fun t x => Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
     (∀ t ∈ Ioc 0 T, ∀ x y, rank t x = rank t y) ∧
     (∀ x, MonotoneOn (fun t => rank t x) (Ioc 0 T)) ∧
     (∀ t ∈ Ioc 0 T, ∀ x, ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t,
@@ -68,7 +68,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     exists_uhlenbeckFrame_contMDiffOn_closed S hS ha hT hcarrier hregular basisAt
   obtain ⟨U, -, -, hU, hode, hmetric⟩ :=
     exists_uhlenbeck_isometry_eq_endomorphism_on_Icc S hT basisAt ι hι₀ hframe hgram hι
-  let h := S.family.metric 0
+  let h := S.metric 0
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨h.toRiemannianMetric⟩
   let sourceNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal

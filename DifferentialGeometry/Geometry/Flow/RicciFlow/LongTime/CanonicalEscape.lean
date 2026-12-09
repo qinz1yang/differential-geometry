@@ -38,7 +38,7 @@ private theorem canonical_endpoint_ball_subset {P : OrientedThreeStage.{u}}
     {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
     (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
       Rad, y.val ∈ U) :
-    riemannianBallOf (A.flow.base.metric s) x.val r ⊆ U := by
+    riemannianBallOf (A.flow.metric s) x.val r ⊆ U := by
   intro w hw
   have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
     change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
@@ -48,10 +48,10 @@ private theorem canonical_endpoint_ball_subset {P : OrientedThreeStage.{u}}
   change riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
     ⟨w, hmem⟩ < ENNReal.ofReal Rad
   rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric]
-  have hw' : riemannianEDistOf (A.flow.base.metric s) x.val w < ENNReal.ofReal r := hw
+  have hw' : riemannianEDistOf (A.flow.metric s) x.val w < ENNReal.ofReal r := hw
   have hsq : ENNReal.ofReal (Real.sqrt Q) ≠ 0 :=
     (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hQ)).ne'
-  calc ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.base.metric s) x.val w
+  calc ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.metric s) x.val w
       < ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal r := by
         have h := ENNReal.mul_lt_mul_left hsq ENNReal.ofReal_ne_top hw'
         rwa [mul_comm, mul_comm (ENNReal.ofReal r)] at h
@@ -65,7 +65,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       ((H i).time (Fin.last (H i).eventCount)) (time i)) :
     let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl;
     let L := fun i => (A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount));
-    ∀ (_ : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    ∀ (_ : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount)),
     ∀ (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ), (∀ i, 0 < q i) →
     ∀ (U : ∀ i, Set ((H i).stage (Fin.last (H i).eventCount)).Carrier),
@@ -89,7 +89,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       a i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential (G i).flow t y v| ≤
           Cgrad * (G i).flow.scalar t y * Real.sqrt ((G i).flow.scalar t y) *
-            Real.sqrt (((G i).flow.base.metric t).inner y v v)) →
+            Real.sqrt (((G i).flow.metric t).inner y v v)) →
     ∀ (x : ∀ i, (G i).terminalRegularOpen) (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val),
     (∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val) →
     ∀ β : ℝ, 0 < β →
@@ -121,10 +121,10 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
     ∀ ε C1 C2 : ℝ,
     (∀ᶠ i in atTop,
       ∃ W : Geometry.Neck.SpatialCanonicalWitness
-          ((A i).flow.base.metric (time i)) ε C1 C2 (x i).val,
+          ((A i).flow.metric (time i)) ε C1 C2 (x i).val,
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x i).val,
-          C2 * metricScalarAt ((A i).flow.base.metric (time i)) y <
-            metricScalarAt ((A i).flow.base.metric (time i)) (x i).val) →
+          C2 * metricScalarAt ((A i).flow.metric (time i)) y <
+            metricScalarAt ((A i).flow.metric (time i)) (x i).val) →
     ∃ (rho : ℝ), 0 < rho ∧ rho + 2 ≤ Rad ∧ ∃ (ind : ℕ → ℕ), StrictMono ind ∧
       ∃ z : ∀ i, (G (ind i)).terminalRegularOpen,
       let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
@@ -170,7 +170,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
   have hQpos : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val :=
     fun i => zero_lt_one.trans_le (hQ i)
   obtain ⟨R₀, hR₀, hR₀Rad, hfail₀⟩ := hfailure
-  have hUt : ∀ i, ∀ᶠ t in 𝓝[<] time i, riemannianBallOf ((G i).flow.base.metric t) (x i).val
+  have hUt : ∀ i, ∀ᶠ t in 𝓝[<] time i, riemannianBallOf ((G i).flow.metric t) (x i).val
       (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val))) ⊆ U i := by
     intro i

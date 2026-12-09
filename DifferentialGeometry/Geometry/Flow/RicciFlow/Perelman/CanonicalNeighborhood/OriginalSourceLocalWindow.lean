@@ -30,16 +30,16 @@ theorem RealizedFiniteHorn.exists_rescaled_local_window_threshold
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  |metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n)) /
+                  |metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n)) /
                     metricScalarAt H.metric (x n) - 1| < 1 / ((n : ℝ) + 2) ∧
                   ∀ hzero : (0 : ℝ) ∈ (X.interval (H.subseq j)).carrier,
                     let S := parabolicSolution (X.term (H.subseq j)).S 0
-                      (metricScalarAt H.metric (x n)) (zero_lt_one.trans_le (hQ n)) hzero
+                      (metricScalarAt H.metric (x n)) (zero_lt_one.trans_le (hQ n))
                     Icc (-(c / 3)) 0 ⊆
                       (parabolicInterval (X.interval (H.subseq j)) 0
                         (metricScalarAt H.metric (x n)) hzero).carrier ∧
                     ∀ y : (X.term (H.subseq j)).M, ∀ t ∈ Icc (-(c / 3)) 0,
-                      y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
+                      y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
                       Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
@@ -62,16 +62,16 @@ theorem RealizedFiniteHorn.exists_rescaled_local_window_threshold
   have habs : |(X.term (H.subseq j)).S.scalar 0 (H.maps j (x n))| ≤
       2 * metricScalarAt H.metric (x n) := by
     have h := abs_lt.mp (hclose.trans_le herr)
-    have hlo : 0 < metricScalarAt ((X.term (H.subseq j)).S.base.metric 0)
+    have hlo : 0 < metricScalarAt ((X.term (H.subseq j)).S.metric 0)
         (H.maps j (x n)) := by
-      have hdiv : 0 < metricScalarAt ((X.term (H.subseq j)).S.base.metric 0)
+      have hdiv : 0 < metricScalarAt ((X.term (H.subseq j)).S.metric 0)
           (H.maps j (x n)) / metricScalarAt H.metric (x n) := by linarith [h.1]
       exact (div_pos_iff.mp hdiv).resolve_right (by intro h'; linarith [h'.2]) |>.1
-    have hhi : metricScalarAt ((X.term (H.subseq j)).S.base.metric 0)
+    have hhi : metricScalarAt ((X.term (H.subseq j)).S.metric 0)
         (H.maps j (x n)) ≤ 2 * metricScalarAt H.metric (x n) := by
       rw [← div_le_iff₀ hq]
       linarith [h.2]
-    change |metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n))| ≤ _
+    change |metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n))| ≤ _
     rw [abs_of_pos hlo]
     exact hhi
   exact hprop (H.subseq j)
@@ -87,18 +87,17 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M)
-                    (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                    IsSolutionOn S ∧
-                    (∀ t, S.base.metric t =
+                  ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
+                    IsSolutionOn S (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
+                    (∀ t, S.metric t =
                       scaleMetric (metricScalarAt H.metric (x n))
                         (zero_lt_one.trans_le (hQ n))
-                        ((X.term (H.subseq j)).S.base.metric
+                        ((X.term (H.subseq j)).S.metric
                           (t / metricScalarAt H.metric (x n)))) ∧
-                    (∀ t ∈ Icc (-(c / 6)) 0, RiemannianMetricComplete (S.base.metric t)) ∧
+                    (∀ t ∈ Icc (-(c / 6)) 0, RiemannianMetricComplete (S.metric t)) ∧
                     |S.scalar 0 (H.maps j (x n)) - 1| < 1 / ((n : ℝ) + 2) ∧
                     ∀ y : (X.term (H.subseq j)).M, ∀ t ∈ Icc (-(c / 6)) 0,
-                      y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
+                      y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
                       Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1) := by
@@ -115,7 +114,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
   have hzero : (0 : ℝ) ∈ (X.interval (H.subseq j)).carrier := by
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (H.subseq j)], le_rfl⟩
-  let P := parabolicSolution (X.term (H.subseq j)).S 0 q hq hzero
+  let P := parabolicSolution (X.term (H.subseq j)).S 0 q hq
   let D := RealTimeInterval.closed (-(c / 6)) 0 (by linarith : -(c / 6) ≤ 0)
   obtain ⟨hcenter, hlocal⟩ := hthreshold n j hj
   obtain ⟨hwindow, hcurv⟩ := hlocal hzero
@@ -134,25 +133,24 @@ theorem RealizedFiniteHorn.exists_original_source_local_solutions
     have htleft : -(c / 6) < t := ht.1
     have hlt : -(c / 3) / q < t / q := (div_lt_div_iff_of_pos_right hq).mpr (by linarith)
     exact ⟨hleft.1.trans_lt hlt, div_neg_of_neg_of_pos ht.2 hq⟩
-  refine ⟨P.timeRestrict D, isSolutionOn_timeRestrict
+  refine ⟨P, isSolutionOn_timeRestrict
     (parabolicSolution_isSolutionOn _ (X.term (H.subseq j)).isSolution 0 q hq hzero)
       hcarrier hreg, ?_, ?_, ?_, ?_⟩
   · intro t
-    change scaleMetric q hq ((X.term (H.subseq j)).S.base.metric (0 + t / q)) = _
+    change scaleMetric q hq ((X.term (H.subseq j)).S.metric (0 + t / q)) = _
     rw [zero_add]
   · intro t ht
     have htcarrier := hcarrier ht
     change parabolicTime 0 q t ∈ (X.interval (H.subseq j)).carrier at htcarrier
     have hcomplete : RiemannianMetricComplete
-        ((X.term (H.subseq j)).S.base.metric (parabolicTime 0 q t)) :=
+        ((X.term (H.subseq j)).S.metric (parabolicTime 0 q t)) :=
       ⟨MetricComplete.complete ((X.term (H.subseq j)).atTime (parabolicTime 0 q t))
         (X.complete (H.subseq j) (parabolicTime 0 q t) htcarrier)⟩
     exact hcomplete.scaleMetric q hq
-  · change |P.scalar 0 (H.maps j (x n)) - 1| < _
-    rw [parabolicSolution_scalar]
+  · rw [parabolicSolution_scalar]
     change |q⁻¹ * (X.term (H.subseq j)).S.scalar (parabolicTime 0 q 0) (H.maps j (x n)) - 1| < _
     rw [parabolicTime_zero]
-    change |q⁻¹ * metricScalarAt ((X.term (H.subseq j)).S.base.metric 0) (H.maps j (x n)) - 1| < _
+    change |q⁻¹ * metricScalarAt ((X.term (H.subseq j)).S.metric 0) (H.maps j (x n)) - 1| < _
     simpa only [q, div_eq_inv_mul] using hcenter
   · intro y t ht hy
     exact hcurv y t ⟨by linarith [ht.1], ht.2⟩ hy

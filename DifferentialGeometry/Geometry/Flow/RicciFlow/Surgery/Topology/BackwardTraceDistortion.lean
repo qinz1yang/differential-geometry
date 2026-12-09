@@ -135,9 +135,8 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp
           ← K.stageMetric_castSucc_apply]
         exact heq.symm.le.trans hb
     have hcomp := (metric_inner_exp_bounds_of_curvature_bound
-      ({ base := { metric := F } } : SolutionOn (I := ThreeModel)
-        (M := K.backwardSurvivorDomain first last hlt.le)
-        (RealTimeInterval.closed (K.time first) (K.time last) (K.time_strictMono hlt).le))
+      ({ metric := F } : SolutionFamily (I := ThreeModel)
+        (M := K.backwardSurvivorDomain first last hlt.le))
       hsol (a := K.time first) (b := K.time last) (fun r hr => hr) (fun r hr => hr) x hRm
       (s := K.time first) (t := K.time last) ⟨le_rfl, (K.time_strictMono hlt).le⟩
       ⟨(K.time_strictMono hlt).le, le_rfl⟩ w).2
@@ -645,7 +644,7 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint {p : CutoffParame
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v))
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v))
     {Dstar : ℝ} (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 16 * c ^ 2 ≤ θcap)
     (hwin : 2 * StandardCap.transitionEnd +

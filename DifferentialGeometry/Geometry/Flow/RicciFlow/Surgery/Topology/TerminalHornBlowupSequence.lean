@@ -67,7 +67,7 @@ universe u
 theorem riemannianEDistOf_extendAt_stageAt_eq (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (y z : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -76,7 +76,7 @@ theorem riemannianEDistOf_extendAt_stageAt_eq (H : RetainedCoreHistory.{u})
     riemannianEDistOf ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) yh zh =
-      riemannianEDistOf (G.flow.base.metric t) y z ∧
+      riemannianEDistOf (G.flow.metric t) y z ∧
     metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) yh =
@@ -86,7 +86,7 @@ theorem riemannianEDistOf_extendAt_stageAt_eq (H : RetainedCoreHistory.{u})
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       (H.extendAtTime hend G hG hat hts) hat.le
   have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      (H.extendAtTime hend G hG hat hts) = G.flow.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
   revert yh zh
@@ -105,7 +105,7 @@ theorem riemannianEDistOf_extendAt_stageAt_eq (H : RetainedCoreHistory.{u})
 theorem exists_heq_extendAt_stageAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (y : (H.stage (Fin.last H.eventCount)).Carrier) :
@@ -164,7 +164,7 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_staggered_supply
             ((H n).time ((H n).toHistory.activeStage v)) s),
           (v : ℝ) < s ∧
           (∀ τ ∈ Icc ((H n).time ((H n).toHistory.activeStage v)) (v : ℝ),
-            G.flow.base.metric τ =
+            G.flow.metric τ =
               (H n).toHistory.stageMetric ((H n).toHistory.activeStage v) τ) ∧
           (H n).StronglyCanonicalBefore ((H n).toHistory.activeStage v) G ε ε₁ C1 C2 (qcan n) s)
     {Qup : ℝ}
@@ -377,7 +377,7 @@ theorem exists_eventually_isTracedRegion_of_forall_neckAlternative_at_top
           ((H n).time ((H n).toHistory.activeStage (t n))) s),
         (t n : ℝ) < s ∧
         (∀ τ ∈ Icc ((H n).time ((H n).toHistory.activeStage (t n))) (t n : ℝ),
-          G.flow.base.metric τ =
+          G.flow.metric τ =
             (H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) τ) ∧
         (H n).StronglyCanonicalBefore ((H n).toHistory.activeStage (t n)) G ε ε₁ C1 C2 (qcan n) s)
     (hball : ∀ A : ℝ, 0 < A → ∃ Qlow Qup : ℝ, 0 < Qlow ∧ ∀ᶠ n in atTop,
@@ -474,7 +474,7 @@ universe u
 theorem extendAt_traced_limit_inputs (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {τ : ℝ}
     (hat : H.time (Fin.last H.eventCount) < τ) (hτs : τ < s)
     {κ ε ε₁ C1 C2 qcan : ℝ} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
@@ -830,7 +830,7 @@ theorem exists_tolerance_false_of_deep_horn_sequence :
       (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) {s τ : ℕ → ℝ}
       (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
         ((H n).time (Fin.last (H n).eventCount)) (s n))
-      (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+      (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount))
       (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < τ n) (hτs : ∀ n, τ n < s n)
       (y : ∀ n, (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.stageAt
@@ -999,7 +999,7 @@ theorem exists_tolerance_false_of_deep_horn_sequence :
         (∀ τ' ∈ Icc (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).time
             (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.activeStage v))
             (v : ℝ),
-          G'.flow.base.metric τ' =
+          G'.flow.metric τ' =
             ((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.stageMetric
               (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.activeStage v)
               τ') ∧
@@ -1140,7 +1140,7 @@ universe u
 variable (H : RetainedCoreHistory.{u})
   (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
   (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-  (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount)) {τ : ℝ}
   (hat : H.time (Fin.last H.eventCount) < τ) (hτs : τ < s) (x : G.terminalRegularOpen)
   (y : ((H.extendAt hend G hG hat hτs).toHistory.stageAt
@@ -1167,17 +1167,17 @@ theorem extendAt_scalar_lower_on_ball_of_gradientBoundBefore {Cgrad : ℝ≥0} {
   rw [inv_mul_eq_div]
   exact OrientedThreeStage.IncomingSlab.quarter_scalar_le_on_closedBall_of_gradientBoundBefore
     hgrad ⟨hat, hτs⟩ hq hA x.val hqR z
-    (show riemannianEDistOf (G.flow.base.metric τ) x.val z < _ from hz).le
+    (show riemannianEDistOf (G.flow.metric τ) x.val z < _ from hz).le
 
 theorem extendAt_scalar_upper_on_ball (L : G.TerminalLimitMetric) {r Q A : ℝ} (hr : 0 < r)
     (hQ : 1 ≤ Q)
     (hL : ∀ w : G.terminalRegularOpen,
       riemannianEDistOf L.metric x w < ENNReal.ofReal (2 * r) →
       metricScalarAt L.metric w ≤ Q * metricScalarAt L.metric x)
-    (hsub : riemannianBallOf (G.flow.base.metric τ) x.val (16 * r / 17) ⊆
+    (hsub : riemannianBallOf (G.flow.metric τ) x.val (16 * r / 17) ⊆
       Subtype.val '' riemannianClosedBallOf L.metric x r)
     (hclose : ∀ w ∈ riemannianClosedBallOf L.metric x r,
-      |metricScalarAt (G.flow.base.metric τ) w.val - metricScalarAt L.metric w| <
+      |metricScalarAt (G.flow.metric τ) w.val - metricScalarAt L.metric w| <
         metricScalarAt L.metric x)
     (hrad : A / Real.sqrt (G.flow.scalar τ x.val) ≤ 16 * r / 17)
     (hlow : metricScalarAt L.metric x / 2 ≤ G.flow.scalar τ x.val) :
@@ -1203,12 +1203,12 @@ theorem extendAt_scalar_upper_on_ball (L : G.TerminalLimitMetric) {r Q A : ℝ} 
     _ = 2 * (Q + 1) * G.flow.scalar τ x.val := by ring
 
 theorem extendAt_neck_alternative_on_ball (L : G.TerminalLimitMetric) {r A c ε C1 C2 : ℝ}
-    (hsub : riemannianBallOf (G.flow.base.metric τ) x.val (16 * r / 17) ⊆
+    (hsub : riemannianBallOf (G.flow.metric τ) x.val (16 * r / 17) ⊆
       Subtype.val '' riemannianClosedBallOf L.metric x r)
     (hwit : ∀ w ∈ riemannianClosedBallOf L.metric x r,
-      ∀ W : SpatialCanonicalWitness (G.flow.base.metric τ) ε C1 C2 w.val,
+      ∀ W : SpatialCanonicalWitness (G.flow.metric τ) ε C1 C2 w.val,
         W.capTubeHasNeckChart ε →
-          ∃ neck : SpatialLocalNeck (G.flow.base.metric τ) ε w.val W.domain.carrier,
+          ∃ neck : SpatialLocalNeck (G.flow.metric τ) ε w.val W.domain.carrier,
             W.alternative = SpatialCanonicalAlternative.neck neck)
     (hrad : A / Real.sqrt (G.flow.scalar τ x.val) ≤ 16 * r / 17) :
     ∀ z ∈ riemannianBallOf ((H.extendAt hend G hG hat hτs).toHistory.stageMetric
@@ -1236,7 +1236,7 @@ theorem extendAt_neck_alternative_on_ball (L : G.TerminalLimitMetric) {r A c ε 
 theorem extendAt_exists_separating_sets {R : ℝ}
     (S V W : Set (H.stage (Fin.last H.eventCount)).Carrier) (hV : IsOpen V) (hW : IsOpen W)
     (hVW : Disjoint V W)
-    (hS : ∀ z ∈ S, riemannianEDistOf (G.flow.base.metric τ) x.val z ≤
+    (hS : ∀ z ∈ S, riemannianEDistOf (G.flow.metric τ) x.val z ≤
       ENNReal.ofReal (7 / Real.sqrt R)) :
     ∃ S' V' W' : Set ((H.extendAt hend G hG hat hτs).toHistory.stageAt
         (H.extendAtTime hend G hG hat hτs)).Carrier,
@@ -1246,14 +1246,14 @@ theorem extendAt_exists_separating_sets {R : ℝ}
             (H.extendAtTime hend G hG hat hτs)) (H.extendAtTime hend G hG hat hτs)) y z ≤
         ENNReal.ofReal (7 / Real.sqrt R)) ∧
       ∀ A : ℝ,
-        (riemannianClosedBallOf (G.flow.base.metric τ) x.val (3 * A / Real.sqrt R) \ S ⊆
+        (riemannianClosedBallOf (G.flow.metric τ) x.val (3 * A / Real.sqrt R) \ S ⊆
             V ∪ W ∧
           ∃ p ∈ V, ∃ q ∈ W,
-            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.base.metric τ) x.val p ∧
-            riemannianEDistOf (G.flow.base.metric τ) x.val p <
+            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.metric τ) x.val p ∧
+            riemannianEDistOf (G.flow.metric τ) x.val p <
               ENNReal.ofReal (3 * A / Real.sqrt R) ∧
-            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.base.metric τ) x.val q ∧
-            riemannianEDistOf (G.flow.base.metric τ) x.val q <
+            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.metric τ) x.val q ∧
+            riemannianEDistOf (G.flow.metric τ) x.val q <
               ENNReal.ofReal (3 * A / Real.sqrt R)) →
         riemannianClosedBallOf ((H.extendAt hend G hG hat hτs).toHistory.stageMetric
             ((H.extendAt hend G hG hat hτs).toHistory.activeStage
@@ -1280,14 +1280,14 @@ theorem extendAt_exists_separating_sets {R : ℝ}
       IsOpen V' ∧ IsOpen W' ∧ Disjoint V' W' ∧
       (∀ z ∈ S', riemannianEDistOf g yh z ≤ ENNReal.ofReal (7 / Real.sqrt R)) ∧
       ∀ A : ℝ,
-        (riemannianClosedBallOf (G.flow.base.metric τ) x.val (3 * A / Real.sqrt R) \ S ⊆
+        (riemannianClosedBallOf (G.flow.metric τ) x.val (3 * A / Real.sqrt R) \ S ⊆
             V ∪ W ∧
           ∃ p ∈ V, ∃ q ∈ W,
-            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.base.metric τ) x.val p ∧
-            riemannianEDistOf (G.flow.base.metric τ) x.val p <
+            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.metric τ) x.val p ∧
+            riemannianEDistOf (G.flow.metric τ) x.val p <
               ENNReal.ofReal (3 * A / Real.sqrt R) ∧
-            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.base.metric τ) x.val q ∧
-            riemannianEDistOf (G.flow.base.metric τ) x.val q <
+            ENNReal.ofReal (A / Real.sqrt R) ≤ riemannianEDistOf (G.flow.metric τ) x.val q ∧
+            riemannianEDistOf (G.flow.metric τ) x.val q <
               ENNReal.ofReal (3 * A / Real.sqrt R)) →
         riemannianClosedBallOf g yh (3 * A / Real.sqrt R) \ S' ⊆ V' ∪ W' ∧
         ∃ p ∈ V', ∃ q ∈ W',
@@ -1298,7 +1298,7 @@ theorem extendAt_exists_separating_sets {R : ℝ}
     x.val y hy).mpr ⟨S, V, W, hV, hW, hVW, hS, fun _ h => h⟩
 
 theorem extendAt_not_nonempty_spatialNeck {eps : ℝ}
-    (h : ¬ Nonempty (SpatialNeck (G.flow.base.metric τ) eps x.val)) :
+    (h : ¬ Nonempty (SpatialNeck (G.flow.metric τ) eps x.val)) :
     ¬ Nonempty (SpatialNeck ((H.extendAt hend G hG hat hτs).toHistory.stageMetric
         ((H.extendAt hend G hG hat hτs).toHistory.activeStage
           (H.extendAtTime hend G hG hat hτs)) (H.extendAtTime hend G hG hat hτs)) eps y) :=
@@ -1354,7 +1354,7 @@ theorem exists_tolerance_false_of_deep_horn_slices :
     ∀ {s : ℕ → ℝ} (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
         ((H n).time (Fin.last (H n).eventCount)) (s n))
       (L : ∀ n, (G n).TerminalLimitMetric)
-      (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+      (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount)),
       (∀ n, a ≤ s n) →
       (∀ n, (G n).DerivativeBoundBefore Ctime qcan (s n)) →
@@ -1370,44 +1370,44 @@ theorem exists_tolerance_false_of_deep_horn_slices :
     ∀ (τ Q : ℕ → ℝ) (S V W : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier),
       (∀ n, τ n ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (s n)) →
       (∀ m, 1 ≤ Q m) →
-      (∀ n, ¬ Nonempty (SpatialNeck ((G n).flow.base.metric (τ n)) eps (x n).val)) →
+      (∀ n, ¬ Nonempty (SpatialNeck ((G n).flow.metric (τ n)) eps (x n).val)) →
       (∀ n, |(G n).flow.scalar (τ n) (x n).val - metricScalarAt (L n).metric (x n)| ≤
         metricScalarAt (L n).metric (x n) / 2) →
       (∀ n, (s n - τ n) * metricScalarAt (L n).metric (x n) ≤ 1 / ((n : ℝ) + 1)) →
       (∀ n, IsOpen (V n)) → (∀ n, IsOpen (W n)) → (∀ n, Disjoint (V n) (W n)) →
-      (∀ n, ∀ z ∈ S n, riemannianEDistOf ((G n).flow.base.metric (τ n)) (x n).val z ≤
+      (∀ n, ∀ z ∈ S n, riemannianEDistOf ((G n).flow.metric (τ n)) (x n).val z ≤
         ENNReal.ofReal (7 / Real.sqrt ((G n).flow.scalar (τ n) (x n).val))) →
       (∀ m : ℕ, ∀ᶠ n in atTop,
-        riemannianClosedBallOf ((G n).flow.base.metric (τ n)) (x n).val
+        riemannianClosedBallOf ((G n).flow.metric (τ n)) (x n).val
             (3 * ((m : ℝ) + 1) / Real.sqrt ((G n).flow.scalar (τ n) (x n).val)) \ S n ⊆
           V n ∪ W n ∧
         ∃ p ∈ V n, ∃ q ∈ W n,
           ENNReal.ofReal (((m : ℝ) + 1) / Real.sqrt ((G n).flow.scalar (τ n) (x n).val)) ≤
-            riemannianEDistOf ((G n).flow.base.metric (τ n)) (x n).val p ∧
-          riemannianEDistOf ((G n).flow.base.metric (τ n)) (x n).val p <
+            riemannianEDistOf ((G n).flow.metric (τ n)) (x n).val p ∧
+          riemannianEDistOf ((G n).flow.metric (τ n)) (x n).val p <
             ENNReal.ofReal (3 * ((m : ℝ) + 1) / Real.sqrt ((G n).flow.scalar (τ n) (x n).val)) ∧
           ENNReal.ofReal (((m : ℝ) + 1) / Real.sqrt ((G n).flow.scalar (τ n) (x n).val)) ≤
-            riemannianEDistOf ((G n).flow.base.metric (τ n)) (x n).val q ∧
-          riemannianEDistOf ((G n).flow.base.metric (τ n)) (x n).val q <
+            riemannianEDistOf ((G n).flow.metric (τ n)) (x n).val q ∧
+          riemannianEDistOf ((G n).flow.metric (τ n)) (x n).val q <
             ENNReal.ofReal (3 * ((m : ℝ) + 1) /
               Real.sqrt ((G n).flow.scalar (τ n) (x n).val))) →
       (∀ m : ℕ, ∀ᶠ n in atTop,
         (∀ w : (G n).terminalRegularOpen, riemannianEDistOf (L n).metric (x n) w <
           ENNReal.ofReal (8 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) →
           metricScalarAt (L n).metric w ≤ Q m * metricScalarAt (L n).metric (x n)) ∧
-        riemannianBallOf ((G n).flow.base.metric (τ n)) (x n).val
+        riemannianBallOf ((G n).flow.metric (τ n)) (x n).val
             (16 * (3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17) ⊆
           Subtype.val '' riemannianClosedBallOf (L n).metric (x n)
             (3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) ∧
         ∀ w ∈ riemannianClosedBallOf (L n).metric (x n)
             (3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))),
-          |metricScalarAt ((G n).flow.base.metric (τ n)) w.val - metricScalarAt (L n).metric w| <
+          |metricScalarAt ((G n).flow.metric (τ n)) w.val - metricScalarAt (L n).metric w| <
             metricScalarAt (L n).metric (x n)) →
       (∀ m : ℕ, ∀ᶠ n in atTop, ∀ w ∈ riemannianClosedBallOf (L n).metric (x n)
           (3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))),
-        ∀ W : SpatialCanonicalWitness ((G n).flow.base.metric (τ n)) ε C1 C2 w.val,
+        ∀ W : SpatialCanonicalWitness ((G n).flow.metric (τ n)) ε C1 C2 w.val,
           W.capTubeHasNeckChart ε →
-            ∃ neck : SpatialLocalNeck ((G n).flow.base.metric (τ n)) ε w.val W.domain.carrier,
+            ∃ neck : SpatialLocalNeck ((G n).flow.metric (τ n)) ε w.val W.domain.carrier,
               W.alternative = SpatialCanonicalAlternative.neck neck) → False := by
   obtain ⟨epsW, hepsW, hLemA⟩ := exists_tolerance_false_of_deep_horn_sequence.{u}
   refine ⟨epsW, hepsW, ?_⟩

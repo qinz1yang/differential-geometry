@@ -37,12 +37,12 @@ theorem HalfLineMetricConvergenceData.eventually_metric_comparison
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn co.gInf
-      (fun t => (X.term (phi (co.φ i))).S.base.metric t)
+      (fun t => (X.term (phi (co.φ i))).S.metric t)
       (Phi.map (co.φ i)) K (Icc a b) order eps) := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
-  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
+  let L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
+  have hL : IsSolutionOn L (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   obtain ⟨n, hn⟩ := exists_nat_ge (1 - a)
   have hnb : -(n : ℝ) < 0 := by linarith
   have hslab : Icc (-(n : ℝ) - 1) 0 ⊆ X.D.carrier := by
@@ -124,7 +124,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
     (order : ℕ) (eps : ℝ) (heps : 0 < eps) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn co.gInf
       (fun s => scaleMetric (c i) (hc i)
-        ((X.term (phi (co.φ i))).S.base.metric (s / c i)))
+        ((X.term (phi (co.φ i))).S.metric (s / c i)))
       (Phi.map (co.φ i)) K (Icc (-T) 0) order eps) := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
@@ -141,15 +141,15 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
   have hsrc' : SourceIsSigmaCompact Psi := fun i => hsrc (co.φ i)
   have htgt' : TargetIsSigmaCompact Psi := fun i => htgt (co.φ i)
   obtain ⟨bf'⟩ := nonempty_bumpFamily Psi
-  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := by
+  let L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
+  have hL : IsSolutionOn L ancientTimeInterval := by
     have hsol := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular.symm.subset
     apply isSolutionOn_timeRestrict hsol
     · rw [hcarrier]; exact Subset.rfl
     · rw [hregular]; exact Subset.rfl
-  have hsourceMetric (i : ℕ) (s : ℝ) : (Y.term i).S.base.metric s =
-      scaleMetric (c i) (hc i) ((X.term (phi (co.φ i))).S.base.metric (s / c i)) := by
-    change scaleMetric (c i) (hc i) ((X.term (phi (co.φ i))).S.base.metric
+  have hsourceMetric (i : ℕ) (s : ℝ) : (Y.term i).S.metric s =
+      scaleMetric (c i) (hc i) ((X.term (phi (co.φ i))).S.metric (s / c i)) := by
+    change scaleMetric (c i) (hc i) ((X.term (phi (co.φ i))).S.metric
       (parabolicTime 0 (c i) s)) = _
     rw [parabolicTime, zero_add]
   have hnorm : ∀ Q : Set P.M, IsCompact Q → ∀ r : ℕ, ∀ eta : ℝ, 0 < eta →
@@ -174,7 +174,7 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
       filter_upwards [(hU.inter hV).mem_nhds ⟨hQU hx, hQV hx⟩] with y hy
       intro v w
       rw [hVeq s y hy.2 v w, hsourceMetric]
-      change (c i) * ((X.term (phi (co.φ i))).S.base.metric (s / c i)).inner
+      change (c i) * ((X.term (phi (co.φ i))).S.metric (s / c i)).inner
         (Phi.map (co.φ i) y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map (co.φ i)) y v)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map (co.φ i)) y w) =
           (c i) * (gSeqExt Phi R bf hsrc (co.φ i) (s / c i)).inner y v w
@@ -187,9 +187,9 @@ theorem HalfLineMetricConvergenceData.eventually_parabolicRescale_fixed_metric_c
     (by intro s hs; exact hs.2) (by intro s hs; exact hs.2)
     (by linarith : -T < 0) Subset.rfl R hnorm K hK order eps heps
   filter_upwards [hh] with i hi
-  have heq : (fun s => (Y.term (id i)).S.base.metric s) =
+  have heq : (fun s => (Y.term (id i)).S.metric s) =
       (fun s => scaleMetric (c i) (hc i)
-        ((X.term (phi (co.φ i))).S.base.metric (s / c i))) := funext (hsourceMetric i)
+        ((X.term (phi (co.φ i))).S.metric (s / c i))) := funext (hsourceMetric i)
   rw [heq] at hi
   exact hi
 

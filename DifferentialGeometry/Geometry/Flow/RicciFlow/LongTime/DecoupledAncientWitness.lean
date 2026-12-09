@@ -131,8 +131,7 @@ theorem ancientWitness_decoupled :
       ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (_ : PointedRiemannianConvergenceMaps X P f)
         (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-          ancientTimeInterval)),
+        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
         IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
         PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
@@ -263,7 +262,7 @@ theorem ancientWitness_decoupled :
   have hfun : (fun v => S.scalar v (y m)) =
       fun v => metricScalarAt ((H m).stageMetric ((H m).activeStage (t m)) v) (y m) := by
     funext v
-    change metricScalarAt (S.base.metric v) (y m) = _
+    change metricScalarAt (S.metric v) (y m) = _
     rw [(H m).closedPrefixAt_metric]
   have hSR : S.scalar (t m) (y m) = R m := by
     rw [congrFun hfun (t m)]
@@ -271,7 +270,7 @@ theorem ancientWitness_decoupled :
   have hid : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, (t m : ℝ) + s / R m ∈
       (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier →
       h k m s = scaleMetric (R m) (hR m)
-        ((S.base.metric ((t m : ℝ) + s / R m)).restrictOpen (W k m)) := by
+        ((S.metric ((t m : ℝ) + s / R m)).restrictOpen (W k m)) := by
     intro s hs hsD
     rw [(H m).closedPrefixAt_metric]
     exact hn.2.2.1 s hs (hdom _ hsD)

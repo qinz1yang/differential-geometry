@@ -304,19 +304,19 @@ theorem exists_uniform_terminal_cut_cap_events :
         [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [Nonempty M],
       ∀ (a s : ℝ) (has : a < s)
-        (incoming : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a s has)),
-        IsSolutionOn incoming → ∀ (o : SmoothOrientation I M)
-        (g : SmoothRiemannianMetric I (terminalRegularRegion incoming.base.metric a s)),
-        IsTerminalLimitMetric incoming.base.metric a s g →
+        (incoming : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn incoming (RealTimeInterval.closedOpen a s has) → ∀ (o : SmoothOrientation I M)
+        (g : SmoothRiemannianMetric I (terminalRegularRegion incoming.metric a s)),
+        IsTerminalLimitMetric incoming.metric a s g →
       ∀ {ι : Type z} [Finite ι] (precision : ι → ℝ) (hδ : ∀ i, 0 < precision i),
-        (∀ i, precision i ≤ δ₀) → ∀ (x₀ : ι → (terminalRegularRegion incoming.base.metric a s))
+        (∀ i, precision i ≤ δ₀) → ∀ (x₀ : ι → (terminalRegularRegion incoming.metric a s))
         (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) (m + 6)),
-      let f := fun i => neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-      let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-      let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
+      let f := fun i => neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
+      let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
+      let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
         (R : Set (ConnectedComponents (cutCore f)))
-        (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) (terminalRegularRegion incoming.base.metric a s)),
+        (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) (terminalRegularRegion incoming.metric a s)),
       (Nonempty ι ∨ Nonempty (retainedCore f Rᶜ)) →
       let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
@@ -333,7 +333,7 @@ theorem exists_uniform_terminal_cut_cap_events :
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
           (∀ b : B, StaticInsertionAdditionalProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
-          (gRet = finiteFullPreparedMetric I hδ f hf hdisj hs (terminalRegularRegion incoming.base.metric a s) g R hRet c hc
+          (gRet = finiteFullPreparedMetric I hδ f hf hdisj hs (terminalRegularRegion incoming.metric a s) g R hRet c hc
             x₀ (fun _ => m + 6) d₀ (fun _ => rfl) hrec d hmap hside w ∧
           (∀ (b : B) (q : InsertionQuotient (inv_pos.mpr (d b).precision_pos))
             (v t : TangentSpace (𝓡 3) q),
@@ -355,7 +355,7 @@ theorem exists_uniform_terminal_cut_cap_events :
             (range (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc d)))) ∧
           OrientedFiniteCutCapGeometry I Fact.out transitionEnd_pos hδ f hf hdisj hs
             (fun i => (d₀ i).precision_lt_one) R o ∧
-          FullMetricConclusions I hδ f hf hdisj hs (terminalRegularRegion incoming.base.metric a s) g R hRet c hc
+          FullMetricConclusions I hδ f hf hdisj hs (terminalRegularRegion incoming.metric a s) g R hRet c hc
             x₀ (fun _ => m + 6) d₀ d w C gRet ∧
           (∀ (b : B) (x : StaticWitness.Cap),
             finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b ((w b).data.capMap x) =
@@ -376,14 +376,14 @@ theorem exists_uniform_terminal_cut_cap_events :
     ι _ precision hδ hle x₀ d₀
   dsimp only
   intro hdisj R hRet hnontrivial
-  let f := fun i => neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-  let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-  let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
+  let f := fun i => neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
+  let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
+  let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap (terminalRegularRegion incoming.metric a s) (d₀ i)
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace StaticWitness.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  have h := hprep o (terminalRegularRegion incoming.base.metric a s) g precision hδ hle x₀ d₀
+  have h := hprep o (terminalRegularRegion incoming.metric a s) g precision hδ hle x₀ d₀
     hdisj R hRet hnontrivial
   dsimp only at h
   obtain ⟨hrec, d, hmap, hside, w, hratio, hw, gRet, hOld, hG, hMetric, hCap, hCollar⟩ := h

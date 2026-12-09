@@ -118,8 +118,7 @@ private theorem extended_scalar_chart_fderiv_continuousOn
     ContinuousOn (fun z : ℝ × ThreeSpace =>
       fderiv ℝ (scalarOnE (I := ThreeModel) x (metricScalarAt (L.extendedMetric z.1))) z.2)
       (Icc a s ×ˢ interior (extChartAt ThreeModel x).target) := by
-  let S : SolutionOn (I := ThreeModel) (M := G.terminalRegularOpen)
-      (RealTimeInterval.closed a s G.lt.le) := { base := { metric := L.extendedMetric } }
+  let S : SolutionFamily (I := ThreeModel) (M := G.terminalRegularOpen) := { metric := L.extendedMetric }
   exact S.scalarOnE_spatial_fderiv_continuousOn_of_joint_metric (I := ThreeModel)
     (Icc a s) (L.extendedMetric_jointContMDiffOn le_rfl G.lt) x
 
@@ -166,7 +165,7 @@ private theorem extended_scalar_differential_continuousOn
 theorem TerminalLimitMetric.tendsto_scalar_differential
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen) (v : TangentSpace ThreeModel x) :
     Tendsto (fun t => (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-      (metricScalarAt ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)) x v))
+      (metricScalarAt ((G.flow.metric t).restrictOpen G.terminalRegularOpen)) x v))
       (𝓝[<] s) (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt L.metric) x v)) := by
   have hd := extended_scalar_differential_continuousOn L x v
   have hlim := (hd s ⟨G.lt.le, le_rfl⟩).mono Ioc_subset_Icc_self
@@ -202,7 +201,7 @@ theorem TerminalLimitMetric.scalar_differential_le_of_incoming_bound
       ∀ v : TangentSpace ThreeModel x.val,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (G.flow.scalar t) x.val v)| ≤
           C * G.flow.scalar t x.val * Real.sqrt (G.flow.scalar t x.val) *
-            Real.sqrt ((G.flow.base.metric t).inner x.val v v))
+            Real.sqrt ((G.flow.metric t).inner x.val v v))
     (v : TangentSpace ThreeModel x) :
     |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt L.metric) x v)| ≤
       C * metricScalarAt L.metric x * Real.sqrt (metricScalarAt L.metric x) *
@@ -219,7 +218,7 @@ theorem TerminalLimitMetric.scalar_differential_le_of_incoming_bound
 theorem TerminalLimitMetric.scalar_derivative_bounds_of_canonical_on_time_window
     (L : G.TerminalLimitMetric) {c eps C1 C2 q : ℝ} (hac : a ≤ c) (hcs : c < s)
     (hcanonical : ∀ y : P.Carrier, ∀ t ∈ Ioo c s, q < G.flow.scalar t y →
-      Nonempty (Perelman.CanonicalNeighborhood.CanonicalWitness G.flow eps C1 C2 y t))
+      Nonempty (Perelman.CanonicalNeighborhood.CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 y t))
     (x : G.terminalRegularOpen) (hq : q < metricScalarAt L.metric x) :
     (∀ v : TangentSpace ThreeModel x,
       |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt L.metric) x v)| ≤

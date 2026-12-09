@@ -68,12 +68,13 @@ theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Met
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius)
     (heps : 13000 * (13000 * Hp.epsilon) ≤

@@ -30,13 +30,13 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_rm
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : ℝ} (ht : t ∈ Set.Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
     {x : M} (hx : x ∈ B.setAt t) :
     DifferentialGeometry.Geometry.Curvature.metricScalarAt
-        (I := I) (M := M) (S.base.metric t) x ≤
+        (I := I) (M := M) (S.metric t) x ≤
       (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
         Real.sqrt (1 / B.radius ^ 4) := by
   have hnorm : FlowMetricBall.rmNormSq S t x ≤ 1 / B.radius ^ 4 := by
@@ -44,24 +44,24 @@ theorem scalar_le_of_rm
     simpa only [mul_comm] using hB.2 t ht x hx
   have hscalar :=
     DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-      (I := I) (M := M) (S.base.metric t) x
+      (I := I) (M := M) (S.metric t) x
   have hscalar' :
       |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric t) x| ≤
+          (I := I) (M := M) (S.metric t) x| ≤
         (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
           Real.sqrt (FlowMetricBall.rmNormSq S t x) := by
     change |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-        (I := I) (M := M) (S.base.metric t) x| ≤
+        (I := I) (M := M) (S.metric t) x| ≤
       (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4
+        Real.sqrt (Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
-            (I := I) (M := M) (S.base.metric t) x))
+            (I := I) (M := M) (S.metric t) x))
     exact hscalar
   calc
     DifferentialGeometry.Geometry.Curvature.metricScalarAt
-        (I := I) (M := M) (S.base.metric t) x ≤
+        (I := I) (M := M) (S.metric t) x ≤
         |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric t) x| := le_abs_self _
+          (I := I) (M := M) (S.metric t) x| := le_abs_self _
     _ ≤ (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
         Real.sqrt (FlowMetricBall.rmNormSq S t x) := hscalar'
     _ ≤ (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
@@ -70,7 +70,7 @@ theorem scalar_le_of_rm
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_of_rm
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : ℝ} (ht : t ∈ Set.Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
@@ -78,23 +78,23 @@ theorem scalar_ge_of_rm
     -((Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
         Real.sqrt (1 / B.radius ^ 4)) ≤
       DifferentialGeometry.Geometry.Curvature.metricScalarAt
-        (I := I) (M := M) (S.base.metric t) x := by
+        (I := I) (M := M) (S.metric t) x := by
   have hnorm : FlowMetricBall.rmNormSq S t x ≤ 1 / B.radius ^ 4 := by
     apply (le_div_iff₀ (pow_pos B.radius_pos 4)).2
     simpa only [mul_comm] using hB.2 t ht x hx
   have hscalar :=
     DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-      (I := I) (M := M) (S.base.metric t) x
+      (I := I) (M := M) (S.metric t) x
   have hscalar' :
       |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric t) x| ≤
+          (I := I) (M := M) (S.metric t) x| ≤
         (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
           Real.sqrt (FlowMetricBall.rmNormSq S t x) := by
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04,
       DifferentialGeometry.Geometry.Curvature.metricRm04_apply] using hscalar
   have habs :
       |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric t) x| ≤
+          (I := I) (M := M) (S.metric t) x| ≤
         (Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
           Real.sqrt (1 / B.radius ^ 4) :=
     hscalar'.trans
@@ -103,9 +103,9 @@ theorem scalar_ge_of_rm
     -((Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 *
         Real.sqrt (1 / B.radius ^ 4)) ≤
         -|DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric t) x| := neg_le_neg habs
+          (I := I) (M := M) (S.metric t) x| := neg_le_neg habs
     _ ≤ DifferentialGeometry.Geometry.Curvature.metricScalarAt
-        (I := I) (M := M) (S.base.metric t) x := neg_abs_le _
+        (I := I) (M := M) (S.metric t) x := neg_abs_le _
 
 end
 

@@ -35,13 +35,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent_of_isOpen
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hopenU : IsOpen K.domain.carrier) :
     W.embedding '' K.domain.carrier = connectedComponent x := by
@@ -54,8 +54,8 @@ theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent_of_isO
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hwhole : K.domain.carrier = connectedComponent W.model.basepoint) :
     W.embedding '' K.domain.carrier = connectedComponent x := by
@@ -118,10 +118,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_image_constant_bo
   exact ⟨hC4, hCcurv, hCgrad, hCtime, hCinv2, hCinv4, hCtwo⟩
 
 theorem CanonicalWitness.eventually_neck_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -131,21 +131,21 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
-    (data : LocalNeck L.S eps L.basepoint 0 K.domain.carrier)
+    (data : LocalNeck L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier)
     (hneck : K.alternative = CanonicalAlternative.neck data)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
-      ∃ data' : LocalNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i)) K'.domain.carrier,
+      ∃ data' : LocalNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i)) K'.domain.carrier,
         K'.alternative = CanonicalAlternative.neck data' ∧
         data'.strong.map = data.strong.map.trans
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) := by
@@ -192,9 +192,9 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  have hnk : ∃ nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
+  have hnk : ∃ nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
       nk.map = data.strong.map.trans (Psi i) := by
-    have hh : ∃ nk : StrongNeck (S (phi i)) (2 * alpha) (Psi i L.basepoint) (t (phi i)),
+    have hh : ∃ nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (Psi i L.basepoint) (t (phi i)),
         nk.map = data.strong.map.trans (Psi i) := ⟨nk, hmap⟩
     rwa [hbase] at hh
   obtain ⟨nk, hnkmap⟩ := hnk
@@ -202,13 +202,13 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
     change Psi i '' K.domain.carrier = _
     rw [data.region_eq, StrongNeck.region, hnkmap, image_image]
     rfl
-  let data' : LocalNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i)) U.carrier := {
+  let data' : LocalNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i)) U.carrier := {
     strong := nk
     region_eq := hregion
     boundary_eq := by
       rw [hregion, nk.frontier_region_eq_union_boundary_spheres, ← image_union, ← prod_union]
       rfl }
-  let K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := by positivity
@@ -272,10 +272,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -285,15 +285,15 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
-    (nk : LocalNeck L.S eps L.basepoint 0 K.domain.carrier)
+    (nk : LocalNeck L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier)
     (hnk : K.alternative = CanonicalAlternative.neck nk)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -353,7 +353,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
     change (W (phi i)).embedding (F.map i L.basepoint) = x (phi i)
     have hb : F.map i L.basepoint = (W (phi i)).model.basepoint := F.basepoint_map i
     rw [hb, (W (phi i)).base_map]
-  have hout : ∃ out : LocalNeck (S (phi i)) (2 * alpha) (Psi i L.basepoint)
+  have hout : ∃ out : LocalNeck (S (phi i)) (D (phi i)) (2 * alpha) (Psi i L.basepoint)
       (t (phi i)) (Psi i '' K.domain.carrier),
       out.strong.map = Geometry.Metric.partialDiffeomorphTransMixed nk.strong.map (Psi i) :=
     ⟨nk₀, hmap₀⟩
@@ -363,7 +363,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  let K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := by positivity
@@ -424,17 +424,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem OrderedNeckChain.exists_windowed_transport_tolerance
     {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M] {alpha : ℝ} {V : Set P.M}
-    (chain : OrderedNeckChain P.S (Geometry.Neck.neckModelTolerance alpha) 0 V)
+    (chain : OrderedNeckChain P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) 0 V)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
-        IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
+        IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
-          ∃ necks : ∀ i, StrongNeck S (2 * alpha)
+          ∃ necks : ∀ i, StrongNeck S D (2 * alpha)
               (W.embedding (hmodel.symm ▸ chain.centers i)) t,
             ∀ i, (necks i).map = (hmodel.symm ▸ (chain.necks i).map).trans W.embedding := by
   classical

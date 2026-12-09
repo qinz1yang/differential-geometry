@@ -1432,7 +1432,7 @@ private theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton_
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hAncient.notFlat
     exact ⟨DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let ell : P.M × ℝ → ℝ :=
     fun z => ellC (z.1, ⟨max 1 z.2, (le_max_left (1 : ℝ) z.2)⟩)
   have hagree (y : P.M) (t : ℝ) (ht : 1 ≤ t) :

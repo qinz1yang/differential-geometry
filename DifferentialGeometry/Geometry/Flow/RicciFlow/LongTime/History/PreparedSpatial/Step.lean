@@ -59,10 +59,10 @@ open scoped _root_.Manifold ContDiff
 
 theorem s16d_incomingSlab_heq {P : OrientedThreeStage.{u}} {a e a' e' : ℝ} (ha : a = a')
     (he : e = e') (G : P.IncomingSlab a e) (G' : P.IncomingSlab a' e')
-    (hm : ∀ t, G.flow.base.metric t = G'.flow.base.metric t) : HEq G G' := by
+    (hm : ∀ t, G.flow.metric t = G'.flow.metric t) : HEq G G' := by
   subst ha he
-  rcases G with ⟨lt, ⟨⟨m⟩⟩, eq, sm⟩
-  rcases G' with ⟨lt', ⟨⟨m'⟩⟩, eq', sm'⟩
+  rcases G with ⟨lt, ⟨m⟩, eq, sm⟩
+  rcases G' with ⟨lt', ⟨m'⟩, eq', sm'⟩
   obtain rfl : m = m' := funext hm
   rfl
 
@@ -91,7 +91,7 @@ theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ
       (translateRetainedCoreEvent E (a + c)) := by
   refine s16d_retainedEvent_heq (add_assoc a₀ a c) (add_assoc s₀ a c) rfl rfl HEq.rfl
     (s16d_incomingSlab_heq (add_assoc a₀ a c) (add_assoc s₀ a c) _ _ fun t => ?_) ?_ rfl HEq.rfl
-  · change E.incoming.flow.base.metric (t - c - a) = E.incoming.flow.base.metric (t - (a + c))
+  · change E.incoming.flow.metric (t - c - a) = E.incoming.flow.metric (t - (a + c))
     congr 1
     ring
   · exact (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
@@ -118,7 +118,7 @@ theorem s16d_rawPrefix_initial_heq {X Y : RetainedCoreHistory.{u}} (I : RawIniti
   have key : ∀ {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
       {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}, P' = P → Q' = Q →
       a' = a → s' = s → HEq E' E →
-      HEq (E'.incoming.flow.base.metric a') (E.incoming.flow.base.metric a) := by
+      HEq (E'.incoming.flow.metric a') (E.incoming.flow.metric a) := by
     intro P Q P' Q' a s a' s' E E' hP hQ ha hs hE
     subst hP hQ ha hs
     cases eq_of_heq hE

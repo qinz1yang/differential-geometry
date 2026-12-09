@@ -33,8 +33,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [T2Space M] in
 theorem rm04Var_eq_uhl
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : Real)
     (Rm04 : FourComp M (CoordinateIdx (𝕜 := Real) E))
     (ricciOneUp : MatrixComp M (CoordinateIdx (𝕜 := Real) E))
@@ -57,7 +56,7 @@ theorem rm04Var_eq_uhl
           coordInv (I := I) S x₀ t x₀ p b) = if a = b then 1 else 0)
     (hraise : ∀ a b c d : CoordinateIdx (𝕜 := Real) E,
       DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-          (I := I) (S.family.connection t) x₀ a b c d =
+          (I := I) (S.connection t) x₀ a b c d =
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           coordInv (I := I) S x₀ t x₀ d q * Rm04 t x₀ a b c q)
     (hRup : ∀ a b : CoordinateIdx (𝕜 := Real) E,
@@ -67,7 +66,7 @@ theorem rm04Var_eq_uhl
             ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀ a q)
     (hcomm : RicCommAt
       (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-        (I := I) (S.family.connection t) x₀)
+        (I := I) (S.connection t) x₀)
       (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
       (nabla2Ric t x₀))
     (hin : Rm04LapIn (coordInv (I := I) S x₀ t x₀) (Rm04 t x₀)
@@ -96,7 +95,7 @@ theorem rm04Var_eq_uhl
           (coordInv (I := I) S x₀ t x₀)
           (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
           (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-            (I := I) (S.family.connection t) x₀)
+            (I := I) (S.connection t) x₀)
           (nabla2Ric t x₀) (m 0) (m 1) (m 2) (m 3) := rfl
   rw [hv, hd, hb, hb, hb, hb]
   exact rmVar_eq_uhl
@@ -105,7 +104,7 @@ theorem rm04Var_eq_uhl
     (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
     (ricciOneUp t x₀)
     (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-      (I := I) (S.family.connection t) x₀)
+      (I := I) (S.connection t) x₀)
     (Rm04 t x₀) (nabla2Ric t x₀) (nabla2Rm t x₀)
     hsym hgi hricsym hcon hraise hRup hcomm hin (m 0) (m 1) (m 2) (m 3)
 

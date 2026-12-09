@@ -33,18 +33,18 @@ theorem history_path_slab_estimate (H : ObservedHistory.{u})
     {b : ℝ} (hab : a.val < b) (hbt : b ≤ t.val)
     (G : (H.stage j).IncomingSlab (H.time j) b) (L : G.TerminalLimitMetric)
     (hactive : ∀ v : Icc (0 : ℝ) H.horizon, H.time j ≤ v.val → v.val < b → H.activeStage v = j)
-    (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.base.metric v)
+    (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.metric v)
     (γ : ℝ → G.terminalRegularOpen) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
     (hγ0 : (γ 0).val = Y.point j haj hjt)
     (hlen : metricPathELength L.metric γ 0 1 ≤ ENNReal.ofReal (pathBudget B r t b))
     (hterminal : ∀ z ∈ Icc (0 : ℝ) 1,
       Real.sqrt (normSq0S L.metric (γ z) 4 (metricRm04At L.metric (γ z))) ≤ B) :
     ∀ v ∈ Ico (max a.val (H.time j)) b,
-      metricPathELength (G.flow.base.metric v)
+      metricPathELength (G.flow.metric v)
         ((Subtype.val : G.terminalRegularOpen → (H.stage j).Carrier) ∘ γ) 0 1 ≤
           ENNReal.ofReal (pathBudget B r t v) ∧
       ∀ z ∈ Icc (0 : ℝ) 1,
-        Real.sqrt (normSq0S (G.flow.base.metric v) (γ z).val 4 (G.flow.base.rm04 v (γ z).val)) ≤ B := by
+        Real.sqrt (normSq0S (G.flow.metric v) (γ z).val 4 (G.flow.rm04 v (γ z).val)) ≤ B := by
   let c := max a.val (H.time j)
   have hac : H.time j ≤ c := le_max_right _ _
   have hcb : c < b := max_lt hab G.lt
@@ -52,8 +52,8 @@ theorem history_path_slab_estimate (H : ObservedHistory.{u})
     rw [pathBudget_comp]
     exact (pathBudget_antitone hB hr.le (le_max_left _ _)).trans_lt hroom
   have hlocal : ∀ v ∈ Ico c b,
-      ∀ q ∈ riemannianBallOf (G.flow.base.metric v) (γ 0).val (20 * r),
-        Real.sqrt (normSq0S (G.flow.base.metric v) q 4 (G.flow.base.rm04 v q)) ≤ B := by
+      ∀ q ∈ riemannianBallOf (G.flow.metric v) (γ 0).val (20 * r),
+        Real.sqrt (normSq0S (G.flow.metric v) q 4 (G.flow.rm04 v q)) ≤ B := by
     intro v hv q hq
     have hvj : H.time j ≤ v := hac.trans hv.1
     let v' : Icc (0 : ℝ) H.horizon :=
@@ -73,7 +73,7 @@ theorem history_path_slab_estimate (H : ObservedHistory.{u})
   obtain ⟨hL, hcurv⟩ := hresult v hv
   refine ⟨?_, hcurv⟩
   calc
-    metricPathELength (G.flow.base.metric v) (Subtype.val ∘ γ) 0 1 ≤
+    metricPathELength (G.flow.metric v) (Subtype.val ∘ γ) 0 1 ≤
         ENNReal.ofReal (Real.exp (9 * B * (b - v))) * metricPathELength L.metric γ 0 1 := hL
     _ ≤ ENNReal.ofReal (Real.exp (9 * B * (b - v))) *
         ENNReal.ofReal (pathBudget B r t b) := mul_le_mul' le_rfl hlen

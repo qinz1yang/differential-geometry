@@ -26,11 +26,11 @@ theorem flow_scalar_nonpos_of_defect (K : ObservedHistory.{u}) (i : Fin K.eventC
     {z : (K.stage i.castSucc).Carrier} {a' η : ℝ} (ha' : a' ∈ Ico (K.time i.castSucc) (K.time i.succ))
     (ha0 : 0 < a') (hη : η ≤ 1)
     (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace ThreeModel z,
-      |2 * t * ricciTensor ((K.event i).incoming.flow.base.metric t) z V V +
-          ((K.event i).incoming.flow.base.metric t).inner z V V| ≤
-        η * ((K.event i).incoming.flow.base.metric t).inner z V V) :
+      |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z V V +
+          ((K.event i).incoming.flow.metric t).inner z V V| ≤
+        η * ((K.event i).incoming.flow.metric t).inner z V V) :
     ∀ᶠ t in 𝓝[<] (K.time i.succ),
-      metricScalarAt ((K.event i).incoming.flow.base.metric t) z ≤ 0 := by
+      metricScalarAt ((K.event i).incoming.flow.metric t) z ≤ 0 := by
   filter_upwards [Ico_mem_nhdsLT ha'.2] with t ht
   exact scalar_nonpos_of_quad_defect _ z (lt_of_lt_of_le ha0 ht.1) hη (hdef t ht)
 
@@ -48,9 +48,9 @@ theorem tracked_survives_event_of_good (K : ObservedHistory.{u}) {i : Fin K.even
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
     (hz₀ : TrackedAt K hle J x₀ z₀) (hη : η ≤ 1)
     (hdef : ∀ t ∈ Ico a' (K.time i.succ), ∀ V : TangentSpace ThreeModel z₀,
-      |2 * t * ricciTensor ((K.event i).incoming.flow.base.metric t) z₀ V V +
-          ((K.event i).incoming.flow.base.metric t).inner z₀ V V| ≤
-        η * ((K.event i).incoming.flow.base.metric t).inner z₀ V V) :
+      |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z₀ V V +
+          ((K.event i).incoming.flow.metric t).inner z₀ V V| ≤
+        η * ((K.event i).incoming.flow.metric t).inner z₀ V V) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel
         (K.event i).incoming.terminalRegularOpen (K.stage i.succ).Carrier ∞,
       (∀ x ∈ B, ∀ z, TrackedAt K hle J x z →
@@ -111,10 +111,10 @@ theorem sqrt_normSq_riemann_le_of_ricci_defect {P : OrientedThreeStage.{u}} (g :
 theorem riemannNorm_le_of_defect {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {t η : ℝ} (z : P.Carrier) (ht : 0 < t) (hη : η ≤ 1)
     (hdef : ∀ V : TangentSpace ThreeModel z,
-      |2 * t * ricciTensor (G.flow.base.metric t) z V V + (G.flow.base.metric t).inner z V V| ≤
-        η * (G.flow.base.metric t).inner z V V) :
+      |2 * t * ricciTensor (G.flow.metric t) z V V + (G.flow.metric t).inner z V V| ≤
+        η * (G.flow.metric t).inner z V V) :
     G.riemannNorm t z ≤ 189 / t :=
-  sqrt_normSq_riemann_le_of_ricci_defect (G.flow.base.metric t) z ht hη hdef
+  sqrt_normSq_riemann_le_of_ricci_defect (G.flow.metric t) z ht hη hdef
 
 theorem tracked_survives_event_of_defect (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η : ℝ}
@@ -128,9 +128,9 @@ theorem tracked_survives_event_of_defect (K : ObservedHistory.{u}) {i : Fin K.ev
     (hη : η ≤ 1)
     (hdef : ∀ z ∈ {z | ∃ x ∈ B, TrackedAt K hle J x z}, ∀ t ∈ Ico a' (K.time i.succ),
       ∀ V : TangentSpace ThreeModel z,
-        |2 * t * ricciTensor ((K.event i).incoming.flow.base.metric t) z V V +
-            ((K.event i).incoming.flow.base.metric t).inner z V V| ≤
-          η * ((K.event i).incoming.flow.base.metric t).inner z V V)
+        |2 * t * ricciTensor ((K.event i).incoming.flow.metric t) z V V +
+            ((K.event i).incoming.flow.metric t).inner z V V| ≤
+          η * ((K.event i).incoming.flow.metric t).inner z V V)
     {x₀ : X} (hx₀ : x₀ ∈ B) {z₀ : (K.stage i.castSucc).Carrier}
     (hz₀ : TrackedAt K hle J x₀ z₀) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel

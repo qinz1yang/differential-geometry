@@ -32,7 +32,7 @@ private theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windo
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   let B := (1 + 4323 * eps) * (C2 * (|metricScalarAt L.metric x| + 1))
   obtain ⟨K₀, hK₀, hKreg, d, hd, hcapture⟩ :=
@@ -85,7 +85,7 @@ theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windows
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
@@ -101,9 +101,9 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains_and_neck
     (x : G.terminalRegularOpen) {epsCanonical eps C1 C2 : ℝ} (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.domain.carrier ⊆ Subtype.val '' K ∧
-          ∀ v ∈ W.domain.carrier, ∀ nk : StrongNeck G.flow eps v t,
+          ∀ v ∈ W.domain.carrier, ∀ nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v t,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   obtain ⟨K, hK, d, hd, hcapture⟩ :=
     L.exists_compact_containing_spatial_neck_windows_of_pinching hq hbound hPhi hpinch x heps hC2
@@ -122,11 +122,11 @@ theorem TerminalLimitMetric.exists_compact_containing_cap_neck_windows
     (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.capTubeHasNeckChart eps →
-          ∀ (cap : LocalCap G.flow epsCanonical x.val t W.domain.carrier) (depth),
+          ∀ (cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val t W.domain.carrier) (depth),
             W.alternative = CanonicalAlternative.cap cap depth →
-            ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+            ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
               (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
               W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                 Subtype.val '' K := by
@@ -154,11 +154,11 @@ theorem TerminalLimitMetric.exists_uniform_scalar_comparison_on_cap_neck_windows
     (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∀ eta : ℝ, 0 < eta → ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.capTubeHasNeckChart eps →
-          ∀ (cap : LocalCap G.flow epsCanonical x.val t W.domain.carrier) (depth),
+          ∀ (cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val t W.domain.carrier) (depth),
             W.alternative = CanonicalAlternative.cap cap depth →
-            ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+            ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
               (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
               W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                 Subtype.val '' K ∧
@@ -198,11 +198,11 @@ theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
         ∀ x : G.terminalRegularOpen, q < metricScalarAt L.metric x →
           ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
             ∀ eta : ℝ, 0 < eta → ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-              ∃ W : CanonicalWitness G.flow eps C1 C2 x.val t,
+              ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
                 W.capTubeHasNeckChart eps ∧
-                ∀ (cap : LocalCap G.flow eps x.val t W.domain.carrier) (depth),
+                ∀ (cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier) (depth),
                   W.alternative = CanonicalAlternative.cap cap depth →
-                  ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+                  ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
                     (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
                     W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                       Subtype.val '' K ∧
@@ -261,10 +261,10 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps : ℝ} {U : ℕ → Set P.Carrier}
-    (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (U n))
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (U n))
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
+        Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (hcapture : ∀ᶠ n in atTop, (cap n).core.carrier ⊆ Subtype.val '' K) :
     ∀ᶠ n in atTop,
@@ -282,7 +282,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
   let Q := metricScalarAt L.metric x
   have hQ : 0 < Q := hx
   have hroot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  let gt := (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+  let gt := (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen
   let r : ℝ := 4000 / Real.sqrt Q
   have hr : 0 < r := by dsimp only [r]; positivity
   have hrootn : Real.sqrt (G.flow.scalar (τ n) x.val) ≤ 2 * Real.sqrt Q := by
@@ -294,7 +294,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     apply (div_le_div_iff₀ hroot (Real.sqrt_pos.mpr hRn)).mpr
     nlinarith
   have hcapBall := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-    (G.flow.base.metric (τ n)) (cap n).center_inside
+    (G.flow.metric (τ n)) (cap n).center_inside
     (r := ENNReal.ofReal (10000 / Real.sqrt (G.flow.scalar (τ n) x.val))) (by
       intro y hy
       have hytube : y ∈ (cap n).tube := ((cap n).overlap_eq.symm ▸ hy).2
@@ -303,7 +303,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
       (hy : riemannianEDistOf gt x y < ENNReal.ofReal r) :
       y.val ∈ interior (cap n).core.carrier := by
     apply hcapBall
-    exact ((riemannianEDistOf_le_restrictOpen (G.flow.base.metric (τ n))
+    exact ((riemannianEDistOf_le_restrictOpen (G.flow.metric (τ n))
       G.terminalRegularOpen x y).trans_lt hy).trans_le (ENNReal.ofReal_le_ofReal hrsource)
   have hupper (y : G.terminalRegularOpen)
       (hy : riemannianEDistOf gt x y < ENNReal.ofReal r)
@@ -332,11 +332,11 @@ theorem TerminalLimitMetric.eventually_ball_subset_canonical_cap_core
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps C1 C2 : ℝ}
-    (W : ∀ n, CanonicalWitness G.flow eps C1 C2 x.val (τ n))
-    (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier)
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n))
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y) :
+        Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y) :
     ∀ᶠ n in atTop,
       riemannianBallOf L.metric x (1000 / Real.sqrt (metricScalarAt L.metric x)) ⊆
         Subtype.val ⁻¹' interior (cap n).core.carrier := by

@@ -54,15 +54,15 @@ private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonI
   have hh := hRm (t / Q) ⟨div_nonneg ht.1 hQ.le,
     (div_le_div_iff_of_pos_right hQ).mpr ht.2⟩ x
   have hscale := CheegerGromovCompactness.curvDerivNorm_scaleMetric
-    (G.S.base.metric (t / Q)) Q hQ 0 x
-  have heq : Real.sqrt (normSq0S (H.S.base.metric t) x 4 (H.S.base.rm04 t x)) =
-      Real.sqrt (normSq0S (G.S.base.metric (t / Q)) x 4
-        (metricRm04 (G.S.base.metric (t / Q)) x)) / Q := by
-    rw [show H.S.base.metric t = scaleMetric Q hQ (G.S.base.metric (t / Q)) from rfl]
+    (G.S.metric (t / Q)) Q hQ 0 x
+  have heq : Real.sqrt (normSq0S (H.S.metric t) x 4 (H.S.rm04 t x)) =
+      Real.sqrt (normSq0S (G.S.metric (t / Q)) x 4
+        (metricRm04 (G.S.metric (t / Q)) x)) / Q := by
+    rw [show H.S.metric t = scaleMetric Q hQ (G.S.metric (t / Q)) from rfl]
     convert! hscale using 1
     simp only [pow_zero, mul_one]
     rfl
-  have hn : Real.sqrt (normSq0S (H.S.base.metric t) x 4 (H.S.base.rm04 t x)) ≤
+  have hn : Real.sqrt (normSq0S (H.S.metric t) x 4 (H.S.rm04 t x)) ≤
       Real.sqrt (2 * K ^ 2 + 1) := by
     rw [heq]
     exact (div_le_iff₀ hQ).mpr hh
@@ -75,7 +75,7 @@ private theorem nablaKRm04NormSqIntrinsic_localPullback
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
     [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    {Δ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := Y) Δ)
+    (S : SolutionFamily (I := 𝓡 3) (M := Y))
     (p : X → Y) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (j : ℕ) (t : ℝ) (x : X) :
     nablaKRm04NormSqIntrinsic (S.localPullback p hp) j t x =
@@ -88,9 +88,9 @@ private theorem nablaKRm04NormSqIntrinsic_localPullback
 private theorem nablaKRm04NormSqIntrinsic_eq_of_metric_eq
     {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    {Δ Γ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := X) Δ)
-    (L : SolutionOn (I := 𝓡 3) (M := X) Γ) (j : ℕ) (t : ℝ) (x : X)
-    (hmetric : S.base.metric t = L.base.metric t) :
+    (S : SolutionFamily (I := 𝓡 3) (M := X))
+    (L : SolutionFamily (I := 𝓡 3) (M := X)) (j : ℕ) (t : ℝ) (x : X)
+    (hmetric : S.metric t = L.metric t) :
     nablaKRm04NormSqIntrinsic S j t x = nablaKRm04NormSqIntrinsic L j t x := by
   rw [← curvNormSq_eq, ← curvNormSq_eq, hmetric]
 
@@ -99,26 +99,26 @@ private theorem nablaKRm04NormSqIntrinsic_eq_of_pullback_inner
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
     [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
-    {Δ Γ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := Y) Δ)
-    (L : SolutionOn (I := 𝓡 3) (M := X) Γ)
+    (S : SolutionFamily (I := 𝓡 3) (M := Y))
+    (L : SolutionFamily (I := 𝓡 3) (M := X))
     (p : X → Y) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (t : ℝ) (j : ℕ) (x : X)
     (hmetric : ∀ y (v z : TangentSpace (𝓡 3) y),
-      (L.base.metric t).inner y v z = (S.base.metric t).inner (p y)
+      (L.metric t).inner y v z = (S.metric t).inner (p y)
         (mfderiv (𝓡 3) (𝓡 3) p y v) (mfderiv (𝓡 3) (𝓡 3) p y z)) :
     nablaKRm04NormSqIntrinsic L j t x = nablaKRm04NormSqIntrinsic S j t (p x) := by
-  have heq : L.base.metric t = (S.localPullback p hp).base.metric t := by
+  have heq : L.metric t = (S.localPullback p hp).metric t := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v z
-    exact (hmetric y v z).trans (localPullMetric_inner (S.base.metric t) p hp y v z).symm
+    exact (hmetric y v z).trans (localPullMetric_inner (S.metric t) p hp y v z).symm
   rw [nablaKRm04NormSqIntrinsic_eq_of_metric_eq L (S.localPullback p hp) j t x heq,
     nablaKRm04NormSqIntrinsic_localPullback]
 
 private theorem initial_nablaKRm04NormSqIntrinsic_le_of_metric_bound
     {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    {Δ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := X) Δ)
-    (g₀ : SmoothRiemannianMetric (𝓡 3) X) (hstart : S.base.metric 0 = g₀)
+    (S : SolutionFamily (I := 𝓡 3) (M := X))
+    (g₀ : SmoothRiemannianMetric (𝓡 3) X) (hstart : S.metric 0 = g₀)
     (j : ℕ) (x : X) (C : ℝ)
     (hbound : normSq0S g₀ x (4 + j) (iterCov g₀ 4 (metricRm04 g₀) j x) ≤ C) :
     nablaKRm04NormSqIntrinsic S j 0 x ≤ C := by
@@ -169,7 +169,7 @@ private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivativ
       (∀ x, metricScalarAt gRet x ≤ B * Q) →
       ∃ T : ℝ, τ < T ∧ ∃ H : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
         ∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
-          riemannianEDistOf (H.S.base.metric 0) (F ((w b).data.tip)) x ≤ ENNReal.ofReal (ρ / 8) →
+          riemannianEDistOf (H.S.metric 0) (F ((w b).data.tip)) x ≤ ENNReal.ofReal (ρ / 8) →
           nablaKRm04NormSqIntrinsic H.S k t x ≤ C := by
   classical
   let K := 2 * Real.sqrt 3 * (max B 0 / 2 + max B (Real.exp 4 / P))
@@ -187,9 +187,9 @@ private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivativ
   obtain ⟨T, htime, H, hcurv⟩ :=
     exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonIveyRegion
       gRet hP hQ ha hfixed hscalar
-  have hstart : H.S.base.metric 0 = scaleMetric Q hQ gRet := H.start
+  have hstart : H.S.metric 0 = scaleMetric Q hQ gRet := H.start
   have hinit : ∀ j, 1 ≤ j → j ≤ N → ∀ x : (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
-      riemannianEDistOf (H.S.base.metric 0) (F ((w b).data.tip)) x ≤ ENNReal.ofReal (ρ / 4) →
+      riemannianEDistOf (H.S.metric 0) (F ((w b).data.tip)) x ≤ ENNReal.ofReal (ρ / 4) →
       nablaKRm04NormSqIntrinsic H.S j 0 x ≤ Cj j ^ 2 := by
     intro j _ hj x hx
     have hwin := hCjbound j (w b) heps (by omega)
@@ -251,20 +251,19 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
       (∀ x, InFixedHamiltonIveyRegion gRet a x) →
       (∀ x, metricScalarAt gRet x ≤ B * Q) →
       ∃ T : ℝ, τ < T ∧ ∃ H : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
-        ∃ L : SolutionOn (I := 𝓡 3) (M := standardCapWindow D)
-          (RealTimeInterval.closedOpen 0 T H.time_pos),
-          IsSolutionOn L ∧ L.base.metric 0 = (w b).windowMetric ∧
+        ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
+          IsSolutionOn L (RealTimeInterval.closedOpen 0 T H.time_pos) ∧ L.metric 0 = (w b).windowMetric ∧
           (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
-            (L.base.metric t).inner x v z = (H.S.base.metric t).inner ((F ∘ (w b).window) x)
+            (L.metric t).inner x v z = (H.S.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
           (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricWindowCurvature.ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
               (Icc 0 τ ×ˢ (trivializationAt FullMetricWindowCurvature.ThreeSpace (TangentSpace (𝓡 3)) p).baseSet)) ∧
           (∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
-            riemannianEDistOf (H.S.base.metric 0) (F ((w b).data.tip)) x ≤
+            riemannianEDistOf (H.S.metric 0) (F ((w b).data.tip)) x ≤
               ENNReal.ofReal (ρ / 8) → nablaKRm04NormSqIntrinsic H.S k t x ≤ C) ∧
           ∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
             nablaKRm04NormSqIntrinsic L k t x ≤ C := by
@@ -279,7 +278,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
     fun T hflow => hflow.2.elim fun H hamb => ?_
   have htime := hflow.1
   have hstart := H.start
-  change H.S.base.metric 0 = _ at hstart
+  change H.S.metric 0 = _ at hstart
   refine (finiteFullPreparedMetric_exists_window_pullback_solution
     I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b
     _ H.S H.isSolution H.start).elim fun L hwindow => ?_

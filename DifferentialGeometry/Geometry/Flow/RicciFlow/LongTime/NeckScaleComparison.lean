@@ -61,7 +61,7 @@ theorem exists_scale_match :
     rw [hsv]
     exact H.time_strictMono (Fin.castSucc_lt_succ (i := nx))
   have hslab := B.metric_on_slab nx hnx hn v ⟨by linarith, hv0⟩ hstart hend
-  let gs := (H.event nx).incoming.flow.base.metric (H.time e₁.succ)
+  let gs := (H.event nx).incoming.flow.metric (H.time e₁.succ)
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) gs
   have hband := DifferentialGeometry.Geometry.Neck.chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
     (a := 3 / 5) (C := 2) (T := Icc (-(G₂.delta α)⁻¹) (G₂.delta α)⁻¹) (by
@@ -75,7 +75,7 @@ theorem exists_scale_match :
   have hR := hband.1 _ ⟨w, rfl⟩ (by rw [hheight]; exact abs_le.mp hw)
   rw [DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv] at hR
   have hgs : gs = (H.event e₁).outputMetric := by
-    change (H.event nx).incoming.flow.base.metric (H.time nx.castSucc) = _
+    change (H.event nx).incoming.flow.metric (H.time nx.castSucc) = _
     rw [H.event_initial nx, H.event_output e₁]
     rfl
   obtain ⟨x₀, δ₀, k₀, d, wc, -, hmetric, -⟩ := hcan

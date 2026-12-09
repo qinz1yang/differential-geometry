@@ -20,14 +20,14 @@ variable [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [BoundarylessManifold I M]
 
 theorem hasDerivWithinAt_curvature_canonical_residual {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
     HasDerivWithinAt (fun r => nablaKRm04Field S r k x)
-      (metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+      (metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + rmResidualField S t k x)
       D.carrier (t : ℝ) := by
   classical
-  let g := S.base.metric (t : ℝ)
+  let g := S.metric (t : ℝ)
   let frame := smoothOrthoFrame (I := I) g x
   let U := smoothOrthoOpen (I := I) (M := M) x
   have hU : IsOpen U := smoothOrthoOpen_open (I := I) (M := M) x

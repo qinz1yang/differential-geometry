@@ -126,7 +126,7 @@ private theorem sub_sq_mem_stageDomain (ha : W.a = 0) {v : ℝ} (hv : 0 < v)
     (H.le_stageEndTime_of_mem_stageDomain (mem_stageDomain_of_a_eq_zero W ha))⟩
 
 private theorem metric_eq_localPullMetric_of_a_eq_zero (ha : W.a = 0) (hT : H.time last < T) :
-    W.S.base.metric T = localPullMetric (H.stageMetric last T) (W.f ⟨last, le_rfl, le_rfl⟩)
+    W.S.metric T = localPullMetric (H.stageMetric last T) (W.f ⟨last, le_rfl, le_rfl⟩)
       (W.localDiffeomorph _) := by
   ext y u w
   rw [localPullMetric_inner]
@@ -147,7 +147,7 @@ private theorem metric_eq_localPullMetric_of_a_eq_zero (ha : W.a = 0) (hT : H.ti
   have hsb : ∀ t ∈ Ioo (T - c ^ 2) T, Real.sqrt (T - t) < W.b := fun t ht => by
     obtain ⟨h0, h1, -⟩ := hsq t ht
     nlinarith
-  have key : ∀ t ∈ Ioo (T - c ^ 2) T, (W.S.base.metric t).inner y u w =
+  have key : ∀ t ∈ Ioo (T - c ^ 2) T, (W.S.metric t).inner y u w =
       (H.stageMetric last t).inner (W.f ⟨last, le_rfl, le_rfl⟩ y)
         (mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) y u)
         (mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) y w) := by
@@ -164,7 +164,7 @@ private theorem metric_eq_localPullMetric_of_a_eq_zero (ha : W.a = 0) (hT : H.ti
     obtain ⟨h0, -, h2⟩ := hsq t ht
     have h := W.mem_carrier (s := Real.sqrt (T - t)) ⟨ha ▸ h0.le, (hsb t ht).le⟩
     rwa [h2] at h
-  have hL : ContinuousWithinAt (fun t => (W.S.base.metric t).inner y u w) (Ioo (T - c ^ 2) T) T :=
+  have hL : ContinuousWithinAt (fun t => (W.S.metric t).inner y u w) (Ioo (T - c ^ 2) T) T :=
     (W.solution.smoothMetric.coeff_cont y u w T hTc).mono hsub
   have hR := (continuousWithinAt_stageMetric_inner (mem_stageDomain_of_a_eq_zero W ha) hT
     (W.f ⟨last, le_rfl, le_rfl⟩ y)
@@ -176,15 +176,15 @@ private theorem metric_eq_localPullMetric_of_a_eq_zero (ha : W.a = 0) (hT : H.ti
     (eventually_nhdsWithin_of_forall key)
 
 variable (ha : W.a = 0) {x : W.X} {Zx : TangentSpace ThreeModel x}
-  (hdom : W.b ∈ lRegularizedDomain W.S T x Zx)
+  (hdom : W.b ∈ lRegularizedDomain W.S W.D T x Zx)
 
 include ha hdom in
 private theorem isHistoryLGeodesicOn_comp_lRegularizedCurve {v : ℝ} (hv : 0 < v) (hvb : v < W.b)
     (hvT : v ^ 2 < T - H.time last) :
     H.IsHistoryLGeodesicOn (le_refl last) T v
-      (fun j => W.f j ∘ lRegularizedCurve W.S T x Zx) := by
+      (fun j => W.f j ∘ lRegularizedCurve W.S W.D T x Zx) := by
   have hgeo := isLRegularizedGeodesicOn_lRegularizedCurve W.S W.solution T x Zx
-  have hsub : Icc 0 W.b ⊆ lRegularizedDomain W.S T x Zx := fun s hs =>
+  have hsub : Icc 0 W.b ⊆ lRegularizedDomain W.S W.D T x Zx := fun s hs =>
     lRegularizedDomain_segment W.S T x Zx hdom hs.1 hs.2
   have hup : T - (0 : ℝ) ^ 2 ∈ H.stageDomain last := by
     simpa using mem_stageDomain_of_a_eq_zero W ha
@@ -192,9 +192,9 @@ private theorem isHistoryLGeodesicOn_comp_lRegularizedCurve {v : ℝ} (hv : 0 < 
   let W' := W.restrict (a' := 0) (b' := v) le_rfl le_rfl le_rfl ha.le hv hvb.le hup hdown
   refine ⟨hdown, fun i hf hl => absurd (hf.trans_lt (i.castSucc_lt_succ.trans_le hl))
     (lt_irrefl _), fun s hs => ⟨last, last, le_rfl, le_rfl, W', hs, le_rfl, ?_⟩, ?_⟩
-  · have hg1 : IsLRegularizedGeodesicOn W.S T (lRegularizedCurve W.S T x Zx) (Ioo 0 v) :=
+  · have hg1 : IsLRegularizedGeodesicOn W.S W.D T (lRegularizedCurve W.S W.D T x Zx) (Ioo 0 v) :=
       fun r hr => hgeo r (hsub ⟨hr.1.le, hr.2.le.trans hvb.le⟩)
-    exact ⟨(lRegularizedCurve W.S T x Zx : ℝ → W.X), hg1, fun j r _ => rfl⟩
+    exact ⟨(lRegularizedCurve W.S W.D T x Zx : ℝ → W.X), hg1, fun j r _ => rfl⟩
   have hd := (hgeo v (hsub ⟨hv.le, hvb.le⟩)).2.1
   exact ((W.localDiffeomorph _).contMDiff.continuous.continuousAt.comp
     hd.continuousAt).continuousWithinAt
@@ -203,7 +203,7 @@ include ha hdom in
 private theorem hasHistoryLInitialVector_comp_lRegularizedCurve {p : (H.stage last).Carrier}
     (hx : W.f ⟨last, le_rfl, le_rfl⟩ x = p) {Z : TangentSpace ThreeModel p}
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z) :
-    H.HasHistoryLInitialVector T (fun j => W.f j ∘ lRegularizedCurve W.S T x Zx) p Z :=
+    H.HasHistoryLInitialVector T (fun j => W.f j ∘ lRegularizedCurve W.S W.D T x Zx) p Z :=
   ⟨last, le_rfl, W, x, Zx, ha, hx, hZ, hdom, fun _ _ _ => rfl⟩
 
 include ha hdom in
@@ -221,7 +221,7 @@ private theorem historyLCurve_eqOn_window {p : (H.stage last).Carrier}
     (hvT : v ^ 2 < T - H.time last) (Z : H.historyLExpDomain (le_refl last) T v p)
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z.1) :
     EqOn (H.historyLCurve (le_refl last) T v p Z ⟨last, le_rfl, le_rfl⟩)
-      (W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S T x Zx) (Icc 0 v) := by
+      (W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx) (Icc 0 v) := by
   have h := eqOn_historyLCurve hv Z (isHistoryLGeodesicOn_comp_lRegularizedCurve W ha hdom hv
     hvb hvT) (hasHistoryLInitialVector_comp_lRegularizedCurve W ha hdom hx hZ)
     ⟨last, le_rfl, le_rfl⟩
@@ -235,9 +235,9 @@ private theorem historyLCurve_eqOn_window {p : (H.stage last).Carrier}
 include hdom in
 private theorem exists_nhds_lRegularizedDomain :
     ∃ V : Set ThreeSpace, IsOpen V ∧ (Zx : ThreeSpace) ∈ V ∧
-      (∀ Z ∈ V, W.b ∈ lRegularizedDomain W.S T x Z) ∧
+      (∀ Z ∈ V, W.b ∈ lRegularizedDomain W.S W.D T x Z) ∧
       ∀ s ∈ Icc 0 W.b, MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel
-        (fun Z : ThreeSpace => lRegularizedCurve W.S T x (Z : TangentSpace ThreeModel x) s)
+        (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x (Z : TangentSpace ThreeModel x) s)
         (Zx : ThreeSpace) := by
   obtain ⟨α, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hdom
   obtain ⟨V, hV, hZV, K, hK, hKc, h0K, hbK, fam, hfam, hfamc⟩ :=
@@ -259,7 +259,7 @@ private theorem historyLAction_eq_window {p : (H.stage last).Carrier}
     (hvT : v ^ 2 < T - H.time last) (Z : H.historyLExpDomain (le_refl last) T v p)
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z.1) :
     H.historyLAction (le_refl last) T v p Z =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v := by
   have heq := historyLCurve_eqOn_window W ha hdom hx hv hvb hvT Z hZ
   have hgeo := isLRegularizedGeodesicOn_lRegularizedCurve W.S W.solution T x Zx
   have hup : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
@@ -278,13 +278,13 @@ private theorem historyLAction_eq_window {p : (H.stage last).Carrier}
     MeasureTheory.integral_Ioc_eq_integral_Ioo, MeasureTheory.integral_Ioc_eq_integral_Ioo]
   refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
   have hev : H.historyLCurve (le_refl last) T v p Z ⟨last, le_rfl, le_rfl⟩ =ᶠ[𝓝 t]
-      W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S T x Zx := by
+      W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx := by
     filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
     exact heq (Ioo_subset_Icc_self hr)
   have hvel : lVelocity (I := ThreeModel) (H.historyLCurve (le_refl last) T v p Z
       ⟨last, le_rfl, le_rfl⟩) t =
       lVelocity (I := ThreeModel)
-        (W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S T x Zx) t := by
+        (W.f ⟨last, le_rfl, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx) t := by
     have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
     with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
   have hval := hev.self_of_nhds
@@ -304,10 +304,10 @@ private theorem historyLJacobianDensity_div_eq (hT : H.time last < T) {p : (H.st
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z₀.1) :
     H.historyLJacobianDensity (le_refl last) T v p Z₀ ⟨last, le_rfl, le_rfl⟩ v /
       H.historyLSourceDensity T p =
-      paramDensity (W.S.base.metric (T - v ^ 2))
-        (fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v) Zx /
+      paramDensity (W.S.metric (T - v ^ 2))
+        (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v) Zx /
       Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-        (W.S.base.metric T).inner x (chartModelBasis ThreeSpace i)
+        (W.S.metric T).inner x (chartModelBasis ThreeSpace i)
           (chartModelBasis ThreeSpace k)).det := by
   obtain ⟨V, hV, hZxV, hVdom, hMD⟩ := exists_nhds_lRegularizedDomain W hdom
   let e :=
@@ -332,7 +332,7 @@ private theorem historyLJacobianDensity_div_eq (hT : H.time last < T) {p : (H.st
         (L : ThreeSpace →ₗ[ℝ] ThreeSpace).comp (A : ThreeSpace →ₗ[ℝ] ThreeSpace) =
         LinearMap.id := LinearMap.ext fun Z => e.symm_apply_apply Z
     rw [hid, LinearMap.det_id]
-  let Φ : ThreeSpace → W.X := fun Z => lRegularizedCurve W.S T x Z v
+  let Φ : ThreeSpace → W.X := fun Z => lRegularizedCurve W.S W.D T x Z v
   let z : ThreeSpace := Zx
   have hΦ : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel Φ z := hMD v ⟨hv.le, hvb.le⟩
   have hfd : MDifferentiableAt ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) (Φ z) :=
@@ -354,7 +354,7 @@ private theorem historyLJacobianDensity_div_eq (hT : H.time last < T) {p : (H.st
   have hm := W.metric ⟨last, le_rfl, le_rfl⟩ v ⟨by rw [hstart]; exact hv,
     lt_regularizedStageEnd_of_lt hv.le hvb hvT⟩
   have h3 := DifferentialGeometry.Integral.Measure.paramDensity_comp_of_inner_eq
-    (W.S.base.metric (T - v ^ 2)) (H.stageMetric last (T - v ^ 2)) hfd hΦ
+    (W.S.metric (T - v ^ 2)) (H.stageMetric last (T - v ^ 2)) hfd hΦ
     (fun u u' => by rw [hm, localPullMetric_inner])
   have h2 := DifferentialGeometry.Integral.Measure.paramDensity_comp
     (H.stageMetric last (T - v ^ 2)) (Φ := W.f ⟨last, le_rfl, le_rfl⟩ ∘ Φ) (ψ := L)
@@ -363,11 +363,11 @@ private theorem historyLJacobianDensity_div_eq (hT : H.time last < T) {p : (H.st
   have hLf : fderiv ℝ (⇑L) Z₀.1 = L := L.fderiv
   rw [hLf, hLZ, h3] at h2
   have hsrc : Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-      (W.S.base.metric T).inner x (chartModelBasis ThreeSpace i)
+      (W.S.metric T).inner x (chartModelBasis ThreeSpace i)
         (chartModelBasis ThreeSpace k)).det =
       |LinearMap.det (A : ThreeSpace →ₗ[ℝ] ThreeSpace)| * H.historyLSourceDensity T p := by
     have hmat : (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-        (W.S.base.metric T).inner x (chartModelBasis ThreeSpace i)
+        (W.S.metric T).inner x (chartModelBasis ThreeSpace i)
           (chartModelBasis ThreeSpace k)) =
         Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
         (H.stageMetric last T).inner (W.f ⟨last, le_rfl, le_rfl⟩ x)
@@ -393,7 +393,7 @@ private theorem historyLJacobianDensity_div_eq (hT : H.time last < T) {p : (H.st
 include hdom in
 private theorem exists_contMDiffOn_lRegularizedCurve :
     ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ Icc 0 W.b ⊆ K ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (lRegularizedCurve W.S T x Zx) K := by
+      ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (lRegularizedCurve W.S W.D T x Zx) K := by
   obtain ⟨α, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hdom
   obtain ⟨V, hV, hZV, K, hK, hKc, h0K, hbK, fam, hfam, hfamc⟩ :=
     lRegularizedFamily_extend W.S W.solution T hJo hJc h0J hbJ hcurve
@@ -415,8 +415,8 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain {p : (H.stage last
     (hc : 0 < c) (hcb : c < W.b) (hcT : c ^ 2 < T - H.time last)
     (hmin : Z ∈ H.historyMinDomain (le_refl last) T B c p) (δ : ℝ → W.X)
     (hδ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 δ) (hδ0 : δ 0 = x)
-    (hδc : δ c = lRegularizedCurve W.S T x Zx c) :
-    lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c ≤
+    (hδc : δ c = lRegularizedCurve W.S W.D T x Zx c) :
+    lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c ≤
       lRegularizedAction W.S T δ 0 c := by
   obtain ⟨α, hgeo, hinit, hac, hp, hmin', hfin⟩ := hmin
   have huniq := IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector hc hgeo
@@ -429,7 +429,7 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain {p : (H.stage last
   have hdown := sub_sq_mem_stageDomain W ha hc hcT
   obtain ⟨K, -, -, hKsub, hsm⟩ := exists_contMDiffOn_lRegularizedCurve W hdom
   have hγac : Manifold.absolutelyContinuousOnInterval ThreeModel
-      (lRegularizedCurve W.S T x Zx) 0 c :=
+      (lRegularizedCurve W.S W.D T x Zx) 0 c :=
     Manifold.absolutelyContinuousOnInterval_of_contMDiffOn ((hsm.mono (by
       rw [uIcc_of_le hc.le]
       exact (Icc_subset_Icc le_rfl hcb.le).trans hKsub)).of_le (by norm_num))
@@ -438,7 +438,7 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain {p : (H.stage last
   exact W'.lRegularizedAction_le_of_regularizedCost_eq (le_refl last) le_rfl le_rfl
     (u := 0) (v := c) le_rfl le_rfl le_rfl hupIcc hdown hfloor α hac
     (fun i hf hl => absurd (hf.trans_lt (i.castSucc_lt_succ.trans_le hl)) (lt_irrefl _))
-    hmin' hfin (lRegularizedCurve W.S T x Zx : ℝ → W.X) hγac
+    hmin' hfin (lRegularizedCurve W.S W.D T x Zx : ℝ → W.X) hγac
     (fun j => (huniq ⟨j.val, j.2.1, j.2.2⟩).symm) δ hδ
     (hδ0.trans (lRegularizedCurve_zero W.S T x Zx).symm) hδc
 
@@ -448,10 +448,10 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain {p : (H.stage last).Carri
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z) {c : ℝ}
     (hc : 0 < c) (hcb : c < W.b) (hcT : c ^ 2 < T - H.time last)
     (hmin : Z ∈ H.historyMinDomain (le_refl last) T B c p) :
-    (Zx, c ^ 2) ∈ lMinDomain W.S T x ∧
+    (Zx, c ^ 2) ∈ lMinDomain W.S W.D T x ∧
       BddBelow {r : ℝ | ∃ α : ℝ → W.X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α ∧
         α 0 = x ∧
-        α (Real.sqrt (c ^ 2)) = lExp W.S T x Zx (c ^ 2) ∧
+        α (Real.sqrt (c ^ 2)) = lExp W.S W.D T x Zx (c ^ 2) ∧
         lRegularizedAction W.S T α 0 (Real.sqrt (c ^ 2)) = r} := by
   have hsq : Real.sqrt (c ^ 2) = c := Real.sqrt_sq hc.le
   have hlow := lRegularizedAction_le_of_mem_historyMinDomain W ha hdom hfloor hx hZ hc hcb hcT hmin
@@ -459,29 +459,29 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain {p : (H.stage last).Carri
   obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hc hcb hKsub hsm
   have hαe1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 αe := hαe.of_le (by norm_num)
   have hαe0 : αe 0 = x := (heqe ⟨le_rfl, hc.le⟩).trans (lRegularizedCurve_zero W.S T x Zx)
-  have hαec : αe c = lRegularizedCurve W.S T x Zx c := heqe ⟨hc.le, le_rfl⟩
+  have hαec : αe c = lRegularizedCurve W.S W.D T x Zx c := heqe ⟨hc.le, le_rfl⟩
   have hαeA : lRegularizedAction W.S T αe 0 c =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c :=
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c :=
     lRegularizedAction_congr W.S T _ _ 0 c fun t ht => heqe (by
       rw [uIoo_of_le hc.le] at ht
       exact Ioo_subset_Icc_self ht)
-  have hExp : lExp W.S T x Zx (c ^ 2) = lRegularizedCurve W.S T x Zx c := by
-    change lRegularizedCurve W.S T x Zx (Real.sqrt (c ^ 2)) = _
+  have hExp : lExp W.S W.D T x Zx (c ^ 2) = lRegularizedCurve W.S W.D T x Zx c := by
+    change lRegularizedCurve W.S W.D T x Zx (Real.sqrt (c ^ 2)) = _
     rw [hsq]
   have hLen : ∀ α : ℝ → W.X, lLength W.S T (squareRootReparametrization α) 0 (c ^ 2) =
       lRegularizedAction W.S T α 0 c := fun α => by
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T α (c ^ 2) (sq_nonneg c),
       hsq]
   refine ⟨⟨⟨pow_pos hc 2, ?_⟩, ?_⟩,
-    ⟨lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c, ?_⟩⟩
-  · change Real.sqrt (c ^ 2) ∈ lRegularizedDomain W.S T x Zx
+    ⟨lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c, ?_⟩⟩
+  · change Real.sqrt (c ^ 2) ∈ lRegularizedDomain W.S W.D T x Zx
     rw [hsq]
     exact lRegularizedDomain_segment W.S T x Zx hdom hc.le hcb.le
-  · change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (c ^ 2) =
-      lCost W.S T x (lExp W.S T x Zx (c ^ 2)) (c ^ 2)
+  · change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S W.D T x Zx)) 0 (c ^ 2) =
+      lCost W.S T x (lExp W.S W.D T x Zx (c ^ 2)) (c ^ 2)
     rw [hLen, lCost]
     refine le_antisymm (le_csInf ⟨_, αe, hαe1, hαe0, by rw [hsq, hExp, hαec], rfl⟩ ?_)
-      (csInf_le ⟨lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c, ?_⟩
+      (csInf_le ⟨lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c, ?_⟩
         ⟨αe, hαe1, hαe0, by rw [hsq, hExp, hαec], by rw [hLen, hαeA]⟩)
     · rintro r ⟨α, hα, h0, h1, rfl⟩
       rw [hLen]
@@ -504,12 +504,12 @@ private theorem historyReducedJacobian_eq_of_window (hT : H.time last < T)
     (hv : 0 < v) (hvb : v < W.b) (hvT : v ^ 2 < T - H.time last)
     (hZv : Z ∈ H.historyLExpDomain (le_refl last) T v p) :
     H.historyReducedJacobian (le_refl last) T v p ⟨Z, hZv⟩ =
-      paramDensity (W.S.base.metric (T - v ^ 2))
-          (fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v) Zx /
+      paramDensity (W.S.metric (T - v ^ 2))
+          (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v) Zx /
         Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-          (W.S.base.metric T).inner x (chartModelBasis ThreeSpace i)
+          (W.S.metric T).inner x (chartModelBasis ThreeSpace i)
             (chartModelBasis ThreeSpace k)).det *
-      Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v / (2 * v) -
+      Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v / (2 * v) -
         (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi)) := by
   rw [historyReducedJacobian,
     historyLJacobianDensity_div_eq W ha hdom hT hx hv hvb hvT ⟨Z, hZv⟩ hZ,
@@ -542,7 +542,7 @@ private theorem exists_base_window {v₀ : ℝ}
     ∃ (W : H.LWindow last last T) (x : W.X) (Zx : TangentSpace ThreeModel x), W.a = 0 ∧
       W.f ⟨last, le_rfl, le_rfl⟩ x = p ∧
       mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z₀.1 ∧
-      W.b ∈ lRegularizedDomain W.S T x Zx := by
+      W.b ∈ lRegularizedDomain W.S W.D T x Zx := by
   obtain ⟨lo, hlo, W, x, Zx, ha, hx, hZ, hdom, -⟩ := hasHistoryLInitialVector_historyLCurve Z₀
   obtain rfl : last = lo := le_antisymm hlo W.le
   exact ⟨W, x, Zx, ha, hx, hZ, hdom⟩
@@ -552,17 +552,17 @@ theorem exists_lWindow_historyReducedJacobian_eq (hT : H.time last < T) {v₀ : 
     ∃ (W : H.LWindow last last T) (x : W.X) (Zx : TangentSpace ThreeModel x),
       W.a = 0 ∧ W.f ⟨last, le_rfl, le_rfl⟩ x = p ∧
       mfderiv ThreeModel ThreeModel (W.f ⟨last, le_rfl, le_rfl⟩) x Zx = Z₀.1 ∧
-      W.S.base.metric T = localPullMetric (H.stageMetric last T) (W.f ⟨last, le_rfl, le_rfl⟩)
+      W.S.metric T = localPullMetric (H.stageMetric last T) (W.f ⟨last, le_rfl, le_rfl⟩)
         (W.localDiffeomorph _) ∧
       ∃ δ > 0, ∀ v ∈ Ioo 0 δ,
         ∃ hZ : (Z₀.1 : TangentSpace ThreeModel p) ∈ H.historyLExpDomain (le_refl last) T v p,
           H.historyReducedJacobian (le_refl last) T v p ⟨Z₀.1, hZ⟩ =
-            paramDensity (W.S.base.metric (T - v ^ 2))
-                (fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v) Zx /
+            paramDensity (W.S.metric (T - v ^ 2))
+                (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v) Zx /
               Real.sqrt (Matrix.of fun i k : Fin (Module.finrank ℝ ThreeSpace) =>
-                (W.S.base.metric T).inner x (chartModelBasis ThreeSpace i)
+                (W.S.metric T).inner x (chartModelBasis ThreeSpace i)
                   (chartModelBasis ThreeSpace k)).det *
-            Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v / (2 * v) -
+            Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v / (2 * v) -
               (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi)) := by
   obtain ⟨W, x, Zx, ha, hx, hZ, hdom⟩ := exists_base_window Z₀
   have hb : 0 < W.b := ha ▸ W.lt
@@ -592,14 +592,14 @@ theorem tendsto_historyReducedJacobian_nhdsGT_zero (hT : H.time last < T) {v₀ 
     simpa using h
   have hden := tendsto_normalized_lExpDensity_at_zero W.S W.solution T x Zx hTreg
   rw [finrank_euclideanSpace_fin] at hden
-  have hact : Tendsto (fun s => -lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 s /
-      (2 * s)) (𝓝[>] 0) (𝓝 (-(W.S.base.metric T).inner x Zx Zx)) := by
+  have hact : Tendsto (fun s => -lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 s /
+      (2 * s)) (𝓝[>] 0) (𝓝 (-(W.S.metric T).inner x Zx Zx)) := by
     simpa only [neg_div] using
       (tendsto_lRegularizedAction_div_at_zero W.S W.solution T x Zx hTreg).neg
   have hsrc : 0 < lSourceDensity W.S T x := lSourceDensity_pos W.S T x
   have hG := ((hden.div_const (lSourceDensity W.S T x)).mul_const
     (Real.pi ^ ((3 : ℝ) / 2))⁻¹).mul (Real.continuous_exp.continuousAt.tendsto.comp hact)
-  have hgauss : (W.S.base.metric T).inner x Zx Zx =
+  have hgauss : (W.S.metric T).inner x Zx Zx =
       (H.stageMetric last T).inner p Z₀.1 Z₀.1 := by
     rw [hmet, localPullMetric_inner, hZ]
     subst hx
@@ -608,17 +608,17 @@ theorem tendsto_historyReducedJacobian_nhdsGT_zero (hT : H.time last < T) {v₀ 
   refine hG.congr' ?_
   filter_upwards [Ioo_mem_nhdsGT hδ] with v hv
   obtain ⟨hZv, hval⟩ := hid v hv
-  have hfun : (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) =
-      fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v :=
+  have hfun : (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) =
+      fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v :=
     funext fun Z => by
-      change lRegularizedCurve W.S T x Z (Real.sqrt (v ^ 2)) = _
+      change lRegularizedCurve W.S W.D T x Z (Real.sqrt (v ^ 2)) = _
       rw [Real.sqrt_sq hv.1.le]
-  have hPE : lExpDensity W.S T x Zx (v ^ 2) = paramDensity (W.S.base.metric (T - v ^ 2))
-      (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) Zx := rfl
+  have hPE : lExpDensity W.S W.D T x Zx (v ^ 2) = paramDensity (W.S.metric (T - v ^ 2))
+      (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) Zx := rfl
   rw [hfun] at hPE
   simp only [Function.comp_apply]
   rw [dite_eq_left hZv, hval, exp_sub_log_normalization hv.1, ← hPE]
-  change _ = lExpDensity W.S T x Zx (v ^ 2) / lSourceDensity W.S T x * _
+  change _ = lExpDensity W.S W.D T x Zx (v ^ 2) / lSourceDensity W.S T x * _
   field_simp
 
 theorem le_gaussian_of_antitoneOn_of_eventuallyEq_historyReducedJacobian
@@ -695,32 +695,32 @@ theorem exists_pos_historyReducedJacobian_le_gaussian (hT : H.time last < T) {B 
   have hv2 : 0 < v ^ 2 := pow_pos hv.1 2
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.1.le
   have hle := lReducedJacobian_le_gaussian_of_bdd W.S W.solution T x hmin hv2 hvc2 hbdd
-  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S T x := ⟨hv2, by
-    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S T x Zx
+  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S W.D T x := ⟨hv2, by
+    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S W.D T x Zx
     rw [hsq]
     exact lRegularizedDomain_segment W.S T x Zx hdom hv.1.le hvb.le⟩
   have hnc := lMinVec_nconj_lt_of_bdd W.S W.solution T x hmin hvc2 hbdd
   have hmv := lMinDomain_down_of_bdd W.S W.solution T x Zx hmin hv2 hvc2.le
     (lRegularizedCosts_prefix_bdd_of_min W.S W.solution T x Zx hmin hv2 hvc2.le hbdd) hbdd
-  have hA : lCost W.S T x (lExp W.S T x Zx (v ^ 2)) (v ^ 2) =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
+  have hA : lCost W.S T x (lExp W.S W.D T x Zx (v ^ 2)) (v ^ 2) =
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v := by
     rw [← ((mem_lMinDomain W.S T x Zx (v ^ 2)).1 hmv).2]
-    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (v ^ 2) = _
+    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S W.D T x Zx)) 0 (v ^ 2) = _
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T _ (v ^ 2) hv2.le, hsq]
   have hsrc : 0 < lSourceDensity W.S T x := lSourceDensity_pos W.S T x
-  have hfun : (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) =
-      fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v :=
+  have hfun : (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) =
+      fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v :=
     funext fun Z => by
-      change lRegularizedCurve W.S T x Z (Real.sqrt (v ^ 2)) = _
+      change lRegularizedCurve W.S W.D T x Z (Real.sqrt (v ^ 2)) = _
       rw [hsq]
-  have hPE : lExpDensity W.S T x Zx (v ^ 2) = paramDensity (W.S.base.metric (T - v ^ 2))
-      (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) Zx := rfl
+  have hPE : lExpDensity W.S W.D T x Zx (v ^ 2) = paramDensity (W.S.metric (T - v ^ 2))
+      (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) Zx := rfl
   rw [hfun] at hPE
   have hRJ := lRedJac_mul_src_of_nonconj W.S T x Zx (v ^ 2) hdomv hnc
   rw [← eq_div_iff hsrc.ne'] at hRJ
   unfold redDensity redLength at hRJ
   rw [hA, hsq, hPE, finrank_euclideanSpace_fin] at hRJ
-  have hgauss : (W.S.base.metric T).inner x Zx Zx = (H.stageMetric last T).inner p Z₀ Z₀ := by
+  have hgauss : (W.S.metric T).inner x Zx Zx = (H.stageMetric last T).inner p Z₀ Z₀ := by
     rw [metric_eq_localPullMetric_of_a_eq_zero W ha hT, localPullMetric_inner, hZ]
     subst hx
     rfl
@@ -755,14 +755,14 @@ section AnyWindow
 
 variable {H : ObservedHistory.{u}} {lo hi : Fin (H.eventCount + 1)} {T : ℝ}
   (W : H.LWindow lo hi T) {x : W.X} {Zx : TangentSpace ThreeModel x}
-  (hdom : W.b ∈ lRegularizedDomain W.S T x Zx)
+  (hdom : W.b ∈ lRegularizedDomain W.S W.D T x Zx)
 
 include hdom in
 private theorem exists_nhds_lRegularizedDomain_of_window :
     ∃ V : Set ThreeSpace, IsOpen V ∧ (Zx : ThreeSpace) ∈ V ∧
-      (∀ Z ∈ V, W.b ∈ lRegularizedDomain W.S T x Z) ∧
+      (∀ Z ∈ V, W.b ∈ lRegularizedDomain W.S W.D T x Z) ∧
       ∀ s ∈ Icc 0 W.b, MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel
-        (fun Z : ThreeSpace => lRegularizedCurve W.S T x (Z : TangentSpace ThreeModel x) s)
+        (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x (Z : TangentSpace ThreeModel x) s)
         (Zx : ThreeSpace) := by
   obtain ⟨α, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hdom
   obtain ⟨V, hV, hZV, K, hK, hKc, h0K, hbK, fam, hfam, hfamc⟩ :=
@@ -781,7 +781,7 @@ private theorem exists_nhds_lRegularizedDomain_of_window :
 include hdom in
 private theorem exists_contMDiffOn_lRegularizedCurve_of_window :
     ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ Icc 0 W.b ⊆ K ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (lRegularizedCurve W.S T x Zx) K := by
+      ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (lRegularizedCurve W.S W.D T x Zx) K := by
   obtain ⟨α, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hdom
   obtain ⟨V, hV, hZV, K, hK, hKc, h0K, hbK, fam, hfam, hfamc⟩ :=
     lRegularizedFamily_extend W.S W.solution T hJo hJc h0J hbJ hcurve
@@ -804,7 +804,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {T : ℝ}
   (W : H.LWindow i.castSucc i.succ T)
 
 private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.time i.succ = T) :
-    W.S.base.metric T = localPullMetric (H.stageMetric i.succ T)
+    W.S.metric T = localPullMetric (H.stageMetric i.succ T)
       (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) (W.localDiffeomorph _) := by
   ext z u w
   rw [localPullMetric_inner]
@@ -825,7 +825,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
     rw [← hT, H.stageMetric_initial, H.event_output]
   set a : TangentSpace ThreeModel y := mfderiv ThreeModel ThreeModel fo z u with hadef
   set b : TangentSpace ThreeModel y := mfderiv ThreeModel ThreeModel fo z w with hbdef
-  have hcont : (W.S.base.metric T).inner z u w = (H.event i).terminal.metric.inner y a b := by
+  have hcont : (W.S.metric T).inner z u w = (H.event i).terminal.metric.inner y a b := by
     have hb : 0 < W.b := ha ▸ W.lt
     have hcs : H.time i.castSucc < T := hT ▸ H.time_strictMono i.castSucc_lt_succ
     set c := min W.b (Real.sqrt (T - H.time i.castSucc)) with hcdef
@@ -846,8 +846,8 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
         rw [Real.sqrt_lt' hc0]
         linarith only [ht.1]
       exact h2.trans_le (min_le_left _ _)
-    have key : ∀ t ∈ Ioo (T - c ^ 2) T, (W.S.base.metric t).inner z u w =
-        ((H.event i).incoming.flow.base.metric t).inner y.val a b := by
+    have key : ∀ t ∈ Ioo (T - c ^ 2) T, (W.S.metric t).inner z u w =
+        ((H.event i).incoming.flow.metric t).inner y.val a b := by
       intro t ht
       obtain ⟨h0, h1, h2⟩ := hsq t ht
       have hm := W.metric ⟨i.castSucc, le_rfl, i.castSucc_lt_succ.le⟩ (Real.sqrt (T - t))
@@ -863,7 +863,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
       obtain ⟨h0, h1, h2⟩ := hsq t ht
       have h := W.mem_carrier (s := Real.sqrt (T - t)) ⟨ha ▸ h0.le, h1.le⟩
       rwa [h2] at h
-    have hL : ContinuousWithinAt (fun t => (W.S.base.metric t).inner z u w)
+    have hL : ContinuousWithinAt (fun t => (W.S.metric t).inner z u w)
         (Ioo (T - c ^ 2) T) T :=
       (W.solution.smoothMetric.coeff_cont z u w T hTc).mono hsub
     set L := (H.event i).terminal
@@ -888,7 +888,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
       rfl
     have hevR : ∀ t ∈ Ioo (T - c ^ 2) T, ((L.extendedMetric t).restrictOpen ⊤).inner
         (⟨y, trivial⟩ : (⊤ : TopologicalSpace.Opens _)) a b =
-          ((H.event i).incoming.flow.base.metric t).inner y.val a b := by
+          ((H.event i).incoming.flow.metric t).inner y.val a b := by
       intro t ht
       rw [L.extendedMetric_before (ht.2.trans_eq hT.symm)]
       rfl
@@ -899,7 +899,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
   rw [hcont, ← hFmet y hyF a b, hadef, hbdef, hd u, hd w, hmetT, hFy]
 
 variable (ha : W.a = 0) (hT : H.time i.succ = T) {x : W.X} {Zx : TangentSpace ThreeModel x}
-  (hdom : W.b ∈ lRegularizedDomain W.S T x Zx)
+  (hdom : W.b ∈ lRegularizedDomain W.S W.D T x Zx)
 
 omit hdom in
 include hT in
@@ -952,18 +952,18 @@ include ha hT hdom in
 private theorem isHistoryLGeodesicOn_comp_lRegularizedCurve_seam {v : ℝ} (hv : 0 < v)
     (hvb : v < W.b) :
     H.IsHistoryLGeodesicOn i.castSucc_lt_succ.le T v
-      (fun j => W.f j ∘ lRegularizedCurve W.S T x Zx) := by
+      (fun j => W.f j ∘ lRegularizedCurve W.S W.D T x Zx) := by
   have hgeo := isLRegularizedGeodesicOn_lRegularizedCurve W.S W.solution T x Zx
-  have hsub : Icc 0 W.b ⊆ lRegularizedDomain W.S T x Zx := fun s hs =>
+  have hsub : Icc 0 W.b ⊆ lRegularizedDomain W.S W.D T x Zx := fun s hs =>
     lRegularizedDomain_segment W.S T x Zx hdom hs.1 hs.2
   have hdown := sub_sq_mem_stageDomain_castSucc W hT hv hvb.le
   let W' := W.restrict (a' := 0) (b' := v) le_rfl le_rfl i.castSucc_lt_succ.le ha.le hv hvb.le
     (mem_stageDomain_succ W ha) hdown
   refine ⟨hdown, fun i' hf hl => W.crossing i' hf hl _, fun s hs =>
     ⟨i.castSucc, i.succ, le_rfl, le_rfl, W', hs, le_rfl, ?_⟩, ?_⟩
-  · have hg1 : IsLRegularizedGeodesicOn W.S T (lRegularizedCurve W.S T x Zx) (Ioo 0 v) :=
+  · have hg1 : IsLRegularizedGeodesicOn W.S W.D T (lRegularizedCurve W.S W.D T x Zx) (Ioo 0 v) :=
       fun r hr => hgeo r (hsub ⟨hr.1.le, hr.2.le.trans hvb.le⟩)
-    exact ⟨(lRegularizedCurve W.S T x Zx : ℝ → W.X), hg1, fun j r _ => rfl⟩
+    exact ⟨(lRegularizedCurve W.S W.D T x Zx : ℝ → W.X), hg1, fun j r _ => rfl⟩
   have hd := (hgeo v (hsub ⟨hv.le, hvb.le⟩)).2.1
   exact ((W.localDiffeomorph _).contMDiff.continuous.continuousAt.comp
     hd.continuousAt).continuousWithinAt
@@ -974,7 +974,7 @@ private theorem hasHistoryLInitialVector_comp_lRegularizedCurve_seam
     {Z : TangentSpace ThreeModel p}
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z) :
     H.HasHistoryLInitialVector (first := i.castSucc) T
-      (fun j => W.f j ∘ lRegularizedCurve W.S T x Zx) p Z :=
+      (fun j => W.f j ∘ lRegularizedCurve W.S W.D T x Zx) p Z :=
   ⟨i.castSucc, le_rfl, W, x, Zx, ha, hx, hZ, hdom, fun _ _ _ => rfl⟩
 
 include ha hT hdom in
@@ -993,7 +993,7 @@ private theorem historyLCurve_eqOn_seamWindow {p : (H.stage i.succ).Carrier}
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z.1)
     (j : H.StageInterval i.castSucc i.succ) :
     EqOn (H.historyLCurve i.castSucc_lt_succ.le T v p Z j)
-      (W.f j ∘ lRegularizedCurve W.S T x Zx)
+      (W.f j ∘ lRegularizedCurve W.S W.D T x Zx)
       (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :=
   eqOn_historyLCurve hv Z (isHistoryLGeodesicOn_comp_lRegularizedCurve_seam W ha hT hdom hv hvb)
     (hasHistoryLInitialVector_comp_lRegularizedCurve_seam W ha hdom hx hZ) j
@@ -1004,7 +1004,7 @@ private theorem historyLAction_eq_seamWindow {p : (H.stage i.succ).Carrier}
     (hvb : v < W.b) (Z : H.historyLExpDomain i.castSucc_lt_succ.le T v p)
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z.1) :
     H.historyLAction i.castSucc_lt_succ.le T v p Z =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v := by
   have hgeo := isLRegularizedGeodesicOn_lRegularizedCurve W.S W.solution T x Zx
   set jo : H.StageInterval i.castSucc i.succ := ⟨i.castSucc, le_rfl, i.castSucc_lt_succ.le⟩
   have heq := historyLCurve_eqOn_seamWindow W ha hT hdom hx hv hvb Z hZ jo
@@ -1017,11 +1017,11 @@ private theorem historyLAction_eq_seamWindow {p : (H.stage i.succ).Carrier}
       MeasureTheory.integral_Ioc_eq_integral_Ioo, MeasureTheory.integral_Ioc_eq_integral_Ioo]
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
     have hev : H.historyLCurve i.castSucc_lt_succ.le T v p Z jo =ᶠ[𝓝 t]
-        W.f jo ∘ lRegularizedCurve W.S T x Zx := by
+        W.f jo ∘ lRegularizedCurve W.S W.D T x Zx := by
       filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
       exact heq (Ioo_subset_Icc_self hr)
     have hvel : lVelocity (I := ThreeModel) (H.historyLCurve i.castSucc_lt_succ.le T v p Z jo) t =
-        lVelocity (I := ThreeModel) (W.f jo ∘ lRegularizedCurve W.S T x Zx) t := by
+        lVelocity (I := ThreeModel) (W.f jo ∘ lRegularizedCurve W.S W.D T x Zx) t := by
       have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
       with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
     have hval := hev.self_of_nhds
@@ -1060,10 +1060,10 @@ private theorem historyLJacobianDensity_div_eq_seam {p : (H.stage i.succ).Carrie
     H.historyLJacobianDensity i.castSucc_lt_succ.le T v p Z₀
       ⟨i.castSucc, le_rfl, i.castSucc_lt_succ.le⟩ v /
       H.historyLSourceDensity T p =
-      paramDensity (W.S.base.metric (T - v ^ 2))
-        (fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v) Zx /
+      paramDensity (W.S.metric (T - v ^ 2))
+        (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v) Zx /
       Real.sqrt (Matrix.of fun m n : Fin (Module.finrank ℝ ThreeSpace) =>
-        (W.S.base.metric T).inner x (chartModelBasis ThreeSpace m)
+        (W.S.metric T).inner x (chartModelBasis ThreeSpace m)
           (chartModelBasis ThreeSpace n)).det := by
   set jo : H.StageInterval i.castSucc i.succ := ⟨i.castSucc, le_rfl, i.castSucc_lt_succ.le⟩
     with hjo
@@ -1096,7 +1096,7 @@ private theorem historyLJacobianDensity_div_eq_seam {p : (H.stage i.succ).Carrie
         (L : ThreeSpace →ₗ[ℝ] ThreeSpace).comp (A : ThreeSpace →ₗ[ℝ] ThreeSpace) =
         LinearMap.id := LinearMap.ext fun Z => e.symm_apply_apply Z
     rw [hid, LinearMap.det_id]
-  let Φ : ThreeSpace → W.X := fun Z => lRegularizedCurve W.S T x Z v
+  let Φ : ThreeSpace → W.X := fun Z => lRegularizedCurve W.S W.D T x Z v
   let z : ThreeSpace := Zx
   have hΦ : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel Φ z := hMD v ⟨hv.le, hvb.le⟩
   have hfd : MDifferentiableAt ThreeModel ThreeModel (W.f jo) (Φ z) :=
@@ -1119,7 +1119,7 @@ private theorem historyLJacobianDensity_div_eq_seam {p : (H.stage i.succ).Carrie
   have hm := W.metric jo v ⟨by rw [hstart]; exact hv, by
     rw [W.regularizedStageEnd_castSucc_eq]; exact hvb⟩
   have h3 := DifferentialGeometry.Integral.Measure.paramDensity_comp_of_inner_eq
-    (W.S.base.metric (T - v ^ 2)) (H.stageMetric i.castSucc (T - v ^ 2)) hfd hΦ
+    (W.S.metric (T - v ^ 2)) (H.stageMetric i.castSucc (T - v ^ 2)) hfd hΦ
     (fun u u' => by rw [hm, localPullMetric_inner])
   have h2 := DifferentialGeometry.Integral.Measure.paramDensity_comp
     (H.stageMetric i.castSucc (T - v ^ 2)) (Φ := W.f jo ∘ Φ) (ψ := L)
@@ -1128,11 +1128,11 @@ private theorem historyLJacobianDensity_div_eq_seam {p : (H.stage i.succ).Carrie
   have hLf : fderiv ℝ (⇑L) Z₀.1 = L := L.fderiv
   rw [hLf, hLZ, h3] at h2
   have hsrc : Real.sqrt (Matrix.of fun m n : Fin (Module.finrank ℝ ThreeSpace) =>
-      (W.S.base.metric T).inner x (chartModelBasis ThreeSpace m)
+      (W.S.metric T).inner x (chartModelBasis ThreeSpace m)
         (chartModelBasis ThreeSpace n)).det =
       |LinearMap.det (A : ThreeSpace →ₗ[ℝ] ThreeSpace)| * H.historyLSourceDensity T p := by
     have hmat : (Matrix.of fun m n : Fin (Module.finrank ℝ ThreeSpace) =>
-        (W.S.base.metric T).inner x (chartModelBasis ThreeSpace m)
+        (W.S.metric T).inner x (chartModelBasis ThreeSpace m)
           (chartModelBasis ThreeSpace n)) =
         Matrix.of fun m n : Fin (Module.finrank ℝ ThreeSpace) =>
         (H.stageMetric i.succ T).inner (W.f jn x)
@@ -1167,8 +1167,8 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain_seam
     (hc : 0 < c) (hcb : c < W.b)
     (hmin : Z ∈ H.historyMinDomain i.castSucc_lt_succ.le T B c p) (δ : ℝ → W.X)
     (hδ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 δ) (hδ0 : δ 0 = x)
-    (hδc : δ c = lRegularizedCurve W.S T x Zx c) :
-    lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c ≤
+    (hδc : δ c = lRegularizedCurve W.S W.D T x Zx c) :
+    lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c ≤
       lRegularizedAction W.S T δ 0 c := by
   obtain ⟨α, hgeo, hinit, hac, hp, hmin', hfin⟩ := hmin
   have huniq := IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector hc hgeo
@@ -1180,7 +1180,7 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain_seam
   have hdown := sub_sq_mem_stageDomain_castSucc W hT hc hcb.le
   obtain ⟨K, -, -, hKsub, hsm⟩ := exists_contMDiffOn_lRegularizedCurve_of_window W hdom
   have hγac : Manifold.absolutelyContinuousOnInterval ThreeModel
-      (lRegularizedCurve W.S T x Zx) 0 c :=
+      (lRegularizedCurve W.S W.D T x Zx) 0 c :=
     Manifold.absolutelyContinuousOnInterval_of_contMDiffOn ((hsm.mono (by
       rw [uIcc_of_le hc.le]
       exact (Icc_subset_Icc le_rfl hcb.le).trans hKsub)).of_le (by norm_num))
@@ -1190,7 +1190,7 @@ private theorem lRegularizedAction_le_of_mem_historyMinDomain_seam
   exact W'.lRegularizedAction_le_of_regularizedCost_eq i.castSucc_lt_succ.le le_rfl le_rfl
     (u := 0) (v := c) le_rfl le_rfl le_rfl hupIcc hdown hfloor α hac
     (fun i' hf hl => let ⟨z, _, h1, h2⟩ := hgeo.2.1 i' hf hl; ⟨z, h1, h2⟩)
-    hmin' hfin (lRegularizedCurve W.S T x Zx : ℝ → W.X) hγac
+    hmin' hfin (lRegularizedCurve W.S W.D T x Zx : ℝ → W.X) hγac
     (fun j => (huniq ⟨j.val, j.2.1, j.2.2⟩).symm) δ hδ
     (hδ0.trans (lRegularizedCurve_zero W.S T x Zx).symm) hδc
 
@@ -1201,10 +1201,10 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain_seam
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z)
     {c : ℝ} (hc : 0 < c) (hcb : c < W.b)
     (hmin : Z ∈ H.historyMinDomain i.castSucc_lt_succ.le T B c p) :
-    (Zx, c ^ 2) ∈ lMinDomain W.S T x ∧
+    (Zx, c ^ 2) ∈ lMinDomain W.S W.D T x ∧
       BddBelow {r : ℝ | ∃ α : ℝ → W.X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α ∧
         α 0 = x ∧
-        α (Real.sqrt (c ^ 2)) = lExp W.S T x Zx (c ^ 2) ∧
+        α (Real.sqrt (c ^ 2)) = lExp W.S W.D T x Zx (c ^ 2) ∧
         lRegularizedAction W.S T α 0 (Real.sqrt (c ^ 2)) = r} := by
   have hsq : Real.sqrt (c ^ 2) = c := Real.sqrt_sq hc.le
   have hlow := lRegularizedAction_le_of_mem_historyMinDomain_seam W ha hT hdom hfloor hx hZ hc hcb
@@ -1213,29 +1213,29 @@ private theorem mem_lMinDomain_of_mem_historyMinDomain_seam
   obtain ⟨αe, hαe, heqe⟩ := exists_contMDiff_eqOn_Icc hK hc hcb hKsub hsm
   have hαe1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 αe := hαe.of_le (by norm_num)
   have hαe0 : αe 0 = x := (heqe ⟨le_rfl, hc.le⟩).trans (lRegularizedCurve_zero W.S T x Zx)
-  have hαec : αe c = lRegularizedCurve W.S T x Zx c := heqe ⟨hc.le, le_rfl⟩
+  have hαec : αe c = lRegularizedCurve W.S W.D T x Zx c := heqe ⟨hc.le, le_rfl⟩
   have hαeA : lRegularizedAction W.S T αe 0 c =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c :=
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c :=
     lRegularizedAction_congr W.S T _ _ 0 c fun t ht => heqe (by
       rw [uIoo_of_le hc.le] at ht
       exact Ioo_subset_Icc_self ht)
-  have hExp : lExp W.S T x Zx (c ^ 2) = lRegularizedCurve W.S T x Zx c := by
-    change lRegularizedCurve W.S T x Zx (Real.sqrt (c ^ 2)) = _
+  have hExp : lExp W.S W.D T x Zx (c ^ 2) = lRegularizedCurve W.S W.D T x Zx c := by
+    change lRegularizedCurve W.S W.D T x Zx (Real.sqrt (c ^ 2)) = _
     rw [hsq]
   have hLen : ∀ α : ℝ → W.X, lLength W.S T (squareRootReparametrization α) 0 (c ^ 2) =
       lRegularizedAction W.S T α 0 c := fun α => by
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T α (c ^ 2) (sq_nonneg c),
       hsq]
   refine ⟨⟨⟨pow_pos hc 2, ?_⟩, ?_⟩,
-    ⟨lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c, ?_⟩⟩
-  · change Real.sqrt (c ^ 2) ∈ lRegularizedDomain W.S T x Zx
+    ⟨lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c, ?_⟩⟩
+  · change Real.sqrt (c ^ 2) ∈ lRegularizedDomain W.S W.D T x Zx
     rw [hsq]
     exact lRegularizedDomain_segment W.S T x Zx hdom hc.le hcb.le
-  · change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (c ^ 2) =
-      lCost W.S T x (lExp W.S T x Zx (c ^ 2)) (c ^ 2)
+  · change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S W.D T x Zx)) 0 (c ^ 2) =
+      lCost W.S T x (lExp W.S W.D T x Zx (c ^ 2)) (c ^ 2)
     rw [hLen, lCost]
     refine le_antisymm (le_csInf ⟨_, αe, hαe1, hαe0, by rw [hsq, hExp, hαec], rfl⟩ ?_)
-      (csInf_le ⟨lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 c, ?_⟩
+      (csInf_le ⟨lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 c, ?_⟩
         ⟨αe, hαe1, hαe0, by rw [hsq, hExp, hαec], by rw [hLen, hαeA]⟩)
     · rintro r ⟨α, hα, h0, h1, rfl⟩
       rw [hLen]
@@ -1259,12 +1259,12 @@ private theorem historyReducedJacobian_eq_of_seamWindow
     (hv : 0 < v) (hvb : v < W.b)
     (hZv : Z ∈ H.historyLExpDomain i.castSucc_lt_succ.le T v p) :
     H.historyReducedJacobian i.castSucc_lt_succ.le T v p ⟨Z, hZv⟩ =
-      paramDensity (W.S.base.metric (T - v ^ 2))
-          (fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v) Zx /
+      paramDensity (W.S.metric (T - v ^ 2))
+          (fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v) Zx /
         Real.sqrt (Matrix.of fun m n : Fin (Module.finrank ℝ ThreeSpace) =>
-          (W.S.base.metric T).inner x (chartModelBasis ThreeSpace m)
+          (W.S.metric T).inner x (chartModelBasis ThreeSpace m)
             (chartModelBasis ThreeSpace n)).det *
-      Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v / (2 * v) -
+      Real.exp (-lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v / (2 * v) -
         (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi)) := by
   rw [historyReducedJacobian,
     historyLJacobianDensity_div_eq_seam W ha hT hdom hx hv hvb ⟨Z, hZv⟩ hZ,
@@ -1275,10 +1275,10 @@ private theorem historyReducedJacobian_le_gaussian_of_seamWindow
     {p : (H.stage i.succ).Carrier} (hx : W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩ x = p)
     {Z : TangentSpace ThreeModel p}
     (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z)
-    {c v : ℝ} (hcb : c < W.b) (hmin : (Zx, c ^ 2) ∈ lMinDomain W.S T x)
+    {c v : ℝ} (hcb : c < W.b) (hmin : (Zx, c ^ 2) ∈ lMinDomain W.S W.D T x)
     (hbdd : BddBelow {r : ℝ | ∃ α : ℝ → W.X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α ∧
       α 0 = x ∧
-      α (Real.sqrt (c ^ 2)) = lExp W.S T x Zx (c ^ 2) ∧
+      α (Real.sqrt (c ^ 2)) = lExp W.S W.D T x Zx (c ^ 2) ∧
       lRegularizedAction W.S T α 0 (Real.sqrt (c ^ 2)) = r})
     (hv : v ∈ Ioo 0 c) (hZv : Z ∈ H.historyLExpDomain i.castSucc_lt_succ.le T v p) :
     H.historyReducedJacobian i.castSucc_lt_succ.le T v p ⟨Z, hZv⟩ ≤
@@ -1291,32 +1291,32 @@ private theorem historyReducedJacobian_le_gaussian_of_seamWindow
   have hv2 : 0 < v ^ 2 := pow_pos hv.1 2
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.1.le
   have hle := lReducedJacobian_le_gaussian_of_bdd W.S W.solution T x hmin hv2 hvc2 hbdd
-  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S T x := ⟨hv2, by
-    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S T x Zx
+  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S W.D T x := ⟨hv2, by
+    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S W.D T x Zx
     rw [hsq]
     exact lRegularizedDomain_segment W.S T x Zx hdom hv.1.le hvb.le⟩
   have hnc := lMinVec_nconj_lt_of_bdd W.S W.solution T x hmin hvc2 hbdd
   have hmv := lMinDomain_down_of_bdd W.S W.solution T x Zx hmin hv2 hvc2.le
     (lRegularizedCosts_prefix_bdd_of_min W.S W.solution T x Zx hmin hv2 hvc2.le hbdd) hbdd
-  have hA : lCost W.S T x (lExp W.S T x Zx (v ^ 2)) (v ^ 2) =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
+  have hA : lCost W.S T x (lExp W.S W.D T x Zx (v ^ 2)) (v ^ 2) =
+      lRegularizedAction W.S T (lRegularizedCurve W.S W.D T x Zx) 0 v := by
     rw [← ((mem_lMinDomain W.S T x Zx (v ^ 2)).1 hmv).2]
-    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (v ^ 2) = _
+    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S W.D T x Zx)) 0 (v ^ 2) = _
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T _ (v ^ 2) hv2.le, hsq]
   have hsrc : 0 < lSourceDensity W.S T x := lSourceDensity_pos W.S T x
-  have hfun : (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) =
-      fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v :=
+  have hfun : (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) =
+      fun Z : ThreeSpace => lRegularizedCurve W.S W.D T x Z v :=
     funext fun Z => by
-      change lRegularizedCurve W.S T x Z (Real.sqrt (v ^ 2)) = _
+      change lRegularizedCurve W.S W.D T x Z (Real.sqrt (v ^ 2)) = _
       rw [hsq]
-  have hPE : lExpDensity W.S T x Zx (v ^ 2) = paramDensity (W.S.base.metric (T - v ^ 2))
-      (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) Zx := rfl
+  have hPE : lExpDensity W.S W.D T x Zx (v ^ 2) = paramDensity (W.S.metric (T - v ^ 2))
+      (fun Z : ThreeSpace => lExp W.S W.D T x Z (v ^ 2)) Zx := rfl
   rw [hfun] at hPE
   have hRJ := lRedJac_mul_src_of_nonconj W.S T x Zx (v ^ 2) hdomv hnc
   rw [← eq_div_iff hsrc.ne'] at hRJ
   unfold redDensity redLength at hRJ
   rw [hA, hsq, hPE, finrank_euclideanSpace_fin] at hRJ
-  have hgauss : (W.S.base.metric T).inner x Zx Zx =
+  have hgauss : (W.S.metric T).inner x Zx Zx =
       (H.stageMetric i.succ T).inner p Z Z := by
     rw [metric_eq_localPullMetric_of_seamBase W ha hT]
     refine (localPullMetric_inner (H.stageMetric i.succ T) _ _ x Zx Zx).trans ?_
@@ -1377,7 +1377,7 @@ theorem exists_pos_historyReducedJacobian_le_gaussian_of_time_eq (hT : H.time la
   let W := W₀.restrict (a' := 0) (b' := b) hloc le_rfl i.castSucc_lt_succ.le ha.le hb hbb₀ hup
     hdown
   have hWa : W.a = 0 := rfl
-  have hWdom : W.b ∈ lRegularizedDomain W.S T x Zx :=
+  have hWdom : W.b ∈ lRegularizedDomain W.S W.D T x Zx :=
     lRegularizedDomain_segment W₀.S T x Zx hdom hb.le hbb₀
   have hWx : W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩ x = p := hx
   have hWZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx =

@@ -35,7 +35,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     {p : ℕ → CutoffParameters}
     (records : ∀ n (i : Fin (H n).eventCount), GeometricCutoffRecord (H n).toHistory i (p n))
@@ -52,10 +52,10 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
     (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n) * t n)
     (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier) {Rad : ℝ}
     (hRad : 3 * A + 2 * A * Real.sqrt K + 4 ≤ Rad)
-    (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
     (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
       ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -76,7 +76,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
       q n < (G n).flow.scalar v x → ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w))
+            Real.sqrt (((G n).flow.metric v).inner x w w))
     (hpinch : ∀ n, (H n).EventSlabsPinched phi)
     (hpinchG : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi)
@@ -96,7 +96,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
     (hnot : ∀ n, ¬ (H n).CapWindowPoint (records n) (Fin.last (H n).eventCount) (y n) (t n)
       (Dn n) θ)
     (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
-    (hz : ∀ n, z n ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    (hz : ∀ n, z n ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
@@ -133,7 +133,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
   have hRadA : A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]
-  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n) hA
+  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     (Asl n).exists_rebase_chain_on_region Cgrad (hq n) (U n)
@@ -170,7 +170,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]
-  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n)
+  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
   have htr (n : ℕ) := RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
@@ -238,11 +238,11 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
       Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
     rw [← Real.sqrt_mul (zero_le_one.trans hK1), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
-  have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
+  have hxz : riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
-    calc riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n)
-        ≤ riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (y n) +
-          riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) (z n) :=
+    calc riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n)
+        ≤ riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (y n) +
+          riemannianEDistOf ((G n).flow.metric (t n)) (y n) (z n) :=
           riemannianEDistOf_triangle _ _ _ _
       _ < ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) +
           ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) := by
@@ -258,7 +258,7 @@ private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
         ENNReal.ofReal (2 * A * Real.sqrt K + 1) := by
     rw [(Asl n).scaled_endpoint_edist_eq]
     calc ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((Asl n).flow.base.metric (t n)) (x n).val z'.val <
+          riemannianEDistOf ((Asl n).flow.metric (t n)) (x n).val z'.val <
         ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top hxz
@@ -306,7 +306,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     ∀ (H : RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
@@ -317,10 +317,10 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
       Λ ≤ G.flow.scalar t y * t →
       ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-      (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
+      (∀ w ∈ riemannianBallOf (G.flow.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
         w ∈ U) →
       (∀ x ∈ U, q < G.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       (∀ j : Fin H.eventCount,
         ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -339,7 +339,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
         ∀ w : TangentSpace ThreeModel x,
           |scalarDifferential G.flow v x w| ≤
             Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-              Real.sqrt ((G.flow.base.metric v).inner x w w)) →
+              Real.sqrt ((G.flow.metric v).inner x w w)) →
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
       (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
@@ -355,7 +355,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
                   yy b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θ →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by

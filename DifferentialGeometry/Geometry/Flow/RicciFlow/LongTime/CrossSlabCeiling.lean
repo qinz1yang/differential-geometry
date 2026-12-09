@@ -137,23 +137,23 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     intro m hm h1 h2 h3 h4
     subst hm
     exact hgoodF tI hatI htIσ le_rfl
-  have hdx : riemannianEDistOf ((H.event e).incoming.flow.base.metric t)
+  have hdx : riemannianEDistOf ((H.event e).incoming.flow.metric t)
       (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc hka hkσ) <
       dσ + ENNReal.ofReal (L / 2 / Real.sqrt R) := by
     have h := hdk e.castSucc hact h1 h2 hka hkσ
     rw [stageMetric_castSucc_apply] at h
     exact h
   let U : Set (H.stage e.castSucc).Carrier := {w | riemannianEDistOf
-    ((H.event e).incoming.flow.base.metric t) (seedTrace.point e.castSucc h1 h2) w ≤
+    ((H.event e).incoming.flow.metric t) (seedTrace.point e.castSucc h1 h2) w ≤
       dσ + ENNReal.ofReal (L / Real.sqrt R)}
-  have hU : riemannianBallOf ((H.event e).incoming.flow.base.metric t)
+  have hU : riemannianBallOf ((H.event e).incoming.flow.metric t)
       (A.point e.castSucc hka hkσ)
       (2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))) ⊆ U := by
     intro w hwb
     change riemannianEDistOf _ _ w ≤ _
-    calc _ ≤ riemannianEDistOf ((H.event e).incoming.flow.base.metric t)
+    calc _ ≤ riemannianEDistOf ((H.event e).incoming.flow.metric t)
           (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc hka hkσ) +
-          riemannianEDistOf ((H.event e).incoming.flow.base.metric t)
+          riemannianEDistOf ((H.event e).incoming.flow.metric t)
             (A.point e.castSucc hka hkσ) w := riemannianEDistOf_triangle _ _ _ _
       _ ≤ (dσ + ENNReal.ofReal (L / 2 / Real.sqrt R)) +
           ENNReal.ofReal (L / 2 / Real.sqrt R) :=
@@ -164,7 +164,7 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           ring
   have hσL : (σ : ℝ) - L ^ 2 / R ≤ t := haL.trans hat.le
   have hball : ∀ w : (H.stage e.castSucc).Carrier, w ∈ riemannianClosedBallOf
-      ((H.event e).incoming.flow.base.metric t) (A.point e.castSucc hka hkσ)
+      ((H.event e).incoming.flow.metric t) (A.point e.castSucc hka hkσ)
         (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) →
       (H.event e).incoming.flow.scalar t w ≤ 3 * (2 * (Qb * R)) := fun w0 hw0 =>
     scalar_le_on_ball_of_gradient_bound_on_region (H.event e).incoming.flow hC2 hQ0 U hU
@@ -177,17 +177,17 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have hpos : 0 ≤ (H.event e).incoming.flow.scalar t w := by linarith
       have hterm : 0 ≤ C2' * (H.event e).incoming.flow.scalar t w *
           Real.sqrt ((H.event e).incoming.flow.scalar t w) *
-          Real.sqrt (((H.event e).incoming.flow.base.metric t).inner w v v) := by positivity
+          Real.sqrt (((H.event e).incoming.flow.metric t).inner w v v) := by positivity
       have hring : 2 * C2' * ((H.event e).incoming.flow.scalar t w *
           Real.sqrt ((H.event e).incoming.flow.scalar t w)) *
-          Real.sqrt (((H.event e).incoming.flow.base.metric t).inner w v v) =
+          Real.sqrt (((H.event e).incoming.flow.metric t).inner w v v) =
           2 * (C2' * (H.event e).incoming.flow.scalar t w *
           Real.sqrt ((H.event e).incoming.flow.scalar t w) *
-          Real.sqrt (((H.event e).incoming.flow.base.metric t).inner w v v)) := by ring
+          Real.sqrt (((H.event e).incoming.flow.metric t).inner w v v)) := by ring
       rw [hring]
       linarith) hxR hw0
   have hscal : ∀ w : (H.stage e.castSucc).Carrier,
-      riemannianEDistOf ((H.event e).incoming.flow.base.metric t) (A.point e.castSucc hka hkσ) w <
+      riemannianEDistOf ((H.event e).incoming.flow.metric t) (A.point e.castSucc hka hkσ) w <
         ENNReal.ofReal ℓ → (H.event e).incoming.flow.scalar t w ≤ 6 * Qb * R := by
     intro w hw'
     have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
@@ -366,7 +366,7 @@ theorem edist_trace_le_of_firstExit (H : ObservedHistory.{u})
     have h3 : H.activeStage a ≤ e.castSucc := he ▸ H.activeStage_mono hav
     have h4 : e.castSucc ≤ H.activeStage σ := he ▸ H.activeStage_mono hvσ
     have hfin : ∀ r : ℝ, (a : ℝ) ≤ r → H.time e.castSucc ≤ r → r ≤ s →
-        f r = riemannianEDistOf ((H.event e).incoming.flow.base.metric r)
+        f r = riemannianEDistOf ((H.event e).incoming.flow.metric r)
           (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc h3 h4) := by
       intro r har her hrs
       have hrσ : r ≤ σ := hrs.trans hs.2
@@ -377,7 +377,7 @@ theorem edist_trace_le_of_firstExit (H : ObservedHistory.{u})
     · let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
       have hlo : lo < s := max_lt hs.1 (by linarith)
       have hlo1 : H.time e.castSucc < lo := lt_of_lt_of_le (by linarith) (le_max_right _ _)
-      have hX : riemannianEDistOf ((H.event e).incoming.flow.base.metric s)
+      have hX : riemannianEDistOf ((H.event e).incoming.flow.metric s)
           (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc h3 h4) < X := by
         rw [← hfin s hs.1.le hev le_rfl, hfv v hav hvσ]
         exact hfs

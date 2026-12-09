@@ -196,7 +196,7 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
       lRegularizedLagrangian G.flow T α = H.stageRegularizedLagrangian first T α := by
     funext s
     simp only [lRegularizedLagrangian, stageRegularizedLagrangian,
-      SolutionOn.scalar, SolutionFamily.scalar, hG]
+      SolutionFamily.scalar, SolutionFamily.scalar, hG]
   have hact (α : ℝ → (H.stage first).Carrier) (l u : ℝ) :
       lRegularizedAction G.flow T α l u = H.stageRegularizedAction first T α l u := by
     simp only [lRegularizedAction, stageRegularizedAction, hlag]
@@ -214,13 +214,13 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
         exact (by fun_prop : Continuous (fun s : ℝ => T - s ^ 2)).continuousAt.preimage_mem_nhds
           (D₀.regular_mem_nhds hs) }
   let g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage first).Carrier :=
-    fun s => G.flow.base.metric (T - s ^ 2)
+    fun s => G.flow.metric (T - s ^ 2)
   let φ : ℝ → (H.stage first).Carrier → ℝ :=
     fun s y => 2 * s ^ 2 * G.flow.scalar (T - s ^ 2) y
   have hreg' : Icc c d ⊆ D'.regular := fun s hs => hreg s hs
   have hg' : MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D' g := by
     change MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D'
-      (G.flow.family.metric ∘ fun s => T - s ^ 2)
+      (G.flow.metric ∘ fun s => T - s ^ 2)
     exact G.equation.smoothMetric.comp_time (D' := D') (f := fun s => T - s ^ 2)
       (by fun_prop) (by fun_prop) (fun s hs => hs) (fun s hs => hs)
   have hφ : ContinuousOn (fun p : ℝ × (H.stage first).Carrier => φ p.1 p.2)

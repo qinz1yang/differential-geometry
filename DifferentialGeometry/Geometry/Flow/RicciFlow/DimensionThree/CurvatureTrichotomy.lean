@@ -139,48 +139,48 @@ theorem flow_time_slice_global_trichotomy_of_derived_data
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
     (hg : ∀ t ∈ D.carrier,
-      DifferentialGeometry.RiemannianMetricComplete (I := I) (S.base.metric t))
+      DifferentialGeometry.RiemannianMetricComplete (I := I) (S.metric t))
     {t : Real} (ht : t ∈ D.carrier)
     (hpositive : ∀ x,
       ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real,
-        0 ≤ (twoFormMetricData (I := I) (S.base.metric t) x).inner
-          (curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x,
+        0 ≤ (twoFormMetricData (I := I) (S.metric t) x).inner
+          (curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+            ⟨S.rm04 t x,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩ a) a)
+                (I := I) (S.metric t) x⟩ a) a)
     (hnull : ∀ x,
       ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real,
-        curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x,
+        curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+            ⟨S.rm04 t x,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩ a = 0 →
+                (I := I) (S.metric t) x⟩ a = 0 →
           curvatureOperatorReactionEndomorphism3
-            (curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-              ⟨S.base.rm04 t x,
+            (curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+              ⟨S.rm04 t x,
                 metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                  (I := I) (S.base.metric t) x⟩).toLinearMap a = 0)
+                  (I := I) (S.metric t) x⟩).toLinearMap a = 0)
     (hrank : ∀ x y,
       Module.finrank Real
-          (curvatureOperatorImageAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x,
+          (curvatureOperatorImageAt (I := I) (S.metric t) x
+            ⟨S.rm04 t x,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩) =
+                (I := I) (S.metric t) x⟩) =
         Module.finrank Real
-          (curvatureOperatorImageAt (I := I) (S.base.metric t) y
-            ⟨S.base.rm04 t y,
+          (curvatureOperatorImageAt (I := I) (S.metric t) y
+            ⟨S.rm04 t y,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) y⟩))
+                (I := I) (S.metric t) y⟩))
     (hkernel : IsParallelContinuousAlternatingSubmoduleFamily
-      (S.base.metric t)
-      (fun x => curvatureOperatorKernelAt (I := I) (S.base.metric t) x
-        ⟨S.base.rm04 t x,
+      (S.metric t)
+      (fun x => curvatureOperatorKernelAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩)) :
-    CurvatureTimeSliceGlobalAlternative (I := I) (M := M) (S.base.metric t) := by
+            (I := I) (S.metric t) x⟩)) :
+    CurvatureTimeSliceGlobalAlternative (I := I) (M := M) (S.metric t) := by
   exact curvature_time_slice_global_trichotomy_of_derived_data
-    (I := I) (M := M) (S.base.metric t) (hg t ht)
+    (I := I) (M := M) (S.metric t) (hg t ht)
     hpositive hnull hrank hkernel
 
 def curvatureOperatorImageRank
@@ -239,12 +239,11 @@ structure CurvatureFlowDerivedData
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D) where
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
   complete : ∀ t ∈ D.carrier,
-    DifferentialGeometry.RiemannianMetricComplete (I := I) (S.base.metric t)
+    DifferentialGeometry.RiemannianMetricComplete (I := I) (S.metric t)
   slice : ∀ t ∈ D.carrier,
-    CurvatureTimeSliceDerivedData (I := I) (M := M) (S.base.metric t)
+    CurvatureTimeSliceDerivedData (I := I) (M := M) (S.metric t)
 
 inductive WholeFlowCurvatureAlternative
     {H : Type} [TopologicalSpace H]
@@ -254,31 +253,30 @@ inductive WholeFlowCurvatureAlternative
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D) : Prop where
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
   | flat
       (hzero : ∀ t ∈ D.carrier, ∀ x,
-        curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-          ⟨metricRm04 (I := I) (S.base.metric t) x,
+        curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+          ⟨metricRm04 (I := I) (S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩ = 0)
+              (I := I) (S.metric t) x⟩ = 0)
       (hcover : ∀ t ∈ D.carrier,
         DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover
-          (I := I) (M := M) (S.base.metric t))
+          (I := I) (M := M) (S.metric t))
   | rankOne
-      (hrank : ∀ t ∈ D.carrier, ∀ x, curvatureOperatorImageRank (S.base.metric t) x = 1)
+      (hrank : ∀ t ∈ D.carrier, ∀ x, curvatureOperatorImageRank (S.metric t) x = 1)
       (hproduct : ∀ t ∈ D.carrier,
         DifferentialGeometry.Geometry.Curvature.DimensionThree.HasCurvatureSurfaceProductSplitting
-          (I := I) (M := M) (S.base.metric t))
+          (I := I) (M := M) (S.metric t))
   | positive
-      (hrank : ∀ t ∈ D.carrier, ∀ x, curvatureOperatorImageRank (S.base.metric t) x = 3)
+      (hrank : ∀ t ∈ D.carrier, ∀ x, curvatureOperatorImageRank (S.metric t) x = 3)
       (hpositive : ∀ t ∈ D.carrier, ∀ x,
         ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real, a ≠ 0 →
-          0 < (twoFormMetricData (I := I) (S.base.metric t) x).inner
-            (curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-              ⟨metricRm04 (I := I) (S.base.metric t) x,
+          0 < (twoFormMetricData (I := I) (S.metric t) x).inner
+            (curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+              ⟨metricRm04 (I := I) (S.metric t) x,
                 metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                  (I := I) (S.base.metric t) x⟩ a) a)
+                  (I := I) (S.metric t) x⟩ a) a)
 
 theorem whole_flow_trichotomy_of_constant_rank_mode
     {H : Type} [TopologicalSpace H]
@@ -289,15 +287,15 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (data : CurvatureFlowDerivedData (I := I) (M := M) S)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (data : CurvatureFlowDerivedData (I := I) (M := M) S D)
     (hmode : ∃ q : Nat, ∀ t ∈ D.carrier, ∀ x,
-      curvatureOperatorImageRank (S.base.metric t) x = q)
+      curvatureOperatorImageRank (S.metric t) x = q)
     (hcarrier : ∃ t, t ∈ D.carrier) :
-    WholeFlowCurvatureAlternative S := by
+    WholeFlowCurvatureAlternative S D := by
   let global := fun (t : Real) (ht : t ∈ D.carrier) =>
     curvatureOperator_time_slice_rank_trichotomy_of_complete_metric_nonnegative_reaction_constant_rank_parallel_kernel
-      (I := I) (M := M) (S.base.metric t) (data.complete t ht)
+      (I := I) (M := M) (S.metric t) (data.complete t ht)
       (data.slice t ht).nonnegative (data.slice t ht).nullReaction
       (fun x y => by
         simpa [curvatureOperatorImageRank] using (data.slice t ht).spatialRank x y)
@@ -305,30 +303,30 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
   obtain ⟨q, hq⟩ := hmode
   obtain ⟨t₀, ht₀⟩ := hcarrier
   have rank_zero_of_zero : ∀ {t : Real}, t ∈ D.carrier →
-      (∀ x, curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-        ⟨metricRm04 (I := I) (S.base.metric t) x,
+      (∀ x, curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+        ⟨metricRm04 (I := I) (S.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ = 0) →
-    ∀ x, curvatureOperatorImageRank (S.base.metric t) x = 0 := by
+            (I := I) (S.metric t) x⟩ = 0) →
+    ∀ x, curvatureOperatorImageRank (S.metric t) x = 0 := by
     intro t ht hzero x
-    have hrange : curvatureOperatorImageAt (I := I) (S.base.metric t) x
-        ⟨metricRm04 (I := I) (S.base.metric t) x,
+    have hrange : curvatureOperatorImageAt (I := I) (S.metric t) x
+        ⟨metricRm04 (I := I) (S.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ = ⊥ := by
+            (I := I) (S.metric t) x⟩ = ⊥ := by
       apply le_antisymm
       · rintro v ⟨a, rfl⟩
-        change (curvatureOperatorEndomorphismAt (I := I) (S.base.metric t) x
-          ⟨metricRm04 (I := I) (S.base.metric t) x,
+        change (curvatureOperatorEndomorphismAt (I := I) (S.metric t) x
+          ⟨metricRm04 (I := I) (S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩) a = 0
+              (I := I) (S.metric t) x⟩) a = 0
         rw [hzero x]
         simp
       · exact bot_le
     change Module.finrank Real
-      (curvatureOperatorImageAt (I := I) (S.base.metric t) x
-        ⟨metricRm04 (I := I) (S.base.metric t) x,
+      (curvatureOperatorImageAt (I := I) (S.metric t) x
+        ⟨metricRm04 (I := I) (S.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩) = 0
+            (I := I) (S.metric t) x⟩) = 0
     rw [hrange]
     simp
   have hq_cases : q = 0 ∨ q = 1 ∨ q = 3 := by
@@ -349,12 +347,12 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
       · exact hzero.1 x
       · exfalso
         have h := hq t ht x
-        have h' : curvatureOperatorImageRank (S.base.metric t) x = 1 := by
+        have h' : curvatureOperatorImageRank (S.metric t) x = 1 := by
           simpa [curvatureOperatorImageRank] using hline.1 x
         omega
       · exfalso
         have h := hq t ht x
-        have h' : curvatureOperatorImageRank (S.base.metric t) x = 3 := by
+        have h' : curvatureOperatorImageRank (S.metric t) x = 3 := by
           simpa [curvatureOperatorImageRank] using hpositive.1 x
         omega
     · intro t ht
@@ -362,14 +360,14 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
       · exact hzero.2
       · exfalso
         have h := hq t ht (Classical.choice (inferInstance : Nonempty M))
-        have h' : curvatureOperatorImageRank (S.base.metric t)
+        have h' : curvatureOperatorImageRank (S.metric t)
             (Classical.choice (inferInstance : Nonempty M)) = 1 := by
           simpa [curvatureOperatorImageRank] using
             hline.1 (Classical.choice (inferInstance : Nonempty M))
         omega
       · exfalso
         have h := hq t ht (Classical.choice (inferInstance : Nonempty M))
-        have h' : curvatureOperatorImageRank (S.base.metric t)
+        have h' : curvatureOperatorImageRank (S.metric t)
             (Classical.choice (inferInstance : Nonempty M)) = 3 := by
           simpa [curvatureOperatorImageRank] using
             hpositive.1 (Classical.choice (inferInstance : Nonempty M))
@@ -382,7 +380,7 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
         omega
       · simpa [curvatureOperatorImageRank] using hline.1 x
       · have h := hq t ht x
-        have h' : curvatureOperatorImageRank (S.base.metric t) x = 3 := by
+        have h' : curvatureOperatorImageRank (S.metric t) x = 3 := by
           simpa [curvatureOperatorImageRank] using hpositive.1 x
         omega
     · intro t ht
@@ -395,7 +393,7 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
       · exact hline.2
       · exfalso
         have h := hq t ht (Classical.choice (inferInstance : Nonempty M))
-        have h' : curvatureOperatorImageRank (S.base.metric t)
+        have h' : curvatureOperatorImageRank (S.metric t)
             (Classical.choice (inferInstance : Nonempty M)) = 3 := by
           simpa [curvatureOperatorImageRank] using
             hpositive.1 (Classical.choice (inferInstance : Nonempty M))
@@ -407,7 +405,7 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
         have h' := rank_zero_of_zero ht hzero.1 x
         omega
       · have h := hq t ht x
-        have h' : curvatureOperatorImageRank (S.base.metric t) x = 1 := by
+        have h' : curvatureOperatorImageRank (S.metric t) x = 1 := by
           simpa [curvatureOperatorImageRank] using hline.1 x
         omega
       · simpa [curvatureOperatorImageRank] using hpositive.1 x
@@ -417,7 +415,7 @@ theorem whole_flow_trichotomy_of_constant_rank_mode
         have h' := rank_zero_of_zero ht hzero.1 x
         omega
       · have h := hq t ht x
-        have h' : curvatureOperatorImageRank (S.base.metric t) x = 1 := by
+        have h' : curvatureOperatorImageRank (S.metric t) x = 1 := by
           simpa [curvatureOperatorImageRank] using hline.1 x
         omega
       · exact hpositive.2 x a ha
@@ -431,13 +429,12 @@ theorem ancient_curvature_trichotomy_of_constant_rank_mode
     [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
     {T : Real}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T))
-    (data : CurvatureFlowDerivedData (I := I) (M := M) S)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (data : CurvatureFlowDerivedData (I := I) (M := M) S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T))
     (hmode : ∃ q : Nat, ∀ t ∈
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
-      ∀ x, curvatureOperatorImageRank (S.base.metric t) x = q) :
-    WholeFlowCurvatureAlternative S := by
+      ∀ x, curvatureOperatorImageRank (S.metric t) x = q) :
+    WholeFlowCurvatureAlternative S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T) := by
   apply whole_flow_trichotomy_of_constant_rank_mode S data hmode
   exact ⟨T - 1,
     (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).initial_mem⟩
@@ -448,28 +445,28 @@ theorem flow_time_slice_global_trichotomy_at_later_time
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : RiemannianMetricComplete (S.family.metric t)) :
-    CurvatureTimeSliceGlobalAlternative (S.family.metric t) := by
+    (hcomplete : RiemannianMetricComplete (S.metric t)) :
+    CurvatureTimeSliceGlobalAlternative (S.metric t) := by
   have hdim : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
   have hnonneg := fun x => curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
-    hdim (S.family.metric t) x _
+    hdim (S.metric t) x _
     (hR t ⟨hst.le, le_rfl⟩ x)
   have hnull : ∀ x, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-      curvatureOperatorEndomorphismAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ a = 0 →
+      curvatureOperatorEndomorphismAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ a = 0 →
       curvatureOperatorReactionEndomorphism3
-        (curvatureOperatorEndomorphismAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩).toLinearMap a = 0 := by
+        (curvatureOperatorEndomorphismAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩).toLinearMap a = 0 := by
     intro x a ha
     let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
@@ -482,11 +479,11 @@ theorem flow_time_slice_global_trichotomy_at_later_time
     apply curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_range_ne_two
       htwoform _ _ ha
     have htri := curvatureOperatorImageAt_finrank_trichotomy_at_later_time S hS hdim hst hreg hR x
-    change Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ≠ 2
+    change Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) ≠ 2
     rcases htri with hzero | hone | hthree <;> omega
-  exact curvature_time_slice_global_trichotomy_of_derived_data (S.family.metric t) hcomplete
+  exact curvature_time_slice_global_trichotomy_of_derived_data (S.metric t) hcomplete
     hnonneg hnull (curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim hst hreg hR)
     (curvatureOperatorKernelAt_parallel_at_later_time S hS hdim hst hreg hR)
 
@@ -496,15 +493,15 @@ theorem flow_time_slice_global_trichotomy_exclusive_at_later_time
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : RiemannianMetricComplete (S.family.metric t)) :
-    let g := S.family.metric t
+    (hcomplete : RiemannianMetricComplete (S.metric t)) :
+    let g := S.metric t
     let flat := (∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
       Geometry.Riemannian.Topology.UniversalCover.HasEuclideanUniversalCover g
@@ -556,15 +553,15 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    let g := S.family.metric t
+    let g := S.metric t
     let flat := ∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0
     let rankOne := (∀ x, Module.finrank Real (curvatureOperatorImageAt g x
@@ -687,18 +684,18 @@ theorem flow_time_slice_dichotomy_of_least_eigenvalue_eq_zero_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    {x₀ : M} (hzero : leastCurvatureOperatorEigenvalueAt (S.family.metric t) x₀
-      ⟨metricRm04At (S.family.metric t) x₀,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x₀⟩ = 0) :
-    let g := S.family.metric t
+    {x₀ : M} (hzero : leastCurvatureOperatorEigenvalueAt (S.metric t) x₀
+      ⟨metricRm04At (S.metric t) x₀,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x₀⟩ = 0) :
+    let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧ ∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0
     let rankOne := 0 < metricScalarAt g x₀ ∧ ∀ x, Module.finrank Real
@@ -761,18 +758,18 @@ theorem flow_time_slice_global_dichotomy_of_least_eigenvalue_eq_zero_at_later_ti
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : RiemannianMetricComplete (S.family.metric t))
-    {x₀ : M} (hzero : leastCurvatureOperatorEigenvalueAt (S.family.metric t) x₀
-      ⟨metricRm04At (S.family.metric t) x₀,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x₀⟩ = 0) :
-    let g := S.family.metric t
+    (hcomplete : RiemannianMetricComplete (S.metric t))
+    {x₀ : M} (hzero : leastCurvatureOperatorEigenvalueAt (S.metric t) x₀
+      ⟨metricRm04At (S.metric t) x₀,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x₀⟩ = 0) :
+    let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧
       (∀ x, curvatureOperatorEndomorphismAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
@@ -803,17 +800,17 @@ theorem flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 3)
     {s t : Real} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {x₀ : M} (v w : TangentSpace I x₀) (hvw : LinearIndependent Real ![v, w])
-    (hzero : Geometry.Riemannian.sectionalCurvature (S.family.metric t) x₀ v w = 0) :
-    let g := S.family.metric t
+    (hzero : Geometry.Riemannian.sectionalCurvature (S.metric t) x₀ v w = 0) :
+    let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧ ∀ x, curvatureOperatorEndomorphismAt g x
       ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0
     let rankOne := 0 < metricScalarAt g x₀ ∧ ∀ x, Module.finrank Real
@@ -823,7 +820,7 @@ theorem flow_time_slice_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
   exact flow_time_slice_dichotomy_of_least_eigenvalue_eq_zero_at_later_time
     S hS hdim hst hreg hR
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_sectionalCurvature_eq_zero
-      (S.family.metric t) x₀ hdim (hR t ⟨hst.le, le_rfl⟩ x₀) v w hvw hzero)
+      (S.metric t) x₀ hdim (hR t ⟨hst.le, le_rfl⟩ x₀) v w hvw hzero)
 
 theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_time
     {H : Type} [TopologicalSpace H]
@@ -831,17 +828,17 @@ theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_
     [I.Boundaryless]
     {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {s t : ℝ} (hst : s < t) (hreg : Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : RiemannianMetricComplete (S.family.metric t))
+    (hcomplete : RiemannianMetricComplete (S.metric t))
     {x₀ : M} (v w : TangentSpace I x₀) (hvw : LinearIndependent Real ![v, w])
-    (hzero : Geometry.Riemannian.sectionalCurvature (S.family.metric t) x₀ v w = 0) :
-    let g := S.family.metric t
+    (hzero : Geometry.Riemannian.sectionalCurvature (S.metric t) x₀ v w = 0) :
+    let g := S.metric t
     let flat := metricScalarAt g x₀ = 0 ∧
       (∀ x, curvatureOperatorEndomorphismAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ = 0) ∧
@@ -854,6 +851,6 @@ theorem flow_time_slice_global_dichotomy_of_sectionalCurvature_eq_zero_at_later_
   exact flow_time_slice_global_dichotomy_of_least_eigenvalue_eq_zero_at_later_time
     S hS hst hreg hR hcomplete
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_sectionalCurvature_eq_zero
-      (S.family.metric t) x₀ hdim (hR t ⟨hst.le, le_rfl⟩ x₀) v w hvw hzero)
+      (S.metric t) x₀ hdim (hR t ⟨hst.le, le_rfl⟩ x₀) v w hvw hzero)
 
 end DifferentialGeometry.RicciFlow.DimensionThree

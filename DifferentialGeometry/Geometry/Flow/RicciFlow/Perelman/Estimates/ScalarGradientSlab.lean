@@ -23,18 +23,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_uniform_scalar_gradient_bound_on_Icc
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) {a b c K : ℝ} (hac : a < c)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) {a b c K : ℝ} (hac : a < c)
     (hreg : Icc a b ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc a b,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hRm : ∀ t ∈ Icc a b, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4
-        (S.base.rm04 t x) ≤ K) :
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4
+        (S.rm04 t x) ≤ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc c b, ∀ x (v : TangentSpace I x),
-      |(S.base.metric t).inner x
-        (gradientFun (S.base.metric t) (S.scalar t) x) v| ≤
-          C * Real.sqrt ((S.base.metric t).inner x v v) := by
+      |(S.metric t).inner x
+        (gradientFun (S.metric t) (S.scalar t) x) v| ≤
+          C * Real.sqrt ((S.metric t).inner x v v) := by
   obtain ⟨theta, A, htheta, hthetaOne, hA, hgrad⟩ :=
     Perelman.FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
   have h₂ : ContinuousAt (fun rho : ℝ => rho ^ 2) 0 :=
@@ -64,8 +64,8 @@ theorem exists_uniform_scalar_gradient_bound_on_Icc
       exact D.regular_subset (hreg (hballSlab hq))
     · intro q hq y _
       change rho ^ 4 *
-        Tensor0SBundle.normSq0S (I := I) (S.base.metric q) y 4
-          (S.base.rm04 q y) ≤ 1
+        Tensor0SBundle.normSq0S (I := I) (S.metric q) y 4
+          (S.rm04 q y) ≤ 1
       exact (mul_le_mul_of_nonneg_left (hRm q (hballSlab hq) y)
         (pow_nonneg hrho.le 4)).trans hrhoRm.le
   have hregB : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular := by
@@ -73,7 +73,7 @@ theorem exists_uniform_scalar_gradient_bound_on_Icc
     exact hreg (hballSlab ⟨hq.1.le, hq.2⟩)
   have hcompleteB : ∀ q ∈ Icc
       ((time : ℝ) - theta * B.radius ^ 2) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric q) := by
+      RiemannianMetricComplete (I := I) (S.metric q) := by
     intro q hq
     apply hcomplete q
     apply hballSlab
@@ -85,9 +85,9 @@ theorem exists_uniform_scalar_gradient_bound_on_Icc
     change t - theta * rho ^ 2 / 2 ≤ t ∧ t ≤ t
     exact ⟨sub_le_self _ (div_nonneg (mul_nonneg htheta.le (sq_nonneg rho))
       (by norm_num)), le_rfl⟩
-  have hx : riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+  have hx : riemannianEDistOf (I := I) (S.metric t) B.center x <
       ENNReal.ofReal (B.radius / 8) := by
-    change riemannianEDistOf (I := I) (S.base.metric t) x x <
+    change riemannianEDistOf (I := I) (S.metric t) x x <
       ENNReal.ofReal (rho / 8)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos hrho (by norm_num))

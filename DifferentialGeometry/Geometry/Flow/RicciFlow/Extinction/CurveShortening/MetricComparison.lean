@@ -32,7 +32,7 @@ theorem RicciBackground.inner_le_exp_mul_inner
   intro r hr
   refine ⟨-2 * B.family.ricciAt r p (vec2 v v), ?_, ?_⟩
   · have h := metric_derivWithin_eq_neg_two_ricci
-      (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) B.equation
+      (show SolutionFamily (I := I) (M := M) from B.family) B.equation
       ⟨r, B.regular hr⟩ p v v
     exact h.mono (fun u hu => D.regular_subset (B.regular hu))
   · have habs := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric r) p 2

@@ -34,7 +34,8 @@ theorem TerminalLimitMetric.exists_late_component_canonical_neighborhoods_with_c
           L < metricScalarAt g.metric x) →
         ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
           ∃ W : ∀ x : P.componentOpen c,
-              CanonicalWitness (G.componentTimeShift c) eps C C x (t - a),
+              CanonicalWitness (G.componentTimeShift c)
+                (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) eps C C x (t - a),
             ∀ x, (W x).capTubeHasNeckChart eps := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
@@ -88,19 +89,19 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
       ∀ c : ConnectedComponents P.Carrier,
       (∀ (t : ℝ), t ∈ Ioo a s →
         ∀ x : (P.toClosedOrientedManifold.component c).Carrier, q < G.flow.scalar t x.val →
-        ¬ Nonempty (Geometry.Neck.SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps x) →
+        ¬ Nonempty (Geometry.Neck.SpatialNeck ((G.flow.metric t).restrictOpen (P.componentOpen c)) eps x) →
         Nonempty (Geometry.Neck.PositiveComponent (M := (P.toClosedOrientedManifold.component c).Carrier) univ) ∨
         admitsConstantPositiveSectionalCurvature (I := ThreeModel)
           (M := (P.toClosedOrientedManifold.component c).Carrier) ∨
         ∃ (K : Geometry.Neck.CompactDomain (P.toClosedOrientedManifold.component c).Carrier)
           (v : (P.toClosedOrientedManifold.component c).Carrier)
-          (nk : Geometry.Neck.SpatialNeck ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) eps v)
+          (nk : Geometry.Neck.SpatialNeck ((G.flow.metric t).restrictOpen (P.componentOpen c)) eps v)
           (level : ℝ),
-          0 < metricScalarAt ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) x ∧
+          0 < metricScalarAt ((G.flow.metric t).restrictOpen (P.componentOpen c)) x ∧
           Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |level| ≤ 4 ∧
           frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
-          riemannianBallOf ((G.flow.base.metric t).restrictOpen (P.componentOpen c)) x
-            (1000 / Real.sqrt (metricScalarAt ((G.flow.base.metric t).restrictOpen
+          riemannianBallOf ((G.flow.metric t).restrictOpen (P.componentOpen c)) x
+            (1000 / Real.sqrt (metricScalarAt ((G.flow.metric t).restrictOpen
               (P.componentOpen c)) x)) ⊆ interior K.carrier) →
       (∀ x : G.terminalRegularOpen, ConnectedComponents.mk x.val = c →
         R < metricScalarAt g.metric x) →
@@ -116,7 +117,7 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
   obtain ⟨t, ht⟩ := exists_between hd.2
   have htime : t ∈ Ioo a s := ⟨hd.1.trans_lt ht.1, ht.2⟩
   exact hclass eps heps (P.toClosedOrientedManifold.component c)
-    ((G.flow.base.metric t).restrictOpen (P.componentOpen c))
+    ((G.flow.metric t).restrictOpen (P.componentOpen c))
     (fun x hx => hspatial t htime x (hhigh t ht x.val x.property) hx)
 
 theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
@@ -125,7 +126,7 @@ theorem exists_component_poincareStandard_tolerance_of_canonical_neighborhoods :
         (g : G.TerminalLimitMetric) (C1 C2 q R : ℝ),
       0 < q → q < R →
       (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-        ∃ W : CanonicalWitness G.flow eps C1 C2 x t, W.capTubeHasNeckChart eps) →
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t, W.capTubeHasNeckChart eps) →
       ∀ Ctime : ℝ≥0, (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ Ctime * G.flow.scalar t x ^ 2) →
       ∀ c : ConnectedComponents P.Carrier,

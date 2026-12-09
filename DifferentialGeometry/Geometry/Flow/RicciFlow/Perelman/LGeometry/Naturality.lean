@@ -43,10 +43,10 @@ variable {E F H G M N : Type*}
   {D : RealTimeInterval}
 
 private theorem lEulerPair_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D)
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {Phi : M → N} (hPhi : IsLocalDiffeomorph I J ∞ Phi) {T v : ℝ}
-    (hmetric : ∀ t, S.base.metric t = localPullMetric (S'.base.metric t) Phi hPhi)
-    {gamma : ℝ → M} (hgamma : IsLGeodesic S T gamma (Ioo 0 v))
+    (hmetric : ∀ t, S.metric t = localPullMetric (S'.metric t) Phi hPhi)
+    {gamma : ℝ → M} (hgamma : IsLGeodesic S D T gamma (Ioo 0 v))
     {tau : ℝ} (htau : tau ∈ Ioo 0 v) (Z : TangentSpace I (gamma tau)) :
     lEulerPair S' T (Phi ∘ gamma) tau (mfderiv I J Phi (gamma tau) Z) = 0 := by
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma tau := hgamma.mdiffAt htau
@@ -54,9 +54,9 @@ private theorem lEulerPair_comp_of_localPullMetric
       (chartRepAt (I := I) gamma (fun r : ℝ => lVelocity (I := I) gamma r) tau) tau :=
     hgamma.velocityDiffAt htau
   have hmet : ∀ x (v w : TangentSpace I x),
-      (S'.base.metric (T - tau)).inner (Phi x)
+      (S'.metric (T - tau)).inner (Phi x)
           (mfderiv I J Phi x v) (mfderiv I J Phi x w) =
-        (S.base.metric (T - tau)).inner x v w := by
+        (S.metric (T - tau)).inner x v w := by
     intro x v w
     rw [hmetric (T - tau), localPullMetric_inner]
   have hvelEv : ∀ᶠ r in 𝓝 tau,
@@ -66,33 +66,33 @@ private theorem lEulerPair_comp_of_localPullMetric
     exact congrArg (fun z : TangentSpace J (Phi (gamma r)) => (z : F))
       (lVelocity_comp_of_isLocalDiffeomorph hPhi (hgamma.mdiffAt hr))
   have hcovPush := mfderiv_covDerivAlong_of_isLocalDiffeomorph
-    (S.base.metric (T - tau)) (S'.base.metric (T - tau)) hPhi hmet gamma
+    (S.metric (T - tau)) (S'.metric (T - tau)) hPhi hmet gamma
     (fun r : ℝ => lVelocity (I := I) gamma r) hmd hvel
-  have hcovEq : (covDerivAlong (I := J) (S'.base.metric (T - tau)) (Phi ∘ gamma)
+  have hcovEq : (covDerivAlong (I := J) (S'.metric (T - tau)) (Phi ∘ gamma)
       (fun r : ℝ => lVelocity (I := J) (Phi ∘ gamma) r) tau : F) =
-      (covDerivAlong (I := J) (S'.base.metric (T - tau)) (Phi ∘ gamma)
+      (covDerivAlong (I := J) (S'.metric (T - tau)) (Phi ∘ gamma)
         (fun r : ℝ => mfderiv I J Phi (gamma r) (lVelocity (I := I) gamma r)) tau : F) :=
-    covDerivAlong_congr_curve (g := S'.base.metric (T - tau))
+    covDerivAlong_congr_curve (g := S'.metric (T - tau))
       (γ := Phi ∘ gamma) (γ' := Phi ∘ gamma)
       (V := fun r : ℝ => lVelocity (I := J) (Phi ∘ gamma) r)
       (V' := fun r : ℝ => mfderiv I J Phi (gamma r) (lVelocity (I := I) gamma r))
       (t := tau) (Eventually.of_forall fun _ => rfl) hvelEv
-  have hcov : (covDerivAlong (I := J) (S'.base.metric (T - tau)) (Phi ∘ gamma)
+  have hcov : (covDerivAlong (I := J) (S'.metric (T - tau)) (Phi ∘ gamma)
       (fun r : ℝ => lVelocity (I := J) (Phi ∘ gamma) r) tau : F) =
       mfderiv I J Phi (gamma tau)
-        (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+        (covDerivAlong (I := I) (S.metric (T - tau)) gamma
           (fun r : ℝ => lVelocity (I := I) gamma r) tau) :=
     hcovEq.trans hcovPush.symm
   have hscalar : S.scalar (T - tau) = S'.scalar (T - tau) ∘ Phi := by
     funext x
-    change metricScalarAt (S.base.metric (T - tau)) x =
-      metricScalarAt (S'.base.metric (T - tau)) (Phi x)
+    change metricScalarAt (S.metric (T - tau)) x =
+      metricScalarAt (S'.metric (T - tau)) (Phi x)
     rw [hmetric (T - tau), metricScalarAt_localPull]
   have hgrad : mfderiv I J Phi (gamma tau)
-      (gradientFun (I := I) (S.base.metric (T - tau)) (S.scalar (T - tau)) (gamma tau)) =
-      gradientFun (I := J) (S'.base.metric (T - tau)) (S'.scalar (T - tau))
+      (gradientFun (I := I) (S.metric (T - tau)) (S.scalar (T - tau)) (gamma tau)) =
+      gradientFun (I := J) (S'.metric (T - tau)) (S'.scalar (T - tau))
         (Phi (gamma tau)) := by
-    have h := gradientFun_localPull (I := I) (J := J) (S'.base.metric (T - tau))
+    have h := gradientFun_localPull (I := I) (J := J) (S'.metric (T - tau))
       Phi hPhi (S'.scalar (T - tau)) (gamma tau)
       ((scalarSmoothOfSolution S' (T - tau)).contMDiffAt.mdifferentiableAt (by simp))
     rw [← hscalar, ← hmetric (T - tau)] at h
@@ -102,32 +102,32 @@ private theorem lEulerPair_comp_of_localPullMetric
       (vec2 (mfderiv I J Phi (gamma tau) Z)
         (mfderiv I J Phi (gamma tau) (lVelocity (I := I) gamma tau))) =
       S.ricciAt (T - tau) (gamma tau) (vec2 Z (lVelocity (I := I) gamma tau)) := by
-    change metricRicciAt (S'.base.metric (T - tau)) (Phi (gamma tau))
+    change metricRicciAt (S'.metric (T - tau)) (Phi (gamma tau))
         (vec2 (mfderiv I J Phi (gamma tau) Z)
           (mfderiv I J Phi (gamma tau) (lVelocity (I := I) gamma tau))) =
-      metricRicciAt (S.base.metric (T - tau)) (gamma tau)
+      metricRicciAt (S.metric (T - tau)) (gamma tau)
         (vec2 Z (lVelocity (I := I) gamma tau))
     rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor,
       hmetric (T - tau), ← ricciTensor_localPull (I := I) (J := J)
-        (S'.base.metric (T - tau)) Phi hPhi (gamma tau) Z
+        (S'.metric (T - tau)) Phi hPhi (gamma tau) Z
         (lVelocity (I := I) gamma tau)]
   have hzero : lEulerPair S T gamma tau Z = 0 := hgamma.euler htau Z
   unfold lEulerPair at hzero ⊢
   simp only [Function.comp_apply] at hzero ⊢
   rw [hcov, hvelEv.self_of_nhds, hmet (gamma tau) Z
-      (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+      (covDerivAlong (I := I) (S.metric (T - tau)) gamma
         (fun r : ℝ => lVelocity (I := I) gamma r) tau),
     ← hgrad, hmet (gamma tau)
-      (gradientFun (I := I) (S.base.metric (T - tau)) (S.scalar (T - tau))
+      (gradientFun (I := I) (S.metric (T - tau)) (S.scalar (T - tau))
         (gamma tau)) Z,
     hmet (gamma tau) Z (lVelocity (I := I) gamma tau), hricci]
   exact hzero
 
 private theorem hasLEquationAt_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D)
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {Phi : M → N} (hPhi : IsLocalDiffeomorph I J ∞ Phi) {T v : ℝ}
-    (hmetric : ∀ t, S.base.metric t = localPullMetric (S'.base.metric t) Phi hPhi)
-    {gamma : ℝ → M} (hgamma : IsLGeodesic S T gamma (Ioo 0 v))
+    (hmetric : ∀ t, S.metric t = localPullMetric (S'.metric t) Phi hPhi)
+    {gamma : ℝ → M} (hgamma : IsLGeodesic S D T gamma (Ioo 0 v))
     {tau : ℝ} (htau : tau ∈ Ioo 0 v) :
     HasLEquationAt S' T (Phi ∘ gamma) tau := by
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma tau := hgamma.mdiffAt htau
@@ -162,11 +162,11 @@ private theorem hasLEquationAt_comp_of_localPullMetric
   exact lEulerPair_comp_of_localPullMetric S S' hPhi hmetric hgamma htau Z
 
 theorem isLGeodesic_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D)
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {Phi : M → N} (hPhi : IsLocalDiffeomorph I J ∞ Phi) {T v : ℝ}
-    (hmetric : ∀ t, S.base.metric t = localPullMetric (S'.base.metric t) Phi hPhi)
-    {gamma : ℝ → M} (hgamma : IsLGeodesic S T gamma (Ioo 0 v)) :
-    IsLGeodesic S' T (Phi ∘ gamma) (Ioo 0 v) := by
+    (hmetric : ∀ t, S.metric t = localPullMetric (S'.metric t) Phi hPhi)
+    {gamma : ℝ → M} (hgamma : IsLGeodesic S D T gamma (Ioo 0 v)) :
+    IsLGeodesic S' D T (Phi ∘ gamma) (Ioo 0 v) := by
   constructor
   · intro tau htau
     exact ⟨htau.1, hgamma.regular htau⟩

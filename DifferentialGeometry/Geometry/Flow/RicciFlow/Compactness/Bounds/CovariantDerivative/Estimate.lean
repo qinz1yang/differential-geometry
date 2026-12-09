@@ -56,27 +56,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 omit [SigmaCompactSpace M] in
 theorem covTailBoundSolution
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
+    {S : SolutionFamily (I := I) (M := M)}
     (order : Nat)
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hbound : exists K : Real, forall t : Real, forall x : M,
       alpha <= t -> t < omega ->
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) <= K)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) <= K)
     (hEquiv : exists Lambda : Real, 1 <= Lambda ∧
       exists t1 : Real, t1 ∈ Set.Ico alpha omega ∧
         forall s : Real, s ∈ Set.Ico t1 omega ->
           forall x : M, forall v : TangentSpace I x,
-            Lambda⁻¹ * (S.base.metric alpha).inner x v v <=
-                (S.base.metric s).inner x v v ∧
-              (S.base.metric s).inner x v v <=
-                Lambda * (S.base.metric alpha).inner x v v) :
+            Lambda⁻¹ * (S.metric alpha).inner x v v <=
+                (S.metric s).inner x v v ∧
+              (S.metric s).inner x v v <=
+                Lambda * (S.metric alpha).inner x v v) :
     exists C : Real, 1 <= C ∧ exists t2 : Real, t2 ∈ Set.Ico alpha omega ∧
       forall s : Real, s ∈ Set.Ico t2 omega ->
         forall a : Nat, a <= order ->
           MetricCovDerivOrderBoundOn (I := I) Set.univ a
-            (S.base.metric s) (S.base.metric alpha) C := by
+            (S.metric s) (S.metric alpha) C := by
   classical
   obtain ⟨Lambda, hLambda, t1, ht1, hEquivTail⟩ := hEquiv
   obtain ⟨tShi, hAlphaShi, hShiOmega⟩ := exists_between hAlphaOmega
@@ -91,8 +90,8 @@ theorem covTailBoundSolution
   have hAlphaT2 : alpha < t2 := hAlphaShi.trans_le htShit2
   let D := RealTimeInterval.closedOpen alpha omega hAlphaOmega
   let gSeq : Nat -> Real -> SmoothRiemannianMetric I M :=
-    fun _ t => S.base.metric t
-  let gRef : SmoothRiemannianMetric I M := S.base.metric alpha
+    fun _ t => S.metric t
+  let gRef : SmoothRiemannianMetric I M := S.metric alpha
   have hequivWindow : forall psi : Real, psi ∈ Set.Ico t2 omega ->
       MetricUniformEquivalentOnWindow (I := I) Set.univ t2 psi
         gRef gSeq (fun _ => Lambda) := by
@@ -124,7 +123,7 @@ theorem covTailBoundSolution
         exact ⟨lt_of_lt_of_le hAlphaT2 ht.1, lt_of_le_of_lt ht.2 hPsi.2⟩)
       (fun _ p hp V x0 => solutionTowerSwap_regularity (I := I) gRef S hS q hDreg p hp V x0)) i x
   obtain ⟨initialC, hinitC0, hinit⟩ :=
-    exists_metricCovDerivNorm_bound (I := I) (S.base.metric t2) gRef
+    exists_metricCovDerivNorm_bound (I := I) (S.metric t2) gRef
   have htime : forall t : Real, t ∈ Set.Ico t2 omega ->
       |t - t2| <= omega - t2 := by
     intro t ht
@@ -140,7 +139,7 @@ theorem covTailBoundSolution
   have hPosExists : forall a : Nat, exists Ca : Real,
       1 <= a -> a <= order -> forall s : Real, s ∈ Set.Ico t2 omega ->
         MetricCovDerivOrderBoundOn (I := I) Set.univ a
-          (S.base.metric s) gRef Ca := by
+          (S.metric s) gRef Ca := by
     intro a
     by_cases ha : 1 <= a ∧ a <= order
     · obtain ⟨Ca, hCa⟩ := hpos a ha.1 ha.2
@@ -161,7 +160,7 @@ theorem covTailBoundSolution
   let C0 : Real := Lambda * Real.sqrt (Module.finrank Real E : Real)
   have hC0 : forall s : Real, s ∈ Set.Ico t2 omega ->
       MetricCovDerivOrderBoundOn (I := I) Set.univ 0
-        (S.base.metric s) gRef C0 := by
+        (S.metric s) gRef C0 := by
     intro s hs
     apply covOrder_zero_le (I := I)
     refine ⟨hLambda, ?_⟩

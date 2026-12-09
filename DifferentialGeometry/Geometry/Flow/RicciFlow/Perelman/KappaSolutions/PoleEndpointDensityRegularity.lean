@@ -554,8 +554,8 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
   have hdim0 : Module.finrank ℝ E ≠ 0 := by
     obtain ⟨t, ht, y, hy⟩ := (hancient 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy
   have hdim : Module.finrank ℝ E = (Module.finrank ℝ E - 1) + 1 := by omega
   exact contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
       hdim Dτ (fun t => co.gInf (1 - t)) hg x Ω hΩ hΩtarget hinterval uV hu hweakActual

@@ -23,7 +23,7 @@ private theorem metric_eq_of_isEmpty (P : OrientedThreeStage.{u}) [IsEmpty P.Car
 def emptyClosedSlab (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) {a b : ℝ} (hab : a < b) : P.ClosedSlab a b where
   lt := hab
-  flow := ⟨⟨fun _ => g⟩⟩
+  flow := ⟨fun _ => g⟩
   equation := {
     smoothMetric := {
       coeff := fun x => isEmptyElim x

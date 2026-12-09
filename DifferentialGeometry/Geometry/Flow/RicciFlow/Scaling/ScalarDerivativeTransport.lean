@@ -25,11 +25,11 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-theorem SolutionOn.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+theorem SolutionFamily.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gflow : ℝ → SmoothRiemannianMetric J N) (Phi : M → N)
     (hPhi : IsLocalDiffeomorph I J ∞ Phi) {T Q a b s C : ℝ} (hQ : 0 < Q)
-    (hmetric : ∀ u ∈ Icc a b, S.base.metric u =
+    (hmetric : ∀ u ∈ Icc a b, S.metric u =
       localPullMetric (scaleMetric Q hQ (gflow (T + u / Q))) Phi hPhi)
     (hcarrier : Icc a b ⊆ D.carrier) (hs : s ∈ Ioc a b) (x : M)
     (hbound : |derivWithin (fun u => S.scalar u x) (Iic s) s| ≤ C * S.scalar s x ^ 2) :
@@ -39,7 +39,7 @@ theorem SolutionOn.abs_derivWithin_scalar_le_of_parabolic_localPullMetric
   have hscalar : EqOn (fun u => S.scalar u x)
       (fun u => Q⁻¹ * metricScalarAt (gflow (T + u / Q)) (Phi x)) (Icc a b) := by
     intro u hu
-    change metricScalarAt (S.base.metric u) x = Q⁻¹ * metricScalarAt (gflow (T + u / Q)) (Phi x)
+    change metricScalarAt (S.metric u) x = Q⁻¹ * metricScalarAt (gflow (T + u / Q)) (Phi x)
     rw [hmetric u hu, metricScalarAt_localPull, metricScalarAt_scaleMetric]
   have hf := Analysis.differentiableWithinAt_of_eqOn_comp_affine_Icc
     (f := fun t => metricScalarAt (gflow t) (Phi x)) (T := T) hQ

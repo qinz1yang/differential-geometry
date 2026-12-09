@@ -25,21 +25,21 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 private theorem lExpTrace_eq_laplacian_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {tau : ℝ} (hZ : Z ∈ lInjDomain S T x tau)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hnconj : ¬ IsLConjugate S T x Z tau) :
+        normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
+    {Z : E} {tau : ℝ} (hZ : Z ∈ lInjDomain S D T x tau)
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hnconj : ¬ IsLConjugate S D T x Z tau) :
     (1 / 2 : ℝ) * Matrix.trace
-        ((lExpGram S T x Z tau)⁻¹ * lExpGramDeriv S T x Z tau) =
-      laplacian (leviCivitaConnection (S.base.metric (T - tau))) (S.base.metric (T - tau))
-        (fun y => redLength S T x y tau) (lExp S T x Z tau) +
-      S.scalar (T - tau) (lExp S T x Z tau) := by
-  let g := S.base.metric (T - tau)
-  let y := lExp S T x Z tau
+        ((lExpGram S D T x Z tau)⁻¹ * lExpGramDeriv S D T x Z tau) =
+      laplacian (leviCivitaConnection (S.metric (T - tau))) (S.metric (T - tau))
+        (fun y => redLength S T x y tau) (lExp S D T x Z tau) +
+      S.scalar (T - tau) (lExp S D T x Z tau) := by
+  let g := S.metric (T - tau)
+  let y := lExp S D T x Z tau
   let A := lActBranch S hS T x Z tau hdom hnconj
   let c : ℝ := 1 / (2 * Real.sqrt tau)
   obtain ⟨U, hU, hyU, hA⟩ := lActBranch_smooth S hS T x Z tau hdom hnconj
@@ -67,13 +67,13 @@ private theorem lExpTrace_eq_laplacian_of_rm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lK_quotient_eq_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {Z : E} {s : ℝ}
-    (hmin : (Z, s) ∈ lMinDomain S T x) :
-    lK S T (lRegularizedCurve S T x Z) (Real.sqrt s) / (2 * s * Real.sqrt s) =
-      redLength S T x (lExp S T x Z s) s / (2 * s) -
-        (S.scalar (T - s) (lExp S T x Z s) +
-          lSpeedSq S T (fun r => lExp S T x Z r) s) / 2 := by
+    (hmin : (Z, s) ∈ lMinDomain S D T x) :
+    lK S T (lRegularizedCurve S D T x Z) (Real.sqrt s) / (2 * s * Real.sqrt s) =
+      redLength S T x (lExp S D T x Z s) s / (2 * s) -
+        (S.scalar (T - s) (lExp S D T x Z s) +
+          lSpeedSq S T (fun r => lExp S D T x Z r) s) / 2 := by
   have hs := lMinDomain_pos S T x Z s hmin
   have hdom := ((mem_lMinDomain S T x Z s).mp hmin).1
   have hbdom := ((mem_lExpPosDom S T x Z s).mp hdom).2.2
@@ -81,53 +81,53 @@ private theorem lK_quotient_eq_of_mem_lMinDomain
   let b := Real.sqrt s
   have hb : 0 < b := Real.sqrt_pos.mpr hs
   have hbsq : b ^ 2 = s := Real.sq_sqrt hs.le
-  have hact : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b =
-      lCost S T x (lExp S T x Z s) s := by
+  have hact : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b =
+      lCost S T x (lExp S D T x Z s) s := by
     rw [← hcost]
     exact (lLength_squareRootReparametrization_eq_lRegularizedAction S T
-      (lRegularizedCurve S T x Z) s hs.le).symm
+      (lRegularizedCurve S D T x Z) s hs.le).symm
   have henergy := lK_ray_energy S hS T x Z hb hbdom
-  have hvel : lVelocity (I := I) (lRegularizedCurve S T x Z) b =
-      (2 * b) • lVelocity (I := I) (fun r => lExp S T x Z r) s :=
+  have hvel : lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
+      (2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s :=
     lExp_velocity_sqrt S T x Z hs
-  have hend : lRegularizedCurve S T x Z b = lExp S T x Z s := rfl
-  have hlag : lRegularizedLagrangian S T (lRegularizedCurve S T x Z) b =
-      2 * s * (lSpeedSq S T (fun r => lExp S T x Z r) s +
-        S.scalar (T - s) (lExp S T x Z s)) := by
+  have hend : lRegularizedCurve S D T x Z b = lExp S D T x Z s := rfl
+  have hlag : lRegularizedLagrangian S T (lRegularizedCurve S D T x Z) b =
+      2 * s * (lSpeedSq S T (fun r => lExp S D T x Z r) s +
+        S.scalar (T - s) (lExp S D T x Z s)) := by
     simp only [lRegularizedLagrangian, hvel, hbsq, hend]
-    change (1 / 2 : ℝ) * (S.base.metric (T - s)).inner (lExp S T x Z s)
-        ((2 * b) • lVelocity (I := I) (fun r => lExp S T x Z r) s)
-        ((2 * b) • lVelocity (I := I) (fun r => lExp S T x Z r) s) + _ = _
+    change (1 / 2 : ℝ) * (S.metric (T - s)).inner (lExp S D T x Z s)
+        ((2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s)
+        ((2 * b) • lVelocity (I := I) (fun r => lExp S D T x Z r) s) + _ = _
     simp only [map_smul, smul_apply, smul_eq_mul, lSpeedSq]
     rw [← hbsq]
     ring
-  change lK S T (lRegularizedCurve S T x Z) b / (2 * s * b) = _
+  change lK S T (lRegularizedCurve S D T x Z) b / (2 * s * b) = _
   rw [henergy, hact, hlag]
   simp only [redLength]
-  change (lCost S T x (lExp S T x Z s) s -
-      b * (2 * s * (lSpeedSq S T (fun r => lExp S T x Z r) s +
-        S.scalar (T - s) (lExp S T x Z s)))) / 2 / (2 * s * b) =
-    (lCost S T x (lExp S T x Z s) s / (2 * b)) / (2 * s) - _
+  change (lCost S T x (lExp S D T x Z s) s -
+      b * (2 * s * (lSpeedSq S T (fun r => lExp S D T x Z r) s +
+        S.scalar (T - s) (lExp S D T x Z s)))) / 2 / (2 * s * b) =
+    (lCost S T x (lExp S D T x Z s) s / (2 * b)) / (2 * s) - _
   field_simp [hs.ne', hb.ne']
   ring
 
 variable [ConnectedSpace M]
 
 theorem redLength_laplacian_eq_of_redVolume_eq_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau s : ℝ} (hs : 0 < s) (hstau : s < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x s) :
-    laplacian (leviCivitaConnection (S.base.metric (T - s))) (S.base.metric (T - s))
-        (fun y => redLength S T x y s) (lExp S T x Z s) =
+    (hZ : Z ∈ lInjDomain S D T x s) :
+    laplacian (leviCivitaConnection (S.metric (T - s))) (S.metric (T - s))
+        (fun y => redLength S T x y s) (lExp S D T x Z s) =
       (Module.finrank ℝ E : ℝ) / (2 * s) -
-        S.scalar (T - s) (lExp S T x Z s) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt s) /
+        S.scalar (T - s) (lExp S D T x Z s) -
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt s) /
           (2 * s * Real.sqrt s) := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
@@ -154,31 +154,31 @@ theorem redLength_laplacian_eq_of_redVolume_eq_one
     S hS T hg x hRm hs hsrho hslabrho hvolrho ⟨sigma, hrhosigma, hmin⟩
   have hj := lRedJac_hasDeriv_of_rm S hS K T x hmin hs hssigma hK
   have heq := hj.unique hz
-  have hJpos : 0 < lReducedJacobian S T x Z s := Real.exp_pos _
+  have hJpos : 0 < lReducedJacobian S D T x Z s := Real.exp_pos _
   have hzero := (mul_eq_zero.mp heq).resolve_left hJpos.ne'
   rw [lExpTrace_eq_laplacian_of_rm S hS T hg x hRm
     ⟨sigma, hssigma, hmin⟩ hdom hnconj] at hzero
   linarith only [hzero]
 
 theorem redLength_conjugateHeat_of_redVolume_eq_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau s : ℝ} (hs : 0 < s) (hstau : s < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x s) :
-    deriv (fun r => redLength S T x (lExp S T x Z s) r) s -
-        laplacian (leviCivitaConnection (S.base.metric (T - s))) (S.base.metric (T - s))
-          (fun y => redLength S T x y s) (lExp S T x Z s) +
-        (S.base.metric (T - s)).inner (lExp S T x Z s)
-          (gradientFun (S.base.metric (T - s))
-            (fun y => redLength S T x y s) (lExp S T x Z s))
-          (gradientFun (S.base.metric (T - s))
-            (fun y => redLength S T x y s) (lExp S T x Z s)) -
-        S.scalar (T - s) (lExp S T x Z s) +
+    (hZ : Z ∈ lInjDomain S D T x s) :
+    deriv (fun r => redLength S T x (lExp S D T x Z s) r) s -
+        laplacian (leviCivitaConnection (S.metric (T - s))) (S.metric (T - s))
+          (fun y => redLength S T x y s) (lExp S D T x Z s) +
+        (S.metric (T - s)).inner (lExp S D T x Z s)
+          (gradientFun (S.metric (T - s))
+            (fun y => redLength S T x y s) (lExp S D T x Z s))
+          (gradientFun (S.metric (T - s))
+            (fun y => redLength S T x y s) (lExp S D T x Z s)) -
+        S.scalar (T - s) (lExp S D T x Z s) +
         (Module.finrank ℝ E : ℝ) / (2 * s) = 0 := by
   have hlap := redLength_laplacian_eq_of_redVolume_eq_one
     S hS T hg x hRm hs hstau hslab hvol hZ

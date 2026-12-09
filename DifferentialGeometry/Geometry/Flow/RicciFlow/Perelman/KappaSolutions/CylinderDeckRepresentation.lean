@@ -103,7 +103,7 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
     (Psi : (SphereTwo × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
@@ -157,15 +157,15 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
   have hzsq : 0 < z ^ 2 := sq_pos_of_pos hz
   let hScaled := scaleMetric (z ^ 2) hzsq h
   let gP := Diffeomorph.pullbackMetricCross
-    (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Psi
+    (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi
   have hprodLift : ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
           (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, b)) =
         hScaled.inner x v w + a * b := by
     intro x s v w a b
-    change (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+    change (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, b)) =
         (scaleMetric (z ^ 2) hzsq h).inner x v w + a * b
@@ -175,7 +175,7 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
       gP.inner p v w = hScaled.inner p.1 v.1 w.1 + v.2 * w.2 := by
     intro p v w
     change (Diffeomorph.pullbackMetricCross
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Psi).inner
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi).inner
         p v w = _
     rw [Diffeomorph.pullbackMetricCross_inner]
     exact hprodLift p.1 p.2 v.1 w.1 v.2 w.2
@@ -186,8 +186,8 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
   let r := z / B
   have hr : 0 < r := div_pos hz hB
   have hcurvature : ∀ x : F.M,
-      r ^ 4 * normSq0S (I := I) (F.S.family.metric t) x 4
-        (metricRm04At (I := I) (F.S.family.metric t) x) ≤ 1 := by
+      r ^ 4 * normSq0S (I := I) (F.S.metric t) x 4
+        (metricRm04At (I := I) (F.S.metric t) x) ≤ 1 := by
     intro x
     let x' : UniversalCover F.M :=
       ⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath (default : F.M) x)⟩
@@ -196,17 +196,17 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
       change UniversalCover.proj (Psi (Psi.symm x')) = x
       rw [Psi.apply_symm_apply]
       rfl
-    have hnormPoint : normSq0S (I := I) (F.S.family.metric t) x 4
-        (metricRm04At (I := I) (F.S.family.metric t) x) ≤ (z ^ 2)⁻¹ ^ 2 * K := by
+    have hnormPoint : normSq0S (I := I) (F.S.metric t) x 4
+        (metricRm04At (I := I) (F.S.metric t) x) ≤ (z ^ 2)⁻¹ ^ 2 * K := by
       calc
-        _ = normSq0S (I := I) (UniversalCover.liftedMetric (I := I) (F.S.family.metric t))
+        _ = normSq0S (I := I) (UniversalCover.liftedMetric (I := I) (F.S.metric t))
             (Psi p) 4 (metricRm04At (I := I)
-              (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) (Psi p)) := by
+              (UniversalCover.liftedMetric (I := I) (F.S.metric t)) (Psi p)) := by
           rw [UniversalCover.normSq0S_metricRm04At_liftedMetric, hp]
         _ = normSq0S (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP p 4
             (metricRm04At (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP p) :=
           (DifferentialGeometry.Geometry.Curvature.metricRmNormSq_pullbackCross
-            (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Psi p).symm
+            (UniversalCover.liftedMetric (I := I) (F.S.metric t)) Psi p).symm
         _ = normSq0S (I := 𝓡 2) hScaled p.1 4 (metricRm04At (I := 𝓡 2) hScaled p.1) :=
           metricRmNormSq_prod_real hScaled gP hprod p.1 p.2
         _ = (z ^ 2)⁻¹ ^ 2 * normSq0S (I := 𝓡 2) h p.1 4
@@ -224,11 +224,11 @@ private theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : �
     exact hcurvature x
   have hlower := (hF.noncollapsed time ball hball).2
   change ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.family.metric t)
-      (riemannianBallOf (I := I) (F.S.family.metric t) F.basepoint r) at hlower
+    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric t)
+      (riemannianBallOf (I := I) (F.S.metric t) F.basepoint r) at hlower
   rw [hdim] at hlower
   have htotal := Comparison.Volume.cylinderDeck_translation_total_volume_le
-    (F.S.family.metric t) hScaled Psi hprodLift gamma A c hc hdeck
+    (F.S.metric t) hScaled Psi hprodLift gamma A c hc hdeck
   have hvolscale : riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) hScaled univ =
       ENNReal.ofReal (z ^ 2) * ENNReal.ofReal Harea := by
     change riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo)
@@ -524,7 +524,7 @@ theorem ancientKappa_exists_cylinderDeckRepresentation {kappa : ℝ}
     (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
           (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (v, a))
           (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
@@ -538,7 +538,7 @@ theorem ancientKappa_exists_cylinderDeckRepresentation {kappa : ℝ}
       ∀ delta : CylinderIsometry, delta ∈ rho.range → ∀ c : ℝ,
         delta.2 = AffineIsometryEquiv.vaddConst ℝ c → c = 0 := by
   obtain ⟨rho, hinjective, hdeck, hfree⟩ :=
-    exists_cylinderDeckRepresentation (F.S.family.metric) T Psi hproduct
+    exists_cylinderDeckRepresentation (F.S.metric) T Psi hproduct
   refine ⟨rho, hinjective, hdeck, hfree, ?_⟩
   intro delta hdelta c hc
   obtain ⟨gamma, hgamma⟩ := MonoidHom.mem_range.mp hdelta

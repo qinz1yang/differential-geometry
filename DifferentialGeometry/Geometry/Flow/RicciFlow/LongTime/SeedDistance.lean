@@ -32,7 +32,7 @@ theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier
     (hKold : Subtype.val '' riemannianClosedBallOf (I := ThreeModel) E.terminal.metric
       ⟨o, hco.mem_terminalRegularRegion E⟩ r ⊆ interior (Subtype.val '' E.old))
     {η : ℝ} (hη : 0 < η) :
-    ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.base.metric t) o p' ≤
+    ∀ᶠ t in 𝓝[<] s, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.metric t) o p' ≤
       riemannianEDistOf (I := ThreeModel) E.outputMetric o' y + ENNReal.ofReal η := by
   have : SigmaCompactSpace E.incoming.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -66,26 +66,26 @@ theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier
     have : η' ≤ 1 / 2 := min_le_right _ _
     linarith
   have hballK : riemannianClosedBallOf (I := ThreeModel)
-      ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
+      ((E.incoming.flow.metric t).restrictOpen E.incoming.terminalRegularOpen)
       ⟨o, ho⟩ R2 ⊆ K := by
     intro z hz
-    have h1 := riemannianEDistOf_le_restrictOpen (E.incoming.flow.base.metric t)
+    have h1 := riemannianEDistOf_le_restrictOpen (E.incoming.flow.metric t)
       E.incoming.terminalRegularOpen ⟨o, ho⟩ z
-    have hzb : z.val ∈ riemannianBallOf (I := ThreeModel) (E.incoming.flow.base.metric t) o
+    have hzb : z.val ∈ riemannianBallOf (I := ThreeModel) (E.incoming.flow.metric t) o
         (16 * r / 17) := by
-      change riemannianEDistOf (I := ThreeModel) (E.incoming.flow.base.metric t) o z.val < _
+      change riemannianEDistOf (I := ThreeModel) (E.incoming.flow.metric t) o z.val < _
       exact lt_of_le_of_lt (h1.trans hz) ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hR2r)
     obtain ⟨w, hw, hwz⟩ := hsub hzb
     have hwz' : w = z := Subtype.ext hwz
     exact hwz' ▸ hw
   have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeModel)
-      ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
+      ((E.incoming.flow.metric t).restrictOpen E.incoming.terminalRegularOpen)
       ⟨o, ho⟩ R2) :=
     hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hballK
   have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel)
-      ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen) ⟨o, ho⟩ R2,
+      ((E.incoming.flow.metric t).restrictOpen E.incoming.terminalRegularOpen) ⟨o, ho⟩ R2,
       ∀ v : TangentSpace ThreeModel z,
-        ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen).inner z v v ≤
+        ((E.incoming.flow.metric t).restrictOpen E.incoming.terminalRegularOpen).inner z v v ≤
           L ^ 2 * E.outputMetric.inner (F z) (mfderiv ThreeModel ThreeModel (F : _ → _) z v)
             (mfderiv ThreeModel ThreeModel (F : _ → _) z v) := by
     intro z hz v
@@ -95,7 +95,7 @@ theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier
     rw [← div_eq_inv_mul, le_div_iff₀ (by linarith)]
     linarith
   have hcap := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
-    ((E.incoming.flow.base.metric t).restrictOpen E.incoming.terminalRegularOpen)
+    ((E.incoming.flow.metric t).restrictOpen E.incoming.terminalRegularOpen)
     E.outputMetric F ⟨o, ho⟩ hR2 hL0 hcpt (hballK.trans hKF) hlower
   have hy : y ∈ riemannianBallOf (I := ThreeModel) E.outputMetric (F ⟨o, ho⟩) (R2 / L) := by
     change riemannianEDistOf (I := ThreeModel) E.outputMetric (F ⟨o, ho⟩) y <
@@ -105,7 +105,7 @@ theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier
   obtain ⟨z, hz, hzy⟩ := hcap hy
   have hzc : E.RegularCrossing z.val y := hzy ▸ hcrossF z (hKF (hballK hz))
   have hzp : z.val = p' := E.regularCrossing_left_unique hzc hcp
-  have h1 := riemannianEDistOf_le_restrictOpen (E.incoming.flow.base.metric t)
+  have h1 := riemannianEDistOf_le_restrictOpen (E.incoming.flow.metric t)
     E.incoming.terminalRegularOpen ⟨o, ho⟩ z
   rw [hzp] at h1
   refine (h1.trans hz).trans ?_
@@ -121,7 +121,7 @@ theorem seedDist_seq_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     (hKold : Subtype.val '' riemannianClosedBallOf (I := ThreeModel) E.terminal.metric
       ⟨o, hco.mem_terminalRegularRegion E⟩ r ⊆ interior (Subtype.val '' E.old))
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) {η : ℝ} (hη : 0 < η) :
-    ∀ᶠ n in atTop, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.base.metric (v n)) o p' ≤
+    ∀ᶠ n in atTop, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.metric (v n)) o p' ≤
       riemannianEDistOf (I := ThreeModel) E.outputMetric o' y + ENNReal.ofReal η :=
   (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually
     (E.eventually_seedDist_le hco hcp hd0 hd hr hK hKold hη)

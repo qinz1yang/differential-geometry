@@ -103,7 +103,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 private theorem contDiffOn_lRegularizedLagrangian_family
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : E × Real → M} {V : Set E} {K : Set Real}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn
@@ -127,14 +127,14 @@ private theorem contDiffOn_lRegularizedLagrangian_family
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
       (fun p ↦ TotalSpace.mk' (E →L[Real] E →L[Real] Real)
         (E := fun y ↦ TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)
-        (alpha p) ((S.base.metric (T - p.2 ^ 2)).inner (alpha p))) q := by
+        (alpha p) ((S.metric (T - p.2 ^ 2)).inner (alpha p))) q := by
     have hc := hmetric₀.comp q harg
     change ContMDiffAt J
       (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
       (fun p ↦ TotalSpace.mk' (E →L[Real] E →L[Real] Real)
         (E := fun y ↦ TangentSpace I y →L[Real]
           TangentSpace I y →L[Real] Real)
-        (alpha p) ((S.base.metric (T - p.2 ^ 2)).inner (alpha p))) q at hc
+        (alpha p) ((S.metric (T - p.2 ^ 2)).inner (alpha p))) q at hc
     exact hc
   have hvel := (contMDiffOn_lVelocity_family hVopen hKopen halpha q hq).contMDiffAt
     (hopen.mem_nhds hq)
@@ -151,7 +151,7 @@ private theorem contDiffOn_lRegularizedLagrangian_family
   have hlag : ContMDiffAt J 𝓘(Real, Real) ∞
       (fun p : E × Real ↦
         (1 / 2 : Real) *
-            (S.base.metric (T - p.2 ^ 2)).inner (alpha p)
+            (S.metric (T - p.2 ^ 2)).inner (alpha p)
               (lVelocity (I := I) (fun s ↦ alpha (p.1, s)) p.2)
               (lVelocity (I := I) (fun s ↦ alpha (p.1, s)) p.2) +
           2 * p.2 ^ 2 * S.scalar (T - p.2 ^ 2) (alpha p)) q :=
@@ -167,17 +167,17 @@ private theorem contDiffOn_lRegularizedLagrangian_family
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem hasDerivAt_lRegularizedAction_family_eq_boundary
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
     (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular)
     (hEuler : ∀ s ∈ uIcc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (f 0)
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
           (fun r : Real ↦ lVelocity (I := I) (f 0) r) s =
         lRegularizedAccel S T s (f 0 s) (lVelocity (I := I) (f 0) s))
     (hfix : ∀ u : Real, f u a = f 0 a) :
     HasDerivAt (fun u : Real ↦ lRegularizedAction S T (f u) a b)
-      ((S.base.metric (T - b ^ 2)).inner (f 0 b)
+      ((S.metric (T - b ^ 2)).inner (f 0 b)
         (lVelocity (I := I) (fun u : Real ↦ f u b) 0)
         (lVelocity (I := I) (f 0) b)) 0 := by
   have hzero : lVelocity (I := I) (fun u : Real ↦ f u a) 0 = 0 := by
@@ -213,7 +213,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem exists_contDiffOn_lRegularizedAction_family
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -308,7 +308,7 @@ theorem exists_contDiffOn_lRegularizedAction_family
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem hasFDerivAt_lRegularizedAction_family_endpoint
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -319,7 +319,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A0, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A0, z)) r) s =
@@ -328,7 +328,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
     HasFDerivAt
       (fun p : E × Real ↦
         lRegularizedAction S T (fun s ↦ alpha (p.1, s)) a p.2)
-      (((((S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      (((((S.metric (T - b ^ 2)).inner (alpha (A0, b))
               (lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b)).comp
             (mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0 :
               E →L[Real] TangentSpace I (alpha (A0, b)))).comp
@@ -429,7 +429,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
   let Asp : E → Real := fun A ↦
     lRegularizedAction S T (fun s ↦ alpha (A, s)) a b
   let Lsp : E →L[Real] Real :=
-    ((S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+    ((S.metric (T - b ^ 2)).inner (alpha (A0, b))
       (lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b)).comp
         (mfderiv 𝓘(Real, E) I endMap A0)
   have hAspAt : ContDiffAt Real ∞ Asp A0 :=
@@ -447,7 +447,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
             (fun r : Real ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
             (fun r : Real ↦ lVelocity (I := I) gamma r) s =
           lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
     intro s hs
@@ -524,7 +524,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
           DifferentiableAt Real
             (chartRepAt (I := I) (f 0)
               (fun r : Real ↦ lVelocity (I := I) (f 0) r) s) s ∧
-          covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (f 0)
+          covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
               (fun r : Real ↦ lVelocity (I := I) (f 0) r) s =
             lRegularizedAccel S T s (f 0 s) (lVelocity (I := I) (f 0) s) := by
       intro s hs
@@ -542,7 +542,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
     have hfRegularity : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular :=
       fun s hs ↦ (hfData s hs).1
     have hfEuler : ∀ s ∈ uIcc a b,
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (f 0)
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f 0)
             (fun r : Real ↦ lVelocity (I := I) (f 0) r) s =
           lRegularizedAccel S T s (f 0 s) (lVelocity (I := I) (f 0) s) :=
       fun s hs ↦ (hfData s hs).2.2.2
@@ -617,7 +617,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
       rw [hrhob, hzeta0]
     rw [hfb] at hbdry
     have hbdry' : HasDerivAt (fun u : Real ↦ Asp (zeta u))
-        ((S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+        ((S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (mfderiv 𝓘(Real, E) I endMap A0 Y)
           (lVelocity (I := I) gamma b)) 0 := by
       rw [← hact]
@@ -638,13 +638,13 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
     have hval := hline.unique hbdry'
     calc
       fderiv Real Asp A0 Y =
-          (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+          (S.metric (T - b ^ 2)).inner (alpha (A0, b))
             (mfderiv 𝓘(Real, E) I endMap A0 Y)
             (lVelocity (I := I) gamma b) := hval
-      _ = (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      _ = (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (lVelocity (I := I) gamma b)
           (mfderiv 𝓘(Real, E) I endMap A0 Y) :=
-        (S.base.metric (T - b ^ 2)).symm (alpha (A0, b)) _ _
+        (S.metric (T - b ^ 2)).symm (alpha (A0, b)) _ _
       _ = Lsp Y := by rfl
   have hAspGiven : HasFDerivAt Asp Lsp A0 := by
     rw [← hAspEq]
@@ -724,7 +724,7 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem hasMFDerivAt_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -735,7 +735,7 @@ theorem hasMFDerivAt_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A0, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A0, z)) r) s =
@@ -750,11 +750,11 @@ theorem hasMFDerivAt_lRegularizedAction_endpointBranch
           (fun s : Real ↦ alpha ((hloc.localInverse q).1, s))
           a (hloc.localInverse q).2)
       (alpha (A0, b), b)
-      (((S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      (((S.metric (T - b ^ 2)).inner (alpha (A0, b))
             (lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b)).comp
           (ContinuousLinearMap.fst Real E Real) +
         (lRegularizedLagrangian S T (fun s : Real ↦ alpha (A0, s)) b -
-          (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+          (S.metric (T - b ^ 2)).inner (alpha (A0, b))
             (lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b)
             (lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b)) •
           ContinuousLinearMap.snd Real E Real) := by
@@ -765,7 +765,7 @@ theorem hasMFDerivAt_lRegularizedAction_endpointBranch
   let hloc := Coordinates.isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective hVopen hA0V hKopen hbK halpha hinj
   let Act : E × Real → Real := fun p ↦
     lRegularizedAction S T (fun s : Real ↦ alpha (p.1, s)) a p.2
-  let g := S.base.metric (T - b ^ 2)
+  let g := S.metric (T - b ^ 2)
   let Ab : TangentSpace I (alpha (A0, b)) :=
     lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b
   let Lb : Real := lRegularizedLagrangian S T (fun s : Real ↦ alpha (A0, s)) b
@@ -898,7 +898,7 @@ theorem hasMFDerivAt_lRegularizedAction_endpointBranch
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_contMDiffOn_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -971,21 +971,21 @@ variable {DM : RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ EM)] [SigmaCompactSpace MM] in
 theorem exists_contMDiffOn_lCost_upper_support
-    (S : SolutionOn (I := IM) (M := MM) DM)
-    (hS : IsSolutionOn (I := IM) S) (K T : Real) (x : MM)
+    (S : SolutionFamily (I := IM) (M := MM))
+    (hS : IsSolutionOn (I := IM) S DM) (K T : Real) (x : MM)
     {Z : TangentSpace IM x} {tau s0 : Real}
-    (hmin : (Z, tau) ∈ lMinDomain (E := EM) (I := IM) S T x)
+    (hmin : (Z, tau) ∈ lMinDomain (E := EM) (I := IM) S DM T x)
     (hreg : Icc (T - tau) T ⊆ DM.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : MM,
-      normSq0S (I := IM) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := IM) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (hs00 : 0 < s0) (hs0b : s0 < Real.sqrt tau) :
-    ∃ U : Set MM, IsOpen U ∧ lExp S T x Z tau ∈ U ∧
+    ∃ U : Set MM, IsOpen U ∧ lExp S DM T x Z tau ∈ U ∧
       ∃ F : MM → Real,
         ContMDiffOn IM 𝓘(Real, Real) ∞ F U ∧
-          F (lExp S T x Z tau) =
-            lCost S T x (lExp S T x Z tau) tau ∧
+          F (lExp S DM T x Z tau) =
+            lCost S T x (lExp S DM T x Z tau) tau ∧
           ∀ y ∈ U, lCost S T x y tau ≤ F y := by
-  let gamma : Real → MM := lRegularizedCurve S T x Z
+  let gamma : Real → MM := lRegularizedCurve S DM T x Z
   let b : Real := Real.sqrt tau
   let x0 : MM := gamma s0
   let A0 : TangentSpace IM x0 := lVelocity (I := IM) gamma s0
@@ -1000,12 +1000,12 @@ theorem exists_contMDiffOn_lCost_upper_support
     exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv
       (E := EM) (I := IM) S hS K T x hmin hreg hRm
       hs00 hs0b
-  have hbdom : b ∈ lRegularizedDomain S T x Z := by
-    have hpos : (Z, tau) ∈ lExpPosDom S T x :=
+  have hbdom : b ∈ lRegularizedDomain S DM T x Z := by
+    have hpos : (Z, tau) ∈ lExpPosDom S DM T x :=
       ((mem_lMinDomain S T x Z tau).1 hmin).1
     simpa only [b] using
       ((mem_lExpPosDom S T x Z tau).1 hpos).2.2
-  let J : Set Real := lRegularizedDomain S T x Z
+  let J : Set Real := lRegularizedDomain S DM T x Z
   have hJopen : IsOpen J := by
     simpa only [J] using lRegularizedDomain_isOpen S T x Z
   have hJconn : IsPreconnected J := by
@@ -1016,9 +1016,9 @@ theorem exists_contMDiffOn_lCost_upper_support
     simpa only [J] using
       lRegularizedDomain_segment S T x Z hbdom hs00.le hs0b'.le
   have hbJ : b ∈ J := by simpa only [J] using hbdom
-  have hgamma : IsLRegularizedGeodesicOn S T gamma J := by
+  have hgamma : IsLRegularizedGeodesicOn S DM T gamma J := by
     intro r hr
-    have hrdom : r ∈ lRegularizedDomain S T x Z := by simpa only [J] using hr
+    have hrdom : r ∈ lRegularizedDomain S DM T x Z := by simpa only [J] using hr
     obtain ⟨L, hLopen, hLconn, h0L, hrL, hchosen⟩ :=
       lRegularizedChosen_spec S T x Z hrdom
     have heqOn : Set.EqOn gamma (lRegularizedChosen S T x Z hrdom) L := by
@@ -1037,10 +1037,10 @@ theorem exists_contMDiffOn_lCost_upper_support
     hKconn.ordConnected.out h0K hbK
   have hsegJ : Icc (0 : Real) b ⊆ J :=
     hJconn.ordConnected.out h0J hbJ
-  have hcenterEnd : alpha (A0, b) = lExp S T x Z tau := by
+  have hcenterEnd : alpha (A0, b) = lExp S DM T x Z tau := by
     calc
       alpha (A0, b) = gamma b := hcenterEq ⟨hbK, hbJ⟩
-      _ = lExp S T x Z tau := by simp only [gamma, b, lExp]
+      _ = lExp S DM T x Z tau := by simp only [gamma, b, lExp]
   let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   have hregFamily : ∀ q ∈ V ×ˢ Ktime, T - q.2 ^ 2 ∈ DM.regular := by
     intro q hq
@@ -1057,15 +1057,15 @@ theorem exists_contMDiffOn_lCost_upper_support
     hloc.contMDiffOn_localInverse.continuousOn.isOpen_inter_preimage
       hloc.localInverse_open_source hVopen
   have hUopen : IsOpen U := hU0open.inter hbranchOpen
-  have hzSource : lExp S T x Z tau ∈ hloc.localInverse.source := by
+  have hzSource : lExp S DM T x Z tau ∈ hloc.localInverse.source := by
     rw [← hcenterEnd]
     exact hloc.localInverse_mem_source
-  have hinv0 : hloc.localInverse (lExp S T x Z tau) = A0 := by
+  have hinv0 : hloc.localInverse (lExp S DM T x Z tau) = A0 := by
     rw [← hcenterEnd]
     exact hloc.localInverse_left_inv hloc.localInverse_mem_target
-  have hzU : lExp S T x Z tau ∈ U := by
+  have hzU : lExp S DM T x Z tau ∈ U := by
     refine ⟨hzU0, hzSource, ?_⟩
-    change hloc.localInverse (lExp S T x Z tau) ∈ V
+    change hloc.localInverse (lExp S DM T x Z tau) ∈ V
     rw [hinv0]
     exact hA0V
   let F : MM → Real := fun y ↦ lRegularizedAction S T gamma 0 s0 + F0 y
@@ -1080,7 +1080,7 @@ theorem exists_contMDiffOn_lCost_upper_support
     have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb0.le).2 hs.2
     constructor <;> linarith [sq_nonneg s]
   have hRmSq : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : MM,
-      normSq0S (I := IM) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := IM) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     simpa only [hb2] using hRm
   have hgammaC1 : ContMDiffOn 𝓘(Real, Real) IM 1 gamma
       (Icc (0 : Real) b) := by
@@ -1109,22 +1109,22 @@ theorem exists_contMDiffOn_lCost_upper_support
       ⟨hs00.le.trans hs'.1.le, hs'.2.le⟩
     exact hcenterEq ⟨hsegK hsI, hsegJ hsI⟩
   have hfullCost : lRegularizedAction S T gamma 0 b =
-      lCost S T x (lExp S T x Z tau) tau := by
+      lCost S T x (lExp S DM T x Z tau) tau := by
     have hvec := (mem_lMinDomain S T x Z tau).1 hmin
     calc
       lRegularizedAction S T gamma 0 b =
           lLength S T (squareRootReparametrization gamma) 0 tau := by
         simpa only [gamma, b] using
           (lLength_squareRootReparametrization_eq_lRegularizedAction (I := IM) S T gamma tau htau.le).symm
-      _ = lCost S T x (lExp S T x Z tau) tau := by
-        change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau =
-          lCost S T x (lRegularizedCurve S T x Z (Real.sqrt tau)) tau
+      _ = lCost S T x (lExp S DM T x Z tau) tau := by
+        change lLength S T (squareRootReparametrization (lRegularizedCurve S DM T x Z)) 0 tau =
+          lCost S T x (lRegularizedCurve S DM T x Z (Real.sqrt tau)) tau
         exact hvec.2
-  have hF0center := hF0eq (lExp S T x Z tau) hzU0
-  have hFcenter : F (lExp S T x Z tau) =
-      lCost S T x (lExp S T x Z tau) tau := by
-    rw [show F (lExp S T x Z tau) =
-      lRegularizedAction S T gamma 0 s0 + F0 (lExp S T x Z tau) by rfl,
+  have hF0center := hF0eq (lExp S DM T x Z tau) hzU0
+  have hFcenter : F (lExp S DM T x Z tau) =
+      lCost S T x (lExp S DM T x Z tau) tau := by
+    rw [show F (lExp S DM T x Z tau) =
+      lRegularizedAction S T gamma 0 s0 + F0 (lExp S DM T x Z tau) by rfl,
       hF0center]
     simp only [hinv0]
     rw [htailEq, hactionAdd, hfullCost]

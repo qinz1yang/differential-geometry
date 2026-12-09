@@ -85,12 +85,12 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
       ∃ (Q : OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+        (hinit : E.toMetricCutCapEvent.incoming.flow.metric
           (K.time (Fin.last K.eventCount)) = K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S)
     (parameters : ∀ K ∈ S, CutoffParameters)
@@ -106,7 +106,7 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
   have hscalar : ∀ K ∈ S, ∀ i : Fin K.eventCount,
       ∀ t ∈ Ico (K.time i.castSucc) (K.time i.succ),
       ∀ x : (K.stage i.castSucc).Carrier,
-        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
+        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.metric t) x := by
     intro K hK i t ht x
     let A' := A.ofStageZero (prefix_initial_stage (hprefix K hK))
       (initialMetric_heq_of_isPrefixOf (hprefix K hK))
@@ -114,10 +114,10 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
       (records K hK) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
         -3 / (2 * (K.time i.castSucc + c)) ≤
-          metricScalarAt ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc)) y := by
+          metricScalarAt ((K.coreEvent i).incoming.flow.metric (K.time i.castSucc)) y := by
       intro y
       change -3 / (2 * (K.time i.castSucc + c)) ≤
-        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.base.metric
+        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.metric
           (K.time i.castSucc)) y
       rw [K.event_initial i]
       exact hstage i.castSucc y
@@ -162,12 +162,12 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_volume_debi
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
       ∃ (Q : OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+        (hinit : E.toMetricCutCapEvent.incoming.flow.metric
           (K.time (Fin.last K.eventCount)) = K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S)
     (parameters : CutoffParameters)

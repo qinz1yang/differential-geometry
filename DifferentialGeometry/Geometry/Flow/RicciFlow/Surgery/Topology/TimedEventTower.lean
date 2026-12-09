@@ -18,7 +18,7 @@ universe u
 
 theorem closedPrefix_flow_metric {P : OrientedThreeStage.{u}} {a s b : ℝ}
     (G : P.IncomingSlab a s) (hab : a < b) (hbs : b < s) (τ : ℝ) :
-    (G.closedPrefix b hab hbs).flow.base.metric τ = G.flow.base.metric τ := rfl
+    (G.closedPrefix b hab hbs).flow.metric τ = G.flow.metric τ := rfl
 
 structure RetainedCoreTimedEventChain (P : OrientedThreeStage.{u}) (g : P.Metric) where
   time : ℕ → ℝ
@@ -31,7 +31,7 @@ structure RetainedCoreTimedEventChain (P : OrientedThreeStage.{u}) (g : P.Metric
   metric_zero : HEq (metric 0) g
   event : (n : ℕ) → RetainedCoreEvent (stage n) (stage (n + 1)) (time n) (time (n + 1))
   event_initial : ∀ n : ℕ,
-    (event n).toMetricCutCapEvent.incoming.flow.base.metric (time n) = metric n
+    (event n).toMetricCutCapEvent.incoming.flow.metric (time n) = metric n
   event_output : ∀ n : ℕ, (event n).toMetricCutCapEvent.outputMetric = metric (n + 1)
 
 namespace RetainedCoreTimedEventChain
@@ -64,7 +64,7 @@ namespace RetainedCoreHistory
 def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (h : H.time (Fin.last H.eventCount) < T) →
       (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : ∀ h, (S h).flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : ∀ h, (S h).flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) : RetainedCoreHistory.{u} where
   horizon := T
   horizon_nonneg := H.horizon_nonneg.trans hT
@@ -84,7 +84,7 @@ def attach (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
 theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (h : H.time (Fin.last H.eventCount) < T) →
       (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : ∀ h, (S h).flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : ∀ h, (S h).flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (htime : H.time (Fin.last H.eventCount) = H.horizon) :
     H.toHistory.IsPrefixOf (H.attach T hT S hS).toHistory := by
@@ -149,11 +149,11 @@ theorem attach_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizo
     rw [hR]
     by_cases hlt : H.time (Fin.last H.eventCount) < T
     · have hL : E.stageMetric (Fin.last H.eventCount) H.toHistory.horizon =
-          (E.finalSlab hlt).flow.base.metric H.toHistory.horizon :=
+          (E.finalSlab hlt).flow.metric H.toHistory.horizon :=
         ObservedHistory.stageMetric_last_of_lt (H := E) (h := hlt) _
       rw [hL]
-      have hmid : (E.finalSlab hlt).flow.base.metric H.toHistory.horizon =
-          (S hlt).flow.base.metric (H.time (Fin.last H.eventCount)) := by
+      have hmid : (E.finalSlab hlt).flow.metric H.toHistory.horizon =
+          (S hlt).flow.metric (H.time (Fin.last H.eventCount)) := by
         rw [show H.toHistory.horizon = H.time (Fin.last H.eventCount) from htime.symm]
         rfl
       exact heq_of_eq (hmid.trans (hS hlt))
@@ -182,8 +182,8 @@ structure Layer (C : RetainedCoreTimedEventChain P g) (m : ℕ)
   metric_last_heq : HEq (history.initialMetric (Fin.last history.eventCount)) (C.metric (m + 1))
   cap_metric_heq : ∀ (h : history.time (Fin.last history.eventCount) <
       history.horizon) (τ : ℝ),
-    HEq ((history.finalSlab h).flow.base.metric τ)
-      ((C.event (m + 1)).toMetricCutCapEvent.incoming.flow.base.metric τ)
+    HEq ((history.finalSlab h).flow.metric τ)
+      ((C.event (m + 1)).toMetricCutCapEvent.incoming.flow.metric τ)
   restrict_prev : ((history.toHistory).restrict
       ⟨(m : ℝ), Nat.cast_nonneg m, by
         change (m : ℝ) ≤ history.horizon
@@ -205,12 +205,12 @@ def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : RetainedCoreH
     rw [htime]
     exact C.time_lt_succ m
   let E := RetainedCoreEvent.transport hstage.symm rfl htime.symm rfl (C.event m)
-  have hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  have hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount) :=
     eq_of_heq ((RetainedCoreEvent.transport_incoming_metric_heq hstage.symm rfl htime.symm rfl
       (C.event m) (H.time (Fin.last H.eventCount))).trans
       ((heq_of_eq (congrArg (fun t : ℝ =>
-        (C.event m).toMetricCutCapEvent.incoming.flow.base.metric t) htime)).trans
+        (C.event m).toMetricCutCapEvent.incoming.flow.metric t) htime)).trans
         ((heq_of_eq (C.event_initial m)).trans hmetric.symm)))
   let H₁ := H.appendEvent hs E hinit
   have hstage₁ : H₁.stage (Fin.last H₁.eventCount) = C.stage (m + 1) :=
@@ -237,14 +237,14 @@ def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : RetainedCoreH
       (H₁.stage (Fin.last H₁.eventCount)).ClosedSlab (H₁.time (Fin.last H₁.eventCount))
         ((m : ℝ) + 1) :=
     fun h => (E'.toMetricCutCapEvent.incoming).closedPrefix ((m : ℝ) + 1) h hgt
-  have hS : ∀ h, (S h).flow.base.metric (H₁.time (Fin.last H₁.eventCount)) =
+  have hS : ∀ h, (S h).flow.metric (H₁.time (Fin.last H₁.eventCount)) =
       H₁.initialMetric (Fin.last H₁.eventCount) := by
     intro h
     refine eq_of_heq ((heq_of_eq (closedPrefix_flow_metric _ h hgt _)).trans ?_)
     exact (RetainedCoreEvent.transport_incoming_metric_heq hstage₁.symm rfl htime₁.symm rfl
       (C.event (m + 1)) (H₁.time (Fin.last H₁.eventCount))).trans
       ((heq_of_eq (congrArg (fun t : ℝ =>
-        (C.event (m + 1)).toMetricCutCapEvent.incoming.flow.base.metric t) htime₁)).trans
+        (C.event (m + 1)).toMetricCutCapEvent.incoming.flow.metric t) htime₁)).trans
         ((heq_of_eq (C.event_initial (m + 1))).trans hmetric₁.symm))
   have hpref : H.toHistory.IsPrefixOf (H₁.attach ((m : ℝ) + 1) hle S hS).toHistory :=
     (RetainedCoreHistory.appendEvent_isPrefixOf H hs E hinit
@@ -275,8 +275,8 @@ def layerCore (C : RetainedCoreTimedEventChain P g) (m : ℕ) {H : RetainedCoreH
   have hAttachSlab (h : (H₁.attach ((m : ℝ) + 1) hle S hS).time
       (Fin.last (H₁.attach ((m : ℝ) + 1) hle S hS).eventCount) <
       (H₁.attach ((m : ℝ) + 1) hle S hS).horizon) (τ : ℝ) :
-      HEq (((H₁.attach ((m : ℝ) + 1) hle S hS).finalSlab h).flow.base.metric τ)
-        ((S h).flow.base.metric τ) := HEq.rfl
+      HEq (((H₁.attach ((m : ℝ) + 1) hle S hS).finalSlab h).flow.metric τ)
+        ((S h).flow.metric τ) := HEq.rfl
   refine {
     history := H₁.attach ((m : ℝ) + 1) hle S hS
     eventCount_eq := hAttachEventCount.trans hcount₁

@@ -24,14 +24,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem abs_metric_inner_time_sub_le_of_ricci_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C : ℝ} (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (x : M) (v : TangentSpace I x)
     (hRic : ∀ q ∈ Ioo a b, ‖S.ricciAt q x (vec2 v v)‖ ≤ C)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    |(S.base.metric t).inner x v v - (S.base.metric s).inner x v v| ≤
+    |(S.metric t).inner x v v - (S.metric s).inner x v v| ≤
       (2 * C) * |t - s| := by
-  let f : ℝ → ℝ := fun q => (S.base.metric q).inner x v v
+  let f : ℝ → ℝ := fun q => (S.metric q).inner x v v
   have hcont : ContinuousOn f D.carrier := by
     rw [continuousOn_iff_continuous_domRestrict]
     exact hS.smoothMetric.metricTensor_cont.eval_continuous

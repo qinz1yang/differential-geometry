@@ -89,12 +89,12 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     {δ b : ℝ} (hδ : 0 < δ) (hb : b ≤ 0) {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ) D)
-    (hS : ∀ n, IsSolutionOn (S n)) (C : ℝ≥0)
+    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    (hS : ∀ n, IsSolutionOn (S n) D) (C : ℝ≥0)
     (hslab : Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b ⊆ D.carrier)
     (hreg : Ioo (b - (12 * ((C : ℝ) + 1))⁻¹) b ⊆ D.regular)
     (hconv : ∀ K : Set (neckBuffer δ), IsCompact K → MetricCPConvergenceOn K 2
-      (fun n => (S n).base.metric b)
+      (fun n => (S n).metric b)
       ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ))
       (roundCylinderMetric.restrictOpen (neckBuffer δ)))
     (q Q : ℕ → ℝ) (hq : ∀ᶠ n in atTop, q n ≤ 1) (hQ : Tendsto Q atTop atTop)
@@ -107,10 +107,10 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       (Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b) (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi)) :
     (∀ K : Set (neckBuffer δ), IsCompact K → ∀ᶠ n in atTop,
       ∀ t ∈ Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b, ∀ x ∈ K,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ (12 * Real.sqrt 3) ^ 2) ∧
+        curvDerivNormSq 0 ((S n).metric t) x ≤ (12 * Real.sqrt 3) ^ 2) ∧
     ∀ K : Set (neckBuffer δ), IsCompact K → ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ᶠ n in atTop, ∀ m : ℕ, ∀ t ∈ Icc (b - (12 * ((C : ℝ) + 1))⁻¹ / 2) b,
-        ∀ x ∈ K, curvDerivNorm m ((S n).base.metric t) x ≤ B m := by
+        ∀ x ∈ K, curvDerivNorm m ((S n).metric t) x ≤ B m := by
   let _ : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
   let R := (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ)
@@ -130,7 +130,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     isSolution := hS n }
   have hzero : ∀ K : Set (neckBuffer δ), IsCompact K → ∀ᶠ n in atTop,
       ∀ t ∈ Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b, ∀ x ∈ K,
-        curvDerivNormSq 0 ((S n).base.metric t) x ≤ (12 * Real.sqrt 3) ^ 2 := by
+        curvDerivNormSq 0 ((S n).metric t) x ≤ (12 * Real.sqrt 3) ^ 2 := by
     intro K hK
     have hscalarConv : TendstoUniformlyOn (fun n x => (F n).S.scalar b x)
         (fun _ => (1 - b)⁻¹) atTop K := by
@@ -145,18 +145,18 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       (by simp [Module.finrank_prod]) hslab hscalarConv hq (hderiv K hK) hPhi hQ hpinch).2
     filter_upwards [hbound] with n hn t ht x hx
     have hb := hn x hx t ht
-    have hnonneg : 0 ≤ curvDerivNormSq 0 ((S n).base.metric t) x :=
+    have hnonneg : 0 ≤ curvDerivNormSq 0 ((S n).metric t) x :=
       normSq0S_nonneg _ _ _ _
     have hs := Real.sq_sqrt hnonneg
-    change Real.sqrt (curvDerivNormSq 0 ((S n).base.metric t) x) ≤ 12 * Real.sqrt 3 at hb
+    change Real.sqrt (curvDerivNormSq 0 ((S n).metric t) x) ≤ 12 * Real.sqrt 3 at hb
     nlinarith only [hs, hb,
-      Real.sqrt_nonneg (curvDerivNormSq 0 ((S n).base.metric t) x)]
+      Real.sqrt_nonneg (curvDerivNormSq 0 ((S n).metric t) x)]
   refine ⟨hzero, ?_⟩
   intro K hK
   have ha : b - (12 * ((C : ℝ) + 1))⁻¹ < b :=
     sub_lt_self _ (by positivity)
   have hterminal : ∀ A : Set (neckBuffer δ), IsCompact A → MetricCPConvergenceOn A 0
-      (fun n => (S n).base.metric b) R R := by
+      (fun n => (S n).metric b) R R := by
     intro A hA ε hε
     obtain ⟨L, hL, hnorm⟩ := exists_metric_deriv_norm_reference_bound hA
       (roundCylinderMetric.restrictOpen (neckBuffer δ)) R 0
@@ -169,10 +169,10 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     intro m hm x hx
     have hm0 : m = 0 := Nat.eq_zero_of_le_zero hm
     subst m
-    have hsource : metricDerivNorm 0 ((S n).base.metric b) R
+    have hsource : metricDerivNorm 0 ((S n).metric b) R
         (roundCylinderMetric.restrictOpen (neckBuffer δ)) x ≤ η :=
       (derivNorm_le_sup hA (Nat.zero_le 2) _ _ _ hx).trans (hj n hn).le
-    have htarget := hnorm ((S n).base.metric b) R 0 le_rfl x hx
+    have htarget := hnorm ((S n).metric b) R 0 le_rfl x hx
     simp only [Nat.zero_add, Finset.sum_range_one] at htarget
     have hscaled : L * η ≤ ε / 2 := by
       have hcancel : (L + 1) * η = ε / 2 := by
@@ -252,8 +252,8 @@ private theorem exists_nat_mul_step_bounds_of_lt (C : ℝ≥0) {L T : ℝ}
 
 private theorem cylinder_reset_bounds_on_subinterval
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {T : ℝ} (hslab : Icc (-T) 0 ⊆ D.carrier) (hreg : Ioo (-T) 0 ⊆ D.regular)
     (C : ℝ≥0) (q Q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hQ : Tendsto Q atTop atTop)
@@ -269,16 +269,16 @@ private theorem cylinder_reset_bounds_on_subinterval
     (rho : ℕ → ℕ) (hrho : StrictMono rho) (b : ℝ) (hb : b ≤ 0)
     (hbT : -T ≤ b - 2 * h)
     (hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → MetricCPConvergenceOn K 2
-      (fun i => (S n (rho i)).base.metric b)
+      (fun i => (S n (rho i)).metric b)
       ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen
         (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))) :
     ∀ n,
       (∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ᶠ i in atTop,
         ∀ t ∈ Icc (b - 2 * h) b, ∀ x ∈ K,
-          curvDerivNormSq 0 ((S n (rho i)).base.metric t) x ≤ (12 * Real.sqrt 3) ^ 2) ∧
+          curvDerivNormSq 0 ((S n (rho i)).metric t) x ≤ (12 * Real.sqrt 3) ^ 2) ∧
       (∀ K : Set (neckBuffer (δ n)), IsCompact K → ∃ B : ℕ → ℝ, (∀ p, 0 ≤ B p) ∧
         ∀ᶠ i in atTop, ∀ p : ℕ, ∀ t ∈ Icc (b - h) b,
-          ∀ x ∈ K, curvDerivNorm p ((S n (rho i)).base.metric t) x ≤ B p) := by
+          ∀ x ∈ K, curvDerivNorm p ((S n (rho i)).metric t) x ≤ B p) := by
   intro n
   have ht : Icc (b - (12 * ((C : ℝ) + 1))⁻¹) b ⊆ Icc (-T) 0 := by
     rw [he]
@@ -309,17 +309,17 @@ private theorem cylinder_reset_bounds_on_subinterval
 private theorem exists_subsequence_cylinder_convergence_on_finite_steps
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {T : ℝ} (hslab : Icc (-T) 0 ⊆ D.carrier) (hreg : Ioo (-T) 0 ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric 0)
+      (fun i => (S n i).metric 0)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (hcompat : ∀ n m t, t ∈ Icc (-T) 0 →
-      (fun i => ((S n i).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n i).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m i).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m i).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     (C : ℝ≥0) (q Q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
@@ -336,7 +336,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(N : ℝ) * h) 0,
-          metricDerivNormSupOn K p ((S n (rho i)).base.metric t)
+          metricDerivNormSupOn K p ((S n (rho i)).metric t)
             ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
@@ -357,8 +357,7 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       T2Space ↥(neckBuffer (δ n) ⊓ neckBuffer (δ m) : TopologicalSpace.Opens NeckCylinder) :=
     instT2SpaceSubtype
   let base (n i : ℕ) :=
-    @SolutionOn.base _ _ _ _ _ NeckCylinderModel (neckBuffer (δ n))
-      _ _ (hBufferManifold n) D (S n i)
+    S n i
   have hhpos : 0 < h := by rw [hh]; positivity
   have he : (12 * ((C : ℝ) + 1))⁻¹ = 2 * h := by rw [hh]; ring
   have hsource : 2 * h ≤ T := by
@@ -518,18 +517,18 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
 private theorem exists_subsequence_cylinder_convergence_on_subinterval_of_aligned_sources
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {L T : ℝ} (hL : 0 < L) (hLT : L < T)
     (hslab : Icc (-T) 0 ⊆ D.carrier) (hreg : Ioo (-T) 0 ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric 0)
+      (fun i => (S n i).metric 0)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (hcompat : ∀ n m t, t ∈ Icc (-T) 0 →
-      (fun i => ((S n i).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n i).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m i).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m i).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     (C : ℝ≥0) (q Q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
@@ -544,7 +543,7 @@ private theorem exists_subsequence_cylinder_convergence_on_subinterval_of_aligne
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
-          metricDerivNormSupOn K p ((S n (rho i)).base.metric t)
+          metricDerivNormSupOn K p ((S n (rho i)).metric t)
             ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
@@ -574,19 +573,19 @@ private theorem exists_subsequence_cylinder_convergence_on_subinterval_of_aligne
 theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scalar_deriv_bound
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {L T : ℝ} (hL : 0 < L) (hLT : L < T)
     (hslab : Icc (-T) 0 ⊆ D.carrier) (hreg : Ioo (-T) 0 ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric 0)
+      (fun i => (S n i).metric 0)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc (-T) 0 →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     (C : ℝ≥0) (q Q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
@@ -601,13 +600,13 @@ theorem exists_subsequence_converges_to_shrinkingCylinder_on_subinterval_of_scal
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-L) 0,
-          metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+          metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
             ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   let S' := fun n i => S n (i - N n)
   have hterminal' : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S' n i).base.metric 0)
+      (fun i => (S' n i).metric 0)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
     intro n K hK p η hη

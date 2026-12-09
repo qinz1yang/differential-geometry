@@ -22,38 +22,38 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem exists_pos_moving_closedBall_subset_terminal_ball
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b ρ R : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (p : M) (hρ : 0 < ρ) (hρR : ρ < R)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric b) p R)) :
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric b) p R)) :
     ∃ δ > 0, δ ≤ b-a ∧ ∀ s ∈ Icc (b-δ) b,
-      riemannianClosedBallOf (S.base.metric s) p ρ ⊆
-        riemannianBallOf (S.base.metric b) p R ∧
-      IsCompact (riemannianClosedBallOf (S.base.metric s) p ρ) := by
-  let C : Set M := riemannianClosedBallOf (S.base.metric b) p R
-  let V : Opens M := ⟨riemannianBallOf (S.base.metric b) p R,
+      riemannianClosedBallOf (S.metric s) p ρ ⊆
+        riemannianBallOf (S.metric b) p R ∧
+      IsCompact (riemannianClosedBallOf (S.metric s) p ρ) := by
+  let C : Set M := riemannianClosedBallOf (S.metric b) p R
+  let V : Opens M := ⟨riemannianBallOf (S.metric b) p R,
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
   have hR : 0 < R := hρ.trans hρR
   let pV : V := ⟨p, by
-    change riemannianEDistOf (S.base.metric b) p p < ENNReal.ofReal R
+    change riemannianEDistOf (S.metric b) p p < ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hR⟩
   let R₁ : ℝ := (ρ+R)/2
   have hρ₁ : ρ < R₁ := by dsimp only [R₁]; linarith
   have h₁R : R₁ < R := by dsimp only [R₁]; linarith
   have h₁ : 0 < R₁ := hρ.trans hρ₁
-  have hsub : riemannianClosedBallOf (S.base.metric b) p R₁ ⊆ C :=
+  have hsub : riemannianClosedBallOf (S.metric b) p R₁ ⊆ C :=
     riemannianClosedBallOf_mono _ _ h₁R.le
-  have hsource : riemannianClosedBallOf (S.base.metric b) p R₁ ⊆ V := by
+  have hsource : riemannianClosedBallOf (S.metric b) p R₁ ⊆ V := by
     intro x hx
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr h₁R)
-  have hcompact₁ : IsCompact (riemannianClosedBallOf (S.base.metric b) p R₁) :=
+  have hcompact₁ : IsCompact (riemannianClosedBallOf (S.metric b) p R₁) :=
     hcompact.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsub
   obtain ⟨K, hK⟩ := (isCompact_Icc.prod hcompact).bddAbove_image
     (hS.continuousOn_rmNormSq.mono (fun z hz => ⟨hcarrier hz.1, mem_univ z.2⟩))
   have hRm (u : ℝ) (hu : u ∈ Icc a b) (x : M) (hx : x ∈ C) :
-      normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ K :=
+      normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ K :=
     hK ⟨(u,x), ⟨hu,hx⟩, rfl⟩
   let c : ℝ := (Module.finrank ℝ E : ℝ)^2 * Real.sqrt K
   have hcont : ContinuousAt (fun d : ℝ => Real.exp (c*d)*ρ) 0 := by fun_prop
@@ -76,10 +76,10 @@ theorem exists_pos_moving_closedBall_subset_terminal_ball
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_abs]
     exact htime)
   have hsmall : ρ < R₁/L := (lt_div_iff₀ hL).mpr (by simpa only [mul_comm] using hfit)
-  have hlower (x : V) (hx : x.val ∈ riemannianClosedBallOf (S.base.metric b) p R₁)
+  have hlower (x : V) (hx : x.val ∈ riemannianClosedBallOf (S.metric b) p R₁)
       (v : TangentSpace I x) :
-      (S.base.metric b).inner x.val v v ≤ L^2 *
-        (S.base.metric s).inner x.val
+      (S.metric b).inner x.val v v ≤ L^2 *
+        (S.metric s).inner x.val
           (mfderiv I I (Subtype.val : V → M) x v)
           (mfderiv I I (Subtype.val : V → M) x v) := by
     rw [mfderiv_subtype_val_apply]
@@ -92,13 +92,13 @@ theorem exists_pos_moving_closedBall_subset_terminal_ball
       ring
     simpa only [hexp] using hh
   have hcapture := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
-    (S.base.metric s) (S.base.metric b) V (Subtype.val : V → M)
+    (S.metric s) (S.metric b) V (Subtype.val : V → M)
     (isLocalDiffeomorph_subtype_val V) Subtype.val_injective pV
     h₁ hL hcompact₁ hsource hlower
-  have hstay : riemannianClosedBallOf (S.base.metric s) p ρ ⊆
-      riemannianClosedBallOf (S.base.metric b) p R₁ := by
+  have hstay : riemannianClosedBallOf (S.metric s) p ρ ⊆
+      riemannianClosedBallOf (S.metric b) p R₁ := by
     intro x hx
-    have hx' : x ∈ riemannianBallOf (S.base.metric s) p (R₁/L) :=
+    have hx' : x ∈ riemannianBallOf (S.metric s) p (R₁/L) :=
       hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (div_pos h₁ hL)).mpr hsmall)
     obtain ⟨z, hz, hzx⟩ := hcapture hx'
     exact hzx ▸ hz

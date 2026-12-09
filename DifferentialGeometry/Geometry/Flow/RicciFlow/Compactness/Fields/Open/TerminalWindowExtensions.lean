@@ -44,7 +44,7 @@ theorem StaticTerminalLimit.exists_metric_extensions_on_window
         ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
           U ⊆ (L.maps.partialDiffeomorph i).source ∧
           ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-            (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
+            (G i t).inner x v w = ((X.term (L.subseq i)).S.metric t).inner
               (L.maps.partialDiffeomorph i x)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x w)) ∧

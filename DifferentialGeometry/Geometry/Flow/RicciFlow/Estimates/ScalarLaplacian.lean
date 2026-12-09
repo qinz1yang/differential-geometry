@@ -34,12 +34,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem abs_laplacian_scalar_le_second_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
       (Module.finrank ℝ E : ℝ) ^ 6 *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) := by
   classical
-  let g := S.base.metric t
+  let g := S.metric t
   let Ric := metricRicci (I := I) g
   let A := metricTraceFirstTwoField (I := I) g Ric
   let f := metricScalarAt (I := I) g

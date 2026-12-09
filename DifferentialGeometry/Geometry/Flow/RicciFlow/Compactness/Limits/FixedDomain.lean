@@ -27,21 +27,20 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 private theorem fixed_domain_metric_limit
     (P : PointedRiemannianManifold (I := I))
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := P.M) D)
-    (hS : ∀ i, IsSolutionOn (S i))
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := P.M))
+    (hS : ∀ i, IsSolutionOn (S i) D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
     (g : ℝ → SmoothRiemannianMetric I P.M)
     (hconv : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) P.metric < epsilon)
+        metricDerivNormSupOn K p ((S (rho i)).metric t) (g t) P.metric < epsilon)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ i in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q ((S i).base.metric s) ((S i).base.metric t) P.metric x ≤
+        metricDerivNorm q ((S i).metric s) ((S i).metric t) P.metric x ≤
           L * |s - t|) :
-    IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := P.M)
-      (RealTimeInterval.closed a b hab.le)) ∧
+    IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.closed a b hab.le) ∧
       ∀ (x : P.M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
@@ -59,7 +58,7 @@ private theorem fixed_domain_metric_limit
       t2 := P.t2
       t2TangentBundle := P.t2TangentBundle
       basepoint := P.basepoint
-      S := (S i).timeRestrict _
+      S := (S i)
       isSolution := isSolutionOn_timeRestrict (hS i) hslab hreg } }
   let Phi : PointedCGHMaps (I := I) X P id := {
     partialDiffeomorph := fun _ => PartialDiffeomorph.refl (I := I) P.M
@@ -78,7 +77,7 @@ private theorem fixed_domain_metric_limit
   have hsrc : SourceIsSigmaCompact Phi := fun _ => isSigmaCompact_univ
   have htgt : TargetIsSigmaCompact Phi := fun _ => isSigmaCompact_univ
   have hG (i : ℕ) (t : ℝ) : gSeqExt Phi P.metric bf hsrc i t =
-      (S i).base.metric t := by
+      (S i).metric t := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have h := gSeqExt_inner_of_mem Phi P.metric bf hsrc i t x (mem_univ _) v w
@@ -87,7 +86,7 @@ private theorem fixed_domain_metric_limit
     rw [one_smul, sub_self, zero_smul, add_zero] at h
     refine h.trans ((DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointed_srcMetric_inner_eq_pullback
       Phi hsrc i t x (mem_univ _) v w).trans ?_)
-    change ((S i).base.metric t).inner x (mfderiv I I id x v) (mfderiv I I id x w) = _
+    change ((S i).metric t).inner x (mfderiv I I id x v) (mfderiv I I id x w) = _
     rw [mfderiv_id]
     rfl
   let co : FlowMetricConvergenceData Phi P.metric bf hsrc a b := {
@@ -127,38 +126,37 @@ private theorem fixed_domain_metric_limit
 
 theorem isSolutionOn_of_fixed_domain_metric_convergence
     (P : PointedRiemannianManifold (I := I))
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := P.M) D)
-    (hS : ∀ i, IsSolutionOn (S i))
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := P.M))
+    (hS : ∀ i, IsSolutionOn (S i) D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
     (g : ℝ → SmoothRiemannianMetric I P.M)
     (hconv : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) P.metric < epsilon)
+        metricDerivNormSupOn K p ((S (rho i)).metric t) (g t) P.metric < epsilon)
     (htime : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∀ᶠ i in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q ((S i).base.metric s) ((S i).base.metric t) P.metric x ≤
+        metricDerivNorm q ((S i).metric s) ((S i).metric t) P.metric x ≤
           L * |s - t|) :
-    IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := P.M)
-      (RealTimeInterval.closed a b hab.le)) :=
+    IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.closed a b hab.le) :=
   (fixed_domain_metric_limit P S hS hab hslab hreg rho hrho g hconv htime).1
 
 theorem contMDiffOn_chartGramMatrix_of_fixed_domain_metric_convergence
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := M) D)
-    (hS : ∀ i, IsSolutionOn (S i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon)
+        metricDerivNormSupOn K p ((S (rho i)).metric t) (g t) R < epsilon)
     (htime : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ᶠ i in atTop,
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
-        metricDerivNorm q ((S i).base.metric s) ((S i).base.metric t) R x ≤ L * |s - t|) :
+        metricDerivNorm q ((S i).metric s) ((S i).metric t) R x ≤ L * |s - t|) :
     ∀ (x : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix

@@ -220,26 +220,25 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
 
-def solutionOfMetric {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (g : Real -> SmoothRiemannianMetric I M) : SolutionOn (I := I) (M := M) D :=
-  ⟨⟨g⟩⟩
+def solutionOfMetric
+    (g : Real -> SmoothRiemannianMetric I M) : SolutionFamily (I := I) (M := M) :=
+  ⟨g⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp]
-theorem solutionOfMetric_metric {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+theorem solutionOfMetric_metric
     (g : Real -> SmoothRiemannianMetric I M) (s : Real) :
-    (solutionOfMetric (I := I) (D := D) g).base.metric s = g s := rfl
+    (solutionOfMetric (I := I) g).metric s = g s := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [CompleteSpace E] in
 theorem christoffel_symbol_in_frame_eq_solution_metric_christoffel
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} {u : Set M}
     (g : Real -> SmoothRiemannianMetric I M)
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (s : Real) (x : M) (i j k : Idx) :
     DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        ((solutionOfMetric (I := I) (D := D) g).family.connection s) frame hframe x i j k =
+        ((solutionOfMetric (I := I) g).connection s) frame hframe x i j k =
       DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
         (metricCov (I := I) (g s)) frame hframe x i j k := rfl
 
@@ -266,11 +265,11 @@ theorem gamma_of_fields
     (nablaRic₁ nablaRic₂ : M -> Real -> M -> Fin (Module.finrank Real E) ->
       Fin (Module.finrank Real E) -> Fin (Module.finrank Real E) -> Real)
     {a b : Real} (hreg : Set.Ioo a b ⊆ D.regular)
-    (hΓ₁ : ∀ x₀ : M, ChristoffelEvolutionEquationInFrameOn (I := I) (D := D)
-      (solutionOfMetric (I := I) (D := D) g₁) (gInv₁ x₀)
+    (hΓ₁ : ∀ x₀ : M, ChristoffelEvolutionEquationInFrameOn (I := I)
+      (solutionOfMetric (I := I) g₁) D (gInv₁ x₀)
       (chartFrame I x₀) (chartFrame_isFrame I x₀) (nablaRic₁ x₀))
-    (hΓ₂ : ∀ x₀ : M, ChristoffelEvolutionEquationInFrameOn (I := I) (D := D)
-      (solutionOfMetric (I := I) (D := D) g₂) (gInv₂ x₀)
+    (hΓ₂ : ∀ x₀ : M, ChristoffelEvolutionEquationInFrameOn (I := I)
+      (solutionOfMetric (I := I) g₂) D (gInv₂ x₀)
       (chartFrame I x₀) (chartFrame_isFrame I x₀) (nablaRic₂ x₀)) :
     ∀ t ∈ Set.Ioo a b, ∀ x : M, ∀ i j k : Fin (Module.finrank Real E),
       HasDerivAt
@@ -294,7 +293,7 @@ theorem gamma_of_fields
       i j k
   rw [hval]
   have hdiff := christoffelEvolutionDiffInFrameOn (I := I) (D := D)
-    (solutionOfMetric (I := I) (D := D) g₁) (solutionOfMetric (I := I) (D := D) g₂)
+    (solutionOfMetric (I := I) g₁) (solutionOfMetric (I := I) g₂)
     (gInv₁ x) (gInv₂ x) (chartFrame I x) (chartFrame_isFrame I x)
     (nablaRic₁ x) (nablaRic₂ x) (hΓ₁ x) (hΓ₂ x) ⟨t, hreg ht⟩ x (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) i j k
   exact hdiff.hasDerivAt hnhds
@@ -313,14 +312,14 @@ def refInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
 def chartFrameInv (g : Real -> SmoothRiemannianMetric I M) (x₀ : M) :
     Real -> DifferentialGeometry.Integral.Connection.InverseMetricComponents M
       (Fin (Module.finrank Real E)) :=
-  localFrameInv (E := E) (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
+  localFrameInv (E := E) (I := I) (solutionOfMetric (I := I) g)
     (chartFrame I x₀) (chartFrame_isFrameTop I x₀)
 
 def chartNablaRic (g : Real -> SmoothRiemannianMetric I M) (x₀ : M) :
     Real -> M -> Fin (Module.finrank Real E) -> Fin (Module.finrank Real E) ->
       Fin (Module.finrank Real E) -> Real :=
   fun t x d p q =>
-    ricciCovDerivCompInFrame (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
+    ricciCovDerivCompInFrame (I := I) (solutionOfMetric (I := I) g)
       (chartFrame I x₀) t x d p q
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I 2 M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -336,12 +335,12 @@ theorem chrEvo_of_gram [FiniteDimensional ℝ E] (g : Real -> SmoothRiemannianMe
         (Set.Ici a) t)
     (x₀ : M) {t₀ : Real} (ha : a < t₀) (hb : t₀ < b) :
     ChristoffelEvolutionEquationInFrameOn (I := I)
-      (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ b hb)
-      (solutionOfMetric (I := I) g) (chartFrameInv (I := I) g x₀) (chartFrame I x₀)
+      (solutionOfMetric (I := I) g) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t₀ b hb)
+      (chartFrameInv (I := I) g x₀) (chartFrame I x₀)
       (chartFrame_isFrame I x₀) (chartNablaRic (I := I) g x₀) := by
   have hS : IsSolutionOn (I := I)
       (solutionOfMetric (I := I)
-        (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen a b hab) g) :=
+         g) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen a b hab) :=
     solutionOn_of_joint (I := I) hab g hjoint hpde
   obtain ⟨_, h⟩ := tailChristoffel (I := I) (Idx := Fin (Module.finrank Real E)) hS ha hb
     (chartFrame I x₀) (chartFrame_isFrameTop I x₀)

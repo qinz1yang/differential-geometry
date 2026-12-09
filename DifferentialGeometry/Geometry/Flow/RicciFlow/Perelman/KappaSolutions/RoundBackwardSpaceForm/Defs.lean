@@ -37,7 +37,7 @@ def IsShrinkingSphericalSpaceFormFlow : Prop :=
   ∃ (T : ℝ) (hT : 0 < T),
     ∃ D : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3,
       ∃ e : F.M ≃ₘ⟮I, 𝓡 3⟯ D.Q,
-        ∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
+        ∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
           scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (by linarith))
             (Diffeomorph.pullbackMetricCross D.gQuot e)
 

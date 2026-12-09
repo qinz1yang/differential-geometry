@@ -127,7 +127,7 @@ theorem cap_balls_exhaust : ExhaustsByOpen (fun j => Metric.ball (0 : CompactCap
     linarith
 
 abbrev compactCapPointedFlowSequence {D : RealTimeInterval} (north : CompactCapMetricLimit.S3)
-    (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCapMetricLimit.S3) D) (hS : ∀ j, IsSolutionOn (S j)) :
+    (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCapMetricLimit.S3)) (hS : ∀ j, IsSolutionOn (S j) D) :
     PointedFlowSeq (𝓡 3) where
   D := D
   term j := {
@@ -137,7 +137,7 @@ abbrev compactCapPointedFlowSequence {D : RealTimeInterval} (north : CompactCapM
     isSolution := hS j }
 
 def compactCapPointedMaps {D : RealTimeInterval} (north : CompactCapMetricLimit.S3)
-    (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCapMetricLimit.S3) D) (hS : ∀ j, IsSolutionOn (S j)) :
+    (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCapMetricLimit.S3)) (hS : ∀ j, IsSolutionOn (S j) D) :
     PointedCGHMaps (compactCapPointedFlowSequence north S hS) compactCapPointedModel id where
   partialDiffeomorph j := compactDoubleCapPartialDiffeomorph north (compactCapApproximationRadius j)
   source_exhausts := cap_balls_exhaust
@@ -151,7 +151,7 @@ def compactCapPointedMaps {D : RealTimeInterval} (north : CompactCapMetricLimit.
 
 section Sequence
 variable {D : RealTimeInterval} (north : CompactCapMetricLimit.S3)
-  (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCapMetricLimit.S3) D) (hS : ∀ j, IsSolutionOn (S j))
+  (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCapMetricLimit.S3)) (hS : ∀ j, IsSolutionOn (S j) D)
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain (compactCapPointedMaps north S hS) j) :=
   sourceDomTop (compactCapPointedMaps north S hS) j
 private local instance (j : ℕ) : ChartedSpace CompactCapMetricLimit.E3 (SourceDomain (compactCapPointedMaps north S hS) j) :=
@@ -169,7 +169,7 @@ private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain (compactCapPo
 
 private theorem actual_source_metric (j : ℕ) (t : ℝ) :
     sourceMetric (compactCapPointedMaps north S hS) j t =
-      pulledMetric north (compactCapApproximationRadius j) ((S j).base.metric t) := by
+      pulledMetric north (compactCapApproximationRadius j) ((S j).metric t) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   let data := SourceDomainMetricData.ofRestrictPullback
@@ -189,14 +189,14 @@ private theorem actual_reference (j : ℕ) :
 
 private theorem closed_limit_data (τ : ℝ) (hτ : 0 ≤ τ)
     (Λ : ℝ) (hΛ : 1 ≤ Λ) (C L : ℕ → ℝ) (hC : ∀ N, 0 ≤ C N) (hL : ∀ N, 0 ≤ L N)
-    (hzero : ∀ j, (S j).base.metric 0 = compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j))
+    (hzero : ∀ j, (S j).metric 0 = compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j))
     (he : ∀ j, ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-      (compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)) ((S j).base.metric t) Λ)
+      (compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)) ((S j).metric t) Λ)
     (hspace : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricLimit.S3,
-      metricCovDerivNorm N ((S j).base.metric t)
+      metricCovDerivNorm N ((S j).metric t)
         (compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)) x ≤ C N)
     (htime : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricLimit.S3,
-      metricDerivNorm N ((S j).base.metric s) ((S j).base.metric t)
+      metricDerivNorm N ((S j).metric s) ((S j).metric t)
         (compactDoubleMetric north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)) x ≤ L N * |s - t|) :
     ∃ bf : BumpFamily (compactCapPointedMaps north S hS),
     ∃ cLow : ℝ, 0 < cLow ∧
@@ -223,7 +223,7 @@ private theorem closed_limit_data (τ : ℝ) (hτ : 0 ≤ τ)
       Λ⁻¹ * metric.inner y.val v v ≤ (sourceMetric Φ j t).inner y v v := by
     rw [actual_source_metric north S hS j t]
     exact ((pulled_comparison north (compactCapApproximationRadius j)
-      (compactCapApproximationRadius_large j) ((S j).base.metric t) Λ (he j t ht)).2
+      (compactCapApproximationRadius_large j) ((S j).metric t) Λ (he j t ht)).2
       y (mem_univ y) v).1
   have hcov (N j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
       metricCovDerivNorm N (sourceMetric Φ j t) (sourceMetricRestriction Φ metric j) y ≤ C N := by
@@ -349,21 +349,21 @@ private theorem closed_gram_jets_of_time_bounds
 
 theorem exists_complete_closed_cap_limit_data :
     ∃ τ : ℝ, ∃ hτ : 0 < τ, ∃ B : ℕ → ℝ, (∀ N, 0 ≤ B N) ∧ ∀ north : CompactCapMetricLimit.S3,
-    ∃ S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCapMetricLimit.S3) (RealTimeInterval.closed 0 τ hτ.le),
-    ∃ hS : ∀ j, IsSolutionOn (S j),
-      (∀ j, (S j).base.metric 0 = compactDoubleMetric north (compactCapApproximationRadius j)
+    ∃ S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCapMetricLimit.S3),
+    ∃ hS : ∀ j, IsSolutionOn (S j) (RealTimeInterval.closed 0 τ hτ.le),
+      (∀ j, (S j).metric 0 = compactDoubleMetric north (compactCapApproximationRadius j)
         (compactCapApproximationRadius_large j)) ∧
-      (∀ j, ∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((S j).base.metric t)) ∧
+      (∀ j, ∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((S j).metric t)) ∧
       (∀ j (x₀ : CompactCapMetricLimit.S3) (i k : Fin (Module.finrank ℝ CompactCapMetricLimit.E3)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × CompactCapMetricLimit.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S j).base.metric p.1) x₀ p.2 i k)
+          (fun p : ℝ × CompactCapMetricLimit.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((S j).metric p.1) x₀ p.2 i k)
           (Icc 0 τ ×ˢ (trivializationAt CompactCapMetricLimit.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
       (∀ j, ∀ t ∈ Icc 0 τ, ∀ (x : CompactCapMetricLimit.S3) (v w : TangentSpace (𝓡 3) x),
-        HasDerivWithinAt (fun r => ((S j).base.metric r).inner x v w)
-          (-2 * ricciTensor ((S j).base.metric t) x v w) (Ici 0) t) ∧
+        HasDerivWithinAt (fun r => ((S j).metric r).inner x v w)
+          (-2 * ricciTensor ((S j).metric t) x v w) (Ici 0) t) ∧
       (∀ N j a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricLimit.S3,
-        Real.sqrt (normSq0S ((S j).base.metric t) x (4 + a)
-          (iteratedCovariantTimeDerivWithin (S j).base.metric
+        Real.sqrt (normSq0S ((S j).metric t) x (4 + a)
+          (iteratedCovariantTimeDerivWithin (S j).metric
             (fun r => nablaKRm04Field (S j) r a x) (Icc 0 τ) b t)) ≤ B N) ∧
       ∃ bf : BumpFamily (compactCapPointedMaps north S hS),
       ∃ hsrc : SourceIsSigmaCompact (compactCapPointedMaps north S hS),

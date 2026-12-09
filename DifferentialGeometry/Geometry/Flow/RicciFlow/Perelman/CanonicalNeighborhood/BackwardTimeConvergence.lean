@@ -60,15 +60,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem ConvergesOn.tendsto_metric_inner
     {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
-    (hconv : ConvergesOn F S) {t : ℝ} (ht : t ∈ D.carrier)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    (hconv : ConvergesOn F S D) {t : ℝ} (ht : t ∈ D.carrier)
     (x : P.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    Tendsto (fun i => ((X.term (f i)).S.base.metric t).inner
+    Tendsto (fun i => ((X.term (f i)).S.metric t).inner
       (F.partialDiffeomorph i x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x w))
-      atTop (𝓝 ((S.base.metric t).inner x v w)) := by
+      atTop (𝓝 ((S.metric t).inner x v w)) := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
-  exact pointed_metric_inner_tendsto (Phi := X.sliceMaps F S.base.metric t)
+  exact pointed_metric_inner_tendsto (Phi := X.sliceMaps F S.metric t)
     (fun K hK => by
       have h := C.converges K hK 0
       rwa [show C.domain = _ from funext hcanonical] at h) x v w
@@ -76,11 +76,11 @@ theorem ConvergesOn.tendsto_metric_inner
 theorem ConvergesOn.metric_eq_on_overlap
     {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D₁ D₂ : RealTimeInterval} {S₁ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₁}
-    {S₂ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₂}
-    (h₁ : ConvergesOn F S₁) (h₂ : ConvergesOn F S₂)
+    {D₁ D₂ : RealTimeInterval} {S₁ : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    {S₂ : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    (h₁ : ConvergesOn F S₁ D₁) (h₂ : ConvergesOn F S₂ D₂)
     {t : ℝ} (ht₁ : t ∈ D₁.carrier) (ht₂ : t ∈ D₂.carrier) :
-    S₁.base.metric t = S₂.base.metric t := by
+    S₁.metric t = S₂.metric t := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   exact tendsto_nhds_unique (h₁.tendsto_metric_inner ht₁ x v w)

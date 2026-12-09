@@ -26,19 +26,19 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
       ∃ epsStar C : ℝ, 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
-          IsSolutionOn S →
+          IsSolutionOn S D →
           Set.Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
-          OrientedWitness S o epsStar kappa x t →
-          Nonempty (BufferedCanonical S alpha C H x t) ∧
-          ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+          OrientedWitness S D o epsStar kappa x t →
+          Nonempty (BufferedCanonical S D alpha C H x t) ∧
+          ∀ a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-            ∃ (neck : StrongNeck S (2 * alpha) x t)
+              Geometry.Metric.metricDistance (S.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+            ∃ (neck : StrongNeck S D (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -48,7 +48,7 @@ theorem good_point_buffered_canonical {kappa alpha theta : ℝ}
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
+                  Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
   obtain ⟨Lmin, Lmax, epsArm, CArm, hLmin, hLmax, hepsArm, hepsAlpha, hCArm, harm⟩ :=
     exists_good_point_neck_arm_bounds kappa ha haSmall htheta
   refine ⟨Lmin, Lmax, hLmin, hLmax, ?_⟩
@@ -80,14 +80,14 @@ theorem exists_good_point_buffered_bounds_for_normalized_sequences
         ∀ {sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} epsStar kappa sigma Phi)
           (i : ℕ) (t : ℝ), t ∈ Icc (-X.depth i) 0 → ∀ x : (X.term i).M,
           2 ≤ (X.term i).S.scalar t x →
-          Nonempty (BufferedCanonical (X.term i).S alpha C H x t) ∧
-          ∀ a b : Topology.ThreeManifold.MinimizingArm ((X.term i).S.base.metric t) x, ∀ s v : ℝ,
+          Nonempty (BufferedCanonical (X.term i).S (X.interval i) alpha C H x t) ∧
+          ∀ a b : Topology.ThreeManifold.MinimizingArm ((X.term i).S.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt ((X.term i).S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt ((X.term i).S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              Geometry.Metric.metricDistance ((X.term i).S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-            ∃ (neck : StrongNeck (X.term i).S (2 * alpha) x t)
+              Geometry.Metric.metricDistance ((X.term i).S.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+            ∃ (neck : StrongNeck (X.term i).S (X.interval i) (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -97,7 +97,7 @@ theorem exists_good_point_buffered_bounds_for_normalized_sequences
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  Geometry.Metric.metricDistance ((X.term i).S.base.metric t) y z ≤ C / Real.sqrt ((X.term i).S.scalar t x)) := by
+                  Geometry.Metric.metricDistance ((X.term i).S.metric t) y z ≤ C / Real.sqrt ((X.term i).S.scalar t x)) := by
   obtain ⟨Lmin, Lmax, hLmin, hLmax, hmain⟩ :=
     good_point_buffered_canonical ha haSmall htheta
   refine ⟨Lmin, Lmax, hLmin, hLmax, ?_⟩

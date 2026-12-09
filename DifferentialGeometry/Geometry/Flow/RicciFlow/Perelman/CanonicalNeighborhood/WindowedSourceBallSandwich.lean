@@ -25,18 +25,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 private theorem source_ball_sandwich_of_reserve
     {delta kappa eps C1 C2 a b A L : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
-    (hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint a ⊆ K.domain.carrier)
     (houter : K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
-      (W.model.S.base.metric 0) W.model.basepoint b)
+      (W.model.S.metric 0) W.model.basepoint b)
     (hbuffer : b ≤ modelRadius delta)
     (hreserve : L * b < 2 * (a / A))
     (hAcomp : 1 ≤ (1 - delta) * A ^ 2)
@@ -47,14 +47,14 @@ private theorem source_ball_sandwich_of_reserve
         W.embedding '' K.domain.carrier ∧
       W.embedding '' K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (L * b) := by
-  have hball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+  have hball : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint b ⊆ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-        (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
+        (W.model.S.metric 0) W.model.basepoint (modelRadius delta) := by
     intro y hy
     exact hy.le.trans (ENNReal.ofReal_le_ofReal hbuffer)
-  have hsource : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+  have hsource : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint b ⊆ W.embedding.source :=
-    hball.trans ((riemannianClosedBallOf_mono (W.model.S.base.metric 0)
+    hball.trans ((riemannianClosedBallOf_mono (W.model.S.metric 0)
       W.model.basepoint (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
@@ -65,19 +65,19 @@ private theorem source_ball_sandwich_of_reserve
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.exists_source_image_radius_of_reserve
     {delta kappa eps C1 C2 a b margin : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 8) (htolerance : delta ≤ margin / 8)
     (ha : 5 / 4 < a) (haC : a ≤ max C1 2) (hbuffer : b ≤ modelRadius delta)
-    (hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint a ⊆ K.domain.carrier)
     (houter : K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
-      (W.model.S.base.metric 0) W.model.basepoint b)
+      (W.model.S.metric 0) W.model.basepoint b)
     (hreserve : b < (2 - margin) * a) :
     ∃ r : ℝ, (Real.sqrt (S.scalar t x))⁻¹ ≤ r ∧
       r ≤ max C1 2 / Real.sqrt (S.scalar t x) ∧
-      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x r ⊆ W.embedding '' K.domain.carrier ∧
-      W.embedding '' K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x (2 * r) := by
+      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x r ⊆ W.embedding '' K.domain.carrier ∧
+      W.embedding '' K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x (2 * r) := by
   have hmargin : 0 < margin := by linarith [W.eps_pos]
   have ha0 : 0 < a := by linarith
   have hminus : 0 < 1 - delta := by linarith
@@ -110,9 +110,9 @@ theorem WindowedModelWitness.exists_source_image_radius_of_reserve
     exact (mul_le_of_le_one_right ha0.le (by linarith [W.eps_pos])).trans haC
   have hQ := Real.sqrt_pos.mpr W.scalar_pos
   have hscale (eta : ℝ) :
-      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x (eta / Real.sqrt (S.scalar t x)) =
+      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x (eta / Real.sqrt (S.scalar t x)) =
         riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x eta := by
-    have heq := riemannianBallOf_scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t)
+    have heq := riemannianBallOf_scaleMetric (S.scalar t x) W.scalar_pos (S.metric t)
       x (eta / Real.sqrt (S.scalar t x))
     have hprod : Real.sqrt (S.scalar t x) * (eta / Real.sqrt (S.scalar t x)) = eta := by
       rw [mul_comm, div_mul_cancel₀ _ hQ.ne']

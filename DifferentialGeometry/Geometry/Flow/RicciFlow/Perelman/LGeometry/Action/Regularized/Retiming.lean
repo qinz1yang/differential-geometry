@@ -17,13 +17,13 @@ variable {E H M : Type*}
   [T2Space M] {D : RealTimeInterval}
 
 theorem lRegularizedAction_mul_le_of_metric_comparison
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b c C a : ℝ} (ha : 0 ≤ a) (hc : 1 ≤ c) (hC : 1 ≤ C)
     (hsource : ∀ s ∈ Icc 0 a, b - s ^ 2 ∈ D.carrier)
     (htarget : ∀ s ∈ Icc 0 (c * a), -(s ^ 2) ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc 0 a, ∀ x : M, ∀ v : TangentSpace I x,
-      (S.base.metric (b - s ^ 2)).inner x v v ≤
-        C * (S.base.metric (-((c * s) ^ 2))).inner x v v)
+      (S.metric (b - s ^ 2)).inner x v v ≤
+        C * (S.metric (-((c * s) ^ 2))).inner x v v)
     (hscalar : ∀ s ∈ Icc 0 a, ∀ x : M,
       S.scalar (b - s ^ 2) x ≤ S.scalar (-((c * s) ^ 2)) x)
     (hnonneg : ∀ s ∈ Icc 0 a, ∀ x : M,
@@ -59,10 +59,10 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
     have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
-        (S.base.metric (b - s ^ 2)).inner (alpha (c * s))
+        (S.metric (b - s ^ 2)).inner (alpha (c * s))
           (c • lVelocity (I := I) alpha (c * s))
           (c • lVelocity (I := I) alpha (c * s)) =
-        c ^ 2 * (S.base.metric (b - s ^ 2)).inner (alpha (c * s))
+        c ^ 2 * (S.metric (b - s ^ 2)).inner (alpha (c * s))
           (lVelocity (I := I) alpha (c * s))
           (lVelocity (I := I) alpha (c * s)) := by
       simp only [map_smul, smul_apply, smul_eq_mul]
@@ -98,12 +98,12 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
   exact hint.trans_eq (by rw [← mul_assoc, hcoeff])
 
 theorem lRegularizedAction_mul_le_add_of_metric_antitone
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b c a R : ℝ} (ha : 0 ≤ a) (hcpos : 0 < c) (hc : c ≤ 1)
     (hshift : (1 - c ^ 2) * a ^ 2 ≤ -b)
     (hcarrier : D.carrier = Iic 0)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic 0))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic 0))
     (hscalar : ∀ t ≤ 0, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ R)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lRegularizedAction S 0 (fun s => alpha (c * s)) 0 a ≤
@@ -152,10 +152,10 @@ theorem lRegularizedAction_mul_le_add_of_metric_antitone
     have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
-        (S.base.metric (-(s ^ 2))).inner (alpha (c * s))
+        (S.metric (-(s ^ 2))).inner (alpha (c * s))
           (c • lVelocity (I := I) alpha (c * s))
           (c • lVelocity (I := I) alpha (c * s)) =
-        c ^ 2 * (S.base.metric (-(s ^ 2))).inner (alpha (c * s))
+        c ^ 2 * (S.metric (-(s ^ 2))).inner (alpha (c * s))
           (lVelocity (I := I) alpha (c * s))
           (lVelocity (I := I) alpha (c * s)) := by
       simp only [map_smul, smul_apply, smul_eq_mul]

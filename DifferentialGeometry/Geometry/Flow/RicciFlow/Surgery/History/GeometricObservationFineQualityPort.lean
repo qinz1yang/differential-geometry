@@ -262,7 +262,7 @@ private theorem metric_data_of_retained_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) :
-    (∀ v : ℝ, HEq (E'.incoming.flow.base.metric v) (E.incoming.flow.base.metric v)) ∧
+    (∀ v : ℝ, HEq (E'.incoming.flow.metric v) (E.incoming.flow.metric v)) ∧
     HEq E'.terminal.metric E.terminal.metric ∧ HEq E'.outputMetric E.outputMetric := by
   cases hP
   cases hQ
@@ -274,8 +274,8 @@ private theorem metric_data_of_retained_event_heq
 theorem raw_prefix_incoming_metric_data
     {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
     (i : Fin H.eventCount) :
-    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.base.metric v)
-      ((H.toHistory.event i).incoming.flow.base.metric v)) ∧
+    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.metric v)
+      ((H.toHistory.event i).incoming.flow.metric v)) ∧
     HEq (J.toHistory.event (i.castLE I.count_le)).terminal.metric
       (H.toHistory.event i).terminal.metric ∧
     HEq (J.toHistory.event (i.castLE I.count_le)).outputMetric
@@ -293,8 +293,8 @@ theorem raw_prefix_original_event_data
     J.time (i.castLE I.count_le).succ = H.time i.succ ∧
     J.stage (i.castLE I.count_le).castSucc = H.stage i.castSucc ∧
     J.stage (i.castLE I.count_le).succ = H.stage i.succ ∧
-    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.base.metric v)
-      ((H.toHistory.event i).incoming.flow.base.metric v)) ∧
+    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.metric v)
+      ((H.toHistory.event i).incoming.flow.metric v)) ∧
     HEq (J.toHistory.event (i.castLE I.count_le)).terminal.metric
       (H.toHistory.event i).terminal.metric ∧
     HEq (J.toHistory.event (i.castLE I.count_le)).outputMetric

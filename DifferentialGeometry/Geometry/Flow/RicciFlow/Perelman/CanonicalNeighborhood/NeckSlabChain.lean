@@ -17,12 +17,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps : ℝ} {x : M} {t a b : ℝ}
 
-def OrderedNeckChain.singleInterval (nk : StrongNeck S eps x t)
+def OrderedNeckChain.singleInterval (nk : StrongNeck S D eps x t)
     (hab : a < b) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) :
-    OrderedNeckChain S eps t (nk.map '' (univ ×ˢ Icc a b)) where
+    OrderedNeckChain S D eps t (nk.map '' (univ ×ˢ Icc a b)) where
   count := 1
   count_pos := by norm_num
   centers := fun _ => x

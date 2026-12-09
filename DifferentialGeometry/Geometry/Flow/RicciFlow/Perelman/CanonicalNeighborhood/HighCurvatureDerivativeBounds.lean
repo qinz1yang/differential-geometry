@@ -51,10 +51,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianBallOf_rescaledMetric {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) {t : ℝ} {x : M} {eta : ℝ}
+theorem riemannianBallOf_rescaledMetric
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) {t : ℝ} {x : M} {eta : ℝ}
     (hR : 0 < S.scalar t x) :
-    DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+    DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
         (eta / Real.sqrt (S.scalar t x)) =
       DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
         (rescaledMetric (I := Topology.Manifold.ThreeSpaceModel) S t (S.scalar t x) hR 0) x eta := by
@@ -63,7 +63,7 @@ theorem riemannianBallOf_rescaledMetric {D : RealTimeInterval}
     rw [mul_comm]
     exact div_mul_cancel₀ eta hsqrt
   have hset := DifferentialGeometry.riemannianBallOf_scaleMetric (I := Topology.Manifold.ThreeSpaceModel)
-    (S.scalar t x) hR (S.base.metric t) x (eta / Real.sqrt (S.scalar t x))
+    (S.scalar t x) hR (S.metric t) x (eta / Real.sqrt (S.scalar t x))
   rw [hprod] at hset
   rw [rescaledMetric, parabolicTime_zero]
   exact hset.symm
@@ -75,11 +75,11 @@ theorem high_curvature_derivatives_iff_jetLocalBound (a b : ℕ) :
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-        (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
-        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (_hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_o : TangentOrientationSection M),
+        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT), ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)) ↔
@@ -94,11 +94,11 @@ theorem high_curvature_derivatives_of_harnackCollapse (a b : ℕ)
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-        (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
-        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (_hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_o : TangentOrientationSection M),
+        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT), ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) :=
@@ -113,11 +113,11 @@ theorem high_curvature_derivatives_of_windowedWitnessJetTransfer (a b : ℕ)
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-        (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
-        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (_hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_o : TangentOrientationSection M),
+        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT), ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) :=

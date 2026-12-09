@@ -29,27 +29,27 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
     {delta kappa epsm eps C rho : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    {U : Set W.model.M} (L : LocalCap W.model.S epsm W.model.basepoint 0 U)
+    (W : WindowedModelWitness delta kappa S D x t)
+    {U : Set W.model.M} (L : LocalCap W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) epsm W.model.basepoint 0 U)
     (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta)
-    (houter : U ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
+    (houter : U ⊆ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (heps : epsm ≤ eps) (hsmall : eps < 1 / 11)
-    (necks : ∀ i, StrongNeck S eps (W.embedding (L.chain.centers i)) t)
+    (necks : ∀ i, StrongNeck S D eps (W.embedding (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans W.embedding)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :
-    Nonempty (CanonicalAlternative S eps C x t (W.embedding '' U)) := by
+      20000 ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y) :
+    Nonempty (CanonicalAlternative S D eps C x t (W.embedding '' U)) := by
   have hsource : U ⊆ W.embedding.source :=
     houter.trans ((riemannianClosedBallOf_mono _ _
       (by linarith : rho ≤ modelRadius delta + 1)).trans W.buffered_ball)
   have htube : L.tube ⊆ U := subset_union_right.trans L.union_eq.ge
   have hdeep : ∀ y ∈ W.embedding '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y :=
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y :=
     W.metricDistance_ge_on_image hdelta hrho hbuffer (htube.trans houter) (by
       intro y hy
       norm_num
@@ -80,23 +80,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem LocalCap.exists_windowed_transport_tolerance
     {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M] {alpha : ℝ} {U : Set P.M}
-    (L : LocalCap P.S (Geometry.Neck.neckModelTolerance alpha) P.basepoint 0 U)
+    (L : LocalCap P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) P.basepoint 0 U)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
     (hfar : ∀ y ∈ L.tube,
-      20000 ≤ Geometry.Metric.metricDistance (P.S.base.metric 0) P.basepoint y) :
+      20000 ≤ Geometry.Metric.metricDistance (P.S.metric 0) P.basepoint y) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa C : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
-        IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
+        IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
-          Nonempty (CanonicalAlternative S (2 * alpha) C x t
+          Nonempty (CanonicalAlternative S D (2 * alpha) C x t
             (W.embedding '' (hmodel.symm ▸ U))) := by
   let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
-  let _ : PseudoMetricSpace P.M := (P.S.base.metric 0).toPseudoMetricSpace
+  let _ : PseudoMetricSpace P.M := (P.S.metric 0).toPseudoMetricSpace
   have htube : IsCompact L.tube := by
     rw [← L.tube_eq]
     exact (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
@@ -105,9 +105,9 @@ theorem LocalCap.exists_windowed_transport_tolerance
     rw [L.union_eq]
     exact L.core.compact.union htube
   obtain ⟨rho, hrho, hUrho⟩ := hU.isBounded.subset_closedBall_lt 0 P.basepoint
-  have houter : U ⊆ riemannianClosedBallOf (P.S.base.metric 0) P.basepoint rho := by
+  have houter : U ⊆ riemannianClosedBallOf (P.S.metric 0) P.basepoint rho := by
     intro z hz
-    change riemannianEDistOf (P.S.base.metric 0) P.basepoint z ≤ ENNReal.ofReal rho
+    change riemannianEDistOf (P.S.metric 0) P.basepoint z ≤ ENNReal.ofReal rho
     rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist, edist_dist]
     exact ENNReal.ofReal_le_ofReal (by
       simpa only [Metric.mem_closedBall, dist_comm] using hUrho hz)

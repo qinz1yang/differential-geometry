@@ -33,12 +33,12 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
     (L : ℝ)
     (hcapture : ∀ A : ℝ, A < L → ∃ K : Set Q.M, IsCompact K ∧ ∀ᶠ i in atTop,
-      riemannianBallOf ((X.term (chi i)).S.base.metric 0) (X.term (chi i)).basepoint A ⊆ F.map i '' K)
+      riemannianBallOf ((X.term (chi i)).S.metric 0) (X.term (chi i)).basepoint A ⊆ F.map i '' K)
     (gamma : ∀ i, ℝ → (X.term (chi i)).M) (length start : ℕ → ℝ) (ell : ℝ)
     (hstart : ∀ i, start i ∈ Icc 0 (length i))
     (hzero : ∀ i, gamma i 0 = (X.term (chi i)).basepoint)
     (hsegment : ∀ i, ∀ s ∈ Icc 0 (length i), ∀ t ∈ Icc 0 (length i),
-      Geometry.Metric.metricDistance ((X.term (chi i)).S.base.metric 0) (gamma i s) (gamma i t) = |s - t|)
+      Geometry.Metric.metricDistance ((X.term (chi i)).S.metric 0) (gamma i s) (gamma i t) = |s - t|)
     (hlen : Tendsto length atTop (𝓝 L))
     (htail : Tendsto (fun i => length i - start i) atTop (𝓝 ell)) :
     letI := hconnected

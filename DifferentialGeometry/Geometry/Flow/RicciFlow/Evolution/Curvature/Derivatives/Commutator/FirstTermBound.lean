@@ -34,7 +34,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaLapComm_T1_eq_covDerivK
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -44,13 +44,13 @@ theorem nablaLapComm_T1_eq_covDerivK
         (nabla3FrameTuple (I := I) (coordinateFrameAt (I := I) x₀) x₀ a c b m) =
       mvfderiv (I := I)
           (fun p : M =>
-            curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-              (S.base.rm04 (t : Real) p)
+            curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+              (S.rm04 (t : Real) p)
               (coordinateFrameAt (I := I) x₀ b p) (coordinateFrameAt (I := I) x₀ c p)
               (frameTuple (I := I) (coordinateFrameAt (I := I) x₀) p m))
           x₀ (coordinateFrameAt (I := I) x₀ a x₀) -
         ∑ q : Fin 6,
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (S.rm04 (t : Real) x₀)
             (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 0)
             (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q 1)
             (fun r : Fin 4 =>

@@ -44,12 +44,12 @@ def HalfLineExtensionEstimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {J : RealTimeInterval} (B : BackwardExtension L J)
     (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧
-    (∀ s ∈ J.carrier, g s = B.solution.base.metric s) ∧
+    (∀ s ∈ J.carrier, g s = B.solution.metric s) ∧
     ∃ diagonal : ℕ → ℕ, ∃ _ : StrictMono diagonal,
       ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b → b ≤ 0 →
         ∀ order : ℕ, ∀ eps' : ℝ, 0 < eps' → ∀ᶠ i in Filter.atTop,
           Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-            (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
+            (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.metric s)
             (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
             K (Set.Icc a b) order eps')
 
@@ -77,8 +77,8 @@ def HalfLineAncientLimitFrontierEstimate {eps kappa sigma : ℝ} {Phi : ℝ → 
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, HalfLineExtensionEstimate B g ∧
-    ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
+    ∃ hsol : IsSolutionOn ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval,
       IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem halfLineAncientLimitFrontier_iff_estimate {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -198,23 +198,23 @@ def GoodPointBufferedCanonicalFrontier (kappa alpha theta : ℝ) : Prop :=
     ∀ H : ℝ, 0 < H →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (o : TangentOrientationSection M) (x : M) (t : ℝ),
-        OrientedWitness S o epsStar kappa x t →
-          ∃ W : CanonicalWitness S epsStar C C x t,
-            ∀ cap : LocalCap S epsStar x t W.domain.carrier,
+        OrientedWitness S D o epsStar kappa x t →
+          ∃ W : CanonicalWitness S D epsStar C C x t,
+            ∀ cap : LocalCap S D epsStar x t W.domain.carrier,
               (∃ hdepth : ∀ y ∈ cap.tube,
-                  10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y,
+                  10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y,
                 W.alternative = CanonicalAlternative.cap cap hdepth) →
-              ∃ (v : M) (neck : StrongNeck S alpha v t),
+              ∃ (v : M) (neck : StrongNeck S D alpha v t),
                 v ∈ cap.tube ∧
                 (max C C + 1)⁻¹ * S.scalar t x ≤ S.scalar t v ∧
                 S.scalar t v ≤ (max C C + 1) * S.scalar t x ∧
                 (∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-                  H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z) ∧
+                  H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z) ∧
                 (∀ y ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
                   ∀ z ∈ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)),
-                    Geometry.Metric.metricDistance (S.base.metric t) y z ≤
+                    Geometry.Metric.metricDistance (S.metric t) y z ≤
                       (max C C + 1) / Real.sqrt (S.scalar t x))
 
 theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
@@ -223,17 +223,17 @@ theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
       ∃ epsStar C : ℝ, 0 < epsStar ∧ 1 ≤ C ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
           (o : TangentOrientationSection M) (x : M) (t : ℝ),
-          OrientedWitness S o epsStar kappa x t →
-          Nonempty (BufferedCanonical S alpha C H x t) ∧
-          ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+          OrientedWitness S D o epsStar kappa x t →
+          Nonempty (BufferedCanonical S D alpha C H x t) ∧
+          ∀ a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-            ∃ (neck : StrongNeck S (2 * alpha) x t)
+              Geometry.Metric.metricDistance (S.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+            ∃ (neck : StrongNeck S D (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -243,7 +243,7 @@ theorem good_point_buffered_canonical_of_frontier {kappa alpha theta : ℝ}
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
+                  Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
   obtain ⟨epsStar, C, Lmin, Lmax, hC, heps, hepsAlpha, hLmin, hLmax, harm, hbody⟩ := h
   refine ⟨Lmin, Lmax, hLmin, hLmax, fun H hH => ⟨epsStar, max C C + 1, heps, ?_, ?_⟩⟩
   · linarith [hC, le_max_left C C]

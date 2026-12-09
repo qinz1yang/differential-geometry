@@ -120,26 +120,26 @@ theorem exists_stage_reducedAction_minimizer_in_backwardSurvivorFootprint
     (C T b r : ℝ) (hb : 0 < b)
     (hleft : H.time i.castSucc < T - b ^ 2) (hright : T < H.time i.succ)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : (H.stage i.castSucc).Carrier,
-      normSq0S ((H.event i).incoming.flow.base.metric t) x 4
-        ((H.event i).incoming.flow.base.rm04 t x) ≤ C)
+      normSq0S ((H.event i).incoming.flow.metric t) x 4
+        ((H.event i).incoming.flow.rm04 t x) ≤ C)
     (x y : (H.stage i.castSucc).Carrier)
     (α₀ : ℝ → (H.stage i.castSucc).Carrier)
     (hα₀ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀) (h₀ : α₀ 0 = x) (h₁ : α₀ b = y)
-    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.base.metric T) x z <
+    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.metric T) x z <
       ENNReal.ofReal r} ⊆ Subtype.val '' interior K)
     (hgap : Real.sqrt b * Real.sqrt
       (Real.exp (18 * Real.sqrt C * b ^ 2) *
         (Real.exp (18 * Real.sqrt C * b ^ 2) *
-          curveEnergy ((H.event i).incoming.flow.base.metric T) α₀ 0 b +
+          curveEnergy ((H.event i).incoming.flow.metric T) α₀ 0 b +
           72 * b ^ 3 * Real.sqrt C)) < r) :
     ∃ β : ℝ → H.backwardSurvivorFootprintInterior first i hle K,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β ∧
       (H.backwardSurvivorFootprintMap first i hle K (β 0)).val = x ∧
       (H.backwardSurvivorFootprintMap first i hle K (β b)).val = y ∧
-      reducedAction (H.event i).incoming.flow.base.metric T (b ^ 2)
+      reducedAction (H.event i).incoming.flow.metric T (b ^ 2)
         (squareRootReparametrization
           (fun s => (H.backwardSurvivorFootprintMap first i hle K (β s)).val)) =
-        reducedLength (H.event i).incoming.flow.base.metric T isRegularizedAdmissible
+        reducedLength (H.event i).incoming.flow.metric T isRegularizedAdmissible
           x (b ^ 2) y := by
   have hreg : Icc (T - b ^ 2) T ⊆
       (RealTimeInterval.closedOpen (H.time i.castSucc) (H.time i.succ)
@@ -148,7 +148,7 @@ theorem exists_stage_reducedAction_minimizer_in_backwardSurvivorFootprint
   have hgap' : Real.sqrt b * Real.sqrt
       (Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
         (Real.exp (2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
-          curveEnergy ((H.event i).incoming.flow.base.metric T) α₀ 0 b +
+          curveEnergy ((H.event i).incoming.flow.metric T) α₀ 0 b +
           8 * b ^ 3 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C)) < r := by
     have hn : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by norm_num [ThreeSpace]
     rw [hn]
@@ -174,17 +174,17 @@ theorem exists_stage_reducedAction_minimizer_in_backwardSurvivorFootprint
   exact heq ⟨hs'.1.le, hs'.2.le⟩
 
 theorem reducedAction_backwardSurvivorFootprintMap
-    (K : Set (H.event i).incoming.terminalRegularOpen) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K))
     (hmetric : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
-      S.base.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+      S.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
         (H.backwardSurvivorFootprintInterior first i hle K))
     (T b : ℝ) (hb : 0 ≤ b)
     (hleft : H.time i.castSucc ≤ T - b ^ 2) (hright : T < H.time i.succ)
     (β : ℝ → H.backwardSurvivorFootprintInterior first i hle K)
     (hβ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 β) :
-    reducedAction S.base.metric T (b ^ 2) (squareRootReparametrization β) =
-      reducedAction (H.event i).incoming.flow.base.metric T (b ^ 2)
+    reducedAction S.metric T (b ^ 2) (squareRootReparametrization β) =
+      reducedAction (H.event i).incoming.flow.metric T (b ^ 2)
         (squareRootReparametrization
           (fun s => (H.backwardSurvivorFootprintMap first i hle K (β s)).val)) := by
   let p : H.backwardSurvivorFootprintInterior first i hle K → (H.stage i.castSucc).Carrier :=
@@ -211,15 +211,15 @@ theorem reducedAction_backwardSurvivorFootprintMap
     rw [h2, H.backwardSurvivorTerminalFaceMap_mfderiv, DifferentialGeometry.mfderiv_subtype_val]
     rfl
   have hm (s : ℝ) (hs : s ∈ Icc 0 b) :
-      S.base.metric (T - s ^ 2) =
-        ((H.event i).incoming.flow.localPullback p hp).base.metric (T - s ^ 2) := by
+      S.metric (T - s ^ 2) =
+        ((H.event i).incoming.flow.localPullback p hp).metric (T - s ^ 2) := by
     have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).mpr hs.2
     rw [hmetric _ ⟨by linarith, by linarith [sq_nonneg s]⟩,
       H.backwardSurvivorTerminalFaceMetric_before first i hle
         (by linarith [sq_nonneg s] : T - s ^ 2 < H.time i.succ)]
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    rw [SolutionOn.localPullback_metric, localPullMetric_inner, hdp]
+    rw [SolutionFamily.localPullback_metric, localPullMetric_inner, hdp]
     rfl
   rw [reducedAction_eq_lLength, reducedAction_eq_lLength,
     lLength_squareRootReparametrization_eq_lRegularizedAction _ _ _ _ (sq_nonneg b),
@@ -231,7 +231,7 @@ theorem reducedAction_backwardSurvivorFootprintMap
   have hs' : s ∈ Icc 0 b := by simpa only [uIcc_of_le hb] using hs
   calc
     _ = lRegularizedLagrangian ((H.event i).incoming.flow.localPullback p hp) T β s := by
-      unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+      unfold lRegularizedLagrangian SolutionFamily.scalar
       rw [hm s hs']
     _ = _ := lRegularizedLagrangian_localPullback (H.event i).incoming.flow p hp T
       (hβ.mdifferentiable one_ne_zero s)
@@ -239,32 +239,31 @@ theorem reducedAction_backwardSurvivorFootprintMap
 theorem exists_backwardSurvivor_reducedAction_minimizer
     (K : Set (H.event i).incoming.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K))
     (hmetric : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
-      S.base.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+      S.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
         (H.backwardSurvivorFootprintInterior first i hle K))
     (C T b r : ℝ) (hb : 0 < b)
     (hleft : H.time i.castSucc < T - b ^ 2) (hright : T < H.time i.succ)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : (H.stage i.castSucc).Carrier,
-      normSq0S ((H.event i).incoming.flow.base.metric t) x 4
-        ((H.event i).incoming.flow.base.rm04 t x) ≤ C)
+      normSq0S ((H.event i).incoming.flow.metric t) x 4
+        ((H.event i).incoming.flow.rm04 t x) ≤ C)
     (x y : (H.stage i.castSucc).Carrier)
     (α₀ : ℝ → (H.stage i.castSucc).Carrier)
     (hα₀ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀) (h₀ : α₀ 0 = x) (h₁ : α₀ b = y)
-    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.base.metric T) x z <
+    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.metric T) x z <
       ENNReal.ofReal r} ⊆ Subtype.val '' interior K)
     (hgap : Real.sqrt b * Real.sqrt
       (Real.exp (18 * Real.sqrt C * b ^ 2) *
         (Real.exp (18 * Real.sqrt C * b ^ 2) *
-          curveEnergy ((H.event i).incoming.flow.base.metric T) α₀ 0 b +
+          curveEnergy ((H.event i).incoming.flow.metric T) α₀ 0 b +
           72 * b ^ 3 * Real.sqrt C)) < r) :
     ∃ β : ℝ → H.backwardSurvivorFootprintInterior first i hle K,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β ∧
       (H.backwardSurvivorFootprintMap first i hle K (β 0)).val = x ∧
       (H.backwardSurvivorFootprintMap first i hle K (β b)).val = y ∧
-      reducedAction S.base.metric T (b ^ 2) (squareRootReparametrization β) =
-        reducedLength (H.event i).incoming.flow.base.metric T isRegularizedAdmissible
+      reducedAction S.metric T (b ^ 2) (squareRootReparametrization β) =
+        reducedLength (H.event i).incoming.flow.metric T isRegularizedAdmissible
           x (b ^ 2) y := by
   obtain ⟨β, hβ, h0, h1, hmin⟩ :=
     H.exists_stage_reducedAction_minimizer_in_backwardSurvivorFootprint first i hle K htrace
@@ -318,9 +317,9 @@ theorem exists_pos_ball_subset_backwardSurvivorFootprint
     (K : Set (H.event i).incoming.terminalRegularOpen)
     (T : ℝ) (p : (H.event i).incoming.terminalRegularOpen) (hp : p ∈ interior K) :
     ∃ r : ℝ, 0 < r ∧
-      {z | riemannianEDistOf ((H.event i).incoming.flow.base.metric T) p.val z <
+      {z | riemannianEDistOf ((H.event i).incoming.flow.metric T) p.val z <
         ENNReal.ofReal r} ⊆ Subtype.val '' interior K := by
-  let g := (H.event i).incoming.flow.base.metric T
+  let g := (H.event i).incoming.flow.metric T
   let _ : IsManifold ThreeModel 1 (H.stage i.castSucc).Carrier :=
     IsManifold.of_le (n := ∞) (by decide)
   let _ : RiemannianBundle (fun z : (H.stage i.castSucc).Carrier => TangentSpace ThreeModel z) :=
@@ -346,30 +345,29 @@ theorem exists_pos_ball_subset_backwardSurvivorFootprint
 theorem exists_backwardSurvivor_reducedAction_minimizer_of_distance_le
     (K : Set (H.event i).incoming.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K))
     (hmetric : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
-      S.base.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+      S.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
         (H.backwardSurvivorFootprintInterior first i hle K))
     (C T b r : ℝ) (hb : 0 < b) (hr : 0 < r)
     (hleft : H.time i.castSucc < T - b ^ 2) (hright : T < H.time i.succ)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : (H.stage i.castSucc).Carrier,
-      normSq0S ((H.event i).incoming.flow.base.metric t) x 4
-        ((H.event i).incoming.flow.base.rm04 t x) ≤ C)
+      normSq0S ((H.event i).incoming.flow.metric t) x 4
+        ((H.event i).incoming.flow.rm04 t x) ≤ C)
     (x y : (H.stage i.castSucc).Carrier)
-    (hdist : riemannianEDistOf ((H.event i).incoming.flow.base.metric T) x y ≤
+    (hdist : riemannianEDistOf ((H.event i).incoming.flow.metric T) x y ≤
       ENNReal.ofReal (r / 4))
     (htime : 18 * Real.sqrt C * b ^ 2 ≤ Real.log 2)
     (hsmall : 288 * b ^ 4 * Real.sqrt C ≤ r ^ 2)
-    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.base.metric T) x z <
+    (hball : {z | riemannianEDistOf ((H.event i).incoming.flow.metric T) x z <
       ENNReal.ofReal r} ⊆ Subtype.val '' interior K)
  :
     ∃ β : ℝ → H.backwardSurvivorFootprintInterior first i hle K,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β ∧
       (H.backwardSurvivorFootprintMap first i hle K (β 0)).val = x ∧
       (H.backwardSurvivorFootprintMap first i hle K (β b)).val = y ∧
-      reducedAction S.base.metric T (b ^ 2) (squareRootReparametrization β) =
-        reducedLength (H.event i).incoming.flow.base.metric T isRegularizedAdmissible
+      reducedAction S.metric T (b ^ 2) (squareRootReparametrization β) =
+        reducedLength (H.event i).incoming.flow.metric T isRegularizedAdmissible
           x (b ^ 2) y := by
   have hn : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by norm_num [ThreeSpace]
   have htime' : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C * b ^ 2 ≤
@@ -379,12 +377,12 @@ theorem exists_backwardSurvivor_reducedAction_minimizer_of_distance_le
     have heq : 32 * b ^ 4 * 9 * Real.sqrt C = 288 * b ^ 4 * Real.sqrt C := by ring
     simpa only [heq] using hsmall
   obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := _root_.DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_curve_energy_eq_and_radius_bound
-    ((H.event i).incoming.flow.base.metric T) (RiemannianMetricComplete.of_compact _)
+    ((H.event i).incoming.flow.metric T) (RiemannianMetricComplete.of_compact _)
       C b r hb hr x y hdist htime' hsmall'
   have hgap' : Real.sqrt b * Real.sqrt
       (Real.exp (18 * Real.sqrt C * b ^ 2) *
         (Real.exp (18 * Real.sqrt C * b ^ 2) *
-          curveEnergy ((H.event i).incoming.flow.base.metric T) α₀ 0 b +
+          curveEnergy ((H.event i).incoming.flow.metric T) α₀ 0 b +
           72 * b ^ 3 * Real.sqrt C)) < r := by
     rw [hn] at hgap
     have h18 : (2 : ℝ) * 9 = 18 := by norm_num
@@ -396,26 +394,25 @@ theorem exists_backwardSurvivor_reducedAction_minimizer_of_distance_le
 theorem exists_radius_time_backwardSurvivor_reducedAction_minimizer
     (K : Set (H.event i).incoming.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K))
     (hmetric : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
-      S.base.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+      S.metric t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
         (H.backwardSurvivorFootprintInterior first i hle K))
     (C T : ℝ) (hleft : H.time i.castSucc < T) (hright : T < H.time i.succ)
     (hRm : ∀ t ∈ Icc (H.time i.castSucc) T, ∀ z : (H.stage i.castSucc).Carrier,
-      normSq0S ((H.event i).incoming.flow.base.metric t) z 4
-        ((H.event i).incoming.flow.base.rm04 t z) ≤ C)
+      normSq0S ((H.event i).incoming.flow.metric t) z 4
+        ((H.event i).incoming.flow.rm04 t z) ≤ C)
     (p : (H.event i).incoming.terminalRegularOpen) (hp : p ∈ interior K) :
     ∃ r ε : ℝ, 0 < r ∧ 0 < ε ∧ ∀ b : ℝ, 0 < b → b < ε →
       ∀ y : (H.stage i.castSucc).Carrier,
-      riemannianEDistOf ((H.event i).incoming.flow.base.metric T) p.val y ≤
+      riemannianEDistOf ((H.event i).incoming.flow.metric T) p.val y ≤
         ENNReal.ofReal (r / 4) →
       ∃ β : ℝ → H.backwardSurvivorFootprintInterior first i hle K,
         ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β ∧
         (H.backwardSurvivorFootprintMap first i hle K (β 0)).val = p.val ∧
         (H.backwardSurvivorFootprintMap first i hle K (β b)).val = y ∧
-        reducedAction S.base.metric T (b ^ 2) (squareRootReparametrization β) =
-          reducedLength (H.event i).incoming.flow.base.metric T isRegularizedAdmissible
+        reducedAction S.metric T (b ^ 2) (squareRootReparametrization β) =
+          reducedLength (H.event i).incoming.flow.metric T isRegularizedAdmissible
             p.val (b ^ 2) y := by
   obtain ⟨r, hr, hball⟩ := H.exists_pos_ball_subset_backwardSurvivorFootprint i K T p hp
   obtain ⟨ε, hε, hscale⟩ := exists_positive_time_scale C r (T - H.time i.castSucc) hr

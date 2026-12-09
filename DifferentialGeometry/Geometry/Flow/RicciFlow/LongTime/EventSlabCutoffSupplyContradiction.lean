@@ -91,7 +91,7 @@ theorem false_of_selection_finalSlab :
         (θcap n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) * t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (yG n)) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
@@ -293,7 +293,7 @@ theorem false_of_selection_finalSlab_full :
         (θcap n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) * t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (yG n)) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
@@ -428,7 +428,7 @@ theorem false_of_selection_finalSlab_slice :
         (θcap n)) →
       (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (yG n) * t n) atTop atTop) →
       (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
             (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
           (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (yG n)) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →

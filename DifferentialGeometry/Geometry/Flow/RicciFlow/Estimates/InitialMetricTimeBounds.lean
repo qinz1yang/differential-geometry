@@ -36,36 +36,36 @@ private theorem exists_local_closed_metric_covariant_bounds
     (A : ℕ → ℝ) (hA : ∀ q, 1 ≤ q → q ≤ N → 0 ≤ A q) :
     ∃ C : ℕ → ℝ, (∀ q, 0 ≤ C q) ∧
       ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-      ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+      ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-              (S.base.metric p.1) x₀ p.2 i j)
+              (S.metric p.1) x₀ p.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-        (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+        (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
         (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-        MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+          metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+        MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
         ∀ q, 1 ≤ q → q ≤ N → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric t) R x ≤ C q := by
+          metricCovDerivNorm q (S.metric t) R x ≤ C q := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let Good := fun (D : RealTimeInterval) (θ : ℝ) (S : SolutionOn (I := I) (M := M) D) =>
-    IsSolutionOn S ∧
+  let Good := fun (D : RealTimeInterval) (θ : ℝ) (S : SolutionFamily (I := I) (M := M)) =>
+    IsSolutionOn S D ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
-      (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) ∧
+      (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) ∧
       (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-        metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) ∧
-      MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K
+        metricCovDerivNorm q (S.metric 0) R x ≤ A q) ∧
+      MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K
   have hb : ∀ q : ℕ, q ≤ N → ∃ C : ℝ, 0 ≤ C ∧
       ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-      ∀ S : SolutionOn (I := I) (M := M) D, Good D θ S →
+      ∀ S : SolutionFamily (I := I) (M := M), Good D θ S →
         1 ≤ q → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric t) R x ≤ C := by
+          metricCovDerivNorm q (S.metric t) R x ≤ C := by
     intro q
     induction q using Nat.strong_induction_on with
     | ind q ih =>
@@ -76,9 +76,9 @@ private theorem exists_local_closed_metric_covariant_bounds
       · let Cg := fun r => if hr : r < q then (ih r hr (by omega)).choose else 0
         have hCg (r : ℕ) (hr : r < q) : 0 ≤ Cg r ∧
             ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-            ∀ S : SolutionOn (I := I) (M := M) D, Good D θ S →
+            ∀ S : SolutionFamily (I := I) (M := M), Good D θ S →
               1 ≤ r → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-                metricCovDerivNorm r (S.base.metric t) R x ≤ Cg r := by
+                metricCovDerivNorm r (S.metric t) R x ≤ Cg r := by
           simpa only [Cg, dite_eq_left hr] using (ih r hr (by omega)).choose_spec
         let cf := ricTowerCoeffs (Module.finrank ℝ E) q Λ Cg K
         refine ⟨metricCovOrderEvolutionConstant cf.slope cf.offset T (A q),
@@ -109,18 +109,18 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_finite_ricci_bounds
     (A : ℕ → ℝ) (hA : ∀ q, 1 ≤ q → q ≤ N → 0 ≤ A q) :
     ∃ L : ℝ, 0 ≤ L ∧
       ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-      ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+      ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-              (S.base.metric p.1) x₀ p.2 i j)
+              (S.metric p.1) x₀ p.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-        (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+        (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
         (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-        MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+          metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+        MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
         ∀ V : Set M, V ⊆ U → ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ,
-          metricDerivNormSupOn V N (S.base.metric s) (S.base.metric t) R ≤ L * |s - t| := by
+          metricDerivNormSupOn V N (S.metric s) (S.metric t) R ≤ L * |s - t| := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hCbound⟩ := exists_local_closed_metric_covariant_bounds U hU R N T Λ K hΛ hK A hA
@@ -139,9 +139,9 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_finite_ricci_bounds
   apply metricDerivNormSupOn_le_of_forall V N _ _ R _
     (mul_nonneg (Finset.sum_nonneg (fun q _ => hLq q)) (abs_nonneg _))
   intro q hq x hx
-  let Ev := fun r (y : M) => (-2 : ℝ) • nablaRicReal (fun _ u => S.base.metric u) R q 0 r y
+  let Ev := fun r (y : M) => (-2 : ℝ) • nablaRicReal (fun _ u => S.metric u) R q 0 r y
   have hev : ∀ y ∈ U, ∀ r ∈ Ioo 0 θ, ∀ v : Fin (q + 2) → TangentSpace I y,
-      HasDerivAt (fun u => metricCovDeriv (S.base.metric u) R q y v) (Ev r y v) r := by
+      HasDerivAt (fun u => metricCovDeriv (S.metric u) R q y v) (Ev r y v) r := by
     intro y _ r hr v
     have hwin : ∀ _i : ℕ, Icc r r ⊆ D.regular := by
       intro _ z hz
@@ -160,16 +160,16 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_finite_ricci_bounds
     by_cases hzero : q = 0
     · subst q
       simp only [Lq, ite_eq_left rfl]
-      have hcomp := sqrt_normSq0S_le_of_metric_equiv (g := S.base.metric r) (h := R) y 2 hΛ
+      have hcomp := sqrt_normSq0S_le_of_metric_equiv (g := S.metric r) (h := R) y 2 hΛ
         (fun v => (metricUniformEquivalentOn_symm (hequiv r hrc)).2 y hy v)
-        (nablaRicReal (fun _ u => S.base.metric u) R 0 0 r y)
+        (nablaRicReal (fun _ u => S.metric u) R 0 0 r y)
       rw [Real.sqrt_sq (zero_le_one.trans hΛ)] at hcomp
       have hh := hShi 0 (Nat.zero_le N) 0 r hrc y hy
-      have hn : Real.sqrt (normSq0S (S.base.metric r) y 2
-          (nablaRicReal (fun _ u => S.base.metric u) R 0 0 r y)) ≤ K := hh
+      have hn : Real.sqrt (normSq0S (S.metric r) y 2
+          (nablaRicReal (fun _ u => S.metric u) R 0 0 r y)) ≤ K := hh
       nlinarith
     · have hc := ricCoeffs_nonneg (Module.finrank ℝ E) q Λ C K hΛ hK
-      have hh := ric_bound_field_on (I := I) (gSeq := fun _ u => S.base.metric u)
+      have hh := ric_bound_field_on (I := I) (gSeq := fun _ u => S.metric u)
         (gRef := R) hU q (Nat.one_le_iff_ne_zero.mpr hzero) Λ hΛ
         (fun _ => hequiv) C
         (fun a ha haq _ u hu z hz => hnorm a ha (by omega) u hu z hz)
@@ -178,46 +178,46 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_finite_ricci_bounds
         (mul_le_mul_of_nonneg_left (hnorm q (by omega) hq r hrc y hy) hc.1) le_rfl)
       simp only [Lq, ite_eq_right hzero]
       exact mul_le_mul_of_nonneg_left hh' (by norm_num)
-  have hlip := Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram R q Ev U
+  have hlip := Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.metric 0 θ hgram R q Ev U
     (Lq q) (hLq q) hev hEv s hs t ht x (hVU hx)
   have hsum : Lq q ≤ ∑ a ∈ Finset.range (N + 1), Lq a :=
     Finset.single_le_sum (fun a _ => hLq a) (Finset.mem_range.mpr (by omega))
   exact hlip.trans (mul_le_mul_of_nonneg_right hsum (abs_nonneg _))
 
 private theorem ricci_quadratic_form_bound_of_movingRicci
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
-    {K : ℝ} (hK : Real.sqrt (normSq0S (S.base.metric t) x 2
-      (ricCovTower (S.base.metric t) (S.base.metric t) 0 x)) ≤ K)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
+    {K : ℝ} (hK : Real.sqrt (normSq0S (S.metric t) x 2
+      (ricCovTower (S.metric t) (S.metric t) 0 x)) ≤ K)
     (v : TangentSpace I x) :
-    |ricciTensor (S.base.metric t) x v v| ≤ K * (S.base.metric t).inner x v v := by
+    |ricciTensor (S.metric t) x v v| ≤ K * (S.metric t).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (S.base.metric t) x
-  have hh := abs_apply_le_sqrt_normSq0S (S.base.metric t) x 2 basis hON
-    (ricCovTower (S.base.metric t) (S.base.metric t) 0 x) (vec2 v v)
-  have he : ricCovTower (S.base.metric t) (S.base.metric t) 0 x (vec2 v v) =
-      ricciTensor (S.base.metric t) x v v := by
+  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (S.metric t) x
+  have hh := abs_apply_le_sqrt_normSq0S (S.metric t) x 2 basis hON
+    (ricCovTower (S.metric t) (S.metric t) 0 x) (vec2 v v)
+  have he : ricCovTower (S.metric t) (S.metric t) 0 x (vec2 v v) =
+      ricciTensor (S.metric t) x v v := by
     change DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-      (leviCivitaConnection (S.base.metric t))
-      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (S.base.metric t))
+      (leviCivitaConnection (S.metric t))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (S.metric t))
       x (vec2 v v) = _
     rw [DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection_apply]
-    exact metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v v
+    exact metricRicciAt_apply_eq_ricciTensor (S.metric t) x v v
   rw [he] at hh
-  have hn := metric_inner_self_nonneg (S.base.metric t) x v
+  have hn := metric_inner_self_nonneg (S.metric t) x v
   simpa only [vec2, Fin.prod_univ_two, ite_self, Real.mul_self_sqrt hn] using
     hh.trans (mul_le_mul_of_nonneg_right hK (by positivity))
 
 private theorem metricUniformEquivalentOn_of_initial_movingRicci_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (U : Set M) (R : SmoothRiemannianMetric I M) {θ T Λ K : ℝ}
     (hθ : 0 ≤ θ) (hθT : θ ≤ T) (hK : 0 ≤ K)
     (hslab : Icc 0 θ ⊆ D.carrier) (hreg : Ioo 0 θ ⊆ D.regular)
-    (hinit : MetricUniformEquivalentOn U R (S.base.metric 0) Λ)
+    (hinit : MetricUniformEquivalentOn U R (S.metric 0) Λ)
     (hRic : ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-      Real.sqrt (normSq0S (S.base.metric t) x 2
-        (ricCovTower (S.base.metric t) (S.base.metric t) 0 x)) ≤ K) :
+      Real.sqrt (normSq0S (S.metric t) x 2
+        (ricCovTower (S.metric t) (S.metric t) 0 x)) ≤ K) :
     ∀ t ∈ Icc 0 θ,
-      MetricUniformEquivalentOn U R (S.base.metric t) (Λ * Real.exp (2*K*T)) := by
+      MetricUniformEquivalentOn U R (S.metric t) (Λ * Real.exp (2*K*T)) := by
   intro t ht
   have hT : 0 ≤ T := hθ.trans hθT
   have hexp : 1 ≤ Real.exp (2*K*T) := Real.one_le_exp (by positivity)
@@ -225,18 +225,18 @@ private theorem metricUniformEquivalentOn_of_initial_movingRicci_bound
   refine ⟨hexp, ?_⟩
   intro x hx v
   have hpde := metricPDE_Icc S hS hslab hreg
-  have hh := metric_equiv_Icc_on_of_abs_ricciTensor_le S.base.metric U hpde
+  have hh := metric_equiv_Icc_on_of_abs_ricciTensor_le S.metric U hpde
     (fun t ht x hx v => ricci_quadratic_form_bound_of_movingRicci S t x (hRic t ht x hx) v)
     t ht x hx v
   have htime : t ≤ T := ht.2.trans hθT
-  have hn := metric_inner_self_nonneg (S.base.metric 0) x v
+  have hn := metric_inner_self_nonneg (S.metric 0) x v
   constructor
   · have hscale : (Real.exp (2*K*T))⁻¹ ≤ Real.exp (-(2*K*t)) := by
       rw [← Real.exp_neg]
       exact Real.exp_le_exp.mpr (by nlinarith)
     exact (mul_le_mul_of_nonneg_right hscale hn).trans (by simpa only [sub_zero] using hh.1)
-  · have hupper : (S.base.metric t).inner x v v ≤
-        Real.exp (2*K*t) * (S.base.metric 0).inner x v v := by
+  · have hupper : (S.metric t).inner x v v ≤
+        Real.exp (2*K*t) * (S.metric 0).inner x v v := by
       simpa only [sub_zero] using hh.2
     exact hupper.trans
       (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by nlinarith)) hn)
@@ -248,18 +248,18 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     ∃ L : ℝ, 0 ≤ L ∧
       ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T →
       Icc 0 θ ⊆ D.carrier → Ioo 0 θ ⊆ D.regular →
-      ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+      ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-              (S.base.metric p.1) x₀ p.2 i j)
+              (S.metric p.1) x₀ p.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-        MetricUniformEquivalentOn U R (S.base.metric 0) Λ →
+        MetricUniformEquivalentOn U R (S.metric 0) Λ →
         (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-        MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+          metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+        MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
         ∀ V : Set M, V ⊆ U → ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ,
-          metricDerivNormSupOn V N (S.base.metric s) (S.base.metric t) R ≤ L * |s - t| := by
+          metricDerivNormSupOn V N (S.metric s) (S.metric t) R ≤ L * |s - t| := by
   have hΛ' : 1 ≤ Λ * Real.exp (2 * K * T) := by
     have hh : 1 ≤ Real.exp (2 * K * T) := Real.one_le_exp (by positivity)
     nlinarith
@@ -278,18 +278,18 @@ theorem exists_uniform_initial_metric_derivative_stability
     ∃ η : ℝ, 0 < η ∧ η ≤ T ∧
       ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T →
       Icc 0 θ ⊆ D.carrier → Ioo 0 θ ⊆ D.regular →
-      ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+      ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-              (S.base.metric p.1) x₀ p.2 i j)
+              (S.metric p.1) x₀ p.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-        MetricUniformEquivalentOn U R (S.base.metric 0) Λ →
+        MetricUniformEquivalentOn U R (S.metric 0) Λ →
         (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-          metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-        MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+          metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+        MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
         ∀ V : Set M, V ⊆ U → ∀ t ∈ Icc 0 (min η θ),
-          metricDerivNormSupOn V N (S.base.metric t) (S.base.metric 0) R < ε := by
+          metricDerivNormSupOn V N (S.metric t) (S.metric 0) R < ε := by
   obtain ⟨L, hL, hbound⟩ := exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     U hU R N T Λ K hT.le hΛ hK A hA
   let η := min T (ε / (2*(L+1)))

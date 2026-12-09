@@ -23,12 +23,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-def backwardScaledMetric (S : SolutionOn (I := I) (M := M) D)
+def backwardScaledMetric (S : SolutionFamily (I := I) (M := M))
     (tau : ℝ) (htau : 0 < tau) (theta : ℝ) : SmoothRiemannianMetric I M :=
-  scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (-tau * theta))
+  scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (-tau * theta))
 
 theorem backwardForwardNeck_metric_eq
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau Q : ℝ) (htau : 0 < tau) (hQ : 0 < Q) (s : ℝ) :
     rescaledMetric S (-tau) Q hQ s =
       scaleMetric (tau * Q) (mul_pos htau hQ)
@@ -39,7 +39,7 @@ theorem backwardForwardNeck_metric_eq
     ring
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  change (scaleMetric Q hQ (S.base.metric (parabolicTime (-tau) Q s))).inner x v w = _
+  change (scaleMetric Q hQ (S.metric (parabolicTime (-tau) Q s))).inner x v w = _
   rw [backwardScaledMetric, scaleMetric_inner, scaleMetric_inner, scaleMetric_inner, htime]
   field_simp [htau.ne']
 

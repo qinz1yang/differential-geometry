@@ -34,18 +34,18 @@ variable {E H M : Type*}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem original_domain_step_of_phase
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (Z : TangentSpace I x) (p : M) {s₀ s epsilon : ℝ}
-    (hs₀ : s₀ ∈ lRegularizedDomain S T x Z)
-    (hsrc : lRegularizedCurve S T x Z s₀ ∈ (chartAt H p).source)
+    (hs₀ : s₀ ∈ lRegularizedDomain S D T x Z)
+    (hsrc : lRegularizedCurve S D T x Z s₀ ∈ (chartAt H p).source)
     (hepsilon : 0 < epsilon)
     (hs : s ∈ Ioo (s₀ - epsilon) (s₀ + epsilon))
     {U : Set (E × E)} (hUopen : IsOpen U)
     (hseed :
-      (extChartAt I p (lRegularizedCurve S T x Z s₀),
-        trivToE (I := I) p (lRegularizedCurve S T x Z s₀)
-          (lVelocity (I := I) (lRegularizedCurve S T x Z) s₀)) ∈ U)
+      (extChartAt I p (lRegularizedCurve S D T x Z s₀),
+        trivToE (I := I) p (lRegularizedCurve S D T x Z s₀)
+          (lVelocity (I := I) (lRegularizedCurve S D T x Z) s₀)) ∈ U)
     (Phi : (E × E) × ℝ → E × E)
     (hPhi₀ : ∀ z ∈ U, Phi (z, s₀) = z)
     (hPhiSmooth : ContDiffOn ℝ ∞ Phi
@@ -57,20 +57,20 @@ private theorem original_domain_step_of_phase
       (U ×ˢ Ioo (s₀ - epsilon) (s₀ + epsilon))
       {q : ℝ × (E × E) | T - q.1 ^ 2 ∈ D.regular ∧
         q.2.1 ∈ interior (extChartAt I p).target}) :
-    s ∈ lRegularizedDomain S T x Z := by
+    s ∈ lRegularizedDomain S D T x Z := by
   obtain ⟨J, hJopen, hJconn, h₀J, hs₀J, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z hs₀
   obtain ⟨V, hVopen, hZV, L, hLopen, hLconn, h₀L, hs₀L,
       alpha, halpha, hcurves⟩ :=
     lRegularizedFamily_extend S hS T hJopen hJconn h₀J hs₀J hchosen
-  have heq : EqOn (lRegularizedCurve S T x Z) (fun r ↦ alpha (Z, r)) L :=
+  have heq : EqOn (lRegularizedCurve S D T x Z) (fun r ↦ alpha (Z, r)) L :=
     lRegularizedCurve_eqOn S hS T hLopen hLconn h₀L (hcurves Z hZV)
-  have hpos : alpha (Z, s₀) = lRegularizedCurve S T x Z s₀ :=
+  have hpos : alpha (Z, s₀) = lRegularizedCurve S D T x Z s₀ :=
     (heq hs₀L).symm
-  have hgerm : (fun r ↦ alpha (Z, r)) =ᶠ[𝓝 s₀] lRegularizedCurve S T x Z :=
+  have hgerm : (fun r ↦ alpha (Z, r)) =ᶠ[𝓝 s₀] lRegularizedCurve S D T x Z :=
     (heq.eventuallyEq_of_mem (hLopen.mem_nhds hs₀L)).symm
   have hvel : lVelocity (I := I) (fun r ↦ alpha (Z, r)) s₀ =
-      lVelocity (I := I) (lRegularizedCurve S T x Z) s₀ := by
+      lVelocity (I := I) (lRegularizedCurve S D T x Z) s₀ := by
     unfold lVelocity
     rw [hgerm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
     rfl
@@ -102,21 +102,21 @@ private theorem original_domain_step_of_phase
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem original_domain_of_compact_range_speed
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (Z : TangentSpace I x) (b : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (Cpt : Set M) (hCpt : IsCompact Cpt)
     (hrange : ∀ s ∈ Icc (0 : ℝ) b,
-      s ∈ lRegularizedDomain S T x Z → lRegularizedCurve S T x Z s ∈ Cpt)
+      s ∈ lRegularizedDomain S D T x Z → lRegularizedCurve S D T x Z s ∈ Cpt)
     (Q : ℝ)
     (hspeed : ∀ s ∈ Icc (0 : ℝ) b,
-      s ∈ lRegularizedDomain S T x Z →
-        lRegularizedSpeedSq S T (lRegularizedCurve S T x Z) s ≤ Q) :
-    b ∈ lRegularizedDomain S T x Z := by
+      s ∈ lRegularizedDomain S D T x Z →
+        lRegularizedSpeedSq S T (lRegularizedCurve S D T x Z) s ≤ Q) :
+    b ∈ lRegularizedDomain S D T x Z := by
   classical
-  let U := lRegularizedDomain S T x Z
-  let gamma := lRegularizedCurve S T x Z
+  let U := lRegularizedDomain S D T x Z
+  let gamma := lRegularizedCurve S D T x Z
   have hUopen : IsOpen U := lRegularizedDomain_isOpen S T x Z
   have h₀U : (0 : ℝ) ∈ U := by
     apply zero_mem_lRegularizedDomain S hS T x Z
@@ -176,7 +176,7 @@ private theorem original_domain_of_compact_range_speed
     have hbaseSrc : ∀ᶠ n in atTop, gamma (tn n) ∈ (chartAt H p).source :=
       hbaselim ((chartAt H p).open_source.mem_nhds hpSrc)
     obtain ⟨c, hc, hcLower⟩ :=
-      chartGramOp_lower (I := I) (G := S.family) hS.smoothMetric
+      chartGramOp_lower (I := I) (G := (S.family D)) hS.smoothMetric
         hreg isCompact_Icc p hKchart hKcompact
     let R : ℝ := Real.sqrt (Q / c)
     let vel : ℕ → E := fun n ↦
@@ -202,7 +202,7 @@ private theorem original_domain_of_compact_range_speed
         exact (trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hbase _
       rw [chartGramOp_inner, (extChartAt I p).left_inv hsrc', htriv] at hlow
       have hlow' : c * ‖vel n‖ ^ 2 ≤ lRegularizedSpeedSq S T gamma (tn n) := by
-        simpa only [lRegularizedSpeedSq, SolutionOn.family_metric] using hlow
+        simpa only [lRegularizedSpeedSq, SolutionFamily.family_metric] using hlow
       have hsq : ‖vel n‖ ^ 2 ≤ Q / c := by
         apply (le_div_iff₀ hc).2
         simpa only [mul_comm] using
@@ -246,17 +246,17 @@ private theorem original_domain_of_compact_range_speed
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem mem_lRegularizedDomain_of_compact_range
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (b : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (Cpt : Set M) (hCpt : IsCompact Cpt)
     (Z₀ : TangentSpace I x)
-    (hrange : ∀ s ∈ Icc 0 b, s ∈ lRegularizedDomain S T x Z₀ →
-      lRegularizedCurve S T x Z₀ s ∈ Cpt) :
-    b ∈ lRegularizedDomain S T x Z₀ := by
+    (hrange : ∀ s ∈ Icc 0 b, s ∈ lRegularizedDomain S D T x Z₀ →
+      lRegularizedCurve S D T x Z₀ s ∈ Cpt) :
+    b ∈ lRegularizedDomain S D T x Z₀ := by
   classical
-  let gamma : ℝ → M := lRegularizedCurve S T x Z₀
+  let gamma : ℝ → M := lRegularizedCurve S D T x Z₀
   have hback (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
       T - s ^ 2 ∈ Icc (T - b ^ 2) T := by
     have hs2 := (sq_le_sq₀ hs.1 hb.le).2 hs.2
@@ -264,10 +264,10 @@ theorem mem_lRegularizedDomain_of_compact_range
   have hclock (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
       T - s ^ 2 ∈ D.regular := hreg (hback s hs)
   have hcarrier : Icc (T - b ^ 2) T ⊆ D.carrier := fun t ht => D.regular_subset (hreg ht)
-  obtain ⟨K, hRm⟩ := exists_normSq0S_le_of_isCompact S.base.metric (fun t x => S.base.rm04 t x)
+  obtain ⟨K, hRm⟩ := exists_normSq0S_le_of_isCompact S.metric (fun t x => S.rm04 t x)
     (hS.smoothMetric.metricTensor_cont.mono hcarrier) (hS.rm04Cont.mono hcarrier) isCompact_Icc hCpt
   have hpartial (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b)
-      (hsdom : s ∈ lRegularizedDomain S T x Z₀) : gamma s ∈ Cpt := hrange s hs hsdom
+      (hsdom : s ∈ lRegularizedDomain S D T x Z₀) : gamma s ∈ Cpt := hrange s hs hsdom
   obtain ⟨Cg, hCg, hgrad⟩ :=
     lScalarGradient_bound_on_compact S hS hreg hCpt
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
@@ -277,9 +277,9 @@ theorem mem_lRegularizedDomain_of_compact_range
     (fun _ : ℕ ↦ S) Cpt (T - b ^ 2) T K
     (fun _ t ht y hy ↦ hRm t ht y hy)
   have hgradRay (r : ℝ) (hr : r ∈ Icc (0 : ℝ) b)
-      (hrdom : r ∈ lRegularizedDomain S T x Z₀) :
-      |(S.base.metric (T - r ^ 2)).inner (gamma r)
-          (gradientFun (I := I) (S.base.metric (T - r ^ 2))
+      (hrdom : r ∈ lRegularizedDomain S D T x Z₀) :
+      |(S.metric (T - r ^ 2)).inner (gamma r)
+          (gradientFun (I := I) (S.metric (T - r ^ 2))
             (S.scalar (T - r ^ 2)) (gamma r))
           (lVelocity (I := I) gamma r)| ≤
         C * Real.sqrt (lRegularizedSpeedSq S T gamma r) := by
@@ -288,7 +288,7 @@ theorem mem_lRegularizedDomain_of_compact_range
     exact h.trans (mul_le_mul_of_nonneg_right
       (le_max_left Cg P) (Real.sqrt_nonneg _))
   have hricRay (r : ℝ) (hr : r ∈ Icc (0 : ℝ) b)
-      (hrdom : r ∈ lRegularizedDomain S T x Z₀) :
+      (hrdom : r ∈ lRegularizedDomain S D T x Z₀) :
       |S.ricciAt (T - r ^ 2) (gamma r)
           (vec2 (lVelocity (I := I) gamma r) (lVelocity (I := I) gamma r))| ≤
         C * lRegularizedSpeedSq S T gamma r := by
@@ -309,7 +309,7 @@ theorem mem_lRegularizedDomain_of_compact_range
   have hterm : 0 ≤ U₀ + d / k := add_nonneg hU₀ (div_nonneg hd.le hk.le)
   let Q : ℝ := Real.exp (k * b) * (U₀ + d / k)
   have hspeed (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b)
-      (hsdom : s ∈ lRegularizedDomain S T x Z₀) :
+      (hsdom : s ∈ lRegularizedDomain S D T x Z₀) :
       lRegularizedSpeedSq S T gamma s ≤ Q := by
     by_cases hs₀ : s = 0
     · subst s
@@ -354,19 +354,19 @@ theorem mem_lRegularizedDomain_of_compact_range
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegDomain_lim_of_compact_range
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (b : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (Cpt : Set M) (hCpt : IsCompact Cpt)
     {Z : ℕ → TangentSpace I x} {Z₀ : TangentSpace I x}
-    (hrange : ∀ n, MapsTo (lRegularizedCurve S T x (Z n)) (Icc 0 b) Cpt)
+    (hrange : ∀ n, MapsTo (lRegularizedCurve S D T x (Z n)) (Icc 0 b) Cpt)
     (hZ : Tendsto Z atTop (𝓝 Z₀)) :
-    b ∈ lRegularizedDomain S T x Z₀ := by
+    b ∈ lRegularizedDomain S D T x Z₀ := by
   apply mem_lRegularizedDomain_of_compact_range S hS T x b hb hreg Cpt hCpt Z₀
   intro s hs hsdom
-  have hlim : Tendsto (fun n ↦ lRegularizedCurve S T x (Z n) s) atTop
-      (𝓝 (lRegularizedCurve S T x Z₀ s)) :=
+  have hlim : Tendsto (fun n ↦ lRegularizedCurve S D T x (Z n) s) atTop
+      (𝓝 (lRegularizedCurve S D T x Z₀ s)) :=
     (lRegularizedCurve_smooth S hS T x hsdom).continuousAt.tendsto.comp
       (hZ.prodMk_nhds tendsto_const_nhds)
   exact hCpt.isClosed.mem_of_tendsto hlim (Eventually.of_forall fun n ↦ hrange n hs)
@@ -377,23 +377,23 @@ variable [NeZero (Module.finrank ℝ E)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegDomain_lim_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (b A : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K)
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K)
     {Z : ℕ → TangentSpace I x} {Z₀ : TangentSpace I x}
-    (hdom : ∀ n, b ∈ lRegularizedDomain S T x (Z n))
-    (hact : ∀ n, lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b ≤ A)
+    (hdom : ∀ n, b ∈ lRegularizedDomain S D T x (Z n))
+    (hact : ∀ n, lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b ≤ A)
     (hZ : Tendsto Z atTop (𝓝 Z₀)) :
-    b ∈ lRegularizedDomain S T x Z₀ := by
+    b ∈ lRegularizedDomain S D T x Z₀ := by
   classical
-  let alpha : ℕ → ℝ → M := fun n ↦ lRegularizedCurve S T x (Z n)
-  let gamma : ℝ → M := lRegularizedCurve S T x Z₀
+  let alpha : ℕ → ℝ → M := fun n ↦ lRegularizedCurve S D T x (Z n)
+  let gamma : ℝ → M := lRegularizedCurve S D T x Z₀
   have hback (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
       T - s ^ 2 ∈ Icc (T - b ^ 2) T := by
     have hs2 := (sq_le_sq₀ hs.1 hb.le).2 hs.2
@@ -401,17 +401,17 @@ theorem lRegDomain_lim_of_rm
   have hclock (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b) :
       T - s ^ 2 ∈ D.regular := hreg (hback s hs)
   have hcurve (n : ℕ) :
-      IsLRegularizedCurveOn S T (alpha n) (Icc (0 : ℝ) b) x (Z n) := by
+      IsLRegularizedCurveOn S D T (alpha n) (Icc (0 : ℝ) b) x (Z n) := by
     simpa only [alpha, uIcc_of_le hb.le] using
       lRegularizedCurve_isLRegularizedCurveOn S hS T x (Z n) hb (hdom n)
   have hc1 (n : ℕ) :
       ContMDiffOn 𝓘(ℝ, ℝ) I 1 (alpha n) (Icc (0 : ℝ) b) :=
     lRegularizedCurve_c1On S hS T x (Z n) (hdom n)
   have hE (n : ℕ) : MeasureTheory.IntegrableOn
-      (fun s ↦ (S.base.metric T).inner (alpha n s)
+      (fun s ↦ (S.metric T).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
       (Icc (0 : ℝ) b) :=
-    lRegCurve_reference_integrable (S.base.metric T) (hcurve n)
+    lRegCurve_reference_integrable (S.metric T) (hcurve n)
   have hkin (n : ℕ) :
       IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) MeasureTheory.volume 0 b :=
     intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one S hS.smoothMetric ⟨hS.scalarCont⟩
@@ -426,7 +426,7 @@ theorem lRegDomain_lim_of_rm
       (fun n ↦ by simp only [alpha, lRegularizedCurve_zero])
       hc1 hE hkin hLag (fun n ↦ hact n)
   have hpartial (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b)
-      (hsdom : s ∈ lRegularizedDomain S T x Z₀) : gamma s ∈ Cpt := by
+      (hsdom : s ∈ lRegularizedDomain S D T x Z₀) : gamma s ∈ Cpt := by
     have hlim : Tendsto (fun n ↦ alpha n s) atTop (𝓝 (gamma s)) :=
       (lRegularizedCurve_smooth S hS T x hsdom).continuousAt.tendsto.comp
         (hZ.prodMk_nhds tendsto_const_nhds)
@@ -441,9 +441,9 @@ theorem lRegDomain_lim_of_rm
     (fun _ : ℕ ↦ S) univ (T - b ^ 2) T K
     (fun _ t ht y _ ↦ hRm t ht y)
   have hgradRay (r : ℝ) (hr : r ∈ Icc (0 : ℝ) b)
-      (hrdom : r ∈ lRegularizedDomain S T x Z₀) :
-      |(S.base.metric (T - r ^ 2)).inner (gamma r)
-          (gradientFun (I := I) (S.base.metric (T - r ^ 2))
+      (hrdom : r ∈ lRegularizedDomain S D T x Z₀) :
+      |(S.metric (T - r ^ 2)).inner (gamma r)
+          (gradientFun (I := I) (S.metric (T - r ^ 2))
             (S.scalar (T - r ^ 2)) (gamma r))
           (lVelocity (I := I) gamma r)| ≤
         C * Real.sqrt (lRegularizedSpeedSq S T gamma r) := by
@@ -472,7 +472,7 @@ theorem lRegDomain_lim_of_rm
   have hterm : 0 ≤ U₀ + d / k := add_nonneg hU₀ (div_nonneg hd.le hk.le)
   let Q : ℝ := Real.exp (k * b) * (U₀ + d / k)
   have hspeed (s : ℝ) (hs : s ∈ Icc (0 : ℝ) b)
-      (hsdom : s ∈ lRegularizedDomain S T x Z₀) :
+      (hsdom : s ∈ lRegularizedDomain S D T x Z₀) :
       lRegularizedSpeedSq S T gamma s ≤ Q := by
     by_cases hs₀ : s = 0
     · subst s

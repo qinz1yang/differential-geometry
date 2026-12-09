@@ -162,20 +162,20 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
+        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps x), eps ≤ 1 / 252 →
         ∀ U V : Set P.Carrier, IsOpen U → IsOpen V → Disjoint U V →
-          riemannianBallOf (G.flow.base.metric t) x (4 * D / Real.sqrt (G.flow.scalar t x)) \
+          riemannianBallOf (G.flow.metric t) x (4 * D / Real.sqrt (G.flow.scalar t x)) \
             nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ U ∪ V →
         ∀ y z : P.Carrier, y ∈ U → z ∈ V →
           ENNReal.ofReal (D / Real.sqrt (G.flow.scalar t x)) ≤
-            riemannianEDistOf (G.flow.base.metric t) x y →
-          riemannianEDistOf (G.flow.base.metric t) x y <
+            riemannianEDistOf (G.flow.metric t) x y →
+          riemannianEDistOf (G.flow.metric t) x y <
             ENNReal.ofReal (4 * D / Real.sqrt (G.flow.scalar t x)) →
           ENNReal.ofReal (D / Real.sqrt (G.flow.scalar t x)) ≤
-            riemannianEDistOf (G.flow.base.metric t) x z →
-          riemannianEDistOf (G.flow.base.metric t) x z <
+            riemannianEDistOf (G.flow.metric t) x z →
+          riemannianEDistOf (G.flow.metric t) x z <
             ENNReal.ofReal (4 * D / Real.sqrt (G.flow.scalar t x)) →
-          Nonempty (StrongNeck G.flow delta x t) := by
+          Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -183,7 +183,7 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
   intro P a s G x t hts hQ hwin hpinch hnc eps nk heps U V hU hV hUV hcover y z hyU hzV
     hy hy' hz hz'
   have heps0 := nk.eps_pos
-  have hg : RiemannianMetricComplete (G.flow.base.metric t) := RiemannianMetricComplete.of_compact _
+  have hg : RiemannianMetricComplete (G.flow.metric t) := RiemannianMetricComplete.of_compact _
   rcases lt_or_ge (9 * D) eps⁻¹ with hsmall | hlarge
   · obtain ⟨arms, ell, hell, hlen, hang⟩ := Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hg nk hD hsmall
     refine hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen (le_trans ?_ hang)
@@ -199,9 +199,9 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
     have hr : 3 * (D / Real.sqrt (G.flow.scalar t x)) < 4 * D / Real.sqrt (G.flow.scalar t x) := by
       rw [mul_div_assoc']
       exact div_lt_div_of_pos_right (by linarith) hsQ
-    have hK : IsCompact (riemannianClosedBallOf (G.flow.base.metric t) x
+    have hK : IsCompact (riemannianClosedBallOf (G.flow.metric t) x
         (4 * D / Real.sqrt (G.flow.scalar t x))) :=
-      (isClosed_le (continuous_riemannianEDist (G.flow.base.metric t) x)
+      (isClosed_le (continuous_riemannianEDist (G.flow.metric t) x)
         continuous_const).isCompact
     obtain ⟨arms, ell, hell, hlen, hang⟩ :=
       Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere nk (by linarith) hr hK hU hV hUV

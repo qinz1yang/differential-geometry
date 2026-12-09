@@ -38,11 +38,11 @@ theorem sphericalSpaceFormFlow_scalar_eq
   have hpos : 0 < 4 * (T - t) := by
     have : 0 < T - t := by linarith
     linarith
-  have hm : F.S.base.metric t = scaleMetric (4 * (T - t)) hpos
+  have hm : F.S.metric t = scaleMetric (4 * (T - t)) hpos
       (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
   have key : ∀ w : F.M, F.S.scalar t w = (4 * (T - t))⁻¹ * R := by
     intro w
-    have h0 : F.S.scalar t w = metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) w := rfl
+    have h0 : F.S.scalar t w = metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) w := rfl
     rw [h0, hm, metricScalarAt_scaleMetric, metricScalar_cross, hR (e w)]
   rw [key y, key z]
 

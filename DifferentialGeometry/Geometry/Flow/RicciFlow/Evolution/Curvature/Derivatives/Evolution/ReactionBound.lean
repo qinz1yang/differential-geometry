@@ -41,8 +41,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem rmFrozenSlot_chartBasis_contMDiffOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (α : M) (j : Fin (Module.finrank Real E)) :
@@ -54,7 +53,7 @@ theorem rmFrozenSlot_chartBasis_contMDiffOn
   have hval : ∀ b : M,
       rmFrozenSlotField (I := I) S t q Y b
           (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b) =
-        (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b
+        (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y) b
           (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b) := by
     intro b; rfl
   simp only [hval]
@@ -72,13 +71,13 @@ theorem rmFrozenSlot_chartBasis_contMDiffOn
           exact hx₀))
   have h_eval := TensorMultilinear.contMDiffAt_section_apply
     (𝕜 := Real) (I := I) (M := M) (n := 1) (x₀ := x₀)
-    (T := fun b : M => (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b)
-    ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y).contMDiff x₀)
+    (T := fun b : M => (tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y) b)
+    ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y).contMDiff x₀)
     (v := fun _ : Fin 1 => fun b : M => chartBasisVecFiber (I := I) α j b)
     (fun _ => hv_at)
   change ContMDiffAt I 𝓘(Real, Real) ∞
     (fun b : M =>
-      ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y) b).toModel
+      ((tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y) b).toModel
         (fun _ : Fin 1 => chartBasisVecFiber (I := I) α j b)) x₀
   exact h_eval
 
@@ -89,31 +88,29 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem rmFrozenSlotSharp_mdiffAt
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) :
     MDiffAt
       (T% (fun y : M =>
-        cotangentSharp (I := I) (S.base.metric t) y
+        cotangentSharp (I := I) (S.metric t) y
           (rmFrozenSlotField (I := I) S t q Y y))) x :=
-  cotangentSharp_gen_mdiffAt (I := I) (S.base.metric t)
+  cotangentSharp_gen_mdiffAt (I := I) (S.metric t)
     (β := fun y : M => rmFrozenSlotField (I := I) S t q Y y)
     (fun α j => rmFrozenSlot_chartBasis_contMDiffOn (I := I) S t q Y α j) x
 
 open DifferentialGeometry.Integral.DivergenceTheorem in
 def rmFrozenSlotSharpSection
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
   ContMDiffSection.mk
     (fun y : M =>
-      cotangentSharp (I := I) (S.base.metric t) y
+      cotangentSharp (I := I) (S.metric t) y
         (rmFrozenSlotField (I := I) S t q Y y))
-    (cotangentSharp_gen_contMDiff_total (I := I) (S.base.metric t)
+    (cotangentSharp_gen_contMDiff_total (I := I) (S.metric t)
       (β := fun y : M => rmFrozenSlotField (I := I) S t q Y y)
       (fun α j => rmFrozenSlot_chartBasis_contMDiffOn (I := I) S t q Y α j))
 
@@ -122,19 +119,17 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 @[simp] theorem rmFrozenSlotSharpSection_apply [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (y : M) :
     rmFrozenSlotSharpSection (I := I) S t q Y y =
-      cotangentSharp (I := I) (S.base.metric t) y
+      cotangentSharp (I := I) (S.metric t) y
         (rmFrozenSlotField (I := I) S t q Y y) :=
   rfl
 
 def rmRaiseSlotSections
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Vb Vc : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vm : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
@@ -147,35 +142,35 @@ omit [I.Boundaryless] in
 theorem rmRaise_summand_covDeriv
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M) (q : Fin 4)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vb Vc : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vm : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (hVb : ((S.family.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
-    (hVc : ((S.family.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
+    (hVb : ((S.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
+    (hVc : ((S.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
     (hVm : ∀ i : Fin 4,
-      ((S.family.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
+      ((S.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
     mvfderiv (I := I)
         (fun y : M =>
-          S.base.rm04 (t : Real) y
+          S.rm04 (t : Real) y
             (vec4 (I := I) (Vb y) (Vc y) (Vm q y)
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) y
+              (cotangentSharp (I := I) (S.metric (t : Real)) y
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm y))))
         x₀ (X x₀) =
       nablaRm04Field (I := I) S (t : Real) x₀
           (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+            (cotangentSharp (I := I) (S.metric (t : Real)) x₀
               (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀))) +
-        S.base.rm04 (t : Real) x₀
+        S.rm04 (t : Real) x₀
           (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+            (cotangentSharp (I := I) (S.metric (t : Real)) x₀
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                 (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀)))) := by
   classical
-  set cov := S.family.connection (t : Real) with hcov_def
+  set cov := S.connection (t : Real) with hcov_def
   set W : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     rmRaiseSlotSections (I := I) S (t : Real) q Vb Vc Vm with hW_def
@@ -186,11 +181,11 @@ theorem rmRaise_summand_covDeriv
   have heval :=
     (nablaRm04Field_realizes (I := I) S (t : Real)).eval_smooth_slots X W x₀
   have hscalar :
-      (fun y : M => S.base.rm04 (t : Real) y (fun a : Fin 4 => W a y)) =
+      (fun y : M => S.rm04 (t : Real) y (fun a : Fin 4 => W a y)) =
         fun y : M =>
-          S.base.rm04 (t : Real) y
+          S.rm04 (t : Real) y
             (vec4 (I := I) (Vb y) (Vc y) (Vm q y)
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) y
+              (cotangentSharp (I := I) (S.metric (t : Real)) y
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm y))) := by
     funext y
     congr 1
@@ -201,7 +196,7 @@ theorem rmRaise_summand_covDeriv
   have hcons :
       (Fin.cons (X x₀) (fun a : Fin 4 => W a x₀) : Fin 5 → TangentSpace I x₀) =
         vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
-          (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+          (cotangentSharp (I := I) (S.metric (t : Real)) x₀
             (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)) := by
     funext a
     refine Fin.cases ?_ (fun j => ?_) a
@@ -212,12 +207,12 @@ theorem rmRaise_summand_covDeriv
           Matrix.cons_val_zero, Matrix.cons_val_one]
   have hcorr :
       (∑ a : Fin 4,
-          S.base.rm04 (t : Real) x₀
+          S.rm04 (t : Real) x₀
             (Function.update (fun b : Fin 4 => W b x₀) a
               ((cov (fun p : M => W a p) x₀) (X x₀)))) =
-        S.base.rm04 (t : Real) x₀
+        S.rm04 (t : Real) x₀
           (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+            (cotangentSharp (I := I) (S.metric (t : Real)) x₀
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                 (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀)))) := by
     rw [Fin.sum_univ_four]
@@ -226,12 +221,12 @@ theorem rmRaise_summand_covDeriv
     have hc2 : (cov (fun p : M => W 2 p) x₀) (X x₀) = 0 := by rw [hW2]; exact hVm q
     have hc3 :
         (cov (fun p : M => W 3 p) x₀) (X x₀) =
-          cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+          cotangentSharp (I := I) (S.metric (t : Real)) x₀
             (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
               (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀)) := by
       have hsharp :=
         cotangentSharp_cov_eq_sharp_curry_of_mdiffAt (I := I)
-          cov (S.base.metric (t : Real))
+          cov (S.metric (t : Real))
           (solution_isMetricCompatible (I := I) S (t : Real))
           (rmFrozenSlotField (I := I) S (t : Real) q Vm)
           (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm)
@@ -242,17 +237,17 @@ theorem rmRaise_summand_covDeriv
       simpa [rmFrozenSlotSharpSection_apply] using hsharp
     rw [hc0, hc1, hc2, hc3]
     rw [show
-        S.base.rm04 (t : Real) x₀
+        S.rm04 (t : Real) x₀
             (Function.update (fun b : Fin 4 => W b x₀) 0 (0 : TangentSpace I x₀)) = 0 from
-      (S.base.rm04 (t : Real) x₀).map_update_zero _ 0]
+      (S.rm04 (t : Real) x₀).map_update_zero _ 0]
     rw [show
-        S.base.rm04 (t : Real) x₀
+        S.rm04 (t : Real) x₀
             (Function.update (fun b : Fin 4 => W b x₀) 1 (0 : TangentSpace I x₀)) = 0 from
-      (S.base.rm04 (t : Real) x₀).map_update_zero _ 1]
+      (S.rm04 (t : Real) x₀).map_update_zero _ 1]
     rw [show
-        S.base.rm04 (t : Real) x₀
+        S.rm04 (t : Real) x₀
             (Function.update (fun b : Fin 4 => W b x₀) 2 (0 : TangentSpace I x₀)) = 0 from
-      (S.base.rm04 (t : Real) x₀).map_update_zero _ 2]
+      (S.rm04 (t : Real) x₀).map_update_zero _ 2]
     simp only [zero_add, add_zero]
     congr 1
     funext b
@@ -292,17 +287,17 @@ omit [SigmaCompactSpace M] in
 theorem nabla3_antisym_eq_covDeriv_curvatureAction_covConst
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vb Vc : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vm : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (hVb : ((S.family.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
-    (hVc : ((S.family.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
+    (hVb : ((S.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
+    (hVc : ((S.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
     (hVm : ∀ i : Fin 4,
-      ((S.family.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
+      ((S.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
     nabla3Rm04Field (I := I) S (t : Real) x₀
         (Fin.cons (X x₀)
           (metricTraceInput (I := I) (Vb x₀) (Vc x₀) (fun i : Fin 4 => Vm i x₀))) -
@@ -311,11 +306,11 @@ theorem nabla3_antisym_eq_covDeriv_curvatureAction_covConst
           (metricTraceInput (I := I) (Vc x₀) (Vb x₀) (fun i : Fin 4 => Vm i x₀))) =
       mvfderiv (I := I)
         (fun y : M =>
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-            (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y))
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+            (S.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y))
         x₀ (X x₀) := by
   classical
-  set cov := S.family.connection (t : Real) with hcov_def
+  set cov := S.connection (t : Real) with hcov_def
   set Wbc := nabla2SlotSections (I := I) Vb Vc Vm with hWbc_def
   set Wcb := nabla2SlotSections (I := I) Vc Vb Vm with hWcb_def
   have hWbc_cov : ∀ a : Fin 6, (cov (fun p : M => Wbc a p) x₀) (X x₀) = 0 := by
@@ -383,8 +378,8 @@ theorem nabla3_antisym_eq_covDeriv_curvatureAction_covConst
           nabla2Rm04Field (I := I) S (t : Real) y (fun a : Fin 6 => Wbc a y) -
             nabla2Rm04Field (I := I) S (t : Real) y (fun a : Fin 6 => Wcb a y)) =
         fun y : M =>
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-            (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y) := by
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+            (S.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y) := by
     funext y
     rw [nabla2SlotSections_apply (I := I) Vb Vc Vm y,
       nabla2SlotSections_apply (I := I) Vc Vb Vm y]
@@ -398,17 +393,17 @@ omit [I.Boundaryless] in
 theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vb Vc : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vm : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (hVb : ((S.family.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
-    (hVc : ((S.family.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
+    (hVb : ((S.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
+    (hVc : ((S.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
     (hVm : ∀ i : Fin 4,
-      ((S.family.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
+      ((S.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
     nabla3Rm04Field (I := I) S (t : Real) x₀
         (Fin.cons (X x₀)
           (metricTraceInput (I := I) (Vb x₀) (Vc x₀) (fun i : Fin 4 => Vm i x₀))) -
@@ -418,11 +413,11 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
       -∑ q : Fin 4,
         (nablaRm04Field (I := I) S (t : Real) x₀
             (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+              (cotangentSharp (I := I) (S.metric (t : Real)) x₀
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀))) +
-          S.base.rm04 (t : Real) x₀
+          S.rm04 (t : Real) x₀
             (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) x₀
+              (cotangentSharp (I := I) (S.metric (t : Real)) x₀
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                   (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))))) := by
   classical
@@ -430,32 +425,32 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
     X Vb Vc Vm hVb hVc hVm]
   have hKfield :
       (fun y : M =>
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real))
-            (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)) =
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real))
+            (S.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)) =
         fun y : M =>
           -∑ q : Fin 4,
-            S.base.rm04 (t : Real) y
+            S.rm04 (t : Real) y
               (vec4 (I := I) (Vb y) (Vc y) (Vm q y)
-                (cotangentSharp (I := I) (S.base.metric (t : Real)) y
+                (cotangentSharp (I := I) (S.metric (t : Real)) y
                   (rmFrozenSlotField (I := I) S (t : Real) q Vm y))) := by
     funext y
-    rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.base.metric (t : Real))
-      (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
-      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) y)
-      (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)]
+    rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.metric (t : Real))
+      (S.rm13 (t : Real)) (S.rm04 (t : Real) y)
+      (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) y)
+      (S.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)]
     rfl
   rw [hKfield]
   set g : Fin 4 → M → Real := fun q y =>
-    S.base.rm04 (t : Real) y
+    S.rm04 (t : Real) y
       (vec4 (I := I) (Vb y) (Vc y) (Vm q y)
-        (cotangentSharp (I := I) (S.base.metric (t : Real)) y
+        (cotangentSharp (I := I) (S.metric (t : Real)) y
           (rmFrozenSlotField (I := I) S (t : Real) q Vm y))) with hg_def
   have hmdiff_q : ∀ q : Fin 4,
       MDifferentiableAt I 𝓘(Real, Real) (g q) x₀ := by
     intro q
     have h := (tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (S.base.rm04 (t : Real))
+      (S.rm04 (t : Real))
       (rmRaiseSlotSections (I := I) S (t : Real) q Vb Vc Vm) x₀).mdifferentiableAt (by simp)
     refine h.congr_of_eventuallyEq ?_
     filter_upwards with y
@@ -502,12 +497,12 @@ omit [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T1_covConst_le
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (horth : ∀ i j : Fin n,
-      (S.base.metric (t : Real)).inner x₀ (basis i) (basis j) =
+      (S.metric (t : Real)).inner x₀ (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (Vb Vc : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
@@ -516,10 +511,10 @@ theorem abs_nablaLapComm_T1_covConst_le
     (a b c : Fin n) (m : Fin 4 → Fin n)
     (hXa : X x₀ = basis a) (hVb : Vb x₀ = basis b) (hVc : Vc x₀ = basis c)
     (hVm : ∀ i : Fin 4, Vm i x₀ = basis (m i))
-    (hVbcov : ((S.family.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
-    (hVccov : ((S.family.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
+    (hVbcov : ((S.connection (t : Real) (fun p : M => Vb p) x₀) (X x₀)) = 0)
+    (hVccov : ((S.connection (t : Real) (fun p : M => Vc p) x₀) (X x₀)) = 0)
     (hVmcov : ∀ i : Fin 4,
-      ((S.family.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
+      ((S.connection (t : Real) (fun p : M => Vm i p) x₀) (X x₀)) = 0) :
     |nabla3Rm04Field (I := I) S (t : Real) x₀
           (Fin.cons (X x₀)
             (metricTraceInput (I := I) (Vb x₀) (Vc x₀) (fun i : Fin 4 => Vm i x₀))) -
@@ -530,13 +525,13 @@ theorem abs_nablaLapComm_T1_covConst_le
         (Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
             nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p)))) *
           Real.sqrt (compNormSqMulti (fun idx : Fin 4 → Fin n =>
-            S.base.rm04 (t : Real) x₀ (fun p => basis (idx p))))) := by
+            S.rm04 (t : Real) x₀ (fun p => basis (idx p))))) := by
   classical
-  set g := S.base.metric (t : Real) with hg_def
+  set g := S.metric (t : Real) with hg_def
   set Nnab : Real := Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
       nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p)))) with hNnab
   set NRm : Real := Real.sqrt (compNormSqMulti (fun idx : Fin 4 → Fin n =>
-      S.base.rm04 (t : Real) x₀ (fun p => basis (idx p)))) with hNRm
+      S.rm04 (t : Real) x₀ (fun p => basis (idx p)))) with hNRm
   have hNnabnn : 0 ≤ Nnab := Real.sqrt_nonneg _
   have hNRmnn : 0 ≤ NRm := Real.sqrt_nonneg _
   have hcardnn : (0 : Real) ≤ (Fintype.card (Fin n) : Real) := by positivity
@@ -549,7 +544,7 @@ theorem abs_nablaLapComm_T1_covConst_le
             (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
               (cotangentSharp (I := I) g x₀
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀))) +
-          S.base.rm04 (t : Real) x₀
+          S.rm04 (t : Real) x₀
             (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
               (cotangentSharp (I := I) g x₀
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
@@ -609,7 +604,7 @@ theorem abs_nablaLapComm_T1_covConst_le
         have hβ : ∀ e : Fin n,
             (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀
                 (fun _ : Fin 1 => basis e)) ^ 2 =
-              (S.base.rm04 (t : Real) x₀
+              (S.rm04 (t : Real) x₀
                 (fun p : Fin 4 => basis ((Function.update m q e) p))) ^ 2 := by
           intro e
           rw [rmFrozenSlotField_apply_vec (I := I) S (t : Real) q Vm x₀ (basis e)]
@@ -620,18 +615,18 @@ theorem abs_nablaLapComm_T1_covConst_le
           · simp [Function.update, hp, hVm p]
         rw [Finset.sum_congr rfl (fun e _ => hβ e)]
         exact sum_sq_update_le_compNormSqMulti (I := I)
-          (S.base.rm04 (t : Real) x₀) basis m q
+          (S.rm04 (t : Real) x₀) basis m q
       exact mul_le_mul_of_nonneg_left
         (mul_le_mul hf1 hf2 (Real.sqrt_nonneg _) hNnabnn) hcardnn
     have hT1b :
-        |S.base.rm04 (t : Real) x₀
+        |S.rm04 (t : Real) x₀
             (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
               (cotangentSharp (I := I) g x₀
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
                   (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))))| ≤
           (Fintype.card (Fin n) : Real) * (Nnab * NRm) := by
       have hCS :
-          |S.base.rm04 (t : Real) x₀
+          |S.rm04 (t : Real) x₀
               (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
                 (cotangentSharp (I := I) g x₀
                   (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
@@ -639,7 +634,7 @@ theorem abs_nablaLapComm_T1_covConst_le
                     (X x₀))))| ≤
             (Fintype.card (Fin n) : Real) *
               (Real.sqrt (∑ e : Fin n,
-                  (S.base.rm04 (t : Real) x₀
+                  (S.rm04 (t : Real) x₀
                     (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
                       (basis e))) ^ 2) *
                 Real.sqrt (∑ e : Fin n,
@@ -647,7 +642,7 @@ theorem abs_nablaLapComm_T1_covConst_le
                     (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀)
                     (X x₀)) (fun _ : Fin 1 => basis e)) ^ 2)) := by
         have hbase := abs_tensor_sharp_last_le (I := I) (r := 3) g basis horth
-          (S.base.rm04 (t : Real) x₀)
+          (S.rm04 (t : Real) x₀)
           (vec3 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀))
           (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
             (nablaRmFrozenSlotField (I := I) S (t : Real) q Vm x₀) (X x₀))
@@ -659,7 +654,7 @@ theorem abs_nablaLapComm_T1_covConst_le
       refine le_trans hCS ?_
       have hf1 :
           Real.sqrt (∑ e : Fin n,
-              (S.base.rm04 (t : Real) x₀
+              (S.rm04 (t : Real) x₀
                 (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀) (basis e))) ^ 2) ≤ NRm := by
         rw [hNRm]
         refine Real.sqrt_le_sqrt ?_
@@ -670,7 +665,7 @@ theorem abs_nablaLapComm_T1_covConst_le
           intro e; funext p; fin_cases p <;> simp [vec4, Function.update]
         simp only [hidx]
         exact sum_sq_update_le_compNormSqMulti (I := I)
-          (S.base.rm04 (t : Real) x₀) basis ![b, c, m q, b] 3
+          (S.rm04 (t : Real) x₀) basis ![b, c, m q, b] 3
       have hf2 :
           Real.sqrt (∑ e : Fin n,
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
@@ -721,7 +716,7 @@ theorem abs_nablaLapComm_T1_covConst_le
             (vec5 (I := I) (X x₀) (Vb x₀) (Vc x₀) (Vm q x₀)
               (cotangentSharp (I := I) g x₀
                 (rmFrozenSlotField (I := I) S (t : Real) q Vm x₀)))| +
-          |S.base.rm04 (t : Real) x₀
+          |S.rm04 (t : Real) x₀
             (vec4 (I := I) (Vb x₀) (Vc x₀) (Vm q x₀)
               (cotangentSharp (I := I) g x₀
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
@@ -742,14 +737,14 @@ omit [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T1_orthoBasis_le
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (hframe : ∀ i : Fin n, frame i x₀ = basis i)
     (horth : ∀ i j : Fin n,
-      (S.base.metric (t : Real)).inner x₀ (basis i) (basis j) =
+      (S.metric (t : Real)).inner x₀ (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) (m : Fin 4 → Fin n) :
     |nabla3Rm04Field (I := I) S (t : Real) x₀
@@ -760,17 +755,17 @@ theorem abs_nablaLapComm_T1_orthoBasis_le
         (Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
             nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p)))) *
           Real.sqrt (compNormSqMulti (fun idx : Fin 4 → Fin n =>
-            S.base.rm04 (t : Real) x₀ (fun p => basis (idx p))))) := by
+            S.rm04 (t : Real) x₀ (fun p => basis (idx p))))) := by
   classical
   obtain ⟨Xa, hXa, _⟩ := exists_cov_zero_at_apply (I := I)
-    (S.family.connection (t : Real)) x₀ (basis a)
+    (S.connection (t : Real)) x₀ (basis a)
   obtain ⟨Vb, hVb, hVbcov⟩ := exists_cov_zero_at_apply (I := I)
-    (S.family.connection (t : Real)) x₀ (basis b)
+    (S.connection (t : Real)) x₀ (basis b)
   obtain ⟨Vc, hVc, hVccov⟩ := exists_cov_zero_at_apply (I := I)
-    (S.family.connection (t : Real)) x₀ (basis c)
+    (S.connection (t : Real)) x₀ (basis c)
   choose Vm hVm hVmcov using fun i : Fin 4 =>
     exists_cov_zero_at_apply (I := I)
-      (S.family.connection (t : Real)) x₀ (basis (m i))
+      (S.connection (t : Real)) x₀ (basis (m i))
   have hmtail : frameTuple (I := I) frame x₀ m = (fun i : Fin 4 => Vm i x₀) := by
     funext i
     change frame (m i) x₀ = Vm i x₀
@@ -806,31 +801,31 @@ omit [SigmaCompactSpace M] in
 theorem abs_nablaLapCommReactionTermF_orthoBasis_le
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (hframe : ∀ i : Fin n, frame i x₀ = basis i)
     (horth : ∀ i j : Fin n,
-      (S.base.metric (t : Real)).inner x₀ (basis i) (basis j) =
+      (S.metric (t : Real)).inner x₀ (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) (m : Fin 4 → Fin n) :
     |nablaLapCommReactionTermF (I := I) S (t : Real) x₀ frame a b c m| ≤
       (13 : Real) * (Fintype.card (Fin n) : Real) *
         (Real.sqrt (compNormSq4 (fun i j k l : Fin n =>
-            S.base.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
+            S.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
           Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
             nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p))))) := by
   classical
   have horth' : ∀ i j : Fin n,
-      (S.family.metric (t : Real)).inner x₀ (basis i) (basis j) =
+      (S.metric (t : Real)).inner x₀ (basis i) (basis j) =
         if i = j then (1 : Real) else 0 := horth
   rw [nablaLapCommReactionTermF]
   refine le_trans (abs_add_le _ _) ?_
   have hT1 := abs_nablaLapComm_T1_orthoBasis_le (I := I) S t x₀ frame basis hframe
     horth a b c m
-  rw [compNormSqMulti_eq_compNormSq4 (I := I) (S.base.rm04 (t : Real) x₀) basis] at hT1
+  rw [compNormSqMulti_eq_compNormSq4 (I := I) (S.rm04 (t : Real) x₀) basis] at hT1
   have hT2 := abs_nablaLapComm_T2_orthoBasis_le (I := I) S (t : Real) x₀ frame basis
     hframe horth' a b c m
   have hsum := add_le_add hT1 hT2
@@ -843,25 +838,25 @@ omit [SigmaCompactSpace M] in
 theorem abs_nablaLapCommReactionTerm_diag_orthoBasis_le
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M)
     (frame : Fin n → (x : M) → TangentSpace I x)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x₀))
     (hframe : ∀ i : Fin n, frame i x₀ = basis i)
     (horth : ∀ i j : Fin n,
-      (S.base.metric (t : Real)).inner x₀ (basis i) (basis j) =
+      (S.metric (t : Real)).inner x₀ (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (c : Fin n) (m : Fin 4 → Fin n) :
     |∑ a : Fin n, nablaLapCommReactionTermF (I := I) S (t : Real) x₀ frame a a c m| ≤
       (13 : Real) * (Fintype.card (Fin n) : Real) ^ 2 *
         (Real.sqrt (compNormSq4 (fun i j k l : Fin n =>
-            S.base.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
+            S.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))) *
           Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
             nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p))))) := by
   classical
   set NRm : Real := Real.sqrt (compNormSq4 (fun i j k l : Fin n =>
-      S.base.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))))
+      S.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))))
     with hNRm
   set Nnab : Real := Real.sqrt (compNormSqMulti (fun idx : Fin 5 → Fin n =>
       nablaRm04Field (I := I) S (t : Real) x₀ (fun p => basis (idx p)))) with hNnab
@@ -885,12 +880,12 @@ omit [SigmaCompactSpace M] in
 theorem abs_spatialCommNablaRm_orthoFrame_le
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x₀ : M) :
     ∃ (n : ℕ) (frame : Fin n → (x : M) → TangentSpace I x),
       (∀ i j : Fin n,
-        (S.family.metric (t : Real)).inner x₀ (frame i x₀) (frame j x₀) =
+        (S.metric (t : Real)).inner x₀ (frame i x₀) (frame j x₀) =
           if i = j then (1 : Real) else 0) ∧
       InverseMetricOrthonormalAt (M := M) (Idx := Fin n)
         (deltaInvMetric (M := M)) (t : Real) x₀ ∧
@@ -900,7 +895,7 @@ theorem abs_spatialCommNablaRm_orthoFrame_le
           nablaRoughLapRmCompF (I := I) S (t : Real) x₀ frame
             (deltaInvMetric (M := M) (Idx := Fin n) (t : Real) x₀) c m| ≤
           (13 : Real) * (Fintype.card (Fin n) : Real) ^ 2 *
-            (Real.sqrt (rm04NormSqInFrame (I := I) (fun s => S.base.rm04 s)
+            (Real.sqrt (rm04NormSqInFrame (I := I) (fun s => S.rm04 s)
                 (deltaInvMetric (M := M)) frame (t : Real) x₀) *
               Real.sqrt (nablaRm04NormSqInFrame (M := M)
                 (fun s y i j k l p =>
@@ -908,7 +903,7 @@ theorem abs_spatialCommNablaRm_orthoFrame_le
                     (frame i y) (frame j y) (frame k y) (frame l y) (frame p y)))
                 (deltaInvMetric (M := M)) (t : Real) x₀)) := by
   classical
-  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionOn.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
+  obtain ⟨n, frame, basis, hframe, horth⟩ := SolutionFamily.exists_orthonormal_basis_at (I := I) S (t : Real) x₀
   refine ⟨n, frame, ?_, deltaInvMetric_orthonormal (M := M) (t : Real) x₀, ?_⟩
   · intro i j; rw [hframe i, hframe j]; exact horth i j
   intro c m
@@ -918,10 +913,10 @@ theorem abs_spatialCommNablaRm_orthoFrame_le
     frame basis hframe horth c m
   have hRm :
       compNormSq4 (fun i j k l : Fin n =>
-          S.base.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
-        rm04NormSqInFrame (I := I) (fun s => S.base.rm04 s)
+          S.rm04 (t : Real) x₀ (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
+        rm04NormSqInFrame (I := I) (fun s => S.rm04 s)
           (deltaInvMetric (M := M)) frame (t : Real) x₀ := by
-    rw [rm04NormSqInFrame_eq_compNormSq4 (I := I) (fun s => S.base.rm04 s)
+    rw [rm04NormSqInFrame_eq_compNormSq4 (I := I) (fun s => S.rm04 s)
       (deltaInvMetric (M := M)) frame (t : Real) x₀
       (deltaInvMetric_orthonormal (M := M) (t : Real) x₀)]
     refine Finset.sum_congr rfl fun i _ => ?_

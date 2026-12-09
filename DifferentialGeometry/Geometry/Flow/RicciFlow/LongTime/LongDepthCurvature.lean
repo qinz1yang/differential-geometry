@@ -40,7 +40,7 @@ def ObservedHistory.longDepthExitGuard (Kh : ℕ → ObservedHistory.{u})
     (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (s : ℝ)
     (x : ((Kh n).stage j'.castSucc).Carrier) : Prop :=
-  riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
+  riemannianEDistOf (((Kh n).event j').incoming.flow.metric s)
       ((seedTrace n).point j'.castSucc h1 h2) x ≤
     riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
         ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -64,22 +64,22 @@ def ObservedHistory.longDepthCurvatureAdmission (Kh : ℕ → ObservedHistory.{u
       (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
     ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-      riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+      riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) w ≤
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
             ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
               ((Kh n).activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-      riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+      riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
           (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
       R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-      ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+      ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
       ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         (Kh n).time j'.castSucc < s →
         Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j' h1 h2 s x →
         ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
               ENNReal.ofReal
                 (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
             ((Kh n).event j').incoming.flow.scalar s z ≤
@@ -103,27 +103,27 @@ theorem ObservedHistory.scalar_bound_first_exit_of_long_depth_admission (Kh : �
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-        ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+        ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
             (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
         ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
           (Kh n).time j'.castSucc < s →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric s)
               ((seedTrace n).point j'.castSucc h1 h2) x ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) →
           ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
                 ENNReal.ofReal
                   (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
               ((Kh n).event j').incoming.flow.scalar s z ≤
@@ -171,16 +171,16 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-        ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+        ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
             (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ((Kh n).event j').incoming.flow.scalar v x ≤
             C * ((Kh n).event j').incoming.flow.scalar v w := by
@@ -209,11 +209,11 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
   have hguard : Topology.ObservedHistory.longDepthExitGuard Kh Tn aSeed σ haT hsT has pT seedTrace y R L n j'
       h1 h2 v x := by
     unfold Topology.ObservedHistory.longDepthExitGuard
-    calc riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+    calc riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) x
-        ≤ riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        ≤ riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w +
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v) w x :=
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v) w x :=
           riemannianEDistOf_triangle _ _ _ _
       _ ≤ (riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -231,7 +231,7 @@ theorem ObservedHistory.longDepthCurvatureAdmission.scalar_le_at_top (Kh : ℕ �
   have hBQ : 0 ≤ B / ((Kh n).event j').incoming.flow.scalar v w := div_nonneg hB hQ.le
   have hCQ : 0 < C * ((Kh n).event j').incoming.flow.scalar v w :=
     mul_pos (lt_of_lt_of_le one_pos hC) hQ
-  have hxx : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v) x x <
+  have hxx : riemannianEDistOf (((Kh n).event j').incoming.flow.metric v) x x <
       ENNReal.ofReal (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) := by
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (one_div_pos.mpr (Real.sqrt_pos.mpr hCQ))

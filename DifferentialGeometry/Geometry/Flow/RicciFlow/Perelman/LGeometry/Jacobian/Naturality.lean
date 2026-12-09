@@ -57,34 +57,34 @@ private theorem inner_localPullMetric_eq {g : SmoothRiemannianMetric I M}
   rw [hg, localPullMetric_inner]
 
 private theorem scalar_eq_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
-    (hg : S.base.metric t = localPullMetric (S'.base.metric t) f hf) :
+    (hg : S.metric t = localPullMetric (S'.metric t) f hf) :
     S.scalar t = S'.scalar t ∘ f := by
   funext y
-  change metricScalarAt (S.base.metric t) y = metricScalarAt (S'.base.metric t) (f y)
+  change metricScalarAt (S.metric t) y = metricScalarAt (S'.metric t) (f y)
   rw [hg, metricScalarAt_localPull]
 
 private theorem ricciAt_eq_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
-    (hg : S.base.metric t = localPullMetric (S'.base.metric t) f hf)
+    (hg : S.metric t = localPullMetric (S'.metric t) f hf)
     (x : M) (v w : TangentSpace I x) :
     S.ricciAt t x (vec2 v w) =
       S'.ricciAt t (f x) (vec2 (mfderiv I J f x v) (mfderiv I J f x w)) := by
-  change metricRicciAt (S.base.metric t) x (vec2 v w) =
-    metricRicciAt (S'.base.metric t) (f x) (vec2 (mfderiv I J f x v) (mfderiv I J f x w))
+  change metricRicciAt (S.metric t) x (vec2 v w) =
+    metricRicciAt (S'.metric t) (f x) (vec2 (mfderiv I J f x v) (mfderiv I J f x w))
   rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor, hg,
     ricciTensor_localPull]
 
 theorem mfderiv_lRegularizedAccel_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T s : ℝ}
-    (hg : S.base.metric (T - s ^ 2) = localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : S.metric (T - s ^ 2) = localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (x : M) (A : TangentSpace I x) :
     mfderiv I J f x (lRegularizedAccel S T s x A) =
       lRegularizedAccel S' T s (f x) (mfderiv I J f x A) := by
-  let g' := S'.base.metric (T - s ^ 2)
+  let g' := S'.metric (T - s ^ 2)
   have hsurj : Function.Surjective (mfderiv I J f x) := by
     rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
     exact (hf.mfderivToContinuousLinearEquiv (by simp) x).surjective
@@ -117,14 +117,14 @@ private theorem mdifferentiableAt_of_isLocalDiffeomorph_comp
   exact (Φ.left_inv' hr).symm
 
 theorem IsLRegularizedGeodesicOn.comp_of_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T : ℝ} {γ : ℝ → M} {K : Set ℝ}
-    (hg : ∀ s ∈ K, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ K, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular → T - s ^ 2 ∈ D'.regular)
     (hγ : ∀ s ∈ K, ∀ᶠ r in 𝓝 s, MDifferentiableAt 𝓘(ℝ, ℝ) I γ r)
-    (h : IsLRegularizedGeodesicOn S T γ K) :
-    IsLRegularizedGeodesicOn S' T (f ∘ γ) K := by
+    (h : IsLRegularizedGeodesicOn S D T γ K) :
+    IsLRegularizedGeodesicOn S' D' T (f ∘ γ) K := by
   intro s hs
   obtain ⟨ht, hmd, hvel, hacc⟩ := h s hs
   have hvelEv : ∀ᶠ r in 𝓝 s, (lVelocity (I := J) (f ∘ γ) r : F) =
@@ -135,8 +135,8 @@ theorem IsLRegularizedGeodesicOn.comp_of_localPullMetric
   · exact (chartRep_congr_curve (I := J) _ _ (Eventually.of_forall fun _ => rfl)
       (hvelEv.mono fun _ h => h.symm)).differentiableAt_iff.mp
       (differentiableAt_chartRepAt_comp_of_isLocalDiffeomorph hf γ _ hmd hvel)
-  · have hnat := mfderiv_covDerivAlong_of_isLocalDiffeomorph (S.base.metric (T - s ^ 2))
-      (S'.base.metric (T - s ^ 2)) hf (inner_localPullMetric_eq (hg s hs)) γ
+  · have hnat := mfderiv_covDerivAlong_of_isLocalDiffeomorph (S.metric (T - s ^ 2))
+      (S'.metric (T - s ^ 2)) hf (inner_localPullMetric_eq (hg s hs)) γ
       (fun r => lVelocity (I := I) γ r) hmd hvel
     rw [hacc, mfderiv_lRegularizedAccel_of_localPullMetric S S' hf (hg s hs)] at hnat
     rw [lVelocity_comp_of_isLocalDiffeomorph hf hmd]
@@ -144,15 +144,15 @@ theorem IsLRegularizedGeodesicOn.comp_of_localPullMetric
       (Eventually.of_forall fun _ => rfl) hvelEv).trans hnat.symm)
 
 theorem IsLRegularizedGeodesicOn.of_comp_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T : ℝ} {γ : ℝ → M} {K : Set ℝ}
-    (hg : ∀ s ∈ K, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ K, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D'.regular → T - s ^ 2 ∈ D.regular)
     (hγ : ∀ s ∈ K, ∀ᶠ r in 𝓝 s, ContinuousAt γ r)
     (hfγ : ∀ s ∈ K, ∀ᶠ r in 𝓝 s, MDifferentiableAt 𝓘(ℝ, ℝ) J (f ∘ γ) r)
-    (h : IsLRegularizedGeodesicOn S' T (f ∘ γ) K) :
-    IsLRegularizedGeodesicOn S T γ K := by
+    (h : IsLRegularizedGeodesicOn S' D' T (f ∘ γ) K) :
+    IsLRegularizedGeodesicOn S D T γ K := by
   intro s hs
   obtain ⟨ht, hmd, hvel, hacc⟩ := h s hs
   have hγd : ∀ᶠ r in 𝓝 s, MDifferentiableAt 𝓘(ℝ, ℝ) I γ r := by
@@ -168,10 +168,10 @@ theorem IsLRegularizedGeodesicOn.of_comp_localPullMetric
   have hvelγ := (mdifferentiableAt_and_differentiableAt_chartRepAt_of_isLocalDiffeomorph_comp
     hf γ (fun r => lVelocity (I := I) γ r) hγs.continuousAt hmd hW).2
   refine ⟨hreg s hs ht, hγs, hvelγ, ?_⟩
-  have hnat := mfderiv_covDerivAlong_of_isLocalDiffeomorph (S.base.metric (T - s ^ 2))
-    (S'.base.metric (T - s ^ 2)) hf (inner_localPullMetric_eq (hg s hs)) γ
+  have hnat := mfderiv_covDerivAlong_of_isLocalDiffeomorph (S.metric (T - s ^ 2))
+    (S'.metric (T - s ^ 2)) hf (inner_localPullMetric_eq (hg s hs)) γ
     (fun r => lVelocity (I := I) γ r) hγs hvelγ
-  have hcov := (covDerivAlong_congr_curve (I := J) (S'.base.metric (T - s ^ 2)) _ _
+  have hcov := (covDerivAlong_congr_curve (I := J) (S'.metric (T - s ^ 2)) _ _
     (Eventually.of_forall fun _ => rfl) hvelEv).symm.trans hacc
   rw [lVelocity_comp_of_isLocalDiffeomorph hf hγs] at hcov
   change _ = lRegularizedAccel S' T s (f (γ s)) _ at hcov
@@ -182,13 +182,13 @@ theorem IsLRegularizedGeodesicOn.of_comp_localPullMetric
   exact hinj (hnat.trans hcov)
 
 theorem isLRegularizedGeodesicOn_comp_iff_of_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T : ℝ} {γ : ℝ → M} {K : Set ℝ}
     (hK : IsOpen K) (hγ : ContinuousOn γ K)
-    (hg : ∀ s ∈ K, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ K, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular ↔ T - s ^ 2 ∈ D'.regular) :
-    IsLRegularizedGeodesicOn S' T (f ∘ γ) K ↔ IsLRegularizedGeodesicOn S T γ K := by
+    IsLRegularizedGeodesicOn S' D' T (f ∘ γ) K ↔ IsLRegularizedGeodesicOn S D T γ K := by
   constructor
   · intro h
     refine h.of_comp_localPullMetric hf hg (fun s hs => (hreg s hs).2) (fun s hs => ?_)
@@ -203,14 +203,14 @@ theorem isLRegularizedGeodesicOn_comp_iff_of_localPullMetric
     exact (h r hr).2.1
 
 theorem IsLRegularizedCurveOn.comp_of_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T : ℝ} {γ : ℝ → M} {K : Set ℝ}
     {x : M} {Z : TangentSpace I x} (hK : IsOpen K) (h0 : (0 : ℝ) ∈ K)
-    (hg : ∀ s ∈ K, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ K, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hreg : ∀ s ∈ K, T - s ^ 2 ∈ D.regular → T - s ^ 2 ∈ D'.regular)
-    (h : IsLRegularizedCurveOn S T γ K x Z) :
-    IsLRegularizedCurveOn S' T (f ∘ γ) K (f x) (mfderiv I J f x Z) := by
+    (h : IsLRegularizedCurveOn S D T γ K x Z) :
+    IsLRegularizedCurveOn S' D' T (f ∘ γ) K (f x) (mfderiv I J f x Z) := by
   obtain ⟨h0γ, hv0, hgeo⟩ := h
   refine ⟨by simp [h0γ], ?_, hgeo.comp_of_localPullMetric hf hg hreg fun s hs => ?_⟩
   · subst h0γ
@@ -220,10 +220,10 @@ theorem IsLRegularizedCurveOn.comp_of_localPullMetric
     exact (hgeo r hr).2.1
 
 theorem lRegularizedAction_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T a b : ℝ} {γ : ℝ → M}
-    (hg : ∀ s ∈ uIcc a b, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ uIcc a b, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hγ : ∀ s ∈ uIcc a b, MDifferentiableAt 𝓘(ℝ, ℝ) I γ s) :
     lRegularizedAction S' T (f ∘ γ) a b = lRegularizedAction S T γ a b := by
   unfold lRegularizedAction
@@ -234,15 +234,15 @@ theorem lRegularizedAction_comp_of_localPullMetric
 
 omit [I.Boundaryless] [J.Boundaryless] in
 private theorem rm04_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
-    (hg : S.base.metric t = localPullMetric (S'.base.metric t) f hf)
+    (hg : S.metric t = localPullMetric (S'.metric t) f hf)
     (x : M) (a b c d : TangentSpace I x) :
-    S'.base.rm04 t (f x) (vec4 (mfderiv I J f x a) (mfderiv I J f x b)
-      (mfderiv I J f x c) (mfderiv I J f x d)) = S.base.rm04 t x (vec4 a b c d) := by
+    S'.rm04 t (f x) (vec4 (mfderiv I J f x a) (mfderiv I J f x b)
+      (mfderiv I J f x c) (mfderiv I J f x d)) = S.rm04 t x (vec4 a b c d) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
-  change metricRm04 (S'.base.metric t) (f x) _ = metricRm04 (S.base.metric t) x _
+  change metricRm04 (S'.metric t) (f x) _ = metricRm04 (S.metric t) x _
   have hvec4 : (fun i => mfderiv I J f x (vec4 a b c d i)) =
       vec4 (mfderiv I J f x a) (mfderiv I J f x b) (mfderiv I J f x c)
         (mfderiv I J f x d) := by
@@ -252,18 +252,18 @@ private theorem rm04_of_localPullMetric
     DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric, hvec4]
 
 private theorem nablaRicci_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
-    (hg : S.base.metric t = localPullMetric (S'.base.metric t) f hf)
+    (hg : S.metric t = localPullMetric (S'.metric t) f hf)
     (x : M) (u v w : TangentSpace I x) :
-    totalNabla0SFun (𝕜 := ℝ) 2 (S'.base.connection t) (S'.ricci t) (f x)
+    totalNabla0SFun (𝕜 := ℝ) 2 (S'.connection t) (S'.ricci t) (f x)
         (vec3 (mfderiv I J f x u) (mfderiv I J f x v) (mfderiv I J f x w)) =
-      totalNabla0SFun (𝕜 := ℝ) 2 (S.base.connection t) (S.ricci t) x (vec3 u v w) := by
+      totalNabla0SFun (𝕜 := ℝ) 2 (S.connection t) (S.ricci t) x (vec3 u v w) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have key := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric
-    (S'.base.metric t) f hf (r := 2) (metricRicci (localPullMetric (S'.base.metric t) f hf))
-    (metricRicci (S'.base.metric t)) (fun y v => by
+    (S'.metric t) f hf (r := 2) (metricRicci (localPullMetric (S'.metric t) f hf))
+    (metricRicci (S'.metric t)) (fun y v => by
       rw [metricRicci_apply, metricRicci_apply]
       exact DifferentialGeometry.Geometry.Tensor.metricRicciAt_localPullMetric _ f hf y v)
     1 x (vec3 u v w)
@@ -299,13 +299,13 @@ private theorem iterCov_two_of_localPullMetric
   exact key.symm
 
 private theorem hessianScalar_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
-    (hg : S.base.metric t = localPullMetric (S'.base.metric t) f hf)
+    (hg : S.metric t = localPullMetric (S'.metric t) f hf)
     (x : M) (u w : TangentSpace I x) :
-    hessianSec (S'.base.connection t) (metricCov_smooth (S'.base.metric t)) (S'.scalar t)
+    hessianSec (S'.connection t) (metricCov_smooth (S'.metric t)) (S'.scalar t)
         (scalarSmoothOfSolution S' t) (f x) (vec2 (mfderiv I J f x u) (mfderiv I J f x w)) =
-      hessianSec (S.base.connection t) (metricCov_smooth (S.base.metric t)) (S.scalar t)
+      hessianSec (S.connection t) (metricCov_smooth (S.metric t)) (S.scalar t)
         (scalarSmoothOfSolution S t) x (vec2 u w) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
@@ -313,8 +313,8 @@ private theorem hessianScalar_of_localPullMetric
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold J 2 N := IsManifold.of_le (n := ∞) (by decide)
-  let g := S.base.metric t
-  let g' := S'.base.metric t
+  let g := S.metric t
+  let g' := S'.metric t
   let A := DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField g (metricRicci g)
   let B := DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField g' (metricRicci g')
   have hA : ∀ y, A y Fin.elim0 = S.scalar t y := by
@@ -343,9 +343,9 @@ private theorem hessianScalar_of_localPullMetric
   exact key
 
 theorem lRegularizedIndexIntegrand_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T s : ℝ}
-    (hg : S.base.metric (T - s ^ 2) = localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : S.metric (T - s ^ 2) = localPullMetric (S'.metric (T - s ^ 2)) f hf)
     {γ : ℝ → M} (Y W : ∀ r, TangentSpace I (γ r)) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
     (hY : DifferentiableAt ℝ (chartRepAt (I := I) γ Y s) s)
     (hW : DifferentiableAt ℝ (chartRepAt (I := I) γ W s) s) :
@@ -353,28 +353,28 @@ theorem lRegularizedIndexIntegrand_comp_of_localPullMetric
         (fun r => mfderiv I J f (γ r) (W r)) s =
       lRegularizedIndexIntegrand S T γ Y W s := by
   have hmet := inner_localPullMetric_eq hg
-  have hDY : covDerivAlong (S'.base.metric (T - s ^ 2)) (f ∘ γ)
+  have hDY : covDerivAlong (S'.metric (T - s ^ 2)) (f ∘ γ)
       (fun r => mfderiv I J f (γ r) (Y r)) s =
-      mfderiv I J f (γ s) (covDerivAlong (S.base.metric (T - s ^ 2)) γ Y s) :=
+      mfderiv I J f (γ s) (covDerivAlong (S.metric (T - s ^ 2)) γ Y s) :=
     (mfderiv_covDerivAlong_of_isLocalDiffeomorph _ _ hf hmet γ Y hγ hY).symm
-  have hDW : covDerivAlong (S'.base.metric (T - s ^ 2)) (f ∘ γ)
+  have hDW : covDerivAlong (S'.metric (T - s ^ 2)) (f ∘ γ)
       (fun r => mfderiv I J f (γ r) (W r)) s =
-      mfderiv I J f (γ s) (covDerivAlong (S.base.metric (T - s ^ 2)) γ W s) :=
+      mfderiv I J f (γ s) (covDerivAlong (S.metric (T - s ^ 2)) γ W s) :=
     (mfderiv_covDerivAlong_of_isLocalDiffeomorph _ _ hf hmet γ W hγ hW).symm
   simp only [lRegularizedIndexIntegrand]
   rw [hDY, hDW, lVelocity_comp_of_isLocalDiffeomorph hf hγ, Function.comp_apply]
-  change (1 / 2 : ℝ) * ((S'.base.metric (T - s ^ 2)).inner (f (γ s)) _ _ -
-      S'.base.rm04 (T - s ^ 2) (f (γ s)) _) + _ + _ = _
+  change (1 / 2 : ℝ) * ((S'.metric (T - s ^ 2)).inner (f (γ s)) _ _ -
+      S'.rm04 (T - s ^ 2) (f (γ s)) _) + _ + _ = _
   rw [hmet, rm04_of_localPullMetric S S' hg, hessianScalar_of_localPullMetric S S' hg,
     nablaRicci_of_localPullMetric S S' hg, nablaRicci_of_localPullMetric S S' hg,
     nablaRicci_of_localPullMetric S S' hg]
 
 theorem lRegularizedIndex_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T a b : ℝ}
     {γ : ℝ → M} (Y W : ∀ r, TangentSpace I (γ r))
-    (hg : ∀ s ∈ uIcc a b, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ uIcc a b, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (hγ : ∀ s ∈ uIcc a b, MDifferentiableAt 𝓘(ℝ, ℝ) I γ s)
     (hY : ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := I) γ Y s) s)
     (hW : ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := I) γ W s) s) :
@@ -386,17 +386,17 @@ theorem lRegularizedIndex_comp_of_localPullMetric
       (hY s hs) (hW s hs)
 
 theorem HasLRegularizedJacobiAt.comp_of_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T s : ℝ}
-    (hg : S.base.metric (T - s ^ 2) = localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : S.metric (T - s ^ 2) = localPullMetric (S'.metric (T - s ^ 2)) f hf)
     {γ : ℝ → M} {Y : ∀ r, TangentSpace I (γ r)}
     (hY : ∀ᶠ r in 𝓝 s, MDifferentiableAt 𝓘(ℝ, ℝ) I γ r ∧
       DifferentiableAt ℝ (chartRepAt (I := I) γ Y r) r)
     (h : HasLRegularizedJacobiAt S T γ Y s) :
     HasLRegularizedJacobiAt S' T (f ∘ γ) (fun r => mfderiv I J f (γ r) (Y r)) s := by
   obtain ⟨hγ, hYs, hDY, hpair⟩ := h
-  let g := S.base.metric (T - s ^ 2)
-  let g' := S'.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
+  let g' := S'.metric (T - s ^ 2)
   have hmet := inner_localPullMetric_eq hg
   have hDev : ∀ᶠ r in 𝓝 s, (covDerivAlong g' (f ∘ γ)
       (fun r => mfderiv I J f (γ r) (Y r)) r : F) =
@@ -421,16 +421,16 @@ theorem HasLRegularizedJacobiAt.comp_of_localPullMetric
     rw [← hpair W]
     simp only [lRegularizedJacobiPair]
     rw [hD2, hDev.self_of_nhds, lVelocity_comp_of_isLocalDiffeomorph hf hγ, Function.comp_apply]
-    change (S'.base.metric (T - s ^ 2)).inner (f (γ s)) _ _ + _ - _ + _ + _ = _
+    change (S'.metric (T - s ^ 2)).inner (f (γ s)) _ _ + _ - _ + _ + _ = _
     rw [hmet, rm04_of_localPullMetric S S' hg, hessianScalar_of_localPullMetric S S' hg,
       nablaRicci_of_localPullMetric S S' hg, ← ricciAt_eq_of_localPullMetric S S' hg]
 
 theorem IsLRegularizedJacobi.comp_of_localPullMetric
-    {S : SolutionOn (I := I) (M := M) D} {S' : SolutionOn (I := J) (M := N) D'}
+    {S : SolutionFamily (I := I) (M := M)} {S' : SolutionFamily (I := J) (M := N)}
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T : ℝ} {γ : ℝ → M}
     {Y : ∀ r, TangentSpace I (γ r)} {K : Set ℝ} (hK : IsOpen K)
-    (hg : ∀ s ∈ K, S.base.metric (T - s ^ 2) =
-      localPullMetric (S'.base.metric (T - s ^ 2)) f hf)
+    (hg : ∀ s ∈ K, S.metric (T - s ^ 2) =
+      localPullMetric (S'.metric (T - s ^ 2)) f hf)
     (h : IsLRegularizedJacobi S T γ Y K) :
     IsLRegularizedJacobi S' T (f ∘ γ) (fun r => mfderiv I J f (γ r) (Y r)) K := by
   intro s hs
@@ -445,9 +445,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 omit [Fintype ι] [DecidableEq ι] [FiniteDimensional ℝ F]
   [I.Boundaryless] [J.Boundaryless] [T2Space N] in
 theorem lGram_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T τ : ℝ}
-    (hg : S.base.metric (T - τ) = localPullMetric (S'.base.metric (T - τ)) f hf)
+    (hg : S.metric (T - τ) = localPullMetric (S'.metric (T - τ)) f hf)
     (γ : ℝ → M) (Y : ι → ∀ r, TangentSpace I (γ r)) :
     lGram S' T (f ∘ γ) (fun i r => mfderiv I J f (γ r) (Y i r)) τ = lGram S T γ Y τ := by
   ext i j
@@ -455,9 +455,9 @@ theorem lGram_comp_of_localPullMetric
 
 omit [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless] [T2Space N] in
 theorem lJacobianDensity_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T τ : ℝ}
-    (hg : S.base.metric (T - τ) = localPullMetric (S'.base.metric (T - τ)) f hf)
+    (hg : S.metric (T - τ) = localPullMetric (S'.metric (T - τ)) f hf)
     (γ : ℝ → M) (Y : ι → ∀ r, TangentSpace I (γ r)) :
     lJacobianDensity S' T (f ∘ γ) (fun i r => mfderiv I J f (γ r) (Y i r)) τ =
       lJacobianDensity S T γ Y τ := by
@@ -466,23 +466,23 @@ theorem lJacobianDensity_comp_of_localPullMetric
 
 omit [Fintype ι] [DecidableEq ι] in
 theorem lGramDeriv_comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := J) (M := N))
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) {T τ : ℝ}
-    (hg : S.base.metric (T - τ) = localPullMetric (S'.base.metric (T - τ)) f hf)
+    (hg : S.metric (T - τ) = localPullMetric (S'.metric (T - τ)) f hf)
     {γ : ℝ → M} (Y : ι → ∀ r, TangentSpace I (γ r)) (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ τ)
     (hY : ∀ i, DifferentiableAt ℝ (chartRepAt (I := I) γ (Y i) τ) τ) :
     lGramDeriv S' T (f ∘ γ) (fun i r => mfderiv I J f (γ r) (Y i r)) τ =
       lGramDeriv S T γ Y τ := by
   have hmet := inner_localPullMetric_eq hg
-  have hD (i : ι) : covDerivAlong (S'.base.metric (T - τ)) (f ∘ γ)
+  have hD (i : ι) : covDerivAlong (S'.metric (T - τ)) (f ∘ γ)
       (fun r => mfderiv I J f (γ r) (Y i r)) τ =
-      mfderiv I J f (γ τ) (covDerivAlong (S.base.metric (T - τ)) γ (Y i) τ) :=
+      mfderiv I J f (γ τ) (covDerivAlong (S.metric (T - τ)) γ (Y i) τ) :=
     (mfderiv_covDerivAlong_of_isLocalDiffeomorph _ _ hf hmet γ (Y i) hγ (hY i)).symm
   ext i j
   simp only [lGramDeriv, Matrix.of_apply]
   rw [hD i, hD j]
-  change (S'.base.metric (T - τ)).inner (f (γ τ)) _ _ +
-      (S'.base.metric (T - τ)).inner (f (γ τ)) _ _ +
+  change (S'.metric (T - τ)).inner (f (γ τ)) _ _ +
+      (S'.metric (T - τ)).inner (f (γ τ)) _ _ +
       2 * S'.ricciAt (T - τ) (f (γ τ)) _ = _
   rw [hmet, hmet, ← ricciAt_eq_of_localPullMetric S S' hg]
 

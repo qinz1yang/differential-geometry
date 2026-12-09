@@ -36,7 +36,7 @@ namespace BackwardPointTrace
 universe u
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-  (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+  (hinit : G.flow.metric (H.time last) = H.initialMetric last)
   (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
   {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
   (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -57,7 +57,7 @@ theorem inv_max_scalar_sub_incoming_terminal_le_at_time
       (max q (metricScalarAt L.metric x))⁻¹| ≤ C * (s - t) := by
   have hpast := A.inv_max_scalar_sub_endpoint_le_at_time hq hderiv j hf hl ht
   have htail := L.inv_max_scalar_initial_sub_terminal_le G hq x hfinal
-  change |(max q (metricScalarAt (G.flow.base.metric (H.time last)) x.val))⁻¹ - _| ≤ _ at htail
+  change |(max q (metricScalarAt (G.flow.metric (H.time last)) x.val))⁻¹ - _| ≤ _ at htail
   rw [hinit] at htail
   have htri := abs_sub_le
     ((max q ((H.event j).incoming.flow.scalar t
@@ -169,7 +169,7 @@ private theorem exists_old_stage_at_time
   exact hk
 
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -201,9 +201,8 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound
       gflow s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-          (RealTimeInterval.closed c s hcs)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -262,7 +261,7 @@ universe u
 theorem riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -292,7 +291,7 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window
 theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s c : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -405,7 +404,7 @@ private theorem backwardSurvivorIncomingFootprint_riemannNormSq_slab
   rw [normSq0S_metricRm04At_localPullMetric]
 
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) {c : ℝ} (hcs : c < s)
     (hcrossTime : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
@@ -439,9 +438,8 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
       gflow s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-          (RealTimeInterval.closed c s hcs.le)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs.le) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by

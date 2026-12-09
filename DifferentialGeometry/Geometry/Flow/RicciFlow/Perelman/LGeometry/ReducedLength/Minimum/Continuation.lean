@@ -23,9 +23,9 @@ variable {E H M : Type*}
 
 omit [I.Boundaryless] in
 theorem continuousOn_lRegularizedAction_end_time_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T : ℝ) {a b : ℝ} (hab : a ≤ b) (η : ℝ → M)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc a b))
     (hclock : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier) :
@@ -37,9 +37,9 @@ theorem continuousOn_lRegularizedAction_end_time_of_carrier
 
 omit [I.Boundaryless] in
 theorem eventually_lRegularizedAction_lt_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T : ℝ) {a b : ℝ} (hab : a ≤ b) (η : ℝ → M)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc a b))
     (hclock : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
@@ -51,9 +51,9 @@ theorem eventually_lRegularizedAction_lt_of_carrier
       (fun _ ht => sub_neg.mp ht)
 
 theorem exists_lRegularizedAction_extension_bound_on_compact
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T bmax : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 bmax, T - t ^ 2 ∈ D.carrier) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (a b : ℝ), 0 ≤ a → a ≤ b → b ≤ bmax →
@@ -90,9 +90,9 @@ theorem exists_lRegularizedAction_extension_bound_on_compact
   exact ⟨γ, hγ, hγ0, hγb, hact.trans_le (by linarith)⟩
 
 theorem exists_lRegularizedAction_lt_of_tendsto_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T b : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Icc 0 b) (hlim : Tendsto time atTop (𝓝 b))
@@ -113,9 +113,9 @@ theorem exists_lRegularizedAction_lt_of_tendsto_time
   linarith [hact n]
 
 theorem exists_lRegularizedAction_lt_linear_of_tendsto_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T b : ℝ) (Q : Set M) (hQ : IsCompact Q)
     (hclock : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
     (time : ℕ → ℝ) (htime : ∀ n, time n ∈ Ioc 0 b) (hlim : Tendsto time atTop (𝓝 b))
@@ -168,7 +168,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_free_endpoint_minimizers_of_compact_linear_action_sublevels
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hreg : Icc (T - b₁ ^ 2) T ⊆ D.regular)
     (x : M) (Q : Set M) (hQ : IsCompact Q)
@@ -305,7 +305,7 @@ theorem exists_free_endpoint_minimizers_of_compact_linear_action_sublevels
     (hηbound b hb).trans_lt hq₀⟩
 
 theorem exists_lRegularizedAction_lt_linear_at_carrier_endpoint_of_compact_action_sublevels
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀) (hband : b₀ < b₁)
     (hclock : ∀ t ∈ Icc 0 b₁, T - t ^ 2 ∈ D.carrier)
     (hreg : ∀ t ∈ Ico 0 b₁, T - t ^ 2 ∈ D.regular)

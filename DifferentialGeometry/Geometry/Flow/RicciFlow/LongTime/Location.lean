@@ -28,19 +28,19 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
     {γ : ℝ → P.Carrier} (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
-    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.base.metric t) (γ 0) R,
-      Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x)) ≤ Kb)
-    (h0 : metricPathELength (G.flow.base.metric a) γ 0 1 ≤ ENNReal.ofReal ℓ) :
-    ∀ t ∈ Ico a s, metricPathELength (G.flow.base.metric t) γ 0 1 ≤
+    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) (γ 0) R,
+      Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x)) ≤ Kb)
+    (h0 : metricPathELength (G.flow.metric a) γ 0 1 ≤ ENNReal.ofReal ℓ) :
+    ∀ t ∈ Ico a s, metricPathELength (G.flow.metric t) γ 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
   have hB1 : 1 ≤ Real.exp (9 * Kb * (s - a)) :=
     Real.one_le_exp (mul_nonneg (by positivity) (sub_nonneg.mpr G.lt.le))
   have hℓR : ℓ < R := (le_mul_of_one_le_left hℓ hB1).trans_lt hroom
   have hR : 0 < R := hℓ.trans_lt hℓR
-  let f : ℝ → ℝ≥0∞ := fun t => metricPathELength (G.flow.base.metric t) γ 0 1
+  let f : ℝ → ℝ≥0∞ := fun t => metricPathELength (G.flow.metric t) γ 0 1
   have hmem : ∀ t, f t < ENNReal.ofReal R → ∀ z ∈ Icc (0 : ℝ) 1,
-      γ z ∈ riemannianBallOf (G.flow.base.metric t) (γ 0) R :=
-    fun t hshort z hz => path_mem_riemannianBallOf (G.flow.base.metric t) hγ hshort hz
+      γ z ∈ riemannianBallOf (G.flow.metric t) (γ 0) R :=
+    fun t hshort z hz => path_mem_riemannianBallOf (G.flow.metric t) hγ hshort hz
   intro t ht
   have hcarr : ∀ b ∈ Ico a s, Icc a b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_lt hb.2⟩
@@ -55,15 +55,15 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
     have hle : ∀ w ∈ Ico a v, f w ≤ ENNReal.ofReal (Real.exp (9 * Kb * (v - a)) * ℓ) := by
       intro w hw
       have hws : w ∈ Ico a s := ⟨hw.1, hw.2.trans hvs⟩
-      have hb : metricPathELength (G.flow.base.metric w) γ 0 1 ≤
+      have hb : metricPathELength (G.flow.metric w) γ 0 1 ≤
           ENNReal.ofReal (Real.exp (9 * Kb * |w - a|)) *
-            metricPathELength (G.flow.base.metric a) γ 0 1 := by
+            metricPathELength (G.flow.metric a) γ 0 1 := by
         apply DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)
-          (g := G.flow.base.metric w) (h := G.flow.base.metric a) (γ := γ)
+          (g := G.flow.metric w) (h := G.flow.metric a) (γ := γ)
           (L := Real.exp (9 * Kb * |w - a|)) (Real.exp_pos _).le
         intro z hz V
         have hcurv : ∀ t ∈ Icc a w,
-            normSq0S (G.flow.base.metric t) (γ z) 4 (G.flow.base.rm04 t (γ z)) ≤ Kb ^ 2 := by
+            normSq0S (G.flow.metric t) (γ z) 4 (G.flow.rm04 t (γ z)) ≤ Kb ^ 2 := by
           intro t ht
           exact (Real.sqrt_le_iff.mp (hRm t ⟨ht.1, ht.2.trans_lt hws.2⟩ (γ z)
             (hmem t (hstay t ⟨ht.1, ht.2.trans_lt hw.2⟩) z ⟨hz.1.le, hz.2.le⟩))).2
@@ -105,9 +105,9 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
 theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
-    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.base.metric t) u R,
-      Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x)) ≤ Kb)
-    (hw : riemannianEDistOf (G.flow.base.metric a) u w < ENNReal.ofReal ℓ) :
+    (hRm : ∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) u R,
+      Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x)) ≤ Kb)
+    (hw : riemannianEDistOf (G.flow.metric a) u w < ENNReal.ofReal ℓ) :
     ∃ u' w' : G.terminalRegularOpen, u'.val = u ∧ w'.val = w ∧
       riemannianEDistOf L.metric u' w' ≤
         ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
@@ -121,24 +121,24 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
     rw [lt_div_iff₀ hcpos] at hρR
     simpa only [mul_comm] using hρR
   have hR : 0 < R := (mul_nonneg hcpos.le hρ0).trans_lt hρroom
-  have key : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, ∀ t ∈ Ico a s,
-      Real.sqrt (normSq0S (G.flow.base.metric t) y 4 (G.flow.base.rm04 t y)) ≤ Kb := by
+  have key : ∀ y ∈ riemannianBallOf (G.flow.metric a) u ρ, ∀ t ∈ Ico a s,
+      Real.sqrt (normSq0S (G.flow.metric t) y 4 (G.flow.rm04 t y)) ≤ Kb := by
     intro y hy t ht
-    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path (G.flow.base.metric a) hy
+    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path (G.flow.metric a) hy
     have hbound := slab_path_length G hK hρ0 hρroom hγ (by rw [h0]; exact hRm) hlen.le t ht
-    have hmem := path_mem_riemannianBallOf (G.flow.base.metric t) hγ (z := 1) (R := R)
+    have hmem := path_mem_riemannianBallOf (G.flow.metric t) hγ (z := 1) (R := R)
       (hbound.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hρroom))
       ⟨zero_le_one, le_rfl⟩
     rw [h0, h1] at hmem
     exact hRm t ht y hmem
-  have hUreg : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, y ∈ G.terminalRegularRegion :=
+  have hUreg : ∀ y ∈ riemannianBallOf (G.flow.metric a) u ρ, y ∈ G.terminalRegularRegion :=
     fun y hy => mem_terminalRegularRegion_of_bound G
-      (Geometry.Metric.isOpen_riemannianBallOf (G.flow.base.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
+      (Geometry.Metric.isOpen_riemannianBallOf (G.flow.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
       (fun y' hy' t ht => key y' hy' t ht)
-  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path (G.flow.base.metric a) hw
-  have hγU : ∀ z, γ z ∈ riemannianBallOf (G.flow.base.metric a) u ρ := by
+  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path (G.flow.metric a) hw
+  have hγU : ∀ z, γ z ∈ riemannianBallOf (G.flow.metric a) u ρ := by
     intro z
-    have hmem := path_mem_riemannianBallOf (G.flow.base.metric a) hγ
+    have hmem := path_mem_riemannianBallOf (G.flow.metric a) hγ
       (hlen.trans_le (ENNReal.ofReal_le_ofReal hℓρ.le))
       (projIcc (0 : ℝ) 1 zero_le_one z).2
     rw [hclip z, ← h0]
@@ -148,15 +148,15 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
     (DifferentialGeometry.Manifold.contMDiff_subtypeVal_comp_iff G.terminalRegularOpen η).mp hγ
   let S := terminalPathSolution L
   have hS := terminalPathSolution_isSolution L
-  have hcont : ContinuousOn (fun t => metricPathELength (S.base.metric t) η 0 1) (Icc a s) :=
+  have hcont : ContinuousOn (fun t => metricPathELength (S.metric t) η 0 1) (Icc a s) :=
     continuousOn_pathLength S hS (fun t ht => ht) hη
-  have hbefore : ∀ t ∈ Ico a s, metricPathELength (S.base.metric t) η 0 1 ≤
+  have hbefore : ∀ t ∈ Ico a s, metricPathELength (S.metric t) η 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     intro t ht
     change metricPathELength (L.extendedMetric t) η 0 1 ≤ _
     rw [L.extendedMetric_before ht.2, metricPathELength_restrictOpen _ _ _ hη]
     exact slab_path_length G hK hℓ hroom hγ (by rw [h0]; exact hRm) hlen.le t ht
-  have hterm : metricPathELength (S.base.metric s) η 0 1 ≤
+  have hterm : metricPathELength (S.metric s) η 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     have hcl : closure (Ico a s) = Icc a s := closure_Ico G.lt.ne
     exact le_on_closure hbefore (hcl ▸ hcont) continuousOn_const
@@ -165,7 +165,7 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
   calc riemannianEDistOf L.metric (η 0) (η 1)
       ≤ metricPathELength L.metric η 0 1 :=
         edistOf_le_metricPathELength L.metric zero_le_one hη.contMDiffOn
-    _ = metricPathELength (S.base.metric s) η 0 1 := by
+    _ = metricPathELength (S.metric s) η 0 1 := by
         change _ = metricPathELength (L.extendedMetric s) η 0 1
         rw [L.extendedMetric_terminal]
     _ ≤ _ := hterm
@@ -196,9 +196,9 @@ theorem location (s : RegularSlice F.observation) {p q : s.stage.Carrier}
       (Fin.last (sliceHistory F s).eventCount))) < Abar) (hAρ : Abar ≤ ρ)
     (hq : q ∈ riemannianBallOf s.metric p ρ)
     (htube : ∀ t ∈ Icc ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) s.time,
-      ∀ x ∈ riemannianBallOf ((sliceSlab F s).flow.base.metric t) q Abar,
-        Real.sqrt (normSq0S ((sliceSlab F s).flow.base.metric t) x 4
-          ((sliceSlab F s).flow.base.rm04 t x)) ≤ Kb)
+      ∀ x ∈ riemannianBallOf ((sliceSlab F s).flow.metric t) q Abar,
+        Real.sqrt (normSq0S ((sliceSlab F s).flow.metric t) x 4
+          ((sliceSlab F s).flow.rm04 t x)) ≤ Kb)
     (y : s.stage.Carrier)
     (hy : riemannianEDistOf ((sliceHistory F s).initialMetric (Fin.last (sliceHistory F s).eventCount))
       q y < ENNReal.ofReal a) :
@@ -226,15 +226,15 @@ theorem location (s : RegularSlice F.observation) {p q : s.stage.Carrier}
           (Fin.last (sliceHistory F s).eventCount))) * a := mul_lt_mul_of_pos_left hℓa hc
       _ = a * _ := mul_comm _ _
       _ < Abar := hae
-  have hw : riemannianEDistOf (G.flow.base.metric ((sliceHistory F s).time
+  have hw : riemannianEDistOf (G.flow.metric ((sliceHistory F s).time
       (Fin.last (sliceHistory F s).eventCount))) q y < ENNReal.ofReal ℓ := by
     have h0 := sliceSlab_initial F s
-    change riemannianEDistOf ((sliceSlab F s).flow.base.metric _) q y < _
+    change riemannianEDistOf ((sliceSlab F s).flow.metric _) q y < _
     rw [h0]; exact hdℓ
   obtain ⟨u', w', hu', hw', hdd⟩ := slab_forward_ball G L hK hℓ0 hroom
     (fun t ht x hx => htube t ⟨ht.1, ht.2.le⟩ x hx) hw
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
-    change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
+    change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
     rw [sliceSlab_metric_time F s]
     rfl
   have hle := riemannianEDistOf_le_restrictOpen s.metric G.terminalRegularOpen u' w'

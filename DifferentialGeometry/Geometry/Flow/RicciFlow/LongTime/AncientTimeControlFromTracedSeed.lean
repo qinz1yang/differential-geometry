@@ -60,9 +60,8 @@ private theorem scalar_time_control_of_closedPrefix_canonicalWitness
       (t : ℝ) + s / R ∈ H.stageDomain (H.activeStage t) →
       h s = scaleMetric R hR
         ((H.stageMetric (H.activeStage t) ((t : ℝ) + s / R)).restrictOpen W))
-    (K : CanonicalWitness ({ base.metric := h } : SolutionOn (I := ThreeModel) (M := W)
-      (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-        (neg_nonpos.mpr (Nat.cast_nonneg _)))) ε C C ⟨y, hy⟩ 0)
+    (K : CanonicalWitness ({ metric := h } : SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        (neg_nonpos.mpr (Nat.cast_nonneg _))) ε C C ⟨y, hy⟩ 0)
     (hlt : H.time (H.activeStage t) < t) :
     |derivWithin (fun v => metricScalarAt (H.stageMetric (H.activeStage t) v) y)
       (Iic (t : ℝ)) t| ≤ C * R ^ 2 := by
@@ -81,14 +80,14 @@ private theorem scalar_time_control_of_closedPrefix_canonicalWitness
   have hfun : (fun v => S.scalar v y) =
       fun v => metricScalarAt (H.stageMetric (H.activeStage t) v) y := by
     funext v
-    change metricScalarAt (S.base.metric v) y = _
+    change metricScalarAt (S.metric v) y = _
     rw [H.closedPrefixAt_metric]
   have hSR : S.scalar t y = R := by
     rw [congrFun hfun t]
     exact hscal
   have hidS : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, (t : ℝ) + s / R ∈
       (RealTimeInterval.closed _ _ (H.closedPrefixAt t hlt).lt.le).carrier →
-      h s = scaleMetric R hR ((S.base.metric ((t : ℝ) + s / R)).restrictOpen W) := by
+      h s = scaleMetric R hR ((S.metric ((t : ℝ) + s / R)).restrictOpen W) := by
     intro s hs hsD
     rw [H.closedPrefixAt_metric]
     exact hid s hs (hdom _ hsD)
@@ -184,8 +183,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed :
       ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
         (_ : PointedRiemannianConvergenceMaps X P f)
         (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-        (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-          ancientTimeInterval)),
+        (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval),
         IsAncientKappaSolution (κ / 250 / 30 ^ 3) (flowOfMetric ancientTimeInterval P G hG) ∧
         PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1) ∧
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,

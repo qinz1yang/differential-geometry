@@ -57,24 +57,24 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_tensor_evolution
     [CompactSpace M] [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
       (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x) :
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) :
     ∀ t ∈ Ioo 0 T, ∀ x (v : Fin 2 → TangentSpace I x),
       HasDerivAt (fun s => Mf s x v)
-        (roughLap0STensor (S.family.metric t) (iterCov (S.family.metric t) 2 (Mf t) 2 x) v +
+        (roughLap0STensor (S.metric t) (iterCov (S.metric t) 2 (Mf t) 2 x) v +
           (1 / (flowExtinctionTime S - t) - 2 * S.scalar t x) * Mf t x v) t := by
   intro t ht x v
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  set g := S.family.metric t with hgdef
+  set g := S.metric t with hgdef
   set Tst := flowExtinctionTime S with hTst
   have hTT : T ≤ Tst := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   have hgap : 0 < Tst - t := by linarith [ht.2]
@@ -84,8 +84,8 @@ theorem surfaceFlow_tracelessHess_tensor_evolution
   have hv2 : v = vec2 a0 a1 := by funext i; fin_cases i <;> rfl
   have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
   have hMform : ∀ s ∈ Ioo 0 T, Mf s x v =
-      hessFun (S.family.metric s) (f s) x a0 a1 -
-        (S.scalar s x - 1 / (Tst - s)) / 2 * (S.family.metric s).inner x a0 a1 := by
+      hessFun (S.metric s) (f s) x a0 a1 -
+        (S.scalar s x - 1 / (Tst - s)) / 2 * (S.metric s).inner x a0 a1 := by
     intro s hs
     rw [hM s hs, hv2, tracelessHessAt_vec2, hfeq s hs]
   have hRsm := scalarSmoothOfSolution S t
@@ -165,12 +165,12 @@ theorem surfaceFlow_tracelessHess_tensor_evolution
     funext y; ring
   rw [hftfun, hessFun_add_mul_add_const g hRsm (f t).contMDiff]
   have hric : S.ricciAt t x (vec2 a0 a1) = S.scalar t x / 2 * g.inner x a0 a1 := by
-    simp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
-      SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family_metric, hgdef]
+    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
+      SolutionFamily.scalar, SolutionFamily.scalar, hgdef]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim _ _ _
   rw [hric]
-  have hRf : (fun y => metricScalarAt (S.family.metric t) y) = S.scalar t := rfl
-  have hRx : metricScalarAt (S.family.metric t) x = S.scalar t x := rfl
+  have hRf : (fun y => metricScalarAt (S.metric t) y) = S.scalar t := rfl
+  have hRx : metricScalarAt (S.metric t) x = S.scalar t x := rfl
   simp only [Pi.sub_apply, hgdef, hRf, hRx]
   ring
 

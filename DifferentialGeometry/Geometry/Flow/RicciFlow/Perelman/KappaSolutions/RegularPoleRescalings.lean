@@ -63,18 +63,18 @@ theorem exists_neg_time_scalar_pos_of_ancient
     ∃ b : ℝ, b < 0 ∧ ∃ x : F.M, 0 < F.S.scalar b x := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-  have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+  have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric t) x).mpr
+      (F.S.metric t) x).mpr
     intro n c a d
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator t ht x n c a d
   have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
-    (F.S.base.metric t) x hop
-  have hnorm : 0 < normSq0S (I := I) (F.S.base.metric t) x 4
-      (F.S.base.rm04 t x) :=
-    lt_of_le_of_ne (normSq0S_nonneg (F.S.base.metric t) x 4 _) (Ne.symm hx)
+    (F.S.metric t) x hop
+  have hnorm : 0 < normSq0S (I := I) (F.S.metric t) x 4
+      (F.S.rm04 t x) :=
+    lt_of_le_of_ne (normSq0S_nonneg (F.S.metric t) x 4 _) (Ne.symm hx)
   have hscalar : 0 < F.S.scalar t x := by
     by_contra h
     have hnonpos : (Module.finrank ℝ E : ℝ) ^ 2 * F.S.scalar t x ≤ 0 :=
@@ -101,14 +101,14 @@ theorem exists_neg_time_scalar_pos_of_ancient
 theorem exists_neg_time_rmNormSq_ne_zero_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
     ∃ b : ℝ, b < 0 ∧ ∃ x : F.M,
-      normSq0S (I := I) (F.S.base.metric b) x 4 (F.S.base.rm04 b x) ≠ 0 := by
+      normSq0S (I := I) (F.S.metric b) x 4 (F.S.rm04 b x) ≠ 0 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb, x, hx⟩ := exists_neg_time_scalar_pos_of_ancient F hF
   refine ⟨b, hb, x, ?_⟩
   intro hzero
-  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.base.metric b) x
-  have hz : normSq0S (I := I) (F.S.base.metric b) x 4
-      (metricRm04At (I := I) (M := F.M) (F.S.base.metric b) x) = 0 := hzero
+  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.metric b) x
+  have hz : normSq0S (I := I) (F.S.metric b) x 4
+      (metricRm04At (I := I) (M := F.M) (F.S.metric b) x) = 0 := hzero
   rw [hz, Real.sqrt_zero, mul_zero] at hbound
   have habs : |F.S.scalar b x| = 0 := le_antisymm hbound (abs_nonneg _)
   exact (ne_of_gt hx) (abs_eq_zero.mp habs)
@@ -147,7 +147,7 @@ local instance regularRescalingT2 : T2Space F.M := F.t2
 theorem exists_eventually_curvatureNormalizedFlow_with_redLength_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) {b : ℝ} (hb : b < 0) {t : ℝ} (ht : t ≤ b) (x : F.M)
-    (hx : normSq0S (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≠ 0)
+    (hx : normSq0S (F.S.metric t) x 4 (F.S.rm04 t x) ≠ 0)
     (tau : ℕ → ℝ) (hescape : Tendsto tau atTop atTop) :
     let hbmem : b ∈ D.carrier := by simpa only [hF.carrier_eq, mem_Iic] using hb.le
     ∃ q : ℕ → F.M, ∀ᶠ i in atTop, ∃ hsigma : 0 < tau i + b,
@@ -156,8 +156,8 @@ theorem exists_eventually_curvatureNormalizedFlow_with_redLength_bound
         (curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq
           b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)) ∧
       (curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq
-        b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)).S.base.metric (-1) =
-        scaleMetric (tau i + b)⁻¹ (inv_pos.mpr hsigma) (F.S.base.metric (-tau i)) := by
+        b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)).S.metric (-1) =
+        scaleMetric (tau i + b)⁻¹ (inv_pos.mpr hsigma) (F.S.metric (-tau i)) := by
   dsimp only
   obtain ⟨q, hq⟩ :=
     exists_eventually_redLength_le_half_finrank_of_ancient_of_neg F hF p hb tau hescape
@@ -168,7 +168,7 @@ theorem exists_eventually_curvatureNormalizedFlow_with_redLength_bound
       F hF b (tau i + b)⁻¹ (inv_pos.mpr hi.1)
       (by simpa only [hF.carrier_eq, mem_Iic] using hb.le) (q i) ht x hx
   · change scaleMetric (tau i + b)⁻¹ (inv_pos.mpr hi.1)
-      (F.S.base.metric (parabolicTime b (tau i + b)⁻¹ (-1))) = _
+      (F.S.metric (parabolicTime b (tau i + b)⁻¹ (-1))) = _
     have htime : parabolicTime b (tau i + b)⁻¹ (-1) = -tau i := by
       simp only [parabolicTime, div_inv_eq_mul, neg_one_mul]
       ring
@@ -184,8 +184,8 @@ theorem exists_neg_pole_eventually_curvatureNormalizedFlow_with_redLength_bound
           (curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq
             b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)) ∧
         (curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq
-          b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)).S.base.metric (-1) =
-          scaleMetric (tau i + b)⁻¹ (inv_pos.mpr hsigma) (F.S.base.metric (-tau i)) := by
+          b (tau i + b)⁻¹ (inv_pos.mpr hsigma) hbmem (q i)).S.metric (-1) =
+          scaleMetric (tau i + b)⁻¹ (inv_pos.mpr hsigma) (F.S.metric (-tau i)) := by
   obtain ⟨b, hb, x, hnorm⟩ := exists_neg_time_rmNormSq_ne_zero_of_ancient F hF
   obtain ⟨q, hq⟩ := exists_eventually_curvatureNormalizedFlow_with_redLength_bound
     F hF p hb le_rfl x hnorm tau hescape
@@ -239,16 +239,16 @@ theorem poleRescaledFlowSeq_metric
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (s : ℝ) :
-    ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric s =
+    ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric s =
       scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i))
-        (F.S.base.metric (parabolicTime b (tau i + b)⁻¹ s)) := rfl
+        (F.S.metric (parabolicTime b (tau i + b)⁻¹ s)) := rfl
 
 theorem poleRescaledFlowSeq_metric_neg_one
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) :
-    ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric (-1) =
-      scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau i)) := by
+    ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric (-1) =
+      scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.metric (-tau i)) := by
   rw [poleRescaledFlowSeq_metric]
   have htime : parabolicTime b (tau i + b)⁻¹ (-1) = -tau i := by
     simp only [parabolicTime, div_inv_eq_mul, neg_one_mul]
@@ -275,9 +275,9 @@ private theorem exists_poleRescaledFlowSeq_tail_of_eventually
         ((poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i)) ∧
       ∀ i, ((poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
-          (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i).S.base.metric (-1) =
+          (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i).S.metric (-1) =
         scaleMetric (tau (i + N) + b)⁻¹ (inv_pos.mpr (hsigma i))
-          (F.S.base.metric (-tau (i + N))) := by
+          (F.S.metric (-tau (i + N))) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp h
   have hpos (i : ℕ) : 0 < tau (i + N) + b := by
     obtain ⟨hsigma, _⟩ := hN (i + N) (Nat.le_add_left N i)
@@ -318,9 +318,9 @@ theorem exists_poleRescaledFlowSeq_tail_of_ancient
         ((poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
           (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i)) ∧
       ∀ i, ((poleRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
-          (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i).S.base.metric (-1) =
+          (fun j => tau (j + N)) (fun j => q (j + N)) hsigma).term i).S.metric (-1) =
         scaleMetric (tau (i + N) + b)⁻¹ (inv_pos.mpr (hsigma i))
-          (F.S.base.metric (-tau (i + N))) := by
+          (F.S.metric (-tau (i + N))) := by
   obtain ⟨b, hb, hbmem, q, hq⟩ :=
     exists_neg_pole_eventually_curvatureNormalizedFlow_with_redLength_bound F hF p tau hescape
   obtain ⟨N, hsigma, hmono, heta, htau, hsigmaTop, hbound, hancient, hmetric⟩ :=
@@ -382,19 +382,19 @@ theorem poleEndpointRescaledFlowSeq_metric
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (s : ℝ) :
-    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric s =
+    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric s =
       scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i))
-        (F.S.base.metric (-tau i + (tau i + b) * s)) := by
+        (F.S.metric (-tau i + (tau i + b) * s)) := by
   change scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i))
-    (F.S.base.metric (parabolicTime (-tau i) (tau i + b)⁻¹ s)) = _
+    (F.S.metric (parabolicTime (-tau i) (tau i + b)⁻¹ s)) = _
   simp only [parabolicTime, div_inv_eq_mul, mul_comm]
 
 theorem poleEndpointRescaledFlowSeq_metric_zero
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) :
-    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0 =
-      scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau i)) := by
+    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0 =
+      scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.metric (-tau i)) := by
   rw [poleEndpointRescaledFlowSeq_metric]
   simp only [mul_zero, add_zero]
   rfl
@@ -403,8 +403,8 @@ theorem poleEndpointRescaledFlowSeq_metric_eq_shift
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (s : ℝ) :
-    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric s =
-      ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric
+    ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric s =
+      ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric
         (s - 1) := by
   rw [poleEndpointRescaledFlowSeq_metric, poleRescaledFlowSeq_metric]
   have htime : -tau i + (tau i + b) * s = parabolicTime b (tau i + b)⁻¹ (s - 1) := by
@@ -425,15 +425,15 @@ theorem poleEndpointRescaledFlowSeq_complete
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b)
-    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (F.S.base.metric t)) :
+    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (F.S.metric t)) :
     FlowMetricComplete (poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma) := by
   constructor
   intro i s hs
   have hsource : RiemannianMetricComplete (I := I)
-      (F.S.base.metric (parabolicTime (-tau i) (tau i + b)⁻¹ s)) :=
+      (F.S.metric (parabolicTime (-tau i) (tau i + b)⁻¹ s)) :=
     hcomplete _ (endpointRescaling_parabolicTime_mem hcar hbmem (hsigma i) hs)
   exact (curvatureNormalizedSolution_complete F.S (-tau i) (tau i + b)⁻¹
-    (inv_pos.mpr (hsigma i)) (RealTimeInterval.neg_mem_carrier_of_mem_of_add_pos hcar hbmem (hsigma i)) s
+    (inv_pos.mpr (hsigma i)) s
     hsource).complete
 
 theorem poleEndpointRescaledFlowSeq_nonnegativeCurvatureOperator

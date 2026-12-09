@@ -46,26 +46,25 @@ open scoped TopologicalSpace.Opens
 private theorem metric_inner_le_exp_two_of_pinching_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {T T₂ : ℝ} (hT : 0 < T) (hT₂ : 0 ≤ T₂)
-    (S : SolutionOn (I := ThreeModel) (M := M)
-      (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr hT₂)))
-    (hS : IsSolutionOn S) {s : ℝ} (hs : s ∈ Icc (-T) 0) (hsk : -T₂ < s)
+    (S : SolutionFamily (I := ThreeModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr hT₂))) {s : ℝ} (hs : s ∈ Icc (-T) 0) (hsk : -T₂ < s)
     (x : M) (u : TangentSpace ThreeModel x) (b : ℝ → ℝ)
-    (hb : ∀ q ∈ Ioo s 0, curvatureOperatorLowerBoundAt (S.base.metric q) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric q) x) (b q))
+    (hb : ∀ q ∈ Ioo s 0, curvatureOperatorLowerBoundAt (S.metric q) x
+      (metricAlgebraicCurvatureTensorAt (S.metric q) x) (b q))
     (hble : ∀ q ∈ Ioo s 0, b q ≤ 1 / (2 * T)) :
-    (S.base.metric 0).inner x u u ≤ Real.exp 2 * (S.base.metric s).inner x u u := by
-  have hRic : ∀ q ∈ Ioo s 0, -(1 / T) * (S.base.metric q).inner x u u ≤
+    (S.metric 0).inner x u u ≤ Real.exp 2 * (S.metric s).inner x u u := by
+  have hRic : ∀ q ∈ Ioo s 0, -(1 / T) * (S.metric q).inner x u u ≤
       S.ricciAt q x (vec2 u u) := by
     intro q hq
     have hric := neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt
-      (S.base.metric q) x (hb q hq) u
+      (S.metric q) x (hb q hq) u
     have hle := hble q hq
-    have hn0 := metric_inner_self_nonneg (S.base.metric q) x u
+    have hn0 := metric_inner_self_nonneg (S.metric q) x u
     have hδeq : 2 * (1 / (2 * T)) = 1 / T := by field_simp
-    change -(1 / T) * (S.base.metric q).inner x u u ≤
-      metricRicciAt (S.base.metric q) x (vec2 u u)
-    have hmono : -(1 / T) * (S.base.metric q).inner x u u ≤
-        -(2 * b q) * (S.base.metric q).inner x u u := by
+    change -(1 / T) * (S.metric q).inner x u u ≤
+      metricRicciAt (S.metric q) x (vec2 u u)
+    have hmono : -(1 / T) * (S.metric q).inner x u u ≤
+        -(2 * b q) * (S.metric q).inner x u u := by
       rw [← hδeq]
       exact mul_le_mul_of_nonneg_right (by linarith only [hle]) hn0
     exact hmono.trans hric
@@ -130,9 +129,8 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -194,8 +192,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -204,8 +201,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   ∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) (κ / 250) ρ' := by
+                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ' := by
   intro X
   have hθ (k : ℕ) : 0 < 2 * ((k + 2 : ℕ) : ℝ) := by positivity
   choose K hK0 hKev using fun k : ℕ => htraced ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
@@ -220,7 +216,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
         (2 * ((k + 2 : ℕ) : ℝ) / R n) (K k * R n)
     · obtain ⟨Wk, g, hg⟩ :=
         ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion (H n) (t n) (y n) (hR n)
-          (hθ k) htr
+          htr
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
@@ -255,10 +251,9 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     intro k
     filter_upwards [hsurv k] with n hn
     exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only)).trans (hsubW k n hn)
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
@@ -427,10 +422,9 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
       have := hs.1
       push_cast at this ⊢
       linarith only [this]
-    let S : SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
-      { base.metric := h k n }
-    have hS : IsSolutionOn S :=
+    let S : SolutionFamily (I := ThreeModel) (M := W k n) :=
+      { metric := h k n }
+    have hS : IsSolutionOn S (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
       hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
         (by push_cast; linarith only [show (0 : ℝ) ≤ (k : ℝ) from Nat.cast_nonneg _])
     refine metric_inner_le_exp_two_of_pinching_le hk1 (Nat.cast_nonneg _) S hS hs hsk x u

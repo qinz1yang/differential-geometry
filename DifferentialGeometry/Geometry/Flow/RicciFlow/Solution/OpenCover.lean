@@ -22,9 +22,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem isSolutionOn_of_open_cover
     {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
     {ι : Type*} (U : ι → Opens M) (hcover : ∀ x : M, ∃ i, x ∈ U i)
-    (hg : ∀ i, IsSolutionOn ({ base.metric := fun t => (g t).restrictOpen (U i) } :
-      SolutionOn (I := I) (M := U i) D)) :
-    IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M) D) := by
+    (hg : ∀ i, IsSolutionOn ({ metric := fun t => (g t).restrictOpen (U i) } :
+      SolutionFamily (I := I) (M := U i)) D) :
+    IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) D := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply isSolutionOn_of_reg g (MetricFamilySmoothOn.of_open_cover U hcover
     (fun i => (hg i).smoothMetric))
@@ -81,12 +81,12 @@ theorem exists_solution_of_compatible_open_cover
     {D : RealTimeInterval} {ι : Type*} (U : ι → Opens M)
     (hcover : ∀ x : M, ∃ i, x ∈ U i)
     (g : ∀ i, ℝ → SmoothRiemannianMetric I (U i))
-    (hg : ∀ i, IsSolutionOn ({ base.metric := g i } : SolutionOn (I := I) (M := U i) D))
+    (hg : ∀ i, IsSolutionOn ({ metric := g i } : SolutionFamily (I := I) (M := U i)) D)
     (hcompat : ∀ i j t, t ∈ D.carrier →
       (g i t).restrictOpenOfSubset (inf_le_left : U i ⊓ U j ≤ U i) =
         (g j t).restrictOpenOfSubset (inf_le_right : U i ⊓ U j ≤ U j)) :
     ∃ G : ℝ → SmoothRiemannianMetric I M,
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M) D) ∧
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) D ∧
       ∀ i t, t ∈ D.carrier → (G t).restrictOpen (U i) = g i t := by
   obtain ⟨G, hG⟩ := DifferentialGeometry.Geometry.Metric.exists_metric_family_of_compatible_open_covers U
     (fun _ => D.carrier) D.carrier ⟨D.initial, D.initial_mem⟩ g

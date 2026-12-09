@@ -34,10 +34,10 @@ open DifferentialGeometry.Geometry.Curvature
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps δ t : ℝ} {x : M}
 
-theorem StrongNeck.scalar_upper_bound_neckBuffer (nk : StrongNeck S eps x t)
+theorem StrongNeck.scalar_upper_bound_neckBuffer (nk : StrongNeck S D eps x t)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (z : neckBuffer δ) :
     S.scalar t (nk.map z.val) ≤ (1 + 4323 * eps) * S.scalar t x := by
   obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
@@ -53,24 +53,24 @@ theorem StrongNeck.scalar_upper_bound_neckBuffer (nk : StrongNeck S eps x t)
     linarith [nk.eps_small]
   have hceil : 2 ≤ Nat.ceil eps⁻¹ := by
     exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
-  have hclose : C.metricCloseOn (S.base.metric t) eps Set.univ := by
+  have hclose : C.metricCloseOn (S.metric t) eps Set.univ := by
     intro y _ j hj
     change metricDerivNorm j
       (Diffeomorph.pullbackMetricCross
-        (scaleMetric (S.scalar t x) nk.Q_pos ((S.base.metric t).restrictOpen V)) Φ)
+        (scaleMetric (S.scalar t x) nk.Q_pos ((S.metric t).restrictOpen V)) Φ)
       _ _ y ≤ eps
     rw [Diffeomorph.pullbackMetricCross_scaleMetric,
       ← roundCylinderMetric_eq_geometry]
     exact hbound j (hj.trans hceil) y
-  have hscalar := C.scalar_comparison_of_metricCloseOn (S.base.metric t) eps
+  have hscalar := C.scalar_comparison_of_metricCloseOn (S.metric t) eps
     (by linarith [nk.eps_small]) hclose (Φ z : M)
     ⟨Φ z, ⟨z, Set.mem_univ _, rfl⟩, rfl⟩
   have hu := (abs_le.mp hscalar).2
-  change metricScalarAt (S.base.metric t) (Φ z : M) / S.scalar t x - 1 ≤
+  change metricScalarAt (S.metric t) (Φ z : M) / S.scalar t x - 1 ≤
     4323 * eps at hu
   rw [hmap] at hu
   apply (div_le_iff₀ nk.Q_pos).mp
-  change metricScalarAt (S.base.metric t) (nk.map z.val) / S.scalar t x ≤ _
+  change metricScalarAt (S.metric t) (nk.map z.val) / S.scalar t x ≤ _
   linarith
 
 end Scalar
@@ -81,7 +81,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound
     (G : P.IncomingSlab a s) {eps δ t : ℝ} {x : G.terminalRegularOpen}
-    (nk : SpatialNeck (G.flow.base.metric t) eps x.val) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
+    (nk : SpatialNeck (G.flow.metric t) eps x.val) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hregular : ∀ z : neckBuffer δ, nk.map z.val ∈ G.terminalRegularRegion) :
     ∃ (V : TopologicalSpace.Opens G.terminalRegularOpen)
       (Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V),
@@ -90,7 +90,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_ne
         metricDerivNorm j
           (DifferentialGeometry.scaleMetric (G.flow.scalar t x.val) nk.Q_pos
             (Diffeomorph.pullbackMetricCross
-              (((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ))
+              (((G.flow.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
   obtain ⟨W, Ψ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
@@ -111,8 +111,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_ne
     rw [← h₁, ← h₂]
     exact h₃
   have hmetric : Diffeomorph.pullbackMetricCross
-      (((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ =
-      Diffeomorph.pullbackMetricCross ((G.flow.base.metric t).restrictOpen W) Ψ := by
+      (((G.flow.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ =
+      Diffeomorph.pullbackMetricCross ((G.flow.metric t).restrictOpen W) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     simp only [Diffeomorph.pullbackMetricCross_inner,
@@ -124,7 +124,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_ne
 
 theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
     (G : P.IncomingSlab a s) {eps δ t : ℝ} {x : G.terminalRegularOpen}
-    (nk : StrongNeck G.flow eps x.val t) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
+    (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hregular : ∀ z : neckBuffer δ, nk.map z.val ∈ G.terminalRegularRegion) :
     ∃ (V : TopologicalSpace.Opens G.terminalRegularOpen)
       (Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, ThreeSpaceModel⟯ V),
@@ -133,7 +133,7 @@ theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
         metricDerivNorm j
           (scaleMetric (G.flow.scalar t x.val) nk.Q_pos
             (Diffeomorph.pullbackMetricCross
-              (((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ))
+              (((G.flow.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
   exact DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound G nk.toSpatialNeck hfit hregular
@@ -166,7 +166,7 @@ theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_differe
       (Φ n x).1 ∈ K)
     (gRef : SmoothRiemannianMetric I X) (p : ℕ) :
     let gSource := fun n => Diffeomorph.pullbackMetricCross
-      (((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
+      (((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
       (Φ n)
     (∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j ≤ p,
       metricDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n))
@@ -185,7 +185,7 @@ theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_differe
   let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
   let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+    fun n => (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by
@@ -224,7 +224,7 @@ theorem TerminalLimitMetric.eventually_scalar_normalized_pullback_difference
       (Φ n x).1 ∈ K)
     (gRef : SmoothRiemannianMetric I X) (p : ℕ) :
     let gSource := fun n => Diffeomorph.pullbackMetricCross
-      (((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
+      (((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
       (Φ n)
     (∀ᶠ n in atTop, ∀ x ∈ U n, ∀ j ≤ p,
       metricDerivNorm j (scaleMetric (Q n) (hQ n) (gSource n))
@@ -263,7 +263,7 @@ private theorem scalar_difference_tendsto_zero
 private theorem center_mem_compact
     {τ : ℕ → ℝ} (x : ℕ → G.terminalRegularOpen)
     {eps δ : ℝ} (hδ : 0 < δ)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n).val)
+    (neck : ∀ n, SpatialNeck (G.flow.metric (τ n)) eps (x n).val)
     {K : Set G.terminalRegularOpen}
     (hcapture : ∀ᶠ n in atTop, ∀ z ∈ neckClosedTest δ,
       (neck n).map z.1 ∈ Subtype.val '' K) :
@@ -284,7 +284,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
     (x : ℕ → G.terminalRegularOpen) (hx : ∀ n, 0 < metricScalarAt L.metric (x n))
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n).1)
+    (neck : ∀ n, SpatialNeck (G.flow.metric (τ n)) eps (x n).1)
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -302,7 +302,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
   choose V Φ hmap hsource using hcharts
   let gC := Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)
   let gSource := fun n => Diffeomorph.pullbackMetricCross
-    (((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
+    (((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
     (Φ n)
   let Q := fun n => G.flow.scalar (τ n) (x n).1
   have hQ : ∀ n, 0 < Q n := fun n => (neck n).Q_pos
@@ -389,7 +389,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_strongNecks
     (x : ℕ → G.terminalRegularOpen) (hx : ∀ n, 0 < metricScalarAt L.metric (x n))
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow eps (x n).1 (τ n))
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps (x n).1 (τ n))
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -409,7 +409,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps x.1)
+    (neck : ∀ n, SpatialNeck (G.flow.metric (τ n)) eps x.1)
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -434,7 +434,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_strongNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow eps x.1 (τ n))
+    (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -457,7 +457,7 @@ private theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks_of
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (neck : ∀ n, SpatialNeck
-      (G.flow.base.metric (τ n)) eps x.1) :
+      (G.flow.metric (τ n)) eps x.1) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).1 = (neck n).map z.1 := by
@@ -522,7 +522,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks_of_scalar_
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (neck : ∀ n, SpatialNeck
-      (G.flow.base.metric (τ n)) eps x.1) :
+      (G.flow.metric (τ n)) eps x.1) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).1 = (neck n).map z.1 := by
@@ -543,7 +543,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_strongNecks_of_scalar_c
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
-      G.flow eps x.1 (τ n)) :
+      G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).1 = (neck n).map z.1 := by
@@ -555,14 +555,14 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_neighborhoods
     {q epsCanonical C1 C2 : ℝ} (hq : 0 < q)
     (hcanonical : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       Nonempty (Perelman.CanonicalNeighborhood.CanonicalWitness
-        G.flow epsCanonical C1 C2 y t))
+        G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 y t))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
     (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
-      G.flow eps x.1 (τ n)) :
+      G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).1 = (neck n).map z.1 := by
@@ -583,7 +583,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
     (x : ℕ → P.Carrier)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n))
+    (neck : ∀ n, SpatialNeck (G.flow.metric (τ n)) eps (x n))
     {qmin qmax : ℝ} (hqmin : 0 < qmin)
     (hrange : ∀ᶠ n in atTop,
       qmin ≤ G.flow.scalar (τ n) (x n) ∧ G.flow.scalar (τ n) (x n) ≤ qmax) :
@@ -633,7 +633,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
   have hxpos (n : ℕ) : 0 < metricScalarAt L.metric (x' n) := by
     have hlo := (hn₀ (n+n₀) (by omega)).2.1.1
     have hdiff := abs_lt.mp ((hn₀ (n+n₀) (by omega)).2.2 (x' n) (hxK n))
-    change qmin ≤ metricScalarAt (G.flow.base.metric (τ (n+n₀))) (x' n).val at hlo
+    change qmin ≤ metricScalarAt (G.flow.metric (τ (n+n₀))) (x' n).val at hlo
     linarith [hdiff.2]
   have hregular (n : ℕ) (z : neckBuffer δ) :
       (neck (n+n₀)).map z.val ∈ G.terminalRegularRegion :=

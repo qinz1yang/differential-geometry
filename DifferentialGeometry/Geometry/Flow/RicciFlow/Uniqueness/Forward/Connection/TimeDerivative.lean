@@ -222,15 +222,14 @@ variable {Idx : Type*} {u : Set M}
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffel_symbol_in_frame_eq_solution_metric_connection
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (s : Real) (x : M) (i j k : Idx) :
     DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection s) frame hframe x i j k =
+        (S.connection s) frame hframe x i j k =
       DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (metricCov (I := I) (S.base.metric s)) frame hframe x i j k := rfl
+        (metricCov (I := I) (S.metric s)) frame hframe x i j k := rfl
 
 end SolutionBridge
 

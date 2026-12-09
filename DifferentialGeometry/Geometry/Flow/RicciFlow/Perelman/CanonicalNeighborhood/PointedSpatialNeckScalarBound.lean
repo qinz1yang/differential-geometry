@@ -120,7 +120,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_le_of_eventually_comparable_spatialNeck
     {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
@@ -181,14 +181,14 @@ theorem NormalizedSequence.metricScalarAt_le_of_eventually_canonicalWitness_neck
     (hconn : PreconnectedSpace P.limit.M)
     {eta A B C1 C2 : ℝ}
     (hbound : ∀ rho : ℝ, 0 ≤ rho → ∀ᶠ i in atTop,
-      ∀ v ∈ riemannianClosedBallOf ((X.term (P.subseq i)).S.base.metric 0)
+      ∀ v ∈ riemannianClosedBallOf ((X.term (P.subseq i)).S.metric 0)
         (X.term (P.subseq i)).basepoint rho,
-        Geometry.Neck.SpatialNeck ((X.term (P.subseq i)).S.base.metric 0) eta v →
+        Geometry.Neck.SpatialNeck ((X.term (P.subseq i)).S.metric 0) eta v →
           (X.term (P.subseq i)).S.scalar 0 v ≤ B)
     (hcenters : ∀ x : P.limit.M, A < metricScalarAt P.limit.metric x → ∀ᶠ i in atTop,
-      ∃ beta : ℝ, ∃ W : CanonicalWitness (X.term (P.subseq i)).S beta C1 C2
+      ∃ beta : ℝ, ∃ W : CanonicalWitness (X.term (P.subseq i)).S (X.interval (P.subseq i)) beta C1 C2
           (P.maps.map i x) 0,
-        ∃ v ∈ W.domain.carrier, Nonempty (StrongNeck (X.term (P.subseq i)).S eta v 0)) :
+        ∃ v ∈ W.domain.carrier, Nonempty (StrongNeck (X.term (P.subseq i)).S (X.interval (P.subseq i)) eta v 0)) :
     ∀ x : P.limit.M, metricScalarAt P.limit.metric x ≤ max (max A 2) (C2 * B) := by
   by_cases hex : ∃ x : P.limit.M, A < metricScalarAt P.limit.metric x
   · obtain ⟨x0, hx0⟩ := hex

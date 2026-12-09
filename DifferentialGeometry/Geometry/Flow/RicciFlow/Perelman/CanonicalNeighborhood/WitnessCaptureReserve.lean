@@ -43,18 +43,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.exists_source_capture_reserve
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t) :
     ∃ eta : ℝ, 0 < eta ∧
       riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x
         (modelRadius eps - 1 + eta) ⊆
           W.embedding '' riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-            (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
+            (W.model.S.metric 0) W.model.basepoint (modelRadius eps) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -69,14 +69,14 @@ theorem WindowedModelWitness.exists_source_capture_reserve
   let eta := (R / L - (R - 1)) / 2
   have heta : 0 < eta := by dsimp only [eta]; linarith
   have hr : R - 1 + eta < R / L := by dsimp only [eta]; linarith
-  have hsource : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+  have hsource : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint R ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
   have htime : (0 : ℝ) ∈ Icc (-modelDepth eps) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      (W.model.S.base.metric 0).inner y v v ≤
+      (W.model.S.metric 0).inner y v v ≤
         L ^ 2 * (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner
           (W.embedding y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y v) := by
@@ -88,12 +88,12 @@ theorem WindowedModelWitness.exists_source_capture_reserve
       rw [inv_pow, Real.sq_sqrt (by linarith [W.eps_lt_one])]
       exact inv_mul_cancel₀ (by linarith [W.eps_lt_one])
     calc
-      _ = L ^ 2 * ((1 - eps) * (W.model.S.base.metric 0).inner y v v) := by
+      _ = L ^ 2 * ((1 - eps) * (W.model.S.metric 0).inner y v v) := by
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hc (sq_nonneg L)
   refine ⟨eta, heta, ?_⟩
   have hcapture := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
-    (W.model.S.base.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
+    (W.model.S.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
     W.embedding W.model.basepoint hR hL hr
     (RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint R)
     hsource hlower

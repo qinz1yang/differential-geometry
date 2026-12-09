@@ -26,9 +26,9 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S eps depth x t) :
-    Geometry.Neck.SpatialNeck (S.base.metric t) eps x := by
+def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S D eps depth x t) :
+    Geometry.Neck.SpatialNeck (S.metric t) eps x := by
   let C := nk.comparison.singleton
     (show (0 : ℝ) ∈ Set.Icc (-depth) 0 from ⟨by linarith [nk.depth_pos], le_rfl⟩)
   refine {
@@ -49,7 +49,7 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := Top
       equivalence := ?_
       close := ?_ } }
   · intro s y hy v
-    have hscale : S.scalar t x = metricScalarAt (S.base.metric t) x := rfl
+    have hscale : S.scalar t x = metricScalarAt (S.metric t) x := rfl
     simpa only [rescaledMetric, parabolicTime_zero, hscale] using C.pullback_eq 0 y hy v
   · intro s y v
     exact C.jet_zero 0 y v
@@ -67,8 +67,8 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := Top
     exact C.close a b hab 0 (by simp) y hy
 
 theorem TruncatedNeck.toSpatialNeck_map {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
-    (nk : TruncatedNeck S eps depth x t) : nk.toSpatialNeck.map = nk.map :=
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps depth : ℝ} {x : M} {t : ℝ}
+    (nk : TruncatedNeck S D eps depth x t) : nk.toSpatialNeck.map = nk.map :=
   rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -85,12 +85,12 @@ namespace ObservedHistory
 theorem nonempty_spatialNeck_of_historyStrongNeck (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ}
     {y : (H.stage k).Carrier} {t : ℝ} (h : H.HistoryStrongNeck k G eps y t)
-    (ht : H.time k ≤ t) : Nonempty (Geometry.Neck.SpatialNeck (G.flow.base.metric t) eps y) := by
+    (ht : H.time k ≤ t) : Nonempty (Geometry.Neck.SpatialNeck (G.flow.metric t) eps y) := by
   obtain ⟨first, hle, hts, gflow, -, -, hG, -, z, hz, ⟨nk⟩⟩ := h
   have hts' : t < s := (nk.time_domain
     ⟨sub_le_self _ (mul_nonneg nk.depth_pos.le (inv_nonneg.mpr nk.Q_pos.le)), le_rfl⟩).2
   have hmetric : gflow t =
-      (G.flow.base.metric t).restrictOpen (H.backwardSurvivorDomain first k hle) :=
+      (G.flow.metric t).restrictOpen (H.backwardSurvivorDomain first k hle) :=
     hG t ⟨ht, hts'⟩
   let sn : Geometry.Neck.SpatialNeck (gflow t) eps z := nk.toSpatialNeck
   subst hz
@@ -151,7 +151,7 @@ theorem eventually_forall_historyStrongNeck_of_subset_hornHalfRange :
     intro x hx
     have hc := abs_lt.mp (ht x hx)
     have hmx : metricScalarAt L.metric m ≤ metricScalarAt L.metric x := hmin hx
-    change qcan < metricScalarAt (G.flow.base.metric t) x.val
+    change qcan < metricScalarAt (G.flow.metric t) x.val
     linarith [hc.1]
   filter_upwards [hev, hhigh, Ioo_mem_nhdsLT G.lt] with t ht hqt hts
   intro x hx

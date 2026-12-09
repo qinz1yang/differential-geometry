@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i m : ℕ) : ∃ C : ℝ, ∀ y : (X.term i).M,
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
   have : IsManifold Topology.Manifold.ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨K0, hK0⟩ := X.source_bound i
   let T := X.depth i
@@ -43,12 +43,12 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     intro t ht
     exact ⟨lt_of_le_of_lt (neg_le_neg hT2) ht.1, ht.2⟩
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term i).S.base.metric (-(T / 2))) :=
+      ((X.term i).S.metric (-(T / 2))) :=
     ⟨X.complete i (-(T / 2)) (hcarrier ⟨by linarith only [hT], by linarith only [hT]⟩)⟩
   have hrm : ∀ t ∈ Icc (-T) 0, ∀ y : (X.term i).M,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K ^ 2 := by
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
     intro t ht y
-    have hbound : curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K0 :=
+    have hbound : curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K0 :=
       hK0 t (hcarrier ht) y
     have hK0le : K0 ≤ K := le_max_left _ _
     have hKone : 1 ≤ K := le_max_right _ _
@@ -62,7 +62,7 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
   exact curvDerivNorm_le_on_terminal_ball_of_curvature_bound (X.term i).S (X.term i).isSolution
     (by simp [ThreeSpace]) hT one_pos hK hcarrier hregular hcomplete y
     (fun t ht z _ => hrm t ht z) m 0 ⟨by linarith only [hT], le_rfl⟩ y (by
-      change riemannianEDistOf ((X.term i).S.base.metric 0) y y ≤ ENNReal.ofReal (1 / 2)
+      change riemannianEDistOf ((X.term i).S.metric 0) y y ≤ ENNReal.ofReal (1 / 2)
       rw [riemannianEDistOf_self]
       exact bot_le)
 

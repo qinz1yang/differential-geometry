@@ -35,10 +35,10 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 private theorem lSourceGram_eq_gramMatrixAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     lSourceGram S T x =
       DifferentialGeometry.TensorMetric.gramMatrixAt
-        (I := I) (M := M) (S.base.metric T) x := by
+        (I := I) (M := M) (S.metric T) x := by
   ext i j
   simp only [lSourceGram, Matrix.of_apply,
     DifferentialGeometry.TensorMetric.gramMatrixAt_apply,
@@ -49,22 +49,22 @@ private theorem lSourceGram_eq_gramMatrixAt
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGram_posDef
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     (lSourceGram S T x).PosDef := by
   rw [lSourceGram_eq_gramMatrixAt S T x]
   exact DifferentialGeometry.TensorMetric.gramMatrixAt_posDef
-    (I := I) (M := M) (S.base.metric T) x
+    (I := I) (M := M) (S.metric T) x
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGram_quadraticForm
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (Z : E) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
     inner Real (toEuclidean Z)
         (Matrix.toEuclideanCLM (n := Fin (Module.finrank Real E))
           (𝕜 := Real) (lSourceGram S T x) (toEuclidean Z)) =
-      (S.base.metric T).inner x Z Z := by
+      (S.metric T).inner x Z Z := by
   have hgram : lSourceGram S T x =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric T) x x := by
+      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric T) x x := by
     ext i j
     simp only [lSourceGram, Matrix.of_apply,
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
@@ -79,10 +79,10 @@ theorem lSourceGram_quadraticForm
   rw [hgram, Matrix.inner_toEuclideanCLM]
   conv_rhs => rw [← hS]
   exact (DifferentialGeometry.Geometry.Metric.inner_symmL_self_eq_dotProduct_chartGramMatrix
-    (I := I) (M := M) (S.base.metric T) x Z).symm
+    (I := I) (M := M) (S.metric T) x Z).symm
 
 noncomputable def lSourceGaussian
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (Z : E) : Real :=
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) : Real :=
   ((Real.pi : Real) ^
       ((Module.finrank Real E : Real) / 2))⁻¹ *
     lSourceDensity S T x *
@@ -93,18 +93,18 @@ noncomputable def lSourceGaussian
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_eq_metric_norm
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (Z : E) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (Z : E) :
     lSourceGaussian S T x Z =
       ((Real.pi : Real) ^
           ((Module.finrank Real E : Real) / 2))⁻¹ *
         lSourceDensity S T x *
-        Real.exp (-(S.base.metric T).inner x Z Z) := by
+        Real.exp (-(S.metric T).inner x Z Z) := by
   rw [lSourceGaussian, lSourceGram_quadraticForm]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_mass
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     ∫⁻ Z : E, ENNReal.ofReal (lSourceGaussian S T x Z)
       ∂(modelHaar (E := E)) = 1 := by
   classical

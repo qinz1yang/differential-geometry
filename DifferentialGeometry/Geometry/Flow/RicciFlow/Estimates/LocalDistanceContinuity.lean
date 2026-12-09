@@ -43,25 +43,25 @@ private theorem min_restrictOpen_edist_eq
       min_eq_right hlow]
 
 theorem continuousOn_min_edist_of_compact_protected_domain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (V : Opens M) (C : Set M) (hC : IsCompact C)
     (hVC : (V : Set M) ⊆ C) (p : V) (R : ℝ)
-    (hball : ∀ t ∈ Icc a b, riemannianBallOf (S.base.metric t) p.val R ⊆ V) :
+    (hball : ∀ t ∈ Icc a b, riemannianBallOf (S.metric t) p.val R ⊆ V) :
     ContinuousOn (fun q : ℝ × M =>
-      min (riemannianEDistOf (S.base.metric q.1) p.val q.2) (ENNReal.ofReal R))
+      min (riemannianEDistOf (S.metric q.1) p.val q.2) (ENNReal.ofReal R))
       (Icc a b ×ˢ (univ : Set M)) := by
   obtain ⟨K, hK⟩ := (isCompact_Icc.prod hC).bddAbove_image
     (hS.continuousOn_rmNormSq.mono (fun q hq => ⟨hcarrier hq.1, mem_univ q.2⟩))
   let c : ℝ := (Module.finrank ℝ E : ℝ)^2 * Real.sqrt K
   have hc : 0 ≤ c := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   have hlocal (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : V) :
-      riemannianEDistOf ((S.base.metric s).restrictOpen V) p x ≤
+      riemannianEDistOf ((S.metric s).restrictOpen V) p x ≤
         ENNReal.ofReal (Real.exp (c * |s-t|)) *
-          riemannianEDistOf ((S.base.metric t).restrictOpen V) p x := by
-    have hh := edistOf_le_of_quad ((S.base.metric t).restrictOpen V)
-      ((S.base.metric s).restrictOpen V) (Real.exp_pos _)
+          riemannianEDistOf ((S.metric t).restrictOpen V) p x := by
+    have hh := edistOf_le_of_quad ((S.metric t).restrictOpen V)
+      ((S.metric s).restrictOpen V) (Real.exp_pos _)
       (fun z w => (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular z.val
         (fun v hv => hK ⟨(v, z.val), ⟨hv, hVC z.property⟩, rfl⟩) hs ht w).2) p x
     rw [← Real.exp_half] at hh
@@ -70,7 +70,7 @@ theorem continuousOn_min_edist_of_compact_protected_domain
       ring
     simpa only [he] using hh
   let d : ℝ → M → ℝ≥0∞ := fun t x =>
-    min (riemannianEDistOf (S.base.metric t) p.val x) (ENNReal.ofReal R)
+    min (riemannianEDistOf (S.metric t) p.val x) (ENNReal.ofReal R)
   have hupper (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : M) :
       d s x ≤ ENNReal.ofReal (Real.exp (c*|s-t|)) * d t x := by
     have hA : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Real.exp (c*|s-t|)) := by
@@ -78,28 +78,28 @@ theorem continuousOn_min_edist_of_compact_protected_domain
         ENNReal.ofReal_le_ofReal (Real.one_le_exp (mul_nonneg hc (abs_nonneg _)))
     by_cases hx : x ∈ V
     · let z : V := ⟨x, hx⟩
-      have hs' := min_restrictOpen_edist_eq (S.base.metric s) V p z R (hball s hs)
-      have ht' := min_restrictOpen_edist_eq (S.base.metric t) V p z R (hball t ht)
+      have hs' := min_restrictOpen_edist_eq (S.metric s) V p z R (hball s hs)
+      have ht' := min_restrictOpen_edist_eq (S.metric t) V p z R (hball t ht)
       have hmin :
-          min (riemannianEDistOf ((S.base.metric s).restrictOpen V) p z)
+          min (riemannianEDistOf ((S.metric s).restrictOpen V) p z)
               (ENNReal.ofReal R) ≤
             ENNReal.ofReal (Real.exp (c*|s-t|)) *
-              min (riemannianEDistOf ((S.base.metric t).restrictOpen V) p z)
+              min (riemannianEDistOf ((S.metric t).restrictOpen V) p z)
                 (ENNReal.ofReal R) := by
-        by_cases he : riemannianEDistOf ((S.base.metric t).restrictOpen V) p z ≤
+        by_cases he : riemannianEDistOf ((S.metric t).restrictOpen V) p z ≤
             ENNReal.ofReal R
         · rw [min_eq_left he]
           exact (min_le_left _ _).trans (hlocal s t hs ht z)
         · rw [min_eq_right (le_of_not_ge he)]
           exact (min_le_right _ _).trans (by
             simpa only [one_mul] using mul_le_mul' hA (le_refl (ENNReal.ofReal R)))
-      change min (riemannianEDistOf (S.base.metric s) p.val z.val) (ENNReal.ofReal R) ≤
+      change min (riemannianEDistOf (S.metric s) p.val z.val) (ENNReal.ofReal R) ≤
         ENNReal.ofReal (Real.exp (c*|s-t|)) *
-          min (riemannianEDistOf (S.base.metric t) p.val z.val) (ENNReal.ofReal R)
+          min (riemannianEDistOf (S.metric t) p.val z.val) (ENNReal.ofReal R)
       rw [← hs', ← ht']
       exact hmin
     · have hlarge (v : ℝ) (hv : v ∈ Icc a b) :
-          ENNReal.ofReal R ≤ riemannianEDistOf (S.base.metric v) p.val x := by
+          ENNReal.ofReal R ≤ riemannianEDistOf (S.metric v) p.val x := by
         apply le_of_not_gt
         intro hh
         exact hx (hball v hv hh)
@@ -107,21 +107,21 @@ theorem continuousOn_min_edist_of_compact_protected_domain
       rw [min_eq_right (hlarge s hs), min_eq_right (hlarge t ht)]
       simpa only [one_mul] using mul_le_mul' hA (le_refl (ENNReal.ofReal R))
   apply continuousOn_min_riemannianEDist_of_uniform_equiv
-    (g := S.base.metric) (p := p.val) (c := c)
+    (g := S.metric) (p := p.val) (c := c)
   · intro s hs t ht x
     simpa only [d, abs_sub_comm t s] using hupper t s ht hs x
   · intro s hs t ht x
     simpa only [d] using hupper s t hs ht x
 
 theorem continuousOn_min_edist_toReal_of_compact_protected_domain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (V : Opens M) (C : Set M) (hC : IsCompact C)
     (hVC : (V : Set M) ⊆ C) (p : V) (R : ℝ)
-    (hball : ∀ t ∈ Icc a b, riemannianBallOf (S.base.metric t) p.val R ⊆ V) :
+    (hball : ∀ t ∈ Icc a b, riemannianBallOf (S.metric t) p.val R ⊆ V) :
     ContinuousOn (fun q : ℝ × M =>
-      (min (riemannianEDistOf (S.base.metric q.1) p.val q.2) (ENNReal.ofReal R)).toReal)
+      (min (riemannianEDistOf (S.metric q.1) p.val q.2) (ENNReal.ofReal R)).toReal)
       (Icc a b ×ˢ (univ : Set M)) := by
   apply ENNReal.continuousOn_toReal.comp'
     (continuousOn_min_edist_of_compact_protected_domain S hS hcarrier hregular V C hC hVC p R hball)

@@ -37,7 +37,7 @@ theorem exists_lCost_base_time_bound_of_ancient
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   obtain ⟨B, hB⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   let K := |B| + 1
   have hK : 0 < K := by dsimp only [K]; positivity
@@ -49,7 +49,7 @@ theorem exists_lCost_base_time_bound_of_ancient
       F.S F.isSolution hF.carrier_eq hF.regular_eq hK
       (fun t ht => ⟨hF.complete t ht⟩) (fun t ht x => (hB t ht x).trans hBK)
   have hmetric (x : F.M) (v : TangentSpace I x) :
-      AntitoneOn (fun t => (F.S.base.metric t).inner x v v) (Iic 0) :=
+      AntitoneOn (fun t => (F.S.metric t).inner x v v) (Iic 0) :=
     ancientModel_metric_inner_antitoneOn F hF x v
   obtain ⟨Bscalar, hBscalar⟩ := hF.globalScalarBound
   refine ⟨C, hC, ?_⟩

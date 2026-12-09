@@ -82,29 +82,29 @@ local instance terminalRankFrontierSemilocallySimplyConnected :
 
 noncomputable abbrev terminalCurvatureEndomorphismAt (x : F.M) :
     (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) →L[ℝ] (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric 0) x
-    ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+  curvatureOperatorEndomorphismAt (I := I) (F.S.metric 0) x
+    ⟨metricRm04At (I := I) (F.S.metric 0) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
 
 noncomputable abbrev terminalCurvatureImageAt (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-    ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+  curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+    ⟨metricRm04At (I := I) (F.S.metric 0) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
 
 noncomputable abbrev terminalCurvatureKernelAt (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorKernelAt (I := I) (F.S.base.metric 0) x
-    ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+  curvatureOperatorKernelAt (I := I) (F.S.metric 0) x
+    ⟨metricRm04At (I := I) (F.S.metric 0) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
 
 noncomputable abbrev terminalCurvatureRankAt (x : F.M) : ℕ :=
   Module.finrank ℝ (terminalCurvatureImageAt (I := I) F x)
 
 noncomputable abbrev terminalSliceCurvatureRankAt (t : ℝ) (x : F.M) : ℕ :=
-  Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.family.metric t) x
-    ⟨metricRm04At (I := I) (F.S.family.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.family.metric t) x⟩)
+  Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric t) x
+    ⟨metricRm04At (I := I) (F.S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric t) x⟩)
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_le_three (hdim : Module.finrank ℝ E = 3) (x : F.M) :
@@ -121,7 +121,7 @@ omit [I.Boundaryless] in
 theorem terminalCurvatureTensorAt_mem_nonnegativeCone {kappa : ℝ}
     (hK : KLim (I := I) kappa F) :
     ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
   intro x
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
@@ -164,21 +164,21 @@ theorem terminalCurvatureRankAt_ne_two_of_kernelAnnihilation
           (terminalCurvatureEndomorphismAt (I := I) F x).toLinearMap a = 0) :
     ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2 := by
   have hcone : ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
     terminalCurvatureTensorAt_mem_nonnegativeCone F hK
   intro x htwo
   have hne := DimensionThree.curvatureOperatorImageAt_finrank_ne_two
-    (I := I) hdim (F.S.base.metric 0) x
-    ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+    (I := I) hdim (F.S.metric 0) x
+    ⟨metricRm04At (I := I) (F.S.metric 0) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
     (fun a => DimensionThree.curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
-      hdim (F.S.base.metric 0) x _ (hcone x) a)
+      hdim (F.S.metric 0) x _ (hcone x) a)
     (fun a ha => hnull x a (by simpa only [terminalCurvatureEndomorphismAt] using ha))
   exact hne (by
-    show Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-      ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) = 2
+    show Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+      ⟨metricRm04At (I := I) (F.S.metric 0) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 2
     exact htwo)
 
 omit [I.Boundaryless] in
@@ -201,12 +201,12 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank
     (h0 : (0 : ℝ) ∈ Set.Ioo a b) (q : ℕ)
     (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
       terminalSliceCurvatureRankAt (I := I) F r x = q) :
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x) := by
   have hR : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
-      (⟨metricRm04At (I := I) (F.S.base.metric r) x,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric r) x⟩ :
+          (I := I) (F.S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
@@ -218,13 +218,12 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   have hR' : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
-      (⟨metricRm04At (I := I) (F.S.family.metric r) x,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.family.metric r) x⟩ :
+          (I := I) (F.S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
-    rw [SolutionOn.family_metric F.S]
     exact hR r hr x
   have hpar := DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
     (I := I) (M := F.M) F.S F.isSolution hdim (a := a) (b := b) (t := 0) h0 hreg hR' q
@@ -236,9 +235,9 @@ theorem rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
     (hdim : Module.finrank ℝ E = 3) (y : F.M)
     (hzero : terminalCurvatureRankAt (I := I) F y = 0) :
     F.rmNormSq (I := I) 0 y = 0 := by
-  have himg : curvatureOperatorImageAt (I := I) (F.S.base.metric 0) y
-      ⟨metricRm04At (I := I) (F.S.base.metric 0) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) y⟩ = ⊥ :=
+  have himg : curvatureOperatorImageAt (I := I) (F.S.metric 0) y
+      ⟨metricRm04At (I := I) (F.S.metric 0) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) y⟩ = ⊥ :=
     Submodule.finrank_eq_zero.mp hzero
   have hbot : (terminalCurvatureEndomorphismAt (I := I) F y).range = ⊥ := by
     rw [← curvatureOperatorImageAt_eq_range]
@@ -249,17 +248,17 @@ theorem rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
         (terminalCurvatureEndomorphismAt (I := I) F y).range := ⟨a, rfl⟩
     rw [hbot] at ha
     simpa using ha
-  have hrm : metricRm04At (I := I) (F.S.base.metric 0) y = 0 :=
+  have hrm : metricRm04At (I := I) (F.S.metric 0) y = 0 :=
     DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
-      (I := I) (F.S.base.metric 0) y hdim
+      (I := I) (F.S.metric 0) y hdim
       (by simpa only [terminalCurvatureEndomorphismAt] using hop)
-  have hrm' : F.S.base.rm04 0 y = 0 := by
-    have h1 : F.S.base.rm04 0 y =
-        metricRm04 (I := I) (M := F.M) (F.S.base.metric 0) y := rfl
+  have hrm' : F.S.rm04 0 y = 0 := by
+    have h1 : F.S.rm04 0 y =
+        metricRm04 (I := I) (M := F.M) (F.S.metric 0) y := rfl
     rw [h1, metricRm04_apply, hrm]
   rw [show F.rmNormSq (I := I) 0 y = Tensor0SBundle.normSq0S (I := I)
-      (F.S.base.metric 0) y 4 (F.S.base.rm04 0 y) from by
-    simp only [PointedFlowData.rmNormSq, SolutionOn.family_metric]]
+      (F.S.metric 0) y 4 (F.S.rm04 0 y) from by
+    simp only [PointedFlowData.rmNormSq]]
   rw [hrm']
   simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner,
     map_zero]
@@ -274,23 +273,23 @@ def KLimTerminalConstantRank (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa
 
 def KLimTerminalParallelKernel (F : PointedFlowData.{u, uE, uH} (I := I) D) (kappa : ℝ) : Prop :=
   KLim (I := I) kappa F → Module.finrank ℝ E = 3 →
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x)
 
 def KLimTerminalRankOneSplitting (F : PointedFlowData.{u, uE, uH} (I := I) D)
     (kappa : ℝ) : Prop :=
   KLim (I := I) kappa F → Module.finrank ℝ E = 3 →
     (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = 1) →
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x) →
-    Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
+    Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
 theorem terminalNullPlaneSplitting_of_terminalRankFrontier {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hG2 : ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2)
     (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
     (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
     TerminalNullPlaneSplitting (I := I) F := by
   intro x a b hgram hnull
   obtain ⟨q, hq⟩ := hG3
@@ -310,37 +309,37 @@ theorem terminalNullPlaneSplitting_of_terminalRankFrontier {kappa : ℝ}
     have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
       (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
     have hcone : ∀ z : F.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) z ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) z ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
       terminalCurvatureTensorAt_mem_nonnegativeCone F hK
-    have hrank3 : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) = 3 :=
+    have hrank3 : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04At (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 3 :=
       (hq x).trans h3
     let A : algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x :=
-      ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
+      ⟨metricRm04 (I := I) (F.S.metric 0) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩
     have hAcone : A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
       simpa only [A, metricRm04_apply, metricAlgebraicCurvatureTensorAt] using hcone x
-    have hArank : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x A) = 3 :=
+    have hArank : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x A) = 3 :=
       hrank3
     have hleast := DimensionThree.leastCurvatureOperatorEigenvalueAt_pos_of_image_finrank_eq_three
-      (I := I) (M := F.M) (F.S.base.metric 0) x hdimx A hAcone hArank
+      (I := I) (M := F.M) (F.S.metric 0) x hdimx A hAcone hArank
     obtain ⟨basis, horth⟩ :=
-      exists_orthonormalBasisAt (I := I) (F.S.base.metric 0) x hdimx
-    have hbound : curvatureOperatorLowerBoundAt (I := I) (F.S.base.metric 0) x A
-        (-(leastCurvatureOperatorEigenvalueAt (I := I) (F.S.base.metric 0) x A)) :=
+      exists_orthonormalBasisAt (I := I) (F.S.metric 0) x hdimx
+    have hbound : curvatureOperatorLowerBoundAt (I := I) (F.S.metric 0) x A
+        (-(leastCurvatureOperatorEigenvalueAt (I := I) (F.S.metric 0) x A)) :=
       (DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
         (I := I) basis horth).mpr le_rfl
     have hquad := hbound 1 (fun _ : Fin 1 => 1) (fun _ : Fin 1 => a) (fun _ : Fin 1 => b)
-    have hid : 0 < algebraicCurvatureIdentityQuadraticEval (I := I) (F.S.base.metric 0)
+    have hid : 0 < algebraicCurvatureIdentityQuadraticEval (I := I) (F.S.metric 0)
         (fun _ : Fin 1 => 1) (fun _ : Fin 1 => a) (fun _ : Fin 1 => b) := by
       simpa only [algebraicCurvatureIdentityQuadraticEval, Fin.sum_univ_one, one_mul,
-        (F.S.base.metric 0).symm x b a, ← pow_two, one_pow] using hgram
+        (F.S.metric 0).symm x b a, ← pow_two, one_pow] using hgram
     have hop : 0 < algebraicCurvatureOperatorQuadraticEval (I := I) (M := F.M) A
         (fun _ : Fin 1 => 1) (fun _ : Fin 1 => a) (fun _ : Fin 1 => b) :=
       lt_of_lt_of_le (mul_pos hleast hid) (by linarith [hquad])
-    have hop04 : 0 < metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a := by
+    have hop04 : 0 < metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a := by
       simpa only [A, algebraicCurvatureOperatorQuadraticEval, Fin.sum_univ_one, one_mul,
         metricRm04StandardAt, metricRm04_apply, tensor04StandardAt] using hop
     rw [hnull] at hop04
@@ -351,10 +350,10 @@ theorem klim_terminal_curvature_trichotomy_of_terminalRankFrontier {kappa : ℝ}
     (hG2 : ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2)
     (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
     (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
-    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.base.metric 0) ∨
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
+    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     (terminalNullPlaneSplitting_of_terminalRankFrontier F hK hdim hG2 hG3 hsplit) hK hdim
 
@@ -364,9 +363,9 @@ theorem klim_terminal_curvature_trichotomy_of_namedFrontiers {kappa : ℝ}
     (hG3 : KLimTerminalConstantRank (I := I) F kappa)
     (hG4 : KLimTerminalParallelKernel (I := I) F kappa)
     (hsplit : KLimTerminalRankOneSplitting (I := I) F kappa) :
-    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.base.metric 0) ∨
+    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_terminalRankFrontier F hK hdim
     (hG2 hK hdim) (hG3 hK hdim)
     (fun _q hq h1 => hsplit hK hdim (fun x => (hq x).trans h1) (hG4 hK hdim))

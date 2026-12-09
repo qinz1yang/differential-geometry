@@ -71,7 +71,7 @@ structure RealizedFiniteHorn (X : FlowSequence.{u}) where
   convergence : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
     ∀ᶠ i in Filter.atTop, K ⊆ (maps i).source ∧
       Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
-        (fun _ => (X.term (subseq i)).S.base.metric 0) (maps i) K {0} m eta)
+        (fun _ => (X.term (subseq i)).S.metric 0) (maps i) K {0} m eta)
   radii : ℕ → ℝ
   radii_mem : ∀ i, radii i ∈ Set.Ioc 0 horn.axial.length
   radii_zero : Filter.Tendsto radii Filter.atTop (nhds 0)
@@ -88,14 +88,14 @@ theorem finiteControlledRadius_false_of_boundedAtDistance {eps kappa sigma : ℝ
     (hradius : FiniteControlledRadius X) : False := by
   obtain ⟨C, hC⟩ := hb (2 * hradius.radius) (by linarith [hradius.radius_pos])
   have hcurve : Filter.Tendsto
-      (fun i => metricScalarAt ((X.term i).S.base.metric 0) (hradius.points i))
+      (fun i => metricScalarAt ((X.term i).S.metric 0) (hradius.points i))
       Filter.atTop Filter.atTop := by
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hradius.curvature_limit
+    simpa only [SolutionFamily.scalar] using hradius.curvature_limit
   have hlarge : ∀ᶠ i in Filter.atTop,
-      C < metricScalarAt ((X.term i).S.base.metric 0) (hradius.points i) :=
+      C < metricScalarAt ((X.term i).S.metric 0) (hradius.points i) :=
     hcurve.eventually_gt_atTop C
   have hsmall : ∀ᶠ i in Filter.atTop,
-      metricScalarAt ((X.term i).S.base.metric 0) (hradius.points i) ≤ C := by
+      metricScalarAt ((X.term i).S.metric 0) (hradius.points i) ≤ C := by
     filter_upwards [hradius.distance_limit.eventually
       (eventually_lt_nhds (show hradius.radius < 2 * hradius.radius by
         linarith [hradius.radius_pos]))]
@@ -108,12 +108,12 @@ def TerminalParabolicCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start : ℝ) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ curvature radius : ℝ, 0 < curvature ∧ 0 < radius ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem terminalParabolicCurvatureControl_of_bound
@@ -130,22 +130,22 @@ theorem terminalParabolicCurvatureControl_of_bound
   have hm : -(modelDepth eps) ∈ (X.interval i).carrier :=
     (normalizedSequence_modelDepth_window X heps i).1 ⟨le_rfl, neg_nonpos.mpr hm0.le⟩
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term i).S.base.metric (-(modelDepth eps))) :=
+      ((X.term i).S.metric (-(modelDepth eps))) :=
     ⟨X.complete i (-(modelDepth eps)) hm⟩
   exact hcomplete.closedEBall_isCompact (X.term i).basepoint (radius / Real.sqrt curvature)
 
 def TerminalParabolicRmBallBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start ρ : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
       ENNReal.ofReal ρ →
-    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C
+    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C
 
 def TerminalParabolicBallNesting {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start rho ρ : ℝ) : Prop :=
   ∀ i, ∀ y : (X.term i).M,
-    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal ρ
 
 theorem terminalParabolicCurvatureBound_iff_scale_windows

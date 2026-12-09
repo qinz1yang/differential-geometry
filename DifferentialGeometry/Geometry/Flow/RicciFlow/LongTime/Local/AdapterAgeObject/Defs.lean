@@ -117,7 +117,7 @@ theorem TerminalLimitMetric.rescale_metric_heq (L : G.TerminalLimitMetric) (μ :
     (fun U gbar => ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ d ∈ Ico (a / μ) (s / μ), ∀ t ∈ Ioo d (s / μ), ∀ x ∈ K,
         DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
-          (((G.rescale μ hμ).flow.base.metric t).restrictOpen U) gbar gbar x < ε)
+          (((G.rescale μ hμ).flow.metric t).restrictOpen U) gbar gbar x < ε)
     ⟨scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric, L.rescale_converges μ hμ⟩
 
 def castNeck {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
@@ -215,7 +215,7 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
     have h2' := (rescale_lt_iff_P6N hμ).mp h2
     rw [B.metric_on_slab j hj ((DifferentialGeometry.Analysis.rescale_left_lt_iff hμ).mp ha) v hv h1' h2' x V W]
     change _ = ((r / Real.sqrt μ) ^ 2)⁻¹ *
-      (((H.event j).rescale μ hμ).incoming.flow.base.metric
+      (((H.event j).rescale μ hμ).incoming.flow.metric
         (H.time i.succ / μ + (r / Real.sqrt μ) ^ 2 * v)).inner _ _ _
     rw [MetricCutCapEvent.rescale_incoming_metric, rescale_time_mul_P6N hμ]
     change _ = ((r / Real.sqrt μ) ^ 2)⁻¹ * (μ⁻¹ * _)

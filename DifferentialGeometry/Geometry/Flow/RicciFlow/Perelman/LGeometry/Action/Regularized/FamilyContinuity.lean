@@ -24,7 +24,7 @@ variable {F E H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAdd
 variable [FiniteDimensional ℝ E] [T2Space M]
 
 theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {alpha : F × ℝ → M} {V : Set F} {K J : Set ℝ}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) I 1 alpha (V ×ˢ K))
@@ -45,18 +45,18 @@ theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
   have hbase : Continuous (fun q : P => alpha q.1) :=
     (halpha.continuousOn.mono (prod_mono subset_rfl hJK)).domRestrict
   have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-    (I := I) (M := M) S.family.metric hS.smoothMetric
+    (I := I) (M := M) S.metric hS.smoothMetric
     (K := D.carrier) (fun _ ht => ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P =>
-      (S.base.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
+      (S.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
         (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
         (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)) := hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P =>
       (1 / 2 : ℝ) *
-          (S.base.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
+          (S.metric (T - q.1.2 ^ 2)).inner (alpha q.1)
             (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2)
             (lVelocity (I := I) (fun s => alpha (q.1.1, s)) q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (alpha q.1)) :=
@@ -67,7 +67,7 @@ theorem continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
   exact hlag
 
 theorem continuousOn_lRegularizedAction_family_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) {alpha : F × ℝ → M} {V : Set F} {K : Set ℝ}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn (𝓘(ℝ, F).prod 𝓘(ℝ, ℝ)) I 1 alpha (V ×ˢ K))
@@ -94,7 +94,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 theorem exists_open_endpoint_family_of_lRegularizedAction_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b L : ℝ} (hab : a < b)
     (hcarrier : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ)
@@ -153,7 +153,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 theorem exists_open_two_endpoint_family_of_lRegularizedAction_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b L : ℝ} (hab : a < b)
     (hcarrier : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ)

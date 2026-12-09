@@ -24,7 +24,7 @@ open _root_.Bundle
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open DifferentialGeometry.Tensor0SBundle
 open Filter _root_.Topology
 
@@ -257,7 +257,7 @@ theorem gSeqJet_of_solution
           sourceDomCharted (I := I) Φ k
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
           sourceDomSmooth (I := I) Φ k
-      SolutionOn (I := I) (M := SourceDomain (I := I) Φ k) D)
+      SolutionFamily (I := I) (M := SourceDomain (I := I) Φ k))
     (hS : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
@@ -268,7 +268,7 @@ theorem gSeqJet_of_solution
           sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     (hreg : Set.Icc β ψ ⊆ D.regular)
     (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k
@@ -283,7 +283,7 @@ theorem gSeqJet_of_solution
       ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
         (sourceMetric (I := I) Φ k t).inner x v w =
-          (S.family.metric t).inner x v w)
+          (S.metric t).inner x v w)
     (r : Nat) (x₀ : P.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
     (hCtarget : letI : TopologicalSpace P.M := P.topology
@@ -395,7 +395,7 @@ theorem gSeqJet_of_solution
     hS (D.regular_isOpen.mem_nhds (hreg hqt)) V
   have hlocalMD := hsrcSmooth.comp q hmap
   let G : Real × E → Real := fun p =>
-    (S.family.metric p.1).inner (core p.2)
+    (S.metric p.1).inner (core p.2)
       (V 0 (core p.2)) (V 1 (core p.2))
   have hlocalMD' : ContMDiffAt (𝓘(Real, Real).prod 𝓘(Real, E))
       𝓘(Real, Real) (∞ : WithTop ℕ∞) G q := by
@@ -1941,8 +1941,8 @@ theorem metricSmooth
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     MetricFamilySmoothOn (I := I) (M := P.M) X.D
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := P.M) X.D).family.metric := by
+      ({ metric := co.gInf } :
+        SolutionFamily (I := I) (M := P.M)).metric := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -2037,9 +2037,8 @@ theorem smoothMetric
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     MetricFamilySmoothOn (I := I) (M := P.M)
       (RealTimeInterval.openInterval a b t₀ ht₀)
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := P.M)
-          (RealTimeInterval.openInterval a b t₀ ht₀)).family.metric := by
+      ({ metric := co.gInf } :
+        SolutionFamily (I := I) (M := P.M)).metric := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -2172,9 +2171,8 @@ theorem smoothMetric_of_convergence
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     MetricFamilySmoothOn (I := I) (M := P.M)
       (RealTimeInterval.openInterval a b t₀ ht₀)
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := P.M)
-          (RealTimeInterval.openInterval a b t₀ ht₀)).family.metric := by
+      ({ metric := co.gInf } :
+        SolutionFamily (I := I) (M := P.M)).metric := by
   apply OpenMetricConvergenceData.smoothMetric (Φ := Φ) ht₀ co
   intro n
   apply FlowMetricConvergenceData.gramSmooth (htgt := htgt) (Φ := Φ) (co := OpenMetricConvergenceData.atWindow Φ co n)

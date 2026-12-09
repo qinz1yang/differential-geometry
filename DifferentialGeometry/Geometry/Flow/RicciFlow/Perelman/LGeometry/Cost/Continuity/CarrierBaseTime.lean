@@ -27,7 +27,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedLagrangian_continuousOn_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     ContinuousOn
@@ -50,28 +50,28 @@ theorem lRegularizedLagrangian_continuousOn_carrier
     halpha.continuous.comp (continuous_snd.comp continuous_subtype_val)
   have hquad :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hS.smoothMetric
+      (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+      (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)) := by
     have heq : (DifferentialGeometry.metricTimeBundleQuad
-        (I := I) S.family.metric D.carrier ∘ fun q : P ↦
+        (I := I) S.metric D.carrier ∘ fun q : P ↦
           (timeLift q, velocityLift q)) = fun q : P ↦
-        (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+        (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2) := by
       funext q
       rfl
     rw [heq] at hkin0
     exact hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : ℝ) *
-          (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+          (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2)) :=
@@ -82,7 +82,7 @@ theorem lRegularizedLagrangian_continuousOn_carrier
   have heq : U.domRestrict (fun q : ℝ × ℝ ↦
       lRegularizedLagrangian S q.1 alpha q.2) = fun q : P ↦
         (1 / 2 : ℝ) *
-            (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+            (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2) +
           2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2) := by
@@ -95,7 +95,7 @@ theorem lRegularizedLagrangian_continuousOn_carrier
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedAction_continuousWithinAt_of_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hdown : ∀ {x y : ℝ}, y ∈ D.carrier → x ≤ y → x ∈ D.carrier)
     (T a b : ℝ)
     (hslab : ∀ s ∈ [[a, b]], T - s ^ 2 ∈ D.carrier)

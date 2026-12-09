@@ -171,7 +171,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds
 theorem extendHorizon_scalar_le_two_mul_of_backwardPointTrace
     {T s : ℝ} (hT : H.horizon ≤ T) (hlT : H.time (Fin.last H.eventCount) < T) (hTs : T < s)
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {Ctime : ℝ≥0} {qcan M : ℝ}
     {u t : Icc (0 : ℝ) (H.extendHorizon T hT (G.closedPrefix T hlT hTs) hG).toHistory.horizon}

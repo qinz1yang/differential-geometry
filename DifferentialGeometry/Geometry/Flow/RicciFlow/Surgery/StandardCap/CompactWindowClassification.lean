@@ -33,7 +33,7 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
       ∀ (J : Type v) [Finite J]
         (M : ℕ → ConnectedClosedOrientedManifold.{u} 3)
         (T : ℕ → RealTimeInterval)
-        (S : ∀ n, SolutionOn (I := Manifold.ThreeSpaceModel) (M := (M n).Carrier) (T n))
+        (S : ∀ n, SolutionFamily (I := Manifold.ThreeSpaceModel) (M := (M n).Carrier))
         (time : ℕ → ℝ) (C1 C2 : ℝ)
         (g : ℕ → J → SmoothRiemannianMetric Manifold.ThreeSpaceModel (standardCapWindow D))
         (q : ℕ → J → ℝ) (hq : ∀ n j, 0 < q n j)
@@ -45,11 +45,11 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
       (∀ n j, Injective (Phi n j)) →
       (∀ n j (y : standardCapWindow D) (v w : TangentSpace Manifold.ThreeSpaceModel y),
         (g n j).inner y v w =
-          (scaleMetric (q n j) (hq n j) ((S n).base.metric (time n))).inner (Phi n j y)
+          (scaleMetric (q n j) (hq n j) ((S n).metric (time n))).inner (Phi n j y)
             (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y v) (mfderiv Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel (Phi n j) y w)) →
       (∀ᶠ n in atTop, ∀ x : (M n).Carrier,
-        ¬ Nonempty (Geometry.Neck.SpatialNeck ((S n).base.metric (time n)) eps x) →
-        (∃ W : CanonicalWitness (S n) eps C1 C2 x (time n), W.capTubeHasNeckChart eps) ∨
+        ¬ Nonempty (Geometry.Neck.SpatialNeck ((S n).metric (time n)) eps x) →
+        (∃ W : CanonicalWitness (S n) (T n) eps C1 C2 x (time n), W.capTubeHasNeckChart eps) ∨
           ∃ (j : J) (y : standardCapWindow D), ‖y.val‖ ≤ StandardCap.transitionEnd ∧
             Phi n j y = x) →
       ∀ᶠ n in atTop, isPoincareStandard (M n).Carrier := by
@@ -60,12 +60,12 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
   have hepssmall : eps < 1 / 11 := (hsmall.trans (min_le_right _ _)).trans_lt (by norm_num)
   have hcaps (j : J) := StandardCap.eventually_spatial_cap_of_rescaled_window_convergence
     D r eps heps hepssmall hr hfit hdepth N hN (fun n => g n j) (hconv j)
-    (fun n => (M n).Carrier) (fun n => (S n).base.metric (time n))
+    (fun n => (M n).Carrier) (fun n => (S n).metric (time n))
     (fun n => q n j) (fun n => hq n j) (fun n => Phi n j)
     (fun n => hPhi n j) (fun n => hinj n j) (fun n => hmetric n j)
   have hall := eventually_all.mpr hcaps
   filter_upwards [hcover, hall] with n hn hcap
-  apply hclass eps (hsmall.trans (min_le_left _ _)) (M n) ((S n).base.metric (time n))
+  apply hclass eps (hsmall.trans (min_le_left _ _)) (M n) ((S n).metric (time n))
   intro x hx
   rcases hn x hx with ⟨W, hchart⟩ | ⟨j, y, hy, hpoint⟩
   · rcases W.spatial_cap_or_whole_of_not_spatial_neck hchart hx with hp | hr | hc

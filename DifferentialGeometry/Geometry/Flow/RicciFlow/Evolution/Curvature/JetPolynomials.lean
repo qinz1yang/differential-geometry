@@ -74,11 +74,11 @@ section Flow
 
 variable [CompleteSpace E] [T2Space M]
 
-def curvatureJetPolynomialValues {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
+def curvatureJetPolynomialValues
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) :
     CurvatureJetPolynomialVariable n N → ℝ
-  | Sum.inl ij => basisInvMetric (I := I) (S.base.metric t) x basis ij.1 ij.2
+  | Sum.inl ij => basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2
   | Sum.inr js => component0S (I := I) basis (nablaKRm04Field S t js.1.val x) js.2
 
 end Flow

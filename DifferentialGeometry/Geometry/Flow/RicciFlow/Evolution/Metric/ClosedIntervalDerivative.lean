@@ -24,14 +24,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem metric_inner_hasDerivWithinAt_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b t : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (ht : t ∈ Icc a b)
     (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt (fun s => (S.base.metric s).inner x v w)
+    HasDerivWithinAt (fun s => (S.metric s).inner x v w)
       (-2 * S.ricciAt t x (vec2 v w)) (Icc a b) t := by
   have hint (s : ℝ) (hs : s ∈ Ioo a b) :
-      HasDerivAt (fun r => (S.base.metric r).inner x v w)
+      HasDerivAt (fun r => (S.metric r).inner x v w)
         (-2 * S.ricciAt s x (vec2 v w)) s :=
     metricDerivAt S hS ⟨s, hregular hs⟩ x v w
   have hRic : ContinuousOn (fun s => S.ricciAt s x (vec2 v w)) D.carrier := by
@@ -42,12 +42,12 @@ theorem metric_inner_hasDerivWithinAt_on_closed_interval
       (fun _ => continuous_const)
   have hsub : Ioo a b ⊆ D.carrier := Ioo_subset_Icc_self.trans hcarrier
   have hmetric (s : ℝ) (hs : s ∈ Icc a b) :
-      ContinuousWithinAt (fun r => (S.base.metric r).inner x v w) (Ioo a b) s :=
+      ContinuousWithinAt (fun r => (S.metric r).inner x v w) (Ioo a b) s :=
     (hS.smoothMetric.coeff_cont x v w s (hcarrier hs)).mono hsub
   have hrhs (s : ℝ) (hs : s ∈ Icc a b) :
       ContinuousWithinAt (fun r => -2 * S.ricciAt r x (vec2 v w)) (Ioo a b) s :=
     continuousWithinAt_const.mul ((hRic s (hcarrier hs)).mono hsub)
-  let f : ℝ → ℝ := fun s => (S.base.metric s).inner x v w
+  let f : ℝ → ℝ := fun s => (S.metric s).inner x v w
   have hdiff : DifferentiableOn ℝ f (Ioo a b) :=
     fun s hs => (hint s hs).differentiableAt.differentiableWithinAt
   have hla : Tendsto (deriv f) (𝓝[>] a) (𝓝 (-2 * S.ricciAt a x (vec2 v w))) :=

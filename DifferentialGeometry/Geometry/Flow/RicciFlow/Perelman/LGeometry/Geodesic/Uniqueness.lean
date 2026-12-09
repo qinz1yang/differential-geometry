@@ -30,13 +30,13 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z W : TangentSpace I x} {b : Real}
-    (hZ : b ∈ lRegularizedDomain S T x Z) (hW : b ∈ lRegularizedDomain S T x W)
-    (hpos : lRegularizedCurve S T x Z b = lRegularizedCurve S T x W b)
-    (hvel : lVelocity (I := I) (lRegularizedCurve S T x Z) b =
-      lVelocity (I := I) (lRegularizedCurve S T x W) b) :
+    (hZ : b ∈ lRegularizedDomain S D T x Z) (hW : b ∈ lRegularizedDomain S D T x W)
+    (hpos : lRegularizedCurve S D T x Z b = lRegularizedCurve S D T x W b)
+    (hvel : lVelocity (I := I) (lRegularizedCurve S D T x Z) b =
+      lVelocity (I := I) (lRegularizedCurve S D T x W) b) :
     Z = W := by
   obtain ⟨JZ, hJZopen, hJZconn, h0JZ, hbJZ, hchosenZ⟩ :=
     lRegularizedChosen_spec S T x Z hZ
@@ -47,11 +47,11 @@ theorem lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
   have heqZ := lRegularizedCurve_eqOn S hS T hJZopen hJZconn h0JZ hchosenZ
   have heqW := lRegularizedCurve_eqOn S hS T hJWopen hJWconn h0JW hchosenW
   have hZgerm : Filter.EventuallyEq (nhds b)
-      (lRegularizedCurve S T x Z) alphaZ := by
+      (lRegularizedCurve S D T x Z) alphaZ := by
     filter_upwards [hJZopen.mem_nhds hbJZ] with s hs
     exact heqZ hs
   have hWgerm : Filter.EventuallyEq (nhds b)
-      (lRegularizedCurve S T x W) alphaW := by
+      (lRegularizedCurve S D T x W) alphaW := by
     filter_upwards [hJWopen.mem_nhds hbJW] with s hs
     exact heqW hs
   have hposChosen : alphaZ b = alphaW b :=
@@ -61,14 +61,14 @@ theorem lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
     have hZder := hZgerm.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)
     have hWder := hWgerm.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)
     have hZvel : lVelocity (I := I) alphaZ b =
-        lVelocity (I := I) (lRegularizedCurve S T x Z) b := by
+        lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
       unfold lVelocity
       change (mfderiv (modelWithCornersSelf Real Real) I alphaZ b)
           (1 : TangentSpace (modelWithCornersSelf Real Real) b) = _
       rw [hZder]
       rfl
     have hWvel : lVelocity (I := I) alphaW b =
-        lVelocity (I := I) (lRegularizedCurve S T x W) b := by
+        lVelocity (I := I) (lRegularizedCurve S D T x W) b := by
       unfold lVelocity
       change (mfderiv (modelWithCornersSelf Real Real) I alphaW b)
           (1 : TangentSpace (modelWithCornersSelf Real Real) b) = _
@@ -96,14 +96,14 @@ theorem lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_endpoint_velocity_ne_of_initialVector_ne_of_endpoint_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z W : TangentSpace I x} {b : Real}
-    (hZ : b ∈ lRegularizedDomain S T x Z) (hW : b ∈ lRegularizedDomain S T x W)
+    (hZ : b ∈ lRegularizedDomain S D T x Z) (hW : b ∈ lRegularizedDomain S D T x W)
     (hZW : Z ≠ W)
-    (hpos : lRegularizedCurve S T x Z b = lRegularizedCurve S T x W b) :
-    lVelocity (I := I) (lRegularizedCurve S T x Z) b ≠
-      lVelocity (I := I) (lRegularizedCurve S T x W) b := by
+    (hpos : lRegularizedCurve S D T x Z b = lRegularizedCurve S D T x W b) :
+    lVelocity (I := I) (lRegularizedCurve S D T x Z) b ≠
+      lVelocity (I := I) (lRegularizedCurve S D T x W) b := by
   intro hvel
   exact hZW (lRegularizedCurve_initialVector_eq_of_endpoint_eq_of_velocity_eq
     S hS T x hZ hW hpos hvel)

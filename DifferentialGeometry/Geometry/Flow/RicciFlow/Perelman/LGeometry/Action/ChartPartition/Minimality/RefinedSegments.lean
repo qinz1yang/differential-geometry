@@ -33,17 +33,17 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 theorem lChartAction_cast {a b : Real} (h : a = b)
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T s : Real) (p : M)
     (v : timeH1 E b) :
-    lChartAction S T s p (h.symm ▸ v : timeH1 E a) = lChartAction S T s p v := by
+    lChartAction S D T s p (h.symm ▸ v : timeH1 E a) = lChartAction S D T s p v := by
   subst b
   rfl
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last (m + 2)) = b)
@@ -83,10 +83,10 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
     (hvnode : (extChartAt I (p q.castSucc)).symm
         (v0.toFun (partitionIntervalLength t q.castSucc)) =
       (extChartAt I (p q.castSucc)).symm (v1.toFun 0)) :
-    lChartAction S T (t q.castSucc.castSucc) (p q.castSucc) (u q.castSucc) +
-        lChartAction S T (t q.succ.castSucc) (p q.castSucc) uHead ≤
-      lChartAction S T (t q.castSucc.castSucc) (p q.castSucc) v0 +
-        lChartAction S T (t q.succ.castSucc) (p q.castSucc) v1 := by
+    lChartAction S D T (t q.castSucc.castSucc) (p q.castSucc) (u q.castSucc) +
+        lChartAction S D T (t q.succ.castSucc) (p q.castSucc) uHead ≤
+      lChartAction S D T (t q.castSucc.castSucc) (p q.castSucc) v0 +
+        lChartAction S D T (t q.succ.castSucc) (p q.castSucc) v1 := by
   classical
   let i : Fin (m + 2) := q.castSucc
   let j : Fin (m + 2) := q.succ
@@ -333,23 +333,23 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
     pr gamma hgamma ur hsrcR hrepR hreg hmin i hposLeft hposHead
     v0r v1r htar0r htar1r hv0r hv2r hvnoder
   have hActLeft :
-      lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) (ur i.castSucc) =
-        lChartAction S T (t i.castSucc) (p i) (u i) := by
+      lChartAction S D T (tr i.castSucc.castSucc) (pr i.castSucc) (ur i.castSucc) =
+        lChartAction S D T (t i.castSucc) (p i) (u i) := by
     rw [htrLeft0, hprLeft, hurLeft]
     exact lChartAction_cast hLeftLen S T (t i.castSucc) (p i) (u i)
   have hActHead :
-      lChartAction S T (tr i.succ.castSucc) (pr i.succ) (ur i.succ) =
-        lChartAction S T (t j.castSucc) (p i) uHead := by
+      lChartAction S D T (tr i.succ.castSucc) (pr i.succ) (ur i.succ) =
+        lChartAction S D T (t j.castSucc) (p i) uHead := by
     rw [hheadIdx, htrHead0, hprHead, hurHead]
     exact lChartAction_cast hHeadLen S T (t j.castSucc) (p i) uHead
   have hActV0 :
-      lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) v0r =
-        lChartAction S T (t i.castSucc) (p i) v0 := by
+      lChartAction S D T (tr i.castSucc.castSucc) (pr i.castSucc) v0r =
+        lChartAction S D T (t i.castSucc) (p i) v0 := by
     rw [htrLeft0, hprLeft]
     exact lChartAction_cast hLeftLen S T (t i.castSucc) (p i) v0
   have hActV1 :
-      lChartAction S T (tr i.succ.castSucc) (pr i.succ) v1r =
-        lChartAction S T (t j.castSucc) (p i) v1 := by
+      lChartAction S D T (tr i.succ.castSucc) (pr i.succ) v1r =
+        lChartAction S D T (t j.castSucc) (p i) v1 := by
     rw [htrHead0', hprHead']
     exact lChartAction_cast hHeadLen' S T (t j.castSucc) (p i) v1
   rw [hActLeft, hActHead, hActV0, hActV1] at hcmpR

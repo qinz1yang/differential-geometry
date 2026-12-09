@@ -54,7 +54,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
@@ -106,8 +106,8 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
     linarith only [h1, h2, hTdef, hθ]
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).2
-  have hRS : c₀ / (1 - T) / 2 ≤ metricScalarAt (S.base.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.base.metric T) T hTmem z
+  have hRS : c₀ / (1 - T) / 2 ≤ metricScalarAt (S.metric T) z := by
+    have h := (hlower Q (standardCapWindow D) (S.metric T) T hTmem z
       (fun i hi => (hclT i hi z).le)).2
     rw [metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
@@ -115,30 +115,30 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
   have htimeT : H.time j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
-  have hST : S.base.metric T = localPullMetric (scaleMetric q hq (gflow t)) Ξ hΞ := by
+  have hST : S.metric T = localPullMetric (scaleMetric q hq (gflow t)) Ξ hΞ := by
     have h := hS5 T
     rwa [htimeT] at h
   have hgt : gflow t = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L t :=
     hS2 t ⟨hkt.le, le_rfl⟩
   have hpoint : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
-  have hscalarT : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
+  have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
       ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
-        (Gk.flow.base.metric t) hL, hpoint]
+        (Gk.flow.metric t) hL, hpoint]
     rfl
   have h1T : 0 < 1 - T := by linarith only [hTΘ, hΘ1]
-  have hG : Gk.flow.scalar t y = q * metricScalarAt (S.base.metric T) z := by
+  have hG : Gk.flow.scalar t y = q * metricScalarAt (S.metric T) z := by
     rw [hscalarT, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul]
   have hdiv : c₀ / (1 - T) / 2 * (1 - T) = c₀ / 2 := by
     rw [div_div, mul_comm (1 - T) 2, div_mul_eq_mul_div, mul_div_mul_right _ _ h1T.ne']
-  have h3 : c₀ / 2 ≤ metricScalarAt (S.base.metric T) z * (1 - T) := by
+  have h3 : c₀ / 2 ≤ metricScalarAt (S.metric T) z * (1 - T) := by
     have h := mul_le_mul_of_nonneg_right hRS h1T.le
     rwa [hdiv] at h
   rw [hG]
   calc c₀ / 2 * q
-      ≤ (metricScalarAt (S.base.metric T) z * (1 - T)) * q :=
+      ≤ (metricScalarAt (S.metric T) z * (1 - T)) * q :=
         mul_le_mul_of_nonneg_right h3 hq.le
-    _ = (1 - T) * (q * metricScalarAt (S.base.metric T) z) := by ring
+    _ = (1 - T) * (q * metricScalarAt (S.metric T) z) := by ring
 
 theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -234,7 +234,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
   have hslab (k : Fin (H.eventCount + 1)) (hk : k = H.toHistory.activeStage v)
       [IsManifold ThreeModel 1 (H.stage k).Carrier]
       (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s)
-      (hGk : Gk.flow.base.metric (H.time k) = H.initialMetric k)
+      (hGk : Gk.flow.metric (H.time k) = H.initialMetric k)
       (hder : H.EventSlabsDerivative C qcan k) (hs : t' < s)
       (hdbb : Gk.DerivativeBoundBefore C qcan t')
       (hscalar : ∀ z, metricScalarAt (H.toHistory.stageMetric k t') z =

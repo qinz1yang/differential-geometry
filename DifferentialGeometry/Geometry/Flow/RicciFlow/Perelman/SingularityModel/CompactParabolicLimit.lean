@@ -29,8 +29,8 @@ variable [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
 theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_parabolic_closed_flow_limit
     [I.Boundaryless] [CompactSpace M]
     {D₀ D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D₀)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscalePos : ∀ i, 0 < scale i)
     (htimeMem : ∀ i, time i ∈ D₀.carrier)
@@ -64,13 +64,13 @@ theorem exists_gaussian_or_roundThreeSphere_solitonModelCovering_of_compact_para
     letI : T2Space L.M := L.t2
     CompactSpace L.M → ConnectedSpace L.M →
     ∀ (t : D.carrier) (f : C^∞⟮I, L.M; Real⟯),
-      normalizedGradientRicciSoliton (I := I) (L.S.family.metric t.1) f →
+      normalizedGradientRicciSoliton (I := I) (L.S.metric t.1) f →
       (∃ cover : E → L.M,
         solitonModelCovering (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) (L.S.family.metric t.1) f cover) ∨
+          (gaussianPotential (E := E)) (L.S.metric t.1) f cover) ∨
       (∃ cover : Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 → L.M,
         solitonModelCovering roundThreeSphereShrinkerMetric
-          roundThreeSphereShrinkerPotential (L.S.family.metric t.1) f cover) := by
+          roundThreeSphereShrinkerPotential (L.S.metric t.1) f cover) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth

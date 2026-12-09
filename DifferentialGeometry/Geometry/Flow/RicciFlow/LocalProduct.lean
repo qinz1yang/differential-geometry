@@ -30,12 +30,12 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivAt_fst_of_local_product
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (Phi : N × P → M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (Phi : N × P → M)
     (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
     {A : Set ℝ} {t : ℝ} (hA : A ∈ 𝓝 t) (htD : t ∈ D.regular)
-    (hprod : ∀ s ∈ A, localPullMetric (S.family.metric s) Phi hPhi = (g s).prod (h s))
+    (hprod : ∀ s ∈ A, localPullMetric (S.metric s) Phi hPhi = (g s).prod (h s))
     (x : N) (y : P) (u v : TangentSpace J x) :
     HasDerivAt (fun s => (g s).inner x u v)
       (-2 * ricciTensor (g t) x u v) t :=
@@ -44,12 +44,12 @@ theorem metric_hasDerivAt_fst_of_local_product
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem metric_hasDerivAt_snd_of_local_product
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (Phi : N × P → M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (Phi : N × P → M)
     (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
     {A : Set ℝ} {t : ℝ} (hA : A ∈ 𝓝 t) (htD : t ∈ D.regular)
-    (hprod : ∀ s ∈ A, localPullMetric (S.family.metric s) Phi hPhi = (g s).prod (h s))
+    (hprod : ∀ s ∈ A, localPullMetric (S.metric s) Phi hPhi = (g s).prod (h s))
     (x : N) (y : P) (u v : TangentSpace K y) :
     HasDerivAt (fun s => (h s).inner y u v)
       (-2 * ricciTensor (h t) y u v) t :=
@@ -78,13 +78,13 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimens
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
 theorem isSolutionOn_fst_of_local_product
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : ℝ → SmoothRiemannianMetric J N) (h : ℝ → SmoothRiemannianMetric K P)
     (Phi : N × P → M) (hPhi : IsLocalDiffeomorph (J.prod K) I ∞ Phi) (y₀ : P)
     {α β a : ℝ} (ha : a ∈ Ioo α β) (hreg : Ioo α β ⊆ D.regular)
-    (hprod : ∀ t ∈ Ioo α β, localPullMetric (S.family.metric t) Phi hPhi = (g t).prod (h t)) :
-    IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := J) (M := N) (RealTimeInterval.openInterval α β a ha)) :=
+    (hprod : ∀ t ∈ Ioo α β, localPullMetric (S.metric t) Phi hPhi = (g t).prod (h t)) :
+    IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := J) (M := N)) (RealTimeInterval.openInterval α β a ha) :=
   DifferentialGeometry.RicciFlow.isSolutionOn_fst_of_prod
     S hS g h Phi hPhi y₀ ha hreg hprod
 

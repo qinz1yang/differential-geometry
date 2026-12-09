@@ -213,13 +213,13 @@ theorem finiteFullPreparedMetric_action_ge_of_leaves_window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := ModelGRet) Δ),
-      IsSolutionOn S → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+      IsSolutionOn S Δ → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
       0 ≤ μ → 0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Δ.carrier) →
       (∀ u ∈ Icc 0 v, γ u ∈ K →
         μ * gQ.inner (γ u) (lVelocity γ u) (lVelocity γ u) ≤
-          (S.base.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
+          (S.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
       γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       (∃ u ∈ Ioc 0 v, γ u ∉ K) →
@@ -259,13 +259,13 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := ModelGRet) Δ),
-      IsSolutionOn S → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+      IsSolutionOn S Δ → ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v μ B : ℝ},
       0 ≤ μ → 0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Δ.carrier) →
       (∀ u ∈ Icc 0 v, γ u ∈ K →
         μ * gQ.inner (γ u) (lVelocity γ u) (lVelocity γ u) ≤
-          (S.base.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
+          (S.metric (poleClock - u ^ 2)).inner (γ u) (lVelocity γ u) (lVelocity γ u)) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
       γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       lRegularizedAction S poleClock γ 0 v < μ * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 →
@@ -318,21 +318,21 @@ private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (Inserti
 private theorem metric_inner_ge_initial_of_curvature_bound
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X] {Δ : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) Δ) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S Δ)
     {σ C t : ℝ} (hC : 0 ≤ C) (hcarrier : Icc 0 σ ⊆ Δ.carrier)
     (hregular : Ioo 0 σ ⊆ Δ.regular) (x : X)
     (hRm : ∀ r ∈ Icc 0 σ,
-      Real.sqrt (normSq0S (S.base.metric r) x 4 (S.base.rm04 r x)) ≤ C)
+      Real.sqrt (normSq0S (S.metric r) x 4 (S.rm04 r x)) ≤ C)
     (ht : t ∈ Icc 0 σ) (v : TangentSpace ThreeModel x) :
-    Real.exp (-(18 * C * σ)) * (S.base.metric 0).inner x v v ≤
-      (S.base.metric t).inner x v v := by
+    Real.exp (-(18 * C * σ)) * (S.metric 0).inner x v v ≤
+      (S.metric t).inner x v v := by
   have hsq : ∀ r ∈ Icc 0 σ,
-      normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ C ^ 2 := by
+      normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ C ^ 2 := by
     intro r hr
     have hb := hRm r hr
-    have hn := normSq0S_nonneg (S.base.metric r) x 4 (S.base.rm04 r x)
+    have hn := normSq0S_nonneg (S.metric r) x 4 (S.rm04 r x)
     have he := Real.sq_sqrt hn
-    nlinarith [Real.sqrt_nonneg (normSq0S (S.base.metric r) x 4 (S.base.rm04 r x))]
+    nlinarith [Real.sqrt_nonneg (normSq0S (S.metric r) x 4 (S.rm04 r x))]
   have hcmp := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular x hsq
     ht ⟨le_rfl, ht.1.trans ht.2⟩ v).1
   have heq : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (C ^ 2) * |t - 0| =
@@ -343,7 +343,7 @@ private theorem metric_inner_ge_initial_of_curvature_bound
   have htime : 18 * C * t ≤ 18 * C * σ :=
     mul_le_mul_of_nonneg_left ht.2 (by positivity)
   exact (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg htime))
-    (metric_inner_self_nonneg (S.base.metric 0) x v)).trans hcmp
+    (metric_inner_self_nonneg (S.metric 0) x v)).trans hcmp
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -385,11 +385,11 @@ theorem finiteFullPreparedMetric_action_ge_of_window_exit_curvature_bound
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := ModelGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = gQ →
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+      IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
-        Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ C) →
+        Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ C) →
       ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v B : ℝ},
       0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
@@ -431,11 +431,11 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_curvature_bound_action_lt
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := ModelGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = gQ →
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+      IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
-        Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ C) →
+        Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ C) →
       ∀ (poleClock : ℝ) (γ : ℝ → ModelGRet) {v B : ℝ},
       0 ≤ B → ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
@@ -480,14 +480,14 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := ModelGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = gQ →
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := ModelGRet)),
+      IsSolutionOn S Δ → S.metric 0 = gQ →
       ∀ {σ C : ℝ}, 0 ≤ C → Icc 0 σ ⊆ Δ.carrier → Ioo 0 σ ⊆ Δ.regular →
       (∀ x ∈ K, ∀ t ∈ Icc 0 σ,
-        Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ C) →
+        Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ C) →
       ∀ (poleClock : ℝ) (x : ModelGRet) (Z : TangentSpace ThreeModel x) {v B : ℝ},
-      0 < v → v ∈ lRegularizedDomain S poleClock x Z → 0 ≤ B →
-      let γ := lRegularizedCurve S poleClock x Z
+      0 < v → v ∈ lRegularizedDomain S Δ poleClock x Z → 0 ≤ B →
+      let γ := lRegularizedCurve S Δ poleClock x Z
       (∀ u ∈ Icc 0 v, poleClock - u ^ 2 ∈ Icc 0 σ) →
       (∀ u ∈ Icc 0 v, -B ≤ S.scalar (poleClock - u ^ 2) (γ u)) →
       x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
@@ -501,14 +501,14 @@ theorem finiteFullPreparedMetric_lRegularizedCurve_mem_window_of_action_lt
   dsimp only
   intro Δ S hS hzero σ C hC hcarrier hregular hRm poleClock x Z v B hv hvdom hB htime hscalar hstart hact
   obtain ⟨η, hη, hηid, _, hηrange⟩ := exists_lRegularizedDomain_smoothClamp S poleClock x Z hv hvdom
-  let γ := lRegularizedCurve S poleClock x Z
+  let γ := lRegularizedCurve S Δ poleClock x Z
   let β : ℝ → ModelGRet := fun u => γ (η u)
   have hβinf : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ β := by
     have hpair : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
         (fun u : ℝ => (show ThreeSpace from Z, η u)) := contMDiff_const.prodMk (contMDiff_iff_contDiff.mpr hη)
     rw [← contMDiffOn_univ]
     exact (lRegularizedCurve_smoothOn S hS poleClock x).comp hpair.contMDiffOn
-      (fun u _ => by change η u ∈ lRegularizedDomain S poleClock x Z; exact hηrange u)
+      (fun u _ => by change η u ∈ lRegularizedDomain S Δ poleClock x Z; exact hηrange u)
   have hβ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 β := hβinf.of_le (by norm_num)
   have heq : EqOn β γ (Icc 0 v) := fun u hu => congrArg γ (hηid hu)
   have hβzero : β 0 = x := (heq ⟨le_rfl, hv.le⟩).trans (lRegularizedCurve_zero S poleClock x Z)

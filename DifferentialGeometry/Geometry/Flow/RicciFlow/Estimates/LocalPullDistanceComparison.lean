@@ -26,26 +26,26 @@ omit [FiniteDimensional ℝ F] [T2Space N] in
 theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ u ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric u) x 4 (S.base.rm04 u x) ≤ C)
-    (ht : t ∈ Icc a b) (hterminal : S.base.metric b = localPullMetric g f hf)
+      normSq0S (I := I) (S.metric u) x 4 (S.rm04 u x) ≤ C)
+    (ht : t ∈ Icc a b) (hterminal : S.metric b = localPullMetric g f hf)
     (p : M) {r R : ℝ≥0}
     (hcompact : IsCompact {x : N | riemannianEDistOf g (f p) x ≤ R})
     (hball : {x : N | riemannianEDistOf g (f p) x ≤ R} ⊆ range f)
     (hfit : ENNReal.ofReal (Real.exp
       ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |t - b|)) * (r : ℝ≥0∞) ≤ R) :
-    IsCompact {x : M | riemannianEDistOf (S.base.metric t) p x ≤ r} := by
+    IsCompact {x : M | riemannianEDistOf (S.metric t) p x ≤ r} := by
   have hemb : _root_.Topology.IsOpenEmbedding f :=
     .of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj hf.isOpenMap
   have hK : IsCompact {x : M | riemannianEDistOf g (f p) (f x) ≤ R} :=
     hemb.isEmbedding.isInducing.isCompact_preimage' hcompact hball
-  have hclosed : IsClosed {x : M | riemannianEDistOf (S.base.metric t) p x ≤ r} := by
+  have hclosed : IsClosed {x : M | riemannianEDistOf (S.metric t) p x ≤ r} := by
     apply isClosed_le ?_ continuous_const
     unfold riemannianEDistOf
-    exact Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t) p
+    exact Geometry.Riemannian.continuous_riemannianEDist (S.metric t) p
   apply hK.of_isClosed_subset hclosed
   intro x hx
   have hbound := (riemannianEDistOf_exp_bounds_of_curvature_bound S hS hcarrier hregular hRm
@@ -59,7 +59,7 @@ theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
     simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
   have hmul : ENNReal.ofReal (Real.exp
       ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |t - b|)) *
-      riemannianEDistOf (S.base.metric t) p x ≤
+      riemannianEDistOf (S.metric t) p x ≤
       ENNReal.ofReal (Real.exp
         ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |t - b|)) * (r : ℝ≥0∞) :=
     mul_le_mul_right hx _
@@ -68,19 +68,19 @@ theorem isCompact_intrinsic_closedBall_of_localPullMetric_terminal
 theorem riemannianEDistOf_exp_bounds_on_localPullMetric_terminal_ball
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b C t : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ r ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x) ≤ C)
-    (ht : t ∈ Icc a b) (hterminal : S.base.metric b = localPullMetric g f hf)
+      normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x) ≤ C)
+    (ht : t ∈ Icc a b) (hterminal : S.metric b = localPullMetric g f hf)
     (p : M) {R : ℝ≥0} (hR : 0 < R)
     (hball : {x : N | riemannianEDistOf g (f p) x < R} ⊆ range f)
     (x : M) (hx : riemannianEDistOf g (f p) (f x) < (R / 3 : ℝ≥0)) :
     ENNReal.ofReal (Real.exp
         (-((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |t - b|))) *
-        riemannianEDistOf g (f p) (f x) ≤ riemannianEDistOf (S.base.metric t) p x ∧
-      riemannianEDistOf (S.base.metric t) p x ≤
+        riemannianEDistOf g (f p) (f x) ≤ riemannianEDistOf (S.metric t) p x ∧
+      riemannianEDistOf (S.metric t) p x ≤
         ENNReal.ofReal (Real.exp
           ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * |t - b|)) *
           riemannianEDistOf g (f p) (f x) := by

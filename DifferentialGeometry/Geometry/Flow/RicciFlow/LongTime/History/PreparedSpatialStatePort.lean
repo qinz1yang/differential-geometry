@@ -176,7 +176,7 @@ structure PreparedSpatialState (pBase : CutoffParameters) (C : ClosedBirthConsta
           ∃ (s' : ℝ) (G : (history.stage (history.toHistory.activeStage t)).IncomingSlab
               (history.time (history.toHistory.activeStage t)) s'),
             (∀ τ ∈ Icc (history.time (history.toHistory.activeStage t)) (t : ℝ),
-              G.flow.base.metric τ = history.toHistory.stageMetric
+              G.flow.metric τ = history.toHistory.stageMetric
                 (history.toHistory.activeStage t) τ) ∧
             history.toHistory.HistoryStrongNeckFull (history.toHistory.activeStage t) G
               C.epsilon x t

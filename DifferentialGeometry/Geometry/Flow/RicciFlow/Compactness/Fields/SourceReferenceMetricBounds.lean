@@ -63,10 +63,10 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
             (mfderiv I I (Φ.map (co.φ k)) x w)) ∧
         (∀ t ∈ Icc a b,
           MetricUniformEquivalentOn ((Φ.map (co.φ k)) '' K) h
-            ((X.term (subseq (co.φ k))).S.base.metric t) Λ) ∧
+            ((X.term (subseq (co.φ k))).S.metric t) Λ) ∧
         ∀ t ∈ Icc a b, ∀ x ∈ K,
           ∀ u w : TangentSpace I (Φ.map (co.φ k) x),
-            let gt := (X.term (subseq (co.φ k))).S.base.metric t
+            let gt := (X.term (subseq (co.φ k))).S.metric t
             Real.sqrt (h.inner (Φ.map (co.φ k) x)
               (CovariantDerivative.difference (metricCov gt) (metricCov h)
                 (Φ.map (co.φ k) x) u w)
@@ -116,7 +116,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
   obtain ⟨V, hV, hKV, hVs, hmetric⟩ := hN₃ k hk₃
   obtain ⟨h, W, hKW, hWs, href, _hout⟩ :=
     DifferentialGeometry.PartialDiffeomorph.exists_metric_preserving_on_neighborhood_of_is_compact
-      (Φ.partialDiffeomorph (co.φ k)) R ((X.term (subseq (co.φ k))).S.base.metric 0) hK
+      (Φ.partialDiffeomorph (co.φ k)) R ((X.term (subseq (co.φ k))).S.metric 0) hK
       (fun x hx ↦ hVs (hKV hx))
   let U : Opens P.M := ⟨V ∩ (W : Set P.M), hV.inter W.isOpen⟩
   have hKU : K ⊆ (U : Set P.M) := fun x hx ↦ ⟨hKV hx, hKW hx⟩
@@ -145,7 +145,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_reference_metric_boun
       fun y hy ↦ hN₁ k hk₁ t ht 1 le_rfl y hy
     apply connectionDifference_norm_le_of_local_isometry_on
       (gSeqExt Φ R bf hsrc (co.φ k) t) R
-      ((X.term (subseq (co.φ k))).S.base.metric t) h U.isOpen hf
+      ((X.term (subseq (co.φ k))).S.metric t) h U.isOpen hf
       (fun y hy v w ↦ hmetric t y hy.1 v w) hrefU (hKU hx) ?_ u w
     intro v z
     simpa only [A, metricCov, mul_assoc, mul_comm, mul_left_comm] using

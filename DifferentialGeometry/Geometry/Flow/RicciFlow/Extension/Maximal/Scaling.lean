@@ -26,7 +26,7 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
     FlowTo (scaleMetric c hc g₀) (c * T) := by
   have hT : 0 < c * T := mul_pos hc F.time_pos
   let g : ℝ → SmoothRiemannianMetric I M :=
-    fun t => scaleMetric c hc (F.S.base.metric (t / c))
+    fun t => scaleMetric c hc (F.S.metric (t / c))
   have hmaps : MapsTo (fun t : ℝ => t / c) (Ico 0 (c * T)) (Ico 0 T) := by
     intro t ht
     exact ⟨div_nonneg ht.1 hc.le, (div_lt_iff₀ hc).mpr (by nlinarith [ht.2])⟩
@@ -53,19 +53,19 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
       ((hasDerivAt_id t).div_const c).hasDerivWithinAt
       (fun r (hr : r ∈ Ici (0 : ℝ)) => Set.mem_Ici.mpr (div_nonneg (Set.mem_Ici.mp hr) hc.le))
     have hh := hd.const_mul c
-    have heq : c * (-2 * ricciTensor (F.S.base.metric (t / c)) x v w * (1 / c)) =
-        -2 * ricciTensor (F.S.base.metric (t / c)) x v w := by field_simp
+    have heq : c * (-2 * ricciTensor (F.S.metric (t / c)) x v w * (1 / c)) =
+        -2 * ricciTensor (F.S.metric (t / c)) x v w := by field_simp
     convert! hh using 1
-    simp only [g, ricciTensor_scaleMetric, SolutionOn.family_metric, heq]
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 (c * T) hT) :=
-    { base := { metric := g } }
+    simp only [g, ricciTensor_scaleMetric, heq]
+  let S : SolutionFamily (I := I) (M := M) :=
+    { metric := g }
   refine ⟨hT, S, solutionOn_of_joint hT g hjoint hpde, ?_, hjoint, hpde⟩
-  change scaleMetric c hc (F.S.base.metric (0 / c)) = _
+  change scaleMetric c hc (F.S.metric (0 / c)) = _
   rw [zero_div]
   exact congrArg (scaleMetric c hc) F.start
 
 @[simp] theorem FlowTo.scale_metric {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
     (F : FlowTo g₀ T) (c : ℝ) (hc : 0 < c) (t : ℝ) :
-    (F.scale c hc).S.base.metric t = scaleMetric c hc (F.S.base.metric (t / c)) := rfl
+    (F.scale c hc).S.metric t = scaleMetric c hc (F.S.metric (t / c)) := rfl
 
 end DifferentialGeometry.RicciFlow

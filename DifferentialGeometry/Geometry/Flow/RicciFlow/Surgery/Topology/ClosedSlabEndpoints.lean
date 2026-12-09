@@ -30,9 +30,9 @@ theorem ricciAt_continuousOn (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
   exact heval
 
 theorem endpoint_derivatives (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
-    HasDerivWithinAt (fun t => (G.flow.base.metric t).inner x X Y)
+    HasDerivWithinAt (fun t => (G.flow.metric t).inner x X Y)
       (-2 * G.flow.ricciAt u x (vec2 X Y)) (Ici u) u ∧
-    HasDerivWithinAt (fun t => (G.flow.base.metric t).inner x X Y)
+    HasDerivWithinAt (fun t => (G.flow.metric t).inner x X Y)
       (-2 * G.flow.ricciAt v x (vec2 X Y)) (Iic v) v := by
   exact DifferentialGeometry.Analysis.hasDerivWithinAt_endpoints_of_hasDerivWithinAt_Ioo
     G.lt (G.equation.smoothMetric.coeff_cont x X Y)
@@ -42,7 +42,7 @@ theorem endpoint_derivatives (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
 def restrictClosed {a b : ℝ} (hua : u ≤ a) (hab : a < b) (hbv : b ≤ v) :
     P.ClosedSlab a b where
   lt := hab
-  flow := G.flow.timeRestrict _
+  flow := G.flow
   equation := isSolutionOn_timeRestrict G.equation
     (fun _ ht => ⟨hua.trans ht.1, ht.2.trans hbv⟩)
     (fun _ ht => ⟨hua.trans_lt ht.1, ht.2.trans_le hbv⟩)
@@ -51,7 +51,7 @@ def restrictClosed {a b : ℝ} (hua : u ≤ a) (hab : a < b) (hbv : b ≤ v) :
 def restrictIncoming {a b : ℝ} (hua : u ≤ a) (hab : a < b) (hbv : b ≤ v) :
     P.IncomingSlab a b where
   lt := hab
-  flow := G.flow.timeRestrict _
+  flow := G.flow
   equation := isSolutionOn_timeRestrict G.equation
     (fun _ ht => ⟨hua.trans ht.1, ht.2.le.trans hbv⟩)
     (fun _ ht => ⟨hua.trans_lt ht.1, ht.2.trans_le hbv⟩)

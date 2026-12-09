@@ -64,18 +64,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := M) D)
-    (hS : ∀ i, IsSolutionOn (S i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hterminal : ∀ K : Set M, IsCompact K → MetricCPConvergenceOn K 0
-      (fun i => (S i).base.metric b) R R)
+      (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ᶠ i in atTop,
-      ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).base.metric t) x ≤ C)
+      ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).metric t) x ≤ C)
     (K : Set M) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
-        curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
+        curvDerivNorm m ((S i).metric t) x ≤ C m := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -119,28 +119,28 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
   filter_upwards [(hterminal K' hK').eventually_quadratic_bounds hK'
     (show (0 : ℝ) < 1 / 2 by norm_num), hC₀] with i hmetric hcurvi
   have hcapture (x : M) (hx : x ∈ K) :
-      riemannianClosedBallOf ((S i).base.metric b) x (r / 4) ⊆ riemannianClosedBallOf R x r := by
+      riemannianClosedBallOf ((S i).metric b) x (r / 4) ⊆ riemannianClosedBallOf R x r := by
     have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
-      R ((S i).base.metric b) (PartialDiffeomorph.refl M) x hr
+      R ((S i).metric b) (PartialDiffeomorph.refl M) x hr
       (show (0 : ℝ) < 2 by norm_num) (show r / 4 < r / 2 by linarith)
       (hcompactR x hx) (fun _ _ => mem_univ _) (fun y hy v => ?_)
-    · change riemannianClosedBallOf ((S i).base.metric b) x (r / 4) ⊆
+    · change riemannianClosedBallOf ((S i).metric b) x (r / 4) ⊆
         id '' riemannianClosedBallOf R x r at hcap
       intro z hz
       obtain ⟨y, hy, hyz⟩ := hcap hz
       change y = z at hyz
       exact hyz ▸ hy
     · have hh := (hmetric y (hball x hx hy) v).1
-      change R.inner y v v ≤ 2 ^ 2 * ((S i).base.metric b).inner y
+      change R.inner y v v ≤ 2 ^ 2 * ((S i).metric b).inner y
         (mfderiv I I id y v) (mfderiv I I id y v)
       rw [mfderiv_id]
       simp only [ContinuousLinearMap.id_apply]
-      have hn := metric_inner_self_nonneg ((S i).base.metric b) y v
+      have hn := metric_inner_self_nonneg ((S i).metric b) y v
       nlinarith
   have hcompact (x : M) (hx : x ∈ K) :
-      IsCompact (riemannianClosedBallOf ((S i).base.metric b) x (r / 4)) :=
+      IsCompact (riemannianClosedBallOf ((S i).metric b) x (r / 4)) :=
     (hcompactR x hx).of_isClosed_subset
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist ((S i).base.metric b) x)
+      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist ((S i).metric b) x)
         continuous_const) (hcapture x hx)
   intro m t ht x hx
   have hh := shi_curvDerivNorm_on_terminal_ball (S i) (hS i) hab hB
@@ -152,33 +152,33 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
-    {D : ℕ → RealTimeInterval} (S : (i : ℕ) → SolutionOn (I := I) (M := M) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (R : SmoothRiemannianMetric I M)
+    {D : ℕ → RealTimeInterval} (S : (i : ℕ) → SolutionFamily (I := I) (M := M))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : ∀ᶠ i in atTop, Icc a b ⊆ (D i).carrier)
     (hregular : ∀ᶠ i in atTop, Ioo a b ⊆ (D i).regular)
     (hterminal : ∀ K : Set M, IsCompact K → MetricCPConvergenceOn K 0
-      (fun i => (S i).base.metric b) R R)
+      (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ᶠ i in atTop,
-      ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).base.metric t) x ≤ C)
+      ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNormSq 0 ((S i).metric t) x ≤ C)
     (K : Set M) (hK : IsCompact K) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
       ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
-        curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
+        curvDerivNorm m ((S i).metric t) x ≤ C m := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hcarrier.and hregular)
-  let U : ℕ → SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le) :=
-    fun i => (S (max i N)).timeRestrict (RealTimeInterval.closed a b hab.le)
-  have hU (i : ℕ) : IsSolutionOn (U i) :=
+  let U : ℕ → SolutionFamily (I := I) (M := M) :=
+    fun i => (S (max i N))
+  have hU (i : ℕ) : IsSolutionOn (U i) (RealTimeInterval.closed a b hab.le) :=
     isSolutionOn_timeRestrict (hS (max i N))
       (hN (max i N) (le_max_right i N)).1 (hN (max i N) (le_max_right i N)).2
   have hterminalU : ∀ L : Set M, IsCompact L → MetricCPConvergenceOn L 0
-      (fun i => (U i).base.metric b) R R := by
+      (fun i => (U i).metric b) R R := by
     intro L hL ε hε
     obtain ⟨J, hJ⟩ := hterminal L hL ε hε
     exact ⟨J, fun i hi => hJ (max i N) (hi.trans (le_max_left i N))⟩
   have hcurvU : ∀ L : Set M, IsCompact L → ∃ C : ℝ, ∀ᶠ i in atTop,
-      ∀ t ∈ Icc a b, ∀ x ∈ L, curvDerivNormSq 0 ((U i).base.metric t) x ≤ C := by
+      ∀ t ∈ Icc a b, ∀ x ∈ L, curvDerivNormSq 0 ((U i).metric t) x ≤ C := by
     intro L hL
     obtain ⟨C, hC⟩ := hcurv L hL
     obtain ⟨J, hJ⟩ := eventually_atTop.mp hC
@@ -189,7 +189,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_eventual_interval
   refine ⟨C, hC, ?_⟩
   filter_upwards [hb, eventually_ge_atTop N] with i hi hNi
   change ∀ m : ℕ, ∀ t ∈ Icc ((a + b) / 2) b, ∀ x ∈ K,
-    curvDerivNorm m ((S (max i N)).base.metric t) x ≤ C m at hi
+    curvDerivNorm m ((S (max i N)).metric t) x ≤ C m at hi
   rw [max_eq_left hNi] at hi
   exact hi
 

@@ -22,17 +22,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ s ∈ J, T - s ∈ D.regular)
     (a : M) {μ : Measure (ℝ × E)} [μ.IsAddHaarMeasure]
     {u : ℝ × E → ℝ} (hu : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) u)
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ interior (extChartAt I a).target) :
-    let ρ := fun p : ℝ × E => chartDensityOnE (S.base.metric (T - p.1)) a p.2
+    let ρ := fun p : ℝ × E => chartDensityOnE (S.metric (T - p.1)) a p.2
     let A := fun p : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (S.base.metric (T - p.1)) a i j p.2
+      chartInvGramOnE (S.metric (T - p.1)) a i j p.2
     let beta := fun p : ℝ × E => fun k : Fin (Module.finrank ℝ E) =>
-      ∑ i, ∑ j, A p i j * chartChristoffel (S.base.metric (T - p.1)) a i j k p.2;
+      ∑ i, ∑ j, A p i j * chartChristoffel (S.metric (T - p.1)) a i j k p.2;
     -(∑ i, ∑ j, ∫ p, u p * fderiv ℝ (fderiv ℝ (fun q => A q i j * (ρ q * φ q)))
       p (0, chartModelBasis E j) (0, chartModelBasis E i) ∂μ) -
       (∫ p, u p * fderiv ℝ (fun q => ρ q * φ q) p (1, 0) ∂μ) -
@@ -54,11 +54,11 @@ theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
     exact hh
   have hA (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (fun p => A p i j) Ω := by
     have h := MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
-      (D := D) (g_fam := S.base.metric) hS.smoothMetric Subset.rfl a i j
+      (D := D) (g_fam := S.metric) hS.smoothMetric Subset.rfl a i j
     have hh := h.comp hmap.contDiffOn hm
     exact hh
   have hρpos (p : ℝ × E) (hp : p ∈ Ω) : 0 < ρ p :=
-    chartDensity_pos (S.base.metric (T - p.1)) a
+    chartDensity_pos (S.metric (T - p.1)) a
       (extChartAt_symm_mem_trivializationAt_baseSet a (interior_subset hp.2))
   have ht (p : ℝ × E) (hp : p ∈ Ω) :
       fderiv ℝ ρ p (1, 0) = S.scalar (T - p.1) ((extChartAt I a).symm p.2) * ρ p := by
@@ -73,26 +73,26 @@ theorem integral_conjugate_heat_adjoint_eq_divergence_in_chart
       (∑ i, fderiv ℝ (fun q => A q i j * ρ q) p (0, chartModelBasis E i)) + beta p j * ρ p = 0 := by
     have heq (i : Fin (Module.finrank ℝ E)) :
         fderiv ℝ (fun q => A q i j * ρ q) p (0, chartModelBasis E i) =
-          partialDeriv i (fun y => chartDensityOnE (S.base.metric (T - p.1)) a y *
-            chartInvGramOnE (S.base.metric (T - p.1)) a j i y) p.2 := by
+          partialDeriv i (fun y => chartDensityOnE (S.metric (T - p.1)) a y *
+            chartInvGramOnE (S.metric (T - p.1)) a j i y) p.2 := by
       have hf := (((hA i j).mul hρ).contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)
       have hc := hf.hasFDerivAt.comp p.2 ((hasFDerivAt_const (𝕜 := ℝ) p.1 p.2).prodMk (hasFDerivAt_id (𝕜 := ℝ) p.2))
       have hfun : (fun y => A (p.1, y) i j * ρ (p.1, y)) =
-          (fun y => chartDensityOnE (S.base.metric (T - p.1)) a y *
-            chartInvGramOnE (S.base.metric (T - p.1)) a j i y) := by
+          (fun y => chartDensityOnE (S.metric (T - p.1)) a y *
+            chartInvGramOnE (S.metric (T - p.1)) a j i y) := by
         funext y
         dsimp only [A, ρ]
-        rw [chartInvGramOnE_symm (S.base.metric (T - p.1)) a i j y, mul_comm]
+        rw [chartInvGramOnE_symm (S.metric (T - p.1)) a i j y, mul_comm]
       have h := congrArg (fun L : E →L[ℝ] ℝ => L (chartModelBasis E i)) hc.fderiv
       simp only [Function.comp_def, id_eq] at h
       rw [hfun] at h
       simpa only [partialDeriv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
         zero_apply, ContinuousLinearMap.id_apply] using h.symm
     simp_rw [heq]
-    have h := chartContractedChristoffel_holds (S.base.metric (T - p.1)) a p.2 j hp.2
+    have h := chartContractedChristoffel_holds (S.metric (T - p.1)) a p.2 j hp.2
     change beta p j = -(1 / ρ p) *
-      ∑ i, partialDeriv i (fun y => chartDensityOnE (S.base.metric (T - p.1)) a y *
-        chartInvGramOnE (S.base.metric (T - p.1)) a j i y) p.2 at h
+      ∑ i, partialDeriv i (fun y => chartDensityOnE (S.metric (T - p.1)) a y *
+        chartInvGramOnE (S.metric (T - p.1)) a j i y) p.2 at h
     have hn := (hρpos p hp).ne'
     field_simp [hn] at h
     linarith only [h]

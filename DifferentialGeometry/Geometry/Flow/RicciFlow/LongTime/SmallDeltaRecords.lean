@@ -121,7 +121,7 @@ theorem transverse_estimate_of_late_linked_records {P : OrientedThreeStage.{u}} 
           (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-            (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
+            (((Kh k).event (i k)).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
   have h := smallDeltaEps_spec hC1₁ hC2₁
   exact htransE_of_smallDelta (smallDeltaLateRecords_of_late_linked_records hP5L hδq h.1) h.2.1 h.2.2

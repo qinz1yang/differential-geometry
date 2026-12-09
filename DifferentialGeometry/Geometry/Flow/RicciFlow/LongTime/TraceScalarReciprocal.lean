@@ -113,7 +113,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
       have hfun : (fun w => G.flow.scalar w y) =
           (fun w => metricScalarAt (H.stageMetric (H.activeStage t) w) y) := by
         funext w
-        change metricScalarAt (G.flow.base.metric w) y = _
+        change metricScalarAt (G.flow.metric w) y = _
         rw [H.closedPrefixAt_metric]
       have hh := G.equation.lipschitzOnWith_inv_max_scalar_Icc hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y

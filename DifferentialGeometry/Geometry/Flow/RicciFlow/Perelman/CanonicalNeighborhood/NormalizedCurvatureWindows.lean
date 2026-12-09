@@ -29,7 +29,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ} 
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
               Icc (-c / Q) 0 ⊆ (X.interval i).carrier ∧
                 ∀ t ∈ Icc (-c / Q) 0,
-                  ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) p (c / Real.sqrt Q),
+                  ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) p (c / Real.sqrt Q),
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t y) ≤ C * Q := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     canonical_neighborhood_local_propagation.{u}
@@ -108,7 +108,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ} :
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M, (X.term i).S.scalar 0 p ≤ Q →
-              ∀ m : ℕ, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤
+              ∀ m : ℕ, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) p ≤
                 B m * Q * Real.sqrt Q ^ m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
@@ -134,9 +134,9 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ} :
     exact ⟨by linarith [ht.1, X.depth_pos i], ht.2⟩
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier :=
     hcarrier ⟨div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hc.le) hQpos.le, le_rfl⟩
-  have hcompact : IsCompact (riemannianClosedBallOf ((X.term i).S.base.metric 0) p
+  have hcompact : IsCompact (riemannianClosedBallOf ((X.term i).S.metric 0) p
       (c / Real.sqrt Q)) :=
-    (show RiemannianMetricComplete ((X.term i).S.base.metric 0) from
+    (show RiemannianMetricComplete ((X.term i).S.metric 0) from
       ⟨X.complete i 0 hzero⟩).closedEBall_isCompact p _
   have hb := shi_curvDerivNorm_terminal_of_terminal_ball (X.term i).S (X.term i).isSolution
     (a := -c / Q) (b := 0) (K := C * Q) (R := c / Real.sqrt Q)
@@ -167,8 +167,8 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} :
             Icc (-(2 * tau)) 0 ⊆ (X.interval i).carrier ∧
             Ico (-(2 * tau)) 0 ⊆ (X.interval i).regular ∧
             ∀ m : ℕ, ∀ t ∈ Icc (-tau) 0,
-              ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
-                curvDerivNorm m ((X.term i).S.base.metric t) y ≤ B m := by
+              ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint r,
+                curvDerivNorm m ((X.term i).S.metric t) y ≤ B m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   let B : ℕ → ℝ := fun m =>
@@ -191,8 +191,8 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} :
     exact ⟨by linarith [ht.1, X.depth_pos i], ht.2⟩
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := hcarrier ⟨by linarith, le_rfl⟩
   have hcompact : IsCompact
-      (riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint c) :=
-    (show RiemannianMetricComplete ((X.term i).S.base.metric 0) from
+      (riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint c) :=
+    (show RiemannianMetricComplete ((X.term i).S.metric 0) from
       ⟨X.complete i 0 hzero⟩).closedEBall_isCompact _ _
   have hb := shi_curvDerivNorm_on_terminal_ball (X.term i).S (X.term i).isSolution
     (a := -c) (b := 0) (K := C) (R := c) (by linarith) hC hc hcarrier

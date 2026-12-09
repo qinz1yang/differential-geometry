@@ -32,24 +32,24 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lGramDir
-    (S : SolutionOn (I := I) (M := M) D) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : E →L[Real] E :=
   (1 / 2 : Real) •
-    (fderiv Real (chartGramOp (I := I) S.family p) q) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+    (fderiv Real (chartGramOp (I := I) (S.family D) p) q) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
 
 noncomputable def lScalarDir
-    (S : SolutionOn (I := I) (M := M) D) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (p : M)
     (i : Fin (Module.finrank Real E)) (q : Real × E) : Real :=
   let x := (extChartAt I p).symm q.2
   mvfderiv (I := I) (S.scalar q.1) x
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p i x)
 
 noncomputable def lChartPositionDerivative
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : E →L[Real] Real :=
   ∑ i : Fin (Module.finrank Real E),
     (inner Real
-        (lGramDir (I := I) S p i
+        (lGramDir (I := I) S D p i
           (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
         (u.deriv r) +
       2 * (a + r) ^ 2 *
@@ -58,17 +58,17 @@ noncomputable def lChartPositionDerivative
       chartCoordCLM E i
 
 noncomputable def lChartForce
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : E :=
-  (lChartPositionDerivative (I := I) S T a p u r).adjoint 1
+  (lChartPositionDerivative (I := I) S D T a p u r).adjoint 1
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 theorem inner_lChartForce
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) (v : E) :
-    inner Real (lChartForce (I := I) S T a p u r) v =
-      lChartPositionDerivative (I := I) S T a p u r v := by
+    inner Real (lChartForce (I := I) S D T a p u r) v =
+      lChartPositionDerivative (I := I) S D T a p u r v := by
   rw [lChartForce, ContinuousLinearMap.adjoint_inner_left]
   rw [real_inner_eq_re_inner, RCLike.inner_apply]
   simp
@@ -76,13 +76,13 @@ theorem inner_lChartForce
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem integrableOn_lChartForce
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target)) :
-    IntegrableOn (lChartForce (I := I) S T a p u)
+    IntegrableOn (lChartForce (I := I) S D T a p u)
       (Icc (0 : Real) L) volume := by
   classical
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
@@ -96,20 +96,20 @@ theorem integrableOn_lChartForce
     intro r hr
     exact ⟨hreg r hr, hchart hr⟩
   have hGram : ContDiffOn Real ∞
-      (chartGramOp (I := I) S.family p) U := by
+      (chartGramOp (I := I) (S.family D) p) U := by
     simpa only [U] using chartGramOp_smooth (I := I) hS.smoothMetric p
       (K := interior (extChartAt I p).target) Subset.rfl
   have hGramFd : ContinuousOn
-      (fderiv Real (chartGramOp (I := I) S.family p)) U :=
+      (fderiv Real (chartGramOp (I := I) (S.family D) p)) U :=
     hGram.continuousOn_fderiv_of_isOpen (D.regular_isOpen.prod isOpen_interior) (by simp)
   let A : Fin (Module.finrank Real E) → Real → E →L[Real] E := fun i r ↦
-    lGramDir (I := I) S p i (tau r, u.toFun r)
+    lGramDir (I := I) S D p i (tau r, u.toFun r)
   let g : Fin (Module.finrank Real E) → Real → Real := fun i r ↦
     2 * (a + r) ^ 2 * lScalarDir (I := I) S p i (tau r, u.toFun r)
   have hAcont : ∀ i, ContinuousOn (A i) (Icc (0 : Real) L) := by
     intro i
     have hdir : ContinuousOn
-        (fun q ↦ lGramDir (I := I) S p i q) U :=
+        (fun q ↦ lGramDir (I := I) S D p i q) U :=
       (hGramFd.clm_apply continuousOn_const).const_smul (1 / 2 : Real)
     exact hdir.comp hpair hpair_mem
   have hgcont : ∀ i, ContinuousOn (g i) (Icc (0 : Real) L) := by
@@ -129,21 +129,21 @@ theorem integrableOn_lChartForce
     DifferentialGeometry.Analysis.Calculus.Variation.integrableOn_variationalForce_of_continuousOn
       hL u A g (chartCoordCLM E) hAcont hgcont
   have hpos : IntegrableOn
-      (lChartPositionDerivative (I := I) S T a p u) (Icc (0 : Real) L) volume := by
+      (lChartPositionDerivative (I := I) S D T a p u) (Icc (0 : Real) L) volume := by
     with_unfolding_all exact hforce
   have hadj : Continuous
       (fun A : E →L[Real] Real ↦ A.adjoint (1 : Real)) :=
     (ContinuousLinearMap.adjoint (E := E) (F := Real)).continuous.clm_apply
       continuous_const
-  change Integrable (lChartForce (I := I) S T a p u)
+  change Integrable (lChartForce (I := I) S D T a p u)
     (volume.restrict (Icc (0 : Real) L))
   refine Integrable.mono' hpos.norm
     (hadj.comp_aestronglyMeasurable hpos.aestronglyMeasurable) ?_
   filter_upwards [] with r
-  change ‖(lChartPositionDerivative (I := I) S T a p u r).adjoint (1 : Real)‖ ≤
-    ‖lChartPositionDerivative (I := I) S T a p u r‖
+  change ‖(lChartPositionDerivative (I := I) S D T a p u r).adjoint (1 : Real)‖ ≤
+    ‖lChartPositionDerivative (I := I) S D T a p u r‖
   simpa using
-    (lChartPositionDerivative (I := I) S T a p u r).adjoint.le_opNorm (1 : Real)
+    (lChartPositionDerivative (I := I) S D T a p u r).adjoint.le_opNorm (1 : Real)
 
 end DifferentialGeometry.RicciFlow.Perelman
 

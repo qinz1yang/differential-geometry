@@ -40,38 +40,38 @@ omit [SigmaCompactSpace M] in
 theorem metric_limit_pde
     [Module.Finite ℝ E]
     {D : Nat → RealTimeInterval}
-    (S : (k : Nat) → SolutionOn (I := I) (M := M) (D k))
-    (hS : ∀ k, IsSolutionOn (I := I) (S k))
+    (S : (k : Nat) → SolutionFamily (I := I) (M := M))
+    (hS : ∀ k, IsSolutionOn (I := I) (S k) (D k))
     (β ψ : Real)
     (hreg : ∀ k, Set.Icc β ψ ⊆ (D k).regular)
     (gInf : Real → SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x)
     (hinner : ∀ u ∈ Set.Icc β ψ,
-      Filter.Tendsto (fun k => ((S k).family.metric u).inner x v w)
+      Filter.Tendsto (fun k => ((S k).metric u).inner x v w)
         Filter.atTop (nhds ((gInf u).inner x v w)))
     (hRicConvergence : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ Set.Icc β ψ,
-        |ricciTensor (I := I) ((S k).family.metric u) x v w
+        |ricciTensor (I := I) ((S k).metric u) x v w
           - ricciTensor (I := I) (gInf u) x v w| < ε)
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
     HasDerivWithinAt (fun s : Real => (gInf s).inner x v w)
       (-2 * ricciTensor (I := I) (gInf t) x v w) (Set.Icc β ψ) t := by
   have hkder : ∀ k : Nat, ∀ u ∈ Set.Icc β ψ,
-      HasDerivWithinAt (fun s : Real => ((S k).family.metric s).inner x v w)
-        (-2 * ricciTensor (I := I) ((S k).family.metric u) x v w)
+      HasDerivWithinAt (fun s : Real => ((S k).metric s).inner x v w)
+        (-2 * ricciTensor (I := I) ((S k).metric u) x v w)
         (Set.Icc β ψ) u := by
     intro k u hu
     have h0 := metric_derivWithin_eq_neg_two_ricci (I := I) (S k) (hS k)
       ⟨u, hreg k hu⟩ x v w
     have h0' : HasDerivWithinAt
-        (fun s : Real => ((S k).family.metric s).inner x v w)
+        (fun s : Real => ((S k).metric s).inner x v w)
         ((-2 : Real) * (S k).ricciAt u x (vec2 v w)) (D k).carrier u := h0
     have hval : (S k).ricciAt u x (vec2 v w)
-        = ricciTensor (I := I) ((S k).family.metric u) x v w :=
-      metricRicciAt_apply_eq_ricciTensor (I := I) ((S k).family.metric u) x v w
+        = ricciTensor (I := I) ((S k).metric u) x v w :=
+      metricRicciAt_apply_eq_ricciTensor (I := I) ((S k).metric u) x v w
     rw [hval] at h0'
     exact h0'.mono (fun r hr => (D k).regular_subset (hreg k hr))
-  refine metric_limit_hasDerivWithinAt_neg_two_ricci (fun k s => (S k).family.metric s) β ψ gInf x v w
+  refine metric_limit_hasDerivWithinAt_neg_two_ricci (fun k s => (S k).metric s) β ψ gInf x v w
     ?_ hinner hRicConvergence ht
   exact ⟨0, fun k _ => hkder k⟩
 
@@ -83,19 +83,19 @@ theorem metric_limit_pde_on
     [Module.Finite ℝ E]
     [NeZero (Module.finrank Real E)]
     {D : Nat → RealTimeInterval}
-    (S : (k : Nat) → SolutionOn (I := I) (M := M) (D k))
-    (hS : ∀ k, IsSolutionOn (I := I) (S k))
+    (S : (k : Nat) → SolutionFamily (I := I) (M := M))
+    (hS : ∀ k, IsSolutionOn (I := I) (S k) (D k))
     (β ψ : Real)
     (hreg : ∀ k, Set.Icc β ψ ⊆ (D k).regular)
     (gInf : Real → SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M) (K : Set M)
     (hconv : ∀ p : Nat, ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ p → ∀ z ∈ K,
-        metricDerivNorm (I := I) a ((S k).family.metric u) (gInf u) gRef z < ε)
+        metricDerivNorm (I := I) a ((S k).metric u) (gInf u) gRef z < ε)
     (x : M) (hx : x ∈ K) (v w : TangentSpace I x)
     (hRicConvergence : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
       ∀ u ∈ Set.Icc β ψ,
-        |ricciTensor (I := I) ((S k).family.metric u) x v w
+        |ricciTensor (I := I) ((S k).metric u) x v w
           - ricciTensor (I := I) (gInf u) x v w| < ε)
     {t : Real} (ht : t ∈ Set.Icc β ψ) :
     HasDerivWithinAt (fun s : Real => (gInf s).inner x v w)
@@ -103,7 +103,7 @@ theorem metric_limit_pde_on
   let _ := (inferInstance : (NeZero (Module.finrank ℝ E)))
   refine metric_limit_pde S hS β ψ hreg gInf x v w ?_ hRicConvergence ht
   intro u hu
-  refine metricInner_tendsto (fun k => (S k).family.metric u) (gInf u) gRef x
+  refine metricInner_tendsto (fun k => (S k).metric u) (gInf u) gRef x
     ?_ v w
   intro ε hε
   obtain ⟨k0, hk0⟩ := hconv 0 ε hε

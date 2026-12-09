@@ -42,16 +42,15 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem curvNormSq_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : Nat) (t : Real) (x : M) :
-    curvDerivNormSq (I := I) (M := M) k (S.base.metric t) x =
+    curvDerivNormSq (I := I) (M := M) k (S.metric t) x =
       nablaKRm04NormSqIntrinsic (I := I) S k t x := by
   classical
   unfold curvDerivNormSq nablaKRm04NormSqIntrinsic
-  rw [curvCovDeriv_normSq_eq (I := I) (M := M) (S.base.metric t) k x]
+  rw [curvCovDeriv_normSq_eq (I := I) (M := M) (S.metric t) k x]
   exact congrArg
-    (fun A => normSq0S (I := I) (S.base.metric t) x (4 + k) (A x))
+    (fun A => normSq0S (I := I) (S.metric t) x (4 + k) (A x))
     (nablaKRm_eq_iterCov (I := I) S t k).symm
 
 end CheegerGromovCompactness

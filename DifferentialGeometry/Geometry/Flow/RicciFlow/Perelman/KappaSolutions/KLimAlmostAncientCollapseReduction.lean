@@ -60,11 +60,11 @@ def KLimAlmostAncientCollapseBallBound (kappa eps A L : ℝ) : Prop :=
     KLim (I := I) kappa F → ∀ (x : F.M) (Q r : ℝ),
     0 < Q → F.S.scalar 0 x = Q → 0 < r →
     (∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-      z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r →
+      z ∈ riemannianBallOf (I := I) (F.S.metric 0) x r →
         F.S.scalar t z ≤ 2 * Q) →
     L ≤ r ^ 2 * Q →
-    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-        (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
+    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+        (riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q)) ≤
       ENNReal.ofReal eps * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)
 
 omit [I.Boundaryless] in
@@ -184,9 +184,9 @@ def KLimExceptFlatness {D : RealTimeInterval} (kappa : ℝ)
   PointedFlowNoncollapsedAllScales (I := I) F kappa ∧
   (∀ t ∈ D.carrier, ∀ (x : F.M) (V : TangentSpace I x),
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t +
-      2 * (F.S.base.metric t).inner x
+      2 * (F.S.metric t).inner x
         (gradientAt (I := I) (flowG (I := I) F.S) t (F.S.scalar t) x) V +
-      2 * metricRicci (I := I) (M := F.M) (F.S.base.metric t) x (vec2 V V))
+      2 * metricRicci (I := I) (M := F.M) (F.S.metric t) x (vec2 V V))
 
 omit [I.Boundaryless] in
 theorem kLimExceptFlatness_of_kLim {D : RealTimeInterval}
@@ -321,18 +321,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 theorem kappaNoncollapsedBelowScale_iff_spatially_of_rmControlled
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : ℝ}
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : ℝ}
     (hreg : ∀ (t : D.FlowTime) (B : FlowMetricBall S t),
       B.radius ≤ rho → B.IsSpatiallyRmControlled → B.IsRmControlled) :
-    KappaNoncollapsedBelowScale S kappa rho ↔
-      SpatiallyKappaNoncollapsedBelowScale S kappa rho :=
+    KappaNoncollapsedBelowScale S D kappa rho ↔
+      SpatiallyKappaNoncollapsedBelowScale S D kappa rho :=
   ⟨fun h => ⟨h.1, fun t B hr hs => h.2 t B hr (hreg t B hr hs)⟩,
     fun h => kappaNoncollapsedBelowScale_of_spatially h⟩
 
 theorem kappaNoncollapsedBelowScale_of_kappaNoncollapsedOnAllScales
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : ℝ}
-    (h : KappaNoncollapsedOnAllScales S kappa) (hrho : 0 < rho) :
-    KappaNoncollapsedBelowScale S kappa rho :=
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : ℝ}
+    (h : KappaNoncollapsedOnAllScales S D kappa) (hrho : 0 < rho) :
+    KappaNoncollapsedBelowScale S D kappa rho :=
   (kappa_noncollapsed_on_all_scales_iff.mp h).2 rho hrho
 
 namespace CanonicalNeighborhood
@@ -369,7 +369,7 @@ theorem pointedFlowNoncollapsedAllScales_iff_forall_belowScale
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ} :
     PointedFlowNoncollapsedAllScales (I := I) F kappa ↔
       ∀ rho : ℝ, 0 < rho →
-        SpatiallyKappaNoncollapsedBelowScale (I := I) (M := F.M) F.S kappa rho := by
+        SpatiallyKappaNoncollapsedBelowScale (I := I) (M := F.M) F.S D kappa rho := by
   constructor
   · intro h rho hrho
     exact ⟨hrho, fun t B _ hr => h t B hr⟩
@@ -379,7 +379,7 @@ theorem pointedFlowNoncollapsedAllScales_iff_forall_belowScale
 theorem kappaNoncollapsedOnAllScales_of_pointedFlowNoncollapsedAllScales
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa : ℝ} (hkappa : 0 < kappa)
     (h : PointedFlowNoncollapsedAllScales (I := I) F kappa) :
-    KappaNoncollapsedOnAllScales (I := I) (M := F.M) F.S kappa :=
+    KappaNoncollapsedOnAllScales (I := I) (M := F.M) F.S D kappa :=
   ⟨hkappa, fun t B hB => h t B (B.isSpatiallyRmControlled_of_isRmControlled hB)⟩
 
 end CanonicalNeighborhood
@@ -494,7 +494,7 @@ theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_nonpos
     have hrm : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow.S (time : ℝ) x = 0 := by
       have hflat : euclideanFlatFlow.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (time : ℝ) x = 0 :=
         euclideanFlatFlow_rmNormSq (time : ℝ) x
-      simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionOn.family_metric]
+      simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq, SolutionFamily.family_metric]
         using hflat
     change (1 : ℝ) ^ 4 *
       FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow.S (time : ℝ) x ≤ 1

@@ -50,13 +50,13 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     (hrad : Rad + Real.exp (9 * (2 * Real.sqrt 3 * (2 * Λ / 2 + max (2 * Λ) (2 * Real.exp 4))) *
       β) ≤ A)
     (w x : (H.stage j.castSucc).Carrier)
-    (htop : ∀ z ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+    (htop : ∀ z ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
         (A / Real.sqrt q), (H.event j).incoming.flow.scalar v z ≤ Λ * q)
-    (hxw : x ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+    (hxw : x ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt q))
     (s : ℝ) (hs1 : v - β / q ≤ s) (hsv : s ≤ v) (hs0 : H.time j.castSucc < s)
     (hqs : 1 ≤ q * s) (z : (H.stage j.castSucc).Carrier)
-    (hz : riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z <
+    (hz : riemannianEDistOf ((H.event j).incoming.flow.metric s) x z <
       ENNReal.ofReal (1 / Real.sqrt (C * q))) :
     (H.event j).incoming.flow.scalar s z ≤ C * q := by
   set Kr := 2 * Real.sqrt 3 * (2 * Λ / 2 + max (2 * Λ) (2 * Real.exp 4)) with hKr
@@ -74,7 +74,7 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     by_contra hneg
     have hle := not_lt.mp hneg
     nlinarith only [hq, hqs, hle]
-  have hode : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+  have hode : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r y ≤ 2 * (Λ * q) := by
     intro y hy r hr
     refine H.scalar_le_two_mul_of_derivativeBound j hder hΛq hqcan hv2
@@ -85,7 +85,7 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     calc (Ctime : ℝ) * (Λ * q) * (v - r) = Ctime * Λ * (q * (v - r)) := by ring
       _ ≤ Ctime * Λ * β := mul_le_mul_of_nonneg_left hvr (by positivity)
       _ ≤ 1 / 2 := hbud
-  have hrm : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+  have hrm : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v,
       normSq0S (H.stageMetric j.castSucc r) y 4 (metricRm04At (H.stageMetric j.castSucc r) y) ≤
         (Kr * q) ^ 2 := by
@@ -97,18 +97,18 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
       H.activeStage_eq_castSucc j τI (hs0.le.trans hr.1) (lt_of_le_of_lt hr.2 hv2)
     have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk y
     rw [ObservedHistory.stageMetric_castSucc_apply] at hfix ⊢
-    have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric r) y ≤ (2 * Λ) * q := by
+    have hsc : metricScalarAt ((H.event j).incoming.flow.metric r) y ≤ (2 * Λ) * q := by
       have h := hode y hy r hr
       change (H.event j).incoming.flow.scalar r y ≤ (2 * Λ) * q
       simpa only [mul_assoc] using h
     have hqr : 1 ≤ q * r := hqs.trans (mul_le_mul_of_nonneg_left hr.1 hq.le)
     have h := sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
-    have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
-        (metricRm04At ((H.event j).incoming.flow.base.metric r) y)) ≤ Kr * q := h
-    have hN := Real.sqrt_nonneg (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
-      (metricRm04At ((H.event j).incoming.flow.base.metric r) y))
-    by_cases h0 : 0 ≤ normSq0S ((H.event j).incoming.flow.base.metric r) y 4
-      (metricRm04At ((H.event j).incoming.flow.base.metric r) y)
+    have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.metric r) y 4
+        (metricRm04At ((H.event j).incoming.flow.metric r) y)) ≤ Kr * q := h
+    have hN := Real.sqrt_nonneg (normSq0S ((H.event j).incoming.flow.metric r) y 4
+      (metricRm04At ((H.event j).incoming.flow.metric r) y))
+    by_cases h0 : 0 ≤ normSq0S ((H.event j).incoming.flow.metric r) y 4
+      (metricRm04At ((H.event j).incoming.flow.metric r) y)
     · rw [← Real.sq_sqrt h0]
       exact pow_le_pow_left₀ hN h' 2
     · exact (lt_of_not_ge h0).le.trans (sq_nonneg (Kr * q))
@@ -120,10 +120,10 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
   have hexp : Real.exp (9 * Kr * β) ^ 2 = Real.exp (18 * Kr * β) := by
     rw [sq, ← Real.exp_add]
     ring_nf
-  have hQ : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+  have hQ : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
       (A / Real.sqrt q), ∀ ξ : TangentSpace ThreeModel y,
-      ((H.event j).incoming.flow.base.metric v).inner y ξ ξ ≤
-        Real.exp (9 * Kr * β) ^ 2 * ((H.event j).incoming.flow.base.metric s).inner y ξ ξ := by
+      ((H.event j).incoming.flow.metric v).inner y ξ ξ ≤
+        Real.exp (9 * Kr * β) ^ 2 * ((H.event j).incoming.flow.metric s).inner y ξ ξ := by
     intro y hy ξ
     have h := H.stageMetric_inner_le_exp_of_normSq_le j.castSucc y (a := s) (b := v) hs0.le
       hnext hvh (C := (Kr * q) ^ 2) (fun r hr => hrm y hy r hr) ⟨hsv, le_rfl⟩ ⟨le_rfl, hsv⟩ ξ
@@ -143,16 +143,16 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     one_div_le_one_div_of_le hsq (Real.sqrt_le_sqrt (by nlinarith only [hC1, hq]))
   have hsqe : Real.sqrt (Real.exp (9 * Kr * β) ^ 2) = Real.exp (9 * Kr * β) :=
     Real.sqrt_sq (Real.exp_pos _).le
-  have hΩ : riemannianBallOf ((H.event j).incoming.flow.base.metric v) x
+  have hΩ : riemannianBallOf ((H.event j).incoming.flow.metric v) x
       (Real.sqrt (Real.exp (9 * Kr * β) ^ 2) * (1 / Real.sqrt (C * q))) ⊆
-      riemannianBallOf ((H.event j).incoming.flow.base.metric v) w (A / Real.sqrt q) := by
+      riemannianBallOf ((H.event j).incoming.flow.metric v) w (A / Real.sqrt q) := by
     intro y hy
     rw [hsqe] at hy
-    have hy' : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) x y <
+    have hy' : riemannianEDistOf ((H.event j).incoming.flow.metric v) x y <
         ENNReal.ofReal (Real.exp (9 * Kr * β) * (1 / Real.sqrt (C * q))) := hy
-    have hx' : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x <
+    have hx' : riemannianEDistOf ((H.event j).incoming.flow.metric v) w x <
         ENNReal.ofReal (Rad / Real.sqrt q) := hxw
-    change riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w y <
+    change riemannianEDistOf ((H.event j).incoming.flow.metric v) w y <
       ENNReal.ofReal (A / Real.sqrt q)
     have hb : Rad / Real.sqrt q + Real.exp (9 * Kr * β) * (1 / Real.sqrt (C * q)) ≤
         A / Real.sqrt q := by
@@ -164,9 +164,9 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
       have h3 : (Rad + Real.exp (9 * Kr * β)) / Real.sqrt q ≤ A / Real.sqrt q :=
         div_le_div_of_nonneg_right hrad hsq.le
       linarith only [h1, h2, h3]
-    calc riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w y
-        ≤ riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x +
-          riemannianEDistOf ((H.event j).incoming.flow.base.metric v) x y :=
+    calc riemannianEDistOf ((H.event j).incoming.flow.metric v) w y
+        ≤ riemannianEDistOf ((H.event j).incoming.flow.metric v) w x +
+          riemannianEDistOf ((H.event j).incoming.flow.metric v) x y :=
           riemannianEDistOf_triangle _ _ _ _
       _ < ENNReal.ofReal (Rad / Real.sqrt q) +
           ENNReal.ofReal (Real.exp (9 * Kr * β) * (1 / Real.sqrt (C * q))) :=
@@ -176,7 +176,7 @@ theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
           (ENNReal.ofReal_add hr0.le (by positivity)).symm
       _ ≤ ENNReal.ofReal (A / Real.sqrt q) := ENNReal.ofReal_le_ofReal hb
   have hzΩ := hΩ (DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul_on
-    ((H.event j).incoming.flow.base.metric s) ((H.event j).incoming.flow.base.metric v) x
+    ((H.event j).incoming.flow.metric s) ((H.event j).incoming.flow.metric v) x
     (by positivity) hℓ _ hΩ hQ hz)
   have hzs := hode z hzΩ s ⟨le_rfl, hsv⟩
   have hCq' := mul_le_mul_of_nonneg_right hΛC hq.le
@@ -213,7 +213,7 @@ theorem pickedBallWindowSeedAll_of_firstExit (K : RetainedCoreHistory.{u})
     (hav : (aSeed : ℝ) ≤ v - β / (K.toHistory.event j).incoming.flow.scalar v w)
     (hvT : v ≤ Tn)
     (hlate : 1 ≤ R * (v - β / (K.toHistory.event j).incoming.flow.scalar v w))
-    (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
+    (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
     (htop : PickedBallTop Λ A K j v w) :
     PickedBallWindowSeedAll β Rad K j v w (seedTrace.point j.castSucc h1 h2)
@@ -269,7 +269,7 @@ theorem pickedBallWindowSeed_of_firstExit (K : RetainedCoreHistory.{u})
     (hav : (aSeed : ℝ) ≤ v - β / (K.toHistory.event j).incoming.flow.scalar v w)
     (hvT : v ≤ Tn)
     (hlate : 1 ≤ R * (v - β / (K.toHistory.event j).incoming.flow.scalar v w))
-    (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
+    (hwv : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
     (htop : PickedBallTop Λ A K j v w) :
     PickedBallWindowSeed β Rad qthr K j v w (seedTrace.point j.castSucc h1 h2)
@@ -314,7 +314,7 @@ theorem pickedBallGrad_of_firstExit {Cg β : ℝ} {Cgrad : ℝ≥0}
     (hvs : v ≤ (σ n : ℝ))
     (hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ v - β / ((K n).toHistory.event j).incoming.flow.scalar v w)
     (hlate : 1 ≤ R n * (v - β / ((K n).toHistory.event j).incoming.flow.scalar v w))
-    (hwv : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+    (hwv : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
       ((seedTrace n).point j.castSucc h1 h2) w ≤
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
             ((seedTrace n).point ((K n).toHistory.activeStage (σ n))

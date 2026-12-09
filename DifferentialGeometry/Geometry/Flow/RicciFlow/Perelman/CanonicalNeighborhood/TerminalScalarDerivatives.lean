@@ -34,7 +34,7 @@ theorem exists_uniform_recentered_backward_curvature_bound
               ∀ s ∈ Icc (-(X.depth i / 2)) 0, ∀ z : (X.term i).M,
                 (X.term i).S.scalar s z ≤ A →
                 Icc (s - δ) s ⊆ (X.interval i).carrier ∧
-                ∀ y v, Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ r →
+                ∀ y v, Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ r →
                   v ∈ Icc (s - δ) s →
                   (X.term i).S.scalar v y ≤ C ∧
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤ C := by
@@ -83,9 +83,9 @@ theorem exists_uniform_recentered_backward_curvature_bound
   intro y v hd hv
   let : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hfin := DifferentialGeometry.riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric s) z y
+    ((X.term i).S.metric s) z y
   have hball : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term i).S.base.metric s) z (c / Real.sqrt L) :=
+      ((X.term i).S.metric s) z (c / Real.sqrt L) :=
     (ENNReal.le_ofReal_iff_toReal_le hfin (div_pos hc (Real.sqrt_pos.mpr hL)).le).mpr
       (by simpa only [Geometry.Metric.metricDistance] using hd.trans hrle)
   have hb := hbound y v ⟨hball, hsubset hv⟩
@@ -121,7 +121,7 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
         ∀ A : ℝ, ∀ m : ℕ, ∃ C : ℝ,
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
-              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
+              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := exists_uniform_recentered_backward_curvature_bound
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi A m
@@ -139,19 +139,19 @@ theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
     intro t ht
     exact ⟨by linarith [ht.1], ht.2⟩
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term i).S.base.metric (-(delta / 2))) :=
+      ((X.term i).S.metric (-(delta / 2))) :=
     ⟨X.complete i _ (hcarrier ⟨by linarith, by linarith⟩)⟩
   have hrm : ∀ t ∈ Icc (-delta) 0, ∀ z ∈
-      riemannianClosedBallOf ((X.term i).S.base.metric 0) y r,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) z ≤ K ^ 2 := by
+      riemannianClosedBallOf ((X.term i).S.metric 0) y r,
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
     intro t ht z hz
-    have hd : Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) y z ≤ r :=
+    have hd : Geometry.Metric.metricDistance ((X.term i).S.metric 0) y z ≤ r :=
       ENNReal.toReal_le_of_le_ofReal hr.le hz
     exact (Real.sqrt_le_iff.mp (hcurv z t hd ht).2).2
   exact curvDerivNorm_le_on_terminal_ball_of_curvature_bound (X.term i).S (X.term i).isSolution
     (by simp [ThreeSpace]) hdelta hr hK hcarrier hregular hcomplete y hrm m 0
     ⟨by linarith, le_rfl⟩ y (by
-      change riemannianEDistOf ((X.term i).S.base.metric 0) y y ≤ ENNReal.ofReal (r / 2)
+      change riemannianEDistOf ((X.term i).S.metric 0) y y ≤ ENNReal.ofReal (r / 2)
       rw [riemannianEDistOf_self]
       exact bot_le)
 

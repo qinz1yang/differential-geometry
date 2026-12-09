@@ -57,8 +57,8 @@ local instance terminalProductSemilocallySimplyConnected :
 
 def TerminalProductBranch (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ¬ DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-      (F.S.base.metric 0) →
-    Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
+      (F.S.metric 0) →
+    Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
 namespace KLim
 
@@ -66,18 +66,18 @@ omit [I.Boundaryless] in
 theorem exists_terminal_null_plane_of_not_positiveSectional {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnot : ¬ DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-      (F.S.base.metric 0)) :
+      (F.S.metric 0)) :
     ∃ x : F.M, ∃ a b : TangentSpace I x,
-      0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 ∧
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 := by
+      0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 ∧
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 := by
   have hnotOp : ¬ ∀ x : F.M,
-      CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.base.metric 0) x :=
+      CurvatureOperatorPositiveAt (I := I) (M := F.M) (F.S.metric 0) x :=
     fun h => hnot
       ((hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
-        (I := I) (M := F.M) (F.S.base.metric 0) hdim).mpr h)
+        (I := I) (M := F.M) (F.S.metric 0) hdim).mpr h)
   have hnonneg : ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
@@ -88,7 +88,7 @@ theorem exists_terminal_null_plane_of_not_positiveSectional {kappa : ℝ}
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   exact exists_nullPlane_of_not_forall_curvatureOperatorPositiveAt (I := I) (M := F.M)
-    (F.S.base.metric 0) hdim hnonneg hnotOp
+    (F.S.metric 0) hdim hnonneg hnotOp
 
 end KLim
 
@@ -106,28 +106,28 @@ theorem terminal_nullPlaneSplitting_iff_terminalProductBranch {kappa : ℝ}
     refine Or.inr (hbranch fun hpos => ?_)
     have hpair : LinearIndependent ℝ ![a, b] :=
       Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
-        (I := I) (M := F.M) (F.S.base.metric 0) x a b
+        (I := I) (M := F.M) (F.S.metric 0) x a b
         (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
     exact (ne_of_gt (hpos x a b hpair)) hnull
 
 theorem klim_terminal_curvature_trichotomy_of_terminalProductBranch
     (hbranch : TerminalProductBranch (I := I) F)
     {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
-    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.base.metric 0) ∨
+    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     ((terminal_nullPlaneSplitting_iff_terminalProductBranch F hK hdim).mpr hbranch) hK hdim
 
 theorem KLim.terminal_curvature_trichotomy_iff_positive_or_terminalProduct {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     (DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-        (F.S.base.metric 0) ∨
+        (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) ↔
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) ↔
     (DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-        (F.S.base.metric 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) := by
+        (F.S.metric 0) ∨
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) := by
   constructor
   · rintro (hpos | hflat | hprod)
     · exact Or.inl hpos

@@ -62,14 +62,14 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_solution.exists_hasDerivAt_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (Rm04 : ℝ → Tensor04Section (I := I) (M := M))
     (gInv : ℝ → InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)
     (rm04Dt : ℝ → M → Idx → Idx → Idx → Idx → ℝ)
     (rmNormLap roughLapInner nablaRmNormSq : ℝ → M → ℝ)
-    (h_raw : Rm04NormRawDerivativeEquationOn (I := I) S Rm04 gInv frame rm04Dt)
-    (h_simplify : Rm04NormDerivativeSimplifiesInFrame (I := I) S Rm04 gInv frame
+    (h_raw : Rm04NormRawDerivativeEquationOn (I := I) S D Rm04 gInv frame rm04Dt)
+    (h_simplify : Rm04NormDerivativeSimplifiesInFrame (I := I) S D Rm04 gInv frame
       rm04Dt roughLapInner (rmReactionInFrame (I := I) Rm04 gInv frame))
     (h_lap : Rm04NormLaplacianComponentsOn rmNormLap roughLapInner nablaRmNormSq)
     (horth : ∀ t : D.RegularTime, ∀ x : M,

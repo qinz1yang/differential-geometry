@@ -88,35 +88,35 @@ private theorem surfaceRound_totalScalar_positive
 variable [I.Boundaryless]
 
 theorem ancientSurfaceFlow_scalar_profile_of_spatially_constant
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ c : Real, ∀ x : M, S.scalar t x = c) :
-    let T := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+    let T := surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
     0 < T ∧ ∀ t : Real, t ≤ 0 → ∀ x : M, S.scalar t x = 1 / (T - t) := by
-  let A₀ := surfaceArea (S.family.metric 0)
-  let C₀ := totalScalarCurvature (S.family.metric 0)
+  let A₀ := surfaceArea (S.metric 0)
+  let C₀ := totalScalarCurvature (S.metric 0)
   let T := A₀ / C₀
-  have hCpos : 0 < C₀ := surfaceRound_totalScalar_positive (S.family.metric 0)
+  have hCpos : 0 < C₀ := surfaceRound_totalScalar_positive (S.metric 0)
     (hpositive 0 le_rfl) (hconstant 0 le_rfl)
   have hCne : C₀ ≠ 0 := hCpos.ne'
-  have hTpos : 0 < T := div_pos (surfaceArea_pos (S.family.metric 0)) hCpos
+  have hTpos : 0 < T := div_pos (surfaceArea_pos (S.metric 0)) hCpos
   refine ⟨hTpos, ?_⟩
   intro t ht x
-  have hvalue : C₀ = surfaceArea (S.family.metric t) * S.scalar t x := by
+  have hvalue : C₀ = surfaceArea (S.metric t) * S.scalar t x := by
     calc
-      C₀ = totalScalarCurvature (S.family.metric t) :=
+      C₀ = totalScalarCurvature (S.metric t) :=
         (ancientSurfaceFlow_totalScalar_eq_terminal S hS hdim ht).symm
-      _ = surfaceArea (S.family.metric t) * S.scalar t x :=
+      _ = surfaceArea (S.metric t) * S.scalar t x :=
         totalScalarCurvature_eq_area_mul_of_spatially_constant
-          (S.family.metric t) (hconstant t ht) x
-  have hscalar : S.scalar t x = C₀ / surfaceArea (S.family.metric t) := by
-    apply (eq_div_iff (surfaceArea_pos (S.family.metric t)).ne').2
+          (S.metric t) (hconstant t ht) x
+  have hscalar : S.scalar t x = C₀ / surfaceArea (S.metric t) := by
+    apply (eq_div_iff (surfaceArea_pos (S.metric t)).ne').2
     rw [mul_comm]
     exact hvalue.symm
-  have harea : surfaceArea (S.family.metric t) = C₀ * (T - t) := by
+  have harea : surfaceArea (S.metric t) = C₀ * (T - t) := by
     calc
-      surfaceArea (S.family.metric t) = A₀ - C₀ * t :=
+      surfaceArea (S.metric t) = A₀ - C₀ * t :=
         ancientSurfaceFlow_area_eq_terminal_sub S hS hdim ht
       _ = C₀ * (T - t) := by
         change A₀ - C₀ * t = C₀ * (A₀ / C₀ - t)
@@ -125,19 +125,19 @@ theorem ancientSurfaceFlow_scalar_profile_of_spatially_constant
   rw [hscalar, harea, div_mul_cancel_left₀ hCne, one_div]
 
 theorem ancientSurfaceFlow_roundScaling_of_spatially_constant
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ c : Real, ∀ x : M, S.scalar t x = c) :
-    let T := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+    let T := surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
     ∃ hT : 0 < T,
-      (∀ t : Real, t ≤ 0 → totalScalarCurvature (S.family.metric t) =
-        totalScalarCurvature (S.family.metric 0)) ∧
-      (∀ t : Real, t ≤ 0 → surfaceArea (S.family.metric t) =
-        surfaceArea (S.family.metric 0) - totalScalarCurvature (S.family.metric 0) * t) ∧
+      (∀ t : Real, t ≤ 0 → totalScalarCurvature (S.metric t) =
+        totalScalarCurvature (S.metric 0)) ∧
+      (∀ t : Real, t ≤ 0 → surfaceArea (S.metric t) =
+        surfaceArea (S.metric 0) - totalScalarCurvature (S.metric 0) * t) ∧
       (∀ t : Real, t ≤ 0 → ∀ x : M, S.scalar t x = 1 / (T - t)) ∧
-      (∀ (t : Real) (ht : t ≤ 0), S.family.metric t =
-        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (S.family.metric 0)) := by
+      (∀ (t : Real) (ht : t ≤ 0), S.metric t =
+        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (S.metric 0)) := by
   obtain ⟨hT, hprofile⟩ :=
     ancientSurfaceFlow_scalar_profile_of_spatially_constant S hS hdim hpositive hconstant
   refine ⟨hT, ?_, ?_, hprofile, ?_⟩
@@ -270,9 +270,9 @@ theorem ancientKappaSurface_exists_backward_entropy_minimum
     let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
     ∃ rho : ℕ → ℝ,
       (∀ k : ℕ, 0 < rho k) ∧ Tendsto rho atTop atTop ∧
-        Tendsto (fun k => surfaceEntropy (F.S.family.metric (-rho k))) atTop
-          (𝓝 (totalScalarCurvature (F.S.family.metric 0) *
-            Real.log (totalScalarCurvature (F.S.family.metric 0)))) := by
+        Tendsto (fun k => surfaceEntropy (F.S.metric (-rho k))) atTop
+          (𝓝 (totalScalarCurvature (F.S.metric 0) *
+            Real.log (totalScalarCurvature (F.S.metric 0)))) := by
   classical
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -315,13 +315,13 @@ theorem ancientKappaSurface_exists_backward_entropy_minimum
     simpa only [Nat.add_comm] using tendsto_add_atTop_nat k0
   have hrhoEscape : Tendsto rho atTop atTop :=
     hescape.comp (hphi.tendsto_atTop.comp hshift)
-  let C0 := totalScalarCurvature (F.S.family.metric 0)
+  let C0 := totalScalarCurvature (F.S.metric 0)
   have hCseq (k : ℕ) : totalScalarCurvature (G k) = C0 := by
     dsimp only [G]
     rw [totalScalarCurvature_pullbackMetric]
     change totalScalarCurvature
         (scaleMetric (tau (phi (k0 + k)))⁻¹ (inv_pos.mpr (htau (phi (k0 + k))))
-          (F.S.base.metric (-tau (phi (k0 + k))))) = C0
+          (F.S.metric (-tau (phi (k0 + k))))) = C0
     rw [totalScalarCurvature_scaleMetric _ hdim]
     exact ancientSurfaceFlow_totalScalar_eq_terminal F.S F.isSolution hdim
       (neg_nonpos.mpr (htau (phi (k0 + k))).le)
@@ -342,17 +342,16 @@ theorem ancientKappaSurface_exists_backward_entropy_minimum
     rw [hClimit] at heq
     exact heq
   have hNseq (k : ℕ) : surfaceEntropy (G k) =
-      surfaceEntropy (F.S.family.metric (-rho k)) := by
+      surfaceEntropy (F.S.metric (-rho k)) := by
     dsimp only [G]
     rw [surfaceEntropy_pullbackMetric]
     change surfaceEntropy
         (scaleMetric (tau (phi (k0 + k)))⁻¹ (inv_pos.mpr (htau (phi (k0 + k))))
-          (F.S.base.metric (-tau (phi (k0 + k))))) =
-      surfaceEntropy (F.S.family.metric (-rho k))
+          (F.S.metric (-tau (phi (k0 + k))))) =
+      surfaceEntropy (F.S.metric (-rho k))
     rw [surfaceEntropy_scaleMetric _ hdim]
-    rfl
   have hNfun : (fun k => surfaceEntropy (G k)) =
-      fun k => surfaceEntropy (F.S.family.metric (-rho k)) := funext hNseq
+      fun k => surfaceEntropy (F.S.metric (-rho k)) := funext hNseq
   rw [hNfun, hNlimit] at hNconv
   exact ⟨rho, hrho, hrhoEscape, hNconv⟩
 
@@ -390,9 +389,9 @@ theorem ancientKappaSurface_entropy_minimum_and_scalar_constant
     (hdim : Module.finrank ℝ E = 2) :
     let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
     ∀ t : ℝ, t ≤ 0 →
-      surfaceEntropy (F.S.family.metric t) =
-        totalScalarCurvature (F.S.family.metric 0) *
-          Real.log (totalScalarCurvature (F.S.family.metric 0)) ∧
+      surfaceEntropy (F.S.metric t) =
+        totalScalarCurvature (F.S.metric 0) *
+          Real.log (totalScalarCurvature (F.S.metric 0)) ∧
         ∃ c : ℝ, ∀ x : F.M, F.S.scalar t x = c := by
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
   let _ : ConnectedSpace F.M := hF.connected
@@ -401,8 +400,8 @@ theorem ancientKappaSurface_entropy_minimum_and_scalar_constant
   obtain ⟨rho, _, hrho, hbackward⟩ :=
     ancientKappaSurface_exists_backward_entropy_minimum F hF hdim
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  exact surfaceEntropy_rigidity_of_backward_minimum F.S.family.metric
-    (totalScalarCurvature (F.S.family.metric 0))
+  exact surfaceEntropy_rigidity_of_backward_minimum F.S.metric
+    (totalScalarCurvature (F.S.metric 0))
     (fun _ ht => ancientSurfaceFlow_totalScalar_eq_terminal F.S F.isSolution hdim ht)
     hpositive (ancientSurfaceEntropy_antitoneOn F.S F.isSolution hdim hpositive)
     rho hrho hbackward
@@ -411,16 +410,16 @@ theorem ancientKappaSurface_roundScaling
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (hdim : Module.finrank ℝ E = 2) :
     let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
-    let T := surfaceArea (F.S.family.metric 0) /
-      totalScalarCurvature (F.S.family.metric 0)
+    let T := surfaceArea (F.S.metric 0) /
+      totalScalarCurvature (F.S.metric 0)
     ∃ hT : 0 < T,
-      (∀ t : ℝ, t ≤ 0 → totalScalarCurvature (F.S.family.metric t) =
-        totalScalarCurvature (F.S.family.metric 0)) ∧
-      (∀ t : ℝ, t ≤ 0 → surfaceArea (F.S.family.metric t) =
-        surfaceArea (F.S.family.metric 0) - totalScalarCurvature (F.S.family.metric 0) * t) ∧
+      (∀ t : ℝ, t ≤ 0 → totalScalarCurvature (F.S.metric t) =
+        totalScalarCurvature (F.S.metric 0)) ∧
+      (∀ t : ℝ, t ≤ 0 → surfaceArea (F.S.metric t) =
+        surfaceArea (F.S.metric 0) - totalScalarCurvature (F.S.metric 0) * t) ∧
       (∀ t : ℝ, t ≤ 0 → ∀ x : F.M, F.S.scalar t x = 1 / (T - t)) ∧
-      (∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
-        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (F.S.family.metric 0)) := by
+      (∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
+        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (F.S.metric 0)) := by
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
   have hpositive : ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, 0 < F.S.scalar t x :=
     fun _ ht x => ancientKappaSurface_scalar_pos F hdim hF ht x
@@ -464,12 +463,12 @@ theorem ancientKappaSurface_fixed_round_cover
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (hdim : Module.finrank ℝ E = 2) :
     let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
-    let T := surfaceArea (F.S.family.metric 0) /
-      totalScalarCurvature (F.S.family.metric 0)
+    let T := surfaceArea (F.S.metric 0) /
+      totalScalarCurvature (F.S.metric 0)
     0 < T ∧ ∃ pi : SphereTwo → F.M,
       IsLocalDiffeomorph (𝓡 2) I ∞ pi ∧ IsCoveringMap pi ∧ Function.Surjective pi ∧
       (∀ (t : ℝ), t ≤ 0 → ∀ (x : SphereTwo) (v w : TangentSpace (𝓡 2) x),
-        (F.S.family.metric t).inner (pi x)
+        (F.S.metric t).inner (pi x)
             (mfderiv (𝓡 2) I pi x v) (mfderiv (𝓡 2) I pi x w) =
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w) ∧
@@ -479,19 +478,19 @@ theorem ancientKappaSurface_fixed_round_cover
         d = Homeomorph.refl SphereTwo ∨ ∀ x : SphereTwo, d x = -x) := by
   let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
   let _ : ConnectedSpace F.M := hF.connected
-  let T := surfaceArea (F.S.family.metric 0) /
-    totalScalarCurvature (F.S.family.metric 0)
+  let T := surfaceArea (F.S.metric 0) /
+    totalScalarCurvature (F.S.metric 0)
   obtain ⟨hT, _, _, hscalar, hscale⟩ := ancientKappaSurface_roundScaling F hF hdim
   have hTpos : 0 < T := hT
   have hscalar0 : ∀ x : F.M,
-      metricScalarAt (I := I) (F.S.family.metric 0) x = 1 / T := by
+      metricScalarAt (I := I) (F.S.metric 0) x = 1 / T := by
     intro x
     change F.S.scalar 0 x = 1 / T
     simpa only [sub_zero] using hscalar 0 le_rfl x
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.family.metric 0) :=
-    RiemannianMetricComplete.of_compact (F.S.family.metric 0)
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
+    RiemannianMetricComplete.of_compact (F.S.metric 0)
   obtain ⟨pi, hlocal, hcover, hsurj, hmetric, hfibres⟩ :=
-    complete_surface_constant_scalar_round_cover (F.S.family.metric 0) hdim
+    complete_surface_constant_scalar_round_cover (F.S.metric 0) hdim
       (1 / T) (one_div_pos.mpr hTpos) hcomplete hscalar0
   refine ⟨hTpos, pi, hlocal, hcover, hsurj, ?_, ?_,
     fun d hd => DifferentialGeometry.Topology.eq_refl_or_forall_eq_neg_of_isCoveringMap_sphere hcover hfibres (d := d) hd⟩

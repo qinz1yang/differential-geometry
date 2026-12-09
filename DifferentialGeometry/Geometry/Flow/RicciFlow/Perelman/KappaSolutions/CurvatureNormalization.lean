@@ -54,35 +54,35 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem curvatureNormalizedSolution_metric
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
-    (curvatureNormalizedSolution S t0 Q hQ ht0).base.metric =
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q) :
+    (curvatureNormalizedSolution S t0 Q hQ).metric =
       rescaledMetric S t0 Q hQ := rfl
 
 theorem curvatureNormalizedSolution_edist
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q)
     (s : ℝ) (x y : M) :
     riemannianEDistOf (I := I)
-        ((curvatureNormalizedSolution S t0 Q hQ ht0).base.metric s) x y =
+        ((curvatureNormalizedSolution S t0 Q hQ).metric s) x y =
       ENNReal.ofReal (Real.sqrt Q) *
-        riemannianEDistOf (I := I) (S.base.metric (parabolicTime t0 Q s)) x y :=
-  edistOf_scale Q hQ (S.base.metric (parabolicTime t0 Q s)) x y
+        riemannianEDistOf (I := I) (S.metric (parabolicTime t0 Q s)) x y :=
+  edistOf_scale Q hQ (S.metric (parabolicTime t0 Q s)) x y
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
 
 theorem curvatureNormalizedSolution_scalar
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
-    (curvatureNormalizedSolution S t0 Q hQ ht0).scalar =
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q) :
+    (curvatureNormalizedSolution S t0 Q hQ).scalar =
       fun s x => Q⁻¹ * S.scalar (parabolicTime t0 Q s) x :=
-  parabolicSolution_scalar S t0 Q hQ ht0
+  parabolicSolution_scalar S t0 Q hQ
 
 theorem curvatureNormalizedSolution_scalar_base
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q)
     (x0 : M) (hvalue : S.scalar t0 x0 = Q) :
-    (curvatureNormalizedSolution S t0 Q hQ ht0).scalar 0 x0 = 1 := by
+    (curvatureNormalizedSolution S t0 Q hQ).scalar 0 x0 = 1 := by
   rw [curvatureNormalizedSolution_scalar]
   change Q⁻¹ * S.scalar (parabolicTime t0 Q 0) x0 = 1
   rw [parabolicTime_zero, hvalue]
@@ -91,50 +91,50 @@ theorem curvatureNormalizedSolution_scalar_base
 variable [T2Space M]
 
 theorem curvatureNormalizedSolution_rmNormSq
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q)
     (s : ℝ) (x : M) :
     Tensor0SBundle.normSq0S (I := I)
-        ((curvatureNormalizedSolution S t0 Q hQ ht0).base.metric s) x 4
-        ((curvatureNormalizedSolution S t0 Q hQ ht0).base.rm04 s x) =
+        ((curvatureNormalizedSolution S t0 Q hQ).metric s) x 4
+        ((curvatureNormalizedSolution S t0 Q hQ).rm04 s x) =
       Q⁻¹ ^ 2 * Tensor0SBundle.normSq0S (I := I)
-        (S.base.metric (parabolicTime t0 Q s)) x 4
-        (S.base.rm04 (parabolicTime t0 Q s) x) :=
-  parabolicRmNormSq S t0 Q hQ ht0 s x
+        (S.metric (parabolicTime t0 Q s)) x 4
+        (S.rm04 (parabolicTime t0 Q s) x) :=
+  parabolicRmNormSq S t0 Q hQ s x
 
 variable [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [IsManifold I 1 M] in
 theorem curvatureNormalizedSolution_complete
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q)
     (s : ℝ) (hcomplete : RiemannianMetricComplete (I := I)
-      (S.base.metric (parabolicTime t0 Q s))) :
+      (S.metric (parabolicTime t0 Q s))) :
     RiemannianMetricComplete (I := I)
-      ((curvatureNormalizedSolution S t0 Q hQ ht0).base.metric s) :=
+      ((curvatureNormalizedSolution S t0 Q hQ).metric s) :=
   hcomplete.of_lower hQ (fun _ _ => le_rfl)
 
 omit [CompleteSpace E] [IsManifold I 1 M] in
 theorem curvatureNormalizedSolution_volume
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q)
     (s : ℝ) (A : Set M) :
     DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-        ((curvatureNormalizedSolution S t0 Q hQ ht0).base.metric s) A =
+        ((curvatureNormalizedSolution S t0 Q hQ).metric s) A =
       ENNReal.ofReal (Real.sqrt Q) ^ Module.finrank ℝ E *
         DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (parabolicTime t0 Q s)) A :=
+          (S.metric (parabolicTime t0 Q s)) A :=
   DifferentialGeometry.Integral.Measure.volume_scale_apply
-    Q hQ (S.base.metric (parabolicTime t0 Q s)) A
+    Q hQ (S.metric (parabolicTime t0 Q s)) A
 
 theorem curvatureNormalizedSolution_noncollapsed
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (hcar : D.carrier = Set.Iic 0)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) (kappa : ℝ)
     (hnc : ∀ (t : D.FlowTime) (B : FlowMetricBall S t),
       B.IsSpatiallyKappaNoncollapsed kappa) :
     ∀ (s : ancientTimeInterval.FlowTime)
-      (B : FlowMetricBall (curvatureNormalizedSolution S t0 Q hQ ht0) s),
+      (B : FlowMetricBall (curvatureNormalizedSolution S t0 Q hQ) s),
       B.IsSpatiallyKappaNoncollapsed kappa := by
   intro s B hRm
   have ht0le : t0 ≤ 0 := by simpa only [hcar, Set.mem_Iic] using ht0
@@ -143,7 +143,7 @@ theorem curvatureNormalizedSolution_noncollapsed
       change parabolicTime t0 Q s ∈ D.carrier
       rw [hcar]
       exact parabolicTime_nonpos ht0le hQ s.2⟩
-  let B' : FlowMetricBall (parabolicSolution S t0 Q hQ ht0) s' :=
+  let B' : FlowMetricBall (parabolicSolution S t0 Q hQ) s' :=
     ⟨B.center, B.radius, B.radius_pos⟩
   have hRm' : B'.IsSpatiallyRmControlled := hRm
   have hback := backBall_spatial_rm S t0 Q hQ ht0 s' B' hRm'
@@ -178,7 +178,7 @@ theorem curvatureNormalizedFlow_scalar_base
     (x0 : F.M) (hvalue : F.S.scalar t0 x0 = Q) :
     PointedFlowScalarAtBase (I := I)
       (curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0) 1 :=
-  curvatureNormalizedSolution_scalar_base F.S t0 Q hQ ht0 x0 hvalue
+  curvatureNormalizedSolution_scalar_base F.S t0 Q hQ x0 hvalue
 
 theorem curvatureNormalizedFlow_nonnegativeCurvatureOperator
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -188,7 +188,7 @@ theorem curvatureNormalizedFlow_nonnegativeCurvatureOperator
     PointedFlowNonnegativeCurvatureOperator (I := I)
       (curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0) s := by
   dsimp only [PointedFlowNonnegativeCurvatureOperator, curvatureNormalizedFlow,
-    curvatureNormalizedSolution, SolutionOn.timeRestrict]
+    curvatureNormalizedSolution]
   intro x n c v w
   have h := mul_nonneg hQ.le (hcurv x n c v w)
   rw [parabolicSolution_rm04]
@@ -207,8 +207,8 @@ theorem curvatureNormalizedFlow_scalarBounded
     rw [hcar]
     exact parabolicTime_nonpos ht0le hQ hs
   have h := hbound (parabolicTime t0 Q s) hmem x
-  change 0 ≤ (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar s x ∧
-    (curvatureNormalizedSolution F.S t0 Q hQ ht0).scalar s x ≤ Q⁻¹ * C
+  change 0 ≤ (curvatureNormalizedSolution F.S t0 Q hQ).scalar s x ∧
+    (curvatureNormalizedSolution F.S t0 Q hQ).scalar s x ≤ Q⁻¹ * C
   rw [curvatureNormalizedSolution_scalar]
   exact ⟨mul_nonneg (inv_nonneg.mpr hQ.le) h.1,
     mul_le_mul_of_nonneg_left h.2 (inv_nonneg.mpr hQ.le)⟩
@@ -237,7 +237,7 @@ theorem isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (x0 : F.M) {t : ℝ} (ht : t ≤ t0) (x : F.M)
-    (hx : normSq0S (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≠ 0) :
+    (hx : normSq0S (F.S.metric t) x 4 (F.S.rm04 t x) ≠ 0) :
     IsAncientKappaSolution (I := I) kappa
       (curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq t0 Q hQ ht0 x0) := by
   have ht0le : t0 ≤ 0 := by
@@ -258,9 +258,9 @@ theorem isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
       notFlat := ?_ }
   · intro s hs
     have hsource : RiemannianMetricComplete (I := I)
-        (F.S.base.metric (parabolicTime t0 Q s)) :=
+        (F.S.metric (parabolicTime t0 Q s)) :=
       ⟨hF.complete (parabolicTime t0 Q s) (hmem s hs)⟩
-    exact (curvatureNormalizedSolution_complete F.S t0 Q hQ ht0 s hsource).complete
+    exact (curvatureNormalizedSolution_complete F.S t0 Q hQ s hsource).complete
   · intro s hs
     exact curvatureNormalizedFlow_nonnegativeCurvatureOperator
       F hF.carrier_eq hF.regular_eq t0 Q hQ ht0 x0 s
@@ -275,8 +275,8 @@ theorem isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
       ring
     refine ⟨Q * (t - t0), mul_nonpos_of_nonneg_of_nonpos hQ.le (sub_nonpos.mpr ht), x, ?_⟩
     change normSq0S
-      ((curvatureNormalizedSolution F.S t0 Q hQ ht0).base.metric (Q * (t - t0))) x 4
-      ((curvatureNormalizedSolution F.S t0 Q hQ ht0).base.rm04 (Q * (t - t0)) x) ≠ 0
+      ((curvatureNormalizedSolution F.S t0 Q hQ).metric (Q * (t - t0))) x 4
+      ((curvatureNormalizedSolution F.S t0 Q hQ).rm04 (Q * (t - t0)) x) ≠ 0
     rw [curvatureNormalizedSolution_rmNormSq, htime]
     exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hQ.ne')) hx
 
@@ -302,9 +302,9 @@ theorem isAncientKappaSolution_curvatureNormalizedFlow_of_scalar_ne_zero
   apply isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
     F hF t0 Q hQ ht0 x0 (t := t0) le_rfl x0
   intro hzero
-  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.base.metric t0) x0
+  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.metric t0) x0
   change |F.S.scalar t0 x0| ≤ _ * Real.sqrt
-    (normSq0S (F.S.base.metric t0) x0 4 (F.S.base.rm04 t0 x0)) at hbound
+    (normSq0S (F.S.metric t0) x0 4 (F.S.rm04 t0 x0)) at hbound
   rw [hzero, Real.sqrt_zero, mul_zero] at hbound
   exact hscalar (abs_eq_zero.mp (le_antisymm hbound (abs_nonneg _)))
 
@@ -317,9 +317,9 @@ theorem isAncientKappaSolution_curvatureNormalizedFlow
   apply isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero
     F hF t0 Q hQ ht0 x0 (t := t0) le_rfl x0
   intro hzero
-  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.base.metric t0) x0
+  have hbound := scalar_abs_le_rm (I := I) (M := F.M) (F.S.metric t0) x0
   change |F.S.scalar t0 x0| ≤ _ * Real.sqrt
-    (normSq0S (F.S.base.metric t0) x0 4 (F.S.base.rm04 t0 x0)) at hbound
+    (normSq0S (F.S.metric t0) x0 4 (F.S.rm04 t0 x0)) at hbound
   rw [hzero, Real.sqrt_zero, mul_zero, hvalue] at hbound
   exact hQ.not_ge ((le_abs_self Q).trans hbound)
 

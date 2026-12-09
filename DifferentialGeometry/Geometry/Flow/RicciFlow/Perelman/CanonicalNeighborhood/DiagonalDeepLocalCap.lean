@@ -29,16 +29,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_localCap_diagonal_shrinking_model
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
+      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Neck.Cylinder) (H : ℝ) :
     ∃ L r : ℝ, eps⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧
       let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-      ∃ cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U,
+      ∃ cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U,
         cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
         cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
         (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
@@ -48,13 +48,13 @@ theorem exists_localCap_diagonal_shrinking_model
             d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
           cap.chain.lo i = 0 ∧ cap.chain.hi i = 1) ∧
         S.scalar 0 (d (cylinderDiagonalQuotientMap p)) = 1 ∧
-        riemannianBallOf (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) r ⊆ U ∧
-        U ⊆ riemannianBallOf (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) (2 * r) ∧
-        ∀ y ∈ cap.tube, max 10000 H < Metric.metricDistance (S.base.metric 0)
+        riemannianBallOf (S.metric 0) (d (cylinderDiagonalQuotientMap p)) r ⊆ U ∧
+        U ⊆ riemannianBallOf (S.metric 0) (d (cylinderDiagonalQuotientMap p)) (2 * r) ∧
+        ∀ y ∈ cap.tube, max 10000 H < Metric.metricDistance (S.metric 0)
           (d (cylinderDiagonalQuotientMap p)) y := by
   have hstatic := pullbackMetric_diagonal_at_zero S d hmetric
   obtain ⟨L, hpL, hmargin, hsandwich⟩ :=
-    exists_diagonal_quotient_ball_slab_sandwich (S.base.metric 0) d hstatic p
+    exists_diagonal_quotient_ball_slab_sandwich (S.metric 0) d hstatic p
       (max H eps⁻¹)
   have hLeps : eps⁻¹ < L := by
     have hbig : eps⁻¹ ≤ max 10000 (max H eps⁻¹) := (le_max_right _ _).trans (le_max_right _ _)

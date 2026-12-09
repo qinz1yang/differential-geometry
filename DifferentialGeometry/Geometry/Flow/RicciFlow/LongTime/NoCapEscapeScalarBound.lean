@@ -37,20 +37,21 @@ theorem strong_neck_of_strong_neck_on_window (Hp : DifferentialGeometry.RicciFlo
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-                (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
             (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ ∧
-            IsSolutionOn S ∧
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧
             (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-              S.base.metric v =
+              S.metric v =
                 localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
                   (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                     (Fin.le_last _))
                   (E.atStage_isLocalDiffeomorph _ _ _)) ∧
-            S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+            S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -59,12 +60,13 @@ theorem strong_neck_of_strong_neck_on_window (Hp : DifferentialGeometry.RicciFlo
         W.capTubeHasNeckChart Hp.epsilon ∧
         ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-            IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time) := by
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time) := by
   obtain ⟨T, hT⟩ := hStrong2
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hchart, hnk⟩ := hT s hs x hR
@@ -153,13 +155,15 @@ theorem false_of_strong_neck_escape_sequence (Hp : DifferentialGeometry.RicciFlo
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
               ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionOn (I := ThreeModel) (M := U)
-                    (RealTimeInterval.closed
+                  (S : SolutionFamily (I := ThreeModel) (M := U)),
+                  IsSolutionOn S (RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
-                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-                  IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
+                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                      ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
+                      (sub_le_self _ (inv_nonneg.mpr
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
       False :=
   fun A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 _ =>
     hKL2 A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
@@ -175,20 +179,21 @@ theorem exists_metric_scalar_bound_of_no_cap_escape (Hp : DifferentialGeometry.R
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-                (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
             (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ ∧
-            IsSolutionOn S ∧
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧
             (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-              S.base.metric v =
+              S.metric v =
                 localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
                   (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                     (Fin.le_last _))
                   (E.atStage_isLocalDiffeomorph _ _ _)) ∧
-            S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+            S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hKL2 : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y z : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →

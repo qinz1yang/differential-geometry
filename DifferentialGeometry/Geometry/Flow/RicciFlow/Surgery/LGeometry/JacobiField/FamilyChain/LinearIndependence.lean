@@ -104,15 +104,15 @@ private theorem jacobiFieldOf_zero_piece_false (hn : 0 < ch.n) {B : ThreeSpace} 
     ⟨hsubK ⟨by rw [ch.c_zero]; linarith [hs.1], by linarith [hs.2]⟩,
       hone s ⟨by rw [ch.c_zero]; linarith [hs.1], by linarith [hs.2]⟩⟩
   have hJF : ∀ s ∈ ch.K 0, (ch.familyDeriv 0 B s : ThreeSpace) =
-      lRegularizedJacobiField (ch.W 0).S T xb (L z₀) (L B) s := by
+      lRegularizedJacobiField (ch.W 0).S (ch.W 0).D T xb (L z₀) (L B) s := by
     intro s hs
     have hev : (fun Z : ThreeSpace => ch.β 0 (Z, s)) =ᶠ[𝓝 z₀]
-        (fun Z : ThreeSpace => lRegularizedCurve (ch.W 0).S T xb (L Z) s) := by
+        (fun Z : ThreeSpace => lRegularizedCurve (ch.W 0).S (ch.W 0).D T xb (L Z) s) := by
       filter_upwards [(ch.isOpen_V 0).mem_nhds (ch.mem_V 0)] with Z hZ
       exact (hbase Z hZ s hs).2
     have hdom := (hbase z₀ (ch.mem_V 0) s hs).1
     have hg : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel
-        (fun W : ThreeSpace => lRegularizedCurve (ch.W 0).S T xb W s) (L z₀) :=
+        (fun W : ThreeSpace => lRegularizedCurve (ch.W 0).S (ch.W 0).D T xb W s) (L z₀) :=
       ((lRegularizedCurve_smooth (ch.W 0).S (ch.W 0).solution T xb hdom).comp (L z₀)
         (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt (by simp)
     unfold familyDeriv
@@ -120,7 +120,7 @@ private theorem jacobiFieldOf_zero_piece_false (hn : 0 < ch.n) {B : ThreeSpace} 
     have hcomp := mfderiv_comp_apply z₀ hg L.mdifferentiableAt B
     exact (hcomp.trans (by rw [L.mfderiv_eq]; rfl))
   have hzU : ∀ s ∈ Ioo (0 : ℝ) (ch.c 1),
-      (lRegularizedJacobiField (ch.W 0).S T xb (L z₀) (L B) s : ThreeSpace) = 0 := by
+      (lRegularizedJacobiField (ch.W 0).S (ch.W 0).D T xb (L z₀) (L B) s : ThreeSpace) = 0 := by
     intro s hs
     have h := hzero s ⟨by rw [ch.c_zero]; exact hs.1.le, hs.2.le⟩
     change ch.bump 0 s • ch.familyDeriv 0 B s = 0 at h
@@ -132,9 +132,9 @@ private theorem jacobiFieldOf_zero_piece_false (hn : 0 < ch.n) {B : ThreeSpace} 
   have hdom := (hbase z₀ (ch.mem_V 0) s₀ (hU s₀ hs₀U).1).1
   have hLB : L B ≠ 0 := fun h => hB (hL (h.trans L.map_zero.symm))
   have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-    (I := ThreeModel) ((ch.W 0).S.base.metric (T - s₀ ^ 2))
-    (lRegularizedJacobiField (ch.W 0).S T xb (L z₀) (L B))
-    (fun s => (0 : TangentSpace ThreeModel (lRegularizedCurve (ch.W 0).S T xb (L z₀) s)))
+    (I := ThreeModel) ((ch.W 0).S.metric (T - s₀ ^ 2))
+    (lRegularizedJacobiField (ch.W 0).S (ch.W 0).D T xb (L z₀) (L B))
+    (fun s => (0 : TangentSpace ThreeModel (lRegularizedCurve (ch.W 0).S (ch.W 0).D T xb (L z₀) s)))
     (t := s₀) (Filter.EventuallyEq.refl _ _)
     (Filter.eventually_of_mem (isOpen_Ioo.mem_nhds hs₀U) fun s hs => hzU s hs)
   rw [covDerivAlong_zero] at hcov
@@ -155,7 +155,7 @@ private theorem covDerivField_jacobiFieldOf_sum (a : Fin (Module.finrank ℝ Thr
       ∑ i, a i • (ch.toLWindowChain.covDerivField (ch.jacobiField i) k s : ThreeSpace) := by
   have hfun : ch.jacobiFieldOf (∑ i, a i • chartModelBasis ThreeSpace i) k =
       fun u => ∑ i, a i • ch.jacobiField i k u := funext fun u => ch.jacobiFieldOf_apply_sum a k u
-  change (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (ch.γ k)
+  change (covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (ch.γ k)
     (ch.jacobiFieldOf (∑ i, a i • chartModelBasis ThreeSpace i) k) s : ThreeSpace) = _
   have hsm : ∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ fun t => (TotalSpace.mk' ThreeSpace
       (ch.γ k t) (a i • ch.jacobiField i k t) : TangentBundle ThreeModel (ch.W k).X) :=

@@ -319,7 +319,7 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
       N.Ctime * metricScalarAt ((H n).stageMetric j s) y ^ 2 := by
   cases j using Fin.lastCases with
   | cast i =>
-    have hmetric : (H n).stageMetric i.castSucc = ((H n).event i).incoming.flow.base.metric := by
+    have hmetric : (H n).stageMetric i.castSucc = ((H n).event i).incoming.flow.metric := by
       funext τ
       simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rw [hmetric] at hq ⊢
@@ -329,7 +329,7 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
     have hlt : (H n).time (Fin.last (H n).eventCount) < (H n).horizon := by
       simpa only [(H n).stageEndTime_last] using hs.1.trans hs.2
     have hmetric : (H n).stageMetric (Fin.last (H n).eventCount) =
-        ((H n).finalSlab hlt).flow.base.metric := by
+        ((H n).finalSlab hlt).flow.metric := by
       funext τ
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
     rw [hmetric] at hq ⊢

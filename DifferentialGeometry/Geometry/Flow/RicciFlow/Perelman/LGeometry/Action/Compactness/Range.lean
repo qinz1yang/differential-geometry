@@ -30,13 +30,13 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem lRegularizedEnergy_le
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (T : Real) (alpha : Real → M) (a b A C Q : Real)
     (hab : a ≤ b) (hQ : 0 ≤ Q)
     (hcomp : ∀ s ∈ Icc a b, ∀ v : TangentSpace I (alpha s),
       gRef.inner (alpha s) v v ≤
-        Q * (S.base.metric (T - s ^ 2)).inner (alpha s) v v)
+        Q * (S.metric (T - s ^ 2)).inner (alpha s) v v)
     (hpot : ∀ s ∈ Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
     (hE : IntegrableOn (fun s ↦
@@ -68,14 +68,14 @@ theorem lRegularizedEnergy_le
     (lRegularizedKinetic_le (I := I) S T alpha a b A C hab hpot hkin hLag hA) hQ)
 
 theorem lRegularizedRange_compact
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) gRef)
     (T : Real) (alpha : Real → M) (a b A C Q : Real)
     (hab : a ≤ b) (hQ : 0 ≤ Q)
     (hcomp : ∀ s ∈ Icc a b, ∀ v : TangentSpace I (alpha s),
       gRef.inner (alpha s) v v ≤
-        Q * (S.base.metric (T - s ^ 2)).inner (alpha s) v v)
+        Q * (S.metric (T - s ^ 2)).inner (alpha s) v v)
     (hpot : ∀ s ∈ Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
@@ -111,7 +111,7 @@ theorem lRegularizedRange_compact
   exact hdist.trans (ENNReal.ofReal_le_ofReal hradius)
 
 theorem lRegularizedRanges_compact
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) gRef)
     (T : Real) (alpha : Nat → Real → M) (x : M)
@@ -120,7 +120,7 @@ theorem lRegularizedRanges_compact
     (hstart : ∀ n, alpha n a = x)
     (hcomp : ∀ n, ∀ s ∈ Icc a b, ∀ v : TangentSpace I (alpha n s),
       gRef.inner (alpha n s) v v ≤
-        Q * (S.base.metric (T - s ^ 2)).inner (alpha n s) v v)
+        Q * (S.metric (T - s ^ 2)).inner (alpha n s) v v)
     (hpot : ∀ n, ∀ s ∈ Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha n s))
     (halpha : ∀ n,

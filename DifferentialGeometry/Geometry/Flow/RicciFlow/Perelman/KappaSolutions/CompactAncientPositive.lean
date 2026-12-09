@@ -79,7 +79,7 @@ theorem euclideanFlatFlow_scalarBounded :
     PointedFlowScalarBounded (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow 0 := by
   intro t _ht x
   have h : euclideanFlatFlow.S.scalar t x = 0 := by
-    simp only [euclideanFlatFlow, SolutionOn.const, SolutionOn.scalar, SolutionFamily.scalar]
+    simp only [euclideanFlatFlow, SolutionFamily.const, SolutionFamily.scalar]
     exact DifferentialGeometry.Geometry.euclideanMetric_scalarCurvature x
   rw [h]
   exact ⟨le_rfl, le_rfl⟩

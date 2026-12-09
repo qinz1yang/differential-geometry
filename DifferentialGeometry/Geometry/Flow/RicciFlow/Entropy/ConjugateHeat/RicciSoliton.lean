@@ -23,7 +23,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 theorem gradientRicciSoliton_and_hamiltonNormalized_of_hamilton_jacobi
     [I.Boundaryless] [T2Space M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (u : ℝ → M → ℝ)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (flowG S) T) (fun r x => -S.scalar (T - r) x) u)
@@ -120,7 +120,7 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_of_hamilton_jacobi
 theorem gradientRicciSoliton_and_hamiltonNormalized_of_conjugate_density_and_hamilton_jacobi
     [I.Boundaryless] [T2Space M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (f : ℝ → M → ℝ)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (flowG S) T) (fun r x => -S.scalar (T - r) x)

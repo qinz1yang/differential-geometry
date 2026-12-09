@@ -23,12 +23,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem metric_inner_le_exp_mul_of_ricci_lower_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) {a b δ : ℝ} (hab : a ≤ b)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {a b δ : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (x : M)
     (u : TangentSpace I x)
-    (hRic : ∀ q ∈ Ioo a b, -δ * (S.base.metric q).inner x u u ≤ S.ricciAt q x (vec2 u u)) :
-    (S.base.metric b).inner x u u ≤ Real.exp (2 * δ * (b - a)) * (S.base.metric a).inner x u u := by
-  have hcont : ContinuousOn (fun s : ℝ => (S.base.metric s).inner x u u) D.carrier := by
+    (hRic : ∀ q ∈ Ioo a b, -δ * (S.metric q).inner x u u ≤ S.ricciAt q x (vec2 u u)) :
+    (S.metric b).inner x u u ≤ Real.exp (2 * δ * (b - a)) * (S.metric a).inner x u u := by
+  have hcont : ContinuousOn (fun s : ℝ => (S.metric s).inner x u u) D.carrier := by
     rw [continuousOn_iff_continuous_domRestrict]
     exact hS.smoothMetric.metricTensor_cont.eval_continuous
       (P := {s : ℝ // s ∈ D.carrier}) (τ := Subtype.val) (b := fun _ => x)
@@ -42,23 +42,23 @@ theorem metric_inner_le_exp_mul_of_ricci_lower_bound
     have h := (((hasDerivAt_id s).sub_const a).const_mul (2 * δ)).neg.exp
     simpa only [id_eq, mul_one, Pi.neg_apply] using h
   have hanti : AntitoneOn
-      (fun s : ℝ => Real.exp (-(2 * δ * (s - a))) * (S.base.metric s).inner x u u)
+      (fun s : ℝ => Real.exp (-(2 * δ * (s - a))) * (S.metric s).inner x u u)
       (Icc a b) := by
     apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b)
       (f' := fun s => Real.exp (-(2 * δ * (s - a))) *
-        (-(2 * δ) * (S.base.metric s).inner x u u - 2 * S.ricciAt s x (vec2 u u)))
+        (-(2 * δ) * (S.metric s).inner x u u - 2 * S.ricciAt s x (vec2 u u)))
       (hexpcont.continuousOn.mul (hcont.mono hslab))
     · intro s hs
       have hs' : s ∈ Ioo a b := by simpa only [interior_Icc] using hs
       have hmetric := metricDerivAt (I := I) S hS ⟨s, hreg hs'⟩ x u u
-      change HasDerivAt (fun r : ℝ => (S.base.metric r).inner x u u)
+      change HasDerivAt (fun r : ℝ => (S.metric r).inner x u u)
         ((-2 : ℝ) * S.ricciAt s x (vec2 u u)) s at hmetric
       have hprod := (hexpderiv s).mul hmetric
       have hcoeff :
-          (Real.exp (-(2 * δ * (s - a))) * (-(2 * δ))) * (S.base.metric s).inner x u u +
+          (Real.exp (-(2 * δ * (s - a))) * (-(2 * δ))) * (S.metric s).inner x u u +
             Real.exp (-(2 * δ * (s - a))) * ((-2 : ℝ) * S.ricciAt s x (vec2 u u)) =
           Real.exp (-(2 * δ * (s - a))) *
-            (-(2 * δ) * (S.base.metric s).inner x u u - 2 * S.ricciAt s x (vec2 u u)) := by
+            (-(2 * δ) * (S.metric s).inner x u u - 2 * S.ricciAt s x (vec2 u u)) := by
         ring
       rw [hcoeff] at hprod
       exact hprod.hasDerivWithinAt
@@ -70,11 +70,11 @@ theorem metric_inner_le_exp_mul_of_ricci_lower_bound
   have hbound := hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab
   simp only [sub_self, mul_zero, neg_zero, Real.exp_zero, one_mul] at hbound
   calc
-    (S.base.metric b).inner x u u =
+    (S.metric b).inner x u u =
         Real.exp (2 * δ * (b - a)) *
-          (Real.exp (-(2 * δ * (b - a))) * (S.base.metric b).inner x u u) := by
+          (Real.exp (-(2 * δ * (b - a))) * (S.metric b).inner x u u) := by
       rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
-    _ ≤ Real.exp (2 * δ * (b - a)) * (S.base.metric a).inner x u u :=
+    _ ≤ Real.exp (2 * δ * (b - a)) * (S.metric a).inner x u u :=
       mul_le_mul_of_nonneg_left hbound (Real.exp_pos _).le
 
 end DifferentialGeometry.RicciFlow

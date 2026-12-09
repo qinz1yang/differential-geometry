@@ -24,11 +24,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem lRegularizedLagrangian_eq_physical_density
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (alpha : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (alpha : ℝ → M)
     {r : ℝ} (hr : 0 < r) :
     lRegularizedLagrangian S T alpha r = 2 * r ^ 2 *
       (S.scalar (T - r ^ 2) (alpha r) +
-        (S.base.metric (T - r ^ 2)).inner (alpha r)
+        (S.metric (T - r ^ 2)).inner (alpha r)
           (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))
           (lVelocity (I := I) (fun t => alpha (Real.sqrt (T - t))) (T - r ^ 2))) := by
   have hvel := Geometry.Metric.lVelocity_comp_affine_time (I := I)
@@ -55,7 +55,7 @@ private theorem lRegularizedLagrangian_eq_physical_density
   ring
 
 theorem sqrt_mul_unweighted_action_le_lRegularizedAction
-    (S : SolutionOn (I := I) (M := M) D) (T b s : ℝ) (hbs : b ≤ s) (hsT : s ≤ T)
+    (S : SolutionFamily (I := I) (M := M)) (T b s : ℝ) (hbs : b ≤ s) (hsT : s ≤ T)
     (alpha : ℝ → M)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume
       (Real.sqrt (T - s)) (Real.sqrt (T - b)))
@@ -63,7 +63,7 @@ theorem sqrt_mul_unweighted_action_le_lRegularizedAction
     ENNReal.ofReal (Real.sqrt (T - s)) *
       (∫⁻ t in Ioc b s, ENNReal.ofReal
         (S.scalar t (alpha (Real.sqrt (T - t))) +
-          (S.base.metric t).inner (alpha (Real.sqrt (T - t)))
+          (S.metric t).inner (alpha (Real.sqrt (T - t)))
             (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
             (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t))) ≤
       ENNReal.ofReal (lRegularizedAction S T alpha
@@ -71,7 +71,7 @@ theorem sqrt_mul_unweighted_action_le_lRegularizedAction
   let a := Real.sqrt (T - s)
   let c := Real.sqrt (T - b)
   let U := fun t : ℝ => S.scalar t (alpha (Real.sqrt (T - t))) +
-    (S.base.metric t).inner (alpha (Real.sqrt (T - t)))
+    (S.metric t).inner (alpha (Real.sqrt (T - t)))
       (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
       (lVelocity (I := I) (fun u => alpha (Real.sqrt (T - u))) t)
   have ha : 0 ≤ a := Real.sqrt_nonneg _

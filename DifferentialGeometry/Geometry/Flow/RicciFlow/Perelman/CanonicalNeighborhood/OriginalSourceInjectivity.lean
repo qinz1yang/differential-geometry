@@ -36,29 +36,28 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
             ∀ H : RealizedFiniteHorn X.toFlowSequence, ∀ x : ℕ → H.space,
               ∀ hQ : ∀ n, 1 ≤ metricScalarAt H.metric (x n),
                 ∃ threshold : ℕ → ℕ, ∀ n j, threshold n ≤ j →
-                  ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M)
-                    (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                    IsSolutionOn S ∧
-                    (∀ t, S.base.metric t =
+                  ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term (H.subseq j)).M),
+                    IsSolutionOn S (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)) ∧
+                    (∀ t, S.metric t =
                       scaleMetric (metricScalarAt H.metric (x n))
                         (zero_lt_one.trans_le (hQ n))
-                        ((X.term (H.subseq j)).S.base.metric
+                        ((X.term (H.subseq j)).S.metric
                           (t / metricScalarAt H.metric (x n)))) ∧
-                    (∀ t ∈ Icc (-(c / 6)) 0, RiemannianMetricComplete (S.base.metric t)) ∧
+                    (∀ t ∈ Icc (-(c / 6)) 0, RiemannianMetricComplete (S.metric t)) ∧
                     |S.scalar 0 (H.maps j (x n)) - 1| < 1 / ((n : ℝ) + 2) ∧
                     (∀ y : (X.term (H.subseq j)).M, ∀ t ∈ Icc (-(c / 6)) 0,
-                      y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
+                      y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / Real.sqrt 3) →
                       S.scalar t y ≤ 12 ∧
                       Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C * (3 + 13 * Phi 1)) ∧
                     (∀ m : ℕ, ∀ t ∈ Icc (-(c / 24)) 0,
-                      ∀ y ∈ riemannianClosedBallOf (S.base.metric 0) (H.maps j (x n))
+                      ∀ y ∈ riemannianClosedBallOf (S.metric 0) (H.maps j (x n))
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (S.base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m (S.metric t) y ≤ B m) ∧
                     let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
                       { (X.term (H.subseq j)).atTime 0 with
                         basepoint := H.maps j (x n)
-                        metric := S.base.metric 0 }
+                        metric := S.metric 0 }
                     ∀ y ∈ riemannianClosedBallOf P.metric P.basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt P y eta := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -106,10 +105,10 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
   let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
     { (X.term (H.subseq j)).atTime 0 with
       basepoint := H.maps j (x n)
-      metric := S.base.metric 0 }
-  have hmetric0 : S.base.metric 0 =
+      metric := S.metric 0 }
+  have hmetric0 : S.metric 0 =
       scaleMetric (metricScalarAt H.metric (x n)) (zero_lt_one.trans_le (hQ n))
-        ((X.term (H.subseq j)).S.base.metric 0) := by
+        ((X.term (H.subseq j)).S.metric 0) := by
     simpa only [zero_div] using hmetric 0
   have hnc : MetricNoncollapsed P kappa' (Ioc 0 (Real.sqrt (metricScalarAt H.metric (x n)))) := by
     dsimp only [P]

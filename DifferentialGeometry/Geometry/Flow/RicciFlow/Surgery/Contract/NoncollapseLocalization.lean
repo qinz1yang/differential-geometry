@@ -37,21 +37,21 @@ variable [T2Space M]
 
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-theorem rmNormSq_eq_of_metric_eventuallyEq (S S' : SolutionOn (I := I) (M := M) D)
+theorem rmNormSq_eq_of_metric_eventuallyEq (S S' : SolutionFamily (I := I) (M := M))
     {s : Real} {x : M}
     (hmetric : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
-      (S.base.metric s).inner y v w = (S'.base.metric s).inner y v w) :
+      (S.metric s).inner y v w = (S'.metric s).inner y v w) :
     FlowMetricBall.rmNormSq S' s x = FlowMetricBall.rmNormSq S s x := by
   have hmetric' : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
-      (S'.base.metric s).inner y v w = (S.base.metric s).inner y v w := by
+      (S'.metric s).inner y v w = (S.metric s).inner y v w := by
     filter_upwards [hmetric] with y hy v w
     exact (hy v w).symm
   have h := CheegerGromovCompactness.curvDerivNormSq_eq_of_metric_eventuallyEq
-    (S'.base.metric s) (S.base.metric s) x hmetric' 0
-  change normSq0S (I := I) (S'.base.metric s) x 4
-      (Geometry.Curvature.metricRm04 (I := I) (S'.base.metric s) x) =
-    normSq0S (I := I) (S.base.metric s) x 4
-      (Geometry.Curvature.metricRm04 (I := I) (S.base.metric s) x) at h
+    (S'.metric s) (S.metric s) x hmetric' 0
+  change normSq0S (I := I) (S'.metric s) x 4
+      (Geometry.Curvature.metricRm04 (I := I) (S'.metric s) x) =
+    normSq0S (I := I) (S.metric s) x 4
+      (Geometry.Curvature.metricRm04 (I := I) (S.metric s) x) at h
   simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04,
     Geometry.Curvature.metricRm04_apply] using h
 
@@ -106,48 +106,48 @@ local instance instMeasurableSpaceNoncollapseLocalization2 : MeasurableSpace M :
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem FlowMetricBall.setAt_eq_of_eqOn_closedBall (S S' : SolutionOn (I := I) (M := M) D)
+theorem FlowMetricBall.setAt_eq_of_eqOn_closedBall (S S' : SolutionFamily (I := I) (M := M))
     {t : D.FlowTime} (B : FlowMetricBall S t) (B' : FlowMetricBall S' t)
     (hcenter : B'.center = B.center) (hradius : B'.radius = B.radius) {s : Real} {W : Set M}
-    (hW : riemannianClosedBallOf (I := I) (S.base.metric s) B.center B.radius ⊆ W)
+    (hW : riemannianClosedBallOf (I := I) (S.metric s) B.center B.radius ⊆ W)
     (heq : ∀ z ∈ W, ∀ v w : TangentSpace I z,
-      (S'.base.metric s).inner z v w = (S.base.metric s).inner z v w)
+      (S'.metric s).inner z v w = (S.metric s).inner z v w)
     (hle : ∀ (z : M) (v : TangentSpace I z),
-      (S.base.metric s).inner z v v ≤ (S'.base.metric s).inner z v v) :
+      (S.metric s).inner z v v ≤ (S'.metric s).inner z v v) :
     B'.setAt s = B.setAt s := by
   simpa only [FlowMetricBall.setAt, riemannianBallOf, hcenter, hradius] using
-    riemannianBallOf_eq_of_eqOn_closedBall (I := I) (S.base.metric s) (S'.base.metric s)
+    riemannianBallOf_eq_of_eqOn_closedBall (I := I) (S.metric s) (S'.metric s)
       hW heq hle
 
-theorem FlowMetricBall.volume_eq_of_inner_eqOn (S S' : SolutionOn (I := I) (M := M) D)
+theorem FlowMetricBall.volume_eq_of_inner_eqOn (S S' : SolutionFamily (I := I) (M := M))
     {t : D.FlowTime} (B : FlowMetricBall S t) (B' : FlowMetricBall S' t)
     (hset : B'.set = B.set) (hmeas : MeasurableSet B.set)
     (heq : ∀ x ∈ B.set, ∀ v w : TangentSpace I x,
-      (S'.base.metric (t : Real)).inner x v w = (S.base.metric (t : Real)).inner x v w) :
+      (S'.metric (t : Real)).inner x v w = (S.metric (t : Real)).inner x v w) :
     B'.volume = B.volume := by
   unfold FlowMetricBall.volume
   rw [volumeMeasureOn_eq_metric, volumeMeasureOn_eq_metric, hset]
   exact riemannianVolumeMeasure_congr_of_inner_eqOn (I := I) (M := M)
-    (S.base.metric (t : Real)) (S'.base.metric (t : Real)) hmeas heq
+    (S.metric (t : Real)) (S'.metric (t : Real)) hmeas heq
 
-theorem FlowMetricBall.volume_le_of_metric_agreesOn (S S' : SolutionOn (I := I) (M := M) D)
+theorem FlowMetricBall.volume_le_of_metric_agreesOn (S S' : SolutionFamily (I := I) (M := M))
     {t : D.FlowTime} (B : FlowMetricBall S t) (B' : FlowMetricBall S' t)
     (hsubset : B.set ⊆ B'.set)
     (heq : ∀ x ∈ B.set, ∀ v w : TangentSpace I x,
-      (S'.base.metric (t : Real)).inner x v w = (S.base.metric (t : Real)).inner x v w) :
+      (S'.metric (t : Real)).inner x v w = (S.metric (t : Real)).inner x v w) :
     B.volume ≤ B'.volume := by
   have hmeas : MeasurableSet B.set := by
-    have hopen : IsOpen (riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center
-        B.radius) := Geometry.Metric.isOpen_riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center
+    have hopen : IsOpen (riemannianBallOf (I := I) (S.metric (t : Real)) B.center
+        B.radius) := Geometry.Metric.isOpen_riemannianBallOf (I := I) (S.metric (t : Real)) B.center
       B.radius
     simpa only [FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf] using
       hopen.measurableSet
-  have hvol_eq : riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (t : Real)) B.set =
-      riemannianVolumeMeasure (I := I) (M := M) (S'.base.metric (t : Real)) B.set := by
+  have hvol_eq : riemannianVolumeMeasure (I := I) (M := M) (S.metric (t : Real)) B.set =
+      riemannianVolumeMeasure (I := I) (M := M) (S'.metric (t : Real)) B.set := by
     rw [← riemannianVolumeMeasure_congr_of_inner_eqOn (I := I) (M := M)
-      (S.base.metric (t : Real)) (S'.base.metric (t : Real)) hmeas heq]
-  have hmono : riemannianVolumeMeasure (I := I) (M := M) (S'.base.metric (t : Real)) B.set ≤
-      riemannianVolumeMeasure (I := I) (M := M) (S'.base.metric (t : Real)) B'.set :=
+      (S.metric (t : Real)) (S'.metric (t : Real)) hmeas heq]
+  have hmono : riemannianVolumeMeasure (I := I) (M := M) (S'.metric (t : Real)) B.set ≤
+      riemannianVolumeMeasure (I := I) (M := M) (S'.metric (t : Real)) B'.set :=
     MeasureTheory.measure_mono (by simpa only [FlowMetricBall.set] using hsubset)
   unfold FlowMetricBall.volume
   rw [volumeMeasureOn_eq_metric, volumeMeasureOn_eq_metric]
@@ -155,7 +155,7 @@ theorem FlowMetricBall.volume_le_of_metric_agreesOn (S S' : SolutionOn (I := I) 
 
 omit [SigmaCompactSpace M] in
 theorem isRmControlled_of_setAt_subset_of_rmNormSq_eq
-    (S S' : SolutionOn (I := I) (M := M) D) {t : D.FlowTime}
+    (S S' : SolutionFamily (I := I) (M := M)) {t : D.FlowTime}
     (B : FlowMetricBall S t) (B' : FlowMetricBall S' t)
     (hradius : B'.radius = B.radius) (hB : B.IsRmControlled)
     (hset : ∀ s ∈ Set.Icc ((t : Real) - B.radius ^ 2) (t : Real), B'.setAt s ⊆ B.setAt s)
@@ -170,7 +170,7 @@ theorem isRmControlled_of_setAt_subset_of_rmNormSq_eq
     rw [hradius, hnorm s hs' x hx]
     exact hB.2 s hs' x (hset s hs' hx)
 
-theorem isKappaNoncollapsed_of_volume_le (S S' : SolutionOn (I := I) (M := M) D)
+theorem isKappaNoncollapsed_of_volume_le (S S' : SolutionFamily (I := I) (M := M))
     {t : D.FlowTime} (B : FlowMetricBall S t) (B' : FlowMetricBall S' t) {kappa : Real}
     (hradius : B'.radius = B.radius) (hvol : B.volume ≤ B'.volume)
     (h : B.IsKappaNoncollapsed kappa) : B'.IsKappaNoncollapsed kappa := by
@@ -179,73 +179,73 @@ theorem isKappaNoncollapsed_of_volume_le (S S' : SolutionOn (I := I) (M := M) D)
   rw [hradius]
   exact hle.trans hvol
 
-def surgeryRegionAgreesOnParabolicBalls (S S' : SolutionOn (I := I) (M := M) D)
+def surgeryRegionAgreesOnParabolicBalls (S S' : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (rho : Real) : Prop :=
   ∀ (t : D.FlowTime) (B' : FlowMetricBall S' t), B'.radius ≤ rho →
     ∀ s ∈ Set.Icc ((t : Real) - B'.radius ^ 2) (t : Real),
       ∃ U : Set M, IsOpen U ∧ B'.setAt s ⊆ U ∧
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (S'.base.metric s).inner x v w = (S.base.metric s).inner x v w
+          (S'.metric s).inner x v w = (S.metric s).inner x v w
 
-def metricDomination (S S' : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
+def metricDomination (S S' : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
   ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
     ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real), ∀ x (v : TangentSpace I x),
-      (S'.base.metric s).inner x v v ≤ (S.base.metric s).inner x v v
+      (S'.metric s).inner x v v ≤ (S.metric s).inner x v v
 
-def isSurgeryNoncollapsingStep (S S' : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
-  metricDomination S S' rho ∧ surgeryRegionAgreesOnParabolicBalls S S' rho
+def isSurgeryNoncollapsingStep (S S' : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  metricDomination S S' D rho ∧ surgeryRegionAgreesOnParabolicBalls S S' D rho
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem isSurgeryNoncollapsingStep.metricDomination {S S' : SolutionOn (I := I) (M := M) D}
-    {rho : Real} (h : isSurgeryNoncollapsingStep S S' rho) : Surgery.metricDomination S S' rho :=
+theorem isSurgeryNoncollapsingStep.metricDomination {S S' : SolutionFamily (I := I) (M := M)}
+    {rho : Real} (h : isSurgeryNoncollapsingStep S S' D rho) : Surgery.metricDomination S S' D rho :=
   h.1
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem isSurgeryNoncollapsingStep.agrees {S S' : SolutionOn (I := I) (M := M) D}
-    {rho : Real} (h : isSurgeryNoncollapsingStep S S' rho) :
-    surgeryRegionAgreesOnParabolicBalls S S' rho :=
+theorem isSurgeryNoncollapsingStep.agrees {S S' : SolutionFamily (I := I) (M := M)}
+    {rho : Real} (h : isSurgeryNoncollapsingStep S S' D rho) :
+    surgeryRegionAgreesOnParabolicBalls S S' D rho :=
   h.2
 
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionAgreesOnParabolicBalls_self (S : SolutionOn (I := I) (M := M) D)
-    (rho : Real) : surgeryRegionAgreesOnParabolicBalls S S rho :=
+theorem surgeryRegionAgreesOnParabolicBalls_self (S : SolutionFamily (I := I) (M := M))
+    (rho : Real) : surgeryRegionAgreesOnParabolicBalls S S D rho :=
   fun _ _ _ _ _ => ⟨Set.univ, isOpen_univ, Set.subset_univ _, fun _ _ _ _ => rfl⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem metricDomination_self (S : SolutionOn (I := I) (M := M) D) (rho : Real) :
-    metricDomination S S rho :=
+theorem metricDomination_self (S : SolutionFamily (I := I) (M := M)) (rho : Real) :
+    metricDomination S S D rho :=
   fun _ _ _ _ _ _ _ _ => le_rfl
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem isSurgeryNoncollapsingStep_self (S : SolutionOn (I := I) (M := M) D) (rho : Real) :
-    isSurgeryNoncollapsingStep S S rho :=
+theorem isSurgeryNoncollapsingStep_self (S : SolutionFamily (I := I) (M := M)) (rho : Real) :
+    isSurgeryNoncollapsingStep S S D rho :=
   ⟨metricDomination_self S rho, surgeryRegionAgreesOnParabolicBalls_self S rho⟩
 
 
-private theorem volume_eq_riemannianVolumeMeasure (S : SolutionOn (I := I) (M := M) D)
+private theorem volume_eq_riemannianVolumeMeasure (S : SolutionFamily (I := I) (M := M))
     (t : D.FlowTime) (B : FlowMetricBall S t) :
-    B.volume = riemannianVolumeMeasure I M (S.base.metric (t : Real))
-      (riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center B.radius) := by
-  rw [FlowMetricBall.volume, volumeMeasureOn_eq_metric, SolutionOn.family_metric]
+    B.volume = riemannianVolumeMeasure I M (S.metric (t : Real))
+      (riemannianBallOf (I := I) (S.metric (t : Real)) B.center B.radius) := by
+  rw [FlowMetricBall.volume, volumeMeasureOn_eq_metric, SolutionFamily.family_metric]
   rfl
 
 omit [SigmaCompactSpace M] in
-private theorem rmNormSq_eq_curvDerivNormSq (S : SolutionOn (I := I) (M := M) D)
+private theorem rmNormSq_eq_curvDerivNormSq (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x : M) :
     FlowMetricBall.rmNormSq S s x =
-      CheegerGromovCompactness.curvDerivNormSq 0 (S.base.metric s) x := by
-  change Tensor0SBundle.normSq0S (I := I) (S.base.metric s) x 4
-      (Geometry.Curvature.metricRm04 (I := I) (S.base.metric s) x) =
-    Tensor0SBundle.normSq0S (I := I) (S.base.metric s) x 4
-      (Geometry.Curvature.metricRm04 (I := I) (S.base.metric s) x)
+      CheegerGromovCompactness.curvDerivNormSq 0 (S.metric s) x := by
+  change Tensor0SBundle.normSq0S (I := I) (S.metric s) x 4
+      (Geometry.Curvature.metricRm04 (I := I) (S.metric s) x) =
+    Tensor0SBundle.normSq0S (I := I) (S.metric s) x 4
+      (Geometry.Curvature.metricRm04 (I := I) (S.metric s) x)
   rfl
 
 private theorem kappaNoncollapsedBelowScaleFrom_of_kappa
-    (S : SolutionOn (I := I) (M := M) D) {kappa rho : Real}
-    (h : KappaNoncollapsedBelowScale S kappa rho) (hkappa : 0 < kappa) :
+    (S : SolutionFamily (I := I) (M := M)) {kappa rho : Real}
+    (h : KappaNoncollapsedBelowScale S D kappa rho) (hkappa : 0 < kappa) :
     Geometry.Comparison.kappaNoncollapsedBelowScaleFrom
-      S.base.metric kappa rho D.carrier := by
+      S.metric kappa rho D.carrier := by
   refine ⟨h.1, hkappa, ?_⟩
   intro t x r hr hrle hsub hcontrolled
   have ht : t ∈ D.carrier := hsub ⟨by linarith [sq_nonneg r], le_rfl⟩
@@ -266,14 +266,14 @@ private theorem kappaNoncollapsedBelowScaleFrom_of_kappa
   simpa only [B, tD] using hkvol
 
 private theorem kappaNoncollapsedBelowScale_of_kappaFrom
-    (S : SolutionOn (I := I) (M := M) D) {kappa rho : Real}
+    (S : SolutionFamily (I := I) (M := M)) {kappa rho : Real}
     (h : Geometry.Comparison.kappaNoncollapsedBelowScaleFrom
-      S.base.metric kappa rho D.carrier) :
-    KappaNoncollapsedBelowScale S kappa rho := by
+      S.metric kappa rho D.carrier) :
+    KappaNoncollapsedBelowScale S D kappa rho := by
   refine ⟨h.1, ?_⟩
   intro t B hr hB
   have hcontrolled : Geometry.Comparison.metricFamilyRmControlledOnParabolicBall
-      S.base.metric (t : Real) B.center B.radius := by
+      S.metric (t : Real) B.center B.radius := by
     intro s hs y hy
     have hc := hB.2 s hs y hy
     rw [rmNormSq_eq_curvDerivNormSq] at hc
@@ -284,10 +284,10 @@ private theorem kappaNoncollapsedBelowScale_of_kappaFrom
   exact hv
 
 private theorem spatiallyKappaNoncollapsedBelowScaleFrom_of_spatiallyKappa
-    (S : SolutionOn (I := I) (M := M) D) {kappa rho : Real}
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho) (hkappa : 0 < kappa) :
+    (S : SolutionFamily (I := I) (M := M)) {kappa rho : Real}
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) (hkappa : 0 < kappa) :
     Geometry.Comparison.spatiallyKappaNoncollapsedBelowScaleFrom
-      S.base.metric kappa rho D.carrier := by
+      S.metric kappa rho D.carrier := by
   refine ⟨h.1, hkappa, ?_⟩
   intro t x r hr hrle ht hcontrolled
   let tD : D.FlowTime := ⟨t, ht⟩
@@ -304,14 +304,14 @@ private theorem spatiallyKappaNoncollapsedBelowScaleFrom_of_spatiallyKappa
   simpa only [B, tD] using hkvol
 
 private theorem spatiallyKappaNoncollapsedBelowScale_of_spatiallyKappaFrom
-    (S : SolutionOn (I := I) (M := M) D) {kappa rho : Real}
+    (S : SolutionFamily (I := I) (M := M)) {kappa rho : Real}
     (h : Geometry.Comparison.spatiallyKappaNoncollapsedBelowScaleFrom
-      S.base.metric kappa rho D.carrier) :
-    SpatiallyKappaNoncollapsedBelowScale S kappa rho := by
+      S.metric kappa rho D.carrier) :
+    SpatiallyKappaNoncollapsedBelowScale S D kappa rho := by
   refine ⟨h.1, ?_⟩
   intro t B hr hB
   have hcontrolled : Geometry.Comparison.spatialMetricFamilyRmControlledOnBall
-      S.base.metric (t : Real) B.center B.radius := by
+      S.metric (t : Real) B.center B.radius := by
     intro y hy
     have hc := hB y hy
     rw [rmNormSq_eq_curvDerivNormSq] at hc
@@ -322,18 +322,18 @@ private theorem spatiallyKappaNoncollapsedBelowScale_of_spatiallyKappaFrom
   exact hv
 
 theorem kappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : KappaNoncollapsedBelowScale S kappa rho)
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : KappaNoncollapsedBelowScale S D kappa rho)
     (hle : ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
       ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real), ∀ x (v : TangentSpace I x),
-        (S'.base.metric s).inner x v v ≤ (S.base.metric s).inner x v v)
-    (havoid : surgeryRegionAgreesOnParabolicBalls S S' rho) :
-    KappaNoncollapsedBelowScale S' kappa rho := by
+        (S'.metric s).inner x v v ≤ (S.metric s).inner x v v)
+    (havoid : surgeryRegionAgreesOnParabolicBalls S S' D rho) :
+    KappaNoncollapsedBelowScale S' D kappa rho := by
   refine ⟨h.1, ?_⟩
   intro t B' hr hB'
   let B : FlowMetricBall S t := ⟨B'.center, B'.radius, B'.radius_pos⟩
   have hctrl' : Geometry.Comparison.metricFamilyRmControlledOnParabolicBall
-      S'.base.metric t B'.center B'.radius := by
+      S'.metric t B'.center B'.radius := by
     intro s hs y hy
     have hy' : y ∈ B'.setAt s := by
       simpa [FlowMetricBall.setAt, riemannianBallOf] using hy
@@ -341,16 +341,16 @@ theorem kappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls
     rw [rmNormSq_eq_curvDerivNormSq] at hc
     simpa using hc
   have hloc_s : ∀ s ∈ Set.Icc ((t : Real) - B'.radius ^ 2) (t : Real),
-      ∃ U : Set M, IsOpen U ∧ riemannianBallOf (I := I) (S'.base.metric s) B'.center B'.radius ⊆ U ∧
+      ∃ U : Set M, IsOpen U ∧ riemannianBallOf (I := I) (S'.metric s) B'.center B'.radius ⊆ U ∧
         ∀ y ∈ U, ∀ v w : TangentSpace I y,
-          (S'.base.metric s).inner y v w = (S.base.metric s).inner y v w := by
+          (S'.metric s).inner y v w = (S.metric s).inner y v w := by
     intro s hs
     obtain ⟨U, hU, hball, heq⟩ := havoid t B' hr s hs
     exact ⟨U, hU, by simpa [FlowMetricBall.setAt, riemannianBallOf] using hball, heq⟩
   have hctrl : Geometry.Comparison.metricFamilyRmControlledOnParabolicBall
-      S.base.metric t B'.center B'.radius :=
+      S.metric t B'.center B'.radius :=
     Geometry.Comparison.metricFamilyRmControlledOnParabolicBall_of_metricComparison
-      S.base.metric S'.base.metric
+      S.metric S'.metric
       (hle := fun s hs y v => hle t B'.radius B'.radius_pos hr s hs y v)
       hloc_s hctrl'
   have hB : B.IsRmControlled := by
@@ -365,38 +365,38 @@ theorem kappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls
   have hkappa : 0 < kappa := (h.2 t B hr hB).1
   have hfrom := kappaNoncollapsedBelowScaleFrom_of_kappa S h hkappa
   have hle' : Geometry.Comparison.metricFormLeOnParabolicBalls
-      S'.base.metric S.base.metric rho D.carrier :=
+      S'.metric S.metric rho D.carrier :=
     fun t ht r hr hrle s hs y v => hle ⟨t, ht⟩ r hr hrle s hs y v
   have hloc' : Geometry.Comparison.metricEqOnNeighborhoodsOfParabolicBalls
-      S.base.metric S'.base.metric rho D.carrier := by
+      S.metric S'.metric rho D.carrier := by
     intro t ht x r hr hrle s hs
     obtain ⟨U, hU, hball, heq⟩ := havoid ⟨t, ht⟩ ⟨x, r, hr⟩ hrle s hs
     exact ⟨U, hU, by simpa [FlowMetricBall.setAt, riemannianBallOf] using hball, heq⟩
   have hgen := Geometry.Comparison.kappaNoncollapsedBelowScale_of_metricComparison
-    S.base.metric S'.base.metric (T := D.carrier) hfrom hle' hloc'
+    S.metric S'.metric (T := D.carrier) hfrom hle' hloc'
   exact (kappaNoncollapsedBelowScale_of_kappaFrom S' hgen).2 t B' hr hB'
 
 theorem kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : KappaNoncollapsedBelowScale S kappa rho)
-    (hstep : isSurgeryNoncollapsingStep S S' rho) :
-    KappaNoncollapsedBelowScale S' kappa rho :=
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : KappaNoncollapsedBelowScale S D kappa rho)
+    (hstep : isSurgeryNoncollapsingStep S S' D rho) :
+    KappaNoncollapsedBelowScale S' D kappa rho :=
   kappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls S S' kappa rho h
     hstep.1 hstep.2
 
 theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho)
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho)
     (hle : ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
       ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real), ∀ x (v : TangentSpace I x),
-        (S'.base.metric s).inner x v v ≤ (S.base.metric s).inner x v v)
-    (havoid : surgeryRegionAgreesOnParabolicBalls S S' rho) :
-    SpatiallyKappaNoncollapsedBelowScale S' kappa rho := by
+        (S'.metric s).inner x v v ≤ (S.metric s).inner x v v)
+    (havoid : surgeryRegionAgreesOnParabolicBalls S S' D rho) :
+    SpatiallyKappaNoncollapsedBelowScale S' D kappa rho := by
   refine ⟨h.1, ?_⟩
   intro t B' hr hB'
   let B : FlowMetricBall S t := ⟨B'.center, B'.radius, B'.radius_pos⟩
   have hctrl' : Geometry.Comparison.spatialMetricFamilyRmControlledOnBall
-      S'.base.metric t B'.center B'.radius := by
+      S'.metric t B'.center B'.radius := by
     intro y hy
     have hy' : y ∈ B'.set := by
       simpa [FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf] using hy
@@ -406,15 +406,15 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBa
   have ht : (t : Real) ∈ Set.Icc ((t : Real) - B'.radius ^ 2) (t : Real) :=
     ⟨by linarith [sq_nonneg B'.radius], le_rfl⟩
   have hloc_s : ∃ U : Set M, IsOpen U ∧
-      riemannianBallOf (I := I) (S'.base.metric t) B'.center B'.radius ⊆ U ∧
+      riemannianBallOf (I := I) (S'.metric t) B'.center B'.radius ⊆ U ∧
         ∀ y ∈ U, ∀ v w : TangentSpace I y,
-          (S'.base.metric t).inner y v w = (S.base.metric t).inner y v w := by
+          (S'.metric t).inner y v w = (S.metric t).inner y v w := by
     obtain ⟨U, hU, hball, heq⟩ := havoid t B' hr t ht
     exact ⟨U, hU, by simpa [FlowMetricBall.setAt, riemannianBallOf] using hball, heq⟩
   have hctrl : Geometry.Comparison.spatialMetricFamilyRmControlledOnBall
-      S.base.metric t B'.center B'.radius :=
+      S.metric t B'.center B'.radius :=
     Geometry.Comparison.spatialMetricFamilyRmControlledOnBall_of_metricComparison
-      S.base.metric S'.base.metric
+      S.metric S'.metric
       (hle := fun y v => hle t B'.radius B'.radius_pos hr t ht y v)
       hloc_s hctrl'
   have hB : B.IsSpatiallyRmControlled := by
@@ -426,37 +426,37 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBa
   have hkappa : 0 < kappa := (h.2 t B hr hB).1
   have hfrom := spatiallyKappaNoncollapsedBelowScaleFrom_of_spatiallyKappa S h hkappa
   have hle' : Geometry.Comparison.metricFormLeOnParabolicBalls
-      S'.base.metric S.base.metric rho D.carrier :=
+      S'.metric S.metric rho D.carrier :=
     fun t ht r hr hrle s hs y v => hle ⟨t, ht⟩ r hr hrle s hs y v
   have hloc' : Geometry.Comparison.metricEqOnNeighborhoodsOfParabolicBalls
-      S.base.metric S'.base.metric rho D.carrier := by
+      S.metric S'.metric rho D.carrier := by
     intro t ht x r hr hrle s hs
     obtain ⟨U, hU, hball, heq⟩ := havoid ⟨t, ht⟩ ⟨x, r, hr⟩ hrle s hs
     exact ⟨U, hU, by simpa [FlowMetricBall.setAt, riemannianBallOf] using hball, heq⟩
   have hgen := Geometry.Comparison.spatiallyKappaNoncollapsedBelowScale_of_metricComparison
-    S.base.metric S'.base.metric (T := D.carrier) hfrom hle' hloc'
+    S.metric S'.metric (T := D.carrier) hfrom hle' hloc'
   exact (spatiallyKappaNoncollapsedBelowScale_of_spatiallyKappaFrom S' hgen).2 t B' hr hB'
 
 theorem spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho)
-    (hstep : isSurgeryNoncollapsingStep S S' rho) :
-    SpatiallyKappaNoncollapsedBelowScale S' kappa rho :=
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho)
+    (hstep : isSurgeryNoncollapsingStep S S' D rho) :
+    SpatiallyKappaNoncollapsedBelowScale S' D kappa rho :=
   spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionAgreesOnParabolicBalls S S' kappa rho h
     hstep.1 hstep.2
 
 theorem noLocalCollapsing_of_isSurgeryNoncollapsingStep
-    (S S' : SolutionOn (I := I) (M := M) D) (rho : Real)
-    (h : NoLocalCollapsing S rho) (hstep : isSurgeryNoncollapsingStep S S' rho) :
-    NoLocalCollapsing S' rho := by
+    (S S' : SolutionFamily (I := I) (M := M)) (rho : Real)
+    (h : NoLocalCollapsing S D rho) (hstep : isSurgeryNoncollapsingStep S S' D rho) :
+    NoLocalCollapsing S' D rho := by
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa, hkappa,
     kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho hbelow hstep⟩
 
 theorem spatialNoLocalCollapsing_of_isSurgeryNoncollapsingStep
-    (S S' : SolutionOn (I := I) (M := M) D) (rho : Real)
-    (h : SpatialNoLocalCollapsing S rho) (hstep : isSurgeryNoncollapsingStep S S' rho) :
-    SpatialNoLocalCollapsing S' rho := by
+    (S S' : SolutionFamily (I := I) (M := M)) (rho : Real)
+    (h : SpatialNoLocalCollapsing S D rho) (hstep : isSurgeryNoncollapsingStep S S' D rho) :
+    SpatialNoLocalCollapsing S' D rho := by
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa, hkappa,
     spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho hbelow hstep⟩
@@ -481,7 +481,7 @@ variable [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 theorem recenteredSource_inputs_of_isSurgeryNoncollapsingStep
-    (S S' : SolutionOn (I := I) (M := M) D)
+    (S S' : SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa rho : Real} (hB : 2 < B)
     (hs : s ∈ Set.Icc (-Hd) 0)
     (hwindow : Set.Icc (-Hd) 0 ⊆ D.carrier)
@@ -489,24 +489,24 @@ theorem recenteredSource_inputs_of_isSurgeryNoncollapsingStep
     (hpinch : DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative
       (I := I) (M := M) S' (Set.Icc (-Hd) 0) Phi)
     (hnc : DifferentialGeometry.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
-      (I := I) S kappa rho)
-    (hstep : isSurgeryNoncollapsingStep S S' rho)
+      (I := I) S D kappa rho)
+    (hstep : isSurgeryNoncollapsingStep S S' D rho)
     (hgood : ∀ (x : M) (t : Real), t ∈ Set.Icc (-Hd) 0 →
-      2 ≤ S'.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S' x t)
+      2 ≤ S'.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S' D x t)
     {w : M} (hw : S'.scalar s w = B) :
     let hBpos : 0 < B := lt_trans (by norm_num : (0 : Real) < 2) hB
-    let SR := DifferentialGeometry.RicciFlow.parabolicSolution S' s B hBpos (hwindow hs)
+    let SR := DifferentialGeometry.RicciFlow.parabolicSolution S' s B hBpos
     SR.scalar 0 w = 1 ∧
-      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR w 0 ∧
+      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)) w 0 ∧
       Set.Icc (-(B * (Hd + s))) 0 ⊆
         (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)).carrier ∧
       (∀ (x : M) (u : Real), u ∈ Set.Icc (-(B * (Hd + s))) 0 →
-        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
+        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)) x u) ∧
       DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative (I := I) (M := M) SR
         (Set.Icc (-(B * (Hd + s))) 0)
         (DifferentialGeometry.Analysis.rescalePinchingFunction B Phi) ∧
       DifferentialGeometry.RicciFlow.Perelman.SpatiallyKappaNoncollapsedBelowScale
-        (I := I) SR kappa (Real.sqrt B * rho) :=
+        (I := I) SR (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)) kappa (Real.sqrt B * rho) :=
   recenteredSource_inputs S' hB hs hwindow hpinch
     (spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho hnc hstep)
     hgood hw

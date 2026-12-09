@@ -148,35 +148,35 @@ private theorem ancientCylinderModels_metric (T : ℝ)
     (Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
           (mfderiv CylinderI I Psi (x, s) (v, a))
           (mfderiv CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
     ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (F.S.family.metric t).inner (UniversalCover.proj (Psi (x, s)))
+      (F.S.metric t).inner (UniversalCover.proj (Psi (x, s)))
           (mfderiv CylinderI I (fun p : Cylinder => UniversalCover.proj (Psi p))
             (x, s) (v, a))
           (mfderiv CylinderI I (fun p : Cylinder => UniversalCover.proj (Psi p))
             (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b := by
   intro t ht x s v w a b
-  exact (Metric.cylinderCover_projection_inner (F.S.family.metric t) Psi
+  exact (Metric.cylinderCover_projection_inner (F.S.metric t) Psi
     (x, s) (v, a) (w, b)).trans (hproduct t ht x s v w a b)
 
 private theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ T : ℝ, 0 < T ∧ ∃ pi : Cylinder → F.M,
       IsLocalDiffeomorph CylinderI I ∞ pi ∧ Function.Surjective pi ∧
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-        (F.S.family.metric t).inner (pi (x, s))
+        (F.S.metric t).inner (pi (x, s))
             (mfderiv CylinderI I pi (x, s) (v, a))
             (mfderiv CylinderI I pi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
@@ -218,7 +218,7 @@ private theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurjective' hfibres
     have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
-      F.S.family.metric T Psi hproduct c
+      F.S.metric T Psi hproduct c
     exact ⟨T, hT, _, hlocal', hsurjective',
       ancientCylinderModels_metric F T Psi' hproduct', Or.inr (Or.inr ⟨d, hd⟩)⟩
 
@@ -267,15 +267,15 @@ private theorem ancientKappa_null_plane_cylinder_smooth_models {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ T : ℝ, 0 < T ∧ ∃ pi : Cylinder → F.M,
       IsLocalDiffeomorph CylinderI I ∞ pi ∧ Function.Surjective pi ∧
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-        (F.S.family.metric t).inner (pi (x, s))
+        (F.S.metric t).inner (pi (x, s))
             (mfderiv CylinderI I pi (x, s) (v, a))
             (mfderiv CylinderI I pi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
@@ -359,10 +359,10 @@ theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
     (hdim : Module.finrank ℝ E = 3)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
     (Phi : PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) (G.atTime 0) psi)
@@ -373,7 +373,7 @@ theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
     ∃ T : ℝ, 0 < T ∧ ∃ d : Cylinder ≃ₘ⟮CylinderI, I⟯ G.M,
       ∀ t : ℝ, t ≤ 0 → ∀ (y : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) y) (a b : ℝ),
-        (G.S.family.metric t).inner (d (y, s))
+        (G.S.metric t).inner (d (y, s))
             (mfderiv CylinderI I d (y, s) (v, a))
             (mfderiv CylinderI I d (y, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner y v w + a * b := by
@@ -386,8 +386,8 @@ theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
       F hK (by omega : 2 ≤ Module.finrank ℝ E) p x hQ hescape hscaled hpsi Phi C
       hcanonical hreference (hG.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
       hG.connected G.basepoint
-  have hnull' : G.S.base.rm04 0 G.basepoint (vec4 (I := I) v w w v) = 0 := by
-    change metricRm04StandardAt (I := I) (G.S.base.metric 0) G.basepoint v w w v = 0 at hnull
+  have hnull' : G.S.rm04 0 G.basepoint (vec4 (I := I) v w w v) = 0 := by
+    change metricRm04StandardAt (I := I) (G.S.metric 0) G.basepoint v w w v = 0 at hnull
     exact hnull
   obtain ⟨T, hT, pi, _, _, hmetric, hcases⟩ :=
     ancientKappa_null_plane_cylinder_smooth_models G hG hdim 0 le_rfl G.basepoint v w
@@ -448,10 +448,10 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     (hdim : Module.finrank ℝ E = 3)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
     (Phi : PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) (G.atTime 0) psi)
@@ -462,9 +462,9 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     ∃ (yStar : SpatialNeckSphere)
       (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ G.M),
       e (yStar, 0) = G.basepoint ∧
-      Diffeomorph.pullbackMetricCross (G.S.family.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
+      Diffeomorph.pullbackMetricCross (G.S.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∀ epsilon : ℝ, 0 < epsilon → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-        ∃ W : SpatialNeckWitness (F.S.base.metric 0) yStar (x (psi k)) epsilon,
+        ∃ W : SpatialNeckWitness (F.S.metric 0) yStar (x (psi k)) epsilon,
           ∀ z : spatialNeckBuffer epsilon,
             W.embedding z = Phi.map k
               (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
@@ -474,9 +474,9 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
       F G hK hG hdim p x hQ hescape hscaled hpsi Phi C hcanonical hEuclidean
   have hscalar :=
     terminalCurvatureNormalizedFlowSeq_limit_scalar_base_one F hK x hQ Phi C hcanonical
-  change metricScalarAt (I := I) (G.S.family.metric 0) G.basepoint = 1 at hscalar
+  change metricScalarAt (I := I) (G.S.metric 0) G.basepoint = 1 at hscalar
   obtain ⟨yStar, e, hmarked, hmetric, _⟩ := exists_marked_normalized_cylinder
-    G.S.family.metric T hT d hproduct G.basepoint hscalar
+    G.S.metric T hT d hproduct G.basepoint hscalar
   refine ⟨yStar, e, hmarked, hmetric, ?_⟩
   intro epsilon hepsilon
   obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Neck.pointedCylinderLimit_eventually_spatialNeckWitness
@@ -488,7 +488,7 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
   refine ⟨k0, fun k hk => ?_⟩
   have hscaledWitness :
       ∃ W : SpatialNeckWitness
-          (scaleMetric (F.S.scalar 0 (x (psi k))) (hQ (psi k)) (F.S.base.metric 0))
+          (scaleMetric (F.S.scalar 0 (x (psi k))) (hQ (psi k)) (F.S.metric 0))
           yStar (x (psi k)) epsilon,
         ∀ z : spatialNeckBuffer epsilon,
           W.embedding z = Phi.map k

@@ -26,8 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 theorem edist_le_add_of_ricci_upper_bound_on_window
     {P : PointedRiemannianManifold.{u, 0, 0} (𝓡 3)} {T K : ℝ} (hT : 0 < T) (hK : 0 < K)
     {G : ℝ → SmoothRiemannianMetric (𝓡 3) P.M}
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := (𝓡 3)) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
+    (hGsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := (𝓡 3)) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
     {a b : ℝ} (ha : -T < a) (hab : a ≤ b) (hb : b ≤ 0) (h4 : b + T ≤ 4 * (a + T))
     (hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (G t))
     (hRic : ∀ t ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace (𝓡 3) z,
@@ -37,7 +36,7 @@ theorem edist_le_add_of_ricci_upper_bound_on_window
       riemannianEDistOf (G a) p x ≤ riemannianEDistOf (G b) p x +
         ENNReal.ofReal (24 * Real.sqrt K * (Real.sqrt (b + T) - Real.sqrt (a + T))) := by
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionOn (I := (𝓡 3)) (M := P.M) D := { base.metric := G }
+  let S : SolutionFamily (I := (𝓡 3)) (M := P.M) := { metric := G }
   have hu : 0 < a + T := by linarith
   have hsu : 0 < Real.sqrt (a + T) := Real.sqrt_pos.mpr hu
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr hK
@@ -47,23 +46,23 @@ theorem edist_le_add_of_ricci_upper_bound_on_window
     rw [hℓdef, div_pow, Real.sq_sqrt hu.le, Real.sq_sqrt hK.le]
   have hcarrier : Icc a b ⊆ D.carrier := fun s hs => ⟨ha.trans_le hs.1, hs.2.trans hb⟩
   have hregular : Ioo a b ⊆ D.regular := fun s hs => ⟨ha.trans hs.1, hs.2.trans_le hb⟩
-  have hcompl : ∀ s ∈ Icc a b, RiemannianMetricComplete (I := (𝓡 3)) (S.base.metric s) :=
+  have hcompl : ∀ s ∈ Icc a b, RiemannianMetricComplete (I := (𝓡 3)) (S.metric s) :=
     fun s hs => hcomplete s hs
   have hRic' : ∀ s ∈ Ioo a b, ∀ z : P.M, ∀ ξ : TangentSpace (𝓡 3) z,
-      (riemannianEDistOf (S.base.metric s) p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (S.base.metric s) x z < ENNReal.ofReal ℓ) →
-      ricciTensor (S.base.metric s) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.base.metric s).inner z ξ ξ := by
+      (riemannianEDistOf (S.metric s) p z < ENNReal.ofReal ℓ ∨
+        riemannianEDistOf (S.metric s) x z < ENNReal.ofReal ℓ) →
+      ricciTensor (S.metric s) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.metric s).inner z ξ ξ := by
     intro s hs z ξ _
     have hcoef : 3 / ℓ ^ 2 = 3 * K / (a + T) := by
       rw [hℓsq]
       field_simp [hK.ne', hu.ne']
     have hle : 3 * K / (s + T) ≤ 3 * K / (a + T) := by
       exact div_le_div_of_nonneg_left (by positivity) hu (by linarith [hs.1])
-    calc ricciTensor (S.base.metric s) z ξ ξ
-        ≤ (3 * K / (s + T)) * (S.base.metric s).inner z ξ ξ := hRic s hs z ξ
-      _ ≤ (3 * K / (a + T)) * (S.base.metric s).inner z ξ ξ :=
-          mul_le_mul_of_nonneg_right hle (metric_inner_self_nonneg (S.base.metric s) z ξ)
-      _ = (3 / ℓ ^ 2) * (S.base.metric s).inner z ξ ξ := by rw [hcoef]
+    calc ricciTensor (S.metric s) z ξ ξ
+        ≤ (3 * K / (s + T)) * (S.metric s).inner z ξ ξ := hRic s hs z ξ
+      _ ≤ (3 * K / (a + T)) * (S.metric s).inner z ξ ξ :=
+          mul_le_mul_of_nonneg_right hle (metric_inner_self_nonneg (S.metric s) z ξ)
+      _ = (3 / ℓ ^ 2) * (S.metric s).inner z ξ ξ := by rw [hcoef]
   obtain ⟨hfinI, hdist⟩ := riemannianEDistOf_le_add_of_endpoint_ricci_on_interval
     (I := (𝓡 3)) S hGsol (by simp) hab hℓ hcarrier hregular hcompl p x hfin hRic'
   refine ⟨hfinI, hdist.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))⟩

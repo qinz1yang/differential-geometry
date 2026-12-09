@@ -30,7 +30,7 @@ private theorem
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
       {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-    G.flow.base.metric (H.time last) = H.initialMetric last →
+    G.flow.metric (H.time last) = H.initialMetric last →
     ∀ (x : G.terminalRegularOpen) {q Q : ℝ}, 0 < q → q ≤ Q → ∀ hQ : 1 ≤ Q,
     IsCompact
       (riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x (a + r)) →
@@ -123,7 +123,7 @@ theorem
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
     (U : ∀ n, Set ((H n).stage (last n)).Carrier) (a : ℕ → ℝ)
@@ -204,7 +204,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces_window
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
     (U : ∀ n, Set ((H n).stage (last n)).Carrier) (a : ℕ → ℝ)

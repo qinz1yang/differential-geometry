@@ -20,29 +20,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
 theorem uhlenbeck_section_eq_and_inner_eq_of_ricciSharp_eq_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {J : Set ℝ} (hJ : J.OrdConnected)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {J : Set ℝ} (hJ : J.OrdConnected)
     (hJreg : J ⊆ D.regular)
     (x : M) (Z : ℝ → TangentSpace I x)
     (hZ : ∀ t ∈ J,
       HasDerivWithinAt Z
-        (ricciSharp (I := I) (S.family.metric t) x (Z t)) J t)
+        (ricciSharp (I := I) (S.metric t) x (Z t)) J t)
     (hzero : ∀ t ∈ J,
-      ricciSharp (I := I) (S.family.metric t) x (Z t) = 0) :
+      ricciSharp (I := I) (S.metric t) x (Z t) = 0) :
     (∀ s ∈ J, ∀ t ∈ J, Z s = Z t) ∧
       (∀ s ∈ J, ∀ t ∈ J, ∀ w : TangentSpace I x,
-        (S.family.metric s).inner x (Z s) w =
-          (S.family.metric t).inner x (Z t) w) := by
+        (S.metric s).inner x (Z s) w =
+          (S.metric t).inner x (Z t) w) := by
   refine DifferentialGeometry.Analysis.ODE.const_and_inner_eq_of_hasDerivWithinAt_eq_zero
     hJ ?_ hZ hzero
   intro t ht v w
   have h := (metricDerivAt S hS ⟨t, hJreg ht⟩ x v w).hasDerivWithinAt (s := J)
-  have hricci : ((S.base.metric t).inner x)
-      (ricciSharp (I := I) (S.base.metric t) x v) w =
-        ricciTensor (I := I) (S.base.metric t) x v w :=
-    inner_ricciSharp (I := I) (S.base.metric t) x v w
+  have hricci : ((S.metric t).inner x)
+      (ricciSharp (I := I) (S.metric t) x v) w =
+        ricciTensor (I := I) (S.metric t) x v w :=
+    inner_ricciSharp (I := I) (S.metric t) x v w
   refine h.congr_deriv ?_
-  rw [show S.family.metric t = S.base.metric t from rfl, hricci]
-  rw [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
+  rw [show S.metric t = S.metric t from rfl, hricci]
+  rw [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
 
 end DifferentialGeometry.RicciFlow

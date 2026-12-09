@@ -29,16 +29,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [SigmaCompactSpace M] in
 theorem canonicalAlternative_transport_positive_of_scaled_eigenvalue_lower_bound
     {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {eps C : ℝ} {U : Set P}
     (data : Neck.PositiveComponent (M := P) U) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (he : U ⊆ e.source) (hwhole : e '' U = connectedComponent x)
     (hQ : 0 < S.scalar t x) {c : ℝ} (hc : C⁻¹ ≤ c)
     (h : ∀ y ∈ e '' U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
       (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t)) y)) :
-    Nonempty (CanonicalAlternative S eps C x t (connectedComponent x)) :=
+        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    Nonempty (CanonicalAlternative S D eps C x t (connectedComponent x)) :=
   canonicalAlternative_transport_positive data e he hwhole
     (secLower_of_scaleInvariant_lower_bound S hQ hc h)
 

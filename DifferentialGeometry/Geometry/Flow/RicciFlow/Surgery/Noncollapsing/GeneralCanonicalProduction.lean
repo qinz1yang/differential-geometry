@@ -52,12 +52,12 @@ def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Pro
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
           ∃ (Q : OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+            (hinit : E.toMetricCutCapEvent.incoming.flow.metric
               (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
             (q : CutoffParameters),
             E.incoming = G ∧ Inv (H.appendEvent E.incoming.lt E hinit) ∧
@@ -213,12 +213,12 @@ theorem finite_geometric_horizon_of_production
   have hclosed : ∀ H ∈ S, H.horizon < B →
       ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
         (H.time (Fin.last H.eventCount)) s), s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)),
           E.incoming = G ∧ H.appendEvent E.incoming.lt E hinit ∈ S := by
     intro H hH hHB s G hs hinit hsing
@@ -265,7 +265,7 @@ theorem finite_geometric_horizon_of_production
   have hscalar : ∀ K ∈ S, ∀ i : Fin K.eventCount,
       ∀ t ∈ Ico (K.time i.castSucc) (K.time i.succ),
       ∀ x : (K.stage i.castSucc).Carrier,
-        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
+        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.metric t) x := by
     intro K hK i t ht x
     let A' := (InitialIdentification.atZero P g).ofStageZero (prefix_stage_zero_eq hK.1)
       (initialMetric_heq_of_isPrefixOf hK.1)
@@ -273,10 +273,10 @@ theorem finite_geometric_horizon_of_production
       (Classical.choice (hrecords K hK)) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
         -3 / (2 * (K.time i.castSucc + c)) ≤
-          metricScalarAt ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc)) y := by
+          metricScalarAt ((K.coreEvent i).incoming.flow.metric (K.time i.castSucc)) y := by
       intro y
       change -3 / (2 * (K.time i.castSucc + c)) ≤
-        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.base.metric
+        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.metric
           (K.time i.castSucc)) y
       rw [K.event_initial i]
       exact hstage i.castSucc y

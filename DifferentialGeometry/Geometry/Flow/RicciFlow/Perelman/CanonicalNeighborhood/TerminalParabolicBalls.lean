@@ -53,7 +53,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 def TerminalParabolicScalarBallBoundAtSameTime {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start ρ : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) (X.term i).basepoint y ≤
+    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) (X.term i).basepoint y ≤
       ENNReal.ofReal ρ →
     (X.term i).S.scalar t y ≤ C
 
@@ -117,7 +117,7 @@ theorem terminalParabolicRmBallBoundAtSameTime_of_scalarBallBoundAtSameTime
       (2 * (2 * Real.sqrt 3) * (C / 4 + tol + tol)) ^ 2 :=
     (Real.sqrt_le_iff.mp (hrm.trans hle)).2
   have hcurv : FlowMetricBall.rmNormSq (X.term i).S t y =
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y := rfl
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y := rfl
   rwa [hcurv] at hsq
 
 theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTensorBound
@@ -132,7 +132,7 @@ theorem bounded_curvature_at_distance_of_scalarBallBoundAtSameTime_and_ricciTens
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-                ((X.term i).S.base.metric s).inner x v v) :
+                ((X.term i).S.metric s).inner x v v) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X := by
@@ -155,11 +155,11 @@ theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorB
               0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
                 (X.term i).S.ricciAt s x (vec2 v v) ≤
                   ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-                    ((X.term i).S.base.metric s).inner x v v) →
+                    ((X.term i).S.metric s).inner x v v) →
               ∀ᶠ i in Filter.atTop, ∀ t ∈ Set.Icc (-(c / 2)) 0, ∀ y : (X.term i).M,
-                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t)
+                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t)
                   (X.term i).basepoint y ≤ ENNReal.ofReal (c / Real.sqrt 2) →
-                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C := by
+                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
     exists_eventually_curvDerivNormSq_le_at_boundedDistance hmod
   refine ⟨epsStar, c, C, hepsStar, hc, hC, ?_⟩
@@ -178,18 +178,18 @@ theorem exists_eventually_terminalParabolicRmBallBoundAtSameTime_of_ricciTensorB
     exact fun s hs => ⟨by linarith [hs.1, hdeep], hs.2⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hcomp : ∀ s ∈ Set.Icc t 0,
-      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) :=
+      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)⟩
   have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := Topology.Manifold.ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) ht.2 hK
     (fun s hs => hcarrier ⟨by linarith [hs.1, ht.1], hs.2⟩)
     (fun s hs => hregular ⟨by linarith [hs.1, ht.1], hs.2⟩) hcomp
     (fun s hs => hric i s ⟨le_trans ht.1 hs.1, hs.2⟩) (X.term i).basepoint y
-  have ht_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t)
+  have ht_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 :=
     (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term i).S.base.metric t) (X.term i).basepoint y) (by positivity)).mp hy
-  have hzero_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      ((X.term i).S.metric t) (X.term i).basepoint y) (by positivity)).mp hy
+  have hzero_le : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y).toReal ≤ c / Real.sqrt 2 := by
     linarith [hadd.1]
   exact hi t ht y (by simpa only [Geometry.Metric.metricDistance] using hzero_le)
@@ -207,7 +207,7 @@ theorem finite_horn_construction_of_rmBallBoundAtSameTime_and_ricciTensorBound
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-                ((X.term i).S.base.metric s).inner x v v) :
+                ((X.term i).S.metric s).inner x v v) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -229,15 +229,15 @@ theorem terminalParabolicScalarBallBoundAtSameTime_of_rmBallBoundAtSameTime
     exact mul_pos (by rw [h3]; norm_num) (Real.sqrt_pos.mpr hC)
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C, hpos, ?_⟩
   intro i t ht y hy
-  have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric t) 0 =
-      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.base.metric t) := rfl
-  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y) ≤ C := by
+  have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) 0 =
+      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric t) := rfl
+  have hrm : normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y) ≤ C := by
     have h0 := hb i t ht y hy
     rw [curvDerivNormSq, hzero, metricRm04_apply] at h0
     exact h0
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y
+    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y
   have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdim] at hscal
   exact le_trans (le_abs_self _) (le_trans hscal
@@ -264,7 +264,7 @@ theorem finite_horn_construction_of_scalarBallBoundAtSameTime_and_ricciTensorBou
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-                ((X.term i).S.base.metric s).inner x v v) :
+                ((X.term i).S.metric s).inner x v v) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -333,8 +333,8 @@ def TerminalRmBallBoundAtZero {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 def TerminalHigherDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, 1 ≤ a → ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
+    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
 
 theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBounds
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi) :
@@ -349,10 +349,10 @@ theorem terminalDerivativeBounds_iff_rmBallBoundAtZero_and_higherDerivativeBound
     · obtain ⟨C, hC, hb⟩ := h0 rho hrho
       refine ⟨Real.sqrt C, fun i y hy => ?_⟩
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hy' : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      have hy' : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
         (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel)
-          ((X.term i).S.base.metric 0) (X.term i).basepoint y) hrho.le).mpr
+          ((X.term i).S.metric 0) (X.term i).basepoint y) hrho.le).mpr
           (by simpa only [Geometry.Metric.metricDistance] using hy)
       rw [curvDerivNorm]
       exact Real.sqrt_le_sqrt (hb i 0 ⟨le_rfl, le_rfl⟩ y hy')
@@ -379,7 +379,7 @@ abbrev UniformRicciTensorBound.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Pro
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-              ((X.term i).S.base.metric s).inner x v v
+              ((X.term i).S.metric s).inner x v v
 
 theorem terminalDerivativeBoundShell_of_terminalRmBallBoundAtSameTimeShell_and_uniformRicciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -406,7 +406,7 @@ theorem terminalParabolicRmBallWindowShell_of_terminalRmBallBoundAtSameTimeShell
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-              ((X.term i).S.base.metric s).inner x v v :=
+              ((X.term i).S.metric s).inner x v v :=
     hric₂ eps hp (hle.trans (min_le_right e₁ e₂)) X
   obtain ⟨ρ, hρ, hnest⟩ :=
     terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X hp hK hric' rho hrho

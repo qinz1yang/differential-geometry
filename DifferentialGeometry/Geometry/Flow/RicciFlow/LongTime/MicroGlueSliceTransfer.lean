@@ -82,7 +82,7 @@ section Slice
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
 
 theorem sliceSlab_metric (s : RegularSlice F.observation) (τ : ℝ) :
-    (sliceSlab F s).flow.base.metric τ =
+    (sliceSlab F s).flow.metric τ =
       (F.tower.history (sliceIndex F s)).toHistory.stageMetric (sliceStage F s) τ :=
   (F.tower.history (sliceIndex F s)).toHistory.closedPrefixAt_metric _ _ τ
 
@@ -102,14 +102,14 @@ theorem postData_slice (s : RegularSlice F.observation) (τ : ℝ)
     (h2 : τ ≤ s.time) :
     postStage F.observation τ =
         (sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount) ∧
-      HEq (postMetric F.observation τ) ((sliceSlab F s).flow.base.metric τ) := by
+      HEq (postMetric F.observation τ) ((sliceSlab F s).flow.metric τ) := by
   rw [sliceSlab_metric]
   exact postData_eq_history F.observation (sliceIndex F s) τ
     (((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans h1)
     (h2.trans (Nat.le_ceil _)) _ (slice_activeStage F s τ h1 h2)
 
 theorem sliceSlab_initial (s : RegularSlice F.observation) :
-    (sliceSlab F s).flow.base.metric
+    (sliceSlab F s).flow.metric
         ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) =
       (sliceHistory F s).initialMetric (Fin.last (sliceHistory F s).eventCount) :=
   (F.tower.history (sliceIndex F s)).toHistory.closedPrefixAt_initial _ _
@@ -118,7 +118,7 @@ theorem sliceHistory_stage_last (s : RegularSlice F.observation) :
     (sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount) = s.stage := rfl
 
 theorem sliceSlab_metric_time (s : RegularSlice F.observation) :
-    (sliceSlab F s).flow.base.metric s.time = s.metric := by
+    (sliceSlab F s).flow.metric s.time = s.metric := by
   unfold RegularSlice.metric ObservedHistory.stageMetric
   simp only [Fin.lastCases_last]
   have h : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
@@ -143,7 +143,7 @@ theorem neckThreshold_mono (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
 theorem sliceSlab_canonical (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) :
     ∀ x, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < (sliceSlab F s).flow.scalar s.time x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((sliceSlab F s).flow.base.metric s.time)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((sliceSlab F s).flow.metric s.time)
           Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨hst, hm⟩ := postData_slice F s s.time (slice_preceding F s).le le_rfl
   exact stageMetric_transport hst hm
@@ -220,7 +220,7 @@ theorem sliceSlab_derivative (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
       le_rfl).flow.scalar v y =
       metricScalarAt ((F.tower.history (sliceIndex F s)).toHistory.stageMetric
         (sliceStage F s) v) y := fun v => by
-    change metricScalarAt ((sliceSlab F s).flow.base.metric v) y = _
+    change metricScalarAt ((sliceSlab F s).flow.metric v) y = _
     exact congrArg (fun m => metricScalarAt m y) (sliceSlab_metric F s v)
   simp only [hfun] at hqy ⊢
   have hτ0 : 0 ≤ τ :=
@@ -263,7 +263,7 @@ theorem slice_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     (s : RegularSlice F.observation) (τ : ℝ)
     (h1 : (F.tower.history (sliceIndex F s)).time (sliceStage F s) ≤ τ)
     (h2 : τ ≤ s.time) :
-    ∀ x, InFixedHamiltonIveyRegion ((sliceSlab F s).flow.base.metric τ)
+    ∀ x, InFixedHamiltonIveyRegion ((sliceSlab F s).flow.metric τ)
       (Hp.pinchingShift + τ) x := by
   obtain ⟨hst, hm⟩ := postData_slice F s τ h1 h2
   exact stageMetric_transport hst hm
@@ -286,7 +286,7 @@ theorem slice_pinching (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       Hp.pinchingShift_pos
   have hall : ∀ n, (F.tower.history n).EventSlabsPinched phi := by
     intro n j
-    refine hphi _ _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
+    refine hphi _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
     · intro τ hτ
       have : 0 ≤ τ := ((F.tower.history n).toHistory.time_nonneg _).trans hτ.1
       change Hp.pinchingShift ≤ Hp.pinchingShift + τ
@@ -310,7 +310,7 @@ theorem slice_pinching (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       exact h
   refine ⟨phi, hadm, fun s => ⟨?_, ?_, ?_⟩⟩
   · exact RetainedCoreHistory.eventSlabsPinched_prefixAt _ _ (hall _)
-  · refine hphi _ _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
+  · refine hphi _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
     · intro τ hτ
       have : 0 ≤ τ :=
         ((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans hτ.1
@@ -318,7 +318,7 @@ theorem slice_pinching (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       linarith
     · intro τ hτ x
       exact slice_region Hp s τ hτ.1 hτ.2 x
-  · refine hphi _ _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
+  · refine hphi _ _ _ (fun τ => Hp.pinchingShift + τ) ?_ ?_
     · intro τ hτ
       have : 0 ≤ τ :=
         ((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans hτ.1

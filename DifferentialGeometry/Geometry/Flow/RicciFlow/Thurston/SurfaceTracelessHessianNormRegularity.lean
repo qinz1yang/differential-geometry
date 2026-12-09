@@ -29,18 +29,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_normSq_contMDiffOn
     {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {Tst : ℝ} (hTT : T ≤ Tst) (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (Tst - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (Tst - t))
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x) :
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => normSq0S (S.family.metric q.1) q.2 2 (Mf q.1 q.2))
+      (fun q : ℝ × M => normSq0S (S.metric q.1) q.2 2 (Mf q.1 q.2))
       (Ioo 0 T ×ˢ univ) := by
-  set G := S.family.metric with hGdef
+  set G := S.metric with hGdef
   have hmetric := MetricFamilySmoothOn.metricCLMSection_contMDiffOn
     (D := RealTimeInterval.closedOpen 0 T hT) hS.smoothMetric (J := Ioo 0 T) subset_rfl
   have hgram := fun (x₀ : M) (i j : Fin (Module.finrank ℝ E)) =>

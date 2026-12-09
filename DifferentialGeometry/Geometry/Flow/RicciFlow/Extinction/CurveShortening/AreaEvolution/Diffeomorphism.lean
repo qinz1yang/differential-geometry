@@ -36,9 +36,9 @@ theorem loopFamilyLeastArea_postcomposeDiffeomorph
   exact Φ.symm_apply_apply (γ t theta)
 
 theorem scalarMinimum_pullback [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (t : ℝ) :
-    scalarMinimum (S.pullback Φ.symm).base t = scalarMinimum S.base t := by
+    scalarMinimum (S.pullback Φ.symm) t = scalarMinimum S t := by
   unfold scalarMinimum
   congr 1
   apply Set.Subset.antisymm
@@ -54,9 +54,9 @@ theorem exists_ricciBackground_pullback [I.Boundaryless] [CompactSpace A]
     (B : RicciBackground (I := I) (M := M) D a b)
     (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) :
     ∃ B' : RicciBackground (I := 𝓘(ℝ, E)) (M := A) D a b,
-      B'.family = (SolutionOn.pullback (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
-        Φ.symm).base := by
-  let S : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
+      B'.family = (SolutionFamily.pullback (show SolutionFamily (I := I) (M := M) from B.family)
+        Φ.symm) := by
+  let S : SolutionFamily (I := I) (M := M) := B.family
   obtain ⟨B', hB', _⟩ := rfs_csf_background (S.pullback Φ.symm)
     (IsSolutionOn.pullback S B.equation Φ.symm) B.lt B.regular
   exact ⟨B', hB'⟩

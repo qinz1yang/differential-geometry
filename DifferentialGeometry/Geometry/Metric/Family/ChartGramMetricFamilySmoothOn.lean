@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -33,8 +33,8 @@ theorem metricFamilySmoothOn_of_chartGram
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M)
       (RealTimeInterval.closedOpen a b hab)
-      ({ base := { metric := g } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab)).family.metric := by
+      ({ metric := g } :
+        SolutionFamily (I := I) (M := M)).metric := by
   have hcontTensor :
       DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
         (Set.Ico a b) (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x) := by

@@ -20,28 +20,28 @@ abbrev CompactCapMetricBounds.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactCapMetricBounds.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactCapMetricBounds.S3 := Metric.sphere (0 : CompactCapMetricBounds.E4) 1
 
-private theorem closed_comparison {D : RealTimeInterval}
-    (S : SolutionOn (I := 𝓡 3) (M := CompactCapMetricBounds.S3) D) (τ K : ℝ) (hτ : 0 ≤ τ) (hK : 0 ≤ K)
-    (g₀ : SmoothRiemannianMetric (𝓡 3) CompactCapMetricBounds.S3) (hzero : S.base.metric 0 = g₀)
+private theorem closed_comparison
+    (S : SolutionFamily (I := 𝓡 3) (M := CompactCapMetricBounds.S3)) (τ K : ℝ) (hτ : 0 ≤ τ) (hK : 0 ≤ K)
+    (g₀ : SmoothRiemannianMetric (𝓡 3) CompactCapMetricBounds.S3) (hzero : S.metric 0 = g₀)
     (hpde : ∀ t ∈ Icc 0 τ, ∀ (x : CompactCapMetricBounds.S3) (v w : TangentSpace (𝓡 3) x),
-      HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-        (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t)
+      HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t)
     (hRm : ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricBounds.S3,
-      normSq0S (S.base.metric t) x 4 (nablaKRm04Field S t 0 x) ≤ K ^ 2) :
-    ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ g₀ (S.base.metric t)
+      normSq0S (S.metric t) x 4 (nablaKRm04Field S t 0 x) ≤ K ^ 2) :
+    ∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ g₀ (S.metric t)
       (Real.exp (18 * K * τ)) := by
   let Λ := Real.exp (18 * K * τ)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (by positivity)
   have hric (t : ℝ) (ht : t ∈ Icc 0 τ) (x : CompactCapMetricBounds.S3) (v : TangentSpace (𝓡 3) x) :
-      |ricciTensor (S.base.metric t) x v v| ≤ (9 * K) * (S.base.metric t).inner x v v := by
+      |ricciTensor (S.metric t) x v v| ≤ (9 * K) * (S.metric t).inner x v v := by
     have hh := ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hRm t ht x)
     simpa only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
       Real.sqrt_sq (hK), show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
   have hequiv (t : ℝ) (ht : t ∈ Icc 0 τ) :
-      MetricUniformEquivalentOn univ g₀ (S.base.metric t) Λ := by
+      MetricUniformEquivalentOn univ g₀ (S.metric t) Λ := by
     refine ⟨hΛ, ?_⟩
     intro x _ v
-    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
       (fun s hs y u w => (hpde s hs y u w).mono Icc_subset_Ici_self) hric t ht x v
     rw [hzero] at hh
     simp only [sub_zero, show (2 : ℝ) * (9 * K) = 18 * K by ring] at hh
@@ -63,26 +63,26 @@ theorem exists_uniform_compact_cap_metric_bounds :
     ∃ τ : ℝ, ∃ hτ : 0 < τ, ∃ Λ : ℝ, 1 ≤ Λ ∧
     ∃ B C L : ℕ → ℝ, (∀ N, 0 ≤ B N) ∧ (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ (north : CompactCapMetricBounds.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
-      ∃ S : SolutionOn (I := 𝓡 3) (M := CompactCapMetricBounds.S3) (RealTimeInterval.closed 0 τ hτ.le),
-        IsSolutionOn S ∧ S.base.metric 0 = compactDoubleMetric north R hR ∧
-        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.base.metric t)) ∧
+      ∃ S : SolutionFamily (I := 𝓡 3) (M := CompactCapMetricBounds.S3),
+        IsSolutionOn S (RealTimeInterval.closed 0 τ hτ.le) ∧ S.metric 0 = compactDoubleMetric north R hR ∧
+        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.metric t)) ∧
         (∀ (x₀ : CompactCapMetricBounds.S3) (i j : Fin (Module.finrank ℝ CompactCapMetricBounds.E3)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × CompactCapMetricBounds.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+            (fun p : ℝ × CompactCapMetricBounds.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
             (Icc 0 τ ×ˢ (trivializationAt CompactCapMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
         (∀ t ∈ Icc 0 τ, ∀ (x : CompactCapMetricBounds.S3) (v w : TangentSpace (𝓡 3) x),
-          HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-            (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t) ∧
+          HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+            (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t) ∧
         (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricBounds.S3,
-          Real.sqrt (normSq0S (S.base.metric t) x (4 + a)
-            (iteratedCovariantTimeDerivWithin S.base.metric
+          Real.sqrt (normSq0S (S.metric t) x (4 + a)
+            (iteratedCovariantTimeDerivWithin S.metric
               (fun r => nablaKRm04Field S r a x) (Icc 0 τ) b t)) ≤ B N) ∧
         (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-          (compactDoubleMetric north R hR) (S.base.metric t) Λ) ∧
+          (compactDoubleMetric north R hR) (S.metric t) Λ) ∧
         (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricBounds.S3,
-          metricCovDerivNorm N (S.base.metric t) (compactDoubleMetric north R hR) x ≤ C N) ∧
+          metricCovDerivNorm N (S.metric t) (compactDoubleMetric north R hR) x ≤ C N) ∧
         ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : CompactCapMetricBounds.S3,
-          metricDerivNorm N (S.base.metric s) (S.base.metric t)
+          metricDerivNorm N (S.metric s) (S.metric t)
             (compactDoubleMetric north R hR) x ≤ L N * |s - t| := by
   obtain ⟨τ, hτ, B, hB, hflows⟩ := exists_uniform_compact_cap_flows
   have hB0 := hB 0
@@ -99,7 +99,7 @@ theorem exists_uniform_compact_cap_metric_bounds :
   have hRm (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : CompactCapMetricBounds.S3) :=
     (Real.sqrt_le_iff.mp (hbounds k k 0 (by omega) t ht x)).2
   have hequiv := closed_comparison S τ (B 0) hτ.le hB0 g₀ hzero hpde (hRm 0)
-  have hShi (N : ℕ) : MovingShiBoundOn univ 0 τ (fun _ t => S.base.metric t) N (κ N) := by
+  have hShi (N : ℕ) : MovingShiBoundOn univ 0 τ (fun _ t => S.metric t) N (κ N) := by
     intro k hk _ t ht x _
     have hh := ricTower_normSq_le S t k x
     have hbound := hh.trans (mul_le_mul_of_nonneg_left (hRm k t ht x) (by positivity))

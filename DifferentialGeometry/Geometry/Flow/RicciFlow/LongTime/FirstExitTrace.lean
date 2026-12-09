@@ -31,9 +31,9 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage σ) (H.activeStage_mono haσ) z)
     (hUSCtop : (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf ((H.finalSlab hfT).flow.base.metric σ) p q < X' →
+      riemannianEDistOf ((H.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
-        riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s') p q < X')
+        riemannianEDistOf ((H.finalSlab hfT).flow.metric s') p q < X')
     {ℓ : ℝ} (hℓ : 0 < ℓ) {X : ℝ≥0∞}
     {q : CutoffParameters} {T₀ : ℝ} (hT₀ : T₀ ≤ (a : ℝ))
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e q)
@@ -187,7 +187,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
         have g3 : H.activeStage a ≤ Fin.last H.eventCount := hkl ▸ h3
         have g4 : Fin.last H.eventCount ≤ H.activeStage σ := hkl ▸ h4
         have hfinr : ∀ r : ℝ, (a : ℝ) ≤ r → H.time (Fin.last H.eventCount) ≤ r → r ≤ s →
-            f r = riemannianEDistOf ((H.finalSlab hfT).flow.base.metric r)
+            f r = riemannianEDistOf ((H.finalSlab hfT).flow.metric r)
               (seedTrace.point (Fin.last H.eventCount) g1 g2)
               (A.point (Fin.last H.eventCount) g3 g4) := by
           intro r har her hrs
@@ -199,13 +199,13 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
         have hlo : lo < s := max_lt hs.1 (by linarith)
         have hlo1 : H.time (Fin.last H.eventCount) < lo :=
           lt_of_lt_of_le (by linarith) (le_max_right _ _)
-        have hX : riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s)
+        have hX : riemannianEDistOf ((H.finalSlab hfT).flow.metric s)
             (seedTrace.point (Fin.last H.eventCount) g1 g2)
             (A.point (Fin.last H.eventCount) g3 g4) < X := by
           rw [← hfinr s hs.1.le hlt'.le le_rfl, hfv v hav hvσ]
           exact hfs
         obtain ⟨s₁, hlo₁, hs₁, hnear⟩ : ∃ s₁ : ℝ, lo ≤ s₁ ∧ s₁ < s ∧ ∀ s' ∈ Icc s₁ s,
-            riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s')
+            riemannianEDistOf ((H.finalSlab hfT).flow.metric s')
               (seedTrace.point (Fin.last H.eventCount) g1 g2)
               (A.point (Fin.last H.eventCount) g3 g4) < X := by
           rcases hsH'.lt_or_eq with hsH | hsH
@@ -229,7 +229,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
         have g4 : e.castSucc ≤ H.activeStage σ := he ▸ h4
         have hlte : H.time e.castSucc < s := he ▸ hlt
         have hfin : ∀ r : ℝ, (a : ℝ) ≤ r → H.time e.castSucc ≤ r → r ≤ s →
-            f r = riemannianEDistOf ((H.event e).incoming.flow.base.metric r)
+            f r = riemannianEDistOf ((H.event e).incoming.flow.metric r)
               (seedTrace.point e.castSucc g1 g2) (A.point e.castSucc g3 g4) := by
           intro r har her hrs
           have hrσ : r ≤ σ := hrs.trans hs.2
@@ -239,7 +239,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
         let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
         have hlo : lo < s := max_lt hs.1 (by linarith)
         have hlo1 : H.time e.castSucc < lo := lt_of_lt_of_le (by linarith) (le_max_right _ _)
-        have hX : riemannianEDistOf ((H.event e).incoming.flow.base.metric s)
+        have hX : riemannianEDistOf ((H.event e).incoming.flow.metric s)
             (seedTrace.point e.castSucc g1 g2) (A.point e.castSucc g3 g4) < X := by
           rw [← hfin s hs.1.le hlte.le le_rfl, hfv v hav hvσ]
           exact hfs

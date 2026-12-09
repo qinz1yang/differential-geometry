@@ -26,7 +26,7 @@ theorem RicciBackground.exists_iterCov_ricci_bound
       ∀ t ∈ Icc a b, ∀ p : M,
         normSq0S (B.family.metric t) p (2 + m)
           (iterCov (B.family.metric t) 2 (B.family.ricci t) m p) ≤ C ^ 2 := by
-  let F : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
+  let F : SolutionFamily (I := I) (M := M) := B.family
   obtain ⟨_, _, hbound⟩ := rfs_csf_background F B.equation B.lt B.regular
   obtain ⟨K, _, hRm⟩ := hbound m
   let N : ℝ := (Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2) * K ^ 2

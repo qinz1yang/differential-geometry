@@ -43,24 +43,24 @@ local instance surfaceDerivativeMeasurable : MeasurableSpace M := borel M
 local instance surfaceDerivativeBorel : BorelSpace M := ⟨rfl⟩
 
 theorem surfaceArea_hasDerivAt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : Real} (ht : t ∈ D.regular) :
-    HasDerivAt (fun s => surfaceArea (S.family.metric s))
-      (-totalScalarCurvature (S.family.metric t)) t := by
+    HasDerivAt (fun s => surfaceArea (S.metric s))
+      (-totalScalarCurvature (S.metric t)) t := by
   have hv := compact_ricciFlow_volumeVariation_on_regular S hS
     (fun _ _ => (1 : Real)) contMDiffOn_const ht
   have hsource :
       (fun s : Real => ∫ _x : M, (1 : Real)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s))) =
-      fun s : Real => surfaceArea (S.family.metric s) := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s))) =
+      fun s : Real => surfaceArea (S.metric s) := by
     funext s
     simp only [integral_const, smul_eq_mul, mul_one, surfaceArea]
   have hvalue :
       (∫ x : M, deriv (fun _ : Real => (1 : Real)) t - S.scalar t x * 1
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
-      -totalScalarCurvature (S.family.metric t) := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) =
+      -totalScalarCurvature (S.metric t) := by
     simp only [deriv_const, mul_one, zero_sub, integral_neg,
-      totalScalarCurvature, SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family]
+      totalScalarCurvature, SolutionFamily.scalar, SolutionFamily.scalar]
   rw [hsource, hvalue] at hv
   exact hv
 
@@ -70,34 +70,34 @@ variable [I.Boundaryless]
 
 omit [CompactSpace M] in
 theorem surfaceScalar_hasDerivAt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ∈ D.regular) (x : M) :
     HasDerivAt (fun s => S.scalar s x)
-      (ΔG (I := I) (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x +
+      (ΔG (I := I) (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x +
         (S.scalar t x) ^ 2) t := by
   have he : HasDerivAt (fun s => S.scalar s x)
       (laplacianAt (I := I) (flowG S) t (S.scalar t) x +
-        2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)) t :=
+        2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)) t :=
     ((scalar_curvature_evolution S hS) (⟨t, ht⟩ : D.RegularTime) x).hasDerivAt
       (D.regular_mem_nhds ht)
   have hlap : laplacianAt (I := I) (flowG S) t (S.scalar t) x =
-      ΔG (I := I) (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
+      ΔG (I := I) (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
     laplacianAt_eq_delta (I := I) (flowG S) t (scalarSmoothOfSolution S t) rfl x
-  have hricci : S.ricci t x = metricRicciAt (I := I) (S.family.metric t) x := by
-    simpa only [SolutionOn.ricci, SolutionOn.family, SolutionFamily.ricciAt] using
-      SolutionFamily.ricci_apply S.base t x
+  have hricci : S.ricci t x = metricRicciAt (I := I) (S.metric t) x := by
+    simpa only [SolutionFamily.family, SolutionFamily.ricciAt] using
+      SolutionFamily.ricci_apply S t x
   have hreaction :
-      2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) =
+      2 * normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) =
         (S.scalar t x) ^ 2 := by
     rw [hricci]
     exact two_mul_metricRicci_normSq_eq_scalar_sq_of_finrank_two
-      (S.family.metric t) hdim x
+      (S.metric t) hdim x
   exact he.congr_deriv (congrArg₂ (fun a b : Real => a + b) hlap hreaction)
 
 theorem totalScalarCurvature_hasDerivAt_zero
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ∈ D.regular) :
-    HasDerivAt (fun s => totalScalarCurvature (S.family.metric s)) 0 t := by
+    HasDerivAt (fun s => totalScalarCurvature (S.metric s)) 0 t := by
   have hjoint : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) 1
       (fun p : Real × M => S.scalar p.1 p.2) (D.regular ×ˢ Set.univ) :=
     (scalar_joint S hS).of_le (by decide)
@@ -105,37 +105,37 @@ theorem totalScalarCurvature_hasDerivAt_zero
   let R : C^∞⟮I, M; Real⟯ := ⟨S.scalar t, scalarSmoothOfSolution S t⟩
   have hvalue :
       (∫ x, deriv (fun s : Real => S.scalar s x) t - S.scalar t x * S.scalar t x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) = 0 := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) = 0 := by
     calc
       (∫ x, deriv (fun s : Real => S.scalar s x) t - S.scalar t x * S.scalar t x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
-          ∫ x, ΔG (I := I) (S.family.metric t) R x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
+          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) =
+          ∫ x, ΔG (I := I) (S.metric t) R x
+            ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) := by
         apply integral_congr_ae
         refine Eventually.of_forall (fun x => ?_)
         change deriv (fun s : Real => S.scalar s x) t -
-          S.scalar t x * S.scalar t x = ΔG (I := I) (S.family.metric t) R x
+          S.scalar t x * S.scalar t x = ΔG (I := I) (S.metric t) R x
         rw [(surfaceScalar_hasDerivAt S hS hdim ht x).deriv]
-        change ΔG (I := I) (S.family.metric t) R x + (S.scalar t x) ^ 2 -
-          S.scalar t x * S.scalar t x = ΔG (I := I) (S.family.metric t) R x
+        change ΔG (I := I) (S.metric t) R x + (S.scalar t x) ^ 2 -
+          S.scalar t x * S.scalar t x = ΔG (I := I) (S.metric t) R x
         ring
       _ = 0 := integral_divergence_eq_zero_of_compact (I := I)
-        (S.family.metric t) (gradG (I := I) (S.family.metric t) R)
+        (S.metric t) (gradG (I := I) (S.metric t) R)
   exact hv.congr_deriv hvalue
 
 private theorem surfaceDerivative_scalarLogIntegral_hasDerivAt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : Real => ∫ x, S.scalar s x * Real.log (S.scalar s x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
-      (-(∫ x, normGradSqFun (I := I) (S.family.metric t) (S.scalar t) x /
-          S.scalar t x ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) +
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s)))
+      (-(∫ x, normGradSqFun (I := I) (S.metric t) (S.scalar t) x /
+          S.scalar t x ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) +
         ∫ x, (S.scalar t x) ^ 2
-          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
-  let g := S.family.metric t
+          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) t := by
+  let g := S.metric t
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let R : C^∞⟮I, M; Real⟯ := ⟨S.scalar t, scalarSmoothOfSolution S t⟩
   let volumeFinite : IsFiniteMeasure μ :=
@@ -289,33 +289,33 @@ section EntropyDerivative
 variable [I.Boundaryless] [Nonempty M]
 
 theorem surfaceEntropy_hasDerivAt_first
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank Real E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
-    let μ := riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)
+    let μ := riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
     let R := S.scalar t
-    let r := meanScalarCurvature (S.family.metric t)
-    HasDerivAt (fun s => surfaceEntropy (S.family.metric s))
-      (-(∫ x, normGradSqFun (I := I) (S.family.metric t) R x / R x ∂μ) +
+    let r := meanScalarCurvature (S.metric t)
+    HasDerivAt (fun s => surfaceEntropy (S.metric s))
+      (-(∫ x, normGradSqFun (I := I) (S.metric t) R x / R x ∂μ) +
         ∫ x, (R x - r) ^ 2 ∂μ) t := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)
+  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
   let R := S.scalar t
-  let r := meanScalarCurvature (S.family.metric t)
-  let A := fun s : Real => surfaceArea (S.family.metric s)
-  let C := fun s : Real => totalScalarCurvature (S.family.metric s)
+  let r := meanScalarCurvature (S.metric t)
+  let A := fun s : Real => surfaceArea (S.metric s)
+  let C := fun s : Real => totalScalarCurvature (S.metric s)
   let J := fun s : Real => ∫ x, S.scalar s x * Real.log (S.scalar s x)
-    ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s))
-  let F := ∫ x, normGradSqFun (I := I) (S.family.metric t) R x / R x ∂μ
+    ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s))
+  let F := ∫ x, normGradSqFun (I := I) (S.metric t) R x / R x ∂μ
   let Q := ∫ x, (R x) ^ 2 ∂μ
   let V := ∫ x, (R x - r) ^ 2 ∂μ
   have hA : HasDerivAt A (-C t) t := surfaceArea_hasDerivAt S hS ht
   have hC : HasDerivAt C 0 t := totalScalarCurvature_hasDerivAt_zero S hS hdim ht
   have hJ : HasDerivAt J (-F + Q) t :=
     surfaceDerivative_scalarLogIntegral_hasDerivAt S hS hdim hpositive ht
-  have hAne : A t ≠ 0 := (surfaceArea_pos (S.family.metric t)).ne'
+  have hAne : A t ≠ 0 := (surfaceArea_pos (S.metric t)).ne'
   have hVariance : Q - (C t) ^ 2 / A t = V :=
-    surfaceDerivative_variance_identity (S.family.metric t)
+    surfaceDerivative_variance_identity (S.metric t)
   have hsum := hJ.add (hC.mul (hA.log hAne))
   have hcoefficient : (-F + Q) + (0 * Real.log (A t) + C t * (-C t / A t)) =
       -F + V := by
@@ -323,10 +323,10 @@ theorem surfaceEntropy_hasDerivAt_first
     ring
   have hsum' : HasDerivAt (fun s => J s + C s * Real.log (A s)) (-F + V) t :=
     hsum.congr_deriv hcoefficient
-  have heventual : (fun s => surfaceEntropy (S.family.metric s)) =ᶠ[𝓝 t]
+  have heventual : (fun s => surfaceEntropy (S.metric s)) =ᶠ[𝓝 t]
       (fun s => J s + C s * Real.log (A s)) := by
     filter_upwards [D.regular_isOpen.mem_nhds ht] with s hs
-    exact surfaceEntropy_eq_scalarLogIntegral_add (S.family.metric s) (hpositive s hs)
+    exact surfaceEntropy_eq_scalarLogIntegral_add (S.metric s) (hpositive s hs)
   exact hsum'.congr_of_eventuallyEq heventual
 
 end EntropyDerivative

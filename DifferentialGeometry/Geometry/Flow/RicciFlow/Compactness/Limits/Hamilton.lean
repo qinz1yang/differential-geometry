@@ -83,7 +83,7 @@ theorem compactnessSolution
        infer_instance
      letI : SigmaCompactSpace d.limit.L.M := d.limit.L.sigmaCompact
      letI : T2Space d.limit.L.M := d.limit.L.t2
-     d.limit.L.S.family.metric) d.limit.convergence⟩
+     d.limit.L.S.metric) d.limit.convergence⟩
 
 end CheegerGromovCompactness
 end DifferentialGeometry

@@ -19,7 +19,7 @@ namespace RetainedCoreHistory
 def extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) : RetainedCoreHistory.{u} :=
   H.extendHorizon t (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
@@ -27,7 +27,7 @@ def extendAt (H : RetainedCoreHistory.{u})
 def extendAtTime (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) :
     Icc (0 : ℝ) (H.extendAt hend G hG hat hts).toHistory.horizon :=
@@ -37,7 +37,7 @@ theorem capWindowPoint_extendHorizon_iff (H : RetainedCoreHistory.{u}) {p : Cuto
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) {T : ℝ}
     (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ records' : ∀ i, GeometricCutoffRecord (H.extendHorizon T hT S hS).toHistory i p,
       (∀ p₀ δ₀ ρ₀, H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records →

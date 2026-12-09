@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -56,14 +56,14 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_l
 
 theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     {delta kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hK : 0 ≤ K)
+    (W : WindowedModelWitness delta kappa S D x t) (hK : 0 ≤ K)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth delta) 0) {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius delta))
     (hrm : W.model.rmNormSq s y ≤ K ^ 2) :
     |metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y) -
       W.model.S.scalar s y| ≤ scalarComparisonC 3 delta (3 * K) := by
   let F := W.embedding
-  let h := fun r => W.model.S.base.metric r
+  let h := fun r => W.model.S.metric r
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
   have hysrc : y ∈ F.source := W.buffered_ball
     (riemannianClosedBallOf_mono (h 0) W.model.basepoint (by linarith) hy)
@@ -96,7 +96,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
   rw [witnessPullbackMetric, openPullbackMetric_scalar, witnessModelMetric,
     metricScalarAt_restrictOpen] at hmain
   simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat,
-    scalarComparisonC, witnessRiemannC, F, h, ghat, y', SolutionOn.scalar, SolutionFamily.scalar] using hmain
+    scalarComparisonC, witnessRiemannC, F, h, ghat, y', SolutionFamily.scalar, SolutionFamily.scalar] using hmain
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_ratio_sub_one_le_of_error
     {a b m C delta : ℝ} (ha : a ≠ 0) (hm : 0 < m) (hC : 0 ≤ C) (hd : 0 ≤ delta)
@@ -114,8 +114,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_ratio_sub_
 
 theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     |S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) - 1| ≤
@@ -137,7 +137,7 @@ theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
   have hnorm : metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
       (W.embedding y) = (S.scalar t x)⁻¹ * S.scalar t (W.embedding y) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, metricScalarAt_scaleMetric,
-      SolutionOn.scalar, SolutionFamily.scalar]
+      SolutionFamily.scalar, SolutionFamily.scalar]
   rw [hnorm] at hcomp
   have hc := scalarComparisonC_le (n := 3) W.eps_pos.le hdelta
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hC2.le)
@@ -156,8 +156,8 @@ theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
 
 theorem WindowedModelWitness.scalar_bounds_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :

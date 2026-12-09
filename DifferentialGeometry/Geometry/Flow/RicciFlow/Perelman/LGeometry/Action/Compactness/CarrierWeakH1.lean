@@ -33,9 +33,9 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : ℕ} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (alpha : ℕ → Real → M)
@@ -69,7 +69,7 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     rw [← ht0, ← htlast]
     exact htmono (Fin.zero_le _)
   let kin : ℕ → Real := fun n ↦ ∫ s in a..b, (1 / 2 : Real) *
-    (S.base.metric (T - s ^ 2)).inner (alpha n s)
+    (S.metric (T - s ^ 2)).inner (alpha n s)
       (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)
   let pot : ℕ → Real := fun n ↦
     ∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha n s)
@@ -96,7 +96,7 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
       simpa only [uIcc_of_le hab] using hcont n)
   have hkinInt (n : ℕ) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s)
           (lVelocity (I := I) (alpha n) s)) volume a b := by
     simpa only [lRegularizedLagrangian, add_sub_cancel_right] using (hLag n).sub (hpotInt n)
@@ -118,7 +118,7 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     linarith [ha, hpotLower n]
   have hkinNonneg (n : ℕ) :
       ∀ᵐ s ∂volume.restrict (Ioc a b), 0 ≤ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s)
           (lVelocity (I := I) (alpha n) s) := by
     apply Eventually.of_forall
@@ -126,10 +126,10 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     apply mul_nonneg (by norm_num)
     let v := lVelocity (I := I) (alpha n) s
     by_cases hv : v = 0
-    · change 0 ≤ (S.base.metric (T - s ^ 2)).inner (alpha n s) v v
+    · change 0 ≤ (S.metric (T - s ^ 2)).inner (alpha n s) v v
       rw [hv]
       simp
-    · exact ((S.base.metric (T - s ^ 2)).pos (alpha n s) v hv).le
+    · exact ((S.metric (T - s ^ 2)).pos (alpha n s) v hv).le
   have hseg (i : Fin m) : t i.castSucc ≤ t i.succ :=
     htmono Fin.castSucc_lt_succ.le
   have hleft (i : Fin m) : a ≤ t i.castSucc := by
@@ -140,12 +140,12 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     exact htmono (Fin.le_last _)
   have hpiece (i : Fin m) (n : ℕ) :
       (∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s)
           (lVelocity (I := I) (alpha n) s)) ≤ B := by
     have hmono :
         (∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-          (S.base.metric (T - s ^ 2)).inner (alpha n s)
+          (S.metric (T - s ^ 2)).inner (alpha n s)
             (lVelocity (I := I) (alpha n) s)
             (lVelocity (I := I) (alpha n) s)) ≤ kin n := by
       exact intervalIntegral.integral_mono_interval (hleft i) (hseg i) (hright i)
@@ -153,17 +153,17 @@ theorem exists_chartH1_weakly_convergent_subsequence_of_compact_range_carrier
     exact hmono.trans (hkinBound n)
   have hchart (i : Fin m) (n : ℕ) :
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
         ((u i n).deriv r)) ≤ B := by
     have heq :
         (∫ r in (0 : Real)..partitionIntervalLength t i,
           (1 / 2 : Real) * inner Real
-            (chartGramOp (I := I) S.family (p i)
+            (chartGramOp (I := I) (S.family D) (p i)
               (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
             ((u i n).deriv r)) =
           ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-            (S.base.metric (T - s ^ 2)).inner (alpha n s)
+            (S.metric (T - s ^ 2)).inner (alpha n s)
               (lVelocity (I := I) (alpha n) s)
               (lVelocity (I := I) (alpha n) s) := by
       simpa only [partitionIntervalLength, smul_apply, real_inner_smul_left] using

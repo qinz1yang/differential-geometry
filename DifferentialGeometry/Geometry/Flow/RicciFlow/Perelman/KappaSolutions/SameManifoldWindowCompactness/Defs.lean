@@ -95,17 +95,17 @@ noncomputable def SameManifoldFlowSeq.windowPointedManifold
 structure SameManifoldLimitEquationData
     (gInf : Real -> SmoothRiemannianMetric I M)
     (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
-  solution : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
-  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) solution
-  agrees : forall t : Real, t ∈ D.carrier -> solution.family.metric t = gInf t
+  solution : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)
+  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) solution D
+  agrees : forall t : Real, t ∈ D.carrier -> solution.metric t = gInf t
 
 namespace SameManifoldLimitEquationData
 
 omit [SigmaCompactSpace M] in
 noncomputable def ofSolution (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S) :
-    SameManifoldLimitEquationData (I := I) (fun t => S.family.metric t) D where
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D) :
+    SameManifoldLimitEquationData (I := I) (fun t => S.metric t) D where
   solution := S
   isSolution := hS
   agrees _ _ := rfl

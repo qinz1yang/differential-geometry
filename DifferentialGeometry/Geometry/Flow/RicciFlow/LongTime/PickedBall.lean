@@ -201,22 +201,22 @@ section SliceContract
 
 def PickedBallTop (Λ Rad : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
     (w : (K.stage j.castSucc).Carrier) : Prop :=
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     (K.toHistory.event j).incoming.flow.scalar v x ≤
       Λ * (K.toHistory.event j).incoming.flow.scalar v w
 
 def PickedBallWitness (Rad qthr ε C1 C2 : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     qthr < (K.toHistory.event j).incoming.flow.scalar v x →
-    ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+    ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
       ε C1 C2 x, W.capTubeHasNeckChart ε
 
 def PickedBallGrad (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) : Prop :=
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ v' ∈ Ioo (K.time j.castSucc) v,
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
@@ -225,7 +225,7 @@ def PickedBallGrad (β Rad qthr : ℝ) (Cgrad : ℝ≥0) (K : RetainedCoreHistor
       |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
         Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
           Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-          Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)
+          Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)
 
 def PickedBallWitnessGrad (β Rad qthr ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount) (v : ℝ)
@@ -237,7 +237,7 @@ def PickedBallKappa (β Rad ρ κ : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin 
   ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
     K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-    ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+    ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
     ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -258,7 +258,7 @@ variable {K : RetainedCoreHistory.{u}} {j : Fin K.eventCount} {v : ℝ}
 theorem PickedBallTop.mono {Λ Λ' Rad Rad' : ℝ}
     (hR : 0 ≤ (K.toHistory.event j).incoming.flow.scalar v w) (hΛ : Λ ≤ Λ') (hRad : Rad' ≤ Rad)
     (h : PickedBallTop Λ Rad K j v w) : PickedBallTop Λ' Rad' K j v w := by
-  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.base.metric v) w
+  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.metric v) w
     (div_le_div_of_nonneg_right hRad
       (Real.sqrt_nonneg ((K.toHistory.event j).incoming.flow.scalar v w)))
   exact fun x hx => (h x (hsub hx)).trans (mul_le_mul_of_nonneg_right hΛ hR)
@@ -267,7 +267,7 @@ theorem PickedBallWitnessGrad.mono {β β' Rad Rad' qthr qthr' ε C1 C2 : ℝ} {
     (hR : 0 < (K.toHistory.event j).incoming.flow.scalar v w) (hβ : β' ≤ β) (hRad : Rad' ≤ Rad)
     (hq : qthr ≤ qthr') (h : PickedBallWitnessGrad β Rad qthr ε C1 C2 Cgrad K j v w) :
     PickedBallWitnessGrad β' Rad' qthr' ε C1 C2 Cgrad K j v w := by
-  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.base.metric v) w
+  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.metric v) w
     (div_le_div_of_nonneg_right hRad
       (Real.sqrt_nonneg ((K.toHistory.event j).incoming.flow.scalar v w)))
   have hwin : v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤
@@ -280,7 +280,7 @@ theorem PickedBallKappa.mono {β β' Rad Rad' ρ ρ' κ : ℝ}
     (hR : 0 < (K.toHistory.event j).incoming.flow.scalar v w) (hβ : β' ≤ β) (hRad : Rad' ≤ Rad)
     (hρ : ρ' ≤ ρ) (h : PickedBallKappa β Rad ρ κ K j v w) :
     PickedBallKappa β' Rad' ρ' κ K j v w := by
-  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.base.metric v) w
+  have hsub := riemannianBallOf_mono ((K.toHistory.event j).incoming.flow.metric v) w
     (div_le_div_of_nonneg_right hRad
       (Real.sqrt_nonneg ((K.toHistory.event j).incoming.flow.scalar v w)))
   have hwin : v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤
@@ -298,7 +298,7 @@ theorem PickedBallShortWindow.mono {β β' Λ Λ' Rad Rad' qthr qthr' ρ ρ' κ 
 
 theorem pickedBallShortWindow_zero_radius (β Λ qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0) :
     PickedBallShortWindow β Λ 0 qthr ρ κ ε C1 C2 Cgrad K j v w := by
-  have hempty : ∀ x, x ∉ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  have hempty : ∀ x, x ∉ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (0 / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) := by
     intro x hx
     simp [riemannianBallOf] at hx
@@ -317,7 +317,7 @@ def PickedBallSurvivalOrCapSlice (K : RetainedCoreHistory.{u}) {p : CutoffParame
       GeometricCutoffRecord K.toHistory i p)
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier) (R A β Dcap θcap : ℝ) :
     Prop :=
-  (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w (A / Real.sqrt R),
+  (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w (A / Real.sqrt R),
     ∃ (first : Fin (K.eventCount + 1)) (hf : first ≤ j.castSucc), K.time first ≤ v - β / R ∧
       Nonempty (BackwardPointTrace K.toHistory first j.castSucc hf x)) ∨
   ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ) (hl : i.succ ≤ j.castSucc)
@@ -473,7 +473,7 @@ theorem pickedBallWitness_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{
     (w : ((K n).stage j.castSucc).Carrier) {Rad : ℝ} (hRn : 0 < R n)
     (hRw : R n ≤ ((K n).toHistory.event j).incoming.flow.scalar v w) (hRad0 : 0 ≤ Rad)
     (hRadL : Rad ≤ L n / 2)
-    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
         ((seedTrace n).point j.castSucc h1 h2) w ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -495,18 +495,18 @@ theorem pickedBallWitness_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{
     rw [← ENNReal.ofReal_add hL0 hL0]
     congr 1
     ring
-  have hxd : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+  have hxd : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
         ((seedTrace n).point j.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
             ((K n).toHistory.activeStage_mono (has n))
             ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-    calc riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+    calc riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
           ((seedTrace n).point j.castSucc h1 h2) x
-        ≤ riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+        ≤ riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
             ((seedTrace n).point j.castSucc h1 h2) w +
-          riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v) w x :=
+          riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v) w x :=
           riemannianEDistOf_triangle _ _ _ _
       _ ≤ (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
               (σ n)) ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -567,7 +567,7 @@ theorem pickedBallWitnessGrad_of_hgood {Cg β : ℝ} {Cgrad : ℝ≥0}
     (w : ((K n).stage j.castSucc).Carrier) {Rad : ℝ} (hRn : 0 < R n)
     (hRw : R n ≤ ((K n).toHistory.event j).incoming.flow.scalar v w) (hRad0 : 0 ≤ Rad)
     (hRadL : Rad ≤ L n / 2)
-    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
         ((seedTrace n).point j.castSucc h1 h2) w ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -615,7 +615,7 @@ theorem RetainedCoreHistory.capWindowPoint_or_scalar_bound_of_pickedBall
         (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ θ * (((records i hT).static b).neck.scale)⁻¹) ∨
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
@@ -639,12 +639,12 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
     (hRad : Rad ≤ Rad')
     (hWG : PickedBallWitnessGrad β Rad' (Cg * Rn) ε C1 C2 Cgrad K j v w)
     (hKap : PickedBallKappa β Rad' ρ κ K j v w) :
-    (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+    (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
       Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v x →
-      ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+      ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
         ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-    (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+    (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
       ∀ v' ∈ Ioo (K.time j.castSucc) v,
       v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
@@ -653,11 +653,11 @@ theorem capTubeHasNeckChart_scalarDifferential_and_kappa_noncollapsed_of_pickedB
         |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
           Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
             Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-            Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) ∧
+            Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) ∧
     (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
       v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
             (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -704,9 +704,9 @@ theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaSca
     ∀ zj : (K.stage j.castSucc).Carrier, HEq z zj →
     ∀ Rad' : ℝ, Rad ≤ Rad' →
     (∀ w : (K.stage j.castSucc).Carrier,
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sj w ≤
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sj w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) →
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) zj w <
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) zj w <
         ENNReal.ofReal (Dd / Real.sqrt Rn) →
       Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w →
         PickedBallWitnessGrad β Rad' (Cg * Rn) ε C1 C2 Cgrad K j v w ∧

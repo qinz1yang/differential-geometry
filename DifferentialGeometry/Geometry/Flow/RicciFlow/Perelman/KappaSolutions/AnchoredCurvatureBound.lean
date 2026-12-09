@@ -55,9 +55,9 @@ theorem exists_anchored_scalar_bound
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
         ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
           F.S.scalar 0 q ≤ C := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -87,7 +87,7 @@ theorem exists_anchored_scalar_bound
   have hqC : C < F.S.scalar 0 q := lt_of_not_ge hqbound
   have hqpos : 0 < F.S.scalar 0 q := hC.trans hqC
   let _ : ConnectedSpace F.M := hK.connected
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hzero : (0 : ℝ) ∈ T.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have hcomplete : RiemannianMetricComplete (I := I) g := ⟨hK.complete 0 hzero⟩
@@ -130,7 +130,7 @@ theorem exists_anchored_scalar_bound
     (div_lt_one hsqrt).2 ((Real.lt_sqrt hApos.le).2 hQ_square)
   have hrho_B : rho ≤ B := by dsimp only [B]; linarith only [hrho_one, hD]
   have hpast : ∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-      z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) w s →
+      z ∈ riemannianBallOf (I := I) (F.S.metric 0) w s →
         F.S.scalar t z ≤ 2 * Q := by
     intro t ht z hz
     exact (hK.scalar_le_terminal ht z).trans (hlocal z hz)

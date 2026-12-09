@@ -206,7 +206,7 @@ theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g 
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g := by

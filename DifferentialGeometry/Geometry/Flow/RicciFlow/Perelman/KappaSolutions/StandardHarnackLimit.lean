@@ -37,16 +37,16 @@ private theorem ancientKappa_toKLim_of_rmNormSqBound
     (hbound : PointedFlowRmNormSqBounded (I := I) F B) : KLim kappa F := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hcomplete : ∀ t ∈ D.carrier,
-      RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
+      RiemannianMetricComplete (I := I) (F.S.metric t) := by
     intro t ht
     exact ⟨hF.complete t ht⟩
   have hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : F.M,
-        Tensor0SBundle.normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ C := by
+        Tensor0SBundle.normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ C := by
     intro a b hslab
     exact ⟨B, fun t ht x => hbound t (hslab ht) x⟩
   have hR : ∀ t ∈ D.carrier, ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro t ht x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr

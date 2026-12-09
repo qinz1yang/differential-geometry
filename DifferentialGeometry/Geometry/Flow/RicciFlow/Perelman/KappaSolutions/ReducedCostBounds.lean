@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem lLength_nonneg_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (gamma : ℝ → M) :
     0 ≤ lLength S T gamma 0 tau := by
   apply intervalIntegral.integral_nonneg htau
@@ -29,7 +29,7 @@ theorem lLength_nonneg_of_scalar_nonneg
     (lSpeedSq_nonneg S T gamma s))
 
 theorem lCost_nonneg_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (p q : M) :
     0 ≤ lCost S T p q tau := by
   apply Real.sInf_nonneg
@@ -37,7 +37,7 @@ theorem lCost_nonneg_of_scalar_nonneg
   exact lLength_nonneg_of_scalar_nonneg S T htau hscalar (squareRootReparametrization alpha)
 
 theorem lCost_le_stationary_path
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) {tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (p : M) :
     lCost S T p p tau ≤ lLength S T (fun _ => p) 0 tau := by
   apply csInf_le
@@ -47,7 +47,7 @@ theorem lCost_le_stationary_path
   · exact ⟨fun _ => p, contMDiff_const, rfl, rfl, rfl⟩
 
 theorem reducedCost_at_pole_le
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) {tau : ℝ} (htau : 0 < tau)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) {tau : ℝ} (htau : 0 < tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ x : M, 0 ≤ S.scalar (T - s) x) (p : M)
     {C : ℝ} (hbound : ∀ s ∈ Icc 0 tau, S.scalar (T - s) p ≤ C)
     (hcontinuous : ContinuousOn (fun s : ℝ => S.scalar (T - s) p) (Icc 0 tau)) :

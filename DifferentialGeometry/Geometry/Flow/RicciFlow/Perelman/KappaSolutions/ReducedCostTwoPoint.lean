@@ -48,14 +48,14 @@ theorem IsAncientKappaSolution.absolutelyContinuousOnInterval_moving_distance
     (hx : ContMDiffOn 𝓘(ℝ, ℝ) I 1 x (Icc a b))
     (hy : ContMDiffOn 𝓘(ℝ, ℝ) I 1 y (Icc a b)) :
     AbsolutelyContinuousOnInterval
-      (fun t => (riemannianEDistOf (F.S.base.metric (-t)) (x t) (y t)).toReal) a b := by
+      (fun t => (riemannianEDistOf (F.S.metric (-t)) (x t) (y t)).toReal) a b := by
   let _ : ConnectedSpace F.M := hF.connected
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   have hreg : Icc ((0 : ℝ) - b) (0 - a) ⊆ ancientTimeInterval.regular := by
     intro t ht
     simpa only [ancientTimeInterval_regular, mem_Iio] using ht.2.trans_lt (by linarith : 0 - a < 0)
   have hRm (t : ℝ) (ht : t ∈ Icc ((0 : ℝ) - b) (0 - a)) (z : F.M) :
-      Tensor0SBundle.normSq0S (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K :=
+      Tensor0SBundle.normSq0S (F.S.metric t) z 4 (F.S.rm04 t z) ≤ K :=
     hK t (ancientTimeInterval.regular_subset (hreg ht)) z
   simpa only [zero_sub] using
     absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metricRm04_le
@@ -89,12 +89,12 @@ private theorem continuousWithinAt_moving_distance_zero
     (x y : ℝ → F.M) (hx : ContinuousAt x 0) (hy : ContinuousAt y 0)
     (hxy : x 0 = y 0) :
     ContinuousWithinAt
-      (fun t => (riemannianEDistOf (F.S.base.metric (-t)) (x t) (y t)).toReal)
+      (fun t => (riemannianEDistOf (F.S.metric (-t)) (x t) (y t)).toReal)
       (Ici 0) 0 := by
-  let g : ℝ → SmoothRiemannianMetric I F.M := fun t => F.S.base.metric (-|t|)
+  let g : ℝ → SmoothRiemannianMetric I F.M := fun t => F.S.metric (-|t|)
   have hquad : Continuous (metricTimeBundleQuad g (univ : Set ℝ)) := by
     have hb := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      F.S.family.metric F.isSolution.smoothMetric (Subset.refl ancientTimeInterval.carrier)
+      F.S.metric F.isSolution.smoothMetric (Subset.refl ancientTimeInterval.carrier)
     let f : {t : ℝ // t ∈ (univ : Set ℝ)} × TangentBundle I F.M →
         ancientTimeInterval.carrier × TangentBundle I F.M :=
       fun q => (⟨-|q.1.1|, by
@@ -137,7 +137,7 @@ theorem continuousOn_moving_distance_from_common_initial_point
     (hx : ∀ s ∈ Ioc 0 tau, ContMDiffAt 𝓘(ℝ, ℝ) I 1 x s)
     (hy : ∀ s ∈ Ioc 0 tau, ContMDiffAt 𝓘(ℝ, ℝ) I 1 y s) :
     ContinuousOn
-      (fun t => (riemannianEDistOf (F.S.base.metric (-t)) (x t) (y t)).toReal)
+      (fun t => (riemannianEDistOf (F.S.metric (-t)) (x t) (y t)).toReal)
       (Icc 0 tau) := by
   intro t ht
   by_cases ht0 : t = 0
@@ -193,10 +193,10 @@ private theorem lSpeedSq_squareRootReparametrization_le_of_ancient_action_eq_lCo
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (x y : F.M) {s tau : ℝ} (hs : 0 < s) (hst : s ≤ tau)
     (hstart : alpha 0 = x) (hend : alpha (Real.sqrt tau) = y)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 (alpha 0) (alpha (Real.sqrt tau)) tau) :
-    (F.S.base.metric (-s)).inner (squareRootReparametrization alpha s)
+    (F.S.metric (-s)).inner (squareRootReparametrization alpha s)
       (lVelocity (I := I) (squareRootReparametrization alpha) s)
       (lVelocity (I := I) (squareRootReparametrization alpha) s) ≤
       3 * Real.sqrt tau * redLength F.S 0 x y tau / (s ^ (3 / 2 : ℝ)) := by
@@ -240,12 +240,12 @@ private theorem lSpeedSq_squareRootReparametrization_le_of_ancient_action_eq_lCo
       6 * (2 * Real.sqrt tau * redLength F.S 0 x y tau) / Real.sqrt s :=
     hspeed.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hsAct (by norm_num)) hsqrt.le)
   have hvel := lVelocity_squareRootReparametrization_of_pos (I := I) alpha hs
-  have hmetric := metric_smul2 (I := I) (F.S.base.metric (-s)) (2 * Real.sqrt s)
+  have hmetric := metric_smul2 (I := I) (F.S.metric (-s)) (2 * Real.sqrt s)
       (lVelocity (I := I) (squareRootReparametrization alpha) s)
   have hsq : (Real.sqrt s)^2 = s := Real.sq_sqrt hs.le
   dsimp only [lRegularizedSpeedSq] at hspeed2
   rw [Real.sq_sqrt hs.le, zero_sub] at hspeed2
-  change (F.S.base.metric (-s)).inner (alpha (Real.sqrt s))
+  change (F.S.metric (-s)).inner (alpha (Real.sqrt s))
       (lVelocity (I := I) alpha (Real.sqrt s)) (lVelocity (I := I) alpha (Real.sqrt s)) ≤ _ at hspeed2
   rw [hvel] at hspeed2
   have hspeed3 := hmetric.symm.trans_le hspeed2
@@ -304,10 +304,10 @@ private theorem physicalSpeed_of_ancient_minimizer
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p q : F.M) {s tau : ℝ} (hs : 0 < s) (hst : s ≤ tau)
     (hstart : alpha 0 = p) (hend : alpha (Real.sqrt tau) = q)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau) :
-    Real.sqrt ((F.S.base.metric (-s)).inner (squareRootReparametrization alpha s)
+    Real.sqrt ((F.S.metric (-s)).inner (squareRootReparametrization alpha s)
       (mfderiv 𝓘(ℝ, ℝ) I (squareRootReparametrization alpha) s 1)
       (mfderiv 𝓘(ℝ, ℝ) I (squareRootReparametrization alpha) s 1)) ≤
         Real.sqrt 3 * tau ^ ((1 / 4) : ℝ) * s ^ (-(3 / 4) : ℝ) *
@@ -341,25 +341,25 @@ private theorem exists_reduced_minimizing_curves_with_endpoint_controls
       (Real.sqrt L₁ + Real.sqrt L₂)
     ∃ gamma₁ gamma₂ : ℝ → F.M,
       gamma₁ 0 = p ∧ gamma₂ 0 = p ∧ gamma₁ tau = q₁ ∧ gamma₂ tau = q₂ ∧
-      ContinuousOn (fun s => (riemannianEDistOf (F.S.base.metric (-s))
+      ContinuousOn (fun s => (riemannianEDistOf (F.S.metric (-s))
         (gamma₁ s) (gamma₂ s)).toReal) (Icc 0 tau) ∧
       (∀ s ∈ Ioc 0 tau, ContMDiffAt 𝓘(ℝ, ℝ) I 1 gamma₁ s ∧
         ContMDiffAt 𝓘(ℝ, ℝ) I 1 gamma₂ s) ∧
       (∀ s ∈ Ioc 0 tau,
-        Real.sqrt ((F.S.base.metric (-s)).inner (gamma₁ s)
+        Real.sqrt ((F.S.metric (-s)).inner (gamma₁ s)
           (mfderiv 𝓘(ℝ, ℝ) I gamma₁ s 1) (mfderiv 𝓘(ℝ, ℝ) I gamma₁ s 1)) ≤
           Real.sqrt 3 * tau ^ ((1 / 4) : ℝ) * s ^ (-(3 / 4) : ℝ) * Real.sqrt L₁) ∧
       (∀ s ∈ Ioc 0 tau,
-        Real.sqrt ((F.S.base.metric (-s)).inner (gamma₂ s)
+        Real.sqrt ((F.S.metric (-s)).inner (gamma₂ s)
           (mfderiv 𝓘(ℝ, ℝ) I gamma₂ s 1) (mfderiv 𝓘(ℝ, ℝ) I gamma₂ s 1)) ≤
           Real.sqrt 3 * tau ^ ((1 / 4) : ℝ) * s ^ (-(3 / 4) : ℝ) * Real.sqrt L₂) ∧
       (∀ s ∈ Ioc 0 tau, ∀ z : F.M, ∀ w : TangentSpace I z,
-        (riemannianEDistOf (F.S.base.metric (-s)) (gamma₁ s) z <
+        (riemannianEDistOf (F.S.metric (-s)) (gamma₁ s) z <
             ENNReal.ofReal (Real.sqrt s / B s) ∨
-          riemannianEDistOf (F.S.base.metric (-s)) (gamma₂ s) z <
+          riemannianEDistOf (F.S.metric (-s)) (gamma₂ s) z <
             ENNReal.ofReal (Real.sqrt s / B s)) →
-        ricciTensor (F.S.base.metric (-s)) z w w ≤
-          3 * (B s) ^ 2 / s * (F.S.base.metric (-s)).inner z w w) := by
+        ricciTensor (F.S.metric (-s)) z w w ≤
+          3 * (B s) ^ 2 / s * (F.S.metric (-s)).inner z w w) := by
   obtain ⟨alpha₁, ha₁, h0₁, ht₁, hg₁, hc₁⟩ :=
     exists_lRegularized_minimizer_of_ancient F hF p q₁ htau
   obtain ⟨alpha₂, ha₂, h0₂, ht₂, hg₂, hc₂⟩ :=
@@ -395,7 +395,7 @@ private theorem exists_reduced_minimizing_curves_with_endpoint_controls
     · let _ : NeZero (Module.finrank ℝ E) := by
         obtain ⟨t, ht, z, hz⟩ := hF.notFlat
         exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-          (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+          (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
       exact fun x y => sqrt_redLength_sub_le_distance_of_continuous_and_minimizers F hF p x y hs.1
         (continuous_redLength_of_ancient F hF p hs.1)
         (fun z => exists_lRegularized_minimizer_of_ancient F hF p z hs.1)
@@ -404,7 +404,7 @@ theorem ancient_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q₁ q₂ : F.M) {tau : ℝ} (htau : 0 < tau) :
     (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) q₁ q₂).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) q₁ q₂).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p q₁ tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q₂ tau / (2 * Real.sqrt tau) := by
   have hdim : 2 ≤ Module.finrank ℝ E := by
@@ -412,10 +412,10 @@ theorem ancient_reducedCost_two_point_between
     have hsmall : Module.finrank ℝ E ≤ 1 := by omega
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
     apply hx
-    change Tensor0SBundle.normSq0S (F.S.base.metric t) x 4
-      (metricRm04At (F.S.base.metric t) x) = 0
+    change Tensor0SBundle.normSq0S (F.S.metric t) x 4
+      (metricRm04At (F.S.metric t) x) = 0
     rw [metricRm04At_eq_zero_of_finrank_le_one _ hsmall]
-    exact ((Tensor0SBundle.tensor0SMetricData (F.S.base.metric t) x 4).inner_self_eq_zero_iff
+    exact ((Tensor0SBundle.tensor0SMetricData (F.S.metric t) x 4).inner_self_eq_zero_iff
       0).2 rfl
   let _ : ConnectedSpace F.M := hF.connected
   let L₁ := redLength F.S 0 p q₁ tau
@@ -424,7 +424,7 @@ theorem ancient_reducedCost_two_point_between
   have hL₂ : 0 ≤ L₂ := ancient_reduced_length_nonneg F hF p q₂ htau
   obtain ⟨gamma₁, gamma₂, h0₁, h0₂, ht₁, ht₂, hcont, hsmooth, hspeed₁, hspeed₂, hRic⟩ :=
     exists_reduced_minimizing_curves_with_endpoint_controls F hF p q₁ q₂ htau
-  let d := fun s : ℝ => (riemannianEDistOf (F.S.base.metric (-s)) (gamma₁ s) (gamma₂ s)).toReal
+  let d := fun s : ℝ => (riemannianEDistOf (F.S.metric (-s)) (gamma₁ s) (gamma₂ s)).toReal
   have hac : ∀ c ∈ Ioc (0 : ℝ) tau, AbsolutelyContinuousOnInterval d c tau := by
     intro c hc
     exact KappaSolutions.IsAncientKappaSolution.absolutelyContinuousOnInterval_moving_distance
@@ -447,7 +447,7 @@ theorem ancient_reducedCost_two_point_between
       positivity
     have htreg : (0 : ℝ) - t ∈ ancientTimeInterval.regular := by
       simpa only [ancientTimeInterval_regular, mem_Iio, zero_sub] using neg_neg_of_pos ht.1
-    have hcomplete : RiemannianMetricComplete (F.S.base.metric (0 - t)) :=
+    have hcomplete : RiemannianMetricComplete (F.S.metric (0 - t)) :=
       ⟨hF.complete (0 - t) (ancientTimeInterval.regular_subset htreg)⟩
     have hh := upperRightDiniLE_moving_distance_of_endpoint_ricci_bounds_of_two_le_finrank
       F.S F.isSolution hdim
@@ -489,7 +489,7 @@ private theorem ancient_reducedCost_two_point
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   exact ancient_reducedCost_two_point_between F hF p p q htau
@@ -498,7 +498,7 @@ private theorem ancientKappaThree_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q₁ q₂ : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) q₁ q₂).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) q₁ q₂).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p q₁ tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q₂ tau / (2 * Real.sqrt tau) := by
   simpa only [hdim, Nat.cast_ofNat, collapsedVolumeChi] using
@@ -508,7 +508,7 @@ theorem ancientKappaThree_reducedCost_two_point
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   exact ancientKappaThree_reducedCost_two_point_between F hF hdim p p q htau

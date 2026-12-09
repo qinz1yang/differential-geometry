@@ -35,13 +35,13 @@ theorem metricSourceCapture_of_convergesOn
     (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
       (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f)
-    (hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0))
-    (hconv : ConvergesOn F L.S) :
+    (hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0))
+    (hconv : ConvergesOn F L.S ancientTimeInterval) :
     MetricSourceCapture F := by
   intro r hr
   set R : ℝ := 2 * r + 1 with hRdef
   have hR : 0 < R := add_pos (mul_pos two_pos hr) zero_lt_one
-  have hK : IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) L.basepoint R) :=
+  have hK : IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0) L.basepoint R) :=
     RiemannianMetricComplete.closedEBall_isCompact (I := Topology.Manifold.ThreeSpaceModel) hcomplete L.basepoint R
   have hIcc : Icc (0 : ℝ) 0 ⊆ ancientTimeInterval.carrier := by
     intro s hs
@@ -51,23 +51,23 @@ theorem metricSourceCapture_of_convergesOn
   filter_upwards [hev] with i hi
   obtain ⟨-, hsrc, ⟨C⟩⟩ := hi
   have hsqrt : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) L.basepoint R,
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0) L.basepoint R,
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        (L.S.base.metric 0).inner y v v ≤
-          Real.sqrt 2 ^ 2 * ((X (f i)).S.base.metric 0).inner (F.partialDiffeomorph i y)
+        (L.S.metric 0).inner y v v ≤
+          Real.sqrt 2 ^ 2 * ((X (f i)).S.metric 0).inner (F.partialDiffeomorph i y)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
     intro y hy v
     have hh := (C.equivalence 0 ⟨le_rfl, le_rfl⟩ y hy v).1
     rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
-    have hh' : (1 - 1 / 2) * (L.S.base.metric 0).inner y v v ≤
-        ((X (f i)).S.base.metric 0).inner (F.partialDiffeomorph i y)
+    have hh' : (1 - 1 / 2) * (L.S.metric 0).inner y v v ≤
+        ((X (f i)).S.metric 0).inner (F.partialDiffeomorph i y)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith only [hh']
-  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.base.metric 0)
-    ((X (f i)).S.base.metric 0) (F.partialDiffeomorph i) L.basepoint hR hsqrt hK hsrc hlower
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.metric 0)
+    ((X (f i)).S.metric 0) (F.partialDiffeomorph i) L.basepoint hR hsqrt hK hsrc hlower
   have hbase : F.partialDiffeomorph i L.basepoint = (X (f i)).basepoint := F.basepoint_map i
   have hr' : r ≤ R / Real.sqrt 2 := by
     rw [le_div_iff₀ hsqrt, hRdef]
@@ -75,10 +75,10 @@ theorem metricSourceCapture_of_convergesOn
       rw [Real.sqrt_le_left (by norm_num)]
       norm_num
     linarith only [mul_le_mul_of_nonneg_left h2 hr.le]
-  change riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X (f i)).S.base.metric 0) (X (f i)).basepoint r ⊆
+  change riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X (f i)).S.metric 0) (X (f i)).basepoint r ⊆
     F.partialDiffeomorph i '' (F.partialDiffeomorph i).source
   intro y hy
-  have hy' : y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X (f i)).S.base.metric 0)
+  have hy' : y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X (f i)).S.metric 0)
       (F.partialDiffeomorph i L.basepoint) (R / Real.sqrt 2) := by
     rw [hbase]
     exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
@@ -93,13 +93,13 @@ theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
       StrictMono f ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa L ∧
         PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
         ∃ F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
-          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
+          (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S ancientTimeInterval := by
   refine ancientKappa_fixed_kappa_compactness_of_capture X hX hbase ?_
   intro L f F hL hconv
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr le_rfl
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0) :=
     ⟨MetricComplete.complete _ (hL.complete 0 h0)⟩
   exact metricSourceCapture_of_convergesOn X L F hcomplete hconv
 
@@ -139,7 +139,7 @@ private local instance flowBorel
 private theorem ancientKappa_ricciBoundedBelow_zero
     (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (hF : IsAncientKappaSolution kappa F) :
-    RicciBoundedBelow (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) 0 := by
+    RicciBoundedBelow (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric 0) 0 := by
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ F.M := F.smooth
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 3 F.M := inferInstance
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 2 F.M := inferInstance
@@ -148,7 +148,7 @@ private theorem ancientKappa_ricciBoundedBelow_zero
   rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
   apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
   apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-    (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) z).mpr
+    (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric 0) z).mpr
   intro n c u w
   simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
     hF.nonnegativeCurvatureOperator 0 (by simp) z n c u w
@@ -158,8 +158,8 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
     ∃ A : ℝ, 1 ≤ A ∧
       ∀ F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
-        riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) F.basepoint A) ≤
+        riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric 0) F.basepoint A) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) := by
   classical
   let _ : FiniteDimensional ℝ ThreeSpace := inferInstance
@@ -175,8 +175,8 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
       ∃ F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
         IsAncientKappaSolution kappa F ∧ PointedFlowScalarAtBase F 1 ∧
         ENNReal.ofReal epsilon * ENNReal.ofReal ((a i) ^ 3) <
-          riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) F.basepoint (a i)) := by
+          riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric 0) F.basepoint (a i)) := by
     intro i
     exact hfailure (a i) (ha i)
   choose X hX hbase hvolume using hcounter
@@ -190,13 +190,13 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
   obtain ⟨C, hcanonical⟩ := hconv 0 le_rfl
   have hsourceComplete : SeqMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((ancientPointedFlowSeq X).atTime 0) :=
     ⟨fun i => (hX i).complete 0 (by simp)⟩
-  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := Topology.Manifold.ThreeSpaceModel) ((X i).S.base.metric 0) 0 := by
+  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := Topology.Manifold.ThreeSpaceModel) ((X i).S.metric 0) 0 := by
     intro i z v
     exact ancientKappa_ricciBoundedBelow_zero kappa (X i) (hX i) z v
   have hsourceVolume : ∀ i : ℕ,
       ENNReal.ofReal epsilon * ENNReal.ofReal ((a i) ^ Module.finrank ℝ ThreeSpace) ≤
-        riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := (X i).M) ((X i).S.base.metric 0)
-          (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X i).S.base.metric 0) (X i).basepoint (a i)) := by
+        riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := (X i).M) ((X i).S.metric 0)
+          (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X i).S.metric 0) (X i).basepoint (a i)) := by
     intro i
     simpa only [hdim] using (hvolume i).le
   obtain ⟨_, havr, hnoncompact⟩ := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_expanding_radii
@@ -207,7 +207,7 @@ theorem exists_normalized_ancient_kappa_volume_collapse_radius
   have hzero := ancientKappaThree_terminal_avr_eq_zero L hL hdim
     (hnoncompact heps0) L.basepoint
   change ENNReal.ofReal epsilon / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ ThreeSpace) ≤
-    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) L.basepoint at havr
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0) L.basepoint at havr
   rw [hzero] at havr
   exact (ENNReal.div_pos heps0 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)).not_ge havr
 

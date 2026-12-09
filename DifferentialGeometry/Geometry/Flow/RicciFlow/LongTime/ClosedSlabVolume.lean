@@ -27,7 +27,7 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem scaled_endpoint_restrict {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q) :
     scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric =
-      (scaleMetric Q hQ (A.flow.base.metric s)).restrictOpen
+      (scaleMetric Q hQ (A.flow.metric s)).restrictOpen
         (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -37,7 +37,7 @@ private theorem scaled_endpoint_edist {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q)
     (x y : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x y =
-      riemannianEDistOf (scaleMetric Q hQ (A.flow.base.metric s)) x.val y.val := by
+      riemannianEDistOf (scaleMetric Q hQ (A.flow.metric s)) x.val y.val := by
   rw [scaled_endpoint_restrict]
   apply riemannianEDistOf_restrictOpen_of_isClosed
   change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
@@ -50,7 +50,7 @@ theorem scaled_limitMetric_ball_volume {P : OrientedThreeStage.{u}} {b s : ℝ}
     riemannianVolumeMeasure ThreeModel _
         (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
         (riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x r) =
-      ballVolume (scaleMetric Q hQ (A.flow.base.metric s)) x.val r := by
+      ballVolume (scaleMetric Q hQ (A.flow.metric s)) x.val r := by
   rw [scaled_endpoint_restrict]
   apply riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
   change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
@@ -63,11 +63,11 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
       ∀ {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s)
         (Q : ℝ) (hQ : 0 < Q)
         (p : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
-        (W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric s) ε C1 C2 p.val),
+        (W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric s) ε C1 C2 p.val),
         W.capTubeHasNeckChart ε →
         ∀ y ∈ connectedComponent p.val,
-          C2 * metricScalarAt (A.flow.base.metric s) y <
-            metricScalarAt (A.flow.base.metric s) p.val →
+          C2 * metricScalarAt (A.flow.metric s) y <
+            metricScalarAt (A.flow.metric s) p.val →
         (∀ z ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) p R,
           Real.sqrt (normSq0S (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
@@ -84,11 +84,11 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
   refine ⟨a, κ, ha, hκ, haR, haC, ?_⟩
   intro P b s A Q hQ p W hchart y hy hgap hRm x hx
   rw [scaled_limitMetric_ball_volume]
-  have hgapQ : C2 * metricScalarAt (scaleMetric Q hQ (A.flow.base.metric s)) y <
-      metricScalarAt (scaleMetric Q hQ (A.flow.base.metric s)) p.val := by
+  have hgapQ : C2 * metricScalarAt (scaleMetric Q hQ (A.flow.metric s)) y <
+      metricScalarAt (scaleMetric Q hQ (A.flow.metric s)) p.val := by
     simp only [metricScalarAt_scaleMetric]
     calc
-      _ = Q⁻¹ * (C2 * metricScalarAt (A.flow.base.metric s) y) := by ring
+      _ = Q⁻¹ * (C2 * metricScalarAt (A.flow.metric s) y) := by ring
       _ < _ := mul_lt_mul_of_pos_left hgap (inv_pos.mpr hQ)
   refine hvol (W.scaleMetric Q hQ) (hchart.scaleMetric Q hQ) y hy hgapQ ?_ x.val ?_
   · intro z hz

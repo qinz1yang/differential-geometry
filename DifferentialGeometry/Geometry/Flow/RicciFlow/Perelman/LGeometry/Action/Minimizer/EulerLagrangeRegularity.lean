@@ -34,9 +34,9 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
 
 omit [CompactSpace M] in
 theorem lRegularized_prefix_min
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : Real) (hac : a < c) (hcb : c < b)
     (gamma : Real → M)
     (hgamma : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma
@@ -119,7 +119,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem lRegularizedCostC1_eq_on
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 a b : Real) (hab : a < b)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc a b, T - s ^ 2 ∈ Icc t0 t1)
@@ -152,9 +152,9 @@ theorem lRegularizedCostC1_eq_on
       _hc, hsrc, hrep⟩ :=
     DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (I := I) a c b hac hcb gamma gamma
       hgammaHead hgammaTail rfl
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   obtain ⟨alpha, _w, halpha, halphaa, halphab, _hsrcAlpha, _hrepAlpha,
       _hw, _huniform, haction⟩ :=
     lAction_c1_dense (I := I) S hMet hSc T a b t htmono ht0 htlast p eta u
@@ -210,7 +210,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {D : RealTimeInterval}
 
 theorem lRegularizedAction_minimal_on_subinterval_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D) (T a c d b : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T a c d b : ℝ)
     (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b)
     (gamma : ℝ → M) (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -345,7 +345,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_regularity
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -366,7 +366,7 @@ theorem lMinCurve_regularity
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
           (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
           (fun r ↦ lVelocity (I := I) gamma r) s =
         lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
   classical
@@ -415,7 +415,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_regularizedGeodesicOn_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -430,7 +430,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_spatial_derivatives
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -439,7 +439,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_spatial_derivatives
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
       delta a = gamma a → delta b = gamma b →
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b) :
-    IsLRegularizedGeodesicOn S T gamma (Ioo a b) := by
+    IsLRegularizedGeodesicOn S D T gamma (Ioo a b) := by
   classical
   obtain ⟨k, s, _q, p', u', hs, _hq, hs0, hslast, _hseg, _hp,
       hsrc', hrep'⟩ := exists_strict_chart_partition (I := I) t htmono p u gamma hsrc hrep
@@ -473,7 +473,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -481,7 +481,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_spa
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -489,7 +489,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_spa
     (hmin : ∀ delta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
       delta a = gamma a → delta b = gamma b →
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b) :
-    IsLRegularizedGeodesicOn S T gamma (Ioo a b) := by
+    IsLRegularizedGeodesicOn S D T gamma (Ioo a b) := by
   by_cases hab : a < b
   swap
   · intro r hr
@@ -560,7 +560,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -568,7 +568,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
     (hmin : ∀ delta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
       delta a = gamma a → delta b = gamma b →
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b) :
-    IsLRegularizedGeodesicOn S T gamma (Ioo a b) := by
+    IsLRegularizedGeodesicOn S D T gamma (Ioo a b) := by
   apply lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_spatial_derivatives
     S hS T a b gamma hgamma hint D.regular D.regular_subset hreg
     (fun r hr => hreg r (Ioo_subset_Icc_self hr)) _ _ hmin
@@ -580,7 +580,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
     have hc := ((ContinuousLinearMap.compL ℝ E (ℝ × E) (E →L[ℝ] E)).flip
       (ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfd
     exact hc.congr fun z hz =>
-      chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p hz.1 hz.2
+      chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p hz.1 hz.2
   · intro p
     exact (chartScalCov_smooth S hS p).continuousOn.congr fun z hz =>
       (chartScalCov_eq S hS p hz.1 hz.2).symm
@@ -600,7 +600,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_minimal
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -610,7 +610,7 @@ theorem lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval_of_min
       IntervalIntegrable (lRegularizedLagrangian S T delta) volume a b →
       delta a = gamma a → delta b = gamma b →
       lRegularizedAction S T gamma a b ≤ lRegularizedAction S T delta a b) :
-    IsLRegularizedGeodesicOn S T gamma (Ioo a b) := by
+    IsLRegularizedGeodesicOn S D T gamma (Ioo a b) := by
   let : PseudoMetricSpace M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric M
   intro r hr
   obtain ⟨c, hac, hcr⟩ := exists_between hr.1

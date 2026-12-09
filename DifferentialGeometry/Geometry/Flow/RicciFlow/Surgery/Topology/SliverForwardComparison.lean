@@ -42,7 +42,7 @@ private theorem curvature_heat_subsolution_on {D : RealTimeInterval}
   · have h := P.tensorFamily_normSq_continuousOn G.equation.smoothMetric.metricTensor_cont
       G.equation.rm04Cont
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero,
-      SolutionOn.family_metric] using h.mono (prod_mono hcar subset_rfl)
+      SolutionFamily.family_metric] using h.mono (prod_mono hcar subset_rfl)
   · intro t ht x
     have ht' := hreg ht
     obtain ⟨t1, hat1, ht1t⟩ := exists_between ht'.1
@@ -79,7 +79,7 @@ theorem riemannNorm_le_two_mul_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0
     have hsq : G.riemannNorm t₀ y ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t₀ y := by
       simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
         Nat.add_zero] using Real.sq_sqrt
-        (normSq0S_nonneg (G.flow.base.metric t₀) y 4 (G.flow.base.rm04 t₀ y))
+        (normSq0S_nonneg (G.flow.metric t₀) y 4 (G.flow.rm04 t₀ y))
     rw [← hsq]
     have hn : 0 ≤ G.riemannNorm t₀ y := Real.sqrt_nonneg _
     nlinarith [h y]
@@ -88,7 +88,7 @@ theorem riemannNorm_le_two_mul_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0
   have hsq : G.riemannNorm t x ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t x := by
     simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
       Nat.add_zero] using Real.sq_sqrt
-      (normSq0S_nonneg (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+      (normSq0S_nonneg (G.flow.metric t) x 4 (G.flow.rm04 t x))
   rw [← hsq] at hd
   have hn : 0 ≤ G.riemannNorm t x := Real.sqrt_nonneg _
   nlinarith
@@ -138,7 +138,7 @@ theorem scalarDifferential_continuousAt_time {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 
 
 theorem metric_inner_continuousAt_time {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a s) (y : P.Carrier)
     (v : TangentSpace ThreeModel y) :
-    ContinuousAt (fun t => (G.flow.base.metric t).inner y v v) t₀ := by
+    ContinuousAt (fun t => (G.flow.metric t).inner y v v) t₀ := by
   obtain ⟨t₁, hat₁, ht₁⟩ := exists_between ht₀.1
   obtain ⟨t₂, ht₂, ht₂s⟩ := exists_between ht₀.2
   have hd := metricPDE_Icc G.flow G.equation (a := t₁) (b := t₂)
@@ -169,23 +169,23 @@ theorem abs_scalarDifferential_le_of_forall_Ioo {C q t₀ : ℝ} (ht₀ : t₀ �
     (h : ∀ t ∈ Ioo a t₀, q < G.flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
         C * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-          Real.sqrt ((G.flow.base.metric t).inner y v v))
+          Real.sqrt ((G.flow.metric t).inner y v v))
     (hy : q < G.flow.scalar t₀ y) (v : TangentSpace ThreeModel y) :
     |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t₀ y v| ≤
       C * G.flow.scalar t₀ y * Real.sqrt (G.flow.scalar t₀ y) *
-        Real.sqrt ((G.flow.base.metric t₀).inner y v v) := by
+        Real.sqrt ((G.flow.metric t₀).inner y v v) := by
   have hR := G.scalar_continuousAt_time ht₀ y
   have hf : ContinuousAt (fun t =>
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| -
         C * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-          Real.sqrt ((G.flow.base.metric t).inner y v v)) t₀ :=
+          Real.sqrt ((G.flow.metric t).inner y v v)) t₀ :=
     (G.scalarDifferential_continuousAt_time ht₀ y v).abs.sub
       (((continuousAt_const.mul hR).mul hR.sqrt).mul
         (G.metric_inner_continuousAt_time ht₀ y v).sqrt)
   have hev : ∀ᶠ t in 𝓝[<] t₀,
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| -
         C * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-          Real.sqrt ((G.flow.base.metric t).inner y v v) ≤ 0 := by
+          Real.sqrt ((G.flow.metric t).inner y v v) ≤ 0 := by
     filter_upwards [Ioo_mem_nhdsLT ht₀.1,
       nhdsWithin_le_nhds (hR.eventually (lt_mem_nhds hy))] with t ht hq
     linarith [h t ht hq v]
@@ -197,16 +197,16 @@ theorem abs_scalarDifferential_le_at_slice {C q t₀ : ℝ} (ht₀ : t₀ ∈ Ic
       ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
           C * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-            Real.sqrt ((G.flow.base.metric t).inner y v v))
+            Real.sqrt ((G.flow.metric t).inner y v v))
     (hstart : t₀ = a → ∀ y : P.Carrier, q < G.flow.scalar a y →
       ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
           C * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-            Real.sqrt ((G.flow.base.metric a).inner y v v))
+            Real.sqrt ((G.flow.metric a).inner y v v))
     (y : P.Carrier) (hy : q < G.flow.scalar t₀ y) (v : TangentSpace ThreeModel y) :
     |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t₀ y v| ≤
       C * G.flow.scalar t₀ y * Real.sqrt (G.flow.scalar t₀ y) *
-        Real.sqrt ((G.flow.base.metric t₀).inner y v v) := by
+        Real.sqrt ((G.flow.metric t₀).inner y v v) := by
   rcases ht₀.1.eq_or_lt with hat₀ | hat₀
   · subst hat₀
     exact hstart rfl y hy v
@@ -216,9 +216,9 @@ theorem abs_scalarDifferential_le_at_slice {C q t₀ : ℝ} (ht₀ : t₀ ∈ Ic
 theorem normSq_rm_le_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0 < K)
     (ht₀ : a ≤ t₀) (ht₀t : t₀ ≤ t) (hts : t < s) (hη : 2592 * K * (t - t₀) ≤ 1)
     (h : ∀ x : P.Carrier, G.riemannNorm t₀ x ≤ K) (x : P.Carrier) :
-    normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x) ≤ (2 * K) ^ 2 := by
+    normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x) ≤ (2 * K) ^ 2 := by
   have hd := G.riemannNorm_le_two_mul_of_forall_riemannNorm_le hK ht₀ ht₀t hts hη h x
-  have hsq := Real.sq_sqrt (normSq0S_nonneg (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+  have hsq := Real.sq_sqrt (normSq0S_nonneg (G.flow.metric t) x 4 (G.flow.rm04 t x))
   have hn : 0 ≤ G.riemannNorm t x := Real.sqrt_nonneg _
   rw [riemannNorm] at hd hn
   nlinarith
@@ -227,7 +227,7 @@ theorem metric_inner_le_exp_one_mul_of_forall_riemannNorm_le {K t₀ t t₁ t₂
     (ht₀ : a ≤ t₀) (hts : t < s) (hη : 2592 * K * (t - t₀) ≤ 1)
     (h : ∀ x : P.Carrier, G.riemannNorm t₀ x ≤ K) (h₁ : t₁ ∈ Icc t₀ t) (h₂ : t₂ ∈ Icc t₀ t)
     (x : P.Carrier) (v : TangentSpace ThreeModel x) :
-    (G.flow.base.metric t₁).inner x v v ≤ Real.exp 1 * (G.flow.base.metric t₂).inner x v v := by
+    (G.flow.metric t₁).inner x v v ≤ Real.exp 1 * (G.flow.metric t₂).inner x v v := by
   have hcmp := (metric_inner_exp_bounds_of_curvature_bound G.flow G.equation (a := t₀) (b := t)
     (C := (2 * K) ^ 2) (fun r hr => ⟨ht₀.trans hr.1, hr.2.trans_lt hts⟩)
     (fun r hr => ⟨ht₀.trans_lt hr.1, hr.2.trans hts⟩) x
@@ -240,14 +240,14 @@ theorem metric_inner_le_exp_one_mul_of_forall_riemannNorm_le {K t₀ t t₁ t₂
     by linarith [h₂.2, h₁.1]⟩
   have hexp : 2 * (3 : ℝ) ^ 2 * (2 * K) * |t₁ - t₂| ≤ 1 := by nlinarith
   exact hcmp.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hexp)
-    (metric_inner_self_nonneg (G.flow.base.metric t₂) x v))
+    (metric_inner_self_nonneg (G.flow.metric t₂) x v))
 
 theorem riemannianBallOf_subset_of_forall_riemannNorm_le {K t₀ t t₁ t₂ : ℝ} (hK : 0 < K)
     (ht₀ : a ≤ t₀) (hts : t < s) (hη : 2592 * K * (t - t₀) ≤ 1)
     (h : ∀ x : P.Carrier, G.riemannNorm t₀ x ≤ K) (h₁ : t₁ ∈ Icc t₀ t) (h₂ : t₂ ∈ Icc t₀ t)
     (p : P.Carrier) (r : ℝ) :
-    riemannianBallOf (G.flow.base.metric t₁) p r ⊆
-      riemannianBallOf (G.flow.base.metric t₂) p (Real.sqrt (Real.exp 1) * r) :=
+    riemannianBallOf (G.flow.metric t₁) p r ⊆
+      riemannianBallOf (G.flow.metric t₂) p (Real.sqrt (Real.exp 1) * r) :=
   Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul _ _ p (Real.exp_pos 1)
     (fun q _ v => G.metric_inner_le_exp_one_mul_of_forall_riemannNorm_le hK ht₀ hts hη h
       h₂ h₁ q v)
@@ -257,7 +257,7 @@ theorem scalar_le_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0 < K)
     (h : ∀ x : P.Carrier, G.riemannNorm t₀ x ≤ K) (x : P.Carrier) :
     G.flow.scalar t x ≤ 18 * K := by
   have hd := G.riemannNorm_le_two_mul_of_forall_riemannNorm_le hK ht₀ ht₀t hts hη h x
-  have hs := scalar_abs_le_rm (I := ThreeModel) (G.flow.base.metric t) x
+  have hs := scalar_abs_le_rm (I := ThreeModel) (G.flow.metric t) x
   have hdim : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := by
     change (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3
     simp
@@ -272,15 +272,15 @@ theorem exists_sliver_forward_comparison {K ζ t₀ : ℝ} (hK : 0 < K) (hζ : 0
         (∀ x : P.Carrier, G.riemannNorm t x ≤ 2 * K) ∧
         (∀ x : P.Carrier, G.flow.scalar t x ≤ 18 * K ∧ G.flow.scalar t x * η ≤ ζ) ∧
         (∀ (x : P.Carrier) (v : TangentSpace ThreeModel x),
-          (G.flow.base.metric t).inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-            (G.flow.base.metric t₀).inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t).inner x v v) ∧
+          (G.flow.metric t).inner x v v ≤
+              Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+            (G.flow.metric t₀).inner x v v ≤
+              Real.exp 1 * (G.flow.metric t).inner x v v) ∧
         ∀ (p : P.Carrier) (r : ℝ),
-          riemannianBallOf (G.flow.base.metric t₀) p r ⊆
-              riemannianBallOf (G.flow.base.metric t) p (Real.sqrt (Real.exp 1) * r) ∧
-            riemannianBallOf (G.flow.base.metric t) p r ⊆
-              riemannianBallOf (G.flow.base.metric t₀) p (Real.sqrt (Real.exp 1) * r) := by
+          riemannianBallOf (G.flow.metric t₀) p r ⊆
+              riemannianBallOf (G.flow.metric t) p (Real.sqrt (Real.exp 1) * r) ∧
+            riemannianBallOf (G.flow.metric t) p r ⊆
+              riemannianBallOf (G.flow.metric t₀) p (Real.sqrt (Real.exp 1) * r) := by
   have hm : 0 < min 1 ζ := lt_min one_pos hζ
   have hm1 : min 1 ζ ≤ 1 := min_le_left _ _
   have hmζ : min 1 ζ ≤ ζ := min_le_right _ _

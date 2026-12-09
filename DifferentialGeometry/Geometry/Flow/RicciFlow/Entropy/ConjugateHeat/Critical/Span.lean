@@ -32,8 +32,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M]
 
 theorem scalar_crit_span
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
       ∀ (T : D.RegularTime), (T : Real) ∈ Set.Icc a b →
@@ -43,9 +43,9 @@ theorem scalar_crit_span
             ∀ (n : ℕ) s, s ∈ Set.Icc (0 : Real) h →
               ∀ (F : Finset
                   (Analysis.Parabolic.TensorSpectral.TensorEigenIdx
-                    (I := I) (M := M) (S.family.metric (T : Real)) 0 0))
+                    (I := I) (M := M) (S.metric (T : Real)) 0 0))
                 (v : TensorHs (I := I) (M := M)
-                  (S.family.metric (T : Real)) 0 0 0)
+                  (S.metric (T : Real)) 0 0 0)
                 (hv : (Function.support v.coeff).Finite),
                 hv.toFinset ⊆ F →
                   2 * ∑ i ∈ F,
@@ -54,14 +54,14 @@ theorem scalar_crit_span
                           tensorL2Coeff (I := I) (M := M)
                             (tensorResolventL2_isCompactOperator
                               (I := I) (M := M)
-                              (S.family.metric (T : Real)) 0 0)
+                              (S.metric (T : Real)) 0 0)
                             (SmoothCcTensor.toL2
                               (scalarLapDiffCc (I := I)
-                                  (S.family.metric (T : Real))
-                                  (S.family.metric ((T : Real) - s))
+                                  (S.metric (T : Real))
+                                  (S.metric ((T : Real) - s))
                                   (tensorHsSmoothRepr (I := I) (M := M) v hv) +
                                 scalarSmul (I := I) (M := M)
-                                  (S.family.metric (T : Real)) 0 0
+                                  (S.metric (T : Real)) 0 0
                                   (conjCoeff (I := I) (M := M) S
                                     ((T : Real) - s))
                                   (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
@@ -75,7 +75,7 @@ theorem scalar_crit_span
                             (v.coeff i) ^ 2) := by
   classical
   obtain ⟨ρ, hρ, hρone, hA2span⟩ :=
-    cc_a2_span (I := I) (M := M) S.family.metric hS.smoothMetric hab
+    cc_a2_span (I := I) (M := M) S.metric hS.smoothMetric hab
   refine ⟨ρ, hρ, hρone, ?_⟩
   intro T hT h hh hhρ hleft
   obtain ⟨hreg, hA2⟩ := hA2span T hT h hh hhρ hleft
@@ -96,36 +96,36 @@ theorem scalar_crit_span
       exact conjCoeff_rev (I := I) S hS T
   choose C2 hC2_nn hC2 using hA2
   choose C1 hC1_nn hC1 using fun n : ℕ ↦
-    cc_a1_uniform (I := I) (M := M) (S.family.metric (T : Real)) ζ
+    cc_a1_uniform (I := I) (M := M) (S.metric (T : Real)) ζ
       (R := R) (K := K) hK hKR hζ n
   refine ⟨hreg, fun n ↦ C2 n + C1 n,
     fun n ↦ add_nonneg (hC2_nn n) (hC1_nn n), ?_⟩
   intro n s hs F v hv hsub
-  let U : SmoothCcTensor (S.family.metric (T : Real)) 0 0 :=
+  let U : SmoothCcTensor (S.metric (T : Real)) 0 0 :=
     tensorHsSmoothRepr (I := I) (M := M) v hv
-  let A2 : SmoothCcTensor (S.family.metric (T : Real)) 0 0 :=
-    scalarLapDiffCc (I := I) (S.family.metric (T : Real))
-      (S.family.metric ((T : Real) - s)) U
-  let A1 : SmoothCcTensor (S.family.metric (T : Real)) 0 0 :=
-    scalarSmul (I := I) (M := M) (S.family.metric (T : Real)) 0 0
+  let A2 : SmoothCcTensor (S.metric (T : Real)) 0 0 :=
+    scalarLapDiffCc (I := I) (S.metric (T : Real))
+      (S.metric ((T : Real) - s)) U
+  let A1 : SmoothCcTensor (S.metric (T : Real)) 0 0 :=
+    scalarSmul (I := I) (M := M) (S.metric (T : Real)) 0 0
       (ζ s) U
   let L2 : Real :=
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
       (v.coeff i * tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0)
+          (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 A2) i)
   let L1 : Real :=
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
       (v.coeff i * tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0)
+          (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 A1) i)
   let L : Real :=
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : Real) *
       (v.coeff i * tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0)
+          (S.metric (T : Real)) 0 0)
         (SmoothCcTensor.toL2 (A2 + A1)) i)
   let Ehi : Real :=
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i

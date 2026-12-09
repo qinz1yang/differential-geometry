@@ -38,12 +38,12 @@ theorem eventually_curvDerivNorm_gSeqExt_eq
     {K : Set P.M} (hK : IsCompact K) :
     ∀ᶠ i in atTop, ∀ t : ℝ, ∀ j : ℕ, ∀ x ∈ K,
       curvDerivNorm j (gSeqExt Φ R bf hsrc i t) x =
-        curvDerivNorm j ((X.term (subseq i)).S.base.metric t) (Φ.map i x) := by
+        curvDerivNorm j ((X.term (subseq i)).S.metric t) (Φ.map i x) := by
   filter_upwards [eventually_gSeqExt_eq_pullback Φ R bf hsrc K hK] with i hi
   obtain ⟨U, hU, hKU, hUΦ, hmetric⟩ := hi
   intro t j x hx
   have heq := curvDerivNorm_eq_of_local_pullback
-    (gSeqExt Φ R bf hsrc i t) ((X.term (subseq i)).S.base.metric t)
+    (gSeqExt Φ R bf hsrc i t) ((X.term (subseq i)).S.metric t)
     (Φ.partialDiffeomorph i) ⟨U, hU⟩ hUΦ (hmetric t) j ⟨x, hKU hx⟩
   exact heq
 
@@ -74,7 +74,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_curvDerivNorm_bound
     (hreg : Icc a b ⊆ X.D.regular) (hboundary : BoundarylessManifold I P.M)
     {K : Set P.M} (hK : IsCompact K) (j : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ k ≥ N, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      curvDerivNorm j ((X.term (subseq (co.φ k))).S.base.metric t)
+      curvDerivNorm j ((X.term (subseq (co.φ k))).S.metric t)
         (Φ.map (co.φ k) x) ≤ C := by
   obtain ⟨C, hC, N₁, hbound⟩ :=
     FlowMetricConvergenceData.exists_eventually_curvDerivNorm_bound

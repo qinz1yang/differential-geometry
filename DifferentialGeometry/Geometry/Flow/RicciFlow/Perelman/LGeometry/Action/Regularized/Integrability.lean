@@ -32,9 +32,9 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -46,7 +46,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
     htmono (Nat.le_succ n)
   have hkinPiece (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
       volume (t n) (t (n + 1)) := by
     obtain ⟨p, hsrc⟩ := hchart n
@@ -83,7 +83,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
           hs.2.trans (t (n + 1)).property.2⟩
   have hkin : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
       volume a b := by
     have ht0' : (t 0 : Real) = a := by
@@ -104,9 +104,9 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
   with_unfolding_all exact hkin.add hpot
 
 theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -123,10 +123,10 @@ theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
   have hhalf : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) * lRegularizedSpeedSq S T alpha s) volume a b := by
     change IntervalIntegrable (fun s ↦ (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (alpha s)
+      (S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b
     rw [show (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) =
       (fun s ↦ lRegularizedLagrangian S T alpha s -
         2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) by

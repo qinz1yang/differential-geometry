@@ -60,10 +60,10 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
       |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
       ∀ v : TangentSpace ThreeModel x,
-        ((G n).flow.base.metric t').inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric (t₀ n)).inner x v v ∧
-        ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric t').inner x v v) ∧
+        ((G n).flow.metric t').inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
+        ((G n).flow.metric (t₀ n)).inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric t').inner x v v) ∧
     ∀ i b, ((records n i).static b).neck.scale * η n ≤ 1 / ((n : ℝ) + 2))
   (hbad : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n ∧ t₀ n ≤ t n ∧
     t n < t₀ n + η n ∧ qcan n < (G n).flow.scalar (t n) (y n) ∧
@@ -107,7 +107,7 @@ private theorem gradientBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}}
 include hε hεcone hκ hphi hCs hH hG hrec hq hpar hθcap hpinch hslabs hbefore hsliver hbad in
 theorem eventually_scalar_le_on_normalized_ball_at_base :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   intro A hA
@@ -150,8 +150,8 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
       (G n).flow.scalar (t n) (y n) / 4 := fun x =>
     (hsl (t n) htI x).2.1.trans (div_le_div_of_nonneg_right hqR.le (by norm_num))
   have hmet : ∀ x (v : TangentSpace ThreeModel x),
-      ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-        Real.exp 1 * ((G n).flow.base.metric (t n)).inner x v v := fun x v =>
+      ((G n).flow.metric (t₀ n)).inner x v v ≤
+        Real.exp 1 * ((G n).flow.metric (t n)).inner x v v := fun x v =>
     ((hsl (t n) htI x).2.2 v).2
   have hnotcw : ∀ Dc : ℝ, Dc ≤ D n →
       ¬ (H n).CapWindowPoint (records n) (Fin.last (H n).eventCount) (y n) (t₀ n) Dc (1 / 2) := by
@@ -197,20 +197,20 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
     obtain ⟨j, hj⟩ := Fin.exists_succ_eq.mpr hne
     have key : ∀ (k : Fin ((H n).eventCount + 1)) (_ : j.succ = k)
         (Gk : ((H n).stage k).IncomingSlab ((H n).time k) (s n))
-        (_ : Gk.flow.base.metric ((H n).time k) = (H n).initialMetric k)
+        (_ : Gk.flow.metric ((H n).time k) = (H n).initialMetric k)
         (yk : ((H n).stage k).Carrier), (H n).time k < t n →
         qs n ≤ Cs * Gk.flow.scalar (t n) yk → Λ₂ ≤ Gk.flow.scalar (t n) yk →
         Λ₂ ≤ Gk.flow.scalar (t n) yk * (H n).time k →
         (∀ x, |Gk.flow.scalar (t n) x - Gk.flow.scalar ((H n).time k) x| ≤
           Gk.flow.scalar (t n) yk / 4) →
-        (∀ x (v : TangentSpace ThreeModel x), (Gk.flow.base.metric ((H n).time k)).inner x v v ≤
-          Real.exp 1 * (Gk.flow.base.metric (t n)).inner x v v) →
+        (∀ x (v : TangentSpace ThreeModel x), (Gk.flow.metric ((H n).time k)).inner x v v ≤
+          Real.exp 1 * (Gk.flow.metric (t n)).inner x v v) →
         (H n).EventSlabsSpatiallyCanonical ε C1s C2s (qs n) k →
         (H n).EventSlabsDerivative Ctime (qs n) k → (H n).EventSlabsGradient Cgrad (qs n) k →
         (H n).NoncollapsedBefore κ ε ((H n).time k) →
         Λ₂ ≤ ε * Real.sqrt (Gk.flow.scalar (t n) yk) →
         ¬ (H n).CapWindowPoint (records n) k yk ((H n).time k) D₂ (1 / 2) →
-        ∀ z ∈ riemannianBallOf (Gk.flow.base.metric (t n)) yk
+        ∀ z ∈ riemannianBallOf (Gk.flow.metric (t n)) yk
           (A / Real.sqrt (Gk.flow.scalar (t n) yk)),
           Gk.flow.scalar (t n) z ≤ Q₂ * Gk.flow.scalar (t n) yk := by
       intro k hk
@@ -229,7 +229,7 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
         rw [congrArg (fun r => (G n).flow.scalar r x) heq]
         exact hclose x)
       (fun x v => by
-        rw [congrArg (fun r => ((G n).flow.base.metric r).inner x v v) heq]
+        rw [congrArg (fun r => ((G n).flow.metric r).inner x v v) heq]
         exact hmet x v) (hslabs n).2.2.2.1
       (fun i hi => derivativeBoundBefore_of_le_threshold hq2 (hslab' i hi))
       (fun i hi => gradientBoundBefore_of_le_threshold hq2 ((hslabs n).2.2.1 i hi))

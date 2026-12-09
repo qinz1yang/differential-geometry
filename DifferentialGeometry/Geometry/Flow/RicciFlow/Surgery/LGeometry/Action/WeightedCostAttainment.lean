@@ -201,7 +201,7 @@ private theorem eventually_regularizedCost_le_at_closed_larger_clock
         G.flow.scalar (T - z.1 ^ 2) z.2) =
         fun z => metricScalarAt (H.stageMetric first (T - z.1 ^ 2)) z.2 := by
       funext z
-      simp only [SolutionOn.scalar, SolutionFamily.scalar, hG]
+      simp only [SolutionFamily.scalar, hG]
     have hh' : ContinuousOn (fun z : ℝ × (H.stage first).Carrier =>
         G.flow.scalar (T - z.1 ^ 2) z.2) (Icc a k ×ˢ univ) := hh
     rw [he] at hh'
@@ -302,12 +302,12 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
     obtain ⟨G, hG⟩ := H.exists_stage_incomingSlab_metric first (hapos.1.trans_lt hapos.2)
     let J := (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).carrier
     have hcont := metricTensor_cont_restrict_of_metricFamilySmoothOn
-      G.flow.base.metric G.equation.smoothMetric (Subset.refl J)
+      G.flow.metric G.equation.smoothMetric (Subset.refl J)
     have hJ : J.OrdConnected := by
       change (Ico (H.time first) (H.stageEndTime first)).OrdConnected
       exact ordConnected_Ico
     have hd := Geometry.Riemannian.continuousOn_riemannianEDistOf
-      G.flow.base.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
+      G.flow.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
     have hm : Continuous (fun z : X => (T - z.1.val ^ 2, z.2)) :=
       (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).pow 2)).prodMk
         continuous_snd

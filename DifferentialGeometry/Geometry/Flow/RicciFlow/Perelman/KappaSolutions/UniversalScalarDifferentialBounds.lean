@@ -35,11 +35,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem scalarDifferential_eq_mfderiv_metricScalarAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     (v : TangentSpace I x) :
     scalarDifferential (I := I) S t x v =
       (show ℝ from mfderiv I 𝓘(ℝ, ℝ)
-        (fun y : M => metricScalarAt (I := I) (S.base.metric t) y) x v) :=
+        (fun y : M => metricScalarAt (I := I) (S.metric t) y) x v) :=
   rfl
 
 end Spatial
@@ -68,7 +68,7 @@ def ScalarDifferentialBounds (η : ℝ) : Prop :=
     (∀ v : TangentSpace I x,
       |scalarDifferential (I := I) F.S t x v| ≤
         η * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-          Real.sqrt ((F.S.base.metric t).inner x v v)) ∧
+          Real.sqrt ((F.S.metric t).inner x v v)) ∧
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t ∧
     derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t ≤ η * F.S.scalar t x ^ 2
 
@@ -77,14 +77,14 @@ theorem ancientKappa_spatial_scale_comparison
     (hF : IsAncientKappaSolution kappa F) {η : ℝ} (hη : 0 < η)
     (hpos : ∀ t ≤ (0 : ℝ), ∀ x : F.M, 0 < F.S.scalar t x)
     (hb : ScalarDifferentialBounds F η) {t : ℝ} (ht : t ≤ 0) (x y : F.M)
-    (hxy : riemannianEDistOf (I := I) (F.S.base.metric t) x y ≤
+    (hxy : riemannianEDistOf (I := I) (F.S.metric t) x y ≤
       ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x))) :
     4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
       F.S.scalar t y ≤ 4 * F.S.scalar t x := by
   have htc : t ∈ D.carrier := by
     simpa only [hF.carrier_eq, Set.mem_Iic] using ht
   exact DifferentialGeometry.Geometry.scalar_spatial_scale_comparison
-    (I := I) (F.S.base.metric t) hη
+    (I := I) (F.S.metric t) hη
     (fun z => hpos t ht z) (fun z w => (hb t htc z).1 w) x y hxy
 
 omit [I.Boundaryless] in
@@ -111,7 +111,7 @@ theorem ancientKappa_scalar_scale_comparison_of_scalar_pos
     (hpos : ∀ t ≤ (0 : ℝ), ∀ x : F.M, 0 < F.S.scalar t x)
     (hb : ScalarDifferentialBounds F η) :
     ∀ t ≤ (0 : ℝ),
-      (∀ x y : F.M, riemannianEDistOf (I := I) (F.S.base.metric t) x y ≤
+      (∀ x y : F.M, riemannianEDistOf (I := I) (F.S.metric t) x y ≤
           ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x)) →
         4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
           F.S.scalar t y ≤ 4 * F.S.scalar t x) ∧
@@ -128,7 +128,7 @@ theorem ancientKappa_scalar_scale_comparison
     (hF : IsAncientKappaSolution kappa F)
     {η : ℝ} (hη : 1 ≤ η) (hb : ScalarDifferentialBounds F η) :
     ∀ t ≤ (0 : ℝ),
-      (∀ x y : F.M, riemannianEDistOf (I := I) (F.S.base.metric t) x y ≤
+      (∀ x y : F.M, riemannianEDistOf (I := I) (F.S.metric t) x y ≤
           ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x)) →
         4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
           F.S.scalar t y ≤ 4 * F.S.scalar t x) ∧
@@ -197,27 +197,27 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
     (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v| ≤
       9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-        Real.sqrt ((F.S.base.metric t).inner x v v) := by
+        Real.sqrt ((F.S.metric t).inner x v v) := by
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht x
   have hbase := abs_scalarDifferential_le (I := Topology.Manifold.ThreeSpaceModel) F.S t x v
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hbase
   have hjet : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 1 t x) =
-      mixedCurvatureNorm F.S 1 0 t x := rfl
+      mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x := rfl
   rw [hjet] at hbase
-  have hbound : mixedCurvatureNorm F.S 1 0 t x ≤
+  have hbound : mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x ≤
       C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x)) := by
     have h := h10 kappa F hF t ht x
     rwa [rpow_mixedCurvatureWeight_one_zero hR] at h
-  have hv : (0 : ℝ) ≤ Real.sqrt ((F.S.base.metric t).inner x v v) := Real.sqrt_nonneg _
+  have hv : (0 : ℝ) ≤ Real.sqrt ((F.S.metric t).inner x v v) := Real.sqrt_nonneg _
   calc |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v|
-      ≤ (3 : ℝ) ^ 2 * mixedCurvatureNorm F.S 1 0 t x *
-          Real.sqrt ((F.S.base.metric t).inner x v v) := hbase
+      ≤ (3 : ℝ) ^ 2 * mixedCurvatureNorm F.S ancientTimeInterval 1 0 t x *
+          Real.sqrt ((F.S.metric t).inner x v v) := hbase
     _ ≤ (3 : ℝ) ^ 2 * (C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x))) *
-          Real.sqrt ((F.S.base.metric t).inner x v v) :=
+          Real.sqrt ((F.S.metric t).inner x v v) :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hbound (by norm_num)) hv
     _ = 9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-          Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
+          Real.sqrt ((F.S.metric t).inner x v v) := by ring
 
 theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
@@ -233,14 +233,14 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
   have hevol := scalar_curvature_evolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution ⟨t, htreg⟩ x
   have hderiv : deriv (fun s : ℝ => F.S.scalar s x) t =
       laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
-        2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) :=
+        2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
     (hevol.hasDerivAt hnhds).deriv
   have hlap0 := abs_laplacian_scalar_le_second_curvature (I := Topology.Manifold.ThreeSpaceModel) F.S t x
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap0
   have hjet2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 2 t x) =
-      mixedCurvatureNorm F.S 2 0 t x := rfl
+      mixedCurvatureNorm F.S ancientTimeInterval 2 0 t x := rfl
   rw [hjet2] at hlap0
-  have hm2 : mixedCurvatureNorm F.S 2 0 t x ≤ C₂ * F.S.scalar t x ^ 2 := by
+  have hm2 : mixedCurvatureNorm F.S ancientTimeInterval 2 0 t x ≤ C₂ * F.S.scalar t x ^ 2 := by
     have h := h20 kappa F hF t ht.le x
     rwa [rpow_mixedCurvatureWeight_two_zero] at h
   have hlap : |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x| ≤
@@ -248,38 +248,38 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
     hlap0.trans (by
       simpa only [show (3 : ℝ) ^ 6 = 729 by norm_num] using
         mul_le_mul_of_nonneg_left hm2 (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 6))
-  have hric : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) ≤
+  have hric : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
         nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
-    ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) (F.S.base.metric t) x
+    ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) (F.S.metric t) x
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hric
   have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
     normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _
   have hsq0 : nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x =
-      mixedCurvatureNorm F.S 0 0 t x ^ 2 := by
-    have hid : mixedCurvatureNorm F.S 0 0 t x =
+      mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x ^ 2 := by
+    have hid : mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x =
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x) := rfl
     rw [hid, Real.sq_sqrt hnn0]
-  have hm0 : mixedCurvatureNorm F.S 0 0 t x ≤ C₀ * F.S.scalar t x := by
+  have hm0 : mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x ≤ C₀ * F.S.scalar t x := by
     have h := h00 kappa F hF t ht.le x
     rwa [rpow_mixedCurvatureWeight_zero_zero] at h
-  have hm0nn : (0 : ℝ) ≤ mixedCurvatureNorm F.S 0 0 t x := Real.sqrt_nonneg _
+  have hm0nn : (0 : ℝ) ≤ mixedCurvatureNorm F.S ancientTimeInterval 0 0 t x := Real.sqrt_nonneg _
   have hricsq : nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x ≤
       C₀ ^ 2 * F.S.scalar t x ^ 2 := by
     rw [hsq0, ← mul_pow]
     exact pow_le_pow_left₀ hm0nn hm0 2
-  have hricnn : (0 : ℝ) ≤ normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) :=
+  have hricnn : (0 : ℝ) ≤ normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) :=
     normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _
-  have hric' : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) ≤
+  have hric' : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x) ≤
       81 * (C₀ ^ 2 * F.S.scalar t x ^ 2) := by
     simpa only [show (3 : ℝ) ^ 4 = 81 by norm_num] using
       hric.trans (mul_le_mul_of_nonneg_left hricsq
         (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 4))
   rw [hderiv]
   calc |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x +
-          2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x)|
+          2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)|
       ≤ |laplacianAt (I := Topology.Manifold.ThreeSpaceModel) (flowG (I := Topology.Manifold.ThreeSpaceModel) F.S) t (F.S.scalar t) x| +
-          |2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x)| := abs_add_le _ _
+          |2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x 2 (F.S.ricci t x)| := abs_add_le _ _
     _ ≤ 729 * (C₂ * F.S.scalar t x ^ 2) +
         2 * (81 * (C₀ ^ 2 * F.S.scalar t x ^ 2)) := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hricnn)]
@@ -341,18 +341,18 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
   · intro v
     have hgrad := abs_scalarDifferential_le_of_universal h10 kappa F hF ht x v
     have hnn : (0 : ℝ) ≤ F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-        Real.sqrt ((F.S.base.metric t).inner x v v) :=
+        Real.sqrt ((F.S.metric t).inner x v v) :=
       mul_nonneg (mul_nonneg hR.le (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
     calc |scalarDifferential (I := Topology.Manifold.ThreeSpaceModel) F.S t x v|
         ≤ 9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-            Real.sqrt ((F.S.base.metric t).inner x v v) := hgrad
+            Real.sqrt ((F.S.metric t).inner x v v) := hgrad
       _ = 9 * C₁ * (F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-            Real.sqrt ((F.S.base.metric t).inner x v v)) := by ring
+            Real.sqrt ((F.S.metric t).inner x v v)) := by ring
       _ ≤ η * (F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-            Real.sqrt ((F.S.base.metric t).inner x v v)) :=
+            Real.sqrt ((F.S.metric t).inner x v v)) :=
           mul_le_mul_of_nonneg_right hηgrad hnn
       _ = η * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
-            Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
+            Real.sqrt ((F.S.metric t).inner x v v) := by ring
   · exact (ancientKappaThree_toKLim F hF Topology.Manifold.finrank_threeSpace_eq_three).scalar_derivWithin_nonneg htc x
   · rcases lt_or_eq_of_le ht with htneg | rfl
     · have htreg : t ∈ ancientTimeInterval.regular := by
@@ -376,7 +376,7 @@ theorem ancientKappa_scalar_scale_comparison_of_universal {C₀ C₁ C₂ : ℝ}
     ∃ η : ℝ, 1 ≤ η ∧
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ (0 : ℝ),
-          (∀ x y : F.M, riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) x y ≤
+          (∀ x y : F.M, riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x y ≤
               ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x)) →
             4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
               F.S.scalar t y ≤ 4 * F.S.scalar t x) ∧

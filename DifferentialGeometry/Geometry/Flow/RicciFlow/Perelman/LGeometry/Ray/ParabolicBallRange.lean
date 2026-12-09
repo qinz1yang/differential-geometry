@@ -102,21 +102,21 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem unit_lRegularizedCurve_mem_ball
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (x : M) (hreg : Ioo (-1 : ℝ) 0 ⊆ D.regular)
+    [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (x : M) (hreg : Ioo (-1 : ℝ) 0 ⊆ D.regular)
     (h0 : (0 : ℝ) ∈ D.regular)
-    (hcpt : IsCompact {y | riemannianEDistOf (S.base.metric 0) x y ≤ ENNReal.ofReal (1 / 2)})
+    (hcpt : IsCompact {y | riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 2)})
     (hRm : ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y,
-      riemannianEDistOf (S.base.metric 0) x y < ENNReal.ofReal 1 →
+      riemannianEDistOf (S.metric 0) x y < ENNReal.ofReal 1 →
         FlowMetricBall.rmNormSq S t y ≤ 1)
     {b R : ℝ} (hb : 0 < b) (hb2 : b ≤ 1 / 2)
     (hreach : b * Real.sqrt (Real.exp ((Module.finrank ℝ E : ℝ) ^ 2) *
       (Real.exp ((1 + 2 * ((Module.finrank ℝ E : ℝ) ^ 2 *
         unitShiGradientConst (Module.finrank ℝ E)) * b ^ 2 +
           4 * (Module.finrank ℝ E : ℝ) ^ 2 * b) * b) * (4 * R ^ 2 + 1))) < 1 / 8)
-    (Z : TangentSpace I x) (hZ : (S.base.metric 0).inner x Z Z ≤ R ^ 2) :
-    b ∈ lRegularizedDomain S 0 x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
-      riemannianEDistOf (S.base.metric 0) x (lRegularizedCurve S 0 x Z q) <
+    (Z : TangentSpace I x) (hZ : (S.metric 0).inner x Z Z ≤ R ^ 2) :
+    b ∈ lRegularizedDomain S D 0 x Z ∧ ∀ q ∈ Icc (0 : ℝ) b,
+      riemannianEDistOf (S.metric 0) x (lRegularizedCurve S D 0 x Z q) <
         ENNReal.ofReal (1 / 8) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn
@@ -126,8 +126,8 @@ private theorem unit_lRegularizedCurve_mem_ball
     · exact D.regular_subset (hreg ⟨by linarith [ht.1], h⟩)
   have hreg2 : Ioo (-(1 / 2) : ℝ) 0 ⊆ D.regular := fun t ht =>
     hreg ⟨by linarith [ht.1], ht.2⟩
-  have hball1 : ∀ y, riemannianEDistOf (S.base.metric 0) x y ≤ ENNReal.ofReal (1 / 2) →
-      riemannianEDistOf (S.base.metric 0) x y < ENNReal.ofReal 1 := fun y hy =>
+  have hball1 : ∀ y, riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 2) →
+      riemannianEDistOf (S.metric 0) x y < ENNReal.ofReal 1 := fun y hy =>
     hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff one_pos).mpr (by norm_num))
   have hq2 : ∀ q ∈ Icc (0 : ℝ) b, q ^ 2 ≤ 1 / 4 := fun q hq => by
     nlinarith [hq.1, hq.2]
@@ -136,14 +136,14 @@ private theorem unit_lRegularizedCurve_mem_ball
     (fun t ht y hy => by
       rw [one_pow]
       exact hRm t ⟨by linarith [ht.1], ht.2⟩ y (hball1 y hy))
-  have hcpt8 : IsCompact {y | riemannianEDistOf (S.base.metric 0) x y ≤
+  have hcpt8 : IsCompact {y | riemannianEDistOf (S.metric 0) x y ≤
       ENNReal.ofReal (1 / 8)} :=
     hcpt.of_isClosed_subset
-      (Geometry.Metric.isClosed_riemannianClosedBallOf (S.base.metric 0) x (1 / 8))
-      (fun y hy => (show riemannianEDistOf (S.base.metric 0) x y ≤ ENNReal.ofReal (1 / 8)
+      (Geometry.Metric.isClosed_riemannianClosedBallOf (S.metric 0) x (1 / 8))
+      (fun y hy => (show riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 8)
         from hy).trans (ENNReal.ofReal_le_ofReal (by norm_num)))
-  have hsmall : ∀ y, riemannianEDistOf (S.base.metric 0) x y ≤ ENNReal.ofReal (1 / 8) →
-      riemannianEDistOf (S.base.metric 0) x y < ENNReal.ofReal 1 := fun y hy =>
+  have hsmall : ∀ y, riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 8) →
+      riemannianEDistOf (S.metric 0) x y < ENNReal.ofReal 1 := fun y hy =>
     hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff one_pos).mpr (by norm_num))
   have hslab : Icc (0 - b ^ 2) 0 ⊆ D.regular := fun t ht => by
     rcases eq_or_lt_of_le ht.2 with h | h
@@ -151,7 +151,7 @@ private theorem unit_lRegularizedCurve_mem_ball
     · exact hreg ⟨by nlinarith [ht.1], h⟩
   have hn2 : 0 ≤ n ^ 2 := sq_nonneg n
   refine mem_lRegularizedDomain_and_edist_lt_of_local_gradient_ricci_bounds S hS 0 x
-    (S.base.metric 0) (A := Real.exp (n ^ 2)) (G := n ^ 2 * unitShiGradientConst
+    (S.metric 0) (A := Real.exp (n ^ 2)) (G := n ^ 2 * unitShiGradientConst
       (Module.finrank ℝ E)) (K := n ^ 2) hb (by norm_num) (Real.exp_pos _).le
     (mul_nonneg hn2 (unitShiGradientConst_nonneg _)) hn2 hslab hcpt8 ?_ ?_ ?_ hreach Z hZ
   · intro q hq y hy w
@@ -167,8 +167,8 @@ private theorem unit_lRegularizedCurve_mem_ball
     rw [show (0 : ℝ) - (0 - q ^ 2) = q ^ 2 by ring, abs_of_nonneg (sq_nonneg q)]
     nlinarith [hq2 q hq]
   · intro q hq y hy w
-    have hyball : y ∈ riemannianClosedBallOf (S.base.metric 0) x (1 / 2 / 4) := by
-      change riemannianEDistOf (S.base.metric 0) x y ≤ ENNReal.ofReal (1 / 2 / 4)
+    have hyball : y ∈ riemannianClosedBallOf (S.metric 0) x (1 / 2 / 4) := by
+      change riemannianEDistOf (S.metric 0) x y ≤ ENNReal.ofReal (1 / 2 / 4)
       exact hy.trans (ENNReal.ofReal_le_ofReal (by norm_num))
     have htq : (0 : ℝ) - q ^ 2 ∈ Icc ((-(1 / 2) + 0) / 2 : ℝ) 0 :=
       ⟨by linarith [hq2 q hq], by nlinarith [sq_nonneg q]⟩
@@ -177,37 +177,37 @@ private theorem unit_lRegularizedCurve_mem_ball
         unitShiGradientConst (Module.finrank ℝ E) := by
       rw [← curvNormSq_eq]
       exact hbound
-    have hg := scalar_gradient_abs_le_nabla_rm (S.base.metric (0 - q ^ 2)) y w
+    have hg := scalar_gradient_abs_le_nabla_rm (S.metric (0 - q ^ 2)) y w
     calc
       _ ≤ n ^ 2 * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 (0 - q ^ 2) y) *
-          Real.sqrt ((S.base.metric (0 - q ^ 2)).inner y w w) := hg
+          Real.sqrt ((S.metric (0 - q ^ 2)).inner y w w) := hg
       _ ≤ n ^ 2 * unitShiGradientConst (Module.finrank ℝ E) *
-          Real.sqrt ((S.base.metric (0 - q ^ 2)).inner y w w) :=
+          Real.sqrt ((S.metric (0 - q ^ 2)).inner y w w) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnabla hn2)
           (Real.sqrt_nonneg _)
   · intro q hq y hy w
-    have hcurv : Tensor0SBundle.normSq0S (S.base.metric (0 - q ^ 2)) y 4
-        (S.base.rm04 (0 - q ^ 2) y) ≤ 1 :=
+    have hcurv : Tensor0SBundle.normSq0S (S.metric (0 - q ^ 2)) y 4
+        (S.rm04 (0 - q ^ 2) y) ≤ 1 :=
       hRm _ ⟨by linarith [hq2 q hq], by nlinarith [sq_nonneg q]⟩ y (hsmall y hy)
     have hquad := ricci_quadratic_form_bound_of_solution_curvature_bound S y w hcurv
     rw [← metricRicciAt_apply_eq_ricciTensor, Real.sqrt_one, mul_one] at hquad
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using hquad
+    simpa only [SolutionFamily.ricciAt] using hquad
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-        [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D),
-        IsSolutionOn S → ∀ (T r : ℝ) (x : M), 0 < r → Ioo (T - r ^ 2) T ⊆ D.regular →
+        [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn S D → ∀ (T r : ℝ) (x : M), 0 < r → Ioo (T - r ^ 2) T ⊆ D.regular →
         T ∈ D.regular →
-        IsCompact {y | riemannianEDistOf (S.base.metric T) x y ≤ ENNReal.ofReal (r / 2)} →
+        IsCompact {y | riemannianEDistOf (S.metric T) x y ≤ ENNReal.ofReal (r / 2)} →
         (∀ t ∈ Icc (T - r ^ 2) T, ∀ y,
-          riemannianEDistOf (S.base.metric T) x y < ENNReal.ofReal r →
+          riemannianEDistOf (S.metric T) x y < ENNReal.ofReal r →
             r ^ 4 * FlowMetricBall.rmNormSq S t y ≤ 1) →
-        ∀ Z : TangentSpace I x, (S.base.metric T).inner x Z Z ≤ R ^ 2 →
-          σ * r ∈ lRegularizedDomain S T x Z ∧ ∀ s ∈ Icc 0 (σ * r),
-            riemannianEDistOf (S.base.metric T) x (lRegularizedCurve S T x Z s) <
+        ∀ Z : TangentSpace I x, (S.metric T).inner x Z Z ≤ R ^ 2 →
+          σ * r ∈ lRegularizedDomain S D T x Z ∧ ∀ s ∈ Icc 0 (σ * r),
+            riemannianEDistOf (S.metric T) x (lRegularizedCurve S D T x Z s) <
               ENNReal.ofReal (r / 4) := by
   let n : ℝ := (Module.finrank ℝ E : ℝ)
   let A : ℝ := Real.exp (n ^ 2)
@@ -246,13 +246,13 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
   have htime : ∀ s, parabolicTime T (r ^ 2)⁻¹ s = T + s * r ^ 2 := fun s => by
     unfold parabolicTime
     rw [div_inv_eq_mul]
-  have hmetric : ∀ s, (parabolicSolution S T (r ^ 2)⁻¹ hlam hTc).base.metric s =
-      scaleMetric (r ^ 2)⁻¹ hlam (S.base.metric (T + s * r ^ 2)) := fun s => by
+  have hmetric : ∀ s, (parabolicSolution S T (r ^ 2)⁻¹ hlam).metric s =
+      scaleMetric (r ^ 2)⁻¹ hlam (S.metric (T + s * r ^ 2)) := fun s => by
     rw [← htime]
     rfl
   have hedist : ∀ y, riemannianEDistOf
-      ((parabolicSolution S T (r ^ 2)⁻¹ hlam hTc).base.metric 0) x y =
-        ENNReal.ofReal r⁻¹ * riemannianEDistOf (S.base.metric T) x y := fun y => by
+      ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0) x y =
+        ENNReal.ofReal r⁻¹ * riemannianEDistOf (S.metric T) x y := fun y => by
     rw [hmetric, zero_mul, add_zero, edistOf_scale, hsqrt]
   have hregR : Ioo (-1 : ℝ) 0 ⊆ (parabolicInterval D T (r ^ 2)⁻¹ hTc).regular := by
     intro s hs
@@ -263,16 +263,16 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
     change parabolicTime T (r ^ 2)⁻¹ 0 ∈ D.regular
     rw [parabolicTime_zero]
     exact hT
-  have hset : {y | riemannianEDistOf ((parabolicSolution S T (r ^ 2)⁻¹ hlam hTc).base.metric 0)
+  have hset : {y | riemannianEDistOf ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0)
       x y ≤ ENNReal.ofReal (1 / 2)} =
-        {y | riemannianEDistOf (S.base.metric T) x y ≤ ENNReal.ofReal (r / 2)} := by
+        {y | riemannianEDistOf (S.metric T) x y ≤ ENNReal.ofReal (r / 2)} := by
     ext y
     simp only [mem_ofPred_eq]
     rw [hedist, ofReal_inv_mul_le_iff hr, show r * (1 / 2) = r / 2 by ring]
   have hRmR : ∀ t ∈ Icc (-1 : ℝ) 0, ∀ y,
-      riemannianEDistOf ((parabolicSolution S T (r ^ 2)⁻¹ hlam hTc).base.metric 0) x y <
+      riemannianEDistOf ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0) x y <
         ENNReal.ofReal 1 →
-      FlowMetricBall.rmNormSq (parabolicSolution S T (r ^ 2)⁻¹ hlam hTc) t y ≤ 1 := by
+      FlowMetricBall.rmNormSq (parabolicSolution S T (r ^ 2)⁻¹ hlam) t y ≤ 1 := by
     intro t ht y hy
     rw [hedist] at hy
     have hy' := lt_ofReal_mul_of_ofReal_inv_mul_lt hr hy
@@ -281,12 +281,12 @@ theorem exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound (R : ℝ) :
     unfold FlowMetricBall.rmNormSq at h ⊢
     rw [parabolicRmNormSq, inv_inv, htime, show (r ^ 2) ^ 2 = r ^ 4 by ring]
     exact h
-  have hZ' : ((parabolicSolution S T (r ^ 2)⁻¹ hlam hTc).base.metric 0).inner x
+  have hZ' : ((parabolicSolution S T (r ^ 2)⁻¹ hlam).metric 0).inner x
       ((Real.sqrt (r ^ 2)⁻¹)⁻¹ • Z) ((Real.sqrt (r ^ 2)⁻¹)⁻¹ • Z) ≤ R ^ 2 := by
     rw [hmetric, zero_mul, add_zero, scaleMetric_inner_inv_sqrt_smul]
     exact hZ
   obtain ⟨hdom, hball⟩ := unit_lRegularizedCurve_mem_ball
-    (parabolicSolution S T (r ^ 2)⁻¹ hlam hTc)
+    (parabolicSolution S T (r ^ 2)⁻¹ hlam)
     (parabolicSolution_isSolutionOn S hS T _ hlam hTc) x hregR h0R (hset ▸ hcpt) hRmR hσ hσB
     hreach _ hZ'
   have hdomEq := lRegularizedDomain_parabolic S T (r ^ 2)⁻¹ hlam hTc T x Z

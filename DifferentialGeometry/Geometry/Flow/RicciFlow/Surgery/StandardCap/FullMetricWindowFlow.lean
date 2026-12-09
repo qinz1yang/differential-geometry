@@ -92,23 +92,23 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Φ := F ∘ (w b).window
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-    ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := ModelGRet) Δ),
-      IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
-      ∃ L : SolutionOn (I := 𝓡 3) (M := standardCapWindow D) Δ,
-        IsSolutionOn L ∧ L.base.metric 0 = (w b).windowMetric ∧
+    ∀ (Δ : RealTimeInterval) (S : SolutionFamily (I := 𝓡 3) (M := ModelGRet)),
+      IsSolutionOn S Δ → S.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
+      ∃ L : SolutionFamily (I := 𝓡 3) (M := standardCapWindow D),
+        IsSolutionOn L Δ ∧ L.metric 0 = (w b).windowMetric ∧
         (∀ t (x : standardCapWindow D) (v z : TangentSpace (𝓡 3) x),
-          (L.base.metric t).inner x v z = (S.base.metric t).inner (Φ x)
+          (L.metric t).inner x v z = (S.metric t).inner (Φ x)
             (mfderiv (𝓡 3) (𝓡 3) Φ x v) (mfderiv (𝓡 3) (𝓡 3) Φ x z)) ∧
         (∀ J : Set ℝ,
           (∀ (p : ModelGRet) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × ModelGRet =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) p q.2 i j)
+                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric q.1) p q.2 i j)
               (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) →
           ∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
               (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
@@ -130,7 +130,7 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
   refine ⟨L, hS.localPullback Φ hΦ, ?_, ?_, ?_⟩
   · apply SmoothRiemannianMetric.ext_inner
     intro x v z
-    change (localPullMetric (S.base.metric 0) Φ hΦ).inner x v z = _
+    change (localPullMetric (S.metric 0) Φ hΦ).inner x v z = _
     rw [localPullMetric_inner, hstart, scaleMetric_inner, (w b).window_inner]
     have hcomp := metric_inner_comp_of_isometry (w b).data.outMetric gRet F
       (contMDiff_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
@@ -139,7 +139,7 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
       (w b).window (w b).window_smooth.contMDiff x v z
     exact congrArg (fun a => Q * a) hcomp
   · intro t x v z
-    exact localPullMetric_inner (S.base.metric t) Φ hΦ x v z
+    exact localPullMetric_inner (S.metric t) Φ hΦ x v z
   · intro J hgram p i j
     exact S.localPullback_chartGramMatrix_joint_contMDiffOn Φ hΦ J hgram p i j
 

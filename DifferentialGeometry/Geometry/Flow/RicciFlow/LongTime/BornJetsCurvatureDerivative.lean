@@ -284,7 +284,7 @@ theorem exists_uniform_curvatureDerivativeBound_of_bornPatch (P : OrientedThreeS
     have hfxs : f ja xU = Bs.point (H.activeStage us) le_rfl (H.activeStage_mono hust) :=
       hpt xU Bs ja
     have htus : H.time (H.activeStage us) = us := hes2 ▸ hes1
-    have hSu : Sf.base.metric us =
+    have hSu : Sf.metric us =
         localPullMetric (H.stageMetric (H.activeStage us) us) (f ja) (hf ja) :=
       hmetric ja us ⟨le_rfl, hust⟩ (H.activeStage_mem us)
     have hcarS : Icc (us : ℝ) t ⊆ (RealTimeInterval.closed us.val t.val hust).carrier :=
@@ -309,15 +309,15 @@ theorem exists_uniform_curvatureDerivativeBound_of_bornPatch (P : OrientedThreeS
         _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * θ1) :=
           mul_le_mul_of_nonneg_left h1 (sq_nonneg _)
         _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1 := (mul_assoc _ _ _).symm
-    have hdt : riemannianEDistOf (Sf.base.metric t) pU xU < ENNReal.ofReal ρ := by
+    have hdt : riemannianEDistOf (Sf.metric t) pU xU < ENNReal.ofReal ρ := by
       rw [hterm]
       exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset gt U
         pU xU (fun x hx => hUmem x hx) hxs
-    have hdus : riemannianEDistOf (Sf.base.metric us) xU pU ≤ ENNReal.ofReal (L0 * ρ) := by
-      calc riemannianEDistOf (Sf.base.metric us) xU pU
+    have hdus : riemannianEDistOf (Sf.metric us) xU pU ≤ ENNReal.ofReal (L0 * ρ) := by
+      calc riemannianEDistOf (Sf.metric us) xU pU
           ≤ ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
               Real.sqrt ((K * Q) ^ 2) * |(us : ℝ) - t|)) *
-            riemannianEDistOf (Sf.base.metric t) xU pU := hcmp
+            riemannianEDistOf (Sf.metric t) xU pU := hcmp
         _ ≤ ENNReal.ofReal L0 * ENNReal.ofReal ρ := by
             refine mul_le_mul' (ENNReal.ofReal_le_ofReal hexp) ?_
             rw [riemannianEDistOf_comm]
@@ -336,23 +336,23 @@ theorem exists_uniform_curvatureDerivativeBound_of_bornPatch (P : OrientedThreeS
       change L0 * (ρ0 / Real.sqrt Q) + R0 / Real.sqrt Q ≤ _
       exact add_le_add le_rfl h1
     have hinit : ∀ j, 1 ≤ j → j ≤ k → ∀ x : U,
-        riemannianEDistOf (Sf.base.metric us) pU x ≤ ENNReal.ofReal (R0 / Real.sqrt Q) →
+        riemannianEDistOf (Sf.metric us) pU x ≤ ENNReal.ofReal (R0 / Real.sqrt Q) →
         curvDerivNormSq j (H.stageMetric (H.activeStage us) us)
           (f ⟨H.activeStage us, le_rfl, H.activeStage_mono hust⟩ x) ≤ A j * Q ^ (2 + j) := by
       intro j _ hjk x hx
-      have hdS : riemannianEDistOf (Sf.base.metric us) xU x ≤
+      have hdS : riemannianEDistOf (Sf.metric us) xU x ≤
           ENNReal.ofReal (L0 * ρ + R0 / Real.sqrt Q) := by
-        calc riemannianEDistOf (Sf.base.metric us) xU x
-            ≤ riemannianEDistOf (Sf.base.metric us) xU pU +
-                riemannianEDistOf (Sf.base.metric us) pU x :=
+        calc riemannianEDistOf (Sf.metric us) xU x
+            ≤ riemannianEDistOf (Sf.metric us) xU pU +
+                riemannianEDistOf (Sf.metric us) pU x :=
               riemannianEDistOf_triangle _ _ _ _
           _ ≤ ENNReal.ofReal (L0 * ρ) + ENNReal.ofReal (R0 / Real.sqrt Q) := add_le_add hdus hx
           _ = ENNReal.ofReal (L0 * ρ + R0 / Real.sqrt Q) :=
               (ENNReal.ofReal_add (mul_nonneg (zero_lt_one.trans_le hL0).le hρ.le)
                 (div_nonneg hR0.le hsQ.le)).symm
       have hpull : riemannianEDistOf (H.stageMetric (H.activeStage us) us) (f ja xU) (f ja x) ≤
-          riemannianEDistOf (Sf.base.metric us) xU x := by
-        have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph (Sf.base.metric us)
+          riemannianEDistOf (Sf.metric us) xU x := by
+        have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph (Sf.metric us)
           (H.stageMetric (H.activeStage us) us) (f ja) (hf ja) one_pos
           (fun z v => by rw [hSu, localPullMetric_inner, one_mul]) xU x
         simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using h
@@ -375,7 +375,7 @@ theorem exists_uniform_curvatureDerivativeBound_of_bornPatch (P : OrientedThreeS
       rw [htus] at hj
       exact hj.trans (hscale_pow j)
     have hRm' : ∀ v ∈ Icc us.val t.val, ∀ x : U,
-        normSq0S (Sf.base.metric v) x 4 (Sf.base.rm04 v x) ≤ K ^ 2 * Q ^ 2 :=
+        normSq0S (Sf.metric v) x 4 (Sf.rm04 v x) ≤ K ^ 2 * Q ^ 2 :=
       fun v hv x => (hRm v hv x).trans_eq (mul_pow K Q 2)
     let Rbig : ℝ≥0 := (ρ / 2).toNNReal
     have hballR : {x | riemannianEDistOf gt pU.val x ≤ (Rbig : ℝ≥0∞)} ⊆ U := by

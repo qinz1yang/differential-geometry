@@ -111,12 +111,12 @@ private theorem exists_mapsTo_initial_interval
 
 private theorem closedSolution_metric_eq_localPull
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c t : ℝ} (hcs : c ≤ s) (ht : t < s) :
-    (L.closedSolution W hcs).base.metric t =
-      localPullMetric (G.flow.base.metric t) (fun z : W => z.val.val)
+    {t : ℝ} (ht : t < s) :
+    (L.closedSolution W).metric t =
+      localPullMetric (G.flow.metric t) (fun z : W => z.val.val)
         (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
           (isLocalDiffeomorph_subtype_val (I := ThreeModel) W)) := by
-  rw [L.closedSolution_before W hcs ht,
+  rw [L.closedSolution_before W ht,
     ← localPullMetric_subtype_val, ← localPullMetric_subtype_val,
     localPullMetric_comp]
   rfl
@@ -142,16 +142,16 @@ theorem TerminalLimitMetric.exists_absolutelyContinuous_closedSolution_collar
         Manifold.absolutelyContinuousOnInterval ThreeModel η u d ∧
         EqOn (fun r => (η r).val.val) α (Icc u d) ∧
         a ≤ T - d ^ 2 ∧
-        IsSolutionOn (L.closedSolution W hds.le) ∧
+        IsSolutionOn (L.closedSolution W) (RealTimeInterval.closed _ _ hds.le) ∧
         (∀ r ∈ Icc u d, T - r ^ 2 ∈ (RealTimeInterval.closed (T - d ^ 2) s hds.le).carrier) ∧
-        (lRegularizedLagrangian (L.closedSolution W hds.le) T η =ᵐ[volume.restrict (Icc u d)]
+        (lRegularizedLagrangian (L.closedSolution W) T η =ᵐ[volume.restrict (Icc u d)]
           lRegularizedLagrangian G.flow T α) ∧
-        lRegularizedAction (L.closedSolution W hds.le) T η u d =
+        lRegularizedAction (L.closedSolution W) T η u d =
           lRegularizedAction G.flow T α u d ∧
-        (IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W hds.le) T η) volume u d ↔
+        (IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W) T η) volume u d ↔
           IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u d) ∧
         (IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u v →
-          IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W hds.le) T η) volume u d) := by
+          IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W) T η) volume u d) := by
   obtain ⟨d, hd, hmaps⟩ := exists_mapsTo_initial_interval huv
     (by simpa only [uIcc_of_le huv.le] using hα.1) G.terminalRegularOpen hterminal
   have hd0 : 0 < d := hu.trans_lt hd.1
@@ -173,7 +173,7 @@ theorem TerminalLimitMetric.exists_absolutelyContinuous_closedSolution_collar
   let : IsManifold ThreeModel 1 W := IsManifold.of_le (n := ∞) (by decide)
   have hdiff := Manifold.absolutelyContinuousOnInterval_ae_mdifferentiableAt hη
   rw [uIcc_of_le hd.1.le, ← restrict_Ioo_eq_restrict_Icc] at hdiff
-  have hlag : lRegularizedLagrangian (L.closedSolution W hds.le) T η =ᵐ[volume.restrict (Icc u d)]
+  have hlag : lRegularizedLagrangian (L.closedSolution W) T η =ᵐ[volume.restrict (Icc u d)]
       lRegularizedLagrangian G.flow T α := by
     rw [← restrict_Ioo_eq_restrict_Icc]
     filter_upwards [hdiff, ae_restrict_mem measurableSet_Ioo] with r hdr hr
@@ -182,19 +182,19 @@ theorem TerminalLimitMetric.exists_absolutelyContinuous_closedSolution_collar
     let p : W → P.Carrier := fun z => z.val.val
     let hp := isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
       (isLocalDiffeomorph_subtype_val (I := ThreeModel) W)
-    have hm : (L.closedSolution W hds.le).base.metric (T - r ^ 2) =
-        (G.flow.localPullback p hp).base.metric (T - r ^ 2) :=
-      closedSolution_metric_eq_localPull L W hds.le htr
+    have hm : (L.closedSolution W).metric (T - r ^ 2) =
+        (G.flow.localPullback p hp).metric (T - r ^ 2) :=
+      closedSolution_metric_eq_localPull L W htr
     calc
       _ = lRegularizedLagrangian (G.flow.localPullback p hp) T η r := by
-        unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+        unfold lRegularizedLagrangian SolutionFamily.scalar
         rw [hm]
       _ = lRegularizedLagrangian G.flow T (p ∘ η) r :=
         lRegularizedLagrangian_localPullback G.flow p hp T hdr
       _ = _ := lagrangian_eq_of_eventuallyEq T (by
         filter_upwards [Ioo_mem_nhds hr.1 hr.2] with x hx
         exact hproj ⟨hx.1.le, hx.2.le⟩)
-  have hlag' : lRegularizedLagrangian (L.closedSolution W hds.le) T η =ᵐ[volume.restrict (Ι u d)]
+  have hlag' : lRegularizedLagrangian (L.closedSolution W) T η =ᵐ[volume.restrict (Ι u d)]
       lRegularizedLagrangian G.flow T α := by
     rw [uIoc_of_le hd.1.le]
     exact ae_mono (Measure.restrict_mono_set volume Ioc_subset_Icc_self) hlag
@@ -239,7 +239,7 @@ theorem TerminalLimitMetric.exists_contMDiff_action_lt_of_terminal_curve
   obtain ⟨d, hd, hds, η, hη, hproj, had, hS, hclock, _, haction, _, hηint⟩ :=
     L.exists_absolutelyContinuous_closedSolution_collar hu huv hTu ha hα hterminal
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hds.le
+  let S := L.closedSolution W
   let p : W → P.Carrier := fun z => z.val.val
   have hp : IsLocalDiffeomorph ThreeModel ThreeModel ∞ p :=
     isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
@@ -284,13 +284,13 @@ theorem TerminalLimitMetric.exists_contMDiff_action_lt_of_terminal_curve
     intro r hr
     rw [uIoo_of_le hd.1.le] at hr
     have htr : T - r ^ 2 < s := by nlinarith [sq_lt_sq₀ hu (hu.trans hr.1.le) |>.2 hr.1]
-    have hm : S.base.metric (T - r ^ 2) = localPullMetric (G.flow.base.metric (T - r ^ 2)) p hp := by
+    have hm : S.metric (T - r ^ 2) = localPullMetric (G.flow.metric (T - r ^ 2)) p hp := by
       dsimp only [S]
-      rw [L.closedSolution_before W hds.le htr, ← localPullMetric_subtype_val,
+      rw [L.closedSolution_before W htr, ← localPullMetric_subtype_val,
         ← localPullMetric_subtype_val, localPullMetric_comp]
       rfl
     have hh : lRegularizedLagrangian S T η₁ r = lRegularizedLagrangian (G.flow.localPullback p hp) T η₁ r := by
-      unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+      unfold lRegularizedLagrangian SolutionFamily.scalar
       rw [hm]
       rfl
     exact hh.trans (lRegularizedLagrangian_localPullback G.flow p hp T (hη₁.mdifferentiable one_ne_zero r))
@@ -363,13 +363,13 @@ theorem TerminalLimitMetric.exists_lRegularizedMinC1_of_compact_action_sublevel
     (hstart : α₀ u = x) (hend : α₀ v = y)
     (Q : Set W) (hQ : IsCompact Q)
     (hconf : ∀ α : ℝ → W, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α → α u = x → α v = y →
-      lRegularizedAction (L.closedSolution W hcs.le) T α u v ≤
-        lRegularizedAction (L.closedSolution W hcs.le) T α₀ u v → MapsTo α (Icc u v) Q) :
+      lRegularizedAction (L.closedSolution W) T α u v ≤
+        lRegularizedAction (L.closedSolution W) T α₀ u v → MapsTo α (Icc u v) Q) :
     ∃ η : ℝ → W, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧ η u = x ∧ η v = y ∧
       MapsTo η (Icc u v) Q ∧
       ∀ δ : ℝ → W, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 δ → δ u = x → δ v = y →
-        lRegularizedAction (L.closedSolution W hcs.le) T η u v ≤
-          lRegularizedAction (L.closedSolution W hcs.le) T δ u v := by
+        lRegularizedAction (L.closedSolution W) T η u v ≤
+          lRegularizedAction (L.closedSolution W) T δ u v := by
   let : SigmaCompactSpace G.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -377,7 +377,7 @@ theorem TerminalLimitMetric.exists_lRegularizedMinC1_of_compact_action_sublevel
     isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
   exact exists_lRegularizedMinC1_of_compact_action_sublevel_of_spatial_derivatives
-    (L.closedSolution W hcs.le) (L.closedSolution_isSolutionOn W hac hcs) T huv
+    (L.closedSolution W) (L.closedSolution_isSolutionOn W hac hcs) T huv
     (Icc c s) Subset.rfl hclock hregular
     (L.closedSolution_chartGram_spatial_fderiv_continuousOn W hac hcs)
     (L.closedSolution_scalarOnE_spatial_fderiv_continuousOn W hac hcs)
@@ -414,15 +414,15 @@ private theorem TerminalLimitMetric.exists_uniform_terminal_compact_metric_buffe
       ((Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀) ⊆ interior K ∧
       ∃ μ r d : ℝ, 0 < μ ∧ 0 < r ∧ 0 < d ∧ r₀ + d ≤ vmax ∧
         (∀ x ∈ (Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀,
-          ∀ y ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.base.metric a) x y) ∧
+          ∀ y ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.metric a) x y) ∧
         ∀ v ∈ Ioc r₀ (r₀ + d), ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-          μ * (G.flow.base.metric a).inner z w w ≤ (G.flow.base.metric (T - v ^ 2)).inner z w w := by
+          μ * (G.flow.metric a).inner z w w ≤ (G.flow.metric (T - v ^ 2)).inner z w w := by
   let C₀ := (Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀
   have hC₀ : IsCompact C₀ := hK₀.image continuous_subtype_val
   let _ : LocallyCompactSpace P.Carrier := Manifold.locallyCompact_of_finiteDimensional (M := P.Carrier) ThreeModel
   obtain ⟨K, hK, hinside, hKreg⟩ := exists_compact_between hC₀ G.terminalRegularOpen.isOpen
     (by rintro _ ⟨x, _, rfl⟩; exact x.property)
-  obtain ⟨r, hr, hfront⟩ := exists_pos_frontier_distance_of_compact (G.flow.base.metric a) C₀ K hC₀ hinside
+  obtain ⟨r, hr, hfront⟩ := exists_pos_frontier_distance_of_compact (G.flow.metric a) C₀ K hC₀ hinside
   let b := (r₀ + vmax) / 2
   have hrb : r₀ < b := by dsimp [b]; linarith
   have hbmax : b < vmax := by dsimp [b]; linarith
@@ -436,7 +436,7 @@ private theorem TerminalLimitMetric.exists_uniform_terminal_compact_metric_buffe
     dsimp [c]
     linarith
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hcs.le
+  let S := L.closedSolution W
   let f : W → P.Carrier := fun z => z.val.val
   have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
     isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val G.terminalRegularOpen) (isLocalDiffeomorph_subtype_val W)
@@ -445,12 +445,12 @@ private theorem TerminalLimitMetric.exists_uniform_terminal_compact_metric_buffe
   have hKrange : K ⊆ range f := by
     intro z hz
     exact ⟨⟨⟨z, hKreg hz⟩, mem_univ _⟩, rfl⟩
-  have hmetric : ∀ t ∈ Ico c s, S.base.metric t = localPullMetric (G.flow.base.metric t) f hf := by
+  have hmetric : ∀ t ∈ Ico c s, S.metric t = localPullMetric (G.flow.metric t) f hf := by
     intro t ht
-    exact closedSolution_metric_eq_localPull L W hcs.le ht.2
+    exact closedSolution_metric_eq_localPull L W ht.2
   obtain ⟨μ, hμ, hbound⟩ := hS.smoothMetric.metric_lower_on_compact_of_localPullMetric
-    G.flow.base.metric f hf hinj isCompact_Icc Subset.rfl Ico_subset_Icc_self hK hKrange
-      (G.flow.base.metric a) hmetric
+    G.flow.metric f hf hinj isCompact_Icc Subset.rfl Ico_subset_Icc_self hK hKrange
+      (G.flow.metric a) hmetric
   refine ⟨K, hK, hKreg, hinside, μ, r, b - r₀, hμ, hr, sub_pos.mpr hrb,
     by linarith, hfront, ?_⟩
   intro v hv z hz w
@@ -472,7 +472,7 @@ theorem TerminalLimitMetric.exists_uniform_initial_interval_mapsTo_compact_of_ac
       ((Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀) ⊆ interior K ∧
       ∃ r δ : ℝ, 0 < r ∧ 0 < δ ∧ r₀ + δ ≤ vmax ∧
         (∀ p ∈ (Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀,
-          ∀ q ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.base.metric a) p q) ∧
+          ∀ q ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.metric a) p q) ∧
         ∀ (b : ℝ), r₀ < b → b ≤ vmax → ∀ α : ℝ → P.Carrier,
           ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 α (Icc r₀ b) →
           α r₀ ∈ (Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀ →
@@ -513,7 +513,7 @@ theorem TerminalLimitMetric.exists_uniform_initial_interval_mapsTo_compact_of_ac
     exact Icc_subset_Icc le_rfl heb)
   by_contra hnot
   have hlower := lRegularizedAction_ge_of_leaves_closed_set G.flow T α hr₀ hemax hμ.le hB hr.le
-    (G.flow.base.metric a) hK.isClosed (hα.mono (Icc_subset_Icc le_rfl heb)) (hinside hstart)
+    (G.flow.metric a) hK.isClosed (hα.mono (Icc_subset_Icc le_rfl heb)) (hinside hstart)
     (fun q hq hqK => hmetric q ⟨hq.1, by linarith [hq.2, heδ, hδd]⟩ (α q) hqK (lVelocity α q))
     (fun q hq => hfloor q ⟨hq.1, hq.2.trans_le heb⟩) hintPrefix (hfront (α r₀) hstart) hnot
   have hquot : μ * r ^ 2 / (2 * (e - r₀)) ≤ A + 2 * B * vmax ^ 2 * (b - r₀) := by linarith
@@ -561,7 +561,7 @@ theorem TerminalLimitMetric.exists_uniform_curveEnergy_bound_of_action_le
     dsimp only [c]
     linarith
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hcs.le
+  let S := L.closedSolution W
   let f : W → P.Carrier := fun z => z.val.val
   have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
     isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val G.terminalRegularOpen) (isLocalDiffeomorph_subtype_val W)
@@ -570,10 +570,10 @@ theorem TerminalLimitMetric.exists_uniform_curveEnergy_bound_of_action_le
   have hKrange : K ⊆ range f := by
     intro z hz
     exact ⟨⟨⟨z, hKreg hz⟩, mem_univ _⟩, rfl⟩
-  have hmetric : ∀ t ∈ Ico c s, S.base.metric t = localPullMetric (G.flow.base.metric t) f hf :=
-    fun t ht => closedSolution_metric_eq_localPull L W hcs.le ht.2
+  have hmetric : ∀ t ∈ Ico c s, S.metric t = localPullMetric (G.flow.metric t) f hf :=
+    fun t ht => closedSolution_metric_eq_localPull L W ht.2
   obtain ⟨μ₀, hμ₀, hnear⟩ := hS.smoothMetric.metric_lower_on_compact_of_localPullMetric
-    G.flow.base.metric f hf hinj isCompact_Icc Subset.rfl Ico_subset_Icc_self hK hKrange g hmetric
+    G.flow.metric f hf hinj isCompact_Icc Subset.rfl Ico_subset_Icc_self hK hKrange g hmetric
   obtain ⟨μ₁, hμ₁, hearly⟩ := G.equation.smoothMetric.metric_lower_on_compact_time
     (show IsCompact (Icc a c) from isCompact_Icc)
     (fun t ht => show t ∈ (RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1, ht.2.trans_lt hcs⟩)
@@ -586,7 +586,7 @@ theorem TerminalLimitMetric.exists_uniform_curveEnergy_bound_of_action_le
   have hstay := htrap b hrb hbmax α hα hstart hint hact
   have hcompare : ∀ q ∈ Ioo r₀ b,
       μ * g.inner (α q) (lVelocity α q) (lVelocity α q) ≤
-        (G.flow.base.metric (T - q ^ 2)).inner (α q) (lVelocity α q) (lVelocity α q) := by
+        (G.flow.metric (T - q ^ 2)).inner (α q) (lVelocity α q) (lVelocity α q) := by
     intro q hq
     have hq0 : 0 ≤ q := hr₀.trans hq.1.le
     have htime : T - q ^ 2 ∈ Ico a s := by
@@ -642,10 +642,10 @@ theorem TerminalLimitMetric.exists_tendsto_subseq_of_action_le
       γ ⟨r₀, le_rfl, hrb.le⟩ ∈ (Subtype.val : G.terminalRegularOpen → P.Carrier) '' K₀ := by
   let : _root_.TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace ThreeModel P.Carrier
   let : MetricSpace P.Carrier := _root_.TopologicalSpace.metrizableSpaceMetric P.Carrier
-  obtain ⟨C, _, hC⟩ := L.exists_uniform_curveEnergy_bound_of_action_le K₀ hK₀ (G.flow.base.metric a)
+  obtain ⟨C, _, hC⟩ := L.exists_uniform_curveEnergy_bound_of_action_le K₀ hK₀ (G.flow.metric a)
     hr₀ hrb hterminal hpast hB hscalar
   obtain ⟨φ, γ, hφ, hconv⟩ := exists_strictMono_tendstoUniformly_of_curveEnergy_le
-    (G.flow.base.metric a) r₀ b C α hα
+    (G.flow.metric a) r₀ b C α hα
     (fun n => hC b hrb le_rfl (α n) (hα n) (hstart n) (hint n) (hact n))
     univ isCompact_univ (fun _ _ => mem_univ _)
   refine ⟨φ, γ, hφ, ContinuousMap.tendsto_iff_tendstoUniformly.mpr hconv, ?_⟩
@@ -668,10 +668,10 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 private theorem TerminalLimitMetric.lagrangian_closedSolution_eq_of_projection
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T r₀ d : ℝ} (hcs : c ≤ s) (hr₀ : 0 ≤ r₀)
+    {T r₀ d : ℝ} (hr₀ : 0 ≤ r₀)
     (hterminal : T - r₀ ^ 2 = s) (β : ℝ → W) (α : ℝ → P.Carrier)
     (hproj : EqOn (fun r => (β r).val.val) α (Icc r₀ d)) :
-    EqOn (lRegularizedLagrangian (L.closedSolution W hcs) T β)
+    EqOn (lRegularizedLagrangian (L.closedSolution W) T β)
       (lRegularizedLagrangian G.flow T α) (Ioo r₀ d) := by
   intro r hr
   have hrpos : 0 ≤ r := hr₀.trans hr.1.le
@@ -684,9 +684,9 @@ private theorem TerminalLimitMetric.lagrangian_closedSolution_eq_of_projection
   let p : W → P.Carrier := fun z => z.val.val
   let hp := isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
     (isLocalDiffeomorph_subtype_val (I := ThreeModel) W)
-  have hm : (L.closedSolution W hcs).base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) p hp :=
-    closedSolution_metric_eq_localPull L W hcs htr
+  have hm : (L.closedSolution W).metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) p hp :=
+    closedSolution_metric_eq_localPull L W htr
   have hvel : lVelocity (I := ThreeModel) (p ∘ β) r = lVelocity (I := ThreeModel) β r := by
     have h1 := DifferentialGeometry.Topology.mfderiv_subtypeVal_comp
       (I := 𝓘(ℝ, ℝ)) (J := ThreeModel) G.terminalRegularOpen (fun q => (β q).val) r
@@ -703,36 +703,36 @@ private theorem TerminalLimitMetric.lagrangian_closedSolution_eq_of_projection
     rw [← hvel]
     exact congrArg (fun D => D (1 : ℝ)) (hlocal.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
   have hpoint : p (β r) = α r := hlocal.self_of_nhds
-  have hkin : (G.flow.base.metric (T - r ^ 2)).inner (p (β r))
+  have hkin : (G.flow.metric (T - r ^ 2)).inner (p (β r))
       (lVelocity (I := ThreeModel) β r) (lVelocity (I := ThreeModel) β r) =
-      (G.flow.base.metric (T - r ^ 2)).inner (α r)
+      (G.flow.metric (T - r ^ 2)).inner (α r)
         (lVelocity (I := ThreeModel) α r) (lVelocity (I := ThreeModel) α r) := by
-    exact (congrArg (fun z : P.Carrier => (G.flow.base.metric (T - r ^ 2)).inner z
+    exact (congrArg (fun z : P.Carrier => (G.flow.metric (T - r ^ 2)).inner z
       (lVelocity (I := ThreeModel) β r : ThreeSpace) (lVelocity (I := ThreeModel) β r : ThreeSpace)) hpoint).trans
-      (congrArg (fun v : ThreeSpace => (G.flow.base.metric (T - r ^ 2)).inner (α r) v v) hvelα)
-  simp only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar, hm,
+      (congrArg (fun v : ThreeSpace => (G.flow.metric (T - r ^ 2)).inner (α r) v v) hvelα)
+  simp only [lRegularizedLagrangian, SolutionFamily.scalar, hm,
     metricScalarAt_localPull, localPullMetric_inner, hpder]
   exact congrArg₂ (· + ·) (congrArg ((1 / 2 : ℝ) * ·) hkin)
-    (congrArg (fun z => 2 * r ^ 2 * metricScalarAt (G.flow.base.metric (T - r ^ 2)) z) hpoint)
+    (congrArg (fun z => 2 * r ^ 2 * metricScalarAt (G.flow.metric (T - r ^ 2)) z) hpoint)
 
 private theorem TerminalLimitMetric.action_closedSolution_eq_of_projection
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T r₀ d : ℝ} (hcs : c ≤ s) (hr₀ : 0 ≤ r₀) (hrd : r₀ ≤ d)
+    {T r₀ d : ℝ} (hr₀ : 0 ≤ r₀) (hrd : r₀ ≤ d)
     (hterminal : T - r₀ ^ 2 = s) (β : ℝ → W) (α : ℝ → P.Carrier)
     (hproj : EqOn (fun r => (β r).val.val) α (Icc r₀ d)) :
-    lRegularizedAction (L.closedSolution W hcs) T β r₀ d = lRegularizedAction G.flow T α r₀ d := by
+    lRegularizedAction (L.closedSolution W) T β r₀ d = lRegularizedAction G.flow T α r₀ d := by
   exact intervalIntegral.integral_congr_uIoo (by
-    simpa only [uIoo_of_le hrd] using L.lagrangian_closedSolution_eq_of_projection W hcs hr₀ hterminal β α hproj)
+    simpa only [uIoo_of_le hrd] using L.lagrangian_closedSolution_eq_of_projection W hr₀ hterminal β α hproj)
 
 private theorem TerminalLimitMetric.intervalIntegrable_closedSolution_iff_of_projection
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T r₀ d : ℝ} (hcs : c ≤ s) (hr₀ : 0 ≤ r₀) (hrd : r₀ ≤ d)
+    {T r₀ d : ℝ} (hr₀ : 0 ≤ r₀) (hrd : r₀ ≤ d)
     (hterminal : T - r₀ ^ 2 = s) (β : ℝ → W) (α : ℝ → P.Carrier)
     (hproj : EqOn (fun r => (β r).val.val) α (Icc r₀ d)) :
-    IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W hcs) T β) volume r₀ d ↔
+    IntervalIntegrable (lRegularizedLagrangian (L.closedSolution W) T β) volume r₀ d ↔
       IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume r₀ d := by
   exact intervalIntegrable_congr_uIoo (by
-    simpa only [uIoo_of_le hrd] using L.lagrangian_closedSolution_eq_of_projection W hcs hr₀ hterminal β α hproj)
+    simpa only [uIoo_of_le hrd] using L.lagrangian_closedSolution_eq_of_projection W hr₀ hterminal β α hproj)
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -747,7 +747,7 @@ theorem TerminalLimitMetric.exists_initial_lift_chartH1_action_le_liminf
     (γ : C(Icc r₀ d, P.Carrier))
     (hconv : Tendsto (fun n => (⟨fun r : Icc r₀ d => α n r.val,
       (hα n).continuousOn.domRestrict⟩ : C(Icc r₀ d, P.Carrier))) atTop (𝓝 γ)) :
-    ∃ hds : T - d ^ 2 < s,
+    T - d ^ 2 < s ∧
       let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤;
       ∃ β : ℝ → W, Continuous β ∧ EqOn (fun r => (β r).val.val) (IccExtend hrd.le γ) (Icc r₀ d) ∧
         MapsTo (fun r => (β r).val.val) (Icc r₀ d) K ∧
@@ -759,7 +759,7 @@ theorem TerminalLimitMetric.exists_initial_lift_chartH1_action_le_liminf
             (fun r => extChartAt ThreeModel (p i) (β (t i.castSucc + r)))
             (Icc (0 : ℝ) (partitionIntervalLength t i))) ∧
           IntervalIntegrable (lRegularizedLagrangian G.flow T (IccExtend hrd.le γ)) volume r₀ d ∧
-          lRegularizedAction (L.closedSolution W hds.le) T β r₀ d = lRegularizedAction G.flow T (IccExtend hrd.le γ) r₀ d ∧
+          lRegularizedAction (L.closedSolution W) T β r₀ d = lRegularizedAction G.flow T (IccExtend hrd.le γ) r₀ d ∧
           ∃ χ : ℕ → ℕ, StrictMono χ ∧
             lRegularizedAction G.flow T (IccExtend hrd.le γ) r₀ d ≤
               liminf (fun n => lRegularizedAction G.flow T (α (χ n)) r₀ d) atTop := by
@@ -801,23 +801,23 @@ theorem TerminalLimitMetric.exists_initial_lift_chartH1_action_le_liminf
     filter_upwards [hconv₀ V₀ hV₀] with n hn
     intro r
     exact hsub (hn r)
-  let S := L.closedSolution W hds.le
+  let S := L.closedSolution W
   have hS := L.closedSolution_isSolutionOn W hpast hds
   have hclock (r : ℝ) (hr : r ∈ Icc r₀ d) : T - r ^ 2 ∈ (RealTimeInterval.closed (T - d ^ 2) s hds.le).carrier := by
     have hlo := pow_le_pow_left₀ hr₀ hr.1 2
     have hhi := pow_le_pow_left₀ (hr₀.trans hr.1) hr.2 2
     exact ⟨sub_le_sub_left hhi T, by linarith⟩
   have haction (n : ℕ) : lRegularizedAction S T (β n) r₀ d = lRegularizedAction G.flow T (α n) r₀ d :=
-    L.action_closedSolution_eq_of_projection W hds.le hr₀ hrd.le hterminal (β n) (α n) (hprojβ n)
+    L.action_closedSolution_eq_of_projection W hr₀ hrd.le hterminal (β n) (α n) (hprojβ n)
   obtain ⟨m, t, p, v, hmono, hzero, hend, hsrc, hrep, hint, χ, hχ, hlsc⟩ :=
     exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
       S hS.smoothMetric ⟨hS.scalarCont⟩ T r₀ d A hrd.le β hβ Q hQ
       (fun n r hr => hβQ n hr) (fun n => (haction n).trans_le (hact n)) γW hconvW hclock
-  have hactγ := L.action_closedSolution_eq_of_projection W hds.le hr₀ hrd.le hterminal γW (IccExtend hrd.le γ) hprojγ
-  have hintγ := (L.intervalIntegrable_closedSolution_iff_of_projection W hds.le hr₀ hrd.le hterminal γW (IccExtend hrd.le γ) hprojγ).mp hint
+  have hactγ := L.action_closedSolution_eq_of_projection W hr₀ hrd.le hterminal γW (IccExtend hrd.le γ) hprojγ
+  have hintγ := (L.intervalIntegrable_closedSolution_iff_of_projection W hr₀ hrd.le hterminal γW (IccExtend hrd.le γ) hprojγ).mp hint
   refine ⟨hds, γW, hγW, hprojγ, hγQ, m, t, p, v, hmono, hzero, hend, hsrc, hrep,
     hintγ, hactγ, χ, hχ, ?_⟩
-  change lRegularizedAction (L.closedSolution W hds.le) T γW r₀ d ≤ _ at hlsc
+  change lRegularizedAction (L.closedSolution W) T γW r₀ d ≤ _ at hlsc
   rw [hactγ] at hlsc
   simpa only [haction] using hlsc
 
@@ -1096,27 +1096,27 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 private theorem closedSolution_lagrangian_ae_eq_of_projection
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T u d : ℝ} (hcs : c ≤ s) (hu : 0 ≤ u) (hTu : T - u ^ 2 = s)
+    {T u d : ℝ} (hu : 0 ≤ u) (hTu : T - u ^ 2 = s)
     (η : ℝ → W) (γ : ℝ → P.Carrier)
     (hproj : EqOn (fun r => (η r).val.val) γ (Icc u d)) :
-    lRegularizedLagrangian (L.closedSolution W hcs) T η =ᵐ[volume.restrict (Icc u d)]
+    lRegularizedLagrangian (L.closedSolution W) T η =ᵐ[volume.restrict (Icc u d)]
       lRegularizedLagrangian G.flow T γ := by
   rw [← restrict_Ioo_eq_restrict_Icc]
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-  exact L.lagrangian_closedSolution_eq_of_projection W hcs hu hTu η γ hproj hr
+  exact L.lagrangian_closedSolution_eq_of_projection W hu hTu η γ hproj hr
 
 private theorem metric_lower_on_terminal_compact
     (L : G.TerminalLimitMetric) (Q : Set P.Carrier) (hQ : IsCompact Q)
     (hQU : Q ⊆ G.terminalRegularOpen) :
     ∃ μ : ℝ, 0 < μ ∧ ∀ t ∈ Ico a s, ∀ x ∈ Q, ∀ v : TangentSpace ThreeModel x,
-      μ * (G.flow.base.metric a).inner x v v ≤ (G.flow.base.metric t).inner x v v := by
+      μ * (G.flow.metric a).inner x v v ≤ (G.flow.metric t).inner x v v := by
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W G.lt.le
-  have hS : IsSolutionOn S := L.closedSolution_isSolutionOn W le_rfl G.lt
+  let S := L.closedSolution W
+  have hS : IsSolutionOn S _ := L.closedSolution_isSolutionOn W le_rfl G.lt
   let : CompactSpace Q := isCompact_iff_compactSpace.mp hQ
   let lift : Q → W := fun x => ⟨⟨x.val, hQU x.property⟩, mem_univ _⟩
   have hlift : Continuous lift := by fun_prop
-  let gRef := ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen).restrictOpen W
+  let gRef := ((G.flow.metric a).restrictOpen G.terminalRegularOpen).restrictOpen W
   obtain ⟨μ, hμ, hmetric⟩ := hS.smoothMetric.metric_lower_on_compact_time
     isCompact_Icc (show Icc a s ⊆ (RealTimeInterval.closed a s G.lt.le).carrier from Subset.rfl)
     (isCompact_range hlift) gRef
@@ -1124,8 +1124,8 @@ private theorem metric_lower_on_terminal_compact
   intro t ht x hx v
   have hm := hmetric t ⟨ht.1, ht.2.le⟩ (lift ⟨x, hx⟩) ⟨⟨x, hx⟩, rfl⟩ v
   change μ * gRef.inner (lift ⟨x, hx⟩) v v ≤
-    ((L.closedSolution W G.lt.le).base.metric t).inner (lift ⟨x, hx⟩) v v at hm
-  rw [L.closedSolution_before W G.lt.le ht.2] at hm
+    ((L.closedSolution W).metric t).inner (lift ⟨x, hx⟩) v v at hm
+  rw [L.closedSolution_before W ht.2] at hm
   exact hm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -1135,7 +1135,7 @@ private theorem exists_terminal_collar_of_compact_neighborhood
     (hKQ : K ⊆ interior Q) (hQU : Q ⊆ G.terminalRegularOpen)
     {r : ℝ} (hr : 0 < r)
     (hfront : ∀ x ∈ K, ∀ y ∈ frontier Q,
-      ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.base.metric a) x y)
+      ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.metric a) x y)
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hTu : T - u ^ 2 = s)
     (ha : a ≤ T - v ^ 2) (A B : ℝ) (hB : 0 ≤ B) :
     ∃ d C : ℝ, d ∈ Ioo u v ∧ 0 < C ∧
@@ -1143,7 +1143,7 @@ private theorem exists_terminal_collar_of_compact_neighborhood
         IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u v →
         (∀ t ∈ Ioo u v, -B ≤ G.flow.scalar (T - t ^ 2) (α t)) →
         lRegularizedAction G.flow T α u v ≤ A →
-        MapsTo α (Icc u d) Q ∧ curveEnergy (G.flow.base.metric a) α u d ≤ C := by
+        MapsTo α (Icc u d) Q ∧ curveEnergy (G.flow.metric a) α u d ≤ C := by
   obtain ⟨μ, hμ, hmetric⟩ := metric_lower_on_terminal_compact L Q hQ hQU
   let P₀ := max (A + 2 * B * v ^ 2 * (v - u)) 0 + 1
   have hP₀ : 0 < P₀ := by dsimp only [P₀]; positivity
@@ -1187,21 +1187,21 @@ private theorem exists_terminal_collar_of_compact_neighborhood
   have hstay : MapsTo α (Icc u d) Q := by
     by_contra hn
     have hprefix := lRegularizedAction_ge_of_leaves_closed_set G.flow T α hu hdv.le hμ.le hB hr.le
-      (G.flow.base.metric a) hQ.isClosed (hα.mono (Icc_subset_Icc le_rfl hdv.le))
+      (G.flow.metric a) hQ.isClosed (hα.mono (Icc_subset_Icc le_rfl hdv.le))
       (hKQ hstart) (fun t ht hQt =>
         hmetric (T - t ^ 2) (htime t ⟨ht.1, ht.2.trans hdv⟩) (α t) hQt (lVelocity α t))
       (fun t ht => hscalar t ⟨ht.1, ht.2.trans hdv⟩) hintpre
       (hfront (α u) hstart) hn
     nlinarith only [hprefix, htailLower, hadd, hact, hlarge, hratio]
   refine ⟨hstay, ?_⟩
-  have href : IntervalIntegrable (fun t => (G.flow.base.metric a).inner (α t)
+  have href : IntervalIntegrable (fun t => (G.flow.metric a).inner (α t)
       (lVelocity α t) (lVelocity α t)) volume u d := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le hud.le, lVelocity] using
-      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.base.metric a)
+      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.metric a)
         (hα.mono (Icc_subset_Icc le_rfl hdv.le))
   have henergy := lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds
-    G.flow T α (G.flow.base.metric a) u d μ (-2 * B * v ^ 2) hud.le
+    G.flow T α (G.flow.metric a) u d μ (-2 * B * v ^ 2) hud.le
     (fun t ht => hmetric (T - t ^ 2) (htime t ⟨ht.1, ht.2.trans hdv⟩)
       (α t) (hstay ⟨ht.1.le, ht.2.le⟩) (lVelocity α t))
     (fun t ht => by
@@ -1211,7 +1211,7 @@ private theorem exists_terminal_collar_of_compact_neighborhood
       have hs := mul_le_mul_of_nonneg_left (hscalar t ⟨ht.1, ht.2.trans hdv⟩) (sq_nonneg t)
       nlinarith only [hb, hs]) href hintpre
   rw [intervalIntegral.integral_const_mul] at henergy
-  change μ / 2 * curveEnergy (G.flow.base.metric a) α u d +
+  change μ / 2 * curveEnergy (G.flow.metric a) α u d +
     (-2 * B * v ^ 2) * (d - u) ≤ lRegularizedAction G.flow T α u d at henergy
   apply (le_div_iff₀ hμ).mpr
   nlinarith only [henergy, htailLower, hadd, hact, hlarge]
@@ -1224,7 +1224,7 @@ private theorem exists_uniform_incoming_tail_energy_bound
         IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u v →
         (∀ t ∈ Ioo u v, -B ≤ G.flow.scalar (T - t ^ 2) (α t)) →
         lRegularizedAction G.flow T α u v ≤ A →
-        curveEnergy (G.flow.base.metric a) α d v ≤ C := by
+        curveEnergy (G.flow.metric a) α d v ≤ C := by
   have hd : 0 ≤ d := hu.trans hud.le
   have hv : 0 ≤ v := hd.trans hdv
   have htime : Icc a (T - d ^ 2) ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier := by
@@ -1237,7 +1237,7 @@ private theorem exists_uniform_incoming_tail_energy_bound
     have htv : t ^ 2 ≤ v ^ 2 := (sq_le_sq₀ ht0 hv).mpr ht.2
     constructor <;> nlinarith only [ha, hdt, htv]
   obtain ⟨c, C₀, hc, henergy⟩ := exists_curveEnergy_le_of_lRegularizedAction_le
-    G.flow G.equation T a (T - d ^ 2) (G.flow.base.metric a) d v
+    G.flow G.equation T a (T - d ^ 2) (G.flow.metric a) d v
     (A + 2 * B * v ^ 2 * (d - u)) hdv htime hback
   let C := max ((2 / c) * (A + 2 * B * v ^ 2 * (d - u) - C₀ * (v - d))) 0 + 1
   refine ⟨C, by dsimp only [C]; positivity, ?_⟩
@@ -1256,11 +1256,11 @@ private theorem exists_uniform_incoming_tail_energy_bound
   have htailAction : lRegularizedAction G.flow T α d v ≤
       A + 2 * B * v ^ 2 * (d - u) := by
     linarith only [hpreLower, hadd, hact]
-  have href : IntervalIntegrable (fun t => (G.flow.base.metric a).inner (α t)
+  have href : IntervalIntegrable (fun t => (G.flow.metric a).inner (α t)
       (lVelocity α t) (lVelocity α t)) volume d v := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le hdv, lVelocity] using
-      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.base.metric a)
+      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.metric a)
         (hα.mono (Icc_subset_Icc hud.le le_rfl))
   exact (henergy α href hinttail htailAction).trans
     ((le_max_left _ 0).trans (le_add_of_nonneg_right zero_le_one))
@@ -1278,7 +1278,7 @@ theorem TerminalLimitMetric.exists_uniform_terminal_collar_of_action_le
         IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u v →
         (∀ t ∈ Ioo u v, -B ≤ G.flow.scalar (T - t ^ 2) (α t)) →
         lRegularizedAction G.flow T α u v ≤ A →
-        MapsTo α (Icc u d) Q ∧ curveEnergy (G.flow.base.metric a) α u v ≤ C := by
+        MapsTo α (Icc u d) Q ∧ curveEnergy (G.flow.metric a) α u v ≤ C := by
   have hKc : IsCompact (Subtype.val '' K : Set P.Carrier) := hK.image continuous_subtype_val
   have hKU : (Subtype.val '' K : Set P.Carrier) ⊆ G.terminalRegularOpen := by
     rintro x ⟨y, _, rfl⟩
@@ -1286,8 +1286,8 @@ theorem TerminalLimitMetric.exists_uniform_terminal_collar_of_action_le
   have hbuffer : ∃ (Q : Set P.Carrier) (r : ℝ), IsCompact Q ∧
       Subtype.val '' K ⊆ interior Q ∧ Q ⊆ G.terminalRegularOpen ∧ 0 < r ∧
       ∀ x ∈ Subtype.val '' K, ∀ y ∈ frontier Q,
-        ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.base.metric a) x y := by
-    let g := G.flow.base.metric a
+        ENNReal.ofReal r ≤ riemannianEDistOf (G.flow.metric a) x y := by
+    let g := G.flow.metric a
     let : RiemannianBundle (TangentSpace ThreeModel : P.Carrier → Type _) :=
       ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : P.Carrier → Type _) :=
@@ -1314,19 +1314,19 @@ theorem TerminalLimitMetric.exists_uniform_terminal_collar_of_action_le
   intro α hα hstart hint hscalar hact
   obtain ⟨hstay, hprefixEnergy⟩ := hcollar α hα hstart hint hscalar hact
   have htailEnergy := htail α hα hint hscalar hact
-  have href : IntervalIntegrable (fun t => (G.flow.base.metric a).inner (α t)
+  have href : IntervalIntegrable (fun t => (G.flow.metric a).inner (α t)
       (lVelocity α t) (lVelocity α t)) volume u v := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le huv.le, lVelocity] using
-      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.base.metric a) hα
+      integrableOn_inner_mfderiv_self_of_contMDiffOn (G.flow.metric a) hα
   have hrefpre := href.mono_set (show uIcc u d ⊆ uIcc u v by
     rw [uIcc_of_le hd.1.le, uIcc_of_le huv.le]
     exact Icc_subset_Icc le_rfl hd.2.le)
   have hreftail := href.mono_set (show uIcc d v ⊆ uIcc u v by
     rw [uIcc_of_le hd.2.le, uIcc_of_le huv.le]
     exact Icc_subset_Icc hd.1.le le_rfl)
-  have henergyAdd : curveEnergy (G.flow.base.metric a) α u d +
-      curveEnergy (G.flow.base.metric a) α d v = curveEnergy (G.flow.base.metric a) α u v :=
+  have henergyAdd : curveEnergy (G.flow.metric a) α u d +
+      curveEnergy (G.flow.metric a) α d v = curveEnergy (G.flow.metric a) α u v :=
     intervalIntegral.integral_add_adjacent_intervals hrefpre hreftail
   exact ⟨hstay, henergyAdd ▸ add_le_add hprefixEnergy htailEnergy⟩
 
@@ -1357,7 +1357,7 @@ theorem TerminalLimitMetric.exists_subsequence_tendsto_of_action_le
   let : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace ThreeModel P.Carrier
   let : MetricSpace P.Carrier := TopologicalSpace.metrizableSpaceMetric P.Carrier
   obtain ⟨φ, γ, hφ, hconv⟩ := exists_strictMono_tendstoUniformly_of_curveEnergy_le
-    (G.flow.base.metric a) u v C α hα (fun n => (hbounds n).2)
+    (G.flow.metric a) u v C α hα (fun n => (hbounds n).2)
     univ isCompact_univ (fun _ _ => mem_univ _)
   refine ⟨φ, γ, hφ, ContinuousMap.tendsto_iff_tendstoUniformly.mpr hconv, ?_, ?_⟩
   · apply (hK.image continuous_subtype_val).isClosed.mem_of_tendsto
@@ -1425,8 +1425,8 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
     exact (congrArg Subtype.val (hη hr)).trans (hβ hr)
   have hds : T - d ^ 2 < s := by
     nlinarith [sq_lt_sq₀ hu (hu.trans hud.le) |>.2 hud]
-  let S := L.closedSolution W hds.le
-  have hS : IsSolutionOn S := L.closedSolution_isSolutionOn W ha hds
+  let S := L.closedSolution W
+  have hS : IsSolutionOn S _ := L.closedSolution_isSolutionOn W ha hds
   have hclock : ∀ r ∈ Icc u d,
       T - r ^ 2 ∈ (RealTimeInterval.closed (T - d ^ 2) s hds.le).carrier := by
     intro r hr
@@ -1441,7 +1441,7 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
   let : IsManifold ThreeModel 1 W := IsManifold.of_le (n := ∞) (by decide)
   have hseqLag (n : ℕ) : lRegularizedLagrangian S T (ηseq n) =ᵐ[volume.restrict (Ι u d)]
       lRegularizedLagrangian G.flow T (α n) := by
-    have hh := closedSolution_lagrangian_ae_eq_of_projection L W hds.le hu hTu
+    have hh := closedSolution_lagrangian_ae_eq_of_projection L W hu hTu
       (ηseq n) (α n) (hprojSeq n)
     rw [uIoc_of_le hud.le]
     exact ae_mono (Measure.restrict_mono_set volume Ioc_subset_Icc_self) hh
@@ -1493,7 +1493,7 @@ theorem TerminalLimitMetric.exists_subsequence_action_liminf_of_tendsto_on_termi
     rw [add_sub_cancel, show p (η r) = γ r from hproj
       (hfull (by simpa only [uIcc_of_le hseg] using hr))] at hcoord
     exact hcoord
-  have hlag := closedSolution_lagrangian_ae_eq_of_projection L W hds.le hu hTu η γ hproj
+  have hlag := closedSolution_lagrangian_ae_eq_of_projection L W hu hTu η γ hproj
   have hlag' : lRegularizedLagrangian S T η =ᵐ[volume.restrict (Ι u d)]
       lRegularizedLagrangian G.flow T γ := by
     rw [uIoc_of_le hud.le]
@@ -1760,7 +1760,7 @@ theorem TerminalLimitMetric.exists_contMDiffOn_one_collar_of_action_minimal
   obtain ⟨d, hd, hds, η, hη, hproj, had, hS, hclock, _, hact, _, hηint⟩ :=
     L.exists_absolutelyContinuous_closedSolution_collar hu huv hTu ha hα hterminal
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hds.le
+  let S := L.closedSolution W
   let : SigmaCompactSpace G.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -1776,7 +1776,8 @@ theorem TerminalLimitMetric.exists_contMDiffOn_one_collar_of_action_minimal
     · nlinarith [sq_lt_sq₀ hr0 (hr0.trans hr.2.le) |>.2 hr.2]
     · nlinarith [sq_lt_sq₀ hu hr0 |>.2 hr.1]
   have hGramFd (p : W) : ContinuousOn (fun z : ℝ × ThreeSpace => fderiv ℝ
-      (fun y : ThreeSpace => chartGramOp (I := ThreeModel) S.family p (z.1, y)) z.2)
+      (fun y : ThreeSpace => chartGramOp (I := ThreeModel)
+        (S.family (RealTimeInterval.closed (T - d ^ 2) s hds.le)) p (z.1, y)) z.2)
       (Icc (T - d ^ 2) s ×ˢ interior (extChartAt ThreeModel p).target) :=
     L.closedSolution_chartGram_spatial_fderiv_continuousOn W had hds p
   have hScalFd (p : W) : ContinuousOn (fun z : ℝ × ThreeSpace => fderiv ℝ
@@ -1794,7 +1795,7 @@ theorem TerminalLimitMetric.exists_contMDiffOn_one_collar_of_action_minimal
       have hc := lRegularizedLagrangian_continuousOn_carrier S hS δ hδ
       exact (hc.comp (f := fun r : ℝ => (T, r))
         (continuous_const.prodMk continuous_id).continuousOn hclock).intervalIntegrable_of_Icc hd.1.le
-    have hlag := closedSolution_lagrangian_ae_eq_of_projection L W (d := d) hds.le hu hTu δ β
+    have hlag := closedSolution_lagrangian_ae_eq_of_projection L W (d := d) hu hTu δ β
       (fun _ _ => rfl)
     have hlag' : lRegularizedLagrangian S T δ =ᵐ[volume.restrict (Ι u d)]
         lRegularizedLagrangian G.flow T β := by

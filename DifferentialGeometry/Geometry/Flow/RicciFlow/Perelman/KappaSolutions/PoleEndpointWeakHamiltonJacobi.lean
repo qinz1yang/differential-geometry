@@ -119,11 +119,11 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
       (fun w => L w z.2) y :=
     hdiff.comp y (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
   have hshift : 1 - z.2 - 1 = -z.2 := by ring
-  have hmetric : ((Y).term i).S.base.metric (1 - z.2) =
-      ((U).term i).S.base.metric (-z.2) :=
+  have hmetric : ((Y).term i).S.metric (1 - z.2) =
+      ((U).term i).S.metric (-z.2) :=
     (poleEndpointRescaledFlowSeq_metric_eq_shift
       F hcar hreg b hbmem tau q hsigma i (1 - z.2)).trans
-      (congrArg ((U).term i).S.base.metric hshift)
+      (congrArg ((U).term i).S.metric hshift)
   have hscalar : ((Y).term i).S.scalar (1 - z.2) y =
       ((U).term i).S.scalar (-z.2) y := by
     exact congrArg (fun g => metricScalarAt g y) hmetric

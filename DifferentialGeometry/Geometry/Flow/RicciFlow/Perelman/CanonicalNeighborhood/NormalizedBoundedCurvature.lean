@@ -39,9 +39,9 @@ private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_e
     (hupper : ∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt L.metric (x n : L.M) * dist (x n : UniformSpace.Completion W) q0 ^ 2 ≤ B)
     (P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel) (hpath : PathConnectedSpace P.M)
     (tau : ℝ) (htau : 0 < tau)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)))
-    (C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S) (hterminal : S.base.metric 0 = P.metric)
-    (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
+    (C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞) (hS : IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith))) (hterminal : S.metric 0 = P.metric)
+    (hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ)
     (hscalar : metricScalarAt P.metric P.basepoint = 1)
     (hbase : ∀ n, C n P.basepoint = x (j n))
     (r : ℝ) (hr : 0 < r) (hK : IsCompact (riemannianClosedBallOf P.metric P.basepoint r)),
@@ -77,10 +77,10 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
       (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
         ∀ y ∈ maps.source i, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
           (1 - eta) * L.metric.inner y v v ≤
-            ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
+            ((X.term (f i)).S.metric 0).inner (maps.partialDiffeomorph i y)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ∧
-          ((X.term (f i)).S.base.metric 0).inner (maps.partialDiffeomorph i y)
+          ((X.term (f i)).S.metric 0).inner (maps.partialDiffeomorph i y)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v)
               (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph i) y v) ≤
             (1 + eta) * L.metric.inner y v v) →

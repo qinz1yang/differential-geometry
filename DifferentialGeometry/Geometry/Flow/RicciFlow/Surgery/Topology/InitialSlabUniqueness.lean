@@ -25,7 +25,7 @@ universe u
 namespace OrientedThreeStage
 
 theorem exists_incomingSlab_metric_eq (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
-    ∃ s : ℝ, a < s ∧ ∃ G : P.IncomingSlab a s, G.flow.base.metric a = g := by
+    ∃ s : ℝ, a < s ∧ ∃ G : P.IncomingSlab a s, G.flow.metric a = g := by
   obtain ⟨d, had, Q, hinit, -, hjoint, -⟩ :=
     exists_completeBoundedCurvatureSolutionOn_from_time_of_compact (I := ThreeModel)
       (M := P.Carrier) g a
@@ -38,8 +38,8 @@ variable {P : OrientedThreeStage.{u}} {a : ℝ}
 
 theorem hasDerivWithinAt_inner_Ici {s : ℝ} (G : P.IncomingSlab a s) {t : ℝ} (ht : t ∈ Ico a s)
     (x : P.Carrier) (v w : TangentSpace ThreeModel x) :
-    HasDerivWithinAt (fun r => (G.flow.base.metric r).inner x v w)
-      (-2 * ricciTensor (G.flow.base.metric t) x v w) (Ici a) t := by
+    HasDerivWithinAt (fun r => (G.flow.metric r).inner x v w)
+      (-2 * ricciTensor (G.flow.metric t) x v w) (Ici a) t := by
   obtain ⟨c, htc, hcs⟩ := exists_between ht.2
   have hac : a < c := ht.1.trans_lt htc
   have h := metric_inner_hasDerivWithinAt_on_closed_interval G.flow G.equation hac
@@ -48,19 +48,18 @@ theorem hasDerivWithinAt_inner_Ici {s : ℝ} (G : P.IncomingSlab a s) {t : ℝ} 
   have hmem : Icc a c ∈ 𝓝[Ici a] t :=
     mem_of_superset (inter_mem_nhdsWithin (Ici a) (Iio_mem_nhds htc))
       (fun r hr => ⟨hr.1, le_of_lt hr.2⟩)
-  simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+  simpa only [SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor] using h.mono_of_mem_nhdsWithin hmem
 
 theorem scalar_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
+    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.metric a = G₂.flow.metric a)
     {t : ℝ} (ht : t ∈ Ico a (min s₁ s₂)) :
     G₁.flow.scalar t = G₂.flow.scalar t := by
-  rw [SolutionOn.scalar_eq, SolutionOn.scalar_eq]
   unfold SolutionFamily.scalar
   rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem riemannNorm_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
+    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.metric a = G₂.flow.metric a)
     {t : ℝ} (ht : t ∈ Ico a (min s₁ s₂)) :
     G₁.riemannNorm t = G₂.riemannNorm t := by
   funext x
@@ -68,7 +67,7 @@ theorem riemannNorm_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a 
   rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem rmNormSq_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
+    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.metric a = G₂.flow.metric a)
     {t : ℝ} (ht : t ∈ Ico a (min s₁ s₂)) :
     FlowMetricBall.rmNormSq G₁.flow t = FlowMetricBall.rmNormSq G₂.flow t := by
   funext x
@@ -76,7 +75,7 @@ theorem rmNormSq_eq_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s�
   rw [metric_eq_on_Ico_of_initial G₁ G₂ h t ht]
 
 theorem isRmControlled_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
+    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.metric a = G₂.flow.metric a)
     {τ₁ : (RealTimeInterval.closedOpen a s₁ G₁.lt).FlowTime}
     {τ₂ : (RealTimeInterval.closedOpen a s₂ G₂.lt).FlowTime} (hτ : (τ₁ : ℝ) = τ₂)
     (B₁ : FlowMetricBall G₁.flow τ₁) (B₂ : FlowMetricBall G₂.flow τ₂)
@@ -100,7 +99,7 @@ theorem isRmControlled_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a 
     simpa only [hr, FlowMetricBall.rmNormSq, SolutionFamily.rm04, hm] using hk
 
 theorem isKappaNoncollapsed_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSlab a s₁)
-    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.base.metric a = G₂.flow.base.metric a)
+    (G₂ : P.IncomingSlab a s₂) (h : G₁.flow.metric a = G₂.flow.metric a)
     {τ₁ : (RealTimeInterval.closedOpen a s₁ G₁.lt).FlowTime}
     {τ₂ : (RealTimeInterval.closedOpen a s₂ G₂.lt).FlowTime} (hτ : (τ₁ : ℝ) = τ₂)
     (B₁ : FlowMetricBall G₁.flow τ₁) (B₂ : FlowMetricBall G₂.flow τ₂)
@@ -112,16 +111,16 @@ theorem isKappaNoncollapsed_of_initial_eq {s₁ s₂ : ℝ} (G₁ : P.IncomingSl
   have hvol : B₂.volume = B₁.volume := by
     simp only [FlowMetricBall.volume, FlowMetricBall.set,
       FlowMetricBall.setAt, Integral.Measure.volumeMeasureOn_eq_metric,
-      SolutionOn.family_metric, hc, hr, ← hτ, hm]
+      hc, hr, ← hτ, hm]
   simp only [FlowMetricBall.IsKappaNoncollapsed, hr, hvol]
   exact hB
 
 end IncomingSlab
 
 theorem exists_uniform_kappaNoncollapsed_initial (P : OrientedThreeStage.{u}) (g : P.Metric)
-    {ρ : ℝ} (hnc : ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.base.metric 0 = g →
-      Perelman.NoLocalCollapsing G.flow ρ) :
-    ∃ κ > 0, ∃ η > 0, ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.base.metric 0 = g →
+    {ρ : ℝ} (hnc : ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.metric 0 = g →
+      Perelman.NoLocalCollapsing G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ρ) :
+    ∃ κ > 0, ∃ η > 0, ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.metric 0 = g →
       ∀ (τ : (RealTimeInterval.closedOpen 0 s G.lt).FlowTime)
         (B : FlowMetricBall G.flow τ), (τ : ℝ) ≤ η → B.radius ≤ ρ →
           B.IsRmControlled → B.IsKappaNoncollapsed κ := by
@@ -129,7 +128,7 @@ theorem exists_uniform_kappaNoncollapsed_initial (P : OrientedThreeStage.{u}) (g
   obtain ⟨κ, hκ, -, hK⟩ := hnc s₀ G₀ hG₀
   refine ⟨κ, hκ, s₀ / 2, half_pos hs₀, ?_⟩
   intro s G hG τ B hτη hBρ hB
-  have hinit : G.flow.base.metric 0 = G₀.flow.base.metric 0 := hG.trans hG₀.symm
+  have hinit : G.flow.metric 0 = G₀.flow.metric 0 := hG.trans hG₀.symm
   have hτ : (τ : ℝ) ∈ Ico 0 s := τ.2
   have hτ₀ : (τ : ℝ) ∈ (RealTimeInterval.closedOpen 0 s₀ G₀.lt).carrier :=
     ⟨hτ.1, by linarith⟩

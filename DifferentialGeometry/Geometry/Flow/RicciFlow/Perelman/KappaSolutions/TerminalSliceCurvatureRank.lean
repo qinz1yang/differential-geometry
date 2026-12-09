@@ -48,15 +48,15 @@ local instance terminalSliceCurvatureRankFiniteDimensional (x : F.M) :
 noncomputable abbrev terminalSliceCurvatureOperatorAt (t : ℝ) (x : F.M) :
     (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) →L[ℝ]
       (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric t) x
-    ⟨metricRm04At (I := I) (F.S.base.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric t) x⟩
+  curvatureOperatorEndomorphismAt (I := I) (F.S.metric t) x
+    ⟨metricRm04At (I := I) (F.S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric t) x⟩
 
 noncomputable abbrev terminalSliceCurvatureImageAt (t : ℝ) (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorImageAt (I := I) (F.S.base.metric t) x
-    ⟨metricRm04At (I := I) (F.S.base.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric t) x⟩
+  curvatureOperatorImageAt (I := I) (F.S.metric t) x
+    ⟨metricRm04At (I := I) (F.S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric t) x⟩
 
 noncomputable def TerminalSliceCurvatureOperatorContinuousWithinAt : Prop :=
   ∀ x : F.M, ContinuousWithinAt (fun t : ℝ => terminalSliceCurvatureOperatorAt F t x) (Iio 0) 0
@@ -67,7 +67,7 @@ noncomputable def TerminalCurvatureKernelMonotoneAtTerminal : Prop :=
 
 omit [I.Boundaryless] in
 theorem terminalSliceCurvatureOperatorAt_congr {t t' : ℝ}
-    (h : F.S.base.metric t = F.S.base.metric t') (x : F.M) :
+    (h : F.S.metric t = F.S.metric t') (x : F.M) :
     terminalSliceCurvatureOperatorAt F t x = terminalSliceCurvatureOperatorAt F t' x := by
   exact congrArg (fun g : SmoothRiemannianMetric I F.M =>
     curvatureOperatorEndomorphismAt (I := I) g x
@@ -76,7 +76,7 @@ theorem terminalSliceCurvatureOperatorAt_congr {t t' : ℝ}
 
 omit [I.Boundaryless] in
 theorem terminalSliceCurvatureOperatorContinuousWithinAt_of_metric_eq
-    (h : ∀ t < (0 : ℝ), F.S.base.metric t = F.S.base.metric 0) :
+    (h : ∀ t < (0 : ℝ), F.S.metric t = F.S.metric 0) :
     TerminalSliceCurvatureOperatorContinuousWithinAt F := by
   intro x
   refine ContinuousWithinAt.congr_of_eventuallyEq continuousWithinAt_const ?_ rfl
@@ -85,7 +85,7 @@ theorem terminalSliceCurvatureOperatorContinuousWithinAt_of_metric_eq
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureKernelMonotoneAtTerminal_of_metric_eq
-    (h : ∀ t < (0 : ℝ), F.S.base.metric t = F.S.base.metric 0) :
+    (h : ∀ t < (0 : ℝ), F.S.metric t = F.S.metric 0) :
     TerminalCurvatureKernelMonotoneAtTerminal F := by
   intro t ht x
   rw [terminalSliceCurvatureOperatorAt_congr F (h t ht) x]
@@ -96,21 +96,21 @@ theorem terminalSliceCurvatureKernel_le_of_operatorKernel_le
       (terminalSliceCurvatureOperatorAt F 0 x).ker ≤
         (terminalSliceCurvatureOperatorAt F t x).ker) :
     ∀ t < (0 : ℝ), ∀ x : F.M,
-      curvatureOperatorKernelAt (I := I) (F.S.base.metric 0) x
-          ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
+      curvatureOperatorKernelAt (I := I) (F.S.metric 0) x
+          ⟨metricRm04At (I := I) (F.S.metric 0) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric 0) x⟩ ≤
-        curvatureOperatorKernelAt (I := I) (F.S.base.metric t) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+              (I := I) (F.S.metric 0) x⟩ ≤
+        curvatureOperatorKernelAt (I := I) (F.S.metric t) x
+          ⟨metricRm04At (I := I) (F.S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t) x⟩ := by
+              (I := I) (F.S.metric t) x⟩ := by
   intro t ht x
-  rw [← curvatureOperatorEndomorphismAt_ker (I := I) (F.S.base.metric 0) x
-      ⟨metricRm04At (I := I) (F.S.base.metric 0) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩,
-    ← curvatureOperatorEndomorphismAt_ker (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric t) x⟩]
+  rw [← curvatureOperatorEndomorphismAt_ker (I := I) (F.S.metric 0) x
+      ⟨metricRm04At (I := I) (F.S.metric 0) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩,
+    ← curvatureOperatorEndomorphismAt_ker (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric t) x⟩]
   exact h t ht x
 
 omit [I.Boundaryless] in

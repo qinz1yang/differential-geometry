@@ -92,8 +92,8 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy⟩
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy⟩
   let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
     (volume : Measure ℝ)
   let Ω : Set (E × ℝ) := W ×ˢ Ioo a c

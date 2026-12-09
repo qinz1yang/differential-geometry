@@ -44,8 +44,8 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeqExt Phi R bf hsrc k s)
             (gSeqExt Phi R bf hsrc k t) R x ≤ L * |s - t|) :
-    IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
-  let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
+    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (X.D) := by
+  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
   apply isSolutionOn_of_closed_backward_windows S hcarrier.subset
   intro n
   have hab : -((n + 1 : ℕ) : ℝ) < 0 := neg_neg_of_pos (by exact_mod_cast Nat.succ_pos n)
@@ -57,8 +57,7 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_time_lipschitz
   have hsol := (HalfLineMetricConvergenceData.atWindow Phi co (n + 1)).isSolutionOn_closed_interval
     (htgt := htgt) hab hcar hreg (htime (n + 1))
   have htransfer (a : ℝ) (ha : a ≤ 0) (heq : a = -((n + 1 : ℕ) : ℝ)) :
-      IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M)
-        (RealTimeInterval.closed a 0 ha)) := by
+      IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.closed a 0 ha) := by
     subst a
     exact hsol
   exact htransfer (0 - ((n + 1 : ℕ) : ℝ)) (sub_le_self _ (Nat.cast_nonneg _))
@@ -183,7 +182,7 @@ theorem HalfLineMetricConvergenceData.exists_canonicalMetricConvergenceData
   have hlocal : ∀ K : Set P.M, IsCompact K → ∀ᶠ k in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source (co.φ k) ∧
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (Gseq k).inner x v w = ((X.term (phi (co.φ k))).S.base.metric t).inner
+          (Gseq k).inner x v w = ((X.term (phi (co.φ k))).S.metric t).inner
             (Phi.map (co.φ k) x) (mfderiv I I (Phi.map (co.φ k)) x v)
               (mfderiv I I (Phi.map (co.φ k)) x w) := by
     intro K hK

@@ -310,9 +310,9 @@ theorem MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric
       event.outputMetric = finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
         x₀ order d₀ hOriginal hrec d hmap hside w →
       ∃ G : (OrientedThreeStage.ofSmoothOrientation Ret oRet).ClosedSlab s (s + compactCurvatureControlTime 3 (max (K 0) (2 * C 0 * Qmax))),
-        G.flow.base.metric s = event.outputMetric ∧
+        G.flow.metric s = event.outputMetric ∧
         ∀ t ∈ Set.Icc s (s + compactCurvatureControlTime 3 (max (K 0) (2 * C 0 * Qmax))), ∀ q : Ret,
-          Real.sqrt (normSq0S (G.flow.base.metric t) q 4 (metricRm04 (G.flow.base.metric t) q)) ≤
+          Real.sqrt (normSq0S (G.flow.metric t) q 4 (metricRm04 (G.flow.metric t) q)) ≤
             Real.sqrt (2 * (max (K 0) (2 * C 0 * Qmax)) ^ 2 + 1) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace FiniteMetricRestart.E3 Q :=
@@ -409,9 +409,9 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
           (∀ b : Bidx, metricScalarAt L.metric (x₀ b.val.1) ≤ Qmax) →
           ∃ S : QRet.ClosedSlab t₁
               (t₁ + compactCurvatureControlTime 3 (max (K 0) (2 * C 0 * Qmax))),
-            S.flow.base.metric t₁ = gRet ∧
+            S.flow.metric t₁ = gRet ∧
             ∀ t ∈ Icc t₁ (t₁ + compactCurvatureControlTime 3 (max (K 0) (2 * C 0 * Qmax))), ∀ x : Ret,
-              Real.sqrt (normSq0S (S.flow.base.metric t) x 4 (metricRm04 (S.flow.base.metric t) x)) ≤
+              Real.sqrt (normSq0S (S.flow.metric t) x 4 (metricRm04 (S.flow.metric t) x)) ≤
                 Real.sqrt (2 * (max (K 0) (2 * C 0 * Qmax)) ^ 2 + 1)) := by
   refine (exists_uniform_metricCutCapEvent_curvature_preserving.{u}).elim ?_
   rintro c hglobal

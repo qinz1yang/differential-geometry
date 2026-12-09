@@ -75,13 +75,13 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     (hdiff : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ lCost F.S 0 p z.2 (z.1 ^ 2)) (b, q)) :
     deriv (fun a ↦ lCost F.S 0 p q (a ^ 2)) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2)))
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2)))
             (fun y ↦ lCost F.S 0 p y (b ^ 2)) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2)))
+          (gradientFun (F.S.metric (-(b ^ 2)))
             (fun y ↦ lCost F.S 0 p y (b ^ 2)) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q = 0 := by
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   let w := gradientFun g (fun y ↦ lCost F.S 0 p y (b ^ 2)) q
   let dt := deriv (fun a ↦ lCost F.S 0 p q (a ^ 2)) b
   have hupper : dt + (1 / 2 : ℝ) * g.inner q w w -
@@ -183,9 +183,9 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     (hdiff : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ redLength F.S 0 p z.2 z.1) (tau, q)) :
     deriv (fun a ↦ redLength F.S 0 p q a) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q)
+          (gradientFun (F.S.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + redLength F.S 0 p q tau / (2 * tau) = 0 := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -238,21 +238,21 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
       ((eventually_gt_nhds hb).mono fun a ha ↦ hscale a ha q)
   have hspace : MDifferentiableAt I 𝓘(ℝ, ℝ) (phi tau) q :=
     hdiff.comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-  have hgrad : gradientFun (F.S.base.metric (-(b ^ 2)))
+  have hgrad : gradientFun (F.S.metric (-(b ^ 2)))
       (fun y ↦ lCost F.S 0 p y (b ^ 2)) q =
-      (2 * b) • gradientFun (F.S.base.metric (-tau)) (phi tau) q := by
+      (2 * b) • gradientFun (F.S.metric (-tau)) (phi tau) q := by
     have hfun : (fun y ↦ lCost F.S 0 p y (b ^ 2)) = psi b :=
       funext (hscale b hb)
     rw [hfun, hb2]
-    change gradientFun (F.S.base.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
+    change gradientFun (F.S.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
     rw [hb2, gradientFun_const_smul _ _ hspace]
   rw [hcostTime.deriv, hgrad, hb2,
     DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self] at hHJ
   exact ancient_redLength_hamilton_jacobi_scalar tau b (phi tau q)
     (deriv (fun a ↦ phi a q) tau)
-    ((F.S.base.metric (-tau)).inner q
-      (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-      (gradientFun (F.S.base.metric (-tau)) (phi tau) q))
+    ((F.S.metric (-tau)).inner q
+      (gradientFun (F.S.metric (-tau)) (phi tau) q)
+      (gradientFun (F.S.metric (-tau)) (phi tau) q))
     (F.S.scalar (-tau) q) htau hb2 (by simpa only [mul_assoc] using hHJ)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

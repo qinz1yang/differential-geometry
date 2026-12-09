@@ -75,15 +75,15 @@ private theorem mapCInfConvergence_scalarJetTrace
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_eq_scalarJetTrace
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (p : M) {y : E} (hy : y ∈ (extChartAt I p).target) :
     scalarOnE (I := I) p (S.scalar t) y =
-      scalarJetTrace (jet2 (chartGramPi (I := I) (S.base.metric t) p) y) := by
+      scalarJetTrace (jet2 (chartGramPi (I := I) (S.metric t) p) y) := by
   have hW := isOpen_extChartAt_target (I := I) p
-  have hG : ContDiffOn ℝ ∞ (chartGramPi (I := I) (S.base.metric t) p)
+  have hG : ContDiffOn ℝ ∞ (chartGramPi (I := I) (S.metric t) p)
       (extChartAt I p).target :=
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-      chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j
+      chartGramOnE_contDiffOn (I := I) (S.metric t) p i j
   have hGAt := hG.contDiffAt (hW.mem_nhds hy)
   have hGd := hG.fderiv_of_isOpen hW (m := ∞) (by simp)
   have hnear : ∀ᶠ z in 𝓝 y, z ∈ (extChartAt I p).target := hW.mem_nhds hy
@@ -92,14 +92,14 @@ private theorem scalar_eq_scalarJetTrace
   unfold scalarJetTrace
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [jet2_chartGram_invGram]
-  rw [chartRicci_eq_jet (S.base.metric t) p (hW.interior_eq.symm ▸ hy)
+  rw [chartRicci_eq_jet (S.metric t) p (hW.interior_eq.symm ▸ hy)
     (hGAt.differentiableAt (by simp))
     (hnear.mono fun z hz =>
       (hG.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp))
     ((hGd.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))]
 
 private theorem scalar_mapCInf_of_carrier_time_sequence
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ∈ Iic b) (p : M) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Iic b)
     (hτt : Tendsto τ atTop (𝓝 t)) :
@@ -108,14 +108,14 @@ private theorem scalar_mapCInf_of_carrier_time_sequence
       (scalarOnE (I := I) p (S.scalar t)) := by
   have hgram := solution_chartGram_mapCInf_of_carrier_time_sequence S hS
     hcarrier hregular ht p τ hτ hτt
-  have h := mapCInfConvergence_scalarJetTrace (fun n => S.base.metric (τ n))
-    (S.base.metric t) p hgram
+  have h := mapCInfConvergence_scalarJetTrace (fun n => S.metric (τ n))
+    (S.metric t) p hgram
   exact h.congr (isOpen_extChartAt_target (I := I) p)
     (fun n y hy => scalar_eq_scalarJetTrace S (τ n) p hy)
     (fun y hy => scalar_eq_scalarJetTrace S t p hy)
 
 theorem solution_chartScalar_jets_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (r : ℕ) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
@@ -136,7 +136,7 @@ theorem solution_chartScalar_jets_continuousOn_carrier
     exact h.tendstoUniformlyOn_iteratedFDeriv hW hK hKW (fun n => hs (τ n)) (hs t) r
 
 theorem solution_chartScalar_fderiv_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) :
     ContinuousOn (fun q : ℝ × E => fderiv ℝ

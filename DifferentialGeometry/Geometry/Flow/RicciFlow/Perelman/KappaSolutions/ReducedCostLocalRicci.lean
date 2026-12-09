@@ -33,12 +33,12 @@ theorem ricciTensor_le_of_sqrt_redLength_le
     (hscalar : F.S.scalar (-s) z ≤ 3 * redLength F.S 0 p z s / s)
     (hell : Real.sqrt (redLength F.S 0 p z s) ≤ B)
     (v : TangentSpace I z) :
-    ricciTensor (F.S.base.metric (-s)) z v v ≤
-      3 * B ^ 2 / s * (F.S.base.metric (-s)).inner z v v := by
+    ricciTensor (F.S.metric (-s)) z v v ≤
+      3 * B ^ 2 / s * (F.S.metric (-s)).inner z v v := by
   have htime : -s ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact neg_nonpos.mpr hs.le
-  have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric (-s)) z ∈
+  have hop : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric (-s)) z ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c u w
@@ -53,13 +53,13 @@ theorem ricciTensor_le_of_sqrt_redLength_le
     exact (hC (0-t) (by simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using neg_nonpos.mpr ht.1) y).1
   have hellsq : redLength F.S 0 p z s ≤ B ^ 2 := by
     nlinarith [Real.sq_sqrt hnonneg, Real.sqrt_nonneg (redLength F.S 0 p z s)]
-  have hR : metricScalarAt (I := I) (F.S.base.metric (-s)) z ≤ 3 * B ^ 2 / s :=
+  have hR : metricScalarAt (I := I) (F.S.metric (-s)) z ≤ 3 * B ^ 2 / s :=
     hscalar.trans ((div_le_div_iff_of_pos_right hs).mpr (by linarith))
-  have hRhalf : metricScalarAt (I := I) (F.S.base.metric (-s)) z / 2 ≤ 3 * B ^ 2 / s := by
+  have hRhalf : metricScalarAt (I := I) (F.S.metric (-s)) z / 2 ≤ 3 * B ^ 2 / s := by
     have hnonnegBound : 0 ≤ 3 * B ^ 2 / s := by positivity
     linarith
   have hric := metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
-    (F.S.base.metric (-s)) z hop v
+    (F.S.metric (-s)) z hop v
   rw [metricRicciAt_apply_eq_ricciTensor] at hric
   exact hric.trans (mul_le_mul_of_nonneg_right hRhalf (metric_inner_self_nonneg _ _ _))
 
@@ -68,8 +68,8 @@ theorem sqrt_redLength_le_on_ball_of_lipschitz
     (p x z : F.M) {s A : ℝ} (hs : 0 < s) (hA : 0 ≤ A)
     (hcenter : Real.sqrt (redLength F.S 0 p x s) ≤ A)
     (hlip : Real.sqrt (redLength F.S 0 p z s) ≤ Real.sqrt (redLength F.S 0 p x s) +
-      Real.sqrt 3 / (2 * Real.sqrt s) * (riemannianEDistOf (F.S.base.metric (-s)) x z).toReal)
-    (hball : riemannianEDistOf (F.S.base.metric (-s)) x z <
+      Real.sqrt 3 / (2 * Real.sqrt s) * (riemannianEDistOf (F.S.metric (-s)) x z).toReal)
+    (hball : riemannianEDistOf (F.S.metric (-s)) x z <
       ENNReal.ofReal (Real.sqrt s / (1 + A))) :
     Real.sqrt (redLength F.S 0 p z s) ≤ 1 + A := by
   have hsqrt : 0 < Real.sqrt s := Real.sqrt_pos.mpr hs
@@ -115,14 +115,14 @@ theorem ricciTensor_le_on_endpoint_balls_of_sqrt_redLength_lipschitz
       (Real.sqrt tau / Real.sqrt s) * redLength F.S 0 p q₂ tau)
     (hscalar : ∀ z, F.S.scalar (-s) z ≤ 3 * redLength F.S 0 p z s / s)
     (hlip : ∀ x y, Real.sqrt (redLength F.S 0 p y s) ≤ Real.sqrt (redLength F.S 0 p x s) +
-      Real.sqrt 3 / (2 * Real.sqrt s) * (riemannianEDistOf (F.S.base.metric (-s)) x y).toReal) :
+      Real.sqrt 3 / (2 * Real.sqrt s) * (riemannianEDistOf (F.S.metric (-s)) x y).toReal) :
     let B := 1 + tau ^ ((1 / 4) : ℝ) * s ^ (-(1 / 4) : ℝ) *
       (Real.sqrt (redLength F.S 0 p q₁ tau) + Real.sqrt (redLength F.S 0 p q₂ tau))
     ∀ z : F.M, ∀ v : TangentSpace I z,
-      (riemannianEDistOf (F.S.base.metric (-s)) x₁ z < ENNReal.ofReal (Real.sqrt s / B) ∨
-        riemannianEDistOf (F.S.base.metric (-s)) x₂ z < ENNReal.ofReal (Real.sqrt s / B)) →
-      ricciTensor (F.S.base.metric (-s)) z v v ≤
-        3 * B ^ 2 / s * (F.S.base.metric (-s)).inner z v v := by
+      (riemannianEDistOf (F.S.metric (-s)) x₁ z < ENNReal.ofReal (Real.sqrt s / B) ∨
+        riemannianEDistOf (F.S.metric (-s)) x₂ z < ENNReal.ofReal (Real.sqrt s / B)) →
+      ricciTensor (F.S.metric (-s)) z v v ≤
+        3 * B ^ 2 / s * (F.S.metric (-s)).inner z v v := by
   let c := tau ^ ((1 / 4) : ℝ) * s ^ (-(1 / 4) : ℝ)
   let A := c * (Real.sqrt (redLength F.S 0 p q₁ tau) + Real.sqrt (redLength F.S 0 p q₂ tau))
   have hc : 0 ≤ c := mul_nonneg (Real.rpow_nonneg htau.le _) (Real.rpow_nonneg hs.le _)
@@ -140,9 +140,9 @@ theorem ricciTensor_le_on_endpoint_balls_of_sqrt_redLength_lipschitz
     dsimp only [A]
     nlinarith
   change ∀ z : F.M, ∀ v : TangentSpace I z,
-    (riemannianEDistOf (F.S.base.metric (-s)) x₁ z < ENNReal.ofReal (Real.sqrt s / (1+A)) ∨
-      riemannianEDistOf (F.S.base.metric (-s)) x₂ z < ENNReal.ofReal (Real.sqrt s / (1+A))) →
-    ricciTensor (F.S.base.metric (-s)) z v v ≤ 3 * (1+A)^2 / s * (F.S.base.metric (-s)).inner z v v
+    (riemannianEDistOf (F.S.metric (-s)) x₁ z < ENNReal.ofReal (Real.sqrt s / (1+A)) ∨
+      riemannianEDistOf (F.S.metric (-s)) x₂ z < ENNReal.ofReal (Real.sqrt s / (1+A))) →
+    ricciTensor (F.S.metric (-s)) z v v ≤ 3 * (1+A)^2 / s * (F.S.metric (-s)).inner z v v
   intro z v hz
   apply ricciTensor_le_of_sqrt_redLength_le F hF p z hs (by linarith) (hscalar z) _ v
   rcases hz with hz | hz

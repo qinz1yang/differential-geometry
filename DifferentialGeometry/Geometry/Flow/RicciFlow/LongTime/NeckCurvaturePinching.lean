@@ -47,18 +47,18 @@ theorem pinch_on_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       ∀ (s : RegularSlice F.observation) (U : TopologicalSpace.Opens s.stage.Carrier)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-        {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := U) D),
+    (S : SolutionFamily (I := ThreeModel) (M := U)),
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-          S.base.metric v =
+          S.metric v =
             localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
               (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                 (Fin.le_last _))
               (E.atStage_isLocalDiffeomorph _ _ _)) →
         ∀ v : Icc (0 : ℝ) s.history.horizon, a ≤ v → ∀ q : U,
-          SectionalBoundedBelowAt (S.base.metric v) q
-            (-(Phi (metricScalarAt (S.base.metric v) q))) := by
+          SectionalBoundedBelowAt (S.metric v) q
+            (-(Phi (metricScalarAt (S.metric v) q))) := by
   obtain ⟨Phi, hPhi, hpin⟩ := hpinchS Hp
-  refine ⟨Phi, hPhi, fun s U a E D S hbind v hav q => ?_⟩
+  refine ⟨Phi, hPhi, fun s U a E S hbind v hav q => ?_⟩
   rw [hbind v hav]
   apply sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
   rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
@@ -68,25 +68,22 @@ theorem C1_core (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPro
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ Λ : ℝ, 0 < Λ →
       ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
-      ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
+      (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x →
       ∀ (U : TopologicalSpace.Opens s.stage.Carrier) (_hxU : x ∈ U)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-        (S : SolutionOn (I := ThreeModel) (M := U)
-          (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-            (sub_le_self _ (inv_nonneg.mpr
-              (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+        (S : SolutionFamily (I := ThreeModel) (M := U)),
         (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ →
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-          S.base.metric v =
+          S.metric v =
             localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
               (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                 (Fin.le_last _))
               (E.atStage_isLocalDiffeomorph _ _ _)) →
         (∀ v ∈ Icc (s.time - (metricScalarAt s.metric x)⁻¹) s.time, ∀ q : U,
-          metricScalarAt (S.base.metric v) q ≤ Λ * metricScalarAt s.metric x) →
+          metricScalarAt (S.metric v) q ≤ Λ * metricScalarAt s.metric x) →
         ∀ v ∈ Icc (s.time - (metricScalarAt s.metric x)⁻¹) s.time, ∀ q : U,
-          SectionalBoundedBelowAt (S.base.metric v) q
+          SectionalBoundedBelowAt (S.metric v) q
             (-(Phi (Λ * metricScalarAt s.metric x) / metricScalarAt s.metric x *
               metricScalarAt s.metric x)) := by
   obtain ⟨Phi, hPhi, hpin⟩ := pinch_on_trace Hp
@@ -113,9 +110,9 @@ section NeckScalar
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
-theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
+theorem strongNeck_scalar_sub_le (nk : StrongNeck S D eps x t) {r : ℝ}
     (hr : r ∈ Icc (-1 : ℝ) 0) (z : Cylinder) (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     |(S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z) - (1 - r)⁻¹| ≤
       2400 * eps := by
@@ -206,7 +203,7 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
   have hGscalar : metricScalarAt G y = Q⁻¹ * S.scalar (t + r / Q) (nk.map z) := by
     dsimp only [G]
     rw [metricScalarAt_localPull]
-    change metricScalarAt (scaleMetric Q hQ (S.base.metric (parabolicTime t Q r)))
+    change metricScalarAt (scaleMetric Q hQ (S.metric (parabolicTime t Q r)))
       (nk.map z) = _
     rw [metricScalarAt_scaleMetric]
     rfl
@@ -218,7 +215,7 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
   change |Q⁻¹ * S.scalar (t + r / Q) (nk.map z) - (1 - r)⁻¹| ≤ 2400 * eps
   exact htrace
 
-theorem strongNeck_scalar_le (nk : StrongNeck S eps x t) {z : Cylinder}
+theorem strongNeck_scalar_le (nk : StrongNeck S D eps x t) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) {v : ℝ}
     (hv : v ∈ Icc (t - (S.scalar t x)⁻¹) t) :
     S.scalar v (nk.map z) ≤ (1 + 2400 * eps) * S.scalar t x := by
@@ -252,28 +249,28 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       ∀ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
         (a : Icc (0 : ℝ) s.history.horizon)
         (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-        (S : SolutionOn (I := ThreeModel) (M := U)
-          (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-            (sub_le_self _ (inv_nonneg.mpr
-              (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+        (S : SolutionFamily (I := ThreeModel) (M := U)),
         (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ →
         (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-          S.base.metric v =
+          S.metric v =
             localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
               (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                 (Fin.le_last _))
               (E.atStage_isLocalDiffeomorph _ _ _)) →
-        IsSolutionOn S →
-        S.base.metric s.time = s.metric.restrictOpen U →
-        StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time →
+        IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (sub_le_self _ (inv_nonneg.mpr
+              (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) →
+        S.metric s.time = s.metric.restrictOpen U →
+        StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+            (sub_le_self _ (inv_nonneg.mpr
+              (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time →
         ∃ (U' : TopologicalSpace.Opens s.stage.Carrier) (_ : x ∈ U')
-          (S' : SolutionOn (I := ThreeModel) (M := U')
-            (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+          (S' : SolutionFamily (I := ThreeModel) (M := U')),
+          IsSolutionOn S' (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
               (sub_le_self _ (inv_nonneg.mpr
-                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-          IsSolutionOn S' ∧ S'.base.metric s.time = s.metric.restrictOpen U' ∧
+                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S'.metric s.time = s.metric.restrictOpen U' ∧
           ∀ v ∈ Icc (s.time - (metricScalarAt s.metric x)⁻¹) s.time, ∀ q : U',
-            SectionalBoundedBelowAt (S'.base.metric v) q
+            SectionalBoundedBelowAt (S'.metric v) q
               (-(Phi ((1 + 2400 * Hp.epsilon) * metricScalarAt s.metric x) /
                 metricScalarAt s.metric x * metricScalarAt s.metric x)) := by
   obtain ⟨Phi, hPhi, hpin⟩ := pinch_on_trace Hp
@@ -281,7 +278,7 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
   have hRx : 0 < metricScalarAt s.metric x :=
     lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR
   have hQ : S.scalar s.time ⟨x, hxU⟩ = metricScalarAt s.metric x := by
-    change metricScalarAt (S.base.metric s.time) ⟨x, hxU⟩ = _
+    change metricScalarAt (S.metric s.time) ⟨x, hxU⟩ = _
     rw [hterm, metricScalarAt_restrictOpen]
   let O : Set Cylinder := univ ×ˢ Ioo (-Hp.epsilon⁻¹) Hp.epsilon⁻¹
   have hOo : IsOpen O := isOpen_univ.prod isOpen_Ioo
@@ -302,12 +299,12 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   refine ⟨U', hxU', S.localPullback ι hι, hS.localPullback ι hι, ?_, ?_⟩
-  · rw [SolutionOn.localPullback_metric, hterm,
+  · rw [SolutionFamily.localPullback_metric, hterm,
       ← localPullMetric_subtype_val (I := ThreeModel) s.metric U,
       localPullMetric_comp]
     exact localPullMetric_subtype_val (I := ThreeModel) s.metric U'
   · intro v hv q
-    rw [SolutionOn.localPullback_metric]
+    rw [SolutionFamily.localPullback_metric]
     apply sectionalBoundedBelowAt_localPull
     obtain ⟨w, ⟨z, hz, rfl⟩, hwq⟩ := q.2
     have hιq : ι q = nk.map z := Subtype.ext hwq.symm
@@ -322,7 +319,7 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       change (a : ℝ) ≤ v
       rw [ha]
       exact hv.1
-    have hscal : metricScalarAt (S.base.metric v) (nk.map z) ≤
+    have hscal : metricScalarAt (S.metric v) (nk.map z) ≤
         (1 + 2400 * Hp.epsilon) * metricScalarAt s.metric x := by
       have hv' : v ∈ Icc (s.time - (S.scalar s.time ⟨x, hxU⟩)⁻¹) s.time := by
         rw [hQ]
@@ -343,20 +340,21 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
             (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
-                (sub_le_self _ (inv_nonneg.mpr
-                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
             (a : ℝ) = s.time - (metricScalarAt s.metric x)⁻¹ ∧
-            IsSolutionOn S ∧
+            IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧
             (∀ v : Icc (0 : ℝ) s.history.horizon, ∀ hav : a ≤ v,
-              S.base.metric v =
+              S.metric v =
                 localPullMetric (s.history.stageMetric (s.history.activeStage v) v)
                   (E.atStage (s.history.activeStage v) (s.history.activeStage_mono hav)
                     (Fin.le_last _))
                   (E.atStage_isLocalDiffeomorph _ _ _)) ∧
-            S.base.metric s.time = s.metric.restrictOpen U ∧
-            Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time))
+            S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
     (hCapEx : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -433,14 +431,13 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
           metricScalarAt (s (f (f₂ k))).metric (y (f (f₂ k)))) atTop (𝓝 Rinf)) ∧
         ∀ k, ∃ hRp : 0 < metricScalarAt (s (f (f₂ k))).metric (p k),
           ∃ (U : TopologicalSpace.Opens (s (f (f₂ k))).stage.Carrier) (_ : p k ∈ U)
-            (S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed ((s (f (f₂ k))).time -
+            (S : SolutionFamily (I := ThreeModel) (M := U)),
+            IsSolutionOn S (RealTimeInterval.closed ((s (f (f₂ k))).time -
                 (metricScalarAt (s (f (f₂ k))).metric (p k))⁻¹) (s (f (f₂ k))).time
-                (sub_le_self _ (inv_nonneg.mpr hRp.le)))),
-            IsSolutionOn S ∧ S.base.metric (s (f (f₂ k))).time = (s (f (f₂ k))).metric.restrictOpen U ∧
+                (sub_le_self _ (inv_nonneg.mpr hRp.le))) ∧ S.metric (s (f (f₂ k))).time = (s (f (f₂ k))).metric.restrictOpen U ∧
             ∀ v ∈ Icc ((s (f (f₂ k))).time - (metricScalarAt (s (f (f₂ k))).metric (p k))⁻¹)
                 (s (f (f₂ k))).time, ∀ q : U,
-              SectionalBoundedBelowAt (S.base.metric v) q
+              SectionalBoundedBelowAt (S.metric v) q
                 (-(η k * metricScalarAt (s (f (f₂ k))).metric (p k)))) := by
   obtain ⟨Phi, hPhi, hneck⟩ := C1_neck_region Hp
   obtain ⟨T, hT⟩ := hStrong2

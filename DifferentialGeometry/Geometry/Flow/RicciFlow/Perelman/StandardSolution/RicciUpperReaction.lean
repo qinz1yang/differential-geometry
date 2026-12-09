@@ -55,33 +55,33 @@ private theorem raw_reaction_of_realization
     N t g A x hbilin v w, hident]
 
 theorem ricci_upper_bound_reaction_in_eigenframe
-    {D : RealTimeInterval} [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    [T2Space M]
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis)
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
     (r1 r2 r3 : ℝ)
     (hdiag : ∀ i j : Fin 3,
       S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) =
         ricciDiag3 r1 r2 r3 i j) :
     ricciUpperBoundReact (I := I) (M := M)
-        t (S.base.metric t)
+        t (S.metric t)
         (twoTensorSecToFamily (I := I) (M := M)
           (ricciUpperBoundSec S) t)
         x (basis 0) (basis 0) =
       2 * (r1 - r2) * (r1 - r3) := by
   have hraw :
       ricciUpperBoundReact (I := I) (M := M)
-          t (S.base.metric t)
+          t (S.metric t)
           (twoTensorSecToFamily (I := I) (M := M)
             (ricciUpperBoundSec S) t)
           x (basis 0) (basis 0) =
-        ricciUpperBoundReactAt (S.base.metric t)
+        ricciUpperBoundReactAt (S.metric t)
           (ricciUpperBoundSec S t x)
           (vec2 (I := I) (basis 0) (basis 0)) := by
     apply raw_reaction_of_realization
       (fun _t g _x A => ricciUpperBoundReactAt g A)
-      t (S.base.metric t)
+      t (S.metric t)
       (twoTensorSecToFamily (I := I) (M := M)
         (ricciUpperBoundSec S) t)
       x
@@ -95,35 +95,34 @@ theorem ricci_upper_bound_reaction_in_eigenframe
   have hA :
       ricciUpperBoundSec S t x =
         (((1 / 2 : ℝ) *
-          metricTracePair0SAt (S.base.metric t) (S.ricciAt t x)) •
-            metricTensorField (S.base.metric t) x - S.ricciAt t x) := by
-    rw [ricci_upper_bound_sec_at_point, SolutionOn.scalar_eq_metricTrace]
-    simp only [SolutionOn.family_metric, SolutionOn.ricci,
-      SolutionFamily.ricci_apply, SolutionOn.ricciAt]
+          metricTracePair0SAt (S.metric t) (S.ricciAt t x)) •
+            metricTensorField (S.metric t) x - S.ricciAt t x) := by
+    rw [ricci_upper_bound_sec_at_point, SolutionFamily.scalar_apply]
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
   rw [hraw, hA]
   exact ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
-    (S.base.metric t) x (S.ricciAt t x) basis horth r1 r2 r3 hdiag
+    (S.metric t) x (S.ricciAt t x) basis horth r1 r2 r3 hdiag
 
 theorem exists_ordered_ricci_frame_upper_bound_reaction
-    {D : RealTimeInterval} [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    [T2Space M]
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
     ∃ basis : Module.Basis (Fin 3) ℝ (TangentSpace I x),
       ∃ r1 r2 r3 : ℝ,
-        OrthonormalBasisAt (I := I) (S.base.metric t) x basis ∧
+        OrthonormalBasisAt (I := I) (S.metric t) x basis ∧
         r2 ≤ r1 ∧ r3 ≤ r2 ∧
         (∀ i j : Fin 3,
           S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) =
             ricciDiag3 r1 r2 r3 i j) ∧
         ricciUpperBoundReact (I := I) (M := M)
-            t (S.base.metric t)
+            t (S.metric t)
             (twoTensorSecToFamily (I := I) (M := M)
               (ricciUpperBoundSec S) t)
             x (basis 0) (basis 0) =
           2 * (r1 - r2) * (r1 - r3) ∧
         0 ≤ ricciUpperBoundReact (I := I) (M := M)
-          t (S.base.metric t)
+          t (S.metric t)
           (twoTensorSecToFamily (I := I) (M := M)
             (ricciUpperBoundSec S) t)
           x (basis 0) (basis 0) := by
@@ -131,7 +130,7 @@ theorem exists_ordered_ricci_frame_upper_bound_reaction
     intro v w
     exact S.ricciAt_symm t x v w
   obtain ⟨basis, r1, r2, r3, horth, h21, h32, hdiag⟩ :=
-    ricciEigen3_ordered (S.base.metric t) (S.ricciAt t x) hdim hsymm
+    ricciEigen3_ordered (S.metric t) (S.ricciAt t x) hdim hsymm
   have hcomponents : ∀ i j : Fin 3,
       S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) =
         ricciDiag3 r1 r2 r3 i j := by

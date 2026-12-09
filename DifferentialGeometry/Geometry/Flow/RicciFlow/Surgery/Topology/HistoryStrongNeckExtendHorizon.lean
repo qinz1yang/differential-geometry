@@ -34,13 +34,12 @@ private def strongNeckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
         gflow τ = localPullMetric ((K.event j).terminal.extendedMetric τ) (f j hj hl)
           (hf j hj hl)) ∧
-    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.base.metric τ).restrictOpen O) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen (K.time first) s hts)) ∧
+    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
+    IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
-      Nonempty (TruncatedNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := O)
-          (RealTimeInterval.closedOpen (K.time first) s hts)) eps (1 / 5) z t)
+      Nonempty (TruncatedNeck ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
 
 private theorem historyStrongNeck_iff_exists_strongNeckBody (K : ObservedHistory.{u})
     (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s)
@@ -75,7 +74,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-  (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem backwardSurvivorDomain_extendHorizon (first k : Fin (H.eventCount + 1))
@@ -126,7 +125,7 @@ theorem eventSlabsStronglyCanonical_extendHorizon_iff (ε ε₁ C1 C2 qcan : ℝ
 theorem exists_slab_stronglyCanonicalBefore_extendHorizon_closedPrefix
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {T : ℝ}
     (hat : H.time (Fin.last H.eventCount) < T) (hTs : T < s) {ε ε₁ C1 C2 qcan : ℝ}
     (hcan : H.StronglyCanonicalBefore (Fin.last H.eventCount) G ε ε₁ C1 C2 qcan s)
@@ -144,7 +143,7 @@ theorem exists_slab_stronglyCanonicalBefore_extendHorizon_closedPrefix
       (∀ τ ∈ Icc ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).time
           ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.activeStage
             v)) (v : ℝ),
-        G'.flow.base.metric τ =
+        G'.flow.metric τ =
           (H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.stageMetric
             ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.activeStage
               v) τ) ∧

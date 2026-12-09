@@ -131,12 +131,12 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 def ReservedBefore (ε C1 C2 ν q t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → q < G.flow.scalar t y →
-    Nonempty (ReservedCanonicalWitness (G.flow.base.metric t) ε C1 C2 ν y)
+    Nonempty (ReservedCanonicalWitness (G.flow.metric t) ε C1 C2 ν y)
 
 def ReservedOn (ε C1 C2 ν q t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀+η → t < s →
     q < G.flow.scalar t y →
-    Nonempty (ReservedCanonicalWitness (G.flow.base.metric t) ε C1 C2 ν y)
+    Nonempty (ReservedCanonicalWitness (G.flow.metric t) ε C1 C2 ν y)
 
 theorem reservedBefore_start (ε C1 C2 ν q : ℝ) : ReservedBefore G ε C1 C2 ν q a := by
   intro y t ht
@@ -239,10 +239,10 @@ theorem reservedContinuation_ball_volume_lower_bound {ε C1 C2 C1s C2s qcan qs �
         G.CanonicalOn ε C1 C2 qcan τmin t₀ η ∧ ReservedOn G ε C1s C2s ν qs t₀ η) :
     ∃ k : ℝ, 0 < k ∧ ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a s →
       qs < G.flow.scalar t y → ∀ r : ℝ, 0 < r →
-      r^4 * normSq0S (G.flow.base.metric t) y 4
-        (metricRm04At (G.flow.base.metric t) y) ≤ 1 →
+      r^4 * normSq0S (G.flow.metric t) y 4
+        (metricRm04At (G.flow.metric t) y) ≤ 1 →
       ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier
-        (G.flow.base.metric t) (riemannianBallOf (G.flow.base.metric t) y r) := by
+        (G.flow.metric t) (riemannianBallOf (G.flow.metric t) y r) := by
   have hend := canonicalBefore_end_of_continuation_reserved G N hN hNa hcont
   obtain ⟨k,hk,hball⟩ := exists_ball_volume_of_reservedCanonicalWitness.{u} ε C1s C2s ν hν
   refine ⟨k,hk,?_⟩

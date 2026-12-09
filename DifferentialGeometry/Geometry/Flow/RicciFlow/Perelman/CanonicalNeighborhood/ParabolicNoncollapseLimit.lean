@@ -45,12 +45,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
-    (hconv : ConvergesOn F S) {time : D.FlowTime}
-    (hcomplete : RiemannianMetricComplete (S.base.metric time))
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    (hconv : ConvergesOn F S D) {time : D.FlowTime}
+    (hcomplete : RiemannianMetricComplete (S.metric time))
     (B : FlowMetricBall S time) (hB : B.IsParabolicallyRmControlled) {kappa : ℝ}
     (hseq : ∀ᶠ i in atTop,
-      ParabolicallyKappaNoncollapsedBelowScale (X.term (f i)).S kappa (B.radius / 5)) :
+      ParabolicallyKappaNoncollapsedBelowScale (X.term (f i)).S (X.interval (f i)) kappa (B.radius / 5)) :
     B.IsKappaNoncollapsed (kappa / 250) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -58,7 +58,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   set r : ℝ := B.radius
   set p : P.M := B.center
   have hr : 0 < r := B.radius_pos
-  have hcpt : ∀ ρ : ℝ, IsCompact (riemannianClosedBallOf (S.base.metric t) p ρ) :=
+  have hcpt : ∀ ρ : ℝ, IsCompact (riemannianClosedBallOf (S.metric t) p ρ) :=
     fun ρ => RiemannianMetricComplete.closedEBall_isCompact hcomplete p ρ
   set eps : ℝ := min (1 / 10) (1 / (40 * r ^ 2))
   have hr2 : 0 < r ^ 2 := by positivity
@@ -68,7 +68,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     have h1 : eps ≤ 1 / (40 * r ^ 2) := min_le_right _ _
     have h2 : 40 * (1 / (40 * r ^ 2)) = 1 / r ^ 2 := by field_simp
     linarith only [h1, h2]
-  have hev := hconv (riemannianClosedBallOf (S.base.metric t) p r) (hcpt r) (t - r ^ 2) t
+  have hev := hconv (riemannianClosedBallOf (S.metric t) p r) (hcpt r) (t - r ^ 2) t
     (by linarith only [hr2]) hB.1 2 eps heps
   obtain ⟨i, ⟨hwin, hsrc, ⟨C⟩⟩, hk⟩ := (hev.and hseq).exists
   have httimes : t ∈ Icc (t - r ^ 2) t := ⟨by linarith only [hr2], le_rfl⟩
@@ -76,24 +76,24 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   let G := F.partialDiffeomorph i
   let τ : (X.interval (f i)).FlowTime := ⟨t, hti⟩
   let Bi : FlowMetricBall (X.term (f i)).S τ := ⟨G p, r / 5, by positivity⟩
-  have hsmall : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆
-      riemannianClosedBallOf (S.base.metric t) p r :=
+  have hsmall : riemannianClosedBallOf (S.metric t) p (r / 4) ⊆
+      riemannianClosedBallOf (S.metric t) p r :=
     riemannianClosedBallOf_mono _ _ (by linarith only [hr])
-  have hsmallB : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆ B.set := by
+  have hsmallB : riemannianClosedBallOf (S.metric t) p (r / 4) ⊆ B.set := by
     intro y hy
-    change riemannianEDistOf (S.base.metric t) p y < ENNReal.ofReal r
+    change riemannianEDistOf (S.metric t) p y < ENNReal.ofReal r
     exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr]))
-  have hcap : riemannianBallOf ((X.term (f i)).S.base.metric t) (G p) (r / 5) ⊆
-      (G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.base.metric t) p (r / 4) := by
-    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (S.base.metric t)
-      ((X.term (f i)).S.base.metric t) G p (R := r / 4) (L := 5 / 4) (by positivity)
+  have hcap : riemannianBallOf ((X.term (f i)).S.metric t) (G p) (r / 5) ⊆
+      (G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.metric t) p (r / 4) := by
+    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (S.metric t)
+      ((X.term (f i)).S.metric t) G p (R := r / 4) (L := 5 / 4) (by positivity)
       (by norm_num) (hcpt _) (hsmall.trans hsrc) (by
         intro y hy v
         have hy' := hsmall hy
         have he := (C.equivalence t httimes y hy' v).1
         rw [C.pullback_eq t y hy' (fun _ => v)] at he
-        have h0 := HasCurvDerivBound.inner_self_nonneg (S.base.metric t) y v
-        change (1 - eps) * (S.base.metric t).inner y v v ≤ _ at he
+        have h0 := HasCurvDerivBound.inner_self_nonneg (S.metric t) y v
+        change (1 - eps) * (S.metric t).inner y v v ≤ _ at he
         nlinarith only [he, h0, heps10])
     have hrad : r / 4 / (5 / 4) = r / 5 := by ring
     rwa [hrad] at hcap
@@ -105,20 +105,20 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     obtain ⟨y, hy, rfl⟩ := hcap hz
     have hyr := hsmall hy
     have hlim := hB.2 s (hsub hs) y (hsmallB hy)
-    have hrm : normSq0S (S.base.metric s) y 4 (metricRm04At (S.base.metric s) y) ≤
+    have hrm : normSq0S (S.metric s) y 4 (metricRm04At (S.metric s) y) ≤
         (1 / r ^ 2) ^ 2 := by
       have hr4 : 0 < r ^ 4 := by positivity
       have hval : (1 / r ^ 2) ^ 2 = 1 / r ^ 4 := by ring
       rw [hval, le_div_iff₀ hr4]
-      change r ^ 4 * normSq0S (S.base.metric s) y 4 (metricRm04At (S.base.metric s) y) ≤ 1
+      change r ^ 4 * normSq0S (S.metric s) y 4 (metricRm04At (S.metric s) y) ≤ 1
         at hlim
       linarith only [hlim]
-    have htr := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le (S.base.metric t) hcomplete p hr C heps.le
+    have htr := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le (S.metric t) hcomplete p hr C heps.le
       heps10 hepsK le_rfl (hsub hs) (hsrc hyr) hyr hrm
-    change (r / 5) ^ 4 * normSq0S ((X.term (f i)).S.base.metric s) (G y) 4
-      (metricRm04At ((X.term (f i)).S.base.metric s) (G y)) ≤ 1
-    have hnn := normSq0S_nonneg ((X.term (f i)).S.base.metric s) (G y) 4
-      (metricRm04At ((X.term (f i)).S.base.metric s) (G y))
+    change (r / 5) ^ 4 * normSq0S ((X.term (f i)).S.metric s) (G y) 4
+      (metricRm04At ((X.term (f i)).S.metric s) (G y)) ≤ 1
+    have hnn := normSq0S_nonneg ((X.term (f i)).S.metric s) (G y) 4
+      (metricRm04At ((X.term (f i)).S.metric s) (G y))
     have hval : (r / 5) ^ 4 * (324 * (1 / r ^ 2) ^ 2) = 324 / 625 := by
       field_simp
       ring
@@ -126,14 +126,14 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     linarith only [hmul, hval]
   obtain ⟨hkpos, hvol⟩ := hk.2 τ Bi le_rfl hBi
   refine ⟨by positivity, ?_⟩
-  have hV : IsOpen (riemannianBallOf (S.base.metric t) p r) :=
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t) p)
+  have hV : IsOpen (riemannianBallOf (S.metric t) p r) :=
+    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric t) p)
       continuous_const
-  have hballsub : riemannianBallOf (S.base.metric t) p r ⊆
-      riemannianClosedBallOf (S.base.metric t) p r := fun y hy =>
-    show riemannianEDistOf (S.base.metric t) p y ≤ ENNReal.ofReal r from le_of_lt hy
-  have hKV : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆
-      riemannianBallOf (S.base.metric t) p r := hsmallB
+  have hballsub : riemannianBallOf (S.metric t) p r ⊆
+      riemannianClosedBallOf (S.metric t) p r := fun y hy =>
+    show riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal r from le_of_lt hy
+  have hKV : riemannianClosedBallOf (S.metric t) p (r / 4) ⊆
+      riemannianBallOf (S.metric t) p r := hsmallB
   have himg := MetricComparisonOn.volume_image_le G C httimes heps.le
     (by linarith only [heps10]) hV hballsub
     (hballsub.trans hsrc) (hcpt _) hKV
@@ -144,24 +144,24 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     have h2 : (1 + eps) ^ 3 ≤ (11 / 10) ^ 3 :=
       pow_le_pow_left₀ (by linarith only [heps]) h1 3
     linarith only [h2]
-  have hBvol : B.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
-      (riemannianBallOf (S.base.metric t) p r) := rfl
+  have hBvol : B.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+      (riemannianBallOf (S.metric t) p r) := rfl
   have hBivol : Bi.volume = riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M
-      ((X.term (f i)).S.base.metric t)
-      (riemannianBallOf ((X.term (f i)).S.base.metric t) (G p) (r / 5)) := rfl
+      ((X.term (f i)).S.metric t)
+      (riemannianBallOf ((X.term (f i)).S.metric t) (G p) (r / 5)) := rfl
   have hchain : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤
       ENNReal.ofReal 2 * B.volume := by
     rw [hBvol]
     calc ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 ≤ Bi.volume := by
           simpa only [hdim] using hvol
-      _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.base.metric t)
-          ((G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.base.metric t) p (r / 4)) :=
+      _ ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term (f i)).M ((X.term (f i)).S.metric t)
+          ((G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.metric t) p (r / 4)) :=
           hBivol ▸ MeasureTheory.measure_mono hcap
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ Module.finrank ℝ ThreeSpace)) *
-          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
-            (riemannianClosedBallOf (S.base.metric t) p (r / 4)) := himg
-      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.base.metric t)
-            (riemannianBallOf (S.base.metric t) p r) :=
+          riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+            (riemannianClosedBallOf (S.metric t) p (r / 4)) := himg
+      _ ≤ ENNReal.ofReal 2 * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.M (S.metric t)
+            (riemannianBallOf (S.metric t) p r) :=
           mul_le_mul' (ENNReal.ofReal_le_ofReal hsqrt) (MeasureTheory.measure_mono hKV)
   have heq : ENNReal.ofReal kappa * ENNReal.ofReal (r / 5) ^ 3 =
       ENNReal.ofReal 2 * (ENNReal.ofReal (kappa / 250) * ENNReal.ofReal r ^ 3) := by
@@ -177,13 +177,13 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
 theorem ConvergesOn.parabolicallyKappaNoncollapsedBelowScale
     {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
-    (hconv : ConvergesOn F S)
-    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (S.base.metric t))
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
+    (hconv : ConvergesOn F S D)
+    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (S.metric t))
     (hf : StrictMono f) {radii : ℕ → ℝ} (hradii : Tendsto radii atTop atTop) {kappa : ℝ}
-    (hseq : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S kappa (radii i))
+    (hseq : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i) kappa (radii i))
     {rho : ℝ} (hrho : 0 < rho) :
-    ParabolicallyKappaNoncollapsedBelowScale S (kappa / 250) rho := by
+    ParabolicallyKappaNoncollapsedBelowScale S D (kappa / 250) rho := by
   refine ⟨hrho, fun time B _ hB => ?_⟩
   refine hconv.isKappaNoncollapsed_of_isParabolicallyRmControlled
     (hcomplete time time.property) B hB ?_

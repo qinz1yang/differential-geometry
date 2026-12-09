@@ -29,13 +29,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_of_uhlenbeck_Icc
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {T : ℝ} (hT : 0 < T) (hcarrier : Icc 0 T ⊆ D.carrier)
     (hregular : Ioo 0 T ⊆ D.regular)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × M => (⟨p.2, (S.family.metric p.1).inner p.2⟩ :
+      (fun p : ℝ × M => (⟨p.2, (S.metric p.1).inner p.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc 0 T ×ˢ (univ : Set M)))
@@ -45,17 +45,17 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
         (E := fun x => V x →L[ℝ] TangentSpace I x)
         (ι p.1 p.2).toContinuousLinearMap) (Icc 0 T ×ˢ (univ : Set M)))
     (hmetric : ∀ t ∈ Icc 0 T, ∀ x v w,
-      (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
+      (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
     (hode : ∀ x v, ∀ t ∈ Ioo 0 T, HasDerivWithinAt (fun s => ι s x v)
-      (ricciSharp (S.family.metric t) x (ι t x v)) (Icc 0 T) t)
+      (ricciSharp (S.metric t) x (ι t x v)) (Icc 0 T) t)
     (hR : ∀ t ∈ Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    let rank := fun t x => Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+    let rank := fun t x => Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
     (∀ t ∈ Ioc 0 T, ∀ x y, rank t x = rank t y) ∧
     (∀ x, MonotoneOn (fun t => rank t x) (Ioc 0 T)) ∧
     (∀ t ∈ Ioc 0 T, ∀ x, ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t,
@@ -81,7 +81,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
   let pull (t : ℝ) (ht : t ∈ Ioo 0 T) := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     ((hslice t ht).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (leviCivitaConnection (S.family.metric t))
+    (leviCivitaConnection (S.metric t))
   have hp (t : ℝ) (ht : t ∈ Ioo 0 T) :=
     traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
       (F := F) S hS ι hregular ht (hslice t ht) (hmetric t (hsub ht)) hdim
@@ -99,25 +99,25 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     intro t ht x
     rw [hA t ht x]
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩
       (hR t ht x) (ι t x).toContinuousLinearMap
   have hevolution (t : ℝ) (ht : t ∈ Ioo 0 T) (x : M) :=
     (hcoveq t ht).symm ▸
       ((hp t ht).2.2 A (fun s hs y => hA s (hsub hs) y) x).hasDerivAt (f := fun s => A s x)
         (isOpen_Ioo.mem_nhds ht)
   have hrank := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_on_Icc
-      S.family.metric cov hT hg hcovsmooth hcovmetric A hApos hAcont hevolution
+      S.metric cov hT hg hcovsmooth hcovmetric A hApos hAcont hevolution
   have hArank (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) :
       Module.finrank ℝ (A t x).range =
-        Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
+        Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) := by
     rw [hA t ht x]
     exact traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-      ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
+      ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩
       (ι t x) (hmetric t ht x)
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro t ht x y

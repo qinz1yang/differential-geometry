@@ -32,13 +32,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem continuousOn_lRegularizedLagrangian_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {x : M} {alpha : E × Real → M} {V : Set E} {K : Set Real}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hcurves : ∀ Z ∈ V,
-      IsLRegularizedCurveOn S T (fun s ↦ alpha (Z, s)) K x Z) :
+      IsLRegularizedCurveOn S D T (fun s ↦ alpha (Z, s)) K x Z) :
     ContinuousOn
       (fun q : E × Real ↦ lRegularizedLagrangian S T (fun s ↦ alpha (q.1, s)) q.2)
       (V ×ˢ K) := by
@@ -122,23 +122,23 @@ private theorem continuousOn_lRegularizedLagrangian_variation
     exact hbaseOn
   have hquad :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hS.smoothMetric
+      (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
+      (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) := by
     change Continuous (fun q : P ↦
-      (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
+      (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
         (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
     exact hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *
-          (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
+          (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
             (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
             (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (F q.1)) :=
@@ -155,16 +155,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem tendsto_lRegularizedAction_lRegularizedCurve_sequence
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : Nat → TangentSpace I x}
     {Z₀ : TangentSpace I x} {b : Nat → Real} {b₀ : Real}
-    (hb₀ : 0 < b₀) (hdom : b₀ ∈ lRegularizedDomain S T x Z₀)
+    (hb₀ : 0 < b₀) (hdom : b₀ ∈ lRegularizedDomain S D T x Z₀)
     (hZ : Tendsto Z atTop (nhds Z₀))
     (hb : Tendsto b atTop (nhds b₀)) :
     Tendsto
-      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 (b n))
+      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 (b n))
       atTop
-      (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀)) := by
+      (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀)) := by
   obtain ⟨J₀, hJ₀open, hJ₀conn, h0J₀, hb₀J₀, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z₀ hdom
   obtain ⟨V, hVopen, hZ₀V, K, hKopen, hKconn, h0K, hb₀K,
@@ -319,24 +319,24 @@ private theorem tendsto_lRegularizedAction_lRegularizedCurve_sequence
       simpa only [add_zero] using hact'
     simpa only [lRegularizedAction, F] using hact
   have hlimitEq :
-      lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀ =
+      lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀ =
         lRegularizedAction S T (fun s ↦ alpha (Z₀, s)) 0 b₀ := by
     have heq := lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
       (hcurves Z₀ hZ₀V)
     exact lRegularizedAction_congr (I := I) S T
-      (lRegularizedCurve S T x Z₀) (fun s ↦ alpha (Z₀, s)) 0 b₀
+      (lRegularizedCurve S D T x Z₀) (fun s ↦ alpha (Z₀, s)) 0 b₀
       (heq.mono (Set.uIoo_subset_uIcc_self.trans
         (hKconn.ordConnected.uIcc_subset h0K hb₀K)))
   have hrayShift : Tendsto
-      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S T x (Zs n)) 0 (bs n))
-      atTop (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀)) := by
+      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S D T x (Zs n)) 0 (bs n))
+      atTop (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀)) := by
     rw [hlimitEq]
     apply halphaLim.congr'
     filter_upwards with n
     have heq := lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
       (hcurves (Zs n) (htailGood n).1)
     exact (lRegularizedAction_congr (I := I) S T
-      (lRegularizedCurve S T x (Zs n)) (fun s ↦ alpha (Zs n, s)) 0 (bs n)
+      (lRegularizedCurve S D T x (Zs n)) (fun s ↦ alpha (Zs n, s)) 0 (bs n)
       (heq.mono (Set.uIoo_subset_uIcc_self.trans
         (hKconn.ordConnected.uIcc_subset h0K (hLK (hbsL n)))))).symm
   exact (tendsto_add_atTop_iff_nat N).1 (by
@@ -347,12 +347,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem continuousAt_lRegularizedAction_lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {b : Real}
-    (hb : 0 < b) (hdom : b ∈ lRegularizedDomain S T x Z) :
+    (hb : 0 < b) (hdom : b ∈ lRegularizedDomain S D T x Z) :
     ContinuousAt
       (fun p : E × Real ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2)
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2)
       (Z, b) := by
   rw [ContinuousAt, tendsto_nhds_iff_seq_tendsto]
   intro p hp

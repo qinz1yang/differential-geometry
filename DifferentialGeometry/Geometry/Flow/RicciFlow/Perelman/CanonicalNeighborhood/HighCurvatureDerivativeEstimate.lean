@@ -29,12 +29,12 @@ theorem mixedCurvatureWeight_eq_one_add (a b : ℕ) :
     mixedCurvatureWeight a b = 1 + (a : ℝ) / 2 + (b : ℝ) := rfl
 
 theorem mixedCurvatureNorm_eq_rpow_mul_curvatureNormalized
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Set.Iic b) (hregular : D.regular = Set.Iio b)
     (t₀ Q : ℝ) (hQ : 0 < Q) (ht₀ : t₀ ∈ D.carrier) (p q : ℕ) (x : M) :
-    mixedCurvatureNorm S p q t₀ x =
+    mixedCurvatureNorm S D p q t₀ x =
       Q ^ mixedCurvatureWeight p q *
-        mixedCurvatureNorm (curvatureNormalizedSolution S t₀ Q hQ ht₀) p q 0 x := by
+        mixedCurvatureNorm (curvatureNormalizedSolution S t₀ Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) p q 0 x := by
   have h := mixedCurvatureNorm_curvatureNormalizedSolution (I := I) (M := M) S hS
     hcarrier hregular t₀ Q hQ ht₀ p q (s := 0) le_rfl x
   rw [parabolicTime_zero] at h
@@ -44,15 +44,15 @@ theorem mixedCurvatureNorm_eq_rpow_mul_curvatureNormalized
   rw [hexp] at h
   have hpow : Q ^ mixedCurvatureWeight p q * Q ^ (-mixedCurvatureWeight p q) = 1 := by
     rw [← Real.rpow_add hQ, add_neg_cancel, Real.rpow_zero]
-  calc mixedCurvatureNorm S p q t₀ x =
+  calc mixedCurvatureNorm S D p q t₀ x =
       (Q ^ mixedCurvatureWeight p q * Q ^ (-mixedCurvatureWeight p q)) *
-          mixedCurvatureNorm S p q t₀ x := by
+          mixedCurvatureNorm S D p q t₀ x := by
         rw [hpow, one_mul]
     _ = Q ^ mixedCurvatureWeight p q *
-        (Q ^ (-mixedCurvatureWeight p q) * mixedCurvatureNorm S p q t₀ x) := by
+        (Q ^ (-mixedCurvatureWeight p q) * mixedCurvatureNorm S D p q t₀ x) := by
         ring
     _ = Q ^ mixedCurvatureWeight p q *
-        mixedCurvatureNorm (curvatureNormalizedSolution S t₀ Q hQ ht₀) p q 0 x := by
+        mixedCurvatureNorm (curvatureNormalizedSolution S t₀ Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) p q 0 x := by
         rw [h]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -78,23 +78,23 @@ def MixedNormLocalBound (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
-        0 < S.scalar t y ∧ mixedCurvatureNorm S a b t y ≤
+        0 < S.scalar t y ∧ mixedCurvatureNorm S (RealTimeInterval.closedOpen 0 T hT) a b t y ≤
           C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)
 
 def JetLocalBound (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
-    ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t, t ∈ Set.Ioo 0 T →
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
+    ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT), ∀ x t, t ∈ Set.Ioo 0 T →
       Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧ J.norm a b t y ≤
           C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b)
@@ -108,19 +108,19 @@ def HighCurvatureModelReduction (a b : ℕ) (C eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
           ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
             0 < kappa ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
               PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
-              mixedCurvatureNorm P.S a b 0 P.basepoint ≤ C ∧
-              mixedCurvatureNorm S a b t y ≤
+              mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint ≤ C ∧
+              mixedCurvatureNorm S (RealTimeInterval.closedOpen 0 T hT) a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-                  mixedCurvatureNorm P.S a b 0 P.basepoint
+                  mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint
 
 theorem high_curvature_derivatives_of_modelReduction (a b : ℕ) {C eta : ℝ}
     (hC : 0 < C) (heta : 0 < eta) (h : HighCurvatureModelReduction.{u} a b C eta) :
@@ -133,9 +133,9 @@ theorem high_curvature_derivatives_of_modelReduction (a b : ℕ) {C eta : ℝ}
   refine ⟨hpos, ?_⟩
   have hR : 0 ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) :=
     Real.rpow_nonneg hpos.le _
-  calc mixedCurvatureNorm S a b t y
+  calc mixedCurvatureNorm S _ a b t y
       ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-          mixedCurvatureNorm P.S a b 0 P.basepoint := hle
+          mixedCurvatureNorm P.S _ a b 0 P.basepoint := hle
     _ ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) * C :=
         mul_le_mul_of_nonneg_left hmodel hR
     _ = C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by ring
@@ -144,27 +144,27 @@ def AncientModelMixedBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ), 0 < kappa →
     ∀ (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
       IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-        mixedCurvatureNorm P.S a b 0 P.basepoint ≤ C
+        mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint ≤ C
 
 def AncientJetInhabited : Prop :=
   ∀ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
     IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-      Nonempty (MixedCurvatureJet P.S)
+      Nonempty (MixedCurvatureJet P.S ancientTimeInterval)
 
 theorem ancientModelMixedBound_of_jetBound (a b : ℕ) {C : ℝ}
     (hjet : ∀ (kappa : ℝ), 0 < kappa →
       ∀ (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-          ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C)
+          ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C)
     (hne : AncientJetInhabited.{u}) :
     AncientModelMixedBound.{u} a b C := by
   intro kappa hk P hP hbase
   obtain ⟨J⟩ := hne kappa P hP hbase
   have hdiff : ∀ (q : ℕ) (t : ℝ), t ≤ 0 → DifferentiableWithinAt ℝ
-      (fun s : ℝ => mixedCurvatureTensor P.S a q s P.basepoint) (Set.Iic 0) t :=
+      (fun s : ℝ => mixedCurvatureTensor P.S ancientTimeInterval a q s P.basepoint) (Set.Iic 0) t :=
     fun q t ht =>
       ancientKappa_mixedCurvatureTensor_differentiableWithinAt_of_rmNormSqBounded P hP a q ht
-  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S a b 0 P.basepoint :=
+  have hbridge : J.norm a b 0 P.basepoint = mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint :=
     mixedCurvatureJet_norm_eq P.S J a P.basepoint hdiff b le_rfl
   rw [← hbridge]
   exact hjet kappa hk P hP hbase J
@@ -205,12 +205,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem mixedCurvatureTensor_succ_apply (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+theorem mixedCurvatureTensor_succ_apply (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (a b : ℕ) (t : ℝ) (x : M) (v : Fin (4 + a) → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    mixedCurvatureTensor S a (b + 1) t x v =
-      derivWithin (fun s : ℝ => mixedCurvatureTensor S a b s x) D.carrier t v +
-        ∑ j : Fin (4 + a), mixedCurvatureTensor S a b t x
-          (Function.update v j (ricciSharp (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x (v j))) := by
+    mixedCurvatureTensor S D a (b + 1) t x v =
+      derivWithin (fun s : ℝ => mixedCurvatureTensor S D a b s x) D.carrier t v +
+        ∑ j : Fin (4 + a), mixedCurvatureTensor S D a b t x
+          (Function.update v j (ricciSharp (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x (v j))) := by
   simp only [mixedCurvatureTensor, iteratedMetricTimeDerivWithin_succ, metricTimeDerivWithin,
     add_apply, covariantEndomorphismAction0S_apply]
 
@@ -241,8 +241,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-theorem mixedCurvatureJet_norm_eq_of_regular (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
-    (hS : IsSolutionOn S) (J J' : MixedCurvatureJet S) (a b : ℕ) (x : M) {t : ℝ}
+theorem mixedCurvatureJet_norm_eq_of_regular (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S D) (J J' : MixedCurvatureJet S D) (a b : ℕ) (x : M) {t : ℝ}
     (ht : t ∈ D.regular) :
     J.norm a b t x = J'.norm a b t x :=
   (mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular S hS J a b x ht).trans
@@ -250,12 +250,12 @@ theorem mixedCurvatureJet_norm_eq_of_regular (S : SolutionOn (I := Topology.Mani
 
 omit [SigmaCompactSpace M] in
 theorem mixedCurvatureJet_value_succ_leftEndpoint {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (J : MixedCurvatureJet S) (a b : ℕ) (x : M) (v : Fin (a + 4) → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT)) (a b : ℕ) (x : M) (v : Fin (a + 4) → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     J.value a (b + 1) 0 x v =
       ∑ j : Fin (a + 4), J.value a b 0 x (Function.update v j
-        (ricciEndAt (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric 0)
-          (metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric 0) x) (v j))) := by
+        (ricciEndAt (I := Topology.Manifold.ThreeSpaceModel) (S.metric 0)
+          (metricRicciAt (I := Topology.Manifold.ThreeSpaceModel) (S.metric 0) x) (v j))) := by
   have hmem : (0 : ℝ) ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := ⟨le_rfl, hT⟩
   have hzero := DifferentialGeometry.Geometry.Curvature.derivWithin_closedOpen_inter_Iic_leftEndpoint
     (fun s : ℝ => J.value a b s x v) hT
@@ -271,25 +271,25 @@ def HighCurvatureDerivativePullback (a b : ℕ) (eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
           ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
             0 < kappa ∧ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
               PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
-              mixedCurvatureNorm S a b t y ≤
+              mixedCurvatureNorm S (RealTimeInterval.closedOpen 0 T hT) a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-                  mixedCurvatureNorm P.S a b 0 P.basepoint
+                  mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint
 
 theorem jetLocalBound_of_isEmpty (a b : ℕ) {C eta : ℝ}
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
       [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
-      IsEmpty (MixedCurvatureJet S)) :
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsEmpty (MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT))) :
     JetLocalBound.{u} a b C eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
   refine ⟨1, one_pos, fun J x t ht hQ y hy => False.elim ((h M T hT S).false J)⟩
@@ -313,9 +313,9 @@ theorem mixedNormLocalBound_of_derivativePullback (a b : ℕ) {C eta : ℝ}
   refine ⟨hpos, ?_⟩
   have hR : 0 ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) :=
     Real.rpow_nonneg hpos.le _
-  calc mixedCurvatureNorm S a b t y
+  calc mixedCurvatureNorm S _ a b t y
       ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-          mixedCurvatureNorm P.S a b 0 P.basepoint := hle
+          mixedCurvatureNorm P.S _ a b 0 P.basepoint := hle
     _ ≤ Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) * C :=
         mul_le_mul_of_nonneg_left (hM kappa hk P hP hbase) hR
     _ = C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by ring
@@ -366,18 +366,18 @@ def HighCurvatureDerivativePullbackCore (a b : ℕ) (eta : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
           ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
             IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
               PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
-              mixedCurvatureNorm S a b t y ≤
+              mixedCurvatureNorm S (RealTimeInterval.closedOpen 0 T hT) a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-                  mixedCurvatureNorm P.S a b 0 P.basepoint
+                  mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint
 
 theorem derivativePullback_iff_core (a b : ℕ) (eta : ℝ) :
     HighCurvatureDerivativePullback.{u} a b eta ↔
@@ -409,11 +409,11 @@ theorem high_curvature_derivatives_of_derivativePullback_modelBound (a b : ℕ) 
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-        (_hS : IsSolutionOn S) (_o : TangentOrientationSection M),
-        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S, ∀ x t,
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (_hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_o : TangentOrientationSection M),
+        ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ J : MixedCurvatureJet S (RealTimeInterval.closedOpen 0 T hT), ∀ x t,
           t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+          ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
               (eta / Real.sqrt (S.scalar t x)),
             0 < S.scalar t y ∧ J.norm a b t y ≤
               C * Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) := by
@@ -439,18 +439,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 theorem derivativePullback_inner_of_nonpositive_scalar {a b : ℕ} {eta : ℝ}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (hneg : ∀ t ∈ D.regular, ∀ x : M, S.scalar t x ≤ 0) :
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ D.regular → Q0 ≤ S.scalar t x →
-      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+      ∀ y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
           (eta / Real.sqrt (S.scalar t x)),
         0 < S.scalar t y ∧
           ∃ (kappa : ℝ) (P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
             IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P ∧
               PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 ∧
-              mixedCurvatureNorm S a b t y ≤
+              mixedCurvatureNorm S D a b t y ≤
                 Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-                  mixedCurvatureNorm P.S a b 0 P.basepoint := by
+                  mixedCurvatureNorm P.S ancientTimeInterval a b 0 P.basepoint := by
   refine ⟨1, one_pos, fun x t ht hQ => ?_⟩
   exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg t ht x) zero_lt_one))
 

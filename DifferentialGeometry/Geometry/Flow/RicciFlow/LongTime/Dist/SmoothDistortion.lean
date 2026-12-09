@@ -20,16 +20,16 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 theorem edist_le_add_of_local_ricci_upper_bound {P : OrientedThreeStage.{u}}
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn S) {a b ℓ : ℝ} (hab : a ≤ b) (hℓ : 0 < ℓ)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn S D) {a b ℓ : ℝ} (hab : a ≤ b) (hℓ : 0 < ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular) (p x : P.Carrier)
     (hRic : ∀ t ∈ Ioo a b, ∀ z : P.Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf (S.base.metric t) p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal ℓ) →
-      ricciTensor (S.base.metric t) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.base.metric t).inner z ξ ξ) :
-    riemannianEDistOf (S.base.metric a) p x ≤
-      riemannianEDistOf (S.base.metric b) p x + ENNReal.ofReal ((8 / ℓ) * (b - a)) := by
-  by_cases hfin : riemannianEDistOf (S.base.metric b) p x = ⊤
+      (riemannianEDistOf (S.metric t) p z < ENNReal.ofReal ℓ ∨
+        riemannianEDistOf (S.metric t) x z < ENNReal.ofReal ℓ) →
+      ricciTensor (S.metric t) z ξ ξ ≤ (3 / ℓ ^ 2) * (S.metric t).inner z ξ ξ) :
+    riemannianEDistOf (S.metric a) p x ≤
+      riemannianEDistOf (S.metric b) p x + ENNReal.ofReal ((8 / ℓ) * (b - a)) := by
+  by_cases hfin : riemannianEDistOf (S.metric b) p x = ⊤
   · rw [hfin, top_add]
     exact le_top
   · exact (DifferentialGeometry.RicciFlow.riemannianEDistOf_le_add_of_endpoint_ricci_on_interval

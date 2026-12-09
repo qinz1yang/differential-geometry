@@ -41,7 +41,7 @@ private theorem exists_stage_time_le_and_lt_succ (H : ObservedHistory.{u})
 private theorem exists_backwardPointTrace_or_recent_presented_cap_of_nonnegative_window
     (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hθsmall : θ ≤ 1 / 4) (hbudget : 6 * C * θ ≤ 1)
@@ -97,7 +97,7 @@ theorem exists_fixed_window_trace_subsequence_or_presented_cap_sequence_with_van
     (s : ℕ → ℝ)
     (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (q Q : ℕ → ℝ) (C : ℝ≥0) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
@@ -207,7 +207,7 @@ theorem exists_trace_subsequence_or_presented_cap_sequence_of_scalar_tendsto_atT
     (s : ℕ → ℝ)
     (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (x : ∀ i, (G i).terminalRegularOpen)
     {a q : ℝ} (ha : 0 < a) (hq : 0 < q) (C : ℝ≥0)
     (htime : ∀ i, a ≤ s i)
@@ -325,7 +325,7 @@ private theorem exists_canonical_cap_scalar_first_failure_exclusion
         (last : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, (event i).succ ≤ last i)
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i k, GeometricCutoffRecord (H i) k (parameters i))
         (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex),
@@ -359,7 +359,7 @@ private theorem exists_canonical_cap_scalar_first_failure_exclusion
       (∀ i, 0 < (A i).flow.scalar (time i) (x i)) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) → False := by
@@ -381,9 +381,9 @@ private theorem exists_canonical_cap_scalar_first_failure_exclusion
   rcases hfail i with ⟨v,hvzero,hv⟩ | ht
   · have hpos : 0 < (A i).flow.scalar (time i) (x i) *
         Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-          Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) := by
+          Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) := by
       exact mul_pos (mul_pos (hpositive i) (Real.sqrt_pos.mpr (hpositive i)))
-        (Real.sqrt_pos.mpr (((A i).flow.base.metric (time i)).pos (x i) v hvzero))
+        (Real.sqrt_pos.mpr (((A i).flow.metric (time i)).pos (x i) v hvzero))
     have hlt := mul_lt_mul_of_pos_right hc hpos
     have hh := hi.1 v
     nlinarith
@@ -408,7 +408,7 @@ private theorem cap_scale_tendsto_atTop_of_terminal_scalar_tendsto
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
     (s : ℕ → ℝ) (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (x : ∀ i, (G i).terminalRegularOpen) (Q : ℕ → ℝ)
     (hQ : ∀ i, Q i = metricScalarAt (L i).metric (x i)) (hQlim : Tendsto Q atTop atTop)
     {q₀ Cbirth θ : ℝ} {C : ℝ≥0} (hq₀ : 0 < q₀) (hCbirth : 0 < Cbirth)
@@ -481,7 +481,7 @@ private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
         (last : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, (event i).succ ≤ last i)
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i k, GeometricCutoffRecord (H i) k (parameters i))
         (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex),
@@ -515,7 +515,7 @@ private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
         (time i - (H i).time (event i).succ)) atTop (𝓝 0) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) → False := by
@@ -534,8 +534,8 @@ private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
     trivial⟩
   let Q := fun i => (A i).flow.scalar (time i) (x i)
   have hQ (i : ℕ) : Q i = metricScalarAt (L i).metric (x' i) := by
-    change metricScalarAt ((A i).flow.base.metric (time i)) (x i) =
-      metricScalarAt (((A i).flow.base.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
+    change metricScalarAt ((A i).flow.metric (time i)) (x i) =
+      metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
     rw [metricScalarAt_restrictOpen]
   have hcoreD : StandardCap.transitionEnd < D + 1 := by
     linarith [inv_pos.mpr heps,StandardCap.transitionEnd_pos]
@@ -600,7 +600,7 @@ theorem exists_fixed_backward_window_at_scalar_derivative_contact
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i)),
       (∀ i j, j.succ ≤ last i → ∀ b, ((records i j).static b).hasCanonicalWindow) →
@@ -626,7 +626,7 @@ theorem exists_fixed_backward_window_at_scalar_derivative_contact
       Tendsto (fun i => (A i).flow.scalar (time i) (x i)) atTop atTop →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
@@ -646,7 +646,7 @@ theorem exists_fixed_backward_window_at_scalar_derivative_contact
     rw [(A i).terminalRegularRegion_eq_univ ((H i).stage (last i))]
     trivial⟩
   have hscalar (i : ℕ) : metricScalarAt (L i).metric (x' i) = (A i).flow.scalar (time i) (x i) := by
-    change metricScalarAt (((A i).flow.base.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i) = _
+    change metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i) = _
     rw [metricScalarAt_restrictOpen]
     rfl
   have hhigh' : Tendsto (fun i => metricScalarAt (L i).metric (x' i)) atTop atTop := by
@@ -698,7 +698,7 @@ private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_c
         (last : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, (event i).succ ≤ last i)
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i k, GeometricCutoffRecord (H i) k (parameters i))
         (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex),
@@ -732,11 +732,11 @@ private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_c
         (time i - (H i).time (event i).succ)) atTop (𝓝 0) →
       ∀ (Qsel : ℕ → ℝ), (∀ i, 0 < Qsel i) → (∀ i, q i ≤ Cscale * Qsel i) →
       ∀ y : ∀ i, ((H i).stage (last i)).Carrier,
-      (∀ i, riemannianEDistOf ((A i).flow.base.metric (time i)) (x i) (y i) ≤
+      (∀ i, riemannianEDistOf ((A i).flow.metric (time i)) (x i) (y i) ≤
         ENNReal.ofReal (d / Real.sqrt (Qsel i))) →
       (∀ i, (∃ v : TangentSpace ThreeModel (y i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (y i) * Real.sqrt ((A i).flow.scalar (time i) (y i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (y i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (y i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (y i) v)|) ∨
         C * (A i).flow.scalar (time i) (y i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (y i)) (Iic (time i)) (time i)|) → False := by
@@ -756,8 +756,8 @@ private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_c
     trivial⟩
   let Q := fun i => (A i).flow.scalar (time i) (x i)
   have hQ (i : ℕ) : Q i = metricScalarAt (L i).metric (x' i) := by
-    change metricScalarAt ((A i).flow.base.metric (time i)) (x i) =
-      metricScalarAt (((A i).flow.base.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
+    change metricScalarAt ((A i).flow.metric (time i)) (x i) =
+      metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
     rw [metricScalarAt_restrictOpen]
   have hcoreD : StandardCap.transitionEnd < D + 1 := by
     linarith [inv_pos.mpr heps,StandardCap.transitionEnd_pos]
@@ -820,7 +820,7 @@ universe u
 private theorem exists_backward_traces_on_set_or_recent_presented_cap_of_nonnegative_window
     (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hθsmall : θ ≤ 1 / 4) (hbudget : 6 * C * θ ≤ 1)
@@ -883,7 +883,7 @@ theorem exists_fixed_window_traces_on_sets_subsequence_or_presented_cap_sequence
     (s : ℕ → ℝ)
     (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (K : ∀ i, Set (G i).terminalRegularOpen)
     (q Q : ℕ → ℝ) (C : ℝ≥0) {θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
@@ -1001,7 +1001,7 @@ theorem exists_traces_on_sets_subsequence_or_presented_cap_sequence_of_scale_ten
     (s : ℕ → ℝ)
     (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (K : ∀ i, Set (G i).terminalRegularOpen) (Q : ℕ → ℝ)
     {a q : ℝ} (ha : 0 < a) (hq : 0 < q) (C : ℝ≥0)
     (htime : ∀ i, a ≤ s i)
@@ -1112,7 +1112,7 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i)),
       (∀ i j, j.succ ≤ last i → ∀ b, ((records i j).static b).hasCanonicalWindow) →
@@ -1139,17 +1139,17 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
       (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
-            Real.sqrt (((A i).flow.base.metric (time i)).inner y v v)) →
+            Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
       ∃ θ ρ : ℝ, 0 < θ ∧ 0 < ρ ∧ ∃ f : ℕ → ℕ, StrictMono f ∧
         ∃ (first : ∀ i, Fin ((H (f i)).eventCount + 1)) (hle : ∀ i, first i ≤ last (f i)),
           (∀ i, (H (f i)).time (first i) ≤ time (f i) - θ / (A (f i)).flow.scalar (time (f i)) (x (f i))) ∧
-          ∀ i y, y ∈ riemannianClosedBallOf ((A (f i)).flow.base.metric (time (f i))) (x (f i))
+          ∀ i y, y ∈ riemannianClosedBallOf ((A (f i)).flow.metric (time (f i))) (x (f i))
             (ρ / Real.sqrt ((A (f i)).flow.scalar (time (f i)) (x (f i)))) →
             Nonempty (BackwardPointTrace (H (f i)) (first i) (last (f i)) (hle i) y) := by
   obtain ⟨C, hC, δ₀, hδ₀, hexclude⟩ :=
@@ -1168,12 +1168,12 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
   let G := fun i => (A (ψ i)).restrictIncoming le_rfl (A (ψ i)).lt le_rfl
   let L := fun i => (A (ψ i)).endpointTerminalLimitMetric ((H (ψ i)).stage (last (ψ i)))
   let K (i : ℕ) : Set (G i).terminalRegularOpen :=
-    {y | y.val ∈ riemannianClosedBallOf ((A (ψ i)).flow.base.metric (time (ψ i))) (x (ψ i))
+    {y | y.val ∈ riemannianClosedBallOf ((A (ψ i)).flow.metric (time (ψ i))) (x (ψ i))
       (ρ / Real.sqrt (Q (ψ i)))}
   have hQpos (i : ℕ) : 0 < Q (ψ i) := (by positivity : 0 < 2 * q₀).trans (hψhigh i)
   have hscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A (ψ i)).flow.scalar (time (ψ i)) y.val := by
-    change metricScalarAt (((A (ψ i)).flow.base.metric (time (ψ i))).restrictOpen
+    change metricScalarAt (((A (ψ i)).flow.metric (time (ψ i))).restrictOpen
       (G i).terminalRegularOpen) y = _
     rw [metricScalarAt_restrictOpen]
     rfl
@@ -1237,7 +1237,7 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
       (fun i => x (ψ (φ i)))
       (fun i => by
         have hh := hy i
-        change riemannianEDistOf ((A (ψ (φ i))).flow.base.metric (time (ψ (φ i))))
+        change riemannianEDistOf ((A (ψ (φ i))).flow.metric (time (ψ (φ i))))
           (x (ψ (φ i))) (y i).val ≤ ENNReal.ofReal (ρ / Real.sqrt (Q (ψ (φ i)))) at hh
         rw [riemannianEDistOf_comm]
         exact hh.trans (ENNReal.ofReal_le_ofReal
@@ -1269,7 +1269,7 @@ private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_cur
         (last : ∀ i, Fin ((H i).eventCount + 1)) (hle : ∀ i, (event i).succ ≤ last i)
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i k, GeometricCutoffRecord (H i) k (parameters i))
         (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex),
@@ -1303,11 +1303,11 @@ private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_cur
         (time i - (H i).time (event i).succ)) atTop (𝓝 0) →
       ∀ (Qsel : ℕ → ℝ), (∀ i, 0 < Qsel i) → (∀ i, q i ≤ Cscale * Qsel i) →
       ∀ y : ∀ i, ((H i).stage (last i)).Carrier,
-      (∀ i, riemannianEDistOf ((A i).flow.base.metric (time i)) (x i) (y i) ≤
+      (∀ i, riemannianEDistOf ((A i).flow.metric (time i)) (x i) (y i) ≤
         ENNReal.ofReal (d / Real.sqrt (Qsel i))) →
       (∀ i, (∃ v : TangentSpace ThreeModel (y i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (y i) * Real.sqrt ((A i).flow.scalar (time i) (y i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (y i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (y i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (y i) v)|) ∨
         C * (A i).flow.scalar (time i) (y i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (y i)) (Iic (time i)) (time i)|) → False := by
@@ -1329,8 +1329,8 @@ private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_cur
     trivial⟩
   let Q := fun i => (A i).flow.scalar (time i) (x i)
   have hQ (i : ℕ) : Q i = metricScalarAt (L i).metric (x' i) := by
-    change metricScalarAt ((A i).flow.base.metric (time i)) (x i) =
-      metricScalarAt (((A i).flow.base.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
+    change metricScalarAt ((A i).flow.metric (time i)) (x i) =
+      metricScalarAt (((A i).flow.metric (time i)).restrictOpen (G i).terminalRegularOpen) (x' i)
     rw [metricScalarAt_restrictOpen]
   have hcoreD : StandardCap.transitionEnd < D + 1 := by
     linarith [inv_pos.mpr heps,StandardCap.transitionEnd_pos]
@@ -1398,7 +1398,7 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i)),
       (∀ i j, j.succ ≤ last i → ∀ b, ((records i j).static b).hasCanonicalWindow) →
@@ -1425,20 +1425,20 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
       (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
-            Real.sqrt (((A i).flow.base.metric (time i)).inner y v v)) →
-      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+            Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
+      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
           (R / Real.sqrt ((A i).flow.scalar (time i) (x i))) →
         (A i).flow.scalar (time i) y ≤ 2 * Amax * (A i).flow.scalar (time i) (x i)) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
       ∃ θ : ℝ, 0 < θ ∧ ∃ f : ℕ → ℕ, StrictMono f ∧
         ∃ (first : ∀ i, Fin ((H (f i)).eventCount + 1)) (hle : ∀ i, first i ≤ last (f i)),
           (∀ i, (H (f i)).time (first i) ≤ time (f i) - θ / (A (f i)).flow.scalar (time (f i)) (x (f i))) ∧
-          ∀ i y, y ∈ riemannianClosedBallOf ((A (f i)).flow.base.metric (time (f i))) (x (f i))
+          ∀ i y, y ∈ riemannianClosedBallOf ((A (f i)).flow.metric (time (f i))) (x (f i))
             (R / Real.sqrt ((A (f i)).flow.scalar (time (f i)) (x (f i)))) →
             Nonempty (BackwardPointTrace (H (f i)) (first i) (last (f i)) (hle i) y) := by
   obtain ⟨C, hC, hbase⟩ := exists_uniform_scalar_derivative_contact_exclusion_near_high_curvature_caps
@@ -1457,12 +1457,12 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
   let G := fun i => (A (ψ i)).restrictIncoming le_rfl (A (ψ i)).lt le_rfl
   let L := fun i => (A (ψ i)).endpointTerminalLimitMetric ((H (ψ i)).stage (last (ψ i)))
   let K (i : ℕ) : Set (G i).terminalRegularOpen :=
-    {y | y.val ∈ riemannianClosedBallOf ((A (ψ i)).flow.base.metric (time (ψ i))) (x (ψ i))
+    {y | y.val ∈ riemannianClosedBallOf ((A (ψ i)).flow.metric (time (ψ i))) (x (ψ i))
       (R / Real.sqrt (Q (ψ i)))}
   have hQpos (i : ℕ) : 0 < Q (ψ i) := (mul_pos hq₀ hden).trans (hψhigh i)
   have hscalar (i : ℕ) (y : (G i).terminalRegularOpen) :
       metricScalarAt (L i).metric y = (A (ψ i)).flow.scalar (time (ψ i)) y.val := by
-    change metricScalarAt (((A (ψ i)).flow.base.metric (time (ψ i))).restrictOpen
+    change metricScalarAt (((A (ψ i)).flow.metric (time (ψ i))).restrictOpen
       (G i).terminalRegularOpen) y = _
     rw [metricScalarAt_restrictOpen]
     rfl
@@ -1473,7 +1473,7 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
     have hf : ContMDiff ThreeModel 𝓘(ℝ, ℝ) 1 ((A (ψ i)).flow.scalar (time (ψ i))) :=
       (scalarSmoothOfSolution (A (ψ i)).flow (time (ψ i))).of_le (by simp)
     exact (DifferentialGeometry.Geometry.Metric.lower_bound_on_closed_ball_of_threshold_gradient_bound
-      ((A (ψ i)).flow.base.metric (time (ψ i))) hf C.property (hQpos i) hR.le
+      ((A (ψ i)).flow.metric (time (ψ i))) hf C.property (hQpos i) hR.le
       (by apply (le_div_iff₀ hden).mpr; exact (hψhigh i).le)
       (hgradient (ψ i)) rfl hy).le
   have hscalehigh : Tendsto (fun i => 2 * Amax * Q (ψ i)) atTop atTop :=
@@ -1529,7 +1529,7 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
       (fun i => x (ψ (φ i)))
       (fun i => by
         have hh := hy i
-        change riemannianEDistOf ((A (ψ (φ i))).flow.base.metric (time (ψ (φ i))))
+        change riemannianEDistOf ((A (ψ (φ i))).flow.metric (time (ψ (φ i))))
           (x (ψ (φ i))) (y i).val ≤ ENNReal.ofReal (R / Real.sqrt (Q (ψ (φ i)))) at hh
         rw [riemannianEDistOf_comm]
         exact hh)
@@ -1560,7 +1560,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_cont
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i)),
       (∀ i j, j.succ ≤ last i → ∀ b, ((records i j).static b).hasCanonicalWindow) →
@@ -1587,20 +1587,20 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_cont
       (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
-            Real.sqrt (((A i).flow.base.metric (time i)).inner y v v)) →
-      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+            Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
+      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
           (R / Real.sqrt ((A i).flow.scalar (time i) (x i))) →
         (A i).flow.scalar (time i) y ≤ 2 * Amax * (A i).flow.scalar (time i) (x i)) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
       ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ i in atTop,
         ∃ (first : Fin ((H i).eventCount + 1)) (hle : first ≤ last i),
           (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i) ∧
-          ∀ y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+          ∀ y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
             (R / Real.sqrt ((A i).flow.scalar (time i) (x i))),
             Nonempty (BackwardPointTrace (H i) first (last i) hle y) := by
   obtain ⟨C, hC, hbase⟩ := exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact
@@ -1614,7 +1614,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_cont
   let P (i : ℕ) (θ : ℝ) : Prop :=
     ∃ (first : Fin ((H i).eventCount + 1)) (hle : first ≤ last i),
       (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i) ∧
-      ∀ y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+      ∀ y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
         (R / Real.sqrt ((A i).flow.scalar (time i) (x i))),
         Nonempty (BackwardPointTrace (H i) first (last i) hle y)
   have hseq (f : ℕ → ℕ) (hf : StrictMono f) :
@@ -1668,7 +1668,7 @@ theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_deriv
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (last i)).ClosedSlab ((H i).time (last i)) (time i)),
-      (∀ i, (A i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
+      (∀ i, (A i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i)) →
       ∀ (parameters : ℕ → CutoffParameters)
         (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i)),
       (∀ i j, j.succ ≤ last i → ∀ b, ((records i j).static b).hasCanonicalWindow) →
@@ -1695,20 +1695,20 @@ theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_deriv
       (∀ i y, q₀ < (A i).flow.scalar (time i) y → ∀ v : TangentSpace ThreeModel y,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) y v)| ≤
           C * (A i).flow.scalar (time i) y * Real.sqrt ((A i).flow.scalar (time i) y) *
-            Real.sqrt (((A i).flow.base.metric (time i)).inner y v v)) →
-      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+            Real.sqrt (((A i).flow.metric (time i)).inner y v v)) →
+      (∀ i y, y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
           (R / Real.sqrt ((A i).flow.scalar (time i) (x i))) →
         (A i).flow.scalar (time i) y ≤ 2 * Amax * (A i).flow.scalar (time i) (x i)) →
       (∀ i, (∃ v : TangentSpace ThreeModel (x i), v ≠ 0 ∧
           C * (A i).flow.scalar (time i) (x i) * Real.sqrt ((A i).flow.scalar (time i) (x i)) *
-              Real.sqrt (((A i).flow.base.metric (time i)).inner (x i) v v) ≤
+              Real.sqrt (((A i).flow.metric (time i)).inner (x i) v v) ≤
             |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (x i) v)|) ∨
         C * (A i).flow.scalar (time i) (x i) ^ 2 ≤
           |derivWithin (fun t => (A i).flow.scalar t (x i)) (Iic (time i)) (time i)|) →
       ∃ θ : ℝ, 0 < θ ∧ 6 * C * (Amax * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
         ∃ (first : Fin ((H i).eventCount + 1)) (hle : first ≤ last i),
           (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i) ∧
-          ∀ y ∈ riemannianClosedBallOf ((A i).flow.base.metric (time i)) (x i)
+          ∀ y ∈ riemannianClosedBallOf ((A i).flow.metric (time i)) (x i)
             (R / Real.sqrt ((A i).flow.scalar (time i) (x i))),
             Nonempty (BackwardPointTrace (H i) first (last i) hle y) := by
   obtain ⟨C, hC, hbase⟩ := exists_eventually_backward_window_on_bounded_scalar_ball_of_contact

@@ -50,10 +50,10 @@ private theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCyli
 
 private theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) (z w : Neck.Cylinder) :
-    riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≤
+    riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w) ≤
       riemannianEDistOf (Neck.cylinderReference.metric 0) z w := by
   have hmetric : ∀ q : Neck.Cylinder, ∀ v : TangentSpace Neck.CylinderModel q,
-      (P.S.base.metric 0).inner (C.projection q)
+      (P.S.metric 0).inner (C.projection q)
         (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) (mfderiv Neck.CylinderModel Topology.Manifold.ThreeSpaceModel C.projection q v) ≤
       (1 : ℝ) * (Neck.cylinderReference.metric 0).inner q v v := by
     rintro ⟨y, s⟩ ⟨v, a⟩
@@ -70,20 +70,20 @@ private theorem ShrinkingCylinderCover.projection_edist_le_of_scalar_at_base_one
     simp only [sub_zero, mul_one] at hh
     with_unfolding_all exact hh.le
   have hh := edistOf_le_of_quad_of_localDiffeomorph (Neck.cylinderReference.metric 0)
-    (P.S.base.metric 0) C.projection C.projection_local zero_lt_one hmetric z w
+    (P.S.metric 0) C.projection C.projection_local zero_lt_one hmetric z w
   simpa only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] using hh
 
 private theorem exists_diagonal_projection_distance_upper_constant :
     ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Neck.Cylinder,
-        (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
+        (riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w)).toReal ≤
           abs (|z.2| - |w.2|) + D := by
   obtain ⟨D, hD, hbound⟩ := Neck.exists_cylinderReference_axial_distance_error
   refine ⟨D, hD, ?_⟩
   intro P C hdiag hbase z w
   have hup (a b : Neck.Cylinder) :
-      (riemannianEDistOf (P.S.base.metric 0) (C.projection a) (C.projection b)).toReal ≤
+      (riemannianEDistOf (P.S.metric 0) (C.projection a) (C.projection b)).toReal ≤
         |a.2 - b.2| + D := by
     have hfin : riemannianEDistOf (Neck.cylinderReference.metric 0) a b ≠ ⊤ :=
       riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) a b
@@ -117,11 +117,11 @@ private theorem ShrinkingCylinderCover.abs_height_eq_of_projection_eq_diagonal
 
 private theorem shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one
     (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) :
-    localPullMetric (P.S.base.metric 0) C.projection C.projection_local =
+    localPullMetric (P.S.metric 0) C.projection C.projection_local =
       Neck.cylinderReference.metric 0 := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨u, b⟩
-  apply (localPullMetric_inner (P.S.base.metric 0) C.projection C.projection_local
+  apply (localPullMetric_inner (P.S.metric 0) C.projection C.projection_local
     (y, s) (v, a) (u, b)).trans
   have hh := C.projection_metric 0 le_rfl y s v u a b
   rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
@@ -139,12 +139,12 @@ private theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (z w : Neck.Cylinder) :
     abs (|z.2| - |w.2|) ≤
-      (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal := by
+      (riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w)).toReal := by
   have hpull := shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one C hbase
   have hlower : ENNReal.ofReal (abs (|z.2| - |w.2|)) ≤
-      riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) := by
+      riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w) := by
     apply le_edistOf_of_coveringMap_localPullMetric (Neck.cylinderReference.metric 0)
-      (P.S.base.metric 0) C.projection_local C.projection_covering hpull z (C.projection w)
+      (P.S.metric 0) C.projection_local C.projection_covering hpull z (C.projection w)
     intro q hq
     have hheight : |q.2| = |w.2| := C.abs_height_eq_of_projection_eq_diagonal hdiag hq
     calc
@@ -153,7 +153,7 @@ private theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
       _ ≤ ENNReal.ofReal |z.2 - q.2| := ENNReal.ofReal_le_ofReal (abs_abs_sub_abs_le _ _)
       _ ≤ riemannianEDistOf (Neck.cylinderReference.metric 0) z q :=
         Neck.cylinderReference.height_edist_le z q
-  have hfin : riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) ≠ ⊤ :=
+  have hfin : riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w) ≠ ⊤ :=
     ne_top_of_le_ne_top (riemannianEDistOf_ne_top (Neck.cylinderReference.metric 0) z w)
       (C.projection_edist_le_of_scalar_at_base_one hbase z w)
   have hh := ENNReal.toReal_mono hfin hlower
@@ -174,7 +174,7 @@ private theorem exists_diagonal_radial_error_constant :
     ∃ D : ℝ, 0 < D ∧ ∀ (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
       (C : ShrinkingCylinderCover P), C.DiagonalModel → PointedFlowScalarAtBase P 1 →
       ∀ z w : Neck.Cylinder, 0 ≤ z.2 → 0 ≤ w.2 →
-        (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal ≤
+        (riemannianEDistOf (P.S.metric 0) (C.projection z) (C.projection w)).toReal ≤
           |z.2 - w.2| + D := by
   obtain ⟨D, hD, hup⟩ := exists_diagonal_projection_distance_upper_constant
   exact ⟨D, hD, fun P C hdiag hbase z w hz hw => by
@@ -206,8 +206,8 @@ private theorem ShrinkingCylinderCover.exists_cross_distance_bound_of_diagonalMo
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M) :
     ∃ B : ℝ, 0 < B ∧ ∀ x y : P.M,
-      metricDistance (P.S.base.metric 0) p x = metricDistance (P.S.base.metric 0) p y →
-      metricDistance (P.S.base.metric 0) x y ≤ B := by
+      metricDistance (P.S.metric 0) p x = metricDistance (P.S.metric 0) p y →
+      metricDistance (P.S.metric 0) x y ≤ B := by
   obtain ⟨D, hD, hup⟩ := exists_diagonal_radial_error_constant
   obtain ⟨z, hz, hzp⟩ := C.exists_nonnegative_height_lift hdiag p
   refine ⟨2 * D + 2 * z.2, by positivity, ?_⟩
@@ -223,14 +223,14 @@ private theorem ShrinkingCylinderCover.exists_cross_distance_bound_of_diagonalMo
   rw [hax, hzp] at hupA hloA
   rw [hby, hzp] at hupB hloB
   rw [hax, hby] at hupAB
-  have hcomm (u v : P.M) : metricDistance (P.S.base.metric 0) u v =
-      metricDistance (P.S.base.metric 0) v u := by
+  have hcomm (u v : P.M) : metricDistance (P.S.metric 0) u v =
+      metricDistance (P.S.metric 0) v u := by
     unfold metricDistance
     rw [riemannianEDistOf_comm]
-  change metricDistance (P.S.base.metric 0) x p ≤ _ at hupA
-  change metricDistance (P.S.base.metric 0) y p ≤ _ at hupB
-  change _ ≤ metricDistance (P.S.base.metric 0) x p at hloA
-  change _ ≤ metricDistance (P.S.base.metric 0) y p at hloB
+  change metricDistance (P.S.metric 0) x p ≤ _ at hupA
+  change metricDistance (P.S.metric 0) y p ≤ _ at hupB
+  change _ ≤ metricDistance (P.S.metric 0) x p at hloA
+  change _ ≤ metricDistance (P.S.metric 0) y p at hloB
   rw [hcomm x p] at hupA hloA
   rw [hcomm y p, ← hsame] at hupB hloB
   exact equal_radius_cross_distance_le_of_radial_distance_bounds hz ha hb
@@ -267,10 +267,10 @@ private theorem ShrinkingCylinderCover.tendsto_rays_comparisonAngle_zero_of_diag
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M)
     (a b : ℝ≥0 → P.M)
-    (ha : ∀ s, metricDistance (P.S.base.metric 0) p (a s) = s)
-    (hb : ∀ s, metricDistance (P.S.base.metric 0) p (b s) = s) :
+    (ha : ∀ s, metricDistance (P.S.metric 0) p (a s) = s)
+    (hb : ∀ s, metricDistance (P.S.metric 0) p (b s) = s) :
     Tendsto (fun s : ℝ≥0 => Geometry.Comparison.Toponogov.comparisonAngle s s
-      (metricDistance (P.S.base.metric 0) (a s) (b s))) atTop (𝓝 0) := by
+      (metricDistance (P.S.metric 0) (a s) (b s))) atTop (𝓝 0) := by
   obtain ⟨B, _, hB⟩ := C.exists_cross_distance_bound_of_diagonalModel hdiag hbase p
   exact Geometry.Comparison.Toponogov.tendsto_comparisonAngle_zero_of_bounded_cross_distance
     (fun _ => ENNReal.toReal_nonneg) (fun s => hB (a s) (b s) ((ha s).trans (hb s).symm))
@@ -279,11 +279,11 @@ private theorem ShrinkingCylinderCover.not_eventually_comparisonAngle_lower_of_d
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (p : P.M)
     (a b : ℝ≥0 → P.M)
-    (ha : ∀ s, metricDistance (P.S.base.metric 0) p (a s) = s)
-    (hb : ∀ s, metricDistance (P.S.base.metric 0) p (b s) = s)
+    (ha : ∀ s, metricDistance (P.S.metric 0) p (a s) = s)
+    (hb : ∀ s, metricDistance (P.S.metric 0) p (b s) = s)
     {theta : ℝ} (htheta : 0 < theta) :
     ¬ ∀ᶠ s : ℝ≥0 in atTop, theta ≤ Geometry.Comparison.Toponogov.comparisonAngle s s
-      (metricDistance (P.S.base.metric 0) (a s) (b s)) := by
+      (metricDistance (P.S.metric 0) (a s) (b s)) := by
   intro hbound
   have hlim := C.tendsto_rays_comparisonAngle_zero_of_diagonalModel hdiag hbase p a b ha hb
   have hh : theta ≤ 0 := ge_of_tendsto hlim hbound
@@ -323,17 +323,17 @@ theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (a b : ℝ≥0 → P.M)
-    (ha : ∀ s t, Metric.metricDistance (P.S.base.metric 0) (a s) (a t) = dist s t)
-    (hb : ∀ s t, Metric.metricDistance (P.S.base.metric 0) (b s) (b t) = dist s t)
+    (ha : ∀ s t, Metric.metricDistance (P.S.metric 0) (a s) (a t) = dist s t)
+    (hb : ∀ s t, Metric.metricDistance (P.S.metric 0) (b s) (b t) = dist s t)
     (ha0 : a 0 = P.basepoint) (hb0 : b 0 = P.basepoint)
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ᶠ r : ℝ≥0 in atTop, theta ≤ comparisonAngle r r
-      (Metric.metricDistance (P.S.base.metric 0) (a r) (b r))) :
+      (Metric.metricDistance (P.S.metric 0) (a r) (b r))) :
     ∃ C : ShrinkingCylinderCover P, C.TrivialModel := by
   classical
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace P.M := hP.connected
-  let g := P.S.base.metric 0
+  let g := P.S.metric 0
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel P.M
   let _ : T3Space P.M := inferInstance
   let _ : RiemannianBundle (fun z : P.M => TangentSpace Topology.Manifold.ThreeSpaceModel z) := ⟨g.toRiemannianMetric⟩
@@ -384,7 +384,7 @@ theorem exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
       simpa only [hdist, Metric.metricDistance, g] using hescape
     have hscaled' : Tendsto (fun i => Real.sqrt (metricScalarAt g (centers i)) *
         dist P.basepoint (centers i)) atTop atTop := by
-      simpa only [hdist, Metric.metricDistance, g, SolutionOn.scalar, SolutionFamily.scalar] using hscaled
+      simpa only [hdist, Metric.metricDistance, g, SolutionFamily.scalar] using hscaled
     have hzero := tendsto_rays_comparisonAngle_zero_of_spatialNecks W hEnorm le_rfl hsec
       P.basepoint hescape' hscaled' ha' hb' ha0 hb0
     have hradii : Tendsto (fun i => nndist P.basepoint (centers i)) atTop atTop :=

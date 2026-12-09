@@ -31,12 +31,12 @@ theorem exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWit
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness delta kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness delta kappa S D x t),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
           TangentOrientationSection W.model.M →
-            ∃ K : CanonicalWitness S alpha C C x t, K.capTubeHasNeckChart alpha := by
+            ∃ K : CanonicalWitness S D alpha C C x t, K.capTubeHasNeckChart alpha := by
   obtain ⟨Cn, dn, hCn, hdn, hdn1, hnonround⟩ :=
     exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_charts.{u} ha hsmall 1
   obtain ⟨Cr, dr, hCr, hdr, hround⟩ :=
@@ -44,9 +44,9 @@ theorem exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWit
   refine ⟨max Cn Cr, min dn dr, hCn.trans (le_max_left _ _), lt_min hdn hdr,
     (min_le_left _ _).trans_lt hdn1, ?_⟩
   intro kappa M _ _ _ _ _ D S hS delta x t W hd hreg orient
-  have key : ∀ C' : ℝ, C' ≤ max Cn Cr → (∃ B : BufferedCanonical S alpha C' 1 x t,
+  have key : ∀ C' : ℝ, C' ≤ max Cn Cr → (∃ B : BufferedCanonical S D alpha C' 1 x t,
       B.witness.capTubeHasNeckChart alpha) →
-      ∃ K : CanonicalWitness S alpha (max Cn Cr) (max Cn Cr) x t,
+      ∃ K : CanonicalWitness S D alpha (max Cn Cr) (max Cn Cr) x t,
         K.capTubeHasNeckChart alpha := by
     rintro C' hC' ⟨B, hB⟩
     exact ⟨(B.canonicalWitnessMono B.tolerance_lt.le hsmall).enlargeConstants hC' hC',

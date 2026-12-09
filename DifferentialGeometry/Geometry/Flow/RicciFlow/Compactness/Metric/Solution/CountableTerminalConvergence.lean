@@ -29,39 +29,37 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
     (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
     (hslab : ∀ n, Icc (a n) (b n) ⊆ (D n).carrier)
     (hreg : ∀ n, Ico (a n) (b n) ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric (b n)) (R n) (R n))
+      (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ n : ℕ,
       ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := U n)
-          (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
+        IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
         ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g t) (R n) < epsilon := by
   let _ (n : ℕ) : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (U n).isOpen)
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := U n)
-        (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le) ∧
       ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
-          metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+          metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
             (g t) (R n) < epsilon) ?_ ?_ ?_
   · intro n phi hphi
     have hterminal' : MetricCInfConvergenceOnCompacts
-        (fun i => (S n (phi i - N n)).base.metric (b n)) (R n) (R n) := by
+        (fun i => (S n (phi i - N n)).metric (b n)) (R n) (R n) := by
       intro K hK p epsilon hepsilon
       obtain ⟨j, hj⟩ := hterminal n K hK p epsilon hepsilon
       refine ⟨j + N n, fun i hi => hj (phi i - N n) ?_⟩
@@ -90,23 +88,23 @@ theorem exists_common_solution_subsequence_on_open_sets_of_terminal_convergence
 
 theorem exists_common_metric_subsequence_on_open_sets_of_terminal_convergence
     (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
     (hslab : ∀ n, Icc (a n) (b n) ⊆ (D n).carrier)
     (hreg : ∀ n, Ico (a n) (b n) ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric (b n)) (R n) (R n))
+      (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ n : ℕ,
       ∃ g : ℝ → SmoothRiemannianMetric I (U n), g (b n) = R n ∧
         ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g t) (R n) < epsilon := by
   obtain ⟨rho, hrho, hlimits⟩ :=
     exists_common_solution_subsequence_on_open_sets_of_terminal_convergence

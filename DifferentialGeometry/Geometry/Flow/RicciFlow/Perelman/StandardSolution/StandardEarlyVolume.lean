@@ -96,18 +96,18 @@ theorem standard_uniform_initial_reducedVolume_lower (H : ℝ) (hH : 0 < H) :
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2).trans_lt hTlife⟩
   obtain ⟨B, _hB, hbound⟩ := S.val.curvature_bound T hT.le hTlife
   have hb : ∃ B' : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : StandardInitialVolumeLower.E3,
-      normSq0S (I := 𝓡 3) (S.val.toSolutionOn.base.metric t) z 4
-        (S.val.toSolutionOn.base.rm04 t z) ≤ B' :=
+      normSq0S (I := 𝓡 3) (S.val.toSolutionOn.metric t) z 4
+        (S.val.toSolutionOn.rm04 t z) ≤ B' :=
     ⟨B ^ 2, fun t ht z ↦ (Real.sqrt_le_iff.mp (hbound t ht z)).2⟩
   have hi : ∀ z : StandardInitialVolumeLower.E3, Real.sqrt (normSq0S (I := 𝓡 3)
-      (S.val.toSolutionOn.base.metric 0) z 4 (S.val.toSolutionOn.base.rm04 0 z)) ≤ K := by
+      (S.val.toSolutionOn.metric 0) z 4 (S.val.toSolutionOn.rm04 0 z)) ≤ K := by
     intro z
     change Real.sqrt (normSq0S (S.val.metric 0) z 4 (metricRm04 (S.val.metric 0) z)) ≤ K
     rw [S.val.initial]
     exact hinit z
   have hcomplete := S.val.complete 0 (hslab ⟨le_rfl, hT.le⟩)
   have hInj : ∀ p : StandardInitialVolumeLower.E3, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (S.val.toSolutionOn.base.metric 0) hcomplete p := by
+      intrinsicInjectivityRadiusOf (S.val.toSolutionOn.metric 0) hcomplete p := by
     intro p
     simpa only [intrinsicInjectivityRadiusOf_model_eq,
       PartialStandardSolution.toSolutionOn_metric, S.val.initial] using hinj p

@@ -50,8 +50,8 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem movingMetric_chartGram_contDiffOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {Omega : Set Real}
     (hreg : ∀ s ∈ Omega, T - s ^ 2 ∈ D.regular) (x₀ : M)
     (i j : Fin (Module.finrank Real E)) :
@@ -59,7 +59,7 @@ private theorem movingMetric_chartGram_contDiffOn
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M =>
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric (T - p.1 ^ 2)) x₀ p.2 i j)
+          (S.metric (T - p.1 ^ 2)) x₀ p.2 i j)
       (Omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   have htau : ContMDiffOn (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞ (fun s : Real => T - s ^ 2) Omega :=
@@ -76,8 +76,8 @@ private theorem movingMetric_chartGram_contDiffOn
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem movingCov_smooth
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {Omega : Set Real} (hOmega : IsOpen Omega)
@@ -89,7 +89,7 @@ private theorem movingCov_smooth
     ContMDiffOn (modelWithCornersSelf Real Real) I.tangent ∞
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s) :
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s) :
             TangentBundle I M)) Omega :=
   DifferentialGeometry.Geometry.Metric.Family.contMDiffOn_covDerivAlong_metricFamily
     (I := I) hOmega
@@ -100,8 +100,8 @@ private theorem movingCov_smooth
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem movingRicciPair_smooth
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (q : SmoothRiemannianMetric I M)
     (alpha : Real → M)
     (U V : ∀ s, TangentSpace I (alpha s))
@@ -118,7 +118,7 @@ private theorem movingRicciPair_smooth
     (hreg : ∀ s ∈ Omega, T - s ^ 2 ∈ D.regular) :
     ContDiffOn Real ∞
       (fun s : Real ↦ q.inner (alpha s) (U s)
-        (ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (V s))) Omega := by
+        (ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (V s))) Omega := by
   classical
   intro t ht
   have hnhds : Omega ∈ 𝓝 t := hOmega.mem_nhds ht
@@ -128,7 +128,7 @@ private theorem movingRicciPair_smooth
   let tau : Real → Real := fun s ↦ T - s ^ 2
   let coeff : Real → Fin (Module.finrank Real E) → Real := fun s i ↦
     ∑ j : Fin (Module.finrank Real E),
-      chartInvGramOnE (I := I) (S.base.metric (tau s)) (alpha t) i j (u s) *
+      chartInvGramOnE (I := I) (S.metric (tau s)) (alpha t) i j (u s) *
         ∑ k : Fin (Module.finrank Real E),
           chartCoord (E := E) k (vrep s) *
             (let x := (extChartAt I (alpha t)).symm (u s)
@@ -187,10 +187,10 @@ private theorem movingRicciPair_smooth
   let base : Real → Real × E := fun s ↦ (tau s, u s)
   have hbase : ContDiffAt Real ∞ base t := htau.prodMk huInf
   have hinv (i j : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
-      (fun s ↦ chartInvGramOnE (I := I) (S.base.metric (tau s))
+      (fun s ↦ chartInvGramOnE (I := I) (S.metric (tau s))
         (alpha t) i j (u s)) t := by
     have hraw := (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn
-      (I := I) (g_fam := S.family.metric) hS.smoothMetric
+      (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ hs ↦ hs) (alpha t) i j).contDiffAt
         (hopen.mem_nhds hpair)
     with_unfolding_all exact hraw.comp t hbase
@@ -249,22 +249,21 @@ private theorem movingRicciPair_smooth
       (by rwa [extChartAt_source_eq_chartAt_source (I := I)])
   have hsharp :
       trivToE (I := I) (alpha t) x
-          (ricciSharp (I := I) (S.base.metric (tau s)) x (V s)) = wrep s := by
+          (ricciSharp (I := I) (S.metric (tau s)) x (V s)) = wrep s := by
     rw [ricciSharp_chart (E := E) (I := I)
-      (S.base.metric (tau s)) (alpha t) hxbase]
+      (S.metric (tau s)) (alpha t) hxbase]
     dsimp only [wrep, coeff]
-    simp only [← metricRicciAt_apply_eq_ricciTensor, SolutionOn.ricciAt,
-      SolutionFamily.ricciAt, chartInvGramOnE_def, chartCoord_def, vrep,
+    simp only [← metricRicciAt_apply_eq_ricciTensor, SolutionFamily.ricciAt, chartInvGramOnE_def, chartCoord_def, vrep,
       chartRepAtBase_apply]
     rw [hu_eq]
   have hRround :
       (trivializationAt E (TangentSpace I) (alpha t)).symmL Real x (wrep s) =
-        ricciSharp (I := I) (S.base.metric (tau s)) x (V s) := by
+        ricciSharp (I := I) (S.metric (tau s)) x (V s) := by
     rw [← hsharp]
     exact (trivializationAt E (TangentSpace I) (alpha t)).symmL_continuousLinearMapAt
       (R := Real) hxbase _
   change q.inner x (U s)
-      (ricciSharp (I := I) (S.base.metric (tau s)) x (V s)) = f s
+      (ricciSharp (I := I) (S.metric (tau s)) x (V s)) = f s
   rw [← hUround, ← hRround]
   rw [inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) q (alpha t)]
   change (∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) q (alpha t) x i j *
@@ -278,8 +277,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem adaptCoeff_smooth
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (q : SmoothRiemannianMetric I M)
     (alpha : Real → M)
     (U V : ∀ s, TangentSpace I (alpha s))
@@ -297,8 +296,8 @@ private theorem adaptCoeff_smooth
     ContDiffOn Real ∞
       (fun s : Real ↦ q.inner (alpha s) (U s)
         ((-2 * s) •
-            ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (V s) -
-          covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s)) Omega := by
+            ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (V s) -
+          covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha V s)) Omega := by
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨q.toRiemannianMetric⟩
   have hric := movingRicciPair_smooth (E := E) S hS T q alpha U V halpha
@@ -308,10 +307,10 @@ private theorem adaptCoeff_smooth
     (F := E) (B := M) (E := (TangentSpace I : M → Type _))
     (b := alpha) (v := U)
     (w := fun s ↦ covDerivAlong (I := I)
-      (S.base.metric (T - s ^ 2)) alpha V s) hU hDV
+      (S.metric (T - s ^ 2)) alpha V s) hU hDV
   have hcov : ContDiffOn Real ∞
       (fun s ↦ q.inner (alpha s) (U s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s)) Omega := by
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha V s)) Omega := by
     with_unfolding_all exact hcovM.contDiffOn
   have hscale : ContDiffOn Real ∞ (fun s : Real ↦ -2 * s) Omega :=
     contDiffOn_const.mul contDiffOn_id
@@ -379,7 +378,7 @@ private theorem sumField_smooth
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 theorem exists_lAdaptedField_on_Icc
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {a b : Real} (hab : a ≤ b) {J : Set Real} (hJ : IsOpen J) (hseg : Set.Icc a b ⊆ J)
@@ -393,7 +392,7 @@ theorem exists_lAdaptedField_on_Icc
             (alpha s) (P s) : TangentBundle I M)) Omega' ∧
       P b = V ∧ IsLAdapted S T alpha P Omega' := by
   classical
-  let q := S.base.metric (T - b ^ 2)
+  let q := S.metric (T - b ^ 2)
   obtain ⟨eps, heps, F, hFsmooth0, hFdiff0, _, hFON0⟩ :=
     Geometry.Riemannian.exists_smooth_parallel_orthonormal_frame_on_Ioo (E := E) q alpha halpha hab
   let U : Set Real := J ∩ Set.Ioo (a - eps) (b + eps)
@@ -416,8 +415,8 @@ theorem exists_lAdaptedField_on_Icc
   let aij : Real → Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
     fun s i j ↦ q.inner (alpha s) (F i s)
       ((-2 * s) •
-          ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (F j s) -
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha (F j) s)
+          ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (F j s) -
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha (F j) s)
   have haij (i j : Fin (Module.finrank Real E)) :
       ContDiffOn Real ∞ (fun s ↦ aij s i j) Omega' := by
     simpa only [aij] using adaptCoeff_smooth (E := E) S hS T q alpha
@@ -479,10 +478,10 @@ theorem exists_lAdaptedField_on_Icc
       (fun i ↦ F i b) (hFON b (hIcc ⟨hab, le_rfl⟩)) V).symm
   refine ⟨P, Omega', hOmega, hIcc, hOmegaRegularity, hPsmooth, hPb, ?_⟩
   intro s hs
-  change covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s =
+  change covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha P s =
     (-2 * s) •
-      ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (P s)
-  let g := S.base.metric (T - s ^ 2)
+      ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P s)
+  let g := S.metric (T - s ^ 2)
   have hsIoo : s ∈ Set.Ioo lo hi := by
     simpa only [Omega'] using hs
   have hzDeriv : HasDerivAt z (A () s (z s)) s := by
@@ -550,7 +549,7 @@ theorem exists_lAdaptedField_on_Icc
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 theorem exists_lAdaptedField
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)
     {a b c : Real} (ha : a < 0) (hb : 0 < b) (hc : b < c)

@@ -105,25 +105,25 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonI
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X],
-        ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := X) D)
+        ∀ (S : SolutionFamily (I := ThreeModel) (M := X))
           (W : Set ℝ) (a : ℝ → ℝ),
           (∀ t ∈ W, a₀ ≤ a t) →
-          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.base.metric t) (a t) x) →
+          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.metric t) (a t) x) →
           PhiAlmostNonnegative S W Phi := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
     exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion ha₀
   refine ⟨Phi, hPhi, ?_⟩
-  intro X _ _ _ _ D S W a ha hregion
+  intro X _ _ _ _ S W a ha hregion
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     S W Phi (by simp [ThreeSpace])).mpr
   intro t ht x
   have hr := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
-    (S.base.metric t) (a t) x).mp (hregion t ht x)
+    (S.metric t) (a t) x).mp (hregion t ht x)
   have hb := hbound (a t) (ha t ht) _ _ hr
   have hp := hPhi.pos (S.scalar t x)
-  change -(2 * leastCurvatureOperatorEigenvalueAt (S.base.metric t) x
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (S.base.metric t) x⟩) ≤ Phi (S.scalar t x) at hb
+  change -(2 * leastCurvatureOperatorEigenvalueAt (S.metric t) x
+    ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (S.metric t) x⟩) ≤ Phi (S.scalar t x) at hb
   linarith
 
 end DifferentialGeometry.RicciFlow.Perelman
@@ -138,23 +138,23 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
 private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     {t A : ℝ} (hA : 0 < A) (x : X)
-    (hfixed : InFixedHamiltonIveyRegion (S.base.metric t) A x)
+    (hfixed : InFixedHamiltonIveyRegion (S.metric t) A x)
     (hscalar : -3 / A ≤ S.scalar t x)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
-    (hB : OrthonormalBasisAt (S.base.metric t) x B) :
-    curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt (S.base.metric t) x) ∈
+    (hB : OrthonormalBasisAt (S.metric t) x B) :
+    curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt (S.metric t) x) ∈
       hamiltonIveyConvexMatrixRegion (2 * A)⁻¹ 0 := by
-  let C := metricAlgebraicCurvatureTensorAt (S.base.metric t) x
+  let C := metricAlgebraicCurvatureTensorAt (S.metric t) x
   let M := curvatureOperatorMatrixAt x B C
   let K := (2 * A)⁻¹
   have hK : 0 < K := by dsimp [K]; positivity
   have hM : M.IsHermitian := curvatureOperatorMatrixAt_isHermitian x B C
   have hmin : minimumRayleighQuotient3 M =
-      leastCurvatureOperatorEigenvalueAt (S.base.metric t) x C := by
+      leastCurvatureOperatorEigenvalueAt (S.metric t) x C := by
     rw [minimumRayleighQuotient3_eq_min_eigenvalue hM,
-      leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (S.base.metric t) x B hB C]
+      leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (S.metric t) x B hB C]
     rfl
   have htrace : M.trace = S.scalar t x / 2 := by
     rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
@@ -171,7 +171,7 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
   · intro hle
     have hν : minimumRayleighQuotient3 M < 0 := lt_of_le_of_lt hle (neg_neg_of_pos hK)
     have hfix := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
-      (S.base.metric t) A x).mp hfixed
+      (S.metric t) A x).mp hfixed
     rw [← hmin] at hfix
     have hb : fixedHamiltonIveyBarrier A (-(2 * minimumRayleighQuotient3 M)) ≤ S.scalar t x := by
       rcases hfix with hnonneg | hb
@@ -188,13 +188,13 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
     linarith
 
 theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
-    [CompactSpace X] {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) {u T A : ℝ} (hT : 0 ≤ T) (hA : 0 < A)
+    [CompactSpace X] {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) {u T A : ℝ} (hT : 0 ≤ T) (hA : 0 < A)
     (hslab : Icc u (u + T) ⊆ D.carrier) (hreg : Ioo u (u + T) ⊆ D.regular)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (S.base.metric u) A x)
+    (hfixed : ∀ x, InFixedHamiltonIveyRegion (S.metric u) A x)
     (hscalar : ∀ x, -3 / A ≤ S.scalar u x) :
     ∀ t ∈ Icc u (u + T), ∀ x,
-      InFixedHamiltonIveyRegion (S.base.metric t) (A + t - u) x ∧
+      InFixedHamiltonIveyRegion (S.metric t) (A + t - u) x ∧
         -3 / (A + t - u) ≤ S.scalar t x := by
   let K := (2 * A)⁻¹
   have hK : 0 < K := by dsimp [K]; positivity
@@ -209,9 +209,9 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_on_slab
   have hA2τ : 0 < A + 2 * (t - u) := by positivity
   constructor
   · apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
-      (S.base.metric t) (A + t - u) x).mpr
-    let ν := leastCurvatureOperatorEigenvalueAt (S.base.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)
+      (S.metric t) (A + t - u) x).mpr
+    let ν := leastCurvatureOperatorEigenvalueAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)
     change 0 ≤ 2 * ν ∨ fixedHamiltonIveyBarrier (A + t - u) (-(2 * ν)) ≤ S.scalar t x
     by_cases hν : 0 ≤ ν
     · exact Or.inl (mul_nonneg (by norm_num) hν)
@@ -244,10 +244,10 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 theorem IncomingSlab.fixedHamiltonIveyRegion_and_scalar_lower (G : P.IncomingSlab a s)
     {A : ℝ} (hA : 0 < A)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.base.metric a) A x)
+    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.metric a) A x)
     (hscalar : ∀ x, -3 / A ≤ G.flow.scalar a x) :
     ∀ t ∈ Ico a s, ∀ x,
-      InFixedHamiltonIveyRegion (G.flow.base.metric t) (A + t - a) x ∧
+      InFixedHamiltonIveyRegion (G.flow.metric t) (A + t - a) x ∧
         -3 / (A + t - a) ≤ G.flow.scalar t x := by
   intro t ht x
   exact fixedHamiltonIveyRegion_and_scalar_lower_on_slab G.flow G.equation
@@ -271,20 +271,20 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.inFixedHamiltonIveyRegion_of_tendsto
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {A : ℝ → ℝ} {A₀ : ℝ} (hA₀ : 0 < A₀) (hA : Tendsto A (𝓝[<] s) (𝓝 A₀))
-    (hregion : ∀ᶠ t in 𝓝[<] s, InFixedHamiltonIveyRegion (G.flow.base.metric t) (A t) x.1) :
+    (hregion : ∀ᶠ t in 𝓝[<] s, InFixedHamiltonIveyRegion (G.flow.metric t) (A t) x.1) :
     InFixedHamiltonIveyRegion L.metric A₀ x := by
   apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion L.metric A₀ x).mpr
   apply mem_fixedHamiltonIveyRegion_of_tendsto hA₀ hA (L.tendsto_metricScalarAt x)
     ((L.tendsto_leastCurvatureOperatorEigenvalueAt x).const_mul 2)
   filter_upwards [hregion] with t ht
   exact (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
-    (G.flow.base.metric t) (A t) x.1).mp ht
+    (G.flow.metric t) (A t) x.1).mp ht
 
 theorem TerminalLimitMetric.fixedHamiltonIveyRegion_and_scalar_lower
     (L : G.TerminalLimitMetric) {A : ℝ} (hA : 0 < A)
     (hincoming : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      InFixedHamiltonIveyRegion (G.flow.base.metric t) (A + t - a) x ∧
-        -3 / (A + t - a) ≤ metricScalarAt (G.flow.base.metric t) x) :
+      InFixedHamiltonIveyRegion (G.flow.metric t) (A + t - a) x ∧
+        -3 / (A + t - a) ≤ metricScalarAt (G.flow.metric t) x) :
     ∀ x : G.terminalRegularOpen,
       InFixedHamiltonIveyRegion L.metric (A + s - a) x ∧
         -3 / (A + s - a) ≤ metricScalarAt L.metric x := by
@@ -318,8 +318,8 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       ∀ x, B ≤ metricScalarAt E.outputMetric x)
     {A : ℝ} (hA : 0 < A)
     (hincoming : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      InFixedHamiltonIveyRegion (E.incoming.flow.base.metric t) (A + t - a) x ∧
-        -3 / (A + t - a) ≤ metricScalarAt (E.incoming.flow.base.metric t) x) :
+      InFixedHamiltonIveyRegion (E.incoming.flow.metric t) (A + t - a) x ∧
+        -3 / (A + t - a) ≤ metricScalarAt (E.incoming.flow.metric t) x) :
     (∀ x : E.incoming.terminalRegularOpen,
       InFixedHamiltonIveyRegion E.terminal.metric (A + s - a) x ∧
         -3 / (A + s - a) ≤ metricScalarAt E.terminal.metric x) ∧
@@ -344,10 +344,10 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_output_of_incoming
     (G : GeometricCutoffRecord H i parameters) {A : ℝ} (hA : 0 < A)
     (hincoming : ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t)
+        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
           (A + t - H.time i.castSucc) x ∧
         -3 / (A + t - H.time i.castSucc) ≤
-          metricScalarAt ((H.event i).incoming.flow.base.metric t) x) :
+          metricScalarAt ((H.event i).incoming.flow.metric t) x) :
     (∀ x : (H.event i).incoming.terminalRegularOpen,
       InFixedHamiltonIveyRegion (H.event i).terminal.metric
         (A + H.time i.succ - H.time i.castSucc) x ∧
@@ -393,7 +393,7 @@ private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
   | succ i ih =>
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hfixed' : ∀ x,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
           (a₀ + H.time i.castSucc) x := by
       intro x
       rw [H.event_initial]
@@ -402,7 +402,7 @@ private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
         (H.event i).incoming.flow.scalar (H.time i.castSucc) x := by
       intro x
       change -3 / (a₀ + H.time i.castSucc) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x
+        metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) x
       rw [H.event_initial]
       exact (ih x).2
     have hincoming := (H.event i).incoming.fixedHamiltonIveyRegion_and_scalar_lower
@@ -425,11 +425,11 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
     hcurvature hpreserve ha₀ hfixed hscalar
   have hincoming (i : Fin H.eventCount) :
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ x : (H.stage i.castSucc).Carrier,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t) (a₀ + t) x ∧
-          -3 / (a₀ + t) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x := by
+        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t) (a₀ + t) x ∧
+          -3 / (a₀ + t) ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x := by
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hf : ∀ x,
-        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+        InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric (H.time i.castSucc))
           (a₀ + H.time i.castSucc) x := by
       intro x
       rw [H.event_initial]
@@ -438,17 +438,17 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
         (H.event i).incoming.flow.scalar (H.time i.castSucc) x := by
       intro x
       change -3 / (a₀ + H.time i.castSucc) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x
+        metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) x
       rw [H.event_initial]
       exact (hinit _ x).2
     intro t ht x
     have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by
       rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     have hp := (H.event i).incoming.fixedHamiltonIveyRegion_and_scalar_lower hA hf hs t ht x
-    change InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t)
+    change InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
         (a₀ + H.time i.castSucc + t - H.time i.castSucc) x ∧
       -3 / (a₀ + H.time i.castSucc + t - H.time i.castSucc) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric t) x at hp
+        metricScalarAt ((H.event i).incoming.flow.metric t) x at hp
     simpa only [heq] using hp
   constructor
   · intro j
@@ -463,18 +463,18 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
         have hA : 0 < a₀ + H.time (Fin.last H.eventCount) :=
           add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
         have hf : ∀ x, InFixedHamiltonIveyRegion
-            (G.flow.base.metric (H.time (Fin.last H.eventCount)))
+            (G.flow.metric (H.time (Fin.last H.eventCount)))
             (a₀ + H.time (Fin.last H.eventCount)) x := by
           intro x
           change InFixedHamiltonIveyRegion
-            ((H.finalSlab hlast).flow.base.metric (H.time (Fin.last H.eventCount))) _ x
+            ((H.finalSlab hlast).flow.metric (H.time (Fin.last H.eventCount))) _ x
           rw [H.final_initial]
           exact (hinit _ x).1
         have hs : ∀ x, -3 / (a₀ + H.time (Fin.last H.eventCount)) ≤
             G.flow.scalar (H.time (Fin.last H.eventCount)) x := by
           intro x
           change -3 / (a₀ + H.time (Fin.last H.eventCount)) ≤ metricScalarAt
-            ((H.finalSlab hlast).flow.base.metric (H.time (Fin.last H.eventCount))) x
+            ((H.finalSlab hlast).flow.metric (H.time (Fin.last H.eventCount))) x
           rw [H.final_initial]
           exact (hinit _ x).2
         have hend : H.time (Fin.last H.eventCount) +
@@ -488,10 +488,10 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
           hf hs t ⟨ht.1, by simpa only [hend] using ht.2⟩ x
         have heq : a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount) =
             a₀ + t := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
-        change InFixedHamiltonIveyRegion (G.flow.base.metric t)
+        change InFixedHamiltonIveyRegion (G.flow.metric t)
             (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) x ∧
           -3 / (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) ≤
-            metricScalarAt (G.flow.base.metric t) x at hp
+            metricScalarAt (G.flow.metric t) x at hp
         simpa only [stageMetric, Fin.lastCases_last, dite_eq_left hlast, heq] using hp
       · have heq : H.horizon = H.time (Fin.last H.eventCount) :=
           le_antisymm (le_of_not_gt hlast) H.time_le_horizon
@@ -502,10 +502,10 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
     have hA : 0 < a₀ + H.time i.castSucc := add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)
     have hin : ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
         ∀ x : (H.stage i.castSucc).Carrier,
-          InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t)
+          InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t)
             (a₀ + H.time i.castSucc + t - H.time i.castSucc) x ∧
           -3 / (a₀ + H.time i.castSucc + t - H.time i.castSucc) ≤
-            metricScalarAt ((H.event i).incoming.flow.base.metric t) x := by
+            metricScalarAt ((H.event i).incoming.flow.metric t) x := by
       intro t ht x
       have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by
         rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
@@ -699,7 +699,7 @@ theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
         (∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
-        G.flow.base.metric (H.time last) = H.initialMetric last →
+        G.flow.metric (H.time last) = H.initialMetric last →
         PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi := by
   obtain ⟨a₀, ha₀, hfixed, hlower⟩ := exists_pos_inFixedHamiltonIveyRegion_and_scalar_lower_bound g
   obtain ⟨Phi, hPhi, hphi⟩ :=
@@ -726,10 +726,12 @@ theorem exists_admissiblePinchingFunction_for_identified_incomingSlabs
     (by linarith [H.time_nonneg last] : 0 < a₀ + H.time last)
     (fun x => by rw [hinit]; exact (hstage x).1)
     (fun x => by
-      change -3 / (a₀ + H.time last) ≤ metricScalarAt (G.flow.base.metric (H.time last)) x
+      change -3 / (a₀ + H.time last) ≤ metricScalarAt (G.flow.metric (H.time last)) x
       rw [hinit]
       exact (hstage x).2)
-  apply hphi (H.stage last).Carrier _ G.flow (Ico (H.time last) s) (fun t => a₀ + t)
+  apply hphi (H.stage last).Carrier
+    G.flow
+    (Ico (H.time last) s) (fun t => a₀ + t)
   · intro t ht
     linarith [(H.time_nonneg last).trans ht.1]
   · intro t ht x

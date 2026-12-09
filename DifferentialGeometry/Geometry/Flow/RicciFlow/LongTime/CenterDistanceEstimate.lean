@@ -177,9 +177,9 @@ theorem hcenE_history (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     rw [ht]
     exact (D.v_mem n).2
   have hmet : HEq (H.stageMetric (H.activeStage t) t)
-      ((H.event i).incoming.flow.base.metric (D.v n)) := by
-    have h2 : (H.event i).incoming.flow.base.metric (t : ℝ) =
-        (H.event i).incoming.flow.base.metric (D.v n) := by rw [ht]
+      ((H.event i).incoming.flow.metric (D.v n)) := by
+    have h2 : (H.event i).incoming.flow.metric (t : ℝ) =
+        (H.event i).incoming.flow.metric (D.v n) := by rw [ht]
     exact (stageMetric_slab_heq i ht0 ht1).trans (heq_of_eq h2)
   have hot : HEq (seedTrace.point (H.activeStage t) (H.activeStage_mono hav)
       (H.activeStage_mono hvt)) (seedTrace.point i.castSucc hf (hcs.trans hl)) :=

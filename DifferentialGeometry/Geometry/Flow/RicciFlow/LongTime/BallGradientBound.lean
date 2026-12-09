@@ -25,19 +25,19 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] {D : RealTimeInterval}
 
-theorem scalar_le_four_mul_max_of_ball_gradient (S : SolutionOn (I := I) (M := M) D)
+theorem scalar_le_four_mul_max_of_ball_gradient (S : SolutionFamily (I := I) (M := M))
     {Cgrad : ℝ≥0} {qcan t r : ℝ} {x y : M}
-    (hgrad : ∀ w ∈ riemannianBallOf (S.base.metric t) x (2 * r),
+    (hgrad : ∀ w ∈ riemannianBallOf (S.metric t) x (2 * r),
       qcan < S.scalar t w → ∀ v : TangentSpace I w,
       |scalarDifferential (I := I) S t w v| ≤
         Cgrad * S.scalar t w * Real.sqrt (S.scalar t w) *
-          Real.sqrt ((S.base.metric t).inner w v v))
+          Real.sqrt ((S.metric t).inner w v v))
     (hrpos : 0 < r) (hmax : 0 < max (S.scalar t x) qcan)
     (hr : (Cgrad : ℝ) * r * Real.sqrt (max (S.scalar t x) qcan) ≤ 1 / 4)
-    (hy : y ∈ riemannianClosedBallOf (I := I) (S.base.metric t) x r) :
+    (hy : y ∈ riemannianClosedBallOf (I := I) (S.metric t) x r) :
     S.scalar t y ≤ 4 * max (S.scalar t x) qcan := by
   refine DifferentialGeometry.Geometry.Comparison.le_four_mul_max_of_gradient_bound_on_ball
-    (I := I) (M := M) (g := S.base.metric t) (f := S.scalar t)
+    (I := I) (M := M) (g := S.metric t) (f := S.scalar t)
     ((scalarSmoothOfSolution (I := I) S t).of_le (by simp)) ?_ hrpos hmax hr hy
   intro w hw hqw v
   have hcast : (NormedSpace.fromTangentSpace (S.scalar t w)

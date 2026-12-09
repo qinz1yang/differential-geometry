@@ -36,7 +36,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRicReal_frame
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M} {u : Set M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M} {u : Set M}
     {Idx : Type*} [Finite Idx]
     (frame : Idx → (y : M) → TangentSpace I y)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) (hu : IsOpen u) (hx : x ∈ u)
@@ -48,13 +48,13 @@ theorem nablaRicReal_frame
   let := Fintype.ofFinite Idx
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (S.family.connection t) (∞ : WithTop ℕ∞) := by
+        (S.connection t) (∞ : WithTop ℕ∞) := by
     simpa [SolutionFamily.connection, metricCov] using
-      metricCov_smooth (I := I) (M := M) (S.base.metric t)
+      metricCov_smooth (I := I) (M := M) (S.metric t)
   let derivs :=
     CanonicalSpatialDerivs0S.ofSmoothConnection
       (E := E) (H := H) (I := I) (M := M)
-      (S.family.connection t) hcov (S.ricci t)
+      (S.connection t) hcov (S.ricci t)
   let V : Fin 2 → (y : M) → TangentSpace I y :=
     fun q y => if q = 0 then frame a y else frame b y
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
@@ -111,39 +111,39 @@ theorem nablaRicReal_frame
   have hterm0 :
       S.ricci t x
           (Function.update (fun q : Fin 2 => V q x) (0 : Fin 2)
-            ((S.family.connection t) (V 0) x (frame d x))) =
+            ((S.connection t) (V 0) x (frame d x))) =
         S.ricciAt t x
           (DifferentialGeometry.Geometry.Curvature.vec2
-            ((S.family.connection t) (frame a) x (frame d x))
+            ((S.connection t) (frame a) x (frame d x))
             (frame b x)) := by
     have harg :
         Function.update (fun q : Fin 2 => V q x) (0 : Fin 2)
-            ((S.family.connection t) (V 0) x (frame d x)) =
+            ((S.connection t) (V 0) x (frame d x)) =
           DifferentialGeometry.Geometry.Curvature.vec2
-            ((S.family.connection t) (frame a) x (frame d x))
+            ((S.connection t) (frame a) x (frame d x))
             (frame b x) := by
       funext q
       fin_cases q <;> simp [Function.update, V, DifferentialGeometry.Geometry.Curvature.vec2]
     rw [harg]
-    simp [SolutionOn.ricciAt_eq]
+    simp
   have hterm1 :
       S.ricci t x
           (Function.update (fun q : Fin 2 => V q x) (1 : Fin 2)
-            ((S.family.connection t) (V 1) x (frame d x))) =
+            ((S.connection t) (V 1) x (frame d x))) =
         S.ricciAt t x
           (DifferentialGeometry.Geometry.Curvature.vec2
             (frame a x)
-            ((S.family.connection t) (frame b) x (frame d x))) := by
+            ((S.connection t) (frame b) x (frame d x))) := by
     have harg :
         Function.update (fun q : Fin 2 => V q x) (1 : Fin 2)
-            ((S.family.connection t) (V 1) x (frame d x)) =
+            ((S.connection t) (V 1) x (frame d x)) =
           DifferentialGeometry.Geometry.Curvature.vec2
             (frame a x)
-            ((S.family.connection t) (frame b) x (frame d x)) := by
+            ((S.connection t) (frame b) x (frame d x)) := by
       funext q
       fin_cases q <;> simp [Function.update, V, DifferentialGeometry.Geometry.Curvature.vec2]
     rw [harg]
-    simp [SolutionOn.ricciAt_eq]
+    simp
   rw [hleft, hfun] at heval
   rw [Fin.sum_univ_two, hterm0, hterm1] at heval
   simpa [ricciCovDerivCompInFrame, sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
@@ -154,14 +154,14 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem ricciCovDeriv_trace_nablaRm
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M} {u : Set M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M} {u : Set M}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (frame : Idx → (y : M) → TangentSpace I y)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) (hu : IsOpen u) (hx : x ∈ u)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (hbasis : ∀ i, frame i x = basis i)
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (d a b : Idx) :
     ricciCovDerivCompInFrame (I := I) S frame t x d a b
       = ∑ e : Idx, nablaKRm04Field (I := I) S t 1 x
@@ -180,7 +180,7 @@ theorem ricciCovDeriv_trace_nablaRm
       nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (frame d x) (frame e x) (frame a x) (frame b x) (frame e x))
         = totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            4 (S.family.connection t) (S.base.rm04 t) x
+            4 (S.connection t) (S.rm04 t) x
             (vec5 (I := I) (frame d x) (frame e x) (frame a x) (frame b x) (frame e x)) := by
     intro e
     rw [nablaKRm04Field_succ, totalNabla0S_apply, nablaKRm04Field_zero]
@@ -188,31 +188,31 @@ theorem ricciCovDeriv_trace_nablaRm
   simp_rw [hk]
   simp only [hbasis]
   have hinv :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) (S.family.metric t) basis horth
+    metricInverseInBasis_identity_of_orthonormal (I := I) (S.metric t) basis horth
   have heq :=
-    (levi_civita_bianchi_trace_identities (I := I) (S.family.metric t) basis identityInvMetric hinv).2.2
+    (levi_civita_bianchi_trace_identities (I := I) (S.metric t) basis identityInvMetric hinv).2.2
       (frame d x) (frame a x) (frame b x)
   simp only [hbasis] at heq
   exact heq.trans
     (hcollapse fun i j => totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      4 (S.family.connection t) (S.base.rm04 t) x
+      4 (S.connection t) (S.rm04 t) x
       (vec5 (I := I) (basis d) (basis i) (basis a) (basis b) (basis j)))
 
 def lfBase
     {Idx : Type*}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx → (y : M) → TangentSpace I y) :
     Real → M → (Fin 4 → Idx) → Real :=
-  fun s => frameComp0S (I := I) (S.base.rm04 s) frame
+  fun s => frameComp0S (I := I) (S.rm04 s) frame
 
 def lfChr
     {Idx : Type*}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx → (y : M) → TangentSpace I y) {u : Set M}
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) :
     Real → M → Idx → Idx → Idx → Real :=
   fun s y =>
-    christoffelSymbolInFrame (S.family.connection s) frame hframe y
+    christoffelSymbolInFrame (S.connection s) frame hframe y
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
@@ -236,7 +236,7 @@ def gammaStarCost (k : ℕ) : Real :=
   9 * (12 + 3 * k)
 
 def gammaStarField
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + (k + 1)) :=
   (-1 : Real) •
@@ -250,16 +250,16 @@ def gammaStarField
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem gammaStarField_cost
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     {Idx : Type*} [Fintype Idx] :
-    StarSum2Cost (I := I) Idx S t (k + 1)
+    StarSum2Cost (I := I) Idx S D t (k + 1)
       (gammaStarField (I := I) S t k)
       (rmGammaCost (Fintype.card Idx) k) := by
   classical
   let TA := ∑ q : Fin (4 + k), starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic1 k q)
   let TB := ∑ q : Fin (4 + k), starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic2 k q)
   let TC := ∑ q : Fin (4 + k), starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic3 k q)
-  have hTA : StarSum2Cost (I := I) Idx S t (k + 1) TA
+  have hTA : StarSum2Cost (I := I) Idx S D t (k + 1) TA
       (∑ _q : Fin (4 + k), ((Fintype.card Idx : Real) ^ 2)) := by
     dsimp only [TA]
     refine starSum2Cost_sum (I := I) (Idx := Idx) (S := S) (t := t) Finset.univ
@@ -267,7 +267,7 @@ theorem gammaStarField_cost
       (fun _q => (Fintype.card Idx : Real) ^ 2) ?_
     intro q _
     exact StarSum2Cost.base (I := I) (Idx := Idx) (k + 1) 1 k 0 (sigmaRic1 k q)
-  have hTB : StarSum2Cost (I := I) Idx S t (k + 1) TB
+  have hTB : StarSum2Cost (I := I) Idx S D t (k + 1) TB
       (∑ _q : Fin (4 + k), ((Fintype.card Idx : Real) ^ 2)) := by
     dsimp only [TB]
     refine starSum2Cost_sum (I := I) (Idx := Idx) (S := S) (t := t) Finset.univ
@@ -275,7 +275,7 @@ theorem gammaStarField_cost
       (fun _q => (Fintype.card Idx : Real) ^ 2) ?_
     intro q _
     exact StarSum2Cost.base (I := I) (Idx := Idx) (k + 1) 1 k 0 (sigmaRic2 k q)
-  have hTC : StarSum2Cost (I := I) Idx S t (k + 1) TC
+  have hTC : StarSum2Cost (I := I) Idx S D t (k + 1) TC
       (∑ _q : Fin (4 + k), ((Fintype.card Idx : Real) ^ 2)) := by
     dsimp only [TC]
     refine starSum2Cost_sum (I := I) (Idx := Idx) (S := S) (t := t) Finset.univ
@@ -283,7 +283,7 @@ theorem gammaStarField_cost
       (fun _q => (Fintype.card Idx : Real) ^ 2) ?_
     intro q _
     exact StarSum2Cost.base (I := I) (Idx := Idx) (k + 1) 1 k 0 (sigmaRic3 k q)
-  change StarSum2Cost (I := I) Idx S t (k + 1)
+  change StarSum2Cost (I := I) Idx S D t (k + 1)
     ((-1 : Real) • TA + (-1 : Real) • TB + TC)
     (rmGammaCost (Fintype.card Idx) k)
   convert ((hTA.smul (-1)).add (hTB.smul (-1))).add hTC using 1
@@ -297,13 +297,13 @@ omit [FiniteDimensional Real E] in
 omit [SigmaCompactSpace M] in
 private theorem gammaStarU
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
     (frame : Idx → (y : M) → TangentSpace I y)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) (hu : IsOpen u)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Idx,
-      (S.base.metric t).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
     (chrDt : Real → M → Idx → Idx → Idx → Real)
     (hchrIdU : ∀ y : M, y ∈ u → ∀ i j p : Idx,
       chrDt t y i j p =
@@ -330,10 +330,10 @@ private theorem gammaStarU
     have hbasis_y : ∀ i : Idx, frame i y = (hframe.toBasisAt hy) i :=
       fun i => (hframe.toBasisAt_coe hy i).symm
     have horth_y : ∀ i j : Idx,
-        (S.family.metric t).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
+        (S.metric t).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
           = if i = j then (1 : Real) else 0 := by
       intro i j
-      rw [← hbasis_y i, ← hbasis_y j, SolutionOn.family_metric]
+      rw [← hbasis_y i, ← hbasis_y j]
       exact horthU y hy i j
     have hbridge_y : ∀ d a b : Idx,
         ricciCovDerivCompInFrame (I := I) S frame t y d a b
@@ -451,7 +451,7 @@ private theorem gammaStarU
     ring
 
 def resStarNext
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : RealTimeInterval.RegularTime D) (k : ℕ)
     (Tk : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
@@ -464,19 +464,19 @@ def resStarNext
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem resStarNext_cost
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx]
     (Tk : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k))
-    (hTk : StarSum2Cost (I := I) Idx S (t : Real) k Tk
+    (hTk : StarSum2Cost (I := I) Idx S D (t : Real) k Tk
       (rmResidualCost (Fintype.card Idx) k)) :
-    StarSum2Cost (I := I) Idx S (t : Real) (k + 1)
+    StarSum2Cost (I := I) Idx S D (t : Real) (k + 1)
       (resStarNext (I := I) S t k Tk)
       (rmResidualCost (Fintype.card Idx) (k + 1)) := by
   classical
   have hcomm := commStarField_cost (I := I) S t k (Idx := Idx)
-  have hgamma := gammaStarField_cost (I := I) S (t : Real) k (Idx := Idx)
+  have hgamma := gammaStarField_cost (I := I) (D := D) S (t : Real) k (Idx := Idx)
   unfold resStarNext
   convert ((hTk.nabla).add (hcomm.smul (-1))).add (hgamma.smul (-1)) using 1
   simp only [abs_neg, abs_one, one_mul, rmResidualCost]
@@ -484,7 +484,7 @@ theorem resStarNext_cost
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem resStarNext_spec
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
@@ -492,7 +492,7 @@ theorem resStarNext_spec
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
     (hu : IsOpen u)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Idx,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
     (baseDt : Real → M → (Fin 4 → Idx) → Real)
     (chrDt : Real → M → Idx → Idx → Idx → Real)
     (hrm : ∀ (y : M), y ∈ u → ∀ m : Fin 4 → Idx,
@@ -520,7 +520,7 @@ theorem resStarNext_spec
         D.carrier (t : Real))
     (Tk : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k))
-    (hTk : StarSum2Cost (I := I) Idx S (t : Real) k Tk
+    (hTk : StarSum2Cost (I := I) Idx S D (t : Real) k Tk
       (rmResidualCost (Fintype.card Idx) k))
     (hIH : ∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Idx),
       HasDerivWithinAt
@@ -533,7 +533,7 @@ theorem resStarNext_spec
               (nablaKRm04Field (I := I) S (t : Real) (k + 2) y) + Tk y)
           (fun i => frame i y) I0)
         D.carrier (t : Real)) :
-      StarSum2Cost (I := I) Idx S (t : Real) (k + 1)
+      StarSum2Cost (I := I) Idx S D (t : Real) (k + 1)
           (resStarNext (I := I) S t k Tk)
           (rmResidualCost (Fintype.card Idx) (k + 1)) ∧
       ∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + (k + 1)) → Idx),
@@ -550,16 +550,16 @@ theorem resStarNext_spec
           D.carrier (t : Real) := by
   classical
   let Tcomm := commStarField (I := I) S t k
-  have hTcomm : StarSum2Cost (I := I) Idx S (t : Real) (k + 1) Tcomm
+  have hTcomm : StarSum2Cost (I := I) Idx S D (t : Real) (k + 1) Tcomm
       (commStarCost (Fintype.card Idx) k) :=
     commStarField_cost (I := I) S t k
   let Tgamma := gammaStarField (I := I) S (t : Real) k
-  have hTgamma : StarSum2Cost (I := I) Idx S (t : Real) (k + 1) Tgamma
+  have hTgamma : StarSum2Cost (I := I) Idx S D (t : Real) (k + 1) Tgamma
       (rmGammaCost (Fintype.card Idx) k) :=
-    gammaStarField_cost (I := I) S (t : Real) k
+    gammaStarField_cost (I := I) (D := D) S (t : Real) k
   have hgamma :=
     gammaStarU (I := I) S (t : Real) k frame hframe hu horthU chrDt hchrId
-  change StarSum2Cost (I := I) Idx S (t : Real) (k + 1)
+  change StarSum2Cost (I := I) Idx S D (t : Real) (k + 1)
         (stNabla (I := I) S (t : Real) Tk + (-1 : Real) • Tcomm + (-1 : Real) • Tgamma)
         (rmResidualCost (Fintype.card Idx) (k + 1)) ∧ _
   refine ⟨?_, ?_⟩
@@ -598,7 +598,7 @@ theorem resStarNext_spec
             iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
               (lfBase (I := I) S frame) baseDt k (t : Real) z m)
             = frameComp0S (I := I)
-                (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                     (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) frame z := by
         intro z hz
         funext m
@@ -620,7 +620,7 @@ theorem resStarNext_spec
         rw [hfun_z] at hd1
         have huniq := (hd1.hasDerivAt hmem).unique ((hIH z hz m).hasDerivAt hmem)
         have horth_z : ∀ i j : Idx,
-            (S.base.metric (t : Real)).inner z ((hframe.toBasisAt hz) i) ((hframe.toBasisAt hz) j)
+            (S.metric (t : Real)).inner z ((hframe.toBasisAt hz) i) ((hframe.toBasisAt hz) j)
               = if i = j then (1 : Real) else 0 := by
           intro i j
           rw [hframe.toBasisAt_coe hz i, hframe.toBasisAt_coe hz j]
@@ -628,10 +628,10 @@ theorem resStarNext_spec
         rw [huniq, frameComp0S_apply]
         simp only [tensor0SComponent_apply, add_apply,
           ContMDiffSection.coe_add, Pi.add_apply, metricTraceFirstTwoField_apply]
-        rw [traceOrthoEq (I := I) (S.base.metric (t : Real)) (hframe.toBasisAt hz) horth_z
+        rw [traceOrthoEq (I := I) (S.metric (t : Real)) (hframe.toBasisAt hz) horth_z
           (nablaKRm04Field (I := I) S (t : Real) (k + 2) z) (fun a => frame (m a) z)]
       have horth_y : ∀ i j : Idx,
-          (S.base.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
+          (S.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
             = if i = j then (1 : Real) else 0 := by
         intro i j
         rw [hframe.toBasisAt_coe hy i, hframe.toBasisAt_coe hy j]
@@ -652,7 +652,7 @@ theorem resStarNext_spec
             iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
               (lfBase (I := I) S frame) baseDt k (t : Real) z)
           =ᶠ[nhds y] frameComp0S (I := I)
-              (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+              (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                   (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) frame := by
         filter_upwards [hu.mem_nhds hy] with z hz
         exact hfieldU z hz
@@ -665,7 +665,7 @@ theorem resStarNext_spec
               (lfBase (I := I) S frame) baseDt k (t : Real) y) I0
           = tensor0SComponent (I := I)
               (stNabla (I := I) S (t : Real)
-                (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                     (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) y)
               (fun i => frame i y) I0 := by
         have hframeEq : frameDirectionalDerivatives (I := I) frame
@@ -673,7 +673,7 @@ theorem resStarNext_spec
                 (lfBase (I := I) S frame) baseDt k (t : Real) z) y
             = frameDirectionalDerivatives (I := I) frame
                 (frameComp0S (I := I)
-                  (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                  (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                       (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) frame) y := by
           funext m d
           simp only [frameDirectionalDerivatives]
@@ -682,24 +682,24 @@ theorem resStarNext_spec
           show (iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
                 (lfBase (I := I) S frame) baseDt k (t : Real) y)
               = frameComp0S (I := I)
-                  (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                  (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                       (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) frame y from
             hfieldU y hy]
-        exact covDerivStepComp_frameComp_eq (I := I) (S.family.connection (t : Real))
-          (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+        exact covDerivStepComp_frameComp_eq (I := I) (S.connection (t : Real))
+          (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
               (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk)
           (stNabla (I := I) S (t : Real)
-            (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+            (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                 (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk))
           (stNabla_realizes (I := I) S (t : Real) _) frame hframe hu hy I0
       have hsplit : tensor0SComponent (I := I)
             (stNabla (I := I) S (t : Real)
-              (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+              (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                   (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) y)
             (fun i => frame i y) I0
           = tensor0SComponent (I := I)
               (stNabla (I := I) S (t : Real)
-                (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                     (nablaKRm04Field (I := I) S (t : Real) (k + 2))) y)
               (fun i => frame i y) I0
             + tensor0SComponent (I := I) (stNabla (I := I) S (t : Real) Tk y)
@@ -707,12 +707,12 @@ theorem resStarNext_spec
         rw [stNabla_add]
         simp [tensor0SComponent_apply]
       have hc' : tensor0SComponent (I := I)
-            (metricTraceFirstTwo0STensor (I := I) (S.base.metric (t : Real))
+            (metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
               (nablaKRm04Field (I := I) S (t : Real) (k + 3) y)) (fun i => frame i y) I0
           - tensor0SComponent (I := I)
             (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k)
-              (S.family.connection (t : Real))
-              (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+              (S.connection (t : Real))
+              (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                 (nablaKRm04Field (I := I) S (t : Real) (k + 2))) y) (fun i => frame i y) I0
           = tensor0SComponent (I := I) (Tcomm y) (fun i => frame i y) I0 := by
         have hc := commStarField_spec (I := I) S t k y
@@ -723,10 +723,10 @@ theorem resStarNext_spec
               (identityInvMetric (Idx := Idx))
               (nablaKRm04Field (I := I) S (t : Real) (k + 1 + 2) y)) (fun i => frame i y) I0
           = tensor0SComponent (I := I)
-            (metricTraceFirstTwo0STensor (I := I) (S.base.metric (t : Real))
+            (metricTraceFirstTwo0STensor (I := I) (S.metric (t : Real))
               (nablaKRm04Field (I := I) S (t : Real) (k + 3) y)) (fun i => frame i y) I0 := by
         simp only [tensor0SComponent_apply]
-        exact traceOrthoEq (I := I) (S.base.metric (t : Real)) (hframe.toBasisAt hy) horth_y
+        exact traceOrthoEq (I := I) (S.metric (t : Real)) (hframe.toBasisAt hy) horth_y
           (nablaKRm04Field (I := I) S (t : Real) (k + 1 + 2) y) (fun a => frame (I0 a) y)
       have hLHS : tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) (hframe.toBasisAt hy)
@@ -749,12 +749,12 @@ theorem resStarNext_spec
         ring
       have hMfeval : tensor0SComponent (I := I)
             (stNabla (I := I) S (t : Real)
-              (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+              (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                 (nablaKRm04Field (I := I) S (t : Real) (k + 2))) y) (fun i => frame i y) I0
           = tensor0SComponent (I := I)
             (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (4 + k)
-              (S.family.connection (t : Real))
-              (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+              (S.connection (t : Real))
+              (metricTraceFirstTwoField (I := I) (S.metric (t : Real))
                 (nablaKRm04Field (I := I) S (t : Real) (k + 2))) y) (fun i => frame i y) I0 := rfl
       rw [hLHS, htrace, iteratedRmCompDt_succ, Pi.sub_apply, hcs, hgam, hsplit, hMfeval]
       linarith [hc']
@@ -764,7 +764,7 @@ theorem resStarNext_spec
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem resStarSucc
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
@@ -772,7 +772,7 @@ theorem resStarSucc
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
     (hu : IsOpen u)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Idx,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) =
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0)
     (baseDt : Real → M → (Fin 4 → Idx) → Real)
     (chrDt : Real → M → Idx → Idx → Idx → Real)
@@ -802,7 +802,7 @@ theorem resStarSucc
         D.carrier (t : Real))
     (Tk : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k))
-    (hTk : StarSum2Cost (I := I) Idx S (t : Real) k Tk
+    (hTk : StarSum2Cost (I := I) Idx S D (t : Real) k Tk
       (rmResidualCost (Fintype.card Idx) k))
     (hIH : ∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Idx),
       HasDerivWithinAt
@@ -817,7 +817,7 @@ theorem resStarSucc
         D.carrier (t : Real)) :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + (k + 1)),
-      StarSum2Cost (I := I) Idx S (t : Real) (k + 1) T
+      StarSum2Cost (I := I) Idx S D (t : Real) (k + 1) T
           (rmResidualCost (Fintype.card Idx) (k + 1)) ∧
       ∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + (k + 1)) → Idx),
         HasDerivWithinAt
@@ -856,7 +856,7 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem exists_residualStarSum_with_cost_of_localFrame
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
     {u : Set M}
     (frame : Fin 3 → (y : M) → TangentSpace I y)
@@ -864,13 +864,13 @@ theorem exists_residualStarSum_with_cost_of_localFrame
     (hu : IsOpen u)
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Fin 3,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
     (hbase : ∀ (y : M) (bas : Module.Basis (Fin 3) Real (TangentSpace I y))
         (_horth : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
+          (S.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
         (I0 : Fin 4 → Fin 3),
         HasDerivWithinAt
-          (fun r : Real => S.base.rm04 r y (fun p => bas (I0 p)))
+          (fun r : Real => S.rm04 r y (fun p => bas (I0 p)))
           (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) bas (identityInvMetric (Idx := Fin 3))
                 (nablaKRm04Field (I := I) S (t : Real) 2 y)) (fun i => bas i) I0
@@ -913,7 +913,7 @@ theorem exists_residualStarSum_with_cost_of_localFrame
         D.carrier (t : Real)) :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
-      StarSum2Cost (I := I) (Fin 3) S (t : Real) k T (resStarCost k) ∧
+      StarSum2Cost (I := I) (Fin 3) S D (t : Real) k T (resStarCost k) ∧
       ∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Fin 3),
         HasDerivWithinAt
           (fun r : Real =>
@@ -931,7 +931,7 @@ theorem exists_residualStarSum_with_cost_of_localFrame
       · simpa [resStarCost] using e0Field_cost (I := I) S (t : Real)
       obtain ⟨_, _, hcomp⟩ := residualStarSum_zero (I := I) S t hdim hbase
       have horthy : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
+          (S.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
             = if i = j then (1 : Real) else 0 := by
         intro i j
         rw [hframe.toBasisAt_coe hy i, hframe.toBasisAt_coe hy j]
@@ -940,7 +940,7 @@ theorem exists_residualStarSum_with_cost_of_localFrame
       simpa only [hframe.toBasisAt_coe hy] using hb
   | succ k _ih =>
       obtain ⟨Tk, hTk, hIH⟩ := _ih
-      have hTk' : StarSum2Cost (I := I) (Fin 3) S (t : Real) k Tk
+      have hTk' : StarSum2Cost (I := I) (Fin 3) S D (t : Real) k Tk
           (rmResidualCost (Fintype.card (Fin 3)) k) := by
         rw [Fintype.card_fin, ← resCost_eq]
         exact hTk

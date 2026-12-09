@@ -47,8 +47,8 @@ theorem metricEquiv_open
         letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
         letI : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
         MetricUniformEquivalentOnWindow (I := I) Set.univ beta psi
-          ((X.term k).S.family.metric 0)
-          (fun _ t => (X.term k).S.family.metric t)
+          ((X.term k).S.metric 0)
+          (fun _ t => (X.term k).S.metric t)
           (fun t => metricEquivalenceFactor 1 A t 0) := by
   dsimp only
   let beta := RealTimeInterval.openWindowLeft a 0 n
@@ -109,24 +109,24 @@ theorem metricEquiv_open
   let : T2Space (X.term k).M := (X.term k).t2
   let : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   let : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-  let Sseq : Nat → DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := (X.term k).M) X.D :=
+  let Sseq : Nat → DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := (X.term k).M) :=
     fun _ => (X.term k).S
-  have hSseq : ∀ i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq i) :=
+  have hSseq : ∀ i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq i) _ :=
     fun _ => (X.term k).isSolution
   have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
     beta psi C (fun _ t ht x _ => by
-      simpa only [PointedFlowData.rmNormSq, Sseq, SolutionOn.family_metric] using
+      simpa only [PointedFlowData.rmNormSq, Sseq, SolutionFamily.family_metric] using
         hcurvC k t ht x)
   have hequiv0 : ∀ i : Nat,
       MetricUniformEquivalentOn (I := I) Set.univ
-        ((X.term k).S.family.metric 0) ((Sseq i).family.metric 0) 1 := by
+        ((X.term k).S.metric 0) ((Sseq i).metric 0) 1 := by
     intro i
     refine ⟨le_rfl, ?_⟩
     intro x _ v
     simp only [Sseq, inv_one, one_mul]
     exact ⟨le_rfl, le_rfl⟩
   have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
-    Sseq hSseq Set.univ beta psi 0 1 A ((X.term k).S.family.metric 0)
+    Sseq hSseq Set.univ beta psi 0 1 A ((X.term k).S.metric 0)
     hregular hzeroWindow le_rfl hA hequiv0 hquad.2
   simpa only [Sseq] using hequiv
 

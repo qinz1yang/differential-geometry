@@ -194,9 +194,9 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
       (fun p hp => ⟨htime hp.1, hVK hp.2⟩)
     apply hpull.congr
     intro p _
-    change metricScalarAt (((U).term (phi k)).S.base.metric (-p.1))
+    change metricScalarAt (((U).term (phi k)).S.metric (-p.1))
         (Phi.map k ((extChartAt I a).symm p.2)) =
-      metricScalarAt (((Y).term (phi k)).S.base.metric (1 - p.1))
+      metricScalarAt (((Y).term (phi k)).S.metric (1 - p.1))
         (Phi.map k ((extChartAt I a).symm p.2))
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
     have heq : 1 - p.1 - 1 = -p.1 := by

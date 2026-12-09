@@ -42,12 +42,12 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
           (J : RealTimeInterval) (B : BackwardExtension L J),
           ∀ s ∈ J.carrier, ∀ y p z : L.space.M,
             4 < B.solution.scalar s y →
-            R < Real.sqrt (B.solution.scalar s y) * Metric.metricDistance (B.solution.base.metric s) y p →
-            R < Real.sqrt (B.solution.scalar s y) * Metric.metricDistance (B.solution.base.metric s) y z →
-            Real.pi / 3 ≤ comparisonAngle (Metric.metricDistance (B.solution.base.metric s) y p)
-              (Metric.metricDistance (B.solution.base.metric s) y z)
-              (Metric.metricDistance (B.solution.base.metric s) p z) →
-            Nonempty (Neck.SpatialNeck (B.solution.base.metric s) (2 * alpha) y) := by
+            R < Real.sqrt (B.solution.scalar s y) * Metric.metricDistance (B.solution.metric s) y p →
+            R < Real.sqrt (B.solution.scalar s y) * Metric.metricDistance (B.solution.metric s) y z →
+            Real.pi / 3 ≤ comparisonAngle (Metric.metricDistance (B.solution.metric s) y p)
+              (Metric.metricDistance (B.solution.metric s) y z)
+              (Metric.metricDistance (B.solution.metric s) p z) →
+            Nonempty (Neck.SpatialNeck (B.solution.metric s) (2 * alpha) y) := by
   let beta := Neck.neckModelTolerance alpha / 2
   have hb : 0 < beta := half_pos (Neck.neckModelTolerance_pos ha)
   have hbsmall : beta < 1 / 44 := by
@@ -62,10 +62,10 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel :=
-    { L.space with metric := B.solution.base.metric s }
+    { L.space with metric := B.solution.metric s }
   let f := L.subseq ∘ B.subseq
   let F := X.toFlowSequence.sliceMaps (subsequenceMaps L.maps B.subseq B.strictMono)
-    B.solution.base.metric s
+    B.solution.metric s
   obtain ⟨Ct, hcanonical⟩ := B.convergence.exists_canonical_metric_convergence hs
   have hcomplete : MetricComplete P := B.complete s hs
   have href : ∀ i, (Ct.domain i).referenceMetric = (Ct.domain i).limitMetric := by
@@ -133,7 +133,7 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
     hneck (X.interval (f i)) (X.term (f i)) (X.orientation (f i)) eps (F.map i y) s W
       heps hregular a b r r ⟨hr, hra.le⟩ ⟨hr, hrb.le⟩ hsamplei hsamplei hab.le
   have htol : 2 * beta = Neck.neckModelTolerance alpha := by dsimp only [beta]; ring
-  have nk : Neck.SpatialNeck ((X.term (f i)).S.base.metric s) (Neck.neckModelTolerance alpha)
+  have nk : Neck.SpatialNeck ((X.term (f i)).S.metric s) (Neck.neckModelTolerance alpha)
       (F.map i y) := htol ▸ neck.toSpatialNeck
   obtain ⟨result, _hmap⟩ := hinversei y (hcapturei.1 (mem_singleton y))
     (hcapturei.2 ⟨y, mem_singleton y, rfl⟩) (by change 2 ≤ B.solution.scalar s y; linarith) nk
@@ -171,11 +171,11 @@ theorem exists_far_spatialNeck_of_backwardExtension
           ¬ CompactSpace L.space.M → ∀ (D : ℝ), 0 ≤ D → ∀ p : L.space.M,
           ∃ D0 : ℝ, 0 < D0 ∧ ∀ (J : RealTimeInterval) (B : BackwardExtension L J),
             ∀ s ∈ J.carrier,
-              (∀ x z : L.space.M, |Metric.metricDistance (B.solution.base.metric s) x z -
+              (∀ x z : L.space.M, |Metric.metricDistance (B.solution.metric s) x z -
                 Metric.metricDistance L.space.metric x z| ≤ D) →
               ∀ y : L.space.M, D0 < Metric.metricDistance L.space.metric p y →
                 4 < B.solution.scalar s y →
-                Nonempty (Neck.SpatialNeck (B.solution.base.metric s) (2 * alpha) y) := by
+                Nonempty (Neck.SpatialNeck (B.solution.metric s) (2 * alpha) y) := by
   obtain ⟨epsStar, R, hepsStar, hR, hneck⟩ :=
     exists_spatialNeck_of_backwardExtension_comparisonAngle.{u} kappa ha hsmall
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -198,20 +198,20 @@ theorem exists_far_spatialNeck_of_backwardExtension
   have hyR : 2 * R < Metric.metricDistance L.space.metric p y := by
     have hh := le_max_right R0 (2 * R)
     linarith
-  obtain ⟨z, _hfar, hpy, hyz, hangle⟩ := htri (B.solution.base.metric s) hdist y hyR0
+  obtain ⟨z, _hfar, hpy, hyz, hangle⟩ := htri (B.solution.metric s) hdist y hyR0
   have hroot : 1 ≤ Real.sqrt (B.solution.scalar s y) :=
     Real.le_sqrt_of_sq_le (by linarith)
-  have hpnonneg : 0 ≤ Metric.metricDistance (B.solution.base.metric s) y p := ENNReal.toReal_nonneg
-  have hznonneg : 0 ≤ Metric.metricDistance (B.solution.base.metric s) y z := ENNReal.toReal_nonneg
+  have hpnonneg : 0 ≤ Metric.metricDistance (B.solution.metric s) y p := ENNReal.toReal_nonneg
+  have hznonneg : 0 ≤ Metric.metricDistance (B.solution.metric s) y z := ENNReal.toReal_nonneg
   have hlongp : R < Real.sqrt (B.solution.scalar s y) *
-      Metric.metricDistance (B.solution.base.metric s) y p := by
+      Metric.metricDistance (B.solution.metric s) y p := by
     have hmul := mul_le_mul_of_nonneg_right hroot hpnonneg
-    change Metric.metricDistance L.space.metric p y / 2 < Metric.metricDistance (B.solution.base.metric s) y p at hpy
+    change Metric.metricDistance L.space.metric p y / 2 < Metric.metricDistance (B.solution.metric s) y p at hpy
     nlinarith
   have hlongz : R < Real.sqrt (B.solution.scalar s y) *
-      Metric.metricDistance (B.solution.base.metric s) y z := by
+      Metric.metricDistance (B.solution.metric s) y z := by
     have hmul := mul_le_mul_of_nonneg_right hroot hznonneg
-    change Metric.metricDistance L.space.metric p y / 2 < Metric.metricDistance (B.solution.base.metric s) y z at hyz
+    change Metric.metricDistance L.space.metric p y / 2 < Metric.metricDistance (B.solution.metric s) y z at hyz
     nlinarith
   exact hneck heps X L J B s hs y p z hq hlongp hlongz hangle
 

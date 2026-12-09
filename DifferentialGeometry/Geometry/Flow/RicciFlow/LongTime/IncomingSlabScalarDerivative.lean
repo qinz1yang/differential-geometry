@@ -153,7 +153,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             ∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
               (m : Fin ((Kh k).eventCount + 1)) (hf : first ≤ m) (hm : m ≤ (i k).castSucc)
@@ -207,7 +207,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -219,7 +219,7 @@ theorem hderivL_of_hgood {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →

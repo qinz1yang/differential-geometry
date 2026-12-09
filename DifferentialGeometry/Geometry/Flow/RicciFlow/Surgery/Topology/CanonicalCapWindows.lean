@@ -62,7 +62,7 @@ theorem RetainedCoreHistory.exists_canonical_cutoff_records_at_appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {p q : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -125,7 +125,7 @@ theorem hasCanonicalCutoffRecords_extendHorizon
     (hH : H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀)
     (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)) :
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).hasCanonicalCutoffRecords p₀ δ₀ ρ₀ := by
   obtain ⟨p, hfixed, hradius, horder, haccuracy, hrecenter, records, hcanonical, hdelta, hneck⟩ := hH
   refine ⟨p, hfixed, hradius, horder, haccuracy, hrecenter,
@@ -138,7 +138,7 @@ theorem hasCanonicalCutoffRecords_appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {p₀ q : CutoffParameters} {δ₀ ρ₀ : ℝ}
     (hH : H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀)

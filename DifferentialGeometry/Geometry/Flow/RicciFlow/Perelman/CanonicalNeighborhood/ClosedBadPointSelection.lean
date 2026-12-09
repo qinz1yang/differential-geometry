@@ -18,17 +18,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
 
 private theorem exists_bad_point_of_floor_weight
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hK : ∀ y s, s ∈ Set.Icc (0 : ℝ) T → S.scalar s y ≤ K) :
     ∀ n : ℕ, ∀ y s, ⌊K / S.scalar s y⌋₊ = n →
-      (¬ OrientedWitness S o eps kappa y s) →
+      (¬ OrientedWitness S D o eps kappa y s) →
       0 < S.scalar s y → s ≤ T → 0 ≤ s - 2 * depth / S.scalar s y →
-      ∃ x t, (¬ OrientedWitness S o eps kappa x t) ∧ 0 < S.scalar t x ∧
+      ∃ x t, (¬ OrientedWitness S D o eps kappa x t) ∧ 0 < S.scalar t x ∧
         S.scalar s y ≤ S.scalar t x ∧ t ≤ s ∧
         s - 2 * depth / S.scalar s y ≤ t - depth / S.scalar t x ∧
         ∀ y' s', s' ∈ Set.Icc (t - depth / S.scalar t x) t →
-          2 * S.scalar t x ≤ S.scalar s' y' → OrientedWitness S o eps kappa y' s' := by
+          2 * S.scalar t x ≤ S.scalar s' y' → OrientedWitness S D o eps kappa y' s' := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -36,7 +36,7 @@ private theorem exists_bad_point_of_floor_weight
     have hnn : 0 ≤ depth / S.scalar s y := div_nonneg hdepth hR.le
     have hdouble : 2 * depth / S.scalar s y = 2 * (depth / S.scalar s y) := by ring
     by_cases hex : ∃ y' s', s' ∈ Set.Icc (s - depth / S.scalar s y) s ∧
-        2 * S.scalar s y ≤ S.scalar s' y' ∧ ¬ OrientedWitness S o eps kappa y' s'
+        2 * S.scalar s y ≤ S.scalar s' y' ∧ ¬ OrientedWitness S D o eps kappa y' s'
     · obtain ⟨y', s', hs'mem, hR2, hbad'⟩ := hex
       have hR' : 0 < S.scalar s' y' := lt_of_lt_of_le (by linarith only [hR]) hR2
       have hnn' : 0 ≤ 2 * depth / S.scalar s' y' := div_nonneg (by linarith only [hdepth]) hR'.le
@@ -68,19 +68,19 @@ private theorem exists_bad_point_of_floor_weight
       exact hex ⟨y', s', hs', hRy', hcon⟩
 
 theorem exists_closed_window_bad_point
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (o : TangentOrientationSection M)
     {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
     (hwindow : Set.Icc 0 T ⊆ D.carrier)
     (hK : ∀ y s, s ∈ Set.Icc 0 T → S.scalar s y ≤ K)
     {xhat : M} {that : ℝ} (hthat : 1 ≤ that) (hthatT : that ≤ T)
     (hQhat : 0 < S.scalar that xhat) (hdepthQ : depth ≤ S.scalar that xhat / 4)
-    (hbad : ¬ OrientedWitness S o eps kappa xhat that) :
-    ∃ x t, ¬ OrientedWitness S o eps kappa x t ∧
+    (hbad : ¬ OrientedWitness S D o eps kappa xhat that) :
+    ∃ x t, ¬ OrientedWitness S D o eps kappa x t ∧
       S.scalar that xhat ≤ S.scalar t x ∧ t ∈ Set.Icc (1 / 2) that ∧
       depth / S.scalar t x ≤ 1 / 4 ∧
       Set.Icc (t - depth / S.scalar t x) t ⊆ D.carrier ∧
       ∀ y s, s ∈ Set.Icc (t - depth / S.scalar t x) t →
-        2 * S.scalar t x ≤ S.scalar s y → OrientedWitness S o eps kappa y s := by
+        2 * S.scalar t x ≤ S.scalar s y → OrientedWitness S D o eps kappa y s := by
   have hhalf : 2 * depth / S.scalar that xhat ≤ 1 / 2 := by
     rw [div_le_iff₀ hQhat]
     linarith only [hdepthQ]

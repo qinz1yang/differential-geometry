@@ -31,7 +31,7 @@ private theorem standard_late_slab_spatial_noncollapse
     (S : PartialStandardSolution) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b ∈ S.domain) (hb1 : b < 1) :
     SpatiallyKappaNoncollapsedBelowScale
-      (S.toSolutionOn.timeRestrict (RealTimeInterval.closed a b hab))
+      S.toSolutionOn (RealTimeInterval.closed a b hab)
       (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * a)) := by
   refine ⟨by positivity, ?_⟩
   intro t B hr
@@ -48,19 +48,19 @@ private theorem standard_late_slab_scaled_properties
     (S : PartialStandardSolution) {a b A : ℝ} (ha : 0 < a) (hab : a < b)
     (hb : b ∈ S.domain) (hb1 : b < 1) (hA : 0 < A) :
     let D₀ := RealTimeInterval.closed a b hab.le
-    let Q := S.toSolutionOn.timeRestrict D₀
+    let Q := S.toSolutionOn
     let ha₀ : a ∈ D₀.carrier := ⟨le_rfl, hab.le⟩
     let D₁ := parabolicInterval D₀ a A ha₀
-    let P := parabolicSolution Q a A hA ha₀
+    let P := parabolicSolution Q a A hA
     let U := A * (b - a)
     let hU : 0 ≤ U := mul_nonneg hA.le (sub_nonneg.mpr hab.le)
     let D₂ := RealTimeInterval.closed 0 U hU
-    let Z := P.timeRestrict D₂
-    IsSolutionOn Z ∧
-      (∀ s ∈ D₂.carrier, RiemannianMetricComplete (Z.base.metric s)) ∧
+    let Z := P
+    IsSolutionOn Z D₂ ∧
+      (∀ s ∈ D₂.carrier, RiemannianMetricComplete (Z.metric s)) ∧
       (∀ u v : ℝ, u ≤ v → Icc u v ⊆ D₂.carrier →
         ∃ C : ℝ, ∀ s ∈ Icc u v, ∀ x : HighCurvatureModels.E3, FlowMetricBall.rmNormSq Z s x ≤ C) ∧
-      SpatiallyKappaNoncollapsedBelowScale Z
+      SpatiallyKappaNoncollapsedBelowScale Z D₂
         (standardParabolicNoncollapseCoeff / 1000000)
         (Real.sqrt A * Real.sqrt (5000 * a)) ∧
       D₂.carrier ⊆ D₁.carrier ∧
@@ -76,8 +76,8 @@ private theorem standard_late_slab_scaled_properties
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨ha.trans hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt
         ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos b).mp hb).2⟩
-  have hQ : IsSolutionOn Q := isSolutionOn_timeRestrict S.isSolutionOn hbaseSub hbaseReg
-  have hP : IsSolutionOn P := parabolicSolution_isSolutionOn Q hQ a A hA ha₀
+  have hQ : IsSolutionOn Q D₀ := isSolutionOn_timeRestrict S.isSolutionOn hbaseSub hbaseReg
+  have hP : IsSolutionOn P _ := parabolicSolution_isSolutionOn Q hQ a A hA ha₀
   have htime (s : ℝ) (hs : s ∈ D₂.carrier) : parabolicTime a A s ∈ Icc a b := by
     change a ≤ a + s / A ∧ a + s / A ≤ b
     constructor
@@ -128,7 +128,7 @@ theorem exists_standard_high_scalar_model_threshold
     ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
       (o : Surgery.Topology.TangentOrientationSection HighCurvatureModels.E3) (x : HighCurvatureModels.E3) (t : ℝ),
       t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
-      OrientedWitness S.toSolutionOn o ε standardModelKappa x t := by
+      OrientedWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) o ε standardModelKappa x t := by
   let a := τ / 2
   let A := 2 / τ
   have ha : 0 < a := half_pos hτ
@@ -146,10 +146,10 @@ theorem exists_standard_high_scalar_model_threshold
   intro S o x t ht hτt ht1 hQ
   have hat : a < t := lt_of_lt_of_le (half_lt_self hτ) hτt
   let D₀ := RealTimeInterval.closed a t hat.le
-  let Q := S.toSolutionOn.timeRestrict D₀
+  let Q := S.toSolutionOn
   have ha₀ : a ∈ D₀.carrier := ⟨le_rfl, hat.le⟩
   let D₁ := parabolicInterval D₀ a A ha₀
-  let P := parabolicSolution Q a A hA ha₀
+  let P := parabolicSolution Q a A hA
   let U := A * (t - a)
   have hU1 : 1 ≤ U := by
     have heq : A * (τ - a) = 1 := by dsimp only [A, a]; field_simp; ring
@@ -157,7 +157,7 @@ theorem exists_standard_high_scalar_model_threshold
     exact mul_le_mul_of_nonneg_left (by linarith) hA.le
   have hU : 0 ≤ U := zero_le_one.trans hU1
   let D₂ := RealTimeInterval.closed 0 U hU
-  let Z := P.timeRestrict D₂
+  let Z := P
   obtain ⟨hZ, hcomplete, hcurv, hnoncollapse, hsub, htime⟩ :=
     standard_late_slab_scaled_properties S ha hat ht ht1 hA
   have hbaseSub : D₀.carrier ⊆ S.domain := by
@@ -168,17 +168,17 @@ theorem exists_standard_high_scalar_model_threshold
   have hpinQ : PhiAlmostNonnegative Q D₀.carrier (fun _ : ℝ => (1 : ℝ)) := by
     intro s hs y
     exact S.phiAlmostNonnegative (fun _ => zero_le_one) s (hbaseSub hs) y
-  have hpinP := phiAlmostNonnegative_paraSolution Q hA ha₀ hpinQ
+  have hpinP := phiAlmostNonnegative_paraSolution (tau := a) Q hA hpinQ
   have hpin : PhiAlmostNonnegative Z D₂.carrier Φ := by
     intro s hs y
     exact hpinP s (htime s hs) y
-  have hhyp : ClosedModelHypotheses Z κ σ Φ :=
+  have hhyp : ClosedModelHypotheses Z D₂ κ σ Φ :=
     { isSolution := hZ
       complete := hcomplete
       curvature := hcurv
       pinching := hpin
       noncollapse := by
-        change ParabolicallyKappaNoncollapsedBelowScale Z
+        change ParabolicallyKappaNoncollapsedBelowScale Z D₂
           (CheegerGromovCompactness.modelNoncollapseFactor * standardModelKappa) σ
         rw [modelNoncollapseFactor_mul_standardModelKappa]
         exact parabolicallyKappaNoncollapsedBelowScale_of_spatially hnoncollapse }
@@ -196,9 +196,9 @@ theorem exists_standard_high_scalar_model_threshold
     calc
       r⁻¹ ^ 2 = A⁻¹ * (A / r ^ 2) := by field_simp
       _ ≤ A⁻¹ * metricScalarAt (S.metric t) x := mul_le_mul_of_nonneg_left hQ (inv_nonneg.mpr hA.le)
-  have hw : OrientedWitness Z o ε κ x U :=
+  have hw : OrientedWitness Z D₂ o ε κ x U :=
     hmodel HighCurvatureModels.E3 o U hU1 Z hhyp x U ⟨hU1, le_rfl⟩ hthreshold
-  have hwP : OrientedWitness P o ε κ x U := orientedWitness_of_timeRestrict hsub hw
+  have hwP : OrientedWitness P _ o ε κ x U := orientedWitness_of_timeRestrict hsub hw
   have hwQ := (orientedWitness_paraSolution_iff Q o hA ha₀ U x ε κ).mp hwP
   rw [htimeU] at hwQ
   exact orientedWitness_of_timeRestrict hbaseSub hwQ
@@ -282,7 +282,7 @@ theorem exists_standard_high_scalar_model
     ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
       (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ),
       t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
-      Nonempty (WindowedModelWitness ε standardModelKappa S.toSolutionOn x t) := by
+      Nonempty (WindowedModelWitness ε standardModelKappa S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) x t) := by
   obtain ⟨Q₀, hQ₀, hmodel⟩ := exists_standard_high_scalar_model_threshold hε hε1 hτ
   refine ⟨Q₀, hQ₀, ?_⟩
   intro S x t ht hτt ht1 hQ

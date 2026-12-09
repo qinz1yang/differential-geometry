@@ -23,54 +23,54 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_succ_eq_covStep (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem nablaKRm04Field_succ_eq_covStep (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     (k : ℕ) :
     nablaKRm04Field (I := I) S t (k + 1) =
-      CheegerGromovCompactness.covStep (S.base.metric t) (4 + k)
+      CheegerGromovCompactness.covStep (S.metric t) (4 + k)
         (nablaKRm04Field (I := I) S t k) := by
   refine DFunLike.ext _ _ (fun x => ?_)
   rw [CheegerGromovCompactness.covStep_apply]
   rfl
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_eq_iteratedCurvatureTensor (S : SolutionOn (I := I) (M := M) D)
+theorem nablaKRm04Field_eq_iteratedCurvatureTensor (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (k : ℕ) :
-    nablaKRm04Field (I := I) S t k = iteratedCurvatureTensor (S.base.metric t) k := by
+    nablaKRm04Field (I := I) S t k = iteratedCurvatureTensor (S.metric t) k := by
   induction k with
   | zero => rfl
   | succ k ih =>
     rw [nablaKRm04Field_succ_eq_covStep, ih, iteratedCurvatureTensor_succ_eq_covStep]
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_heq_curvCovDeriv (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem nablaKRm04Field_heq_curvCovDeriv (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     (k : ℕ) :
     HEq (nablaKRm04Field (I := I) S t k)
-      (CheegerGromovCompactness.curvCovDeriv (S.base.metric t) k) := by
+      (CheegerGromovCompactness.curvCovDeriv (S.metric t) k) := by
   rw [nablaKRm04Field_eq_iteratedCurvatureTensor]
-  exact (curvCovDeriv_heq_iteratedCurvatureTensor (S.base.metric t) k).symm
+  exact (curvCovDeriv_heq_iteratedCurvatureTensor (S.metric t) k).symm
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq (S : SolutionOn (I := I) (M := M) D)
+theorem nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) S k t x =
-      CheegerGromovCompactness.curvDerivNormSq k (S.base.metric t) x := by
+      CheegerGromovCompactness.curvDerivNormSq k (S.metric t) x := by
   rw [nablaKRm04NormSqIntrinsic, CheegerGromovCompactness.curvDerivNormSq]
-  exact normSq0S_apply_eq_of_heq (S.base.metric t) x (Nat.add_comm 4 k)
+  exact normSq0S_apply_eq_of_heq (S.metric t) x (Nat.add_comm 4 k)
     (nablaKRm04Field_heq_curvCovDeriv S t k)
 
 omit [SigmaCompactSpace M] in
-theorem nablaKRm04NormSqIntrinsic_eq_curvDerivNorm_sq (S : SolutionOn (I := I) (M := M) D)
+theorem nablaKRm04NormSqIntrinsic_eq_curvDerivNorm_sq (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) S k t x =
-      CheegerGromovCompactness.curvDerivNorm k (S.base.metric t) x ^ 2 := by
+      CheegerGromovCompactness.curvDerivNorm k (S.metric t) x ^ 2 := by
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, CheegerGromovCompactness.curvDerivNorm]
   exact (Real.sq_sqrt (normSq0S_nonneg _ x _ _)).symm
 
 omit [SigmaCompactSpace M] in
-theorem sqrt_nablaKRm04NormSqIntrinsic_eq_curvDerivNorm (S : SolutionOn (I := I) (M := M) D)
+theorem sqrt_nablaKRm04NormSqIntrinsic_eq_curvDerivNorm (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : ℝ) (x : M) :
     Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S k t x) =
-      CheegerGromovCompactness.curvDerivNorm k (S.base.metric t) x := by
+      CheegerGromovCompactness.curvDerivNorm k (S.metric t) x := by
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq]
   rfl
 

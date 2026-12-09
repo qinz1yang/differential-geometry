@@ -37,7 +37,7 @@ theorem exists_kappa_universal_derivatives_of_harnackCollapse (a b : ℕ)
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
       ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C :=
+        ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C :=
   exists_kappa_universal_derivatives_of_localCurvatureBound.{u} a b
     (kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound hcollapse) hgap
 
@@ -92,7 +92,7 @@ theorem highCurvatureDerivativePullback_of_eta_le (a b : ℕ) {eta eta' : ℝ} (
   refine ⟨Q0, hQ0, fun x t ht hQ y hy => hmain x t ht hQ y ?_⟩
   have hQpos : 0 < S.scalar t x := lt_of_lt_of_le hQ0 hQ
   have hroot : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.2 hQpos
-  exact DifferentialGeometry.riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+  exact DifferentialGeometry.riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
     (div_le_div_of_nonneg_right heta hroot.le) hy
 
 theorem highCurvatureModelReduction_of_harnackCollapse (a b : ℕ)
@@ -134,13 +134,13 @@ theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
+      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     HighCurvatureDerivativePullback.{u} a b eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
-  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar S
-    (hneg M T hT S)
+  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar (D := (RealTimeInterval.closedOpen 0 T hT)) S
+    (hneg M T S)
   exact ⟨Q0, hQ0, fun x t ht hQ y hy => by
     obtain ⟨hpos, kappa, P, hP, hbase, hle⟩ := hmain x t ht hQ y hy
     exact ⟨hpos, kappa, P, hP.kappa_pos, hP, hbase, hle⟩⟩
@@ -148,24 +148,24 @@ theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta :
 theorem highCurvatureModelReduction_of_scalar_nonpositive (a b : ℕ) {C eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
+      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     HighCurvatureModelReduction.{u} a b C eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
   refine ⟨1, one_pos, fun x t ht hQ y _hy => ?_⟩
-  exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg M T hT S t ht x) zero_lt_one))
+  exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg M T S t ht x) zero_lt_one))
 
 theorem jetLocalBound_of_scalar_nonpositive (a b : ℕ) {C eta : ℝ}
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
+      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ)
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     JetLocalBound.{u} a b C eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
   refine ⟨1, one_pos, fun _J x t ht hQ _y _hy => ?_⟩
-  exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg M T hT S t ht x) zero_lt_one))
+  exact absurd hQ (not_le.mpr (lt_of_le_of_lt (hneg M T S t ht x) zero_lt_one))
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

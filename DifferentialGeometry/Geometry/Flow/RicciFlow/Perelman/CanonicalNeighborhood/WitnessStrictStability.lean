@@ -31,26 +31,26 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t)
     (z : W.model.M) (t' : ℝ)
     (hc : 0 < W.model.S.scalar 0 z) (hQ : 0 < S.scalar t' (W.embedding z))
     (ht' : t' ∈ D.carrier)
     (hwindow : Icc (t' - (eps * S.scalar t' (W.embedding z))⁻¹) t' ⊆ D.carrier)
     (U : Set W.model.M) (hU : U ⊆ W.embedding.source)
     (hbuffer : riemannianClosedBallOf
-      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
+      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z
       (modelRadius eps + 1) ⊆ W.embedding.source)
     (hcompare : riemannianClosedBallOf
-      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
+      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z
       (modelRadius eps) ⊆ U)
     (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
     (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      A 0 s y v = (S.base.metric s).inner (W.embedding y)
+      A 0 s y v = (S.metric s).inner (W.embedding y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)))
-    (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.base.metric s))
+    (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
       HasDerivWithinAt (fun r => A q r y) (A (q + 1) s y) J s)
@@ -60,17 +60,17 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hmodelMap : MapsTo (parabolicTime 0 (W.model.S.scalar 0 z)) (Icc (-modelDepth eps) 0) L)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps),
+        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z (modelRadius eps),
         tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a
           (Geometry.Neck.rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z)) b s -
             Geometry.Neck.rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s)
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s) y < eps) :
-    ∃ W' : WindowedModelWitness eps kappa S (W.embedding z) t',
+    ∃ W' : WindowedModelWitness eps kappa S D (W.embedding z) t',
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
           tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a (W'.comparison.jet b s)
-            (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
+            (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := curvatureNormalizedFlow W.model W.model_ancient.carrier_eq
     W.model_ancient.regular_eq 0 (W.model.S.scalar 0 z) hc
@@ -111,7 +111,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
       (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) (hy : y ∈ V) :
       tensor02CovDerivNormWith a (A' b s - B' b s) (h s) (h s) y ≤ eps := by
     have hy' : y ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps) := by
+        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z (modelRadius eps) := by
       simpa only [V, h, rescaledMetric, parabolicTime_zero] using hy
     exact (hstrict a b hab s hs y hy').le
   let C := Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers h g W.embedding V (Icc (-modelDepth eps) 0)
@@ -126,7 +126,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
   obtain ⟨eta, heta, hcapture⟩ := Geometry.Metric.Comparison.MetricComparisonOn.exists_source_capture_reserve h g W.embedding z
     htime W.eps_pos W.eps_lt_one C
     (RiemannianMetricComplete.closedEBall_isCompact hcomplete z (modelRadius eps)) (hVU.trans hU)
-  let W' : WindowedModelWitness eps kappa S (W.embedding z) t' := {
+  let W' : WindowedModelWitness eps kappa S D (W.embedding z) t' := {
     eps_pos := W.eps_pos
     eps_lt_one := W.eps_lt_one
     time_mem := ht'
@@ -150,7 +150,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
   intro a b hab s hs y hy
   change y ∈ V at hy
   have hy' : y ∈ riemannianClosedBallOf
-      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps) := by
+      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.metric 0)) z (modelRadius eps) := by
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hy
   exact hstrict a b hab s hs y hy'
 
@@ -179,33 +179,33 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.eventually_strict_of_regular_window
-    (hS : IsSolutionOn S) {eps kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t)
+    (hS : IsSolutionOn S D) {eps kappa : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness eps kappa S D x t)
     (hwindow : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
-          (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps) :
+          (W.model.S.metric s) (W.model.S.metric s) y < eps) :
     ∀ᶠ q : M × ℝ in 𝓝 (x, t),
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
-      ∃ W' : WindowedModelWitness eps kappa S q.1 q.2,
+      ∃ W' : WindowedModelWitness eps kappa S D q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-          ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+          ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
             tensor02CovDerivNormWith a (W'.comparison.jet b s)
-              (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
+              (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   classical
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Good (q : M × ℝ) : Prop :=
     Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
-    ∃ W' : WindowedModelWitness eps kappa S q.1 q.2,
+    ∃ W' : WindowedModelWitness eps kappa S D q.1 q.2,
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint (modelRadius eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
-            (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps
+            (W'.model.S.metric s) (W'.model.S.metric s) y < eps
   change ∀ᶠ q in 𝓝 (x, t), Good q
   obtain ⟨a, c, b, hac, hclo, htb, hslab, hreg⟩ := W.exists_common_source_slab hwindow
   have hback : t - (eps * S.scalar t x)⁻¹ < t :=
@@ -213,7 +213,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hcb : c < b := (hclo.trans hback).trans htb
   let J := Icc c b
   let L := Icc (-2 * modelDepth eps - 1) 0
-  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1)
+  let K := riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps + 1)
   obtain ⟨U, A, B, hKU, hU, hA₀, hB₀, hA, hB⟩ :=
     W.exists_common_raw_time_towers hS hac hcb hslab hreg
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -222,7 +222,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   obtain ⟨hx, hc₀, _hQ₀, _hbuff₀, _hcmp₀, _ht₀, _hwin₀, hSource₀, hModel₀⟩ := hvalid.self_of_nhds
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint W.model.basepoint ≤ _
     rw [riemannianEDistOf_self]
     exact zero_le
   have hinv : W.embedding.symm x = W.model.basepoint :=
@@ -231,11 +231,11 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hmodelSub : Icc (-modelDepth eps) 0 ⊆ L := by
     intro s hs
     simpa only [hinv, hcone, parabolicTime, zero_add, div_one] using hModel₀ hs
-  have hsmallU : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆ U :=
+  have hsmallU : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps) ⊆ U :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU hA₀ hB₀ J L
     hA hB hSource₀ hmodelSub hstrict
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -245,9 +245,9 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.regular := fun _ hr => hr.2
   let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) W.model.M
   have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      B 0 s y v = (W.model.S.base.metric s).inner (F y)
+      B 0 s y v = (W.model.S.metric s).inner (F y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
-    change B 0 s y v = (W.model.S.base.metric s).inner y
+    change B 0 s y v = (W.model.S.metric s).inner y
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
@@ -286,13 +286,13 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
       (hS.scalarCont (t, x) ⟨W.time_mem, mem_univ x⟩) hwithin
   have hClim : Tendsto C atTop (𝓝 (1 : ℝ)) := by
     have hscalar : ContinuousAt (fun z => W.model.S.scalar 0 z) W.model.basepoint :=
-      (metricScalar_smooth (W.model.S.base.metric 0)).continuous.continuousAt
+      (metricScalar_smooth (W.model.S.metric 0)).continuous.continuousAt
     have hh := hscalar.tendsto.comp hcenterLim
     rw [hcone] at hh
     exact hh
   have hpair (i j : ℕ) (hij : i + 2 * j ≤ modelOrder eps) :
       ∀ᶠ n in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.base.metric 0)) (center n) (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.metric 0)) (center n) (modelRadius eps),
           tensor02CovDerivNormWith i
             (Geometry.Neck.rescaledTensorTimeTower A (time n) (Q n) j s - Geometry.Neck.rescaledTensorTimeTower B 0 (C n) j s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s)
@@ -302,7 +302,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     have hBeta : Tendsto (fun n => C n * (C n)⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hClim.mul ((hClim.inv₀ one_ne_zero).pow j)
     have hh := Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball
-      (fun s => W.model.S.base.metric s) (A j) (B j) W.model.basepoint (modelRadius eps) hK
+      (fun s => W.model.S.metric s) (A j) (B j) W.model.basepoint (modelRadius eps) hK
       (fun y hy => by
         obtain ⟨V₁, hV₁, hp₁, ht₁, hAc⟩ := hAreg (⟨y, hKU hy⟩ : U)
         obtain ⟨V₂, hV₂, hp₂, _ht₂, hBc⟩ := hBreg (⟨y, hKU hy⟩ : U)
@@ -324,7 +324,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
       (fun s hs => hSource₀ hs)
       (fun s hs => by simpa only [div_one] using hmodelSub hs)
       (fun s hs y hy => by
-        have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
+        have hy' : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')
     simpa only [Geometry.Neck.rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
@@ -349,14 +349,14 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   rw [hright] at hnew
   exact hnew
 
-theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S) (eps kappa : ℝ) :
+theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S D) (eps kappa : ℝ) :
     IsOpen {q : M × ℝ |
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
-      ∃ W : WindowedModelWitness eps kappa S q.1 q.2,
+      ∃ W : WindowedModelWitness eps kappa S D q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-          ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+          ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
             tensor02CovDerivNormWith a (W.comparison.jet b s)
-              (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps} := by
+              (W.model.S.metric s) (W.model.S.metric s) y < eps} := by
   apply isOpen_iff_mem_nhds.mpr
   intro q hq
   obtain ⟨hwindow, W, hstrict⟩ := hq

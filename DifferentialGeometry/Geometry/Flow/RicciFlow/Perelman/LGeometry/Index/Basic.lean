@@ -40,12 +40,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lIndexIntegrand
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (tau : Real) : Real :=
   let t := T - tau
-  let g := S.base.metric t
-  let cov := S.base.connection t
+  let g := S.metric t
+  let cov := S.connection t
   let X := lVelocity (I := I) gamma tau
   let DY := lJacobiVelocity S T gamma Y tau
   let DW := lJacobiVelocity S T gamma W tau
@@ -53,7 +53,7 @@ noncomputable def lIndexIntegrand
     2 cov (S.ricci t) (gamma tau)
   Real.sqrt tau *
     (g.inner (gamma tau) DY DW -
-      S.base.rm04 t (gamma tau) (vec4 (Y tau) X X (W tau)) +
+      S.rm04 t (gamma tau) (vec4 (Y tau) X X (W tau)) +
       (1 / 2 : Real) *
         hessianSec (I := I) cov (metricCov_smooth (I := I) g)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t) (gamma tau)
@@ -66,23 +66,23 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem lIndexIntegrand_symm
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (tau : Real) :
     lIndexIntegrand S T gamma Y W tau =
       lIndexIntegrand S T gamma W Y tau := by
   let t := T - tau
-  let g := S.base.metric t
+  let g := S.metric t
   let x := gamma tau
   let X := lVelocity (I := I) gamma tau
   let DY := lJacobiVelocity S T gamma Y tau
   let DW := lJacobiVelocity S T gamma W tau
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
-    2 (S.base.connection t) (S.ricci t) x
+    2 (S.connection t) (S.ricci t) x
   have hinner : g.inner x DY DW = g.inner x DW DY :=
     g.symm x DY DW
   have hreal : rm04RealizesConnection (I := I) g
-      (leviCivitaConnection (I := I) g) (S.base.rm04 t) := by
+      (leviCivitaConnection (I := I) g) (S.rm04 t) := by
     change rm04RealizesConnection (I := I) g
       (leviCivitaConnection (I := I) g)
       (metricRm04 (I := I) (M := M) g)
@@ -91,25 +91,25 @@ theorem lIndexIntegrand_symm
     exact (metricCurvatureSections (I := I) (M := M) g).rm04Realizes
   have hpair :=
     rm04PairSymmAt_of_leviCivita_realizes
-      (I := I) g (S.base.rm04 t) hreal (x := x)
+      (I := I) g (S.rm04 t) hreal (x := x)
   have hinput :=
     rm04InputSkewAt_of_leviCivita_realizes
-      (I := I) g (S.base.rm04 t) hreal (x := x)
+      (I := I) g (S.rm04 t) hreal (x := x)
   have houtput :=
     rm04OutputSkewAt_of_leviCivita_realizes
-      (I := I) g (S.base.rm04 t) hreal (x := x)
+      (I := I) g (S.rm04 t) hreal (x := x)
   have hcurv :
-      S.base.rm04 t x (vec4 (Y tau) X X (W tau)) =
-        S.base.rm04 t x (vec4 (W tau) X X (Y tau)) := by
+      S.rm04 t x (vec4 (Y tau) X X (W tau)) =
+        S.rm04 t x (vec4 (W tau) X X (Y tau)) := by
     linarith [hpair (Y tau) X X (W tau),
       hinput (W tau) X (Y tau) X,
       houtput (W tau) X (Y tau) X]
   have hhess :
-      hessianSec (I := I) (S.base.connection t)
+      hessianSec (I := I) (S.connection t)
           (metricCov_smooth (I := I) g)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
           (vec2 (Y tau) (W tau)) =
-        hessianSec (I := I) (S.base.connection t)
+        hessianSec (I := I) (S.connection t)
           (metricCov_smooth (I := I) g)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
           (vec2 (W tau) (Y tau)) := by
@@ -121,7 +121,7 @@ theorem lIndexIntegrand_symm
       dRic (vec3 X (Y tau) (W tau)) =
         dRic (vec3 X (W tau) (Y tau)) := by
     simpa only [dRic, g, t, x, SolutionFamily.connection,
-      SolutionFamily.ricci, SolutionOn.ricci, metricCov] using
+      SolutionFamily.ricci, SolutionFamily.ricci, metricCov] using
       DifferentialGeometry.Geometry.Curvature.metricNablaSymm
         (I := I) (M := M) g x X (Y tau) (W tau)
   simp only [lIndexIntegrand]
@@ -132,20 +132,20 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem lIndexIntegrand_self
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y : ∀ tau, TangentSpace I (gamma tau))
     (tau : Real) :
     lIndexIntegrand S T gamma Y Y tau =
       let t := T - tau
-      let g := S.base.metric t
-      let cov := S.base.connection t
+      let g := S.metric t
+      let cov := S.connection t
       let X := lVelocity (I := I) gamma tau
       let DY := lJacobiVelocity S T gamma Y tau
       let dRic := totalNabla0SFun (𝕜 := Real) (I := I)
         2 cov (S.ricci t) (gamma tau)
       Real.sqrt tau *
         (g.inner (gamma tau) DY DY -
-          S.base.rm04 t (gamma tau) (vec4 (Y tau) X X (Y tau)) +
+          S.rm04 t (gamma tau) (vec4 (Y tau) X X (Y tau)) +
           (1 / 2 : Real) *
             hessianSec (I := I) cov (metricCov_smooth (I := I) g)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t) (gamma tau)
@@ -158,22 +158,22 @@ theorem lIndexIntegrand_self
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lIndex_balance
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (tau : Real) (hpos : 0 < tau) :
     2 * lIndexIntegrand S T gamma Y W tau +
         2 * (Real.sqrt tau * lJacobiPair S T gamma Y tau (W tau)) =
       (2 * Real.sqrt tau) *
-          (((S.base.metric (T - tau)).inner (gamma tau)
-              (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+          (((S.metric (T - tau)).inner (gamma tau)
+              (covDerivAlong (I := I) (S.metric (T - tau)) gamma
                 (lJacobiVelocity S T gamma Y) tau) (W tau) +
-            (S.base.metric (T - tau)).inner (gamma tau)
+            (S.metric (T - tau)).inner (gamma tau)
               (lJacobiVelocity S T gamma Y tau)
               (lJacobiVelocity S T gamma W tau)) +
             2 * S.ricciAt (T - tau) (gamma tau)
               (vec2 (lJacobiVelocity S T gamma Y tau) (W tau))) +
         (1 / Real.sqrt tau) *
-          (S.base.metric (T - tau)).inner (gamma tau)
+          (S.metric (T - tau)).inner (gamma tau)
             (lJacobiVelocity S T gamma Y tau) (W tau) := by
   have hsqrt_ne : Real.sqrt tau ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.2 hpos)
@@ -183,7 +183,7 @@ theorem lIndex_balance
   ring
 
 noncomputable def lIndex
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (a b : Real) : Real :=
   ∫ tau in a..b, lIndexIntegrand S T gamma Y W tau
@@ -192,7 +192,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem lIndex_symm
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real) :
     lIndex S T gamma Y W a b =
@@ -205,7 +205,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless]
   [SigmaCompactSpace M] in
 @[simp] theorem lIndex_self
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
     (a : Real) :
     lIndex S T gamma Y W a a = 0 := by
@@ -214,7 +214,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_green
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)
@@ -228,10 +228,10 @@ theorem lIndex_green
       DifferentiableAt Real (chartRepAt (I := I) gamma W tau) tau)
     (hPint : IntervalIntegrable
       (fun tau : Real ↦
-        ((S.base.metric (T - tau)).inner (gamma tau)
-            (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+        ((S.metric (T - tau)).inner (gamma tau)
+            (covDerivAlong (I := I) (S.metric (T - tau)) gamma
               (lJacobiVelocity S T gamma Y) tau) (W tau) +
-          (S.base.metric (T - tau)).inner (gamma tau)
+          (S.metric (T - tau)).inner (gamma tau)
             (lJacobiVelocity S T gamma Y tau)
             (lJacobiVelocity S T gamma W tau)) +
           2 * S.ricciAt (T - tau) (gamma tau)
@@ -243,20 +243,20 @@ theorem lIndex_green
     (hIint : IntervalIntegrable (lIndexIntegrand S T gamma Y W)
       MeasureTheory.volume a b) :
     lIndex S T gamma Y W a b =
-      Real.sqrt b * (S.base.metric (T - b)).inner (gamma b)
+      Real.sqrt b * (S.metric (T - b)).inner (gamma b)
           (lJacobiVelocity S T gamma Y b) (W b) -
-        Real.sqrt a * (S.base.metric (T - a)).inner (gamma a)
+        Real.sqrt a * (S.metric (T - a)).inner (gamma a)
           (lJacobiVelocity S T gamma Y a) (W a) -
         ∫ tau in a..b,
           Real.sqrt tau * lJacobiPair S T gamma Y tau (W tau) := by
   let DY : ∀ tau, TangentSpace I (gamma tau) := lJacobiVelocity S T gamma Y
   let U : Real → Real := fun tau ↦
-    (S.base.metric (T - tau)).inner (gamma tau) (DY tau) (W tau)
+    (S.metric (T - tau)).inner (gamma tau) (DY tau) (W tau)
   let P : Real → Real := fun tau ↦
-    ((S.base.metric (T - tau)).inner (gamma tau)
-        (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma DY tau)
+    ((S.metric (T - tau)).inner (gamma tau)
+        (covDerivAlong (I := I) (S.metric (T - tau)) gamma DY tau)
         (W tau) +
-      (S.base.metric (T - tau)).inner (gamma tau) (DY tau)
+      (S.metric (T - tau)).inner (gamma tau) (DY tau)
         (lJacobiVelocity S T gamma W tau)) +
       2 * S.ricciAt (T - tau) (gamma tau) (vec2 (DY tau) (W tau))
   let Q : Real → Real := fun tau ↦ (1 / Real.sqrt tau) * U tau
@@ -314,7 +314,7 @@ theorem lIndex_green
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)
@@ -328,10 +328,10 @@ theorem lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero
       DifferentiableAt Real (chartRepAt (I := I) gamma W tau) tau)
     (hPint : IntervalIntegrable
       (fun tau : Real ↦
-        ((S.base.metric (T - tau)).inner (gamma tau)
-            (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+        ((S.metric (T - tau)).inner (gamma tau)
+            (covDerivAlong (I := I) (S.metric (T - tau)) gamma
               (lJacobiVelocity S T gamma Y) tau) (W tau) +
-          (S.base.metric (T - tau)).inner (gamma tau)
+          (S.metric (T - tau)).inner (gamma tau)
             (lJacobiVelocity S T gamma Y tau)
             (lJacobiVelocity S T gamma W tau)) +
           2 * S.ricciAt (T - tau) (gamma tau)
@@ -354,7 +354,7 @@ theorem lIndex_eq_neg_integral_lJacobiPair_of_boundary_eq_zero
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_eq_boundary_of_isLJacobi
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (Y W : ∀ tau, TangentSpace I (gamma tau)) (a b : Real)
     (hpos : 0 < min a b)
@@ -364,10 +364,10 @@ theorem lIndex_eq_boundary_of_isLJacobi
       DifferentiableAt Real (chartRepAt (I := I) gamma W tau) tau)
     (hPint : IntervalIntegrable
       (fun tau : Real ↦
-        ((S.base.metric (T - tau)).inner (gamma tau)
-            (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma
+        ((S.metric (T - tau)).inner (gamma tau)
+            (covDerivAlong (I := I) (S.metric (T - tau)) gamma
               (lJacobiVelocity S T gamma Y) tau) (W tau) +
-          (S.base.metric (T - tau)).inner (gamma tau)
+          (S.metric (T - tau)).inner (gamma tau)
             (lJacobiVelocity S T gamma Y tau)
             (lJacobiVelocity S T gamma W tau)) +
           2 * S.ricciAt (T - tau) (gamma tau)
@@ -376,9 +376,9 @@ theorem lIndex_eq_boundary_of_isLJacobi
     (hIint : IntervalIntegrable (lIndexIntegrand S T gamma Y W)
       MeasureTheory.volume a b) :
     lIndex S T gamma Y W a b =
-      Real.sqrt b * (S.base.metric (T - b)).inner (gamma b)
+      Real.sqrt b * (S.metric (T - b)).inner (gamma b)
           (lJacobiVelocity S T gamma Y b) (W b) -
-        Real.sqrt a * (S.base.metric (T - a)).inner (gamma a)
+        Real.sqrt a * (S.metric (T - a)).inner (gamma a)
           (lJacobiVelocity S T gamma Y a) (W a) := by
   have hJzero : ∀ tau ∈ Set.uIcc a b,
       Real.sqrt tau * lJacobiPair S T gamma Y tau (W tau) = 0 := by

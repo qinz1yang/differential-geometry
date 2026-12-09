@@ -122,14 +122,14 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     (haS2 : (aSeed : ℝ) ≤ σ - 2 / R)
     {p' : (H.stage i₀.castSucc).Carrier} {t : ℝ} (ht1 : H.time i₀.castSucc < t)
     (htσ : t < σ) (ht2 : (σ : ℝ) - 1 / R ≤ t)
-    (hmt : riemannianEDistOf ((H.event i₀).incoming.flow.base.metric t)
+    (hmt : riemannianEDistOf ((H.event i₀).incoming.flow.metric t)
         (seedTrace.point i₀.castSucc h1 h2) p' ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (r₀ / Real.sqrt R))
     (z : (H.stage i₀.castSucc).Carrier)
-    (hz : z ∈ riemannianBallOf ((H.event i₀).incoming.flow.base.metric t) p' (r₀ / Real.sqrt R))
+    (hz : z ∈ riemannianBallOf ((H.event i₀).incoming.flow.metric t) p' (r₀ / Real.sqrt R))
     {first : Fin (H.eventCount + 1)} {hfl : first ≤ i₀.castSucc}
     (B : BackwardPointTrace H first i₀.castSucc hfl z)
     (i' : Fin H.eventCount) (hf : first ≤ i'.castSucc) (hij : i'.castSucc < i₀.castSucc)
@@ -287,7 +287,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact_t _ _ h1 h2
   have hdt_eq : riemannianEDistOf (H.stageMetric (H.activeStage tI) tI)
       (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast) (H.activeStage_mono htT))
-      y'' = riemannianEDistOf ((H.event i₀).incoming.flow.base.metric t)
+      y'' = riemannianEDistOf ((H.event i₀).incoming.flow.metric t)
         (seedTrace.point i₀.castSucc h1 h2) p' := by
     rw [edist_transport hact_t (rfl : (tI : ℝ) = t) _ _ _ _ hseedt hy'',
       ObservedHistory.stageMetric_castSucc_apply]

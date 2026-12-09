@@ -72,7 +72,7 @@ private theorem sourceMetric_inner_pullback
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
       sourceDomSmooth (I := I) Φ k
     (sourceMetric (I := I) Φ k t).inner ⟨x, hx⟩ v w =
-      ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x)
+      ((X.term (subseq k)).S.metric t).inner (Φ.map k x)
         (mfderiv I I (Φ.map k) x v)
         (mfderiv I I (Φ.map k) x w) := by
   classical
@@ -137,7 +137,7 @@ private theorem sourceMetric_inner_pullback
     simpa [Function.comp_def, xsrc] using hevalE
   rw [hmetric]
   apply hpull.trans
-  change ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x)
+  change ((X.term (subseq k)).S.metric t).inner (Φ.map k x)
       (show E from mfderiv I I
         (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) xsrc
           (show TangentSpace I xsrc from v))
@@ -361,7 +361,7 @@ theorem gSeqExt_ricci_pullback
     letI : SigmaCompactSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).sigmaCompact
     ricciTensor (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) x v w =
-      ricciTensor (I := I) ((X.term (subseq k)).S.family.metric t) (Φ.map k x)
+      ricciTensor (I := I) ((X.term (subseq k)).S.metric t) (Φ.map k x)
         (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x w) := by
   classical
   let : TopologicalSpace P.M := P.topology
@@ -479,13 +479,13 @@ theorem gSeqExt_ricci_pullback
   rw [gSeqExt_ricci (I := I) Φ R bf hsrc k t x hx v w]
   change ricciTensor (I := I)
       (Diffeomorph.pullbackMetric (I := I)
-        (((X.term (subseq k)).S.family.metric t).restrictOpen (I := I)
+        (((X.term (subseq k)).S.metric t).restrictOpen (I := I)
           (targetOpen (I := I) Φ k))
         (sourceTargetDiff (I := I) Φ k)) xsrc
           (show TangentSpace I xsrc from v) (show TangentSpace I xsrc from w) = _
   rw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback (I := I)]
   rw [ricciTensor_restrictOpen]
-  change ricciTensor (I := I) ((X.term (subseq k)).S.family.metric t)
+  change ricciTensor (I := I) ((X.term (subseq k)).S.metric t)
       ((sourceTargetDiff (I := I) Φ k xsrc : TargetDomain (I := I) Φ k) :
         (X.term (subseq k)).M)
       (show E from mfderiv I I
@@ -498,7 +498,7 @@ theorem gSeqExt_ricci_pullback
         (sourceTargetDiff (I := I) Φ k xsrc)
         (mfderiv I I (sourceTargetDiff (I := I) Φ k) xsrc
           (show TangentSpace I xsrc from w))) =
-    ricciTensor (I := I) ((X.term (subseq k)).S.family.metric t) (Φ.map k x)
+    ricciTensor (I := I) ((X.term (subseq k)).S.metric t) (Φ.map k x)
       (show E from mfderiv I I (Φ.map k) x v)
       (show E from mfderiv I I (Φ.map k) x w)
   rw [hderiv (show TangentSpace I xsrc from v),
@@ -1145,7 +1145,7 @@ theorem FlowMetricConvergenceData.metric_convergence_at
           (X.term (subseq (co.φ k))).smooth
         letI : T2Space (TangentBundle I (X.term (subseq (co.φ k))).M) :=
           (X.term (subseq (co.φ k))).t2TangentBundle
-        ((X.term (subseq (co.φ k))).S.family.metric t).inner
+        ((X.term (subseq (co.φ k))).S.metric t).inner
           (Φ.map (co.φ k) x)
           (mfderiv I I (Φ.map (co.φ k)) x v)
           (mfderiv I I (Φ.map (co.φ k)) x w))
@@ -1198,7 +1198,7 @@ theorem FlowMetricConvergenceData.metric_convergence_at
       rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc
         (co.φ (k + kgrow)) t x hxsrc v w, hχ]
       simp
-    _ = ((X.term (subseq (co.φ (k + kgrow)))).S.family.metric t).inner
+    _ = ((X.term (subseq (co.φ (k + kgrow)))).S.metric t).inner
         (Φ.map (co.φ (k + kgrow)) x)
         (mfderiv I I (Φ.map (co.φ (k + kgrow))) x v)
         (mfderiv I I (Φ.map (co.φ (k + kgrow))) x w) :=
@@ -1417,7 +1417,7 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
         letI : T2Space (X.term (subseq (co.φ k))).M :=
           (X.term (subseq (co.φ k))).t2
         metricRicciAt (I := I)
-          ((X.term (subseq (co.φ k))).S.family.metric t)
+          ((X.term (subseq (co.φ k))).S.metric t)
           (Φ.map (co.φ k) x)
           (vec2
             (mfderiv I I (Φ.map (co.φ k)) x v)
@@ -1526,7 +1526,7 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
           (X.term (subseq (co.φ k))).smooth
         letI : T2Space (X.term (subseq (co.φ k))).M :=
           (X.term (subseq (co.φ k))).t2
-        ricciTensor (I := I) ((X.term (subseq (co.φ k))).S.family.metric t)
+        ricciTensor (I := I) ((X.term (subseq (co.φ k))).S.metric t)
           (Φ.map (co.φ k) x)
           (mfderiv I I (Φ.map (co.φ k)) x v)
           (mfderiv I I (Φ.map (co.φ k)) x w))

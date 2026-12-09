@@ -72,8 +72,8 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
     (basis.map (φ x).toLinearEquiv) gInv hinv' (φ x A) (φ x B)).symm
 
 theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)
@@ -83,7 +83,7 @@ theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
         TotalSpace (E →L[Real] E)
           (fun x => TangentSpace I x →L[Real] TangentSpace I x))))
     (x : M)
-    (hiso : ∀ u v, (S.family.metric clock.time).inner x (φ x u) (φ x v) =
+    (hiso : ∀ u v, (S.metric clock.time).inner x (φ x u) (φ x v) =
       gSource.inner x u v)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
@@ -91,21 +91,21 @@ theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
     (A B : TangentSpace I x) :
     let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map
-      (metricCov (S.family.metric clock.time))
+      (metricCov (S.metric clock.time))
     let fixedP := fun y => tensor0SPullbackCLE 3 (φ y).toLinearEquiv
-      (hamiltonPField (S.family.metric clock.time) y)
+      (hamiltonPField (S.metric clock.time) y)
     tensor0SPullbackCLE 2 (φ x).toLinearEquiv
-        (hamiltonMAt clock (S.family.metric clock.time) x) (vec2 A B) =
+        (hamiltonMAt clock (S.metric clock.time) x) (vec2 A B) =
       (∑ i : Idx, ∑ j : Idx,
         gInv i j * D.multilinear 3 fixedP x (φ x (basis i)) (vec3 (basis j) A B)) +
       tensor0SPullbackCLE 2 (φ x).toLinearEquiv
-        (hamiltonCurvatureRicciAt (S.family.metric clock.time) x) (vec2 A B) +
+        (hamiltonCurvatureRicciAt (S.metric clock.time) x) (vec2 A B) +
       (1 / (2 * clock.elapsed) : Real) *
         tensor0SPullbackCLE 2 (φ x).toLinearEquiv
-          (metricRicci (S.family.metric clock.time) x) (vec2 A B) := by
+          (metricRicci (S.metric clock.time) x) (vec2 A B) := by
   dsimp only
   rw [multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
-    gSource (S.family.metric clock.time) φ hφ x hiso basis gInv hinv]
+    gSource (S.metric clock.time) φ hφ x hiso basis gInv hinv]
   rw [hamiltonMAt_eq_hamiltonDivPAt_add S hS clock ht]
   simp only [map_add, map_smul, add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul]
@@ -189,8 +189,8 @@ theorem hamiltonCurvatureRicciAt_tensor0SPullbackCLE_apply
   exact hamiltonCurvatureRicciAt_apply gTarget (basis.map e) gInv hinv' (e A) (e B)
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)
     (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
@@ -199,13 +199,13 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
         TotalSpace (E →L[Real] E)
           (fun x => TangentSpace I x →L[Real] TangentSpace I x))))
     (x : M)
-    (hiso : ∀ u v, (S.family.metric t).inner x (φ x u) (φ x v) =
+    (hiso : ∀ u v, (S.metric t).inner x (φ x u) (φ x v) =
       gSource.inner x u v)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
     (hinv : MetricInverseInBasis (I := I) gSource x basis gInv)
     (A B : TangentSpace I x) :
-    let g := S.family.metric t
+    let g := S.metric t
     let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map (metricCov g)
     let fixedP := fun y => tensor0SPullbackCLE 3 (φ y).toLinearEquiv (hamiltonPField g y)
@@ -223,8 +223,8 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
         (hamiltonCurvatureRicciAt g x) (vec2 A B) := by
   dsimp only
   rw [multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
-    gSource (S.family.metric t) φ hφ x hiso basis gInv hinv,
-    rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor (S.family.metric t) φ hφ x,
+    gSource (S.metric t) φ hφ x hiso basis gInv hinv,
+    rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor (S.metric t) φ hφ x,
     hamiltonDivPAt_eq_rough_laplacian S hS t x,
     hamiltonScalarHessianAt_eq_hessianSec]
   simp only [map_add, map_sub, map_smul, add_apply,
@@ -232,8 +232,8 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
   rfl
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gSource : SmoothRiemannianMetric I M)
     (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
@@ -242,13 +242,13 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
         TotalSpace (E →L[Real] E)
           (fun x => TangentSpace I x →L[Real] TangentSpace I x))))
     (x : M)
-    (hiso : ∀ u v, (S.family.metric t).inner x (φ x u) (φ x v) =
+    (hiso : ∀ u v, (S.metric t).inner x (φ x u) (φ x v) =
       gSource.inner x u v)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
     (hinv : MetricInverseInBasis (I := I) gSource x basis gInv)
     (A B : TangentSpace I x) :
-    let g := S.family.metric t
+    let g := S.metric t
     let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map (metricCov g)
     let fixedP := fun y => tensor0SPullbackCLE 3 (φ y).toLinearEquiv (hamiltonPField g y)
@@ -264,9 +264,9 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
       ∑ i, ∑ j, gInv i j * (∑ k, ∑ l, gInv k l *
         (fixedRm (vec4 A (basis k) (basis i) B) * fixedRic x (vec2 (basis l) (basis j)))) := by
   have hH := multilinear_pullback_eq_hessianSec φ hφ
-    (metricCov (S.family.metric t)) (metricCov_smooth (S.family.metric t))
-    (fun y => metricTracePair0SAt (S.family.metric t) (metricRicci (S.family.metric t) y))
-    (trace02_smooth (S.family.metric t) (metricRicci (S.family.metric t)))
+    (metricCov (S.metric t)) (metricCov_smooth (S.metric t))
+    (fun y => metricTracePair0SAt (S.metric t) (metricRicci (S.metric t) y))
+    (trace02_smooth (S.metric t) (metricRicci (S.metric t)))
     x A (fun _ : Fin 1 => B)
   have hv : Fin.cons A (fun _ : Fin 1 => B) = vec2 A B := by
     funext i
@@ -275,9 +275,9 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
   have hcore := multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
     S hS t gSource φ hφ x hiso basis gInv hinv A B
   simp only [hamiltonRicciSquareAt_tensor0SPullbackCLE_apply
-      gSource (S.family.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
+      gSource (S.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
     hamiltonCurvatureRicciAt_tensor0SPullbackCLE_apply
-      gSource (S.family.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
+      gSource (S.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
     ← hH] at hcore
   exact hcore
 

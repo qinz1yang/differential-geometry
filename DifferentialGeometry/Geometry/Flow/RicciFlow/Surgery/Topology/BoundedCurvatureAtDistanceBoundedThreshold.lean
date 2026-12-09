@@ -45,7 +45,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
+            Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (s i) (x i).val)
@@ -53,7 +53,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (s i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -225,7 +225,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_t
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
     (hs : ∀ i, (H i).horizon < time i) (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
@@ -264,7 +264,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_t
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -289,8 +289,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_slab_end_of_bounded_t
         (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
         (g : ℝ → SmoothRiemannianMetric ThreeModel V),
         g 0 = P₂.metric.restrictOpen V ∧
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
         (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
         metricScalarAt P₂.metric P₂.basepoint = 1 ∧
@@ -461,7 +460,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_thresho
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
     (hs : ∀ i, (H i).horizon < time i) (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
@@ -500,7 +499,7 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_thresho
               (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) y b))
     {eps C1 C2 : ℝ}
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {f : ℕ → ℕ} (hf : StrictMono f) (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (F : PointedRiemannianConvergenceMaps
@@ -587,18 +586,17 @@ theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_thresho
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-  let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
-  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
+  let S : SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
+  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ := by
     intro t ht
     exact secLower_zero_of_nonnegative_curvatureOperator (g t) (hnonneg t ht)
-  have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.base.metric 0) a b := by
+  have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.metric 0) a b := by
     intro a b
     change edist a b = riemannianEDistOf (g 0) a b
     rw [hgb]
     rfl
   let p : V := ⟨P₂.basepoint, hp⟩
-  have hscalar0 : metricScalarAt (S.base.metric 0) p ≠ 0 := by
+  have hscalar0 : metricScalarAt (S.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
     rw [hgb, metricScalarAt_restrictOpen, hbase₂]
     exact one_ne_zero
@@ -668,7 +666,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
-    (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
+    (hinit : ∀ i, (A i).flow.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
     (hs : ∀ i, (H i).horizon < time i) (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
@@ -685,7 +683,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
+            Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (time i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (time i) (x i).val)
@@ -716,7 +714,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
     (hW : ∀ i y, q i < (A i).flow.scalar (time i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (time i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (time i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps) :
     ∀ R : ℝ, 0 < R → ∃ B : ℝ, ∀ᶠ i in atTop,
       ∀ y : ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen,
@@ -812,13 +810,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -828,7 +826,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   have hmin : 0 < min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (Geometry.Neck.neckModelTolerance_pos (by norm_num)) (by norm_num)
@@ -858,10 +856,10 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     · nlinarith only [hbad n, hqK n, hRpos n, hn0 n]
     · nlinarith only [hbad n, hRpos n, hn0 n, hK]
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
-    (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
+    (metricScalar_smooth ((S n).flow.metric (t n))).continuous
   choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
-    ((S n).flow.base.metric (t n)) (hcontR n)
-      (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
+    ((S n).flow.metric (t n)) (hcontR n)
+      (show riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)
   let x : ∀ n, ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen := fun n =>
     ⟨xc n, by
@@ -930,9 +928,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         ENNReal.ofReal (A * Real.sqrt K + 1) := by
     rw [DifferentialGeometry.edistOf_scale, (S n).riemannianEDistOf_endpointTerminalLimitMetric]
     change ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-      riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) < _
+      riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) < _
     calc ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) <
+          riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) <
         ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top (hxz n)

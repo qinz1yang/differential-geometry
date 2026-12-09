@@ -136,14 +136,14 @@ theorem hstopE_body_deep :
     (p' : (H.stage i.castSucc).Carrier) (q' : (H.stage i.succ).Carrier) (_ : HEq y q')
     (_ : (H.event i).RegularCrossing p' q')
     (_ : ∀ᶠ t in 𝓝[<] H.time i.succ,
-      ∀ z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p' (ρb / Real.sqrt R),
-        metricScalarAt ((H.event i).incoming.flow.base.metric t) z ≤ Cball * R)
+      ∀ z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p' (ρb / Real.sqrt R),
+        metricScalarAt ((H.event i).incoming.flow.metric t) z ≤ Cball * R)
     (_ : ∀ᶠ t in 𝓝[<] H.time i.succ,
       ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t → tt ≤ σ →
       ∀ (a : Icc (0 : ℝ) H.horizon), aSeed ≤ a → ∀ (hat : a ≤ tt), t - T / R ≤ (a : ℝ) →
       ∀ z' : (H.stageAt tt).Carrier,
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
-          z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p'
+          z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
       ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (j : ℕ), 1 ≤ j → ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ tt),
@@ -156,7 +156,7 @@ theorem hstopE_body_deep :
         (a : Icc (0 : ℝ) H.horizon) (haS' : aSeed ≤ a) (hat : a ≤ tt), t - T / R ≤ (a : ℝ) →
       ∀ z' : (H.stageAt tt).Carrier,
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
-          z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p'
+          z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
       ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ tt),

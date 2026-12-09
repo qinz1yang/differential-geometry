@@ -58,7 +58,7 @@ theorem max_scalar_le_endpoint_of_deriv_nonneg
         p (hbound i le_rfl hl) ⟨le_rfl,(H.event i).incoming.lt⟩
       have hscalar := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
         (p := p) hcross
-      change max q (metricScalarAt ((H.event i).incoming.flow.base.metric
+      change max q (metricScalarAt ((H.event i).incoming.flow.metric
         (H.time i.castSucc)) p.val) ≤ max q (metricScalarAt (H.event i).terminal.metric p) at hstep
       rw [H.event_initial i] at hstep
       change metricScalarAt (H.event i).terminal.metric p =
@@ -133,7 +133,7 @@ theorem max_scalar_le_at_times_of_deriv_nonneg
     j le_rfl hjnext ht
   have htail := hmono (show H.time k.castSucc ∈ Ico (H.time k.castSucc) (H.time k.succ) from
     ⟨le_rfl,(H.event k).incoming.lt⟩) hb hb.1
-  change max q (metricScalarAt ((H.event k).incoming.flow.base.metric
+  change max q (metricScalarAt ((H.event k).incoming.flow.metric
     (H.time k.castSucc)) (A.point k.castSucc hfk hk)) ≤ _ at htail
   rw [H.event_initial k] at htail
   dsimp only [B, restrictLast, restrictFirst] at hstep

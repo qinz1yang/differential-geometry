@@ -32,7 +32,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redLen_slice_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a₀ a₁ a omega l₀ : Real} (ha₀a₁ : a₀ < a₁) (ha₁a : a₁ < a)
     (haomega : a < omega) (hregFwd : Icc a₀ a₁ ⊆ D.regular)
     (x₀ : M) :
@@ -40,14 +40,14 @@ theorem redLen_slice_bound
       ∀ {T : Real}, a ≤ T → T < omega →
         ∀ {x : M} {W : TangentSpace I x},
           Icc a₀ T ⊆ D.regular →
-          Real.sqrt (T - a₀) ∈ lRegularizedDomain S T x W →
-          (W, T - a₁) ∈ lMinDomain S T x →
+          Real.sqrt (T - a₀) ∈ lRegularizedDomain S D T x W →
+          (W, T - a₁) ∈ lMinDomain S D T x →
           redLength S T x
-              (lRegularizedCurve S T x W (Real.sqrt (T - a₁))) (T - a₁) ≤ l₀ →
+              (lRegularizedCurve S D T x W (Real.sqrt (T - a₁))) (T - a₁) ≤ l₀ →
           ∃ A : Set M,
             MeasurableSet A ∧
               v ≤ riemannianVolumeMeasure (I := I) (M := M)
-                (S.base.metric a₀) A ∧
+                (S.metric a₀) A ∧
               ∀ y ∈ A, redLength S T x y (T - a₀) ≤ K := by
   classical
   have ha₀omega : a₀ ≤ omega := by
@@ -99,10 +99,10 @@ theorem redLen_slice_bound
     have hSqLe : (c + r) ^ 2 ≤ b ^ 2 :=
       (sq_le_sq₀ hcr0 hb.le).2 hcrle
     constructor <;> linarith only [hcsq, hbsq, hcSqLe, hSqLe]
-  have hmin' : (W, c ^ 2) ∈ lMinDomain S T x := by
+  have hmin' : (W, c ^ 2) ∈ lMinDomain S D T x := by
     rw [hcsq]
     exact hmin
-  have hred' : redLength S T x (lRegularizedCurve S T x W c) (c ^ 2) ≤ l₀ := by
+  have hred' : redLength S T x (lRegularizedCurve S D T x W c) (c ^ 2) ≤ l₀ := by
     rw [hcsq]
     exact hred
   obtain ⟨A, hAmeas, hAvol, hAlen⟩ :=

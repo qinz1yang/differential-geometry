@@ -29,20 +29,20 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (R : Real) (hT : T ∈ D.regular) :
     ∃ eps : Real, 0 < eps ∧ ∀ b : Real, 0 < b → b < eps →
-      Set.InjOn (fun W : TangentSpace I x ↦ lRegularizedCurve S T x W b)
+      Set.InjOn (fun W : TangentSpace I x ↦ lRegularizedCurve S D T x W b)
         (Metric.closedBall 0 R) := by
-  let F : E × Real → M := fun p ↦ lRegularizedCurve S T x p.1 p.2
+  let F : E × Real → M := fun p ↦ lRegularizedCurve S D T x p.1 p.2
   let U : Set (E × Real) :=
-    lRegularizedJointDom S T x ∩ F ⁻¹' (chartAt H x).source
+    lRegularizedJointDom S D T x ∩ F ⁻¹' (chartAt H x).source
   let Phi : E × Real → E := fun p ↦
     (1 / 2 : Real) • ((extChartAt I x) (F p) - (extChartAt I x) x)
   let K : Set E := Metric.closedBall 0 R
   have hFall : ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ F
-      (lRegularizedJointDom S T x) := lRegularizedCurve_smoothOn S hS T x
+      (lRegularizedJointDom S D T x) := lRegularizedCurve_smoothOn S hS T x
   have hU : IsOpen U := hFall.continuousOn.isOpen_inter_preimage
     (lRegularizedJointDom_open S hS T x) (chartAt H x).open_source
   have hKcpt : IsCompact K := isCompact_closedBall 0 R
@@ -52,7 +52,7 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
     refine ⟨zero_mem_lRegularizedDomain S hS T x W hT, ?_⟩
     change F (W, 0) ∈ (chartAt H x).source
     rw [show F (W, 0) = x by
-      change lRegularizedCurve S T x W 0 = x
+      change lRegularizedCurve S D T x W 0 = x
       exact lRegularizedCurve_zero S T x W]
     exact mem_chart_source H x
   have hK0compact : IsCompact (K ×ˢ ({0} : Set Real)) :=
@@ -120,7 +120,7 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
     change (1 / 2 : Real) •
       ((extChartAt I x) (F (W, 0)) - (extChartAt I x) x) = 0
     rw [show F (W, 0) = x by
-      change lRegularizedCurve S T x W 0 = x
+      change lRegularizedCurve S D T x W 0 = x
       exact lRegularizedCurve_zero S T x W]
     simp only [sub_self, smul_zero]
   have hlaunch : ∀ W ∈ V,
@@ -135,7 +135,7 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
     have hchartvel :
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun s : Real ↦ F (W, s)) 0) (1 : Real) = (2 : Real) • W := by
-      have hfun : (fun s : Real ↦ F (W, s)) = lRegularizedCurve S T x W := by
+      have hfun : (fun s : Real ↦ F (W, s)) = lRegularizedCurve S D T x W := by
         funext s
         rfl
       rw [hfun]
@@ -143,11 +143,11 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
     have hcurveM : ContMDiffAt (modelWithCornersSelf Real Real) I 1
         (fun s : Real ↦ F (W, s)) 0 := by
       have hcomp : ContMDiffAt (modelWithCornersSelf Real Real) I ∞
-          ((fun p : E × Real ↦ lRegularizedCurve S T x p.1 p.2) ∘ Prod.mk W) 0 :=
+          ((fun p : E × Real ↦ lRegularizedCurve S D T x p.1 p.2) ∘ Prod.mk W) 0 :=
         (lRegularizedCurve_smoothAt S hS T x W hT).comp (0 : Real)
           (contMDiff_const.prodMk contMDiff_id).contMDiffAt
       have hfun :
-          (fun p : E × Real ↦ lRegularizedCurve S T x p.1 p.2) ∘ Prod.mk W =
+          (fun p : E × Real ↦ lRegularizedCurve S D T x p.1 p.2) ∘ Prod.mk W =
             (fun s : Real ↦ F (W, s)) := by
         funext s
         rfl
@@ -165,7 +165,7 @@ theorem lRegularizedCurve_endpoint_injOn_closedBall_of_small_time
       rw [mfderiv_extChartAt_self (I := I) (x := x)] at hm
       exact hm
     have hcurve0 : F (W, 0) = x := by
-      change lRegularizedCurve S T x W 0 = x
+      change lRegularizedCurve S D T x W 0 = x
       exact lRegularizedCurve_zero S T x W
     have hextD' : HasMFDerivAt I (modelWithCornersSelf Real E)
         (extChartAt I x) (F (W, 0)) (ContinuousLinearMap.id Real E) := by

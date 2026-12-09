@@ -45,14 +45,14 @@ theorem witness_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
     (haτ : (aSeed : ℝ) ≤ τ) (hτσ : τ ≤ σ) (hLτ : (σ : ℝ) - L ^ 2 / R ≤ τ)
     (h1 : H.activeStage aSeed ≤ j.castSucc) (h2 : j.castSucc ≤ H.activeStage Tn)
     (x : (H.stage j.castSucc).Carrier)
-    (hd : riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+    (hd : riemannianEDistOf ((H.event j).incoming.flow.metric τ)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / Real.sqrt R))
     (hR : Cg * R ≤ (H.event j).incoming.flow.scalar τ x) :
-    ∃ W : SpatialCanonicalWitness ((H.event j).incoming.flow.base.metric τ) eps C1' C2' x,
+    ∃ W : SpatialCanonicalWitness ((H.event j).incoming.flow.metric τ) eps C1' C2' x,
       W.capTubeHasNeckChart eps := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
@@ -98,7 +98,7 @@ theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
     (haτ : (aSeed : ℝ) ≤ τ) (hτσ : τ ≤ σ) (hLτ : (σ : ℝ) - L ^ 2 / R ≤ τ)
     (h1 : H.activeStage aSeed ≤ j.castSucc) (h2 : j.castSucc ≤ H.activeStage Tn)
     (x : (H.stage j.castSucc).Carrier)
-    (hd : riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+    (hd : riemannianEDistOf ((H.event j).incoming.flow.metric τ)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -108,7 +108,7 @@ theorem gradient_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
     |scalarDifferential (H.event j).incoming.flow τ x ξ| ≤
       (C2'.toNNReal : ℝ) * (H.event j).incoming.flow.scalar τ x *
         Real.sqrt ((H.event j).incoming.flow.scalar τ x) *
-        Real.sqrt (((H.event j).incoming.flow.base.metric τ).inner x ξ ξ) := by
+        Real.sqrt (((H.event j).incoming.flow.metric τ).inner x ξ ξ) := by
   obtain ⟨W, -⟩ := H.witness_of_hgood_slab_Cg (Ctime' := Ctime') haT hsT has seedTrace y R L
     hgood j τ hτ1 hτ2 haτ hτσ hLτ h1 h2 x hd hR
   rw [Real.coe_toNNReal _ hC2]

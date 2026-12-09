@@ -30,14 +30,14 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps eta t : ℝ} {v p : M}
   {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {yStar : SpatialNeckSphere}
   {W : SpatialNeckWitness h yStar p eta}
 
 namespace StrongNeck
 
-theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S eps v t)
+theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) (sides : SpatialNeckSideData W)
     (hsphere : nk.map '' (univ ×ˢ ({0} : Set ℝ)) = W.centralSphere) :
     (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide = sides.lower 0 ∧
@@ -91,8 +91,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_localCapOfCompactSide_outer_radius :
     ∃ eta C : ℝ, 0 < eta ∧ 0 < C ∧
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-        (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (eps time : ℝ) (v : M) (nk : StrongNeck S J eps v time)
         (psi : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞)
         (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides psi))
         (core : Geometry.Neck.CapCore (closure
@@ -100,8 +100,8 @@ theorem exists_localCapOfCompactSide_outer_radius :
         (p : M) (hp : p ∈ (nk.bicollarSides psi
           (axialZero (inv_pos.mpr nk.eps_pos))).compactSide),
         eps ≤ eta →
-        (∀ x y : M, dist x y = Geometry.Metric.metricDistance (S.base.metric time) x y) →
-        Geometry.HasNonnegativeSectionalCurvature (S.base.metric time) →
+        (∀ x y : M, dist x y = Geometry.Metric.metricDistance (S.metric time) x y) →
+        Geometry.HasNonnegativeSectionalCurvature (S.metric time) →
         ∀ c : ℝ≥0 → M, Isometry c → c 0 = p →
           IsCompact {x : M | busemann c x ≤ 0} ∧
           let cap := nk.localCapOfCompactSide psi ho core p hp
@@ -119,7 +119,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
   let _ : ConnectedSpace M := psi.toHomeomorph.connectedSpace_iff.mpr inferInstance
   let _ : NoncompactSpace M := psi.symm.toHomeomorph.isClosedEmbedding.noncompactSpace
   let _ : LocallyPathConnectedSpace M := psi.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let g := S.base.metric time
+  let g := S.metric time
   let : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
@@ -315,14 +315,14 @@ variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q)]
   [IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
   {marks : ℕ → SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_family
     (spatial : ∀ i : ℕ, SpatialNeckWitness h (marks i) (centers i) eta)
     (sides : ∀ i : ℕ, SpatialNeckSideData (spatial i))
-    (strong : ∀ i : ℕ, StrongNeckWitness S (marks i) (centers i) t eps)
+    (strong : ∀ i : ℕ, StrongNeckWitness S D (marks i) (centers i) t eps)
     (hsphere : ∀ i : ℕ,
       (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
     (hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) h)
@@ -332,7 +332,7 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
     (hcores : Pairwise (fun i j : ℕ => Disjoint (spatial i).core (spatial j).core))
     (hescape : Tendsto centers atTop (cocompact M))
     (ψ : Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M ThreeSpace ∞) (K : Set M) (hK : IsCompact K) :
-    ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
+    ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
       K ⊆ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧
       nk.map.source = spatialNeckBuffer eps ∧
       nk.map.target = range (strong i).embedding ∧
@@ -381,12 +381,12 @@ variable {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
   [RiemannianBundle (fun q : M => TangentSpace Topology.Manifold.ThreeSpaceModel q)]
   [IsRiemannianManifold Topology.Manifold.ThreeSpaceModel M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
   {mark : SpatialNeckSphere} {centers : ℕ → M} {eps eta t : ℝ}
 
 theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
-    (strong : ∀ i, StrongNeckWitness S mark (centers i) t eps)
+    (strong : ∀ i, StrongNeckWitness S D mark (centers i) t eps)
     (spatial : ∀ i, SpatialNeckWitness h mark (centers i) eta)
     (hsphere : ∀ i, (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
     (hEnorm : IsMetricNorm h) (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
@@ -395,11 +395,11 @@ theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
     (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
-    ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
+    ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
       nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere ∧
-      ∃ neck : StrongNeck S eps (centers i) t,
+      ∃ neck : StrongNeck S D eps (centers i) t,
         (neck = nk ∨ neck = nk.axialReflection) ∧
         DifferentialGeometry.Topology.SphereSeparation.IsAxiallyOriented neck.bicollar (neck.bicollarSides psi) ∧
         insert p K ⊆ (neck.bicollarSides psi (axialZero (inv_pos.mpr neck.eps_pos))).compactSide := by
@@ -425,7 +425,7 @@ theorem exists_oriented_strongNeck_of_disjoint_escaping_neckWitnesses
     hside.symm ▸ hinside⟩
 
 theorem exists_localCap_of_disjoint_escaping_neckWitnesses
-    (strong : ∀ i, StrongNeckWitness S mark (centers i) t eps)
+    (strong : ∀ i, StrongNeckWitness S D mark (centers i) t eps)
     (spatial : ∀ i, SpatialNeckWitness h mark (centers i) eta)
     (hsphere : ∀ i, (strong i).embedding '' spatialNeckCentralDomain eps = (spatial i).centralSphere)
     (hEnorm : IsMetricNorm h) (heta : eta ≤ spatialNeckControlEpsilon) (heps : eps < 1 / 11)
@@ -434,11 +434,11 @@ theorem exists_localCap_of_disjoint_escaping_neckWitnesses
     (hcores : Pairwise fun i j => Disjoint (spatial i).core (spatial j).core)
     (hescape : Tendsto centers atTop (cocompact M))
     (psi : M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ ThreeSpace) (p : M) (K : Set M) (hK : IsCompact K) :
-    ∃ (i : ℕ) (nk : StrongNeck S eps (centers i) t),
+    ∃ (i : ℕ) (nk : StrongNeck S D eps (centers i) t),
       nk.map.source = spatialNeckBuffer eps ∧ nk.map.target = range (strong i).embedding ∧
       nk.center = mark ∧ (∀ z : spatialNeckBuffer eps, nk.map z.val = (strong i).embedding z) ∧
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) = (spatial i).centralSphere ∧
-      ∃ (neck : StrongNeck S eps (centers i) t) (U : Set M) (cap : LocalCap S eps p t U),
+      ∃ (neck : StrongNeck S D eps (centers i) t) (U : Set M) (cap : LocalCap S D eps p t U),
         (neck = nk ∨ neck = nk.axialReflection) ∧
         K ⊆ interior cap.core.carrier ∧
         cap.core.carrier = closure (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∧

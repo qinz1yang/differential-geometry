@@ -30,7 +30,7 @@ theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ
   set W := interior φ.target with hWdef
   let F : ℝ × ThreeSpace → ℝ := fun z =>
     DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-      (metricScalarAt (G.flow.base.metric z.1)) z.2
+      (metricScalarAt (G.flow.metric z.1)) z.2
   have hF : ContDiffOn ℝ ∞ F (Icc a b ×ˢ W) :=
     scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
       (G.flow.chartGramFamilySmoothWithinOn_of_jointContMDiffOn G.smoothUpTo.jointContMDiffOn y)
@@ -50,14 +50,14 @@ theorem closed_scalar_continuousWithinAt {P : OrientedThreeStage.{u}} {a b : ℝ
 
 theorem closed_hasDerivAt_scalar {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ioo a b) (y : P.Carrier) :
-    HasDerivAt (fun v => G.flow.scalar v y) (scalarEvolutionRate (G.flow.base.metric t) y) t := by
+    HasDerivAt (fun v => G.flow.scalar v y) (scalarEvolutionRate (G.flow.metric t) y) t := by
   have h := scalar_curvature_evolution G.flow G.equation ⟨t, ht⟩ y
   have hnhds : (RealTimeInterval.closed a b G.lt.le).carrier ∈ 𝓝 t :=
     mem_of_superset (Ioo_mem_nhds ht.1 ht.2) Ioo_subset_Icc_self
   refine (h.hasDerivAt hnhds).congr_deriv ?_
   rw [scalarEvolutionRate_def]
-  simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
-    SolutionOn.family_metric]
+  simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt
+    ]
   rfl
 
 theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ → ℝ}
@@ -93,7 +93,7 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
     | last =>
       intro hj hlt y hy t ht hat htu
       have h : H.time (Fin.last H.eventCount) < H.horizon := hlt.trans_le u.2.2
-      have hm : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab h).flow.base.metric := by
+      have hm : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab h).flow.metric := by
         simp only [ObservedHistory.stageMetric, Fin.lastCases_last, h, dite_true]
       have hd : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
         simpa [ObservedHistory.stageDomain] using ht
@@ -119,7 +119,7 @@ theorem top_stage_barrier (H : ObservedHistory.{u}) {C M β a0 : ℝ} {θ : ℝ 
         have he : (⟨(H.activeStage u).val + 1, by omega⟩ : Fin (H.eventCount + 1)) = i.succ := by
           ext; simp [hj]
         rw [he] at h; exact h
-      have hm : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+      have hm : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
         simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
       have hd : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         simpa [ObservedHistory.stageDomain] using ht

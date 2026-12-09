@@ -37,34 +37,34 @@ private local instance : BorelSpace E := ⟨rfl⟩
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem continuousOn_lReducedJacobian_mul_lSourceDensity
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
     ContinuousOn
-      (fun Z : E ↦ lReducedJacobian S T x Z tau * lSourceDensity S T x)
-      (lInjDomain S T x tau) := by
-  let U : Set E := lInjDomain S T x tau
+      (fun Z : E ↦ lReducedJacobian S D T x Z tau * lSourceDensity S T x)
+      (lInjDomain S D T x tau) := by
+  let U : Set E := lInjDomain S D T x tau
   let Ψ := lExpPartial S hS T x tau htau
   have hsource : Ψ.source = U :=
     lExpPartial_source S hS T x tau htau
-  have hden : ContinuousOn (fun Z : E ↦ lExpDensity S T x Z tau) U := by
+  have hden : ContinuousOn (fun Z : E ↦ lExpDensity S D T x Z tau) U := by
     have hpd : ContinuousOn
-        (paramDensity (S.base.metric (T - tau)) Ψ) U := by
+        (paramDensity (S.metric (T - tau)) Ψ) U := by
       simpa only [hsource] using
-        (paramDensity_contOn (I := I) (S.base.metric (T - tau)) Ψ)
+        (paramDensity_contOn (I := I) (S.metric (T - tau)) Ψ)
     apply hpd.congr
     intro Z hZ
     exact (lExpPartial_density S hS T x tau htau hZ).symm
   have hred : ContinuousOn
-      (fun Z : E ↦ redDensity S T x (lExp S T x Z tau) tau) U := by
+      (fun Z : E ↦ redDensity S T x (lExp S D T x Z tau) tau) U := by
     have hΨ : ContinuousOn (Ψ : E → M) U := by
       simpa only [← hsource] using Ψ.contMDiffOn_toFun.continuousOn
     have hl : ContinuousOn
         (fun Z : E ↦ redLength S T x (Ψ Z) tau) U := by
       intro Z hZ
-      have hZ' : Z ∈ lInjDomain (E := E) (I := I) S T x tau := hZ
+      have hZ' : Z ∈ lInjDomain (E := E) (I := I) S D T x tau := hZ
       obtain ⟨V, hVopen, hΨV, hsmooth⟩ :=
         redLength_smooth S hS T x htau hZ'
-      have hΨeq : Ψ Z = lExp S T x Z tau :=
+      have hΨeq : Ψ Z = lExp S D T x Z tau :=
         lExpPartial_apply S hS T x tau htau hZ'
       rw [← hΨeq] at hΨV
       exact (hsmooth.continuousOn.continuousAt
@@ -95,16 +95,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem redVolume_le_one
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau)
     (hslab : Set.Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau ≤ 1 := by
   rw [redVolume_lint S hS T x tau htau hslab]
   calc
-    (∫⁻ Z in lInjDomain S T x tau,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+    (∫⁻ Z in lInjDomain S D T x tau,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E)) ≤
-        ∫⁻ Z in lInjDomain S T x tau,
+        ∫⁻ Z in lInjDomain S D T x tau,
           ENNReal.ofReal (lSourceGaussian S T x Z)
           ∂modelHaar (E := E) := by
       refine MeasureTheory.setLIntegral_mono'
@@ -119,22 +119,22 @@ theorem redVolume_le_one
     _ ≤ ∫⁻ Z : E, ENNReal.ofReal (lSourceGaussian S T x Z)
           ∂modelHaar (E := E) := by
       simpa using MeasureTheory.lintegral_mono_set
-        (Set.subset_univ (lInjDomain S T x tau))
+        (Set.subset_univ (lInjDomain S D T x tau))
     _ = 1 := lSourceGaussian_mass S T x
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem tendsto_redVolume_at_zero
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (hT : T ∈ D.regular) :
     Tendsto (fun tau : Real ↦ redVolume S T x tau)
       (𝓝[>] (0 : Real)) (𝓝 (1 : ENNReal)) := by
   classical
   let F : Real → E → ENNReal := fun tau Z ↦
-    (lInjDomain S T x tau).indicator
+    (lInjDomain S D T x tau).indicator
       (fun W ↦ ENNReal.ofReal
-        (lReducedJacobian S T x W tau * lSourceDensity S T x)) Z
+        (lReducedJacobian S D T x W tau * lSourceDensity S T x)) Z
   let G : E → ENNReal := fun Z ↦ ENNReal.ofReal (lSourceGaussian S T x Z)
   obtain ⟨a, b, hTab, hreg⟩ := D.exists_Icc_regular hT
   have hsmall : ∀ᶠ tau in 𝓝[>] (0 : Real), tau < T - a := by
@@ -149,8 +149,8 @@ theorem tendsto_redVolume_at_zero
     filter_upwards [self_mem_nhdsWithin] with tau htau
     have hU := (lInj_isOpen S hS T x tau).measurableSet
     have hcont := continuousOn_lReducedJacobian_mul_lSourceDensity S hS T x tau htau
-    change Measurable ((lInjDomain S T x tau).piecewise
-      (ENNReal.ofReal ∘ fun Z ↦ lReducedJacobian S T x Z tau * lSourceDensity S T x) 0)
+    change Measurable ((lInjDomain S D T x tau).piecewise
+      (ENNReal.ofReal ∘ fun Z ↦ lReducedJacobian S D T x Z tau * lSourceDensity S T x) 0)
     exact ContinuousOn.measurable_piecewise
       (ENNReal.continuous_ofReal.comp_continuousOn hcont)
       continuous_zero.continuousOn hU
@@ -159,7 +159,7 @@ theorem tendsto_redVolume_at_zero
     filter_upwards [self_mem_nhdsWithin] with tau htau
     apply MeasureTheory.ae_of_all
     intro Z
-    by_cases hZ : Z ∈ lInjDomain (E := E) (I := I) S T x tau
+    by_cases hZ : Z ∈ lInjDomain (E := E) (I := I) S D T x tau
     · simp only [F, G, Set.indicator_of_mem hZ]
       apply ENNReal.ofReal_le_ofReal
       rw [lSourceGaussian_eq_metric_norm]
@@ -184,11 +184,11 @@ theorem tendsto_redVolume_at_zero
     have hof := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hraw
     have hFeq : (fun tau : Real ↦ F tau Z) =ᶠ[𝓝[>] (0 : Real)]
         (fun tau ↦ ENNReal.ofReal
-          (lReducedJacobian S T x Z tau * lSourceDensity S T x)) := by
+          (lReducedJacobian S D T x Z tau * lSourceDensity S T x)) := by
       filter_upwards [hZev] with tau hZ
-      change (lInjDomain S T x tau).indicator
+      change (lInjDomain S D T x tau).indicator
           (fun W ↦ ENNReal.ofReal
-            (lReducedJacobian S T x W tau * lSourceDensity S T x)) Z = _
+            (lReducedJacobian S D T x W tau * lSourceDensity S T x)) Z = _
       exact Set.indicator_of_mem hZ _
     simpa only [G, lSourceGaussian_eq_metric_norm, Function.comp_apply, mul_assoc,
       mul_comm, mul_left_comm] using
@@ -234,8 +234,8 @@ variable {D : RealTimeInterval}
 
 theorem exists_uniform_redVolume_gt_half
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (a b rho : Real) (hrho : 0 < rho)
     (hreg : ∀ T ∈ Icc a b, Icc (T - rho) T ⊆ D.regular) :
     ∃ tau₀ : Real, 0 < tau₀ ∧ tau₀ < rho ∧

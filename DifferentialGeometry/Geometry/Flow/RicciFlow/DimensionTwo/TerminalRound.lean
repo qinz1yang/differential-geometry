@@ -22,14 +22,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M] {D : RealTimeInterval}
 
 theorem surface_scalar_eq_profile_of_terminal_constant
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hterminal : ∀ x, S.scalar b x = σ) :
     ∀ t ∈ Icc a b, ∀ x, S.scalar t x = σ / (1 + σ * (b - t)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let U := S.timeRestrict (RealTimeInterval.closed a b hab.le)
-  have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS hcar hreg
+  let U := S
+  have hU : IsSolutionOn U (RealTimeInterval.closed a b hab.le) := isSolutionOn_timeRestrict hS hcar hreg
   let r := fun t : ℝ => σ / (1 + σ * (b - t))
   have hden (t : ℝ) (ht : t ≤ b) : 0 < 1 + σ * (b - t) := by
     have hh : 0 ≤ σ * (b - t) := mul_nonneg hσ (sub_nonneg.mpr ht)
@@ -63,12 +63,12 @@ theorem surface_scalar_eq_profile_of_terminal_constant
       have hd := (Perelman.KappaSolutions.surfaceScalar_hasDerivAt U hU hdim ht x).sub
         (hrderiv t ht.2.le)
       have hlap : laplacianAt (flowG U) t (u t) x =
-          ΔG (U.family.metric t) ⟨U.scalar t, scalarSmoothOfSolution U t⟩ x := by
-        change laplacian (leviCivitaConnection (U.family.metric t)) (U.family.metric t)
+          ΔG (U.metric t) ⟨U.scalar t, scalarSmoothOfSolution U t⟩ x := by
+        change laplacian (leviCivitaConnection (U.metric t)) (U.metric t)
           (fun y => U.scalar t y - r t) x = _
-        rw [laplacian_sub_const (leviCivitaConnection (U.family.metric t)) (U.family.metric t)
+        rw [laplacian_sub_const (leviCivitaConnection (U.metric t)) (U.metric t)
           (r t) ((scalarSmoothOfSolution U t).mdifferentiable (by simp)) x]
-        exact laplacian_levi_eq (U.family.metric t) (scalarSmoothOfSolution U t) x
+        exact laplacian_levi_eq (U.metric t) (scalarSmoothOfSolution U t) x
       apply hd.congr_deriv
       rw [hlap]
       dsimp only [V,u]
@@ -92,17 +92,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M] {D : RealTimeInterval}
 
 theorem surface_metric_eq_scale_of_terminal_scalar_constant
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hterminal : ∀ x, S.scalar b x = σ) :
     ∀ t ∈ Icc a b, ∀ x (v w : TangentSpace I x),
-      (S.family.metric t).inner x v w =
-        (1 + σ * (b - t)) * (S.family.metric b).inner x v w := by
+      (S.metric t).inner x v w =
+        (1 + σ * (b - t)) * (S.metric b).inner x v w := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hR := surface_scalar_eq_profile_of_terminal_constant S hS hdim hab hσ hcar hreg hterminal
   intro t ht x v w
-  let f := fun t => (S.family.metric t).inner x v w
+  let f := fun t => (S.metric t).inner x v w
   let den := fun t : ℝ => 1 + σ * (b - t)
   have hden (s : ℝ) (hs : s ≤ b) : 0 < den s := by
     dsimp only [den]

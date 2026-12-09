@@ -68,13 +68,13 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     have he : sourceTrace.restrictFirst (H.activeStage_mono ha0a)
         (H.activeStage_mono hat) = trace := Subsingleton.elim _ _
     exact congrArg (fun A => A.point first le_rfl (H.activeStage_mono hat)) he
-  have hterminal : S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
+  have hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
     have hh := hmetric ⟨H.activeStage t, H.activeStage_mono ha0t, le_rfl⟩ t
       ⟨ha0t, le_rfl⟩ (H.activeStage_mem t)
     have he : f ⟨H.activeStage t, H.activeStage_mono ha0t, le_rfl⟩ = Subtype.val :=
       funext hlast
     simpa only [he, localPullMetric_subtype_val] using hh
-  have hpast : S.base.metric a = localPullMetric g (f j) (hf j) := by
+  have hpast : S.metric a = localPullMetric g (f j) (hf j) := by
     dsimp only [g]
     rw [← hclock]
     exact hmetric j a ⟨ha0a, hat⟩ (H.activeStage_mem a)
@@ -82,35 +82,35 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc (a0 : ℝ) (t : ℝ)) (x : U)
       (z : TangentSpace ThreeModel x) :
-      |ricciTensor (S.base.metric s) x z z| ≤
-        (3 / r ^ 2) * (S.base.metric s).inner x z z := by
+      |ricciTensor (S.metric s) x z z| ≤
+        (3 / r ^ 2) * (S.metric s).inner x z z := by
     have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
-      (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
+      (normSq0S_nonneg (S.metric s) x 4 (metricRm04At (S.metric s) x))
       (hRm s hs x)
     have hraw := abs_ricciTensor_apply_le_finrank_mul_norm
-      (g := S.base.metric s) (x := x) z
+      (g := S.metric s) (x := x) z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc
-      _ ≤ 3 * Real.sqrt (normSq0S (S.base.metric s) x 4
-          (metricRm04At (S.base.metric s) x)) * (S.base.metric s).inner x z z := hraw
-      _ ≤ (3 / r ^ 2) * (S.base.metric s).inner x z z := by
+      _ ≤ 3 * Real.sqrt (normSq0S (S.metric s) x 4
+          (metricRm04At (S.metric s) x)) * (S.metric s).inner x z z := hraw
+      _ ≤ (3 / r ^ 2) * (S.metric s).inner x z z := by
         apply mul_le_mul_of_nonneg_right _ (metric_inner_self_nonneg _ _ _)
         simpa only [mul_one_div] using mul_le_mul_of_nonneg_left hnorm (by norm_num : (0 : ℝ) ≤ 3)
   have htime : (t : ℝ) - (a : ℝ) = v ^ 2 := by rw [hclock]; ring
   have hexp : Real.exp (2 * (3 / r ^ 2) * ((t : ℝ) - (a : ℝ))) ≤ L ^ 2 := by
     simpa only [htime] using hdistortion
   have hcompare (x : U) (z : TangentSpace ThreeModel x) :
-      (S.base.metric t).inner x z z ≤
+      (S.metric t).inner x z z ≤
         L ^ 2 * (localPullMetric g (f j) (hf j)).inner x z z := by
-    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
       (metricPDE_Icc S hS (Icc_subset_Icc ha0a le_rfl) (Ioo_subset_Ioo ha0a le_rfl))
       (fun s hs x z => hRic s ⟨(show (a0 : ℝ) ≤ (a : ℝ) from ha0a).trans hs.1, hs.2⟩ x z)
       t ⟨hat, le_rfl⟩ x z
     have hupper := hh.2.trans
       (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
     rwa [hpast] at hupper
-  have hcompact : IsCompact (riemannianClosedBallOf (S.base.metric t) pU (3 * r / 4)) := by
+  have hcompact : IsCompact (riemannianClosedBallOf (S.metric t) pU (3 * r / 4)) := by
     have hc := Geometry.Metric.isCompact_riemannianClosedBallOf_localPullMetric
       (H.stageMetric (H.activeStage t) t) (Subtype.val : U → (H.stageAt t).Carrier)
       (isLocalDiffeomorph_subtype_val U) Subtype.val_injective pU (3 * r / 4)
@@ -132,7 +132,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     change (x ∈ (univ : Set U) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set U)
     simp only [mem_univ, and_self]
   have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
-    (S.base.metric t) g Φ pU (by positivity : 0 < 3 * r / 4) hL
+    (S.metric t) g Φ pU (by positivity : 0 < 3 * r / 4) hL
     hmargin hcompact (by rw [hsource]; exact subset_univ _) (fun x _ z => by
       have h := hcompare x z
       simp only [localPullMetric_inner] at h

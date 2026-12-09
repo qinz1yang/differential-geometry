@@ -24,31 +24,31 @@ theorem metricCPConvergenceOn_at_terminal_times_of_finite_ricci_bounds
     {b : ℝ} (hb : 0 < b) (hlim : Tendsto age atTop (𝓝 b))
     (hcarrier : ∀ i, Icc 0 (age i) ⊆ (D i).carrier)
     (hregular : ∀ i, Ioo 0 (age i) ⊆ (D i).regular)
-    (S : ∀ i, SolutionOn (I := I) (M := M) (D i)) (hS : ∀ i, IsSolutionOn (S i))
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ i, IsSolutionOn (S i) (D i))
     (hgram : ∀ i (x₀ : M) (j k : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          ((S i).base.metric p.1) x₀ p.2 j k)
+          ((S i).metric p.1) x₀ p.2 j k)
         (Icc 0 (age i) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hequiv : ∀ i, MetricUniformEquivalentOn U R ((S i).base.metric 0) Λ)
+    (hequiv : ∀ i, MetricUniformEquivalentOn U R ((S i).metric 0) Λ)
     (hjets : ∀ i q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-      metricCovDerivNorm q ((S i).base.metric 0) R x ≤ A q)
-    (hRic : ∀ i, MovingShiBoundOn U 0 (age i) (fun _ t => (S i).base.metric t) N K)
+      metricCovDerivNorm q ((S i).metric 0) R x ≤ A q)
+    (hRic : ∀ i, MovingShiBoundOn U 0 (age i) (fun _ t => (S i).metric t) N K)
     {V : Set M} (hV : IsCompact V) (hVU : V ⊆ U)
     (g : ℝ → SmoothRiemannianMetric I M) {L : ℝ} (hL : 0 ≤ L)
     (hlip : ∀ s ∈ Icc 0 b, ∀ t ∈ Icc 0 b, ∀ q : ℕ, q ≤ N → ∀ x ∈ V,
       metricDerivNorm q (g s) (g t) R x ≤ L * |s - t|)
-    (hconv : ∀ t ∈ Ico 0 b, MetricCPConvergenceOn V N (fun i => (S i).base.metric t) (g t) R) :
-    MetricCPConvergenceOn V N (fun i => (S i).base.metric (age i)) (g b) R := by
+    (hconv : ∀ t ∈ Ico 0 b, MetricCPConvergenceOn V N (fun i => (S i).metric t) (g t) R) :
+    MetricCPConvergenceOn V N (fun i => (S i).metric (age i)) (g b) R := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨B, hB, hbound⟩ := exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     U hU R N T Λ K hT hΛ hK A hA
   exact metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
-    (G := fun i => (S i).base.metric) (g := g) (R := R) (K := V) (hK := hV)
+    (G := fun i => (S i).metric) (g := g) (R := R) (K := V) (hK := hV)
     (a := 0) (b := b) (hab := hb) (p := N) (L := B) (L' := L) (hL := hB) (hL' := hL)
     (hconv := hconv) (hlip := hlip) (time := age) (htime := hlim)
     (hseq := Eventually.of_forall fun i s hs t ht q hq x hx =>
-      le_trans (derivNorm_le_sup hV hq ((S i).base.metric s) ((S i).base.metric t) R hx)
+      le_trans (derivNorm_le_sup hV hq ((S i).metric s) ((S i).metric t) R hx)
         (hbound (D i) (age i) (hage i) (hageT i) (hcarrier i) (hregular i)
           (S i) (hS i) (hgram i) (hequiv i) (hjets i) (hRic i) V hVU s hs t ht))
 

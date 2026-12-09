@@ -61,14 +61,14 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
   have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := (contMDiff_subtype_val (n := 1)).comp S.smooth
   have hclip : ∀ z, γ z = γ (projIcc (0 : ℝ) 1 zero_le_one z) :=
     fun z => congrArg Subtype.val (S.clip z)
-  have hmetric : S.slab.flow.base.metric (H.time i.succ) = (H.event i).outputMetric := by
+  have hmetric : S.slab.flow.metric (H.time i.succ) = (H.event i).outputMetric := by
     rw [← S.metric _ ⟨le_rfl, S.slab.lt⟩, H.stageMetric_initial, H.event_output]
   have hnorm : ∀ z ∈ Icc (0 : ℝ) 1,
       Real.sqrt (normSq0S (H.event i).outputMetric (γ z) 4 (metricRm04At (H.event i).outputMetric (γ z))) ≤ B := by
     intro z hz
     have h := (he _ hbirth).2 z hz
-    change Real.sqrt (normSq0S (S.slab.flow.base.metric (H.time i.succ)) (γ z) 4
-      (metricRm04At (S.slab.flow.base.metric (H.time i.succ)) (γ z))) ≤ B at h
+    change Real.sqrt (normSq0S (S.slab.flow.metric (H.time i.succ)) (γ z) 4
+      (metricRm04At (S.slab.flow.metric (H.time i.succ)) (γ z))) ≤ B at h
     rwa [hmetric] at h
   let q : (H.event i).incoming.terminalRegularOpen :=
     ⟨Y.point i.castSucc hai (i.castSucc_lt_succ.le.trans S.upper),
@@ -81,7 +81,7 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
       (Y.point i.succ S.lower S.upper) (20 * r) := by
     intro z hz
     have h1 := (he _ hbirth).1
-    change metricPathELength (S.slab.flow.base.metric (H.time i.succ)) γ 0 1 ≤ _ at h1
+    change metricPathELength (S.slab.flow.metric (H.time i.succ)) γ 0 1 ≤ _ at h1
     rw [hmetric] at h1
     have h0 : γ 0 = Y.point i.succ S.lower S.upper := by
       change (S.curve 0).val = _
@@ -135,8 +135,8 @@ theorem pathState_prepend_ball {H : ObservedHistory.{u}}
       have hv : v.val ∈ Ico (max a.val (H.time i.succ)) S.top :=
         ⟨max_le hav htop, hvtop'⟩
       have hc := (he v hv).2 1 ⟨zero_le_one, le_rfl⟩
-      change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
-        (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hc
+      change Real.sqrt (normSq0S (S.slab.flow.metric v) (S.curve 1).val 4
+        (metricRm04At (S.slab.flow.metric v) (S.curve 1).val)) ≤ B at hc
       rw [← S.metric v ⟨htop, hvtop'⟩, S.endpoint] at hc
       exact (BackwardPointTrace.rmNormSq_eq_of_stage_eq S.trace (S.active v htop hvtop')
         hjv (H.activeStage_mono hvt) le_rfl S.upper v).trans_le (Real.sqrt_le_iff.mp hc).2

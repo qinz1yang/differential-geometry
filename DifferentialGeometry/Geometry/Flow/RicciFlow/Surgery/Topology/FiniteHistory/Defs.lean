@@ -26,7 +26,7 @@ structure FiniteSurgeryHistory where
   event : (i : Fin eventCount) →
     MetricCutCapEvent (stage i.castSucc) (stage i.succ) (time i.castSucc) (time i.succ)
   event_initial : ∀ i : Fin eventCount,
-    (event i).incoming.flow.base.metric (time i.castSucc) = initialMetric i.castSucc
+    (event i).incoming.flow.metric (time i.castSucc) = initialMetric i.castSucc
   event_output : ∀ i : Fin eventCount, (event i).outputMetric = initialMetric i.succ
 
 namespace FiniteSurgeryHistory

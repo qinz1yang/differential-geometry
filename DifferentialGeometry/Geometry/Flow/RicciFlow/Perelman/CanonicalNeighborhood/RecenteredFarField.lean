@@ -72,17 +72,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
     [T2Space M] [PreconnectedSpace M]
-    {D : RealTimeInterval}
-    {S : DifferentialGeometry.RicciFlow.SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {S : DifferentialGeometry.RicciFlow.SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {s : ℝ} {z y : M} {A B D₀ : ℝ}
     (hA : S.scalar s z ≤ A) (hAB : A < B) (hBy : B ≤ S.scalar s y)
-    (hD₀ : 0 ≤ D₀) (hd : Geometry.Metric.metricDistance (S.base.metric s) z y ≤ D₀) :
+    (hD₀ : 0 ≤ D₀) (hd : Geometry.Metric.metricDistance (S.metric s) z y ≤ D₀) :
     ∃ w : M, S.scalar s w = B ∧
-      Geometry.Metric.metricDistance (S.base.metric s) z w ≤ D₀ + 1 ∧
-      Geometry.Metric.metricDistance (S.base.metric s) w y ≤ D₀ + 1 := by
+      Geometry.Metric.metricDistance (S.metric s) z w ≤ D₀ + 1 ∧
+      Geometry.Metric.metricDistance (S.metric s) w y ≤ D₀ + 1 := by
   obtain ⟨w, hw, hzw, hwy⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_eq_of_le_of_le_of_metricDistance_le
-      (S.base.metric s)
+      (S.metric s)
       (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := Topology.Manifold.ThreeSpaceModel) S s).continuous
       hA hAB hBy hD₀ (by simpa only [Geometry.Metric.metricDistance] using hd)
   exact ⟨w, hw, by simpa only [Geometry.Metric.metricDistance] using hzw,
@@ -100,8 +99,8 @@ def RecenteredAnchorEscapeData (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (A D 
         ((X n).term i).S.scalar s z ≤ A ∧
         ((X n).term i).S.scalar s w = max (A + 1) 3 ∧
         (n : ℝ) + 1 ≤ ((X n).term i).S.scalar s y ∧
-        Geometry.Metric.metricDistance (((X n).term i).S.base.metric s) z w ≤ D ∧
-        Geometry.Metric.metricDistance (((X n).term i).S.base.metric s) w y ≤ D
+        Geometry.Metric.metricDistance (((X n).term i).S.metric s) z w ≤ D ∧
+        Geometry.Metric.metricDistance (((X n).term i).S.metric s) w y ≤ D
 
 def RecenteredAnchorEscape (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∀ eps A D : ℝ, 0 < eps → 0 < A → 0 ≤ D →
@@ -195,7 +194,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     t2TangentBundle := ((X n).term (i n)).t2TangentBundle
     basepoint := w n
     S := (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
-      hBpos (hmem n)).timeRestrict (Dfun n)
+      hBpos)
     isSolution := isSolutionOn_timeRestrict
       (DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn
         (((X n).term (i n)).S) ((X n).term (i n)).isSolution (s n) B hBpos (hmem n))
@@ -230,14 +229,14 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       obtain ⟨C, hC⟩ := (X n).source_bound (i n)
       refine ⟨(B⁻¹) ^ 2 * C, fun t ht x => ?_⟩
       have hpr := DifferentialGeometry.RicciFlow.parabolicRmNormSq ((X n).term (i n)).S
-        (s n) B hBpos (hmem n) t x
+        (s n) B hBpos t x
       have hb := hC (DifferentialGeometry.RicciFlow.parabolicTime (s n) B t) (hcarSub n ht) x
       have hnn : (0 : ℝ) ≤ (B⁻¹) ^ 2 := by positivity
       exact le_trans (le_of_eq hpr) (mul_le_mul_of_nonneg_left hb hnn)
     base_one := fun n => by
       let := smoothOne n
       change (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
-        hBpos (hmem n)).scalar 0 (w n) = 1
+        hBpos).scalar 0 (w n) = 1
       rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar]
       simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero, hw n]
       exact inv_mul_cancel₀ hBpos.ne'
@@ -252,18 +251,18 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       exact hres
     pinching := fun n u hu x => by
       let := smoothOne n
-      have hpara := DifferentialGeometry.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution
-        (((X n).term (i n)).S) hBpos (hmem n) ((X n).pinching (i n))
+      have hpara := DifferentialGeometry.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution (tau := s n)
+        (((X n).term (i n)).S) hBpos ((X n).pinching (i n))
       have hres := hpara u (hcarSub n hu) x
       rwa [DifferentialGeometry.Analysis.rescalePinchingFunction_comp] at hres
     higher_good := fun n u hu x hx => by
       let := smoothOne n
       have hx' : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
-          (s n) B hBpos (hmem n)).scalar u x := hx
+          (s n) B hBpos).scalar u x := hx
       have hyQ : 2 * B ≤ ((X n).term (i n)).S.scalar
           (DifferentialGeometry.RicciFlow.parabolicTime (s n) B u) x := by
         have hsc : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
-            (s n) B hBpos (hmem n)).scalar u x := hx'
+            (s n) B hBpos).scalar u x := hx'
         rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar] at hsc
         have hmul := mul_le_mul_of_nonneg_right hsc hBpos.le
         have heq : (B⁻¹ * ((X n).term (i n)).S.scalar
@@ -301,14 +300,14 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
             linarith
           linarith [depthFn_ge n]
         have h2 : (eps * (DifferentialGeometry.RicciFlow.parabolicSolution
-            ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x)⁻¹ ≤ depthFn n := by
+            ((X n).term (i n)).S (s n) B hBpos).scalar u x)⁻¹ ≤ depthFn n := by
           have h3 : eps * 2 ≤ eps * (DifferentialGeometry.RicciFlow.parabolicSolution
-              ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x :=
+              ((X n).term (i n)).S (s n) B hBpos).scalar u x :=
             mul_le_mul_of_nonneg_left hx' heps.le
           have h4 : (eps * (DifferentialGeometry.RicciFlow.parabolicSolution
-              ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x)⁻¹ ≤ (eps * 2)⁻¹ := by
+              ((X n).term (i n)).S (s n) B hBpos).scalar u x)⁻¹ ≤ (eps * 2)⁻¹ := by
             have hpos : (0 : ℝ) < eps * (DifferentialGeometry.RicciFlow.parabolicSolution
-                ((X n).term (i n)).S (s n) B hBpos (hmem n)).scalar u x :=
+                ((X n).term (i n)).S (s n) B hBpos).scalar u x :=
               mul_pos heps (lt_of_lt_of_le (by norm_num) hx')
             rw [inv_le_inv₀ hpos (mul_pos heps (by norm_num))]
             exact h3
@@ -319,20 +318,20 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   obtain ⟨C, hC⟩ := hbd (Real.sqrt B * D + 1) (by positivity)
   obtain ⟨n, hn⟩ := exists_nat_gt (B * (C + 1) + 1)
   let := smoothOne n
-  have hdist : Geometry.Metric.metricDistance ((termFn n).S.base.metric 0) (termFn n).basepoint (y n) ≤
+  have hdist : Geometry.Metric.metricDistance ((termFn n).S.metric 0) (termFn n).basepoint (y n) ≤
       Real.sqrt B * D + 1 := by
     change Geometry.Metric.metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution
-      ((X n).term (i n)).S (s n) B hBpos (hmem n)).base.metric 0) (w n) (y n) ≤
+      ((X n).term (i n)).S (s n) B hBpos).metric 0) (w n) (y n) ≤
         Real.sqrt B * D + 1
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_metric]
     simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
     rw [Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric]
-    have hwy' : (riemannianEDistOf (((X n).term (i n)).S.base.metric (s n)) (w n) (y n)).toReal ≤ D :=
+    have hwy' : (riemannianEDistOf (((X n).term (i n)).S.metric (s n)) (w n) (y n)).toReal ≤ D :=
       hwy n
     nlinarith [Real.sqrt_nonneg B, hwy']
   have hscal : C < (termFn n).S.scalar 0 (y n) := by
     change C < (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
-      (s n) B hBpos (hmem n)).scalar 0 (y n)
+      (s n) B hBpos).scalar 0 (y n)
     rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar]
     simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero]
     have h1 : B⁻¹ * ((n : ℝ) + 1) ≤ B⁻¹ * ((X n).term (i n)).S.scalar (s n) (y n) :=
@@ -364,7 +363,7 @@ theorem recenteredScalarBoundBeyondRadius_of_boundedAtDistanceShell
       n ≤ i ∧ n ≤ X.depth i ∧ n ≤ X.scale i ∧
       s ∈ Set.Icc (-(X.depth i / 2)) 0 ∧
       (X.term i).S.scalar s z ≤ A ∧
-      Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D ∧
+      Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D ∧
       max ((n : ℝ) + 1) (max (A + 1) 3) < (X.term i).S.scalar s y := by
     intro n
     obtain ⟨X, hX⟩ := hno (max ((n : ℝ) + 1) (max (A + 1) 3))

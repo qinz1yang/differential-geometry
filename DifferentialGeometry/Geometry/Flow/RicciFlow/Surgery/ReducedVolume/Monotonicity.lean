@@ -122,7 +122,7 @@ private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T v : ℝ} (hv : 0 < v)
     {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
     [T2Space X] [SigmaCompactSpace X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
     (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
     (hinj : ∀ j, Function.Injective (f j))
@@ -133,13 +133,13 @@ private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
     (hreg : ∀ s ∈ Icc 0 v, T - s ^ 2 ∈ D.regular)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ s ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-        S.base.metric (T - s ^ 2) = localPullMetric (H.stageMetric j.val (T - s ^ 2)) (f j) (hf j))
+        S.metric (T - s ^ 2) = localPullMetric (H.stageMetric j.val (T - s ^ 2)) (f j) (hf j))
     {p : (H.stage last).Carrier} {x : X} (hx : f ⟨last, hle, le_rfl⟩ x = p)
     {Zx : TangentSpace ThreeModel x} {Z : TangentSpace ThreeModel p}
     (hZ : mfderiv ThreeModel ThreeModel (f ⟨last, hle, le_rfl⟩) x Zx = Z)
-    (hdom : v ∈ lRegularizedDomain S T x Zx) :
+    (hdom : v ∈ lRegularizedDomain S D T x Zx) :
     ∃ hZd : Z ∈ H.historyLExpDomain hle T v p, ∀ j : H.StageInterval first last,
-      EqOn (H.historyLCurve hle T v p ⟨Z, hZd⟩ j) (f j ∘ lRegularizedCurve S T x Zx)
+      EqOn (H.historyLCurve hle T v p ⟨Z, hZd⟩ j) (f j ∘ lRegularizedCurve S D T x Zx)
         (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) := by
   let W : H.LWindow first last T :=
     { X := X, a := 0, b := v, nonneg := le_rfl, lt := hv, le := hle
@@ -147,15 +147,15 @@ private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
       lower := hlower, D := D, S := S, solution := hS, regular := hreg, f := f
       localDiffeomorph := hf, injective := hinj, crossing := hcross, metric := hmetric }
   have hgeoS := isLRegularizedGeodesicOn_lRegularizedCurve S hS T x Zx
-  have hsub : Icc 0 v ⊆ lRegularizedDomain S T x Zx := fun s hs =>
+  have hsub : Icc 0 v ⊆ lRegularizedDomain S D T x Zx := fun s hs =>
     lRegularizedDomain_segment S T x Zx hdom hs.1 hs.2
-  have hβ : H.IsHistoryLGeodesicOn hle T v (fun j => f j ∘ lRegularizedCurve S T x Zx) := by
+  have hβ : H.IsHistoryLGeodesicOn hle T v (fun j => f j ∘ lRegularizedCurve S D T x Zx) := by
     refine ⟨hlower, fun i hl hh => hcross i hl hh _, fun s hs => ⟨first, last, le_rfl, le_rfl, W,
-      hs, le_rfl, lRegularizedCurve S T x Zx, fun r hr => hgeoS r (hsub ⟨hr.1.le, hr.2.le⟩),
+      hs, le_rfl, lRegularizedCurve S D T x Zx, fun r hr => hgeoS r (hsub ⟨hr.1.le, hr.2.le⟩),
       fun j r _ => rfl⟩, ?_⟩
     have hd := (hgeoS v (hsub ⟨hv.le, le_rfl⟩)).2.1
     exact ((hf _).contMDiff.continuous.continuousAt.comp hd.continuousAt).continuousWithinAt
-  have hinit : H.HasHistoryLInitialVector T (fun j => f j ∘ lRegularizedCurve S T x Zx) p Z :=
+  have hinit : H.HasHistoryLInitialVector T (fun j => f j ∘ lRegularizedCurve S D T x Zx) p Z :=
     ⟨first, le_rfl, W, x, Zx, rfl, hx, hZ, hdom, fun _ _ _ => rfl⟩
   exact ⟨⟨_, hβ, hinit⟩, fun j => eqOn_historyLCurve hv ⟨Z, ⟨_, hβ, hinit⟩⟩ hβ hinit j⟩
 
@@ -245,7 +245,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     exact ⟨hb.1.trans_lt hs.1, hs.2.trans_le hb.2.2⟩
   have hmetric' : ∀ j : H.StageInterval first last,
       ∀ s ∈ Ioo (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val),
-        S.base.metric (t - s ^ 2) =
+        S.metric (t - s ^ 2) =
           localPullMetric (H.stageMetric j.val (t - s ^ 2)) (f' j) (hf' j) := fun j s hs => by
     obtain ⟨hs0, hsv⟩ := hsbound j s hs
     exact hSmetric ⟨j.val, haf.trans j.2.1, j.2.2⟩ (t - s ^ 2)
@@ -264,7 +264,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   have htreg : (t : ℝ) ∈
       (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     show (t : ℝ) ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; linarith only [pow_pos hr 2], htt₁⟩
-  have hcpt : IsCompact {y : U | riemannianEDistOf (S.base.metric t) pU y ≤
+  have hcpt : IsCompact {y : U | riemannianEDistOf (S.metric t) pU y ≤
       ENNReal.ofReal (r / 2 / 2)} := by
     refine hK.of_isClosed_subset
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ pU) continuous_const) ?_
@@ -273,7 +273,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
         ENNReal.ofReal (r / 2) := by
       calc _ ≤ riemannianEDistOf ((H.stageMetric last t).restrictOpen U) pU y :=
             riemannianEDistOf_le_restrictOpen _ U pU y
-        _ = riemannianEDistOf (S.base.metric t) pU y := by rw [hSt]
+        _ = riemannianEDistOf (S.metric t) pU y := by rw [hSt]
         _ ≤ ENNReal.ofReal (r / 2 / 2) := hy
         _ ≤ ENNReal.ofReal (r / 2) := ENNReal.ofReal_le_ofReal (by linarith only [hr])
     have hmem : (y : (H.stageAt t).Carrier) ∈ Subtype.val '' K := by
@@ -282,14 +282,14 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     obtain ⟨k, hk, hky⟩ := hmem
     exact (Subtype.ext hky : k = y) ▸ hk
   have hRmG6 : ∀ τ ∈ Icc ((t : ℝ) - (r / 2) ^ 2) (t : ℝ), ∀ y : U,
-      riemannianEDistOf (S.base.metric t) pU y < ENNReal.ofReal (r / 2) →
+      riemannianEDistOf (S.metric t) pU y < ENNReal.ofReal (r / 2) →
         (r / 2) ^ 4 * FlowMetricBall.rmNormSq S τ y ≤ 1 := by
     intro τ hτ y _
     have h := hRm τ ⟨by rw [ha]; nlinarith only [pow_pos hr 2, hτ.1], hτ.2⟩ y
-    have hn := Tensor0SBundle.normSq0S_nonneg (S.base.metric τ) y 4 (S.base.rm04 τ y)
+    have hn := Tensor0SBundle.normSq0S_nonneg (S.metric τ) y 4 (S.rm04 τ y)
     unfold FlowMetricBall.rmNormSq
-    have he : (r / 2) ^ 4 * Tensor0SBundle.normSq0S (S.base.metric τ) y 4 (S.base.rm04 τ y) =
-        (r ^ 4 * Tensor0SBundle.normSq0S (S.base.metric τ) y 4 (S.base.rm04 τ y)) / 16 := by
+    have he : (r / 2) ^ 4 * Tensor0SBundle.normSq0S (S.metric τ) y 4 (S.rm04 τ y) =
+        (r ^ 4 * Tensor0SBundle.normSq0S (S.metric τ) y 4 (S.rm04 τ y)) / 16 := by
       ring
     rw [he]
     linarith only [h, mul_nonneg (pow_nonneg hr.le 4) hn]
@@ -309,7 +309,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       H.regularizedDensity _ _ hle t B v (pU : (H.stageAt t).Carrier) q ≤ c ∧
         q ∈ f' ⟨first, le_rfl, hle⟩ '' univ := by
     rintro _ ⟨⟨Z, hZd0⟩, ⟨hZm, hZR⟩, rfl⟩
-    have hZR' : (S.base.metric t).inner pU Z Z ≤ R ^ 2 := by
+    have hZR' : (S.metric t).inner pU Z Z ≤ R ^ 2 := by
       rw [hSt]
       have h0 := metric_inner_self_nonneg (H.stageMetric last t) (pU : (H.stageAt t).Carrier) Z
       calc ((H.stageMetric last t).restrictOpen U).inner pU Z Z
@@ -317,7 +317,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
         _ = Real.sqrt ((H.stageMetric last t).inner (pU : (H.stageAt t).Carrier) Z Z) ^ 2 :=
             (Real.sq_sqrt h0).symm
         _ ≤ R ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hZR 2
-    have hdom : v ∈ lRegularizedDomain S t pU Z := by
+    have hdom : v ∈ lRegularizedDomain S
+        (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z := by
       have h := (hG6 S hS t (r / 2) pU (by positivity) hregG6 htreg hcpt hRmG6 Z hZR').1
       rwa [show σ₀ * (r / 2) = v by rw [hvdef]; ring] at h
     obtain ⟨hZd, heqOn⟩ := exists_mem_historyLExpDomain_eqOn_of_commonFlow hle hv S hS f' hf'
@@ -326,7 +327,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       H.regularizedStageEnd_eq_of_mem_stageDomain hv.le hlower
     have hb := H.regularizedStage_bounds le_rfl hv.le hupper0 hlower ⟨first, le_rfl, hle⟩
     have himg := heqOn ⟨first, le_rfl, hle⟩ ⟨hb.2.1.trans_eq hEnd, hEnd.ge⟩
-    refine ⟨?_, ⟨lRegularizedCurve S t pU Z v, mem_univ _, ?_⟩⟩
+    refine ⟨?_, ⟨lRegularizedCurve S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z v, mem_univ _, ?_⟩⟩
     · refine (regularizedDensity_historyLExp_le_of_scalar_lower hv hfloor ⟨Z, hZd0⟩ hZm
         (C := C) fun j s hs => ?_).trans ?_
       · obtain ⟨hs0, hsv⟩ := hsbound j s hs
@@ -334,8 +335,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
         rw [hj, Function.comp_apply,
           ← metricScalarAt_localPull (H.stageMetric j.val (t - s ^ 2)) (f' j) (hf' j),
           ← hmetric' j s hs]
-        have hbound := scalar_abs_le_div_sq_of_rm_bound (S.base.metric (t - s ^ 2))
-          (lRegularizedCurve S t pU Z s) hr.ne'
+        have hbound := scalar_abs_le_div_sq_of_rm_bound (S.metric (t - s ^ 2))
+          (lRegularizedCurve S (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)) t pU Z s) hr.ne'
           (hRm (t - s ^ 2)
             ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs0.le hsv.le 2],
               by linarith only [sq_nonneg s]⟩ _)
@@ -354,7 +355,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     ⟨by linarith only [hv2], by linarith only [sq_nonneg v]⟩
     ⟨by linarith only [sq_nonneg r], le_rfl⟩
   have hmet : ∀ (x : U) (w₁ w₂ : TangentSpace ThreeModel x),
-      (S.base.metric ((t : ℝ) - v ^ 2)).inner x w₁ w₂ =
+      (S.metric ((t : ℝ) - v ^ 2)).inner x w₁ w₂ =
         (H.stageMetric first ((t : ℝ) - v ^ 2)).inner (f' ⟨first, le_rfl, hle⟩ x)
           (mfderiv ThreeModel ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₁)
           (mfderiv ThreeModel ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₂) := by
@@ -363,9 +364,9 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       ⟨by rw [ha]; linarith only [hv2], by linarith only [htt₁, sq_nonneg v]⟩ hlower,
       localPullMetric_inner]
   have hiso := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    (S.base.metric ((t : ℝ) - v ^ 2)) (H.stageMetric first ((t : ℝ) - v ^ 2))
+    (S.metric ((t : ℝ) - v ^ 2)) (H.stageMetric first ((t : ℝ) - v ^ 2))
     (f' ⟨first, le_rfl, hle⟩) (hf' _) (hinj' _) hmet MeasurableSet.univ
-  have hball : riemannianVolumeMeasure ThreeModel U (S.base.metric t) univ =
+  have hball : riemannianVolumeMeasure ThreeModel U (S.metric t) univ =
       riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier (H.stageMetric last t)
         (riemannianBallOf (H.stageMetric last t) (pU : (H.stageAt t).Carrier) r) := by
     have h : riemannianVolumeMeasure ThreeModel U ((H.stageMetric last t).restrictOpen U)
@@ -385,10 +386,10 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     _ ≤ c * riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
           (H.stageMetric first ((t : ℝ) - v ^ 2)) (f' ⟨first, le_rfl, hle⟩ '' univ) :=
         mul_le_mul' le_rfl (measure_mono fun q hq => (hpt q hq).2)
-    _ = c * riemannianVolumeMeasure ThreeModel U (S.base.metric ((t : ℝ) - v ^ 2)) univ := by
+    _ = c * riemannianVolumeMeasure ThreeModel U (S.metric ((t : ℝ) - v ^ 2)) univ := by
         rw [hiso]
     _ ≤ c * (ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 3)) *
-          riemannianVolumeMeasure ThreeModel U (S.base.metric t) univ) :=
+          riemannianVolumeMeasure ThreeModel U (S.metric t) univ) :=
         mul_le_mul' le_rfl hvol8
     _ = _ := by
         rw [hball, ← mul_assoc, hc, ← ENNReal.ofReal_mul (by positivity), hfin]
@@ -425,23 +426,23 @@ private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
     (G : P.ClosedSlab a b) (K : ℝ)
     (hscalar : ∀ t ∈ Icc a b, ∀ x : P.Carrier,
-      -K ≤ metricScalarAt (G.flow.base.metric t) x) :
+      -K ≤ metricScalarAt (G.flow.metric t) x) :
     AntitoneOn
       (fun t : ℝ => Real.exp (-K * t) *
-        (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.base.metric t) univ).toReal)
+        (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric t) univ).toReal)
       (Icc a b) := by
-  have hcontV := SolutionOn.continuousOn_volume G.flow G.equation
+  have hcontV := SolutionFamily.continuousOn_volume G.flow G.equation
   apply DifferentialGeometry.Integral.Measure.antitoneOn_exp_mul_volume_of_scalar_lower_bound
     (mu := fun t =>
-      riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.base.metric t))
+      riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric t))
     (V := fun t =>
       (riemannianVolumeMeasure (𝓡 3) P.Carrier
-        (G.flow.base.metric t) univ).toReal)
-    (s := fun t x => metricScalarAt (G.flow.base.metric t) x)
+        (G.flow.metric t) univ).toReal)
+    (s := fun t x => metricScalarAt (G.flow.metric t) x)
     (convex_Icc a b) hcontV
   · intro t ht
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (G.flow.base.metric t)
+      (G.flow.metric t)
   · intro t ht
     simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
   · intro t ht
@@ -455,21 +456,21 @@ theorem OrientedThreeStage.ClosedSlab.antitoneOn_exp_mul_volume
   · intro t ht
     let : IsFiniteMeasure
         (riemannianVolumeMeasure (𝓡 3) P.Carrier
-          (G.flow.base.metric t)) :=
+          (G.flow.metric t)) :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-        (G.flow.base.metric t)
-    exact (metricScalar_smooth (G.flow.base.metric t)).continuous.integrable_of_hasCompactSupport
+        (G.flow.metric t)
+    exact (metricScalar_smooth (G.flow.metric t)).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
 theorem OrientedThreeStage.ClosedSlab.exp_mul_volume_le_endpoint
     (G : P.ClosedSlab a b) (K : ℝ)
     (hscalar : ∀ t ∈ Icc a b, ∀ x : P.Carrier,
-      -K ≤ metricScalarAt (G.flow.base.metric t) x) :
+      -K ≤ metricScalarAt (G.flow.metric t) x) :
     ∀ t ∈ Icc a b,
       Real.exp (-K * t) *
-          (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.base.metric t) univ).toReal ≤
+          (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric t) univ).toReal ≤
         Real.exp (-K * a) *
-          (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.base.metric a) univ).toReal := by
+          (riemannianVolumeMeasure (𝓡 3) P.Carrier (G.flow.metric a) univ).toReal := by
   intro t ht
   exact G.antitoneOn_exp_mul_volume K hscalar ⟨le_rfl, G.lt.le⟩ ⟨ht.1, ht.2⟩ ht.1
 

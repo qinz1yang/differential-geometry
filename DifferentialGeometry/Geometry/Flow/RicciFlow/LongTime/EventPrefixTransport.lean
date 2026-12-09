@@ -143,7 +143,7 @@ private theorem mem_ball_of_incoming_P6CD (K : RetainedCoreHistory.{u}) (j : Fin
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
     (hy : HEq y yG)
-    (h : z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) yG r) :
+    (h : z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) yG r) :
     x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r := by
   subst hm
   obtain rfl := eq_of_heq hx
@@ -166,7 +166,7 @@ private theorem witness_of_stage_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.e
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
     (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v) ε C1 C2 z,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v) ε C1 C2 z,
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hx
@@ -230,7 +230,7 @@ theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
@@ -240,7 +240,7 @@ theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt
-              ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
+              ((((K n).toHistory.event (j n)).incoming.flow.metric v).inner x w w) := by
   intro Rad B
   filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistW (max Rad 1) (max B 1) (by positivity) (by positivity)]

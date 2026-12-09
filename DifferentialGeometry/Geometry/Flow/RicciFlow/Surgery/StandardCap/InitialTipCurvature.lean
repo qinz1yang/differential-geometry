@@ -35,18 +35,18 @@ theorem exists_uniform_initial_standard_cap_comparison_of_local_curvature
       N+2 ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 64*r →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 (min η θ),
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-            (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
+            (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
             (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   obtain ⟨B, hB, hcurv⟩ :=
     exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon
@@ -161,18 +161,18 @@ theorem exists_uniform_initial_metric_closeness_of_local_curvature
       N+2 ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 64*r →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ t ∈ Icc 0 (min η θ),
           metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-            (L.base.metric t) (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D))
+            (L.metric t) (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D))
             (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε := by
   obtain ⟨η₀,ε₀,hη₀,hη₀T,hε₀,hε₀half,hcompare⟩ :=
     exists_uniform_initial_standard_cap_comparison_of_local_curvature D r T K (ε/2)
@@ -185,7 +185,7 @@ theorem exists_uniform_initial_metric_closeness_of_local_curvature
     J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht
   rw [standardCapMetric_eq_metric]
   apply hreference D r (by linarith) t
-    ⟨ht.1, (ht.2.trans (min_le_left _ _)).trans (min_le_right _ _)⟩ (L.base.metric t)
+    ⟨ht.1, (ht.2.trans (min_le_left _ _)).trans (min_le_right _ _)⟩ (L.metric t)
   intro S
   simpa only [standardCapMetric_eq_metric] using
     hcompare w hm hζ J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal S t
@@ -270,12 +270,12 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
       ⌈eps⁻¹⌉₊+2 ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 64*(r + eps⁻¹) →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
@@ -285,7 +285,7 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
             (Φ : standardCapWindow D → M'),
             IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Φ → Injective Φ →
             (∀ (x : standardCapWindow D) (v z : TangentSpace ThreeSpaceModel x),
-              (L.base.metric t).inner x v z =
+              (L.metric t).inner x v z =
                 h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x z)) →
             (∀ x : standardCapWindow D, ‖x.val‖ ≤ r+eps⁻¹ →
               1/2 < metricScalarAt h (Φ x) ∧
@@ -327,7 +327,7 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
   refine ⟨η,ε₀,C,hη,hηT,hε₀,hε₀half,hC,?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ₀ k d A hA m ζ w hm hζ
     J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht M' _ _ _ _ h Φ hΦ hinj hmetric
-  apply hrecognize (L.base.metric t) h Φ hΦ hinj hmetric
+  apply hrecognize (L.metric t) h Φ hΦ hinj hmetric
   rw [← standardCapMetric_eq_metric]
   exact hclose w hm hζ J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht
 
@@ -357,18 +357,18 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
       65 ≤ D → 4 ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 64 →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ t ∈ Icc 0 (min η θ), ∀ (x : standardCapWindow D), x.val = 0 →
           ∀ v : TangentSpace ThreeModel x,
-            (1 / 2 : ℝ) * (L.base.metric t).inner x v v ≤ ricciTensor (L.base.metric t) x v v := by
+            (1 / 2 : ℝ) * (L.metric t).inner x v v ≤ ricciTensor (L.metric t) x v v := by
   obtain ⟨η, ε₀, hη, hηT, hε₀, hεhalf, hclose⟩ :=
     exists_uniform_initial_metric_closeness_of_local_curvature 65 1 T K (1 / 1444)
       (by norm_num) (by norm_num) hT (by norm_num) 2
@@ -385,14 +385,14 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
         rw [mfderiv_opens_incl]
         exact Function.injective_id) rfl
   let S := L.localPullback inc hi
-  have heq (s : ℝ) : S.base.metric s = (L.base.metric s).restrictOpenOfSubset hsub := by
+  have heq (s : ℝ) : S.metric s = (L.metric s).restrictOpenOfSubset hsub := by
     apply SmoothRiemannianMetric.ext_inner
     intro y a b
-    change (localPullMetric (L.base.metric s) inc hi).inner y a b = _
+    change (localPullMetric (L.metric s) inc hi).inner y a b = _
     rw [localPullMetric_inner]
     simp only [inc, mfderiv_opens_incl]
     rfl
-  have hSzero : S.base.metric 0 = (w.restrictWindow (by norm_num : (0 : ℝ) < 65) hD).windowMetric := by
+  have hSzero : S.metric 0 = (w.restrictWindow (by norm_num : (0 : ℝ) < 65) hD).windowMetric := by
     rw [heq, hzero, CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
   have hSgram := L.localPullback_chartGramMatrix_joint_contMDiffOn inc hi (Icc 0 θ) hgram
   have hScurv : ∀ s ∈ Icc 0 θ, ∀ y : standardCapWindow 65, ‖y.val‖ ≤ 64 * 1 →
@@ -400,7 +400,7 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
     intro s hs y hy
     have he : nablaKRm04NormSqIntrinsic S 0 s y = nablaKRm04NormSqIntrinsic L 0 s (inc y) := by
       simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
-      exact normSq0S_metricRm04At_localPullMetric (L.base.metric s) inc hi y
+      exact normSq0S_metricRm04At_localPullMetric (L.metric s) inc hi y
     rw [he]
     exact hcurv s hs (inc y) (by simpa using hy)
   have hnear := hclose (w.restrictWindow (by norm_num : (0 : ℝ) < 65) hD)
@@ -409,7 +409,7 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
   have hyx : inc y = x := Subtype.ext hx.symm
   cases hyx
   have hjets (j : ℕ) (hj : j ≤ 2) :
-      metricDerivNorm j (S.base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65))
+      metricDerivNorm j (S.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65))
         (StandardCap.metric.restrictOpen (standardCapWindow 65)) y ≤ 1 / 1444 := by
     rw [standardCapMetric_eq_metric] at hnear
     exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hnear hj (by change ‖(0 : ThreeSpace)‖ ≤ 1; norm_num)).le
@@ -421,11 +421,11 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
     exact (StandardCap.ricciTensor_zero (show ThreeSpace from a) (show ThreeSpace from a)).symm.le
   let vy : TangentSpace ThreeModel y := v
   have hlow := ricciTensor_lower_bound_of_small_metric_derivatives
-    (S.base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65)) y
+    (S.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65)) y
     (by norm_num : (1 / 1444 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
     hjets hRic (by norm_num [ThreeSpace]) vy
-  erw [localPullMetric_inner (L.base.metric t) inc hi,
-    ricciTensor_localPull (L.base.metric t) inc hi] at hlow
+  erw [localPullMetric_inner (L.metric t) inc hi,
+    ricciTensor_localPull (L.metric t) inc hi] at hlow
   have hd : mfderiv ThreeModel ThreeModel inc y vy = v := by
     change mfderiv ThreeModel ThreeModel (Opens.inclusion hsub) y vy = v
     rw [mfderiv_opens_incl]

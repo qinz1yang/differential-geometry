@@ -46,27 +46,27 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
       (tr : BackwardPointTrace H j'.castSucc (H.activeStage σ) hjσ x₁),
     ∀ (h1 : H.activeStage aSeed ≤ j'.castSucc)
       (h2 : j'.castSucc ≤ H.activeStage Tn) (w : (H.stage j'.castSucc).Carrier),
-      riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+      riemannianEDistOf ((H.event j').incoming.flow.metric v)
           (seedTrace.point j'.castSucc h1 h2) w ≤
         riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y +
           ENNReal.ofReal (Ln / 2 / Real.sqrt Rn) →
-      riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+      riemannianEDistOf ((H.event j').incoming.flow.metric v)
           (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt Rn) →
       Rn ≤ (H.event j').incoming.flow.scalar v w →
-      ∀ x ∈ riemannianBallOf ((H.event j').incoming.flow.base.metric v) w
+      ∀ x ∈ riemannianBallOf ((H.event j').incoming.flow.metric v) w
           (Rad / Real.sqrt ((H.event j').incoming.flow.scalar v w)),
       ∀ s : ℝ, v - B / (H.event j').incoming.flow.scalar v w ≤ s → s ≤ v →
         H.time j'.castSucc < s →
-        riemannianEDistOf ((H.event j').incoming.flow.base.metric s)
+        riemannianEDistOf ((H.event j').incoming.flow.metric s)
             (seedTrace.point j'.castSucc h1 h2) x ≤
           riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
               (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
                 (H.activeStage_mono hsT)) y +
             ENNReal.ofReal (Ln / Real.sqrt Rn) →
         ∀ z : (H.stage j'.castSucc).Carrier,
-          riemannianEDistOf ((H.event j').incoming.flow.base.metric s) x z <
+          riemannianEDistOf ((H.event j').incoming.flow.metric s) x z <
               ENNReal.ofReal (1 / Real.sqrt (C * (H.event j').incoming.flow.scalar v w)) →
             (H.event j').incoming.flow.scalar s z ≤
               C * (H.event j').incoming.flow.scalar v w := by
@@ -82,13 +82,13 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
   have hrad' : Rad / Real.sqrt Rw ≤ max Rad 0 / Real.sqrt Rn :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
       (div_le_div_of_nonneg_left hM hsR (Real.sqrt_le_sqrt hRw))
-  have hzx : riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+  have hzx : riemannianEDistOf ((H.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) x < ENNReal.ofReal ((Dd + max Rad 0) / Real.sqrt Rn) :=
-    calc riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+    calc riemannianEDistOf ((H.event j').incoming.flow.metric v)
           (tr.point j'.castSucc le_rfl hjσ) x
-        ≤ riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+        ≤ riemannianEDistOf ((H.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w +
-          riemannianEDistOf ((H.event j').incoming.flow.base.metric v) w x :=
+          riemannianEDistOf ((H.event j').incoming.flow.metric v) w x :=
           riemannianEDistOf_triangle _ _ _ _
       _ < ENNReal.ofReal (Dd / Real.sqrt Rn) + ENNReal.ofReal (max Rad 0 / Real.sqrt Rn) :=
           ENNReal.add_lt_add hwnear (lt_of_lt_of_le hx (ENNReal.ofReal_le_ofReal hrad'))
@@ -98,7 +98,7 @@ theorem j16_slice_of_traced (H : ObservedHistory.{u})
     apply one_div_le_one_div_of_le hsR
     apply Real.sqrt_le_sqrt
     nlinarith
-  have hz' : riemannianEDistOf ((H.event j').incoming.flow.base.metric s) x z <
+  have hz' : riemannianEDistOf ((H.event j').incoming.flow.metric s) x z <
       ENNReal.ofReal (1 / Real.sqrt Rn) :=
     lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hball)
   have hB : B / Rw ≤ max B 0 / Rn :=
@@ -167,27 +167,27 @@ theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
             (Kh n).time j'.castSucc < s →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric s)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)) →
             ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-              riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
+              riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
                   ENNReal.ofReal
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤

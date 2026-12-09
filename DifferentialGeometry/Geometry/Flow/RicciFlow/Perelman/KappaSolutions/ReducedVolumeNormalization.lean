@@ -73,8 +73,7 @@ theorem intrinsicReducedVolume_eq_redVolume
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (tau : ℝ) :
     intrinsicReducedVolume S T p tau = redVolume S T p tau := rfl
 
 theorem exists_gradientRicciSoliton_isHamiltonNormalizedPotential

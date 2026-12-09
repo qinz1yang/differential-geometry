@@ -139,17 +139,17 @@ private theorem continuous_lRegularizedLagrangian_real_parameter
     simpa only [univ_prod_univ, continuousOn_univ, velocityLift] using hv
   have hbase : Continuous alpha := halpha.continuous
   have hquad : Continuous
-      (metricTimeBundleQuad (I := I) (M := F.M) F.S.family.metric
+      (metricTimeBundleQuad (I := I) (M := F.M) F.S.metric
         ancientTimeInterval.carrier) :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := F.M) F.S.family.metric F.isSolution.smoothMetric
+      (I := I) (M := F.M) F.S.metric F.isSolution.smoothMetric
       (K := ancientTimeInterval.carrier) (fun _ ht => ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun z : ℝ × ℝ =>
-      (F.S.base.metric (0 - z.2 ^ 2)).inner (alpha z)
+      (F.S.metric (0 - z.2 ^ 2)).inner (alpha z)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)) := hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := F.M) F.S := ⟨F.isSolution.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := F.M) F.S ancientTimeInterval := ⟨F.isSolution.scalarCont⟩
   have hscalarBase : Continuous
       (fun z : {t : ℝ // t ∈ ancientTimeInterval.carrier} × F.M =>
         F.S.scalar z.1.1 z.2) := hSc.continuous_subtype
@@ -157,7 +157,7 @@ private theorem continuous_lRegularizedLagrangian_real_parameter
   have hscalar : Continuous (fun z : ℝ × ℝ =>
       F.S.scalar (0 - z.2 ^ 2) (alpha z)) := hscalar0
   have hlag : Continuous (fun z : ℝ × ℝ =>
-      (1 / 2 : ℝ) * (F.S.base.metric (0 - z.2 ^ 2)).inner (alpha z)
+      (1 / 2 : ℝ) * (F.S.metric (0 - z.2 ^ 2)).inner (alpha z)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2)
         (lVelocity (I := I) (fun s => alpha (z.1, s)) z.2) +
       2 * z.2 ^ 2 * F.S.scalar (0 - z.2 ^ 2) (alpha z)) :=
@@ -177,7 +177,7 @@ private theorem continuous_lRegularizedLagrangian_exponential_reparametrization
 private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrization
     (gamma : ℝ → F.M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     {c b : ℝ} (hc : 0 < c) (hcb : c < b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 gamma (Icc c b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Icc c b)) :
     HasDerivAt
       (fun u : ℝ => lRegularizedAction F.S 0
         (fun s => gamma (c + Real.exp (-u) * (s - c))) c b)
@@ -229,9 +229,9 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
         simp only [lRegularizedEulerPair, (hgeo s hs').2.2.2, sub_self, map_zero]
       _ = 0 := intervalIntegral.integral_zero
   rw [hfzero] at hfirst
-  have hzero : (F.S.base.metric (0 - c ^ 2)).inner (gamma c)
+  have hzero : (F.S.metric (0 - c ^ 2)).inner (gamma c)
       (0 : E) (lVelocity (I := I) gamma c) = 0 := by
-    let B : E →L[ℝ] E →L[ℝ] ℝ := (F.S.base.metric (0 - c ^ 2)).inner (gamma c)
+    let B : E →L[ℝ] E →L[ℝ] ℝ := (F.S.metric (0 - c ^ 2)).inner (gamma c)
     change B 0 (lVelocity (I := I) gamma c) = 0
     exact congrArg (fun L : E →L[ℝ] ℝ => L (lVelocity (I := I) gamma c)) B.map_zero
   have hfixed : HasDerivAt (fun u => lRegularizedAction F.S 0 (f u) c b)
@@ -240,7 +240,7 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
       map_smul, smul_apply, smul_eq_mul] at hfirst
     apply hfirst.congr_deriv
     change -(b - c) * lRegularizedSpeedSq F.S 0 gamma b -
-      (F.S.base.metric (0 - c ^ 2)).inner (gamma c) (0 : E)
+      (F.S.metric (0 - c ^ 2)).inner (gamma c) (0 : E)
         (lVelocity (I := I) gamma c) =
       -(b - c) * lRegularizedSpeedSq F.S 0 gamma b
     rw [hzero, sub_zero]
@@ -249,7 +249,7 @@ private theorem hasDerivAt_lRegularizedAction_fixed_exponential_reparametrizatio
 theorem hasDerivAt_lRegularizedAction_exponential_reparametrization_of_ancient
     (gamma : ℝ → F.M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
     {c b : ℝ} (hc : 0 < c) (hcb : c < b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 gamma (Icc c b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Icc c b)) :
     HasDerivAt
       (fun u : ℝ => lRegularizedAction F.S 0
         (fun s => gamma (c + Real.exp (-u) * (s - c))) c
@@ -384,7 +384,7 @@ private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerP
       lRegularizedSpeedSq F.S 0 alpha b := by
     unfold lRegularizedSpeedSq
     rw [hgammaVel]
-    exact congrArg (fun x : F.M => (F.S.base.metric (0 - b ^ 2)).inner x
+    exact congrArg (fun x : F.M => (F.S.metric (0 - b ^ 2)).inner x
       (lVelocity (I := I) alpha b) (lVelocity (I := I) alpha b)) hpoint
   have hgammaL : lRegularizedLagrangian F.S 0 gamma b =
       lRegularizedLagrangian F.S 0 alpha b := by
@@ -496,7 +496,7 @@ omit [I.Boundaryless] in
 private theorem ancient_metric_inner_antitone
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x : F.M) (v : TangentSpace I x) :
-    AntitoneOn (fun t ↦ (F.S.base.metric t).inner x v v) (Iic 0) := by
+    AntitoneOn (fun t ↦ (F.S.metric t).inner x v v) (Iic 0) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro s hs t ht hst
   have hRic : ∀ r ∈ Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
@@ -504,7 +504,7 @@ private theorem ancient_metric_inner_antitone
     intro r hr y w
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (F.S.base.metric r) y).mpr
+      (I := I) (F.S.metric r) y).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
@@ -549,9 +549,9 @@ private theorem ancient_minimizer_tail_edist_le
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hend : alpha b = q)
     (hcost : lRegularizedAction F.S 0 alpha 0 b = lCost F.S 0 p q (b ^ 2)) :
-    riemannianEDistOf (F.S.base.metric (-(a ^ 2))) (alpha a) q ≤
+    riemannianEDistOf (F.S.metric (-(a ^ 2))) (alpha a) q ≤
       ENNReal.ofReal (Real.sqrt (b - a) * Real.sqrt (2 * lCost F.S 0 p q (b ^ 2))) := by
-  let g := F.S.base.metric (-(a ^ 2))
+  let g := F.S.metric (-(a ^ 2))
   have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn g
     (halpha.contMDiffOn : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
   have href : IntervalIntegrable
@@ -599,7 +599,7 @@ private theorem ancient_sqrt_lCost_le_mul_of_le
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric t) x
+    exact ⟨finrank_ne_zero_of_normSq0S_ne_zero (F.S.metric t) x
       (by norm_num : 0 < 4) _ hx⟩
   have hb : 0 < b := ha.trans_le hab
   have ha2 : 0 < a ^ 2 := sq_pos_of_pos ha
@@ -686,13 +686,13 @@ private theorem ancient_scalar_le_of_time_le
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨r, hr, x, hx⟩ := hF.notFlat
-    exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.base.metric r) x
-      (by norm_num : 0 < 4) (F.S.base.rm04 r x) hx⟩
+    exact finrank_ne_zero_of_normSq0S_ne_zero (F.S.metric r) x
+      (by norm_num : 0 < 4) (F.S.rm04 r x) hx⟩
   have hcomplete : ∀ r ∈ ancientTimeInterval.regular,
-      RiemannianMetricComplete (I := I) (F.S.base.metric r) :=
+      RiemannianMetricComplete (I := I) (F.S.metric r) :=
     fun r hr => ⟨hF.complete r (ancientTimeInterval.regular_subset hr)⟩
   have hR : ∀ r ∈ ancientTimeInterval.regular, ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric r) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
@@ -740,7 +740,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
   have henergy := lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa
     F hF alpha halpha ha.le (fun r hr => hgeo r ⟨hr.1, hr.2.le⟩)
   rw [hcost, hend] at henergy
-  have hspeed := metric_inner_self_nonneg (F.S.base.metric (-(a ^ 2))) (alpha a)
+  have hspeed := metric_inner_self_nonneg (F.S.metric (-(a ^ 2))) (alpha a)
     (lVelocity (I := I) alpha a)
   dsimp only [lRegularizedLagrangian] at henergy
   rw [zero_sub, hend] at henergy
@@ -754,7 +754,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
     simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   have hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 - b ^ 2) 0, ∀ y : F.M,
-      normSq0S (I := I) (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ B :=
+      normSq0S (I := I) (F.S.metric t) y 4 (F.S.rm04 t y) ≤ B :=
     ⟨K, fun t ht y => hK t ht.2 y⟩
   have hjoin : lCost F.S 0 (alpha 0) q (b ^ 2) ≤
       lRegularizedAction F.S 0 alpha 0 a +

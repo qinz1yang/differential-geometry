@@ -27,12 +27,12 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 def PickedBallWindowSeed (β Rad qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w : (K.stage j.castSucc).Carrier)
     (O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
-  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ v' ∈ Ioo (K.time j.castSucc) v,
     v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
     qthr < (K.toHistory.event j).incoming.flow.scalar v' x →
-    riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v') O x ≤ D
+    riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v') O x ≤ D
 
 theorem pickedBallWindowSeed_zero (β qthr : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) :
@@ -199,14 +199,14 @@ theorem ObservedHistory.shallow_slice_of_picked_ball
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallGrad θ₀ Rad (Cg * R n) Cgrad (K n) j' v w)
@@ -225,14 +225,14 @@ theorem ObservedHistory.shallow_slice_of_picked_ball
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :
@@ -357,14 +357,14 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallWindowSeed θ₀ Rad (Cg * R n) (K n) j' v w
@@ -389,14 +389,14 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :

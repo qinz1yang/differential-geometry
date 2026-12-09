@@ -93,7 +93,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
       have hlt : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
       intro x hx
       rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)] at hy hx hk ⊢
-      have hx' : x ∈ riemannianClosedBallOf ((s.history.finalSlab hlt).flow.base.metric v) y r :=
+      have hx' : x ∈ riemannianClosedBallOf ((s.history.finalSlab hlt).flow.metric v) y r :=
         le_of_lt (α := ENNReal) hx
       have : IsManifold Manifold.ThreeSpaceModel 1 (s.history.stage (Fin.last s.history.eventCount)).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)
@@ -104,7 +104,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
     · obtain ⟨i, rfl⟩ := Fin.exists_castSucc_eq.mpr hne
       intro x hx
       rw [ObservedHistory.stageMetric_castSucc_apply] at hy hx hk ⊢
-      have hx' : x ∈ riemannianClosedBallOf ((s.history.event i).incoming.flow.base.metric v) y r :=
+      have hx' : x ∈ riemannianClosedBallOf ((s.history.event i).incoming.flow.metric v) y r :=
         le_of_lt (α := ENNReal) hx
       have : IsManifold Manifold.ThreeSpaceModel 1 (s.history.stage i.castSucc).Carrier :=
         IsManifold.of_le (n := ∞) (by decide)

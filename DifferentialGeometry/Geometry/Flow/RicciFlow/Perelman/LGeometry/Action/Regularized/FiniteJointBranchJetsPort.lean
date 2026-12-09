@@ -33,18 +33,18 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem finiteJointAction_endpoint_branch_jets
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
     (a b : Fin (n + 1) → ℝ)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T
       (fun r => f i (0, r)) (uIcc (a i) (b i)))
     (Phi : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (Phi i).source →
       ∀ V W : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner x V W =
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (Phi i x)
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner x V W =
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (Phi i x)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x V)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x W))
     (hjoin : ∀ᶠ z in 𝓝 (0 : P), ∀ i : Fin n,
@@ -64,12 +64,12 @@ theorem finiteJointAction_endpoint_branch_jets
     (hreg : ∀ i r, r ∈ K i → T - r ^ 2 ∈ (D i).regular)
     (q : M (Fin.last n)) (B : P ≃L[ℝ] E)
     (hexp : (fun z => f (Fin.last n) (z, b (Fin.last n))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2))
+      (fun z => expMap ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2))
         q (show TangentSpace I q from B z)))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx ℝ P)
     (hON : ∀ i j,
-      ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner q
+      ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner q
         (show TangentSpace I q from B (basis i)) (show TangentSpace I q from B (basis j)) =
           if i = j then 1 else 0)
     {U : Set (M (Fin.last n) × ℝ)}
@@ -82,7 +82,7 @@ theorem finiteJointAction_endpoint_branch_jets
       f (Fin.last n) (psi z, z.2) = z.1 ∧
       F z = C + finiteJointAction S T f a b (psi z, z.2)) :
     let v := b (Fin.last n)
-    let g := (S (Fin.last n)).base.metric (T - v ^ 2)
+    let g := (S (Fin.last n)).metric (T - v ^ 2)
     let velocity : TangentSpace I q :=
       show E from lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
     let clock := 2 * v ^ 2 * (S (Fin.last n)).scalar (T - v ^ 2) q -
@@ -107,7 +107,7 @@ theorem finiteJointAction_endpoint_branch_jets
   classical
   let last := Fin.last n
   let v := b last
-  let g := (S last).base.metric (T - v ^ 2)
+  let g := (S last).metric (T - v ^ 2)
   let velocity : TangentSpace I q :=
     show E from lVelocity (I := I) (fun r => f last (0, r)) v
   let clock := 2 * v ^ 2 * (S last).scalar (T - v ^ 2) q -
@@ -309,18 +309,18 @@ theorem finiteJointAction_endpoint_branch_jets
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_finiteJointAction_endpoint_branch_with_jets
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
     (a b : Fin (n + 1) → ℝ)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T
       (fun r => f i (0, r)) (uIcc (a i) (b i)))
     (Phi : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (Phi i).source →
       ∀ V W : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner x V W =
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (Phi i x)
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner x V W =
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (Phi i x)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x V)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x W))
     (hjoin : ∀ᶠ z in 𝓝 (0 : P), ∀ i : Fin n,
@@ -340,12 +340,12 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
     (hreg : ∀ i r, r ∈ K i → T - r ^ 2 ∈ (D i).regular)
     (q : M (Fin.last n)) (B : P ≃L[ℝ] E)
     (hexp : (fun z => f (Fin.last n) (z, b (Fin.last n))) =ᶠ[𝓝 (0 : P)]
-      (fun z => expMap ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2))
+      (fun z => expMap ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2))
         q (show TangentSpace I q from B z)))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basis : Module.Basis Idx ℝ P)
     (hON : ∀ i j,
-      ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner q
+      ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner q
         (show TangentSpace I q from B (basis i)) (show TangentSpace I q from B (basis j)) =
           if i = j then 1 else 0)
     : ∃ (U : Set (M (Fin.last n) × ℝ)) (psi : M (Fin.last n) × ℝ → P)
@@ -359,7 +359,7 @@ theorem exists_finiteJointAction_endpoint_branch_with_jets
         f (Fin.last n) (psi z, z.2) = z.1 ∧
         F z = C + finiteJointAction S T f a b (psi z, z.2)) ∧
     let v := b (Fin.last n)
-    let g := (S (Fin.last n)).base.metric (T - v ^ 2)
+    let g := (S (Fin.last n)).metric (T - v ^ 2)
     let velocity : TangentSpace I q :=
       show E from lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) v
     let clock := 2 * v ^ 2 * (S (Fin.last n)).scalar (T - v ^ 2) q -

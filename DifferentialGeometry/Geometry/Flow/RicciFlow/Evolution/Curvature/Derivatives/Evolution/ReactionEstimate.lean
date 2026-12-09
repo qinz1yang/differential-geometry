@@ -44,8 +44,7 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04Reaction_orthoBasis_eq_compContract
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ)
+    (S : SolutionFamily (I := I) (M := M)) (k : ℕ)
     (basis : (x : M) → Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real → M → Idx → Idx → Real)
     (ric : Real → M → Idx → Idx → Real)
@@ -53,7 +52,7 @@ theorem nablaKRm04Reaction_orthoBasis_eq_compContract
       (I := I) (M := M) (4 + k) x)
     (t : Real) (x : M)
     (horth : ∀ i j : Idx,
-      (S.base.metric t).inner x (basis x i) (basis x j) =
+      (S.metric t).inner x (basis x i) (basis x j) =
         if i = j then (1 : Real) else 0)
     (hgInv : gInv t x = identityInvMetric (Idx := Idx)) :
     nablaKRm04ReactionIntrinsic (I := I) S k basis gInv ric Tdot t x =
@@ -84,7 +83,7 @@ theorem nablaKRm04Reaction_orthoBasis_eq_compContract
     fun m => tensor0SComponent (I := I) resid (fun i => basis x i) m with hresidC
   rw [hgInv]
   rw [metricVariationContract_identityInvMetric (Idx := Idx) (ric t x) rmC rmC]
-  rw [inner0S_orthoBasis_eq_compContract (I := I) (S.base.metric t) (basis x) horth
+  rw [inner0S_orthoBasis_eq_compContract (I := I) (S.metric t) (basis x) horth
     resid (nablaKRm04Field (I := I) S t k x)]
   have hcombine :
       (∑ I0 : Fin (4 + k) → Idx, rmC I0 * covariantEndomorphismActionArray (ric t x) rmC I0) +
@@ -108,14 +107,13 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKReactionAt_eq
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (k : ℕ) (t : Real) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv ric : Idx → Idx → Real)
     (Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x)
     (horth : ∀ i j : Idx,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (hgInv : gInv = identityInvMetric (Idx := Idx)) :
     nablaKReactionAt (I := I) S k t x basis gInv ric Tdot =
@@ -145,7 +143,7 @@ theorem nablaKReactionAt_eq
     fun m => tensor0SComponent (I := I) resid (fun i => basis i) m with hresidC
   rw [hgInv]
   rw [metricVariationContract_identityInvMetric (Idx := Idx) ric rmC rmC]
-  rw [inner0S_orthoBasis_eq_compContract (I := I) (S.base.metric t) basis horth
+  rw [inner0S_orthoBasis_eq_compContract (I := I) (S.metric t) basis horth
     resid (nablaKRm04Field (I := I) S t k x)]
   have hcombine :
       (∑ I0 : Fin (4 + k) → Idx, rmC I0 * covariantEndomorphismActionArray ric rmC I0) +

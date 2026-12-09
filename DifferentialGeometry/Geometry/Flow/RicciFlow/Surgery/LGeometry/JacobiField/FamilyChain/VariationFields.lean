@@ -48,16 +48,15 @@ private theorem mfderiv_apply_congr_point {X N : Type*} [TopologicalSpace X]
 
 private theorem isLAdaptedAt_congr {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := ThreeModel) (M := X) D} {T : ℝ} {γ : ℝ → X}
+    {S : SolutionFamily (I := ThreeModel) (M := X)} {T : ℝ} {γ : ℝ → X}
     {P Q : ∀ s, TangentSpace ThreeModel (γ s)} {s : ℝ}
     (h : ∀ᶠ r in 𝓝 s, (P r : ThreeSpace) = Q r) (hP : IsLAdaptedAt S T γ P s) :
     IsLAdaptedAt S T γ Q s := by
   have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel)
-    (S.base.metric (T - s ^ 2)) Q P (Filter.EventuallyEq.refl _ _) (h.mono fun r hr => hr.symm)
+    (S.metric (T - s ^ 2)) Q P (Filter.EventuallyEq.refl _ _) (h.mono fun r hr => hr.symm)
   unfold IsLAdaptedAt at hP ⊢
-  rw [show covDerivAlong (I := ThreeModel) (S.base.metric (T - s ^ 2)) γ Q s =
-    covDerivAlong (I := ThreeModel) (S.base.metric (T - s ^ 2)) γ P s from hc, hP,
+  rw [show covDerivAlong (I := ThreeModel) (S.metric (T - s ^ 2)) γ Q s =
+    covDerivAlong (I := ThreeModel) (S.metric (T - s ^ 2)) γ P s from hc, hP,
     show P s = Q s from h.self_of_nhds]
 
 variable {H : ObservedHistory.{u}} {first last fst : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -218,7 +217,7 @@ private theorem mfderiv_covDerivAlong_jacobiField {k : ℕ} (hk : k < ch.n)
     (hr : r ∈ Ioo (H.regularizedStageStart T (ch.W k).a j.val)
       (H.regularizedStageEnd T (ch.W k).b j.val)) (hone : ∀ᶠ s in 𝓝 r, ch.bump k s = 1) :
     (mfderiv ThreeModel ThreeModel ((ch.W k).f j) (ch.γ k r)
-        (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - r ^ 2)) (ch.γ k)
+        (covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - r ^ 2)) (ch.γ k)
           (ch.jacobiField i k) r) : ThreeSpace) =
       covDerivAlong (I := ThreeModel) (H.stageMetric j.val (T - r ^ 2))
         (fun s => H.historyLCurveMap hle T w p Z₀ ⟨j.val,
@@ -231,7 +230,7 @@ private theorem mfderiv_covDerivAlong_jacobiField {k : ℕ} (hk : k < ch.n)
       (H.stageMetric j.val (T - r ^ 2)).inner ((ch.W k).f j x)
         (mfderiv ThreeModel ThreeModel ((ch.W k).f j) x a)
         (mfderiv ThreeModel ThreeModel ((ch.W k).f j) x b) =
-      ((ch.W k).S.base.metric (T - r ^ 2)).inner x a b := by
+      ((ch.W k).S.metric (T - r ^ 2)).inner x a b := by
     intro x a b
     rw [(ch.W k).metric j r hr, localPullMetric_inner]
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (ch.γ k) r :=
@@ -257,10 +256,10 @@ theorem isGlued_covDerivField_jacobiField (i : Fin (Module.finrank ℝ ThreeSpac
   obtain ⟨hK, hK', h0, hone, hone'⟩ := ch.node_facts hk
   have hk' : k < ch.n := Nat.lt_of_succ_lt hk
   change (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom hk')) (ch.γ k (ch.c (k + 1)))
-      (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - ch.c (k + 1) ^ 2)) (ch.γ k)
+      (covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - ch.c (k + 1) ^ 2)) (ch.γ k)
         (ch.jacobiField i k) (ch.c (k + 1))) : ThreeSpace) =
     mfderiv ThreeModel ThreeModel ((ch.W (k + 1)).f (ch.top hk)) (ch.γ (k + 1) (ch.c (k + 1)))
-      (covDerivAlong (I := ThreeModel) ((ch.W (k + 1)).S.base.metric (T - ch.c (k + 1) ^ 2))
+      (covDerivAlong (I := ThreeModel) ((ch.W (k + 1)).S.metric (T - ch.c (k + 1) ^ 2))
         (ch.γ (k + 1)) (ch.jacobiField i (k + 1)) (ch.c (k + 1)))
   rw [ch.mfderiv_covDerivAlong_jacobiField hk' (ch.bottom hk') i hK h0 (ch.node k hk).1 hone,
     ch.mfderiv_covDerivAlong_jacobiField hk (ch.top hk) i hK' h0 (ch.node k hk).2 hone']
@@ -289,7 +288,7 @@ private theorem exists_adaptedFrame_aux (hn : 0 < ch.n) : ∀ d, d < ch.n →
             TangentBundle ThreeModel (ch.W k).X)) Ω ∧
         IsLAdapted (ch.W k).S T (ch.γ k) (P l k) Ω) ∧
       (∀ l k (hk : k + 1 < ch.n), ch.n - 1 - d ≤ k → ch.toLWindowChain.GluedAt (P l) hk) ∧
-      ∀ l l', ((ch.W (ch.n - 1)).S.base.metric (T - ch.c ch.n ^ 2)).inner
+      ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - ch.c ch.n ^ 2)).inner
         (ch.γ (ch.n - 1) (ch.c ch.n)) (P l (ch.n - 1) (ch.c ch.n))
           (P l' (ch.n - 1) (ch.c ch.n)) = if l = l' then 1 else 0 := by
   classical
@@ -300,7 +299,7 @@ private theorem exists_adaptedFrame_aux (hn : 0 < ch.n) : ∀ d, d < ch.n →
     have hk : ch.n - 1 < ch.n := Nat.sub_lt hn one_pos
     have hb : ch.c (ch.n - 1 + 1) = ch.c ch.n := by rw [Nat.sub_add_cancel hn]
     obtain ⟨basis, hbasis⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := ThreeModel) ((ch.W (ch.n - 1)).S.base.metric (T - ch.c ch.n ^ 2))
+      (I := ThreeModel) ((ch.W (ch.n - 1)).S.metric (T - ch.c ch.n ^ 2))
       (ch.γ (ch.n - 1) (ch.c ch.n))
     have hex := fun l : Fin (Module.finrank ℝ ThreeSpace) => ch.exists_adapted_piece hk hb
       (basis l)
@@ -361,7 +360,7 @@ theorem exists_adaptedFrame (hn : 0 < ch.n) :
             TangentBundle ThreeModel (ch.W k).X)) ∧
         ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧ IsLAdapted (ch.W k).S T (ch.γ k) (P l k) (Ioo a b)) ∧
       (∀ l, ch.toLWindowChain.IsGlued (P l)) ∧
-      ∀ l l', ((ch.W (ch.n - 1)).S.base.metric (T - ch.c ch.n ^ 2)).inner
+      ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - ch.c ch.n ^ 2)).inner
         (ch.γ (ch.n - 1) (ch.c ch.n)) (P l (ch.n - 1) (ch.c ch.n))
           (P l' (ch.n - 1) (ch.c ch.n)) = if l = l' then 1 else 0 := by
   classical

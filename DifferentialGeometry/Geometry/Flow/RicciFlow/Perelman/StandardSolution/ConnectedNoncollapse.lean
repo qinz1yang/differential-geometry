@@ -181,19 +181,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_connected
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (time : RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) (time : ℝ) ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) (time : ℝ) ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hbounded : ∃ Q : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q)
     (hinit : ∀ z : M,
-      Real.sqrt (normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z)) ≤ K)
+      Real.sqrt (normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z)) ≤ K)
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0)
+      intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
         (hcomplete 0 ⟨le_rfl, hT.le⟩) p)
     (B : FlowMetricBall S time)
     (hballSlab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
@@ -223,28 +223,28 @@ theorem fixed_terminal_ball_noncollapsed_connected
   have hballReg : Ioc (T - r ^ 2) T ⊆ D.regular :=
     fun _ ht ↦ hregular ⟨hleft.trans_lt ht.1, ht.2⟩
   have hballComplete : ∀ t ∈ Icc (T - r ^ 2) T,
-      RiemannianMetricComplete (I := I) (S.base.metric t) :=
+      RiemannianMetricComplete (I := I) (S.metric t) :=
     fun t ht ↦ hcomplete t (hballTimes ht)
   have hgT := hcomplete T ⟨hT.le, le_rfl⟩
   have hg0 := hcomplete 0 ⟨le_rfl, hT.le⟩
   obtain ⟨Q, hQ⟩ := hbounded
   have hqual : ∃ Q' : ℝ, 0 ≤ Q' ∧ ∀ t ∈ Icc (T - r ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q' :=
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q' :=
     ⟨max Q 0, le_max_right _ _, fun t ht z ↦ (hQ t (hballTimes ht) z).trans (le_max_left _ _)⟩
   have hRmQual : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ Q' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q' := by
+        normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q' := by
     intro sigma _hsigma hslab
     exact ⟨Q, fun t ht z ↦ hQ t
       ⟨hnonneg (D.regular_subset (hslab ht)), ht.2⟩ z⟩
-  have hcontain : ∀ Z : E, Z ∈ lInjDomain S T B.center tau →
-      Real.sqrt ((S.base.metric T).inner B.center Z Z) ≤ 1 / (10 * Real.sqrt eps) →
-      ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), lRegularizedCurve S T B.center Z s ∈ B.set := by
+  have hcontain : ∀ Z : E, Z ∈ lInjDomain S D T B.center tau →
+      Real.sqrt ((S.metric T).inner B.center Z Z) ≤ 1 / (10 * Real.sqrt eps) →
+      ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), lRegularizedCurve S D T B.center Z s ∈ B.set := by
     intro Z hZ hnorm s hs
     have hloc := lRegCurve_mem_terminal_third_ball_of_fixed_rm S hS B
       hballSlab hballReg hRm hballComplete hqual eps heps hepsLoc Z hnorm hZ s hs
-    change riemannianEDistOf (I := I) (S.base.metric T) B.center
-      (lRegularizedCurve S T B.center Z s) < ENNReal.ofReal r
+    change riemannianEDistOf (I := I) (S.metric T) B.center
+      (lRegularizedCurve S D T B.center Z s) < ENNReal.ofReal r
     exact hloc.2.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hr] : r / 3 ≤ r))
   have hinitial : ENNReal.ofReal nu ≤ DifferentialGeometry.RicciFlow.redVolume S T B.center T :=
     initial_reducedVolume_lower_connected H K c hH hK hc S hS T hT hTH

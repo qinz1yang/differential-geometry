@@ -28,15 +28,15 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (alpha i))
     (s : Fin (n + 2) → ℝ) (hs : StrictMono s) (ha : 0 < s 0)
     (lo hi : Fin (n + 1) → ℝ)
     (hlo : ∀ i, lo i < s i.castSucc) (hhi : ∀ i, s i.succ < hi i)
     (hreg : ∀ i, ∀ r ∈ Ioo (lo i) (hi i), T - r ^ 2 ∈ (D i).regular)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Icc (s i.castSucc) (s i.succ)))
     (F : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hsource : ∀ i, alpha i.castSucc (s i.castSucc.succ) ∈ (F i).source)
@@ -44,8 +44,8 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
       F i (alpha i.castSucc (s i.castSucc.succ)) = alpha i.succ (s i.succ.castSucc))
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (F i).source →
       ∀ X Y : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2)).inner x X Y =
-        ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2)).inner (F i x)
+      ((S i.castSucc).metric (T - (s i.castSucc.succ) ^ 2)).inner x X Y =
+        ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2)).inner (F i x)
           (mfderiv I I (F i : M i.castSucc → M i.succ) x X)
           (mfderiv I I (F i : M i.castSucc → M i.succ) x Y))
     (hvelocity : ∀ i : Fin n,
@@ -62,7 +62,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
       (Omega : Fin (n + 1) → Set ℝ)
       (Bframe : (Fin (Module.finrank ℝ E) → ℝ) ≃L[ℝ] E)
       (f : (i : Fin (n + 1)) → (Fin (Module.finrank ℝ E) → ℝ) × ℝ → M i),
-      (∀ k l, ((S (Fin.last n)).base.metric (T - v ^ 2)).inner
+      (∀ k l, ((S (Fin.last n)).metric (T - v ^ 2)).inner
         (alpha (Fin.last n) v) (terminalBasis k) (terminalBasis l) = if k = l then 1 else 0) ∧
       (∀ z, Bframe z = (∑ k, z k • terminalBasis k : E)) ∧
       (∀ i, IsOpen (Omega i) ∧ Icc (s i.castSucc) (s i.succ) ⊆ Omega i ∧
@@ -77,7 +77,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
           (Pframe i.castSucc k (s i.castSucc.succ)) : E) =
             Pframe i.succ k (s i.succ.castSucc)) ∧
       (∀ i r, r ∈ Icc (s i.castSucc) (s i.succ) → ∀ k l,
-        ((S i).base.metric (T - r ^ 2)).inner (alpha i r)
+        ((S i).metric (T - r ^ 2)).inner (alpha i r)
           (Pframe i k r) (Pframe i l r) = if k = l then 1 else 0) ∧
       (∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (alpha i))
         (Icc (s i.castSucc) (s i.succ))) ∧
@@ -112,10 +112,10 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
       (∀ z i, f i.castSucc (z, s i.castSucc.succ) ∈ (F i).source ∧
         F i (f i.castSucc (z, s i.castSucc.succ)) = f i.succ (z, s i.succ.castSucc)) ∧
       ((fun z => f (Fin.last n) (z, v)) =ᶠ[𝓝 (0 : Fin (Module.finrank ℝ E) → ℝ)]
-        (fun z => expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2))
+        (fun z => expMap (I := I) ((S (Fin.last n)).metric (T - v ^ 2))
           (alpha (Fin.last n) v)
           (show TangentSpace I (alpha (Fin.last n) v) from Bframe z))) ∧
-      (∀ k l, ((S (Fin.last n)).base.metric (T - v ^ 2)).inner
+      (∀ k l, ((S (Fin.last n)).metric (T - v ^ 2)).inner
         (alpha (Fin.last n) v)
         (show TangentSpace I (alpha (Fin.last n) v) from Bframe (Pi.single k 1))
         (show TangentSpace I (alpha (Fin.last n) v) from Bframe (Pi.single l 1)) =
@@ -128,16 +128,16 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
         (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
           (alpha i.succ (s i.succ.castSucc)) := by
     have h := metricScalarAt_eq_of_partialDiffeomorph_inner
-      ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
-      ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
+      ((S i.castSucc).metric (T - (s i.castSucc.succ) ^ 2))
+      ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2))
       (F i) ⟨(F i).source, (F i).open_source⟩ (fun _ hx => hx)
       (hmetric i) (hsource i)
     calc
       (S i.castSucc).scalar (T - (s i.castSucc.succ) ^ 2)
           (alpha i.castSucc (s i.castSucc.succ)) =
-          metricScalarAt ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
+          metricScalarAt ((S i.castSucc).metric (T - (s i.castSucc.succ) ^ 2))
             (alpha i.castSucc (s i.castSucc.succ)) := rfl
-      _ = metricScalarAt ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
+      _ = metricScalarAt ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2))
             (F i (alpha i.castSucc (s i.castSucc.succ))) := h
       _ = (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
             (alpha i.succ (s i.succ.castSucc)) := by
@@ -150,11 +150,11 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     rw [hmetric i _ (hsource i), hvelocity i, hpoint i, hscalar i]
     rfl
   obtain ⟨V, hV⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I)
-    ((S (Fin.last n)).base.metric (T - (s (Fin.last (n + 1))) ^ 2))
+    ((S (Fin.last n)).metric (T - (s (Fin.last (n + 1))) ^ 2))
     (alpha (Fin.last n) (s (Fin.last (n + 1))))
   change Module.Basis (Fin (Module.finrank ℝ E)) ℝ E at V
   change ∀ k l : Fin (Module.finrank ℝ E),
-    ((S (Fin.last n)).base.metric (T - (s (Fin.last (n + 1))) ^ 2)).inner
+    ((S (Fin.last n)).metric (T - (s (Fin.last (n + 1))) ^ 2)).inner
       (alpha (Fin.last n) (s (Fin.last (n + 1)))) (V k) (V l) =
         if k = l then 1 else 0 at hV
   exact
@@ -173,15 +173,15 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
       ((F i).isLocalDiffeomorphAt I I ∞ (hsource i)).mfderivToContinuousLinearEquiv
         (by simp) |>.toLinearEquiv
     have hPhi (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
           (Phi i X) (Phi i Y) =
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
+        ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner
           (alpha i.castSucc (b i.castSucc)) X Y := by
-      change ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+      change ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y) = _
       have heq := congrArg (fun p : M i.succ =>
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner p
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner p
           (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
           (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y))
         (hpoint i)
@@ -260,7 +260,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
         hindexInt hscalar hlag
     have hendB :
         (fun z => f (Fin.last n) (z, v)) =ᶠ[𝓝 (0 : Fin (Module.finrank ℝ E) → ℝ)]
-          (fun z => expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2))
+          (fun z => expMap (I := I) ((S (Fin.last n)).metric (T - v ^ 2))
             (alpha (Fin.last n) v)
             (show TangentSpace I (alpha (Fin.last n) v) from Bframe z)) := by
       filter_upwards [hend] with z hz
@@ -273,7 +273,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
         intro k _
         exact congrArg (fun w : TangentSpace I (alpha (Fin.last n) v) => z k • w) (hEnd k)
       exact hz.trans (congrArg
-        (expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2)) (alpha (Fin.last n) v))
+        (expMap (I := I) ((S (Fin.last n)).metric (T - v ^ 2)) (alpha (Fin.last n) v))
         hvector)
     ⟨V, P, Omega, Bframe, f, hV, hBsum, hOmega, hP, hAdapt, hEnd,
       hframe, hON, (fun i => (hcoeff i).1), (fun i => (hcoeff i).2),

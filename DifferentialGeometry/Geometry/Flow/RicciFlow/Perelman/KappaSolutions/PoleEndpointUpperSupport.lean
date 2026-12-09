@@ -66,16 +66,16 @@ theorem exists_uniform_lRegularizedGeodesic_interval_variation_norm_bounds :
       {I : ModelWithCorners ℝ E H} [I.Boundaryless]
       {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval},
-      ∀ (S : SolutionOn (I := I) (M := M) D),
-      IsSolutionOn (I := I) S → ∀ (g : SmoothRiemannianMetric I M) (T : ℝ)
+      ∀ (S : SolutionFamily (I := I) (M := M)),
+      IsSolutionOn (I := I) S D → ∀ (g : SmoothRiemannianMetric I M) (T : ℝ)
       (alpha beta : ℝ → M) (c b : ℝ), 0 < c → c < b →
-      IsLRegularizedGeodesicOn S T alpha (Ioc 0 b) →
+      IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b) →
       IsGeodesicAt (I := I) g beta 0 →
       beta 0 = alpha b →
       ∃ f : ℝ → ℝ → M,
         IsSmoothVariation (I := I) f ∧
         EqOn (f 0) alpha (Icc c b) ∧
-        IsLRegularizedGeodesicOn S T (f 0) (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T (f 0) (Icc c b) ∧
         (∀ u, f u =ᶠ[𝓝 c] alpha) ∧
         (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
         lVelocity (I := I) (f 0) b = lVelocity (I := I) alpha b ∧
@@ -138,16 +138,16 @@ theorem exists_uniform_lRegularizedGeodesic_interval_variation_norm_bounds :
     exact hgammaVel
 
 theorem exists_lRegularizedGeodesic_interval_variation_norm_bounds :
-    ∃ C : ℝ, 0 < C ∧ ∀ (S : SolutionOn (I := I) (M := M) D),
-      IsSolutionOn (I := I) S → ∀ (g : SmoothRiemannianMetric I M) (T : ℝ)
+    ∃ C : ℝ, 0 < C ∧ ∀ (S : SolutionFamily (I := I) (M := M)),
+      IsSolutionOn (I := I) S D → ∀ (g : SmoothRiemannianMetric I M) (T : ℝ)
       (alpha beta : ℝ → M) (c b : ℝ), 0 < c → c < b →
-      IsLRegularizedGeodesicOn S T alpha (Ioc 0 b) →
+      IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b) →
       IsGeodesicAt (I := I) g beta 0 →
       beta 0 = alpha b →
       ∃ f : ℝ → ℝ → M,
         IsSmoothVariation (I := I) f ∧
         EqOn (f 0) alpha (Icc c b) ∧
-        IsLRegularizedGeodesicOn S T (f 0) (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T (f 0) (Icc c b) ∧
         (∀ u, f u =ᶠ[𝓝 c] alpha) ∧
         (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta ∧
         lVelocity (I := I) (f 0) b = lVelocity (I := I) alpha b ∧
@@ -219,7 +219,7 @@ private theorem lRegularizedSpeedSq_le_six_action_div_on_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {c s b : ℝ} (hc : 0 < c) (hcs : c ≤ s) (hsb : s ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
     lRegularizedSpeedSq F.S 0 alpha s ≤
       6 * lRegularizedAction F.S 0 alpha 0 b / c := by
   have hs : 0 < s := hc.trans_le hcs
@@ -263,7 +263,7 @@ private theorem lRegularizedSpeedSq_le_twenty_four_mul_redLength_on_half_tail_of
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau) :
     lRegularizedSpeedSq F.S 0 alpha s ≤
@@ -305,12 +305,12 @@ private theorem lVelocity_norm_le_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s mu A : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hmu : 0 ≤ mu)
     (hmetric : ∀ v : TangentSpace I (alpha s),
-      g.inner (alpha s) v v ≤ mu * (F.S.base.metric (-s ^ 2)).inner (alpha s) v v)
+      g.inner (alpha s) v v ≤ mu * (F.S.metric (-s ^ 2)).inner (alpha s) v v)
     (hA : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
     Real.sqrt (g.inner (alpha s) (lVelocity (I := I) alpha s)
       (lVelocity (I := I) alpha s)) ≤ Real.sqrt mu * Real.sqrt (24 * A) := by
@@ -333,20 +333,20 @@ theorem lVelocity_terminal_norm_le_on_half_tail_of_ancient
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (p : F.M) {tau s A : ℝ} (htau : 0 < tau)
     (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)))
     (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
       lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
     (hA : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
-    Real.sqrt ((F.S.base.metric 0).inner (alpha s) (lVelocity (I := I) alpha s)
+    Real.sqrt ((F.S.metric 0).inner (alpha s) (lVelocity (I := I) alpha s)
       (lVelocity (I := I) alpha s)) ≤ Real.sqrt (24 * A) := by
   have hmetric : ∀ v : TangentSpace I (alpha s),
-      (F.S.base.metric 0).inner (alpha s) v v ≤
-        1 * (F.S.base.metric (-s ^ 2)).inner (alpha s) v v := by
+      (F.S.metric 0).inner (alpha s) v v ≤
+        1 * (F.S.metric (-s ^ 2)).inner (alpha s) v v := by
     intro v
     simpa only [one_mul] using ancientModel_metric_zero_le F hF
       (neg_nonpos.mpr (sq_nonneg s)) (alpha s) v
   simpa only [Real.sqrt_one, one_mul] using
-    lVelocity_norm_le_on_half_tail_of_ancient F hF (F.S.base.metric 0)
+    lVelocity_norm_le_on_half_tail_of_ancient F hF (F.S.metric 0)
       alpha halpha p htau hs hgeo hcost (by norm_num : (0 : ℝ) ≤ 1) hmetric hA
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -391,13 +391,13 @@ private theorem exists_uniform_redLength_upper_support_norm_bounds_of_ancient :
       ∃ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
         alpha 0 = p ∧ alpha (Real.sqrt tau) = beta 0 ∧
-        IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+        IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
         lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
           lCost F.S 0 p (alpha (Real.sqrt tau)) tau ∧
         ∃ f : ℝ → ℝ → F.M,
           IsSmoothVariation (I := I) f ∧
           EqOn (f 0) alpha (Icc c (Real.sqrt tau)) ∧
-          IsLRegularizedGeodesicOn F.S 0 (f 0) (Icc c (Real.sqrt tau)) ∧
+          IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 (f 0) (Icc c (Real.sqrt tau)) ∧
           (∀ r, f r =ᶠ[𝓝 c] alpha) ∧
           (fun r ↦ f r (Real.sqrt tau)) =ᶠ[𝓝 (0 : ℝ)] beta ∧
           lVelocity (I := I) (f 0) (Real.sqrt tau) =
@@ -421,8 +421,8 @@ private theorem exists_uniform_redLength_upper_support_norm_bounds_of_ancient :
           (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
           HasDerivAt (fun r ↦ deriv phi r)
             (lRegularizedIndex F.S 0 (f 0) Y Y c (Real.sqrt tau) / Real.sqrt tau +
-              (F.S.base.metric (-tau)).inner (beta 0)
-                (covDerivAlong (F.S.base.metric (-tau)) beta
+              (F.S.metric (-tau)).inner (beta 0)
+                (covDerivAlong (F.S.metric (-tau)) beta
                   (fun r ↦ lVelocity (I := I) beta r) 0)
                 (lVelocity (I := I) (f 0) (Real.sqrt tau)) / (2 * Real.sqrt tau)) 0 := by
   obtain ⟨C, hC, hproducer⟩ :=
@@ -443,7 +443,7 @@ private theorem exists_uniform_redLength_upper_support_norm_bounds_of_ancient :
       neg_nonpos.mpr (sq_nonneg s)
   obtain ⟨B, hB⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   have hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 - (Real.sqrt tau) ^ 2) 0, ∀ y : F.M,
-      Tensor0SBundle.normSq0S (I := I) (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ B := by
+      Tensor0SBundle.normSq0S (I := I) (F.S.metric t) y 4 (F.S.rm04 t y) ≤ B := by
     refine ⟨B, fun t ht y ↦ hB t ?_ y⟩
     simpa only [ancientTimeInterval_carrier, mem_Iic] using ht.2
   have hmin : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
@@ -472,13 +472,13 @@ theorem exists_redLength_upper_support_norm_bounds_of_ancient
       ∃ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
         alpha 0 = p ∧ alpha (Real.sqrt tau) = beta 0 ∧
-        IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+        IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
         lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
           lCost F.S 0 p (alpha (Real.sqrt tau)) tau ∧
         ∃ f : ℝ → ℝ → F.M,
           IsSmoothVariation (I := I) f ∧
           EqOn (f 0) alpha (Icc c (Real.sqrt tau)) ∧
-          IsLRegularizedGeodesicOn F.S 0 (f 0) (Icc c (Real.sqrt tau)) ∧
+          IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 (f 0) (Icc c (Real.sqrt tau)) ∧
           (∀ r, f r =ᶠ[𝓝 c] alpha) ∧
           (fun r ↦ f r (Real.sqrt tau)) =ᶠ[𝓝 (0 : ℝ)] beta ∧
           lVelocity (I := I) (f 0) (Real.sqrt tau) =
@@ -502,8 +502,8 @@ theorem exists_redLength_upper_support_norm_bounds_of_ancient
           (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
           HasDerivAt (fun r ↦ deriv phi r)
             (lRegularizedIndex F.S 0 (f 0) Y Y c (Real.sqrt tau) / Real.sqrt tau +
-              (F.S.base.metric (-tau)).inner (beta 0)
-                (covDerivAlong (F.S.base.metric (-tau)) beta
+              (F.S.metric (-tau)).inner (beta 0)
+                (covDerivAlong (F.S.metric (-tau)) beta
                   (fun r ↦ lVelocity (I := I) beta r) 0)
                 (lVelocity (I := I) (f 0) (Real.sqrt tau)) / (2 * Real.sqrt tau)) 0 := by
   obtain ⟨C, hC, hproducer⟩ :=
@@ -555,38 +555,38 @@ private theorem exists_uniform_redLength_upper_support_second_derivative_bound_o
       ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
     ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
       alpha (Real.sqrt tau) = y →
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
       alpha '' Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau) ⊆ L) →
     ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+      g.inner x z z ≤ μ * (F.S.metric (0 - s ^ 2)).inner x z z) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+      (F.S.metric (0 - s ^ 2)).inner x z z ≤
         Λ * g.inner x z z) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
       ∀ x ∈ L, ∀ u w : TangentSpace I x,
       Real.sqrt (g.inner x
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)) ≤
         A * Real.sqrt (g.inner x u u) *
           Real.sqrt (g.inner x w w)) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
-        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 4
+        (F.S.rm04 (0 - s ^ 2) x)) ≤ K₀) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
-        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
-          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.metric (0 - s ^ 2)))
           (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
     ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.connection (0 - s ^ 2))
           (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
     ∀ beta : ℝ → F.M,
       IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
@@ -726,38 +726,38 @@ private theorem exists_uniform_redLength_upper_support_second_derivative_bound_o
       ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
     ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
       alpha (Real.sqrt tau) = y →
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
       alpha '' Icc (Real.sqrt tau / 2) (Real.sqrt tau) ⊆ L) →
     ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+      g.inner x z z ≤ μ * (F.S.metric (0 - s ^ 2)).inner x z z) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+      (F.S.metric (0 - s ^ 2)).inner x z z ≤
         Λ * g.inner x z z) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ u w : TangentSpace I x,
       Real.sqrt (g.inner x
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)) ≤
         A * Real.sqrt (g.inner x u u) *
           Real.sqrt (g.inner x w w)) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
-        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 4
+        (F.S.rm04 (0 - s ^ 2) x)) ≤ K₀) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
-        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
-          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.metric (0 - s ^ 2)))
           (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.connection (0 - s ^ 2))
           (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
     ∀ beta : ℝ → F.M,
       IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
@@ -789,38 +789,38 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_of_refere
       ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
     ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
       alpha (Real.sqrt tau) = y →
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
       alpha '' Icc (Real.sqrt tau / 2) (Real.sqrt tau) ⊆ L) →
     ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+      g.inner x z z ≤ μ * (F.S.metric (0 - s ^ 2)).inner x z z) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ z : TangentSpace I x,
-      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+      (F.S.metric (0 - s ^ 2)).inner x z z ≤
         Λ * g.inner x z z) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
       ∀ x ∈ L, ∀ u w : TangentSpace I x,
       Real.sqrt (g.inner x
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)
-        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+        (CovariantDerivative.difference (metricCov (F.S.metric (0 - s ^ 2)))
           (metricCov g) x u w)) ≤
         A * Real.sqrt (g.inner x u u) *
           Real.sqrt (g.inner x w w)) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
-        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 4
+        (F.S.rm04 (0 - s ^ 2) x)) ≤ K₀) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
-        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
-          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.metric (0 - s ^ 2)))
           (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
     ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
-      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+      Real.sqrt (normSq0S (F.S.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.connection (0 - s ^ 2))
           (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
     ∀ beta : ℝ → F.M,
       IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
@@ -880,32 +880,30 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem times q hs
 omit [I.Boundaryless] in
 private theorem source_index_bounds_of_metric_eq
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (S₂ : SolutionOn (I := I) (M := M) D₂) (s t : ℝ)
-    (heq : S₁.base.metric s = S₂.base.metric t) (x : M) {K C N : ℝ}
+    (S₁ : SolutionFamily (I := I) (M := M))
+    (S₂ : SolutionFamily (I := I) (M := M)) (s t : ℝ)
+    (heq : S₁.metric s = S₂.metric t) (x : M) {K C N : ℝ}
     (h :
-      Real.sqrt (Tensor0SBundle.normSq0S (S₁.base.metric s) x 4
-        (S₁.base.rm04 s x)) ≤ K ∧
-      Real.sqrt (Tensor0SBundle.normSq0S (S₁.base.metric s) x 2
-        (DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S₁.base.connection s)
-          (metricCov_smooth (I := I) (S₁.base.metric s))
+      Real.sqrt (Tensor0SBundle.normSq0S (S₁.metric s) x 4
+        (S₁.rm04 s x)) ≤ K ∧
+      Real.sqrt (Tensor0SBundle.normSq0S (S₁.metric s) x 2
+        (DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S₁.connection s)
+          (metricCov_smooth (I := I) (S₁.metric s))
           (S₁.scalar s) (scalarSmoothOfSolution S₁ s) x)) ≤ C ∧
-      Real.sqrt (Tensor0SBundle.normSq0S (S₁.base.metric s) x 3
-        (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S₁.base.connection s)
+      Real.sqrt (Tensor0SBundle.normSq0S (S₁.metric s) x 3
+        (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S₁.connection s)
           (S₁.ricci s) x)) ≤ N) :
-    Real.sqrt (Tensor0SBundle.normSq0S (S₂.base.metric t) x 4
-      (S₂.base.rm04 t x)) ≤ K ∧
-    Real.sqrt (Tensor0SBundle.normSq0S (S₂.base.metric t) x 2
-      (DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S₂.base.connection t)
-        (metricCov_smooth (I := I) (S₂.base.metric t))
+    Real.sqrt (Tensor0SBundle.normSq0S (S₂.metric t) x 4
+      (S₂.rm04 t x)) ≤ K ∧
+    Real.sqrt (Tensor0SBundle.normSq0S (S₂.metric t) x 2
+      (DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S₂.connection t)
+        (metricCov_smooth (I := I) (S₂.metric t))
         (S₂.scalar t) (scalarSmoothOfSolution S₂ t) x)) ≤ C ∧
-    Real.sqrt (Tensor0SBundle.normSq0S (S₂.base.metric t) x 3
-      (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S₂.base.connection t)
+    Real.sqrt (Tensor0SBundle.normSq0S (S₂.metric t) x 3
+      (Tensor0SBundle.totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S₂.connection t)
         (S₂.ricci t) x)) ≤ N := by
-  dsimp only [SolutionFamily.rm04, SolutionFamily.connection, SolutionOn.scalar,
-    SolutionFamily.scalar, SolutionOn.ricci, SolutionFamily.ricci] at h ⊢
-  have hscalar : S₁.base.scalar s = S₂.base.scalar t := by
+  dsimp only [SolutionFamily.rm04, SolutionFamily.connection, SolutionFamily.scalar, SolutionFamily.ricci, SolutionFamily.ricci] at h ⊢
+  have hscalar : S₁.scalar s = S₂.scalar t := by
     funext y
     exact congrArg (fun g : SmoothRiemannianMetric I M => metricScalarAt g y) heq
   rw [heq] at h
@@ -925,17 +923,17 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
     (p : F.M) {J K : Set P.M} (hK : IsCompact K) (hJK : J ⊆ K)
     {B W : ℝ}
     (hcost : ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J,
-      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
         (Φ.map (co.φ k) y) tau ≤ W)
     (hcapture : ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J, ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2 _
-        ((U).term (phi (co.φ k))).S 0 alpha (Ioc 0 (Real.sqrt tau)) →
+      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2
+        ((U).term (phi (co.φ k))).S (U).D 0 alpha (Ioc 0 (Real.sqrt tau)) →
       alpha 0 = p → alpha (Real.sqrt tau) = Φ.map (co.φ k) y →
-      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 alpha 0 (Real.sqrt tau) =
-        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p (Φ.map (co.φ k) y) tau →
       alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
         (Real.sqrt tau) ⊆ Φ.map (co.φ k) '' K) :
@@ -944,10 +942,10 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
       Real.sqrt (R.inner (beta 0)
         (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0)) ≤ B →
       ∃ ψ : ℝ → ℝ, ContDiff ℝ 2 ψ ∧
-        ψ 0 = @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        ψ 0 = @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) (beta 0)) tau ∧
-        (fun r ↦ @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        (fun r ↦ @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) (beta r)) tau) ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧
         deriv (deriv ψ) 0 ≤ D := by
@@ -1000,34 +998,34 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
       1 - s ^ 2 ∈ Icc (1 - T) (-(δ - 1) / 2) :=
     Real.one_sub_sq_mem_Icc_of_mem_tail hδ htau hs
   have hshift (s : ℝ) :
-      ((Y).term (phi (co.φ k))).S.base.metric (1 - s ^ 2) =
-        ((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2) := by
+      ((Y).term (phi (co.φ k))).S.metric (1 - s ^ 2) =
+        ((U).term (phi (co.φ k))).S.metric (0 - s ^ 2) := by
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
     congr 1
     ring
   have hcaptureMap : ∀ z ∈ Φ.map (co.φ k) '' J,
       ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2 _
-        ((U).term (phi (co.φ k))).S 0 alpha (Ioc 0 (Real.sqrt tau)) →
+      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2
+        ((U).term (phi (co.φ k))).S (U).D 0 alpha (Ioc 0 (Real.sqrt tau)) →
       alpha 0 = p → alpha (Real.sqrt tau) = z →
-      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 alpha 0 (Real.sqrt tau) =
-        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p z tau →
       alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
         (Real.sqrt tau) ⊆ Φ.map (co.φ k) '' K := by
     rintro z ⟨y, hy, rfl⟩ alpha halpha hgeo hstart hend hact
     exact hcapture k hk₄ tau htau y hy alpha halpha hgeo hstart hend hact
   have hcostMap : ∀ z ∈ Φ.map (co.φ k) '' J,
-      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p z tau ≤ W := by
     rintro z ⟨y, hy, rfl⟩
     exact hcost k hk₃ tau htau y hy
   have hreference : ∀ s ∈ Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
       (Real.sqrt tau), ∀ x ∈ Φ.map (co.φ k) '' K,
       ∀ z : TangentSpace I x,
-      h.inner x z z ≤ Λ * (((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2)).inner x z z := by
+      h.inner x z z ≤ Λ * (((U).term (phi (co.φ k))).S.metric (0 - s ^ 2)).inner x z z := by
     intro s hs x hx z
     have hlower := ((hmetric (1 - s ^ 2) (hclock s hs)).2 x hx z).1
     rw [hshift s] at hlower
@@ -1038,7 +1036,7 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
   have hupper : ∀ s ∈ Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
       (Real.sqrt tau), ∀ x ∈ Φ.map (co.φ k) '' K,
       ∀ z : TangentSpace I x,
-      (((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2)).inner x z z ≤ Λ * h.inner x z z := by
+      (((U).term (phi (co.φ k))).S.metric (0 - s ^ 2)).inner x z z ≤ Λ * h.inner x z z := by
     intro s hs x hx z
     have hh := ((hmetric (1 - s ^ 2) (hclock s hs)).2 x hx z).2
     rw [hshift s] at hh
@@ -1048,9 +1046,9 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
       ∀ u w : TangentSpace I x,
       Real.sqrt (h.inner x
         (CovariantDerivative.difference
-          (metricCov (((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2))) (metricCov h) x u w)
+          (metricCov (((U).term (phi (co.φ k))).S.metric (0 - s ^ 2))) (metricCov h) x u w)
         (CovariantDerivative.difference
-          (metricCov (((U).term (phi (co.φ k))).S.base.metric (0 - s ^ 2))) (metricCov h) x u w)) ≤
+          (metricCov (((U).term (phi (co.φ k))).S.metric (0 - s ^ 2))) (metricCov h) x u w)) ≤
         A * Real.sqrt (h.inner x u u) * Real.sqrt (h.inner x w w) := by
     rintro s hs x ⟨y, hy, rfl⟩ u w
     have hh := hconnection (1 - s ^ 2) (hclock s hs) y hy u w

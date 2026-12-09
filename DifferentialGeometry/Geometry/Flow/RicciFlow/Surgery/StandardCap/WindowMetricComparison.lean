@@ -25,14 +25,14 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
         {m : ℕ} {ζ : ℝ} (w : CanonicalStaticInsertionWitness d A hA D m ζ),
       ζ ≤ 1/2 → ∀ (J : RealTimeInterval) (θ : ℝ), θ ≤ τ →
       Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-      ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+      ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn S J → S.metric 0 = w.windowMetric →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < D →
         nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < D →
       ∀ v : TangentSpace ThreeModel x,
-        (1/4:ℝ)*StandardCap.metric.inner x.val v v ≤ (S.base.metric t).inner x v v ∧
-        (S.base.metric t).inner x v v ≤ 4*StandardCap.metric.inner x.val v v := by
+        (1/4:ℝ)*StandardCap.metric.inner x.val v v ≤ (S.metric t).inner x v v ∧
+        (S.metric t).inner x v v ≤ 4*StandardCap.metric.inner x.val v v := by
   let τ := Real.log 2/(18*Real.sqrt K+1)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hden : 0 < 18*Real.sqrt K+1 := by positivity
@@ -49,7 +49,7 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
   refine ⟨τ,hτ,?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ζ w hζ J θ hθτ hcar hreg
     S hS hzero hcurv t ht x hx v
-  have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ K := by
+  have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ K := by
     intro r hr
     simpa only [nablaKRm04NormSqIntrinsic,nablaKRm04Field_zero,Nat.add_zero] using hcurv r hr x hx
   have hb := metric_inner_exp_bounds_of_curvature_bound S hS hcar hreg x hsq ht
@@ -76,10 +76,10 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
     calc
       (1/4:ℝ)*StandardCap.metric.inner x.val v v =
           (1/2:ℝ)*((1/2:ℝ)*StandardCap.metric.inner x.val v v) := by ring
-      _ ≤ (S.base.metric t).inner x v v := hmul.trans hb.1
+      _ ≤ (S.metric t).inner x v v := hmul.trans hb.1
   · have hmul := mul_le_mul hplus hinit.2 (metric_inner_self_nonneg w.windowMetric x v) (by norm_num)
     calc
-      (S.base.metric t).inner x v v ≤ 2*((3/2:ℝ)*StandardCap.metric.inner x.val v v) := hb.2.trans hmul
+      (S.metric t).inner x v v ≤ 2*((3/2:ℝ)*StandardCap.metric.inner x.val v v) := hb.2.trans hmul
       _ = (3:ℝ)*StandardCap.metric.inner x.val v v := by ring
       _ ≤ 4*StandardCap.metric.inner x.val v v :=
         mul_le_mul_of_nonneg_right (by norm_num : (3:ℝ) ≤ 4) hn

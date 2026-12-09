@@ -78,8 +78,8 @@ private theorem solutionOn_closed_of_joint_gram
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) q).baseSet))
     (hpde : ∀ t ∈ Ioo a b, ∀ (q : M) (v w : TangentSpace I q),
       HasDerivAt (fun s => (g s).inner q v w) (-2 * ricciTensor (g t) q v w) t) :
-    IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le)) := by
+    IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) := by
   apply isSolutionOn_of_joint_metric (RealTimeInterval.closed a b hab.le)
     (uniqueDiffOn_Icc hab) g
     (metricCLMSection_jointContMDiffOn_of_chartGram_on g (Icc a b) hgram)
@@ -153,16 +153,15 @@ private theorem cylinder_limit_eq_shrinking_of_closed_solution
     ∀ t ∈ Icc 0 τ, t < 1 →
       Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv =
         shrinkingCylinderMetric (E := StandardCylinderIdentification.E3) t := by
-  let S₁ : SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closed 0 τ hτ.le) :=
-    { base := { metric := g } }
-  have hS₁ : IsSolutionOn S₁ := solutionOn_closed_of_joint_gram hτ g hgram hpde
-  let S₂c : SolutionOn (I := IC) (M := C)
-      (RealTimeInterval.closedOpen (-1) 1 (by norm_num)) :=
-    { base := { metric := shrinkingCylinderMetric (E := StandardCylinderIdentification.E3) } }
-  have hS₂c : IsSolutionOn S₂c := shrinkingCylinderMetric_isSolutionOn_interval
+  let S₁ : SolutionFamily (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) :=
+    { metric := g }
+  have hS₁ : IsSolutionOn S₁ (RealTimeInterval.closed 0 τ hτ.le) := solutionOn_closed_of_joint_gram hτ g hgram hpde
+  let S₂c : SolutionFamily (I := IC) (M := C) :=
+    { metric := shrinkingCylinderMetric (E := StandardCylinderIdentification.E3) }
+  have hS₂c : IsSolutionOn S₂c (RealTimeInterval.closedOpen (-1) 1 (by norm_num)) := shrinkingCylinderMetric_isSolutionOn_interval
     (E := StandardCylinderIdentification.E3) (by norm_num : (-1 : ℝ) < 1) le_rfl
   let S₂ := S₂c.pullback cylinderReferenceCopy.equiv.symm
-  have hS₂ : IsSolutionOn S₂ := hS₂c.pullback S₂c cylinderReferenceCopy.equiv.symm
+  have hS₂ : IsSolutionOn S₂ (RealTimeInterval.closedOpen (-1) 1 (by norm_num)) := hS₂c.pullback S₂c cylinderReferenceCopy.equiv.symm
   obtain ⟨R₁, hR₁, hRm₁⟩ := hcurv
   intro t ht ht1
   by_cases ht0 : t = 0
@@ -170,11 +169,11 @@ private theorem cylinder_limit_eq_shrinking_of_closed_solution
     rw [hzero, pullback_cylinderReferenceMetric, shrinkingCylinderMetric_zero]
   have htpos : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht0)
   obtain ⟨R₂, hR₂, hRm₂⟩ := shrinkingCylinder_curvature_bound ht1
-  have hcomplete₂ : RiemannianMetricComplete (S₂.base.metric (-1)) :=
+  have hcomplete₂ : RiemannianMetricComplete (S₂.metric (-1)) :=
     RiemannianMetricComplete.pullbackCross (shrinkingCylinderMetric (E := StandardCylinderIdentification.E3) (-1))
       cylinderReferenceCopy.equiv.symm
       (shrinkingCylinderMetric_complete (E := StandardCylinderIdentification.E3) (-1))
-  have heq : ∀ s ∈ Icc 0 t, S₁.base.metric s = S₂.base.metric s := by
+  have heq : ∀ s ∈ Icc 0 t, S₁.metric s = S₂.metric s := by
     refine forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_reference
       S₁ S₂ hS₁ hS₂ (a₀ := -1) (a := 0) (b := t) (by norm_num) htpos
       ?_ ?_ ?_ ?_ hcomplete₂ hR₁ hR₂ ?_ ?_ ?_

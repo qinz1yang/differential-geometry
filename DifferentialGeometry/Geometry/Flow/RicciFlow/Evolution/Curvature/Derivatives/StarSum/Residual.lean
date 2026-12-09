@@ -31,16 +31,16 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem e0Residual
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] :
-    StarSum2Cost (I := I) Idx S (t : Real) 0
+    StarSum2Cost (I := I) Idx S D (t : Real) 0
         (e0Field (I := I) S (t : Real))
         (rmResidualCost (Fintype.card Idx) 0) ∧
       ∀ (x : M) (basis : Module.Basis Idx Real (TangentSpace I x))
           (_horth : ∀ i j : Idx,
-            (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+            (S.metric (t : Real)).inner x (basis i) (basis j) =
               if i = j then (1 : Real) else 0)
           (m : Fin 4 → Idx),
         HasDerivWithinAt
@@ -62,7 +62,7 @@ theorem e0Residual
         (fun r : Real ↦
           tensor0SComponent (I := I)
             (nablaKRm04Field (I := I) S r 0 x) (fun i ↦ basis i) m) =
-          (fun r : Real ↦ S.base.rm04 r x (fun p ↦ basis (m p))) := rfl
+          (fun r : Real ↦ S.rm04 r x (fun p ↦ basis (m p))) := rfl
     have hval :
         tensor0SComponent (I := I)
             (metricTrace0S2TensorInBasis (I := I) basis
@@ -77,9 +77,9 @@ theorem e0Residual
               (fun i ↦ basis i) m +
             e0Field (I := I) S (t : Real) x (fun p ↦ basis (m p)) := rfl
     have horth' : ∀ i j : Idx,
-        (S.family.metric (t : Real)).inner x (basis i) (basis j) =
+        (S.metric (t : Real)).inner x (basis i) (basis j) =
           if i = j then (1 : Real) else 0 := by
-      simpa only [SolutionOn.family_metric] using _horth
+      simpa only [SolutionFamily.family_metric] using _horth
     rw [hlhs, hval,
       e0Field_comp_any (I := I) S (t : Real) basis horth' m]
     simpa only [rmBaseReact, nablaKRm04Field_zero] using
@@ -88,17 +88,17 @@ theorem e0Residual
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem rmResidual_zero
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : RealTimeInterval.RegularTime D)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4,
-      StarSum2Cost (I := I) Idx S (t : Real) 0 T
+      StarSum2Cost (I := I) Idx S D (t : Real) 0 T
           (rmResidualCost (Fintype.card Idx) 0) ∧
       ∀ (x : M) (basis : Module.Basis Idx Real (TangentSpace I x))
           (_horth : ∀ i j : Idx,
-            (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+            (S.metric (t : Real)).inner x (basis i) (basis j) =
               if i = j then (1 : Real) else 0)
           (m : Fin 4 → Idx),
         HasDerivWithinAt

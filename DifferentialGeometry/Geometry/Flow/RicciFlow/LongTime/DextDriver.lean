@@ -48,7 +48,7 @@ theorem curvatureOperatorLowerBoundAt_stage_of_pinched (K : RetainedCoreHistory.
   | last =>
     have hmem' := (K.toHistory.mem_stageDomain_last v).1 hmem
     have hmet : K.toHistory.stageMetric (Fin.last K.eventCount) v =
-        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric v := by
+        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric v := by
       rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)]
       rfl
     rw [hmet]

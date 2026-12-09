@@ -54,8 +54,8 @@ theorem derivativeBoundBefore_finalSlab_min_rescale {Ctime : ℝ≥0} {qcan tK :
       c * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * v) y := by
     intro v
     suffices key : ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-        metricScalarAt (((K.finalSlab h').rescale c hc).flow.base.metric v) z =
-          c * metricScalarAt ((K.finalSlab h').flow.base.metric (c * v)) z from key y
+        metricScalarAt (((K.finalSlab h').rescale c hc).flow.metric v) z =
+          c * metricScalarAt ((K.finalSlab h').flow.metric (c * v)) z from key y
     intro z
     rw [OrientedThreeStage.ClosedSlab.rescale_metric, metricScalarAt_scaleMetric, inv_inv]
   have hct : c * t ∈ Ioo (K.time (Fin.last K.eventCount)) (min K.horizon tK) := by

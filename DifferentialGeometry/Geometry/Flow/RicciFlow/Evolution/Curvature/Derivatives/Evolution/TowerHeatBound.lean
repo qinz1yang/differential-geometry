@@ -32,8 +32,8 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 theorem towerHeatBoundOn_of_solution
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (k : Nat) :
     TowerHeatBoundOn (D := D)
       (nablaKRm04NormSqIntrinsic (I := I) S)
@@ -46,25 +46,25 @@ theorem towerHeatBoundOn_of_solution
     (nablaKRm04NormSqIntrinsic (I := I) S')
     (nablaKNormLap (I := I) S')
     (rmTowerCost (Module.finrank Real E) k) k
-  have hS' : IsSolutionOn (I := I) S' := by
+  have hS' : IsSolutionOn (I := I) S' D := by
     simpa only [S'] using hS
   intro t x
   let Idx := Fin (Module.finrank Real E)
   obtain ⟨T, hTcost, hpoint⟩ := rmResidual_cost (I := I) S' hS' k t
   obtain ⟨basis, horth, hcompDt⟩ := hpoint x
   let gInv : Real → Idx → Idx → Real := fun r =>
-    basisInvMetric (I := I) (S'.base.metric r) x basis
+    basisInvMetric (I := I) (S'.metric r) x basis
   have hinv : ∀ r : Real,
-      MetricInverseInBasis (I := I) (S'.base.metric r) x basis (gInv r) := by
+      MetricInverseInBasis (I := I) (S'.metric r) x basis (gInv r) := by
     intro r
     simpa only [gInv] using
-      basisInvMetric_isInverse (I := I) (S'.base.metric r) x basis
-  have hinvId : MetricInverseInBasis (I := I) (S'.base.metric (t : Real)) x basis
+      basisInvMetric_isInverse (I := I) (S'.metric r) x basis
+  have hinvId : MetricInverseInBasis (I := I) (S'.metric (t : Real)) x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal
-      (I := I) (S'.base.metric (t : Real)) basis horth
+      (I := I) (S'.metric (t : Real)) basis horth
   have hgInv : gInv (t : Real) = identityInvMetric (Idx := Idx) :=
-    MetricInverseInBasis.unique (I := I) (S'.base.metric (t : Real)) x basis _ _
+    MetricInverseInBasis.unique (I := I) (S'.metric (t : Real)) x basis _ _
       (hinv (t : Real)) hinvId
   let ric : Idx → Idx → Real := fun i j =>
     S'.ricciAt (t : Real) x (vec2 (I := I) (basis i) (basis j))
@@ -79,10 +79,10 @@ theorem towerHeatBoundOn_of_solution
         (-(∑ p : Idx, ∑ q : Idx,
           gInv (t : Real) i p * gdot p q * gInv (t : Real) q j)) (t : Real) := by
       simpa only [gInv] using
-        hasDerivAt_basisInvMetric (I := I) (fun r => S'.base.metric r) gdot basis
+        hasDerivAt_basisInvMetric (I := I) (fun r => S'.metric r) gdot basis
           (fun p q => by
             change HasDerivAt
-              (fun r => (S'.family.metric r).inner x (basis p) (basis q))
+              (fun r => (S'.metric r).inner x (basis p) (basis q))
               ((-2 : Real) * S'.ricciAt (t : Real) x
                 (vec2 (I := I) (basis p) (basis q))) (t : Real)
             exact metricDerivAt (I := I) S' hS' t x (basis p) (basis q)) i j
@@ -94,7 +94,7 @@ theorem towerHeatBoundOn_of_solution
       refine Finset.sum_congr rfl fun p _ => ?_
       refine Finset.sum_congr rfl fun q _ => ?_
       simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (S'.base.metric (t : Real)) x basis q j]
+      rw [basisInvMetric_symm (I := I) (S'.metric (t : Real)) x basis q j]
       dsimp only [gdot]
       ring
     have hfactor :
@@ -124,7 +124,7 @@ theorem towerHeatBoundOn_of_solution
       nablaKRm04NormSqIntrinsic (I := I) S' j (t : Real) x := by
     simpa only [stNormSq, nablaKRm04NormSqIntrinsic] using
       (compNormSqMulti_orthoBasis_eq_normSq0S (I := I)
-        (S'.base.metric (t : Real)) basis horth
+        (S'.metric (t : Real)) basis horth
         (nablaKRm04Field (I := I) S' (t : Real) j x))
   have hresid : ∀ m : Fin (4 + k) → Idx,
       |tensor0SComponent (I := I)
@@ -145,7 +145,7 @@ theorem towerHeatBoundOn_of_solution
     rw [hcancel]
     simpa only [hst, tensor0SComponent_apply] using
       hTcost.bound x basis (by
-        simpa only [SolutionOn.family_metric] using horth) m
+        simpa only [SolutionFamily.family_metric] using horth) m
   have hlevel : compNormSqMulti (fun I0 : Fin (4 + k) → Idx =>
       tensor0SComponent (I := I) (nablaKRm04Field (I := I) S' (t : Real) k x)
         (fun i => basis i) I0) ≤
@@ -153,18 +153,18 @@ theorem towerHeatBoundOn_of_solution
     exact le_of_eq (by
       simpa only [tensor0SComponent_apply, nablaKRm04NormSqIntrinsic] using
         (compNormSqMulti_orthoBasis_eq_normSq0S (I := I)
-          (S'.base.metric (t : Real)) basis horth
+          (S'.metric (t : Real)) basis horth
           (nablaKRm04Field (I := I) S' (t : Real) k x)))
   have hRic : ∀ p q : Idx, |ric p q| ≤
       (Fintype.card Idx : Real) *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S' 0 (t : Real) x) := by
     intro p q
-    change |metricRicciAt (I := I) (S'.base.metric (t : Real)) x
+    change |metricRicciAt (I := I) (S'.metric (t : Real)) x
         (vec2 (I := I) (basis p) (basis q))| ≤
       (Fintype.card (Fin (Module.finrank ℝ E)) : Real) *
-        Real.sqrt (normSq0S (I := I) (S'.base.metric (t : Real)) x 4
-          (metricRm04At (I := I) (S'.base.metric (t : Real)) x))
-    exact metricRicciComp_le (I := I) (g := S'.base.metric (t : Real))
+        Real.sqrt (normSq0S (I := I) (S'.metric (t : Real)) x 4
+          (metricRm04At (I := I) (S'.metric (t : Real)) x))
+    exact metricRicciComp_le (I := I) (g := S'.metric (t : Real))
       basis horth p q
   have hheat := nablaKNormHeatAt (I := I) S' k t x basis gInv ric Tdot
     (fun r => by simpa only [MetricInverseInBasis, MetricInverseInBasis] using hinv r)

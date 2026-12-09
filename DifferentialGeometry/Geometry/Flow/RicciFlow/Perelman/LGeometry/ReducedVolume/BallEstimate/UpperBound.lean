@@ -56,19 +56,19 @@ theorem lRedLen_scale
     {N : Type u} [PseudoMetricSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
     {D' : RealTimeInterval}
-    (S : SolutionOn (I := J) (M := N) D') (hS : IsSolutionOn (I := J) S)
+    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
     (time : RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D'.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
         ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           ∀ Z : TangentSpace J B.center,
-            Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+            Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                 1 / (8 * Real.sqrt eps) →
-              Z ∈ lInjDomain S (time : Real) B.center (eps * B.radius ^ 2) →
+              Z ∈ lInjDomain S D' (time : Real) B.center (eps * B.radius ^ 2) →
                 -((Module.finrank Real F : Real) ^ 2 * eps) ≤
                   redLength S (time : Real) B.center
-                    (lExp S (time : Real) B.center Z (eps * B.radius ^ 2))
+                    (lExp S D' (time : Real) B.center Z (eps * B.radius ^ 2))
                     (eps * B.radius ^ 2) := by
   obtain ⟨epsR, hepsR, hrange⟩ :=
     lRegularizedRange_scale (J := J) S hS time hrho hreg
@@ -95,18 +95,18 @@ theorem lRedDen_scale
     {N : Type u} [PseudoMetricSpace N] [ChartedSpace G N]
     [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
     {D' : RealTimeInterval}
-    (S : SolutionOn (I := J) (M := N) D') (hS : IsSolutionOn (I := J) S)
+    (S : SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S D')
     (time : RealTimeInterval.FlowTime D') {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D'.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
         ∀ B : FlowMetricBall S time, B.radius ≤ rho → B.IsRmControlled →
           ∀ Z : TangentSpace J B.center,
-            Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+            Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                 1 / (8 * Real.sqrt eps) →
-              Z ∈ lInjDomain S (time : Real) B.center (eps * B.radius ^ 2) →
+              Z ∈ lInjDomain S D' (time : Real) B.center (eps * B.radius ^ 2) →
                 redDensity S (time : Real) B.center
-                    (lExp S (time : Real) B.center Z (eps * B.radius ^ 2))
+                    (lExp S D' (time : Real) B.center Z (eps * B.radius ^ 2))
                     (eps * B.radius ^ 2) ≤
                   Real.exp
                     ((Module.finrank Real F : Real) ^ 2 * eps -
@@ -119,33 +119,33 @@ theorem lRedDen_scale
   refine ⟨eps₀, heps₀, ?_⟩
   intro eps heps heps₀ B hBrho hB Z hZ hZinj
   exact redDensity_le_of_redLength_ge S (time : Real) B.center
-    (lExp S (time : Real) B.center Z (eps * B.radius ^ 2)) (eps * B.radius ^ 2)
+    (lExp S D' (time : Real) B.center Z (eps * B.radius ^ 2)) (eps * B.radius ^ 2)
     ((Module.finrank Real F : Real) ^ 2 * eps)
     (hlen eps heps heps₀ B hBrho hB Z hZ hZinj)
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_sublevel_measurable
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
     MeasurableSet
-      {Z : E | Real.sqrt ((S.base.metric T).inner x Z Z) ≤ R} := by
+      {Z : E | Real.sqrt ((S.metric T).inner x Z Z) ≤ R} := by
   exact measurableSet_le
     (Real.continuous_sqrt.comp
-      (((S.base.metric T).inner x).continuous.clm_apply continuous_id)).measurable
+      (((S.metric T).inner x).continuous.clm_apply continuous_id)).measurable
     measurable_const
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_superlevel_measurable
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) (R : Real) :
     MeasurableSet
-      {Z : E | R < Real.sqrt ((S.base.metric T).inner x Z Z)} := by
+      {Z : E | R < Real.sqrt ((S.metric T).inner x Z Z)} := by
   exact measurableSet_lt measurable_const
     (Real.continuous_sqrt.comp
-      (((S.base.metric T).inner x).continuous.clm_apply continuous_id)).measurable
+      (((S.metric T).inner x).continuous.clm_apply continuous_id)).measurable
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lReducedJacobian_ball_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
@@ -157,17 +157,17 @@ theorem lReducedJacobian_ball_le
               ((Module.finrank Real E : Real) / 2) * Real.log tau -
               ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
           (∫⁻ Z : E in
-              lInjDomain S (time : Real) B.center tau ∩
+              lInjDomain S D (time : Real) B.center tau ∩
                 {Z | Real.sqrt
-                  ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+                  ((S.metric (time : Real)).inner B.center Z Z) ≤
                     1 / (8 * Real.sqrt eps)},
               ENNReal.ofReal
-                (lReducedJacobian S (time : Real) B.center Z tau *
+                (lReducedJacobian S D (time : Real) B.center Z tau *
                   lSourceDensity S (time : Real) B.center)
                 ∂(modelHaar (E := E))) ≤
             ENNReal.ofReal c *
               riemannianVolumeMeasure (I := I) (M := M)
-                (S.base.metric ((time : Real) - tau)) B.set := by
+                (S.metric ((time : Real) - tau)) B.set := by
   obtain ⟨epsD, hepsD, hden⟩ :=
     lRedDen_scale (J := I) S hS time hrho hreg
   obtain ⟨epsE, hepsE, hend⟩ :=
@@ -182,9 +182,9 @@ theorem lReducedJacobian_ball_le
     ((Module.finrank Real E : Real) ^ 2 * eps -
       ((Module.finrank Real E : Real) / 2) * Real.log tau -
       ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
-  let U : Set E := lInjDomain S (time : Real) B.center tau
+  let U : Set E := lInjDomain S D (time : Real) B.center tau
   let A : Set E := U ∩
-    {Z | Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+    {Z | Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
       1 / (8 * Real.sqrt eps)}
   have hepsD' : eps ≤ epsD := heps₀.trans (min_le_left epsD epsE)
   have hepsE' : eps ≤ epsE := heps₀.trans (min_le_right epsD epsE)
@@ -193,7 +193,7 @@ theorem lReducedJacobian_ball_le
     exact mul_pos heps (sq_pos_of_pos B.radius_pos)
   have hnormMeas : MeasurableSet
       {Z : E | Real.sqrt
-        ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+        ((S.metric (time : Real)).inner B.center Z Z) ≤
           1 / (8 * Real.sqrt eps)} := by
     exact source_norm_sublevel_measurable S (time : Real) B.center
       (1 / (8 * Real.sqrt eps))
@@ -208,14 +208,14 @@ theorem lReducedJacobian_ball_le
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ballVol_move_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
       ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
         ∀ B : FlowMetricBall S time, B.radius ≤ rho →
           riemannianVolumeMeasure (I := I) (M := M)
-              (S.base.metric ((time : Real) - eps * B.radius ^ 2)) B.set ≤
+              (S.metric ((time : Real) - eps * B.radius ^ 2)) B.set ≤
             ENNReal.ofReal
                 (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) *
               B.volume := by
@@ -264,15 +264,15 @@ theorem ballVol_move_le
       Icc ((time : Real) - eps * B.radius ^ 2) (time : Real) :=
     ⟨le_rfl, sub_le_self _ (mul_nonneg heps.le (sq_nonneg B.radius))⟩
   have hcomp : ∀ x : M, ∀ v : TangentSpace I x,
-      (S.base.metric ((time : Real) - eps * B.radius ^ 2)).inner x v v ≤
-        Q * (S.base.metric (time : Real)).inner x v v := by
+      (S.metric ((time : Real) - eps * B.radius ^ 2)).inner x v v ≤
+        Q * (S.metric (time : Real)).inner x v v := by
     intro x v
     simpa only [Q] using
       (hmetric eps heps.le heps1 B.radius B.radius_pos hBrho
         ((time : Real) - eps * B.radius ^ 2) ht x v).2
   have hmeasure := volumeMeasure_le (I := I) (M := M)
-    (S.base.metric (time : Real))
-    (S.base.metric ((time : Real) - eps * B.radius ^ 2)) hQpos hcomp
+    (S.metric (time : Real))
+    (S.metric ((time : Real) - eps * B.radius ^ 2)) hQpos hcomp
   have hfactor : ENNReal.ofReal
       (Real.sqrt (Q ^ Module.finrank Real E)) ≤
         ENNReal.ofReal
@@ -282,21 +282,21 @@ theorem ballVol_move_le
     exact pow_le_pow_left₀ hQpos.le hQle _
   calc
     riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric ((time : Real) - eps * B.radius ^ 2)) B.set ≤
+        (S.metric ((time : Real) - eps * B.radius ^ 2)) B.set ≤
       (ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) •
         riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : Real))) B.set := hmeasure B.set
+          (S.metric (time : Real))) B.set := hmeasure B.set
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) *
         riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : Real)) B.set := by simp
+          (S.metric (time : Real)) B.set := by simp
     _ ≤ ENNReal.ofReal
           (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) *
         riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : Real)) B.set := by
+          (S.metric (time : Real)) B.set := by
       simpa only [mul_comm] using
         mul_le_mul_right hfactor
           (riemannianVolumeMeasure (I := I) (M := M)
-            (S.base.metric (time : Real)) B.set)
+            (S.metric (time : Real)) B.set)
     _ = ENNReal.ofReal
           (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) * B.volume := by
       rfl
@@ -304,7 +304,7 @@ theorem ballVol_move_le
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem redVolume_ball_eta [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular)
     (eta : ENNReal) (heta : 0 < eta) :
@@ -373,13 +373,13 @@ theorem redVolume_ball_eta [ConnectedSpace M]
         rw [← mul_assoc, mul_one_div, mul_comm (R + 1) 8]
         exact div_self (mul_ne_zero (by norm_num) hRone.ne')
   let q : E → Real := fun Z ↦
-    Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z)
-  let U : Set E := lInjDomain S (time : Real) B.center tau
+    Real.sqrt ((S.metric (time : Real)).inner B.center Z Z)
+  let U : Set E := lInjDomain S D (time : Real) B.center tau
   let A : Set E := U ∩ {Z | q Z ≤ 1 / (8 * Real.sqrt eps)}
   let C : Set E := U ∩ {Z | 1 / (8 * Real.sqrt eps) < q Z}
   let f : E → ENNReal := fun Z ↦
     ENNReal.ofReal
-      (lReducedJacobian S (time : Real) B.center Z tau *
+      (lReducedJacobian S D (time : Real) B.center Z tau *
         lSourceDensity S (time : Real) B.center)
   have htau : 0 < tau := mul_pos heps (sq_pos_of_pos B.radius_pos)
   have hCmeas : MeasurableSet C :=
@@ -422,7 +422,7 @@ theorem redVolume_ball_eta [ConnectedSpace M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem redVolume_ball_le [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (time : RealTimeInterval.FlowTime D) {rho : Real} (hrho : 0 < rho)
     (hreg : Icc ((time : Real) - rho ^ 2) (time : Real) ⊆ D.regular) :
     ∃ eps₀ : Real, 0 < eps₀ ∧

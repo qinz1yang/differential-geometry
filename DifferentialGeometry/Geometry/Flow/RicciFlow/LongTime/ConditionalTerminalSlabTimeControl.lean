@@ -140,23 +140,23 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ (Fin.last (K n).eventCount))
         (h2 : (Fin.last (K n).eventCount) ≤ (K n).toHistory.activeStage (Tn n)) (w : ((K
           n).toHistory.stage (Fin.last (K n).eventCount)).Carrier),
-        riemannianEDistOf ((G n hfn).flow.base.metric v)
+        riemannianEDistOf ((G n hfn).flow.metric v)
             ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n)) ((K
                 n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) →
-        riemannianEDistOf ((G n hfn).flow.base.metric v)
+        riemannianEDistOf ((G n hfn).flow.metric v)
             (tr.point (Fin.last (K n).eventCount) le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R
               n)) →
         R n ≤ (G n hfn).flow.scalar v w →
-          (∀ x ∈ riemannianBallOf ((G n hfn).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n hfn).flow.metric v) w
                 (Rad / Real.sqrt ((G n hfn).flow.scalar v w)),
             Cg * R n < (G n hfn).flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness ((G n hfn).flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness ((G n hfn).flow.metric v)
               eps C1' C2' x, W.capTubeHasNeckChart eps) ∧
-          (∀ x ∈ riemannianBallOf ((G n hfn).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n hfn).flow.metric v) w
                 (Rad / Real.sqrt ((G n hfn).flow.scalar v w)),
             ∀ v' ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) v,
             v - B / (G n hfn).flow.scalar v w ≤ v' →
@@ -167,11 +167,11 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
               |scalarDifferential (G n hfn).flow v' x ξ| ≤
                 (C2'.toNNReal : ℝ) * (G n hfn).flow.scalar v' x *
                   Real.sqrt ((G n hfn).flow.scalar v' x) *
-                  Real.sqrt (((G n hfn).flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt (((G n hfn).flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
             v - B / (G n hfn).flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (K n).time (Fin.last (K n).eventCount) < τ → (τ : ℝ) < (K n).horizon →
-            ∀ z ∈ riemannianBallOf ((G n hfn).flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf ((G n hfn).flow.metric v) w
                   (Rad / Real.sqrt ((G n hfn).flow.scalar v w)),
             (v - τ) * max (Cg * R n) ((G n hfn).flow.scalar v z) ≤
               1 / (2 * max (Ctime' : ℝ) 1) →
@@ -182,7 +182,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
                   ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
                   (riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage τ) τ)
                     zz b)) ∧
-          (∀ x ∈ riemannianBallOf ((G n hfn).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n hfn).flow.metric v) w
                 (Rad / Real.sqrt ((G n hfn).flow.scalar v w)),
             ∀ v' ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) v,
             v - B / (G n hfn).flow.scalar v w ≤ v' →
@@ -193,7 +193,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
               Ctime' * (G n hfn).flow.scalar v' x ^ 2) ∧
           (∀ (i : Fin (K n).eventCount) (first : Fin ((K n).eventCount + 1))
               (hf : first ≤ i.castSucc),
-            ∀ z ∈ riemannianBallOf ((G n hfn).flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf ((G n hfn).flow.metric v) w
                 (Rad / Real.sqrt ((G n hfn).flow.scalar v w)),
             ∀ Btr : BackwardPointTrace (K n).toHistory first (Fin.last (K n).eventCount)
               (hf.trans (Fin.castSucc_lt_last i).le) z,
@@ -294,7 +294,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
   have hbudP := shrunk_budget (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
-      le_rfl).flow.base.metric v)
+      le_rfl).flow.metric v)
       ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -330,14 +330,14 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
           hCg0) hβ0 hβ1 hvσ1 (le_max_right B 0)
     exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
-      le_rfl).flow.base.metric v) w
+      le_rfl).flow.metric v) w
       (Rad / Real.sqrt ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
           le_rfl).flow.scalar v w)), ∀ τ : ℝ,
       (v - τ) * max (Cg * R n) ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
           le_rfl).flow.scalar v x) ≤ 1 / (2 * max (Ctime' : ℝ) 1) →
       τ ≤ v → (K n).time (Fin.last (K n).eventCount) < τ →
       riemannianEDistOf ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
-          le_rfl).flow.base.metric τ)
+          le_rfl).flow.metric τ)
           ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) x ≤
         riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
             ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -351,7 +351,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
             le_rfl).flow.scalar v x) / Cg)) :=
       (hRa n).trans (mul_le_mul_of_nonneg_left hav hRn.le)
     have hwx : riemannianEDistOf ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
-        le_rfl).flow.base.metric v) w x ≤
+        le_rfl).flow.metric v) w x ≤
         ENNReal.ofReal (max Rad 0 / Real.sqrt (R n)) :=
       (le_of_lt hx).trans (ENNReal.ofReal_le_ofReal hrrx)
     have e1 := le_max_right Rad 0
@@ -380,7 +380,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_guarded_selec
     obtain ⟨-, hσL, hwτ⟩ := hwlow z τ hg
     exact (K n).regionalKappa_of_closure hfL (haT n) (hsT n) (has n) (seedTrace n)
       (y n) hRn hL0 hκn hdσ {x | x ∈ riemannianBallOf ((((K n).finalSlab hfL).restrictIncoming
-          le_rfl hfL le_rfl).flow.base.metric v) w
+          le_rfl hfL le_rfl).flow.metric v) w
           (Rad / Real.sqrt ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL
               le_rfl).flow.scalar v w)) ∧
         (v - τ) * max (Cg * R n) ((((K n).finalSlab hfL).restrictIncoming le_rfl hfL

@@ -20,15 +20,15 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.sub_inv_scalar_mem_carrier (nk : StrongNeck S eps x t) :
+theorem StrongNeck.sub_inv_scalar_mem_carrier (nk : StrongNeck S D eps x t) :
     t - (S.scalar t x)⁻¹ ∈ D.carrier :=
   nk.time_domain ⟨le_rfl, sub_le_self _ (inv_nonneg.mpr nk.Q_pos.le)⟩
 
 theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
-    (K : CanonicalWitness S eps C1 C2 x t) :
+    (K : CanonicalWitness S D eps C1 C2 x t) :
     (∃ y, 0 < S.scalar t y ∧ t - (S.scalar t y)⁻¹ ∈ D.carrier) ∨
       IsCompact (connectedComponent x) := by
   cases K.alternative with
@@ -72,7 +72,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
     (S : PartialStandardSolution) {eps C1 C2 t : ℝ} (x : EuclideanSpace ℝ (Fin 3))
     (h : ∀ y, t * S.toSolutionOn.scalar t y < 1) :
-    IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x t) := by
+    IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x t) := by
   refine ⟨fun K => ?_⟩
   rcases K.exists_backward_window_or_isCompact_connectedComponent with ⟨y, hy, hmem⟩ | hc
   · have h0 := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos _).mp hmem).1
@@ -87,13 +87,13 @@ theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
 
 theorem PartialStandardSolution.isEmpty_canonicalWitness_at_zero
     (S : PartialStandardSolution) {eps C1 C2 : ℝ} (x : EuclideanSpace ℝ (Fin 3)) :
-    IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x 0) :=
+    IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x 0) :=
   S.isEmpty_canonicalWitness_of_time_mul_scalar_lt x (fun y => by simp)
 
 theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
     (S : PartialStandardSolution) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ t ∈ Icc 0 θ, ∀ (x : EuclideanSpace ℝ (Fin 3)) (eps C1 C2 : ℝ),
-      IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x t) := by
+      IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x t) := by
   obtain ⟨b, hb, hbT⟩ := exists_finite_lifetime_window S.lifetime S.lifetime_pos
   obtain ⟨K, hK, hcurv⟩ := S.curvature_bound b hb.le hbT
   refine ⟨min b (1 / (9 * K + 1)), lt_min hb (div_pos one_pos (by linarith)), ?_⟩

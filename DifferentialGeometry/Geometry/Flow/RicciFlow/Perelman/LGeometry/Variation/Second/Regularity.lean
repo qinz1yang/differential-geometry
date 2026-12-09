@@ -44,8 +44,8 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem hasDerivAt_lEulerPair_variation_at_sq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (s : Real) (hs : 0 < s) (ht : T - s ^ 2 ∈ D.regular)
     (W : (u : Real) → TangentSpace I (f u (s ^ 2)))
@@ -57,7 +57,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
           (fun tau ↦ lVelocity (I := I) (fun u ↦ f u tau) 0)
           (s ^ 2) (W 0) +
         lEulerPair S T (f 0) (s ^ 2)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (fun u ↦ f u (s ^ 2)) W 0))
       0 := by
   classical
@@ -78,7 +78,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
     simpa only [F] using hW
   have hreg := lRegularizedEuler_deriv (I := I) S T s F W hFat hWreg
   let DW : TangentSpace I (f 0 (s ^ 2)) :=
-    covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+    covDerivAlong (I := I) (S.metric (T - s ^ 2))
       (fun u ↦ f u (s ^ 2)) W 0
   have hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma := by
     exact (hf : ContMDiff _ _ _ _).comp
@@ -116,12 +116,12 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
   have hZ : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
         (fun r : Real ↦
-          covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (squareReparametrization gamma) (fun u : Real ↦ Y (u ^ 2)) r) s) s := by
     change DifferentiableAt Real
       (chartRepAt (I := I) (F 0)
         (fun r : Real ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) (F 0)
+          (S.metric (T - s ^ 2)) (F 0)
           (fun u : Real ↦ lVelocity (I := I) (fun v : Real ↦ F v u) 0) r)
         s) s
     exact hZraw
@@ -144,11 +144,11 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
   have htail :
       c * lEulerPair S T gamma (s ^ 2) DW =
         lRegularizedEulerPair S T (F 0) s
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (fun u ↦ F u s) W 0) := by
     change c * lEulerPair S T gamma (s ^ 2) DW =
       lRegularizedEulerPair S T (squareReparametrization gamma) s
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun u ↦ F u s) W 0)
     simpa only [c] using
       lRegularizedEuler_sq (I := I) S T gamma s DW hs
@@ -184,8 +184,8 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_lEulerPair_variation
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (tau : Real) (hpos : 0 < tau) (ht : T - tau ∈ D.regular)
     (W : (u : Real) → TangentSpace I (f u tau))
@@ -197,7 +197,7 @@ theorem hasDerivAt_lEulerPair_variation
           (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0)
           tau (W 0) +
         lEulerPair S T (f 0) tau
-          (covDerivAlong (I := I) (S.base.metric (T - tau))
+          (covDerivAlong (I := I) (S.metric (T - tau))
             (fun u ↦ f u tau) W 0))
       0 := by
   generalize hsdef : Real.sqrt tau = s
@@ -213,8 +213,8 @@ theorem hasDerivAt_lEulerPair_variation
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_lEulerPair_variation_of_hasLEquationAt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (tau : Real) (hpos : 0 < tau) (ht : T - tau ∈ D.regular)
     (W : (u : Real) → TangentSpace I (f u tau))
@@ -231,7 +231,7 @@ theorem hasDerivAt_lEulerPair_variation_of_hasLEquationAt
     S hS T f hf tau hpos ht W hW
   have hzero :
       lEulerPair S T (f 0) tau
-        (covDerivAlong (I := I) (S.base.metric (T - tau))
+        (covDerivAlong (I := I) (S.metric (T - tau))
           (fun u ↦ f u tau) W 0) = 0 :=
     hgeo.2.2 _
   simpa only [hzero, add_zero] using hfull
@@ -239,11 +239,11 @@ theorem hasDerivAt_lEulerPair_variation_of_hasLEquationAt
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasDerivAt_integral_lEulerPair_variation
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
-    (hgeo : IsLGeodesic S T (f 0) (Set.uIcc a b)) :
+    (hgeo : IsLGeodesic S D T (f 0) (Set.uIcc a b)) :
     HasDerivAt
       (fun u : Real =>
         ∫ tau in a..b,
@@ -398,11 +398,11 @@ theorem hasDerivAt_integral_lEulerPair_variation
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lLength_second_variation_eq_integral_lJacobiPair
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
-    (hgeo : IsLGeodesic S T (f 0) (Set.uIcc a b))
+    (hgeo : IsLGeodesic S D T (f 0) (Set.uIcc a b))
     (hfixa : ∀ u : Real, f u a = f 0 a)
     (hfixb : ∀ u : Real, f u b = f 0 b) :
     HasDerivAt
@@ -475,19 +475,19 @@ theorem lLength_second_variation_eq_integral_lJacobiPair
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem lVarNorm_c2
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (f : Real → Real → M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
+    (hG : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (hf : IsSmoothVariation (I := I) f) (u : Real) :
     ContDiffOn Real 2
       (fun tau : Real =>
-        (S.base.metric (T - tau)).inner (f u tau)
+        (S.metric (T - tau)).inner (f u tau)
           (lVelocity (I := I) (fun v : Real => f v tau) u)
           (lVelocity (I := I) (fun v : Real => f v tau) u))
       {tau : Real | T - tau ∈ D.regular} := by
   let V : Set Real := {tau : Real | T - tau ∈ D.regular}
   let Q : Real × Real → Real := fun p =>
-    (S.base.metric (T - p.1)).inner (f u p.2)
+    (S.metric (T - p.1)).inner (f u p.2)
       (lVelocity (I := I) (fun v : Real => f v p.2) u)
       (lVelocity (I := I) (fun v : Real => f v p.2) u)
   have hQ : ContDiffOn Real 2 Q
@@ -502,8 +502,8 @@ private theorem lVarNorm_c2
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem lVarRicci_c1
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (u : Real) :
     ContDiffOn Real 1
@@ -517,7 +517,7 @@ private theorem lVarRicci_c1
   let W : Set (Real × Real) :=
     {p : Real × Real | T - p.1 ∈ D.regular}
   let Q : Real × Real → Real := fun p =>
-    (S.base.metric (T - p.1)).inner (f u p.2)
+    (S.metric (T - p.1)).inner (f u p.2)
       (lVelocity (I := I) (fun v : Real => f v p.2) u)
       (lVelocity (I := I) (fun v : Real => f v p.2) u)
   let dQ : Real × Real → Real := fun p =>
@@ -565,7 +565,7 @@ private theorem lVarRicci_c1
     have htime := hmetric.comp tau hsub
     have htimeQ : HasDerivAt (fun s : Real => Q (s, tau))
         (2 * S.ricciAt (T - tau) (f u tau) (vec2 Y Y)) tau := by
-      simpa only [Q, Y, SolutionOn.family_metric, Function.comp_def,
+      simpa only [Q, Y, SolutionFamily.family_metric, Function.comp_def,
         id_eq, mul_neg, neg_mul, neg_neg, mul_one] using htime
     have hdQEq :
         dQ (tau, tau) =
@@ -583,8 +583,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem differentiableAt_chartRepAt_lJacobiVelocity_variation_field
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (tau : Real) (hpos : 0 < tau) (ht : T - tau ∈ D.regular) :
     DifferentiableAt Real
@@ -639,12 +639,12 @@ theorem differentiableAt_chartRepAt_lJacobiVelocity_variation_field
   have hZ : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
         (fun r : Real =>
-          covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (squareReparametrization gamma) (fun u : Real => Y (u ^ 2)) r) s) s := by
     change DifferentiableAt Real
       (chartRepAt (I := I) (F 0)
         (fun r : Real ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) (F 0)
+          (S.metric (T - s ^ 2)) (F 0)
           (fun u : Real ↦ lVelocity (I := I) (fun v : Real ↦ F v u) 0) r)
         s) s
     exact hZraw
@@ -655,13 +655,13 @@ theorem differentiableAt_chartRepAt_lJacobiVelocity_variation_field
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem contDiffOn_one_metric_inner_lJacobiVelocity_variation_field
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (u : Real) :
     ContDiffOn Real 1
       (fun tau : Real =>
-        (S.base.metric (T - tau)).inner (f u tau)
+        (S.metric (T - tau)).inner (f u tau)
           (lJacobiVelocity S T (f u)
             (fun r : Real =>
               lVelocity (I := I) (fun v : Real => f v r) u) tau)
@@ -672,13 +672,13 @@ theorem contDiffOn_one_metric_inner_lJacobiVelocity_variation_field
   let Y : ∀ tau, TangentSpace I (gamma tau) := fun tau =>
     lVelocity (I := I) (fun v : Real => f v tau) u
   let N : Real → Real := fun tau =>
-    (S.base.metric (T - tau)).inner (gamma tau) (Y tau) (Y tau)
+    (S.metric (T - tau)).inner (gamma tau) (Y tau) (Y tau)
   let dN : Real → Real := fun tau => fderiv Real N tau 1
   let R : Real → Real := fun tau =>
     S.ricciAt (T - tau) (gamma tau) (vec2 (Y tau) (Y tau))
   let raw : Real → Real := fun tau => (dN tau - 2 * R tau) / 2
   let inner : Real → Real := fun tau =>
-    (S.base.metric (T - tau)).inner (gamma tau)
+    (S.metric (T - tau)).inner (gamma tau)
       (lJacobiVelocity S T gamma Y tau) (Y tau)
   have hVopen : IsOpen V :=
     D.regular_isOpen.preimage (continuous_const.sub continuous_id)
@@ -736,19 +736,19 @@ theorem contDiffOn_one_metric_inner_lJacobiVelocity_variation_field
       hgamma hY hY
     have hdNEq :
         dN tau =
-          ((S.base.metric (T - tau)).inner (gamma tau)
+          ((S.metric (T - tau)).inner (gamma tau)
               (lJacobiVelocity S T gamma Y tau) (Y tau) +
-            (S.base.metric (T - tau)).inner (gamma tau)
+            (S.metric (T - tau)).inner (gamma tau)
               (Y tau) (lJacobiVelocity S T gamma Y tau)) +
             2 * R tau := by
       exact hNderiv.unique (by
         simpa only [N, R, lJacobiVelocity] using hinner)
     have hsymm :
-        (S.base.metric (T - tau)).inner (gamma tau)
+        (S.metric (T - tau)).inner (gamma tau)
             (Y tau) (lJacobiVelocity S T gamma Y tau) =
-          (S.base.metric (T - tau)).inner (gamma tau)
+          (S.metric (T - tau)).inner (gamma tau)
             (lJacobiVelocity S T gamma Y tau) (Y tau) :=
-      (S.base.metric (T - tau)).symm _ _ _
+      (S.metric (T - tau)).symm _ _ _
     dsimp only [inner, raw]
     rw [hdNEq, hsymm]
     ring

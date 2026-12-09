@@ -23,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {D : RealTimeInterval}
 
 private theorem hasDerivAt_scalar_cutoff_trace
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (chi : Real → Real) {s q : Real} (hs : s ≠ 0) (hchi : HasDerivAt chi q s)
@@ -32,7 +32,7 @@ private theorem hasDerivAt_scalar_cutoff_trace
     (hP : ∀ i, DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s)
     (hDP : ∀ i, IsLAdaptedAt S T alpha (P i) s)
     (hON : ∀ i j,
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0) :
     HasDerivAt (fun r ↦ r * (chi r) ^ 2 * S.scalar (T - r ^ 2) (alpha r))
       ((Module.finrank Real E : Real) / 2 * q ^ 2 -
@@ -44,7 +44,7 @@ private theorem hasDerivAt_scalar_cutoff_trace
       (∑ i : Fin (Module.finrank Real E),
         S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P i s) (P i s))) =
           S.scalar (T - s ^ 2) (alpha s) := by
-    let g := S.base.metric (T - s ^ 2)
+    let g := S.metric (T - s ^ 2)
     let x := alpha s
     calc
       (∑ i : Fin (Module.finrank Real E),
@@ -69,7 +69,7 @@ private theorem hasDerivAt_scalar_cutoff_trace
       _ = ∑ i : Fin (Module.finrank Real E),
           ((chi s) ^ 2 * lRegularizedIndexIntegrand S T alpha (P i) (P i) s +
             (1 / 2 : Real) * q ^ 2 *
-              (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P i s) -
+              (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P i s) -
             2 * s * chi s * q *
               S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P i s) (P i s))) := by
         apply Finset.sum_congr rfl
@@ -103,7 +103,7 @@ private theorem hasDerivAt_scalar_cutoff_trace
   ring
 
 theorem lRegularizedIndex_trace_smul_function
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (chi dchi : Real → Real) (a b : Real) (ha : 0 < a) (hab : a ≤ b)
@@ -115,7 +115,7 @@ theorem lRegularizedIndex_trace_smul_function
       DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s)
     (hDP : ∀ i, IsLAdapted S T alpha (P i) (Icc a b))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
+      (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
         if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (lRegularizedIndexIntegrand S T alpha (fun s ↦ chi s • P i s)
@@ -132,7 +132,7 @@ theorem lRegularizedIndex_trace_smul_function
         ∫ s in a..b, (chi s / s) ^ 2 * lHamSq S T alpha s := by
   have hONs (s : Real) (hs : s ∈ Icc a b)
       (i j : Fin (Module.finrank Real E)) :
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0 := by
     rw [metric_inner_eq_of_isLAdapted (I := I) S hS T alpha (P i) (P j) hs.2
       (fun r hr ↦ ht r ⟨le_trans hs.1 hr.1, hr.2⟩)
@@ -192,8 +192,8 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ) (ht : Monotone t) (ht0 : 0 < t 0)
     (α : (i : Fin (n + 1)) → ℝ → M i)
     (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) → ∀ r, TangentSpace I (α i r))
@@ -204,7 +204,7 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
     (hP : ∀ i k r, r ∈ Icc (t i.castSucc) (t i.succ) →
       DifferentiableAt ℝ (chartRepAt (I := I) (α i) (P i k) r) r)
     (hDP : ∀ i k, IsLAdapted (S i) T (α i) (P i k) (Icc (t i.castSucc) (t i.succ)))
-    (hON : ∀ i k l, ((S i).base.metric (T - (t i.succ) ^ 2)).inner
+    (hON : ∀ i k l, ((S i).metric (T - (t i.succ) ^ 2)).inner
       (α i (t i.succ)) (P i k (t i.succ)) (P i l (t i.succ)) = if k = l then 1 else 0)
     (hIint : ∀ i k, IntervalIntegrable
       (lRegularizedIndexIntegrand (S i) T (α i) (fun r => chi r • P i k r)
@@ -221,9 +221,9 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
     (hleft : ∀ i, IsLocalDiffeomorph I I ∞ (leftMap i))
     (hright : ∀ i, IsLocalDiffeomorph I I ∞ (rightMap i))
     (hmetricLeft : ∀ i : Fin n, g i = localPullMetric
-      ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
+      ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
     (hmetricRight : ∀ i : Fin n, g i = localPullMetric
-      ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
+      ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
     (hpointLeft : ∀ i : Fin n, α i.castSucc (t i.castSucc.succ) = leftMap i (x i))
     (hpointRight : ∀ i : Fin n, α i.succ (t i.castSucc.succ) = rightMap i (x i)) :
     (∑ i : Fin (n + 1), ∑ k : Fin (Module.finrank ℝ E),
@@ -265,14 +265,14 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
       rw [hclock]
       congr 1
       have hleftScalar := metricScalarAt_localPull
-        ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i) (x i)
+        ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i) (x i)
       have hrightScalar := metricScalarAt_localPull
-        ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i) (x i)
+        ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i) (x i)
       rw [← hmetricLeft i] at hleftScalar
       rw [← hmetricRight i] at hrightScalar
-      change metricScalarAt ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2))
+      change metricScalarAt ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2))
           (α i.castSucc (t i.castSucc.succ)) =
-        metricScalarAt ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2))
+        metricScalarAt ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2))
           (α i.succ (t i.castSucc.succ))
       rw [hpointLeft i, hpointRight i]
       exact hleftScalar.symm.trans hrightScalar)

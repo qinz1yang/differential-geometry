@@ -57,10 +57,10 @@ theorem exists_normalized_klim_three_collapse_radius
     ∃ A : ℝ, 1 ≤ A ∧
       ∀ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
         KLim (I := I) kappa F → PointedFlowScalarAtBase (I := I) F 1 →
-        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint A →
+        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.metric 0) F.basepoint A →
           F.S.scalar 0 z ≤ 2) →
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint A) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint A) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -74,11 +74,11 @@ theorem exists_normalized_klim_three_collapse_radius
   have hcounter : ∀ i : ℕ,
       ∃ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
         KLim (I := I) kappa F ∧ PointedFlowScalarAtBase (I := I) F 1 ∧
-        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint (a i) →
+        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.metric 0) F.basepoint (a i) →
           F.S.scalar 0 z ≤ 2) ∧
         ENNReal.ofReal epsilon * ENNReal.ofReal ((a i) ^ 3) <
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint (a i)) := by
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint (a i)) := by
     intro i
     exact hfailure (a i) (ha i)
   choose F hK hbase hlocal hvolume using hcounter
@@ -101,14 +101,14 @@ theorem exists_normalized_klim_three_collapse_radius
     obtain ⟨C, hc, _hr⟩ := hconv t ht
     exact ⟨C, hc⟩
   have huniform : ∀ A : ℝ, ∀ᶠ i in atTop, ∀ t ∈ X.D.carrier, ∀ z : (X.term i).M,
-      (riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint z).toReal ≤ A →
         0 ≤ (X.term i).S.scalar t z ∧ (X.term i).S.scalar t z ≤ 2 := by
     intro A
     filter_upwards [hexpand.eventually_gt_atTop A] with i hi
     intro t ht z hz
     let _ : ConnectedSpace (F i).M := (hK i).connected
-    let g := (F i).S.base.metric 0
+    let g := (F i).S.metric 0
     let _ : RiemannianBundle (fun y : (F i).M => TangentSpace I y) :=
       ⟨g.toRiemannianMetric⟩
     let _ : IsContinuousRiemannianBundle E (fun y : (F i).M => TangentSpace I y) :=
@@ -134,19 +134,19 @@ theorem exists_normalized_klim_three_collapse_radius
     (by change (0 : ℝ) ∈ ancientTimeInterval.carrier; simp)
   have hsourceComplete : SeqMetricComplete (I := I) (X.atTime (I := I) 0) :=
     ⟨fun i => (hK i).complete 0 (by simp)⟩
-  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((F i).S.base.metric 0) 0 := by
+  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((F i).S.metric 0) 0 := by
     intro i z v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) ((F i).S.base.metric 0) z).mpr
+      (I := I) ((F i).S.metric 0) z).mpr
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 (by simp) z n c u w
   have hsourceVolume : ∀ i : ℕ,
       ENNReal.ofReal epsilon * ENNReal.ofReal ((a i) ^ Module.finrank ℝ E) ≤
-        riemannianVolumeMeasure (I := I) (M := (F i).M) ((F i).S.base.metric 0)
-          (riemannianBallOf (I := I) ((F i).S.base.metric 0) (F i).basepoint (a i)) := by
+        riemannianVolumeMeasure (I := I) (M := (F i).M) ((F i).S.metric 0)
+          (riemannianBallOf (I := I) ((F i).S.metric 0) (F i).basepoint (a i)) := by
     intro i
     simpa only [hdim] using (hvolume i).le
   obtain ⟨_hballs, havr, hnoncompact⟩ := Geometry.Comparison.Volume.pointed_ball_volume_lower_of_expanding_radii
@@ -157,7 +157,7 @@ theorem exists_normalized_klim_three_collapse_radius
   have hzero := ancientKappaThree_terminal_avr_eq_zero L hlimit.1 hdim
     (hnoncompact heps0) L.basepoint
   change ENNReal.ofReal epsilon / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤
-    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (L.S.base.metric 0) L.basepoint at havr
+    DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (L.S.metric 0) L.basepoint at havr
   rw [hzero] at havr
   exact (ENNReal.div_pos heps0 (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top _)).not_ge havr
 
@@ -168,10 +168,10 @@ theorem exists_almost_ancient_collapse_constants
         KLim (I := I) kappa F → ∀ (x : F.M) (Q r : ℝ),
         0 < Q → F.S.scalar 0 x = Q → 0 < r →
         (∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-          z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r →
+          z ∈ riemannianBallOf (I := I) (F.S.metric 0) x r →
             F.S.scalar t z ≤ 2 * Q) → L ≤ r ^ 2 * Q →
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q)) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3) := by
   obtain ⟨A, hA, hcollapse⟩ :=
     exists_normalized_klim_three_collapse_radius (I := I) hdim kappa epsilon hepsilon
@@ -189,8 +189,8 @@ theorem exists_almost_ancient_collapse_constants
   have hbase : PointedFlowScalarAtBase (I := I) G 1 :=
     curvatureNormalizedFlow_scalar_base F hK.carrier_eq hK.regular_eq
       0 Q hQ hzero x hvalue
-  have hg : G.S.base.metric 0 = scaleMetric Q hQ (F.S.base.metric 0) := by
-    change scaleMetric Q hQ (F.S.base.metric (parabolicTime 0 Q 0)) = _
+  have hg : G.S.metric 0 = scaleMetric Q hQ (F.S.metric 0) := by
+    change scaleMetric Q hQ (F.S.metric (parabolicTime 0 Q 0)) = _
     rw [parabolicTime_zero]
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hApos : 0 < A := zero_lt_one.trans_le hA
@@ -199,20 +199,20 @@ theorem exists_almost_ancient_collapse_constants
     rw [mul_pow, Real.sq_sqrt hQ.le]
     nlinarith
   have hnormalized : ∀ z : G.M,
-      z ∈ riemannianBallOf (I := I) (G.S.base.metric 0) G.basepoint A →
+      z ∈ riemannianBallOf (I := I) (G.S.metric 0) G.basepoint A →
         G.S.scalar 0 z ≤ 2 := by
     intro z hz
     have hzscaled : z ∈ riemannianBallOf (I := I)
-        (scaleMetric Q hQ (F.S.base.metric 0)) x A := by
+        (scaleMetric Q hQ (F.S.metric 0)) x A := by
       rw [hg, hGbase] at hz
       convert hz using 1
       rfl
-    have hzsource : z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r := by
-      rw [← DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x r]
-      change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x z <
+    have hzsource : z ∈ riemannianBallOf (I := I) (F.S.metric 0) x r := by
+      rw [← DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.metric 0) x r]
+      change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x z <
         ENNReal.ofReal (Real.sqrt Q * r)
       exact hzscaled.trans_le (ENNReal.ofReal_le_ofReal hAr)
-    change (curvatureNormalizedSolution F.S 0 Q hQ hzero).scalar 0 z ≤ 2
+    change (curvatureNormalizedSolution F.S 0 Q hQ).scalar 0 z ≤ 2
     rw [curvatureNormalizedSolution_scalar]
     change Q⁻¹ * F.S.scalar (parabolicTime 0 Q 0) z ≤ 2
     rw [parabolicTime_zero]
@@ -221,19 +221,19 @@ theorem exists_almost_ancient_collapse_constants
         mul_le_mul_of_nonneg_left (hlocal 0 le_rfl z hzsource) (inv_nonneg.mpr hQ.le)
       _ = 2 := by rw [mul_left_comm, inv_mul_cancel₀ hQ.ne', mul_one]
   have hvolume := hcollapse G hG hbase hnormalized
-  have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A =
-      riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q) := by
+  have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x A =
+      riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A hsqrt.ne'] using
-      DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x (A / Real.sqrt Q)
+      DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.metric 0) x (A / Real.sqrt Q)
   change @riemannianVolumeMeasure E _ _ _ H _ I F.M
-    F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.base.metric 0)
+    F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.metric 0)
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (G.S.base.metric 0) x z < ENNReal.ofReal A} ≤
+      (G.S.metric 0) x z < ENNReal.ofReal A} ≤
       ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) at hvolume
   rw [hg] at hvolume
   change riemannianVolumeMeasure (I := I) (M := F.M)
-    (scaleMetric Q hQ (F.S.base.metric 0))
-    (riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A) ≤
+    (scaleMetric Q hQ (F.S.metric 0))
+    (riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x A) ≤
       ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) at hvolume
   rw [hball, volume_scale_apply, hdim] at hvolume
   have hpower : ENNReal.ofReal (A ^ 3) =
@@ -253,8 +253,8 @@ theorem exists_almost_ancient_collapse_constants
   apply (ENNReal.mul_le_mul_iff_right hcoef0 hcoeftop).1
   calc
     ENNReal.ofReal (Real.sqrt Q) ^ 3 *
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-          (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+          (riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q)) ≤
         ENNReal.ofReal epsilon *
           (ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)) :=
       hvolume

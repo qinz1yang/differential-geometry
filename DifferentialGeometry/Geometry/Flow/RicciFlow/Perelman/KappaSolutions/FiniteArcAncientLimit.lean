@@ -210,11 +210,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem highCurvatureInterval_window_carrier_subset_iff {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+theorem highCurvatureInterval_window_carrier_subset_iff
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (n i : ℕ) :
-    (windowInterval n).carrier ⊆ (highCurvatureInterval hT S x t htpos hpos i).carrier ↔
+    (windowInterval n).carrier ⊆ (highCurvatureInterval S x t htpos hpos i).carrier ↔
       (n : ℝ) ≤ t i * S.scalar (t i) (x i) := by
   have hB : 0 ≤ t i * S.scalar (t i) (x i) :=
     (mul_pos (htpos i) (hpos i)).le
@@ -222,16 +222,16 @@ theorem highCurvatureInterval_window_carrier_subset_iff {T : ℝ} (hT : 0 < T)
   exact windowInterval_carrier_subset_closed_iff hB
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta : ℝ}
-    (hT : 0 < T) (htheta : 0 < theta)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {theta : ℝ}
+    (htheta : 0 < theta)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (htle : ∀ i, theta ≤ t i)
     (hscalar : Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop)
     (n : ℕ) :
     ∀ᶠ i in Filter.atTop,
       (windowInterval n).carrier ⊆
-        (highCurvatureInterval hT S x t htpos hpos i).carrier := by
+        (highCurvatureInterval S x t htpos hpos i).carrier := by
   have hhorizon : Filter.Tendsto (fun i => t i * S.scalar (t i) (x i)) Filter.atTop
       Filter.atTop :=
     DifferentialGeometry.Analysis.tendsto_mul_atTop_of_pos_le theta htheta t

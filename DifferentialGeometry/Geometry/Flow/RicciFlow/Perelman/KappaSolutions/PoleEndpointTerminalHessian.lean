@@ -374,7 +374,7 @@ theorem ae_eventually_poleEndpoint_redLength_hamilton_jacobi_eq_chart
       z ∈ W ×ˢ Ioo a c → ∀ᶠ k in atTop,
         let i := phi (co.φ k)
         let y := Phi.map (co.φ k) ((extChartAt I x).symm z.1)
-        let g := ((U).term i).S.base.metric (-z.2)
+        let g := ((U).term i).S.metric (-z.2)
         let ell := fun v : E × ℝ => redLength ((U).term i).S 0 p
           (Phi.map (co.φ k) ((extChartAt I x).symm v.1)) v.2
         let grad := gradientFun g (fun w => redLength ((U).term i).S 0 p w z.2) y

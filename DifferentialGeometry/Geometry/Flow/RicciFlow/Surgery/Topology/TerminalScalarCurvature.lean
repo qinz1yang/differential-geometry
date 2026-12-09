@@ -21,7 +21,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLimitMetric)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
-      |metricScalarAt (G.flow.base.metric t) x.val - metricScalarAt L.metric x| < ε := by
+      |metricScalarAt (G.flow.metric t) x.val - metricScalarAt L.metric x| < ε := by
   let : SecondCountableTopology P.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
@@ -39,7 +39,7 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
   have hlimit := Ioo_mem_nhdsLT (max_lt hd0.2 (max_lt hd1.2 hd2.2))
   filter_upwards [hlimit] with t ht
   intro x hx
-  let gt := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let gt := (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have hd0t : d0 < t := (le_max_left _ _).trans_lt ht.1
   have hd1t : d1 < t := ((le_max_left _ _).trans (le_max_right _ _)).trans_lt ht.1
   have hd2t : d2 < t := ((le_max_right _ _).trans (le_max_right _ _)).trans_lt ht.1
@@ -81,12 +81,12 @@ theorem TerminalLimitMetric.eventually_scalar_close_on_compact (L : G.TerminalLi
   have hδle : δ ≤ ε / (6 * C) := min_le_right _ _
   have hmul : δ * (6 * C) ≤ ε := (le_div_iff₀ (by positivity)).mp hδle
   have hfinal : C * (3 * δ) < ε := by nlinarith
-  rw [← metricScalarAt_restrictOpen (G.flow.base.metric t) G.terminalRegularOpen x]
+  rw [← metricScalarAt_restrictOpen (G.flow.metric t) G.terminalRegularOpen x]
   exact hbound'.trans_lt ((mul_le_mul_of_nonneg_left hsum hC.le).trans_lt hfinal)
 
 theorem TerminalLimitMetric.tendsto_metricScalarAt (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) :
-    Tendsto (fun t => metricScalarAt (G.flow.base.metric t) x.1)
+    Tendsto (fun t => metricScalarAt (G.flow.metric t) x.1)
       (𝓝[<] s) (𝓝 (metricScalarAt L.metric x)) := by
   apply Metric.tendsto_nhds.mpr
   intro ε hε
@@ -96,7 +96,7 @@ theorem TerminalLimitMetric.tendsto_metricScalarAt (L : G.TerminalLimitMetric)
 theorem TerminalLimitMetric.scalar_lower_bound_of_tendsto
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {b : ℝ → ℝ} {B : ℝ} (hb : Tendsto b (𝓝[<] s) (𝓝 B))
-    (hbound : ∀ᶠ t in 𝓝[<] s, b t ≤ metricScalarAt (G.flow.base.metric t) x.1) :
+    (hbound : ∀ᶠ t in 𝓝[<] s, b t ≤ metricScalarAt (G.flow.metric t) x.1) :
     B ≤ metricScalarAt L.metric x :=
   le_of_tendsto_of_tendsto hb (L.tendsto_metricScalarAt x) hbound
 
@@ -114,7 +114,7 @@ theorem scalar_lower_bound_output_of_incoming
     (hb : Tendsto b (𝓝[<] H.time i.succ) (𝓝 B))
     (hbound : ∀ x : (H.event i).incoming.terminalRegularOpen,
       ∀ᶠ t in 𝓝[<] H.time i.succ,
-        b t ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x.1) :
+        b t ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x.1) :
     ∀ x : (H.stage i.succ).Carrier, B ≤ metricScalarAt (H.initialMetric i.succ) x := by
   have hterminal : ∀ x : (H.event i).incoming.terminalRegularOpen,
       B ≤ metricScalarAt (H.event i).terminal.metric x :=

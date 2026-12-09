@@ -188,7 +188,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
         (by norm_num) (by norm_num)).and hcont).and
       (hlarge.eventually_ge_atTop (max 1 ((transverseShortcutConstant W / (3 / 4)) ^ 2 + 1)))).and
       (eventually_mem_tail g H ray d hd hzero)).exists
-  obtain ⟨hxle, _hyeq, hdist⟩ := hpair hgood (endChart g H (ray.point (d i)) hgood)
+  obtain ⟨hxle, _hyeq, hdist⟩ := hpair (endChart g H (ray.point (d i)) hgood)
   have hle := hbound hgood (endChart g H (ray.point (d i)) hgood)
     (ray.point ((1 - 3 / 4) * d i)) hxle
   have hdpos : 0 < d i := (hd i).1

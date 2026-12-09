@@ -65,7 +65,7 @@ theorem htrans_event (hcross : E.RegularCrossing p q)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 q, W.capTubeHasNeckChart ε) :
-    ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
+    ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
       η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ := by
   have : neckModelTolerance (ε / 2) < 1 / 11 := by
     have := neckModelTolerance_le (ε / 2)
@@ -73,7 +73,7 @@ theorem htrans_event (hcross : E.RegularCrossing p q)
   have hA := frequently_not_fineMargin D (le_refl (neckModelTolerance (ε / 2))) h1 h2 hnot
   intro hev
   have hev' : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
-      (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ :=
+      (E.incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ :=
     hev.mono fun n hn => not_not.mp hn
   have hη₁ε : η₁ < ε := by
     have := neckModelTolerance_le (ε / 2)
@@ -82,19 +82,19 @@ theorem htrans_event (hcross : E.RegularCrossing p q)
   have hC1out : 2 * C1₁ ≤ C1 := by linarith [le_max_left C1₁ 9, Real.sqrt_nonneg C2₁]
   have hC2out : 1000 * C2₁ ≤ C2 := by linarith
   have hposround : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
-      (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
+      (E.incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p,
       (∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
-    exact alt_posOrRound_of_not_fineMarginGood (g := E.incoming.flow.base.metric (D.v n))
+    exact alt_posOrRound_of_not_fineMarginGood (g := E.incoming.flow.metric (D.v n))
       hη (by linarith) hC1f hC2f hm hm' hbad W hW
   by_cases hR : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
-      (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R
+      (E.incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p, ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R
   · obtain ⟨W, hW, -⟩ := E.wholeComponent_round_transfer hcross htube D.v_mem D.v_tendsto
       D.Q_pos hC1₁ hC2₁ hR hη₁ hη₁ε (by linarith [D.ηout_lt]) hsmall hC1out hC2out
     exact hnot ⟨W, hW⟩
   · rw [not_frequently] at hR
     have hP : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness
-        (E.incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
+        (E.incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p,
         ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc := by
       refine (hposround.and_eventually hR).mono fun n ⟨⟨W, hW⟩, hnR⟩ => ⟨W, ?_⟩
       rcases hW with hpos | hrd

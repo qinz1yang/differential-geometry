@@ -28,23 +28,23 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.eventually_riemannianBallOf_subset_image_closedBall
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
     (hK : IsCompact (riemannianClosedBallOf L.metric x r)) :
-    ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.base.metric t) (x : P.Carrier) (16 * r / 17) ⊆
+    ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.metric t) (x : P.Carrier) (16 * r / 17) ⊆
       Subtype.val '' riemannianClosedBallOf L.metric x r := by
   obtain ⟨d, hd, hbound⟩ := L.exists_compact_quad_bound hK (ε := 33 / 256) (by norm_num)
   filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
   let F := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph ThreeModel
     G.terminalRegularOpen ⟨x⟩
   have h := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
-    L.metric (G.flow.base.metric t) F x hr (by norm_num : (0 : ℝ) < 17 / 16) hK
+    L.metric (G.flow.metric t) F x hr (by norm_num : (0 : ℝ) < 17 / 16) hK
     (fun _ _ => mem_univ _) ?_
   · have hrad : r / (17 / 16) = 16 * r / 17 := by ring
     rw [hrad] at h
     exact h
   · intro y hy v
     have hb := hbound t ht y hy v
-    have hres : ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner y v v =
-        (G.flow.base.metric t).inner y.val v v := rfl
-    change L.metric.inner y v v ≤ (17 / 16) ^ 2 * (G.flow.base.metric t).inner y.val
+    have hres : ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner y v v =
+        (G.flow.metric t).inner y.val v v := rfl
+    change L.metric.inner y v v ≤ (17 / 16) ^ 2 * (G.flow.metric t).inner y.val
       (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
       (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y v)
     rw [DifferentialGeometry.mfderiv_subtype_val_apply]
@@ -56,7 +56,7 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hδ : δ ≤ Geometry.Neck.neckModelTolerance alpha / 2)
     (hk : ⌈(Geometry.Neck.neckModelTolerance alpha / 2)⁻¹⌉₊ ≤ k) :
-    ∀ᶠ t in 𝓝[<] s, ∃ nk : Geometry.Neck.SpatialNeck (G.flow.base.metric t) (2 * alpha) (N.center : P.Carrier),
+    ∀ᶠ t in 𝓝[<] s, ∃ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) (2 * alpha) (N.center : P.Carrier),
       ∀ z : neckBuffer δ, nk.map z.val = (N.chart z : P.Carrier) := by
   have hm0 : 0 < Geometry.Neck.neckModelTolerance alpha := Geometry.Neck.neckModelTolerance_pos ha
   have hma : Geometry.Neck.neckModelTolerance alpha ≤ alpha := Geometry.Neck.neckModelTolerance_le alpha
@@ -91,20 +91,20 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     have h1 : eta * (2 * (n + 1)) = σ := div_mul_cancel₀ σ (by positivity)
     nlinarith
   have hconv : ∀ᶠ t in 𝓝[<] s, ∀ j : Fin (order + 1), ∀ y ∈ K,
-      metricDerivNorm j ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      metricDerivNorm j ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
         L.metric L.metric y < eps0 := by
     refine eventually_all.mpr fun j => ?_
     obtain ⟨d, hd, hb⟩ := L.converges K hK j eps0 heps0pos
     filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
     exact hb t ht
   have hclose : ∀ᶠ t in 𝓝[<] s,
-      |metricScalarAt (G.flow.base.metric t) (N.center : P.Carrier) - q| < min q (eta * q) := by
+      |metricScalarAt (G.flow.metric t) (N.center : P.Carrier) - q| < min q (eta * q) := by
     have h := Metric.tendsto_nhds.mp (L.tendsto_metricScalarAt N.center) (min q (eta * q))
       (lt_min hq (by positivity))
     filter_upwards [h] with t ht
     rwa [Real.dist_eq] at ht
   filter_upwards [hconv, hclose] with t hct hqt
-  set c := metricScalarAt (G.flow.base.metric t) (N.center : P.Carrier) with hcdef
+  set c := metricScalarAt (G.flow.metric t) (N.center : P.Carrier) with hcdef
   have hqt1 := (abs_lt.mp (hqt.trans_le (min_le_left _ _)))
   have hqt2 := hqt.trans_le (min_le_right _ _)
   have hc : 0 < c := by linarith [hqt1.1]
@@ -115,8 +115,8 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     exact hqt2.le
   have happly : ∀ y ∈ K, ∀ v : Fin 2 → TangentSpace ThreeModel y,
       Tensor0SBundle.metricTensorField
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) y v =
-        (G.flow.base.metric t).inner y.val
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) y v =
+        (G.flow.metric t).inner y.val
           (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y (v 0))
           (mfderiv ThreeModel ThreeModel (Subtype.val : G.terminalRegularOpen → P.Carrier) y
             (v 1)) := by
@@ -126,7 +126,7 @@ theorem TerminalLimitMetric.eventually_exists_spatialNeck_of_normalizedNeck
     rfl
   let Dm := MapMetricApproximationOn.ofMetricDerivNorm (K := K) (p := order)
     (F := (Subtype.val : G.terminalRegularOpen → P.Carrier))
-    ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric (G.flow.base.metric t)
+    ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric (G.flow.metric t)
     heps0pos heps01 contMDiff_subtype_val.contMDiffOn happly
     (fun j hj y hy => (hct ⟨j, Nat.lt_succ_of_le hj⟩ y hy).le)
   have hweight : ∀ j ≤ order, Real.sqrt (q⁻¹ ^ (j + 2)) * c * eps0 +
@@ -248,7 +248,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
               τ - theta / D.slab.flow.scalar τ N.center.val ≤ τ' → (τ' : ℝ) ≤ τ →
                 B.radius ≤ rho → B.IsParabolicallyRmControlled →
                   B.IsKappaNoncollapsed kappa) →
-            Nonempty (StrongNeck D.slab.flow delta N.center.val τ) := by
+            Nonempty (StrongNeck D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) delta N.center.val τ) := by
   obtain ⟨A, Q₀, theta, hA, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_locally_separating_centralSphere.{u}
       hdelta hdelta1 hkappa hrho hPhi
@@ -294,7 +294,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
   have hupy := D.terminal.eventually_riemannianEDistOf_lt N.center y (hy ▸ hlt23)
   have hupz := D.terminal.eventually_riemannianEDistOf_lt N.center z (hz ▸ hlt23)
   have hscal : ∀ᶠ τ in 𝓝[<] D.endTime,
-      |metricScalarAt (D.slab.flow.base.metric τ) N.center.val - q| < q / 10 := by
+      |metricScalarAt (D.slab.flow.metric τ) N.center.val - q| < q / 10 := by
     have h := Metric.tendsto_nhds.mp (D.terminal.tendsto_metricScalarAt N.center) (q / 10)
       (by positivity)
     filter_upwards [h] with τ hτ
@@ -302,7 +302,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
   filter_upwards [hneck, hball, hlow, hupy, hupz, hscal, self_mem_nhdsWithin]
     with τ hnk hb19 hb7 hy' hz' hs hτ
   intro hQτ hwin hpinch hnc
-  set gτ := D.slab.flow.base.metric τ with hgτ
+  set gτ := D.slab.flow.metric τ with hgτ
   set Rτ := D.slab.flow.scalar τ N.center.val with hRτ
   obtain ⟨nk, hnkmap⟩ := hnk
   have hRτq : Rτ = metricScalarAt gτ N.center.val := rfl

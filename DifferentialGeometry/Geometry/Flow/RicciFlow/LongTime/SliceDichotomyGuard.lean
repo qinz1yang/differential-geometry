@@ -44,10 +44,10 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
       Λ ≤ (K.toHistory.event j).incoming.flow.scalar v w * v →
       Λ ≤ ρ * Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w) →
     ∀ U : Set (K.stage j.castSucc).Carrier,
-      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)), x ∈ U) →
       (∀ x ∈ U, q < (K.toHistory.event j).incoming.flow.scalar v x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       (∀ i : Fin (K.prefixAt j.castSucc).eventCount,
         ∀ (first : Fin ((K.prefixAt j.castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
@@ -80,7 +80,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
               Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-              Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) →
+              Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) →
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -98,7 +98,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
         (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
@@ -165,17 +165,17 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
     ∀ d1 : ENNReal, riemannianEDistOf (K.toHistory.stageMetric k v) sk z ≤ d1 →
     ∀ zj : (K.stage j.castSucc).Carrier, HEq z zj →
     (∀ w : (K.stage j.castSucc).Carrier,
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sj w ≤
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sj w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) →
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) zj w <
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) zj w <
         ENNReal.ofReal (Dd / Real.sqrt Rn) →
       Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w →
-        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
             ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
@@ -186,11 +186,11 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
             |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
                 Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-                Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) ∧
         (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
           v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
           K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
                 (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           (v - τ) * max (Cg * Rn)
               ((K.toHistory.event j).incoming.flow.scalar v z) ≤
@@ -201,7 +201,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
               riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
                 (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
                 (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) ∧
-        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
@@ -212,7 +212,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
             Ctime * (K.toHistory.event j).incoming.flow.scalar v' x ^ 2) ∧
         (∀ i : Fin (K.prefixAt j.castSucc).eventCount,
           ∀ (first : Fin ((K.prefixAt j.castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           ∀ Btr : BackwardPointTrace (K.prefixAt j.castSucc).toHistory first
             (Fin.last (K.prefixAt j.castSucc).eventCount) (Fin.le_last first) z,
@@ -279,7 +279,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
         v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
   · intro w hzw hncw hRw x hx
     rw [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
-    have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sk w ≤
+    have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sk w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
       (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)
     obtain ⟨h1, h4, h5, h6, h7⟩ := hU w hw hzw hRw

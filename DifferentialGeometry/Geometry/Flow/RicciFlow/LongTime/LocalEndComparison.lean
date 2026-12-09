@@ -39,16 +39,15 @@ theorem exists_local_flow_endComparison_of_unit_windows
       ∃ U : TopologicalSpace.Opens (X.obj n).M,
         (U : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint 1 ∧
-      ∃ B : SolutionOn (I := ThreeModel) (M := U)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)),
-        IsSolutionOn B ∧ B.base.metric 0 = (X.obj n).metric.restrictOpen U ∧
+      ∃ B : SolutionFamily (I := ThreeModel) (M := U),
+        IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (X.obj n).metric.restrictOpen U ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,
-          curvatureOperatorLowerBoundAt (B.base.metric s) x
-            (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-            (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt (B.base.metric s) x))) ∧
+          curvatureOperatorLowerBoundAt (B.metric s) x
+            (metricAlgebraicCurvatureTensorAt (B.metric s) x)
+            (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt (B.metric s) x))) ∧
         ∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : U,
           x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16) →
-            curvDerivNorm m (B.base.metric s) x ≤ J m)
+            curvDerivNorm m (B.metric s) x ≤ J m)
     (f : ℕ → ℕ) (hf : StrictMono f)
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (maps : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData maps)
@@ -75,8 +74,7 @@ theorem exists_local_flow_endComparison_of_unit_windows
       ∃ N₀ : ℕ, (∀ n, closure (V : Set Pl.M) ⊆ maps.source (n + N₀)) ∧
       ∃ G : ℝ → SmoothRiemannianMetric ThreeModel V,
         G 0 = Pl.metric.restrictOpen V ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le))) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
         (∀ s ∈ Icc (-(θ / 2)) 0, ∀ z : V,
           metricAlgebraicCurvatureTensorAt (G s) z ∈
             algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
@@ -93,8 +91,7 @@ theorem exists_local_flow_endComparison_of_unit_windows
                 |(riemannianEDistOf (Hc (n + N₀)) (C n a) (C n b)).toReal -
                   (riemannianEDistOf (G 0) a b).toReal| < eta := by
   let U : ∀ n, TopologicalSpace.Opens (X.obj n).M := fun n => Classical.choose (hdata n)
-  let B : ∀ n, SolutionOn (I := ThreeModel) (M := U n)
-      (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
+  let B : ∀ n, SolutionFamily (I := ThreeModel) (M := U n) :=
     fun n => Classical.choose ((Classical.choose_spec (hdata n)).2)
   let manifoldU : ∀ n : ℕ, IsManifold ThreeModel ∞ ↥(U n) :=
     fun n => inferInstance
@@ -107,18 +104,18 @@ theorem exists_local_flow_endComparison_of_unit_windows
   have hUnorm (n : ℕ) : (U n : Set (X.obj n).M) =
       riemannianBallOf (X.obj n).metric (X.obj n).basepoint 1 :=
     (Classical.choose_spec (hdata n)).1
-  have hB (n : ℕ) : IsSolutionOn (B n) :=
+  have hB (n : ℕ) : IsSolutionOn (B n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).1
-  have hzero (n : ℕ) : (B n).base.metric 0 = (X.obj n).metric.restrictOpen (U n) :=
+  have hzero (n : ℕ) : (B n).metric 0 = (X.obj n).metric.restrictOpen (U n) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.1
   have hwindowPinching (n : ℕ) (s : ℝ) (hs : s ∈ Icc (-θ) 0) (x : U n) :
-      curvatureOperatorLowerBoundAt ((B n).base.metric s) x
-        (metricAlgebraicCurvatureTensorAt ((B n).base.metric s) x)
-        (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt ((B n).base.metric s) x)) :=
+      curvatureOperatorLowerBoundAt ((B n).metric s) x
+        (metricAlgebraicCurvatureTensorAt ((B n).metric s) x)
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda n) Phi (metricScalarAt ((B n).metric s) x)) :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.2.1 s hs x
   have hambient (n m : ℕ) (s : ℝ) (hs : s ∈ Icc (-(θ / 2)) 0) (x : U n)
       (hx : x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16)) :
-      curvDerivNorm m ((B n).base.metric s) x ≤ J m :=
+      curvDerivNorm m ((B n).metric s) x ≤ J m :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.2.2 m s hs x hx
   clear_value U B
   have href : ∀ n, (M.domain n).referenceMetric = (M.domain n).limitMetric := fun n => by
@@ -163,12 +160,12 @@ theorem exists_local_flow_endComparison_of_unit_windows
       (fun z => (maps'.partialDiffeomorph n).isLocalDiffeomorphAt
         ThreeModel ThreeModel ∞ (hsource n z.property)) x
   let S (n : ℕ) := (B (f (shift n))).localPullback (Ψ n) (hΨ n)
-  have hS (n : ℕ) : IsSolutionOn (S n) := by
+  have hS (n : ℕ) : IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) := by
     let : SigmaCompactSpace (U (f (shift n))) := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (U (f (shift n))).isOpen)
     exact (hB (f (shift n))).localPullback (Ψ n) (hΨ n)
   have hterminal (n : ℕ) (x : V) (v w : TangentSpace ThreeModel x) :
-      ((S n).base.metric 0).inner x v w =
+      ((S n).metric 0).inner x v w =
         (X.obj (f (shift n))).metric.inner (maps'.partialDiffeomorph n x)
           (mfderiv ThreeModel ThreeModel (maps'.partialDiffeomorph n) x v)
           (mfderiv ThreeModel ThreeModel (maps'.partialDiffeomorph n) x w) := by
@@ -177,39 +174,39 @@ theorem exists_local_flow_endComparison_of_unit_windows
       rw [← DifferentialGeometry.mfderiv_subtypeVal_comp
         (I := ThreeModel) (J := ThreeModel) (Ψ n) x]
       exact DifferentialGeometry.mfderiv_restrict_open (maps'.partialDiffeomorph n) V x
-    change (localPullMetric ((B (f (shift n))).base.metric 0) (Ψ n) (hΨ n)).inner x v w = _
+    change (localPullMetric ((B (f (shift n))).metric 0) (Ψ n) (hΨ n)).inner x v w = _
     rw [hzero (f (shift n)), localPullMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner, hd]
     rfl
   have hcurv : ∀ C : Set V, IsCompact C → ∀ m : ℕ,
       ∃ b : ℝ, 0 ≤ b ∧ ∀ᶠ n in atTop, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x ∈ C,
-        curvDerivNorm m ((S n).base.metric s) x ≤ b := by
+        curvDerivNorm m ((S n).metric s) x ≤ b := by
     intro C _hC m
     refine ⟨J m, zero_le_one.trans (hJ m), Eventually.of_forall ?_⟩
     intro n s hs x _hx
     change curvDerivNorm m
-      (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x ≤ J m
+      (localPullMetric ((B (f (shift n))).metric s) (Ψ n) (hΨ n)) x ≤ J m
     rw [curvDerivNorm_localPullMetric]
     exact hambient (f (shift n)) m s hs (Ψ n x) (hsmallImage n x).le
   have hpinching : ∀ s ∈ Icc (-(θ / 2)) 0, ∀ᶠ n in atTop, ∀ x : V,
-      curvatureOperatorLowerBoundAt ((S n).base.metric s) x
-        (metricAlgebraicCurvatureTensorAt ((S n).base.metric s) x)
+      curvatureOperatorLowerBoundAt ((S n).metric s) x
+        (metricAlgebraicCurvatureTensorAt ((S n).metric s) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda (f (shift n))) Phi
-          (metricScalarAt ((S n).base.metric s) x)) := by
+          (metricScalarAt ((S n).metric s) x)) := by
     intro s hs
     refine Eventually.of_forall fun n x => ?_
     have hsFull : s ∈ Icc (-θ) 0 :=
       ⟨(neg_le_neg (half_le_self hθ.le)).trans hs.1, hs.2⟩
     change curvatureOperatorLowerBoundAt
-      (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x
+      (localPullMetric ((B (f (shift n))).metric s) (Ψ n) (hΨ n)) x
       (metricAlgebraicCurvatureTensorAt
-        (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x)
+        (localPullMetric ((B (f (shift n))).metric s) (Ψ n) (hΨ n)) x)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Lambda (f (shift n))) Phi
         (metricScalarAt
-          (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x))
+          (localPullMetric ((B (f (shift n))).metric s) (Ψ n) (hΨ n)) x))
     rw [metricScalarAt_localPull]
     exact (curvatureOperatorLowerBoundAt_localPullMetric_iff
-      ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n) x _).mpr
+      ((B (f (shift n))).metric s) (Ψ n) (hΨ n) x _).mpr
       (hwindowPinching (f (shift n)) s hsFull (Ψ n x))
   have hLambdaSub : Tendsto (fun n => Lambda (f (shift n))) atTop atTop :=
     hLambdaTop.comp (hf.comp hshift).tendsto_atTop
@@ -281,8 +278,7 @@ theorem guard_stageLocalFlow_endComparison
       ∃ N₀ : ℕ, (∀ n, closure (V : Set Pl.M) ⊆ maps.source (n + N₀)) ∧
       ∃ G : ℝ → SmoothRiemannianMetric ThreeModel V,
         G 0 = Pl.metric.restrictOpen V ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le))) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr (half_pos hθ).le)) ∧
         (∀ s ∈ Icc (-(θ / 2)) 0, ∀ z : V,
           metricAlgebraicCurvatureTensorAt (G s) z ∈
             algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
@@ -320,21 +316,20 @@ theorem guard_stageLocalFlow_endComparison
           riemannianBallOf (scaleMetric (R n) (hR n)
             ((F.tower.history (idx n)).toHistory.stageMetric
               ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))) (y n) 1 ∧
-      ∃ B : SolutionOn (I := ThreeModel) (M := U)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)),
-        IsSolutionOn B ∧ B.base.metric 0 = (scaleMetric (R n) (hR n)
+      ∃ B : SolutionFamily (I := ThreeModel) (M := U),
+        IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧ B.metric 0 = (scaleMetric (R n) (hR n)
             ((F.tower.history (idx n)).toHistory.stageMetric
               ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))).restrictOpen U ∧
         (∀ s ∈ Icc (-θ) 0, ∀ x : U,
-          curvatureOperatorLowerBoundAt (B.base.metric s) x
-            (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
+          curvatureOperatorLowerBoundAt (B.metric s) x
+            (metricAlgebraicCurvatureTensorAt (B.metric s) x)
             (DifferentialGeometry.Analysis.rescalePinchingFunction ((a₀ + (t n : ℝ) - θ / R n) * R n) Phi
-              (metricScalarAt (B.base.metric s) x))) ∧
+              (metricScalarAt (B.metric s) x))) ∧
         ∀ m : ℕ, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : U,
           x.val ∈ riemannianClosedBallOf (scaleMetric (R n) (hR n)
             ((F.tower.history (idx n)).toHistory.stageMetric
               ((F.tower.history (idx n)).toHistory.activeStage (t n)) (t n))) (y n) (1 / 16) →
-            curvDerivNorm m (B.base.metric s) x ≤ J m := by
+            curvDerivNorm m (B.metric s) x ≤ J m := by
     intro n
     have hw := hwindowN chain F hTower (idx n) (t n) (y n) (R n) (hR n) (htrace n)
     obtain ⟨_hMin, _hLambda, U, _hU, hUnorm, B, hB, hzero, hcontrol,

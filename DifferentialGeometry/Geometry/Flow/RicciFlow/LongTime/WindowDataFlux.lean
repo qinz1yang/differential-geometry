@@ -177,7 +177,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
   have hsmX := contMDiff_isotopyExtend (hemb t₀ hτJ).1 hι₀ld hsmd hCc hsupp
   have hlast : ∀ t ∈ Ioo a b, ∀ hE : E.start ≤ t,
       ∃ hp : postStage F.observation t₀ = postStage F.observation t,
-        S.base.metric t = Diffeomorph.pullbackMetricCross (postMetric F.observation t)
+        S.metric t = Diffeomorph.pullbackMetricCross (postMetric F.observation t)
           (stageDiffeo hp) ∧
         (∀ θ, stageDiffeo hp (isotopyExtend
           (windowEmbed F.observation N Fs Ls hFL J hJh hst t₀ hτJ) Φd t₀ t
@@ -272,7 +272,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
         · change stageDiffeo hp (isotopyExtend _ Φd t₀ t (isotopyExtend _ Φd t t₀ _)) = y
           rw [isotopyExtend_comp hι₀inj hcoc, isotopyExtend_self hι₀inj hself,
             Diffeomorph.apply_symm_apply]
-  refine ⟨Ioo a b, Dt, S.base.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t,
+  refine ⟨Ioo a b, Dt, S.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t,
     isOpen_Ioo, hτab, hS.smoothMetric,
     Filter.mem_of_superset (isOpen_Ioo.mem_nhds ⟨ha0t, htb0⟩) hDreg,
     (hmeq t₀ ⟨ha0t, htb0⟩).trans (postMetricAt_self _ _), ?_, ?_, ?_, ?_, ?_⟩
@@ -280,7 +280,7 @@ theorem window_data_flux_of_no_event (cores : PersistentHyperbolicCores F K)
     have hts : t ∈ Ioo a0 b0 := hIno t (Ioo_subset_Icc_self ht)
     have hd := (hS.equation ⟨t, hDreg hts⟩ x A B).hasDerivAt (Dt.regular_mem_nhds (hDreg hts))
     have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt t x A B =
-        ricciTensor (I := ThreeModel) (S.base.metric t) x A B :=
+        ricciTensor (I := ThreeModel) (S.metric t) x A B :=
       DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
     rw [hric] at hd
     exact hd

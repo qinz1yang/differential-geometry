@@ -2185,7 +2185,7 @@ private theorem exists_append_metricCutCapEvent
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ (K : RetainedCoreHistory.{u}) (B : InitialIdentification P g K.toHistory),
       A.IsPrefixOf B ∧ K.horizon = s ∧ K.eventCount = H.eventCount + 1 ∧
@@ -2267,7 +2267,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -2303,7 +2303,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2445,7 +2445,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
         ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
@@ -2453,7 +2453,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
     | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
       cases hstage
       cases hstart
-      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := by
         rw [hG]
         exact eq_of_heq hinit
@@ -2495,7 +2495,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -2531,7 +2531,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2672,7 +2672,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
         ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
@@ -2680,7 +2680,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
     | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
       cases hstage
       cases hstart
-      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := by
         rw [hG]
         exact eq_of_heq hinit
@@ -2722,7 +2722,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -2758,7 +2758,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2948,7 +2948,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -2984,7 +2984,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3117,7 +3117,7 @@ theorem exists_horn_cutoff_history_extension_with_original_neck_bounds_and_canon
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3150,7 +3150,7 @@ theorem exists_horn_cutoff_history_extension_with_original_neck_bounds_and_canon
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3251,7 +3251,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_window
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3284,7 +3284,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_window
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3369,7 +3369,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3402,7 +3402,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3462,7 +3462,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck
         ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
@@ -3470,7 +3470,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_original_neck
     | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
       cases hstage
       cases hstart
-      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := by
         rw [hG]
         exact eq_of_heq hinit
@@ -3512,7 +3512,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck_p
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3545,7 +3545,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck_p
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3640,7 +3640,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3673,7 +3673,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_record_neck :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3724,7 +3724,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
       (((δ ^ 2 * D.parameters.neckRadius D.endTime) ^ 2)⁻¹) < Q →
@@ -3757,7 +3757,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_scale :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3820,7 +3820,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_base_bounded_scale :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
@@ -3853,7 +3853,7 @@ theorem exists_uniform_horn_cutoff_history_extension_at_base_bounded_scale :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3918,7 +3918,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_at_base_bounded_scale :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (_ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -3956,7 +3956,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_at_base_bounded_scale :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4040,7 +4040,7 @@ theorem exists_uniform_horn_cutoff_history_extension_of_cut_necks :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
@@ -4071,7 +4071,7 @@ theorem exists_uniform_horn_cutoff_history_extension_of_cut_necks :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4126,7 +4126,7 @@ theorem exists_uniform_horn_cutoff_history_extension_of_cut_necks :
         ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
@@ -4134,7 +4134,7 @@ theorem exists_uniform_horn_cutoff_history_extension_of_cut_necks :
     | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
       cases hstage
       cases hstart
-      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := by
         rw [hG]
         exact eq_of_heq hinit
@@ -4170,7 +4170,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_of_cut_necks :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (_ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -4205,7 +4205,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_of_cut_necks :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4284,7 +4284,7 @@ theorem exists_uniform_horn_cutoff_history_extension_with_scalar_upper_bound :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
@@ -4315,7 +4315,7 @@ theorem exists_uniform_horn_cutoff_history_extension_with_scalar_upper_bound :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4381,7 +4381,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_scalar_upper_bound 
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (_ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -4416,7 +4416,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_scalar_upper_bound 
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4486,7 +4486,7 @@ theorem exists_uniform_horn_cutoff_history_extension :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ ε₀ →
       ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
@@ -4517,7 +4517,7 @@ theorem exists_uniform_horn_cutoff_history_extension :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -4578,7 +4578,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension :
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (_ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -4613,7 +4613,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧

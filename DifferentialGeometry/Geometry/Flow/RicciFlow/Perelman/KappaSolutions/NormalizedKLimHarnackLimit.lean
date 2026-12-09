@@ -82,7 +82,7 @@ private theorem exists_pointed_curve_ricci_energy_bound
     C href K hK 1 zero_lt_one
   let v : (t : ℝ) → TangentSpace I (gamma t) :=
     fun t => mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)
-  let speedSq : ℝ → ℝ := fun t => (L.S.base.metric 0).inner (gamma t) (v t) (v t)
+  let speedSq : ℝ → ℝ := fun t => (L.S.metric 0).inner (gamma t) (v t) (v t)
   have hv : Continuous (fun t : ℝ =>
       TotalSpace.mk' E (E := fun y : L.M => TangentSpace I y) (gamma t) (v t)) := by
     have h := MFDerivAlongCurve.continuous_tangentMap_unitLift
@@ -118,25 +118,25 @@ private theorem exists_pointed_curve_ricci_energy_bound
     rw [mfderiv_comp s hmap (hgamma.mdifferentiableAt (x := s) (by norm_num))]
     rfl
   have hquad := (hk0 i hik).2 (gamma s) hpoint (v s)
-  have hspeed : (L.S.base.metric 0).inner (gamma s) (v s) (v s) ≤ max B0 0 + 1 :=
+  have hspeed : (L.S.metric 0).inner (gamma s) (v s) (v s) ≤ max B0 0 + 1 :=
     (hB0 ⟨s, hsab, rfl⟩).trans (by linarith [le_max_left B0 0])
-  have hspeedSource : ((X.term (phi i)).S.base.metric 0).inner (Phi.map i (gamma s))
+  have hspeedSource : ((X.term (phi i)).S.metric 0).inner (Phi.map i (gamma s))
       (mfderiv I I (Phi.map i) (gamma s) (v s))
       (mfderiv I I (Phi.map i) (gamma s) (v s)) ≤ Bv := by
     have hupper := (abs_le.mp hquad).2
     change _ ≤ 2 * (max B0 0 + 1)
-    change ((X.term (phi i)).S.base.metric 0).inner (Phi.map i (gamma s))
+    change ((X.term (phi i)).S.metric 0).inner (Phi.map i (gamma s))
         (mfderiv I I (Phi.map i) (gamma s) (v s))
         (mfderiv I I (Phi.map i) (gamma s) (v s)) -
-      (L.S.base.metric 0).inner (gamma s) (v s) (v s) ≤
-        (1 : ℝ) * (L.S.base.metric 0).inner (gamma s) (v s) (v s) at hupper
+      (L.S.metric 0).inner (gamma s) (v s) (v s) ≤
+        (1 : ℝ) * (L.S.metric 0).inner (gamma s) (v s) (v s) at hupper
     linarith
   have hscalarSource : (X.term (phi i)).S.scalar 0 (Phi.map i (gamma s)) ≤ C0 :=
     (le_abs_self _).trans (hi.2 (gamma s) hpoint)
   have hbound := (hsource (phi i)).ricci_energy_bound_on_backward_slab
     (s := s) (a := a) ⟨hsab.1, hsab.2.trans hb⟩ (Phi.map i (gamma s)) hscalarSource
       (mfderiv I I (Phi.map i) (gamma s) (v s)) hspeedSource
-  change ‖metricRicciAt (I := I) ((X.term (phi i)).S.base.metric s) (Phi.map i (gamma s))
+  change ‖metricRicciAt (I := I) ((X.term (phi i)).S.metric s) (Phi.map i (gamma s))
     (vec2 (mfderiv I I (Phi.map i) (gamma s) (v s))
       (mfderiv I I (Phi.map i) (gamma s) (v s)))‖ ≤ _ at hbound
   rw [metricRicciAt_apply_eq_ricciTensor] at hbound
@@ -335,8 +335,8 @@ private theorem pointed_limit_traceHarnack_along_curve
     (gamma : ℝ → L.M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     {tau : ℝ} (htau : tau ≤ 0) :
     0 ≤ derivWithin (fun s => L.S.scalar s (gamma 0)) X.D.carrier tau +
-      (L.S.base.metric tau).inner (gamma 0)
-        (gradientFun (I := I) (L.S.base.metric tau) (L.S.scalar tau) (gamma 0))
+      (L.S.metric tau).inner (gamma 0)
+        (gradientFun (I := I) (L.S.metric tau) (L.S.scalar tau) (gamma 0))
         (mfderiv 𝓘(ℝ, ℝ) I gamma 0 (1 : ℝ)) +
       (1 / 2 : ℝ) * smoothCurveRicciEnergy L.S gamma (tau, 0) := by
   classical
@@ -346,17 +346,17 @@ private theorem pointed_limit_traceHarnack_along_curve
     exact ht.trans htau
   have hspace :
       HasDerivAt (fun h => L.S.scalar tau (gamma h))
-        ((L.S.base.metric tau).inner (gamma 0)
-          (gradientFun (I := I) (L.S.base.metric tau) (L.S.scalar tau) (gamma 0))
+        ((L.S.metric tau).inner (gamma 0)
+          (gradientFun (I := I) (L.S.metric tau) (L.S.scalar tau) (gamma 0))
           (mfderiv 𝓘(ℝ, ℝ) I gamma 0 (1 : ℝ))) 0 := by
     have hf : MDifferentiableAt I 𝓘(ℝ, ℝ) (L.S.scalar tau) (gamma 0) :=
-      (metricScalar_smooth (I := I) (L.S.base.metric tau)).mdifferentiableAt (by simp)
+      (metricScalar_smooth (I := I) (L.S.metric tau)).mdifferentiableAt (by simp)
     have hg := (hgamma.mdifferentiableAt (x := (0 : ℝ)) (by norm_num)).mdifferentiableWithinAt
       (s := (univ : Set ℝ))
     have h := hasDerivWithinAt_comp_mfderivWithin I (L.S.scalar tau) gamma univ 0 hf hg
     simp only [hasDerivWithinAt_univ, mfderivWithin_univ] at h
     exact h.congr_deriv
-      (inner_gradientFun (I := I) (L.S.base.metric tau) (L.S.scalar tau) (gamma 0)
+      (inner_gradientFun (I := I) (L.S.metric tau) (L.S.scalar tau) (gamma 0)
         (mfderiv 𝓘(ℝ, ℝ) I gamma 0 (1 : ℝ))).symm
   have htime : HasDerivWithinAt (fun s => L.S.scalar s (gamma 0))
       (derivWithin (fun s => L.S.scalar s (gamma 0)) X.D.carrier tau) (Iic tau) tau :=
@@ -421,14 +421,14 @@ private theorem pointed_limit_traceHarnack
     (hcomplete : MetricComplete (I := I) (L.atTime (I := I) tau))
     (x : L.M) (V : TangentSpace I x) :
     0 ≤ derivWithin (fun s => L.S.scalar s x) X.D.carrier tau +
-      2 * (L.S.base.metric tau).inner x
+      2 * (L.S.metric tau).inner x
         (gradientAt (I := I) (flowG (I := I) L.S) tau (L.S.scalar tau) x) V +
-      2 * metricRicci (I := I) (L.S.base.metric tau) x (vec2 V V) := by
+      2 * metricRicci (I := I) (L.S.metric tau) x (vec2 V V) := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hdim := (hsource 0).dimension_ge_two
     omega⟩
-  let g := L.S.base.metric tau
+  let g := L.S.metric tau
   have hg : RiemannianMetricComplete (I := I) g :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) tau) hcomplete⟩
   let _ : TopologicalSpace.MetrizableSpace L.M := Manifold.metrizableSpace I L.M
@@ -529,7 +529,7 @@ private theorem exists_normalized_klim_canonical_slice_limit
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
             (X.term i).basepoint z ≤ ENNReal.ofReal A →
               (X.term i).rmNormSq (I := I) t z ≤ K := by
     intro A _hA T _hT
@@ -545,8 +545,8 @@ private theorem exists_normalized_klim_canonical_slice_limit
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (X.term i).M, ∀ v : TangentSpace I z,
-          c * ((X.term i).S.base.metric 0).inner z v v ≤
-            ((X.term i).S.base.metric t).inner z v v := by
+          c * ((X.term i).S.metric 0).inner z v v ≤
+            ((X.term i).S.metric t).inner z v v := by
     intro T _hT
     refine ⟨1, zero_lt_one, Filter.Eventually.of_forall ?_⟩
     intro i
@@ -579,14 +579,14 @@ private theorem exists_normalized_klim_canonical_slice_limit
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
     have hcone : ∀ y : L.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (L.S.base.metric t) y ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Filter.Eventually.of_forall ?_
       intro k y _hy _hs
       change metricAlgebraicCurvatureTensorAt (I := I)
-          ((X.term (phi k)).S.base.metric t) (Phi.map k y) ∈
+          ((X.term (phi k)).S.metric t) (Phi.map k y) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w

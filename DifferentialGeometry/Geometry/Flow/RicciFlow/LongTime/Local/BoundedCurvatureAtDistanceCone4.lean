@@ -94,7 +94,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     {eps C1 C2 : ℝ} (hC2 : 1 ≤ C2)
     (U : ∀ m, Set ((H m).stage (Fin.last (H m).eventCount)).Carrier)
     (hW : ∀ m, ∀ z ∈ U m, q m < (A m).flow.scalar (time m) z →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.base.metric (time m)) eps C1 C2 z,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A m).flow.metric (time m)) eps C1 C2 z,
         W.capTubeHasNeckChart eps)
     (hqy : ∀ᶠ m in atTop, q m < (A m).flow.scalar (time m) (y m).val)
     (hyU : ∀ᶠ m in atTop, (y m).val ∈ U m)
@@ -143,8 +143,8 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
       obtain ⟨Wm, _⟩ := hW _ _ hmU hm
       have hQ₂pos : 0 < Q₂ m := zero_lt_one.trans_le (hQ₂ m)
       have hz' := ((A m).mem_scaled_endpoint_closedBall_iff (Q₂ m) hQ₂pos (y m) z (R + r)).mp hz
-      have hball : z.val ∈ riemannianBallOf ((A m).flow.base.metric (time m))
-          (y m).val (Real.sqrt (metricScalarAt ((A m).flow.base.metric (time m))
+      have hball : z.val ∈ riemannianBallOf ((A m).flow.metric (time m))
+          (y m).val (Real.sqrt (metricScalarAt ((A m).flow.metric (time m))
             (y m).val))⁻¹ := by
         have hsq : 0 < Real.sqrt (Q₂ m) := Real.sqrt_pos.mpr hQ₂pos
         change riemannianEDistOf _ _ _ < _

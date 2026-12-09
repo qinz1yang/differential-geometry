@@ -47,7 +47,7 @@ theorem curvatureOperatorLowerBoundAt_of_slabwise_pinching (K : RetainedCoreHist
     have hmem' := (K.toHistory.mem_stageDomain_last v).1 hmem
     have hfin : K.time (Fin.last K.eventCount) < K.horizon := lt_of_le_of_lt hmem'.1 hvh
     have hmet : K.toHistory.stageMetric (Fin.last K.eventCount) v =
-        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric v := by
+        ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric v := by
       rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)]
       rfl
     rw [hmet]
@@ -213,7 +213,7 @@ private theorem finalSlab_pinched_of_uniform_HF (Phi : ℝ → ℝ)
       ∀ (Tf : ℕ → ℝ)
         (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
           ((K n).time (Fin.last (K n).eventCount)) (Tf n)),
-        (∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+        (∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
           (K n).initialMetric (Fin.last (K n).eventCount)) →
         ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
           (Ico ((K n).time (Fin.last (K n).eventCount)) (Tf n) ∩ Ici (t n)) Phi)
@@ -224,7 +224,7 @@ private theorem finalSlab_pinched_of_uniform_HF (Phi : ℝ → ℝ)
       -3 / a ≤ metricScalarAt (K.initialMetric 0) x)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
       (K.time (Fin.last K.eventCount)) K.horizon)
-    (hGinit : G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+    (hGinit : G.flow.metric (K.time (Fin.last K.eventCount)) =
       K.initialMetric (Fin.last K.eventCount)) :
     Perelman.PhiAlmostNonnegative G.flow
       (Ico (K.time (Fin.last K.eventCount)) K.horizon ∩ Ici t) Phi :=
@@ -397,7 +397,7 @@ theorem exists_cutoffRecords_and_forall_subseq_depthExtendable {P : OrientedThre
   have hP1 := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
   have hpinchK0 := hP1.1
-  have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n h, (G n h).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
     rw [hG n h]
     exact (K n).toHistory.final_initial h

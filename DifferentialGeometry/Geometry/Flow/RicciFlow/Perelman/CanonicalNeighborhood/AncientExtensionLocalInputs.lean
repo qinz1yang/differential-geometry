@@ -31,8 +31,8 @@ def HalfLineExtensionSlabCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → �
   ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ ancientTimeInterval.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : L.space.M,
-        FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-          SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval) t x ≤ C
+        FlowMetricBall.rmNormSq ({ metric := g } :
+          SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) t x ≤ C
 
 def HalfLineSlabAnalyticInputs {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
@@ -67,8 +67,8 @@ theorem ancientExtension_nonempty_of_halfLineSlabAnalyticInputs
     DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
       (I := Topology.Manifold.ThreeSpaceModel) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc1
   refine ⟨{ extension :=
-              { solution := ({ base := { metric := g } } :
-                  SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
+              { solution := ({ metric := g } :
+                  SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M))
                 isSolution := hsol
                 terminal := hg0
                 subseq := B.subseq ∘ diagonal

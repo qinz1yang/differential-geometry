@@ -478,8 +478,8 @@ structure SameManifoldFlowSeq (I : ModelWithCorners Real E H) (M : Type u)
   horizon_pos : ∀ n : Nat, 0 < horizon n
   basepoint : Nat → M
   [t2TangentBundle : T2Space (TangentBundle I M)]
-  solution : (n : Nat) → SolutionOn (I := I) (M := M) (arcInterval (horizon n))
-  isSolution : ∀ n : Nat, IsSolutionOn (I := I) (solution n)
+  solution : (n : Nat) → SolutionFamily (I := I) (M := M)
+  isSolution : ∀ n : Nat, IsSolutionOn (I := I) (solution n) (arcInterval (horizon n))
 
 namespace SameManifoldFlowSeq
 
@@ -503,15 +503,15 @@ noncomputable def toFiniteArcFlowSeq (Y : SameManifoldFlowSeq I M) :
 @[simp] theorem toFiniteArcFlowSeq_term_atTime_metric (Y : SameManifoldFlowSeq I M)
     (n : Nat) (t : Real) :
     ((Y.toFiniteArcFlowSeq.term n).atTime (I := I) t).metric =
-      (Y.solution n).family.metric t := rfl
+      (Y.solution n).metric t := rfl
 
 noncomputable def metricFamily (Y : SameManifoldFlowSeq I M) :
     Nat → Real → SmoothRiemannianMetric I M :=
-  fun n t => (Y.solution n).family.metric t
+  fun n t => (Y.solution n).metric t
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem metricFamily_apply (Y : SameManifoldFlowSeq I M) (n : Nat) (t : Real) :
-    Y.metricFamily n t = (Y.solution n).family.metric t := rfl
+    Y.metricFamily n t = (Y.solution n).metric t := rfl
 
 noncomputable def windowMetricFamily (Y : SameManifoldFlowSeq I M) (N : Nat) :
     Nat → Real → SmoothRiemannianMetric I M :=

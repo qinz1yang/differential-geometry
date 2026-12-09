@@ -35,7 +35,7 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
       (P.maps.partialDiffeomorph (j + N)).source)
     (hmetric : ∀ j (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (G j).inner x v w =
-        ((X.term (P.subseq (j + N))).S.base.metric t).inner
+        ((X.term (P.subseq (j + N))).S.metric t).inner
           (P.maps.partialDiffeomorph (j + N) x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N)) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (j + N)) x w))
@@ -59,20 +59,20 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (f i)], ht⟩
   have hpinching : ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
-      curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
-        (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.base.metric t) y)
+      curvatureOperatorLowerBoundAt ((X.term (f i)).S.metric t) y
+        (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.metric t) y)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
-          (metricScalarAt ((X.term (f i)).S.base.metric t) y)) := by
+          (metricScalarAt ((X.term (f i)).S.metric t) y)) := by
     filter_upwards [htime] with i hi
     intro y
     have h := X.pinching (f i) t hi y
-    have hval : ((X.term (f i)).S.base.rm04 t) y =
-        metricRm04At ((X.term (f i)).S.base.metric t) y := by
+    have hval : ((X.term (f i)).S.rm04 t) y =
+        metricRm04At ((X.term (f i)).S.metric t) y := by
       simp only [SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term (f i)).S.scalar t y =
-        metricScalarAt ((X.term (f i)).S.base.metric t) y := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar]
+        metricScalarAt ((X.term (f i)).S.metric t) y := by
+      simp only [SolutionFamily.scalar]
     intro n c v w
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
@@ -94,20 +94,20 @@ theorem secLower_zero_of_normalized_pullback_metric_convergence
     have hsource' : (U : Set P.limit.M) ⊆ Phi'.source := hsource (rho i - N)
     have hmet' : ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         ((G (rho i - N)).inner x) v w =
-          (((X.term (P.subseq (rho i - N + N))).S.base.metric t).inner (Phi' x))
+          (((X.term (P.subseq (rho i - N + N))).S.metric t).inner (Phi' x))
             ((mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Phi' x) v) ((mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Phi' x) w) :=
       fun x v w => hmetric (rho i - N) x v w
     have hscal :=
       DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_eq_of_partialDiffeomorph_restriction
         Phi' U hsource' (G (rho i - N))
-        ((X.term (P.subseq (rho i - N + N))).S.base.metric t) hmet' y
+        ((X.term (P.subseq (rho i - N + N))).S.metric t) hmet' y
     rw [hscal]
     exact
       DifferentialGeometry.CheegerGromovCompactness.curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
         Phi' U hsource' (G (rho i - N))
-        ((X.term (P.subseq (rho i - N + N))).S.base.metric t) hmet' y
+        ((X.term (P.subseq (rho i - N + N))).S.metric t) hmet' y
         (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (P.subseq (rho i - N + N))) Phi
-          (metricScalarAt ((X.term (P.subseq (rho i - N + N))).S.base.metric t) (Phi' y)))
+          (metricScalarAt ((X.term (P.subseq (rho i - N + N))).S.metric t) (Phi' y)))
         (hi (Phi' y))
   have hnonneg :=
     DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching

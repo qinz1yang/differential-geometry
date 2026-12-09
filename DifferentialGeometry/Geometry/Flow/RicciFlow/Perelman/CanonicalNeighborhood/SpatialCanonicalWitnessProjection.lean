@@ -24,10 +24,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C C1 C2 alpha t : ℝ} {x : M} {U : Set M}
 
-def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
-    Geometry.Neck.SpatialOrderedNeckChain (S.base.metric t) eps U where
+def OrderedNeckChain.toSpatial (c : OrderedNeckChain S D eps t U) :
+    Geometry.Neck.SpatialOrderedNeckChain (S.metric t) eps U where
   count := c.count
   count_pos := c.count_pos
   centers := c.centers
@@ -39,13 +39,13 @@ def OrderedNeckChain.toSpatial (c : OrderedNeckChain S eps t U) :
   swept_eq := c.swept_eq
   transition_increasing := c.transition_increasing
 
-def LocalNeck.toSpatial (n : LocalNeck S eps x t U) :
-    Geometry.Neck.SpatialLocalNeck (S.base.metric t) eps x U where
+def LocalNeck.toSpatial (n : LocalNeck S D eps x t U) :
+    Geometry.Neck.SpatialLocalNeck (S.metric t) eps x U where
   neck := n.strong.toSpatialNeck
   region_eq := n.region_eq
   boundary_eq := n.boundary_eq
 
-def LocalCap.toSpatial (c : LocalCap S eps x t U) : Geometry.Neck.SpatialLocalCap (S.base.metric t) eps x U where
+def LocalCap.toSpatial (c : LocalCap S D eps x t U) : Geometry.Neck.SpatialLocalCap (S.metric t) eps x U where
   core := c.core
   core_inside := c.core_inside
   center_inside := c.center_inside
@@ -65,7 +65,7 @@ def LocalCap.toSpatial (c : LocalCap S eps x t U) : Geometry.Neck.SpatialLocalCa
   core_boundary_eq := c.core_boundary_eq
 
 def RoundComponent.toSpatial (R : RoundComponent S eps x t U) :
-    Geometry.Neck.SpatialRoundComponent (S.base.metric t) eps x U where
+    Geometry.Neck.SpatialRoundComponent (S.metric t) eps x U where
   Z := R.Z
   topology := R.topology
   charted := R.charted
@@ -86,19 +86,19 @@ def RoundComponent.toSpatial (R : RoundComponent S eps x t U) :
   metric_bounds := R.metric_bounds
 
 def CanonicalAlternative.toSpatial :
-    CanonicalAlternative S eps C x t U → Geometry.Neck.SpatialCanonicalAlternative (S.base.metric t) eps C x U
+    CanonicalAlternative S D eps C x t U → Geometry.Neck.SpatialCanonicalAlternative (S.metric t) eps C x U
   | CanonicalAlternative.neck data => Geometry.Neck.SpatialCanonicalAlternative.neck data.toSpatial
   | CanonicalAlternative.cap data deep => Geometry.Neck.SpatialCanonicalAlternative.cap data.toSpatial deep
   | CanonicalAlternative.positive whole data sec => Geometry.Neck.SpatialCanonicalAlternative.positive whole data sec
   | CanonicalAlternative.round whole data => Geometry.Neck.SpatialCanonicalAlternative.round whole data.toSpatial
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem CanonicalAlternative.requiresVolume_toSpatial (A : CanonicalAlternative S eps C x t U) :
+theorem CanonicalAlternative.requiresVolume_toSpatial (A : CanonicalAlternative S D eps C x t U) :
     A.toSpatial.requiresVolume ↔ A.requiresVolume := by
   cases A <;> rfl
 
-def CanonicalWitness.toSpatial (W : CanonicalWitness S eps C1 C2 x t) :
-    Geometry.Neck.SpatialCanonicalWitness (S.base.metric t) eps C1 C2 x where
+def CanonicalWitness.toSpatial (W : CanonicalWitness S D eps C1 C2 x t) :
+    Geometry.Neck.SpatialCanonicalWitness (S.metric t) eps C1 C2 x where
   Q_pos := W.Q_pos
   eps_pos := W.eps_pos
   eps_lt_one := W.eps_lt_one
@@ -115,7 +115,7 @@ def CanonicalWitness.toSpatial (W : CanonicalWitness S eps C1 C2 x t) :
   volume h := W.volume (W.alternative.requiresVolume_toSpatial.mp h)
   gradient := W.gradient
 
-theorem CanonicalWitness.capTubeHasNeckChart_toSpatial {W : CanonicalWitness S eps C1 C2 x t}
+theorem CanonicalWitness.capTubeHasNeckChart_toSpatial {W : CanonicalWitness S D eps C1 C2 x t}
     (h : W.capTubeHasNeckChart alpha) : W.toSpatial.capTubeHasNeckChart alpha := by
   intro cap depth heq
   change W.alternative.toSpatial = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth at heq

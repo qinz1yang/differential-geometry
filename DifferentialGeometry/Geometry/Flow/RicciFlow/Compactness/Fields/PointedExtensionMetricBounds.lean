@@ -76,14 +76,14 @@ theorem exists_eventually_pointed_extension_metric_bounds
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ F.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (F.map i x)
+          (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x w))
     {a : ℝ} (ha : a < 0) (hcarrier : Icc a 0 ⊆ X.D.carrier)
     (hregular : Ico a 0 ⊆ X.D.regular) (N : ℕ)
     (hlocal : ∀ A : ℝ, 0 < A → ∀ q ≤ N, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
       ∀ t ∈ Icc a 0, ∀ x : (X.term i).M,
-        riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
-          ENNReal.ofReal A → curvDerivNorm q ((X.term i).S.base.metric t) x ≤ B)
+        riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
+          ENNReal.ofReal A → curvDerivNorm q ((X.term i).S.metric t) x ≤ B)
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ C L : ℝ, 0 ≤ C ∧ 0 ≤ L ∧ ∀ᶠ i in atTop,
       (∀ q ≤ N, ∀ t ∈ Icc a 0,
@@ -117,8 +117,8 @@ theorem exists_eventually_pointed_extension_metric_bounds
     intro i
     rw [hcanonical i]
     exact canonicalSourceData_referenceMetric_eq_limitMetric F i
-  have hsol : ∀ᶠ i in atTop, ∃ S : SolutionOn (I := I) (M := U) X.D,
-      IsSolutionOn S ∧ ∀ t, S.family.metric t = (G i t).restrictOpen U := by
+  have hsol : ∀ᶠ i in atTop, ∃ S : SolutionFamily (I := I) (M := U),
+      IsSolutionOn S (X.D) ∧ ∀ t, S.metric t = (G i t).restrictOpen U := by
     filter_upwards [hG K hK] with i hi
     obtain ⟨V, _hV, hKV, hVF, hpair⟩ := hi
     exact exists_local_solution_of_pullback (X.term (phi i)).S (X.term (phi i)).isSolution
@@ -133,7 +133,7 @@ theorem exists_eventually_pointed_extension_metric_bounds
     exact ⟨Q, hQ, hb.mono fun i hi t ht x hx => hi t ht x (hUK hx)⟩
   have hRm : ∀ R : ℝ, 0 < R → ∃ Q : ℝ, 0 ≤ Q ∧ ∀ᶠ i in atTop,
       ∀ t ∈ Icc a 0, ∀ x : (X.term i).M,
-        riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
+        riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint x ≤
           ENNReal.ofReal R → (X.term i).rmNormSq t x ≤ Q := by
     intro R hR
     obtain ⟨Q, _hQ, hb⟩ := hlocal R hR 0 (Nat.zero_le N)
@@ -152,7 +152,7 @@ theorem exists_eventually_pointed_extension_metric_bounds
     have hpair : ∀ᶠ i in atTop, ∃ V : TopologicalSpace.Opens P.M,
         K ⊆ V ∧ (V : Set P.M) ⊆ F.source i ∧
         ∀ x ∈ V, ∀ v w : TangentSpace I x,
-          (G i 0).inner x v w = ((X.term (phi i)).S.base.metric 0).inner (F.map i x)
+          (G i 0).inner x v w = ((X.term (phi i)).S.metric 0).inner (F.map i x)
             (mfderiv I I (F.map i) x v) (mfderiv I I (F.map i) x w) := by
       filter_upwards [hG K hK] with i hi
       obtain ⟨V, hV, hKV, hVF, hpair⟩ := hi

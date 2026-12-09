@@ -25,12 +25,12 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 private theorem hasDerivAt_lRegularizedAction_tail_eq_endpoint_inner
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T c b : ℝ) (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
-    (hgeo : IsLRegularizedGeodesicOn S T (f 0) (uIcc c b))
+    (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (uIcc c b))
     (hfix : ∀ u, f u c = f 0 c) :
     HasDerivAt (fun u ↦ lRegularizedAction S T (f u) c b)
-      ((S.base.metric (T - b ^ 2)).inner (f 0 b)
+      ((S.metric (T - b ^ 2)).inner (f 0 b)
         (lVelocity (I := I) (fun u ↦ f u b) 0)
         (lVelocity (I := I) (f 0) b)) 0 := by
   have ht : ∀ s ∈ uIcc c b, T - s ^ 2 ∈ D.regular := fun s hs ↦ (hgeo s hs).1
@@ -55,25 +55,25 @@ private theorem hasDerivAt_lRegularizedAction_tail_eq_endpoint_inner
   simpa only [hzero, map_zero, zero_apply, hint, sub_zero] using hfirst
 
 theorem redLength_upper_support_of_fixed_germ_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hmin : lRegularizedAction S T alpha 0 b = lCost S T (alpha 0) (alpha b) (b ^ 2))
     (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
     (hcenter : EqOn (f 0) alpha (Icc c b))
-    (hgeo : IsLRegularizedGeodesicOn S T (f 0) (Icc c b))
+    (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (Icc c b))
     (hfix : ∀ u, f u =ᶠ[𝓝 c] alpha)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
       DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
-        (S.base.metric t) y 4 (S.base.rm04 t y) ≤ B) :
+        (S.metric t) y 4 (S.rm04 t y) ≤ B) :
     let phi : ℝ → ℝ := fun u ↦
       (lRegularizedAction S T alpha 0 c + lRegularizedAction S T (f u) c b) / (2 * b)
     ContDiff ℝ 2 phi ∧
       phi 0 = redLength S T (alpha 0) (alpha b) (b ^ 2) ∧
       (∀ u, redLength S T (alpha 0) (f u b) (b ^ 2) ≤ phi u) ∧
       HasDerivAt phi
-        ((S.base.metric (T - b ^ 2)).inner (f 0 b)
+        ((S.metric (T - b ^ 2)).inner (f 0 b)
           (lVelocity (I := I) (fun u ↦ f u b) 0)
           (lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
   classical
@@ -156,22 +156,22 @@ theorem redLength_upper_support_of_fixed_germ_variation
     convert (hd.const_add (lRegularizedAction S T alpha 0 c)).div_const (2 * b) using 1
 
 theorem exists_redLength_upper_support_of_fixed_germ_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hmin : lRegularizedAction S T alpha 0 b = lCost S T (alpha 0) (alpha b) (b ^ 2))
     (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
     (hcenter : EqOn (f 0) alpha (Icc c b))
-    (hgeo : IsLRegularizedGeodesicOn S T (f 0) (Icc c b))
+    (hgeo : IsLRegularizedGeodesicOn S D T (f 0) (Icc c b))
     (hfix : ∀ u, f u =ᶠ[𝓝 c] alpha)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ B) :
+      DifferentialGeometry.Tensor0SBundle.normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ B) :
     ∃ phi : ℝ → ℝ,
       phi 0 = redLength S T (alpha 0) (alpha b) (b ^ 2) ∧
       (∀ u, redLength S T (alpha 0) (f u b) (b ^ 2) ≤ phi u) ∧
       HasDerivAt phi
-        ((S.base.metric (T - b ^ 2)).inner (f 0 b)
+        ((S.metric (T - b ^ 2)).inner (f 0 b)
           (lVelocity (I := I) (fun u ↦ f u b) 0)
           (lVelocity (I := I) (f 0) b) / (2 * b)) 0 := by
   refine ⟨fun u ↦

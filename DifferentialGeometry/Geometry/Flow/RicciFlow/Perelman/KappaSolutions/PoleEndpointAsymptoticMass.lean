@@ -23,10 +23,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
 theorem intrinsicReducedVolume_parabolic
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 R T tau : ℝ) (hR : 0 < R) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 R T tau : ℝ) (hR : 0 < R)
     (htau : 0 < tau) (p : M) :
-    intrinsicReducedVolume (parabolicSolution S t0 R hR ht0)
+    intrinsicReducedVolume (parabolicSolution S t0 R hR)
         (parabolicBackward t0 R T) p (R * tau) =
       intrinsicReducedVolume S T p tau := by
   rw [← normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
@@ -37,13 +37,13 @@ theorem intrinsicReducedVolume_parabolic
     field_simp [hR.ne']
     ring
   have hmetric : scaleMetric (R * tau)⁻¹ (inv_pos.mpr (mul_pos hR htau))
-      ((parabolicSolution S t0 R hR ht0).base.metric
+      ((parabolicSolution S t0 R hR).metric
         (parabolicBackward t0 R T - R * tau)) =
-      scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (T - tau)) := by
+      scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (T - tau)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     change (scaleMetric (R * tau)⁻¹ _
-      (scaleMetric R hR (S.base.metric
+      (scaleMetric R hR (S.metric
         (parabolicTime t0 R (parabolicBackward t0 R T - R * tau))))).inner x v w = _
     rw [htime]
     simp only [scaleMetric_inner]
@@ -51,32 +51,32 @@ theorem intrinsicReducedVolume_parabolic
   rw [hmetric]
   congr 1
   funext x
-  exact redLength_parabolic S t0 R T tau hR ht0 htau.le p x
+  exact redLength_parabolic S t0 R T tau hR htau.le p x
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem redLength_curvatureNormalizedSolution
-    (S : SolutionOn (I := I) (M := M) D)
-    (tau theta : ℝ) (htau : 0 < tau) (hzero : 0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (tau theta : ℝ) (htau : 0 < tau)
     (htheta : 0 ≤ theta) (p x : M) :
-    redLength (curvatureNormalizedSolution S 0 tau⁻¹ (inv_pos.mpr htau) hzero)
+    redLength (curvatureNormalizedSolution S 0 tau⁻¹ (inv_pos.mpr htau))
         0 p x theta = redLength S 0 p x (tau * theta) := by
-  change redLength (parabolicSolution S 0 tau⁻¹ (inv_pos.mpr htau) hzero)
+  change redLength (parabolicSolution S 0 tau⁻¹ (inv_pos.mpr htau))
     0 p x theta = redLength S 0 p x (tau * theta)
   have h := redLength_parabolic S 0 tau⁻¹ 0 (tau * theta)
-    (inv_pos.mpr htau) hzero (mul_nonneg htau.le htheta) p x
+    (inv_pos.mpr htau) (mul_nonneg htau.le htheta) p x
   simpa only [parabolicBackward, sub_self, mul_zero, inv_mul_cancel_left₀ htau.ne'] using h
 
 theorem intrinsicReducedVolume_curvatureNormalizedSolution
-    (S : SolutionOn (I := I) (M := M) D)
-    (tau theta : ℝ) (htau : 0 < tau) (hzero : 0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    (tau theta : ℝ) (htau : 0 < tau)
     (htheta : 0 < theta) (p : M) :
     intrinsicReducedVolume
-        (curvatureNormalizedSolution S 0 tau⁻¹ (inv_pos.mpr htau) hzero)
+        (curvatureNormalizedSolution S 0 tau⁻¹ (inv_pos.mpr htau))
         0 p theta = intrinsicReducedVolume S 0 p (tau * theta) := by
-  change intrinsicReducedVolume (parabolicSolution S 0 tau⁻¹ (inv_pos.mpr htau) hzero)
+  change intrinsicReducedVolume (parabolicSolution S 0 tau⁻¹ (inv_pos.mpr htau))
     0 p theta = intrinsicReducedVolume S 0 p (tau * theta)
   have h := intrinsicReducedVolume_parabolic S 0 tau⁻¹ 0 (tau * theta)
-    (inv_pos.mpr htau) hzero (mul_pos htau htheta) p
+    (inv_pos.mpr htau) (mul_pos htau htheta) p
   simpa only [parabolicBackward, sub_self, mul_zero, inv_mul_cancel_left₀ htau.ne'] using h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -116,10 +116,10 @@ theorem poleRescaledFlowSeq_redVolume
     redVolume ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S
       0 p theta = intrinsicReducedVolume F.S b p ((tau i + b) * theta) := by
   change intrinsicReducedVolume
-      (parabolicSolution F.S b (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) hbmem)
+      (parabolicSolution F.S b (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)))
       0 p theta = intrinsicReducedVolume F.S b p ((tau i + b) * theta)
   have h := intrinsicReducedVolume_parabolic F.S b (tau i + b)⁻¹ b
-    ((tau i + b) * theta) (inv_pos.mpr (hsigma i)) hbmem
+    ((tau i + b) * theta) (inv_pos.mpr (hsigma i))
     (mul_pos (hsigma i) htheta) p
   simpa only [parabolicBackward, sub_self, mul_zero,
     inv_mul_cancel_left₀ (hsigma i).ne'] using h

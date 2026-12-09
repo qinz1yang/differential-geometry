@@ -30,7 +30,7 @@ variable [T2Space M] [SigmaCompactSpace M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-structure FlowMetricBall (S : SolutionOn (I := I) (M := M) D)
+structure FlowMetricBall (S : SolutionFamily (I := I) (M := M))
     (time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D) where
   center : M
   radius : Real
@@ -38,23 +38,23 @@ structure FlowMetricBall (S : SolutionOn (I := I) (M := M) D)
 
 namespace FlowMetricBall
 
-variable {S : SolutionOn (I := I) (M := M) D}
+variable {S : SolutionFamily (I := I) (M := M)}
 variable {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
 variable {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
 
 def setAt (B : FlowMetricBall S time) (t : Real) : Set M :=
   {x : M | DifferentialGeometry.riemannianEDistOf
-    (I := I) (S.base.metric t) B.center x < ENNReal.ofReal B.radius}
+    (I := I) (S.metric t) B.center x < ENNReal.ofReal B.radius}
 
 def set (B : FlowMetricBall S time) : Set M :=
   B.setAt (time : Real)
 
 def volume (B : FlowMetricBall S time) : ℝ≥0∞ :=
   DifferentialGeometry.Integral.Measure.volumeMeasureOn
-    (I := I) (M := M) S.family time B.set
+    (I := I) (M := M) (S.family D) time B.set
 
-def rmNormSq (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) : Real :=
-  Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)
+def rmNormSq (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) : Real :=
+  Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x)
 
 def IsRmControlled (B : FlowMetricBall S time) : Prop :=
   Set.Icc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.carrier ∧
@@ -76,14 +76,14 @@ theorem volume_mono {small large : FlowMetricBall S time} (h : small.Nested larg
 end FlowMetricBall
 
 def KappaNoncollapsedBelowScale
-    (S : SolutionOn (I := I) (M := M) D) (kappa rho : Real) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : Real) : Prop :=
   0 < rho ∧ ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
     (B : FlowMetricBall S t), B.radius ≤ rho →
     B.IsRmControlled → B.IsKappaNoncollapsed kappa
 
 def NoLocalCollapsing
-    (S : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
-  ∃ kappa : Real, 0 < kappa ∧ KappaNoncollapsedBelowScale S kappa rho
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  ∃ kappa : Real, 0 < kappa ∧ KappaNoncollapsedBelowScale S D kappa rho
 
 end
 

@@ -62,10 +62,10 @@ theorem negativeTimeUniversalCoverSplitting_iff_ancient_fixed_universal_cover_pr
         ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
           ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
             (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-            (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+            (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-              (G.S.family.metric t).inner y v w + a * c) :=
+              (G.S.metric t).inner y v w + a * c) :=
   ⟨fun hsplit =>
       ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected
         hcomplete hsplit,
@@ -85,10 +85,10 @@ theorem nullPlaneUniversalCoverSplitting_iff_ancient_fixed_universal_cover_produ
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     NullPlaneUniversalCoverSplitting (I := I) F ↔
       (let _ : ConnectedSpace F.M := hconnected
        ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
@@ -105,10 +105,10 @@ theorem nullPlaneUniversalCoverSplitting_iff_ancient_fixed_universal_cover_produ
         ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
           ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
             (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-            (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+            (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-              (G.S.family.metric t).inner y v w + a * c) :=
+              (G.S.metric t).inner y v w + a * c) :=
   by
   refine ⟨fun hsplit => ?_, fun hproduct => ?_⟩
   · exact ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplitting F

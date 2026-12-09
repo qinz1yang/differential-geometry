@@ -25,35 +25,35 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
 
 theorem hamilton_ivey_pinching_scaled
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T C : Real} (hT : 0 ≤ T) (hC : 0 < C)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, -C ≤
-      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩) :
+      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩) :
     ∀ t ∈ Set.Icc t0 (t0 + T), ∀ x : M,
-      let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t) x⟩
+      let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t) x⟩
       nu < 0 → S.scalar t x ≥ (-nu) * (Real.log ((C⁻¹ + t - t0) * (-nu)) - 3) := by
   have hinit' : ∀ x : M,
-      curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ (C / 2) := by
+      curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ (C / 2) := by
     intro x
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t0) x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t0) x hdim
     exact (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := I) (S.base.metric t0) x basis horth _ _).mpr (by linarith only [hinit x])
+      (I := I) (S.metric t0) x basis horth _ _).mpr (by linarith only [hinit x])
   have hpinch := (hamilton_ivey_pinching (I := I) S hS hT (half_pos hC)
     hslab hreg hdim hinit').2
   intro t ht x nu hnu
-  let k := leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩
+  let k := leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+    ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩
   have hk : k < 0 := by change 2 * k < 0 at hnu; linarith only [hnu]
   have htime : 0 < 1 + 2 * (C / 2) * (t - t0) := by
     have h3 : (0 : Real) ≤ 2 * (C / 2) * (t - t0) :=
@@ -74,20 +74,20 @@ theorem hamilton_ivey_pinching_scaled
   linarith only [h]
 
 theorem hamilton_ivey_pinching_normalized
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T : Real} (hT : 0 ≤ T)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, -1 ≤
-      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩) :
+      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩) :
     ∀ t ∈ Set.Icc t0 (t0 + T), ∀ x : M,
-      let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t) x⟩
+      let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t) x⟩
       nu < 0 → S.scalar t x ≥
         (-nu) * (Real.log (-nu) + Real.log (1 + t - t0) - 3) := by
   intro t ht x nu hnu
@@ -99,55 +99,55 @@ theorem hamilton_ivey_pinching_normalized
   simpa only [add_comm] using h
 
 theorem hamilton_ivey_pinching_positive_time
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {s t : Real} (hst : s < t)
     (hslab : Set.Icc s t ⊆ D.carrier)
     (hreg : Set.Ioo s t ⊆ D.regular)
     (hdim : Module.finrank Real E = 3) (x : M) :
-    let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩
+    let nu := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩
     nu < 0 → S.scalar t x ≥ (-nu) * (Real.log ((t - s) * (-nu)) - 3) := by
   intro nu hnu
   exact hamilton_ivey_inequality_on_interval_of_complete (I := I) (M := M) S hS hst hslab hreg
-    (fun r _ => RiemannianMetricComplete.of_compact (S.base.metric r)) hdim x (by
-      change 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ < 0 at hnu
+    (fun r _ => RiemannianMetricComplete.of_compact (S.metric r)) hdim x (by
+      change 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ < 0 at hnu
       linarith only [hnu])
 
 theorem hamilton_ivey_negative_ratio_tendsto_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 C : Real} (hC : 0 < C)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M, -C ≤
-      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩)
+      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩)
     {α : Type*} {l : Filter α} (time : α → Real) (point : α → M)
     (htime : ∀ i, t0 ≤ time i)
     (hslab : ∀ i, Set.Icc t0 (time i) ⊆ D.carrier)
     (hreg : ∀ i, Set.Ioo t0 (time i) ⊆ D.regular)
     (hneg : ∀ i,
-      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric (time i)) (point i)
-        ⟨S.base.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric (time i)) (point i)⟩ < 0)
+      2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric (time i)) (point i)
+        ⟨S.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric (time i)) (point i)⟩ < 0)
     (hblowup : Filter.Tendsto (fun i => (C⁻¹ + time i - t0) *
-      (-(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric (time i)) (point i)
-        ⟨S.base.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric (time i)) (point i)⟩))) l Filter.atTop) :
+      (-(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric (time i)) (point i)
+        ⟨S.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric (time i)) (point i)⟩))) l Filter.atTop) :
     (∀ᶠ i in l, 0 < S.scalar (time i) (point i)) ∧
       Filter.Tendsto (fun i =>
-        (-(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric (time i)) (point i)
-          ⟨S.base.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric (time i)) (point i)⟩)) /
+        (-(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric (time i)) (point i)
+          ⟨S.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric (time i)) (point i)⟩)) /
           S.scalar (time i) (point i)) l (𝓝 0) := by
   let q : α → Real := fun i =>
-    -(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric (time i)) (point i)
-      ⟨S.base.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric (time i)) (point i)⟩)
+    -(2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.metric (time i)) (point i)
+      ⟨S.rm04 (time i) (point i), metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric (time i)) (point i)⟩)
   let Q : α → Real := fun i => (C⁻¹ + time i - t0) * q i
   let R : α → Real := fun i => S.scalar (time i) (point i)
   let Rfac : α → Real := fun i => (C⁻¹ + time i - t0) * R i

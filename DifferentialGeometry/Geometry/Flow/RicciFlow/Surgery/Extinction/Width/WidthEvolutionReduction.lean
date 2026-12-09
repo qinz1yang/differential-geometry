@@ -37,13 +37,13 @@ def HistoryWidthIncrementFrontier (H : ObservedHistory.{u}) : Prop :=
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ ε > 0, ∃ δ > 0,
         ∀ h ∈ Ioo (0 : ℝ) δ, t + h < H.time i.succ →
           (componentWidth (H.stage i.castSucc)
-              ((H.event i).incoming.flow.base.metric (t + h)) p hSC -
+              ((H.event i).incoming.flow.metric (t + h)) p hSC -
             componentWidth (H.stage i.castSucc)
-              ((H.event i).incoming.flow.base.metric t) p hSC) / h ≤
+              ((H.event i).incoming.flow.metric t) p hSC) / h ≤
             -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
-              (H.event i).incoming.flow.base p t *
+              (H.event i).incoming.flow p t *
               componentWidth (H.stage i.castSucc)
-                ((H.event i).incoming.flow.base.metric t) p hSC + ε) ∧
+                ((H.event i).incoming.flow.metric t) p hSC + ε) ∧
   (∀ (hfin : H.time (Fin.last H.eventCount) < H.horizon)
       (p : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
       (hSC : SimplyConnectedSpace
@@ -51,13 +51,13 @@ def HistoryWidthIncrementFrontier (H : ObservedHistory.{u}) : Prop :=
       ∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ ε > 0, ∃ δ > 0,
         ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ H.horizon →
           (componentWidth (H.stage (Fin.last H.eventCount))
-              ((H.finalSlab hfin).flow.base.metric (t + h)) p hSC -
+              ((H.finalSlab hfin).flow.metric (t + h)) p hSC -
             componentWidth (H.stage (Fin.last H.eventCount))
-              ((H.finalSlab hfin).flow.base.metric t) p hSC) / h ≤
+              ((H.finalSlab hfin).flow.metric t) p hSC) / h ≤
             -2 * Real.pi - componentHalfScalar (H.stage (Fin.last H.eventCount))
-              (H.finalSlab hfin).flow.base p t *
+              (H.finalSlab hfin).flow p t *
               componentWidth (H.stage (Fin.last H.eventCount))
-                ((H.finalSlab hfin).flow.base.metric t) p hSC + ε)
+                ((H.finalSlab hfin).flow.metric t) p hSC + ε)
 
 def HistoryWidthDiniFrontier (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,

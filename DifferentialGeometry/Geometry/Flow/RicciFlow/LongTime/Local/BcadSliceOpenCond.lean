@@ -143,7 +143,7 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
       (cast_heq _ _).symm
     have hzA : ((Kh n).event i).incoming.flow.scalar v zS ≤ max A 1 * R n :=
       (scalar_stage_eq i hi.symm v _ zS hzS).symm.trans_le hA1'
-    have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.base.metric v) zS xS <
+    have hzx : riemannianEDistOf (((Kh n).event i).incoming.flow.metric v) zS xS <
         ENNReal.ofReal (Dd / Real.sqrt (R n)) :=
       (edist_stage_eq i hi.symm v _ _ zS xS hzS hxS).symm.trans_lt hD
     have hRn0 := hR n

@@ -42,8 +42,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem w_span_uniform
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a tauMax : Real} (ha₀a : a₀ < a) :
     ∃ L : Real, ∀ {b : Real}, a ≤ b →
@@ -53,11 +53,11 @@ theorem w_span_uniform
         ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v →
           (∀ x : M, 0 < v x) →
           (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
-            (S.family.metric t))) = 1 →
+            (S.metric t))) = 1 →
           L ≤ flowW (I := I) (M := M) S t theta v := by
   classical
   obtain ⟨L, hL⟩ := w_density_lower (I := I) (M := M)
-    (S.family.metric a) hDim tauMax
+    (S.metric a) hDim tauMax
   refine ⟨L, ?_⟩
   intro b hab hreg
   obtain ⟨rho₀, hrho₀, _hrho₀_one, hspan⟩ :=
@@ -76,7 +76,7 @@ theorem w_span_uniform
       ∀ v : M → Real, ContMDiff I 𝓘(Real) ∞ v →
         (∀ x : M, 0 < v x) →
         (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric t))) = 1 →
+          (S.metric t))) = 1 →
         L ≤ flowW (I := I) (M := M) S t theta v
   have hbase : Good a := by
     dsimp only [Good]
@@ -87,9 +87,9 @@ theorem w_span_uniform
       · linarith
     have hbound := hL hthetaMax hv hpos hmass
     have hscalarA : S.scalar a =
-        fun x => metricScalarAt (I := I) (M := M) (S.family.metric a) x := by
+        fun x => metricScalarAt (I := I) (M := M) (S.metric a) x := by
       funext x
-      rw [SolutionOn.scalar_eq_metricTrace]
+      rw [SolutionFamily.scalar_apply]
       rfl
     simpa only [flowW, hDim, hscalarA] using hbound
   have hstep (s t : Real) (hs : s ∈ Set.Icc a b)
@@ -109,19 +109,19 @@ theorem w_span_uniform
       change a₀ ≤ t - r
       linarith [ht.1, hr_gap]
     let zeta : C^∞⟮I, M; Real⟯ := ⟨v, hv⟩
-    let u₀ : SmoothCcTensor (S.family.metric (T : Real)) 0 0 :=
-      scalarCc (I := I) (M := M) (S.family.metric (T : Real)) zeta
+    let u₀ : SmoothCcTensor (S.metric (T : Real)) 0 0 :=
+      scalarCc (I := I) (M := M) (S.metric (T : Real)) zeta
     have hu₀ :
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u₀.toSection = v := by
       change TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-          (scalarCc (I := I) (M := M) (S.family.metric (T : Real)) zeta).toSection =
+          (scalarCc (I := I) (M := M) (S.metric (T : Real)) zeta).toSection =
         (zeta : M → Real)
       exact scalar0_scalarCc (I := I) (M := M)
-        (S.family.metric (T : Real)) zeta
+        (S.metric (T : Real)) zeta
     obtain ⟨V, phi, ulim, hlim, hpot⟩ :=
       hspan T hT r hr hr_rho hleft u₀
     let u : Real → M → Real := fun q x =>
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i z => ulim z i) q x
     have hinit : ∀ x : M,
         0 < TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
@@ -161,14 +161,14 @@ theorem w_span_uniform
       rw [hu0eq]
       simpa only [volumeMeasureFamily, metricFamilyForMeasure,
         riemannianMeasureFamily, reverseFamily, flowG, sub_zero,
-        SolutionOn.family_metric] using hmass
+        SolutionFamily.family_metric] using hmass
     have hmassq :
         (∫ x, u q x ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric s))) = 1 := by
+          (S.metric s))) = 1 := by
       have hm := (hmassPath q hqIcc).trans hmass0
       simpa only [volumeMeasureFamily, metricFamilyForMeasure,
         riemannianMeasureFamily, reverseFamily, flowG, htq,
-        SolutionOn.family_metric] using hm
+        SolutionFamily.family_metric] using hm
     have hsmoothq : ContMDiff I 𝓘(Real) ∞ (u q) := by
       exact hpot.sliceSmooth q hqIcc
     have hposq : ∀ x : M, 0 < u q x := hposPath q hqIcc
@@ -185,16 +185,16 @@ theorem w_span_uniform
         flowW (I := I) (M := M) S s (theta + q) (u q) ≤
           flowW (I := I) (M := M) S t theta v := by
       let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)
-      have hGq : G.metric q = S.family.metric s := by
-        change S.family.metric ((T : Real) - q) = S.family.metric s
+      have hGq : G.metric q = S.metric s := by
+        change S.metric ((T : Real) - q) = S.metric s
         rw [htq]
-      have hG0 : G.metric 0 = S.family.metric t := by
-        change S.family.metric ((T : Real) - 0) = S.family.metric t
+      have hG0 : G.metric 0 = S.metric t := by
+        change S.metric ((T : Real) - 0) = S.metric t
         rw [sub_zero, show (T : Real) = t from rfl]
       have hscalar0 : (fun x => S.scalar (T : Real) x) = S.scalar t := by
         rw [show (T : Real) = t from rfl]
       have hu0fun :
-          (fun x => scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          (fun x => scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i z => ulim z i) 0 x) = v := hu0eq
       dsimp only [flowW, u]
       rw [hDim] at hW ⊢
@@ -216,8 +216,8 @@ theorem w_span_uniform
 theorem w_span
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a b tauMax : Real} (ha₀a : a₀ < a) (hab : a ≤ b)
     (hreg : Set.Icc a₀ b ⊆ D.regular) :
@@ -226,7 +226,7 @@ theorem w_span
       ∀ {v : M → Real}, ContMDiff I 𝓘(Real) ∞ v →
         (∀ x : M, 0 < v x) →
         (∫ x, v x ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric t))) = 1 →
+          (S.metric t))) = 1 →
         L ≤ flowW (I := I) (M := M) S t theta v := by
   obtain ⟨L, hL⟩ := w_span_uniform (I := I) (M := M)
     (tauMax := tauMax) S hS hDim ha₀a

@@ -59,7 +59,7 @@ private theorem exists_shi_time (d : ℕ) :
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem shiError_eq_unit
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
     {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
     (hradius : B.radius = 1) (T : ℝ) :
     shiCutoffError B T = shiUnitError (Module.finrank ℝ E) T := by
@@ -67,20 +67,20 @@ private theorem shiError_eq_unit
 
 private theorem shiRm1_unit
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real} (hT : 0 < T) (hTone : T ≤ 1)
     (htime : (time : Real) = T) (hradius : B.radius = 1)
     (hreg : Set.Icc 0 T ⊆ D.regular)
     (hcomplete : ∀ s ∈ Set.Icc 0 T,
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hshort : Real.exp
       (2 * (Module.finrank Real E : Real) ^ 2 * T) < 2)
     (hsmall : 34 * shiUnitError (Module.finrank Real E) T * T ≤ 1 / 2)
     {t : Real} (ht : t ∈ Set.Icc (T / 2) T) {x : M}
-    (hx : riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+    (hx : riemannianEDistOf (I := I) (S.metric t) B.center x <
       ENNReal.ofReal (1 / 8 : Real)) :
     nablaKRm04NormSqIntrinsic (I := I) S 1 t x ≤
       shiUnitBound (Module.finrank Real E) T := by
@@ -141,8 +141,8 @@ private theorem shiRm1_unit
 
 private theorem shiRm1_scaled
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {theta : Real} (htheta : 0 < theta) (htheta_one : theta < 1)
@@ -153,12 +153,12 @@ private theorem shiRm1_scaled
       D.regular)
     (hcomplete : ∀ q ∈ Set.Icc
       ((time : Real) - theta * B.radius ^ 2) (time : Real),
-        RiemannianMetricComplete (I := I) (S.base.metric q))
+        RiemannianMetricComplete (I := I) (S.metric q))
     {t : Real}
     (ht : t ∈ Set.Icc
       ((time : Real) - theta * B.radius ^ 2 / 2) (time : Real))
     {x : M}
-    (hx : riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+    (hx : riemannianEDistOf (I := I) (S.metric t) B.center x <
       ENNReal.ofReal (B.radius / 8)) :
     B.radius ^ 6 *
         nablaKRm04NormSqIntrinsic (I := I) S 1 t x ≤
@@ -211,11 +211,11 @@ private theorem shiRm1_scaled
       have hy' : y ∈ B.setAt s := by
         simpa only [B0, FlowMetricBall.setAt] using hy
       simpa only [B0] using hB.2 s hs' y hy'
-  let Sn : SolutionOn (I := I) (M := M) (parabolicInterval D tau R htau) :=
-    parabolicSolution (I := I) S tau R hR htau
+  let Sn : SolutionFamily (I := I) (M := M) :=
+    parabolicSolution (I := I) S tau R hR
   let Bn : FlowMetricBall Sn st :=
     parabolicBall S tau R hR htau st B0
-  have hSn : IsSolutionOn (I := I) Sn := by
+  have hSn : IsSolutionOn (I := I) Sn (parabolicInterval D tau R htau) := by
     exact parabolicSolution_isSolutionOn (I := I) S hS tau R hR htau
   have hBn : Bn.IsRmControlled := by
     exact parabolicBall_rm (I := I) S tau R hR htau st B0 hB0
@@ -241,7 +241,7 @@ private theorem shiRm1_scaled
         mul_le_mul_of_nonneg_right hq.2 (sq_nonneg B.radius)
       nlinarith
   have hcompleten : ∀ q ∈ Set.Icc 0 theta,
-      RiemannianMetricComplete (I := I) (Sn.base.metric q) := by
+      RiemannianMetricComplete (I := I) (Sn.metric q) := by
     intro q hq
     have hq_old : parabolicTime tau R q ∈ Set.Icc
         ((time : Real) - theta * B.radius ^ 2) (time : Real) := by
@@ -251,7 +251,7 @@ private theorem shiRm1_scaled
         mul_le_mul_of_nonneg_right hq.2 (sq_nonneg B.radius)
       constructor <;> nlinarith
     change RiemannianMetricComplete (I := I)
-      (scaleMetric (I := I) R hR (S.base.metric (parabolicTime tau R q)))
+      (scaleMetric (I := I) R hR (S.metric (parabolicTime tau R q)))
     apply RiemannianMetricComplete.of_lower (hcomplete _ hq_old) hR
     intro y v
     rw [scaleMetric_inner]
@@ -274,14 +274,14 @@ private theorem shiRm1_scaled
         mul_lt_mul_of_pos_right hlt (sq_pos_of_pos B.radius_pos)
       nlinarith [ht.2]
   have hx_scaled :
-      riemannianEDistOf (I := I) (Sn.base.metric q) Bn.center x <
+      riemannianEDistOf (I := I) (Sn.metric q) Bn.center x <
         ENNReal.ofReal (1 / 8 : Real) := by
     have hx' :
         riemannianEDistOf (I := I)
-            (scaleMetric (I := I) R hR (S.base.metric t)) B.center x <
+            (scaleMetric (I := I) R hR (S.metric t)) B.center x <
           ENNReal.ofReal (Real.sqrt R * (B.radius / 8)) := by
       change x ∈ {y : M | riemannianEDistOf (I := I)
-        (scaleMetric (I := I) R hR (S.base.metric t)) B.center y <
+        (scaleMetric (I := I) R hR (S.metric t)) B.center y <
           ENNReal.ofReal (Real.sqrt R * (B.radius / 8))}
       rw [edistBall_scale (I := I)]
       exact hx
@@ -289,13 +289,13 @@ private theorem shiRm1_scaled
       rw [hsqrtR]
       field_simp [ne_of_gt B.radius_pos]
     change riemannianEDistOf (I := I)
-        (scaleMetric (I := I) R hR (S.base.metric (parabolicTime tau R q)))
+        (scaleMetric (I := I) R hR (S.metric (parabolicTime tau R q)))
           B.center x < ENNReal.ofReal (1 / 8 : Real)
     rw [hq_time, ← hscale_radius]
     exact hx'
   have hunit := shiRm1_unit (I := I) hSn Bn hBn htheta
     htheta_one.le rfl hBn_radius hregn hcompleten hshort hsmall hq hx_scaled
-  have hscale := parabolicNablaRmNormSq (I := I) S tau R hR htau q x
+  have hscale := parabolicNablaRmNormSq (I := I) S tau R hR q x
   rw [hq_time] at hscale
   have hR_inv : R⁻¹ = B.radius ^ 2 := by
     dsimp only [R]
@@ -310,18 +310,18 @@ private theorem shiRm1_scaled
 
 theorem shi_first_derivative_estimate :
     ∃ theta C : Real, 0 < theta ∧ theta < 1 ∧ 0 < C ∧
-      ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-        IsSolutionOn (I := I) S →
+      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        IsSolutionOn (I := I) S D →
         ∀ {time : RealTimeInterval.FlowTime D}
           (B : FlowMetricBall S time), B.IsRmControlled →
           Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
           (∀ q ∈ Set.Icc
             ((time : Real) - theta * B.radius ^ 2) (time : Real),
-              RiemannianMetricComplete (I := I) (S.base.metric q)) →
+              RiemannianMetricComplete (I := I) (S.metric q)) →
           ∀ q ∈ Set.Icc
             ((time : Real) - theta * B.radius ^ 2 / 2) (time : Real),
             ∀ x : M,
-              riemannianEDistOf (I := I) (S.base.metric q) B.center x <
+              riemannianEDistOf (I := I) (S.metric q) B.center x <
                 ENNReal.ofReal (B.radius / 8) →
               Real.sqrt
                   (nablaKRm04NormSqIntrinsic (I := I) S 1 q x) ≤
@@ -341,7 +341,7 @@ theorem shi_first_derivative_estimate :
     have hzero : nablaKRm04NormSqIntrinsic S 1 q x = 0 := by
       unfold nablaKRm04NormSqIntrinsic
       rw [hfield]
-      exact ((Tensor0SBundle.tensor0SMetricData (S.base.metric q) x (4 + 1)).inner_self_eq_zero_iff 0).2 rfl
+      exact ((Tensor0SBundle.tensor0SMetricData (S.metric q) x (4 + 1)).inner_self_eq_zero_iff 0).2 rfl
     rw [hzero, Real.sqrt_zero]
     exact div_nonneg zero_le_one (pow_nonneg B.radius_pos.le 3)
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
@@ -381,20 +381,20 @@ theorem shi_first_derivative_estimate :
 
 theorem scalar_gradient_estimate :
     ∃ theta C : ℝ, 0 < theta ∧ theta < 1 ∧ 0 < C ∧
-      ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-        IsSolutionOn S →
+      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        IsSolutionOn S D →
         ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
           B.IsRmControlled →
           Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular →
           (∀ q ∈ Icc ((time : ℝ) - theta * B.radius ^ 2) (time : ℝ),
-            RiemannianMetricComplete (S.base.metric q)) →
+            RiemannianMetricComplete (S.metric q)) →
           ∀ q ∈ Icc ((time : ℝ) - theta * B.radius ^ 2 / 2) (time : ℝ),
             ∀ x (v : TangentSpace I x),
-              riemannianEDistOf (S.base.metric q) B.center x <
+              riemannianEDistOf (S.metric q) B.center x <
                 ENNReal.ofReal (B.radius / 8) →
-              |(S.base.metric q).inner x
-                (gradientFun (S.base.metric q) (S.scalar q) x) v| ≤
-                  (C / B.radius ^ 3) * Real.sqrt ((S.base.metric q).inner x v v) := by
+              |(S.metric q).inner x
+                (gradientFun (S.metric q) (S.scalar q) x) v| ≤
+                  (C / B.radius ^ 3) * Real.sqrt ((S.metric q).inner x v v) := by
   obtain ⟨theta, K, htheta, hthetaOne, hK, hShi⟩ :=
     FlowMetricBall.shi_first_derivative_estimate (E := E) (I := I) (M := M)
   let n : ℝ := Module.finrank ℝ E
@@ -403,18 +403,18 @@ theorem scalar_gradient_estimate :
   intro D S hS time B hB hreg hcomplete q hq x v hx
   have hbound := hShi hS B hB hreg hcomplete q hq x hx
   calc
-    |(S.base.metric q).inner x (gradientFun (S.base.metric q) (S.scalar q) x) v| ≤
+    |(S.metric q).inner x (gradientFun (S.metric q) (S.scalar q) x) v| ≤
         n ^ 2 * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 q x) *
-          Real.sqrt ((S.base.metric q).inner x v v) := by
-      exact scalar_gradient_abs_le_nabla_rm (S.base.metric q) x v
+          Real.sqrt ((S.metric q).inner x v v) := by
+      exact scalar_gradient_abs_le_nabla_rm (S.metric q) x v
     _ ≤ n ^ 2 * (K / B.radius ^ 3) *
-        Real.sqrt ((S.base.metric q).inner x v v) :=
+        Real.sqrt ((S.metric q).inner x v v) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hbound (sq_nonneg n))
         (Real.sqrt_nonneg _)
     _ = (n ^ 2 * K / B.radius ^ 3) *
-        Real.sqrt ((S.base.metric q).inner x v v) := by ring
+        Real.sqrt ((S.metric q).inner x v v) := by ring
     _ ≤ ((n ^ 2 + 1) * K / B.radius ^ 3) *
-        Real.sqrt ((S.base.metric q).inner x v v) := by
+        Real.sqrt ((S.metric q).inner x v v) := by
       apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
       apply div_le_div_of_nonneg_right _ (pow_nonneg B.radius_pos.le 3)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hK.le

@@ -253,7 +253,7 @@ local instance slabTerminalTangentT2 : T2Space (TangentBundle I F.M) := F.t2Tang
 
 omit [I.Boundaryless] in
 theorem ancient_reducedVolume_antitone_of_slabAntitone
-    (h : redVolumeIcoSlabAntitone (I := I) (D := ancientTimeInterval) F.S) (p : F.M) :
+    (h : redVolumeIcoSlabAntitone (I := I) F.S ancientTimeInterval) (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   intro tau1 h1 tau2 h2 h12
   have hle := h 0 p F.isSolution h1 h12 (by simp)
@@ -317,10 +317,10 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_negativeTimeSplit
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
           (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c :=
+            (G.S.metric t).inner y v w + a * c :=
   ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected hcomplete hsplit
 
 end NullPlane

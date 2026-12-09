@@ -93,7 +93,7 @@ theorem hgrad_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ 
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
       t n - B / (G n).flow.scalar (t n) (yG n) ≤ v →
@@ -101,7 +101,7 @@ theorem hgrad_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ 
       ∀ w : TangentSpace ThreeModel x,
         |scalarDifferential (G n).flow v x w| ≤
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-            Real.sqrt (((G n).flow.base.metric v).inner x w w) := by
+            Real.sqrt (((G n).flow.metric v).inner x w w) := by
   intro Rad B
   filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
@@ -275,20 +275,20 @@ theorem hcloseF_plus :
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -505,7 +505,7 @@ theorem hcloseF_plus :
     linarith
   have hqC : ∀ n, Cg * R n ≤ Cg * (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
-  have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGi : ∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).horizon_slab_initial_metric ((htl n).trans (htK n))

@@ -98,7 +98,7 @@ private lemma hasDerivAt_diag
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lInner_deriv_chart
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (V W : ∀ tau, TangentSpace I (gamma tau)) (tau0 : Real)
     (ht : T - tau0 ∈ D.regular)
@@ -109,12 +109,12 @@ theorem lInner_deriv_chart
     (hW : DifferentiableAt Real (chartRepAt (I := I) gamma W tau0) tau0) :
     HasDerivAt
       (fun tau : Real =>
-        (S.base.metric (T - tau)).inner (gamma tau) (V tau) (W tau))
-      (((S.base.metric (T - tau0)).inner (gamma tau0)
-          (covDerivAlong (I := I) (S.base.metric (T - tau0)) gamma V tau0)
+        (S.metric (T - tau)).inner (gamma tau) (V tau) (W tau))
+      (((S.metric (T - tau0)).inner (gamma tau0)
+          (covDerivAlong (I := I) (S.metric (T - tau0)) gamma V tau0)
           (W tau0) +
-        (S.base.metric (T - tau0)).inner (gamma tau0) (V tau0)
-          (covDerivAlong (I := I) (S.base.metric (T - tau0)) gamma W tau0)) +
+        (S.metric (T - tau0)).inner (gamma tau0) (V tau0)
+          (covDerivAlong (I := I) (S.metric (T - tau0)) gamma W tau0)) +
         2 * S.ricciAt (T - tau0) (gamma tau0)
           (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)))
       tau0  := by
@@ -124,17 +124,17 @@ theorem lInner_deriv_chart
     simpa using (hasDerivAt_const (x := tau0) (c := T)).sub
       (hasDerivAt_id (x := tau0))
   have hmetric : DifferentiableAt Real
-      (fun u : Real => (S.base.metric u).inner (gamma tau0) (V tau0) (W tau0))
+      (fun u : Real => (S.metric u).inner (gamma tau0) (V tau0) (W tau0))
       (T - tau0) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
         DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).differentiableAt
   have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve_of_chart
-    (D := D) (g := S.base.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
+    (D := D) (g := S.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
     gamma V W hgamma_cont hgamma_chart hV hW hmetric
   have hderiv : deriv
-      (fun u : Real => (S.base.metric u).inner (gamma tau0) (V tau0) (W tau0))
+      (fun u : Real => (S.metric u).inner (gamma tau0) (V tau0) (W tau0))
       (T - tau0) =
       -2 * S.ricciAt (T - tau0) (gamma tau0)
         (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)) :=
@@ -148,7 +148,7 @@ theorem lInner_deriv_chart
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lInner_deriv
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M)
     (V W : ∀ tau, TangentSpace I (gamma tau)) (tau0 : Real)
     (ht : T - tau0 ∈ D.regular)
@@ -157,12 +157,12 @@ theorem lInner_deriv
     (hW : DifferentiableAt Real (chartRepAt (I := I) gamma W tau0) tau0) :
     HasDerivAt
       (fun tau : Real =>
-        (S.base.metric (T - tau)).inner (gamma tau) (V tau) (W tau))
-      (((S.base.metric (T - tau0)).inner (gamma tau0)
-          (covDerivAlong (I := I) (S.base.metric (T - tau0)) gamma V tau0)
+        (S.metric (T - tau)).inner (gamma tau) (V tau) (W tau))
+      (((S.metric (T - tau0)).inner (gamma tau0)
+          (covDerivAlong (I := I) (S.metric (T - tau0)) gamma V tau0)
           (W tau0) +
-        (S.base.metric (T - tau0)).inner (gamma tau0) (V tau0)
-          (covDerivAlong (I := I) (S.base.metric (T - tau0)) gamma W tau0)) +
+        (S.metric (T - tau0)).inner (gamma tau0) (V tau0)
+          (covDerivAlong (I := I) (S.metric (T - tau0)) gamma W tau0)) +
         2 * S.ricciAt (T - tau0) (gamma tau0)
           (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)))
       tau0  := by
@@ -177,17 +177,17 @@ theorem lInner_deriv
       (I := I) (x := gamma tau0) (mem_chart_source H (gamma tau0))).comp
         tau0 hgamma).differentiableAt
   have hmetric : DifferentiableAt Real
-      (fun u : Real => (S.base.metric u).inner (gamma tau0) (V tau0) (W tau0))
+      (fun u : Real => (S.metric u).inner (gamma tau0) (V tau0) (W tau0))
       (T - tau0) :=
     (metricDerivAt (I := I) S hS
       (⟨T - tau0, ht⟩ :
         DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (gamma tau0) (V tau0) (W tau0)).differentiableAt
   have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve
-    (D := D) (g := S.base.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
+    (D := D) (g := S.metric) (φ := φ) (c := -1) hS.smoothMetric hφ ht
     hgamma hV hW hmetric
   have hderiv : deriv
-      (fun u : Real => (S.base.metric u).inner (gamma tau0) (V tau0) (W tau0))
+      (fun u : Real => (S.metric u).inner (gamma tau0) (V tau0) (W tau0))
       (T - tau0) =
       -2 * S.ricciAt (T - tau0) (gamma tau0)
         (DifferentialGeometry.Geometry.Curvature.vec2 (V tau0) (W tau0)) :=
@@ -202,7 +202,7 @@ theorem lInner_deriv
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedInner_deriv
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (alpha : Real → M)
     (V W : ∀ s, TangentSpace I (alpha s)) (s : Real)
     (ht : T - s ^ 2 ∈ D.regular)
@@ -211,12 +211,12 @@ theorem lRegularizedInner_deriv
     (hW : DifferentiableAt Real (chartRepAt (I := I) alpha W s) s) :
     HasDerivAt
       (fun r : Real =>
-        (S.base.metric (T - r ^ 2)).inner (alpha r) (V r) (W r))
-      (((S.base.metric (T - s ^ 2)).inner (alpha s)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha V s)
+        (S.metric (T - r ^ 2)).inner (alpha r) (V r) (W r))
+      (((S.metric (T - s ^ 2)).inner (alpha s)
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha V s)
           (W s) +
-        (S.base.metric (T - s ^ 2)).inner (alpha s) (V s)
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s)) +
+        (S.metric (T - s ^ 2)).inner (alpha s) (V s)
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha W s)) +
         4 * s * S.ricciAt (T - s ^ 2) (alpha s)
           (DifferentialGeometry.Geometry.Curvature.vec2 (V s) (W s)))
       s  := by
@@ -228,16 +228,16 @@ theorem lRegularizedInner_deriv
     simpa using (hasDerivAt_const (x := s) (c := T)).sub hpow
   have hmetric : DifferentiableAt Real
       (fun u : Real =>
-        (S.base.metric u).inner (alpha s) (V s) (W s)) (T - s ^ 2) :=
+        (S.metric u).inner (alpha s) (V s) (W s)) (T - s ^ 2) :=
     (metricDerivAt (I := I) S hS
       (⟨T - s ^ 2, ht⟩ :
         DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (alpha s) (V s) (W s)).differentiableAt
   have h := MetricFamilySmoothOn.hasDerivAt_inner_along_curve
-    (D := D) (g := S.base.metric) (φ := φ) (c := -2 * s)
+    (D := D) (g := S.metric) (φ := φ) (c := -2 * s)
     hS.smoothMetric hφ ht halpha hV hW hmetric
   have hderiv : deriv
-      (fun u : Real => (S.base.metric u).inner (alpha s) (V s) (W s))
+      (fun u : Real => (S.metric u).inner (alpha s) (V s) (W s))
       (T - s ^ 2) =
       -2 * S.ricciAt (T - s ^ 2) (alpha s)
         (DifferentialGeometry.Geometry.Curvature.vec2 (V s) (W s)) :=

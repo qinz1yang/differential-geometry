@@ -293,8 +293,8 @@ private theorem exists_hamilton_test_jets_in_fixed_bundle
       ContinuousLinearEquiv.symm_apply_apply, hiso]
 
 theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D)
     {J : Set ℝ} {s : ℝ} (hJ : J.OrdConnected) (hs : s ∈ J)
     (hJD : J ⊆ D.regular)
     (gSource : RiemannianMetric (TangentSpace I : M → Type _))
@@ -303,7 +303,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
       (fun x => (⟨x, (ι₀ x).toContinuousLinearMap⟩ :
         TotalSpace (E →L[ℝ] E)
           (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))))
-    (h₀ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
+    (h₀ : ∀ x v w, (S.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w) :
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι s x = ι₀ x) ∧
@@ -318,9 +318,9 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
             (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
         (J ×ˢ (Set.univ : Set M)) ∧
       (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
+        (ricciSharp (S.metric t) x (ι t x v)) J t) ∧
       (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+        (S.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
       ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
         (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
@@ -330,7 +330,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
+          let g := S.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
             (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
@@ -384,24 +384,24 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
   refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
   intro clock ht x U₀ W₀
   have hRicEnd :
-      (ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap =
-        ricciSharp (S.family.metric clock.time) x := by
+      (ricciEndAt (S.metric clock.time)
+        (metricRicci (S.metric clock.time) x)).toContinuousLinearMap =
+        ricciSharp (S.metric clock.time) x := by
     ext v
-    apply ricciSharpVec_unique (S.family.metric clock.time) x v
+    apply ricciSharpVec_unique (S.metric clock.time) x v
     intro w
     rw [LinearMap.coe_toContinuousLinearMap', ricciEnd_inner]
-    exact metricRicciAt_apply_eq_ricciTensor (S.family.metric clock.time) x v w
+    exact metricRicciAt_apply_eq_ricciTensor (S.metric clock.time) x v w
   have hRicODE : ∀ v, HasDerivWithinAt (fun r => ι r x v)
-      ((ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap
+      ((ricciEndAt (S.metric clock.time)
+        (metricRicci (S.metric clock.time) x)).toContinuousLinearMap
           (ι clock.time x v)) J clock.time := by
     intro v
     simpa only [hRicEnd] using hode x v clock.time ht
   obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt⟩ :=
     exists_hamilton_test_jets_in_fixed_bundle
-      gSource (S.family.metric clock.time) x clock
-      (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι ht hjoint
+      gSource (S.metric clock.time) x clock
+      (metricRicci (S.metric clock.time) x) U₀ W₀ ι ht hjoint
       (hiso clock.time ht x) hRicODE
   refine ⟨U, W, hι, ?_⟩
   dsimp only

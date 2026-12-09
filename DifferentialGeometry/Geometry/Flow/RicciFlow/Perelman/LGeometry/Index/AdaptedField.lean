@@ -38,16 +38,16 @@ attribute [-instance] InnerProductSpace.toNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private noncomputable def lIndexPotential
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) : E → E → Real :=
   let t := T - s ^ 2
   let v := lVelocity (I := I) alpha s
-  let Rm := S.base.rm04 t (alpha s)
-  let Hess := hessianSec (I := I) (S.base.connection t)
-    (metricCov_smooth (I := I) (S.base.metric t)) (S.scalar t)
+  let Rm := S.rm04 t (alpha s)
+  let Hess := hessianSec (I := I) (S.connection t)
+    (metricCov_smooth (I := I) (S.metric t)) (S.scalar t)
     (scalarSmoothOfSolution (I := I) S t) (alpha s)
   let N := totalNabla0SFun (𝕜 := Real) (I := I) 2
-    (S.base.connection t) (S.ricci t) (alpha s)
+    (S.connection t) (S.ricci t) (alpha s)
   fun Y W =>
     - (1 / 2 : Real) * Rm (vec4 Y v v W) +
       s ^ 2 * Hess (vec2 Y W) +
@@ -56,18 +56,18 @@ private noncomputable def lIndexPotential
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem lIndexPotential_smul
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s c : Real) (Y W : E) :
     lIndexPotential S T alpha s (c • Y) (c • W) =
       c ^ 2 * lIndexPotential S T alpha s Y W := by
   let t := T - s ^ 2
   let v := lVelocity (I := I) alpha s
-  let Rm := S.base.rm04 t (alpha s)
-  let Hess := hessianSec (I := I) (S.base.connection t)
-    (metricCov_smooth (I := I) (S.base.metric t)) (S.scalar t)
+  let Rm := S.rm04 t (alpha s)
+  let Hess := hessianSec (I := I) (S.connection t)
+    (metricCov_smooth (I := I) (S.metric t)) (S.scalar t)
     (scalarSmoothOfSolution (I := I) S t) (alpha s)
   let N := totalNabla0SFun (𝕜 := Real) (I := I) 2
-    (S.base.connection t) (S.ricci t) (alpha s)
+    (S.connection t) (S.ricci t) (alpha s)
   change - (1 / 2 : Real) * Rm (vec4 (c • Y) v v (c • W)) +
       s ^ 2 * Hess (vec2 (c • Y) (c • W)) +
       s * (N (vec3 v (c • Y) (c • W)) - N (vec3 (c • Y) v (c • W)) -
@@ -276,7 +276,7 @@ private theorem lIndexPotential_smul
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (f : Real → Real) (f' s : Real)
     (hf : DifferentiableAt Real f s) (hderiv : deriv f s = f')
@@ -286,10 +286,10 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
         (fun r => f r • P r) s =
       (f s) ^ 2 * lRegularizedIndexIntegrand S T alpha P P s +
         (1 / 2 : Real) * f' ^ 2 *
-          (S.base.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
+          (S.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
         2 * s * f s * f' *
           S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P s) (P s)) := by
-  let g := S.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
   let A := ricciSharp (I := I) g (alpha s)
   have hDP' : covDerivAlong (I := I) g alpha P s = (-2 * s) • A (P s) := by
     simpa only [IsLAdaptedAt, g, A] using hDP
@@ -302,19 +302,19 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
     exact hDW0
   have hI : lRegularizedIndexIntegrand S T alpha (fun r => f r • P r)
         (fun r => f r • P r) s =
-      (1 / 2 : Real) * (S.base.metric (T - s ^ 2)).inner (alpha s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+      (1 / 2 : Real) * (S.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
           (fun r => f r • P r) s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
           (fun r => f r • P r) s) +
       lIndexPotential S T alpha s ((fun r => f r • P r) s)
         ((fun r => f r • P r) s) := by
     simp only [lRegularizedIndexIntegrand, lIndexPotential]
     ring
   have hI0 : lRegularizedIndexIntegrand S T alpha P P s =
-      (1 / 2 : Real) * (S.base.metric (T - s ^ 2)).inner (alpha s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s) +
+      (1 / 2 : Real) * (S.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha P s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha P s) +
       lIndexPotential S T alpha s (P s) (P s) := by
     simp only [lRegularizedIndexIntegrand, lIndexPotential]
     ring
@@ -354,7 +354,7 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (f : Real → Real) (s : Real)
     (hf : DifferentiableAt Real f s)
@@ -364,7 +364,7 @@ theorem lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt
         (fun r ↦ f r • P r) s =
       (f s) ^ 2 * lRegularizedIndexIntegrand S T alpha P P s +
         (1 / 2 : Real) * (deriv f s) ^ 2 *
-          (S.base.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
+          (S.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
         2 * s * f s * deriv f s *
           S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P s) (P s)) := by
   exact lRegularizedIndexIntegrand_smul_self_of_hasDerivAt S T alpha P f (deriv f s) s
@@ -373,7 +373,7 @@ theorem lRegularizedIndexIntegrand_smul_function_self_of_isLAdaptedAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_linear_cutoff_self_of_isLAdaptedAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (b s : Real) (hb : b ≠ 0)
     (hP : DifferentiableAt Real (chartRepAt (I := I) alpha P s) s)
@@ -382,7 +382,7 @@ theorem lRegularizedIndexIntegrand_linear_cutoff_self_of_isLAdaptedAt
         (fun r ↦ (r / b) • P r) s =
       (s / b) ^ 2 * lRegularizedIndexIntegrand S T alpha P P s +
         (1 / (2 * b ^ 2)) *
-          (S.base.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
+          (S.metric (T - s ^ 2)).inner (alpha s) (P s) (P s) -
         (2 * s ^ 2 / b ^ 2) *
           S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P s) (P s)) := by
   have hderiv : deriv (fun r : Real => r / b) s = 1 / b :=
@@ -396,8 +396,8 @@ theorem lRegularizedIndexIntegrand_linear_cutoff_self_of_isLAdaptedAt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndex_linear_cutoff_self_of_isLAdapted
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (b : Real) (hb : 0 < b)
     (ht : ∀ s ∈ Set.Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
@@ -416,7 +416,7 @@ theorem lRegularizedIndex_linear_cutoff_self_of_isLAdapted
     lRegularizedIndex S T alpha (fun s ↦ (s / b) • P s)
         (fun s ↦ (s / b) • P s) 0 b =
       (1 / (2 * b)) *
-          (S.base.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) +
+          (S.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) +
         ∫ s in (0 : Real)..b,
           ((s / b) ^ 2 * lRegularizedIndexIntegrand S T alpha P P s -
             (2 * s ^ 2 / b ^ 2) *
@@ -425,7 +425,7 @@ theorem lRegularizedIndex_linear_cutoff_self_of_isLAdapted
     (s / b) ^ 2 * lRegularizedIndexIntegrand S T alpha P P s
   let N : Real → Real := fun s ↦
     (1 / (2 * b ^ 2)) *
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P s) (P s)
+      (S.metric (T - s ^ 2)).inner (alpha s) (P s) (P s)
   let R : Real → Real := fun s ↦
     (2 * s ^ 2 / b ^ 2) *
       S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P s) (P s))
@@ -459,12 +459,12 @@ theorem lRegularizedIndex_linear_cutoff_self_of_isLAdapted
   have hNintegral :
       (∫ s in (0 : Real)..b, N s) =
         (1 / (2 * b)) *
-          (S.base.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) := by
+          (S.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) := by
     calc
       (∫ s in (0 : Real)..b, N s) = ∫ _s in (0 : Real)..b, N b :=
         intervalIntegral.integral_congr hNconst
       _ = (1 / (2 * b)) *
-          (S.base.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) := by
+          (S.metric (T - b ^ 2)).inner (alpha b) (P b) (P b) := by
         simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, N]
         field_simp [hb.ne']
   unfold lRegularizedIndex

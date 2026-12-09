@@ -36,7 +36,7 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
-                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
+                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x y ≤
                   ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar t x)) →
                 (X.term i).S.scalar t y ≤ D * (X.term i).S.scalar t x := by
   obtain ⟨K, hK, hmodel⟩ := hmod
@@ -49,15 +49,15 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
   obtain ⟨W, -⟩ := X.higher_good i t ht x hx
   have hQ : 0 < (X.term i).S.scalar t x := lt_of_lt_of_le (by norm_num) hx
   have hmodel' : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ z ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-      (W.model.S.base.metric 0) W.model.basepoint 2,
+      (W.model.S.metric 0) W.model.basepoint 2,
       W.model.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) s z ≤ K ^ 2 := by
     intro s hs z hz
     exact hmodel W.model W.model_ancient W.model_scalar_base s hs z
-      (riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
+      (riemannianClosedBallOf_mono (W.model.S.metric 0) W.model.basepoint
         (by norm_num : (2 : ℝ) ≤ 3) hz)
   obtain ⟨-, hbound⟩ := W.unitBall_compact_curvature_bound heps4 hK hmodel' (a := 0) (by norm_num)
   have hres : rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0 =
-      scaleMetric ((X.term i).S.scalar t x) W.scalar_pos ((X.term i).S.base.metric t) := by
+      scaleMetric ((X.term i).S.scalar t x) W.scalar_pos ((X.term i).S.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero]
   have hy' : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
       (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) x 1 := by
@@ -82,7 +82,7 @@ theorem exists_scalar_le_mul_scalar_of_modelCurvatureBound {kappa : ℝ}
       (rescaledMetric (X.term i).S t ((X.term i).S.scalar t x) W.scalar_pos 0) y =
       ((X.term i).S.scalar t x)⁻¹ * (X.term i).S.scalar t y := by
     rw [hres, metricScalarAt_scaleMetric]
-    simp only [SolutionOn.scalar, SolutionFamily.scalar]
+    simp only [SolutionFamily.scalar]
   rw [hscalarAt] at hscal
   have hkey : ((X.term i).S.scalar t x)⁻¹ * (X.term i).S.scalar t y ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * sourceCurvatureBound 3 K :=
@@ -104,9 +104,9 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ∀ i : ℕ, ∀ t ∈ Set.Icc (-(X.depth i)) 0, ∀ x : (X.term i).M,
               2 ≤ (X.term i).S.scalar t x → ∀ y : (X.term i).M,
-                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) x y ≤
+                riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) x y ≤
                   ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar t x)) →
-                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤
+                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤
                   (2 * (2 * Real.sqrt 3) *
                     (D * (X.term i).S.scalar t x / 4 +
                       DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi
@@ -133,7 +133,7 @@ theorem exists_curvDerivNormSq_le_of_modelCurvatureBound {kappa : ℝ}
     (hPhi.rescale (X.scale_pos i)) (X.pinching i) hdim hmem y hP hub
   rw [hquarter] at hrm
   have hcurv : FlowMetricBall.rmNormSq (X.term i).S t y =
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y := rfl
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y := rfl
   rw [hcurv] at hrm
   exact (Real.sqrt_le_iff.mp hrm).2
 

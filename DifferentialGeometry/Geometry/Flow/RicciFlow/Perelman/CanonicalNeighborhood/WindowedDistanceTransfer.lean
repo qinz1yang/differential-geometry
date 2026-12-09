@@ -26,23 +26,23 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.metricDistance_embedding_bounds
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hrho : 0 ≤ rho)
+    (W : WindowedModelWitness delta kappa S D x t) (hrho : 0 ≤ rho)
     (hroom : Real.sqrt (1 + delta) * (3 * rho) <
       Real.sqrt (1 - delta) * modelRadius delta)
     {y z : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
-    (hz : z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho) :
-    Real.sqrt (1 - delta) * Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z ≤
-        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t)
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
+    (hz : z ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho) :
+    Real.sqrt (1 - delta) * Geometry.Metric.metricDistance (W.model.S.metric 0) y z ≤
+        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ∧
-      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t)
+      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ≤
-        Real.sqrt (1 + delta) * Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z := by
-  let g := W.model.S.base.metric 0
+        Real.sqrt (1 + delta) * Geometry.Metric.metricDistance (W.model.S.metric 0) y z := by
+  let g := W.model.S.metric 0
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
   have hcomplete : RiemannianMetricComplete g :=
     ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
@@ -78,17 +78,17 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
 
 theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hdelta : delta ≤ 1 / 2)
+    (W : WindowedModelWitness delta kappa S D x t) (hdelta : delta ≤ 1 / 2)
     (hrho : 0 ≤ rho) (hroom : 6 * rho < modelRadius delta)
     {y z : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
-    (hz : z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho) :
-    Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z / 2 ≤
-        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t)
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
+    (hz : z ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho) :
+    Geometry.Metric.metricDistance (W.model.S.metric 0) y z / 2 ≤
+        Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ∧
-      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t)
+      Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t)
           (W.embedding y) (W.embedding z) ≤
-        2 * Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z := by
+        2 * Geometry.Metric.metricDistance (W.model.S.metric 0) y z := by
   have hminus : 0 < 1 - delta := by linarith
   have hplus : 0 ≤ 1 + delta := by linarith [W.eps_pos]
   have hsminus : 0 < Real.sqrt (1 - delta) := Real.sqrt_pos.mpr hminus
@@ -105,7 +105,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
       _ = Real.sqrt (1 - delta) * (6 * rho) := by ring
       _ < _ := mul_lt_mul_of_pos_left hroom hsminus
   obtain ⟨hlower, hupper⟩ := W.metricDistance_embedding_bounds hrho hroom' hy hz
-  have hdist : 0 ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z := ENNReal.toReal_nonneg
+  have hdist : 0 ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) y z := ENNReal.toReal_nonneg
   have hlow : 1 / 2 ≤ Real.sqrt (1 - delta) := by nlinarith
   have hupp : Real.sqrt (1 + delta) ≤ 2 := by nlinarith
   constructor
@@ -115,31 +115,31 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
 
 theorem WindowedModelWitness.metricDistance_image_bounds
     {delta kappa rho H C : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hdelta : delta ≤ 1 / 2)
+    (W : WindowedModelWitness delta kappa S D x t) (hdelta : delta ≤ 1 / 2)
     (hrho : 0 ≤ rho) (hroom : 6 * rho < modelRadius delta)
     (A : Set W.model.M)
     (hball : A ⊆
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho)
     (hdepth : ∀ y ∈ A,
-      2 * H ≤ Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y)
+      2 * H ≤ Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y)
     (hdiam : ∀ y ∈ A,
       ∀ z ∈ A,
-      2 * Geometry.Metric.metricDistance (W.model.S.base.metric 0) y z ≤ C) :
+      2 * Geometry.Metric.metricDistance (W.model.S.metric 0) y z ≤ C) :
     A ⊆ W.embedding.source ∧
       (∀ y ∈ W.embedding '' A,
-      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) ∧
+      H / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) ∧
       ∀ y ∈ W.embedding '' A,
         ∀ z ∈ W.embedding '' A,
-        Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
+        Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
   have hQ : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.scalar_pos
   have hbase : W.model.basepoint ∈ riemannianClosedBallOf
-      (W.model.S.base.metric 0) W.model.basepoint rho := by
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint
+      (W.model.S.metric 0) W.model.basepoint rho := by
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint
       W.model.basepoint ≤ ENNReal.ofReal rho
     rw [riemannianEDistOf_self]
     exact bot_le
   have hsource : A ⊆ W.embedding.source :=
-    hball.trans ((riemannianClosedBallOf_mono (W.model.S.base.metric 0)
+    hball.trans ((riemannianClosedBallOf_mono (W.model.S.metric 0)
       W.model.basepoint (show rho ≤ modelRadius delta + 1 by linarith)).trans W.buffered_ball)
   refine ⟨hsource, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩

@@ -19,9 +19,9 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem exists_lRegularizedAction_join_lt_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a < c) (hcb : c < b)
     (α β : ℝ → M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a c))
@@ -65,9 +65,9 @@ theorem exists_lRegularizedAction_join_lt_on_carrier
   simpa only [haction] using hn
 
 theorem exists_lRegularizedAction_join_lt_on_carrier_of_contMDiff
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a ≤ c) (hcb : c ≤ b)
     (α β : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) (hβ : ContMDiff 𝓘(ℝ, ℝ) I 1 β)
     (hnode : α c = β c)
@@ -107,9 +107,9 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem exists_lRegularizedAction_finite_join_lt_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D) (T : ℝ)
     (n : ℕ) (hn : 0 < n) (t : ℕ → ℝ) (β : ℕ → ℝ → M)
     (ht : ∀ k < n, t k ≤ t (k + 1))
     (hβ : ∀ k < n, ContMDiff 𝓘(ℝ, ℝ) I 1 (β k))

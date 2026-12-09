@@ -67,7 +67,7 @@ def ReducedVolumeBoundedBelowBefore (c r₀ ρ t₀ : ℝ) : Prop :=
 def TerminalNoncollapsedAboveBefore (hend : H.time (Fin.last H.eventCount) = H.horizon)
     {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (κ r₀ ρ t₀ : ℝ) : Prop :=
   ∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t₀ →
     (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).NoncollapsedAboveBefore
@@ -76,7 +76,7 @@ def TerminalNoncollapsedAboveBefore (hend : H.time (Fin.last H.eventCount) = H.h
 def TerminalReducedVolumeBoundedBelowBefore
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (c r₀ ρ t₀ : ℝ) : Prop :=
   ∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t₀ →
     (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).ReducedVolumeBoundedBelowBefore

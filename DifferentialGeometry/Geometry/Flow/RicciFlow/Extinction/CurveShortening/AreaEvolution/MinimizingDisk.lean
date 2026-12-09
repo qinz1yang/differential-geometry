@@ -180,7 +180,7 @@ private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
         (-2 * ricciTensor (I := 𝓘(ℝ, E)) (B.family.metric t) (u.map z) X Y) t := by
     intro z X Y
     have h := metricDerivAt (I := 𝓘(ℝ, E)) (M := Q)
-      (show SolutionOn (I := 𝓘(ℝ, E)) (M := Q) D from ⟨B.family⟩)
+      (show SolutionFamily (I := 𝓘(ℝ, E)) (M := Q) from B.family)
       B.equation ⟨t, B.regular htcc⟩ (u.map z) X Y
     change HasDerivAt (fun r : ℝ => (B.family.metric r).inner (u.map z) X Y)
       (-2 * metricRicciAt (I := 𝓘(ℝ, E)) (B.family.metric t) (u.map z) (vec2 X Y)) t at h
@@ -503,7 +503,7 @@ theorem leastArea_slope_le_of_conformal_minimizing_disk
     exact loopFamilyLeastArea_postcomposeDiffeomorph B.family.metric Φ γ s
   have hscalar : scalarMinimum B'.family t = scalarMinimum B.family t := by
     rw [hB']
-    exact scalarMinimum_pullback (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) Φ t
+    exact scalarMinimum_pullback (show SolutionFamily (I := I) (M := M) from B.family) Φ t
   have herr : (curveOfLoopFamily γ').areaError B'.family.metric (Icc a b) t =
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t := by
     rw [hB']

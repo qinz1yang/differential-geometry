@@ -30,16 +30,16 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := ballU H R) D),
-          IsSolutionOn S' ∧ Icc t (2 * t) ⊆ D.regular ∧
+        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+          IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S'.base.metric p.1) x₀ p.2 i j)
+                (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           (∀ r ∈ Icc t (2 * t),
-            S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
+            S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ s ≤ k + 1, ∀ r ∈ Icc t (2 * t), ∀ x : ballU H R,
           (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint
             (2 * R - R / (((k + 1 : ℕ) : ℝ) + 1) / 2) →
@@ -131,7 +131,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
         r * (r⁻¹ * P) ≤ r * ((1 + η₀) * H.metric.inner x v v) :=
           mul_le_mul_of_nonneg_left this hr0.le
         _ = (1 + η₀) * (r * H.metric.inner x v v) := by ring
-  have hmet' : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict H (g r) f U hF hinj := hmet
+  have hmet' : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj := hmet
   have hr0' : ∀ r ∈ Icc t (2 * t), 0 < r := fun r hr => ht.trans_le hr.1
   have hequiv : ∀ r ∈ Icc t (2 * t), ∀ x ∈ V, ∀ v : TangentSpace (𝓡 3) x,
       (2 : ℝ)⁻¹ * (r * (H.metric.restrictOpen U).inner x v v) ≤
@@ -178,7 +178,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
     have hrI : r ∈ Icc t (2 * t) := Ioo_subset_Icc_self hr
     have hr0 := hr0' r hrI
     have hq : ∀ w : TangentSpace (𝓡 3) x,
-        |(S'.base.metric r).inner x w w + 2 * r * ricciTensor (S'.base.metric r) x w w| ≤
+        |(S'.metric r).inner x w w + 2 * r * ricciTensor (S'.metric r) x w w| ≤
           (η₀ * (1 + η₀) * r) * (H.metric.restrictOpen U).inner x w w := by
       intro w
       rw [hmet' r hrI]
@@ -241,16 +241,16 @@ theorem wbN_of_hShi
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := ballU H R) D),
-          IsSolutionOn S' ∧ Icc t (2 * t) ⊆ D.regular ∧
+        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+          IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S'.base.metric p.1) x₀ p.2 i j)
+                (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           (∀ r ∈ Icc t (2 * t),
-            S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
+            S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
@@ -273,16 +273,16 @@ theorem wbN_of_hShi
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := ballU H R) D),
-          IsSolutionOn S' ∧ Icc t (2 * t) ⊆ D.regular ∧
+        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+          IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S'.base.metric p.1) x₀ p.2 i j)
+                (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           (∀ r ∈ Icc t (2 * t),
-            S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
+            S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),

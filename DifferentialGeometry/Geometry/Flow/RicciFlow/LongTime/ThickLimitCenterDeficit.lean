@@ -50,15 +50,15 @@ def metricDeficit {X : OrientedThreeStage.{u}} (m : X.Metric) (c t : ℝ) : ℝ 
 def phiDeficit (V c d t : ℝ) : ℝ :=
   V / (t + c) ^ (3 / 2 : ℝ) - 2 * d / (t + c) ^ (1 / 2 : ℝ)
 
-theorem flowVolume_deficit_antitone (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn S) {c d : ℝ} {J : Set ℝ} (hJconv : Convex ℝ J) (hJ : J ⊆ D.carrier)
+theorem flowVolume_deficit_antitone (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn S D) {c d : ℝ} {J : Set ℝ} (hJconv : Convex ℝ J) (hJ : J ⊆ D.carrier)
     (hint : interior J ⊆ D.regular) (hpos : ∀ t ∈ J, 0 < t + c)
-    (hdef : ∀ t ∈ interior J, d ≤ metricDeficit (S.base.metric t) c t) :
+    (hdef : ∀ t ∈ interior J, d ≤ metricDeficit (S.metric t) c t) :
     AntitoneOn (fun t => phiDeficit (flowVolume S t) c d t) J := by
   have hcont : ContinuousOn (flowVolume S) J := (S.continuousOn_volume hS).mono hJ
   have hderiv : ∀ t ∈ interior J,
       HasDerivAt (fun t => phiDeficit (flowVolume S t) c d t)
-        ((∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.family.metric t))) *
+        ((∫ x, - S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t))) *
             (t + c) ^ (-(3 / 2 : ℝ)) +
           flowVolume S t * ((-(3 / 2 : ℝ)) * (t + c) ^ (-(3 / 2 : ℝ) - 1)) -
           2 * d * ((-(1 / 2 : ℝ)) * (t + c) ^ (-(1 / 2 : ℝ) - 1))) t := by
@@ -97,15 +97,15 @@ theorem flowVolume_deficit_antitone (S : SolutionOn (I := ThreeModel) (M := P.Ca
     unfold metricDeficit at hd
     rw [integral_neg]
     have hscal : (∫ x, S.scalar t x ∂(riemannianVolumeMeasure ThreeModel P.Carrier
-        (S.family.metric t))) =
-        ∫ x, metricScalarAt (S.base.metric t) x ∂(riemannianVolumeMeasure ThreeModel P.Carrier
-          (S.base.metric t)) := rfl
+        (S.metric t))) =
+        ∫ x, metricScalarAt (S.metric t) x ∂(riemannianVolumeMeasure ThreeModel P.Carrier
+          (S.metric t)) := rfl
     have hV : flowVolume S t =
-        (riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t) univ).toReal := rfl
+        (riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ).toReal := rfl
     rw [hscal, hV]
-    set A := ∫ x, metricScalarAt (S.base.metric t) x ∂(riemannianVolumeMeasure ThreeModel P.Carrier
-          (S.base.metric t))
-    set W := (riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t) univ).toReal
+    set A := ∫ x, metricScalarAt (S.metric t) x ∂(riemannianVolumeMeasure ThreeModel P.Carrier
+          (S.metric t))
+    set W := (riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ).toReal
     have hq : 0 < (t + c) ^ (-(3 / 2 : ℝ)) := Real.rpow_pos_of_pos hp _
     have hs1 : (t + c) ^ (-(3 / 2 : ℝ) - 1) = (t + c) ^ (-(3 / 2 : ℝ)) / (t + c) := by
       rw [Real.rpow_sub hp, Real.rpow_one]
@@ -165,13 +165,13 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (has' : a' < s)
-    (hdef : ∀ t ∈ Ioo a' s, d ≤ metricDeficit (E.incoming.flow.base.metric t) c t)
+    (hdef : ∀ t ∈ Ioo a' s, d ≤ metricDeficit (E.incoming.flow.metric t) c t)
     (hB : ∃ K : Set E.incoming.terminalRegularOpen, IsCompact K ∧
       riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ ≤
         riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric K) :
     phiDeficit (riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ).toReal c d s ≤
       phiDeficit (riemannianVolumeMeasure ThreeModel P.Carrier
-        (E.incoming.flow.base.metric a') univ).toReal c d a' := by
+        (E.incoming.flow.metric a') univ).toReal c d a' := by
   obtain ⟨K, hK, hKle⟩ := hB
   let S := E.incoming.flow
   have hanti := flowVolume_deficit_antitone S E.incoming.equation (c := c) (d := d)
@@ -204,11 +204,11 @@ theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : �
       B s + ε := by
     intro ε hε
     have hev : ∀ᶠ t in 𝓝[<] s, riemannianVolumeMeasure (I := ThreeModel) (M := P.Carrier)
-        (E.incoming.flow.base.metric t) univ ≤ ENNReal.ofReal (B s + ε) := by
+        (E.incoming.flow.metric t) univ ≤ ENNReal.ofReal (B s + ε) := by
       have h1 : ∀ᶠ t in 𝓝[<] s, B t < B s + ε :=
         (hBcont.tendsto.mono_left nhdsWithin_le_nhds).eventually (gt_mem_nhds (by linarith))
       filter_upwards [h1, Ioo_mem_nhdsLT has'] with t h1t ht
-      have hfin : riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric t)
+      have hfin : riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric t)
           univ ≠ ⊤ :=
         (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel)
           (M := P.Carrier) _).measure_univ_lt_top.ne
@@ -228,10 +228,10 @@ theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : �
 
 theorem closed_slab_step_deficit {a b : ℝ} (G : P.ClosedSlab a b) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (hab' : a' ≤ b)
-    (hdef : ∀ t ∈ Ioo a' b, d ≤ metricDeficit (G.flow.base.metric t) c t) :
-    phiDeficit (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric b) univ).toReal
+    (hdef : ∀ t ∈ Ioo a' b, d ≤ metricDeficit (G.flow.metric t) c t) :
+    phiDeficit (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric b) univ).toReal
         c d b ≤
-      phiDeficit (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a') univ).toReal
+      phiDeficit (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a') univ).toReal
         c d a' := by
   have hanti := flowVolume_deficit_antitone G.flow G.equation (c := c) (d := d)
     (J := Icc a' b) (convex_Icc a' b) (fun t ht => ⟨haa.trans ht.1, ht.2⟩)
@@ -248,16 +248,16 @@ theorem history_chain_deficit (H : ObservedHistory.{u}) {c d : ℝ} (hc : 0 < c)
     (T0 : ℝ) (hT0 : T0 ≤ H.horizon) (k0 : Fin (H.eventCount + 1)) (hk0 : H.time k0 ≤ T0)
     (hmax : ∀ k, H.time k ≤ T0 → k ≤ k0)
     (hdefEv : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), T0 < t →
-      d ≤ metricDeficit ((H.event i).incoming.flow.base.metric t) c t)
+      d ≤ metricDeficit ((H.event i).incoming.flow.metric t) c t)
     (hdefFin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, T0 < t →
-      d ≤ metricDeficit ((H.finalSlab hlt).flow.base.metric t) c t)
+      d ≤ metricDeficit ((H.finalSlab hlt).flow.metric t) c t)
     (hB : ∀ i : Fin H.eventCount, T0 < H.time i.succ →
       ∃ K : Set (H.event i).incoming.terminalRegularOpen, IsCompact K ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
         riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
           (H.event i).terminal.metric K) :
     phiDeficit (riemannianVolumeMeasure ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
-        ((H.finalSlab hlt).flow.base.metric H.horizon) univ).toReal c d H.horizon ≤
+        ((H.finalSlab hlt).flow.metric H.horizon) univ).toReal c d H.horizon ≤
       phiDeficit (riemannianVolumeMeasure ThreeModel (H.stage k0).Carrier
         (H.stageMetric k0 T0) univ).toReal c d T0 := by
   have hnext : ∀ i : Fin H.eventCount, k0 = i.castSucc → T0 < H.time i.succ := by
@@ -421,7 +421,7 @@ theorem slice_step_deficit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     · rw [h] at ht; exact lt_irrefl _ ht.2
     · exact (not_lt_of_ge (H.time_strictMono h).le) ht.2
   have hdefEv : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
-      s1.time < t → d ≤ metricDeficit ((H.event i).incoming.flow.base.metric t) c t := by
+      s1.time < t → d ≤ metricDeficit ((H.event i).incoming.flow.metric t) c t := by
     intro i t ht hT0t
     have htB : t ≤ H.horizon := ht.2.le.trans (H.time_le_horizon_at i.succ)
     have ht0 : 0 < t := hpos t hT0t
@@ -442,7 +442,7 @@ theorem slice_step_deficit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     rw [ObservedHistory.stageMetric_castSucc] at h2
     exact h2
   have hdefFin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, s1.time < t →
-      d ≤ metricDeficit ((H.finalSlab hlt).flow.base.metric t) c t := by
+      d ≤ metricDeficit ((H.finalSlab hlt).flow.metric t) c t := by
     intro t ht hT0t
     have htB : t ≤ H.horizon := ht.2.le
     have ht0 : 0 < t := hpos t hT0t
@@ -479,7 +479,7 @@ theorem slice_step_deficit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
   have hchain := history_chain_deficit H hc hlt s1.time hT0 k0 hk0 hmax hdefEv hdefFin
     (fun i _ => hB i)
   have hvol1 := slice_vol_eq F.observation s1.time s2.time s1.positive.le s2.positive.le h12
-  have hmet2 : s2.metric = (H.finalSlab hlt).flow.base.metric s2.time :=
+  have hmet2 : s2.metric = (H.finalSlab hlt).flow.metric s2.time :=
     ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) s2.time
   change phiDeficit (riemannianVolumeMeasure ThreeModel s2.stage.Carrier s2.metric univ).toReal
       c d s2.time ≤ phiDeficit (riemannianVolumeMeasure ThreeModel

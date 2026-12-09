@@ -78,7 +78,7 @@ private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_thresh
     obtain ⟨s, G, hts, _hsK, _hinit, hmetric, _hD, _hG, _hCan, hSpatial⟩ :=
       hEst.exists_outgoingSlab_of_lt_horizon t htop
     have hhigh : L.prepared.qs < G.flow.scalar t y := by
-      change L.prepared.qs < metricScalarAt (G.flow.base.metric t) y
+      change L.prepared.qs < metricScalarAt (G.flow.metric t) y
       rw [hmetric t]
       exact hqsBirth.trans_lt (hBirthAll.trans_lt hR)
     have hsource : ∃ V : Geometry.Neck.SpatialCanonicalWitness

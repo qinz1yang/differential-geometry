@@ -28,7 +28,7 @@ private theorem incoming_control_of_good (H : ObservedHistory.{u})
         |scalarDifferential (H.event j).incoming.flow τ y ξ| ≤
           C2 * (H.event j).incoming.flow.scalar τ y *
             Real.sqrt ((H.event j).incoming.flow.scalar τ y) *
-            Real.sqrt (((H.event j).incoming.flow.base.metric τ).inner y ξ ξ) := by
+            Real.sqrt (((H.event j).incoming.flow.metric τ).inner y ξ ξ) := by
   have hbound := hgood.2 (by simpa only [hact] using hleft) htop
   have hfun : (fun v => metricScalarAt (H.stageMetric (H.activeStage τ) v) x) =
       fun v => (H.event j).incoming.flow.scalar v y :=
@@ -55,7 +55,7 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
     (hja : H.time j.castSucc < a) (htj : t < H.time j.succ)
     (hseedA : (aSeed : ℝ) ≤ a) (htT : t ≤ Tn) :
     ∀ w ∈ Ioo a t,
-      ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric w)
+      ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.metric w)
         (seedTrace.point j.castSucc h1 h2) ρ,
       q < (H.event j).incoming.flow.scalar w y →
       |derivWithin (fun v => (H.event j).incoming.flow.scalar v y) (Iic w) w| ≤
@@ -64,7 +64,7 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
           |scalarDifferential (H.event j).incoming.flow w y ξ| ≤
             C2 * (H.event j).incoming.flow.scalar w y *
               Real.sqrt ((H.event j).incoming.flow.scalar w y) *
-              Real.sqrt (((H.event j).incoming.flow.base.metric w).inner y ξ ξ) := by
+              Real.sqrt (((H.event j).incoming.flow.metric w).inner y ξ ξ) := by
   intro w hw y hy hR
   have hw0 : 0 ≤ w := (H.time_nonneg _).trans (hja.trans hw.1).le
   have hwT : w ≤ Tn := hw.2.le.trans htT

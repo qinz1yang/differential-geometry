@@ -63,25 +63,25 @@ theorem contDiffOn_integral_of_contMDiffOn_Ioo (μ : Measure M) [IsFiniteMeasure
 
 omit [I.Boundaryless] in
 theorem surfaceFlow_contDiffOn_integral
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (G : ℝ → M → ℝ)
     (hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => G q.1 q.2)
       (Ioo 0 T ×ˢ univ)) :
-    ContDiffOn ℝ ∞ (fun t => ∫ x, G t x ∂riemannianVolumeMeasure I M (S.family.metric t))
+    ContDiffOn ℝ ∞ (fun t => ∫ x, G t x ∂riemannianVolumeMeasure I M (S.metric t))
       (Ioo 0 T) := by
-  let q := S.family.metric (T / 2)
+  let q := S.metric (T / 2)
   let _ : IsFiniteMeasure (riemannianVolumeMeasure I M q) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
   have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => riemannianVolumeDensity q (S.family.metric p.1) p.2) (Ioo 0 T ×ˢ univ) :=
-    riemannianVolumeDensity_family_contMDiffOn q S.family.metric isOpen_Ioo
-      (fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn (G := S.family)
+      (fun p : ℝ × M => riemannianVolumeDensity q (S.metric p.1) p.2) (Ioo 0 T ×ˢ univ) :=
+    riemannianVolumeDensity_family_contMDiffOn q S.metric isOpen_Ioo
+      (fun α i j => hS.smoothMetric.chartGramMatrix_contDiffOn (G := (S.family (RealTimeInterval.closedOpen 0 T hT)))
         (fun _ h => h) α i j)
   have hH := contDiffOn_integral_of_contMDiffOn_Ioo (riemannianVolumeMeasure I M q)
-    (fun t x => riemannianVolumeDensity q (S.family.metric t) x * G t x) (hρ.mul hG)
+    (fun t x => riemannianVolumeDensity q (S.metric t) x * G t x) (hρ.mul hG)
   refine hH.congr fun t _ => ?_
   simpa only [smul_eq_mul] using
-    integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q (S.family.metric t) (G t)
+    integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul q (S.metric t) (G t)
 
 end DifferentialGeometry.Geometry
 

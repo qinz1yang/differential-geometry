@@ -36,7 +36,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem curvature_norm_sq_doubling
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {t0 T c0 Q0 : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (hsub : IsHeatPotSubsolutionOn
@@ -81,7 +81,7 @@ theorem curvature_norm_sq_doubling
   linarith
 
 def Rm04NormSqUnboundedOn
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) : Prop :=
   ∀ K : Real, ∃ t : Real, ∃ x : M,
     t ∈ D.carrier ∧ K < nablaKRm04NormSqIntrinsic (I := I) S 0 t x
 
@@ -89,14 +89,13 @@ omit [SigmaCompactSpace M] in
 theorem curvatureDoublingSpan_le_of_rm04NormSqUnbounded
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : SolutionFamily (I := I) (M := M))
     {t0 c0 Q0 : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (hsub : IsHeatPotSubsolutionOn
       (RealTimeInterval.closedOpen alpha omega halphaomega) (flowG (I := I) S)
       (fun t x => c0 * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
       (nablaKRm04NormSqIntrinsic (I := I) S 0))
-    (hunb : Rm04NormSqUnboundedOn (I := I) S)
+    (hunb : Rm04NormSqUnboundedOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     (ht0 : t0 ∈ Set.Ico alpha omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
     cubicDoublingTime c0 Q0 ≤ omega - t0 := by
@@ -187,14 +186,14 @@ theorem rm04NormSqInFrame_cubic_heat_inequality
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormSqInFrame_cubic_heat_inequality_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> Tensor04Section (I := I) (M := M))
     (gInv : Real -> InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (rm04Dt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (rmNormLap roughLapInner nablaRmNormSq : Real -> M -> Real)
-    (h_raw : Rm04NormRawDerivativeEquationOn (I := I) S Rm04 gInv frame rm04Dt)
-    (h_simplify : Rm04NormDerivativeSimplifiesInFrame (I := I) S Rm04 gInv frame
+    (h_raw : Rm04NormRawDerivativeEquationOn (I := I) S D Rm04 gInv frame rm04Dt)
+    (h_simplify : Rm04NormDerivativeSimplifiesInFrame (I := I) S D Rm04 gInv frame
       rm04Dt roughLapInner (rmReactionInFrame (I := I) Rm04 gInv frame))
     (h_lap : Rm04NormLaplacianComponentsOn rmNormLap roughLapInner nablaRmNormSq)
     (horth : ∀ (t : Real) (x : M), InverseMetricOrthonormalAt (M := M) gInv t x)

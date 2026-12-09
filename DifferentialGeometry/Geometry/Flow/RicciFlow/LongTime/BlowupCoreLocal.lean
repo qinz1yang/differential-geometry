@@ -71,8 +71,7 @@ private local instance avrO9Borel : BorelSpace M := ⟨rfl⟩
 
 theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E)
     [ConnectedSpace M] (G : ℝ → SmoothRiemannianMetric I M)
-    (hsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
+    (hsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl))
     (hcomplete : ∀ t ≤ (0 : ℝ), RiemannianMetricComplete (G t))
     (hcone : ∀ t ≤ (0 : ℝ), ∀ x : M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone)
@@ -85,8 +84,8 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
       v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
         riemannianVolumeMeasure (I := I) (M := M) (G t) (riemannianBallOf (G t) x r) := by
   intro t ht x r hr
-  set S : SolutionOn (I := I) (M := M) (RealTimeInterval.infiniteClosed 0 0 le_rfl) :=
-    { base.metric := G } with hSdef
+  set S : SolutionFamily (I := I) (M := M) :=
+    { metric := G } with hSdef
   have hRicNonneg : ∀ s ≤ (0 : ℝ), RicciBoundedBelow (I := I) (G s) 0 := by
     intro s hs y w
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
@@ -103,7 +102,7 @@ theorem ballVolume_lower_all_times_of_ancient (hdim : 2 ≤ Module.finrank ℝ E
     fun s hs => hs.2
   have hRic2 : ∀ s ∈ Icc t 0, ∀ y : M, ∀ w : TangentSpace I y,
       0 ≤ S.ricciAt s y (vec2 w w) ∧
-        S.ricciAt s y (vec2 w w) ≤ ((n : ℝ) - 1) * K * (S.base.metric s).inner y w w := by
+        S.ricciAt s y (vec2 w w) ≤ ((n : ℝ) - 1) * K * (S.metric s).inner y w w := by
     intro s hs y w
     have hcs := hcone s hs.2 y
     refine ⟨metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (G s) y hcs w, ?_⟩
@@ -281,7 +280,7 @@ theorem blowup_core
     by_cases htr : (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
         (2 * ((k + 2 : ℕ) : ℝ) / R n) (K * R n)
     · obtain ⟨Wk, g, hg⟩ :=
-        ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion (H n) (t n) (y n) (hR n) (hθ k) htr
+        ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion (H n) (t n) (y n) (hR n) htr
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
@@ -315,10 +314,9 @@ theorem blowup_core
     intro k
     filter_upwards [hsurv k] with n hn
     exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only)).trans (hsubW k n hn)
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
@@ -488,7 +486,7 @@ theorem blowup_core
   have hall := ballVolume_lower_all_times_of_ancient (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
   have hkappa : ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-      ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M) ancientTimeInterval)
+      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval
         v ρ := by
     intro ρ hρ
     refine ⟨hρ, fun time B _ _ => ⟨hv, ?_⟩⟩
@@ -574,7 +572,7 @@ theorem blowup_core_local
     by_cases htr : (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
         (2 * ((k + 2 : ℕ) : ℝ) / R n) (K * R n)
     · obtain ⟨Wk, g, hg⟩ :=
-        ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion (H n) (t n) (y n) (hR n) (hθ k) htr
+        ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion (H n) (t n) (y n) (hR n) htr
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
@@ -612,10 +610,9 @@ theorem blowup_core_local
     intro k
     filter_upwards [hsurv k] with n hn
     exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only)).trans (hsubW k n hn)
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
@@ -804,7 +801,7 @@ theorem blowup_core_local
   have hall := ballVolume_lower_all_times_of_ancient (by simp [ThreeSpace]) G hG hcomplete
     hcone hBs0 hbound P.basepoint (ENNReal.ofReal v) hG0vol
   have hkappa : ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-      ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M) ancientTimeInterval)
+      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) ancientTimeInterval
         v ρ := by
     intro ρ hρ
     refine ⟨hρ, fun time B _ _ => ⟨hv, ?_⟩⟩

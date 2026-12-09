@@ -44,8 +44,7 @@ theorem cone_flow_exclusion_adm
             (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
             (g : ℝ → SmoothRiemannianMetric ThreeModel V),
             g 0 = P₂.metric.restrictOpen V ∧
-            IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-              (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+            IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
             (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
               algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
             metricScalarAt P₂.metric P₂.basepoint = 1 ∧
@@ -148,9 +147,8 @@ theorem cone_flow_exclusion_adm
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-  let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
-  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
+  let S : SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
+  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
@@ -159,13 +157,13 @@ theorem cone_flow_exclusion_adm
       exact Fin.cases rfl
         (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => Fin.elim0 j)))) i
     simpa only [S, zero_mul, metricRm04StandardAt_apply, hslots] using h
-  have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.base.metric 0) a b := by
+  have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.metric 0) a b := by
     intro a b
     change edist a b = riemannianEDistOf (g 0) a b
     rw [hgb]
     rfl
   let p : V := ⟨P₂.basepoint, hp⟩
-  have hscalar0 : metricScalarAt (S.base.metric 0) p ≠ 0 := by
+  have hscalar0 : metricScalarAt (S.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
     rw [hgb, metricScalarAt_restrictOpen, hbase₂]
     exact one_ne_zero
@@ -399,8 +397,7 @@ theorem native_hnzero_of_flowRay
                   (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
                   (g : ℝ → SmoothRiemannianMetric ThreeModel V),
                   g 0 = P₂.metric.restrictOpen V ∧
-                  IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-                    (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+                  IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
                   (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
                     algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
                   metricScalarAt P₂.metric P₂.basepoint = 1 ∧

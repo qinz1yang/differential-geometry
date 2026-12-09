@@ -41,7 +41,7 @@ theorem abs_mfderiv_metricScalarAt_le_of_scaled_jet {Q : OrientedThreeStage.{u}}
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) *
         metricScalarAt g x * Real.sqrt (metricScalarAt g x) * Real.sqrt (g.inner x v v) :=
   abs_scalarDifferential_le_of_scaled_curvature_jet
-    (⟨⟨fun _ => g⟩⟩ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Q.Carrier) (RealTimeInterval.univ 0))
+    (⟨fun _ => g⟩ : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Q.Carrier))
     (t := 0) hq hc x hfirst hR v
 
 namespace MetricCutCapEvent.PresentedStaticCap

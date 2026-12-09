@@ -28,25 +28,25 @@ variable [CompleteSpace E]
 
 theorem initial_metric_derivative
     {a b : ℝ} (hab : a < b)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab))
-    (hS : IsSolutionOn S) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt (fun t => (S.base.metric t).inner x v w)
-      (-2 * ricciTensor (S.base.metric a) x v w) (Ici a) a := by
-  apply hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo hab S.base.metric
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a b hab)) (x : M) (v w : TangentSpace I x) :
+    HasDerivWithinAt (fun t => (S.metric t).inner x v w)
+      (-2 * ricciTensor (S.metric a) x v w) (Ici a) a := by
+  apply hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo hab S.metric
   · exact hS.smoothMetric.coeff_cont
   · intro y u z
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous (fun t : Ico a b => ricciTensor (S.base.metric t.val) y u z)
+    change Continuous (fun t : Ico a b => ricciTensor (S.metric t.val) y u z)
     have h := hS.ricciCont.eval_continuous
       (P := Ico a b) (τ := Subtype.val) (b := fun _ => y)
       continuous_subtype_val (fun t => t.property) continuous_const
       (v := fun i _ => vec2 u z i) (fun _ => continuous_const)
-    simpa only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
+    simpa only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor] using h
   · intro t ht y u z
     have h := metricDerivAt S hS ⟨t, ht⟩ y u z
-    change HasDerivAt (fun s => (S.base.metric s).inner y u z)
-      (-2 * metricRicciAt (S.base.metric t) y (vec2 u z)) t at h
+    change HasDerivAt (fun s => (S.metric s).inner y u z)
+      (-2 * metricRicciAt (S.metric t) y (vec2 u z)) t at h
     rw [metricRicciAt_apply_eq_ricciTensor] at h
     exact h
 
@@ -134,20 +134,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E]
 
 theorem isSolutionOn_lifetime_restrict {T T' : ℝ≥0∞} (hT : 0 < T) (hT' : 0 < T')
-    (h : T ≤ T') (S : SolutionOn (I := I) (M := M) (lifetimeInterval T' hT'))
-    (hS : IsSolutionOn S) :
-    IsSolutionOn (S.timeRestrict (lifetimeInterval T hT)) ∧
-      (S.timeRestrict (lifetimeInterval T hT)).base.metric = S.base.metric := by
+    (h : T ≤ T') (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (lifetimeInterval T' hT')) :
+    IsSolutionOn (S) (lifetimeInterval T hT) ∧
+      (S).metric = S.metric := by
   exact ⟨isSolutionOn_timeRestrict hS (lifetimeInterval_carrier_mono hT hT' h)
     (lifetimeInterval_regular_mono hT hT' h), rfl⟩
 
 variable [BoundarylessManifold I M]
 
 theorem initial_metric_derivative_lifetime (T : ℝ≥0∞) (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (lifetimeInterval T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (lifetimeInterval T hT))
     (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt (fun t => (S.base.metric t).inner x v w)
-      (-2 * ricciTensor (S.base.metric 0) x v w) (Ici 0) 0 := by
+    HasDerivWithinAt (fun t => (S.metric t).inner x v w)
+      (-2 * ricciTensor (S.metric 0) x v w) (Ici 0) 0 := by
   obtain ⟨b, hb, hbT⟩ := exists_finite_lifetime_window T hT
   have hcar : Ico 0 b ⊆ (lifetimeInterval T hT).carrier := by
     intro t ht
@@ -157,7 +157,7 @@ theorem initial_metric_derivative_lifetime (T : ℝ≥0∞) (hT : 0 < T)
     intro t ht
     exact (mem_lifetimeInterval_regular T hT t).mpr
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt hbT⟩
-  exact initial_metric_derivative hb (S.timeRestrict (RealTimeInterval.closedOpen 0 b hb))
+  exact initial_metric_derivative hb (S)
     (isSolutionOn_timeRestrict hS hcar hreg) x v w
 
 end LifetimeSolution
@@ -179,8 +179,8 @@ theorem solutionOn_of_closed_gram
       HasDerivAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (g t) x v w) t) :
     IsSolutionOn
-      ({ base := { metric := g } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab)) := by
+      ({ metric := g } :
+        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab g
   · intro x₀ i j
     exact (hgram x₀ i j).mono (Set.prod_mono_left Ico_subset_Icc_self)

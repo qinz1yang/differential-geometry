@@ -35,7 +35,7 @@ theorem terminalParabolicBallNesting_of_ricciTensorBound
       0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
         (X.term i).S.ricciAt s x (vec2 v v) ≤
           ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-            ((X.term i).S.base.metric s).inner x v v) :
+            ((X.term i).S.metric s).inner x v v) :
     ∀ rho : ℝ, 0 < rho → ∃ ρ : ℝ, 0 < ρ ∧
       TerminalParabolicBallNesting X start rho ρ := by
   have hdim : 2 ≤ Module.finrank ℝ ThreeSpace := by
@@ -53,21 +53,21 @@ theorem terminalParabolicBallNesting_of_ricciTensorBound
       Real.sqrt K * (0 - start), by linarith [hrho, hcoef], fun i y hy => ?_⟩
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   have hcomp : ∀ s ∈ Set.Icc start 0,
-      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) :=
+      RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) :=
     fun s hs => ⟨X.complete i s (hcarrier i hs)⟩
   have hadd := KappaSolutions.ricciFlow_additive_distance_bound_of_ricci_upper (I := Topology.Manifold.ThreeSpaceModel)
     (S := (X.term i).S) (X.term i).isSolution hdim (X.connected i) hstart hK
     (hcarrier i) (hregular i) hcomp (hric i) (X.term i).basepoint y
-  have hd0 : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hd0 : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y).toReal ≤ rho := by
     simpa only [Geometry.Metric.metricDistance] using hy
-  have hle : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start)
+  have hle : (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start)
       (X.term i).basepoint y).toReal ≤
       rho + (10 / 3 : ℝ) * ((Module.finrank ℝ ThreeSpace : ℝ) - 1) *
         Real.sqrt K * (0 - start) := by
     linarith [hadd.2, hd0]
   exact (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric start)
+    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric start)
       (X.term i).basepoint y) (by linarith)).mpr hle
 
 theorem terminalParabolicBallNesting_modelDepth_of_ricciTensorBound
@@ -78,7 +78,7 @@ theorem terminalParabolicBallNesting_modelDepth_of_ricciTensorBound
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-              ((X.term i).S.base.metric s).inner x v v) :
+              ((X.term i).S.metric s).inner x v v) :
     ∀ rho : ℝ, 0 < rho → ∃ ρ : ℝ, 0 < ρ ∧
       TerminalParabolicBallNesting X (-(modelDepth eps)) rho ρ := by
   have hm : 0 < modelDepth eps := by
@@ -90,7 +90,7 @@ theorem terminalParabolicBallNesting_modelDepth_of_ricciTensorBound
 
 noncomputable def terminalNestingBall {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) (r : ℝ) (hr : 0 < r) :
-    FlowMetricBall (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S
+    FlowMetricBall (I := Topology.Manifold.ThreeSpaceModel) (D := X.interval i) (X.term i).S
       ⟨0, by rw [X.carrier_eq i]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩⟩ :=
   { center := (X.term i).basepoint, radius := r, radius_pos := hr }
 
@@ -109,16 +109,16 @@ theorem terminalParabolicBallNesting_of_rmControlledBall
     Real.exp_pos _
   intro i y hy
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-  have hsel : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) :=
+  have hsel : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) :=
     ⟨X.complete i 0 (by rw [X.carrier_eq i]; exact ⟨by linarith [X.depth_pos i], le_rfl⟩)⟩
-  have hd0 : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hd0 : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y ≤ ENNReal.ofReal rho :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
         (X.term i).basepoint y) hrho.le).mpr (by simpa only [Geometry.Metric.metricDistance] using hy)
   have hx : ENNReal.ofReal
         (Real.exp (((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / r ^ 2) * (0 - start))) *
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) (X.term i).basepoint y <
       ENNReal.ofReal r := by
     refine (mul_le_mul' le_rfl hd0).trans_lt ?_
     rw [← ENNReal.ofReal_mul hexp.le]
@@ -142,7 +142,7 @@ theorem terminalParabolicCurvatureBound_of_rmBallBound_and_ricciTensorBound
         0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
           (X.term i).S.ricciAt s x (vec2 v v) ≤
             ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-              ((X.term i).S.base.metric s).inner x v v) :
+              ((X.term i).S.metric s).inner x v v) :
     TerminalParabolicCurvatureBound X (-(modelDepth eps)) :=
   terminalParabolicCurvatureBound_of_scale_windows X (-(modelDepth eps)) hrm
     (terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X heps hK hric)
@@ -158,7 +158,7 @@ theorem bounded_curvature_at_distance_of_rmBallBound_and_ricciTensorBound
           0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
             (X.term i).S.ricciAt s x (vec2 v v) ≤
               ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-                ((X.term i).S.base.metric s).inner x v v) :
+                ((X.term i).S.metric s).inner x v v) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X := by

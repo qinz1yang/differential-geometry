@@ -36,27 +36,27 @@ private local instance coverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
 
 theorem universalCover_solution_slice_noncollapsed
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (kappa : ℝ)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (kappa : ℝ)
     (hnoncollapse : ∀ (time : RealTimeInterval.FlowTime D)
       (B : FlowMetricBall (I := I) (M := M) S time),
       B.IsSpatiallyKappaNoncollapsed kappa)
     (time : RealTimeInterval.FlowTime D) (x : UniversalCover M)
     (r : ℝ) (hr : 0 < r)
     (hcurvature : ∀ y ∈ riemannianBallOf (I := I)
-      (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) x r,
+      (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ))) x r,
       r ^ 4 * normSq0S (I := I)
-        (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) y 4
+        (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ))) y 4
         (metricRm04At (I := I)
-          (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) y) ≤ 1) :
+          (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ))) y) ≤ 1) :
     let _ : SecondCountableTopology M := Geometry.Comparison.Volume.secondCountableTopology_of_sigmaCompact (M := M) I
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
-        (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ)))
+        (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ)))
         (riemannianBallOf (I := I)
-          (UniversalCover.liftedMetric (I := I) (S.base.metric (time : ℝ))) x r) := by
+          (UniversalCover.liftedMetric (I := I) (S.metric (time : ℝ))) x r) := by
   let _ : SecondCountableTopology M := Geometry.Comparison.Volume.secondCountableTopology_of_sigmaCompact (M := M) I
   apply DifferentialGeometry.Geometry.Comparison.Volume.noncollapsed_universalCover
-    (I := I) (M := M) (S.base.metric (time : ℝ))
+    (I := I) (M := M) (S.metric (time : ℝ))
     kappa ?_ x r hr hcurvature
   intro p rho hrho hRm
   let B : FlowMetricBall (I := I) (M := M) S time := ⟨p, rho, hrho⟩
@@ -66,8 +66,8 @@ theorem universalCover_solution_slice_noncollapsed
       metricRm04_apply] using hRm y hy
   have hvolume := (hnoncollapse time B hB).2
   change ENNReal.ofReal kappa * ENNReal.ofReal rho ^ Module.finrank ℝ E ≤
-    riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : ℝ))
-      (riemannianBallOf (I := I) (S.base.metric (time : ℝ)) p rho) at hvolume
+    riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ))
+      (riemannianBallOf (I := I) (S.metric (time : ℝ)) p rho) at hvolume
   exact hvolume
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

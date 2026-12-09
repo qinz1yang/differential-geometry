@@ -98,7 +98,7 @@ theorem TerminalLimitMetric.neckMetric_inner_before (L : G.TerminalLimitMetric)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     {v : ℝ} (hv : v < 0) (z : neckBuffer δ) (V W : TangentSpace NeckCylinderModel z) :
     (L.neckMetric N v).inner z V W = N.scale *
-      (G.flow.base.metric (s + v / N.scale)).inner (N.chart z).1
+      (G.flow.metric (s + v / N.scale)).inner (N.chart z).1
         (mfderiv NeckCylinderModel ThreeModel N.chart z V)
         (mfderiv NeckCylinderModel ThreeModel N.chart z W) := by
   rw [L.neckMetric_inner, L.extendedMetric_before

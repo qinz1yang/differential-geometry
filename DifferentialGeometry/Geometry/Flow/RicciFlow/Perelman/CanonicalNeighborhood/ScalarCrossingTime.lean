@@ -21,13 +21,13 @@ theorem exists_scalar_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D},
-        IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
+        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)},
+        IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier → ∀ x : M,
         S.scalar a x ≤ A → B ≤ S.scalar b x →
         (∀ t ∈ Ioo a b, A < S.scalar t x →
           ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-            Nonempty (WindowedModelWitness eps kappa S x t) ∧
+            Nonempty (WindowedModelWitness eps kappa S D x t) ∧
             Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular) →
         (A⁻¹ - B⁻¹) / C ≤ b - a := by
   obtain ⟨C, hC, hbound⟩ := exists_windowedModelWitness_scalar_derivative_bounds.{u}
@@ -52,13 +52,13 @@ theorem exists_scalar_first_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D},
-        IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
+        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)},
+        IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier →
         (∀ x : M, S.scalar a x ≤ A) → (∃ x : M, B ≤ S.scalar b x) →
         (∀ t ∈ Ioo a b, ∀ x : M, A < S.scalar t x →
           ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-            Nonempty (WindowedModelWitness eps kappa S x t) ∧
+            Nonempty (WindowedModelWitness eps kappa S D x t) ∧
             Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular) →
         ∃ t ∈ Ioc a b, ∃ x : M, S.scalar t x = B ∧
           (∀ s ∈ Ico a t, ∀ y : M, S.scalar s y < B) ∧

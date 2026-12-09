@@ -235,7 +235,7 @@ theorem exists_eventually_scalar_le_of_mem_terminalRegularRegion
   obtain ⟨U, _, hxU, a', ha', K, _, hcurv⟩ := hx
   refine ⟨9 * K, ?_⟩
   filter_upwards [Ioo_mem_nhdsLT ha'.2] with t ht
-  have habs := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (G.flow.base.metric t) x
+  have habs := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (G.flow.metric t) x
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
@@ -243,8 +243,7 @@ theorem exists_eventually_scalar_le_of_mem_terminalRegularRegion
   have hr := hcurv x hxU t ⟨ht.1.le, ht.2⟩
   change G.flow.scalar t x ≤ _
   have hb : |G.flow.scalar t x| ≤ 9 * G.riemannNorm t x := by
-    simpa only [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq,
-      DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
+    simpa only [DifferentialGeometry.RicciFlow.SolutionFamily.scalar,
       DifferentialGeometry.RicciFlow.SolutionFamily.rm04, riemannNorm,
       DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using habs

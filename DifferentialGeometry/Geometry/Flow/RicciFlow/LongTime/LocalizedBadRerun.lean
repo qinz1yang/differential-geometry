@@ -85,7 +85,7 @@ theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
   have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
   have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ η hη
-  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
+  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < η := by
     filter_upwards [Metric.tendsto_nhds.mp D.ratio_tendsto_one η hη] with n hn
     rwa [Real.dist_eq] at hn

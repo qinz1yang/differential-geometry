@@ -33,33 +33,33 @@ variable {E H M : Type*}
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 private theorem lCost_ramp_le_of_bdd
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x p : M) {b c : Real} (hc : 0 < c) (hcb : c < b)
     (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
-    (W : TangentSpace I x) (hbdom : b ∈ lRegularizedDomain S T x W)
-    (hrayc : lRegularizedCurve S T x W c ∈ (chartAt H p).source)
+    (W : TangentSpace I x) (hbdom : b ∈ lRegularizedDomain S D T x W)
+    (hrayc : lRegularizedCurve S D T x W c ∈ (chartAt H p).source)
     (z : E)
     (hbdd : BddBelow {r : Real | ∃ gamma : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 gamma ∧
         gamma 0 = x ∧ gamma b = (extChartAt I p).symm z ∧
         lRegularizedAction S T gamma 0 b = r})
     (htar : MapsTo
-      (lChartRamp ((extChartAt I p) (lRegularizedCurve S T x W c)) z
+      (lChartRamp ((extChartAt I p) (lRegularizedCurve S D T x W c)) z
         (sub_nonneg.mpr hcb.le)).toFun (Icc (0 : Real) (b - c))
       (extChartAt I p).target) :
     lCost S T x ((extChartAt I p).symm z) (b ^ 2) ≤
-      lRegularizedAction S T (lRegularizedCurve S T x W) 0 c +
-        lChartAction S T c p
-          (lChartRamp ((extChartAt I p) (lRegularizedCurve S T x W c)) z
+      lRegularizedAction S T (lRegularizedCurve S D T x W) 0 c +
+        lChartAction S D T c p
+          (lChartRamp ((extChartAt I p) (lRegularizedCurve S D T x W c)) z
             (sub_nonneg.mpr hcb.le)) := by
-  let y : E := (extChartAt I p) (lRegularizedCurve S T x W c)
+  let y : E := (extChartAt I p) (lRegularizedCurve S D T x W c)
   let u : timeH1 E (b - c) := lChartRamp y z (sub_nonneg.mpr hcb.le)
   let beta : Real → M := fun s ↦
     (extChartAt I p).symm (u.toFun (s - c))
-  have hcdom : c ∈ lRegularizedDomain S T x W :=
+  have hcdom : c ∈ lRegularizedDomain S D T x W :=
     lRegularizedDomain_segment S T x W hbdom hc.le hcb.le
   have halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1
-      (lRegularizedCurve S T x W) (Icc (0 : Real) c) :=
+      (lRegularizedCurve S D T x W) (Icc (0 : Real) c) :=
     lRegularizedCurve_c1On S hS T x W hcdom
   let v : Real → E := fun s ↦ y + ((s - c) / (b - c)) • (z - y)
   have hv : ContDiffOn Real 1 v (Icc c b) := by
@@ -87,8 +87,8 @@ private theorem lCost_ramp_le_of_bdd
       constructor <;> linarith [hs.1, hs.2]
     exact congrArg (extChartAt I p).symm
       (lRamp_apply (y := y) (z := z) (sub_nonneg.mpr hcb.le) hr)
-  have hnode : lRegularizedCurve S T x W c = beta c := by
-    change lRegularizedCurve S T x W c =
+  have hnode : lRegularizedCurve S D T x W c = beta c := by
+    change lRegularizedCurve S D T x W c =
       (extChartAt I p).symm (u.toFun (c - c))
     rw [sub_self, show u.toFun 0 = y by
       exact lRamp_start (y := y) (z := z) (sub_nonneg.mpr hcb.le)]
@@ -98,7 +98,7 @@ private theorem lCost_ramp_le_of_bdd
     simp only [beta, u, lRamp_end (sub_pos.mpr hcb)]
   have hle := lCost_le_join_bdd (I := I) S hS T b (lt_trans hc hcb) x
     ((extChartAt I p).symm z) hc hcb hbdd hreg
-    (lRegularizedCurve S T x W) beta halpha hbeta hnode
+    (lRegularizedCurve S D T x W) beta halpha hbeta hnode
     (lRegularizedCurve_zero S T x W) hend
   have hact := lRampAct_eq (I := I) S hS T c b p hcb htar
     (fun s hs ↦ hreg s ⟨hc.le.trans hs.1, hs.2⟩)
@@ -107,14 +107,14 @@ private theorem lCost_ramp_le_of_bdd
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau : ℝ} (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) (U : Set M) (hU : IsOpen U)
     (hCosts : ∀ y : M, BddBelow {r : ℝ | ∃ γ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧
       γ 0 = x ∧ γ (Real.sqrt tau) = y ∧ lRegularizedAction S T γ 0 (Real.sqrt tau) = r})
-    (hmins : ∀ y ∈ U, ∃ W : TangentSpace I x, (W, tau) ∈ lMinDomain S T x ∧ lExp S T x W tau = y)
+    (hmins : ∀ y ∈ U, ∃ W : TangentSpace I x, (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x W tau = y)
     (hcompact : ∀ Y : Set M, IsCompact Y → Y ⊆ U →
-      IsCompact {Z : TangentSpace I x | (Z, tau) ∈ lMinDomain S T x ∧ lExp S T x Z tau ∈ Y})
+      IsCompact {Z : TangentSpace I x | (Z, tau) ∈ lMinDomain S D T x ∧ lExp S D T x Z tau ∈ Y})
     (p : M) :
     LocallyLipschitzOn ((extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' U)
       ((fun y : M => lCost S T x y tau) ∘ (extChartAt I p).symm) := by
@@ -153,29 +153,29 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
       have hqr : dist q q0 ≤ ρ := hq
       have hρR : ρ < R := by dsimp [ρ]; linarith
       exact hqr.trans_lt hρR)
-  let F : Set E := {W : E | (W, tau) ∈ lMinDomain S T x ∧ lExp S T x W tau ∈ Y}
+  let F : Set E := {W : E | (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x W tau ∈ Y}
   have hFcpt : IsCompact F := hcompact Y hYcpt hYU
   have hbdomF (W : E) (hW : W ∈ F) :
-      b ∈ lRegularizedDomain S T x W := by
-    have hpos : (W, tau) ∈ lExpPosDom S T x :=
+      b ∈ lRegularizedDomain S D T x W := by
+    have hpos : (W, tau) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x W tau).1 hW.1).1
     exact ((mem_lExpPosDom S T x W tau).1 hpos).2.2
   have hbchart : ∀ W ∈ F,
-      lRegularizedCurve S T x W b ∈ (chartAt H p).source := by
+      lRegularizedCurve S D T x W b ∈ (chartAt H p).source := by
     intro W hW
     obtain ⟨q, hqQ, hqend⟩ := hW.2
-    change lExp S T x W tau ∈ (chartAt H p).source
+    change lExp S D T x W tau ∈ (chartAt H p).source
     rw [← hqend]
     simpa only [extChartAt_source] using
       (extChartAt I p).map_target (hQtar hqQ)
   obtain ⟨δ, hδ, hδb, htube⟩ := lRayChart_tube (I := I)
     S hS T x p hb hFcpt hbdomF hbchart
-  have hdomTail : F ×ˢ Icc (b - δ) b ⊆ lRegularizedJointDom S T x := by
+  have hdomTail : F ×ˢ Icc (b - δ) b ⊆ lRegularizedJointDom S D T x := by
     intro q hq
-    change q.2 ∈ lRegularizedDomain S T x q.1
+    change q.2 ∈ lRegularizedDomain S D T x q.1
     exact (htube q.1 hq.1 q.2 hq.2).1
   have hsrcTail : MapsTo
-      (fun q : E × Real ↦ lRegularizedCurve S T x q.1 q.2)
+      (fun q : E × Real ↦ lRegularizedCurve S D T x q.1 q.2)
       (F ×ˢ Icc (b - δ) b) (extChartAt I p).source := by
     intro q hq
     simpa only [extChartAt_source] using (htube q.1 hq.1 q.2 hq.2).2
@@ -215,13 +215,13 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
   have hρR : ρ < R := by dsimp [ρ]; linarith
   obtain ⟨Wq, hWqminTau, hWqendTau⟩ := hmins ((extChartAt I p).symm q) (hRU q (hqρ.trans hρR))
   obtain ⟨Wr, hWrminTau, hWrendTau⟩ := hmins ((extChartAt I p).symm r) (hRU r (hrρ.trans hρR))
-  have hWqmin : (Wq, b ^ 2) ∈ lMinDomain S T x := by
+  have hWqmin : (Wq, b ^ 2) ∈ lMinDomain S D T x := by
     simpa only [hb2] using hWqminTau
-  have hWrmin : (Wr, b ^ 2) ∈ lMinDomain S T x := by
+  have hWrmin : (Wr, b ^ 2) ∈ lMinDomain S D T x := by
     simpa only [hb2] using hWrminTau
-  have hWqend : lExp S T x Wq (b ^ 2) = (extChartAt I p).symm q := by
+  have hWqend : lExp S D T x Wq (b ^ 2) = (extChartAt I p).symm q := by
     simpa only [hb2] using hWqendTau
-  have hWrend : lExp S T x Wr (b ^ 2) = (extChartAt I p).symm r := by
+  have hWrend : lExp S D T x Wr (b ^ 2) = (extChartAt I p).symm r := by
     simpa only [hb2] using hWrendTau
   have hWqF : (Wq : E) ∈ F :=
     ⟨hWqminTau, ⟨q, Metric.ball_subset_closedBall hqρ, hWqendTau.symm⟩⟩
@@ -230,8 +230,8 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
   have oneSide : ∀ (u v : E) (Wu : TangentSpace I x),
       u ∈ Metric.ball q0 ε → v ∈ Metric.ball q0 ε →
       u ∈ (extChartAt I p).target → v ∈ (extChartAt I p).target →
-      (Wu, b ^ 2) ∈ lMinDomain S T x →
-      lExp S T x Wu (b ^ 2) = (extChartAt I p).symm u →
+      (Wu, b ^ 2) ∈ lMinDomain S D T x →
+      lExp S D T x Wu (b ^ 2) = (extChartAt I p).symm u →
       (Wu : E) ∈ F →
       lCost S T x ((extChartAt I p).symm v) (b ^ 2) -
         lCost S T x ((extChartAt I p).symm u) (b ^ 2) ≤
@@ -262,12 +262,12 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
     have hc : 0 < c := sub_pos.mpr hdb
     have hcb : c < b := sub_lt_self b hd
     have hcI : c ∈ Icc (b - δ) b := ⟨by dsimp only [c]; linarith, hcb.le⟩
-    have hWuEnd : lRegularizedCurve S T x Wu b = (extChartAt I p).symm u := by
+    have hWuEnd : lRegularizedCurve S D T x Wu b = (extChartAt I p).symm u := by
       simpa only [lExp, Real.sqrt_sq_eq_abs, abs_of_pos hb] using hWend
-    have hchartEnd : (extChartAt I p) (lRegularizedCurve S T x Wu b) = u := by
+    have hchartEnd : (extChartAt I p) (lRegularizedCurve S D T x Wu b) = u := by
       rw [hWuEnd]
       exact (extChartAt I p).right_inv hutar
-    let y : E := (extChartAt I p) (lRegularizedCurve S T x Wu c)
+    let y : E := (extChartAt I p) (lRegularizedCurve S D T x Wu c)
     have hyu : ‖y - u‖ ≤ V * d := by
       have hh := hchart (Wu : E) hWF c hcI
       rw [hchartEnd] at hh
@@ -323,11 +323,11 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
       intro r hr
       exact ⟨by linarith [hcI.1, hr.1], by linarith [hr.2]⟩
     have hrampLe := hramp (sub_pos.mpr hcb) htimeRamp hmap
-    have hrampLin : lChartAction S T c p
+    have hrampLin : lChartAction S D T c p
         (lChartRamp y v (sub_nonneg.mpr hcb.le)) ≤
           (Cg / 2 * (V + 1) ^ 2 + Cs) * d := by
       calc
-        lChartAction S T c p (lChartRamp y v (sub_nonneg.mpr hcb.le)) ≤
+        lChartAction S D T c p (lChartRamp y v (sub_nonneg.mpr hcb.le)) ≤
             Cg / 2 * (‖v - y‖ ^ 2 / (b - c)) + Cs * (b - c) :=
           by simpa only [y] using hrampLe
         _ ≤ (Cg / 2 * (V + 1) ^ 2 + Cs) * d := by
@@ -350,42 +350,42 @@ private theorem lCost_chart_locallyLipschitzOn_of_compact_minimizers
         exact interior_subset (hQbigTar (by
           simpa only [y, c, sub_sub_cancel] using hmap hz)))
     have hheadInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T 0 c hc.le (lRegularizedCurve S T x Wu)
+      ⟨hS.scalarCont⟩ T 0 c hc.le (lRegularizedCurve S D T x Wu)
       (lRegularizedCurve_c1On S hS T x Wu
         (lRegularizedDomain_segment S T x Wu (hbdomF (Wu : E) hWF) hc.le hcb.le))
       (fun s hs ↦ hreg s ⟨hs.1, hs.2.trans hcb.le⟩)
     have htailInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T c b hcb.le (lRegularizedCurve S T x Wu)
+      ⟨hS.scalarCont⟩ T c b hcb.le (lRegularizedCurve S D T x Wu)
       ((lRegularizedCurve_c1On S hS T x Wu (hbdomF (Wu : E) hWF)).mono
         (fun s hs ↦ ⟨hc.le.trans hs.1, hs.2⟩))
       (fun s hs ↦ hreg s ⟨hc.le.trans hs.1, hs.2⟩)
-    have hadd := lRegularizedAction_add (I := I) S T (lRegularizedCurve S T x Wu)
+    have hadd := lRegularizedAction_add (I := I) S T (lRegularizedCurve S D T x Wu)
       0 c b hheadInt htailInt
     have hminEq := ((mem_lMinDomain S T x Wu (b ^ 2)).1 hWmin).2
-    have hfull : lRegularizedAction S T (lRegularizedCurve S T x Wu) 0 b =
+    have hfull : lRegularizedAction S T (lRegularizedCurve S D T x Wu) 0 b =
         lCost S T x ((extChartAt I p).symm u) (b ^ 2) := by
       calc
-        lRegularizedAction S T (lRegularizedCurve S T x Wu) 0 b =
-            lLength S T (squareRootReparametrization (lRegularizedCurve S T x Wu)) 0 (b ^ 2) := by
+        lRegularizedAction S T (lRegularizedCurve S D T x Wu) 0 b =
+            lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Wu)) 0 (b ^ 2) := by
               simpa only [Real.sqrt_sq_eq_abs, abs_of_pos hb] using
-                (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Wu)
+                (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Wu)
                   (b ^ 2) (sq_nonneg b)).symm
-        _ = lCost S T x (lExp S T x Wu (b ^ 2)) (b ^ 2) := by
-              change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Wu)) 0
+        _ = lCost S T x (lExp S D T x Wu (b ^ 2)) (b ^ 2) := by
+              change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Wu)) 0
                 (b ^ 2) = lCost S T x
-                  (lRegularizedCurve S T x Wu (Real.sqrt (b ^ 2))) (b ^ 2)
+                  (lRegularizedCurve S D T x Wu (Real.sqrt (b ^ 2))) (b ^ 2)
               exact hminEq
         _ = lCost S T x ((extChartAt I p).symm u) (b ^ 2) := by rw [hWend]
     have htailLe := htail (Wu : E) hWF c hcI
     rw [← hfull, ← hadd]
     have hcalc := hcostLe
     dsimp only [y] at hrampLin hcalc
-    have hnegTail : -lRegularizedAction S T (lRegularizedCurve S T x Wu) c b ≤ Cr * d := by
+    have hnegTail : -lRegularizedAction S T (lRegularizedCurve S D T x Wu) c b ≤ Cr * d := by
       calc
-        -lRegularizedAction S T (lRegularizedCurve S T x Wu) c b ≤
-            |lRegularizedAction S T (lRegularizedCurve S T x Wu) c b| := by
+        -lRegularizedAction S T (lRegularizedCurve S D T x Wu) c b ≤
+            |lRegularizedAction S T (lRegularizedCurve S D T x Wu) c b| := by
               simpa only [abs_neg] using
-                le_abs_self (-lRegularizedAction S T (lRegularizedCurve S T x Wu) c b)
+                le_abs_self (-lRegularizedAction S T (lRegularizedCurve S D T x Wu) c b)
         _ ≤ Cr * (b - c) := htailLe
         _ = Cr * d := by simp only [c, sub_sub_cancel]
     dsimp only [Aconst]
@@ -410,7 +410,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau A : ℝ} (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (K : Set M) (hK : IsCompact K) (U : Set M) (hU : IsOpen U)
@@ -433,7 +433,7 @@ theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
       simpa only [hb2] using hh
     exact hslab ⟨by linarith, sub_le_self _ (sq_nonneg s)⟩
   have hmins (y : M) (hy : y ∈ U) : ∃ W : TangentSpace I x,
-      (W, tau) ∈ lMinDomain S T x ∧ lExp S T x W tau = y := by
+      (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x W tau = y := by
     obtain ⟨γ, hγ, hγ0, hγb, hγact⟩ := hseed y hy
     obtain ⟨η, hη, hη0, hηb, _, hmin⟩ := exists_lRegularizedMinC1_of_compact_action_sublevel
       S hS T hb hreg x y γ hγ hγ0 hγb K hK
@@ -445,23 +445,23 @@ theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
     obtain ⟨W, hW, hWend, _, _⟩ := exists_lMinimizingVector_of_minimal S hS T hb hreg η hη hm
     rw [hb2] at hW hWend
     exact ⟨W, hW, hWend.trans hηb⟩
-  have hacts (Z : TangentSpace I x) (hZ : (Z, tau) ∈ lMinDomain S T x)
-      (hy : lExp S T x Z tau ∈ U) :
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b ≤ A := by
+  have hacts (Z : TangentSpace I x) (hZ : (Z, tau) ∈ lMinDomain S D T x)
+      (hy : lExp S D T x Z tau ∈ U) :
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b ≤ A := by
     obtain ⟨γ, hγ, hγ0, hγb, hγact⟩ := hseed _ hy
     have hcost := ((mem_lMinDomain S T x Z tau).mp hZ).2
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau = _ at hcost
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 tau = _ at hcost
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T _ tau htau.le] at hcost
     rw [hcost, lCost_eq_regularity S T x _ tau htau.le]
     exact (lRegularizedCostC1_le_bdd S T 0 b x _ (hbdd _) γ hγ hγ0 hγb).trans hγact
-  have hranges (Z : TangentSpace I x) (hZ : (Z, tau) ∈ lMinDomain S T x)
-      (hy : lExp S T x Z tau ∈ U) : MapsTo (lRegularizedCurve S T x Z) (Icc 0 b) K := by
+  have hranges (Z : TangentSpace I x) (hZ : (Z, tau) ∈ lMinDomain S D T x)
+      (hy : lExp S D T x Z tau ∈ U) : MapsTo (lRegularizedCurve S D T x Z) (Icc 0 b) K := by
     have hdom := ((mem_lExpPosDom S T x Z tau).mp (((mem_lMinDomain S T x Z tau).mp hZ).1)).2.2
     obtain ⟨α, hα, heq⟩ := DifferentialGeometry.Topology.exists_contMDiff_extension_Icc
       (lRegularizedCurve_c1On S hS T x Z hdom)
     have hα0 : α 0 = x := (heq ⟨le_rfl, hb.le⟩).trans (lRegularizedCurve_zero S T x Z)
-    have hαb : α b = lExp S T x Z tau := heq ⟨hb.le, le_rfl⟩
-    have hact : lRegularizedAction S T α 0 b = lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
+    have hαb : α b = lExp S D T x Z tau := heq ⟨hb.le, le_rfl⟩
+    have hact : lRegularizedAction S T α 0 b = lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
       apply lRegularizedAction_congr
       rw [uIoo_of_le hb.le]
       exact heq.mono Ioo_subset_Icc_self
@@ -475,13 +475,13 @@ theorem lCost_chart_locallyLipschitzOn_of_compact_action_sublevel
     (fun Z hZ hy => hacts Z hZ (hYU hy)) (fun Z hZ hy => hranges Z hZ (hYU hy))
 
 theorem lCost_chart_lip_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K)
+      normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K)
     (p : M) :
     LocallyLipschitzOn (extChartAt I p).target
       ((fun y : M ↦ lCost S T x y tau) ∘ (extChartAt I p).symm) := by
@@ -505,11 +505,11 @@ theorem lCost_chart_lip_of_rm
       exists_open_endpoint_family_of_lRegularizedAction_lt S hS T hb
         (fun r hr => D.regular_subset (hclock r hr)) γ hγ (lt_add_one _)
     have hmins (y : M) (hy : y ∈ U) : ∃ W : TangentSpace I x,
-        (W, tau) ∈ lMinDomain S T x ∧ lExp S T x W tau = y :=
+        (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x W tau = y :=
       exists_lMinimizingVector_rm S hS K T hg tau htau hslab hRm x y (α y) (hα y hy)
         ((hα0 y hy).trans hγ0) (hαb y hy)
     have hcompact (Y : Set M) (hY : IsCompact Y) (_ : Y ⊆ U) :
-        IsCompact {W : TangentSpace I x | (W, tau) ∈ lMinDomain S T x ∧ lExp S T x W tau ∈ Y} := by
+        IsCompact {W : TangentSpace I x | (W, tau) ∈ lMinDomain S D T x ∧ lExp S D T x W tau ∈ Y} := by
       obtain ⟨_, _, _, _, hc⟩ := lMinVec_compact_over_of_rm S hS K T hg x tau htau hslab hRm hY
       exact hc
     have hqU : (extChartAt I p).symm q ∈ U := hγend ▸ hγU

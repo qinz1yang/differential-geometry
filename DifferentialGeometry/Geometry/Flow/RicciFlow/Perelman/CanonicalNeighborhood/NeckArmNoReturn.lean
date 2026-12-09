@@ -55,20 +55,20 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-theorem rescaledMetric_zero {J : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
+theorem rescaledMetric_zero (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (t Q : ℝ) (hQ : 0 < Q) :
-    rescaledMetric S t Q hQ 0 = scaleMetric Q hQ (S.base.metric t) := by
+    rescaledMetric S t Q hQ 0 = scaleMetric Q hQ (S.metric t) := by
   simp only [rescaledMetric, parabolicTime_zero]
 
-theorem edistOf_rescaledMetric_zero {J : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
+theorem edistOf_rescaledMetric_zero
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (t Q : ℝ) (hQ : 0 < Q) (y z : M) :
     riemannianEDistOf (rescaledMetric S t Q hQ 0) y z =
-      ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.base.metric t) y z := by
+      ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (S.metric t) y z := by
   rw [rescaledMetric_zero S t Q hQ, edistOf_scale]
 
 theorem exists_fixed_neck_central_diameter :
-    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t) (p q : Sphere 2),
+    ∃ Dc : ℝ, 0 < Dc ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t) (p q : Sphere 2),
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
         (neck.map (p, 0)) (neck.map (q, 0)) ≤ ENNReal.ofReal Dc := by
   obtain ⟨Dc, hDc, hshort⟩ := DifferentialGeometry.Geometry.Metric.Collar.exists_uniform_transverse_shortcuts (M := M)
@@ -90,14 +90,14 @@ theorem exists_fixed_neck_central_diameter :
   exact hdist.trans hlen
 
 theorem StrongNeck.centralSphere_distance_sub_center_le
-    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J}
-    {eps : ℝ} {v : M} {t : ℝ} (neck : StrongNeck S eps v t)
+    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps : ℝ} {v : M} {t : ℝ} (neck : StrongNeck S J eps v t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ y z : Sphere 2,
       riemannianEDistOf (rescaledMetric S t (S.scalar t v) neck.Q_pos 0)
         (neck.map (y, 0)) (neck.map (z, 0)) ≤ ENNReal.ofReal Dc)
     (p : M) {z : M} (hz : z ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-    |Geometry.Metric.metricDistance (S.base.metric t) p z - Geometry.Metric.metricDistance (S.base.metric t) p v| ≤
+    |Geometry.Metric.metricDistance (S.metric t) p z - Geometry.Metric.metricDistance (S.metric t) p v| ≤
       Dc / Real.sqrt (S.scalar t v) := by
   obtain ⟨y, hy, rfl⟩ := hz
   have hy0 : y.2 = 0 := hy.2
@@ -105,22 +105,22 @@ theorem StrongNeck.centralSphere_distance_sub_center_le
   have hpair := hdiam neck.center y.1
   rw [neck.center_eq, hyform, edistOf_rescaledMetric_zero] at hpair
   have hsqrt : 0 < Real.sqrt (S.scalar t v) := Real.sqrt_pos.mpr neck.Q_pos
-  have hfinite : riemannianEDistOf (S.base.metric t) v (neck.map y) ≠ ⊤ := by
+  have hfinite : riemannianEDistOf (S.metric t) v (neck.map y) ≠ ⊤ := by
     intro hinf
     rw [hinf, ENNReal.mul_top (ENNReal.ofReal_ne_zero_iff.mpr hsqrt)] at hpair
     exact (not_le_of_gt ENNReal.ofReal_lt_top) hpair
   have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hpair
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hsqrt.le,
     ENNReal.toReal_ofReal hDc] at hreal
-  have hbound : (riemannianEDistOf (S.base.metric t) v (neck.map y)).toReal ≤
+  have hbound : (riemannianEDistOf (S.metric t) v (neck.map y)).toReal ≤
       Dc / Real.sqrt (S.scalar t v) := by
     apply (le_div_iff₀ hsqrt).mpr
     simpa only [mul_comm] using hreal
-  exact (distance_toReal_oscillation_le (S.base.metric t) p v (neck.map y) hfinite).trans hbound
+  exact (distance_toReal_oscillation_le (S.metric t) p v (neck.map y) hfinite).trans hbound
 
 theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J eps x t) {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :
     ENNReal.ofReal (R / 2) ≤
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) x
@@ -154,8 +154,8 @@ theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
   linarith
 
 theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (a : MinimizingArm (S.base.metric t) x) (neck : StrongNeck S eps x t)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (a : MinimizingArm (S.metric t) x) (neck : StrongNeck S J eps x t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
     (hdiam : ∀ p q : Sphere 2,
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
@@ -185,9 +185,9 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem
   linarith
 
 theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
-      (a : MinimizingArm (S.base.metric t) x) (s₀ : ℝ), s₀ ∈ Icc (0 : ℝ) a.length →
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
+      (a : MinimizingArm (S.metric t) x) (s₀ : ℝ), s₀ ∈ Icc (0 : ℝ) a.length →
       ∀ (q : Sphere 2) (l : ℝ), a.point s₀ = neck.map (q, l) → H₀ ≤ |l| → |l| < eps⁻¹ →
       ∀ w ∈ Icc s₀ a.length, a.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := by
   obtain ⟨Dc, hDc, hdiam⟩ := exists_fixed_neck_central_diameter (M := M)
@@ -197,9 +197,9 @@ theorem exists_fixed_neck_arm_no_return_depth [T2Space M] :
     (by linarith) hl'
 
 theorem exists_fixed_neck_two_arm_no_return_depth [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
-      (a b : MinimizingArm (S.base.metric t) x) (s v : ℝ),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
+      (a b : MinimizingArm (S.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →
       ∀ (p q : Sphere 2) (k l : ℝ),
       a.point s = neck.map (p, k) → b.point v = neck.map (q, l) →

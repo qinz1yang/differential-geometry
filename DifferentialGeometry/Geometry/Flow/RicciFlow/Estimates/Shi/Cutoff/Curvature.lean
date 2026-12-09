@@ -21,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [BoundarylessManifold I M]
 
 theorem nablaRm_normSq_cutoff_le
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn S) {T ε K α : ℝ}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S D) {T ε K α : ℝ}
     (cut : ParabolicCutoff (flowG S) T ε)
     (hreg : Icc 0 T ⊆ D.regular)
     (hK : 0 ≤ K) (hα : 0 ≤ α) (hTK : T * K ≤ α) (hsmall : 34 * ε * T ≤ 1 / 2)
@@ -49,8 +49,8 @@ theorem nablaRm_normSq_cutoff_le
       intro k _ p hp
       obtain ⟨a, b, hab, hsub⟩ := D.exists_Icc_regular (hreg hp.1)
       let Dco := RealTimeInterval.closedOpen a b (hab.1.trans hab.2)
-      let Sco : SolutionOn (I := I) (M := M) Dco := S.timeRestrict Dco
-      have hSco : IsSolutionOn Sco := by
+      let Sco : SolutionFamily (I := I) (M := M) := S
+      have hSco : IsSolutionOn Sco Dco := by
         apply isSolutionOn_timeRestrict hS
         · exact fun q hq => D.regular_subset (hsub ⟨hq.1, hq.2.le⟩)
         · exact fun q hq => hsub ⟨hq.1.le, hq.2.le⟩
@@ -61,7 +61,6 @@ theorem nablaRm_normSq_cutoff_le
         unfold nablaKRm04NormSqIntrinsic
         rw [nablaKRm04Field_eq_of_metric_eq
           (S₁ := S) (S₂ := Sco) (t₁ := q.1) (t₂ := q.1) rfl k]
-        rfl
       rw [hfun]
       exact ((towerNorm_joint hSco k).continuousOn.continuousAt
         ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨hab, mem_univ _⟩)).continuousWithinAt
@@ -126,8 +125,8 @@ theorem nablaRm_normSq_cutoff_le
       (fun t ht htpos x => (hdata 1 le_rfl t ht htpos x).1)
       (fun t _ _ x => (nablaKNorm_smooth S t 0).contMDiffAt.mdifferentiableAt (by simp))
       (fun t _ _ x => (nablaKNorm_smooth S t 1).contMDiffAt.mdifferentiableAt (by simp))
-      (fun t _ _ x => gradientFun_mdiffAt (S.base.metric t) (nablaKNorm_smooth S t 0) x)
-      (fun t _ _ x => gradientFun_mdiffAt (S.base.metric t) (nablaKNorm_smooth S t 1) x)
+      (fun t _ _ x => gradientFun_mdiffAt (S.metric t) (nablaKNorm_smooth S t 0) x)
+      (fun t _ _ x => gradientFun_mdiffAt (S.metric t) (nablaKNorm_smooth S t 1) x)
       hP0 hP1
       (fun t _ _ x => towerNorm_grad_le S 0 t x)
       (fun t _ _ x => towerNorm_grad_le S 1 t x)

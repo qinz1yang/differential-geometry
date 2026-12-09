@@ -126,11 +126,11 @@ theorem traced_region_distance_le_add_one_of_pointed_curvature :
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Ktr r T * R k)) →
             ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
   obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_pc.{u}
   refine ⟨ε₀, hε₀, ?_⟩
@@ -222,7 +222,7 @@ theorem traced_region_distance_le_add_one_of_pointed_curvature :
     change (aSeed k : ℝ) ≤ a₁
     linarith only [haSk, htσ0, ha₁eq', e2]
   have hP : ∀ zc : ((Kh k).stage (i k).castSucc).Carrier, HEq z' zc →
-      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (r / Real.sqrt (R k)) := by
     intro zc hzc
     have hzc' : zc = z := eq_of_heq (hzc.symm.trans hz')
@@ -231,7 +231,7 @@ theorem traced_region_distance_le_add_one_of_pointed_curvature :
   have hstay' := hst htr' tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
-      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
+      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric s)
           ((seedTrace k).point (i k).castSucc h1 h2) z ≤
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))

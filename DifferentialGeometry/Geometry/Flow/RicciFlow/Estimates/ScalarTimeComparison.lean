@@ -17,10 +17,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I) (M := M) D}
+  {S : SolutionFamily (I := I) (M := M)}
 
 theorem IsSolutionOn.lipschitzOnWith_inv_max_scalar_Icc
-    (hS : IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0} (hq : 0 < q)
+    (hS : IsSolutionOn S D) {a b q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hsub : Icc a b ⊆ D.carrier) (x : M)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
@@ -38,7 +38,7 @@ theorem IsSolutionOn.lipschitzOnWith_inv_max_scalar_Icc
   · exact hbound
 
 theorem IsSolutionOn.scalar_le_of_quadratic_time_bound
-    (hS : IsSolutionOn S) {a b q A B t : ℝ} {C : ℝ≥0}
+    (hS : IsSolutionOn S D) {a b q A B t : ℝ} {C : ℝ≥0}
     (hA : 0 < A) (hB : 0 < B) (hqA : q ≤ A)
     (hsub : Icc a b ⊆ D.carrier) (x : M)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
@@ -58,7 +58,7 @@ theorem IsSolutionOn.scalar_le_of_quadratic_time_bound
     exact hd.hasDerivAt
 
 theorem IsSolutionOn.scalar_le_two_mul_of_quadratic_time_bound
-    (hS : IsSolutionOn S) {a b q A t : ℝ} {C : ℝ≥0}
+    (hS : IsSolutionOn S D) {a b q A t : ℝ} {C : ℝ≥0}
     (hA : 0 < A) (hqA : q ≤ A) (hsub : Icc a b ⊆ D.carrier) (x : M)
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2)

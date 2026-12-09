@@ -60,7 +60,7 @@ theorem left_localized_bad_at_of_stage_crossing (Rc : GeometricCutoffRecord H i 
       (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
         W.capTubeHasNeckChart ε) →
       ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-        ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁)
+        ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁)
     (hsel : ¬ H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime σ y) :
     LeftLocalizedBadAt (fun t : Icc (0 : ℝ) H.horizon => (t : ℝ))
       (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) η₁ C1₁ C2₁
@@ -94,7 +94,7 @@ theorem left_localized_bad_at_of_stage_crossing (Rc : GeometricCutoffRecord H i 
   have hfreq := htransK p' q hq hcross D hnot
   have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ η hη
-  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
+  have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < η := by
     filter_upwards [Metric.tendsto_nhds.mp D.ratio_tendsto_one η hη] with n hn
     rwa [Real.dist_eq] at hn
@@ -270,7 +270,7 @@ theorem false_of_stage_time_bad_sequence {P : OrientedThreeStage.{u}} {g : P.Met
           (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-            (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
+            (((Kh k).event (i k)).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁)
     (hrerunE8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -416,7 +416,7 @@ theorem htransE_of_htrans {P : OrientedThreeStage.{u}} {g : P.Metric}
         (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-          ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁) :
+          ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
@@ -458,7 +458,7 @@ theorem htransE_of_htrans {P : OrientedThreeStage.{u}} {g : P.Metric}
           (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-            (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
+            (((Kh k).event (i k)).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
   intro ind c hc _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ i _
   exact Eventually.of_forall fun k p' q _ => htrans (ind k) (c k) (hc k) (i k) p' q

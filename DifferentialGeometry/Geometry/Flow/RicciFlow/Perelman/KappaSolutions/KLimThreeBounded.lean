@@ -74,7 +74,7 @@ private theorem terminalCurvatureNormalizedFlowSeq_klim_ancient_limit_geometry
     {kappa : ℝ} (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3) (x : ℕ → F.M) (r : ℕ → ℝ)
     (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
-    (hlocal : ∀ i z, (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal <
+    (hlocal : ∀ i z, (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal <
       r i → F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
@@ -105,7 +105,7 @@ private theorem terminalCurvatureNormalizedFlowSeq_klim_ancient_limit_geometry
       (x i) rfl
   have hlocalInput : ∀ A : ℝ, ∀ᶠ i in atTop, ∀ t ∈ X.D.carrier,
       ∀ z : (X.term i).M,
-        (riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+        (riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint z).toReal ≤ A →
             0 ≤ (X.term i).S.scalar t z ∧ (X.term i).S.scalar t z ≤ 4 := by
     intro A
@@ -161,7 +161,7 @@ variable {kappa : ℝ}
 omit [I.Boundaryless] in
 private theorem KLim.metric_zero_le (hK : KLim kappa F) {s : ℝ} (hs : s ≤ 0)
     (x : F.M) (v : TangentSpace I x) :
-    (F.S.base.metric 0).inner x v v ≤ (F.S.base.metric s).inner x v v := by
+    (F.S.metric 0).inner x v v ≤ (F.S.metric s).inner x v v := by
   have hRic : ∀ q ∈ Set.Ioo s 0, ∀ y : F.M, ∀ w : TangentSpace I y,
       0 ≤ F.S.ricciAt q y (vec2 w w) := by
     intro q hq y w
@@ -169,7 +169,7 @@ private theorem KLim.metric_zero_le (hK : KLim kappa F) {s : ℝ} (hs : s ≤ 0)
       simpa only [hK.carrier_eq, Set.mem_Iic] using hq.2.le
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (F.S.base.metric q) y).mpr
+      (I := I) (F.S.metric q) y).mpr
     intro n c a b
     simpa [SolutionFamily.rm04, metricRm04StandardAt_apply, vec4] using
       hK.nonnegativeCurvatureOperator q hqmem y n c a b
@@ -196,7 +196,7 @@ private theorem eventually_terminalCurvatureNormalizedFlowSeq_klim_three_rmNormS
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     {A : ℝ} (hA : 0 ≤ A) :
@@ -210,7 +210,7 @@ private theorem eventually_terminalCurvatureNormalizedFlowSeq_klim_three_rmNormS
   intro s hs z hz
   let g : @SmoothRiemannianMetric E _ _ H _ I F.M F.topology F.charted F.smooth :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
   have hdist : (riemannianEDistOf (I := I) g z (x i)).toReal <
       r i * Real.sqrt (F.S.scalar 0 (x i)) := by
     exact (congrArg ENNReal.toReal (klimSelectedFlow_edist_comm F g z (x i))).trans_lt
@@ -223,7 +223,7 @@ private theorem exists_terminalCurvatureNormalizedFlowSeq_klim_three_ancient_lim
     (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     (hlarge : ∀ i, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
@@ -267,7 +267,7 @@ private theorem exists_terminalCurvatureNormalizedFlowSeq_klim_three_ancient_lim
         let _ : ChartedSpace H (Y.term i).M := (Y.term i).charted
         let _ : IsManifold I ∞ (Y.term i).M := (Y.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (Y.term i).M,
-          riemannianEDistOf (I := I) ((Y.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((Y.term i).S.metric 0)
               (Y.term i).basepoint z ≤ ENNReal.ofReal A →
             (Y.term i).rmNormSq (I := I) t z ≤ K := by
     intro A hA T _hT
@@ -283,8 +283,8 @@ private theorem exists_terminalCurvatureNormalizedFlowSeq_klim_three_ancient_lim
         let _ : ChartedSpace H (Y.term i).M := (Y.term i).charted
         let _ : IsManifold I ∞ (Y.term i).M := (Y.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (Y.term i).M, ∀ v : TangentSpace I z,
-          c * ((Y.term i).S.base.metric 0).inner z v v ≤
-            ((Y.term i).S.base.metric t).inner z v v := by
+          c * ((Y.term i).S.metric 0).inner z v v ≤
+            ((Y.term i).S.metric t).inner z v v := by
     intro T _hT
     refine ⟨1, zero_lt_one, Filter.Eventually.of_forall ?_⟩
     intro i
@@ -337,13 +337,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem KLim.three_terminal_bddAbove_of_positive
     {kappa : ℝ} (hK : KLim kappa F) (hdim : Module.finrank ℝ E = 3)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-      (F.S.base.metric 0)) : BddAbove (Set.range (F.S.scalar 0)) := by
+      (F.S.metric 0)) : BddAbove (Set.range (F.S.scalar 0)) := by
   classical
   by_contra hunbounded
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let _ : ConnectedSpace F.M := hK.connected
   let _ : NoncompactSpace F.M := noncompactSpace_of_terminal_scalar_unbounded F hunbounded
-  let g : SmoothRiemannianMetric I F.M := F.S.base.metric 0
+  let g : SmoothRiemannianMetric I F.M := F.S.metric 0
   have hcomplete : RiemannianMetricComplete (I := I) g :=
     ⟨hK.complete 0 (by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))⟩
@@ -451,7 +451,7 @@ attribute [local instance] terminalTrichotomyInhabited
 
 theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
-    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
+    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.metric 0),
       BddAbove (Set.range (F.S.scalar 0))) :
     BddAbove (Set.range (F.S.scalar 0)) := by
   rcases klim_terminal_curvature_trichotomy F hK hdim with hpos | hflat | hprod
@@ -461,7 +461,7 @@ theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
 
 theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
-    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
+    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.metric 0),
       BddAbove (Set.range (F.S.scalar 0))) :
     ∃ C : ℝ, PointedFlowScalarBounded (I := I) F C := by
   obtain ⟨C, hC⟩ :=
@@ -470,7 +470,7 @@ theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
 
 theorem KLim.isAncientKappaSolution_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
-    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
+    (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.metric 0),
       BddAbove (Set.range (F.S.scalar 0))) :
     IsAncientKappaSolution (I := I) kappa F := by
   obtain ⟨C, hC⟩ :=

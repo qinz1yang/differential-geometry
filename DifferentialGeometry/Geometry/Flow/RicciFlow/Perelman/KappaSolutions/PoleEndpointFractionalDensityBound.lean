@@ -35,7 +35,7 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
     (hq : redLength F.S 0 p q 1 ≤ B) :
       (∫⁻ x : F.M, ENNReal.ofReal
         (Real.exp (-η * redLength F.S 0 p x 1))
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-1))) ≤
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-1))) ≤
       ENNReal.ofReal (Real.exp (η * (1 + B))) *
         (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
           ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) *
@@ -46,8 +46,8 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) (F.S.base.rm04 t x) hx⟩
-  let g := F.S.base.metric (-1)
+      (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
+  let g := F.S.metric (-1)
   have htime : (-1 : ℝ) ∈ ancientTimeInterval.carrier := by
     change (-1 : ℝ) ≤ 0
     norm_num
@@ -57,7 +57,7 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric (-1)) x).mpr
+      (F.S.metric (-1)) x).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-1) htime x n c a b
@@ -71,14 +71,14 @@ theorem ancient_lintegral_exp_neg_mul_redLength_le
     have htwo := ancient_reducedCost_two_point_between F hF p q x (by norm_num : (0 : ℝ) < 1)
     have hbase :
         (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-            (riemannianEDistOf (I := I) (F.S.base.metric (-1)) q x).toReal ^ 2 -
+            (riemannianEDistOf (I := I) (F.S.metric (-1)) q x).toReal ^ 2 -
           (1 + B) ≤ redLength F.S 0 p x 1 := by
       change _ - 1 - redLength F.S 0 p q 1 ≤ redLength F.S 0 p x 1 at htwo
       simp only [div_one] at htwo
       linarith
     calc
       _ = η * ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-          (riemannianEDistOf (I := I) (F.S.base.metric (-1)) q x).toReal ^ 2 -
+          (riemannianEDistOf (I := I) (F.S.metric (-1)) q x).toReal ^ 2 -
           (1 + B)) := by dsimp only [g]; ring
       _ ≤ η * redLength F.S 0 p x 1 := mul_le_mul_of_nonneg_left hbase hη.le
   have hgauss := lintegral_exp_neg_le_gaussianTail_of_quadratic_lower_bound
@@ -95,7 +95,7 @@ theorem exists_uniform_ancient_lintegral_exp_neg_mul_redLength_bound
         ∀ p q : F.M, redLength F.S 0 p q 1 ≤ B →
           (∫⁻ x : F.M, ENNReal.ofReal
             (Real.exp (-η * redLength F.S 0 p x 1))
-            ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-1))) ≤ C := by
+            ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-1))) ≤ C := by
   let decay : ℝ := η / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)
   have hdecay : 0 < decay := by dsimp only [decay]; positivity
   let C : ℝ≥0∞ := ENNReal.ofReal (Real.exp (η * (1 + B))) *
@@ -143,7 +143,7 @@ theorem exists_poleEndpoint_lintegral_exp_neg_redLength_quarter_bound
     (∀ i, redLength (U.term i).S 0 p (q i) 1 ≤ A) →
     ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ i,
       (∫⁻ x : F.M, ENNReal.ofReal (Real.exp (-redLength (U.term i).S 0 p x 1 / 4))
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.base.metric 0)) ≤ C := by
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) ((Y.term i).S.metric 0)) ≤ C := by
   dsimp only
   intro hAncient hbase
   obtain ⟨C, hC, hbound⟩ := exists_uniform_ancient_lintegral_exp_neg_mul_redLength_bound
@@ -168,12 +168,12 @@ theorem poleEndpointRescaledFlowSeq_volume_zero
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) :
     @riemannianVolumeMeasure E _ _ _ H _ I F.M
         F.topology F.charted F.smooth F.t2 F.sigmaCompact
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0) =
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0) =
       ENNReal.ofReal (Real.sqrt ((tau i + b)⁻¹)) ^ Module.finrank ℝ E •
         @riemannianVolumeMeasure E _ _ _ H _ I F.M
-        F.topology F.charted F.smooth F.t2 F.sigmaCompact (F.S.base.metric (-tau i)) := by
+        F.topology F.charted F.smooth F.t2 F.sigmaCompact (F.S.metric (-tau i)) := by
   rw [poleEndpointRescaledFlowSeq_metric_zero]
-  exact volume_scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau i))
+  exact volume_scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.metric (-tau i))
 
 end PoleEndpointFractionalDensityBound
 

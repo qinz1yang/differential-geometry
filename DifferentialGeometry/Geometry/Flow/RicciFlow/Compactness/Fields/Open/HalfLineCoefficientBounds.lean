@@ -85,8 +85,8 @@ theorem HalfLineMetricConvergenceData.exists_chart_coefficient_bound_on_closed_b
       (∀ i j k : Fin (Module.finrank ℝ E),
         |chartChristoffel (co.gInf (1 - θ)) α i j k y| ≤ B) := by
   classical
-  let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
+  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  have hS : IsSolutionOn S (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hab : (1 - T) - 1 < 1 - T := sub_lt_self _ zero_lt_one
   have hb : 1 - T < 0 := sub_neg.mpr hT
   have hslab : Icc ((1 - T) - 1) 0 ⊆ X.D.carrier := by

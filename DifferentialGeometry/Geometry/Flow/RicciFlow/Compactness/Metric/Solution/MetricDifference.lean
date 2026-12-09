@@ -53,8 +53,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem metricDerivNorm_le_add_of_ricci_difference_bound
-    {D D' : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (T : SolutionOn (I := I) (M := M) D') (hS : IsSolutionOn S) (hT : IsSolutionOn T)
+    {D D' : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (T : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (hT : IsSolutionOn T D')
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) {a b L : ℝ}
     (hreg : Icc a b ⊆ D.regular) (hreg' : Icc a b ⊆ D'.regular)
     (hbound : ∀ r ∈ Icc a b,
@@ -62,11 +62,11 @@ theorem metricDerivNorm_le_add_of_ricci_difference_bound
         ((covDerivOfField R (solutionRicField S r) q) x -
           (covDerivOfField R (solutionRicField T r) q) x)) ≤ L)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    metricDerivNorm q (S.base.metric s) (T.base.metric s) R x ≤
-      metricDerivNorm q (S.base.metric t) (T.base.metric t) R x + 2 * L * |s - t| := by
+    metricDerivNorm q (S.metric s) (T.metric s) R x ≤
+      metricDerivNorm q (S.metric t) (T.metric t) R x + 2 * L * |s - t| := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  let A := fun r => metricCovDeriv (S.base.metric r) R q x -
-    metricCovDeriv (T.base.metric r) R q x
+  let A := fun r => metricCovDeriv (S.metric r) R q x -
+    metricCovDeriv (T.metric r) R q x
   let B := fun r => (-2 : ℝ) •
     ((covDerivOfField R (solutionRicField S r) q) x -
       (covDerivOfField R (solutionRicField T r) q) x)
@@ -113,8 +113,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem metricDerivNorm_le_terminal_add_of_ricci_difference_bound
-    {D D' : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (T : SolutionOn (I := I) (M := M) D') (hS : IsSolutionOn S) (hT : IsSolutionOn T)
+    {D D' : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (T : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (hT : IsSolutionOn T D')
     (R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) {a b L : ℝ}
     (hab : a < b) (hcar : Icc a b ⊆ D.carrier) (hcar' : Icc a b ⊆ D'.carrier)
     (hreg : Ioo a b ⊆ D.regular) (hreg' : Ioo a b ⊆ D'.regular)
@@ -123,16 +123,16 @@ theorem metricDerivNorm_le_terminal_add_of_ricci_difference_bound
         ((covDerivOfField R (solutionRicField S r) q) x -
           (covDerivOfField R (solutionRicField T r) q) x)) ≤ L)
     {s : ℝ} (hs : s ∈ Ioc a b) :
-    metricDerivNorm q (S.base.metric s) (T.base.metric s) R x ≤
-      metricDerivNorm q (S.base.metric b) (T.base.metric b) R x + 2 * L * (b - s) := by
+    metricDerivNorm q (S.metric s) (T.metric s) R x ≤
+      metricDerivNorm q (S.metric b) (T.metric b) R x + 2 * L * (b - s) := by
   classical
   have hterminal : ContinuousWithinAt
-      (fun t => metricDerivNorm q (S.base.metric t) (T.base.metric t) R x) (Iic b) b := by
+      (fun t => metricDerivNorm q (S.metric t) (T.metric t) R x) (Iic b) b := by
     obtain ⟨basis, horth⟩ := exists_orthonormal_basis R x
     have hinv := metricInverseInBasis_of_orthonormal R basis horth
-    have hnorm (t : ℝ) : metricDerivNorm q (S.base.metric t) (T.base.metric t) R x =
-        Real.sqrt (∑ slots, (component0S basis (metricCovDeriv (S.base.metric t) R q x) slots -
-          component0S basis (metricCovDeriv (T.base.metric t) R q x) slots) ^ 2) := by
+    have hnorm (t : ℝ) : metricDerivNorm q (S.metric t) (T.metric t) R x =
+        Real.sqrt (∑ slots, (component0S basis (metricCovDeriv (S.metric t) R q x) slots -
+          component0S basis (metricCovDeriv (T.metric t) R q x) slots) ^ 2) := by
       rw [metricDerivNorm, metricDiffCovDerivAt,
         normSq0S_identity_eq_sum_sq R x (q + 2) basis hinv]
       rfl
@@ -146,8 +146,8 @@ theorem metricDerivNorm_le_terminal_add_of_ricci_difference_bound
           hreg' R q x basis slots)).pow 2
   rcases hs.2.lt_or_eq with hsb | rfl
   · have he : Tendsto
-        (fun t => metricDerivNorm q (S.base.metric t) (T.base.metric t) R x + 2 * L * |s - t|)
-        (𝓝[<] b) (𝓝 (metricDerivNorm q (S.base.metric b) (T.base.metric b) R x + 2 * L * |s - b|)) :=
+        (fun t => metricDerivNorm q (S.metric t) (T.metric t) R x + 2 * L * |s - t|)
+        (𝓝[<] b) (𝓝 (metricDerivNorm q (S.metric b) (T.metric b) R x + 2 * L * |s - b|)) :=
       (hterminal.mono Iio_subset_Iic_self).add
         ((continuousAt_const.mul (continuousAt_const.sub continuousAt_id).abs).tendsto.mono_left
           nhdsWithin_le_nhds)

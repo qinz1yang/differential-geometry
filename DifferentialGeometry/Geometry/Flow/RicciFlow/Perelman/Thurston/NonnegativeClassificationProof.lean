@@ -228,10 +228,10 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
   have hdim : Module.finrank ℝ E3 = 3 := by simp
   obtain ⟨T, ⟨P⟩⟩ := flow_to_seed (I := 𝓡 3) (M := M) g
   have hT := P.time_pos
-  have hinit : ∀ x, metricAlgebraicCurvatureTensorAt (P.S.base.metric 0) x ∈
+  have hinit : ∀ x, metricAlgebraicCurvatureTensorAt (P.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone := by
     intro x
-    have h0 : P.S.base.metric 0 = g := P.start
+    have h0 : P.S.metric 0 = g := P.start
     rw [h0]
     exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       g x hdim).mpr (hsec x)
@@ -239,8 +239,8 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
     (smoothOfSolution P.S P.isSolution) (fun _ => hdim) (T := T / 2) (by linarith only [hT])
     (fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩) (fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩) hinit
   have hR : ∀ r ∈ Set.Icc (T / 4) (T / 2), ∀ x,
-      (⟨metricRm04At (P.S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (P.S.family.metric r) x⟩ :
+      (⟨metricRm04At (P.S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (P.S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := 𝓡 3) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := M) :=
     fun r hr x => hpres r ⟨by linarith only [hr.1, hT], hr.2⟩ x
@@ -249,7 +249,7 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
       (RealTimeInterval.closedOpen 0 T P.time_pos).regular :=
     fun r hr => ⟨by linarith only [hr.1, hT], by linarith only [hr.2, hT]⟩
   obtain ⟨x₀⟩ := (inferInstance : Nonempty M)
-  let gt := P.S.family.metric (T / 2)
+  let gt := P.S.metric (T / 2)
   have hcone : ∀ x, metricAlgebraicCurvatureTensorAt gt x ∈
       algebraicCurvatureOperatorNonnegativeCone := fun x => hR (T / 2) ⟨hst.le, le_rfl⟩ x
   have heq := curvatureOperatorImageAt_finrank_eq_at_later_time P.S P.isSolution hdim hst hreg hR
@@ -268,10 +268,10 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
       simp [DifferentialGeometry.Topology.Morse.MorseModel]
     let : NeZero (Module.finrank ℝ MM3) := ⟨by rw [hdimJ]; norm_num⟩
     let S' := P.S.pullback idJ.symm
-    have hS' : IsSolutionOn S' := IsSolutionOn.pullback P.S P.isSolution idJ.symm
+    have hS' : IsSolutionOn S' _ := IsSolutionOn.pullback P.S P.isSolution idJ.symm
     have hR' : ∀ r ∈ Set.Icc (T / 4) (T / 2), ∀ x,
-        (⟨metricRm04At (S'.family.metric r) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.family.metric r) x⟩ :
+        (⟨metricRm04At (S'.metric r) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.metric r) x⟩ :
             algebraicCurvatureTensorSubmodule (I := morseModelThree) (M := M) x) ∈
               algebraicCurvatureOperatorNonnegativeCone (I := morseModelThree) (M := M) := by
       intro r hr x
@@ -279,28 +279,28 @@ theorem exists_geometricStructure_of_sectional_nonneg (g : SmoothRiemannianMetri
         _ x hdimJ).mpr
       intro v w
       change 0 ≤ metricRm04StandardAt
-        (Diffeomorph.pullbackMetricCross (P.S.family.metric r) idJ.symm) x v w w v
+        (Diffeomorph.pullbackMetricCross (P.S.metric r) idJ.symm) x v w w v
       rw [metricRm04Standard_pullbackCross]
       exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
         _ _ hdim).mp (hR r hr _) _ _
-    have h1' : Module.finrank ℝ (curvatureOperatorImageAt (S'.family.metric (T / 2)) x₀
-        ⟨metricRm04At (S'.family.metric (T / 2)) x₀,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.family.metric (T / 2)) x₀⟩) =
+    have h1' : Module.finrank ℝ (curvatureOperatorImageAt (S'.metric (T / 2)) x₀
+        ⟨metricRm04At (S'.metric (T / 2)) x₀,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S'.metric (T / 2)) x₀⟩) =
         1 := by
       have hnat := DimensionThree.metricCurvatureOperatorRankAt_localPull
-        (P.S.family.metric (T / 2)) idJ.symm idJ.symm.isLocalDiffeomorph x₀ hdimJ hdim
+        (P.S.metric (T / 2)) idJ.symm idJ.symm.isLocalDiffeomorph x₀ hdimJ hdim
       have e1 := metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
-        (S'.family.metric (T / 2)) x₀ hdimJ
+        (S'.metric (T / 2)) x₀ hdimJ
       have e2 := metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
-        (P.S.family.metric (T / 2)) x₀ hdim
-      have e3 : S'.family.metric (T / 2) = localPullMetric (P.S.family.metric (T / 2))
+        (P.S.metric (T / 2)) x₀ hdim
+      have e3 : S'.metric (T / 2) = localPullMetric (P.S.metric (T / 2))
           idJ.symm idJ.symm.isLocalDiffeomorph :=
         Diffeomorph.pullbackMetricCross_eq_localPullMetric _ _
       rw [← e1, e3]
       exact hnat.trans (e2.trans h1)
     obtain ⟨L, hLrank, -, hLpar⟩ :=
       exists_parallel_curvatureOperatorImageLine_at_later_time S' hS' hdimJ hst hreg hR' h1'
-    obtain ⟨G, hG⟩ := exists_sphericalProductStructure_of_parallelLine (S'.family.metric (T / 2))
+    obtain ⟨G, hG⟩ := exists_sphericalProductStructure_of_parallelLine (S'.metric (T / 2))
       L hLrank hLpar
       (metricScalarAt_pos_of_curvatureOperatorImage_rank_eq_one_at_later_time S' hS' hdimJ hst
         hreg hR' h1')

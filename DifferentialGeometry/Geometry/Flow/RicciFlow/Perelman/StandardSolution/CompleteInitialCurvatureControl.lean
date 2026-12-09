@@ -72,10 +72,10 @@ variable {E H M : Type*}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_gram_continuous
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : {t : ℝ // t ∈ D.carrier} × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric q.1.1) x₀ q.2 i j)
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric q.1.1) x₀ q.2 i j)
         {q : {t : ℝ // t ∈ D.carrier} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} := by
   intro x₀ i j
@@ -96,21 +96,21 @@ private theorem initialControl_gram_continuous
     (fun p ↦ p.1.1.2) (continuous_snd.comp continuous_subtype_val) hslot
   refine hev.congr ?_
   intro p
-  change metricTensorField (S.base.metric p.1.1.1) p.1.2
+  change metricTensorField (S.metric p.1.1.1) p.1.2
     (fun k : Fin 2 ↦ DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
       (if k = 0 then i else j) p.1.2) =
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1.1.1) x₀ p.1.2 i j
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1.1) x₀ p.1.2 i j
   rw [metricTensorField_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_rmNormSq_continuousOn_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     ContinuousOn (fun p : ℝ × M ↦
-      normSq0S (I := I) (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2))
+      normSq0S (I := I) (S.metric p.1) p.2 4 (S.rm04 p.1 p.2))
       (D.carrier ×ˢ (univ : Set M)) := by
   have hnorm := DifferentialGeometry.Analysis.Spectral.normSq0S_family_continuousOn
-    (I := I) S.base.metric (fun t x ↦ S.base.rm04 t x)
+    (I := I) S.metric (fun t x ↦ S.rm04 t x)
       (initialControl_gram_continuous S hS) hS.rm04Cont
   rw [continuousOn_iff_continuous_domRestrict]
   have hmap : Continuous (fun p : D.carrier ×ˢ (univ : Set M) ↦
@@ -123,28 +123,28 @@ private theorem initialControl_rmNormSq_continuousOn_carrier
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_rmNormSq_time_continuous
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hslab : Icc (0 : ℝ) T ⊆ D.carrier) (x : M) :
     ContinuousOn (fun r : ℝ ↦
-      normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x)) (Icc (0 : ℝ) T) := by
+      normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x)) (Icc (0 : ℝ) T) := by
   exact (initialControl_rmNormSq_continuousOn_carrier S hS).comp
     (f := fun r : ℝ ↦ (r, x))
     (continuous_id.prodMk continuous_const).continuousOn
     (fun r hr ↦ ⟨hslab hr, mem_univ x⟩)
 
 private theorem initialControl_regular_slab
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ B)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ B)
     (hinit : ∀ x : M,
-      normSq0S (I := I) (S.base.metric 0) x 4 (S.base.rm04 0 x) ≤ K ^ 2) :
+      normSq0S (I := I) (S.metric 0) x 4 (S.rm04 0 x) ≤ K ^ 2) :
     ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 2 * K ^ 2 + 1 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 2 * K ^ 2 + 1 := by
   let u := nablaKRm04NormSqIntrinsic (I := I) S 0
   let c := rmTowerCost (Module.finrank ℝ E) 0
   have hc : 0 ≤ c := rmTowerCost_nonneg _ _
@@ -201,22 +201,22 @@ private theorem initialControl_regular_slab
   exact hb
 
 theorem curvature_normSq_bound_from_initial_complete
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
     (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ B)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ B)
     (hinit : ∀ x : M,
-      normSq0S (I := I) (S.base.metric 0) x 4 (S.base.rm04 0 x) ≤ K ^ 2) :
+      normSq0S (I := I) (S.metric 0) x 4 (S.rm04 0 x) ≤ K ^ 2) :
     ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 2 * K ^ 2 + 1 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 2 * K ^ 2 + 1 := by
   by_cases hp : 0 < T
   · intro t ht x
     have hb : ∀ r ∈ Ico (0 : ℝ) T,
-        normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x) ≤ 2 * K ^ 2 + 1 := by
+        normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x) ≤ 2 * K ^ 2 + 1 := by
       intro r hr
       let tau := (r + T) / 2
       have htau : 0 < tau := by dsimp only [tau]; linarith [hr.1]
@@ -225,7 +225,7 @@ theorem curvature_normSq_bound_from_initial_complete
       have hsub : Icc (0 : ℝ) tau ⊆ Icc (0 : ℝ) T :=
         fun q hq ↦ ⟨hq.1, hq.2.trans htauT.le⟩
       have hbounded' : ∃ B : ℝ, ∀ q ∈ Icc (0 : ℝ) tau, ∀ y : M,
-          normSq0S (I := I) (S.base.metric q) y 4 (S.base.rm04 q y) ≤ B := by
+          normSq0S (I := I) (S.metric q) y 4 (S.rm04 q y) ≤ B := by
         obtain ⟨B, hB⟩ := hbounded
         exact ⟨B, fun q hq y ↦ hB q (hsub hq) y⟩
       exact initialControl_regular_slab S hS tau htau K (htauT.le.trans hcontrol)
@@ -233,7 +233,7 @@ theorem curvature_normSq_bound_from_initial_complete
         (fun q hq ↦ hregular ⟨hq.1, hq.2.trans_lt htauT⟩)
         hbounded' hinit r ⟨hr.1, hrtau⟩ x
     have hc : ContinuousOn
-        (fun r : ℝ ↦ normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x))
+        (fun r : ℝ ↦ normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x))
         (Icc (0 : ℝ) T) :=
       initialControl_rmNormSq_time_continuous S hS T hslab x
     have hclosure : closure (Ico (0 : ℝ) T) = Icc (0 : ℝ) T := closure_Ico hp.ne

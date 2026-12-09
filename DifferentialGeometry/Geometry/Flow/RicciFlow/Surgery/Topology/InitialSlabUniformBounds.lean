@@ -23,7 +23,7 @@ universe u
 namespace OrientedThreeStage
 
 theorem exists_uniform_initial_curvature_bound (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    ∃ η K : ℝ, 0 < η ∧ ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.base.metric 0 = g →
+    ∃ η K : ℝ, 0 < η ∧ ∀ (s : ℝ) (G : P.IncomingSlab 0 s), G.flow.metric 0 = g →
       ∀ t, 0 ≤ t → t < s → t ≤ η → ∀ x : P.Carrier,
         G.flow.scalar t x ≤ K ∧ G.riemannNorm t x ≤ K := by
   obtain ⟨η, K, hη, -, hK⟩ :=
@@ -53,12 +53,12 @@ end IncomingSlab
 theorem exists_uniform_initial_canonicalOn_derivativeBoundOn (P : OrientedThreeStage.{u})
     (g : P.Metric) :
     ∃ η K : ℝ, 0 < η ∧ ∀ qcan : ℝ, K ≤ qcan → ∀ (s : ℝ) (G : P.IncomingSlab 0 s),
-      G.flow.base.metric 0 = g →
+      G.flow.metric 0 = g →
         (∀ ε C1 C2 τmin : ℝ, G.CanonicalOn ε C1 C2 qcan τmin 0 η) ∧
           ∀ Ctime : ℝ≥0, G.DerivativeBoundOn Ctime qcan 0 η := by
   obtain ⟨η, K, hη, hK⟩ := P.exists_uniform_initial_curvature_bound g
   have hle : ∀ qcan : ℝ, K ≤ qcan → ∀ (s : ℝ) (G : P.IncomingSlab 0 s),
-      G.flow.base.metric 0 = g → ∀ t, (0 : ℝ) < t → (0 : ℝ) ≤ t → t < 0 + η → t < s →
+      G.flow.metric 0 = g → ∀ t, (0 : ℝ) < t → (0 : ℝ) ≤ t → t < 0 + η → t < s →
         ∀ y, G.flow.scalar t y ≤ qcan :=
     fun qcan hq s G hG t _ ht₀ htη hts y =>
       (hK s G hG t ht₀ hts (by linarith) y).1.trans hq

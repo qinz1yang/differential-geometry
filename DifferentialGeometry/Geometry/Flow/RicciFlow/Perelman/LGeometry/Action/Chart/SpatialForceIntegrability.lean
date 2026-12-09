@@ -56,30 +56,30 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem integrableOn_lChartForce_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     {J : Set Real}
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target)) :
-    IntegrableOn (lChartForce (I := I) S T a p u)
+    IntegrableOn (lChartForce (I := I) S D T a p u)
       (Icc (0 : Real) L) volume := by
   classical
-  let lGramDir : (S : SolutionOn (I := I) (M := M) D) → (p : M) →
+  let lGramDir : (S : SolutionFamily (I := I) (M := M)) → (p : M) →
       Fin (Module.finrank Real E) → Real × E → E →L[Real] E :=
     fun S p i q =>
       (1 / 2 : Real) •
-        (fderiv Real (fun y : E => chartGramOp (I := I) S.family p (q.1, y)) q.2)
+        (fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p (q.1, y)) q.2)
           (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-  let lScalarDir : (S : SolutionOn (I := I) (M := M) D) → (p : M) →
+  let lScalarDir : (S : SolutionFamily (I := I) (M := M)) → (p : M) →
       Fin (Module.finrank Real E) → Real × E → Real :=
     fun S p i q =>
       fderiv Real (scalarOnE (I := I) p (S.scalar q.1)) q.2
@@ -134,11 +134,11 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
     rw [← restrict_Ioo_eq_restrict_Icc]
     exact ae_restrict_mem measurableSet_Ioo
   have hpos : IntegrableOn
-      (lChartPositionDerivative (I := I) S T a p u) (Icc (0 : Real) L) volume := by
+      (lChartPositionDerivative (I := I) S D T a p u) (Icc (0 : Real) L) volume := by
     refine hcov.congr ?_
     filter_upwards [haeReg] with r hr
     have hx := hchart ⟨hr.1.le, hr.2.le⟩
-    have hG := chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p (hreg r hr) hx
+    have hG := chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p (hreg r hr) hx
     have hscalar (i : Fin (Module.finrank Real E)) :
         lScalarDir S p i (tau r, u.toFun r) =
           mvfderiv (I := I) (S.scalar (tau r)) ((extChartAt I p).symm (u.toFun r))
@@ -166,15 +166,15 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
       (fun A : E →L[Real] Real ↦ A.adjoint (1 : Real)) :=
     (ContinuousLinearMap.adjoint (E := E) (F := Real)).continuous.clm_apply
       continuous_const
-  change Integrable (lChartForce (I := I) S T a p u)
+  change Integrable (lChartForce (I := I) S D T a p u)
     (volume.restrict (Icc (0 : Real) L))
   refine Integrable.mono' hpos.norm
     (hadj.comp_aestronglyMeasurable hpos.aestronglyMeasurable) ?_
   filter_upwards [] with r
-  change ‖(lChartPositionDerivative (I := I) S T a p u r).adjoint (1 : Real)‖ ≤
-    ‖lChartPositionDerivative (I := I) S T a p u r‖
+  change ‖(lChartPositionDerivative (I := I) S D T a p u r).adjoint (1 : Real)‖ ≤
+    ‖lChartPositionDerivative (I := I) S D T a p u r‖
   simpa using
-    (lChartPositionDerivative (I := I) S T a p u r).adjoint.le_opNorm (1 : Real)
+    (lChartPositionDerivative (I := I) S D T a p u r).adjoint.le_opNorm (1 : Real)
 
 end DifferentialGeometry.RicciFlow.Perelman
 

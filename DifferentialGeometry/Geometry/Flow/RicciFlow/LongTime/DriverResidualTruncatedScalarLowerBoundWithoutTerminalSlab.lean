@@ -921,7 +921,7 @@ theorem exists_cutoff_records_and_depth_extendable_of_truncated_driver_residual_
   have hPK := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n)
   have hP1 := hPK T₁ ha₀K (fun n => le_trans (hT₁a n) (le_add_of_nonneg_left (ha₀K n).le)) hHIK
   have hpinchK0 := hP1.1
-  have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n h, (G n h).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
     rw [hG n h]
     exact (K n).toHistory.final_initial h

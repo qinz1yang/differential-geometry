@@ -37,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem uhlenbeckEndomorphism_contMDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
@@ -59,7 +59,7 @@ theorem uhlenbeckEndomorphism_contMDiffOn_closed
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_uhlenbeckFrame_contMDiffOn_closed [Nonempty Idx]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x)) :
@@ -71,7 +71,7 @@ theorem exists_uhlenbeckFrame_contMDiffOn_closed [Nonempty Idx]
           (fun j y => basisAt y j) t x l k * ι t x i l) (Icc c b) t) ∧
       (∀ t ∈ Icc c b, ∀ x i j,
         movingFrameGramInFrame (metricCompInFrame S (fun k y => basisAt y k)) ι t x i j =
-          (S.family.metric c).inner x (basisAt x i) (basisAt x j)) ∧
+          (S.metric c).inner x (basisAt x i) (basisAt x j)) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
         (fun p : ℝ × M => (⟨p.2, uhlenbeckEndomorphismAt (basisAt p.2) ι p.1⟩ :
           TotalSpace (E →L[ℝ] E)

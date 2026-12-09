@@ -41,14 +41,14 @@ theorem complete_forward_flatness
   obtain ⟨K, hK⟩ := hcurv
   have hbound : ∃ K' : Real, 0 ≤ K' ∧ ∀ t ∈ Set.Icc a b, ∀ x : F.M,
       DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
-        (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ K' :=
+        (F.S.metric t) x 4 (F.S.rm04 t x) ≤ K' :=
     ⟨max K 0, le_max_right _ _,
       fun t ht x => (hK t ht x).trans (le_max_left _ _)⟩
   have hflat' : ∀ x : F.M,
       DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
-        (F.S.base.metric a) x 4 (F.S.base.rm04 a x) = 0 := hflat
+        (F.S.metric a) x 4 (F.S.rm04 a x) = 0 := hflat
   have hcomplete' : DifferentialGeometry.RiemannianMetricComplete (I := I)
-      (F.S.base.metric a) :=
+      (F.S.metric a) :=
     ⟨MetricComplete.complete (I := I) (F.atTime (I := I) a)
       (hcomplete a ⟨le_rfl, hab.le⟩)⟩
   exact DifferentialGeometry.RicciFlow.curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left

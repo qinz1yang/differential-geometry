@@ -125,8 +125,8 @@ theorem central_and_boundary_spheres_subset_of_closedBand_subset
 
 omit [T2Space M] in
 theorem closedBand_subset_cap_core_interior_or_meets_inner_boundary
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := M) J}
-    {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S J eps x t U)
     (a : T.Index) (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
     (hcontact : T.tube a q ∈ cap.core.carrier) :
     (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier) ∨
@@ -143,16 +143,16 @@ theorem closedBand_subset_cap_core_interior_or_meets_inner_boundary
 
 omit [T2Space M] in
 theorem closedBand_subset_cap_core_interior_or_far_inner_boundary
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := M) J}
-    {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {eps t : ℝ} {x : M} {U : Set M} (cap : LocalCap S J eps x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
     (a : T.Index) (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
     (hcontact : T.tube a q ∈ cap.core.carrier) :
     (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier) ∨
       ∃ (r : TubeDomain) (z : Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
         T.tube a r = cap.tubeMap (z,0) ∧
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x (T.tube a r) := by
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x (T.tube a r) := by
   obtain h | ⟨r,z,hr,he⟩ := T.closedBand_subset_cap_core_interior_or_meets_inner_boundary cap a q hq hcontact
   · exact Or.inl h
   · refine Or.inr ⟨r,z,hr,he,?_⟩
@@ -183,11 +183,11 @@ theorem closedBand_subset_closedBall_of_spatialNeck
   simpa only [show (1 : ℝ)+6=7 by norm_num] using h
 
 theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := M) J}
-    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
     (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 → T.tube a q = nk.map (q.1,q.2.val))
     (q : TubeDomain) (hq : q.2.val ∈ Icc (-1 : ℝ) 1)
@@ -196,43 +196,43 @@ theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
       ∃ (r : TubeDomain) (z : Sphere 2), r.2.val ∈ Icc (-1 : ℝ) 1 ∧
         T.tube a r = cap.tubeMap (z,0) ∧
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
-          riemannianEDistOf (S.base.metric t) x p +
-            ENNReal.ofReal (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) := by
+          riemannianEDistOf (S.metric t) x p +
+            ENNReal.ofReal (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.metric t) p)) := by
   obtain h | ⟨r,z,hr,he,hfar⟩ := T.closedBand_subset_cap_core_interior_or_far_inner_boundary
     cap hdepth a q hq hcontact
   · exact Or.inl h
   · refine Or.inr ⟨r,z,hr,he,?_⟩
-    have hbound : T.tube a r ∈ riemannianClosedBallOf (S.base.metric t) p
-        (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) :=
+    have hbound : T.tube a r ∈ riemannianClosedBallOf (S.metric t) p
+        (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.metric t) p)) :=
       T.closedBand_subset_closedBall_of_spatialNeck nk a hmap ⟨r,hr,rfl⟩
     have hreal : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
-        ENNReal.ofReal (Geometry.Metric.metricDistance (S.base.metric t) x (T.tube a r)) :=
+        ENNReal.ofReal (Geometry.Metric.metricDistance (S.metric t) x (T.tube a r)) :=
       ENNReal.ofReal_le_ofReal hfar
     have hdist : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
-        riemannianEDistOf (S.base.metric t) x (T.tube a r) :=
+        riemannianEDistOf (S.metric t) x (T.tube a r) :=
       le_trans hreal ENNReal.ofReal_toReal_le
-    exact le_trans hdist (le_trans (riemannianEDistOf_triangle (S.base.metric t) x p (T.tube a r))
+    exact le_trans hdist (le_trans (riemannianEDistOf_triangle (S.metric t) x p (T.tube a r))
       (add_le_add_right hbound _))
 
 theorem closedBand_subset_cap_core_interior_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := M) J}
-    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S epsc x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := M)}
+    {eps epsc t : ℝ} {x p : M} {U : Set M} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p)
     (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 → T.tube a q = nk.map (q.1,q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x))) :
     T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior cap.core.carrier := by
   have hcapture := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-    (S.base.metric t) cap.center_inside (r := ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
+    (S.metric t) cap.center_inside (r := ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (fun y hy => (ENNReal.ofReal_le_ofReal (hdepth y ((cap.overlap_eq.symm ▸ hy).2))).trans
       ENNReal.ofReal_toReal_le)
   intro y hy
   apply hcapture
-  exact ((riemannianEDistOf_triangle (S.base.metric t) x p y).trans
+  exact ((riemannianEDistOf_triangle (S.metric t) x p y).trans
     (add_le_add_right (T.closedBand_subset_closedBall_of_spatialNeck nk a hmap hy) _)).trans_lt hclose
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

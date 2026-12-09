@@ -83,7 +83,7 @@ private theorem redLength_upper_test_in_chart
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ y ∈ U, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (a : M) (hxa : x ∈ (chartAt H' a).source)
     (phi : ℝ × E' → ℝ) (hphi : DifferentiableAt ℝ phi (theta, extChartAt J a x))
@@ -128,7 +128,7 @@ private theorem redLength_lower_test_in_chart
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ y ∈ U, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (a : M) (hxa : x ∈ (chartAt H' a).source)
     (phi : ℝ × E' → ℝ) (hphi : DifferentiableAt ℝ phi (theta, extChartAt J a x))
@@ -176,7 +176,7 @@ private theorem redLength_hamilton_jacobi_chart_limit
     (hG : ∀ᶠ n in atTop, ∃ U : TopologicalSpace.Opens M,
       (extChartAt J a).symm '' (Prod.snd '' V) ⊆ U ∧ (U : Set M) ⊆ (Phi n).source ∧
       ∀ theta : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace J x,
-        (G n theta).inner x v w = (c n)⁻¹ * (F.S.base.metric (-(c n * theta))).inner (Phi n x)
+        (G n theta).inner x v w = (c n)⁻¹ * (F.S.metric (-(c n * theta))).inner (Phi n x)
           (mfderiv J I (Phi n) x v) (mfderiv J I (Phi n) x w))
     (hA : ∀ k j : Fin (Module.finrank ℝ E'), TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E') => chartInvGramOnE (I := J) (G n z.1) a k j z.2)
@@ -270,17 +270,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem metricScalar_locally_uniform_of_metric_convergence
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) :
     TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E) => metricScalarAt (g n z.1) ((extChartAt I p).symm z.2))
-      (fun z => metricScalarAt (S.base.metric z.1) ((extChartAt I p).symm z.2)) atTop
+      (fun z => metricScalarAt (S.metric z.1) ((extChartAt I p).symm z.2)) atTop
       (Ioo c b ×ˢ (extChartAt I p).target) := by
   apply (tendstoLocallyUniformlyOn_iff_forall_isCompact
     (isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) p))).mpr
@@ -320,9 +320,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem backward_solution_chart_coefficients_continuous
     (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (a : L.M) :
     (∀ k j : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.base.metric (1 - w.1)) a k j w.2)
+      (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.metric (1 - w.1)) a k j w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) ∧
-    ContinuousOn (fun w : ℝ × E => metricScalarAt (L.S.base.metric (1 - w.1)) ((extChartAt I a).symm w.2))
+    ContinuousOn (fun w : ℝ × E => metricScalarAt (L.S.metric (1 - w.1)) ((extChartAt I a).symm w.2))
       (Ioi 1 ×ˢ (extChartAt I a).target) := by
   constructor
   · intro k j
@@ -338,7 +338,7 @@ private theorem backward_solution_chart_coefficients_continuous
   · have hxcont : ContinuousOn (fun w : ℝ × E => (extChartAt I a).symm w.2)
         (Ioi 1 ×ˢ (extChartAt I a).target) :=
       (continuousOn_extChartAt_symm a).comp continuous_snd.continuousOn (fun _ hw => hw.2)
-    have hh : ContinuousOn (fun w : ℝ × L.M => metricScalarAt (L.S.base.metric w.1) w.2)
+    have hh : ContinuousOn (fun w : ℝ × L.M => metricScalarAt (L.S.metric w.1) w.2)
         (Iic 0 ×ˢ univ) := L.isSolution.scalarCont
     have hmap : ContinuousOn (fun w : ℝ × E => (1 - w.1, (extChartAt I a).symm w.2))
         (Ioi 1 ×ˢ (extChartAt I a).target) :=
@@ -362,11 +362,11 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ (Phi n).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (c n)⁻¹ * (F.S.base.metric (c n * (t - 1))).inner (Phi n x)
+          (G n t).inner x v w = (c n)⁻¹ * (F.S.metric (c n * (t - 1))).inner (Phi n x)
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -375,9 +375,9 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
     let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
     let H := fderiv ℝ phi z (1, 0) + (1 / 2 : ℝ) *
       ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+        chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
           fderiv ℝ phi z (0, chartModelBasis E j) * fderiv ℝ phi z (0, chartModelBasis E k) -
-      (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+      (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
       f z / (2 * z.1)
     (IsLocalMax (fun w => f w - phi w) z → H ≤ 0) ∧
       (IsLocalMin (fun w => f w - phi w) z → 0 ≤ H) := by
@@ -389,14 +389,14 @@ theorem hamilton_jacobi_tests_of_rescaled_reducedLength_limit_in_chart
   have hVdomain : V ⊆ Ioi 0 ×ˢ (extChartAt I a).target :=
     fun w hw => ⟨zero_lt_one.trans hw.1.1, hKt (interior_subset hw.2)⟩
   let G' := fun n theta => G n (1 - theta)
-  let g := fun theta => L.S.base.metric (1 - theta)
+  let g := fun theta => L.S.metric (1 - theta)
   let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
   have hcompact : IsCompact ((extChartAt I a).symm '' K) :=
     hK.image_of_continuousOn ((continuousOn_extChartAt_symm a).mono hKt)
   have hlocal : ∀ᶠ n in atTop, ∃ U : TopologicalSpace.Opens L.M,
       (extChartAt I a).symm '' (Prod.snd '' V) ⊆ U ∧ (U : Set L.M) ⊆ (Phi n).source ∧
       ∀ theta : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G' n theta).inner x v w = (c n)⁻¹ * (F.S.base.metric (-(c n * theta))).inner (Phi n x)
+        (G' n theta).inner x v w = (c n)⁻¹ * (F.S.metric (-(c n * theta))).inner (Phi n x)
           (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w) := by
     filter_upwards [hG _ hcompact] with n hn
     obtain ⟨U, hU, hKU, hUsrc, hinner⟩ := hn
@@ -466,11 +466,11 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -479,9 +479,9 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
     let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
     let H := fderiv ℝ phi z (1, 0) + (1 / 2 : ℝ) *
       ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+        chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
           fderiv ℝ phi z (0, chartModelBasis E j) * fderiv ℝ phi z (0, chartModelBasis E k) -
-      (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+      (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
       f z / (2 * z.1)
     (IsLocalMax (fun w => f w - phi w) z → H ≤ 0) ∧
       (IsLocalMin (fun w => f w - phi w) z → 0 ≤ H) := by
@@ -498,7 +498,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_tests_in_chart
   rw [backwardFlowSequence_metric] at hh
   change (G n t).inner x v w =
     (scaleMetric (tau (subseq n))⁻¹ (inv_pos.mpr (htau (subseq n)))
-      (F.S.base.metric (tau (subseq n) * (t - 1)))).inner (e x)
+      (F.S.metric (tau (subseq n) * (t - 1)))).inner (e x)
         (mfderiv I I e x v) (mfderiv I I e x w) at hh
   rw [scaleMetric_inner] at hh
   exact hh
@@ -516,27 +516,27 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (a : L.M) (μ : MeasureTheory.Measure (ℝ × E)) [μ.IsAddHaarMeasure] :
     let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
     ∀ᵐ z ∂μ.restrict (Ioo 1 T ×ˢ (extChartAt I a).target),
       fderiv ℝ f z (1, 0) + (1 / 2 : ℝ) *
         ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
             fderiv ℝ f z (0, chartModelBasis E j) * fderiv ℝ f z (0, chartModelBasis E k) -
-        (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+        (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
         f z / (2 * z.1) = 0 := by
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace H L.M
@@ -545,13 +545,13 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
   have hΩ : IsOpen Ω := isOpen_Ioo.prod (isOpen_extChartAt_target (I := I) a)
   have hf : LocallyLipschitzOn Ω f :=
     (Geometry.Riemannian.locallyLipschitzOn_comp_extChartAt_symm_of_spacetime_bounds
-      (L.S.base.metric 0) L.basepoint hT.le ell hLip a).mono
+      (L.S.metric 0) L.basepoint hT.le ell hLip a).mono
       (fun _ hz => ⟨mem_univ _, hz.2⟩)
   let HJ : (ℝ × E) → ℝ → ((ℝ × E) →L[ℝ] ℝ) → ℝ := fun z r p =>
     p (1, 0) + (1 / 2 : ℝ) * ∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+      chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
         p (0, chartModelBasis E j) * p (0, chartModelBasis E k) -
-      (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+      (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
       r / (2 * z.1)
   apply DifferentialGeometry.Analysis.HamiltonJacobi.ae_eq_zero_of_tests_of_locallyLipschitzOn
     (H := HJ) hΩ hf
@@ -569,11 +569,11 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_ae_in_chart
     have hdom := (isOpen_Ioi.prod (isOpen_extChartAt_target (I := I) a)).mem_nhds hz'
     have hAc (k j : Fin (Module.finrank ℝ E)) : ContinuousAt
         (fun w : (ℝ × E) × ℝ × ((ℝ × E) →L[ℝ] ℝ) =>
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - w.1.1)) a k j w.1.2) z :=
+          chartInvGramOnE (I := I) (L.S.metric (1 - w.1.1)) a k j w.1.2) z :=
       ((hA k j z.1 hz').continuousAt hdom).comp continuousAt_fst
     have hRc : ContinuousAt
         (fun w : (ℝ × E) × ℝ × ((ℝ × E) →L[ℝ] ℝ) =>
-          metricScalarAt (L.S.base.metric (1 - w.1.1)) ((extChartAt I a).symm w.1.2)) z :=
+          metricScalarAt (L.S.metric (1 - w.1.1)) ((extChartAt I a).symm w.1.2)) z :=
       ((hR z.1 hz').continuousAt hdom).comp continuousAt_fst
     have htime : 2 * z.1.1 ≠ 0 := mul_ne_zero two_ne_zero (ne_of_gt (zero_lt_one.trans hz.1.1.1))
     apply ContinuousAt.continuousWithinAt
@@ -617,7 +617,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (phi : ℝ × M → ℝ)
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) 2 phi (theta, x))
@@ -664,20 +664,20 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
   have hs : ContMDiffAt J 𝓘(ℝ, ℝ) 2 (fun y => phi (theta, y)) x :=
     hphi.comp x (contMDiffAt_const.prodMk contMDiffAt_id)
   have hg' : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace J y,
-      g.inner y v w = (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))).inner (Φ y)
+      g.inner y v w = (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w) := by
     filter_upwards [hg] with y hy
     intro v w
     rw [scaleMetric_inner]
     exact hy v w
   have hlap := laplacian_comp_symm_eq_of_partialDiffeomorph_inner g
-    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) Φ (x := x) hx hg' hs
+    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) Φ (x := x) hx hg' hs
   have hspace : ContMDiffAt I 𝓘(ℝ, ℝ) 2 ((fun y => phi (theta, y)) ∘ Φ.symm) (Φ x) := by
     apply ContMDiffAt.comp (Φ x) _ hinv
     simpa only [hleft] using hs
-  have hgrad := (gradientFun_contMDiffAt_one (F.S.base.metric (-(c * theta))) hspace).mdifferentiableAt (by norm_num)
-  change laplacian (leviCivitaConnection (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))))
-    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) _ _ = _ at hlap
+  have hgrad := (gradientFun_contMDiffAt_one (F.S.metric (-(c * theta))) hspace).mdifferentiableAt (by norm_num)
+  change laplacian (leviCivitaConnection (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))))
+    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) _ _ = _ at hlap
   rw [lcConn_scaleMetric, laplacian_scaleMetric _ _ _ _ hgrad, inv_inv] at hlap
   have hn : Module.finrank ℝ E' = Module.finrank ℝ E :=
     ((Φ.isLocalDiffeomorphAt J I ∞ hx).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv.finrank_eq
@@ -698,7 +698,7 @@ theorem ancient_redLength_conjugate_heat_lower_test_pullback
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (phi : ℝ × M → ℝ)
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ) 2 phi (theta, x))
@@ -794,7 +794,7 @@ private theorem redLength_heat_lower_test_in_chart
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ y ∈ U, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (a : M) (hxa : x ∈ (chartAt H' a).source)
     (phi : ℝ × E' → ℝ) (hphi : ContDiffAt ℝ 2 phi (theta, extChartAt J a x))
@@ -826,7 +826,7 @@ private theorem redLength_heat_lower_test_in_chart
     filter_upwards [hchart.continuousAt.tendsto.eventually htest, hsrc] with z hz hzs
     simpa only [(extChartAt J a).left_inv hzs, (extChartAt J a).left_inv hxs] using hz
   have hlocal : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w) := by
     filter_upwards [U.isOpen.mem_nhds hx] with y hy
     exact hg y hy
@@ -849,7 +849,7 @@ private theorem redLength_heat_chart_limit
     (hG : ∀ᶠ n in atTop, ∃ U : TopologicalSpace.Opens M,
       (extChartAt J a).symm '' (Prod.snd '' V) ⊆ U ∧ (U : Set M) ⊆ (Phi n).source ∧
       ∀ theta : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace J x,
-        (G n theta).inner x v w = (c n)⁻¹ * (F.S.base.metric (-(c n * theta))).inner (Phi n x)
+        (G n theta).inner x v w = (c n)⁻¹ * (F.S.metric (-(c n * theta))).inner (Phi n x)
           (mfderiv J I (Phi n) x v) (mfderiv J I (Phi n) x w))
     (hA : ∀ i j : Fin (Module.finrank ℝ E'), TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E') => chartInvGramOnE (I := J) (G n z.1) a i j z.2)
@@ -939,10 +939,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem backward_solution_heat_coefficients_continuous
     (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) (a : L.M) :
     (∀ i j : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.base.metric (1 - w.1)) a i j w.2)
+      (fun w : ℝ × E => chartInvGramOnE (I := I) (L.S.metric (1 - w.1)) a i j w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) ∧
     (∀ i j k : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun w : ℝ × E => chartChristoffel (I := I) (L.S.base.metric (1 - w.1)) a i j k w.2)
+      (fun w : ℝ × E => chartChristoffel (I := I) (L.S.metric (1 - w.1)) a i j k w.2)
       (Ioi 1 ×ˢ (extChartAt I a).target)) := by
   have hmap : Continuous (fun w : ℝ × E => (1 - w.1, w.2)) :=
     (continuous_const.sub continuous_fst).prodMk continuous_snd
@@ -971,11 +971,11 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ (Phi n).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (c n)⁻¹ * (F.S.base.metric (c n * (t - 1))).inner (Phi n x)
+          (G n t).inner x v w = (c n)⁻¹ * (F.S.metric (c n * (t - 1))).inner (Phi n x)
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -985,10 +985,10 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     IsLocalMin (fun w => f w - phi w) z →
       fderiv ℝ phi z (1, 0) +
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 - f z) / z.1 := by
   obtain ⟨K, ⟨hKn, hK⟩, hKt⟩ := (compact_basis_nhds z.2).mem_iff.mp
@@ -999,14 +999,14 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
   have hVdomain : V ⊆ Ioi 0 ×ˢ (extChartAt I a).target :=
     fun w hw => ⟨zero_lt_one.trans hw.1.1, hKt (interior_subset hw.2)⟩
   let G' := fun n theta => G n (1 - theta)
-  let g := fun theta => L.S.base.metric (1 - theta)
+  let g := fun theta => L.S.metric (1 - theta)
   let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
   have hcompact : IsCompact ((extChartAt I a).symm '' K) :=
     hK.image_of_continuousOn ((continuousOn_extChartAt_symm a).mono hKt)
   have hlocal : ∀ᶠ n in atTop, ∃ U : TopologicalSpace.Opens L.M,
       (extChartAt I a).symm '' (Prod.snd '' V) ⊆ U ∧ (U : Set L.M) ⊆ (Phi n).source ∧
       ∀ theta : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G' n theta).inner x v w = (c n)⁻¹ * (F.S.base.metric (-(c n * theta))).inner (Phi n x)
+        (G' n theta).inner x v w = (c n)⁻¹ * (F.S.metric (-(c n * theta))).inner (Phi n x)
           (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w) := by
     as_aux_lemma =>
       filter_upwards [hG _ hcompact] with n hn
@@ -1078,11 +1078,11 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1092,10 +1092,10 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
     IsLocalMin (fun w => f w - phi w) z →
       fderiv ℝ phi z (1, 0) +
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 - f z) / z.1 := by
   apply heat_lower_test_of_rescaled_reducedLength_limit_in_chart
@@ -1111,7 +1111,7 @@ theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart
   rw [backwardFlowSequence_metric] at hh
   change (G n t).inner x v w =
     (scaleMetric (tau (subseq n))⁻¹ (inv_pos.mpr (htau (subseq n)))
-      (F.S.base.metric (tau (subseq n) * (t - 1)))).inner (e x)
+      (F.S.metric (tau (subseq n) * (t - 1)))).inner (e x)
         (mfderiv I I e x v) (mfderiv I I e x w) at hh
   rw [scaleMetric_inner] at hh
   exact hh
@@ -1128,11 +1128,11 @@ theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ (Phi n).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (c n)⁻¹ * (F.S.base.metric (c n * (t - 1))).inner (Phi n x)
+          (G n t).inner x v w = (c n)⁻¹ * (F.S.metric (c n * (t - 1))).inner (Phi n x)
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -1142,15 +1142,15 @@ theorem conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     IsLocalMin (fun w => f w - phi w) z →
       0 ≤ fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
             fderiv ℝ phi z (0, chartModelBasis E j) * fderiv ℝ phi z (0, chartModelBasis E k)) -
-        metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+        metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
         (Module.finrank ℝ E : ℝ) / (2 * z.1) := by
   dsimp only
   intro hmin
@@ -1175,11 +1175,11 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1189,15 +1189,15 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
     IsLocalMin (fun w => f w - phi w) z →
       0 ≤ fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a k j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a k j z.2 *
             fderiv ℝ phi z (0, chartModelBasis E j) * fderiv ℝ phi z (0, chartModelBasis E k)) -
-        metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
+        metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) +
         (Module.finrank ℝ E : ℝ) / (2 * z.1) := by
   apply conjugate_heat_lower_test_of_rescaled_reducedLength_limit_in_chart
     F hF p (fun n => tau (subseq n)) (fun n => htau (subseq n)) L Phi.partialDiffeomorph
@@ -1212,7 +1212,7 @@ theorem backward_flow_reducedLength_limit_conjugate_heat_lower_test_in_chart
   rw [backwardFlowSequence_metric] at hh
   change (G n t).inner x v w =
     (scaleMetric (tau (subseq n))⁻¹ (inv_pos.mpr (htau (subseq n)))
-      (F.S.base.metric (tau (subseq n) * (t - 1)))).inner (e x)
+      (F.S.metric (tau (subseq n) * (t - 1)))).inner (e x)
         (mfderiv I I e x v) (mfderiv I I e x w) at hh
   rw [scaleMetric_inner] at hh
   exact hh
@@ -1227,11 +1227,11 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ (Phi n).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (c n)⁻¹ * (F.S.base.metric (c n * (t - 1))).inner (Phi n x)
+          (G n t).inner x v w = (c n)⁻¹ * (F.S.metric (c n * (t - 1))).inner (Phi n x)
             (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi n w.1) (c n * w.2)) ell atTop Q)
@@ -1242,16 +1242,16 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
     IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
-        metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
+        metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
   let n := Module.finrank ℝ E
   let f := fun w : ℝ × E => ell ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
-  let A := fun i j => chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2
-  let B := fun i j k => chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2
+  let A := fun i j => chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2
+  let B := fun i j k => chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2
   let d : E := ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, (A i j * B i j k) • chartModelBasis E k
   have htime : 0 < z.1 := zero_lt_one.trans hz.1.1
   have hD (P : (ℝ × E) →L[ℝ] ℝ) : P (1, d) = P (1, 0) +
@@ -1279,7 +1279,7 @@ theorem perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
   dsimp only
   intro hmax
   have hh := perelmanDensity_upper_test_of_conjugate_heat_lower_test n f htime d
-    (chartModelBasis E) A (metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2))
+    (chartModelBasis E) A (metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2))
     (fun psi hpsi hmin => ?_) phi hphi hmax
   · rw [hop] at hh
     exact hh
@@ -1299,11 +1299,11 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
@@ -1314,12 +1314,12 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
     IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (L.S.base.metric (1 - z.1)) a i j z.2 *
+          chartInvGramOnE (I := I) (L.S.metric (1 - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) (L.S.base.metric (1 - z.1)) a i j k z.2 *
+                chartChristoffel (I := I) (L.S.metric (1 - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
-        metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
+        metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I a).symm z.2) * u z ≤ 0 := by
   apply perelmanDensity_upper_test_of_rescaled_reducedLength_limit_in_chart
     F hF p (fun n => tau (subseq n)) (fun n => htau (subseq n)) L Phi.partialDiffeomorph
     R G _ hmetric hT ell hell a hz phi hphi
@@ -1333,7 +1333,7 @@ theorem backward_flow_limit_perelmanDensity_upper_test_in_chart
   rw [backwardFlowSequence_metric] at hh
   change (G n t).inner x v w =
     (scaleMetric (tau (subseq n))⁻¹ (inv_pos.mpr (htau (subseq n)))
-      (F.S.base.metric (tau (subseq n) * (t - 1)))).inner (e x)
+      (F.S.metric (tau (subseq n) * (t - 1)))).inner (e x)
         (mfderiv I I e x v) (mfderiv I I e x w) at hh
   rw [scaleMetric_inner] at hh
   exact hh

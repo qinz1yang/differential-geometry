@@ -55,17 +55,17 @@ theorem exists_ancientKappa_riemannianEDist_sq_div_le_action
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {L c : ℝ} (hL : 0 < L) (n : ℕ) (hc : L * (4 : ℝ) ^ n ≤ c) :
     ∃ j ≤ n,
-      (riemannianEDistOf (F.S.base.metric 0) (alpha 0)
+      (riemannianEDistOf (F.S.metric 0) (alpha 0)
         (alpha (L * (4 : ℝ) ^ j))).toReal ^ 2 / (L * (4 : ℝ) ^ j) ≤
         8 * lRegularizedAction F.S 0 alpha 0 c / (n + 1 : ℝ) := by
   obtain ⟨j, hj, hsmall⟩ := exists_riemannianEDistOf_sq_div_le_curveEnergy
-    (F.S.base.metric 0) alpha halpha hL n
+    (F.S.metric 0) alpha halpha hL n
   have hlast : 0 ≤ L * (4 : ℝ) ^ n := mul_nonneg hL.le (pow_nonneg (by norm_num) n)
-  have henergy : curveEnergy (F.S.base.metric 0) alpha 0 (L * (4 : ℝ) ^ n) ≤
+  have henergy : curveEnergy (F.S.metric 0) alpha 0 (L * (4 : ℝ) ^ n) ≤
       2 * lRegularizedAction F.S 0 alpha 0 c := by
     have hInt := integrableOn_inner_mfderiv_self_of_contMDiffOn
-      (F.S.base.metric 0) (a := 0) (b := c) halpha.contMDiffOn
-    exact (curveEnergy_mono (F.S.base.metric 0) le_rfl hlast hc hInt).trans
+      (F.S.metric 0) (a := 0) (b := c) halpha.contMDiffOn
+    exact (curveEnergy_mono (F.S.metric 0) le_rfl hlast hc hInt).trans
       (curveEnergy_terminal_le_two_mul_action_of_ancient F hF alpha halpha (hlast.trans hc))
   refine ⟨j, hj, hsmall.trans ?_⟩
   have h := div_le_div_of_nonneg_right

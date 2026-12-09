@@ -42,36 +42,36 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-def mixedCurvatureTensor {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (p q : ℕ) (t : ℝ) (x : M) :
+def mixedCurvatureTensor
+    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) (p q : ℕ) (t : ℝ) (x : M) :
     Tensor0SSpace (4 + p) I x :=
-  iteratedMetricTimeDerivWithin S.base.metric D.carrier
+  iteratedMetricTimeDerivWithin S.metric D.carrier
     (fun s => nablaKRm04Field S s p x) q t
 
-def mixedCurvatureNorm {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (p q : ℕ) (t : ℝ) (x : M) : ℝ :=
-  Real.sqrt (normSq0S (I := I) (S.base.metric t) x (4 + p) (mixedCurvatureTensor S p q t x))
+def mixedCurvatureNorm
+    (S : SolutionFamily (I := I) (M := M)) (D : RealTimeInterval) (p q : ℕ) (t : ℝ) (x : M) : ℝ :=
+  Real.sqrt (normSq0S (I := I) (S.metric t) x (4 + p) (mixedCurvatureTensor S D p q t x))
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem mixedCurvatureTensor_zero {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (p : ℕ) (t : ℝ) (x : M) :
-    mixedCurvatureTensor S p 0 t x = nablaKRm04Field S t p x := rfl
+    (S : SolutionFamily (I := I) (M := M)) (p : ℕ) (t : ℝ) (x : M) :
+    mixedCurvatureTensor S D p 0 t x = nablaKRm04Field S t p x := rfl
 
 theorem mixedCurvature_polynomial_terminal_of_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (p : ℕ) {a b : ℝ} (hab : a < b) (hcarrier : D.carrier = Set.Iic b)
     (hreg : Set.Ioo a b ⊆ D.regular)
     {n : ℕ} (P : (q : ℕ) → (Fin (4 + p) → Fin n) →
       MvPolynomial (CurvatureJetPolynomialVariable n (p + 2 * q)) ℝ)
     (x : M) (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hP : ∀ q, ∀ t ∈ Set.Ioo a b,
-      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S p q s x) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S D p q s x) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots)) :
-    ∀ q, DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor S p q s x) (Set.Iic b) b ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q b x) slots =
+    ∀ q, DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor S D p q s x) (Set.Iic b) b ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q b x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) b basis) (P q slots) := by
-  let A : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t => mixedCurvatureTensor S p q t x
+  let A : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t => mixedCurvatureTensor S D p q t x
   let B : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t =>
     tensorOfPolynomialComponents basis (P q) (curvatureJetPolynomialValues S (p + 2 * q) t basis)
   have hslab : Set.Icc a b ⊆ D.carrier := by
@@ -95,60 +95,60 @@ theorem mixedCurvature_polynomial_terminal_of_regular
     · simpa only [A, mixedCurvatureTensor_zero] using heq 0 t ⟨ht.1, htb⟩
     · simpa only [A, mixedCurvatureTensor_zero] using hzeroB
   have hcor (q : ℕ) : ContinuousWithinAt
-      (fun t => covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x))
+      (fun t => covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x))
       (Set.Iio b) b :=
     solution_metricTimeCorrection_continuousWithinAt_terminal S hS hab hslab basis (hB q)
   have hderiv (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ioo a b) :
       HasDerivAt (B q)
-        (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x)) t := by
+        (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x)) t := by
     have hdA : HasDerivAt (A q) (deriv (A q) t) t := (hP q t ht).1.hasDerivAt
     have hcar : D.carrier ∈ 𝓝 t := by
       rw [hcarrier]
       exact Iic_mem_nhds ht.2
     have hnext : A (q + 1) t = deriv (A q) t +
-        covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x) := by
+        covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x) := by
       change derivWithin (A q) D.carrier t +
-        covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x) = _
+        covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x) = _
       exact congrArg (fun T : Tensor0SSpace (4 + p) I x =>
-        T + covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x))
+        T + covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x))
         (derivWithin_of_mem_nhds hcar)
     have hval : deriv (A q) t = B (q + 1) t -
-        covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x) := by
+        covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x) := by
       rw [heq (q + 1) t ht, heq q t ht, hnext]
       exact (add_sub_cancel_right _ _).symm
     have hdB := hdA.congr_of_eventuallyEq
       (Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds ht) fun s hs => heq q s hs)
     rwa [hval] at hdB
-  have htower := iteratedMetricTimeDerivWithin_eq_of_terminal_tower S.base.metric
+  have htower := iteratedMetricTimeDerivWithin_eq_of_terminal_tower S.metric
     (fun t => nablaKRm04Field S t p x) B hab hzero hB hcor hderiv
   intro q
   obtain ⟨hvalue, hdiff⟩ := htower q b ⟨hab, le_rfl⟩
-  have hvalue' : mixedCurvatureTensor S p q b x = B q b := by
+  have hvalue' : mixedCurvatureTensor S D p q b x = B q b := by
     simpa only [mixedCurvatureTensor, hcarrier] using hvalue
   refine ⟨?_, fun slots => ?_⟩
   · simpa only [mixedCurvatureTensor, hcarrier] using hdiff
   · calc
-      component0S (I := I) basis (mixedCurvatureTensor S p q b x) slots =
+      component0S (I := I) basis (mixedCurvatureTensor S D p q b x) slots =
           component0S (I := I) basis (B q b) slots :=
         congrArg (fun T => component0S (I := I) basis T slots) hvalue'
       _ = _ := component0S_tensorOfPolynomialComponents basis (P q)
         (curvatureJetPolynomialValues S (p + 2 * q) b basis) slots
 
 theorem mixedCurvature_polynomial_terminal_of_regular_Icc
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (p : ℕ) {c a b : ℝ} (hca : c ≤ a) (hab : a < b) (hcarrier : D.carrier = Set.Icc c b)
     (hreg : Set.Ioo a b ⊆ D.regular)
     {n : ℕ} (P : (q : ℕ) → (Fin (4 + p) → Fin n) →
       MvPolynomial (CurvatureJetPolynomialVariable n (p + 2 * q)) ℝ)
     (x : M) (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hP : ∀ q, ∀ t ∈ Set.Ioo a b,
-      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S p q s x) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q t x) slots =
+      DifferentiableAt ℝ (fun s => mixedCurvatureTensor S D p q s x) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q t x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) t basis) (P q slots)) :
-    ∀ q, DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor S p q s x) (Set.Icc c b) b ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S p q b x) slots =
+    ∀ q, DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor S D p q s x) (Set.Icc c b) b ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor S D p q b x) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * q) b basis) (P q slots) := by
-  let A : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t => mixedCurvatureTensor S p q t x
+  let A : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t => mixedCurvatureTensor S D p q t x
   let B : ℕ → ℝ → Tensor0SSpace (4 + p) I x := fun q t =>
     tensorOfPolynomialComponents basis (P q) (curvatureJetPolynomialValues S (p + 2 * q) t basis)
   have hslab : Set.Icc a b ⊆ D.carrier := by
@@ -172,40 +172,40 @@ theorem mixedCurvature_polynomial_terminal_of_regular_Icc
     · simpa only [A, mixedCurvatureTensor_zero] using heq 0 t ⟨ht.1, htb⟩
     · simpa only [A, mixedCurvatureTensor_zero] using hzeroB
   have hcor (q : ℕ) : ContinuousWithinAt
-      (fun t => covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x))
+      (fun t => covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x))
       (Set.Iio b) b :=
     solution_metricTimeCorrection_continuousWithinAt_terminal S hS hab hslab basis (hB q)
   have hderiv (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ioo a b) :
       HasDerivAt (B q)
-        (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x)) t := by
+        (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x)) t := by
     have hdA : HasDerivAt (A q) (deriv (A q) t) t := (hP q t ht).1.hasDerivAt
     have hcar : D.carrier ∈ 𝓝 t := by
       rw [hcarrier]
       exact Icc_mem_nhds (hca.trans_lt ht.1) ht.2
     have hnext : A (q + 1) t = deriv (A q) t +
-        covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x) := by
+        covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x) := by
       change derivWithin (A q) D.carrier t +
-        covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x) = _
+        covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x) = _
       exact congrArg (fun T : Tensor0SSpace (4 + p) I x =>
-        T + covariantEndomorphismAction0S (A q t) (ricciSharp (S.base.metric t) x))
+        T + covariantEndomorphismAction0S (A q t) (ricciSharp (S.metric t) x))
         (derivWithin_of_mem_nhds hcar)
     have hval : deriv (A q) t = B (q + 1) t -
-        covariantEndomorphismAction0S (B q t) (ricciSharp (S.base.metric t) x) := by
+        covariantEndomorphismAction0S (B q t) (ricciSharp (S.metric t) x) := by
       rw [heq (q + 1) t ht, heq q t ht, hnext]
       exact (add_sub_cancel_right _ _).symm
     have hdB := hdA.congr_of_eventuallyEq
       (Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds ht) fun s hs => heq q s hs)
     rwa [hval] at hdB
-  have htower := iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc S.base.metric
+  have htower := iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc S.metric
     (fun t => nablaKRm04Field S t p x) B hca hab hzero hB hcor hderiv
   intro q
   obtain ⟨hvalue, hdiff⟩ := htower q b ⟨hab, le_rfl⟩
-  have hvalue' : mixedCurvatureTensor S p q b x = B q b := by
+  have hvalue' : mixedCurvatureTensor S D p q b x = B q b := by
     simpa only [mixedCurvatureTensor, hcarrier] using hvalue
   refine ⟨?_, fun slots => ?_⟩
   · simpa only [mixedCurvatureTensor, hcarrier] using hdiff
   · calc
-      component0S (I := I) basis (mixedCurvatureTensor S p q b x) slots =
+      component0S (I := I) basis (mixedCurvatureTensor S D p q b x) slots =
           component0S (I := I) basis (B q b) slots :=
         congrArg (fun T => component0S (I := I) basis T slots) hvalue'
       _ = _ := component0S_tensorOfPolynomialComponents basis (P q)

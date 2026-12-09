@@ -23,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem IsSolutionOn.eventually_lt_time_of_scalar_tendsto_atTop
     {a T : ℝ} {haT : a < T}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a T haT)}
-    (hS : IsSolutionOn S) {α : Type*} {l : Filter α} {x : α → M} {t : α → ℝ}
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a T haT)) {α : Type*} {l : Filter α} {x : α → M} {t : α → ℝ}
     (htmem : ∀ᶠ i in l, t i ∈ Ico a T)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) l atTop)
     {b : ℝ} (hb : b < T) : ∀ᶠ i in l, b < t i := by

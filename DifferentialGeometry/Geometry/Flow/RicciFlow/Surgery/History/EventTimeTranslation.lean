@@ -87,8 +87,8 @@ theorem translated_terminal_metric_heq
 
 theorem translated_event_initial {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    (translateRetainedCoreEvent E c).incoming.flow.base.metric (a+c) =
-      E.incoming.flow.base.metric a :=
+    (translateRetainedCoreEvent E c).incoming.flow.metric (a+c) =
+      E.incoming.flow.metric a :=
   E.incoming.timeTranslate_initial_metric c
 
 theorem translated_event_singular {P Q : OrientedThreeStage.{u}} {a s : ℝ}

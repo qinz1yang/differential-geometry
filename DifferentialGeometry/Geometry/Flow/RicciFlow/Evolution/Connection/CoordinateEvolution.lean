@@ -21,13 +21,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem christoffel_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (x₀ : M) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (x₀ : M) (t : D.RegularTime)
     {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := ℝ) E) :
     HasDerivAt
       (fun s : ℝ => christoffelSymbolInFrame
-        (S.family.connection s) (coordinateFrameAt (I := I) x₀)
+        (S.connection s) (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k)
       (-(∑ l : CoordinateIdx (𝕜 := ℝ) E,
         coordInv S x₀ t x k l *

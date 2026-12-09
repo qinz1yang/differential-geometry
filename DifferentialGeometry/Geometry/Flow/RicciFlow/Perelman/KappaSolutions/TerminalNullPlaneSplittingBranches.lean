@@ -57,7 +57,7 @@ theorem terminalNullPlaneSplitting_of_terminalFlat
   fun _ _ _ _ _ => Or.inl hflat
 
 theorem terminalNullPlaneSplitting_of_terminalSurfaceProduct
-    (hproduct : Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
+    (hproduct : Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
     TerminalNullPlaneSplitting (I := I) F :=
   fun _ _ _ _ _ => Or.inr hproduct
 

@@ -81,14 +81,14 @@ private theorem own_threshold_native_tail_stageMetric
     have hMetric (u : ℝ)
         (hu : u ∈ Ico (R.history.time j) (R.history.toHistory.stageEndTime j)) :
         HEq (R.history.toHistory.stageMetric j u)
-          ((W.oldNative.toHistory.event iK).incoming.flow.base.metric (u - L.shift)) := by
+          ((W.oldNative.toHistory.event iK).incoming.flow.metric (u - L.shift)) := by
       have hPrefix := hPresent.incomingMetric_heq u
         (by simpa only [hjFull, R.history.toHistory.stageEndTime_castSucc] using
           hu)
       have hAff := L.affine.incoming_metric_heq i u
       change HEq
-        ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.base.metric u)
-        ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hAff
+        ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.metric u)
+        ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hAff
       rw [hiOld] at hAff
       have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.incoming_metric_heq_of_retainedCoreEvent_heq
         (W.oldNativeRawPrefix.stage_eq i.castSucc)
@@ -96,10 +96,10 @@ private theorem own_threshold_native_tail_stageMetric
         (W.oldNativeRawPrefix.time_eq i.castSucc)
         (W.oldNativeRawPrefix.time_eq i.succ)
         (W.oldNativeRawPrefix.event_heq i) (u - L.shift)
-      change HEq ((W.oldNative.toHistory.event iK).incoming.flow.base.metric (u - L.shift))
-        ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hRaw
+      change HEq ((W.oldNative.toHistory.event iK).incoming.flow.metric (u - L.shift))
+        ((L.native.toHistory.event i).incoming.flow.metric (u - L.shift)) at hRaw
       have hFull : HEq (R.history.toHistory.stageMetric j u)
-          ((R.history.toHistory.event iFull).incoming.flow.base.metric u) := by
+          ((R.history.toHistory.event iFull).incoming.flow.metric u) := by
         rw [hjFull, ObservedHistory.stageMetric_castSucc_apply]
       exact hFull.trans (hPrefix.trans (hAff.trans hRaw.symm))
     refine ⟨iK.castSucc, hStage, hTime, ?_, ?_⟩

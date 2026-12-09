@@ -21,7 +21,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
 theorem curvDerivNorm_scaleMetric_terminal_le_of_backward_point_trace
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x (r / Real.sqrt Q)))
@@ -65,9 +65,8 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backward_point_trace
   obtain ⟨hrange, gflow, _, _, hterminal, hsol, hRm⟩ :=
     H.exists_survivor_footprint_flow_curvature_bound first last hle G L hinit K
       U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime'
-  let S : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-      (RealTimeInterval.closed (s - θ / Q) s hcs) := { base := { metric := gflow } }
+  let S : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) := { metric := gflow }
   let f := H.backwardSurvivorIncomingFootprintMap first last hle G K
   have hf := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K
   have hball : riemannianBallOf L.metric x (r / Real.sqrt Q) ⊆ range f := by
@@ -91,7 +90,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backward_point_trace
     nlinarith
   have hcurv : ∀ t ∈ Icc (s - θ / Q) s,
       ∀ y : H.backwardSurvivorIncomingFootprint first last hle G K,
-        f y ∈ K → curvDerivNormSq 0 (S.base.metric t) y ≤ (B * Q) ^ 2 := by
+        f y ∈ K → curvDerivNormSq 0 (S.metric t) y ≤ (B * Q) ^ 2 := by
     intro t ht y _
     apply (hRm t ht y).trans
     exact pow_le_pow_left₀ (by positivity [hPhi.pos (4 * Q), hPhi.pos 0]) hpinchBound 2

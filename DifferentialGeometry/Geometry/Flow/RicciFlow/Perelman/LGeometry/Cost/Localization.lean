@@ -31,14 +31,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [CompactSpace M] in
 private theorem metric_upper_from_curvature
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b : ℝ) (hb : 0 ≤ b) (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (s : ℝ) (hs : s ∈ Icc 0 b) (x : M) (v : TangentSpace I x) :
-    (S.base.metric (T - s ^ 2)).inner x v v ≤
+    (S.metric (T - s ^ 2)).inner x v v ≤
       Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
-        (S.base.metric T).inner x v v := by
+        (S.metric T).inner x v v := by
   have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).mpr hs.2
   have ht : T - s ^ 2 ∈ Icc (T - b ^ 2) T := by
     constructor <;> linarith [sq_nonneg s]
@@ -55,7 +55,7 @@ private theorem metric_upper_from_curvature
 
 omit [I.Boundaryless] [CompactSpace M] in
 private theorem lagrangian_integrable
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T b : ℝ) (hb : 0 ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedLagrangian S T α) volume 0 b := by
@@ -68,14 +68,14 @@ private theorem lagrangian_integrable
 
 omit [CompactSpace M] in
 private theorem action_upper_from_curvature
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b : ℝ) (hb : 0 ≤ b) (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) :
     lRegularizedAction S T α 0 b ≤
       (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) / 2) *
-        curveEnergy (S.base.metric T) α 0 b +
+        curveEnergy (S.metric T) α 0 b +
       2 * b ^ 3 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C := by
   let Q := Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2)
   let R := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
@@ -85,14 +85,14 @@ private theorem action_upper_from_curvature
     have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).mpr hs.2
     constructor <;> linarith [sq_nonneg s]
   have hLag := lagrangian_integrable S hS T b hb α hα ht
-  have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn (S.base.metric T) hα.contMDiffOn
+  have hE := integrableOn_inner_mfderiv_self_of_contMDiffOn (S.metric T) hα.contMDiffOn
     (a := 0) (b := b)
-  have hEi : IntervalIntegrable (fun s => (S.base.metric T).inner (α s)
+  have hEi : IntervalIntegrable (fun s => (S.metric T).inner (α s)
       (lVelocity α s) (lVelocity α s)) volume 0 b := by
     apply IntegrableOn.intervalIntegrable
     simpa only [uIcc_of_le hb, lVelocity] using hE
   have hp : ∀ s ∈ Icc 0 b, lRegularizedLagrangian S T α s ≤
-      (Q / 2) * (S.base.metric T).inner (α s) (lVelocity α s) (lVelocity α s) + 2 * b ^ 2 * R := by
+      (Q / 2) * (S.metric T).inner (α s) (lVelocity α s) (lVelocity α s) + 2 * b ^ 2 * R := by
     intro s hs
     have hm := metric_upper_from_curvature S hS C T b hb hreg hRm s hs (α s) (lVelocity α s)
     have hpot := lRegularizedPot_upper_rm S C T b hb hRm s hs (α s)
@@ -111,21 +111,21 @@ private theorem action_upper_from_curvature
   ring
 
 theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b r : ℝ) (hb : 0 < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ b = y)
     (hgap : Real.sqrt b * Real.sqrt
       (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
         (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2) *
-          curveEnergy (S.base.metric T) α₀ 0 b +
+          curveEnergy (S.metric T) α₀ 0 b +
           8 * b ^ 3 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C)) < r) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
       lLength S T (squareRootReparametrization α) 0 (b ^ 2) = lCost S T x y (b ^ 2) ∧
-      ∀ s ∈ Icc 0 b, riemannianEDistOf (S.base.metric T) x (α s) < ENNReal.ofReal r := by
+      ∀ s ∈ Icc 0 b, riemannianEDistOf (S.metric T) x (α s) < ENNReal.ofReal r := by
   have ht : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier := by
     intro s hs
     apply D.regular_subset (hreg _)
@@ -136,7 +136,7 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
   rw [Real.sqrt_sq hb.le] at h1
   let Q := Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2)
   let R := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
-  let A := (Q / 2) * curveEnergy (S.base.metric T) α₀ 0 b + 2 * b ^ 3 * R
+  let A := (Q / 2) * curveEnergy (S.metric T) α₀ 0 b + 2 * b ^ 3 * R
   have hcost : lCost S T x y (b ^ 2) ≤ lRegularizedAction S T α₀ 0 b := by
     have heq : lLength S T (squareRootReparametrization α₀) 0 (b ^ 2) =
         lRegularizedAction S T α₀ 0 b := by
@@ -155,13 +155,13 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
     apply hcost.trans
     simpa only [A, Q, R, mul_assoc] using
       action_upper_from_curvature S hS C T b hb.le hreg hRm α₀ hα₀
-  have hstay := riemannianEDistOf_lt_of_lRegularizedAction_le S hS (S.base.metric T)
+  have hstay := riemannianEDistOf_lt_of_lRegularizedAction_le S hS (S.metric T)
     T b A (-2 * b ^ 2 * R) Q r hb.le (Real.exp_pos _).le α (hα.of_le (by simp)) ht
     (fun s hs z _ v => by
       have h := lRegularizedMetric_le_rm S hS C T b hb.le hreg hRm s hs z v
-      change (S.base.metric T).inner z v v ≤
+      change (S.metric T).inner z v v ≤
         Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C) * b ^ 2) *
-          (S.base.metric (T - s ^ 2)).inner z v v at h
+          (S.metric (T - s ^ 2)).inner z v v at h
       simpa only [Q, mul_assoc] using h)
     (fun s hs => lRegularizedPot_lower_rm S C T b hb.le hRm s hs (α s)) hact ?_
   · refine ⟨α, hα, h0, h1, hmin, ?_⟩
@@ -173,20 +173,20 @@ theorem exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound
     ring
 
 theorem exists_contMDiff_lCost_minimizer_in_ball_of_distance_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (C T b r : ℝ) (hb : 0 < b) (hr : 0 < r)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ C)
+      normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ C)
     (x y : M)
-    (hdist : riemannianEDistOf (S.base.metric T) x y ≤ ENNReal.ofReal (r / 4))
+    (hdist : riemannianEDistOf (S.metric T) x y ≤ ENNReal.ofReal (r / 4))
     (htime : 2 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C * b ^ 2 ≤ Real.log 2)
     (hsmall : 32 * b ^ 4 * (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C ≤ r ^ 2) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α 0 = x ∧ α b = y ∧
       lLength S T (squareRootReparametrization α) 0 (b ^ 2) = lCost S T x y (b ^ 2) ∧
-      ∀ s ∈ Icc 0 b, riemannianEDistOf (S.base.metric T) x (α s) < ENNReal.ofReal r := by
+      ∀ s ∈ Icc 0 b, riemannianEDistOf (S.metric T) x (α s) < ENNReal.ofReal r := by
   obtain ⟨α₀, hα₀, h0, h1, _, hgap⟩ := exists_contMDiff_curve_energy_eq_and_radius_bound
-    (S.base.metric T) (RiemannianMetricComplete.of_compact _) C b r hb hr x y hdist htime hsmall
+    (S.metric T) (RiemannianMetricComplete.of_compact _) C b r hb hr x y hdist htime hsmall
   exact exists_contMDiff_lCost_minimizer_in_ball_of_curvature_bound S hS C T b r hb hreg hRm
     x y α₀ (hα₀.of_le (by simp)) h0 h1 hgap
 

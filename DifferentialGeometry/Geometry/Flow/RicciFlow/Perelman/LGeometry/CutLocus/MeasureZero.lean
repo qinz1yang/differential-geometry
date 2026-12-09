@@ -36,20 +36,20 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCutMulti_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutMulti S T x tau) = 0 := by
+      (lCutMulti S D T x tau) = 0 := by
   classical
-  rcases (lCutMulti S T x tau).eq_empty_or_nonempty with hempty | hmulti
+  rcases (lCutMulti S D T x tau).eq_empty_or_nonempty with hempty | hmulti
   · rw [hempty, measure_empty]
   · rcases hmulti with ⟨y₀, hy₀⟩
     rcases hy₀ with ⟨Z₀, hZ₀cut, _⟩
-    have hZ₀min : (Z₀, tau) ∈ lMinDomain S T x :=
+    have hZ₀min : (Z₀, tau) ∈ lMinDomain S D T x :=
       ((mem_lCutDomain S T x tau Z₀).1 hZ₀cut).1
     have htau : 0 < tau :=
       lMinDomain_pos S T x Z₀ tau hZ₀min
-    have hZ₀dom : (Z₀, tau) ∈ lExpPosDom S T x :=
+    have hZ₀dom : (Z₀, tau) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x Z₀ tau).1 hZ₀min).1
     have hslab : Icc (T - tau) T ⊆ D.regular := by
       intro r hr
@@ -76,23 +76,23 @@ theorem lCutMulti_null
     refine measure_mono_null ?_
       (measure_union_null (lCutConj_null S hS T x tau g) hdiff₀)
     rintro y ⟨Z, hZcut, W, hWne, hWmin, hend, rfl⟩
-    have hZmin : (Z, tau) ∈ lMinDomain S T x :=
+    have hZmin : (Z, tau) ∈ lMinDomain S D T x :=
       ((mem_lCutDomain S T x tau Z).1 hZcut).1
-    have hWcut : (W : E) ∈ lCutDomain S T x tau :=
+    have hWcut : (W : E) ∈ lCutDomain S D T x tau :=
       mem_lCutDomain_of_distinct_minimizer_same_endpoint S hS T x hZcut hWne hWmin hend
-    by_cases hZconj : IsLConjugate S T x Z tau
+    by_cases hZconj : IsLConjugate S D T x Z tau
     · exact Or.inl ⟨Z, hZcut, hZconj, rfl⟩
-    by_cases hWconj : IsLConjugate S T x W tau
+    by_cases hWconj : IsLConjugate S D T x W tau
     · exact Or.inl ⟨W, hWcut, hWconj, hend⟩
     · exact Or.inr <|
         lCost_nondiff_two (I := I) S hS T x
           hZmin hWmin hZconj hWconj hWne.symm hend.symm
 
 theorem lCut_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutImage S T x tau) = 0 := by
+      (lCutImage S D T x tau) = 0 := by
   rw [lCut_split S hS T x tau]
   exact measure_union_null
     (lCutConj_null S hS T x tau g)

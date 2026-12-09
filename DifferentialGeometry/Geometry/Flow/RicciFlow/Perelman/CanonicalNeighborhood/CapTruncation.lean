@@ -39,11 +39,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.mem_truncated_core_on_tube
-    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)
+    (cap : LocalCap S D eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)
     (q : Sphere 2) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     cap.tubeMap (q,s) ∈ cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ↔ s ≤ c := by
   constructor
@@ -59,7 +59,7 @@ theorem LocalCap.mem_truncated_core_on_tube
     exact Or.inr ⟨(q,s),⟨mem_univ _,hs.1,hsc⟩,rfl⟩
 
 theorem LocalCap.nonempty_capCore_truncated_core
-    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Icc (0 : ℝ) 1) :
+    (cap : LocalCap S D eps x t U) {c : ℝ} (hc : c ∈ Icc (0 : ℝ) 1) :
     Nonempty (Geometry.Neck.CapCore
       (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c))) := by
   by_cases hc0 : c = 0
@@ -108,7 +108,7 @@ theorem LocalCap.nonempty_capCore_truncated_core
   simpa only [himage] using Geometry.Neck.CapCore.nonempty_union_cylinder cap.coreModel T hsource hfront hside
 
 private theorem localCap_truncated_core_subset_interior
-    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
+    (cap : LocalCap S D eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
     cap.core.carrier ⊆ interior
       (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)) := by
   let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
@@ -138,7 +138,7 @@ private theorem localCap_truncated_core_subset_interior
     exact mem_interior_iff_mem_nhds.mpr hVnear
 
 private theorem localCap_truncated_core_frontier
-    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)
+    (cap : LocalCap S D eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)
     (hVc : IsCompact
       (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)))
     (hcoreInt : cap.core.carrier ⊆ interior
@@ -183,7 +183,7 @@ private theorem localCap_truncated_core_frontier
     exact (not_lt_of_ge hsc) hs.1
 
 theorem LocalCap.exists_truncated_compactDomain
-    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
+    (cap : LocalCap S D eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
     ∃ K : Geometry.Neck.CompactDomain M,
       K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ∧
       x ∈ interior K.carrier ∧ K.carrier ⊆ U ∧
@@ -255,11 +255,11 @@ open DifferentialGeometry.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D} {epsc t : ℝ} {x : M} {U : Set M}
+  {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)} {epsc t : ℝ} {x : M} {U : Set M}
 
 set_option backward.isDefEq.respectTransparency false in
 theorem LocalCap.exists_midpoint_spherical_barrier
-    (cap : LocalCap S epsc x t U)
+    (cap : LocalCap S D epsc x t U)
     {g : SmoothRiemannianMetric Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : Geometry.Neck.SpatialNeck g eps p) (heps : eps < 1 / 8646)
     (hmap : ∀ z : Geometry.Neck.Cylinder, cap.tubeMap z = nk.map z)

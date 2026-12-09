@@ -299,7 +299,7 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
         (ContinuousLinearMap.inl ℝ E ℝ)
     let r := fun k (p : ℝ × E) =>
       -(1 / 2 : ℝ) *
-        DifferentialGeometry.RicciFlow.SolutionOn.scalar
+        DifferentialGeometry.RicciFlow.SolutionFamily.scalar
           ((U).term (phi (co.φ (rho k)))).S (-p.1)
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm p.2)) +
         ((Module.finrank ℝ E : ℝ) - l k ((extChartAt I x).symm p.2) p.1) / (2 * p.1)
@@ -336,7 +336,7 @@ theorem eventually_integral_poleEndpoint_redLength_chart_laplacian_eq_gradient
       (Phi.map (co.φ (rho k)) y) s)
     test (1 / 2)
     (fun p : ℝ × E => -(1 / 2 : ℝ) *
-      DifferentialGeometry.RicciFlow.SolutionOn.scalar
+      DifferentialGeometry.RicciFlow.SolutionFamily.scalar
         ((U).term (phi (co.φ (rho k)))).S (-p.1)
         (Phi.map (co.φ (rho k)) ((extChartAt I x).symm p.2)) +
       ((Module.finrank ℝ E : ℝ) - redLength ((U).term (phi (co.φ (rho k)))).S 0 p0

@@ -37,7 +37,7 @@ private theorem exists_old_stage_at_time
   exact hk
 
 theorem exists_survivor_footprint_flow_curvature_bound
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -74,9 +74,8 @@ theorem exists_survivor_footprint_flow_curvature_bound
       gflow s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-          (RealTimeInterval.closed c s hcs)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by

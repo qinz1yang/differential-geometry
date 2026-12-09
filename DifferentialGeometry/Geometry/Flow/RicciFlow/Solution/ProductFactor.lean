@@ -54,14 +54,13 @@ private theorem metricRm04At_prod_real_horizontal
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem scalar_prod_real_slice
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) D)
+    (S : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
     (t : ℝ)
-    (hprod : S.family.metric t =
-      ((S.family.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ)))
+    (hprod : S.metric t =
+      ((S.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ)))
     (x : M) :
-    S.scalar t (x, 0) = metricScalarAt ((S.family.metric t).sliceFst (0 : ℝ)) x := by
-  change metricScalarAt (S.family.metric t) (x, 0) = _
+    S.scalar t (x, 0) = metricScalarAt ((S.metric t).sliceFst (0 : ℝ)) x := by
+  change metricScalarAt (S.metric t) (x, 0) = _
   conv_lhs => rw [hprod]
   rw [metricScalarAt_productMetric,
     metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ))
@@ -70,15 +69,15 @@ private theorem scalar_prod_real_slice
 set_option backward.isDefEq.respectTransparency false in
 theorem isSolutionOn_sliceFst_of_prod_euclidean
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ) D)
-    (hS : IsSolutionOn S)
-    (hprod : ∀ t ∈ D.carrier, S.family.metric t =
-      ((S.family.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ))) :
-    IsSolutionOn ({ base := { metric := fun t =>
-      (S.family.metric t).sliceFst (0 : ℝ) } } : SolutionOn (I := I) (M := M) D) := by
+    (S : SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ))
+    (hS : IsSolutionOn S D)
+    (hprod : ∀ t ∈ D.carrier, S.metric t =
+      ((S.metric t).sliceFst (0 : ℝ)).prod (euclideanMetric (E := ℝ))) :
+    IsSolutionOn ({ metric := fun t =>
+      (S.metric t).sliceFst (0 : ℝ) } : SolutionFamily (I := I) (M := M)) D := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g : ℝ → SmoothRiemannianMetric I M :=
-    fun t => (S.family.metric t).sliceFst (0 : ℝ)
+    fun t => (S.metric t).sliceFst (0 : ℝ)
   let Y : M → M × ℝ := fun x => (x, 0)
   have hY : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞ Y :=
     contMDiff_id.prodMk contMDiff_const
@@ -89,16 +88,16 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
   apply isSolutionOn_of_reg g hmetric
   · intro t ht x v w
     have hder := metricDerivAt S hS ⟨t, ht⟩ (x, 0) (v, 0) (w, 0)
-    have hric : ricciTensor (S.family.metric t) (x, 0) (v, 0) (w, 0) =
+    have hric : ricciTensor (S.metric t) (x, 0) (v, 0) (w, 0) =
         ricciTensor (g t) x v w := by
       rw [hprod t (D.regular_subset ht), ricciTensor_productMetric]
       simp only [map_zero, add_zero]
       rfl
     have hder' : HasDerivAt
-        (fun s : ℝ => (S.family.metric s).inner (x, 0) (v, 0) (w, 0))
-        (-2 * ricciTensor (S.family.metric t) (x, 0) (v, 0) (w, 0)) t := by
-      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-        metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using hder
+        (fun s : ℝ => (S.metric s).inner (x, 0) (v, 0) (w, 0))
+        (-2 * ricciTensor (S.metric t) (x, 0) (v, 0) (w, 0)) t := by
+      simpa only [SolutionFamily.ricciAt,
+        metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using hder
     rw [hric] at hder'
     exact hder'
   · have hmap : Continuous (fun p : ℝ × M => (p.1, Y p.2)) :=
@@ -116,18 +115,18 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     intro t ht x
     apply ContinuousMultilinearMap.ext
     intro v
-    change metricRicciAt (S.family.metric t) (x, 0)
+    change metricRicciAt (S.metric t) (x, 0)
       (fun i => mfderiv I (I.prod 𝓘(ℝ, ℝ)) Y x (v i)) = _
     simp only [Y, mfderiv_prod_left]
     rw [hprod t ht]
     exact metricRicciAt_prod_real_horizontal (g t) x v
   · have hpull := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
-      (fun t x => S.base.rm04 t x) hS.rm04Cont Y (hY.of_le (by norm_num))
+      (fun t x => S.rm04 t x) hS.rm04Cont Y (hY.of_le (by norm_num))
     apply hpull.congr
     intro t ht x
     apply ContinuousMultilinearMap.ext
     intro v
-    change metricRm04At (S.family.metric t) (x, 0)
+    change metricRm04At (S.metric t) (x, 0)
       (fun i => mfderiv I (I.prod 𝓘(ℝ, ℝ)) Y x (v i)) = _
     simp only [Y, mfderiv_prod_left]
     rw [hprod t ht]

@@ -131,11 +131,11 @@ theorem ancient_lCost_hamilton_jacobi_upper_test_terminal
     (hupper : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q),
       lCost F.S 0 p z.2 (z.1 ^ 2) ≤ phi z.1 z.2) :
     deriv (fun a ↦ phi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q ≤ 0 := by
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   let v := gradientFun g (phi b) q
   obtain ⟨eta, heta, _, heta0, hetav⟩ :=
     DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_curve
@@ -186,14 +186,14 @@ theorem ancient_lCost_hamilton_jacobi_lower_test_terminal
     (hlower : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q),
       phi z.1 z.2 ≤ lCost F.S 0 p z.2 (z.1 ^ 2)) :
     0 ≤ deriv (fun a ↦ phi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q := by
   obtain ⟨alpha, halpha, _, hstart, hend, hcost, _⟩ :=
     exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient F hF p q (sq_pos_of_pos hb)
   rw [Real.sqrt_sq hb.le] at hend hcost
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   have hlag : Continuous (fun a ↦ lRegularizedLagrangian F.S 0 alpha a) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
     exact h.comp_continuous (continuous_const.prodMk continuous_id)
@@ -250,14 +250,14 @@ private theorem hamiltonian_square_root_rescaling
     let b := Real.sqrt tau
     let psi : ℝ → F.M → ℝ := fun a y ↦ 2 * a * phi (a ^ 2) y
     deriv (fun a ↦ psi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (psi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (psi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q =
       4 * tau * (deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau)) := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -283,10 +283,10 @@ private theorem hamiltonian_square_root_rescaling
       _ = _ := by rw [hb2]
   have hspace : MDifferentiableAt I 𝓘(ℝ, ℝ) (phi tau) q :=
     hphi.comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-  have hgrad : gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q =
-      (2 * b) • gradientFun (F.S.base.metric (-tau)) (phi tau) q := by
+  have hgrad : gradientFun (F.S.metric (-(b ^ 2))) (psi b) q =
+      (2 * b) • gradientFun (F.S.metric (-tau)) (phi tau) q := by
     rw [hb2]
-    change gradientFun (F.S.base.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
+    change gradientFun (F.S.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
     rw [hb2, gradientFun_const_smul _ _ hspace]
   change deriv (fun a ↦ psi a q) b + _ - _ = _
   rw [hpsitime.deriv, hgrad, hb2,
@@ -305,9 +305,9 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_terminal
     (hupper : ∀ᶠ z : ℝ × F.M in 𝓝 (tau, q),
       redLength F.S 0 p z.2 z.1 ≤ phi z.1 z.2) :
     deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau) ≤ 0 := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -353,9 +353,9 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_terminal
     (hlower : ∀ᶠ z : ℝ × F.M in 𝓝 (tau, q),
       phi z.1 z.2 ≤ redLength F.S 0 p z.2 z.1) :
     0 ≤ deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau) := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -398,9 +398,9 @@ theorem ancient_redLength_hamilton_jacobi_of_mdifferentiableAt_terminal
     (h : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ redLength F.S 0 p z.2 z.1) (tau, q)) :
     2 * deriv (fun a ↦ redLength F.S 0 p q a) tau +
-        (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) q) -
+        (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) q)
+          (gradientFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) q) -
         F.S.scalar (-tau) q + redLength F.S 0 p q tau / tau = 0 := by
   have hu := ancient_redLength_hamilton_jacobi_upper_test_terminal F hF htau p q
     (fun a y => redLength F.S 0 p y a) h rfl (Eventually.of_forall (fun _ => le_rfl))

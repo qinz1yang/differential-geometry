@@ -288,7 +288,7 @@ noncomputable def staticEuclideanLine (D : DifferentialGeometry.Geometry.Curvatu
     PointedFlowData.{0, 0, 0} (I := 𝓘(Real, Real)) D where
   M := Real
   basepoint := 0
-  S := DifferentialGeometry.RicciFlow.SolutionOn.const (euclideanMetric (E := Real)) D
+  S := DifferentialGeometry.RicciFlow.SolutionFamily.const (euclideanMetric (E := Real))
   isSolution := DifferentialGeometry.RicciFlow.isSolutionOn_const_euclidean_real D
 
 end PointedFlowData

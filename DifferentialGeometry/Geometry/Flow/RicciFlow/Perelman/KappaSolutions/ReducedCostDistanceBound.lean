@@ -166,9 +166,9 @@ def ReducedCostDistanceEikonal
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau →
+            ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau →
         (Real.sqrt tau)⁻¹ *
-            (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ≤
+            (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ≤
           ∫ s in (0 : ℝ)..1,
             ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) *
                 s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
@@ -185,8 +185,8 @@ def ReducedCostDistanceBound
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau →
-        ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+            ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau →
+        ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
           9216 * tau * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau)
 
 def ReducedCostAdditiveBound
@@ -195,7 +195,7 @@ def ReducedCostAdditiveBound
     let _ := hdim
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau - 1 ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau - 1 ≤
         lCost F.S 0 x a tau / (2 * Real.sqrt tau) +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
@@ -230,12 +230,12 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
   obtain ⟨gamma₁, gamma₂, speed, h0₁, h0₂, h1₁, h1₂, hcont, hderiv, hint, hbound⟩ :=
     h hF hdim x a b htau hle hfar
   let U : ℝ → ℝ := fun s => (Real.sqrt tau)⁻¹ *
-    (riemannianEDistOf (F.S.base.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal
+    (riemannianEDistOf (F.S.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal
   have hU0 : U 0 = 0 := by
     dsimp only [U]
     rw [mul_zero, neg_zero, h0₁, h0₂, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
   have hU1 : U 1 = (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal := by
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal := by
     dsimp only [U]
     rw [mul_one, h1₁, h1₂]
   have hcoef : 4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3 =
@@ -338,24 +338,24 @@ theorem reducedCostDistanceBound_of_eikonal
       intervalIntegral.integral_congr (fun s _ => by rw [hcoef])]
     exact integral_growthIntegrand_dimThree
   have hbound : (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ≤
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ≤
       growthMajor * Real.sqrt (redLength F.S 0 x b tau + 1) +
         growthMinor * Real.sqrt (redLength F.S 0 x a tau + 1) := hD.trans_eq hEq
   have hDnn : 0 ≤ (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal :=
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal :=
     mul_nonneg (by positivity) (by positivity)
   have hsq := sq_le_of_growthBound hDnn
     (redLength_nonneg_of_ancient (I := I) F hF x b htau)
     (redLength_nonneg_of_ancient (I := I) F hF x a htau) hbound
   have hscale : tau * ((Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-      ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 := by
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+      ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 := by
     rw [mul_pow, inv_pow, Real.sq_sqrt htau.le]
     field_simp
   calc
-    ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
+    ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
         tau * ((Real.sqrt tau)⁻¹ *
-          (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 := hscale.symm
+          (riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 := hscale.symm
     _ ≤ tau * (9216 * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau)) :=
         mul_le_mul_of_nonneg_left hsq htau.le
     _ = 9216 * tau * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau) := by ring
@@ -367,26 +367,26 @@ theorem reducedCostDistanceBound_of_additive
   intro x a b tau htau hle hfar
   have hkey := h hF hdim x a b htau
   have hchiSq : collapsedVolumeChi * (9216 : ℝ) = 1 := by norm_num [collapsedVolumeChi]
-  change ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+  change ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
     9216 * tau * (lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
       lCost F.S 0 x b tau / (2 * Real.sqrt tau))
   have hkey' : collapsedVolumeChi *
-      ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+      ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
       (lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
         lCost F.S 0 x b tau / (2 * Real.sqrt tau)) * tau := by
     have h0 : collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau ≤
+        ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau ≤
         lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau) := by linarith
     rwa [div_le_iff₀ htau] at h0
-  have hX : ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-      collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 *
+  have hX : ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+      collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 *
         9216 := by
-    rw [mul_assoc, mul_comm (((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2)
+    rw [mul_assoc, mul_comm (((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2)
       (9216 : ℝ), ← mul_assoc, hchiSq, one_mul]
   calc
-    ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-        collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 *
+    ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+        collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 *
           9216 := hX
     _ ≤ ((lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)) * tau) * 9216 :=
@@ -399,7 +399,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_additive
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   have hkey := hbound hF hdim p p q htau
@@ -410,56 +410,56 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  have hdist : (riemannianEDistOf (F.S.base.metric (-tau)) q p).toReal =
-      (riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal := by
+  have hdist : (riemannianEDistOf (F.S.metric (-tau)) q p).toReal =
+      (riemannianEDistOf (F.S.metric (-tau)) p q).toReal := by
     rw [riemannianEDistOf_comm]
   have hchi : collapsedVolumeChi = (9216 : ℝ)⁻¹ := by norm_num [collapsedVolumeChi]
   rcases le_total (redLength F.S 0 p q tau) (redLength F.S 0 p p tau) with hle | hle
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p q tau < collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau := by linarith
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau := by linarith
       have hdata := hbound hF hdim p p q htau hle hfar'
       have hkey : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau ≤
           redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau := by
         rw [hchi, div_le_iff₀ htau]
         calc
-          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 ≤
+          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 ≤
               (9216 : ℝ)⁻¹ * (9216 * tau *
                 (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau)) :=
             mul_le_mul_of_nonneg_left hdata (by norm_num)
           _ = (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau) * tau := by
             field_simp
       have hmain : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
     · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) q p).toReal) ^ 2 / tau := by
+          ((riemannianEDistOf (F.S.metric (-tau)) q p).toReal) ^ 2 / tau := by
         rw [hdist]
         exact hfar
       have hdata := hbound hF hdim p q p htau hle hfar'
       rw [hdist] at hdata
       have hkey : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau ≤
           redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau := by
         rw [hchi, div_le_iff₀ htau]
         calc
-          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 ≤
+          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 ≤
               (9216 : ℝ)⁻¹ * (9216 * tau *
                 (redLength F.S 0 p q tau + 1 + redLength F.S 0 p p tau)) :=
             mul_le_mul_of_nonneg_left hdata (by norm_num)
           _ = (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau) * tau := by
             ring
       have hmain : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
     · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)

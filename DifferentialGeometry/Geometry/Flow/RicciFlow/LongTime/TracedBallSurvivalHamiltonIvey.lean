@@ -80,7 +80,7 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
   have hsI : (s : ℝ) ∈ Icc (a : ℝ) s := ⟨hat, le_rfl⟩
   have ht'I : t' ∈ Icc (a : ℝ) s := ⟨hat', ht's⟩
   have hRic : ∀ q : U, ∀ v : TangentSpace ThreeModel q, ∀ τ ∈ Ioo t' (s : ℝ),
-      -δ * (S.base.metric τ).inner q v v ≤ S.ricciAt τ q (vec2 v v) := by
+      -δ * (S.metric τ).inner q v v ≤ S.ricciAt τ q (vec2 v v) := by
     intro q v τ hτ
     have hτI : τ ∈ Icc (a : ℝ) s := ⟨hat'.trans hτ.1.le, hτ.2.le⟩
     let τI : Icc (0 : ℝ) H.horizon := ⟨τ, a.2.1.trans hτI.1, hτI.2.trans s.2.2⟩
@@ -100,13 +100,13 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
     have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
     rw [hfin] at hric
     have h1 := hRm τ hτI q
-    have hrm : S.base.rm04 τ q = metricRm04At (S.base.metric τ) q := metricRm04_apply _ _
+    have hrm : S.rm04 τ q = metricRm04At (S.metric τ) q := metricRm04_apply _ _
     rw [hrm, hm, normSq0S_metricRm04At_localPullMetric] at h1
     have hsc := scalar_le_of_normSq_le (H.stageMetric (H.activeStage τI) τ) (f Jτ q) h1
     rw [abs_of_nonneg hK] at hsc
     have hPm := hPhi.mono hsc
-    have hin : 0 ≤ (S.base.metric τ).inner q v v := metric_inner_self_nonneg _ _ _
-    have hSr : S.ricciAt τ q (vec2 v v) = ricciTensor (S.base.metric τ) q v v :=
+    have hin : 0 ≤ (S.metric τ).inner q v v := metric_inner_self_nonneg _ _ _
+    have hSr : S.ricciAt τ q (vec2 v v) = ricciTensor (S.metric τ) q v v :=
       metricRicciAt_apply_eq_ricciTensor _ _ _ _
     rw [hSr, hm]
     rw [hm] at hin
@@ -174,7 +174,7 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
   · rw [hB]
     exact hqz
   · have h1 := hRm t' ht'I q
-    have hrm : S.base.rm04 t' q = metricRm04At (S.base.metric t') q := metricRm04_apply _ _
+    have hrm : S.rm04 t' q = metricRm04At (S.metric t') q := metricRm04_apply _ _
     rw [hrm, hmetric J t' ht'I hdom, normSq0S_metricRm04At_localPullMetric, hqz] at h1
     exact h1
 
@@ -195,11 +195,11 @@ theorem scalar_le_of_twoStep_survival (H : ObservedHistory.{u})
     (tr : BackwardPointTrace H j.castSucc (H.activeStage σ) hjσ x₁)
     (v : ℝ) (hvθ : (σ : ℝ) - θ ≤ v) (hvσ : v ≤ σ) (hv1 : H.time j.castSucc ≤ v)
     (hv2 : v < H.time j.succ) (x : (H.stage j.castSucc).Carrier)
-    (hx : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+    (hx : riemannianEDistOf ((H.event j).incoming.flow.metric v)
       (tr.point j.castSucc le_rfl hjσ) x < ENNReal.ofReal ℓ₁)
     (τ : ℝ) (hτθ : (σ : ℝ) - θ ≤ τ) (hτσ : τ ≤ σ) (hτ1 : H.time j.castSucc ≤ τ)
     (hτ2 : τ < H.time j.succ) (z : (H.stage j.castSucc).Carrier)
-    (hz : riemannianEDistOf ((H.event j).incoming.flow.base.metric τ) x z < ENNReal.ofReal ℓ₂) :
+    (hz : riemannianEDistOf ((H.event j).incoming.flow.metric τ) x z < ENNReal.ofReal ℓ₂) :
     (H.event j).incoming.flow.scalar τ z ≤ 9 * K := by
   set L : ℝ := Real.exp (3 * Phi (9 * K) * θ) with hLdef
   have hL : 0 < L := Real.exp_pos _

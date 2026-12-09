@@ -69,8 +69,8 @@ theorem asymptoticReducedVolume_lt_one_of_ancient
     apply Real.sqrt_pos.2
     exact lt_of_le_of_ne
       (by
-        simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
-          normSq0S_nonneg (I := I) (F.S.base.metric t) y 4 (F.S.base.rm04 t y))
+        simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+          normSq0S_nonneg (I := I) (F.S.metric t) y 4 (F.S.rm04 t y))
       (Ne.symm hy)
   have hscalar : 0 < F.S.scalar t y := by
     have hbound := hF.rmNorm_le_scalar t ht y
@@ -85,7 +85,7 @@ theorem asymptoticReducedVolume_lt_one_of_ancient
     ring
   have hbmem : b ∈ D.carrier := by
     simpa only [hF.carrier_eq, mem_Iic] using hb.le
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric b) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric b) :=
     ⟨hF.complete b hbmem⟩
   have hslab : Icc (b - 2 * s) b ⊆ D.regular := by
     intro u hu

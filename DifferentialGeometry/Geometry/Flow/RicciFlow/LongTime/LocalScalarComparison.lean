@@ -32,7 +32,7 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-        (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
           (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
@@ -44,10 +44,10 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
         (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
         Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
         ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-        (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
+        (∀ w ∈ riemannianBallOf (G.flow.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
           w ∈ U) →
         (∀ x ∈ U, q < G.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         (∀ j : Fin H.eventCount,
           ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -69,7 +69,7 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential G.flow v x w| ≤
               Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-                Real.sqrt ((G.flow.base.metric v).inner x w w)) →
+                Real.sqrt ((G.flow.metric v).inner x w w)) →
         (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
           (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - Bw / G.flow.scalar t y)) phi) →
         Perelman.PhiAlmostNonnegative G.flow
@@ -92,7 +92,7 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
           (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
           B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
             t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
-        ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
           G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq θ hθ
   have hC1 : (1 : ℝ) ≤ ((max Ctime 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Ctime 1

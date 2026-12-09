@@ -52,7 +52,7 @@ theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →
       (∀ t ∈ Ioo a s, ∀ x : P.Carrier, A < G.flow.scalar t x →
         ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-          Nonempty (WindowedModelWitness eps kappa G.flow x t)) →
+          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
       ∃ t ∈ Ioo a s, ∃ x : P.Carrier, G.flow.scalar t x = B ∧
         (∀ v ∈ Ico a t, ∀ y : P.Carrier, G.flow.scalar v y < B) ∧
         (∀ y : P.Carrier, G.flow.scalar t y ≤ B) ∧
@@ -66,7 +66,7 @@ theorem exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint :
     fun t ht => ⟨ht.1, ht.2.trans_lt hb.2⟩
   have hmodel : ∀ t ∈ Ioo a b, ∀ x : P.Carrier, A < G.flow.scalar t x →
       ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-        Nonempty (WindowedModelWitness eps kappa G.flow x t) ∧
+        Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t) ∧
         Ioo (t - (eps * G.flow.scalar t x)⁻¹) t ⊆
           (RealTimeInterval.closedOpen a s G.lt).regular := by
     intro t ht x hhigh
@@ -87,7 +87,7 @@ theorem exists_incomingSlab_singular_time_lower_bound :
       (∀ x : P.Carrier, G.flow.scalar a x ≤ A) →
       (∀ t ∈ Ioo a s, ∀ x : P.Carrier, A < G.flow.scalar t x →
         ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-          Nonempty (WindowedModelWitness eps kappa G.flow x t)) →
+          Nonempty (WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x t)) →
       A⁻¹ / C ≤ s - a := by
   obtain ⟨C, hC, hcross⟩ := exists_scalar_first_crossing_time_lower_bound_of_singularEndpoint.{u}
   refine ⟨C, hC, ?_⟩

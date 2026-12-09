@@ -34,17 +34,17 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular)
     (hinit : ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone) :
     ∀ t, t ∈ Set.Icc 0 T -> ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
   have hpres := ricci_upper_bound_add_smul_metric_preserved (I := I) hS hdim hTsub hTreg
     (f := fun _ => (0 : Real)) (differentiable_const 0)
@@ -53,12 +53,12 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
       simp)
     (by
       intro x v
-      have hb := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
+      have hb := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
         (t := 0) (x := x) (hinit x) v
       rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
       linarith)
   intro t ht x
-  exact SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
+  exact SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hpres t ht x v
@@ -71,37 +71,37 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T B : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular)
     (hRm : ∀ t ∈ Set.Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ B)
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ B)
     (hinit : ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone) :
     ∀ t, t ∈ Set.Icc 0 T -> ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
-  have hsec0 : SectionalBoundedBelow (S.base.metric 0) (-0) := by
+  have hsec0 : SectionalBoundedBelow (S.metric 0) (-0) := by
     intro x
     refine (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mpr ?_
     intro v
-    have hb := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
+    have hb := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
       (t := 0) (x := x) (hinit x) v
     rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
     linarith
   have hexp := sectionalBoundedBelow_exp_preserved (I := I) hS hdim hTsub hTreg hRm le_rfl hsec0
   intro t ht x
-  have hx : SectionalBoundedBelowAt (S.base.metric t) x (-0) := by
+  have hx : SectionalBoundedBelowAt (S.metric t) x (-0) := by
     have h := hexp t ht x
     rw [neg_zero, zero_mul] at h
     rw [neg_zero]
     exact h
   have hup := (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mp hx
-  exact SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
+  exact SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hup v
@@ -123,15 +123,15 @@ theorem exists_flowTo_sectional_exp_lower_bound
     (hsec : SectionalBoundedBelow g₀ (-ε)) :
     ∃ τ : ℝ, compactCurvatureControlTime 3 B < τ ∧
       ∃ F : FlowTo g₀ τ, ∀ t ∈ Icc 0 (compactCurvatureControlTime 3 B),
-        (∀ x : M, Real.sqrt (normSq0S (F.S.base.metric t) x 4
-          (metricRm04 (F.S.base.metric t) x)) ≤ Real.sqrt (2 * B ^ 2 + 1)) ∧
-        SectionalBoundedBelow (F.S.base.metric t)
+        (∀ x : M, Real.sqrt (normSq0S (F.S.metric t) x 4
+          (metricRm04 (F.S.metric t) x)) ≤ Real.sqrt (2 * B ^ 2 + 1)) ∧
+        SectionalBoundedBelow (F.S.metric t)
           (-ε * Real.exp (6 * Real.sqrt (2 * B ^ 2 + 1) * t)) ∧
-        SectionalBoundedBelow (F.S.base.metric t)
+        SectionalBoundedBelow (F.S.metric t)
           (-ε * Real.exp (6 * Real.sqrt (2 * B ^ 2 + 1) * compactCurvatureControlTime 3 B)) := by
   obtain ⟨τ, hτ, F, hF⟩ := exists_flowTo_beyond_compactCurvatureControlTime g₀ hdim B hRm
-  have hsec0 : SectionalBoundedBelow (F.S.base.metric 0) (-ε) := by
-    rw [show F.S.base.metric 0 = g₀ from F.start]
+  have hsec0 : SectionalBoundedBelow (F.S.metric 0) (-ε) := by
+    rw [show F.S.metric 0 = g₀ from F.start]
     exact hsec
   have hexp := sectionalBoundedBelow_exp_preserved F.isSmoothSolutionOn (fun _ => hdim)
     (F.Icc_subset_carrier hτ) (F.Ioc_subset_regular hτ) hF hε hsec0
@@ -151,9 +151,9 @@ theorem exists_common_flows_sectional_exp_lower_bound
     (hsec : ∀ n, SectionalBoundedBelow (gSeq n) (-ε n)) :
     ∃ T : ℝ, 0 < T ∧ ∀ n : ℕ, ∃ τ : ℝ, T < τ ∧ ∃ F : FlowTo (gSeq n) τ,
       ∀ t ∈ Icc 0 T,
-        (∀ x : M, Real.sqrt (normSq0S (F.S.base.metric t) x 4
-          (metricRm04 (F.S.base.metric t) x)) ≤ Real.sqrt (2 * B ^ 2 + 1)) ∧
-        SectionalBoundedBelow (F.S.base.metric t)
+        (∀ x : M, Real.sqrt (normSq0S (F.S.metric t) x 4
+          (metricRm04 (F.S.metric t) x)) ≤ Real.sqrt (2 * B ^ 2 + 1)) ∧
+        SectionalBoundedBelow (F.S.metric t)
           (-ε n * Real.exp (6 * Real.sqrt (2 * B ^ 2 + 1) * t)) := by
   refine ⟨compactCurvatureControlTime 3 B, compactCurvatureControlTime_pos 3 B, fun n => ?_⟩
   obtain ⟨τ, hτ, F, hF⟩ :=

@@ -166,10 +166,10 @@ def TerminalParentRegionNoShortcut (G : GeometricCutoffRecord H i parameters)
     ∀ y ∈ U, ∀ z ∈ U,
       ∀ hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion,
       ∀ hz : z.1 ∈ (H.event i).incoming.terminalRegularRegion,
-      riemannianEDistOf (((H.event i).incoming.flow.base.metric s).restrictOpen
+      riemannianEDistOf (((H.event i).incoming.flow.metric s).restrictOpen
           (H.event i).incoming.terminalRegularOpen) ⟨y.1, hy⟩ ⟨z.1, hz⟩ ≤
       riemannianEDistOf ((H.stage i.castSucc).componentMetric
-        ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) y z
+        ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) y z
 
 def TerminalParentRegionAmbientConvexity (G : GeometricCutoffRecord H i parameters)
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c)
@@ -179,21 +179,21 @@ def TerminalParentRegionAmbientConvexity (G : GeometricCutoffRecord H i paramete
     ∀ y ∈ U, ∀ z ∈ U,
       ∀ hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion,
       ∀ hz : z.1 ∈ (H.event i).incoming.terminalRegularRegion,
-      riemannianEDistOf (((H.event i).incoming.flow.base.metric s).restrictOpen
+      riemannianEDistOf (((H.event i).incoming.flow.metric s).restrictOpen
           (H.event i).incoming.terminalRegularOpen) ⟨y.1, hy⟩ ⟨z.1, hz⟩ =
-      riemannianEDistOf ((H.event i).incoming.flow.base.metric s) y.1 z.1
+      riemannianEDistOf ((H.event i).incoming.flow.metric s) y.1 z.1
 
 theorem terminalParentRegionEDistComparison_of_containment
     (G : GeometricCutoffRecord H i parameters) (hregion : G.TerminalParentRegionContainment)
     (c : ConnectedComponents (H.stage i.succ).Carrier) (s : ℝ) (y z : (G.Parent c).Carrier)
     (hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion)
     (hz : z.1 ∈ (H.event i).incoming.terminalRegularRegion) :
-    riemannianEDistOf (((H.event i).incoming.flow.base.metric s).restrictOpen
+    riemannianEDistOf (((H.event i).incoming.flow.metric s).restrictOpen
         (H.event i).incoming.terminalRegularOpen) ⟨y.1, hy⟩ ⟨z.1, hz⟩ ≤
       riemannianEDistOf ((H.stage i.castSucc).componentMetric
-        ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) y z := by
+        ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) y z := by
   have hle := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_le_of_subset
-    ((H.event i).incoming.flow.base.metric s) (hregion c) y z
+    ((H.event i).incoming.flow.metric s) (hregion c) y z
   have hy' : (⟨y.1, hy⟩ : ↥(H.event i).incoming.terminalRegularOpen) =
       TopologicalSpace.Opens.inclusion (hregion c) y := Subtype.ext rfl
   have hz' : (⟨z.1, hz⟩ : ↥(H.event i).incoming.terminalRegularOpen) =
@@ -221,16 +221,16 @@ theorem terminalParentRegionNoShortcut_iff_ambientConvexity
     refine ⟨U, hU, hreg, fun y hy z hz hyr hzr => le_antisymm ?_ ?_⟩
     · exact (hle y hy z hz hyr hzr).trans_eq
         (OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
-          ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c) y z)
+          ((H.event i).incoming.flow.metric s) (G.transition.childParent c) y z)
     · exact DifferentialGeometry.riemannianEDistOf_le_restrictOpen
-        ((H.event i).incoming.flow.base.metric s) (H.event i).incoming.terminalRegularOpen
+        ((H.event i).incoming.flow.metric s) (H.event i).incoming.terminalRegularOpen
         ⟨y.1, hyr⟩ ⟨z.1, hzr⟩
   · intro h c s hs x hx
     obtain ⟨U, hU, hreg, heq⟩ := h c s hs x hx
     refine ⟨U, hU, hreg, fun y hy z hz hyr hzr => ?_⟩
     rw [heq y hy z hz hyr hzr]
     exact (OrientedThreeStage.edistOf_componentMetric (H.stage i.castSucc)
-      ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c) y z).ge
+      ((H.event i).incoming.flow.metric s) (G.transition.childParent c) y z).ge
 
 end GeometricCutoffRecord
 

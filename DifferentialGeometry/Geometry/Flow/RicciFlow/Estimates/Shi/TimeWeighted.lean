@@ -22,14 +22,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem time_weighted_curvature_derivative_bound_of_complete
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b C : ℝ}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b C : ℝ}
     (hcarrier : Set.Icc a b ⊆ D.carrier)
     (hregular : Set.Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (k : ℕ) :
     ∀ t ∈ Set.Ioc a b, ∀ x : M,
       (t - a) ^ k * nablaKRm04NormSqIntrinsic (I := I) S k t x ≤
@@ -80,14 +80,14 @@ theorem time_weighted_curvature_derivative_bound_of_complete
         _ = _ := by dsimp only [P]; ring
 
 theorem exists_time_weighted_curvature_derivative_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b C : ℝ}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b C : ℝ}
     (hcarrier : Set.Icc a b ⊆ D.carrier)
     (hregular : Set.Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (k : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ t ∈ Set.Ioc a b, ∀ x : M,
       (t - a) ^ k * nablaKRm04NormSqIntrinsic (I := I) S k t x ≤ A := by

@@ -60,7 +60,7 @@ theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
         E.outputMetric.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
           (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w)
     (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
-    ∀ᶠ t in 𝓝[<] s, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.base.metric t)
+    ∀ᶠ t in 𝓝[<] s, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.metric t)
       (fun _ => E.outputMetric) J U {0} k δ) := by
   classical
   let Ω := E.incoming.terminalRegularOpen
@@ -76,7 +76,7 @@ theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
     exact hK
   have hconv : ∀ j : ℕ, j ≤ k → ∀ ε : ℝ, 0 < ε → ∃ d < s, ∀ t ∈ Ioo d s,
       ∀ y : Ω, y ∈ Subtype.val ⁻¹' K →
-        metricDerivNorm j ((E.incoming.flow.base.metric t).restrictOpen Ω)
+        metricDerivNorm j ((E.incoming.flow.metric t).restrictOpen Ω)
           E.terminal.metric E.terminal.metric y < ε := by
     intro j _hj ε hε
     obtain ⟨d, hd, hb⟩ := E.terminal.converges K' hK' j ε hε
@@ -84,7 +84,7 @@ theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
   filter_upwards [
     eventually_metricComparisonOn_of_tendsto_metricDerivNorm_of_isometryOn_compact
       (I := ThreeModel) (M := P.Carrier) (N := Q.Carrier) (Ω := Ω)
-      (h := fun t => E.incoming.flow.base.metric t) (gbar := E.terminal.metric)
+      (h := fun t => E.incoming.flow.metric t) (gbar := E.terminal.metric)
       (gplus := E.outputMetric) (J := J) (U := U) (K := K) (s := s) (k := k)
       hK hUK hKΩ hKJ hiso hconv hδ] with t ht
   obtain ⟨D⟩ := ht
@@ -102,7 +102,7 @@ theorem comparison_seq_of_terminal (E : MetricCutCapEvent P Q a s)
           (mfderiv ThreeModel ThreeModel J x w) = E.terminal.metric.inner ⟨x, hx⟩ v w)
     (k : ℕ) {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
     ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop,
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.base.metric (v n))
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.metric (v n))
         (fun _ => E.outputMetric) J U {0} k δ) := fun _ hδ =>
   (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually
     (E.eventually_comparison_of_terminal J U hK hUK hKJ hKΩ hiso k hδ)
@@ -110,7 +110,7 @@ theorem comparison_seq_of_terminal (E : MetricCutCapEvent P Q a s)
 theorem scalar_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
-    Tendsto (fun n => metricScalarAt (E.incoming.flow.base.metric (v n)) p) atTop
+    Tendsto (fun n => metricScalarAt (E.incoming.flow.metric (v n)) p) atTop
       (𝓝 (metricScalarAt E.outputMetric q)) := by
   have hp : p ∈ E.incoming.terminalRegularOpen := hcross.mem_terminalRegularRegion E
   have h := E.terminal.tendsto_metricScalarAt ⟨p, hp⟩
@@ -122,9 +122,9 @@ theorem gradient_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
     (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) :
     ∀ w : TangentSpace ThreeModel q, ∃ u : TangentSpace ThreeModel p,
       Tendsto (fun n => (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-          (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)) atTop
+          (metricScalarAt (E.incoming.flow.metric (v n))) p u)) atTop
         (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) q w)) ∧
-      Tendsto (fun n => (E.incoming.flow.base.metric (v n)).inner p u u) atTop
+      Tendsto (fun n => (E.incoming.flow.metric (v n)).inner p u u) atTop
         (𝓝 (E.outputMetric.inner q w w)) := by
   intro w
   have hp : p ∈ E.incoming.terminalRegularOpen := hcross.mem_terminalRegularRegion E
@@ -181,9 +181,9 @@ def BufferedFootprintData.ofTerminal {E : MetricCutCapEvent P Q a s} {p : P.Carr
     (v : ℕ → ℝ) (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q)
     (hfoot : ∀ᶠ n in atTop,
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (E.incoming.flow.base.metric (v n)) p
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (E.incoming.flow.metric (v n)) p
         ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
-          Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p)) ⊆ U) :
+          Real.sqrt (metricScalarAt (E.incoming.flow.metric (v n)) p)) ⊆ U) :
     E.BufferedFootprintData p q ηout C1 C2 m k where
   ηout_lt := hη
   one_le_C1 := hC1

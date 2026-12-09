@@ -193,46 +193,46 @@ namespace OrientedThreeStage.ClosedSlab
 variable {P : OrientedThreeStage.{u}}
 
 def ofClosedOpen (P : OrientedThreeStage.{u}) {a b d : ℝ} (had : a < d)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) (RealTimeInterval.closedOpen a d had))
-    (hS : IsSolutionOn (I := ThreeModel) S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := ThreeModel) S (RealTimeInterval.closedOpen a d had))
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × P.Carrier => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × P.Carrier => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (Ico a d ×ˢ (Set.univ : Set P.Carrier)))
     (hab : a < b) (hbd : b < d) : P.ClosedSlab a b := by
-  refine ⟨hab, S.timeRestrict (RealTimeInterval.closed a b hab.le), ?_, ?_⟩
+  refine ⟨hab, S, ?_, ?_⟩
   · exact isSolutionOn_timeRestrict hS
       (fun t ht => ⟨ht.1, lt_of_le_of_lt ht.2 hbd⟩)
       (fun t ht => ⟨ht.1, lt_of_lt_of_le ht.2 hbd.le⟩)
-  · exact MetricSmoothUpTo.of_contMDiffOn_Ico P S.base.metric hab hbd hg
+  · exact MetricSmoothUpTo.of_contMDiffOn_Ico P S.metric hab hbd hg
 
 end OrientedThreeStage.ClosedSlab
 
 namespace OrientedThreeStage.IncomingSlab
 
 def ofClosedOpen (P : OrientedThreeStage.{u}) {a s d : ℝ} (had : a < d)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) (RealTimeInterval.closedOpen a d had))
-    (hS : IsSolutionOn (I := ThreeModel) S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := ThreeModel) S (RealTimeInterval.closedOpen a d had))
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × P.Carrier => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × P.Carrier => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (Ico a d ×ˢ (Set.univ : Set P.Carrier)))
     (has : a < s) (hsd : s < d) : P.IncomingSlab a s := by
-  refine ⟨has, S.timeRestrict (RealTimeInterval.closedOpen a s has), ?_, ?_⟩
+  refine ⟨has, S, ?_, ?_⟩
   · exact isSolutionOn_timeRestrict hS
       (fun t ht => ⟨ht.1, lt_of_lt_of_le ht.2 hsd.le⟩)
       (fun t ht => ⟨ht.1, lt_of_lt_of_le ht.2 hsd.le⟩)
-  · exact MetricSmoothUpTo.mono (MetricSmoothUpTo.of_contMDiffOn_Ico P S.base.metric has hsd hg)
+  · exact MetricSmoothUpTo.mono (MetricSmoothUpTo.of_contMDiffOn_Ico P S.metric has hsd hg)
       (fun t ht => ⟨ht.1, ht.2.le⟩)
 
 end OrientedThreeStage.IncomingSlab
 
 theorem exists_closedSlab_of_metric (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
-    ∃ b : ℝ, a < b ∧ ∃ S : P.ClosedSlab a b, S.flow.base.metric a = g := by
+    ∃ b : ℝ, a < b ∧ ∃ S : P.ClosedSlab a b, S.flow.metric a = g := by
   obtain ⟨d, had, Q, hinit, -, hjoint, -⟩ :=
     exists_completeBoundedCurvatureSolutionOn_from_time_of_compact (I := ThreeModel)
       (M := P.Carrier) g a
@@ -244,11 +244,11 @@ theorem exists_closedSlab_of_metric (P : OrientedThreeStage.{u}) (g : P.Metric) 
 theorem exists_closedSlab_duration_uniform_start_time
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a : ℝ,
-      ∃ S : P.ClosedSlab a (a + δ), S.flow.base.metric a = g := by
+      ∃ S : P.ClosedSlab a (a + δ), S.flow.metric a = g := by
   obtain ⟨δ, hδ, S, hS⟩ := exists_closedSlab_of_metric P g 0
   refine ⟨δ, hδ, fun a => ?_⟩
   have h : ∃ S' : P.ClosedSlab (0 + a) (δ + a),
-      S'.flow.base.metric a = g := by
+      S'.flow.metric a = g := by
     refine ⟨S.timeTranslate a, ?_⟩
     rw [OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
     exact hS

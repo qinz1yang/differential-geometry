@@ -58,17 +58,15 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs
     {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
     {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
     {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
-      ancientTimeInterval))
+    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeSpaceModel) (M := P.M)) ancientTimeInterval)
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeSpaceModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
     {E : ℕ → Set ℝ} (hE : ∀ n, (E n).Finite) {q Ctime : ℝ}
     (hderiv : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0, s ∉ E n →
       ∀ z : W k n, q < metricScalarAt (h k n s) z →
@@ -131,9 +129,9 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hta : Tendsto (fun i => F i t) atTop (𝓝 a) := hlim t ⟨htk.le, ht.le⟩
   have hev : ∀ᶠ i in atTop, ∃ hi : N k ≤ ψ i,
-      IsSolutionOn ({ base.metric := h k (f (ψ i)) } : SolutionOn (I := ThreeSpaceModel)
-        (M := W k (f (ψ i))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+      IsSolutionOn ({ metric := h k (f (ψ i)) } : SolutionFamily (I := ThreeSpaceModel)
+        (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
       (∀ s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0, s ∉ E (f (ψ i)) → ∀ z : W k (f (ψ i)),
         q < metricScalarAt (h k (f (ψ i)) s) z →
           |derivWithin (fun v => metricScalarAt (h k (f (ψ i)) v) z) (Iic s) s| ≤
@@ -942,18 +940,16 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exi
       (∀ k j (hj : N k ≤ j) (z : V k),
         ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z) →
       ∀ {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M}, G 0 = P.metric →
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeSpaceModel) (M := P.M)
-        (RealTimeInterval.infiniteClosed 0 0 le_rfl)) →
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeSpaceModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) →
       ∀ {ψ : ℕ → ℕ}, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
           metricDerivNormSupOn K p
             (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
             ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) →
-      (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-        SolutionOn (I := ThreeSpaceModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _))))) →
+      (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+        SolutionFamily (I := ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _)))) →
       ∀ {Q : ℕ → ℝ}, Tendsto Q atTop atTop → ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)

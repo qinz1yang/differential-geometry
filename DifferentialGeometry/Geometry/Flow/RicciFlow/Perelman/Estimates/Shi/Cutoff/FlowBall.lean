@@ -30,17 +30,17 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def shiCutoff
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) (y : M) : Real :=
   let d : Real := Module.finrank Real E
   let Λ : Real := d ^ 2 / B.radius ^ 2
   DifferentialGeometry.Analysis.CutoffProfile.evalue
     (ENNReal.ofReal (4 * Real.exp (Λ * s) / B.radius) *
-      riemannianEDistOf (I := I) (S.base.metric s) B.center y)
+      riemannianEDistOf (I := I) (S.metric s) B.center y)
 
 def shiCutoffError
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (T : Real) : Real :=
   let d : Real := Module.finrank Real E
@@ -58,17 +58,17 @@ def shiCutoffError
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem riemannianEDistOf_lt_of_shiCutoff_pos
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} (hs : 0 ≤ s) {y : M}
     (hy : 0 < shiCutoff (I := I) B s y) :
-    riemannianEDistOf (I := I) (S.base.metric s) B.center y <
+    riemannianEDistOf (I := I) (S.metric s) B.center y <
       ENNReal.ofReal (B.radius / 2) := by
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
   let A : Real := 4 * Real.exp (Lambda * s) / B.radius
   let e : ENNReal :=
-    riemannianEDistOf (I := I) (S.base.metric s) B.center y
+    riemannianEDistOf (I := I) (S.metric s) B.center y
   have hLambda : 0 ≤ Lambda := by
     exact div_nonneg (sq_nonneg d) (sq_nonneg B.radius)
   have hexp : 1 ≤ Real.exp (Lambda * s) := by
@@ -125,10 +125,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem mem_eball_of_shiCutoff_pos
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} (hs : 0 ≤ s)
-    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric s))
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric s))
     {y : M} (hy : 0 < shiCutoff (I := I) B s y) :
     y ∈ Metric.eball B.center (ENNReal.ofReal (B.radius / 2)) := by
   have helt := riemannianEDistOf_lt_of_shiCutoff_pos (I := I) B hs hy
@@ -137,15 +137,15 @@ private theorem mem_eball_of_shiCutoff_pos
   rw [Manifold.riemannianEDist_comm]
   simpa only [
     riemannianEDistOf_eq_riemannianEDist
-      (I := I) (S.base.metric s) hEnorm] using helt
+      (I := I) (S.metric s) hEnorm] using helt
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_eq_one_of_riemannianEDistOf_le
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {s : Real} {y : M}
-    (hy : riemannianEDistOf (I := I) (S.base.metric s) B.center y ≤
+    (hy : riemannianEDistOf (I := I) (S.metric s) B.center y ≤
       ENNReal.ofReal (B.radius /
         (4 * Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * s)))) :
@@ -159,7 +159,7 @@ theorem shiCutoff_eq_one_of_riemannianEDistOf_le
   apply DifferentialGeometry.Analysis.CutoffProfile.evalue_one_of_le
   calc
     ENNReal.ofReal A *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center y ≤
+          riemannianEDistOf (I := I) (S.metric s) B.center y ≤
         ENNReal.ofReal A * ENNReal.ofReal
           (B.radius / (4 * Real.exp (Lambda * s))) :=
       mul_le_mul_of_nonneg_left (by simpa only [d, Lambda] using hy) (by simp)
@@ -174,19 +174,19 @@ theorem shiCutoff_eq_one_of_riemannianEDistOf_le
       norm_num
 
 def shiCutoffSupport
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) : Set M :=
   {x : M |
-    riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
       ENNReal.ofReal (B.radius / 2)}
 
 theorem isCompact_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time)
-    (h0 : RiemannianMetricComplete (I := I) (S.base.metric 0)) :
+    (h0 : RiemannianMetricComplete (I := I) (S.metric 0)) :
     IsCompact (shiCutoffSupport (I := I) B) := by
   simpa only [shiCutoffSupport] using
     (RiemannianMetricComplete.closedEBall_isCompact
@@ -194,8 +194,8 @@ theorem isCompact_shiCutoffSupport
 
 private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
@@ -203,26 +203,26 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     (hTB : Set.Icc 0 T ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     (hcomplete : ∀ s ∈ Set.Icc 0 T,
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hshort : Real.exp
       (2 * ((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * T) < 2)
     {s t : Real} (hs : s ∈ Set.Icc 0 T) (ht : t ∈ Set.Icc 0 T)
     (hst : s ≤ t) {x : M} (hx : x ∈ shiCutoffSupport (I := I) B) :
-    riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x ∧
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric t) B.center x ∧
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x := by
+          riemannianEDistOf (I := I) (S.metric s) B.center x := by
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
   have hLambda : 0 ≤ Lambda :=
     div_nonneg (sq_nonneg d) (sq_nonneg B.radius)
   have h0T : 0 ≤ T := hs.1.trans hs.2
   have hx0 :
-      riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+      riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
         ENNReal.ofReal (B.radius / 2) := by
     simpa only [shiCutoffSupport, Set.mem_ofPred_eq] using hx
   have hexp_s : Real.exp (2 * Lambda * s) < 2 := by
@@ -236,11 +236,11 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     nlinarith
   have hroom0 :
       ENNReal.ofReal (Real.exp (2 * Lambda * s)) *
-          riemannianEDistOf (I := I) (S.base.metric 0) B.center x <
+          riemannianEDistOf (I := I) (S.metric 0) B.center x <
         ENNReal.ofReal B.radius := by
     calc
       ENNReal.ofReal (Real.exp (2 * Lambda * s)) *
-          riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
           ENNReal.ofReal (Real.exp (2 * Lambda * s)) *
             ENNReal.ofReal (B.radius / 2) :=
         mul_le_mul_right hx0 _
@@ -255,9 +255,9 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     (hcomplete 0 ⟨le_rfl, h0T⟩) (hcomplete s hs) (x := x)
     (by simpa only [Lambda, d, sub_zero] using hroom0)
   have hdist_s :
-      riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+      riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp (Lambda * s)) *
-          riemannianEDistOf (I := I) (S.base.metric 0) B.center x := by
+          riemannianEDistOf (I := I) (S.metric 0) B.center x := by
     simpa only [Lambda, d, sub_zero] using hpair0.2
   have hexp_st :
       Real.exp (2 * Lambda * (t - s) + Lambda * s) < 2 := by
@@ -274,19 +274,19 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
     nlinarith
   have hroom_st :
       ENNReal.ofReal (Real.exp (2 * Lambda * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x <
+          riemannianEDistOf (I := I) (S.metric s) B.center x <
         ENNReal.ofReal B.radius := by
     calc
       ENNReal.ofReal (Real.exp (2 * Lambda * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric s) B.center x ≤
           ENNReal.ofReal (Real.exp (2 * Lambda * (t - s))) *
             (ENNReal.ofReal (Real.exp (Lambda * s)) *
               riemannianEDistOf
-                (I := I) (S.base.metric 0) B.center x) :=
+                (I := I) (S.metric 0) B.center x) :=
         mul_le_mul_right hdist_s _
       _ = ENNReal.ofReal
             (Real.exp (2 * Lambda * (t - s) + Lambda * s)) *
-          riemannianEDistOf (I := I) (S.base.metric 0) B.center x := by
+          riemannianEDistOf (I := I) (S.metric 0) B.center x := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
           ← Real.exp_add]
       _ ≤ ENNReal.ofReal
@@ -307,8 +307,8 @@ private theorem riemannianEDistOf_exp_bounds_on_shiCutoffSupport
 
 private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
@@ -316,12 +316,12 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
     (hTB : Set.Icc 0 T ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     (hcomplete : ∀ s ∈ Set.Icc 0 T,
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hshort : Real.exp
       (2 * ((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * T) < 2) :
     ContinuousOn
       (fun p : Real × M ↦
-        riemannianEDistOf (I := I) (S.base.metric p.1) B.center p.2)
+        riemannianEDistOf (I := I) (S.metric p.1) B.center p.2)
       (Set.Icc 0 T ×ˢ shiCutoffSupport (I := I) B) := by
   classical
   let d : Real := Module.finrank Real E
@@ -329,15 +329,15 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
   intro p hp
   let A : Real × M → Real := fun q ↦ Lambda * |q.1 - p.1|
   let dp : Real × M → ENNReal := fun q ↦
-    riemannianEDistOf (I := I) (S.base.metric p.1) B.center q.2
+    riemannianEDistOf (I := I) (S.metric p.1) B.center q.2
   have hA : Continuous A :=
     continuous_const.mul (continuous_fst.sub continuous_const).abs
   have hdp : Continuous dp := by
     have hfixed : Continuous (fun y : M ↦
-        riemannianEDistOf (I := I) (S.base.metric p.1) B.center y) := by
+        riemannianEDistOf (I := I) (S.metric p.1) B.center y) := by
       unfold riemannianEDistOf
       exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
-        (I := I) (S.base.metric p.1) B.center
+        (I := I) (S.metric p.1) B.center
     exact hfixed.comp continuous_snd
   have hlo : Continuous (fun q : Real × M ↦
       ENNReal.ofReal (Real.exp (-A q))) :=
@@ -357,8 +357,8 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
       (fun _ ↦ Or.inr ENNReal.ofReal_ne_top)
   have hbounds : ∀ q ∈ Set.Icc 0 T ×ˢ shiCutoffSupport (I := I) B,
       dp q ≤ ENNReal.ofReal (Real.exp (A q)) *
-          riemannianEDistOf (I := I) (S.base.metric q.1) B.center q.2 ∧
-        riemannianEDistOf (I := I) (S.base.metric q.1) B.center q.2 ≤
+          riemannianEDistOf (I := I) (S.metric q.1) B.center q.2 ∧
+        riemannianEDistOf (I := I) (S.metric q.1) B.center q.2 ≤
           ENNReal.ofReal (Real.exp (A q)) * dp q := by
     intro q hq
     by_cases hpq : p.1 ≤ q.1
@@ -395,18 +395,18 @@ private theorem continuousOn_riemannianEDistOf_on_shiCutoffSupport
           ENNReal.ofReal (Real.exp (-A q)) *
             (ENNReal.ofReal (Real.exp (A q)) *
               riemannianEDistOf
-                (I := I) (S.base.metric q.1) B.center q.2) :=
+                (I := I) (S.metric q.1) B.center q.2) :=
         mul_le_mul_right hb _
       _ = riemannianEDistOf
-          (I := I) (S.base.metric q.1) B.center q.2 := by
+          (I := I) (S.metric q.1) B.center q.2 := by
         rw [← mul_assoc, hcancel q, one_mul]
   · filter_upwards [self_mem_nhdsWithin] with q hq
     exact (hbounds q hq).2
 
 theorem continuousOn_shiCutoff
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : Real}
@@ -414,7 +414,7 @@ theorem continuousOn_shiCutoff
     (hTB : Set.Icc 0 T ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     (hcomplete : ∀ s ∈ Set.Icc 0 T,
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hshort : Real.exp
       (2 * ((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * T) < 2) :
     ContinuousOn (fun p : Real × M ↦ shiCutoff (I := I) B p.1 p.2)
@@ -430,7 +430,7 @@ theorem continuousOn_shiCutoff
     ENNReal.continuous_ofReal.comp hreal
   have harg : ContinuousOn (fun p : Real × M ↦
       ENNReal.ofReal (4 * Real.exp (Lambda * p.1) / B.radius) *
-        riemannianEDistOf (I := I) (S.base.metric p.1) B.center p.2)
+        riemannianEDistOf (I := I) (S.metric p.1) B.center p.2)
       (Set.Icc 0 T ×ˢ shiCutoffSupport (I := I) B) :=
     hcoef.continuousOn.ennreal_mul hdist
       (fun p _ ↦ Or.inl (ENNReal.ofReal_ne_zero_iff.mpr
@@ -443,8 +443,8 @@ theorem continuousOn_shiCutoff
 
 private theorem shiCutoff_eq_zero_of_not_mem_support
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real} (ht : 0 ≤ t)
@@ -452,19 +452,19 @@ private theorem shiCutoff_eq_zero_of_not_mem_support
     (htB : Set.Icc 0 t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     (hcomplete_t :
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     {x : M} (hx : x ∉ shiCutoffSupport (I := I) B) :
     shiCutoff (I := I) B t x = 0 := by
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
   let q : ENNReal :=
     ENNReal.ofReal (Real.exp (Lambda * t)) *
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x
+      riemannianEDistOf (I := I) (S.metric t) B.center x
   let a : Real := 4 / B.radius
   have ha : 0 ≤ a := (div_pos (by norm_num) B.radius_pos).le
   have harg :
       ENNReal.ofReal (4 * Real.exp (Lambda * t) / B.radius) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x =
+          riemannianEDistOf (I := I) (S.metric t) B.center x =
         ENNReal.ofReal a * q := by
     dsimp only [a, q]
     rw [show 4 * Real.exp (Lambda * t) / B.radius =
@@ -494,13 +494,13 @@ private theorem shiCutoff_eq_zero_of_not_mem_support
         ENNReal.ofReal_mul ha
   have htwo : (2 : ENNReal) ≤
       ENNReal.ofReal (4 * Real.exp (Lambda * t) / B.radius) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x := by
+        riemannianEDistOf (I := I) (S.metric t) B.center x := by
     rw [harg]
     by_cases hq : q < ENNReal.ofReal B.radius
     · have hanchor := FlowMetricBall.riemannianEDistOf_le_exp_mul (I := I) hS B hB (s := 0) ht hreg htB
         hcomplete_t (x := x) (by simpa only [q, Lambda, d, sub_zero] using hq)
       have hx' : ¬ riemannianEDistOf
-          (I := I) (S.base.metric 0) B.center x ≤
+          (I := I) (S.metric 0) B.center x ≤
             ENNReal.ofReal (B.radius / 2) := by
         simpa only [shiCutoffSupport, Set.mem_ofPred_eq] using hx
       have hhalf_le : ENNReal.ofReal (B.radius / 2) ≤ q :=
@@ -521,7 +521,7 @@ private theorem shiCutoff_eq_zero_of_not_mem_support
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_mem_Icc
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) (y : M) :
     shiCutoff (I := I) B s y ∈ Set.Icc (0 : Real) 1 := by
@@ -530,7 +530,7 @@ theorem shiCutoff_mem_Icc
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoff_center
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (s : Real) :
     shiCutoff (I := I) B s B.center = 1 := by
@@ -543,7 +543,7 @@ omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem shiCutoffError_nonneg
     [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (T : Real) :
     0 ≤ shiCutoffError (I := I) B T := by
@@ -587,8 +587,8 @@ theorem shiCutoffError_nonneg
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem nonempty_lowerSupport_center
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn S) {time : RealTimeInterval.FlowTime D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S D) {time : RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) {T t : ℝ} (hregt : t ∈ D.regular) :
     Nonempty (ParabolicCutoffLowerSupportAt (flowG S) T
       (shiCutoffError B T) (shiCutoff B) t B.center) := by
@@ -597,16 +597,16 @@ private theorem nonempty_lowerSupport_center
   let Λ : ℝ := d ^ 2 / B.radius ^ 2
   let A : ℝ → ℝ := fun s => 4 * Real.exp (Λ * s) / B.radius
   let z : ℝ × M → ENNReal := fun p =>
-    ENNReal.ofReal (A p.1) * riemannianEDistOf (S.base.metric p.1) B.center p.2
+    ENNReal.ofReal (A p.1) * riemannianEDistOf (S.metric p.1) B.center p.2
   let phi : ℝ → M → ℝ := fun _ _ => 1
   have hedist : ContinuousAt
-      (fun p : ℝ × M => riemannianEDistOf (S.base.metric p.1) B.center p.2)
+      (fun p : ℝ × M => riemannianEDistOf (S.metric p.1) B.center p.2)
       (t, B.center) := by
     obtain ⟨a, b, htab, hsub⟩ := D.exists_Icc_regular hregt
     exact DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric
-      S.base.metric (Icc_mem_nhds htab.1 htab.2)
+      S.metric (Icc_mem_nhds htab.1 htab.2)
       (metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-        S.family.metric hS.smoothMetric (hsub.trans D.regular_subset)) B.center
+        S.metric hS.smoothMetric (hsub.trans D.regular_subset)) B.center
   have hAcont : Continuous (fun p : ℝ × M => A p.1) := by
     dsimp only [A]
     fun_prop
@@ -656,15 +656,15 @@ private theorem nonempty_lowerSupport_of_ne_center
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T t : Real} (hT : 0 < T)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
     (htB : t ∈ Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t))
     {x : M} (hOx : B.center ≠ x)
     (hxχ : 0 < shiCutoff (I := I) B t x) :
     Nonempty (ParabolicCutoffLowerSupportAt (I := I) (flowG (I := I) S) T
@@ -689,27 +689,27 @@ private theorem nonempty_lowerSupport_of_ne_center
     exact_mod_cast hdNat
   have hc : 0 ≤ d - 1 := sub_nonneg.mpr hd
   have hfin :
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≠
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≠
         (⊤ : ENNReal) :=
     ((riemannianEDistOf_lt_of_shiCutoff_pos (I := I) B ht.1 hxχ).trans_le le_top).ne
   have hfin_nhds :
       ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
-        riemannianEDistOf (I := I) (S.base.metric p.1) B.center p.2 ≠
+        riemannianEDistOf (I := I) (S.metric p.1) B.center p.2 ≠
           (⊤ : ENNReal) :=
     (DifferentialGeometry.eventually_riemannianEDistOf_ne_top
-      (fun s => S.base.metric s) (S.base.metric t) hfin).filter_mono nhdsWithin_le_nhds
+      (fun s => S.metric s) (S.metric t) hfin).filter_mono nhdsWithin_le_nhds
   have hx := mem_eball_of_shiCutoff_pos (I := I) B ht.1 hEnorm hxχ
   obtain ⟨hρ⟩ := exists_ballFlow (I := I) hS B hB hT hreg ht htpos
     htB hEnorm hOx hx
   have hr :
       (riemannianEDist I B.center x).toReal =
-        (riemannianEDistOf (I := I) (S.base.metric t) B.center x).toReal := by
+        (riemannianEDistOf (I := I) (S.metric t) B.center x).toReal := by
     rw [riemannianEDistOf_eq_riemannianEDist
-      (I := I) (S.base.metric t) hEnorm]
+      (I := I) (S.metric t) hEnorm]
   have hχ : shiCutoff (I := I) B = fun s y =>
       DifferentialGeometry.Analysis.CutoffProfile.evalue
         (ENNReal.ofReal (a * Real.exp (Λ * s)) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center y) := by
+          riemannianEDistOf (I := I) (S.metric s) B.center y) := by
     funext s y
     dsimp only [shiCutoff, a, Λ, d]
     congr 2
@@ -737,12 +737,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 def shiParabolicCutoff
     [NeZero (Module.finrank Real E)]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn S) {time : RealTimeInterval.FlowTime D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn S D) {time : RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Ioc 0 T ⊆ D.regular)
     (hTB : Icc 0 T ⊆ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
-    (hcomplete : ∀ s ∈ Icc 0 T, RiemannianMetricComplete (S.base.metric s))
+    (hcomplete : ∀ s ∈ Icc 0 T, RiemannianMetricComplete (S.metric s))
     (hshort : Real.exp
       (2 * ((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2) * T) < 2) :
     ParabolicCutoff (flowG S) T (shiCutoffError B T) where
@@ -769,13 +769,13 @@ def shiParabolicCutoff
       let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
       let : T3Space M := inferInstance
       let : RiemannianBundle (fun y : M => TangentSpace I y) :=
-        ⟨(S.base.metric t).toRiemannianMetric⟩
+        ⟨(S.metric t).toRiemannianMetric⟩
       let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-        ⟨⟨(S.base.metric t).inner, (S.base.metric t).contMDiff.continuous,
+        ⟨⟨(S.metric t).inner, (S.metric t).contMDiff.continuous,
           by intro y v w; rfl⟩⟩
       let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
       let : CompleteSpace M := (hcomplete t ht).complete
-      have hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t) := by
+      have hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t) := by
         intro y w
         rw [← ofReal_norm, norm_eq_sqrt_real_inner]
         congr 2

@@ -36,7 +36,7 @@ theorem exists_uniform_slice_bounds_at_slab_start :
       ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        Gk.flow.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k →
         (∀ y : (H.stage k).Carrier, ContinuousWithinAt (fun z : ℝ × (H.stage k).Carrier =>
           derivWithin (fun v => Gk.flow.scalar v z.2) (Ici z.1) z.1)

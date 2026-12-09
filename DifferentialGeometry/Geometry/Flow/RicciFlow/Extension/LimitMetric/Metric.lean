@@ -37,32 +37,31 @@ variable [T2Space M] [CompactSpace M]
 
 theorem exists_endMetric
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (S : SolutionFamily (I := I) (M := M))
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hbound : exists K : Real, forall t : Real, forall x : M,
       alpha <= t -> t < omega ->
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) <= K)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) <= K)
     (hEquiv : exists Lambda : Real, 1 <= Lambda /\
       exists t1 : Real, t1 ∈ Set.Ico alpha omega /\
         forall s : Real, s ∈ Set.Ico t1 omega ->
           forall x : M, forall v : TangentSpace I x,
-            Lambda⁻¹ * (S.base.metric alpha).inner x v v <=
-                (S.base.metric s).inner x v v /\
-              (S.base.metric s).inner x v v <=
-                Lambda * (S.base.metric alpha).inner x v v) :
+            Lambda⁻¹ * (S.metric alpha).inner x v v <=
+                (S.metric s).inner x v v /\
+              (S.metric s).inner x v v <=
+                Lambda * (S.metric alpha).inner x v v) :
     exists gInf : SmoothRiemannianMetric I M,
       forall x0 x : M, forall i j : Fin (Module.finrank Real E),
         Tendsto (fun s : Real =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric s) x0 x i j)
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric s) x0 x i j)
           (nhdsWithin omega (Set.Iio omega))
           (nhds (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gInf x0 x i j)) := by
   classical
   cases isEmpty_or_nonempty M with
   | inl hM =>
       let _ : IsEmpty M := hM
-      refine ⟨S.base.metric alpha, ?_⟩
+      refine ⟨S.metric alpha, ?_⟩
       intro x0
       exact isEmptyElim x0
   | inr hM =>
@@ -75,9 +74,9 @@ theorem exists_endMetric
         movingShiBoundN (I := I) beta hBeta 0 hdim hS hbound
       obtain ⟨tSeq, hSeqMono, hSeqMem, hSeqLim⟩ :=
         exists_seq_strictMono_tendsto' hBetaOmega
-      let gRef : SmoothRiemannianMetric I M := S.base.metric alpha
+      let gRef : SmoothRiemannianMetric I M := S.metric alpha
       let gSeq : Nat -> SmoothRiemannianMetric I M :=
-        fun n => S.base.metric (tSeq n)
+        fun n => S.metric (tSeq n)
       have hbdd : forall q : Nat, forall K : Set M, IsCompact K -> exists C : Real,
           forall k : Nat, forall z, z ∈ K ->
             metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C := by
@@ -109,53 +108,53 @@ theorem exists_endMetric
       let w : TangentSpace I x :=
         DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 j x
       have hRicAbs : forall s : Real, s ∈ Set.Ioo beta omega ->
-          |ricciTensor (I := I) (S.base.metric s) x v w| <=
+          |ricciTensor (I := I) (S.metric s) x v w| <=
             KShi * (Real.sqrt (Lambda * gRef.inner x v v) *
               Real.sqrt (Lambda * gRef.inner x w w)) := by
         intro s hs
         obtain ⟨basis, hON⟩ :=
-          DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (S.base.metric s) x
+          DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (S.metric s) x
         have hNorm :
-            Real.sqrt (normSq0S (I := I) (S.base.metric s) x 2
-              (ricCovTower (I := I) (S.base.metric s) (S.base.metric s) 0 x)) <=
+            Real.sqrt (normSq0S (I := I) (S.metric s) x 2
+              (ricCovTower (I := I) (S.metric s) (S.metric s) 0 x)) <=
                 KShi := by
           exact hShi s ⟨hs.1.le, hs.2⟩ 0 (le_refl 0) 0 s
             ⟨hs.1.le, le_refl s⟩ x (Set.mem_univ x)
         have hCS := abs_apply_le_sqrt_normSq0S (I := I)
-          (S.base.metric s) x 2 basis hON
-          (ricCovTower (I := I) (S.base.metric s) (S.base.metric s) 0 x)
+          (S.metric s) x 2 basis hON
+          (ricCovTower (I := I) (S.metric s) (S.metric s) 0 x)
           (vec2 (I := I) v w)
         have hRicVal :
-            (ricCovTower (I := I) (S.base.metric s) (S.base.metric s) 0 x)
+            (ricCovTower (I := I) (S.metric s) (S.metric s) 0 x)
                 (vec2 (I := I) v w) =
-              ricciTensor (I := I) (S.base.metric s) x v w := by
+              ricciTensor (I := I) (S.metric s) x v w := by
           change
             DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
                 (I := I) (M := M)
-                (leviCivitaConnection (I := I) (S.base.metric s))
+                (leviCivitaConnection (I := I) (S.metric s))
                 (leviCivitaConnection_contMDiffCovariantDerivativeLocally
-                  (I := I) (M := M) (S.base.metric s)) x (vec2 (I := I) v w) = _
-          exact ricciSection_eq_ricciTensor (I := I) (S.base.metric s) x v w
+                  (I := I) (M := M) (S.metric s)) x (vec2 (I := I) v w) = _
+          exact ricciSection_eq_ricciTensor (I := I) (S.metric s) x v w
         have hv := (hEquivTail s
           ⟨le_of_lt (lt_trans ht1beta hs.1), hs.2⟩ x v).2
         have hw := (hEquivTail s
           ⟨le_of_lt (lt_trans ht1beta hs.1), hs.2⟩ x w).2
         have hProd :
-            Real.sqrt ((S.base.metric s).inner x v v) *
-                Real.sqrt ((S.base.metric s).inner x w w) <=
+            Real.sqrt ((S.metric s).inner x v v) *
+                Real.sqrt ((S.metric s).inner x w w) <=
               Real.sqrt (Lambda * gRef.inner x v v) *
                 Real.sqrt (Lambda * gRef.inner x w w) := by
           exact mul_le_mul (Real.sqrt_le_sqrt hv) (Real.sqrt_le_sqrt hw)
             (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
         calc
-          |ricciTensor (I := I) (S.base.metric s) x v w| <=
-              Real.sqrt (normSq0S (I := I) (S.base.metric s) x 2
-                (ricCovTower (I := I) (S.base.metric s) (S.base.metric s) 0 x)) *
-                (Real.sqrt ((S.base.metric s).inner x v v) *
-                  Real.sqrt ((S.base.metric s).inner x w w)) := by
+          |ricciTensor (I := I) (S.metric s) x v w| <=
+              Real.sqrt (normSq0S (I := I) (S.metric s) x 2
+                (ricCovTower (I := I) (S.metric s) (S.metric s) 0 x)) *
+                (Real.sqrt ((S.metric s).inner x v v) *
+                  Real.sqrt ((S.metric s).inner x w w)) := by
                     simpa [hRicVal, Fin.prod_univ_two, vec2] using hCS
-          _ <= KShi * (Real.sqrt ((S.base.metric s).inner x v v) *
-                Real.sqrt ((S.base.metric s).inner x w w)) :=
+          _ <= KShi * (Real.sqrt ((S.metric s).inner x v v) *
+                Real.sqrt ((S.metric s).inner x w w)) :=
               mul_le_mul_of_nonneg_right hNorm
                 (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
           _ <= KShi * (Real.sqrt (Lambda * gRef.inner x v v) *
@@ -163,37 +162,37 @@ theorem exists_endMetric
               mul_le_mul_of_nonneg_left hProd hKShi
       have hDeriv : forall s : Real, s ∈ Set.Ioo beta omega ->
           HasDerivAt (fun u : Real =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric u) x0 x i j)
+            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric u) x0 x i j)
             (deriv (fun u : Real =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric u) x0 x i j) s) s := by
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric u) x0 x i j) s) s := by
         intro s hs
         have hsRegularity : s ∈ Set.Ioo alpha omega :=
           ⟨lt_trans hBeta.1 hs.1, hs.2⟩
         have h := metricDerivAt (I := I) S hS ⟨s, hsRegularity⟩ x v w
-        simpa [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, v, w, SolutionOn.family] using
+        simpa [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, v, w, SolutionFamily.family] using
           h.differentiableAt.hasDerivAt
       have hDerivBound : forall s : Real, s ∈ Set.Ioo beta omega ->
           |deriv (fun u : Real =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric u) x0 x i j) s| <=
+            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric u) x0 x i j) s| <=
               2 * (KShi * (Real.sqrt (Lambda * gRef.inner x v v) *
                 Real.sqrt (Lambda * gRef.inner x w w))) := by
         intro s hs
         have hsRegularity : s ∈ Set.Ioo alpha omega :=
           ⟨lt_trans hBeta.1 hs.1, hs.2⟩
         have h := metricDerivAt (I := I) S hS ⟨s, hsRegularity⟩ x v w
-        have hVal : S.base.ricciAt s x (vec2 (I := I) v w) =
-            ricciTensor (I := I) (S.base.metric s) x v w :=
-          metricRicciAt_apply_eq_ricciTensor (I := I) (S.base.metric s) x v w
+        have hVal : S.ricciAt s x (vec2 (I := I) v w) =
+            ricciTensor (I := I) (S.metric s) x v w :=
+          metricRicciAt_apply_eq_ricciTensor (I := I) (S.metric s) x v w
         have hDerivEq :
             deriv (fun u : Real =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric u) x0 x i j) s =
-                (-2 : Real) * ricciTensor (I := I) (S.base.metric s) x v w := by
-          simpa [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, v, w, SolutionOn.family, hVal] using
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric u) x0 x i j) s =
+                (-2 : Real) * ricciTensor (I := I) (S.metric s) x v w := by
+          simpa [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, v, w, SolutionFamily.family, hVal] using
             h.deriv
         calc
           |deriv (fun u : Real =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric u) x0 x i j) s| =
-              2 * |ricciTensor (I := I) (S.base.metric s) x v w| := by
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric u) x0 x i j) s| =
+              2 * |ricciTensor (I := I) (S.metric s) x v w| := by
                 rw [hDerivEq, abs_mul]
                 norm_num
           _ <= 2 * (KShi * (Real.sqrt (Lambda * gRef.inner x v v) *
@@ -209,7 +208,7 @@ theorem exists_endMetric
           (tendsto_nhdsWithin_range.2 hSeqLim)
       have hLimitSeq : Tendsto (fun n : Nat =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (S.base.metric (tSeq (phi n))) x0 x i j) atTop (nhds L) := by
+            (S.metric (tSeq (phi n))) x0 x i j) atTop (nhds L) := by
         exact Tendsto.congr' (Filter.Eventually.of_forall fun _ => rfl)
           (hLimit.comp (hSeqLeft.comp hPhi.tendsto_atTop))
       have hEvalCont : Continuous
@@ -219,7 +218,7 @@ theorem exists_endMetric
           (ContinuousLinearMap.apply Real (TangentSpace I x →L[Real] Real) v)).continuous
       have hMetricSeq : Tendsto (fun n : Nat =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (S.base.metric (tSeq (phi n))) x0 x i j) atTop
+            (S.metric (tSeq (phi n))) x0 x i j) atTop
           (nhds (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gInf x0 x i j)) := by
         exact Tendsto.congr' (Filter.Eventually.of_forall fun _ => rfl)
           ((hEvalCont.tendsto (gInf.inner x)).comp (hInner x))

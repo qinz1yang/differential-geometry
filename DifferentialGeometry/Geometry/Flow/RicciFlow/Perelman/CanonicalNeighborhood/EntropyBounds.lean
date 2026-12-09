@@ -27,10 +27,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem mu_monotone [I.Boundaryless] {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) {t1 t2 tau : ℝ}
     (hle : t1 ≤ t2) (hreg : Set.Icc t1 t2 ⊆ D.regular) (htau : 0 < tau) :
-    muSmooth (S.base.metric t1) (tau + t2 - t1) ≤ muSmooth (S.base.metric t2) tau := by
+    muSmooth (S.metric t1) (tau + t2 - t1) ≤ muSmooth (S.metric t2) tau := by
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   exact DifferentialGeometry.RicciFlow.Entropy.muSmooth_monotone_of_ricci_flow
     (I := I) (M := M) S hS hle hreg htau
@@ -160,26 +160,26 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.mu_compact_scale_lower [
 
 theorem strong_scalar_no_local_collapsing [I.Boundaryless] [ConnectedSpace M]
     [T2Space (TangentBundle I M)] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
-    {rho : ℝ} (hrho : 0 < rho) : StrongScalarNoLocalCollapsing S rho := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 3)
+    {rho : ℝ} (hrho : 0 < rho) : StrongScalarNoLocalCollapsing S (RealTimeInterval.closedOpen 0 T hT) rho := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   exact DifferentialGeometry.RicciFlow.Perelman.strongScalarNoLocalCollapsing_three
     hT S hS hdim hrho
 
 theorem spatial_no_local_collapsing [I.Boundaryless] [ConnectedSpace M]
     [T2Space (TangentBundle I M)] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
-    {rho : ℝ} (hrho : 0 < rho) : SpatialNoLocalCollapsing S rho := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 3)
+    {rho : ℝ} (hrho : 0 < rho) : SpatialNoLocalCollapsing S (RealTimeInterval.closedOpen 0 T hT) rho := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   exact DifferentialGeometry.RicciFlow.Perelman.spatialNoLocalCollapsing_three
     hT S hS hdim hrho
 
 omit [CompleteSpace E] in
 theorem parabolic_noncollapse_of_spatial {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {rho : ℝ}
-    (h : SpatialNoLocalCollapsing S rho) : ParabolicNoLocalCollapsing S rho :=
+    (S : SolutionFamily (I := I) (M := M)) {rho : ℝ}
+    (h : SpatialNoLocalCollapsing S D rho) : ParabolicNoLocalCollapsing S D rho :=
   parabolicNoLocalCollapsing_of_spatial h
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

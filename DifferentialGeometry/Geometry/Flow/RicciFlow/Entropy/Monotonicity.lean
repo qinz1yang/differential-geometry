@@ -154,13 +154,13 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
 
 theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) :
     ∃ rho : ℝ, 0 < rho ∧
       ∀ {s t theta : ℝ}, s ∈ Set.Icc a b → t ∈ Set.Icc a b → s ≤ t →
         t - s ≤ rho → 0 < theta →
-        muSmooth (S.base.metric s) (theta + t - s) ≤ muSmooth (S.base.metric t) theta := by
+        muSmooth (S.metric s) (theta + t - s) ≤ muSmooth (S.metric t) theta := by
   classical
   obtain ⟨rho0, hrho0, _hrho0one, hspan⟩ :=
     DifferentialGeometry.RicciFlow.Entropy.gallim_span (I := I) (M := M) S hS hab
@@ -177,13 +177,13 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     linarith [hs.1, hr_gap, this]
   refine le_iInf fun w => le_iInf fun hw => le_iInf fun hwpos => ?_
   let zeta : C^∞⟮I, M; ℝ⟯ := ⟨fun x => w.value x * w.value x, hw.mul hw⟩
-  let u0 : DifferentialGeometry.Integral.L2.SmoothCcTensor (S.family.metric t) 0 0 :=
-    DifferentialGeometry.Analysis.Sobolev.scalarCc (I := I) (M := M) (S.family.metric t) zeta
+  let u0 : DifferentialGeometry.Integral.L2.SmoothCcTensor (S.metric t) 0 0 :=
+    DifferentialGeometry.Analysis.Sobolev.scalarCc (I := I) (M := M) (S.metric t) zeta
   have hu0 : DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection = fun x => w.value x * w.value x := by
     funext x
     exact congrFun (DifferentialGeometry.Analysis.Sobolev.scalar0_scalarCc (I := I) (M := M)
-      (S.family.metric t) zeta) x
+      (S.metric t) zeta) x
   have hinit : ∀ x : M, 0 < DifferentialGeometry.Tensor0SBundle.TensorRSField.scalar0
       (n := (∞ : WithTop ℕ∞)) u0.toSection x := by
     intro x
@@ -197,13 +197,13 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       (DifferentialGeometry.RicciFlow.flowG (I := I) S) t
   let u : ℝ → M → ℝ := fun z x =>
     DifferentialGeometry.Analysis.Spectral.scalarSpecSum (I := I) (M := M)
-      (S.family.metric t) (fun i z => ulim z i) z x
-  have hGq : G.metric (t - s) = S.family.metric s := by
-    change S.family.metric (t - (t - s)) = S.family.metric s
+      (S.metric t) (fun i z => ulim z i) z x
+  have hGq : G.metric (t - s) = S.metric s := by
+    change S.metric (t - (t - s)) = S.metric s
     have hts : t - (t - s) = s := by ring
     rw [hts]
-  have hG0 : G.metric 0 = S.family.metric t := by
-    change S.family.metric (t - 0) = S.family.metric t
+  have hG0 : G.metric 0 = S.metric t := by
+    change S.metric (t - 0) = S.metric t
     rw [sub_zero]
   have hposPath : ∀ z ∈ Set.Icc (0 : ℝ) r, ∀ x : M, 0 < u z x := by
     simpa only [u] using
@@ -226,25 +226,25 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       DifferentialGeometry.RicciFlow.Entropy.galerkinLim_initial (I := I) (M := M) hlim
   have hvol0 : DifferentialGeometry.Integral.Measure.volumeMeasureFamily (I := I) (M := M) G 0
       = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric t) := by
+        (S.metric t) := by
     simp only [DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
       DifferentialGeometry.Integral.Measure.metricFamilyForMeasure,
       DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
-      hG0, SolutionOn.family_metric]
+      hG0]
   have hmass0 : (∫ x, u 0 x ∂(DifferentialGeometry.Integral.Measure.volumeMeasureFamily
       (I := I) (M := M) G 0)) = 1 := by
     rw [hvol0, hu0eval, hu0]
     simpa only [pow_two] using w.normalized
   have hvolq : DifferentialGeometry.Integral.Measure.volumeMeasureFamily (I := I) (M := M) G (t - s)
       = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric s) := by
+        (S.metric s) := by
     have hts : t - (t - s) = s := by ring
     simp only [DifferentialGeometry.Integral.Measure.volumeMeasureFamily,
       DifferentialGeometry.Integral.Measure.metricFamilyForMeasure,
       DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
-      hGq, SolutionOn.family_metric]
+      hGq]
   have hmassq : (∫ x, u (t - s) x ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-      (I := I) (M := M) (S.base.metric s))) = 1 := by
+      (I := I) (M := M) (S.metric s))) = 1 := by
     have hm := (hmassPath (t - s) hqIcc).trans hmass0
     rwa [hvolq] at hm
   have hsmoothq : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u (t - s)) := hpot.sliceSmooth (t - s) hqIcc
@@ -265,41 +265,41 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       rfl
   have hsqrtMemLp : MemLp (fun x => Real.sqrt (u (t - s) x)) 2
       (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric s)) := by
+        (S.metric s)) := by
     let : IsFiniteMeasure (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-        (I := I) (M := M) (S.base.metric s)) :=
-      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.base.metric s)
+        (I := I) (M := M) (S.metric s)) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.metric s)
     obtain ⟨B, hB⟩ := (isCompact_range hsqrtDiff.continuous.norm).bddAbove
     exact MemLp.of_bound hsqrtDiff.continuous.aestronglyMeasurable B
       (Filter.Eventually.of_forall fun x => hB ⟨x, rfl⟩)
-  have hgradMemLp : MemLp (fun x => Real.sqrt ((S.base.metric s).inner x
-      (DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
+  have hgradMemLp : MemLp (fun x => Real.sqrt ((S.metric s).inner x
+      (DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
         (fun y => Real.sqrt (u (t - s) y)) x)
-      (DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
+      (DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
         (fun y => Real.sqrt (u (t - s) y)) x))) 2
       (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric s)) := by
+        (S.metric s)) := by
     let : IsFiniteMeasure (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-        (I := I) (M := M) (S.base.metric s)) :=
-      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.base.metric s)
-    have hcont : Continuous (fun x => Real.sqrt ((S.base.metric s).inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
+        (I := I) (M := M) (S.metric s)) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) (S.metric s)
+    have hcont : Continuous (fun x => Real.sqrt ((S.metric s).inner x
+        (DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
           (fun y => Real.sqrt (u (t - s) y)) x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
+        (DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
           (fun y => Real.sqrt (u (t - s) y)) x))) := by
       have hinner := TangentBundle.continuous_g_inner_of_smooth_sections
-        (I := I) (M := M) (S.base.metric s)
-        (DifferentialGeometry.Geometry.Operator.gradG (I := I) (S.base.metric s)
+        (I := I) (M := M) (S.metric s)
+        (DifferentialGeometry.Geometry.Operator.gradG (I := I) (S.metric s)
           ⟨fun y => Real.sqrt (u (t - s) y), hsqrtDiff⟩)
-        (DifferentialGeometry.Geometry.Operator.gradG (I := I) (S.base.metric s)
+        (DifferentialGeometry.Geometry.Operator.gradG (I := I) (S.metric s)
           ⟨fun y => Real.sqrt (u (t - s) y), hsqrtDiff⟩)
       exact Real.continuous_sqrt.comp (hinner.congr (fun _ => rfl))
     obtain ⟨B, hB⟩ := (isCompact_range hcont.norm).bddAbove
     exact MemLp.of_bound hcont.aestronglyMeasurable B
       (Filter.Eventually.of_forall fun x => hB ⟨x, rfl⟩)
-  let ws : EntropyTest (S.base.metric s) :=
+  let ws : EntropyTest (S.metric s) :=
     { value := fun x => Real.sqrt (u (t - s) x)
-      gradient := fun x => DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
+      gradient := fun x => DifferentialGeometry.Geometry.Operator.gradFun (S.metric s)
         (fun y => Real.sqrt (u (t - s) y)) x
       value_memLp := hsqrtMemLp
       weak_gradient := hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hsqrtDiff
@@ -311,21 +311,21 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
           exact Real.sq_sqrt (hposq x).le
         rw [hsq_eq]
         exact hmassq }
-  have hscalarS : (fun x => metricScalarAt (I := I) (M := M) (S.base.metric s) x) =
+  have hscalarS : (fun x => metricScalarAt (I := I) (M := M) (S.metric s) x) =
       S.scalar s := by
     funext x
-    rw [SolutionOn.scalar_eq_metricTrace]
+    rw [SolutionFamily.scalar_apply]
     rfl
-  have hscalarT : (fun x => metricScalarAt (I := I) (M := M) (S.base.metric t) x) =
+  have hscalarT : (fun x => metricScalarAt (I := I) (M := M) (S.metric t) x) =
       S.scalar t := by
     funext x
-    rw [SolutionOn.scalar_eq_metricTrace]
+    rw [SolutionFamily.scalar_apply]
     rfl
   have hdensityq : (fun y => ws.value y * ws.value y) = u (t - s) := by
     funext y
     exact Real.mul_self_sqrt (hposq y).le
   have hu0fun : (fun x => DifferentialGeometry.Analysis.Spectral.scalarSpecSum (I := I) (M := M)
-      (S.family.metric t) (fun i r => ulim r i) 0 x) = (fun x => w.value x * w.value x) := by
+      (S.metric t) (fun i r => ulim r i) 0 x) = (fun x => w.value x * w.value x) := by
     have h : u 0 = (fun x => w.value x * w.value x) := by
       rw [hu0eval, hu0]
     exact h
@@ -343,47 +343,47 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       DifferentialGeometry.Integral.Measure.riemannianMeasureFamily,
       add_zero, sub_zero] using hW
   have htau : theta + t - s = theta + (t - s) := by ring
-  have hleft_eq : (entropyValue (S.base.metric s) (theta + t - s) ws : EReal) =
+  have hleft_eq : (entropyValue (S.metric s) (theta + t - s) ws : EReal) =
       (DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S s
         (theta + (t - s)) (u (t - s)) : EReal) := by
     rw [htau]
-    rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.base.metric s)
+    rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.metric s)
       (by linarith : (0 : ℝ) < theta + (t - s)) ws hsqrtDiff
       (fun x => Real.sqrt_pos.mpr (hposq x))]
     dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW]
     simp only [hdensityq, hscalarS,
-      DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun,
-      SolutionOn.family_metric]
+      DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun
+      ]
   have hright_eq : (DifferentialGeometry.RicciFlow.Entropy.flowW (I := I) (M := M) S t
         theta (fun x => w.value x * w.value x) : EReal) =
-      (entropyValue (S.base.metric t) theta w : EReal) := by
-    rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.base.metric t) htheta w hw hwpos]
+      (entropyValue (S.metric t) theta w : EReal) := by
+    rw [entropyValue_eq_wFunctional (I := I) (M := M) (S.metric t) htheta w hw hwpos]
     dsimp only [DifferentialGeometry.RicciFlow.Entropy.flowW]
-    simp only [hscalarT, DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun,
-      SolutionOn.family_metric]
-  have hmule : muSmooth (S.base.metric s) (theta + t - s) ≤
-      (entropyValue (S.base.metric s) (theta + t - s) ws : EReal) := by
+    simp only [hscalarT, DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun
+      ]
+  have hmule : muSmooth (S.metric s) (theta + t - s) ≤
+      (entropyValue (S.metric s) (theta + t - s) ws : EReal) := by
     unfold muSmooth
-    refine (iInf_le (f := fun w : EntropyTest (S.base.metric s) =>
+    refine (iInf_le (f := fun w : EntropyTest (S.metric s) =>
       ⨅ (_ : ContMDiff I 𝓘(ℝ, ℝ) ∞ w.value),
         ⨅ (_ : ∀ x, 0 < w.value x),
-          (entropyValue (S.base.metric s) (theta + t - s) w : EReal)) ws).trans ?_
+          (entropyValue (S.metric s) (theta + t - s) w : EReal)) ws).trans ?_
     refine (iInf_le (f := fun _ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ws.value =>
       ⨅ (_ : ∀ x, 0 < ws.value x),
-        (entropyValue (S.base.metric s) (theta + t - s) ws : EReal)) hsqrtDiff).trans ?_
+        (entropyValue (S.metric s) (theta + t - s) ws : EReal)) hsqrtDiff).trans ?_
     exact iInf_le (f := fun _ : ∀ x, 0 < ws.value x =>
-      (entropyValue (S.base.metric s) (theta + t - s) ws : EReal))
+      (entropyValue (S.metric s) (theta + t - s) ws : EReal))
       (fun x => Real.sqrt_pos.mpr (hposq x))
   exact hmule.trans (hleft_eq.trans_le
     ((EReal.coe_le_coe hWflow).trans_eq hright_eq))
 
 private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) {t1 t2 tau : ℝ}
     (h1 : t1 ∈ Set.Icc a b) (h2 : t2 ∈ Set.Icc a b) (hle : t1 ≤ t2) (htau : 0 < tau) :
-    muSmooth (S.base.metric t1) (tau + t2 - t1) ≤ muSmooth (S.base.metric t2) tau := by
+    muSmooth (S.metric t1) (tau + t2 - t1) ≤ muSmooth (S.metric t2) tau := by
   classical
   obtain ⟨rho, hrho, hstepL⟩ := exists_muSmooth_step (I := I) (M := M) S hS ha₀a hab
   let delta : ℝ := rho / 2
@@ -392,7 +392,7 @@ private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [
     dsimp only [delta]
     linarith
   let Good : ℝ → Prop := fun t => ∀ theta : ℝ, 0 < theta →
-    muSmooth (S.base.metric t1) (theta + t - t1) ≤ muSmooth (S.base.metric t) theta
+    muSmooth (S.metric t1) (theta + t - t1) ≤ muSmooth (S.metric t) theta
   have hbase : Good t1 := by
     intro theta htheta
     have h : theta + t1 - t1 = theta := by ring
@@ -443,10 +443,10 @@ private theorem exists_muSmooth_step_chain_aux [NeZero (Module.finrank ℝ E)] [
 
 theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t1 t2 tau : ℝ} (hle : t1 ≤ t2)
     (hreg : Set.Icc t1 t2 ⊆ D.regular) (htau : 0 < tau) :
-    muSmooth (S.base.metric t1) (tau + t2 - t1) ≤ muSmooth (S.base.metric t2) tau := by
+    muSmooth (S.metric t1) (tau + t2 - t1) ≤ muSmooth (S.metric t2) tau := by
   classical
   obtain ⟨l1, u1, ht1in, hsl1⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp
@@ -467,11 +467,11 @@ theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Bound
 
 theorem exists_muSmooth_step_chain [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (ha₀a : a₀ < a)
     (hab : Set.Icc a₀ b ⊆ D.regular) {t1 t2 tau : ℝ}
     (h1 : t1 ∈ Set.Icc a b) (h2 : t2 ∈ Set.Icc a b) (hle : t1 ≤ t2) (htau : 0 < tau) :
-    muSmooth (S.base.metric t1) (tau + t2 - t1) ≤ muSmooth (S.base.metric t2) tau :=
+    muSmooth (S.metric t1) (tau + t2 - t1) ≤ muSmooth (S.metric t2) tau :=
   muSmooth_monotone_of_ricci_flow (I := I) (M := M) S hS hle
     ((Set.Icc_subset_Icc (ha₀a.le.trans h1.1) h2.2).trans hab) htau
 end DifferentialGeometry.RicciFlow.Entropy

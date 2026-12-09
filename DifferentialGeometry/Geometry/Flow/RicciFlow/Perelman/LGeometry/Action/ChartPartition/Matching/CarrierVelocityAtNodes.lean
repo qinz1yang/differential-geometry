@@ -33,7 +33,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last (m + 2)) = b)
     (p : Fin (m + 2) → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -48,7 +48,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family (p k) (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) (p k) (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I (p k)).target))
     (hScalFd : ∀ k, ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p k) (S.scalar z.1)) z.2)
@@ -104,9 +104,9 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
       have hr2 : r ≤ t k.succ - t k.castSucc := by
         simpa only [partitionIntervalLength] using hr.2
       linarith⟩
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hlocal1 : IsLocalMinOn
-      (lChartAction S T (t j.castSucc) (p j))
+      (lChartAction S D T (t j.castSucc) (p j))
       (sameTimeEnds (u j)) (u j) :=
     lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier (I := I) S hS.smoothMetric hSc T a b t htmono ht0 htlast
       p gamma hgamma u hsrc hrep (fun s hs => hU (htime s hs)) hmin j hpos1
@@ -299,8 +299,8 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
         (extChartAt I (p i)).symm ((uh 1).toFun (partitionIntervalLength th 1)) →
       (extChartAt I (p i)).symm ((v 0).toFun (partitionIntervalLength th 0)) =
         (extChartAt I (p i)).symm ((v 1).toFun 0) →
-      (∑ k : Fin 2, lChartAction S T (th k.castSucc) (p i) (uh k)) ≤
-        ∑ k : Fin 2, lChartAction S T (th k.castSucc) (p i) (v k) := by
+      (∑ k : Fin 2, lChartAction S D T (th k.castSucc) (p i) (uh k)) ≤
+        ∑ k : Fin 2, lChartAction S D T (th k.castSucc) (p i) (v k) := by
     intro v hvtar hv0 hv2 hvnode
     have hv0' : (extChartAt I (p i)).symm ((v 0).toFun 0) =
         gamma (t i.castSucc) := by
@@ -362,8 +362,8 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
       exact hvnode
     have hcast_act {x y : Real} (hxy : x = y) (s : Real) (p0 : M)
         (w : timeH1 E x) :
-        lChartAction S T s p0 (hxy ▸ w : timeH1 E y) =
-          lChartAction S T s p0 w := by
+        lChartAction S D T s p0 (hxy ▸ w : timeH1 E y) =
+          lChartAction S D T s p0 w := by
       subst y
       rfl
     have hcmp := lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier (I := I) S hS.smoothMetric hSc T a b t htmono
@@ -379,26 +379,26 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
       (by simpa only [i] using hv0t)
       (by simpa only [i, j] using hv2t)
       (by simpa only [i, j] using hvnodet)
-    have hv0act : lChartAction S T (t i.castSucc) (p i) v0t =
-        lChartAction S T (t i.castSucc) (p i) (v 0) :=
+    have hv0act : lChartAction S D T (t i.castSucc) (p i) v0t =
+        lChartAction S D T (t i.castSucc) (p i) (v 0) :=
       hcast_act hthLen0 (t i.castSucc) (p i) (v 0)
-    have hv1act : lChartAction S T (t j.castSucc) (p i) v1t =
-        lChartAction S T (t j.castSucc) (p i) (v 1) :=
+    have hv1act : lChartAction S D T (t j.castSucc) (p i) v1t =
+        lChartAction S D T (t j.castSucc) (p i) (v 1) :=
       hcast_act hthLen1 (t j.castSucc) (p i) (v 1)
     rw [Fin.sum_univ_two, Fin.sum_univ_two]
-    change lChartAction S T (t i.castSucc) (p i) (u i) +
-        lChartAction S T (t j.castSucc) (p i) uHead ≤
-      lChartAction S T (t i.castSucc) (p i) (v 0) +
-        lChartAction S T (t j.castSucc) (p i) (v 1)
+    change lChartAction S D T (t i.castSucc) (p i) (u i) +
+        lChartAction S D T (t j.castSucc) (p i) uHead ≤
+      lChartAction S D T (t i.castSucc) (p i) (v 0) +
+        lChartAction S D T (t j.castSucc) (p i) (v 1)
     rw [← hv0act, ← hv1act]
     simpa only [i, j] using hcmp
   have hmom := lChartAction_momentum_eq_of_pair_minimality_of_spatial_derivatives (I := I) S hS T th (p i) uh hthpos hU hthtime hthreg (hGramFd i) (hScalFd i)
     huhchart huhnode huhcmp
-  have hmom' : chartGramOp (I := I) S.family (p i)
+  have hmom' : chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, (u i).toFun (partitionIntervalLength t i))
         (derivWithin (u i).toFun
           (Icc (0 : Real) (partitionIntervalLength t i)) (partitionIntervalLength t i)) =
-      chartGramOp (I := I) S.family (p i)
+      chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, uHead.toFun 0)
         (derivWithin uHead.toFun
           (Icc (0 : Real) (c - t j.castSucc)) 0) := by
@@ -456,15 +456,15 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
         tangentCoordChange_comp (I := I) (w := p j) (x := p i)
           (y := p j) (z := gamma (t j.castSucc)) ⟨⟨hqSource, hpSource⟩, hqSource⟩
       _ = y := tangentCoordChange_self (I := I) hqSource
-  have hmomCoord : chartGramOp (I := I) S.family (p i)
+  have hmomCoord : chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc))) v₀ =
-      chartGramOp (I := I) S.family (p i)
+      chartGramOp (I := I) (S.family D) (p i)
         (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc))) vh := by
     simpa only [v₀, vh, hu0Node, huHead0] using hmom'
-  have hGram : chartGramOp (I := I) S.family (p j)
+  have hGram : chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
         (J v₀) =
-      chartGramOp (I := I) S.family (p j)
+      chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
         v₁ := by
     apply ext_inner_right Real
@@ -473,31 +473,31 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     have hzy : J z = y := hJrev y
     calc
       inner Real
-          (chartGramOp (I := I) S.family (p j)
+          (chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J v₀)) y =
         inner Real
-          (chartGramOp (I := I) S.family (p j)
+          (chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J v₀)) (J z) := by rw [hzy]
       _ = inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc)))
             v₀) z :=
-        (chartGramOp_change (I := I) S.family hpSource hqSource
+        (chartGramOp_change (I := I) (S.family D) hpSource hqSource
           (T - (t j.castSucc) ^ 2) v₀ z).symm
       _ = inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t j.castSucc) ^ 2, extChartAt I (p i) (gamma (t j.castSucc)))
             vh) z := by rw [hmomCoord]
       _ = inner Real
-          (chartGramOp (I := I) S.family (p j)
+          (chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             (J vh)) (J z) :=
-        chartGramOp_change (I := I) S.family hpSource hqSource
+        chartGramOp_change (I := I) (S.family D) hpSource hqSource
           (T - (t j.castSucc) ^ 2) vh z
       _ = inner Real
-          (chartGramOp (I := I) S.family (p j)
+          (chartGramOp (I := I) (S.family D) (p j)
             (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))
             v₁) y := by
         rw [← hzy, hheadDeriv']
@@ -512,7 +512,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
     rw [(isOpen_extChartAt_target (I := I) (p j)).interior_eq]
     exact (extChartAt I (p j)).map_source hqSource
   have hunit : IsUnit
-      (chartGramOp (I := I) S.family (p j)
+      (chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))) :=
     chartGramOp_unit (I := I) hS.smoothMetric
       (J := {T - (t j.castSucc) ^ 2})
@@ -520,7 +520,7 @@ theorem lRegularizedAction_minimizer_velocity_eq_at_partition_nodes_of_spatial_d
       (p j) (K := {extChartAt I (p j) (gamma (t j.castSucc))})
       (by simpa only [singleton_subset_iff] using htarget) _ (by simp)
   have hinj : Function.Injective
-      (chartGramOp (I := I) S.family (p j)
+      (chartGramOp (I := I) (S.family D) (p j)
         (T - (t j.castSucc) ^ 2, extChartAt I (p j) (gamma (t j.castSucc)))) :=
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
   simpa only [i, j, J, v₀, v₁] using hinj hGram

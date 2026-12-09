@@ -30,27 +30,27 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lMinVec_lim_of_bdd
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     {Z : ℕ → TangentSpace I x}
     {Z₀ : TangentSpace I x} {tau : ℝ}
-    (hmin : ∀ n, (Z n, tau) ∈ lMinDomain S T x)
+    (hmin : ∀ n, (Z n, tau) ∈ lMinDomain S D T x)
     (hZ : Tendsto Z atTop (𝓝 Z₀))
-    (hdom : (Z₀, tau) ∈ lExpPosDom S T x)
+    (hdom : (Z₀, tau) ∈ lExpPosDom S D T x)
     (hbdd : ∀ y : M,
       BddBelow {r : ℝ | ∃ alpha : ℝ → M,
         ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
           alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
           lRegularizedAction S T alpha 0 (Real.sqrt tau) = r}) :
-    (Z₀, tau) ∈ lMinDomain S T x := by
+    (Z₀, tau) ∈ lMinDomain S D T x := by
   classical
   obtain ⟨htau, _htau0, hbDom⟩ :=
     (mem_lExpPosDom S T x Z₀ tau).1 hdom
   let b : ℝ := Real.sqrt tau
-  let gamma : ℝ → M := lRegularizedCurve S T x Z₀
-  let y : M := lExp S T x Z₀ tau
-  let q : ℕ → M := fun n ↦ lExp S T x (Z n) tau
+  let gamma : ℝ → M := lRegularizedCurve S D T x Z₀
+  let y : M := lExp S D T x Z₀ tau
+  let q : ℕ → M := fun n ↦ lExp S D T x (Z n) tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hb2 : b ^ 2 = tau := Real.sq_sqrt htau.le
   have hreg : ∀ s ∈ Icc (0 : ℝ) b,
@@ -58,37 +58,37 @@ theorem lMinVec_lim_of_bdd
     intro s hs
     exact lExpPosDom_regularity S T x Z₀ hdom hs
   have hExpAt : ContinuousAt
-      (fun p : E × ℝ ↦ lExp S T x p.1 p.2) (Z₀, tau) :=
+      (fun p : E × ℝ ↦ lExp S D T x p.1 p.2) (Z₀, tau) :=
     ((lExp_smoothOn S hS T x) (Z₀, tau) hdom).continuousWithinAt.continuousAt
       ((lExpPosDom_open S hS T x).mem_nhds hdom)
   have hq : Tendsto q atTop (𝓝 y) := by
     exact hExpAt.tendsto.comp
       (hZ.prodMk_nhds tendsto_const_nhds)
   have hactLim : Tendsto
-      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b)
+      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b)
       atTop (𝓝 (lRegularizedAction S T gamma 0 b)) := by
     have hpair : Tendsto (fun n ↦ (Z n, b)) atTop (𝓝 (Z₀, b)) :=
       hZ.prodMk_nhds tendsto_const_nhds
     change Tendsto
       ((fun p : E × ℝ ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2) ∘
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2) ∘
           fun n ↦ (Z n, b)) atTop
-        (𝓝 (lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b))
+        (𝓝 (lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b))
     exact (continuousAt_lRegularizedAction_lRegularizedCurve
       (I := I) S hS T x hb hbDom).tendsto.comp hpair
   have hactEq (n : ℕ) :
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b =
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
         lCost S T x (q n) tau := by
     have hn := ((mem_lMinDomain S T x (Z n) tau).1 (hmin n)).2
     calc
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b =
-          lLength S T (squareRootReparametrization (lRegularizedCurve S T x (Z n))) 0 tau := by
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
+          lLength S T (squareRootReparametrization (lRegularizedCurve S D T x (Z n))) 0 tau := by
         simpa only [b] using
           (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T
-            (lRegularizedCurve S T x (Z n)) tau htau.le).symm
+            (lRegularizedCurve S D T x (Z n)) tau htau.le).symm
       _ = lCost S T x (q n) tau := by
-        rw [show squareRootReparametrization (lRegularizedCurve S T x (Z n)) =
-          (fun r ↦ lRegularizedCurve S T x (Z n) (Real.sqrt r)) by rfl]
+        rw [show squareRootReparametrization (lRegularizedCurve S D T x (Z n)) =
+          (fun r ↦ lRegularizedCurve S D T x (Z n) (Real.sqrt r)) by rfl]
         simpa only [lExp, q] using hn
   have hmin0 : ∀ delta : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 delta →
@@ -111,7 +111,7 @@ theorem lMinVec_lim_of_bdd
         ∀ᶠ n in atTop, lCost S T x (q n) tau < A := by
       simpa only [hb2] using hq.eventually hnear
     have hactEvent : ∀ᶠ n in atTop,
-        lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 b ≤ A := by
+        lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b ≤ A := by
       filter_upwards [hcostEvent] with n hn
       rw [hactEq n]
       exact hn.le
@@ -128,7 +128,7 @@ theorem lMinVec_lim_of_bdd
       exists_lRegularizedDomain_smoothClamp S T x Z₀ hb hbDom
     let z : E := Z₀
     let alpha : ℝ → M :=
-      fun s ↦ lRegularizedCurve S T x Z₀ (rho s)
+      fun s ↦ lRegularizedCurve S D T x Z₀ (rho s)
     have hrhoM : ContMDiff (modelWithCornersSelf ℝ ℝ)
         (modelWithCornersSelf ℝ ℝ) ∞ rho :=
       contMDiff_iff_contDiff.mpr hrho
@@ -141,11 +141,11 @@ theorem lMinVec_lim_of_bdd
         ContMDiff (modelWithCornersSelf ℝ ℝ) I ∞ alpha := by
       rw [← contMDiffOn_univ]
       change ContMDiffOn (modelWithCornersSelf ℝ ℝ) I ∞
-        ((fun p : E × ℝ ↦ lRegularizedCurve S T x p.1 p.2) ∘
+        ((fun p : E × ℝ ↦ lRegularizedCurve S D T x p.1 p.2) ∘
           fun s : ℝ ↦ (z, rho s)) univ
       exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
         (fun s _hs ↦ by
-          change rho s ∈ lRegularizedDomain S T x Z₀
+          change rho s ∈ lRegularizedDomain S D T x Z₀
           exact hrhoRange s)
     have halpha :
         ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha :=
@@ -156,8 +156,8 @@ theorem lMinVec_lim_of_bdd
       simpa only [id_eq] using hrhoId ⟨hb.le, le_rfl⟩
     refine ⟨lRegularizedAction S T alpha 0 b, alpha, halpha, ?_, ?_, rfl⟩
     · simp only [alpha, hrho0, lRegularizedCurve_zero]
-    · change lRegularizedCurve S T x Z₀ (rho b) =
-        lRegularizedCurve S T x Z₀ b
+    · change lRegularizedCurve S D T x Z₀ (rho b) =
+        lRegularizedCurve S D T x Z₀ b
       rw [hrhob]
   have hcostGe :
       lRegularizedAction S T gamma 0 b ≤ lRegularizedCostC1 S T 0 b x y := by
@@ -181,16 +181,16 @@ theorem lMinVec_lim_of_bdd
   apply (mem_lMinDomain S T x Z₀ tau).2
   refine ⟨hdom, ?_⟩
   calc
-    lLength S T (fun r : ℝ ↦ lExp S T x Z₀ r) 0 tau =
+    lLength S T (fun r : ℝ ↦ lExp S D T x Z₀ r) 0 tau =
         lRegularizedAction S T gamma 0 b := by
       change lLength S T (squareRootReparametrization gamma) 0 tau =
         lRegularizedAction S T gamma 0 (Real.sqrt tau)
       exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gamma tau htau.le
-    _ = lCost S T x (lExp S T x Z₀ tau) tau := hcostEq
+    _ = lCost S T x (lExp S D T x Z₀ tau) tau := hcostEq
 
 theorem measurableSet_lMinDomain_slice_of_bdd
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (tau : ℝ)
     (hbdd : ∀ y : M,
       BddBelow {r : ℝ | ∃ alpha : ℝ → M,
@@ -198,14 +198,14 @@ theorem measurableSet_lMinDomain_slice_of_bdd
           alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
           lRegularizedAction S T alpha 0 (Real.sqrt tau) = r}) :
     @MeasurableSet E (borel E)
-      {Z : E | (Z, tau) ∈ lMinDomain S T x} := by
+      {Z : E | (Z, tau) ∈ lMinDomain S D T x} := by
   let : MeasurableSpace E := borel E
   let : BorelSpace E := ⟨rfl⟩
-  let U : Set E := {Z : E | (Z, tau) ∈ lExpPosDom S T x}
-  let A : Set U := {Z : U | ((Z : E), tau) ∈ lMinDomain S T x}
+  let U : Set E := {Z : E | (Z, tau) ∈ lExpPosDom S D T x}
+  let A : Set U := {Z : U | ((Z : E), tau) ∈ lMinDomain S D T x}
   have hU : IsOpen U := by
     change IsOpen
-      ((fun Z : E ↦ (Z, tau)) ⁻¹' lExpPosDom S T x)
+      ((fun Z : E ↦ (Z, tau)) ⁻¹' lExpPosDom S D T x)
     exact (lExpPosDom_open S hS T x).preimage
       (continuous_id.prodMk continuous_const)
   have hA : IsClosed A := by
@@ -214,19 +214,19 @@ theorem measurableSet_lMinDomain_slice_of_bdd
     have hZval : Tendsto (fun n ↦ (Z n : E)) atTop
         (𝓝 (Z₀ : E)) :=
       (continuous_subtype_val.tendsto Z₀).comp hZ
-    have hdom : ((Z₀ : E), tau) ∈ lExpPosDom S T x :=
+    have hdom : ((Z₀ : E), tau) ∈ lExpPosDom S D T x :=
       Z₀.property
     have hminVal :
-        ∀ n, ((Z n : E), tau) ∈ lMinDomain S T x := by
+        ∀ n, ((Z n : E), tau) ∈ lMinDomain S D T x := by
       intro n
       exact hmin n
-    change ((Z₀ : E), tau) ∈ lMinDomain S T x
+    change ((Z₀ : E), tau) ∈ lMinDomain S D T x
     exact lMinVec_lim_of_bdd (I := I) S hS T x
       (Z := fun n ↦ (Z n : E)) (Z₀ := (Z₀ : E))
       hminVal hZval hdom hbdd
   have himage :
       (Subtype.val : U → E) '' A =
-        {Z : E | (Z, tau) ∈ lMinDomain S T x} := by
+        {Z : E | (Z, tau) ∈ lMinDomain S D T x} := by
     ext Z
     constructor
     · rintro ⟨W, hW, rfl⟩
@@ -242,19 +242,19 @@ theorem measurableSet_lMinDomain_slice_of_bdd
       hA.measurableSet
 
 theorem measurableSet_lMinDomain_slice_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M)
     (hRm : ∀ tau : ℝ, 0 < tau →
       Icc (T - tau) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K) :
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K) :
     ∀ tau : ℝ, @MeasurableSet E (borel E)
-      {Z : E | (Z, tau) ∈ lMinDomain S T x} := by
+      {Z : E | (Z, tau) ∈ lMinDomain S D T x} := by
   intro tau
   classical
-  by_cases hexp : ∃ Z : E, (Z, tau) ∈ lExpPosDom S T x
+  by_cases hexp : ∃ Z : E, (Z, tau) ∈ lExpPosDom S D T x
   · obtain ⟨Z, hdom⟩ := hexp
     have htau : 0 < tau :=
       ((mem_lExpPosDom S T x Z tau).1 hdom).1
@@ -280,7 +280,7 @@ theorem measurableSet_lMinDomain_slice_of_rm
       (by simpa only [Real.sq_sqrt htau.le] using hK)
       x y
   · have hempty :
-        {Z : E | (Z, tau) ∈ lMinDomain S T x} = ∅ := by
+        {Z : E | (Z, tau) ∈ lMinDomain S D T x} = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro Z hZ
       exact hexp ⟨Z, ((mem_lMinDomain S T x Z tau).1 hZ).1⟩

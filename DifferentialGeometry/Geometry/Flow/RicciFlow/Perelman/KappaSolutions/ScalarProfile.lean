@@ -45,9 +45,9 @@ theorem scalar_profile_eq_of_shrinking_spherical_space_form_flow
   refine ⟨T, hT, ?_⟩
   intro t ht x
   have hscale : 0 < 4 * (T - t) := by nlinarith
-  have hm : F.S.base.metric t = scaleMetric (4 * (T - t)) hscale
+  have hm : F.S.metric t = scaleMetric (4 * (T - t)) hscale
       (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
-  change metricScalarAt (I := I) (F.S.base.metric t) x = _
+  change metricScalarAt (I := I) (F.S.metric t) x = _
   rw [hm, metricScalarAt_scaleMetric, metricScalar_cross, Dq.gQuot_scalar]
   norm_num
   field_simp

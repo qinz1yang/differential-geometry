@@ -22,7 +22,7 @@ variable {E H M : Type*}
 
 omit [I.Boundaryless] in
 private theorem action_interval_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T A B : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular) :
@@ -51,8 +51,8 @@ private theorem action_interval_bound
     intervalIntegral.norm_integral_le_of_norm_le_const hbound
 
 private theorem lCost_le_chart_ramp_bdd
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T b c : ℝ) (hc : 0 < c) (hcb : c < b)
     (x p : M) (alpha : ℝ → M)
     (halpha : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1
@@ -71,7 +71,7 @@ private theorem lCost_le_chart_ramp_bdd
       (Icc (0 : ℝ) (b - c)) (extChartAt I p).target) :
     lCost S T x ((extChartAt I p).symm z) (b ^ 2) ≤
       lRegularizedAction S T alpha 0 c +
-        lChartAction S T c p
+        lChartAction S D T c p
           (lChartRamp (extChartAt I p (alpha c)) z
             (sub_nonneg.mpr hcb.le)) := by
   let y₀ : E := extChartAt I p (alpha c)
@@ -122,7 +122,7 @@ private theorem lCost_le_chart_ramp_bdd
     intro s hs
     exact hreg s ⟨hc.le.trans hs.1, hs.2⟩
   have haction : lRegularizedAction S T beta c b =
-      lChartAction S T c p u := by
+      lChartAction S D T c p u := by
     exact lRampAct_eq (I := I) S hS T c b p
       (y := y₀) (z := z) hcb htar hregTail
   have hjoin := lCost_le_join_bdd (I := I) S hS T b
@@ -133,7 +133,7 @@ private theorem lCost_le_chart_ramp_bdd
   exact hjoin
 
 theorem lCost_lt_event_of_bdd
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T b : ℝ) (hb : 0 < b)
     (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (x y : M) (alpha : ℝ → M)
@@ -203,7 +203,7 @@ theorem lCost_lt_event_of_bdd
   have hclock : ∀ r ∈ Icc 0 (b - c), c + r ∈ Icc 0 b := by
     intro r hr
     constructor <;> linarith only [hc, hr.1, hr.2]
-  have hrampsmall : lChartAction S T c p
+  have hrampsmall : lChartAction S D T c p
       (lChartRamp (e (alpha c)) (e z) (sub_nonneg.mpr hcb.le)) ≤
       ((Cg / 2) * (V + 1) ^ 2 + Cs) * d := by
     have h := hramp (sub_pos.mpr hcb) hclock hrange
@@ -237,18 +237,18 @@ theorem lCost_lt_event_of_bdd
     nlinarith only [h, hd]
   calc
     lCost S T x z (b ^ 2) ≤ lRegularizedAction S T alpha 0 c +
-        lChartAction S T c p (lChartRamp (e (alpha c)) (e z) (sub_nonneg.mpr hcb.le)) := hjoin
+        lChartAction S D T c p (lChartRamp (e (alpha c)) (e z) (sub_nonneg.mpr hcb.le)) := hjoin
     _ ≤ (lRegularizedAction S T alpha 0 b + Ca * d) +
         ((Cg / 2) * (V + 1) ^ 2 + Cs) * d := add_le_add hhead hrampsmall
     _ = lRegularizedAction S T alpha 0 b + C * d := by dsimp only [C]; ring
     _ < A := by linarith only [hsmall]
 
 theorem lCost_lt_event_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K)
     (x y : M) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)
     (hstart : alpha 0 = x) (hend : alpha (Real.sqrt tau) = y)
@@ -268,7 +268,7 @@ theorem lCost_lt_event_of_rm
   have hregSq : Icc (T - b ^ 2) T ⊆ D.regular := by
     simpa only [hb2] using hreg
   have hRmSq : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K := by
     simpa only [hb2] using hRm
   have h := lCost_lt_event_of_bdd S hS T b hb hclock x y alpha halpha hstart hend
     (fun z => lRegularizedCosts_bdd_rm S hS K T 0 b (by norm_num) hb.le hregSq hRmSq x z) A hA

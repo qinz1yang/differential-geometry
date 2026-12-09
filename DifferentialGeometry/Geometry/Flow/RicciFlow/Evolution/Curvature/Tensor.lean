@@ -26,9 +26,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [I.Boundaryless] in
 private theorem curvatureQuadraticCombination_coord
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M) (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
-    curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x
+    curvatureQuadraticCombination (S.metric t) (S.rm04 t) x
         (fun q => coordBasisAt (I := I) x (m q)) =
       bComp (coordInv S x t x) (rmComp S x t x) (m 0) (m 1) (m 2) (m 3) -
         bComp (coordInv S x t x) (rmComp S x t x) (m 0) (m 1) (m 3) (m 2) +
@@ -39,13 +39,13 @@ private theorem curvatureQuadraticCombination_coord
   have hbasis : basis = coordinateFrameAtToBasis (I := I) x := by
     ext i
     simp [basis]
-  have hinv : MetricInverseInBasis (I := I) (S.family.metric t) x basis gInv := by
+  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv := by
     rw [hbasis]
     exact coordInvReal S x t
   have hRm (i j k l : CoordinateIdx (𝕜 := ℝ) E) :
-      component0S (I := I) basis (S.base.rm04 t x) ![i, j, k, l] =
+      component0S (I := I) basis (S.rm04 t x) ![i, j, k, l] =
         rmComp S x t x i j k l := by
-    change S.base.rm04 t x _ = S.base.rm04 t x _
+    change S.rm04 t x _ = S.rm04 t x _
     congr 1
     funext q
     fin_cases q <;> simp [basis, coordBasisAt_coe, vec4]
@@ -61,15 +61,15 @@ private theorem curvatureQuadraticCombination_coord
     refine Finset.sum_congr rfl fun q _ => ?_
     ring
   have hcomp := curvatureQuadraticCombination_component
-    (S.family.metric t) basis gInv hinv (S.base.rm04 t) m
+    (S.metric t) basis gInv hinv (S.rm04 t) m
   simp only [hRm] at hcomp
   rw [← hB, ← hB, ← hB, ← hB] at hcomp
   exact hcomp
 
 private theorem ricciDrift04_coord
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M) (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
-    ricciDrift (S.family.metric t) x
+    ricciDrift (S.metric t) x
         (fun q => coordBasisAt (I := I) x (m q)) =
       rmDrift (ricciOneUpCompInFrame S (coordInv S x)
         (coordinateFrameAt (I := I) x) t x) (rmComp S x t x)
@@ -79,34 +79,33 @@ private theorem ricciDrift04_coord
   have hbasis : basis = coordinateFrameAtToBasis (I := I) x := by
     ext i
     simp [basis]
-  have hinv : MetricInverseInBasis (I := I) (S.family.metric t) x basis gInv := by
+  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv := by
     rw [hbasis]
     exact coordInvReal S x t
   have hv : vec4 (I := I) (basis (m 0)) (basis (m 1)) (basis (m 2)) (basis (m 3)) =
       fun q => coordBasisAt (I := I) x (m q) := by
     funext q
     fin_cases q <;> rfl
-  have hc := ricciDrift_comp (S.family.metric t) basis gInv hinv
+  have hc := ricciDrift_comp (S.metric t) basis gInv hinv
     (m 0) (m 1) (m 2) (m 3)
   rw [hv] at hc
-  change ricciDrift (S.family.metric t) x _ = _ at hc
+  change ricciDrift (S.metric t) x _ = _ at hc
   rw [hc]
-  simp only [rmDrift, ricciOneUpCompInFrame, ricciCompInFrame, SolutionOn.ricciAt,
-    SolutionFamily.ricciAt, rmComp, SolutionFamily.rm04, metricRm04_apply,
-    basis, gInv, coordBasisAt_coe, SolutionOn.family_metric]
+  simp only [rmDrift, ricciOneUpCompInFrame, ricciCompInFrame, SolutionFamily.ricciAt, rmComp, SolutionFamily.rm04, metricRm04_apply,
+    basis, gInv, coordBasisAt_coe]
 
 theorem riemann_tensor_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M) :
-    HasDerivAt (fun s => S.base.rm04 s x)
-      (roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
-        (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-        ricciDrift (S.family.metric t) x) (t : ℝ) := by
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M) :
+    HasDerivAt (fun s => S.rm04 s x)
+      (roughLap0SField (S.metric t) (S.rm04 t) x -
+        (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
+        ricciDrift (S.metric t) x) (t : ℝ) := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
-  let rhs := roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
-    (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-    ricciDrift (S.family.metric t) x
-  have h : HasDerivAt (fun s => e (S.base.rm04 s x)) (e rhs) (t : ℝ) := by
+  let rhs := roughLap0SField (S.metric t) (S.rm04 t) x -
+    (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
+    ricciDrift (S.metric t) x
+  have h : HasDerivAt (fun s => e (S.rm04 s x)) (e rhs) (t : ℝ) := by
     apply ContinuousMultilinearMap.hasDerivAt_of_basis_eval (coordBasisAt (I := I) x)
     intro m
     have hcoord := riemann_hasDerivAt_three_quadratic_of_solution S hS x t m
@@ -130,31 +129,31 @@ theorem riemann_tensor_hasDerivAt_of_solution
     rw [hlap]
     ring
   have h' := e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt (t : ℝ) h
-  change HasDerivAt (fun s => S.base.rm04 s x) rhs (t : ℝ) at h'
+  change HasDerivAt (fun s => S.rm04 s x) rhs (t : ℝ) at h'
   exact h'
 
 theorem riemann_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     (v : Fin 4 → TangentSpace I x) :
-    HasDerivAt (fun s => S.base.rm04 s x v)
-      (roughLap0SField (S.family.metric t) (S.base.rm04 t) x v -
-        2 * curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x v -
-        ricciDrift (S.family.metric t) x v) (t : ℝ) := by
+    HasDerivAt (fun s => S.rm04 s x v)
+      (roughLap0SField (S.metric t) (S.rm04 t) x v -
+        2 * curvatureQuadraticCombination (S.metric t) (S.rm04 t) x v -
+        ricciDrift (S.metric t) x v) (t : ℝ) := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ v
   have h := (ev.comp e.toContinuousLinearMap).hasFDerivAt.comp_hasDerivAt
     (t : ℝ) (riemann_tensor_hasDerivAt_of_solution S hS t x)
-  change HasDerivAt (fun s => S.base.rm04 s x v)
-    ((roughLap0SField (S.family.metric t) (S.base.rm04 t) x -
-      (2 : ℝ) • curvatureQuadraticCombination (S.family.metric t) (S.base.rm04 t) x -
-      ricciDrift (S.family.metric t) x) v) (t : ℝ) at h
+  change HasDerivAt (fun s => S.rm04 s x v)
+    ((roughLap0SField (S.metric t) (S.rm04 t) x -
+      (2 : ℝ) • curvatureQuadraticCombination (S.metric t) (S.rm04 t) x -
+      ricciDrift (S.metric t) x) v) (t : ℝ) at h
   simpa only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using h
 
 theorem riemann_differentiableAt_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M) :
-    DifferentiableAt ℝ (fun s => S.base.rm04 s x) (t : ℝ) :=
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M) :
+    DifferentiableAt ℝ (fun s => S.rm04 s x) (t : ℝ) :=
   (riemann_tensor_hasDerivAt_of_solution S hS t x).differentiableAt
 
 end DifferentialGeometry.RicciFlow

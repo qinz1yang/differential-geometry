@@ -23,18 +23,18 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     ∃ eps₀ : Real, 0 < eps₀ ∧
-      ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-        IsSolutionOn (I := I) S →
+      ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+        IsSolutionOn (I := I) S D →
         ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
           B.IsRmControlled →
           Set.Ioo ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
-          RiemannianMetricComplete (I := I) (S.base.metric (time : Real)) →
+          RiemannianMetricComplete (I := I) (S.metric (time : Real)) →
           ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
             let K : Set M := {y | riemannianEDistOf (I := I)
-              (S.base.metric (time : Real)) B.center y ≤
+              (S.metric (time : Real)) B.center y ≤
                 ENNReal.ofReal (B.radius / 32)}
             riemannianVolumeMeasure (I := I) (M := M)
-                (S.base.metric ((time : Real) - eps * B.radius ^ 2)) K ≤
+                (S.metric ((time : Real) - eps * B.radius ^ 2)) K ≤
               ENNReal.ofReal
                   (Real.sqrt (Q ^ Module.finrank Real E)) *
                 B.volume := by
@@ -44,10 +44,10 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
     intro D S hS time B hB hreg hcomplete eps heps heps₀
     dsimp only
     let K : Set M := {y | riemannianEDistOf (I := I)
-      (S.base.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
+      (S.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
     have hmeasure := volumeMeasure_le (I := I) (M := M)
-      (S.base.metric (time : Real))
-      (S.base.metric ((time : Real) - eps * B.radius ^ 2))
+      (S.metric (time : Real))
+      (S.metric ((time : Real) - eps * B.radius ^ 2))
       (Q := Q) (zero_lt_one.trans hQ) (fun x v => by
         have hv : v = (0 : TangentSpace I x) := by
           apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
@@ -56,19 +56,19 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
         simp)
     have hKB : K ⊆ B.set := by
       intro x hx
-      change riemannianEDistOf (S.base.metric (time : Real)) B.center x <
+      change riemannianEDistOf (S.metric (time : Real)) B.center x <
         ENNReal.ofReal B.radius
-      have hx' : riemannianEDistOf (S.base.metric (time : Real)) B.center x ≤
+      have hx' : riemannianEDistOf (S.metric (time : Real)) B.center x ≤
           ENNReal.ofReal (B.radius / 32) := by
         simpa only [K, Set.mem_ofPred_eq] using hx
       exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by
         nlinarith only [B.radius_pos]))
     calc
       _ ≤ (ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) •
-          riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : Real))) K :=
+          riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : Real))) K :=
         hmeasure K
       _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) *
-          riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : Real)) K := by
+          riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : Real)) K := by
         rw [smul_apply, smul_eq_mul]
       _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) * B.volume :=
         mul_le_mul_right (measure_mono hKB) _
@@ -86,7 +86,7 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
   intro D S hS time B hB hreg hcomplete eps heps heps₀
   dsimp only
   let K : Set M := {y | riemannianEDistOf (I := I)
-    (S.base.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
+    (S.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
   have hKcompact : IsCompact K := by
     simpa only [K] using
       RiemannianMetricComplete.closedEBall_isCompact
@@ -110,10 +110,10 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
         Real.exp_le_exp.mpr harg
       _ = Q := Real.exp_log (zero_lt_one.trans hQ)
   have hcomp : ∀ x ∈ K, ∀ v : TangentSpace I x,
-      (S.base.metric ((time : Real) - eps * B.radius ^ 2)).inner x v v ≤
-        Q * (S.base.metric (time : Real)).inner x v v := by
+      (S.metric ((time : Real) - eps * B.radius ^ 2)).inner x v v ≤
+        Q * (S.metric (time : Real)).inner x v v := by
     intro x hx v
-    have hx' : riemannianEDistOf (I := I) (S.base.metric (time : Real))
+    have hx' : riemannianEDistOf (I := I) (S.metric (time : Real))
         B.center x ≤ ENNReal.ofReal (B.radius / 32) := by
       simpa only [K, Set.mem_ofPred_eq] using hx
     exact (hmetric' x hx' v).2.trans
@@ -122,32 +122,32 @@ theorem exists_pos_volume_le_on_terminal_ball {Q : Real} (hQ : 1 < Q) :
           by_cases hv : v = 0
           · subst v
             simp
-          · exact ((S.base.metric (time : Real)).pos x v hv).le))
+          · exact ((S.metric (time : Real)).pos x v hv).le))
   have hmeasure := volumeMeasure_restrict_le (I := I) (M := M)
-    (S.base.metric (time : Real))
-    (S.base.metric ((time : Real) - eps * B.radius ^ 2))
+    (S.metric (time : Real))
+    (S.metric ((time : Real) - eps * B.radius ^ 2))
     (Q := Q) (zero_lt_one.trans hQ) hKmeas hcomp
   have hKmeasure := Measure.le_iff.mp hmeasure K hKmeas
   rw [Measure.restrict_apply hKmeas, smul_apply,
     Measure.restrict_apply hKmeas, smul_eq_mul, inter_self] at hKmeasure
   have hKB : K ⊆ B.set := by
     intro x hx
-    change riemannianEDistOf (I := I) (S.base.metric (time : Real))
+    change riemannianEDistOf (I := I) (S.metric (time : Real))
       B.center x < ENNReal.ofReal B.radius
-    have hx' : riemannianEDistOf (I := I) (S.base.metric (time : Real))
+    have hx' : riemannianEDistOf (I := I) (S.metric (time : Real))
         B.center x ≤ ENNReal.ofReal (B.radius / 32) := by
       simpa only [K, Set.mem_ofPred_eq] using hx
     exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by
       nlinarith only [B.radius_pos]))
   calc
     riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric ((time : Real) - eps * B.radius ^ 2)) K ≤
+        (S.metric ((time : Real) - eps * B.radius ^ 2)) K ≤
       ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) *
         riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : Real)) K := hKmeasure
+          (S.metric (time : Real)) K := hKmeasure
     _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank Real E)) *
         riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : Real)) B.set := by
+          (S.metric (time : Real)) B.set := by
       simpa only [mul_comm] using
         mul_le_mul_right (measure_mono hKB)
           (ENNReal.ofReal

@@ -32,7 +32,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.riemannOp_norm_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -57,50 +57,50 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.riemannOp_norm_le
 omit [SigmaCompactSpace M] in
 private theorem windowed_metric_inner_sub_le
     {delta kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    (W : WindowedModelWitness delta kappa S D x t)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth delta) 0)
     {y : sourceOpen W.embedding}
-    (hy : (y : W.model.M) ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+    (hy : (y : W.model.M) ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta)) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     |(witnessPullbackMetric W.embedding (rescaledMetric S t (S.scalar t x) W.scalar_pos) s).inner
-        y v w - (witnessModelMetric W.embedding W.model.S.base.metric s).inner y v w| ≤
-      delta * Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) v v) *
-        Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) w w) := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (W.model.S.base.metric s) (y : W.model.M)
-  have h := abs_apply_le_sqrt_normSq0S (W.model.S.base.metric s) (y : W.model.M) 2
+        y v w - (witnessModelMetric W.embedding W.model.S.metric s).inner y v w| ≤
+      delta * Real.sqrt ((W.model.S.metric s).inner (y : W.model.M) v v) *
+        Real.sqrt ((W.model.S.metric s).inner (y : W.model.M) w w) := by
+  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (W.model.S.metric s) (y : W.model.M)
+  have h := abs_apply_le_sqrt_normSq0S (W.model.S.metric s) (y : W.model.M) 2
     basis hON (W.comparison.jet 0 s (y : W.model.M))
     (vec2 (I := Topology.Manifold.ThreeSpaceModel) (x := (y : W.model.M)) v w)
-  have hjet : Real.sqrt (normSq0S (W.model.S.base.metric s) (y : W.model.M) 2
+  have hjet : Real.sqrt (normSq0S (W.model.S.metric s) (y : W.model.M) 2
       (W.comparison.jet 0 s (y : W.model.M))) ≤ delta :=
     W.comparison.close 0 0 (by omega) s hs (y : W.model.M) hy
-  have hprod : (∏ i : Fin 2, Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M)
+  have hprod : (∏ i : Fin 2, Real.sqrt ((W.model.S.metric s).inner (y : W.model.M)
       (vec2 (I := Topology.Manifold.ThreeSpaceModel) (x := (y : W.model.M)) v w i)
       (vec2 (I := Topology.Manifold.ThreeSpaceModel) (x := (y : W.model.M)) v w i))) =
-      Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) v v) *
-        Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) w w) := by
+      Real.sqrt ((W.model.S.metric s).inner (y : W.model.M) v v) *
+        Real.sqrt ((W.model.S.metric s).inner (y : W.model.M) w w) := by
     rw [Fin.prod_univ_two]
     rfl
   rw [hprod, W.comparison.jet_zero, W.comparison.pullback_eq s (y : W.model.M) hy] at h
   rw [witnessPullbackMetric, openPullbackMetric_inner]
   exact h.trans (by
     simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hjet
-      (mul_nonneg (Real.sqrt_nonneg ((W.model.S.base.metric s).inner (y : W.model.M) v v))
-        (Real.sqrt_nonneg ((W.model.S.base.metric s).inner (y : W.model.M) w w))))
+      (mul_nonneg (Real.sqrt_nonneg ((W.model.S.metric s).inner (y : W.model.M) v v))
+        (Real.sqrt_nonneg ((W.model.S.metric s).inner (y : W.model.M) w w))))
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
-    (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
+    (hsec : SecLower (W.model.S.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : (1 + delta) * witnessRiemannC delta + delta * C2 ≤ C2⁻¹ / 2) :
     SecLower (witnessPullbackMetric W.embedding
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) 0) ((8 * C2)⁻¹)
       (Subtype.val ⁻¹' K.domain.carrier) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   let F := W.embedding
-  let h := W.model.S.base.metric
+  let h := W.model.S.metric
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
   let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (sourceOpen F).isOpen)
@@ -199,12 +199,12 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
-    (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
+    (hsec : SecLower (W.model.S.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : (1 + delta) * witnessRiemannC delta + delta * C2 ≤ C2⁻¹ / 2) :
-    SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)
+    SecLower (S.metric t) ((8 * C2)⁻¹ * S.scalar t x)
       (W.embedding '' K.domain.carrier) := by
   let F := W.embedding
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
@@ -214,19 +214,19 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
   have hsource := W.canonical_domain_subset_source K hbuffer
   have htarget : SecLower (ghat 0) ((8 * C2)⁻¹) (F '' K.domain.carrier) :=
     secLower_image_of_openPullbackMetric F hsource (ghat 0) hpull
-  exact (secLower_scaleMetric_iff W.scalar_pos (S.base.metric t)
+  exact (secLower_scaleMetric_iff W.scalar_pos (S.metric t)
     (W.embedding '' K.domain.carrier)).mp (by simpa only [ghat, rescaledMetric,
       parabolicTime_zero, F] using htarget)
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain_of_small
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
-    (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
+    (hsec : SecLower (W.model.S.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : 2 * C2 * (25 + C2) * delta ≤ 1) :
-    SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)
+    SecLower (S.metric t) ((8 * C2)⁻¹ * S.scalar t x)
       (W.embedding '' K.domain.carrier) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   apply W.sectional_lower_bound_on_canonical_domain K hdelta hbuffer hsec

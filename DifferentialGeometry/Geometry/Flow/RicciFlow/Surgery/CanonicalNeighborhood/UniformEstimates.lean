@@ -57,7 +57,7 @@ def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : OrientedThreeStage.{u})
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -68,7 +68,7 @@ def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : OrientedThreeStage.{u})
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
         ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀
@@ -98,7 +98,7 @@ def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : OrientedThreeStage.{u
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) →
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -108,7 +108,7 @@ def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : OrientedThreeStage.{u
         ∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε
 
 theorem canonicalNeighborhoodsThroughSurgeryOfRecenter_of_strong
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
@@ -160,7 +160,7 @@ def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.M
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -171,14 +171,14 @@ def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.M
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
           (q : CutoffParameters),
           E.incoming = G ∧
@@ -287,7 +287,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t y →
@@ -297,7 +297,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
         ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀ := by
@@ -465,7 +465,7 @@ def CanonicalNeighborhoodsThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ :
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) →
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -475,7 +475,7 @@ def CanonicalNeighborhoodsThroughSurgery (P₀ : OrientedThreeStage.{u}) (g₀ :
         ∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε
 
 def UniformDebitSurgeryStep (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B : ℝ), 0 < B →
@@ -496,7 +496,7 @@ def UniformDebitSurgeryStep (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) →
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -506,11 +506,11 @@ def UniformDebitSurgeryStep (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
           (q : CutoffParameters),
           E.incoming = G ∧

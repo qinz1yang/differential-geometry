@@ -19,12 +19,12 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 theorem lapR_le_jet :
     ∃ c : ℝ, 0 < c ∧ ∀ (N : Type) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
       [IsManifold ThreeModel ∞ N] [T2Space N]
-      {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := N) D),
-      IsSolutionOn (I := ThreeModel) S →
+      {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := N)),
+      IsSolutionOn (I := ThreeModel) S D →
       ∀ (t : ℝ) (x : N), t ∈ D.carrier →
         |laplacianAt (I := ThreeModel) (flowG (I := ThreeModel) S) t (S.scalar t) x| ≤
           c * Real.sqrt (DifferentialGeometry.CheegerGromovCompactness.curvDerivNormSq
-            (I := ThreeModel) 2 (S.base.metric t) x) := by
+            (I := ThreeModel) 2 (S.metric t) x) := by
   refine ⟨(3 : ℝ) ^ 6, by positivity, ?_⟩
   intro N _ _ _ _ D S _ t x _
   have : IsManifold ThreeModel 1 N :=

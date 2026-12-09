@@ -58,8 +58,8 @@ theorem metricVariationEquationOn_of_pde
         ((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g t) x v w)
         (Set.Ici a) t) :
     MetricVariationEquationOn (I := I)
-      ({ base := { metric := g } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab)) := by
+      ({ metric := g } :
+        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
   intro t x X Y
   have ht : (t : ℝ) ∈ Set.Ioo a b := t.2
   have htmem : (t : ℝ) ∈ Set.Ico a b := Set.Ioo_subset_Ico_self ht
@@ -69,7 +69,7 @@ theorem metricVariationEquationOn_of_pde
     (hpde (t : ℝ) htmem x X Y).mono Set.Ico_subset_Ici_self
   simpa [MetricVariationEquationOn,
     DifferentialGeometry.RicciFlow.MetricConnectionFamilyVariationEquationOn,
-    SolutionOn.family, RicciAtFamily.toTensorField, SolutionOn.ricciAt,
+    SolutionFamily.family, RicciAtFamily.toTensorField, SolutionFamily.ricciAt,
     SolutionFamily.ricciAt,
     DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen,
     metricRicciAt_apply_eq_ricciTensor] using h
@@ -88,8 +88,8 @@ theorem solutionOn_of_joint [I.Boundaryless]
         ((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g t) x v w)
         (Set.Ici a) t) :
     IsSolutionOn (I := I)
-      ({ base := { metric := g } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab)) := by
+      ({ metric := g } :
+        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) := by
   have hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -113,20 +113,20 @@ theorem solutionOn_of_joint [I.Boundaryless]
       ricciNormSpace := ?_
       ricciNormGrad := ?_ }
   · intro t
-    simpa [SolutionOn.family, SolutionFamily.connection,
+    simpa [SolutionFamily.family, SolutionFamily.connection,
       DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
       using leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g (t : ℝ))
   · exact (DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint (I := I) g (Set.Ico a b) hjoint).congr
       (fun _ _ => rfl)
   · intro K t ht hK x
-    simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+    simpa [SolutionFamily.scalar] using
       (scalarTime_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint t
         (hK ht) x).mono hK
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
       (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
         (I := I) g (Set.Ico a b) hjoint).1
       (fun t _ x => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
       (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) g (Set.Ico a b) hjoint)
       (fun t _ x => ?_)
@@ -137,17 +137,16 @@ theorem solutionOn_of_joint [I.Boundaryless]
       (by simp) (x := x)
     refine h.congr_of_eventuallyEq ?_
     filter_upwards with y
-    simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
+    simp only [ricciNorm,
       SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
   · intro t ht x
     have hs : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (ricciNorm (I := I)
-          ({ base := { metric := g } } : SolutionOn (I := I) (M := M)
-            (RealTimeInterval.closedOpen a b hab)) (t : ℝ)) := by
+          ({ metric := g } : SolutionFamily (I := I) (M := M)) (t : ℝ)) := by
       refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
         (g (t : ℝ)) (metricRicci (I := I) (M := M) (g (t : ℝ)))).congr ?_
       intro y
-      simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
+      simp only [ricciNorm,
         SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
     exact gradientFun_mdiffAt (I := I) (g (t : ℝ)) hs x
 
@@ -155,9 +154,9 @@ omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem isSolutionOn_of_metric_extension
     {α omega b : ℝ} (hαb : α < b) (hαω : α < omega)
     (g_ext : ℝ → SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen α omega hαω))
-    (hS : IsSolutionOn (I := I) S)
-    (hagree : ∀ s : ℝ, s < omega → g_ext s = S.base.metric s)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen α omega hαω))
+    (hagree : ∀ s : ℝ, s < omega → g_ext s = S.metric s)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -173,16 +172,15 @@ theorem isSolutionOn_of_metric_extension
         ((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_ext t) x v w)
         (Set.Ici α) t) :
     IsSolutionOn (I := I)
-      ({ base := { metric := g_ext } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen α b hαb)) := by
+      ({ metric := g_ext } :
+        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen α b hαb) := by
   have hnormSmooth (t : ℝ) : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (ricciNorm (I := I)
-        ({ base := { metric := g_ext } } : SolutionOn (I := I) (M := M)
-          (RealTimeInterval.closedOpen α b hαb)) t) := by
+        ({ metric := g_ext } : SolutionFamily (I := I) (M := M)) t) := by
     refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
       (g_ext t) (metricRicci (I := I) (M := M) (g_ext t))).congr ?_
     intro y
-    simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
+    simp only [ricciNorm,
       SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
   refine
     { smoothMetric := ?_
@@ -205,7 +203,7 @@ theorem isSolutionOn_of_metric_extension
         (Set.Ico α omega ×ˢ (Set.univ : Set M)) := by
       refine hS.scalarCont.congr (fun q hq => ?_)
       change metricScalarAt (I := I) (g_ext q.1) q.2 =
-        metricScalarAt (I := I) (S.base.metric q.1) q.2
+        metricScalarAt (I := I) (S.metric q.1) q.2
       exact congrArg (fun g => metricScalarAt (I := I) g q.2) (hagree q.1 hq.1.2)
     have hglue : ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_ext q.1) q.2)
         (Set.Ico α b ×ˢ (Set.univ : Set M)) := by
@@ -237,10 +235,10 @@ theorem isSolutionOn_of_metric_extension
         refine (hS.scalarTime (K := Set.Ico α omega) (t := t) ⟨hα.le, hα ▸ hαω⟩
           subset_rfl x).congr (fun s hs => ?_) ?_
         · change metricScalarAt (I := I) (g_ext s) x =
-            metricScalarAt (I := I) (S.base.metric s) x
+            metricScalarAt (I := I) (S.metric s) x
           exact congrArg (fun g => metricScalarAt (I := I) g x) (hagree s hs.2)
         · change metricScalarAt (I := I) (g_ext t) x =
-            metricScalarAt (I := I) (S.base.metric t) x
+            metricScalarAt (I := I) (S.metric t) x
           exact congrArg (fun g => metricScalarAt (I := I) g x) (hagree t (hα ▸ hαω))
       · have hgerm : Set.Ioo α b =ᶠ[nhds t] Set.Ico α b := by
           filter_upwards [Ioi_mem_nhds hα] with s hs1
@@ -259,14 +257,14 @@ theorem isSolutionOn_of_metric_extension
           (Set.Ico α omega) (fun t x => metricRicciAt (I := I) (g_ext t) x) := by
       refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
         hS.ricciCont (fun t ht x => ?_)
-      have h : g_ext t = S.base.metric t := hagree t ht.2
-      simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt, h]
+      have h : g_ext t = S.metric t := hagree t ht.2
+      simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt, h]
     have hglued :=
       DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.of_union_closedOpen
         (I := I) (M := M) (a := α) (c := omega) (b := b) hαω hhalf hinterior
     refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
       hglued (fun t _ x => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
   · have hinterior :
         DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
           (Set.Ioo α b)
@@ -279,7 +277,7 @@ theorem isSolutionOn_of_metric_extension
             x) := by
       refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
         hS.rm04Cont (fun t ht x => ?_)
-      have h : g_ext t = S.base.metric t := hagree t ht.2
+      have h : g_ext t = S.metric t := hagree t ht.2
       simp only [SolutionFamily.rm04, metricRm04_apply, h]
     have hglued :=
       DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.of_union_closedOpen

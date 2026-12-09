@@ -102,18 +102,17 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
     (h : ∀ k, H.isTracedRegion t p (ρ k) (τ k) (K k)) :
     ∃ (a : ℕ → Icc (0 : ℝ) H.horizon) (hat : ∀ k, a k ≤ t), (∀ k, (a k).val = t.val - τ k) ∧
       ∃ (U : ℕ → Opens (H.stageAt t).Carrier)
-        (S : ∀ k, SolutionOn (I := ThreeModel) (M := U k)
-          (RealTimeInterval.closed (a k).val t.val (hat k))),
+        (S : ∀ k, SolutionFamily (I := ThreeModel) (M := U k)),
         (∀ k, (U k : Set (H.stageAt t).Carrier) =
           riemannianBallOf (H.stageMetric (H.activeStage t) t) p (ρ k)) ∧
-        (∀ k, IsSolutionOn (S k)) ∧
+        (∀ k, IsSolutionOn (S k) (RealTimeInterval.closed (a k).val t.val (hat k))) ∧
         (∀ k, ∀ v ∈ Icc (a k).val t.val, v ∈ H.stageDomain (H.activeStage t) →
-          (S k).base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
+          (S k).metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
         (∀ k, ∀ v ∈ Icc (a k).val t.val, ∀ x : U k,
-          normSq0S ((S k).base.metric v) x 4 ((S k).base.rm04 v x) ≤ K k ^ 2) ∧
+          normSq0S ((S k).metric v) x 4 ((S k).rm04 v x) ≤ K k ^ 2) ∧
         ∀ k l, ∀ v ∈ Icc (max (a k).val (a l).val) t.val,
-          ((S k).base.metric v).restrictOpenOfSubset (inf_le_left : U k ⊓ U l ≤ U k) =
-            ((S l).base.metric v).restrictOpenOfSubset (inf_le_right : U k ⊓ U l ≤ U l) := by
+          ((S k).metric v).restrictOpenOfSubset (inf_le_left : U k ⊓ U l ≤ U k) =
+            ((S l).metric v).restrictOpenOfSubset (inf_le_right : U k ⊓ U l ≤ U l) := by
   have hflows := fun k =>
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t p (h k)
   choose a hat ha U hU f hf _ hcross hlast S hS hmetric hRm hcurrent _ using hflows
@@ -128,35 +127,33 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
     (h : ∀ k, ∀ᶠ n in atTop, (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k)) :
     ∃ (a : ∀ (_ : ℕ) (n : ℕ), Icc (0 : ℝ) (H n).horizon) (hat : ∀ k n, a k n ≤ t n)
       (U : ∀ (_ : ℕ) (n : ℕ), Opens ((H n).stageAt (t n)).Carrier)
-      (S : ∀ k n, SolutionOn (I := ThreeModel) (M := U k n)
-        (RealTimeInterval.closed (a k n).val (t n).val (hat k n))),
+      (S : ∀ k n, SolutionFamily (I := ThreeModel) (M := U k n)),
       (∀ k, ∀ᶠ n in atTop, (a k n).val = (t n).val - τ k ∧
         (U k n : Set ((H n).stageAt (t n)).Carrier) =
           riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (p n) (ρ k) ∧
-        IsSolutionOn (S k n) ∧
+        IsSolutionOn (S k n) (RealTimeInterval.closed (a k n).val (t n).val (hat k n)) ∧
         (∀ v ∈ Icc (a k n).val (t n).val, v ∈ (H n).stageDomain ((H n).activeStage (t n)) →
-          (S k n).base.metric v =
+          (S k n).metric v =
             ((H n).stageMetric ((H n).activeStage (t n)) v).restrictOpen (U k n)) ∧
         (∀ v ∈ Icc (a k n).val (t n).val, ∀ x : U k n,
-          normSq0S ((S k n).base.metric v) x 4 ((S k n).base.rm04 v x) ≤ K k ^ 2)) ∧
+          normSq0S ((S k n).metric v) x 4 ((S k n).rm04 v x) ≤ K k ^ 2)) ∧
       ∀ k l, ∀ᶠ n in atTop, ∀ v ∈ Icc (max (a k n).val (a l n).val) (t n).val,
-        ((S k n).base.metric v).restrictOpenOfSubset (inf_le_left : U k n ⊓ U l n ≤ U k n) =
-          ((S l n).base.metric v).restrictOpenOfSubset
+        ((S k n).metric v).restrictOpenOfSubset (inf_le_left : U k n ⊓ U l n ≤ U k n) =
+          ((S l n).metric v).restrictOpenOfSubset
             (inf_le_right : U k n ⊓ U l n ≤ U l n) := by
   classical
   have key : ∀ (k n : ℕ), ∃ (a : Icc (0 : ℝ) (H n).horizon) (hat : a ≤ t n)
       (U : Opens ((H n).stageAt (t n)).Carrier)
-      (S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val (t n).val hat)),
+      (S : SolutionFamily (I := ThreeModel) (M := U)),
       (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k) →
         a.val = (t n).val - τ k ∧
         (U : Set ((H n).stageAt (t n)).Carrier) =
           riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (p n) (ρ k) ∧
-        IsSolutionOn S ∧
+        IsSolutionOn S (RealTimeInterval.closed a.val (t n).val hat) ∧
         (∀ v ∈ Icc a.val (t n).val, v ∈ (H n).stageDomain ((H n).activeStage (t n)) →
-          S.base.metric v = ((H n).stageMetric ((H n).activeStage (t n)) v).restrictOpen U) ∧
+          S.metric v = ((H n).stageMetric ((H n).activeStage (t n)) v).restrictOpen U) ∧
         (∀ v ∈ Icc a.val (t n).val, ∀ x : U,
-          normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K k ^ 2) ∧
+          normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K k ^ 2) ∧
         ∃ f : (j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n))) → U →
             ((H n).stage j.val).Carrier,
           ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
@@ -169,15 +166,15 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
               x.val) ∧
             (∀ j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)),
               ∀ v ∈ Icc a.val (t n).val, v ∈ (H n).stageDomain j.val →
-                S.base.metric v = localPullMetric ((H n).stageMetric j.val v) (f j) (hf j)) := by
+                S.metric v = localPullMetric ((H n).stageMetric j.val v) (f j) (hf j)) := by
     intro k n
     by_cases hP : (H n).isTracedRegion (t n) (p n) (ρ k) (τ k) (K k)
     · obtain ⟨a, hat, ha, U, hU, f, hf, -, hcross, hlast, S, hS, hmetric, hRm, hcurrent, -⟩ :=
         (H n).exists_common_flow_with_compact_neighborhood_of_isTracedRegion (t n) (p n) hP
       exact ⟨a, hat, U, S, fun _ => ⟨ha, hU, hS, hcurrent, hRm, f, hf, hcross, hlast, hmetric⟩⟩
     · exact ⟨t n, le_rfl, ⊤,
-        { base := { metric := fun _ =>
-            ((H n).stageMetric ((H n).activeStage (t n)) (t n)).restrictOpen ⊤ } },
+        { metric := fun _ =>
+            ((H n).stageMetric ((H n).activeStage (t n)) (t n)).restrictOpen ⊤ },
         fun hP' => absurd hP' hP⟩
   choose a hat U S hprop using key
   refine ⟨a, hat, U, S, fun k => ?_, fun k l => ?_⟩

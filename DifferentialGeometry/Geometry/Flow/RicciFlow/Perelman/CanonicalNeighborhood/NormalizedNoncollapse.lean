@@ -54,7 +54,7 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
       MetricNoncollapsed
         { (X.term i).atTime 0 with
           basepoint := p
-          metric := scaleMetric Q hQ ((X.term i).S.base.metric 0) }
+          metric := scaleMetric Q hQ ((X.term i).S.metric 0) }
         kappa' (Ioc 0 (Real.sqrt Q)) := by
   filter_upwards [hnc.2] with i hi
   intro Q hQ p
@@ -62,20 +62,20 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  let P := parabolicSolution (X.term i).S 0 Q hQ hzero
+  let P := parabolicSolution (X.term i).S 0 Q hQ
   have hPzero : (0 : ℝ) ∈ (parabolicInterval (X.interval i) 0 Q hzero).carrier := by
     change parabolicTime 0 Q 0 ∈ (X.interval i).carrier
     rwa [parabolicTime_zero]
-  have hmetric : P.base.metric 0 = scaleMetric Q hQ ((X.term i).S.base.metric 0) := by
-    change scaleMetric Q hQ ((X.term i).S.base.metric (parabolicTime 0 Q 0)) = _
+  have hmetric : P.metric 0 = scaleMetric Q hQ ((X.term i).S.metric 0) := by
+    change scaleMetric Q hQ ((X.term i).S.metric (parabolicTime 0 Q 0)) = _
     rw [parabolicTime_zero]
   intro y r hrs hr hcurv
   let B : FlowMetricBall P ⟨0, hPzero⟩ := ⟨y, r, hr⟩
   have hcontrol : B.IsSpatiallyRmControlled := by
     intro z hz
-    change r ^ 4 * Tensor0SBundle.normSq0S (P.base.metric 0) z 4
-      (metricRm04At (P.base.metric 0) z) ≤ 1
-    change riemannianEDistOf (P.base.metric 0) y z < ENNReal.ofReal r at hz
+    change r ^ 4 * Tensor0SBundle.normSq0S (P.metric 0) z 4
+      (metricRm04At (P.metric 0) z) ≤ 1
+    change riemannianEDistOf (P.metric 0) y z < ENNReal.ofReal r at hz
     rw [hmetric] at hz ⊢
     exact hcurv z hz
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
@@ -91,12 +91,12 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   have hv := parabolicBall_kappa (X.term i).S 0 Q hQ hzero ⟨0, hPzero⟩ _ kappa' hk₀
   rw [parabolicBall_back] at hv
   have hvol : ENNReal.ofReal (kappa' * r ^ 3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term i).M (P.base.metric 0)
-        (riemannianBallOf (P.base.metric 0) y r) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term i).M (P.metric 0)
+        (riemannianBallOf (P.metric 0) y r) := by
     rw [ENNReal.ofReal_mul hv.1.le, ENNReal.ofReal_pow hr.le]
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     simpa only [hdim, B, FlowMetricBall.volume, FlowMetricBall.set,
-      FlowMetricBall.setAt, volumeMeasureOn_eq_metric, SolutionOn.family_metric,
+      FlowMetricBall.setAt, volumeMeasureOn_eq_metric, SolutionFamily.family_metric,
       riemannianBallOf] using hv.2
   rw [hmetric] at hvol
   exact hvol

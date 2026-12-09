@@ -51,7 +51,7 @@ structure LWindowChain (H : ObservedHistory.{u}) {first last : Fin (H.eventCount
   W : (k : ℕ) → H.LWindow (lo k) (hi k) T
   γ : (k : ℕ) → ℝ → (W k).X
   geodesic : ∀ k < n, ∃ a b : ℝ, a < c k ∧ c (k + 1) < b ∧
-    IsLRegularizedGeodesicOn (W k).S T (γ k) (Ioo a b)
+    IsLRegularizedGeodesicOn (W k).S (W k).D T (γ k) (Ioo a b)
   piece : ∀ k < n, Icc (c k) (c (k + 1)) ⊆ Icc (W k).a (W k).b
   eqOn : ∀ k < n, ∀ j : H.StageInterval (lo k) (hi k),
     EqOn ((W k).f j ∘ γ k)
@@ -118,7 +118,7 @@ def IsRegularField (Y : ch.Field) : Prop :=
     DifferentiableAt ℝ (chartRepAt (I := ThreeModel) (ch.γ k) (Y k) s) s
 
 def covDerivField (Y : ch.Field) : ch.Field := fun k s =>
-  covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (ch.γ k) (Y k) s
+  covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (ch.γ k) (Y k) s
 
 def IsHistoryLJacobi (J : ch.Field) : Prop :=
   (∀ k < ch.n, IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (uIcc (ch.c k) (ch.c (k + 1)))) ∧
@@ -153,7 +153,7 @@ theorem historyLIndex_add {Y Z Y' : ch.Field} (hY : ch.IsRegularField Y)
   exact lRegularizedIndex_add _ _ _ _ _ _ _ _ (hY k hk') (hZ k hk') (hYi k hk') (hZi k hk')
 
 def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
-  ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
+  ((ch.W k).S.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
 
 theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
     (hJ : ch.GluedAt (ch.covDerivField J) hk) (hX : ch.GluedAt X hk) :
@@ -365,9 +365,9 @@ theorem trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex {ι : Type*} [Finty
       0 ≤ ch.historyLIndex X X)
     (hJa : ∀ i, J i 0 0 = 0) (hYa : ∀ l, Y l 0 0 = 0)
     (hspan : ∀ l, Y l (ch.n - 1) v ∈ Submodule.span ℝ (range fun i => J i (ch.n - 1) v))
-    (hON : ∀ l l', ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner (ch.γ (ch.n - 1) v)
+    (hON : ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner (ch.γ (ch.n - 1) v)
       (Y l (ch.n - 1) v) (Y l' (ch.n - 1) v) = if l = l' then 1 else 0) :
-    Matrix.trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+    Matrix.trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (J i (ch.n - 1) v) (J i' (ch.n - 1) v))⁻¹ *
       Matrix.of fun i i' => ch.boundaryForm (J i) (ch.n - 1) v (J i' (ch.n - 1) v)) ≤
       2 * ∑ l, ch.historyLIndex (Y l) (Y l) := by
@@ -390,7 +390,7 @@ theorem trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex {ι : Type*} [Finty
   have hYA : ∀ l, Y l ∈ A := fun l => Submodule.subset_span (Or.inr ⟨l, rfl⟩)
   exact trace_inv_gram_mul_boundary_le_sum_index ch.historyLIndex A (ch.evalAt 0 0)
     (ch.evalAt (ch.n - 1) v)
-    (ContinuousLinearMap.toLinearMap₁₂ (((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+    (ContinuousLinearMap.toLinearMap₁₂ (((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
       (ch.γ (ch.n - 1) v)))
     (fun i => ch.boundaryForm (J i) 0 0) (fun i => ch.boundaryForm (J i) (ch.n - 1) v) J Y
     (fun x hx y hy z hz => ch.historyLIndex_add (hr x hx) (hr y hy) (hi x hx z hz) (hi y hy z hz))
@@ -672,7 +672,7 @@ theorem sum_mem_regularizedActionValues_of_endpoints (hn : 0 < ch.n) (hle : firs
 
 private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S) (f : ℝ → ℝ → X)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D) (f : ℝ → ℝ → X)
     (hf : IsSmoothVariation (I := ThreeModel) f) (a b : ℝ)
     (ht : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) (u : ℝ) :
     DifferentiableAt ℝ (fun w => lRegularizedAction S T (f w) a b) u := by
@@ -689,8 +689,8 @@ private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpa
   simp only [Function.comp_apply, add_sub_cancel]
 
 def boundaryAccel (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X) (k : ℕ) (s : ℝ) : ℝ :=
-  ((ch.W k).S.base.metric (T - s ^ 2)).inner (f k 0 s)
-    (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (fun u => f k u s)
+  ((ch.W k).S.metric (T - s ^ 2)).inner (f k 0 s)
+    (covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (fun u => f k u s)
       (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u) 0)
     (lVelocity (I := ThreeModel) (f k 0) s)
 
@@ -725,13 +725,13 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
       ← lVelocity_comp_of_isLocalDiffeomorph hF₂ ((hσ₂ u).mdifferentiableAt (by norm_num))]
     exact DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hu
   have hacc₁ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
-    ((ch.W k).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.bottom hk').val (T - c ^ 2)) hF₁
+    ((ch.W k).S.metric (T - c ^ 2)) (H.stageMetric (ch.bottom hk').val (T - c ^ 2)) hF₁
     (fun x v w => by rw [hm₁, localPullMetric_inner]) (fun u => f k u c)
     (fun u => lVelocity (I := ThreeModel) (fun w => f k w c) u)
     ((hσ₁ 0).mdifferentiableAt (by norm_num))
     (differentiableAt_chartRepAt_curveVelocity (I := ThreeModel) (γ := fun u => f k u c) (t := 0) ((hσ₁ 0).of_le (by norm_num)))
   have hacc₂ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
-    ((ch.W (k + 1)).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.top hk).val (T - c ^ 2))
+    ((ch.W (k + 1)).S.metric (T - c ^ 2)) (H.stageMetric (ch.top hk).val (T - c ^ 2))
     hF₂ (fun x v w => by rw [hm₂, localPullMetric_inner]) (fun u => f (k + 1) u c)
     (fun u => lVelocity (I := ThreeModel) (fun w => f (k + 1) w c) u)
     ((hσ₂ 0).mdifferentiableAt (by norm_num))
@@ -771,7 +771,7 @@ theorem regular_of_mem_piece {k : ℕ} (hk : k < ch.n) :
   exact (ch.W k).regular s (ch.piece k hk hs)
 
 theorem isLRegularizedGeodesicOn_piece {k : ℕ} (hk : k < ch.n) :
-    IsLRegularizedGeodesicOn (ch.W k).S T (ch.γ k) (uIcc (ch.c k) (ch.c (k + 1))) := by
+    IsLRegularizedGeodesicOn (ch.W k).S (ch.W k).D T (ch.γ k) (uIcc (ch.c k) (ch.c (k + 1))) := by
   obtain ⟨a, b, ha, hb, hgeo⟩ := ch.geodesic k hk
   intro s hs
   rw [uIcc_of_le (ch.lt k hk).le] at hs
@@ -781,7 +781,7 @@ theorem boundaryAccel_eq_zero_of_const (f : (k : ℕ) → ℝ → ℝ → (ch.W 
     (hconst : ∀ u, f k u s = f k 0 s) : ch.boundaryAccel f k s = 0 := by
   have hc : (fun w => f k w s) = fun _ => f k 0 s := funext hconst
   have h1 := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel)
-    ((ch.W k).S.base.metric (T - s ^ 2)) (γ := fun u => f k u s) (γ' := fun u => f k u s)
+    ((ch.W k).S.metric (T - s ^ 2)) (γ := fun u => f k u s) (γ' := fun u => f k u s)
     (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u)
     (fun u => (0 : TangentSpace ThreeModel (f k u s))) (t := 0) (Filter.EventuallyEq.refl _ _)
     (Filter.Eventually.of_forall fun u => by
@@ -790,7 +790,7 @@ theorem boundaryAccel_eq_zero_of_const (f : (k : ℕ) → ℝ → ℝ → (ch.W 
       rfl)
   rw [covDerivAlong_zero] at h1
   unfold boundaryAccel
-  rw [show covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2))
+  rw [show covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - s ^ 2))
     (fun u => f k u s) (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u) 0 = 0 from h1,
     map_zero]
   rfl
@@ -820,7 +820,7 @@ theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
   have hderivA : deriv A = fun u => ∑ k ∈ Finset.range ch.n, deriv (L k) u := by
     funext u
     exact deriv_fun_sum fun k hk => hdiff k hk u
-  have hgeo : ∀ k < ch.n, IsLRegularizedGeodesicOn (ch.W k).S T (f k 0)
+  have hgeo : ∀ k < ch.n, IsLRegularizedGeodesicOn (ch.W k).S (ch.W k).D T (f k 0)
       (uIcc (ch.c k) (ch.c (k + 1))) := by
     intro k hk
     rw [show f k 0 = ch.γ k from funext (hf0 k hk)]
@@ -931,7 +931,7 @@ theorem exists_isSmoothVariation_zero (V : ch.Field) (hV : ContMDiff 𝓘(ℝ, �
         (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f u s) 0 1 : ThreeSpace) = V 0 s) ∧
       (∀ s, V 0 s = 0 → ∀ u, f u s = ch.γ 0 s) := by
   obtain ⟨f, -, hf, -, hf0, -, hfV, -, -, hz, -⟩ := exists_var_pair (I := ThreeModel)
-    ((ch.W 0).S.base.metric T) (ch.γ 0) (fun t => (V 0 t : ThreeSpace))
+    ((ch.W 0).S.metric T) (ch.γ 0) (fun t => (V 0 t : ThreeSpace))
     (fun t => (V 0 t : ThreeSpace)) (ch.c 0) (ch.c 1) hV hV
   exact ⟨f, hf, hf0, hfV, hz⟩
 
@@ -952,7 +952,7 @@ theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.
         (ch.W (k + 1)).f (ch.top hk) (f u (ch.c (k + 1)))) ∧
       (V (k + 1) (ch.c (k + 2)) = 0 → ∀ u, f u (ch.c (k + 2)) = ch.γ (k + 1) (ch.c (k + 2))) := by
   obtain ⟨f₀, -, hf₀, -, hf₀0, -, hf₀V, -, -, hz, -⟩ := exists_var_pair (I := ThreeModel)
-    ((ch.W (k + 1)).S.base.metric T) (ch.γ (k + 1)) (fun t => (V (k + 1) t : ThreeSpace))
+    ((ch.W (k + 1)).S.metric T) (ch.γ (k + 1)) (fun t => (V (k + 1) t : ThreeSpace))
     (fun t => (V (k + 1) t : ThreeSpace)) (ch.c (k + 1)) (ch.c (k + 2)) hV hV
   have hk' := Nat.lt_of_succ_lt hk
   set c := ch.c (k + 1)
@@ -1239,9 +1239,9 @@ private theorem lRegularizedIndex_zero_left {k : ℕ} (Y : ∀ s, TangentSpace T
 
 theorem covDerivAlong_eq_zero_of_eventually_eq_zero {k : ℕ}
     (Y : ∀ s, TangentSpace ThreeModel (ch.γ k s)) {s : ℝ} (hY : ∀ᶠ r in 𝓝 s, Y r = 0) :
-    covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (ch.γ k) Y s = 0 := by
+    covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (ch.γ k) Y s = 0 := by
   have h := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel)
-    ((ch.W k).S.base.metric (T - s ^ 2)) Y (fun r => (0 : TangentSpace ThreeModel (ch.γ k r)))
+    ((ch.W k).S.metric (T - s ^ 2)) Y (fun r => (0 : TangentSpace ThreeModel (ch.γ k r)))
     (Filter.EventuallyEq.refl _ _) (hY.mono fun r hr => by rw [hr])
   rw [covDerivAlong_zero] at h
   exact h
@@ -1250,7 +1250,7 @@ theorem exists_eqOn_zero_of_isLRegularizedJacobi {k : ℕ} (hk : k < ch.n)
     (Y : ∀ s, TangentSpace ThreeModel (ch.γ k s)) {a b : ℝ} (ha : a < ch.c k)
     (hb : ch.c (k + 1) < b) (hY : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) Y (Ioo a b))
     (h0 : Y (ch.c (k + 1)) = 0)
-    (hD : covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - ch.c (k + 1) ^ 2))
+    (hD : covDerivAlong (I := ThreeModel) ((ch.W k).S.metric (T - ch.c (k + 1) ^ 2))
       (ch.γ k) Y (ch.c (k + 1)) = 0) :
     ∃ a' b', a' < ch.c k ∧ ch.c (k + 1) < b' ∧ ∀ s ∈ Ioo a' b', Y s = 0 := by
   obtain ⟨a₁, b₁, ha₁, hb₁, hgeo⟩ := ch.geodesic k hk
@@ -1393,11 +1393,11 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
       hJ1, show X 0 (ch.c 0) = J 0 (ch.c 0) by rw [hXk 0 (Nat.zero_le _)], ch.c_zero, hJ0]
     simp
   have hXW : ch.historyLIndex X Wt = (1 / 2) *
-      ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner (ch.γ k₀ (ch.c (k₀ + 1))) P P := by
+      ((ch.W k₀).S.metric (T - ch.c (k₀ + 1) ^ 2)).inner (ch.γ k₀ (ch.c (k₀ + 1))) P P := by
     rw [hβ Wt hWs hWg, hWP, hW0, map_zero, sub_zero]
     rfl
-  have hPpos : 0 < ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner
-      (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.base.metric _).pos _ P hP
+  have hPpos : 0 < ((ch.W k₀).S.metric (T - ch.c (k₀ + 1) ^ 2)).inner
+      (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.metric _).pos _ P hP
   obtain ⟨ε, hε⟩ := Analysis.ODE.exists_quadratic_neg_of_pos_linear_term (κ := ch.historyLIndex X Wt) (Q := ch.historyLIndex Wt Wt)
     (by rw [hXW]; positivity)
   have hnn := ch.historyLIndex_nonneg hn hle hfloor hα hmin (X + ε • Wt)

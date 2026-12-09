@@ -29,7 +29,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_velocity_eq_under_chart_change
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (t : Fin 3 → Real) (p : Fin 2 → M) (gamma : Real → M)
     (u : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))
     (hpos : ∀ i : Fin 2, t i.castSucc < t i.succ)
@@ -80,9 +80,9 @@ theorem lRegularizedAction_minimizer_velocity_eq_under_chart_change
   have hmom := lRegularizedAction_minimizer_momentum_pairing_eq (I := I) S hS T t p gamma u
     hpos hsrc hrep hreg hmin
   have hGram :
-      chartGramOp (I := I) S.family (p 1)
+      chartGramOp (I := I) (S.family D) (p 1)
           (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) (J v₀) =
-        chartGramOp (I := I) S.family (p 1)
+        chartGramOp (I := I) (S.family D) (p 1)
           (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) v₁ := by
     apply ext_inner_right Real
     intro y
@@ -90,23 +90,23 @@ theorem lRegularizedAction_minimizer_velocity_eq_under_chart_change
     have hzy : J z = y := hJrev y
     calc
       inner Real
-          (chartGramOp (I := I) S.family (p 1)
+          (chartGramOp (I := I) (S.family D) (p 1)
             (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) (J v₀)) y =
           inner Real
-            (chartGramOp (I := I) S.family (p 1)
+            (chartGramOp (I := I) (S.family D) (p 1)
               (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) (J v₀))
             (J z) := by rw [hzy]
       _ = inner Real
-          (chartGramOp (I := I) S.family (p 0)
+          (chartGramOp (I := I) (S.family D) (p 0)
             (T - (t 1) ^ 2, extChartAt I (p 0) (gamma (t 1))) v₀) z :=
-        (chartGramOp_change (I := I) S.family hp hq
+        (chartGramOp_change (I := I) (S.family D) hp hq
           (T - (t 1) ^ 2) v₀ z).symm
       _ = inner Real
-          (chartGramOp (I := I) S.family (p 1)
+          (chartGramOp (I := I) (S.family D) (p 1)
             (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) v₁) (J z) :=
         hmom z
       _ = inner Real
-          (chartGramOp (I := I) S.family (p 1)
+          (chartGramOp (I := I) (S.family D) (p 1)
             (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1))) v₁) y := by
         rw [hzy]
   have htreg : T - (t 1) ^ 2 ∈ D.regular :=
@@ -116,14 +116,14 @@ theorem lRegularizedAction_minimizer_velocity_eq_under_chart_change
     rw [(isOpen_extChartAt_target (I := I) (p 1)).interior_eq]
     exact (extChartAt I (p 1)).map_source hq
   have hunit : IsUnit
-      (chartGramOp (I := I) S.family (p 1)
+      (chartGramOp (I := I) (S.family D) (p 1)
         (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1)))) :=
     chartGramOp_unit (I := I) hS.smoothMetric
       (J := {T - (t 1) ^ 2}) (by simpa only [singleton_subset_iff] using htreg)
       (p 1) (K := {extChartAt I (p 1) (gamma (t 1))})
       (by simpa only [singleton_subset_iff] using htarget) _ (by simp)
   have hinj : Function.Injective
-      (chartGramOp (I := I) S.family (p 1)
+      (chartGramOp (I := I) (S.family D) (p 1)
         (T - (t 1) ^ 2, extChartAt I (p 1) (gamma (t 1)))) :=
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
   simpa only [J, v₀, v₁] using hinj hGram

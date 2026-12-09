@@ -41,7 +41,7 @@ section VolumeDefinition
 variable [T2Space M] [SigmaCompactSpace M]
 
 theorem redVolume_eq_upstream
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) :
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
       DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau := by
@@ -50,14 +50,14 @@ theorem redVolume_eq_upstream
 end VolumeDefinition
 
 theorem paramDensity_eq_lExpDensity_of_eqOn [I.Boundaryless] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
-    (hEq : Set.EqOn Ψ (fun W : E ↦ lExp S T x W tau) Ψ.source)
+    (hEq : Set.EqOn Ψ (fun W : E ↦ lExp S D T x W tau) Ψ.source)
     (Z : E) (hZ : Z ∈ Ψ.source) :
-    paramDensity (I := I) (S.base.metric (T - tau)) Ψ Z =
-      lExpDensity S T x Z tau := by
-  have hev : (Ψ : E → M) =ᶠ[𝓝 Z] (fun W : E ↦ lExp S T x W tau) := by
+    paramDensity (I := I) (S.metric (T - tau)) Ψ Z =
+      lExpDensity S D T x Z tau := by
+  have hev : (Ψ : E → M) =ᶠ[𝓝 Z] (fun W : E ↦ lExp S D T x W tau) := by
     refine Filter.eventuallyEq_of_mem (Ψ.open_source.mem_nhds hZ) ?_
     intro W hW
     exact hEq hW
@@ -73,29 +73,29 @@ section NonconjugateNormalization
 variable [I.Boundaryless] [T2Space M]
 
 theorem lRedJac_mul_src_of_nonconj
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) (tau : ℝ)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hnconj : ¬ IsLConjugate S T x Z tau) :
-    lReducedJacobian S T x Z tau * lSourceDensity S T x =
-      lExpDensity S T x Z tau *
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hnconj : ¬ IsLConjugate S D T x Z tau) :
+    lReducedJacobian S D T x Z tau * lSourceDensity S T x =
+      lExpDensity S D T x Z tau *
         DifferentialGeometry.RicciFlow.Perelman.redDensity
-          S T x (lExp S T x Z tau) tau := by
-  have hJ : 0 < lExpJacobian S T x Z tau :=
+          S T x (lExp S D T x Z tau) tau := by
+  have hJ : 0 < lExpJacobian S D T x Z tau :=
     lExpJac_pos_of_nonconj S T x Z tau hdom hnconj
-  have hred : lReducedJacobian S T x Z tau =
-      lExpJacobian S T x Z tau *
+  have hred : lReducedJacobian S D T x Z tau =
+      lExpJacobian S D T x Z tau *
         DifferentialGeometry.RicciFlow.Perelman.redDensity
-          S T x (lExp S T x Z tau) tau := by
+          S T x (lExp S D T x Z tau) tau := by
     rw [lReducedJacobian, lRedLog,
       DifferentialGeometry.RicciFlow.Perelman.redDensity]
     have hexp :
-        Real.log (lExpJacobian S T x Z tau) -
-            redLength S T x (lExp S T x Z tau) tau -
+        Real.log (lExpJacobian S D T x Z tau) -
+            redLength S T x (lExp S D T x Z tau) tau -
             ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
             ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi) =
-          Real.log (lExpJacobian S T x Z tau) +
-            (-redLength S T x (lExp S T x Z tau) tau -
+          Real.log (lExpJacobian S D T x Z tau) +
+            (-redLength S T x (lExp S D T x Z tau) tau -
               ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
               ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) := by
       ring
@@ -104,18 +104,18 @@ theorem lRedJac_mul_src_of_nonconj
   field_simp [ne_of_gt (lSourceDensity_pos S T x)]
 
 private theorem original_inj_domain_nonconj
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (tau : ℝ) (htau : 0 < tau) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x tau) :
-    (Z, tau) ∈ lExpPosDom S T x ∧ ¬ IsLConjugate S T x Z tau := by
+    (hZ : Z ∈ lInjDomain S D T x tau) :
+    (Z, tau) ∈ lExpPosDom S D T x ∧ ¬ IsLConjugate S D T x Z tau := by
   obtain ⟨sigma, hlt, hmin⟩ := hZ
   have hsigma : 0 < sigma := lMinDomain_pos S T x Z sigma hmin
-  have hdomSigma : (Z, sigma) ∈ lExpPosDom S T x :=
+  have hdomSigma : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z sigma).mp hmin).1
   have hreg : Icc (T - sigma) T ⊆ D.regular := by
     intro t ht
@@ -139,24 +139,24 @@ section ChangeOfVariables
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 theorem redVolume_lint_of_param
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4
-          (S.base.rm04 t y) ≤ K)
+        normSq0S (I := I) (S.metric t) y 4
+          (S.rm04 t y) ≤ K)
     (tau : ℝ) (htau : 0 < tau)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞)
-    (hsource : Φ.source = lInjDomain S T x tau)
-    (hmap : Set.EqOn Φ (fun Z : E ↦ lExp S T x Z tau)
-      (lInjDomain S T x tau))
+    (hsource : Φ.source = lInjDomain S D T x tau)
+    (hmap : Set.EqOn Φ (fun Z : E ↦ lExp S D T x Z tau)
+      (lInjDomain S D T x tau))
     (hnull : riemannianVolumeMeasure (I := I) (M := M)
-      (S.base.metric (T - tau)) Φ.targetᶜ = 0) :
+      (S.metric (T - tau)) Φ.targetᶜ = 0) :
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
-      ∫⁻ Z in lInjDomain S T x tau,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+      ∫⁻ Z in lInjDomain S D T x tau,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := by
-  let U : Set E := lInjDomain S T x tau
+  let U : Set E := lInjDomain S D T x tau
   let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
     { toPartialEquiv := Φ.toPartialEquiv
       open_source := Φ.open_source
@@ -169,7 +169,7 @@ theorem redVolume_lint_of_param
     exact Ψ.open_source.measurableSet
   have hUsource : U ⊆ Ψ.source := by
     rw [hUeq]
-  have hΨmap : Set.EqOn Ψ (fun Z : E ↦ lExp S T x Z tau) Ψ.source := by
+  have hΨmap : Set.EqOn Ψ (fun Z : E ↦ lExp S D T x Z tau) Ψ.source := by
     intro Z hZ
     apply hmap
     change Z ∈ U
@@ -180,14 +180,14 @@ theorem redVolume_lint_of_param
     exact Ψ.toPartialEquiv.image_source_eq_target
   have htarget : Φ.target ∈ ae
       (riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - tau))) :=
+        (S.metric (T - tau))) :=
     mem_ae_iff.mpr hnull
   calc
     DifferentialGeometry.RicciFlow.redVolume S T x tau =
         ∫⁻ y in Ψ '' U, ENNReal.ofReal
           (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
           ∂riemannianVolumeMeasure (I := I) (M := M)
-            (S.base.metric (T - tau)) := by
+            (S.metric (T - tau)) := by
       unfold DifferentialGeometry.RicciFlow.redVolume
       rw [himage]
       exact congrArg
@@ -195,23 +195,23 @@ theorem redVolume_lint_of_param
           (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau) ∂μ)
         (Measure.restrict_eq_self_of_ae_mem htarget).symm
     _ = ∫⁻ Z in U,
-        ENNReal.ofReal (paramDensity (I := I) (S.base.metric (T - tau)) Ψ Z) *
+        ENNReal.ofReal (paramDensity (I := I) (S.metric (T - tau)) Ψ Z) *
           ENNReal.ofReal
             (DifferentialGeometry.RicciFlow.Perelman.redDensity
               S T x (Ψ Z) tau)
         ∂modelHaar (E := E) :=
-      riemVol_param_lint (I := I) (S.base.metric (T - tau)) Ψ
+      riemVol_param_lint (I := I) (S.metric (T - tau)) Ψ
         (fun y ↦ ENNReal.ofReal
           (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau))
         hUmeas hUsource
     _ = ∫⁻ Z in U,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := by
       refine MeasureTheory.setLIntegral_congr_fun hUmeas ?_
       intro Z hZ
       dsimp only
       have hZsrc : Z ∈ Ψ.source := hUsource hZ
-      have hΨZ : Ψ Z = lExp S T x Z tau := hΨmap hZsrc
+      have hΨZ : Ψ Z = lExp S D T x Z tau := hΨmap hZsrc
       obtain ⟨hdom, hnconj⟩ :=
         original_inj_domain_nonconj S hS T x hRm tau htau hZ
       rw [paramDensity_eq_lExpDensity_of_eqOn S T x tau Ψ hΨmap Z hZsrc,
@@ -220,8 +220,8 @@ theorem redVolume_lint_of_param
         (lExpDensity_pos_of_nonconj S T x Z tau hdom hnconj).le]
       exact congrArg ENNReal.ofReal
         (lRedJac_mul_src_of_nonconj S T x Z tau hdom hnconj).symm
-    _ = ∫⁻ Z in lInjDomain S T x tau,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+    _ = ∫⁻ Z in lInjDomain S D T x tau,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := rfl
 
 end ChangeOfVariables

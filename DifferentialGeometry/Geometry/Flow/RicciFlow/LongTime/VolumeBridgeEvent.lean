@@ -19,20 +19,20 @@ variable {P Q : OrientedThreeStage.{u}}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem solution_scalar_eq {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (t : ℝ) (x : P.Carrier) :
-    S.scalar t x = metricScalarAt (S.base.metric t) x := by
+theorem solution_scalar_eq
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (t : ℝ) (x : P.Carrier) :
+    S.scalar t x = metricScalarAt (S.metric t) x := by
   rfl
 
 theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a)
     (hR : ∀ t ∈ Ioo a s, ∀ x, -(3 / (2 * (t + c))) ≤
-      metricScalarAt (E.incoming.flow.base.metric t) x)
+      metricScalarAt (E.incoming.flow.metric t) x)
     (hB : ∃ K : Set E.incoming.terminalRegularOpen, IsCompact K ∧
       riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ ≤
         riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric K) :
     (riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ).toReal / (s + c) ^ (3 / 2 : ℝ) ≤
-      (riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric a) univ).toReal /
+      (riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric a) univ).toReal /
         (a + c) ^ (3 / 2 : ℝ) := by
   obtain ⟨K, hK, hKle⟩ := hB
   let S := E.incoming.flow
@@ -50,7 +50,7 @@ theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0
   have hB0 : 0 ≤ B :=
     mul_nonneg (mul_nonneg hVa (Real.rpow_pos_of_pos hapos _).le)
       (Real.rpow_pos_of_pos hspos _).le
-  have hbound : ∀ t ∈ Ioo a s, riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric t) univ ≤
+  have hbound : ∀ t ∈ Ioo a s, riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric t) univ ≤
       ENNReal.ofReal B := by
     intro t ht
     have hcar : t ∈ Ico a s := ⟨ht.1.le, ht.2⟩
@@ -67,7 +67,7 @@ theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0
         _ ≤ B :=
           mul_le_mul_of_nonneg_left h4
             (mul_nonneg hVa (Real.rpow_pos_of_pos hapos _).le)
-    have hfin : riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric t) univ ≠ ⊤ :=
+    have hfin : riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric t) univ ≠ ⊤ :=
       (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel) (M := P.Carrier) _).measure_univ_lt_top.ne
     rw [← ENNReal.ofReal_toReal hfin]
     exact ENNReal.ofReal_le_ofReal h2
@@ -81,7 +81,7 @@ theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0
   have hout' := (ENNReal.toReal_le_toReal hfin2 ENNReal.ofReal_ne_top).mpr hout
   rw [ENNReal.toReal_ofReal hB0] at hout'
   rw [div_le_iff₀ (Real.rpow_pos_of_pos hspos _)]
-  have hrw : (riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric a) univ).toReal /
+  have hrw : (riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric a) univ).toReal /
       (a + c) ^ (3 / 2 : ℝ) * (s + c) ^ (3 / 2 : ℝ) = B := by
     rw [hBdef, Real.rpow_neg hapos.le]
     rfl
@@ -89,9 +89,9 @@ theorem event_step {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0
   exact hout'
 
 theorem closed_slab_step {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
-    (hR : ∀ t ∈ Ioo a b, ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt (G.flow.base.metric t) x) :
-    (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric b) univ).toReal / (b + c) ^ (3 / 2 : ℝ) ≤
-      (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ).toReal /
+    (hR : ∀ t ∈ Ioo a b, ∀ x, -(3 / (2 * (t + c))) ≤ metricScalarAt (G.flow.metric t) x) :
+    (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric b) univ).toReal / (b + c) ^ (3 / 2 : ℝ) ≤
+      (riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a) univ).toReal /
         (a + c) ^ (3 / 2 : ℝ) := by
   have hanti := flowVolume_normalized_antitone G.flow G.equation (c := c)
     (by exact convex_Icc a b) (by
@@ -108,15 +108,15 @@ theorem closed_slab_step {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 0 < 
 theorem history_volume_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
-      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hRfin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, ∀ x,
-      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.finalSlab hlt).flow.base.metric t) x)
+      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.finalSlab hlt).flow.metric t) x)
     (hB : ∀ i : Fin H.eventCount, ∃ K : Set (H.event i).incoming.terminalRegularOpen, IsCompact K ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ ≤
         riemannianVolumeMeasure ThreeModel (H.event i).incoming.terminalRegularOpen
           (H.event i).terminal.metric K) :
     (riemannianVolumeMeasure ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
-        ((H.finalSlab hlt).flow.base.metric H.horizon) univ).toReal ≤
+        ((H.finalSlab hlt).flow.metric H.horizon) univ).toReal ≤
       (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0) univ).toReal /
         c ^ (3 / 2 : ℝ) * (H.horizon + c) ^ (3 / 2 : ℝ) := by
   let u : Fin (H.eventCount + 1) → ℝ := fun j =>

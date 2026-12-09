@@ -38,21 +38,21 @@ private theorem terminalCoordinate_metric_component_smooth
   exact (contDiffWithinAt_univ.mp h).contDiffWithinAt
 
 theorem solution_metric_coordinates_cInf_at_carrier_time
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {τ : ℝ} (hτ : τ ∈ D.carrier)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {τ : ℝ} (hτ : τ ∈ D.carrier)
     (t : ℕ → ℝ) (ht : ∀ k, t k ∈ D.carrier) (htτ : Tendsto t atTop (𝓝 τ))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E)
     {U : Set E} (hU : IsOpen U) (hchart : U ⊆ (extChartAt I x₀).target)
     (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
       ∃ C : ℝ, ∀ k : ℕ, ∀ y ∈ K,
         ‖iteratedFDeriv ℝ r
-          (metricFlatModelInChartComponent (I := I) (S.base.metric (t k)) x₀ i j) y‖ ≤ C) :
+          (metricFlatModelInChartComponent (I := I) (S.metric (t k)) x₀ i j) y‖ ≤ C) :
     MapCInfConvergenceOnCompacts U
-      (fun k => metricFlatModelInChartComponent (I := I) (S.base.metric (t k)) x₀ i j)
-      (metricFlatModelInChartComponent (I := I) (S.base.metric τ) x₀ i j) := by
+      (fun k => metricFlatModelInChartComponent (I := I) (S.metric (t k)) x₀ i j)
+      (metricFlatModelInChartComponent (I := I) (S.metric τ) x₀ i j) := by
   refine mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds hU _ _
     (fun k => terminalCoordinate_metric_component_smooth
-      (S.base.metric (t k)) x₀ i j hchart) hbdd ?_
+      (S.metric (t k)) x₀ i j hchart) hbdd ?_
   intro y hy
   let p := (extChartAt I x₀).symm y
   let v := (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ p
@@ -63,37 +63,37 @@ theorem solution_metric_coordinates_cInf_at_carrier_time
     tendsto_nhdsWithin_iff.mpr ⟨htτ, Filter.Eventually.of_forall ht⟩
   have hinner := (hS.smoothMetric.coeff_cont p v w τ hτ).tendsto.comp htime
   have heq : ∀ s : ℝ,
-      metricFlatModelInChartComponent (I := I) (S.base.metric s) x₀ i j y =
-        (S.base.metric s).inner p v w := by
+      metricFlatModelInChartComponent (I := I) (S.metric s) x₀ i j y =
+        (S.metric s).inner p v w := by
     intro s
     exact Geometry.Connection.metricFlatModelInChart_apply_of_target
-      (I := I) (S.base.metric s) x₀
+      (I := I) (S.metric s) x₀
       (hchart hy) ((Module.finBasis ℝ E) i) ((Module.finBasis ℝ E) j)
   simp_rw [heq]
   exact hinner
 
 theorem solution_metric_coordinate_jet_bound_at_carrier_time
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {τ : ℝ} (hτ : τ ∈ D.carrier)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {τ : ℝ} (hτ : τ ∈ D.carrier)
     (t : ℕ → ℝ) (ht : ∀ k, t k ∈ D.carrier) (htτ : Tendsto t atTop (𝓝 τ))
     (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E)
     {U : Set E} (hU : IsOpen U) (hchart : U ⊆ (extChartAt I x₀).target)
     (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
       ∃ C : ℝ, ∀ k : ℕ, ∀ y ∈ K,
         ‖iteratedFDeriv ℝ r
-          (metricFlatModelInChartComponent (I := I) (S.base.metric (t k)) x₀ i j) y‖ ≤ C)
+          (metricFlatModelInChartComponent (I := I) (S.metric (t k)) x₀ i j) y‖ ≤ C)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r : ℕ) {C : ℝ}
     (hC : ∀ᶠ k in atTop, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r
-        (metricFlatModelInChartComponent (I := I) (S.base.metric (t k)) x₀ i j) y‖ ≤ C) :
+        (metricFlatModelInChartComponent (I := I) (S.metric (t k)) x₀ i j) y‖ ≤ C) :
     ∀ y ∈ K, ‖iteratedFDeriv ℝ r
-      (metricFlatModelInChartComponent (I := I) (S.base.metric τ) x₀ i j) y‖ ≤ C := by
+      (metricFlatModelInChartComponent (I := I) (S.metric τ) x₀ i j) y‖ ≤ C := by
   have hconv := solution_metric_coordinates_cInf_at_carrier_time S hS hτ t ht htτ
     x₀ i j hU hchart hbdd
   have hjet := hconv.tendstoUniformlyOn_iteratedFDeriv hU hK hKU
     (fun k => terminalCoordinate_metric_component_smooth
-      (S.base.metric (t k)) x₀ i j hchart)
-    (terminalCoordinate_metric_component_smooth (S.base.metric τ) x₀ i j hchart) r
+      (S.metric (t k)) x₀ i j hchart)
+    (terminalCoordinate_metric_component_smooth (S.metric τ) x₀ i j hchart) r
   intro y hy
   exact le_of_tendsto (hjet.tendsto_at hy).norm (hC.mono fun k hk => hk y hy)
 

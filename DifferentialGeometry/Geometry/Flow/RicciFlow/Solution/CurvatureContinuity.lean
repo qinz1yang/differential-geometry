@@ -17,13 +17,13 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
 
-theorem IsSolutionOn.continuousOn_rmNormSq (hS : IsSolutionOn S) :
+theorem IsSolutionOn.continuousOn_rmNormSq (hS : IsSolutionOn S D) :
     ContinuousOn (fun p : ℝ × M =>
-      normSq0S (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2))
+      normSq0S (S.metric p.1) p.2 4 (S.rm04 p.1 p.2))
       (D.carrier ×ˢ (univ : Set M)) := by
-  have hc := continuous_normSq0S_family S.base.metric (fun t x => S.base.rm04 t x)
+  have hc := continuous_normSq0S_family S.metric (fun t x => S.rm04 t x)
     hS.smoothMetric.metricTensor_cont hS.rm04Cont
   rw [continuousOn_iff_continuous_domRestrict]
   have hm : Continuous (fun p : D.carrier ×ˢ (univ : Set M) =>
@@ -34,14 +34,14 @@ theorem IsSolutionOn.continuousOn_rmNormSq (hS : IsSolutionOn S) :
   intro p
   rfl
 
-theorem IsSolutionOn.continuousOn_riemannNorm_time (hS : IsSolutionOn S) (x : M) :
+theorem IsSolutionOn.continuousOn_riemannNorm_time (hS : IsSolutionOn S D) (x : M) :
     ContinuousOn (fun t : ℝ =>
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x))) D.carrier := by
+      Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x))) D.carrier := by
   exact hS.continuousOn_rmNormSq.sqrt.comp (f := fun t : ℝ => (t, x))
     (continuous_id.prodMk continuous_const).continuousOn (fun t ht => ⟨ht, mem_univ x⟩)
 
 theorem IsSolutionOn.continuousOn_ricciAt {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn (fun t => S.ricciAt t x (vec2 v w)) D.carrier := by
   let K := D.carrier
@@ -63,11 +63,11 @@ theorem IsSolutionOn.continuousOn_ricciAt {D : RealTimeInterval}
   exact hcont.congr fun _ => rfl
 
 theorem IsSolutionOn.continuousOn_ricciTensor [BoundarylessManifold I M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (x : M) (v w : TangentSpace I x) :
-    ContinuousOn (fun t => ricciTensor (S.base.metric t) x v w) D.carrier := by
+    ContinuousOn (fun t => ricciTensor (S.metric t) x v w) D.carrier := by
   exact (hS.continuousOn_ricciAt x v w).congr fun t _ =>
-    (metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v w).symm
+    (metricRicciAt_apply_eq_ricciTensor (S.metric t) x v w).symm
 
 end DifferentialGeometry.RicciFlow
 
@@ -83,16 +83,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
 
 theorem IsSolutionOn.eventually_scalar_riemann_bounds_on_compact
-    (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
+    (hS : IsSolutionOn S D) {t : ℝ} (ht : t ∈ D.regular) (x : M)
     {K : Set M} (hK : IsCompact K) {a b c : ℝ}
     (hscalar : ∀ z ∈ K, a * S.scalar t x < S.scalar t z ∧ S.scalar t z < b * S.scalar t x)
-    (hrm : ∀ z ∈ K, Real.sqrt (normSq0S (S.base.metric t) z 4 (S.base.rm04 t z)) < c * S.scalar t x) :
+    (hrm : ∀ z ∈ K, Real.sqrt (normSq0S (S.metric t) z 4 (S.rm04 t z)) < c * S.scalar t x) :
     ∀ᶠ p : ℝ × M in 𝓝 (t,x), ∀ z ∈ K,
       a * S.scalar p.1 p.2 < S.scalar p.1 z ∧ S.scalar p.1 z < b * S.scalar p.1 p.2 ∧
-      Real.sqrt (normSq0S (S.base.metric p.1) z 4 (S.base.rm04 p.1 z)) < c * S.scalar p.1 p.2 := by
+      Real.sqrt (normSq0S (S.metric p.1) z 4 (S.rm04 p.1 z)) < c * S.scalar p.1 p.2 := by
   have hcenter : ContinuousAt (fun p : ℝ × M => S.scalar p.1 p.2) (t,x) :=
     hS.scalarCont.continuousAt (prod_mem_nhds (D.regular_mem_nhds ht) univ_mem)
   have hparameter : Continuous (fun q : (ℝ × M) × M => (q.1.1, q.2)) :=
@@ -106,10 +106,10 @@ theorem IsSolutionOn.eventually_scalar_riemann_bounds_on_compact
   have hp : ContinuousAt (fun q : (ℝ × M) × M => S.scalar q.1.1 q.1.2) ((t,x),z) :=
     hcenter.comp (f := (Prod.fst : (ℝ × M) × M → ℝ × M)) (x := ((t,x),z)) continuous_fst.continuousAt
   have hrm0 : ContinuousAt (fun p : ℝ × M =>
-      Real.sqrt (normSq0S (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2))) (t,z) :=
+      Real.sqrt (normSq0S (S.metric p.1) p.2 4 (S.rm04 p.1 p.2))) (t,z) :=
     hS.continuousOn_rmNormSq.sqrt.continuousAt (prod_mem_nhds (D.regular_mem_nhds ht) univ_mem)
   have hcurv : ContinuousAt (fun q : (ℝ × M) × M =>
-      Real.sqrt (normSq0S (S.base.metric q.1.1) q.2 4 (S.base.rm04 q.1.1 q.2))) ((t,x),z) :=
+      Real.sqrt (normSq0S (S.metric q.1.1) q.2 4 (S.rm04 q.1.1 q.2))) ((t,x),z) :=
     hrm0.comp (f := fun q : (ℝ × M) × M => (q.1.1,q.2)) (x := ((t,x),z)) hparameter.continuousAt
   filter_upwards [(hs.sub (hp.const_mul a)).eventually (Ioi_mem_nhds (sub_pos.mpr (hscalar z hz).1)),
     ((hp.const_mul b).sub hs).eventually (Ioi_mem_nhds (sub_pos.mpr (hscalar z hz).2)),

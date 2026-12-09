@@ -32,14 +32,14 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {a b : ℝ} (hab : a < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioo a b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioo a b)) :
     ∃ c ∈ Ioo a b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
-        IsLRegularizedGeodesicOn S T beta U ∧ EqOn beta alpha (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) ∧
         lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
   let A := lVelocity (I := I) alpha b
   obtain ⟨epsilon, hepsilon, V, hV, hAV, family, hfamily, hcurves⟩ :=
@@ -49,7 +49,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
   have hbU : b ∈ U := ⟨by linarith, by linarith⟩
   have hbeta := hcurves A hAV
   change beta b = alpha b ∧ lVelocity (I := I) beta b = A ∧
-    IsLRegularizedGeodesicOn S T beta U at hbeta
+    IsLRegularizedGeodesicOn S D T beta U at hbeta
   have hbetaSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U := by
     apply hfamily.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn
     intro r hr
@@ -120,14 +120,14 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioo 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b)) :
     ∃ c ∈ Ioo 0 b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
-        IsLRegularizedGeodesicOn S T beta U ∧ EqOn beta alpha (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) ∧
         lVelocity (I := I) beta b = lVelocity (I := I) alpha b := by
   exact DifferentialGeometry.RicciFlow.Perelman.exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     S hS T hb hC1 hregb halpha
@@ -135,17 +135,17 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {a b : ℝ} (hab : a < b)
     (hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
     (hregb : T - b ^ 2 ∈ D.regular)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioo a b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioo a b)) :
     ∃ c ∈ Ioo a b, ∃ U : Set ℝ, IsOpen U ∧ Icc c b ⊆ U ∧
       ∃ beta : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I ∞ beta U ∧
-        IsLRegularizedGeodesicOn S T beta U ∧ EqOn beta alpha (Icc c b) := by
+        IsLRegularizedGeodesicOn S D T beta U ∧ EqOn beta alpha (Icc c b) := by
   obtain ⟨sigma, hsigma, heq⟩ :=
     DifferentialGeometry.Topology.exists_contMDiff_extension_Icc hC1
-  have hsigmaGeo : IsLRegularizedGeodesicOn S T sigma (Ioo a b) :=
+  have hsigmaGeo : IsLRegularizedGeodesicOn S D T sigma (Ioo a b) :=
     halpha.congr_of_eventuallyEq (fun r hr =>
       heq.eventuallyEq_of_mem (Icc_mem_nhds hr.1 hr.2))
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, hbetaEq, _⟩ :=
@@ -158,14 +158,14 @@ theorem exists_lRegularizedGeodesic_smooth_tail_of_contMDiffOn_one
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b)
     (hregb : T - b ^ 2 ∈ D.regular)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioo 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b)) :
     ∃ c ∈ Ioo 0 b, ∃ gamma : ℝ → M,
       ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma ∧
-        IsLRegularizedGeodesicOn S T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
+        IsLRegularizedGeodesicOn S D T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
         lVelocity (I := I) gamma b = lVelocity (I := I) alpha b := by
   obtain ⟨c, hc, U, hU, hsub, beta, hbeta, hgeo, heq, hvel⟩ :=
     exists_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one S hS T hb hC1 hregb halpha
@@ -181,7 +181,7 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
     rfl
   refine ⟨c, hc, gamma, hgamma, ?_, ?_, ?_⟩
   · intro r hr
-    have hsingle : IsLRegularizedGeodesicOn S T beta {r} := by
+    have hsingle : IsLRegularizedGeodesicOn S D T beta {r} := by
       intro s hs
       have hsr : s = r := hs
       subst s
@@ -200,13 +200,13 @@ theorem exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hC1 : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hregb : T - b ^ 2 ∈ D.regular)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioo 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioo 0 b)) :
     ∃ beta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 beta ∧
-      EqOn beta alpha (Icc 0 b) ∧ IsLRegularizedGeodesicOn S T beta (Ioc 0 b) := by
+      EqOn beta alpha (Icc 0 b) ∧ IsLRegularizedGeodesicOn S D T beta (Ioc 0 b) := by
   classical
   obtain ⟨c, hc, gamma, hgamma, hgeo, heq, hvel⟩ :=
     exists_global_lRegularizedGeodesic_smooth_tail_of_contMDiffAt_one
@@ -240,7 +240,7 @@ theorem exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
     · have hlocal : beta =ᶠ[𝓝 r] alpha := by
         filter_upwards [Iio_mem_nhds hrd] with s hs
         exact Set.piecewise_eq_of_mem (Iic d) alpha gamma (show s ∈ Iic d from (show s < d from hs).le)
-      have hsingle : IsLRegularizedGeodesicOn S T alpha {r} := by
+      have hsingle : IsLRegularizedGeodesicOn S D T alpha {r} := by
         intro t ht
         have htr : t = r := ht
         subst t
@@ -250,7 +250,7 @@ theorem exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
         subst t
         exact hlocal)) r rfl
     · have hdr := le_of_not_gt hrd
-      have hsingle : IsLRegularizedGeodesicOn S T gamma {r} := by
+      have hsingle : IsLRegularizedGeodesicOn S D T gamma {r} := by
         intro t ht
         have htr : t = r := ht
         subst t

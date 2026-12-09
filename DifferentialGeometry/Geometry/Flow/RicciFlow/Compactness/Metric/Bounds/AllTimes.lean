@@ -35,7 +35,7 @@ structure MetricFirstOrderWindowBoundsAssumptions
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (K u : Set M) (β ψ t0 : Real)
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (T :
       forall _i : Nat, Real -> forall x : M,
@@ -44,10 +44,10 @@ structure MetricFirstOrderWindowBoundsAssumptions
     (A : Real) where
   base :
     MetricWindowBoundsAssumptions (I := I) K β ψ t0
-      (fun i t => (SSeq i).family.metric t) gRef
+      (fun i t => (SSeq i).metric t) gRef
   log_derivative :
     MetricLogDerivativeAssumptions (I := I) K β ψ t0
-      (fun i t => (SSeq i).family.metric t) T A
+      (fun i t => (SSeq i).metric t) T A
   frame : Idx -> (x : M) -> TangentSpace I x
   frame_isLocal : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u
   domain_isOpen : IsOpen u
@@ -63,11 +63,11 @@ structure MetricFirstOrderWindowBoundsAssumptions
   inverseMetricComponents :
     forall i : Nat, forall s : Real, s ∈ Set.Icc β ψ ->
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
-        (I := I) ((SSeq i).family.metric s) (gInv i s) frame
+        (I := I) ((SSeq i).metric s) (gInv i s) frame
   christoffelEvolution :
     forall i : Nat,
       DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
-        (I := I) (SSeq i) (gInv i) frame
+        (I := I) (SSeq i) D (gInv i) frame
         (localFrameOneOfInf (I := I) frame frame_isLocal) (nablaRic i)
   R : Real
   R_nonneg : 0 <= R
@@ -80,7 +80,7 @@ structure MetricFirstOrderWindowBoundsAssumptions
   initialOneC : Real
   initial_one_bound :
     forall i : Nat, forall x : M, x ∈ K ->
-      metricCovDerivNorm (I := I) 1 ((SSeq i).family.metric t0) gRef x <=
+      metricCovDerivNorm (I := I) 1 ((SSeq i).metric t0) gRef x <=
         initialOneC
   Bmax : Real
   B_le_Bmax :
@@ -91,24 +91,23 @@ structure MetricFirstOrderWindowBoundsAssumptions
     forall t : Real, t ∈ Set.Icc β ψ -> |t - t0| <= timeRadius
 
 structure MetricFirstOrderWindowBounds
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (K : Set M) (β ψ : Real)
-    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M) where
   B : Real -> Real
   equiv_on_window :
     MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
-      (fun i t => (SSeq i).family.metric t) B
+      (fun i t => (SSeq i).metric t) B
   C1 : Real
   order_one_bound :
     MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1 C1
+      (fun i t => (SSeq i).metric t) gRef 1 C1
 
 omit [SigmaCompactSpace M] in
 theorem metricCovOrderOneWindow_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,
@@ -119,21 +118,21 @@ theorem metricCovOrderOneWindow_of_christoffel
       MetricFirstOrderWindowBoundsAssumptions (I := I) (Idx := Idx) K u β ψ t0
         (D := D) SSeq gRef T A) :
     MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1
+      (fun i t => (SSeq i).metric t) gRef 1
       (metricFirstOrderConstant
         H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC) := by
   have hEquivC : 1 <= H.base.equivC := (H.base.equiv_at_t0 0).1
   have hequiv_window :
       MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
-        (fun i t => (SSeq i).family.metric t)
+        (fun i t => (SSeq i).metric t)
         (fun t : Real => metricEquivalenceFactor H.base.equivC A t t0) :=
     metricUniformEquivalentOnWindow_of_log_derivative_bound
       (I := I) K β ψ t0 H.base.equivC A gRef
-      (fun i t => (SSeq i).family.metric t) T
+      (fun i t => (SSeq i).metric t) T
       H.base.t0_mem hEquivC H.base.equiv_at_t0 H.log_derivative
   refine
     metricCovOrderWindow_of_pointwise (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1
+      (fun i t => (SSeq i).metric t) gRef 1
       (metricFirstOrderConstant
         H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC) ?_
   intro i t ht x hxK
@@ -146,11 +145,11 @@ theorem metricCovOrderOneWindow_of_christoffel
     H.regular_on_window s (hsegment hs)
   have hEq_t :
       MetricUniformEquivalentOn
-        (I := I) K gRef ((SSeq i).family.metric t) H.Bmax :=
+        (I := I) K gRef ((SSeq i).metric t) H.Bmax :=
     metricUniformEquivalentOn_of_le
       (I := I) (hequiv_window i t ht) (H.B_le_Bmax t ht)
   have hraw :
-      metricCovDerivNorm (I := I) 1 ((SSeq i).family.metric t) gRef x <=
+      metricCovDerivNorm (I := I) 1 ((SSeq i).metric t) gRef x <=
         Real.sqrt (H.Bmax ^ 3) *
           (2 *
             (3 * H.R * |t - t0| +
@@ -199,7 +198,7 @@ theorem metricCovOrderOneWindow_of_christoffel
 def metricFirstOrderWindowBounds
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {SSeq : Nat -> DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,
@@ -216,7 +215,7 @@ def metricFirstOrderWindowBounds
     exact
       metricUniformEquivalentOnWindow_of_log_derivative_bound
         (I := I) K β ψ t0 H.base.equivC A gRef
-        (fun i t => (SSeq i).family.metric t) T
+        (fun i t => (SSeq i).metric t) T
         H.base.t0_mem hEquivC H.base.equiv_at_t0 H.log_derivative
   C1 :=
     metricFirstOrderConstant

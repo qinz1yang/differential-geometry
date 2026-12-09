@@ -89,7 +89,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -98,17 +98,17 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.term i).M := (X.term i).topology
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.base.metric 0) x ≤ C := by
+            curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C := by
   intro A hA p
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨c, hcpos, hc⟩ := hlower 1 one_pos
@@ -142,31 +142,31 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
       simp only [hD, ancientTimeInterval_regular, Set.mem_Iio]
       exact ht.2
     have hcompleteMinus : RiemannianMetricComplete (I := I)
-        ((X.term i).S.base.metric (-1)) :=
+        ((X.term i).S.metric (-1)) :=
       ⟨MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-1))
         (hcomplete.complete_on i (-1) hmem)⟩
     have hball : IsCompact {y : (X.term i).M |
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric (-1)) x y ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x y ≤
           ENNReal.ofReal (R / Real.sqrt K)} := by
       rw [hRK]
       exact hcompleteMinus.closedEBall_isCompact x ρ
     have hcurv : ∀ t ∈ Set.Icc (-1 : ℝ) 0, ∀ y : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric (-1)) x y ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 ((X.term i).S.base.metric t) y ≤ K ^ 2 := by
+          curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
       intro t ht y hy
       change (X.term i).rmNormSq (I := I) t y ≤ K ^ 2
       rw [hRK] at hy
       have hquad : ∀ z : (X.term i).M, ∀ v : TangentSpace I z,
-          c * (((X.term i).S.base.metric 0).inner z v v) ≤
-            ((X.term i).S.base.metric (-1)).inner z v v :=
+          c * (((X.term i).S.metric 0).inner z v v) ≤
+            ((X.term i).S.metric (-1)).inner z v v :=
         fun z v => hci (-1) ⟨by norm_num, by norm_num⟩ z v
       have hcmp : ENNReal.ofReal (Real.sqrt c) *
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) x y ≤
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric (-1)) x y :=
-        le_edistOf_of_quad (I := I) ((X.term i).S.base.metric 0)
-          ((X.term i).S.base.metric (-1)) hcpos hquad x y
-      have hxy : riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) x y ≤
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0) x y ≤
+          riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x y :=
+        le_edistOf_of_quad (I := I) ((X.term i).S.metric 0)
+          ((X.term i).S.metric (-1)) hcpos hquad x y
+      have hxy : riemannianEDistOf (I := I) ((X.term i).S.metric 0) x y ≤
           ENNReal.ofReal (2 * A) := by
         have hall := hcmp.trans hy
         have hρ : ENNReal.ofReal ρ =
@@ -179,10 +179,10 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
           ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hcpos))
         have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
         exact (ENNReal.mul_le_mul_iff_right h0 htop).mp hall
-      have hpy : riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+      have hpy : riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal (3 * A) := by
         have htri := riemannianEDistOf_triangle (I := I)
-          ((X.term i).S.base.metric 0) (X.term i).basepoint x y
+          ((X.term i).S.metric 0) (X.term i).basepoint x y
         have hsum : ENNReal.ofReal A + ENNReal.ofReal (2 * A) =
             ENNReal.ofReal (3 * A) := by
           rw [← ENNReal.ofReal_add hA.le (by linarith : (0 : ℝ) ≤ 2 * A)]
@@ -194,9 +194,9 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound
         have h1 : K₀ ≤ K := le_max_left _ _
         nlinarith [hK1, hK₀, h1]
       exact hrm.trans hKle
-    have hcenter : riemannianEDistOf (I := I) ((X.term i).S.base.metric (-1)) x x ≤
+    have hcenter : riemannianEDistOf (I := I) ((X.term i).S.metric (-1)) x x ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) :=
-      (riemannianEDistOf_self (I := I) ((X.term i).S.base.metric (-1)) x).le.trans bot_le
+      (riemannianEDistOf_self (I := I) ((X.term i).S.metric (-1)) x).le.trans bot_le
     have hb := shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
       (X.term i).isSolution hdim (a := -1) (b := 0) (K := K) (R := R)
       (by norm_num) hKpos hRpos hcarrier hregular x hball hcurv p 0
@@ -218,7 +218,7 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZe
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -227,8 +227,8 @@ private theorem exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZe
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace ((X.atZero (I := I)).obj i).M :=
@@ -279,9 +279,9 @@ structure AncientZeroBallJetBound (X : PointedFlowSeq.{u, uE, uH} (I := I)) : Pr
       let _ : T2Space (X.term i).M := (X.term i).t2
       let _ : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
       ∀ x : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint x ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint x ≤
           ENNReal.ofReal A →
-        curvDerivNorm (I := I) p ((X.term i).S.base.metric 0) x ≤ C
+        curvDerivNorm (I := I) p ((X.term i).S.metric 0) x ≤ C
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ancientZeroBallJetBound_of_local_curvature_bound
@@ -295,7 +295,7 @@ theorem ancientZeroBallJetBound_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -304,8 +304,8 @@ theorem ancientZeroBallJetBound_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     AncientZeroBallJetBound (I := I) X :=
   ⟨exists_eventually_curvDerivNorm_le_of_local_curvature_bound_atZero (I := I) X hD
     hcomplete hdim hlocal hlower⟩
@@ -347,8 +347,8 @@ private theorem eventually_le_edistOf_atZero_of_lower_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.term i).M := (X.term i).topology
@@ -356,14 +356,14 @@ private theorem eventually_le_edistOf_atZero_of_lower_bound
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x y : (X.term i).M,
           ENNReal.ofReal (Real.sqrt c) *
-              riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) x y ≤
-            riemannianEDistOf (I := I) ((X.term i).S.base.metric t) x y := by
+              riemannianEDistOf (I := I) ((X.term i).S.metric 0) x y ≤
+            riemannianEDistOf (I := I) ((X.term i).S.metric t) x y := by
   intro T hT
   obtain ⟨c, hc, hev⟩ := hlower T hT
   refine ⟨c, hc, hev.mono ?_⟩
   intro i hi _ _ _ t ht x y
-  exact le_edistOf_of_quad (I := I) ((X.term i).S.base.metric 0)
-    ((X.term i).S.base.metric t) hc (hi t ht) x y
+  exact le_edistOf_of_quad (I := I) ((X.term i).S.metric 0)
+    ((X.term i).S.metric t) hc (hi t ht) x y
 
 
 structure AncientFlowLimitExtension
@@ -477,7 +477,7 @@ theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_front
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -486,8 +486,8 @@ theorem exists_local_ancient_flow_compactness_of_local_curvature_bound_and_front
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v)
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v)
     (hseed : ∀ Y : PointedRiemannianSeq.{u, uE, uH} (I := I),
       StaircaseMetricCompactSeedFrontier (I := I) Y)
     (hext : ∀ P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),

@@ -37,9 +37,9 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
 
 omit [T2Space M] [SigmaCompactSpace M] in
 def StrongNeck.toSpatialNeck
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
-    SpatialNeck (S.base.metric t) eps x := by
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
+    SpatialNeck (S.metric t) eps x := by
   let C := nk.comparison.singleton (show (0 : ℝ) ∈ Set.Icc (-1) 0 by norm_num)
   refine {
     eps_pos := nk.eps_pos
@@ -59,7 +59,7 @@ def StrongNeck.toSpatialNeck
       equivalence := ?_
       close := ?_ } }
   · intro s y hy v
-    have hscale : S.scalar t x = metricScalarAt (S.base.metric t) x := rfl
+    have hscale : S.scalar t x = metricScalarAt (S.metric t) x := rfl
     simpa only [rescaledMetric, parabolicTime_zero, hscale] using C.pullback_eq 0 y hy v
   · intro s y v
     exact C.jet_zero 0 y v
@@ -78,8 +78,8 @@ def StrongNeck.toSpatialNeck
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.toSpatialNeck_map
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
     nk.toSpatialNeck.map = nk.map := rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

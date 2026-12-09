@@ -163,9 +163,9 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.base.metric 0) patch
-  nonflat : ∃ x ∈ patch, metricScalarAt (flow.S.base.metric 0) x ≠ 0
-  nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.metric 0) patch
+  nonflat : ∃ x ∈ patch, metricScalarAt (flow.S.metric 0) x ≠ 0
+  nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
@@ -180,7 +180,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   rate_pos : ∀ i, 0 < rate i
   rate_tendsto : Filter.Tendsto rate Filter.atTop (nhds 0)
   annular_convergence : ∀ K : Set flow.M, IsCompact K → K ⊆ patch → ∀ m : ℕ,
-    ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.base.metric s)
+    ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.metric s)
       (rescaledMetric (X.term (subseq i)).S 0 (scale i) (scale_pos i))
       (map i) K (Set.Icc (-delta) 0) m (rate i))
 
@@ -448,7 +448,7 @@ noncomputable abbrev parabolicRescale {D : RealTimeInterval}
   t2 := F.t2
   t2TangentBundle := F.t2TangentBundle
   basepoint := F.basepoint
-  S := parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ ht
+  S := parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ
   isSolution := parabolicSolution_isSolutionOn (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution t Q hQ ht
 
 @[simp] theorem parabolicRescale_basepoint {D : RealTimeInterval}
@@ -458,14 +458,14 @@ noncomputable abbrev parabolicRescale {D : RealTimeInterval}
 @[simp] theorem parabolicRescale_solution {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier) :
     (parabolicRescale F t Q hQ ht).S =
-      parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ ht := rfl
+      parabolicSolution (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ := rfl
 
 theorem parabolicRescale_metric {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) :
-    (parabolicRescale F t Q hQ ht).S.base.metric s =
+    (parabolicRescale F t Q hQ ht).S.metric s =
       DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) Q hQ
-        (F.S.base.metric (parabolicTime t Q s)) := by
+        (F.S.metric (parabolicTime t Q s)) := by
   rw [parabolicRescale_solution, parabolicSolution_metric]
 
 theorem parabolicRescale_scalar {D : RealTimeInterval}
@@ -478,22 +478,22 @@ theorem parabolicRescale_scalar {D : RealTimeInterval}
 theorem parabolicRescale_rm04 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) (x : F.M) (v : Fin 4 → TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-    metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.base.metric s) x v =
-      Q * metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (parabolicTime t Q s)) x v := by
+    metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.metric s) x v =
+      Q * metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric (parabolicTime t Q s)) x v := by
   have h := congrArg (fun A : Tensor04At (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) x => A v)
-    (parabolicSolution_rm04 (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ ht s x)
+    (parabolicSolution_rm04 (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ s x)
   simpa only [parabolicRescale_solution, SolutionFamily.rm04, metricRm04_apply,
     smul_apply, smul_eq_mul] using h
 
 theorem parabolicRescale_rmNormSq {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) (x : F.M) :
-    Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.base.metric s) x 4
-        (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.base.metric s) x) =
+    Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.metric s) x 4
+        (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.metric s) x) =
       (Q⁻¹) ^ 2 * Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel)
-        (F.S.base.metric (parabolicTime t Q s)) x 4
-        (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (parabolicTime t Q s)) x) := by
-  have h := parabolicRmNormSq (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ ht s x
+        (F.S.metric (parabolicTime t Q s)) x 4
+        (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric (parabolicTime t Q s)) x) := by
+  have h := parabolicRmNormSq (I := Topology.Manifold.ThreeSpaceModel) F.S t Q hQ s x
   simpa only [parabolicRescale_solution, SolutionFamily.rm04, metricRm04_apply] using h
 
 theorem parabolicRescale_scalarAtBase {D : RealTimeInterval}
@@ -509,36 +509,36 @@ theorem parabolicRescale_scalarAtBase {D : RealTimeInterval}
 theorem parabolicRescale_curvDerivNormSq {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) (y : F.M) :
-    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((parabolicRescale F t Q hQ ht).S.base.metric s) y =
+    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((parabolicRescale F t Q hQ ht).S.metric s) y =
       (Q⁻¹) ^ 2 * curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0
-        (F.S.base.metric (parabolicTime t Q s)) y := by
+        (F.S.metric (parabolicTime t Q s)) y := by
   have h₁ : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
-      ((parabolicRescale F t Q hQ ht).S.base.metric s) 0 =
+      ((parabolicRescale F t Q hQ ht).S.metric s) 0 =
       metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
-        ((parabolicRescale F t Q hQ ht).S.base.metric s) := rfl
+        ((parabolicRescale F t Q hQ ht).S.metric s) := rfl
   have h₂ : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := F.M)
-      (F.S.base.metric (parabolicTime t Q s)) 0 =
-      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.base.metric (parabolicTime t Q s)) := rfl
+      (F.S.metric (parabolicTime t Q s)) 0 =
+      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric (parabolicTime t Q s)) := rfl
   rw [curvDerivNormSq, curvDerivNormSq, h₁, h₂, metricRm04_apply, metricRm04_apply]
   exact parabolicRescale_rmNormSq F t Q hQ ht s y
 
 theorem secLower_parabolicRescale {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) (U : Set F.M) :
-    SecLower ((parabolicRescale F t Q hQ ht).S.base.metric s) 0 U ↔
-      SecLower (F.S.base.metric (parabolicTime t Q s)) 0 U := by
+    SecLower ((parabolicRescale F t Q hQ ht).S.metric s) 0 U ↔
+      SecLower (F.S.metric (parabolicTime t Q s)) 0 U := by
   rw [parabolicRescale_metric]
   simpa only [zero_mul] using
     (DifferentialGeometry.Geometry.Curvature.DimensionThree.secLower_scaleMetric_iff
-      (a := Q) (c := 0) hQ (F.S.base.metric (parabolicTime t Q s)) U)
+      (a := Q) (c := 0) hQ (F.S.metric (parabolicTime t Q s)) U)
 
 def ParabolicRmBallBound {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
     (s scale ρ C : ℝ) : Prop :=
   ∀ y : F.M,
     ENNReal.ofReal scale *
-        riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) F.basepoint y ≤
+        riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric s) F.basepoint y ≤
       ENNReal.ofReal ρ →
-    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.base.metric s) y ≤ C
+    curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.metric s) y ≤ C
 
 theorem parabolicRescale_rmBallBound_iff {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
@@ -550,10 +550,10 @@ theorem parabolicRescale_rmBallBound_iff {D : RealTimeInterval}
   have hcoef' : (Q⁻¹) ^ 2 * Q ^ 2 = 1 := by
     rw [mul_comm, hcoef]
   have hdist : ∀ y : F.M,
-      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.base.metric s)
+      riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.metric s)
           (parabolicRescale F t Q hQ ht).basepoint y =
         ENNReal.ofReal (Real.sqrt Q) *
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (parabolicTime t Q s))
+          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric (parabolicTime t Q s))
             F.basepoint y := by
     intro y
     rw [parabolicRescale_basepoint, parabolicRescale_metric, edistOf_scale]
@@ -568,10 +568,10 @@ theorem parabolicRescale_rmBallBound_iff {D : RealTimeInterval}
           rw [mul_comm (ENNReal.ofReal (Real.sqrt Q)) (ENNReal.ofReal scale), mul_assoc]
   have hscaled : ∀ y : F.M,
       ENNReal.ofReal scale *
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.base.metric s)
+          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((parabolicRescale F t Q hQ ht).S.metric s)
             (parabolicRescale F t Q hQ ht).basepoint y ≤ ENNReal.ofReal ρ ↔
         ENNReal.ofReal (Real.sqrt Q * scale) *
-          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric (parabolicTime t Q s)) F.basepoint y ≤
+          riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric (parabolicTime t Q s)) F.basepoint y ≤
             ENNReal.ofReal ρ := by
     intro y
     rw [hdist y]
@@ -585,9 +585,9 @@ theorem parabolicRescale_rmBallBound_iff {D : RealTimeInterval}
     have hy' := (hscaled y).mpr hy
     have h₁ := h y hy'
     rw [parabolicRescale_curvDerivNormSq] at h₁
-    calc curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.base.metric (parabolicTime t Q s)) y
+    calc curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.metric (parabolicTime t Q s)) y
         = Q ^ 2 * ((Q⁻¹) ^ 2 *
-            curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.base.metric (parabolicTime t Q s)) y) := by
+            curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 (F.S.metric (parabolicTime t Q s)) y) := by
           rw [← mul_assoc, hcoef, one_mul]
       _ ≤ Q ^ 2 * C := mul_le_mul_of_nonneg_left h₁ (by positivity)
   · intro h y hy
@@ -595,7 +595,7 @@ theorem parabolicRescale_rmBallBound_iff {D : RealTimeInterval}
     have h₁ := h y hy'
     rw [parabolicRescale_curvDerivNormSq]
     calc (Q⁻¹) ^ 2 * curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0
-          (F.S.base.metric (parabolicTime t Q s)) y
+          (F.S.metric (parabolicTime t Q s)) y
         ≤ (Q⁻¹) ^ 2 * (Q ^ 2 * C) := mul_le_mul_of_nonneg_left h₁ (by positivity)
       _ = C := by rw [← mul_assoc, hcoef', one_mul]
 
@@ -613,7 +613,7 @@ noncomputable abbrev parabolicRescaledSlice {eps kappa sigma : ℝ} {Phi : ℝ �
 
 theorem parabolicRescaledSlice_metric_eq_rescaledMetric {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) (s : ℝ) :
-    (parabolicRescaledSlice X i).S.base.metric s =
+    (parabolicRescaledSlice X i).S.metric s =
       rescaledMetric (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S 0 (X.scale i) (X.scale_pos i) s := by
   rw [parabolicRescale_metric]
   rfl
@@ -662,7 +662,7 @@ structure RescaledLimitFlow {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   rate_pos : ∀ i, 0 < rate i
   rate_tendsto : Filter.Tendsto rate Filter.atTop (nhds 0)
   annular_convergence : ∀ K : Set flow.M, IsCompact K → ∀ m : ℕ,
-    ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.base.metric s)
+    ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.metric s)
       (rescaledMetric (X.term (subseq i)).S 0 (scale i) (scale_pos i))
       (map i) K (Set.Icc (-delta) 0) m (rate i))
 
@@ -673,9 +673,9 @@ structure LimitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : L.flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (L.flow.S.base.metric 0) patch
-  nonflat : ∃ x ∈ patch, metricScalarAt (L.flow.S.base.metric 0) x ≠ 0
-  nonnegative : ∀ s ∈ Set.Icc (-L.delta) 0, SecLower (L.flow.S.base.metric s) 0 patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (L.flow.S.metric 0) patch
+  nonflat : ∃ x ∈ patch, metricScalarAt (L.flow.S.metric 0) x ≠ 0
+  nonnegative : ∀ s ∈ Set.Icc (-L.delta) 0, SecLower (L.flow.S.metric s) 0 patch
   contains_patch : ∀ i, patch ⊆ (L.map i).source
 
 namespace RescaledLimitFlow
@@ -762,14 +762,14 @@ theorem not_nonempty_limitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 
 theorem parabolicRmBallBound_of_flat_slice {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (s scale ρ : ℝ)
-    (hflat : ∀ y : F.M, metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric s) y = 0) :
+    (hflat : ∀ y : F.M, metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric s) y = 0) :
     ParabolicRmBallBound F s scale ρ 0 := by
   intro y _
   rw [curvDerivNormSq]
-  have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.base.metric s) 0 =
-      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.base.metric s) := rfl
+  have hzero : curvCovDeriv (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric s) 0 =
+      metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := F.M) (F.S.metric s) := rfl
   rw [hzero, metricRm04_apply, hflat y]
   simpa using ((Tensor0SBundle.normSq0S_eq_zero_iff (I := Topology.Manifold.ThreeSpaceModel)
-    (F.S.base.metric s) y 4 0).mpr rfl).le
+    (F.S.metric s) y 4 0).mpr rfl).le
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

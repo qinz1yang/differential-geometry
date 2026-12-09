@@ -83,7 +83,7 @@ theorem exists_uniform_incoming_window_curvature_bound_tube
         w.windowMetric.inner x v v ≤ (3/2 : ℝ) * StandardCap.metric.inner x.val v v) →
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (J : standardCapWindow D → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ C₀ * q → 1 ≤ a₀ * q →
@@ -119,25 +119,24 @@ theorem exists_uniform_incoming_window_curvature_bound_tube
         ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
           (gflow : ℝ → SmoothRiemannianMetric ThreeModel
             (H.backwardSurvivorIncomingDomain first last hle G))
-          (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed 0 (q * (s - H.time first))
-              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity))),
+          (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
           (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
             ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
               gflow t = (H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
                 (H.backwardSurvivorIncomingDomain first last hle G)) ∧
           (∀ t ∈ Icc (H.time last) s,
             gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-          IsSolutionOn S ∧ S.base.metric 0 = w.windowMetric ∧
-          (∀ t, S.base.metric t =
+          IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ S.metric 0 = w.windowMetric ∧
+          (∀ t, S.metric t =
             localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
           (∀ (y : standardCapWindow D) (j k : Fin (Module.finrank ℝ ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-              (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) y z.2 j k)
+              (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) y z.2 j k)
               (Icc 0 (q * (s - H.time first)) ×ˢ
                 (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
           ∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
-            normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤
+            normSq0S (S.metric t) y 4 (S.rm04 t y) ≤
               (2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2 := by
   obtain ⟨η₁, ε₀, hη₁, hε₀, hεhalf, hsurvive⟩ :=
     exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_tube C₀ C hC₀
@@ -196,15 +195,15 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube
       IsSmoothEmbedding ThreeModel ThreeModel ∞ J →
       ∀ (τ : ℝ) (G₀ : (H.stage next.castSucc).IncomingSlab (H.time next.castSucc) τ)
         (L₀ : G₀.TerminalLimitMetric),
-      (∀ t, G₀.flow.base.metric t = (H.event next).incoming.flow.base.metric t) →
-      L₀.metric = ((H.event next).incoming.flow.base.metric τ).restrictOpen G₀.terminalRegularOpen →
+      (∀ t, G₀.flow.metric t = (H.event next).incoming.flow.metric t) →
+      L₀.metric = ((H.event next).incoming.flow.metric τ).restrictOpen G₀.terminalRegularOpen →
       τ ∈ Ico (H.time next.castSucc) (H.time next.succ) →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), q₀ ≤ Cstate*q → 1 ≤ a₀*q →
       (∀ x (v a : TangentSpace ThreeModel x), w.windowMetric.inner x v a =
         q * (H.initialMetric first).inner (J x) (mfderiv ThreeModel ThreeModel J x v)
           (mfderiv ThreeModel ThreeModel J x a)) →
       ∀ (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (W : ∀ j : Fin (H.eventCount + 1), Set (H.stage j).Carrier), (∀ j, IsOpen (W j)) →
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j), j ≤ last →
         ∀ (x : (H.stage j).Carrier) (A : BackwardPointTrace H first j hf x),
@@ -234,39 +233,37 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube
       ∀ x₀ : G₀.terminalRegularOpen,
       incomingWindowControl H first next.castSucc hnext τ G₀ L₀ R q hq w.windowMetric J
         (inc z) x₀ P Cstate 1 ηtip 2 →
-      (∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow R)
-          (RealTimeInterval.closed 0 (q*(s-H.time first))
-            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-        IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+      (∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow R),
+        IsSolutionOn S (RealTimeInterval.closed 0 (q*(s-H.time first))
+            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) → S.metric 0 = w.windowMetric →
         (∀ (y : standardCapWindow R) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun a : ℝ × standardCapWindow R => chartGramMatrix (S.base.metric a.1) y a.2 i j)
+            (fun a : ℝ × standardCapWindow R => chartGramMatrix (S.metric a.1) y a.2 i j)
             (Icc 0 (q*(s-H.time first)) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel)
                 y).baseSet)) →
         (∀ t ∈ Icc 0 (q*(s-H.time first)), ∀ y : standardCapWindow R,
           nablaKRm04NormSqIntrinsic S 0 t y ≤
             max (P^2) ((2*Real.sqrt 3*(Cstate+max (2*Cstate) (Real.exp 4)))^2)) →
-        ∃ F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed 0 (q*(s-H.time first))
-              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-          IsSolutionOn F ∧
-          (∀ t, F.base.metric t = (S.base.metric t).restrictOpenOfSubset
+        ∃ F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn F (RealTimeInterval.closed 0 (q*(s-H.time first))
+              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧
+          (∀ t, F.metric t = (S.metric t).restrictOpenOfSubset
             (fun _ hx => hx.trans_le (add_le_add hDR (le_refl 1)) :
               standardCapWindow D ≤ standardCapWindow R)) ∧
-          F.base.metric 0 = (w.restrictWindow hD hDR).windowMetric ∧
+          F.metric 0 = (w.restrictWindow hD hDR).windowMetric ∧
           (∀ (y : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-              (fun a : ℝ × standardCapWindow D => chartGramMatrix (F.base.metric a.1) y a.2 i j)
+              (fun a : ℝ × standardCapWindow D => chartGramMatrix (F.metric a.1) y a.2 i j)
               (Icc 0 (q*(s-H.time first)) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel)
                   y).baseSet)) ∧
           (∀ t ∈ Icc 0 (q*(s-H.time first)), ∀ y : standardCapWindow D,
             nablaKRm04NormSqIntrinsic F 0 t y ≤ P^2 ∧ |F.scalar t y| ≤ Creset) ∧
           ∃ Q : StandardSolution, ENNReal.ofReal (q*(s-H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q*(s-H.time first)),
-              (∀ j ≤ N, ∀ y : standardCapWindow D, metricDerivNorm j (F.base.metric t)
+              (∀ j ≤ N, ∀ y : standardCapWindow D, metricDerivNorm j (F.metric t)
                 ((Q.val.metric t).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-              ∀ j ≤ 2, ∀ y : standardCapWindow D, metricDerivNorm j (F.base.metric t)
+              ∀ j ≤ 2, ∀ y : standardCapWindow D, metricDerivNorm j (F.metric t)
                 ((Q.val.metric t).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η) →
       incomingWindowControl H first last hle s G L D q hq
@@ -292,10 +289,10 @@ theorem exists_incoming_window_control_step_of_earlier_prefix_tube
   have hscalar (y : standardCapWindow R) : (H.event next).incoming.flow.scalar τ (Ψ y).val.val ≤
       Cstate*q :=
     scalar_le_of_normalized_terminal_scalar_bound H first next.castSucc hnext τ G₀ L₀
-      Ψ hΨ gflow₀ (hlast₀ τ ⟨G₀.lt.le,le_rfl⟩) ((H.event next).incoming.flow.base.metric τ)
+      Ψ hΨ gflow₀ (hlast₀ τ ⟨G₀.lt.le,le_rfl⟩) ((H.event next).incoming.flow.metric τ)
       hterminal S₀ q hq hmetric₀ Cstate y (hcurv₀ _ ⟨hτage.le,le_rfl⟩ y).2
   let tip : standardCapWindow R := ⟨0, by change ‖(0 : ThreeSpace)‖ < R+1; norm_num; linarith⟩
-  have htipclose : ∀ j ≤ 2, metricDerivNorm j (S₀.base.metric (q*(τ-H.time first)))
+  have htipclose : ∀ j ≤ 2, metricDerivNorm j (S₀.metric (q*(τ-H.time first)))
       ((Q.val.metric (q*(τ-H.time first))).restrictOpen (standardCapWindow R))
       (StandardCap.metric.restrictOpen (standardCapWindow R)) tip ≤ ηtip :=
     fun j hj => ((hclose₀ _ ⟨hτage.le,le_rfl⟩).2 j hj tip).le
@@ -340,10 +337,10 @@ theorem incoming_raw_control_of_same_prefix_tube
     {τ s R q r a₀ P Creset A ε η : ℝ} {N : ℕ} {C : ℝ≥0}
     (hq : 0 < q) (hA : 0 < A) (hCA : Creset ≤ A) (hrA : r ≤ A * q) (haq : 1 ≤ a₀ * q)
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (G₀ : (H.stage last).IncomingSlab (H.time last) τ) (L₀ : G₀.TerminalLimitMetric)
-    (hsource₀ : ∀ t, G₀.flow.base.metric t = G.flow.base.metric t)
-    (hterminal₀ : L₀.metric = (G.flow.base.metric τ).restrictOpen G₀.terminalRegularOpen)
+    (hsource₀ : ∀ t, G₀.flow.metric t = G.flow.metric t)
+    (hterminal₀ : L₀.metric = (G.flow.metric τ).restrictOpen G₀.terminalRegularOpen)
     (hτs : τ < s)
     (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow R))
     (J : standardCapWindow R → (H.stage first).Carrier)
@@ -373,25 +370,24 @@ theorem incoming_raw_control_of_same_prefix_tube
       ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
         (gflow : ℝ → SmoothRiemannianMetric ThreeModel
           (H.backwardSurvivorIncomingDomain first last hle G))
-        (S : SolutionOn (I := ThreeModel) (M := standardCapWindow R)
-          (RealTimeInterval.closed 0 (q * (s - H.time first))
-            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity))),
+        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow R)),
         (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
           ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
             gflow t = (H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
               (H.backwardSurvivorIncomingDomain first last hle G)) ∧
         (∀ t ∈ Icc (H.time last) s,
           gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-        IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
-        (∀ t, S.base.metric t =
+        IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ S.metric 0 = g₀ ∧
+        (∀ t, S.metric t =
           localPullMetric (scaleMetric q hq (gflow (H.time first+t/q))) Ξ hΞ) ∧
         (∀ (y : standardCapWindow R) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun v : ℝ × standardCapWindow R => chartGramMatrix (S.base.metric v.1) y v.2 i j)
+            (fun v : ℝ × standardCapWindow R => chartGramMatrix (S.metric v.1) y v.2 i j)
             (Icc 0 (q*(s-H.time first)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
         ∀ t ∈ Icc 0 (q*(s-H.time first)), ∀ y : standardCapWindow R,
-          normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤
+          normSq0S (S.metric t) y 4 (S.rm04 t y) ≤
             max (P^2) ((2*Real.sqrt 3*(A+max (2*A) (Real.exp 4)))^2) := by
   obtain ⟨Ξ₀,hΞ₀s,hbirth₀,hmarked₀,hΞ₀,gflow₀,S₀,hslabs₀,hlast₀,hS₀,hS₀zero,
     hmetric₀,hgram₀,hcurv₀,Q₀,hQ₀,hclose₀⟩ := hprior
@@ -406,7 +402,7 @@ theorem incoming_raw_control_of_same_prefix_tube
     ⟨mul_nonneg hq.le (sub_nonneg.mpr ((H.time_strictMono.monotone hle).trans G₀.lt.le)),le_rfl⟩
   have hscalar (y : standardCapWindow R) : G.flow.scalar τ (Υ y).val ≤ A * q := by
     have hs := (hcurv₀ _ huτ y).2
-    change |metricScalarAt (S₀.base.metric _) y| ≤ Creset at hs
+    change |metricScalarAt (S₀.metric _) y| ≤ Creset at hs
     rw [hmetric₀, show H.time first + q*(τ-H.time first)/q = τ by
         rw [mul_div_cancel_left₀ _ hq.ne']; ring,
       hlast₀ τ ⟨G₀.lt.le,le_rfl⟩, metricScalarAt_localPull, metricScalarAt_scaleMetric,
@@ -442,10 +438,10 @@ theorem incoming_window_control_step_of_prefix_tube
     (hD : 0 < D) (hDR : D ≤ R) (hq : 0 < q) (hCstate : 0 < Cstate)
     (hCresetState : Creset ≤ Cstate) (hrA : r ≤ Cstate * q) (haq : 1 ≤ a₀ * q)
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (G₀ : (H.stage last).IncomingSlab (H.time last) τ) (L₀ : G₀.TerminalLimitMetric)
-    (hsource₀ : ∀ t, G₀.flow.base.metric t = G.flow.base.metric t)
-    (hterminal₀ : L₀.metric = (G.flow.base.metric τ).restrictOpen G₀.terminalRegularOpen)
+    (hsource₀ : ∀ t, G₀.flow.metric t = G.flow.metric t)
+    (hterminal₀ : L₀.metric = (G.flow.metric τ).restrictOpen G₀.terminalRegularOpen)
     (hτs : τ < s)
     (J : standardCapWindow R → (H.stage first).Carrier)
     (hzero : ∀ y (v a : TangentSpace ThreeModel y), w.windowMetric.inner y v a =
@@ -470,39 +466,37 @@ theorem incoming_window_control_step_of_prefix_tube
     ∀ x₀ : G₀.terminalRegularOpen,
       incomingWindowControl H first last hle τ G₀ L₀ R q hq w.windowMetric J
         (inc z) x₀ P Cstate ε₀ η₀ N₀ →
-      (∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow R)
-          (RealTimeInterval.closed 0 (q*(s-H.time first))
-            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-        IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+      (∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow R),
+        IsSolutionOn S (RealTimeInterval.closed 0 (q*(s-H.time first))
+            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) → S.metric 0 = w.windowMetric →
         (∀ (y : standardCapWindow R) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun a : ℝ × standardCapWindow R => chartGramMatrix (S.base.metric a.1) y a.2 i j)
+            (fun a : ℝ × standardCapWindow R => chartGramMatrix (S.metric a.1) y a.2 i j)
             (Icc 0 (q*(s-H.time first)) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel)
                 y).baseSet)) →
         (∀ t ∈ Icc 0 (q*(s-H.time first)), ∀ y : standardCapWindow R,
           nablaKRm04NormSqIntrinsic S 0 t y ≤
             max (P^2) ((2*Real.sqrt 3*(Cstate+max (2*Cstate) (Real.exp 4)))^2)) →
-        ∃ F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed 0 (q*(s-H.time first))
-              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-          IsSolutionOn F ∧
-          (∀ t, F.base.metric t = (S.base.metric t).restrictOpenOfSubset
+        ∃ F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn F (RealTimeInterval.closed 0 (q*(s-H.time first))
+              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧
+          (∀ t, F.metric t = (S.metric t).restrictOpenOfSubset
             (fun _ hx => hx.trans_le (add_le_add hDR (le_refl 1)) :
               standardCapWindow D ≤ standardCapWindow R)) ∧
-          F.base.metric 0 = (w.restrictWindow hD hDR).windowMetric ∧
+          F.metric 0 = (w.restrictWindow hD hDR).windowMetric ∧
           (∀ (y : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-              (fun a : ℝ × standardCapWindow D => chartGramMatrix (F.base.metric a.1) y a.2 i j)
+              (fun a : ℝ × standardCapWindow D => chartGramMatrix (F.metric a.1) y a.2 i j)
               (Icc 0 (q*(s-H.time first)) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel)
                   y).baseSet)) ∧
           (∀ t ∈ Icc 0 (q*(s-H.time first)), ∀ y : standardCapWindow D,
             nablaKRm04NormSqIntrinsic F 0 t y ≤ P^2 ∧ |F.scalar t y| ≤ Creset) ∧
           ∃ Q : StandardSolution, ENNReal.ofReal (q*(s-H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q*(s-H.time first)),
-              (∀ j ≤ N, ∀ y : standardCapWindow D, metricDerivNorm j (F.base.metric t)
+              (∀ j ≤ N, ∀ y : standardCapWindow D, metricDerivNorm j (F.metric t)
                 ((Q.val.metric t).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
-              ∀ j ≤ 2, ∀ y : standardCapWindow D, metricDerivNorm j (F.base.metric t)
+              ∀ j ≤ 2, ∀ y : standardCapWindow D, metricDerivNorm j (F.metric t)
                 ((Q.val.metric t).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η) →
       incomingWindowControl H first last hle s G L D q hq
@@ -541,7 +535,7 @@ private def preparedIncomingControlTube
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
@@ -865,7 +859,7 @@ private theorem exists_prepared_incoming_window_control_tube
                 Atrace
           have hscalarEq : ∀ t y, G₀.flow.scalar t y = (H.event next).incoming.flow.scalar t y := by
             intro t y
-            change metricScalarAt (G₀.flow.base.metric t) y = _
+            change metricScalarAt (G₀.flow.metric t) y = _
             rw [hsource₀]
             rfl
           have hfinal₀ : ∀ y : (H.stage next.castSucc).Carrier, y ∈ W next.castSucc →
@@ -904,7 +898,7 @@ private theorem exists_prepared_incoming_window_control_tube
             exists_incoming_prefix_terminal_anchor H first last hle G hinit hτfinal x.val Atrace
           have hscalarEq : ∀ t y, G₀.flow.scalar t y = G.flow.scalar t y := by
             intro t y
-            change metricScalarAt (G₀.flow.base.metric t) y = _
+            change metricScalarAt (G₀.flow.metric t) y = _
             rw [hsource₀]
             rfl
           have hfinal₀ : ∀ y : (H.stage last).Carrier, y ∈ W last → ∀ t ∈ Ioo (H.time last) τ,
@@ -965,7 +959,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
@@ -1002,33 +996,32 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
           ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
             (gflow : ℝ → SmoothRiemannianMetric ThreeModel
               (H.backwardSurvivorIncomingDomain first last hle G))
-            (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed 0 (q * (s - H.time first))
-                (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity))),
+            (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
             (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
               ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
                 gflow t = (H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
                   (H.backwardSurvivorIncomingDomain first last hle G)) ∧
             (∀ t ∈ Icc (H.time last) s,
               gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-            IsSolutionOn S ∧ S.base.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
-            (∀ t, S.base.metric t =
+            IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+                (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
+            (∀ t, S.metric t =
               localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
             (∀ (y : standardCapWindow D) (j k : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) y z.2 j k)
+                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) y z.2 j k)
                 (Icc 0 (q * (s - H.time first)) ×ˢ
                   (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
             (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
-              normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤ P ^ 2 ∧ |S.scalar t y| ≤ Creset) ∧
+              normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ P ^ 2 ∧ |S.scalar t y| ≤ Creset) ∧
             ∃ Q : StandardSolution, ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
               ∀ t ∈ Icc 0 (q * (s - H.time first)),
                 (∀ j ≤ N, ∀ y : standardCapWindow D,
-                  metricDerivNorm j (S.base.metric t)
+                  metricDerivNorm j (S.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
                 ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                  metricDerivNorm j (S.base.metric t)
+                  metricDerivNorm j (S.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
   obtain ⟨P,Creset,Cbirth,hP,hCreset,hCbirth,hwindowC⟩ :=
@@ -1054,7 +1047,7 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
       rw [hreg]
       trivial⟩
     have hscalarEq : ∀ t y, G₀.flow.scalar t y = G.flow.scalar t y := fun _ _ => rfl
-    have hinit₀ : G₀.flow.base.metric (H.time last) = H.initialMetric last := hinit
+    have hinit₀ : G₀.flow.metric (H.time last) = H.initialMetric last := hinit
     have hfinal₀ : ∀ y : (H.stage last).Carrier, y ∈ W last → ∀ t ∈ Ioo (H.time last) τ,
         q₀ < G₀.flow.scalar t y →
         |derivWithin (fun v => G₀.flow.scalar v y) (Iic t) t| ≤ C * G₀.flow.scalar t y ^ 2 := by
@@ -1073,11 +1066,11 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
     have hclock : H.time first + q*(τ-H.time first)/q = τ := by
       rw [mul_div_cancel_left₀ _ hq.ne']
       ring
-    change metricScalarAt (S.base.metric (q*(τ-H.time first))) z ≤ Creset at hb
+    change metricScalarAt (S.metric (q*(τ-H.time first))) z ≤ Creset at hb
     rw [hmetric,hclock,metricScalarAt_localPull,metricScalarAt_scaleMetric,
       hlast τ ⟨hτ.1.le,le_rfl⟩,H.backwardSurvivorIncomingMetric_terminal,
       metricScalarAt_localPull] at hb
-    have hterminal : L₀.metric = (G.flow.base.metric τ).restrictOpen G₀.terminalRegularOpen := rfl
+    have hterminal : L₀.metric = (G.flow.metric τ).restrictOpen G₀.terminalRegularOpen := rfl
     rw [hterminal,metricScalarAt_restrictOpen] at hb
     have hpoint : (Ξ z).val.val = x := congrArg Subtype.val hmark
     change q⁻¹ * G.flow.scalar τ (Ξ z).val.val ≤ Creset at hb

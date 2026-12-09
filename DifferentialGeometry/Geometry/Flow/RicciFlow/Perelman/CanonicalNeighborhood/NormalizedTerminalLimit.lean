@@ -42,7 +42,7 @@ def NormalizedSequence.terminalCurvatureRescaledSequence
   obj i := { (X.term (f i)).atTime 0 with
     basepoint := x i
     metric := scaleMetric ((X.term (f i)).S.scalar 0 (x i)) (hQ i)
-      ((X.term (f i)).S.base.metric 0) }
+      ((X.term (f i)).S.metric 0) }
 
 private theorem rescaled_sequence_complete
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -54,10 +54,10 @@ private theorem rescaled_sequence_complete
   have hzero : (0 : ℝ) ∈ (X.interval (f i)).carrier := by
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (f i)], le_rfl⟩
-  have hcomplete : RiemannianMetricComplete ((X.term (f i)).S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete ((X.term (f i)).S.metric 0) :=
     ⟨X.complete (f i) 0 hzero⟩
   have hscaled : RiemannianMetricComplete (scaleMetric ((X.term (f i)).S.scalar 0 (x i))
-      (hQ i) ((X.term (f i)).S.base.metric 0)) :=
+      (hQ i) ((X.term (f i)).S.metric 0)) :=
     hcomplete.of_lower (hQ i) (fun y v => by simp only [scaleMetric_inner, le_refl])
   exact hscaled.complete
 
@@ -71,13 +71,13 @@ private theorem rescaled_sequence_ball_subset
     ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
       riemannianEDistOf ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric
         (x i) y ≤ ENNReal.ofReal R →
-      Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i := by
+      Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i := by
   filter_upwards [hQr.eventually_ge_atTop (R ^ 2)] with i hi y hy
   have hd : Real.sqrt ((X.term (f i)).S.scalar 0 (x i)) *
-      Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ R := by
+      Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ R := by
     have h := ENNReal.toReal_le_of_le_ofReal hR hy
     change (riemannianEDistOf (scaleMetric ((X.term (f i)).S.scalar 0 (x i)) (hQ i)
-      ((X.term (f i)).S.base.metric 0)) (x i) y).toReal ≤ R at h
+      ((X.term (f i)).S.metric 0)) (x i) y).toReal ≤ R at h
     rw [edistOf_scale, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h
     exact h
@@ -95,12 +95,12 @@ private theorem rescaled_sequence_local_jets
     (hr : ∀ i, 0 < r i)
     (hlarge : Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop)
     (hQr : Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop)
-    (hbound : ∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
+    (hbound : ∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
       (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i))
     (B : ℕ → ℝ) (hB : ∀ m, 0 ≤ B m)
     (hjets : ∀ᶠ i in atTop, ∀ Q : ℝ, 1 ≤ Q → ∀ p : (X.term i).M,
       (X.term i).S.scalar 0 p ≤ Q → ∀ m : ℕ,
-        curvDerivNorm m ((X.term i).S.base.metric 0) p ≤ B m * Q * Real.sqrt Q ^ m) :
+        curvDerivNorm m ((X.term i).S.metric 0) p ≤ B m * Q * Real.sqrt Q ^ m) :
     ∀ R : ℝ, 0 < R → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
       HasLocalCurvDerivBound ((X.terminalCurvatureRescaledSequence f x hQ).obj i)
         (x i) R m C := by
@@ -114,7 +114,7 @@ private theorem rescaled_sequence_local_jets
   have hscal := hbound i y (hi y hy)
   let Q := (X.term (f i)).S.scalar 0 (x i)
   have hj := hji (2 * Q) (by dsimp only [Q]; linarith) y hscal m
-  change curvDerivNorm m (scaleMetric Q (hQ i) ((X.term (f i)).S.base.metric 0)) y ≤ _
+  change curvDerivNorm m (scaleMetric Q (hQ i) ((X.term (f i)).S.metric 0)) y ≤ _
   rw [curvDerivNorm_scaleMetric]
   apply (div_le_iff₀ (mul_pos (hQ i) (pow_pos (Real.sqrt_pos.mpr (hQ i)) m))).mpr
   calc
@@ -210,7 +210,7 @@ private theorem rescaled_sequence_pinching
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (f i)], le_rfl⟩
   let Q := (X.term (f i)).S.scalar 0 (x i)
-  let g := (X.term (f i)).S.base.metric 0
+  let g := (X.term (f i)).S.metric 0
   change curvatureOperatorLowerBoundAt (scaleMetric Q (hQ i) g) y
     (metricAlgebraicCurvatureTensorAt (scaleMetric Q (hQ i) g) y)
     (DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale (f i)) Phi
@@ -242,8 +242,8 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
               (∀ i, 0 < r i) ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-                Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+                Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
                 (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
               ∃ P : MetricCompactLimit (X.terminalCurvatureRescaledSequence f x hQ),
                 (∀ k, P.convergence.metrics.domain k =
@@ -297,7 +297,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
       P.convergence.metrics hcanonical
     intro i
     change metricScalarAt (scaleMetric (Q (P.subseq i))
-      (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.base.metric 0)) (x (P.subseq i)) = 1
+      (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.metric 0)) (x (P.subseq i)) = 1
     rw [metricScalarAt_scaleMetric]
     exact inv_mul_cancel₀ (hQ (P.subseq i)).ne'
   · intro y
@@ -312,7 +312,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
     let z : (X.term (f (P.subseq i))).M := P.maps.map i y
     have hscal := (hcontrol (P.subseq i) z (hbi z hy)).2
     change metricScalarAt (scaleMetric (Q (P.subseq i))
-      (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.base.metric 0)) z ≤ 2
+      (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.metric 0)) z ≤ 2
     rw [metricScalarAt_scaleMetric]
     calc
       _ ≤ (Q (P.subseq i))⁻¹ *
@@ -349,7 +349,7 @@ private theorem rescaled_sequence_basepoint_escapes
     (hQ : ∀ i, 0 < (X.term (f i)).S.scalar 0 (x i))
     (hlarge : Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop)
     {rho C : ℝ} (hrho : 0 < rho)
-    (hbound : ∀ᶠ i in atTop, ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0)
+    (hbound : ∀ᶠ i in atTop, ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0)
       (X.term i).basepoint rho, (X.term i).S.scalar 0 y ≤ C) :
     Tendsto (fun i => (riemannianEDistOf
       ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric
@@ -358,18 +358,18 @@ private theorem rescaled_sequence_basepoint_escapes
   filter_upwards [hf.tendsto_atTop.eventually hbound, hlarge.eventually_gt_atTop C]
     with i hi hQi
   have : ConnectedSpace (X.term (f i)).M := X.connected (f i)
-  have hdist : rho ≤ (riemannianEDistOf ((X.term (f i)).S.base.metric 0)
+  have hdist : rho ≤ (riemannianEDistOf ((X.term (f i)).S.metric 0)
       (X.term (f i)).basepoint (x i)).toReal := by
     by_contra hd
-    have hmem : x i ∈ riemannianClosedBallOf ((X.term (f i)).S.base.metric 0)
+    have hmem : x i ∈ riemannianClosedBallOf ((X.term (f i)).S.metric 0)
         (X.term (f i)).basepoint rho :=
       (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top _ _ _) hrho.le).mpr
         (le_of_not_ge hd)
     exact (not_le.mpr hQi) (hi (x i) hmem)
   change _ ≤ (riemannianEDistOf (scaleMetric ((X.term (f i)).S.scalar 0 (x i)) (hQ i)
-    ((X.term (f i)).S.base.metric 0)) (x i) (X.term (f i)).basepoint).toReal
+    ((X.term (f i)).S.metric 0)) (x i) (X.term (f i)).basepoint).toReal
   rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
-    riemannianEDistOf_comm ((X.term (f i)).S.base.metric 0)]
+    riemannianEDistOf_comm ((X.term (f i)).S.metric 0)]
   exact mul_le_mul_of_nonneg_left hdist (Real.sqrt_nonneg _)
 
 theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_boundedAtDistance
@@ -384,8 +384,8 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
               (∀ i, 0 < r i) ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-                Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+              (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+                Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
                 (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
               ∃ P : MetricCompactLimit (X.terminalCurvatureRescaledSequence f x hQ),
                 (∀ k, P.convergence.metrics.domain k =
@@ -408,14 +408,14 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
   obtain ⟨D, hD, f, hf, x, r, hQ, hQone, hr, hlarge, hQr, hcontrol,
     P, hcanonical, hconnected, hcompact, hsourceconn, hnested, hbase, hupper, hsec, hnc⟩ :=
     hlimit eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hfail
-  have hball : ∀ᶠ i in atTop, ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0)
+  have hball : ∀ᶠ i in atTop, ∀ y ∈ riemannianClosedBallOf ((X.term i).S.metric 0)
       (X.term i).basepoint c, (X.term i).S.scalar 0 y ≤ 9 * C := by
     filter_upwards [hprop eps heps (hle.trans (min_le_right _ _)) sigma hsigma Phi hPhi X]
       with i hi y hy
     have hb := (hi 1 le_rfl (X.term i).basepoint (X.base_one i).le).2
       0 ⟨by linarith, le_rfl⟩ y (by simpa only [Real.sqrt_one, div_one] using hy)
     rw [mul_one] at hb
-    have hs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y
+    have hs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) y
     have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
@@ -461,7 +461,7 @@ private theorem terminalCurvatureRescale_atTime_zero
   simp only [FlowSequence.atTime, NormalizedSequence.terminalCurvatureRescale_toFlowSequence,
     FlowSequence.terminalCurvatureRescale,
     NormalizedSequence.terminalCurvatureRescaledSequence, NormalizedSequence.reindex,
-    PointedFlowData.atTime, SolutionOn.family, parabolicSolution_metric, parabolicTime_zero]
+    PointedFlowData.atTime, parabolicSolution_metric, parabolicTime_zero]
 
 theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :
@@ -474,8 +474,8 @@ theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
               (∀ i, 0 < r i) ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
               Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-              (∀ i y, metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-                metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+              (∀ i y, metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+                metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
                 (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
               ∃ L : TerminalLimit ((X.reindex f hf).terminalCurvatureRescale x hQ),
                 NoncompactSpace L.space.M ∧

@@ -51,24 +51,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
     (hR : ∀ t < T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∃ t₀ < T, ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
       ∀ t ≤ t₀, ∀ x,
-        Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = q := by
+        Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = q := by
   classical
   let rank (t : ℝ) (x : M) : ℕ :=
-    Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+    Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   let values : Set ℕ := {q | ∃ t < T, ∃ x, rank t x = q}
   let x₀ : M := Classical.choice inferInstance
   have hvalues : values.Nonempty := ⟨rank (T-1) x₀, T-1, by linarith, x₀, rfl⟩
@@ -95,15 +95,15 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_past_interval_of_complete_ancient
     [ConnectedSpace M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Iio T ⊆ D.regular)
-    (hcomplete : ∀ t < T, RiemannianMetricComplete (I := I) (S.family.metric t)) :
+    (hcomplete : ∀ t < T, RiemannianMetricComplete (I := I) (S.metric t)) :
     ∃ t₀ < T, ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
       ∀ t ≤ t₀, ∀ x,
-        Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = q := by
+        Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = q := by
   apply exists_curvatureOperatorImageAt_finrank_eq_on_past_interval S hS hdim hreg
   intro t ht x
   exact curvatureOperator_nonnegative_of_complete_ancient S hS
@@ -137,20 +137,20 @@ private theorem rm04_eq_zero_of_image_finrank_eq_zero
   exact hmem
 
 theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
-    (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.base.metric t))
+    (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ a b : ℝ, a < b → b ≤ T →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ C)
-    (hnonflat : ∃ t ≤ T, ∃ x : M, metricRm04At (S.base.metric t) x ≠ 0)
+        normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ C)
+    (hnonflat : ∃ t ≤ T, ∃ x : M, metricRm04At (S.metric t) x ≠ 0)
     {t : ℝ} (ht : t ≤ T) (x : M) :
-    0 < Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) := by
+    0 < Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hR (r : ℝ) (hr : r ≤ T) (z : M) :
-      metricAlgebraicCurvatureTensorAt (S.base.metric r) z ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) z ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
     curvatureOperator_nonnegative_of_complete_ancient S hS
       (fun q hq => hcarrier (hq.trans hr))
@@ -158,8 +158,8 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
       (fun q hq => hcomplete q (hq.trans hr)) hdim z
   apply Nat.pos_of_ne_zero
   intro hzero
-  have hrank (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) y
-      (metricAlgebraicCurvatureTensorAt (S.base.metric t) y)) = 0 := by
+  have hrank (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+      (metricAlgebraicCurvatureTensorAt (S.metric t) y)) = 0 := by
     have heq := curvatureOperatorImageAt_finrank_eq_at_right_endpoint S hS hdim
       (a := t - 1) (b := t) (by linarith)
       (fun r hr => hcarrier (hr.2.trans ht))
@@ -176,7 +176,7 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
     exact hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim
       (Nat.eq_zero_of_le_zero (hle.trans_eq hzero)))
   · exact hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hrank y))
-  · have hflat (z : M) : normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) = 0 := by
+  · have hflat (z : M) : normSq0S (S.metric t) z 4 (S.rm04 t z) = 0 := by
       have hz := rm04_eq_zero_of_image_finrank_eq_zero _ z hdim (hrank z)
       apply (normSq0S_eq_zero_iff _ z 4 _).mpr
       exact hz
@@ -187,23 +187,23 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
     exact hy ((normSq0S_eq_zero_iff _ y 4 _).mp hz)
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null_plane
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ}
     (hcarrier : Iic T ⊆ D.carrier) (hregular : Iio T ⊆ D.regular)
-    (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.base.metric t))
+    (hcomplete : ∀ t ≤ T, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ a b : ℝ, a < b → b ≤ T →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ x : M,
-        normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ C)
-    (hnonflat : ∃ t ≤ T, ∃ x : M, metricRm04At (S.base.metric t) x ≠ 0)
+        normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ C)
+    (hnonflat : ∃ t ≤ T, ∃ x : M, metricRm04At (S.metric t) x ≠ 0)
     {s : ℝ} (hs : s ≤ T) (x₀ : M) (v w : TangentSpace I x₀)
-    (hplane : 0 < (S.base.metric s).inner x₀ v v * (S.base.metric s).inner x₀ w w -
-      ((S.base.metric s).inner x₀ v w) ^ 2)
-    (hnull : metricRm04StandardAt (S.base.metric s) x₀ v w w v = 0)
+    (hplane : 0 < (S.metric s).inner x₀ v v * (S.metric s).inner x₀ w w -
+      ((S.metric s).inner x₀ v w) ^ 2)
+    (hnull : metricRm04StandardAt (S.metric s) x₀ v w w v = 0)
     {t : ℝ} (ht : t ≤ s) (x : M) :
-    Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric t) x)) = 1 := by
+    Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)) = 1 := by
   have hR (r : ℝ) (hr : r ≤ T) (z : M) :
-      metricAlgebraicCurvatureTensorAt (S.base.metric r) z ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) z ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
     curvatureOperator_nonnegative_of_complete_ancient S hS
       (fun q hq => hcarrier (hq.trans hr))
@@ -217,19 +217,19 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null
     (fun r hr => hcarrier (hr.2.trans hs))
     (fun r hr => hregular (hr.2.trans_le hs))
     (fun r hr => hR r (hr.2.trans hs))
-  have hone : ∀ z, Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric s) z
-      (metricAlgebraicCurvatureTensorAt (S.base.metric s) z)) = 1 := by
+  have hone : ∀ z, Module.finrank ℝ (curvatureOperatorImageAt (S.metric s) z
+      (metricAlgebraicCurvatureTensorAt (S.metric s) z)) = 1 := by
     rcases htri with hz | ho | hthree
     · have h := hpos s hs x₀
       have heq := hz x₀
       exact False.elim ((Nat.ne_of_gt h) heq)
     · exact ho
     · have hp := leastCurvatureOperatorEigenvalueAt_pos_of_image_finrank_eq_three
-        (S.base.metric s) x₀ hdim (metricAlgebraicCurvatureTensorAt (S.base.metric s) x₀)
+        (S.metric s) x₀ hdim (metricAlgebraicCurvatureTensorAt (S.metric s) x₀)
         (hR s hs x₀) (hthree x₀)
       have hoperator := DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
-        (S.base.metric s) x₀ hdim hp
-      have hsec := (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_iff_sectional (S.base.metric s) x₀ hdim).mp
+        (S.metric s) x₀ hdim hp
+      have hsec := (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_iff_sectional (S.metric s) x₀ hdim).mp
         hoperator v w hplane
       rw [hnull] at hsec
       exact False.elim (lt_irrefl 0 hsec)

@@ -28,8 +28,8 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem isHeatPotSubsolutionOn_timeShift_flowG
-    {D Dsub Dsub' : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    {Dsub Dsub' : RealTimeInterval}
+    (S : SolutionFamily (I := I) (M := M))
     (V u : Real -> M -> Real) (tau : Real)
     (hsub : IsHeatPotSubsolutionOn Dsub (flowG (I := I) S) V u)
     (hcar : ∀ s : Real, s ∈ Dsub'.carrier -> s + tau ∈ Dsub.carrier)

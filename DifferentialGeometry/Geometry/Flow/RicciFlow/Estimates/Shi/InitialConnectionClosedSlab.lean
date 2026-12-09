@@ -25,18 +25,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (m : ℕ) (x : M) :
     ContinuousOn (fun s => nablaKRm04NormSqIntrinsic S m s x) (Icc 0 T) := by
   have hn : ContinuousOn
       (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S m p.1 p.2)
       (Icc 0 T ×ˢ univ) := by
-    have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+    have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
       (uniqueDiffOn_Icc hT) hgram m).continuousOn
     apply hh.congr
     intro p _
@@ -80,13 +80,13 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
   simpa only [hzero, map_zero, zero_apply] using hlim
 
 theorem initialConnectionDifferenceBound_of_metric_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T K : ℝ} {B : Set M} (hT : 0 < T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T K : ℝ} {B : Set M} (hT : 0 < T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcurv : ∀ s ∈ Icc (0 : ℝ) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic S 0 s y ≤ K) :
@@ -104,7 +104,7 @@ theorem initialConnectionDifferenceBound_of_metric_regular
     exact (hn 1 x).sqrt
   have hspeed (x : M) (u w v : TangentSpace I x) :
       IntervalIntegrable
-        (fun s => (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v)
+        (fun s => (S.metric 0).inner x (connectionVariationSpeed S s x u w) v)
         MeasureTheory.volume 0 T := by
     obtain ⟨s, _, hs⟩ := isCompact_Icc.exists_isMaxOn
       (nonempty_Icc.mpr hT.le) (hn 0 x)
@@ -113,7 +113,7 @@ theorem initialConnectionDifferenceBound_of_metric_regular
   have hrep := connectionDifferenceTimeIntegralOn_of_initial_continuity S hS
     hcarrier hregular
     (continuousWithinAt_initial_connection_pairing_of_metric_regular
-      S.base.metric hT hgram) hspeed
+      S.metric hT hgram) hspeed
   apply initialConnectionDifferenceBound_of_connectionVariation S hS hcarrier hregular
     hcurv (Real.sqrt_nonneg _) (connectionVariationKoszulOn_connectionVariationSpeed S T)
     (nablaRicciNormBoundOn_nablaRicci S T) hrep
@@ -123,13 +123,13 @@ theorem initialConnectionDifferenceBound_of_metric_regular
     exact Icc_subset_Icc le_rfl ht.2)
 
 theorem initialDistanceFlowLaplacianBound_of_metric_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T K Ksec r₁ : ℝ} {B : Set M} (p : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T K Ksec r₁ : ℝ} {B : Set M} (p : M)
     (hT : 0 < T) (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => chartGramMatrix (S.base.metric q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => chartGramMatrix (S.metric q.1) x₀ q.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcurv : ∀ s ∈ Icc (0 : ℝ) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic S 0 s y ≤ K) (hr₁ : 0 < r₁) :

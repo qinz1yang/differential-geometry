@@ -69,21 +69,21 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
   have hgradNow : ∀ w, M < G.flow.scalar t w → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
       |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t w v| ≤
         C.Cgrad * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
-          Real.sqrt ((G.flow.base.metric t).inner w v v) := by
+          Real.sqrt ((G.flow.metric t).inner w v v) := by
     intro w hw
     have hw' : M < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) w := by
-      change M < metricScalarAt (G.flow.base.metric t) w at hw
+      change M < metricScalarAt (G.flow.metric t) w at hw
       rwa [hG t] at hw
     change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel w,
-      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric t)) w v)| ≤
-        C.Cgrad * metricScalarAt (G.flow.base.metric t) w *
-          Real.sqrt (metricScalarAt (G.flow.base.metric t) w) *
-          Real.sqrt ((G.flow.base.metric t).inner w v v)
+      |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.metric t)) w v)| ≤
+        C.Cgrad * metricScalarAt (G.flow.metric t) w *
+          Real.sqrt (metricScalarAt (G.flow.metric t) w) *
+          Real.sqrt ((G.flow.metric t).inner w v v)
     rw [hG t]
     exact (hpoint w hw').2
   have hmax : max (G.flow.scalar t y) M = M := by
     apply max_eq_right
-    change metricScalarAt (G.flow.base.metric t) y ≤ M
+    change metricScalarAt (G.flow.metric t) y ≤ M
     rw [hG t]
     exact hRle
   have hmaxPos : 0 < max (G.flow.scalar t y) M := by
@@ -96,14 +96,14 @@ theorem PreparedSpatialStepRetention.isParabolicallyRmControlledBall_at_reserve_
       (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y b,
       metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t) t) x ≤ 4 * M := by
     intro x hx
-    have hxG : x ∈ riemannianClosedBallOf (G.flow.base.metric t) y b := by
+    have hxG : x ∈ riemannianClosedBallOf (G.flow.metric t) y b := by
       rw [hG t]
       exact (show riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) y x <
         ENNReal.ofReal b from hx).le
     have h := G.scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos
       hgradNow hmaxPos hgradNorm hxG
     rw [hmax] at h
-    change metricScalarAt (G.flow.base.metric t) x ≤ 4 * M at h
+    change metricScalarAt (G.flow.metric t) x ≤ 4 * M at h
     rwa [hG t] at h
   exact K.isParabolicallyRmControlledBall_of_recent_cap_scale_separation
     W.oldNativeRecords hcan hscale hphi hpinch hut hb rfl hlast y

@@ -37,13 +37,12 @@ variable {E H M : Type*}
   [T2Space M]
 
 private theorem upper_second_eq_iterCov
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) :
     ricciUpperBoundNab2ModelSec S t =
-      iterCov (S.base.metric t) 2 (ricciUpperBoundSec S t) 2 := by
+      iterCov (S.metric t) 2 (ricciUpperBoundSec S t) 2 := by
   have hfirst :
       TotalNabla0SRealizes (I := I) 2
-        (leviCivitaConnection (S.base.metric t))
+        (leviCivitaConnection (S.metric t))
         (ricciUpperBoundSec S t)
         (ricciUpperBoundNablaModel S t) := by
     have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
@@ -52,7 +51,7 @@ private theorem upper_second_eq_iterCov
       pinchNablaModel, SolutionFamily.connection] using hh
   have hsecond :
       TotalNabla0SRealizes (I := I) 3
-        (leviCivitaConnection (S.base.metric t))
+        (leviCivitaConnection (S.metric t))
         (ricciUpperBoundNablaModel S t)
         (ricciUpperBoundNab2ModelSec S t) := by
     have hh := TotalNabla0SRealizes.smul (I := I) (M := M)
@@ -62,12 +61,12 @@ private theorem upper_second_eq_iterCov
       SolutionFamily.connection] using hh
   have hfirstEq :
       ricciUpperBoundNablaModel S t =
-        iterCov (S.base.metric t) 2 (ricciUpperBoundSec S t) 1 :=
+        iterCov (S.metric t) 2 (ricciUpperBoundSec S t) 1 :=
     Tensor0SBundle.totalNabla0SRealizes_unique hfirst
-      (Geometry.Metric.Convergence.iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 0)
+      (Geometry.Metric.Convergence.iterCov_realizes (S.metric t) (ricciUpperBoundSec S t) 0)
   rw [hfirstEq] at hsecond
   exact Tensor0SBundle.totalNabla0SRealizes_unique hsecond
-    (Geometry.Metric.Convergence.iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 1)
+    (Geometry.Metric.Convergence.iterCov_realizes (S.metric t) (ricciUpperBoundSec S t) 1)
 
 omit [CompleteSpace E] in
 private theorem metric_section_square_gradient_zero
@@ -157,8 +156,8 @@ private theorem normalized_local_operator
 
 theorem exists_rayleigh_support_operator_in_ordered_frame
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (T : ℝ) (hT : 0 < T)
     (hdim : ∀ y : M, Module.finrank ℝ (TangentSpace I y) = 3)
     (hTsub : Icc 0 T ⊆ D.carrier)
@@ -166,7 +165,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
     (r1 r2 r3 : ℝ)
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis)
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
     (h21 : r2 ≤ r1) (h32 : r3 ≤ r2)
     (hdiag : ∀ i j : Fin 3,
       S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) =
@@ -174,18 +173,18 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     (hleft : ∀ z : TangentSpace I x,
       ricciUpperBoundSec S t x (vec2 (I := I) (basis 0) z) =
         ((1 / 2 : ℝ) * S.scalar t x - r1) *
-          (S.base.metric t).inner x (basis 0) z)
+          (S.metric t).inner x (basis 0) z)
     (hright : ∀ z : TangentSpace I x,
       ricciUpperBoundSec S t x (vec2 (I := I) z (basis 0)) =
         ((1 / 2 : ℝ) * S.scalar t x - r1) *
-          (S.base.metric t).inner x z (basis 0)) :
+          (S.metric t).inner x z (basis 0)) :
     let ell := (1 / 2 : ℝ) * S.scalar t x - r1
     ∃ V : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
       V x = basis 0 ∧
       (∀ W : ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
-        (leviCivitaConnection (S.base.metric t)
+        (leviCivitaConnection (S.metric t)
           (fun y => V y) x) (W x) = 0) ∧
-      let d := fun s y => (S.base.metric s).inner y (V y) (V y)
+      let d := fun s y => (S.metric s).inner y (V y) (V y)
       let b := fun s y =>
         ricciUpperBoundSec S s y (vec2 (I := I) (V y) (V y)) - ell * d s y
       let ψ := fun s y => ell + b s y / d s y
@@ -193,7 +192,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
         DifferentiableWithinAt ℝ (fun s => ψ s x) (Icc 0 T) t ∧
         (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (ψ t) y) ∧
         MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-          (T% (gradientFun (I := I) (S.base.metric t) (ψ t))) x ∧
+          (T% (gradientFun (I := I) (S.metric t) (ψ t))) x ∧
         2 * r1 * ell ≤
           parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) ψ t x ∧
         ∀ K : ℝ, ell < 0 → r1 ≤ 3 * K →
@@ -201,13 +200,13 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
               (fun s y => -ψ s y) t x ≤
             6 * K * (-ell) := by
   let ell := (1 / 2 : ℝ) * S.scalar t x - r1
-  let g := S.base.metric t
+  let g := S.metric t
   obtain ⟨V, hV, hcovV⟩ :=
     TensorLieDeriv.exists_cov_zero_at_apply
       (I := I) (leviCivitaConnection g) x (basis 0)
   let a := fun s y =>
     ricciUpperBoundSec S s y (vec2 (I := I) (V y) (V y))
-  let d := fun s y => (S.base.metric s).inner y (V y) (V y)
+  let d := fun s y => (S.metric s).inner y (V y) (V y)
   let b := fun s y => a s y - ell * d s y
   let ψ := fun s y => ell + b s y / d s y
   have htcc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
@@ -242,7 +241,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     dsimp only [ell]
     ring
   have hdgrad :
-      gradientFun (I := I) (S.base.metric t) (d t) x = 0 :=
+      gradientFun (I := I) (S.metric t) (d t) x = 0 :=
     metric_section_square_gradient_zero g x V hcovV
   obtain ⟨μ, hμtime, hμineq⟩ :=
     (ricci_upper_bound_parabolic
@@ -258,7 +257,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
     have hh := (metric_derivWithin_eq_neg_two_ricci
       S hS.isSolution ⟨t, hTreg ht⟩
       x (basis 0) (basis 0)).mono hTsub
-    simpa only [d, hV, SolutionOn.family_metric, hr1] using hh
+    simpa only [d, hV, SolutionFamily.family_metric, hr1] using hh
   have hbtime :
       HasDerivWithinAt (fun s => b s x)
         (μ t x (basis 0) - ell * (-2 * r1)) (Icc 0 T) t :=
@@ -300,7 +299,7 @@ theorem exists_rayleigh_support_operator_in_ordered_frame
         (ricciUpperBoundSec S) t)
       x (basis 0) (basis 0)
   have hreaction : 0 ≤ reaction := by
-    change 0 ≤ ricciUpperBoundReact (I := I) (M := M) t (S.base.metric t)
+    change 0 ≤ ricciUpperBoundReact (I := I) (M := M) t (S.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t)
       x (basis 0) (basis 0)
     rw [ricci_upper_bound_reaction_in_eigenframe

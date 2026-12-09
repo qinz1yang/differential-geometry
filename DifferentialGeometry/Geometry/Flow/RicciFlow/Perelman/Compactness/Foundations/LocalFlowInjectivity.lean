@@ -53,17 +53,17 @@ private theorem smallBall_volume_of_unit_curvature
     (hzero : 0 ∈ D.carrier) {kappa C rho s : ℝ}
     (hnc : PointedFlowNoncollapsedAllScales F kappa)
     (hC : 0 ≤ C) (hrhoOne : rho ≤ 1) (hcontrol : rho ^ 4 * C ≤ 1)
-    (hunit : ∀ z : F.M, riemannianEDistOf (F.S.base.metric 0) F.basepoint z <
+    (hunit : ∀ z : F.M, riemannianEDistOf (F.S.metric 0) F.basepoint z <
       ENNReal.ofReal 1 → F.rmNormSq (I := I) 0 z ≤ C)
     (hs : 0 < s) (hsrho : s ≤ rho) :
     ENNReal.ofReal kappa * ENNReal.ofReal s ^ Module.finrank ℝ E ≤
-      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-        {z : F.M | riemannianEDistOf (F.S.base.metric 0) F.basepoint z <
+      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+        {z : F.M | riemannianEDistOf (F.S.metric 0) F.basepoint z <
           ENNReal.ofReal s} := by
   let B := PointedFlowData.baseFlowBall (I := I) F hzero s hs
   have hcurvature : B.IsSpatiallyRmControlled := by
     intro z hz
-    change riemannianEDistOf (F.S.base.metric 0) F.basepoint z < ENNReal.ofReal s at hz
+    change riemannianEDistOf (F.S.metric 0) F.basepoint z < ENNReal.ofReal s at hz
     have hzunit := hz.trans_le (ENNReal.ofReal_le_ofReal (hsrho.trans hrhoOne))
     change s ^ 4 * F.rmNormSq (I := I) 0 z ≤ 1
     calc
@@ -82,7 +82,7 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
     (hnc : ∀ i, PointedFlowNoncollapsedAllScales (X.term i) kappa)
     (hnonneg : ∀ i, PointedFlowNonnegativeCurvatureOperator (X.term i) 0)
     (hunit : ∀ i, ∀ z : (X.term i).M,
-      riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint z <
+      riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint z <
         ENNReal.ofReal 1 → (X.term i).rmNormSq (I := I) 0 z ≤ C) :
     Nonempty (FlowScaleInjectivityBound (I := I) X) := by
   classical

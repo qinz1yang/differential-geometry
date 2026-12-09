@@ -26,15 +26,15 @@ theorem RetainedCoreHistory.edist_le_add_of_ricci (K : RetainedCoreHistory.{u})
     (p q : (K.stage (Fin.last K.eventCount)).Carrier)
     (hRic : ∀ r ∈ Ioo s t, ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
       ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric r)
+      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r)
           p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric r)
+        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r)
           q z < ENNReal.ofReal ℓ) →
-      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric r) z ξ ξ ≤
+      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r) z ξ ξ ≤
         (3 / ℓ ^ 2) *
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric r).inner z ξ ξ) :
-    riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q ≤
-      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t)
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric r).inner z ξ ξ) :
+    riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s) p q ≤
+      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
   ObservedHistory.edist_le_add_of_local_ricci_upper_bound
@@ -86,27 +86,27 @@ theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.
     (ha : K.time (Fin.last K.eventCount) < a) (ht : t < K.horizon)
     (p q : (K.stage (Fin.last K.eventCount)).Carrier) {X : ℝ≥0∞}
     (hmargin : riemannianEDistOf
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t) p q +
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric t) p q +
       ENNReal.ofReal ((8 / ℓ) * (t - a)) < X)
     (hRic : ∀ s ∈ Ioo a t,
       (∀ s' ∈ Icc s t, riemannianEDistOf
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s') p q < X) →
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s') p q < X) →
       ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           p z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           q z < ENNReal.ofReal ℓ) →
-      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) z ξ ξ ≤
+      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s) z ξ ξ ≤
         (3 / ℓ ^ 2) *
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s).inner z ξ ξ) :
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s).inner z ξ ξ) :
     ∀ s ∈ Icc a t, riemannianEDistOf
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q ≤
-      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t)
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s) p q ≤
+      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
   DifferentialGeometry.Analysis.Order.first_exit_window
     (f := fun s => riemannianEDistOf
-      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q)
+      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin
     (fun s hs hG => K.edist_le_add_of_ricci h hℓ hs.2 (ha.trans_le hs.1) ht p q
       (fun r hr z ξ hz => hRic r ⟨hs.1.trans_lt hr.1, hr.2⟩
@@ -139,17 +139,17 @@ theorem RetainedCoreHistory.ricci_seed_or_scal_restrict (K : RetainedCoreHistory
     (hs1 : K.time (Fin.last K.eventCount) < s) (has : (aSeed : ℝ) ≤ s)
     (hsT : s ≤ Tn) (hQs : 1 ≤ Q * s)
     (hscal : ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+      riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           x z < ENNReal.ofReal ℓ →
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s z ≤ C * Q) :
     ∀ z : (K.stage (Fin.last K.eventCount)).Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+      (riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           (seedTrace.point (Fin.last K.eventCount) h1 h2) z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
           x z < ENNReal.ofReal ℓ) →
-      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) z ξ ξ ≤
+      ricciTensor (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s) z ξ ξ ≤
         (3 / ℓ ^ 2) *
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s).inner z ξ ξ := by
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s).inner z ξ ξ := by
   intro z ξ hz
   have hscal' : ∀ z' : (K.toHistory.stage (Fin.last K.toHistory.eventCount)).Carrier,
       riemannianEDistOf (K.toHistory.stageMetric (Fin.last K.toHistory.eventCount) s) x z' <
@@ -190,24 +190,24 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped
     (hL : 2 * max Rad 0 +
       16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) * max B 0 ≤ L)
     (hwv : riemannianEDistOf
-      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
       (seedTrace.point (Fin.last K.eventCount) h1 h2) w ≤
         dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
     (hxw : x ∈ riemannianBallOf
-      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
+      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w
       (Rad / Real.sqrt Q))
     (hτB : v - B / Q ≤ τ) (hτv : τ ≤ v) (hτ1 : K.time (Fin.last K.eventCount) < τ)
     (hv2 : v < K.horizon) (haτ : (aSeed : ℝ) ≤ τ) (hvT : v ≤ Tn) (hQτ : 1 ≤ Q * τ)
     (hscal : ∀ s : ℝ, v - B / Q ≤ s → s ≤ v → K.time (Fin.last K.eventCount) < s →
       (∀ s' ∈ Icc s v, riemannianEDistOf
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s')
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s')
           (seedTrace.point (Fin.last K.eventCount) h1 h2) x <
             dσ + ENNReal.ofReal (L / Real.sqrt R)) →
       ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s)
+        riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric s)
             x z < ENNReal.ofReal (1 / Real.sqrt (C * Q)) →
         ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s z ≤ C * Q) :
-    riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric τ)
+    riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric τ)
         (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
       dσ + ENNReal.ofReal (L / Real.sqrt R) := by
   set Kc := max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) with hKdef
@@ -248,20 +248,20 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped
     (div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le).trans
       (div_le_div_of_nonneg_left hRad0 hsR (Real.sqrt_le_sqrt hRQ))
   have hwx : riemannianEDistOf
-      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w x <
+      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w x <
       ENNReal.ofReal (max Rad 0 / Real.sqrt R) :=
     lt_of_lt_of_le hxw (ENNReal.ofReal_le_ofReal hrad')
   have hwv' : riemannianEDistOf
-      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+      (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
       (seedTrace.point (Fin.last K.eventCount) h1 h2) w ≤
         ENNReal.ofReal (A + L / 2 / Real.sqrt R) := by
     rw [ENNReal.ofReal_add hA (by positivity), ← hdσ]
     exact hwv
   have hd2 : riemannianEDistOf
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
         (seedTrace.point (Fin.last K.eventCount) h1 h2) w +
       riemannianEDistOf
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w x <
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w x <
       ENNReal.ofReal (A + L / 2 / Real.sqrt R) + ENNReal.ofReal (max Rad 0 / Real.sqrt R) :=
     ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hwv') hwv' hwx
   have hd3 : ENNReal.ofReal (A + L / 2 / Real.sqrt R) +
@@ -278,19 +278,19 @@ theorem RetainedCoreHistory.seed_closure_firstExit_stopped
         L / Real.sqrt R := div_le_div_of_nonneg_right (by linarith) hsR.le
     linarith
   have hmargin : riemannianEDistOf
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
         (seedTrace.point (Fin.last K.eventCount) h1 h2) x +
       ENNReal.ofReal (8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ)) <
       dσ + ENNReal.ofReal (L / Real.sqrt R) :=
     calc riemannianEDistOf
-          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+          (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
           (seedTrace.point (Fin.last K.eventCount) h1 h2) x +
           ENNReal.ofReal (8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ)) ≤
         (riemannianEDistOf
-            (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v)
+            (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v)
             (seedTrace.point (Fin.last K.eventCount) h1 h2) w +
           riemannianEDistOf
-            (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w x) +
+            (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w x) +
           ENNReal.ofReal (8 / (1 / Real.sqrt Kc / Real.sqrt Q) * (v - τ)) :=
           add_le_add (riemannianEDistOf_triangle _ _ _ _) le_rfl
       _ < ENNReal.ofReal (A + L / 2 / Real.sqrt R) +

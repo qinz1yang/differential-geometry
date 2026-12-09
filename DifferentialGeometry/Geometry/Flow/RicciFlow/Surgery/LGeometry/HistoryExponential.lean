@@ -272,7 +272,7 @@ private theorem exists_mfderivWithin_castSucc_eq {first : Fin (H.eventCount + 1)
     {lo : Fin (H.eventCount + 1)} (hlo : first ≤ lo) (W : H.LWindow lo i.succ T)
     (hl : lo ≤ i.castSucc) (x : W.X) (Zx : TangentSpace ThreeModel x) (ha : W.a = 0)
     (heq : ∀ j : H.StageInterval lo i.succ,
-      EqOn (W.f j ∘ lRegularizedCurve W.S T x Zx) (α ⟨j.val, hlo.trans j.property.1, j.property.2⟩)
+      EqOn (W.f j ∘ lRegularizedCurve W.S W.D T x Zx) (α ⟨j.val, hlo.trans j.property.1, j.property.2⟩)
         (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T W.b j.val))) :
     W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩ x =
         α ⟨i.castSucc, hlo.trans hl, i.castSucc_lt_succ.le⟩ 0 ∧
@@ -290,20 +290,20 @@ private theorem exists_mfderivWithin_castSucc_eq {first : Fin (H.eventCount + 1)
     apply Real.sqrt_pos.2
     have := max_lt (show T - W.b ^ 2 < T by nlinarith) hcs
     linarith
-  have hEq : EqOn (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩ ∘ lRegularizedCurve W.S T x Zx)
+  have hEq : EqOn (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩ ∘ lRegularizedCurve W.S W.D T x Zx)
       (α ⟨i.castSucc, hlo.trans hl, i.castSucc_lt_succ.le⟩)
       (Icc 0 (H.regularizedStageEnd T W.b i.castSucc)) := by
     have := heq ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩
     rw [hstart] at this
     exact this
-  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (lRegularizedCurve W.S T x Zx) 0 := by
+  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (lRegularizedCurve W.S W.D T x Zx) 0 := by
     have hpair : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
         (fun r : ℝ => ((Zx, r) : ThreeSpace × ℝ)) 0 :=
       (contMDiff_const.prodMk contMDiff_id).contMDiffAt
     exact ((lRegularizedCurve_smoothAt W.S W.solution T x Zx hTreg).comp 0 hpair).mdifferentiableAt
       (by simp)
   have hfd : MDifferentiableAt ThreeModel ThreeModel (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩)
-      (lRegularizedCurve W.S T x Zx 0) :=
+      (lRegularizedCurve W.S W.D T x Zx 0) :=
     (W.localDiffeomorph _ _).mdifferentiableAt (by simp)
   refine ⟨?_, _, hepos, fun e' he' => ?_⟩
   · have h0 := hEq ⟨le_rfl, hepos.le⟩
@@ -315,13 +315,13 @@ private theorem exists_mfderivWithin_castSucc_eq {first : Fin (H.eventCount + 1)
   have key : mfderivWithin 𝓘(ℝ, ℝ) ThreeModel
       (α ⟨i.castSucc, hlo.trans hl, i.castSucc_lt_succ.le⟩) (Icc 0 e') 0 =
       mfderivWithin 𝓘(ℝ, ℝ) ThreeModel
-        (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩ ∘ lRegularizedCurve W.S T x Zx)
+        (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩ ∘ lRegularizedCurve W.S W.D T x Zx)
         (Icc 0 e') 0 :=
     (mfderivWithin_congr hEq' (hEq' ⟨le_rfl, he'.1.le⟩)).symm
   rw [key, mfderivWithin_eq_mfderiv hu (hfd.comp 0 hcd), mfderiv_comp 0 hfd hcd]
   change mfderiv ThreeModel ThreeModel (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩)
-    (lRegularizedCurve W.S T x Zx 0)
-    (lVelocity (I := ThreeModel) (lRegularizedCurve W.S T x Zx) 0) = _
+    (lRegularizedCurve W.S W.D T x Zx 0)
+    (lVelocity (I := ThreeModel) (lRegularizedCurve W.S W.D T x Zx) 0) = _
   rw [lRegularizedCurve_velocity_zero W.S W.solution T x Zx hTreg]
   have key₂ : ∀ y : W.X, y = x →
       mfderiv ThreeModel ThreeModel (W.f ⟨i.castSucc, hl, i.castSucc_lt_succ.le⟩) y
@@ -716,7 +716,7 @@ private def PieceData {fst last : Fin (H.eventCount + 1)} (T v : ℝ)
     (α : (j : H.StageInterval fst last) → ℝ → (H.stage j.val).Carrier) (x y : ℝ) : Prop :=
   ∃ (lo hi : Fin (H.eventCount + 1)) (hlo : fst ≤ lo) (hhi : hi ≤ last) (W : H.LWindow lo hi T)
     (γ : ℝ → W.X), ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
-    (∃ a b, a < x ∧ y < b ∧ IsLRegularizedGeodesicOn W.S T γ (Ioo a b)) ∧
+    (∃ a b, a < x ∧ y < b ∧ IsLRegularizedGeodesicOn W.S W.D T γ (Ioo a b)) ∧
     Icc x y ⊆ Icc W.a W.b ∧ (0 < x → W.a < x) ∧ (y < v → y < W.b) ∧
     (∀ j : H.StageInterval lo hi, EqOn (W.f j ∘ γ)
       (α ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩)
@@ -727,7 +727,7 @@ private theorem pieceData_of_window {first last fst : Fin (H.eventCount + 1)} (h
     {T v : ℝ} {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
     {lo hi : Fin (H.eventCount + 1)} (hlo : first ≤ lo) (hhi : hi ≤ last)
     (W : H.LWindow lo hi T) (γ : ℝ → W.X) {a₀ b₀ : ℝ}
-    (hgeo : IsLRegularizedGeodesicOn W.S T γ (Ioo a₀ b₀))
+    (hgeo : IsLRegularizedGeodesicOn W.S W.D T γ (Ioo a₀ b₀))
     (heq : ∀ j : H.StageInterval lo hi, EqOn (W.f j ∘ γ)
       (α ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩)
       (Icc (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val)))
@@ -751,7 +751,7 @@ private theorem pieceData_of_window {first last fst : Fin (H.eventCount + 1)} (h
     (Ioo_subset_Ioo (by linarith) (by linarith)).trans hsub
   refine ⟨lo', hi', hfst', hhi'.trans hhi, W', η, hη, ⟨a' - r / 2, b' + r / 2, by linarith,
     by linarith, ?_⟩, Icc_subset_Icc ha'x hyb'.le, fun hx => hx0 hx, fun _ => hyb', ?_, ?_, ?_⟩
-  · have hg : IsLRegularizedGeodesicOn W.S T γ (Ioo (a' - r / 2) (b' + r / 2)) :=
+  · have hg : IsLRegularizedGeodesicOn W.S W.D T γ (Ioo (a' - r / 2) (b' + r / 2)) :=
       fun t ht => hgeo t (hsub' ht)
     exact hg.congr_of_eventuallyEq fun t ht =>
       Filter.eventually_of_mem (isOpen_Ioo.mem_nhds ht) fun t' ht' => hηeq ht'
@@ -811,7 +811,7 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
   · subst hs0
     obtain ⟨lo₀, hlo₀, W₀, x₀, Zx, ha₀, -, -, hb₀, heq₀⟩ := hZ
     obtain ⟨α₂, J₂, hJo, hJc, h0J, hbJ, hcurve⟩ := hb₀
-    have hgeo₀ : IsLRegularizedGeodesicOn W₀.S T (lRegularizedCurve W₀.S T x₀ Zx) J₂ :=
+    have hgeo₀ : IsLRegularizedGeodesicOn W₀.S W₀.D T (lRegularizedCurve W₀.S W₀.D T x₀ Zx) J₂ :=
       hcurve.2.2.congr_of_eventuallyEq fun r hr => Filter.eventually_of_mem (hJo.mem_nhds hr)
         fun r' hr' => lRegularizedCurve_eqOn W₀.S W₀.solution T hJo hJc h0J hcurve hr'
     obtain ⟨r₁, hr₁, hball⟩ := Metric.isOpen_iff.1 hJo 0 h0J
@@ -832,7 +832,7 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
     have hb'b : b' < W₀.b := (min_le_left _ _).trans_lt (by linarith)
     obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le hT hvf (by linarith)
       ((min_le_right _ _).trans (by linarith)) hv
-    have heq : ∀ j : H.StageInterval lo₀ last, EqOn (W₀.f j ∘ lRegularizedCurve W₀.S T x₀ Zx)
+    have heq : ∀ j : H.StageInterval lo₀ last, EqOn (W₀.f j ∘ lRegularizedCurve W₀.S W₀.D T x₀ Zx)
         (α ⟨j.val, hlo₀.trans j.property.1, j.property.2.trans le_rfl⟩)
         (Icc (H.regularizedStageStart T W₀.a j.val) (H.regularizedStageEnd T W₀.b j.val)) := by
       rw [ha₀]
@@ -1128,7 +1128,7 @@ structure LFamilyChain (H : ObservedHistory.{u}) {first last fst : Fin (H.eventC
   piece_K : ∀ k < n, Icc (c k) (c (k + 1)) ⊆ K k
   K_W : ∀ k, K k ∩ Ioi 0 ⊆ Ioo (W k).a (W k).b
   smooth : ∀ k, ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ (β k) (V k ×ˢ K k)
-  family : ∀ k, ∀ Z ∈ V k, IsLRegularizedGeodesicOn (W k).S T (fun r => β k (Z, r)) (K k)
+  family : ∀ k, ∀ Z ∈ V k, IsLRegularizedGeodesicOn (W k).S (W k).D T (fun r => β k (Z, r)) (K k)
   curve : ∀ k, ∀ s ∈ K k, β k (Z₀.1, s) = γ k s
   rep : ∀ k, ∀ Z (hZ : Z ∈ V k) (j : H.StageInterval (lo k) (hi k)),
     ∀ r ∈ K k ∩ Ioo (H.regularizedStageStart T (W k).a j.val)
@@ -1137,8 +1137,8 @@ structure LFamilyChain (H : ObservedHistory.{u}) {first last fst : Fin (H.eventC
         ⟨j.val, hfst.trans ((first_le k).trans j.property.1), j.property.2.trans (le_last k)⟩ r =
         (W k).f j (β k (Z, r))
   base : ∃ (x : (W 0).X) (L : ThreeSpace →L[ℝ] ThreeSpace), Function.Injective L ∧
-    ∀ Z ∈ V 0, ∀ s ∈ K 0, s ∈ lRegularizedDomain (W 0).S T x (L Z) ∧
-      β 0 (Z, s) = lRegularizedCurve (W 0).S T x (L Z) s
+    ∀ Z ∈ V 0, ∀ s ∈ K 0, s ∈ lRegularizedDomain (W 0).S (W 0).D T x (L Z) ∧
+      β 0 (Z, s) = lRegularizedCurve (W 0).S (W 0).D T x (L Z) s
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 end

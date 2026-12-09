@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem eventually_rescaledMetric_comparison_on_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -57,9 +57,9 @@ theorem eventually_rescaledMetric_comparison_on_compact
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M
   have hzero (s : ℝ) (y : M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      B 0 s y v = (S.base.metric s).inner (F y)
+      B 0 s y v = (S.metric s).inner (F y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
-    change B 0 s y v = (S.base.metric s).inner y
+    change B 0 s y v = (S.metric s).inner y
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : M → M) y (v 0))
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : M → M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
@@ -116,7 +116,7 @@ theorem eventually_rescaledMetric_comparison_on_compact
     obtain ⟨V₂, hV₂, hp₂, _ht₂, hgc⟩ :=
       solution_chartGram_contDiffOn_closed S hS has hst hslab hreg w.2
     have hnorm := Geometry.Metric.Convergence.weighted_error_covariant_norm_tendsto_at_point
-      S.base.metric (B j) (B j) w.2 (hV₁.inter hV₂) ⟨hp₁, hp₂⟩
+      S.metric (B j) (B j) w.2 (hV₁.inter hV₂) ⟨hp₁, hp₂⟩
       (fun z hz => ht₁ hz.1)
       (fun r s => (hgc r s).mono (Set.prod_mono Subset.rfl (fun z hz => hz.2)))
       (fun slots => (hBc j slots).mono (Set.prod_mono Subset.rfl (fun z hz => hz.1)))
@@ -188,7 +188,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem exists_rescaledMetric_comparison_tolerance_on_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)) (hS : IsSolutionOn S D)
     {a t depth Q : ℝ} (hdepth : 0 < depth) (hQ : 0 < Q)
     (hbuffer : a < t - depth / Q)
     (hslab : Icc a t ⊆ D.carrier) (hreg : Ioo a t ⊆ D.regular)
@@ -199,12 +199,12 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Q| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D' : RealTimeInterval} (T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D'), IsSolutionOn T →
+      ∀ {D' : RealTimeInterval} (T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn T D' →
       ∀ {b : ℝ}, b < -depth → Icc b 0 ⊆ D'.carrier → Ioo b 0 ⊆ D'.regular →
       ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source →
-      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) T.base.metric F U
+      Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) T.metric F U
         (Icc (-depth) 0) order beta →
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) T.base.metric F K
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t Q hQ) T.metric F K
         (Icc (-depth) 0) order eps) := by
   let alpha := min (eps / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
   have halpha : 0 < alpha := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos _ _)
@@ -266,10 +266,10 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
     have hhi := div_neg_of_neg_of_pos hs.2 hR
     change a < t + start / R at hstartR
     constructor <;> linarith
-  let Sq := parabolicSolution S t Q hQ ht
-  let Sc := parabolicSolution S t c hc ht
-  have hSq : IsSolutionOn Sq := parabolicSolution_isSolutionOn S hS t Q hQ ht
-  have hSc : IsSolutionOn Sc := parabolicSolution_isSolutionOn S hS t c hc ht
+  let Sq := parabolicSolution S t Q hQ
+  let Sc := parabolicSolution S t c hc
+  have hSq : IsSolutionOn Sq (DifferentialGeometry.RicciFlow.parabolicInterval D t Q ht) := parabolicSolution_isSolutionOn S hS t Q hQ ht
+  have hSc : IsSolutionOn Sc (DifferentialGeometry.RicciFlow.parabolicInterval D t c ht) := parabolicSolution_isSolutionOn S hS t c hc ht
   have hqDomain := hscaledDomain Q hQ hstartQ
   have hcDomain := hscaledDomain c hc hstartc
   have hqRegular := hscaledRegular Q hQ hstartQ

@@ -29,7 +29,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lRampAction_uniform_bound_on_compact
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t₀ t₁ omega : ℝ} (ht₀omega : t₀ ≤ omega)
     (hreg : Icc t₀ t₁ ⊆ D.regular) (p : M)
     {K : Set E} (hKc : IsCompact K)
@@ -38,11 +38,11 @@ theorem lRampAction_uniform_bound_on_compact
       ∀ {T a L : ℝ} {y z : E}, T ≤ omega → ∀ (hL : 0 < L),
         (∀ r ∈ Icc (0 : ℝ) L, T - (a + r) ^ 2 ∈ Icc t₀ t₁) →
         MapsTo (lChartRamp y z hL.le).toFun (Icc (0 : ℝ) L) K →
-        lChartAction S T a p (lChartRamp y z hL.le) ≤
+        lChartAction S D T a p (lChartRamp y z hL.le) ≤
           (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
   obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hreg
     isCompact_Icc p hKchart hKc
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   let Lm : Set M := (extChartAt I p).symm '' K
   have hLc : IsCompact Lm := hKc.image_of_continuousOn
     ((continuousOn_extChartAt_symm p).mono

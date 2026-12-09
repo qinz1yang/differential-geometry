@@ -37,29 +37,29 @@ omit [InnerProductSpace Real E]
   [SigmaCompactSpace M] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lRegularizedInitialVector_inner_le_of_action_bound
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) (B eps C R A Cp : Real)
     (hB : 0 < B) (hepsB : eps ≤ B) (hBR : B ≤ R) (hC : 0 ≤ C)
-    (hdom : B ∈ lRegularizedDomain S T x Z)
+    (hdom : B ∈ lRegularizedDomain S D T x Z)
     (hback : ∀ s ∈ Set.Icc (0 : Real) B,
       T - s ^ 2 ∈ Set.Icc (T - R ^ 2) T)
     (hpot : ∀ s ∈ Set.Icc (0 : Real) B, ∀ y : M,
       Cp ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) y)
     (hgrad : ∀ t ∈ Set.Icc (T - R ^ 2) T, ∀ y (v : TangentSpace I y),
-      |(S.base.metric t).inner y
-          (gradientFun (I := I) (S.base.metric t) (S.scalar t) y) v| ≤
-        C * Real.sqrt ((S.base.metric t).inner y v v))
+      |(S.metric t).inner y
+          (gradientFun (I := I) (S.metric t) (S.scalar t) y) v| ≤
+        C * Real.sqrt ((S.metric t).inner y v v))
     (hric : ∀ t ∈ Set.Icc (T - R ^ 2) T, ∀ y (v : TangentSpace I y),
-      |S.ricciAt t y (vec2 v v)| ≤ C * (S.base.metric t).inner y v v)
-    (hact : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 B ≤ A) :
-    4 * eps * (S.base.metric T).inner x Z Z ≤
+      |S.ricciAt t y (vec2 v v)| ≤ C * (S.metric t).inner y v v)
+    (hact : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 B ≤ A) :
+    4 * eps * (S.metric T).inner x Z Z ≤
       Real.exp ((1 + 2 * C * R ^ 2 + 4 * C * R) * R) *
         (2 * (A + |Cp| * R) + R *
           ((1 + 2 * C * R ^ 2) /
             (1 + 2 * C * R ^ 2 + 4 * C * R))) := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
-  have halpha : IsLRegularizedCurveOn S T alpha (Set.Icc (0 : Real) B) x Z := by
+  let alpha : Real → M := lRegularizedCurve S D T x Z
+  have halpha : IsLRegularizedCurveOn S D T alpha (Set.Icc (0 : Real) B) x Z := by
     simpa only [alpha, Set.uIcc_of_le hB.le] using
       lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hB hdom
   have hkin := intervalIntegrable_lRegularizedSpeedSq_lRegularizedCurve
@@ -131,15 +131,15 @@ private theorem isBounded_range_of_metric_inner_le
 omit [InnerProductSpace Real E]
   [SigmaCompactSpace M] in
 theorem isBounded_range_initialVector_of_lRegularizedAction_le
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z : Nat → TangentSpace I x) (B : Nat → Real)
     (eps R A : Real) (heps : 0 < eps)
     (hepsB : ∀ n, eps ≤ B n) (hBR : ∀ n, B n ≤ R)
     (hslab : Set.Icc (T - R ^ 2) T ⊆ D.regular)
-    (hdom : ∀ n, B n ∈ lRegularizedDomain S T x (Z n))
+    (hdom : ∀ n, B n ∈ lRegularizedDomain S D T x (Z n))
     (hact : ∀ n,
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 (B n) ≤ A) :
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 (B n) ≤ A) :
     Bornology.IsBounded (Set.range Z) := by
   have hBn (n : Nat) : 0 < B n := heps.trans_le (hepsB n)
   have hR : 0 ≤ R := (hBn 0).le.trans (hBR 0)
@@ -154,21 +154,21 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg Cr)
   have hgradC : ∀ t ∈ Set.Icc (T - R ^ 2) T,
       ∀ y (v : TangentSpace I y),
-      |(S.base.metric t).inner y
-          (gradientFun (I := I) (S.base.metric t) (S.scalar t) y) v| ≤
-        C * Real.sqrt ((S.base.metric t).inner y v v) := by
+      |(S.metric t).inner y
+          (gradientFun (I := I) (S.metric t) (S.scalar t) y) v| ≤
+        C * Real.sqrt ((S.metric t).inner y v v) := by
     intro t ht y v
     exact (hgrad t ht y v).trans
       (mul_le_mul_of_nonneg_right (le_max_left Cg Cr) (Real.sqrt_nonneg _))
   have hricC : ∀ t ∈ Set.Icc (T - R ^ 2) T,
       ∀ y (v : TangentSpace I y),
-      |S.ricciAt t y (vec2 v v)| ≤ C * (S.base.metric t).inner y v v := by
+      |S.ricciAt t y (vec2 v v)| ≤ C * (S.metric t).inner y v v := by
     intro t ht y v
-    have hvv : 0 ≤ (S.base.metric t).inner y v v :=
-      metric_inner_self_nonneg (I := I) (M := M) (S.base.metric t) y v
+    have hvv : 0 ≤ (S.metric t).inner y v v :=
+      metric_inner_self_nonneg (I := I) (M := M) (S.metric t) y v
     exact (hric t ht y v).trans
       (mul_le_mul_of_nonneg_right (le_max_right Cg Cr) hvv)
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   obtain ⟨Cp, hpot⟩ := exists_uniform_lower_bound_lRegularizedPotential (I := I) S hSc T 0 R (by
     intro s hs
     have hsI : s ∈ Set.Icc (0 : Real) R := by
@@ -180,7 +180,7 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le
         ((1 + 2 * C * R ^ 2) /
           (1 + 2 * C * R ^ 2 + 4 * C * R)))
   have hmetric : ∀ n,
-      4 * eps * (S.base.metric T).inner x (Z n) (Z n) ≤ Q := by
+      4 * eps * (S.metric T).inner x (Z n) (Z n) ≤ Q := by
     intro n
     have hback : ∀ s ∈ Set.Icc (0 : Real) (B n),
         T - s ^ 2 ∈ Set.Icc (T - R ^ 2) T :=
@@ -191,6 +191,6 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le
         rw [Set.uIcc_of_le hR]
         exact ⟨hs.1, hs.2.trans (hBR n)⟩) y)
       hgradC hricC (hact n)
-  exact isBounded_range_of_metric_inner_le (I := I) (S.base.metric T) x Z eps Q heps hmetric
+  exact isBounded_range_of_metric_inner_le (I := I) (S.metric T) x Z eps Q heps hmetric
 
 end DifferentialGeometry.RicciFlow.Perelman

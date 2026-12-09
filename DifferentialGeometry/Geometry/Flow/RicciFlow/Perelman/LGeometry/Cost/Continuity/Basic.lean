@@ -36,9 +36,9 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 private theorem chart_tail_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T c b : Real) (hcb : c < b) (p : M) (gamma : Real → M)
     (u0 : timeH1 E (b - c))
     (hsrc0 : MapsTo gamma (Icc c b) (chartAt H p).source)
@@ -234,7 +234,7 @@ private theorem chart_tail_lim
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 tau : Real) (htau : 0 < tau)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -501,15 +501,15 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_le_ray
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
-    lCost S T x (lRegularizedCurve S T x Z b) (b ^ 2) ≤
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
+    lCost S T x (lRegularizedCurve S D T x Z b) (b ^ 2) ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
   obtain ⟨rho, hrho, hrho_id, _hrho_deriv, hrho_range⟩ :=
     exists_lRegularizedDomain_smoothClamp S T x Z hb0 hb
   let z : E := Z
-  let gamma : Real → M := fun s ↦ lRegularizedCurve S T x Z (rho s)
+  let gamma : Real → M := fun s ↦ lRegularizedCurve S D T x Z (rho s)
   have hrhoM : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞ rho :=
     contMDiff_iff_contDiff.mpr hrho
@@ -521,16 +521,16 @@ theorem lCost_le_ray
   have hgammaInf : ContMDiff (modelWithCornersSelf Real Real) I ∞ gamma := by
     rw [← contMDiffOn_univ]
     change ContMDiffOn (modelWithCornersSelf Real Real) I ∞
-      (fun s ↦ lRegularizedCurve S T x Z (rho s)) univ
+      (fun s ↦ lRegularizedCurve S D T x Z (rho s)) univ
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_range s)
   have hgamma : ContMDiff (modelWithCornersSelf Real Real) I 1 gamma :=
     hgammaInf.of_le (by norm_num)
-  have heq : Set.EqOn gamma (lRegularizedCurve S T x Z) (Icc (0 : Real) b) := by
+  have heq : Set.EqOn gamma (lRegularizedCurve S D T x Z) (Icc (0 : Real) b) := by
     intro s hs
-    exact congrArg (lRegularizedCurve S T x Z) (hrho_id hs)
+    exact congrArg (lRegularizedCurve S D T x Z) (hrho_id hs)
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     exact lRegularizedDomain_regularity S T x Z
@@ -556,8 +556,8 @@ theorem lCost_le_ray
       (sq_le_sq₀ hs.1 hb0.le).2 hs.2
     exact ⟨by linarith, by nlinarith [sq_nonneg s]⟩
   have hact : lRegularizedAction S T gamma 0 b =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
-    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S T x Z) 0 b
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
+    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S D T x Z) 0 b
     intro s hs
     apply heq
     have hs' : s ∈ Ioo (0 : Real) b := by
@@ -567,32 +567,32 @@ theorem lCost_le_ray
     simpa only [id_eq] using hrho_id ⟨le_rfl, hb0.le⟩
   have hrhob : rho b = b := by
     simpa only [id_eq] using hrho_id ⟨hb0.le, le_rfl⟩
-  rw [lCost_eq_regularity (I := I) S T x (lRegularizedCurve S T x Z b)
+  rw [lCost_eq_regularity (I := I) S T x (lRegularizedCurve S D T x Z b)
       (b ^ 2) (sq_nonneg b), Real.sqrt_sq_eq_abs, abs_of_pos hb0]
   calc
-    lRegularizedCostC1 S T 0 b x (lRegularizedCurve S T x Z b) ≤
+    lRegularizedCostC1 S T 0 b x (lRegularizedCurve S D T x Z b) ≤
         lRegularizedAction S T gamma 0 b :=
       lRegularizedCostC1_le (I := I) S hS T (T - b ^ 2) T 0 b hb0.le
-        htime hback x (lRegularizedCurve S T x Z b) gamma hgamma
+        htime hback x (lRegularizedCurve S D T x Z b) gamma hgamma
         (by simp only [gamma, hrho0, lRegularizedCurve_zero])
         (by simp only [gamma, hrhob]) hreg
-    _ = lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := hact
+    _ = lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := hact
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_ray_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : Nat → TangentSpace I x}
     {Z₀ : TangentSpace I x} {tau : Nat → Real} {tau₀ : Real}
     (htau₀ : 0 < tau₀)
-    (hdom : Real.sqrt tau₀ ∈ lRegularizedDomain S T x Z₀)
+    (hdom : Real.sqrt tau₀ ∈ lRegularizedDomain S D T x Z₀)
     (hZ : Tendsto Z atTop (nhds Z₀))
     (htau : Tendsto tau atTop (nhds tau₀))
     (A : Real)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0
       (Real.sqrt tau₀) < A) :
-    ∀ᶠ n in atTop, lCost S T x (lExp S T x (Z n) (tau n)) (tau n) < A := by
+    ∀ᶠ n in atTop, lCost S T x (lExp S D T x (Z n) (tau n)) (tau n) < A := by
   have hsqrt : Tendsto (fun n ↦ Real.sqrt (tau n)) atTop
       (nhds (Real.sqrt tau₀)) :=
     Real.continuous_sqrt.continuousAt.tendsto.comp htau
@@ -600,24 +600,24 @@ theorem lCost_ray_event
   have hjoint : Tendsto (fun n ↦ ((Z n : E), Real.sqrt (tau n))) atTop
       (nhds ((Z₀ : E), Real.sqrt tau₀)) := hZ.prodMk_nhds hsqrt
   have hmem : ∀ᶠ n in atTop,
-      Real.sqrt (tau n) ∈ lRegularizedDomain S T x (Z n) := by
+      Real.sqrt (tau n) ∈ lRegularizedDomain S D T x (Z n) := by
     exact hjoint.eventually
       ((lRegularizedJointDom_open S hS T x).mem_nhds (by
-        change Real.sqrt tau₀ ∈ lRegularizedDomain S T x Z₀
+        change Real.sqrt tau₀ ∈ lRegularizedDomain S D T x Z₀
         exact hdom))
   have hpos : ∀ᶠ n in atTop, 0 < tau n :=
     htau.eventually (Ioi_mem_nhds htau₀)
   have hact := (continuousAt_lRegularizedAction_lRegularizedCurve (I := I)
     S hS T x hsqrt0 hdom).tendsto.comp (hZ.prodMk_nhds hsqrt)
   have hactLt : ∀ᶠ n in atTop,
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0
         (Real.sqrt (tau n)) < A :=
     hact.eventually (Iio_mem_nhds hA)
   filter_upwards [hmem, hpos, hactLt] with n hnDom hnPos hnAct
   have hle := lCost_le_ray (I := I) S hS T x (Z n)
     (Real.sqrt (tau n)) (Real.sqrt_pos.2 hnPos) hnDom
-  have hle' : lCost S T x (lExp S T x (Z n) (tau n)) (tau n) ≤
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0
+  have hle' : lCost S T x (lExp S D T x (Z n) (tau n)) (tau n) ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0
         (Real.sqrt (tau n)) := by
     simpa only [lExp, Real.sq_sqrt hnPos.le] using hle
   exact hle'.trans_lt hnAct

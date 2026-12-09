@@ -22,7 +22,7 @@ universe u
 theorem exists_common_flow_of_normalized_incoming_window
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hG : ∀ t ∈ Ico (H.time last) s, G.flow.base.metric t = H.stageMetric last t)
+    (hG : ∀ t ∈ Ico (H.time last) s, G.flow.metric t = H.stageMetric last t)
     {D q : ℝ} (hq : 0 < q)
     (J : standardCapWindow D → (H.stage first).Carrier)
     (Ξ : standardCapWindow D → H.backwardSurvivorIncomingDomain first last hle G)
@@ -37,10 +37,8 @@ theorem exists_common_flow_of_normalized_incoming_window
           (H.backwardSurvivorIncomingDomain first last hle G))
     (hlast : ∀ t ∈ Icc (H.time last) s,
       gflow t = H.backwardSurvivorIncomingMetric first last hle G L t)
-    (F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-      (RealTimeInterval.closed 0 (q * (s - H.time first))
-        (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)))
-    (hFmetric : ∀ t, F.base.metric t =
+    (F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D))
+    (hFmetric : ∀ t, F.metric t =
       localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) :
     ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
       ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
@@ -51,27 +49,24 @@ theorem exists_common_flow_of_normalized_incoming_window
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed (H.time first) s
-              ((H.time_strictMono.monotone hle).trans G.lt.le)),
-          IsSolutionOn S ∧
+        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+              ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
-            t < s → S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
+            t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
           (∀ t ∈ Icc 0 (q * (s - H.time first)),
-            scaleMetric q hq (S.base.metric (H.time first + t / q)) = F.base.metric t) ∧
+            scaleMetric q hq (S.metric (H.time first + t / q)) = F.metric t) ∧
           ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
             (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             Φ = H.backwardSurvivorIncomingMap first last hle G ∘ Ξ ∧
-            S.base.metric s = localPullMetric L.metric Φ hΦ := by
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last :=
+            S.metric s = localPullMetric L.metric Φ hΦ := by
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last :=
     (hG (H.time last) ⟨le_rfl, G.lt⟩).trans (H.stageMetric_initial last)
   obtain ⟨g₀, hslabs₀, hlast₀, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) s
-        ((H.time_strictMono.monotone hle).trans G.lt.le)) := { base := { metric := g₀ } }
+  let S₀ : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := g₀ }
   have heq (t : ℝ) (ht : t ∈ Icc (H.time first) s) : g₀ t = gflow t :=
     H.backwardSurvivorIncomingMetric_eq_of_common_piecewise_flow first last hle G L g₀ gflow
       hslabs₀ hslabs hlast₀ hlast ht
@@ -152,7 +147,7 @@ theorem exists_uniform_prepared_cap_common_flow_of_backward_trace
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      (∀ t ∈ Ico (H.time last) s, G.flow.base.metric t = H.stageMetric last t) →
+      (∀ t ∈ Ico (H.time last) s, G.flow.metric t = H.stageMetric last t) →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
@@ -184,30 +179,29 @@ theorem exists_uniform_prepared_cap_common_flow_of_backward_trace
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed (H.time first) s
-              ((H.time_strictMono.monotone hle).trans G.lt.le)),
-          IsSolutionOn S ∧
+        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+              ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
-            t < s → S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
+            t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
           (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
-            normSq0S (scaleMetric q hq (S.base.metric (H.time first + t / q))) y 4
-              (metricRm04At (scaleMetric q hq (S.base.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
-            |metricScalarAt (scaleMetric q hq (S.base.metric (H.time first + t / q))) y| ≤ Creset) ∧
+            normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
+              (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
+            |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
           ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
             (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             (Φ z).val = x ∧
-            S.base.metric s = localPullMetric L.metric Φ hΦ ∧
+            S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
               (∀ j ≤ N, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
               ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
@@ -221,7 +215,7 @@ theorem exists_uniform_prepared_cap_common_flow_of_backward_trace
   intro M _ _ _ _ g x₀ δ k d A hA Dbig m ζ w hR hm hζ hDD inc
     H first last hle s G L hG Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
     parameters records hfixed hlower hdelta hderiv hfinal htime z x Atrace hanchor
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last :=
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last :=
     (hG (H.time last) ⟨le_rfl, G.lt⟩).trans (H.stageMetric_initial last)
   obtain ⟨hx, Ξ, hΞs, hbirth, hmarked, hΞ, gflow, F, hslabs, hlast, _, _, hFmetric,
     _, hcurv, Q, hQ, hclose⟩ := hwindow w hR hm hζ H first last hle s G L hinit
@@ -292,7 +286,7 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
       ∃ (last : Fin (H.eventCount + 1)) (hle : first ≤ last) (hla : last ≤ H.activeStage stop)
         (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
         s ≤ H.stageEndTime last ∧
-        (∀ v : ℝ, G.flow.base.metric v = H.stageMetric last v) ∧
+        (∀ v : ℝ, G.flow.metric v = H.stageMetric last v) ∧
     ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
       ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
@@ -302,30 +296,29 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed (H.time first) s
-              ((H.time_strictMono.monotone hle).trans G.lt.le)),
-          IsSolutionOn S ∧
+        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+              ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
-            t < s → S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
+            t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
           (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
-            normSq0S (scaleMetric q hq (S.base.metric (H.time first + t / q))) y 4
-              (metricRm04At (scaleMetric q hq (S.base.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
-            |metricScalarAt (scaleMetric q hq (S.base.metric (H.time first + t / q))) y| ≤ Creset) ∧
+            normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
+              (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
+            |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
           ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
             (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
             (Φ z).val = H.backwardSurvivorMap first (H.activeStage stop) hfs last hle hla y ∧
-            S.base.metric s = localPullMetric L.metric Φ hΦ ∧
+            S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
               (∀ j ≤ N, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
               ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hflow⟩ :=
@@ -369,7 +362,7 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
     intro x v hv hhigh
     have hsc : ∀ a, G.flow.scalar a x = metricScalarAt (H.stageMetric last a) x := by
       intro a
-      change metricScalarAt (G.flow.base.metric a) x = _
+      change metricScalarAt (G.flow.metric a) x = _
       rw [hG a]
     simpa only [hsc] using hderiv last hle hlt x v
       ⟨hv.1, hv.2.trans_le hsend⟩ (hv.2.le.trans hsTarget) (by simpa only [hsc] using hhigh)
@@ -467,25 +460,24 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
           ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
             (gflow : ℝ → SmoothRiemannianMetric ThreeModel
               (H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming))
-            (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
-                (by have ht := H.time_strictMono (hf.trans_lt i.castSucc_lt_succ); positivity))),
+            (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
             (∀ (j : Fin H.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
               ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
                 gflow t = (H.backwardSurvivorSlabMetric first i.castSucc hf j hj hl t).restrictOpen
                   (H.backwardSurvivorIncomingDomain first i.castSucc hf (H.event i).incoming)) ∧
             (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
               gflow t = H.backwardSurvivorIncomingMetric first i.castSucc hf (H.event i).incoming (H.event i).terminal t) ∧
-            IsSolutionOn S ∧ S.base.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
-            (∀ t, S.base.metric t =
+            IsSolutionOn S (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
+                (by have ht := H.time_strictMono (hf.trans_lt i.castSucc_lt_succ); positivity)) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
+            (∀ t, S.metric t =
               localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
             (∀ (y : standardCapWindow D) (j k : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) y z.2 j k)
+                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) y z.2 j k)
                 (Icc 0 (q * (H.time i.succ - H.time first)) ×ˢ
                   (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
             (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
-              normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤ P ^ 2 ∧ |S.scalar t y| ≤ Creset) ∧
+              normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ P ^ 2 ∧ |S.scalar t y| ≤ Creset) ∧
             (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
               ∃ z : (H.event i).transition.trace.tubes.core,
                 z.val = (H.backwardSurvivorIncomingMap first i.castSucc hf (H.event i).incoming (Ξ y)).val ∧
@@ -495,11 +487,11 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
             ∃ Q : StandardSolution, ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
               ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
                 (∀ j ≤ N, ∀ y : standardCapWindow D,
-                  metricDerivNorm j (S.base.metric t)
+                  metricDerivNorm j (S.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
                 ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                  metricDerivNorm j (S.base.metric t)
+                  metricDerivNorm j (S.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε := by
   rcases exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace Θ C hΘ hΘ1 with
@@ -565,7 +557,7 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph _ _ _ _) hΞ
   have hΦinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective _ _ _ _).comp hΞs.isEmbedding.injective
-  have hmet : S.base.metric age = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ := by
+  have hmet : S.metric age = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ := by
     have hc : H.time first + age / q = H.time i.succ := by
       dsimp only [age]
       rw [mul_div_cancel_left₀ _ hq.ne']
@@ -662,23 +654,22 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
               (H.event j).RegularCrossing
                 (f ⟨j.castSucc, hj, j.castSucc_lt_succ.le.trans hl⟩ y)
                 (f ⟨j.succ, hj.trans j.castSucc_lt_succ.le, hl⟩ y)) ∧
-          ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed (H.time first) (H.time i.succ)
-                (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))),
-            IsSolutionOn S ∧
-            scaleMetric q hq (S.base.metric (H.time first)) =
+          ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+            IsSolutionOn S (RealTimeInterval.closed (H.time first) (H.time i.succ)
+                (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))) ∧
+            scaleMetric q hq (S.metric (H.time first)) =
               (w.restrictWindow hD hDD).windowMetric ∧
             (∀ j : H.StageInterval first i.castSucc, ∀ t ∈ H.stageDomain j.val,
               t < H.time i.succ →
-                S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
+                S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
             (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
-              normSq0S (scaleMetric q hq (S.base.metric (H.time first + t / q))) y 4
-                (metricRm04At (scaleMetric q hq (S.base.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
-              |metricScalarAt (scaleMetric q hq (S.base.metric (H.time first + t / q))) y| ≤ Creset) ∧
+              normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
+                (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
+              |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
             ∃ (Φ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
               (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
               Subtype.val ∘ Φ = f ⟨i.castSucc, hf, le_rfl⟩ ∧
-              S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
+              S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
               (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
                 ∃ z : (H.event i).transition.trace.tubes.core,
                   z.val = (Φ y).val ∧ ∃ d : (H.event i).discarded.Carrier,
@@ -688,11 +679,11 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
                 ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
                 ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
                   (∀ j ≤ N, ∀ y : standardCapWindow D,
-                    metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                    metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                       ((Q.val.metric t).restrictOpen (standardCapWindow D))
                       (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
                   ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                    metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                    metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                       ((Q.val.metric t).restrictOpen (standardCapWindow D))
                       (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hdiscard⟩ :=
@@ -710,7 +701,7 @@ theorem exists_uniform_first_cap_discarding_common_flow_of_not_surviving
     hdiscard w hR hm hζ H first last hle Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq
       hzero parameters records hfixed hlower hdelta hderiv htime hnot
   have hG : ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
-      (H.event i).incoming.flow.base.metric t = H.stageMetric i.castSucc t := by
+      (H.event i).incoming.flow.metric t = H.stageMetric i.castSucc t := by
     intro t _
     simp only [stageMetric, Fin.lastCases_castSucc]
   obtain ⟨f, hfmap, hinj, hbirth', hcross, S, hS, hstage, hnormalized, Φ, hΦ,
@@ -792,7 +783,7 @@ theorem exists_uniform_prepared_cap_evolution
         ∃ (last : Fin (H.eventCount + 1)) (hle : first ≤ last), last ≤ H.activeStage t ∧
         ∃ (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
           s ≤ H.stageEndTime last ∧
-          (∀ v : ℝ, G.flow.base.metric v = H.stageMetric last v) ∧
+          (∀ v : ℝ, G.flow.metric v = H.stageMetric last v) ∧
     ∃ f : (j : H.StageInterval first last) → standardCapWindow D → (H.stage j.val).Carrier,
       ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
         (∀ j, Function.Injective (f j)) ∧
@@ -802,29 +793,28 @@ theorem exists_uniform_prepared_cap_evolution
             (H.event i).RegularCrossing
               (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
               (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) ∧
-        ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-            (RealTimeInterval.closed (H.time first) s
-              ((H.time_strictMono.monotone hle).trans G.lt.le)),
-          IsSolutionOn S ∧
+        ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+          IsSolutionOn S (RealTimeInterval.closed (H.time first) s
+              ((H.time_strictMono.monotone hle).trans G.lt.le)) ∧
           (∀ j : H.StageInterval first last, ∀ t ∈ H.stageDomain j.val,
-            t < s → S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
+            t < s → S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) ∧
           (∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ y : standardCapWindow D,
-            normSq0S (scaleMetric q hq (S.base.metric (H.time first + t / q))) y 4
-              (metricRm04At (scaleMetric q hq (S.base.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
-            |metricScalarAt (scaleMetric q hq (S.base.metric (H.time first + t / q))) y| ≤ Creset) ∧
+            normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
+              (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
+            |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
           ∃ (Φ : standardCapWindow D → G.terminalRegularOpen)
             (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
             Subtype.val ∘ Φ = f ⟨last, hle, le_rfl⟩ ∧
-            S.base.metric s = localPullMetric L.metric Φ hΦ ∧
+            S.metric s = localPullMetric L.metric Φ hΦ ∧
           ∃ Q : StandardSolution,
             ENNReal.ofReal (q * (s - H.time first)) < Q.val.lifetime ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)),
               (∀ j ≤ N, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
               ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                   ((Q.val.metric t).restrictOpen (standardCapWindow D))
                   (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∨
       (∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc), i.succ ≤ H.activeStage t ∧
@@ -838,23 +828,22 @@ theorem exists_uniform_prepared_cap_evolution
               (H.event j).RegularCrossing
                 (f ⟨j.castSucc, hj, j.castSucc_lt_succ.le.trans hl⟩ y)
                 (f ⟨j.succ, hj.trans j.castSucc_lt_succ.le, hl⟩ y)) ∧
-          ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed (H.time first) (H.time i.succ)
-                (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))),
-            IsSolutionOn S ∧
-            scaleMetric q hq (S.base.metric (H.time first)) =
+          ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+            IsSolutionOn S (RealTimeInterval.closed (H.time first) (H.time i.succ)
+                (H.time_strictMono.monotone (hf.trans i.castSucc_lt_succ.le))) ∧
+            scaleMetric q hq (S.metric (H.time first)) =
               (w.restrictWindow hD hDD).windowMetric ∧
             (∀ j : H.StageInterval first i.castSucc, ∀ t ∈ H.stageDomain j.val,
               t < H.time i.succ →
-                S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
+                S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hfmap j)) ∧
             (∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ y : standardCapWindow D,
-              normSq0S (scaleMetric q hq (S.base.metric (H.time first + t / q))) y 4
-                (metricRm04At (scaleMetric q hq (S.base.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
-              |metricScalarAt (scaleMetric q hq (S.base.metric (H.time first + t / q))) y| ≤ Creset) ∧
+              normSq0S (scaleMetric q hq (S.metric (H.time first + t / q))) y 4
+                (metricRm04At (scaleMetric q hq (S.metric (H.time first + t / q))) y) ≤ P ^ 2 ∧
+              |metricScalarAt (scaleMetric q hq (S.metric (H.time first + t / q))) y| ≤ Creset) ∧
             ∃ (Φ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
               (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ),
               Subtype.val ∘ Φ = f ⟨i.castSucc, hf, le_rfl⟩ ∧
-              S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
+              S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric Φ hΦ ∧
               (∀ y : standardCapWindow D, ‖y.val‖ ≤ a →
                 ∃ z : (H.event i).transition.trace.tubes.core,
                   z.val = (Φ y).val ∧ ∃ d : (H.event i).discarded.Carrier,
@@ -864,11 +853,11 @@ theorem exists_uniform_prepared_cap_evolution
                 ENNReal.ofReal (q * (H.time i.succ - H.time first)) < Q.val.lifetime ∧
                 ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)),
                   (∀ j ≤ N, ∀ y : standardCapWindow D,
-                    metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                    metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                       ((Q.val.metric t).restrictOpen (standardCapWindow D))
                       (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) ∧
                   ∀ j ≤ 2, ∀ y : standardCapWindow D,
-                    metricDerivNorm j (scaleMetric q hq (S.base.metric (H.time first + t / q)))
+                    metricDerivNorm j (scaleMetric q hq (S.metric (H.time first + t / q)))
                       ((Q.val.metric t).restrictOpen (standardCapWindow D))
                       (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε) := by
   classical

@@ -34,12 +34,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-def GoodPointBoundsOn (S : SolutionOn (I := I) (M := M) D) (eps kappa CStar : Real) : Prop :=
-  ∀ (x : M) (t : Real), IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t →
+def GoodPointBoundsOn (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (eps kappa CStar : Real) : Prop :=
+  ∀ (x : M) (t : Real), IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t →
     (∀ v : TangentSpace I x,
         |scalarDifferential (I := I) S t x v| ≤
           2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
-            Real.sqrt ((S.base.metric t).inner x v v)) ∧
+            Real.sqrt ((S.metric t).inner x v v)) ∧
       |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2
 
 def localPropagationRadius (CStar : Real) : Real := 1 / (20 * (CStar + 1))
@@ -60,22 +60,22 @@ def RmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H) : Prop :=
   ∃ C : Real, 0 ≤ C ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+      (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
+      OrthonormalBasisAt (I := I) (S.metric t) x basis →
       ∀ a : Real,
         (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
-            ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩ i| ≤ a) →
+            ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+              (I := I) (S.metric t) x⟩ i| ≤ a) →
           Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a
 
-def RmNormBoundOn (S : SolutionOn (I := I) (M := M) D) (C3 : Real) : Prop :=
+def RmNormBoundOn (S : SolutionFamily (I := I) (M := M)) (C3 : Real) : Prop :=
   ∀ (t : Real) (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-    OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
+    OrthonormalBasisAt (I := I) (S.metric t) x basis →
     ∀ a : Real,
       (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ i| ≤ a) →
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩ i| ≤ a) →
         Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C3 * a
 
 end Pinching

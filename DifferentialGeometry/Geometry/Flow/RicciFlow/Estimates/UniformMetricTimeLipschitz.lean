@@ -81,36 +81,36 @@ theorem exists_uniform_closed_metric_covariant_bounds
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (U : Set M), IsOpen U → ∀ (R : SmoothRiemannianMetric I M)
         (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-        ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+        ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
           (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S.base.metric p.1) x₀ p.2 i j)
+                (S.metric p.1) x₀ p.2 i j)
               (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
           (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-            metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-          MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+            metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+          MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
           ∀ q, 1 ≤ q → q ≤ N → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-            metricCovDerivNorm q (S.base.metric t) R x ≤ C q := by
+            metricCovDerivNorm q (S.metric t) R x ≤ C q := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hb : ∀ q : ℕ, q ≤ N → ∃ C : ℝ, 0 ≤ C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (U : Set M), IsOpen U → ∀ (R : SmoothRiemannianMetric I M)
         (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-        ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+        ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
           (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S.base.metric p.1) x₀ p.2 i j)
+                (S.metric p.1) x₀ p.2 i j)
               (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
           (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-            metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-          MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+            metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+          MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
           1 ≤ q → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-            metricCovDerivNorm q (S.base.metric t) R x ≤ C := by
+            metricCovDerivNorm q (S.metric t) R x ≤ C := by
     intro q
     induction q using Nat.strong_induction_on with
     | ind q ih =>
@@ -123,18 +123,18 @@ theorem exists_uniform_closed_metric_covariant_bounds
             ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
               [T2Space M] (U : Set M), IsOpen U → ∀ (R : SmoothRiemannianMetric I M)
               (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-              ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+              ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
                 (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
                   ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
                     (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                      (S.base.metric p.1) x₀ p.2 i j)
+                      (S.metric p.1) x₀ p.2 i j)
                     (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-                (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+                (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
                 (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-                  metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-                MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+                  metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+                MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
                 1 ≤ r → ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-                  metricCovDerivNorm r (S.base.metric t) R x ≤ Cg r := by
+                  metricCovDerivNorm r (S.metric t) R x ≤ Cg r := by
           simpa only [Cg, dite_eq_left hr] using (ih r hr (by omega)).choose_spec
         let cf := ricTowerCoeffs (Module.finrank ℝ E) q Λ Cg K
         refine ⟨metricCovOrderEvolutionConstant cf.slope cf.offset T (A q),
@@ -170,18 +170,18 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (U : Set M), IsOpen U → ∀ (R : SmoothRiemannianMetric I M)
         (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
-        ∀ S : SolutionOn (I := I) (M := M) D, IsSolutionOn S →
+        ∀ S : SolutionFamily (I := I) (M := M), IsSolutionOn S D →
           (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S.base.metric p.1) x₀ p.2 i j)
+                (S.metric p.1) x₀ p.2 i j)
               (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.base.metric t) Λ) →
+          (∀ t ∈ Icc 0 θ, MetricUniformEquivalentOn U R (S.metric t) Λ) →
           (∀ q, 1 ≤ q → q ≤ N → ∀ x ∈ U,
-            metricCovDerivNorm q (S.base.metric 0) R x ≤ A q) →
-          MovingShiBoundOn U 0 θ (fun _ t => S.base.metric t) N K →
+            metricCovDerivNorm q (S.metric 0) R x ≤ A q) →
+          MovingShiBoundOn U 0 θ (fun _ t => S.metric t) N K →
           ∀ q ≤ N, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x ∈ U,
-            metricDerivNorm q (S.base.metric s) (S.base.metric t) R x ≤ L * |s - t| := by
+            metricDerivNorm q (S.metric s) (S.metric t) R x ≤ L * |s - t| := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC, hCbound⟩ := exists_uniform_closed_metric_covariant_bounds.{u} (I := I)
@@ -198,9 +198,9 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
   refine ⟨∑ q ∈ Finset.range (N + 1), Lq q, Finset.sum_nonneg (fun q _ => hLq q), ?_⟩
   intro M _ _ _ _ U hU R D θ hθ hθT hreg S hS hgram hequiv hinit hShi q hq s hs t ht x hx
   have hnorm := hCbound U hU R D θ hθ hθT hreg S hS hgram hequiv hinit hShi
-  let Ev := fun r (y : M) => (-2 : ℝ) • nablaRicReal (fun _ u => S.base.metric u) R q 0 r y
+  let Ev := fun r (y : M) => (-2 : ℝ) • nablaRicReal (fun _ u => S.metric u) R q 0 r y
   have hev : ∀ y ∈ U, ∀ r ∈ Ioo 0 θ, ∀ v : Fin (q + 2) → TangentSpace I y,
-      HasDerivAt (fun u => metricCovDeriv (S.base.metric u) R q y v) (Ev r y v) r := by
+      HasDerivAt (fun u => metricCovDeriv (S.metric u) R q y v) (Ev r y v) r := by
     intro y _ r hr v
     have hwin : ∀ _i : ℕ, Icc r r ⊆ D.regular := by
       intro _ z hz
@@ -219,16 +219,16 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
     by_cases hzero : q = 0
     · subst q
       simp only [Lq, ite_eq_left rfl]
-      have hcomp := sqrt_normSq0S_le_of_metric_equiv (g := S.base.metric r) (h := R) y 2 hΛ
+      have hcomp := sqrt_normSq0S_le_of_metric_equiv (g := S.metric r) (h := R) y 2 hΛ
         (fun v => (metricUniformEquivalentOn_symm (hequiv r hrc)).2 y hy v)
-        (nablaRicReal (fun _ u => S.base.metric u) R 0 0 r y)
+        (nablaRicReal (fun _ u => S.metric u) R 0 0 r y)
       rw [Real.sqrt_sq (zero_le_one.trans hΛ)] at hcomp
       have hh := hShi 0 (Nat.zero_le N) 0 r hrc y hy
-      have hn : Real.sqrt (normSq0S (S.base.metric r) y 2
-          (nablaRicReal (fun _ u => S.base.metric u) R 0 0 r y)) ≤ K := hh
+      have hn : Real.sqrt (normSq0S (S.metric r) y 2
+          (nablaRicReal (fun _ u => S.metric u) R 0 0 r y)) ≤ K := hh
       nlinarith
     · have hc := ricCoeffs_nonneg (Module.finrank ℝ E) q Λ C K hΛ hK
-      have hh := ric_bound_field_on (I := I) (gSeq := fun _ u => S.base.metric u)
+      have hh := ric_bound_field_on (I := I) (gSeq := fun _ u => S.metric u)
         (gRef := R) hU q (Nat.one_le_iff_ne_zero.mpr hzero) Λ hΛ
         (fun _ => hequiv) C
         (fun a ha haq _ u hu z hz => hnorm a ha (by omega) u hu z hz)
@@ -237,7 +237,7 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
         (mul_le_mul_of_nonneg_left (hnorm q (by omega) hq r hrc y hy) hc.1) le_rfl)
       simp only [Lq, ite_eq_right hzero]
       exact mul_le_mul_of_nonneg_left hh' (by norm_num)
-  have hlip := Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.base.metric 0 θ hgram R q Ev U
+  have hlip := Geometry.Metric.metricDerivNorm_le_of_closed_evolution S.metric 0 θ hgram R q Ev U
     (Lq q) (hLq q) hev hEv s hs t ht x hx
   have hsum : Lq q ≤ ∑ a ∈ Finset.range (N + 1), Lq a :=
     Finset.single_le_sum (fun a _ => hLq a) (Finset.mem_range.mpr (by omega))
@@ -246,11 +246,11 @@ theorem exists_uniform_metricDerivNorm_time_lipschitz_of_finite_ricci_bounds
 omit [I.Boundaryless] in
 private theorem chartGram_contMDiffOn_regular_of_isSolutionOn {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1) x₀
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀
           p.2 i j)
       (D.regular ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   set e := trivializationAt E (TangentSpace I) x₀ with he
@@ -274,24 +274,22 @@ private theorem chartGram_contMDiffOn_regular_of_isSolutionOn {M : Type*} [Topol
   refine h.congr fun p hp => ?_
   have hx : p.2 ∈ e.baseSet := hp.2
   simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hx i,
-    hbridge hx j, SolutionOn.family]
+    hbridge hx j]
 
 private theorem metric_inner_bounds_of_curvDerivNorm_zero_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {T T₂ B₀ : ℝ} (hT : 0 < T)
     (hTT : T < T₂) (g : ℝ → SmoothRiemannianMetric I M)
-    (hS : IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le)))))
+    (hS : IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))))
     (hcurv : ∀ s ∈ Icc (-T) 0, ∀ x : M, curvDerivNorm 0 (g s) x ≤ B₀)
     {s t : ℝ} (hs : s ∈ Icc (-T) 0) (ht : t ∈ Icc (-T) 0) (x : M) (v : TangentSpace I x) :
     (Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * |B₀| * T))⁻¹ * (g t).inner x v v ≤
         (g s).inner x v v ∧
       (g s).inner x v v ≤
         Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * |B₀| * T) * (g t).inner x v v := by
-  let S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))) :=
-    { base.metric := g }
+  let S : SolutionFamily (I := I) (M := M) :=
+    { metric := g }
   have hRm : ∀ r ∈ Icc (-T) 0,
-      normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ B₀ ^ 2 := by
+      normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ B₀ ^ 2 := by
     intro r hr
     have hc := hcurv r hr x
     have hsq := curvNormSq_eq S 0 r x
@@ -324,8 +322,7 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
     ∃ L : ℝ, 0 ≤ L ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
       (g : ℝ → SmoothRiemannianMetric I M),
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le)))) →
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))) →
       (∀ m ≤ p, ∀ s ∈ Icc (-T) 0, ∀ x : M, curvDerivNorm m (g s) x ≤ B m) →
       ∀ q ≤ p, ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x : M,
         metricDerivNorm q (g σ) (g σ') (g (-T)) x ≤ L * |σ - σ'| := by
@@ -342,10 +339,10 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
   refine ⟨L, hL, ?_⟩
   intro M _ _ _ _ _ g hS hjets
   let D := RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))
-  let S0 : SolutionOn (I := I) (M := M) D := { base.metric := g }
+  let S0 : SolutionFamily (I := I) (M := M) := { metric := g }
   let S' := S0.timeShift (-T)
-  have hS' : IsSolutionOn S' := isSolutionOn_timeShift hS (-T)
-  have hmet (s : ℝ) : S'.base.metric s = g (s + -T) := rfl
+  have hS' : IsSolutionOn S' (D.timeShift (-T)) := isSolutionOn_timeShift hS (-T)
+  have hmet (s : ℝ) : S'.metric s = g (s + -T) := rfl
   have hkey : ∀ θ : ℝ, 0 ≤ θ → θ < T → ∀ q ≤ p, ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ x : M,
       metricDerivNorm q (g (s + -T)) (g (t + -T)) (g (-T)) x ≤ L * |s - t| := by
     intro θ hθ hθT q hq s hs t ht x
@@ -356,12 +353,12 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
     have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S'.base.metric p.1) x₀ p.2 i j)
+            (S'.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
       fun x₀ i j => (chartGram_contMDiffOn_regular_of_isSolutionOn hS' x₀ i j).mono
         (prod_mono hsub subset_rfl)
     have hequiv : ∀ t ∈ Icc 0 θ,
-        MetricUniformEquivalentOn univ (g (-T)) (S'.base.metric t) Λ := by
+        MetricUniformEquivalentOn univ (g (-T)) (S'.metric t) Λ := by
       intro t ht
       refine ⟨hΛ, fun y _ v => ?_⟩
       rw [hmet]
@@ -369,7 +366,7 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
         (fun r hr y => hjets 0 (Nat.zero_le p) r hr y)
         ⟨by linarith [ht.1], by linarith [ht.2]⟩ ⟨le_rfl, by linarith⟩ y v
     have hinit : ∀ q, 1 ≤ q → q ≤ p → ∀ x ∈ (univ : Set M),
-        metricCovDerivNorm q (S'.base.metric 0) (g (-T)) x ≤ 0 := by
+        metricCovDerivNorm q (S'.metric 0) (g (-T)) x ≤ 0 := by
       intro q hq1 _ x _
       rw [hmet, zero_add]
       obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
@@ -378,13 +375,13 @@ theorem exists_metricDerivNorm_initial_reference_time_lipschitz_of_curvature_jet
       unfold metricCovDerivNorm
       rw [covDeriv_self_succ]
       simp only [ContMDiffSection.coe_zero, Pi.zero_apply, h0, Real.sqrt_zero, le_refl]
-    have hShi : MovingShiBoundOn univ 0 θ (fun _ t => S'.base.metric t) p KShi := by
+    have hShi : MovingShiBoundOn univ 0 θ (fun _ t => S'.metric t) p KShi := by
       intro m hm _ t ht y _
       have hj := hjets m hm (t + -T) ⟨by linarith [ht.1], by linarith [ht.2]⟩ y
-      calc Real.sqrt (normSq0S (S'.base.metric t) y (2 + m)
-            (ricCovTower (S'.base.metric t) (S'.base.metric t) m y))
+      calc Real.sqrt (normSq0S (S'.metric t) y (2 + m)
+            (ricCovTower (S'.metric t) (S'.metric t) m y))
           ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) *
-              curvDerivNorm m (S'.base.metric t) y :=
+              curvDerivNorm m (S'.metric t) y :=
             sqrt_normSq0S_ricCovTower_le_curvDerivNorm _ m y
         _ ≤ Real.sqrt (d ^ ((2 + m) + 2)) * |B m| :=
             mul_le_mul_of_nonneg_left (hj.trans (le_abs_self _)) (Real.sqrt_nonneg _)
@@ -465,8 +462,7 @@ theorem exists_metricDerivNorm_terminal_reference_time_lipschitz_of_curvature_je
     ∃ L : ℝ, 0 ≤ L ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
       (g : ℝ → SmoothRiemannianMetric I M),
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le)))) →
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))) →
       (∀ m ≤ p, ∀ s ∈ Icc (-T) 0, ∀ x : M, curvDerivNorm m (g s) x ≤ B m) →
       ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x : M, ∀ a ≤ p,
         metricDerivNorm a (g σ) (g σ') (g 0) x ≤ L * |σ - σ'| := by

@@ -81,7 +81,8 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
         (τ₀ ≤ ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i)) (y (ψ i)) *
             ((t (ψ i) : ℝ) - (H (ψ i)).time ((H (ψ i)).activeStage (t (ψ i)))) →
-          ∃ W : CanonicalWitness ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow ε C C
+          ∃ W : CanonicalWitness ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow
+            (RealTimeInterval.closed _ _ ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).lt.le) ε C C
             (y (ψ i)) (t (ψ i)), W.capTubeHasNeckChart ε) ∧
         |derivWithin (fun v =>
             ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar v (y (ψ i)))
@@ -94,7 +95,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             C * ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i)) (y (ψ i)) *
               Real.sqrt (((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i))
                 (y (ψ i))) *
-              Real.sqrt ((((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.base.metric
+              Real.sqrt ((((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.metric
                 (t (ψ i))).inner (y (ψ i)) v v) := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
     exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
@@ -122,17 +123,17 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       ((H n).le_stageEndTime_of_mem_stageDomain ((H n).activeStage_mem (t n)))⟩
   have hSR : ∀ n, ((H n).closedPrefixAt (t n) (hlt n)).flow.scalar (t n) (y n) = R n := by
     intro n
-    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) (y n) =
+    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) (y n) =
       R n
     rw [(H n).closedPrefixAt_metric]
     exact hscal n
   have hX : ∀ n, scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =
-      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) :=
+      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) :=
     fun n => by rw [(H n).closedPrefixAt_metric]
   have hid : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       (t n : ℝ) + s / R n ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ) →
       h k n s = scaleMetric (R n) (hR n)
-        ((((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric ((t n : ℝ) + s / R n)).restrictOpen
+        ((((H n).closedPrefixAt (t n) (hlt n)).flow.metric ((t n : ℝ) + s / R n)).restrictOpen
           (W k n)) := by
     intro k
     filter_upwards [hblock k] with n hn s hs hsD
@@ -212,7 +213,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             Real.sqrt (((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow.scalar
               (t (f (ψ i))) (y (f (ψ i)))) *
             Real.sqrt ((((H (f (ψ i))).closedPrefixAt (t (f (ψ i)))
-              (hlt (f (ψ i)))).flow.base.metric (t (f (ψ i)))).inner (y (f (ψ i))) v v) := by
+              (hlt (f (ψ i)))).flow.metric (t (f (ψ i)))).inner (y (f (ψ i))) v v) := by
     filter_upwards [hDG] with i hi
     have hS0 := (hSR (f (ψ i))).symm ▸ (hR (f (ψ i))).le
     refine ⟨hi.1.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)),

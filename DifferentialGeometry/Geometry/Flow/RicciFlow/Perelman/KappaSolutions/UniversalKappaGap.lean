@@ -61,24 +61,23 @@ theorem ancientKappaThree_universal_noncollapsed
   let Bhat := parabolicBall F.S t Q hQ t.2 s B0
   have hRmhat : Bhat.IsSpatiallyRmControlled :=
     parabolicBall_spatial_rm F.S t Q hQ t.2 s B0 hRm0
-  have hcontrol : ∀ x ∈ riemannianBallOf (G.S.base.metric 0) Bhat.center Bhat.radius,
+  have hcontrol : ∀ x ∈ riemannianBallOf (G.S.metric 0) Bhat.center Bhat.radius,
       Bhat.radius ^ 4 * G.rmNormSq (I := I) 0 x ≤ 1 := hRmhat
   have hvolume := ancientKappaThree_terminal_universal_noncollapsed G hG hdim
     hnotroundG Bhat.center Bhat.radius_pos hcontrol
   dsimp (config := { instances := true }) only [G, curvatureNormalizedFlow,
-    curvatureNormalizedSolution, SolutionOn.timeRestrict] at hvolume
+    curvatureNormalizedSolution] at hvolume
   have hscaled : Bhat.IsKappaNoncollapsed universalKappaConstant := by
     refine ⟨universalKappaConstant_pos, ?_⟩
     rw [hdim]
     simpa only [ENNReal.ofReal_mul universalKappaConstant_pos.le,
       ENNReal.ofReal_pow Bhat.radius_pos.le, FlowMetricBall.volume,
-      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
+      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
       FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf, s, G,
-      curvatureNormalizedFlow, curvatureNormalizedSolution,
-      SolutionOn.timeRestrict] using hvolume
+      curvatureNormalizedFlow, curvatureNormalizedSolution] using hvolume
   have hback := (parabolicBall_kappa_iff F.S t Q hQ t.2 s B0 universalKappaConstant).mp hscaled
   simpa only [FlowMetricBall.IsKappaNoncollapsed, FlowMetricBall.volume,
-    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
+    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
     FlowMetricBall.set, FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
 

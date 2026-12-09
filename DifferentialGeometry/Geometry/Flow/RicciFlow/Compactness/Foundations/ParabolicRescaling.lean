@@ -36,16 +36,17 @@ def terminalCurvatureRescale (X : FlowSequence.{u})
     t2 := (X.term i).t2
     t2TangentBundle := (X.term i).t2TangentBundle
     basepoint := x i
-    S := parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i)) (hQ i) (hzero i)
-    isSolution := parabolicSolution_isSolutionOn (X.term i).S (X.term i).isSolution _ _ _ _ }
+    S := parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i)) (hQ i)
+    isSolution := parabolicSolution_isSolutionOn (X.term i).S (X.term i).isSolution 0
+      ((X.term i).S.scalar 0 (x i)) (hQ i) (hzero i) }
 
 @[simp] theorem terminalCurvatureRescale_metric (X : FlowSequence.{u})
     (x : ∀ i, (X.term i).M) (hQ : ∀ i, 0 < (X.term i).S.scalar 0 (x i))
     (hzero : ∀ i, (0 : ℝ) ∈ (X.interval i).carrier) (i : ℕ) (t : ℝ) :
-    ((X.terminalCurvatureRescale x hQ hzero).term i).S.base.metric t =
+    ((X.terminalCurvatureRescale x hQ hzero).term i).S.metric t =
       scaleMetric ((X.term i).S.scalar 0 (x i)) (hQ i)
-        ((X.term i).S.base.metric (t / (X.term i).S.scalar 0 (x i))) := by
-  simp only [terminalCurvatureRescale, parabolicSolution, parabolicFamily, parabolicTime, zero_add]
+        ((X.term i).S.metric (t / (X.term i).S.scalar 0 (x i))) := by
+  simp only [terminalCurvatureRescale, parabolicSolution, parabolicTime, zero_add]
   rfl
 
 end FlowSequence

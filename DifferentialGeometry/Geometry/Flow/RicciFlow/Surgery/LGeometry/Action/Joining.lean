@@ -385,11 +385,11 @@ theorem exists_regularizedC1ActionValues_join_common_curve
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (htime : ∀ t ∈ Icc w v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first middle,
       ∀ t ∈ Ioo (H.regularizedStageStart T w j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (α : ℝ → X) (hα : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α)
     (hαw : f ⟨middle,hfm,le_rfl⟩ (α w) = y) (hαv : f ⟨first,le_rfl,hfm⟩ (α v) = q)
     (hαact : lRegularizedAction S T α w v ≤ Aconnector) :

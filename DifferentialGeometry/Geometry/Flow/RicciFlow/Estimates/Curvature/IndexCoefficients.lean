@@ -24,17 +24,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem sqrt_scalarHess_le_of_curvDerivNorm
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) (B : ℝ)
-    (hjet : curvDerivNorm (I := I) (M := M) 2 (S.base.metric t) x ≤ B) :
-    Real.sqrt (normSq0S (I := I) (S.base.metric t) x 2
-      (hessianSec (I := I) (S.base.connection t)
-        (metricCov_smooth (I := I) (S.base.metric t))
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (B : ℝ)
+    (hjet : curvDerivNorm (I := I) (M := M) 2 (S.metric t) x ≤ B) :
+    Real.sqrt (normSq0S (I := I) (S.metric t) x 2
+      (hessianSec (I := I) (S.connection t)
+        (metricCov_smooth (I := I) (S.metric t))
         (S.scalar t) (scalarSmoothOfSolution S t) x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 5 * B := by
   have hbase := sqrt_normSq_scalarHess_le_second_curvature (I := I) S t x
   have hjet' : Real.sqrt (nablaKRm04NormSqIntrinsic S 2 t x) ≤ B := by
     have heq := curvNormSq_eq (I := I) S 2 t x
-    change Real.sqrt (curvDerivNormSq (I := I) (M := M) 2 (S.base.metric t) x) ≤ B at hjet
+    change Real.sqrt (curvDerivNormSq (I := I) (M := M) 2 (S.metric t) x) ≤ B at hjet
     rw [heq] at hjet
     exact hjet
   exact hbase.trans (mul_le_mul_of_nonneg_left hjet' (by positivity))

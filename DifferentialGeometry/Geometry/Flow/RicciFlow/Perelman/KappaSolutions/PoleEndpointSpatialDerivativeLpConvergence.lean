@@ -70,18 +70,18 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
     (p : F.M) {J K : Set P.M} (hK : IsCompact K) (hJK : J ⊆ K)
     {B W : ℝ}
     (hcost : ∀ᶠ k in atTop, ∀ t ∈ Icc δ T, ∀ y ∈ J,
-      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
         (Φ.map (co.φ k) y) t ≤ W)
     (hcapture : ∀ᶠ k in atTop, ∀ t ∈ Icc δ T, ∀ y ∈ J,
       ∀ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2 _
-        ((U).term (phi (co.φ k))).S 0 alpha (Ioc 0 (Real.sqrt t)) →
+      @IsLRegularizedGeodesicOn E _ _ _ H _ I _ F.M F.topology F.charted F.smooth F.t2
+        ((U).term (phi (co.φ k))).S (U).D 0 alpha (Ioc 0 (Real.sqrt t)) →
       alpha 0 = p → alpha (Real.sqrt t) = Φ.map (co.φ k) y →
-      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+      @lRegularizedAction E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 alpha 0 (Real.sqrt t) =
-        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        @lCost E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p (Φ.map (co.φ k) y) t →
       alpha '' Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt t / 2))
         (Real.sqrt t) ⊆ Φ.map (co.φ k) '' K) :
@@ -90,7 +90,7 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_sub_quadratic_on_time
       (∀ r ∈ Icc a b, Real.sqrt (R.inner (beta r)
         (lVelocity (I := I) beta r) (lVelocity (I := I) beta r)) ≤ B) →
       ConcaveOn ℝ (Icc a b)
-        (fun r ↦ @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth _
+        (fun r ↦ @redLength E _ _ _ H _ I F.M F.topology F.charted F.smooth
         ((U).term (phi (co.φ k))).S 0 p
           (Φ.map (co.φ k) (beta r)) t - D / 2 * r ^ 2) := by
   obtain ⟨D, hD, n₁, hsupport⟩ :=

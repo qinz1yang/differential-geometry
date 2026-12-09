@@ -72,22 +72,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem ricci_flow_pullback_eq_on_slab_of_initial_isometry
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a₀ a b : ℝ} (hbuffer : a₀ < a) (hab : a < b)
     (hslab : Icc a₀ b ⊆ D.carrier) (hreg : Ioc a₀ b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (S.base.metric a₀))
+    (hcomplete : RiemannianMetricComplete (S.metric a₀))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
-    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S.base.metric a) 0)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K)
+    (hRic : BonnetMyers.RicciBoundedBelow (I := I) (S.metric a) 0)
     (Phi : M ≃ₘ⟮I, I⟯ M)
-    (hinitial : Diffeomorph.pullbackMetricCross (S.base.metric a) Phi = S.base.metric a) :
-    ∀ t ∈ Icc a b, Diffeomorph.pullbackMetricCross (S.base.metric t) Phi = S.base.metric t := by
+    (hinitial : Diffeomorph.pullbackMetricCross (S.metric a) Phi = S.metric a) :
+    ∀ t ∈ Icc a b, Diffeomorph.pullbackMetricCross (S.metric t) Phi = S.metric t := by
   have hcurvPull : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a₀ b, ∀ x,
-      normSq0S ((S.pullback Phi).base.metric t) x 4 ((S.pullback Phi).base.rm04 t x) ≤ K := by
+      normSq0S ((S.pullback Phi).metric t) x 4 ((S.pullback Phi).rm04 t x) ≤ K := by
     obtain ⟨K, hK, h⟩ := hcurv
     refine ⟨K, hK, fun t ht x => ?_⟩
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.base.metric t) Phi) x 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.base.metric t) Phi) x) ≤ K
+    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) Phi) x 4
+      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) Phi) x) ≤ K
     rw [riemannNormSq_cross]
     exact h t ht (Phi x)
   have he := forward_unique_on_slab_of_ricci_nonnegative S (S.pullback Phi)

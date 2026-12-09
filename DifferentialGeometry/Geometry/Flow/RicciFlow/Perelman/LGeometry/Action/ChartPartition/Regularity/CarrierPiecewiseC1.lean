@@ -30,8 +30,8 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -46,7 +46,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one_of_spatial_deriv
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ J)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family (p i) (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hScalFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
@@ -58,7 +58,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one_of_spatial_deriv
     ∀ i, ContDiffOn Real 1 (u i).toFun
       (Icc (0 : Real) (partitionIntervalLength t i)) := by
   classical
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   intro i
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ
@@ -95,7 +95,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one_of_spatial_deriv
     exact (extChartAt I (p i)).map_source (by
       simpa only [extChartAt_source] using hsrc i (hshift hr))
   have hlocal : IsLocalMinOn
-      (lChartAction S T (t i.castSucc) (p i))
+      (lChartAction S D T (t i.castSucc) (p i))
       (sameTimeEnds (u i)) (u i) :=
     lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier S hS.smoothMetric hSc T a b t ht.monotone
       ht0 htlast p gamma hgamma u hsrc hrep (fun s hs => hJ (htime s hs)) hmin i hpos

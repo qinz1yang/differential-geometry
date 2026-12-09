@@ -143,7 +143,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
       ∀ gamma : ∀ n, ℝ → (X.term (f n)).M,
       (∀ n, gamma n 0 = (X.term (f n)).basepoint) →
       (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ t ∈ Icc 0 (ell n),
-        riemannianEDistOf ((X.term (f n)).S.base.metric 0) (gamma n s) (gamma n t) =
+        riemannianEDistOf ((X.term (f n)).S.metric 0) (gamma n s) (gamma n t) =
           ENNReal.ofReal |s - t|) →
       ∀ g : Ico 0 rho → L.M,
       (∀ t : Ico 0 rho,
@@ -153,7 +153,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop →
       ∀ eps : ℝ, eps ≤ epsStar →
       (∀ t : Ico 0 rho, ∀ᶠ n in atTop,
-        2 ≤ (X.term (f n)).S.scalar 0 (gamma n t) → ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (gamma n t) 0,
+        2 ≤ (X.term (f n)).S.scalar 0 (gamma n t) → ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (X.interval (f n)) (gamma n t) 0,
           (∀ s ∈ Ioo (-modelDepth eps) 0,
             parabolicTime 0 ((X.term (f n)).S.scalar 0 (gamma n t)) s ∈
               (X.interval (f n)).regular) ∧
@@ -181,7 +181,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
           ENNReal.ofReal (t : ℝ) := by
       refine hwithin.mono ?_
       intro n hn
-      change riemannianEDistOf ((X.term (f n)).S.base.metric 0)
+      change riemannianEDistOf ((X.term (f n)).S.metric 0)
         (X.term (f n)).basepoint (gamma n t) ≤ ENNReal.ofReal (t : ℝ)
       rw [← hstart n, hmin n 0 ⟨le_rfl, t.property.1.trans hn.le⟩ t ⟨t.property.1, hn.le⟩]
       simp only [zero_sub, abs_neg, abs_of_nonneg t.property.1, le_refl]
@@ -219,7 +219,7 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     exact pointedScalar_tendsto_of_inverse_tendsto C hcanonical
       (fun n => gamma n t) hstay (hconv t)
   have hgood' (t : Ico 0 rho) (ht : 2 < metricScalarAt L.metric (g t)) :
-      ∀ᶠ n in atTop, ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (gamma n t) 0,
+      ∀ᶠ n in atTop, ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (X.interval (f n)) (gamma n t) 0,
         (∀ s ∈ Ioo (-modelDepth eps) 0,
           parabolicTime 0 ((X.term (f n)).S.scalar 0 (gamma n t)) s ∈
             (X.interval (f n)).regular) ∧ Nonempty (TangentOrientationSection W.model.M) := by
@@ -238,9 +238,9 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     intro n hn _
     obtain ⟨nk⟩ := hn
     have nk' := nk.toSpatialNeck
-    change Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.base.metric 0) beta (gamma n t))
+    change Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.metric 0) beta (gamma n t))
     simpa only [mul_div_cancel₀ beta (two_ne_zero : (2 : ℝ) ≠ 0)] using
-      (show Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.base.metric 0)
+      (show Nonempty (Geometry.Neck.SpatialNeck ((X.term (f n)).S.metric 0)
         (2 * (beta / 2)) (gamma n t)) from ⟨nk'⟩)
   exact eventually_spatial_neck_on_limit_ray_of_source_necks C hcanonical halpha halphaSmall
     ell hell hcompact gamma hstart hmin g hconv hblow hscalar hspatial

@@ -38,8 +38,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem noncollapse_span
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a b rho : Real} (ha₀a : a₀ < a) (hab : a ≤ b)
     (hreg : Set.Icc a₀ b ⊆ D.regular) (hrho : 0 < rho) :
@@ -78,8 +78,8 @@ theorem noncollapse_span
   have hwsq_mass :
       (∫ x, w x * w x
         ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric (t : Real)))) = 1 := by
-    simpa only [pow_two, SolutionOn.family_metric] using hwmass
+          (S.metric (t : Real)))) = 1 := by
+    simpa only [pow_two, SolutionFamily.family_metric] using hwmass
   have hwlower :
       L ≤ flowW (I := I) (M := M) S (t : Real) (B'.radius ^ 2)
         (fun x => w x * w x) :=
@@ -90,21 +90,21 @@ theorem noncollapse_span
         collapseWConst (Module.finrank Real E) +
           Real.log (B.volume.toReal /
             B.radius ^ Module.finrank Real E) + 1 := by
-    have hscalar : S.base.scalar (t : Real) =
-        fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
+    have hscalar : S.scalar (t : Real) =
+        fun x => metricScalarAt (I := I) (M := M) (S.metric (t : Real)) x := by
       funext x
       rfl
     unfold flowW
-    simpa only [SolutionOn.family_metric, SolutionOn.scalar, hscalar] using hwupper
+    simpa only [SolutionFamily.family_metric, hscalar] using hwupper
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by
     linarith [hwlower.trans hwupper']
   have hBvol : 0 < B.volume.toReal := by
     simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionOn.family_metric] using
+      volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M)
-          (S.base.metric t) B.center B.radius_pos
+          (S.metric t) B.center B.radius_pos
   have hratio :
       0 < B.volume.toReal / B.radius ^ Module.finrank Real E :=
     div_pos hBvol (pow_pos B.radius_pos _)

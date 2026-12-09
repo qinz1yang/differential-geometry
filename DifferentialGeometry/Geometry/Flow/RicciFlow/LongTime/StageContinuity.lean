@@ -127,8 +127,8 @@ universe u
 
 theorem incoming_inner_ricci_continuousOn {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (z : P.Carrier) (V : TangentSpace ThreeModel z) :
-    ContinuousOn (fun r => ricciTensor (G.flow.base.metric r) z V V) (Ico a s) ∧
-      ContinuousOn (fun r => (G.flow.base.metric r).inner z V V) (Ico a s) := by
+    ContinuousOn (fun r => ricciTensor (G.flow.metric r) z V V) (Ico a s) ∧
+      ContinuousOn (fun r => (G.flow.metric r).inner z V V) (Ico a s) := by
   refine ⟨?_, G.equation.smoothMetric.coeff_cont z V V⟩
   have heval := tensor0SFamilyContinuousOnSet.eval_continuous
     (I := ThreeModel) (M := P.Carrier) (s := 2) G.equation.ricciCont
@@ -139,15 +139,15 @@ theorem incoming_inner_ricci_continuousOn {P : OrientedThreeStage.{u}} {a s : �
     rw [continuousOn_iff_continuous_domRestrict]
     exact heval
   refine h.congr (fun t _ => ?_)
-  exact (metricRicciAt_apply_eq_ricciTensor (G.flow.base.metric t) z V V).symm
+  exact (metricRicciAt_apply_eq_ricciTensor (G.flow.metric t) z V V).symm
 
 theorem closed_inner_ricci_continuousOn {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.ClosedSlab a s) (z : P.Carrier) (V : TangentSpace ThreeModel z) :
-    ContinuousOn (fun r => ricciTensor (G.flow.base.metric r) z V V) (Icc a s) ∧
-      ContinuousOn (fun r => (G.flow.base.metric r).inner z V V) (Icc a s) := by
+    ContinuousOn (fun r => ricciTensor (G.flow.metric r) z V V) (Icc a s) ∧
+      ContinuousOn (fun r => (G.flow.metric r).inner z V V) (Icc a s) := by
   refine ⟨(G.ricciAt_continuousOn z V V).congr (fun t _ => ?_),
     G.equation.smoothMetric.coeff_cont z V V⟩
-  exact (metricRicciAt_apply_eq_ricciTensor (G.flow.base.metric t) z V V).symm
+  exact (metricRicciAt_apply_eq_ricciTensor (G.flow.metric t) z V V).symm
 
 theorem stage_inner_ricci_continuousOn (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))
     (z : (K.stage j).Carrier) (V : TangentSpace ThreeModel z) :
@@ -163,7 +163,7 @@ theorem stage_inner_ricci_continuousOn (K : ObservedHistory.{u}) (j : Fin (K.eve
       exact ObservedHistory.mem_stageDomain_last K τ
     rw [hdom]
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
-    · have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab h).flow.base.metric τ :=
+    · have hm : ∀ τ, K.stageMetric (Fin.last K.eventCount) τ = (K.finalSlab h).flow.metric τ :=
         fun τ => ObservedHistory.stageMetric_last_of_lt (H := K) (h := h) τ
       simp only [hm]
       exact closed_inner_ricci_continuousOn (K.finalSlab h) z V

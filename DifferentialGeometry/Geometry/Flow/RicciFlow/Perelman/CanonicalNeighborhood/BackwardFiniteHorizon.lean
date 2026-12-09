@@ -37,7 +37,7 @@ theorem BackwardExtension.exists_scalar_le_one_of_compact
     L.space.basepoint
   refine ⟨x, ?_⟩
   have hterminal : B.solution.scalar 0 L.space.basepoint = 1 := by
-    change metricScalarAt (B.solution.base.metric 0) L.space.basepoint = 1
+    change metricScalarAt (B.solution.metric 0) L.space.basepoint = 1
     rw [B.terminal]
     exact L.scalar_one
   simpa only [hterminal] using hx
@@ -49,15 +49,15 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
     (B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le))
     {Q : ℝ} (hQ : 0 ≤ Q) (hterminal : ∀ x : L.space.M, metricScalarAt L.space.metric x ≤ Q)
     {t : ℝ} (ht : t ∈ Icc a 0) (x y : L.space.M) :
-    0 ≤ Geometry.Metric.metricDistance (B.solution.base.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
-      Geometry.Metric.metricDistance (B.solution.base.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
+    0 ≤ Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
+      Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
         (20 / 3 : ℝ) * Real.sqrt (2 * (-T) * Q) * Real.sqrt (-T) := by
   have hoperator : ∀ r ∈ Icc a 0, ∀ z : L.space.M,
-      metricAlgebraicCurvatureTensorAt (B.solution.base.metric r) z ∈
+      metricAlgebraicCurvatureTensorAt (B.solution.metric r) z ∈
         algebraicCurvatureOperatorNonnegativeCone := by
     intro r hr z
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (B.solution.base.metric r) z (by simp [ThreeSpace])).mpr
+      (B.solution.metric r) z (by simp [ThreeSpace])).mpr
     intro v w
     have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
       funext i
@@ -69,12 +69,12 @@ theorem BackwardExtension.metricDistance_sub_terminal_le_of_left_endpoint_ge
     (by simp [ThreeSpace]) L.connected ha Subset.rfl Subset.rfl
     (fun r hr => ⟨(B.complete r hr).complete⟩) ⟨C, hC⟩ hoperator hQ
     (fun z => by
-      change metricScalarAt (B.solution.base.metric 0) z ≤ Q
+      change metricScalarAt (B.solution.metric 0) z ≤ Q
       rw [B.terminal]
       exact hterminal z) ht x y
   rw [B.terminal] at h
-  have h' : 0 ≤ Geometry.Metric.metricDistance (B.solution.base.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
-      Geometry.Metric.metricDistance (B.solution.base.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
+  have h' : 0 ≤ Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ∧
+      Geometry.Metric.metricDistance (B.solution.metric t) x y - Geometry.Metric.metricDistance L.space.metric x y ≤
         (20 / 3 : ℝ) * Real.sqrt (2 * (-a) * Q) *
           (Real.sqrt (-a) - Real.sqrt (t - a)) := by
     simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
@@ -99,7 +99,7 @@ theorem exists_uniform_scalar_bounded_point_and_diameter_of_compact
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (a : ℝ) (ha : a < 0), T ≤ a →
       ∀ B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le),
         ∀ t ∈ Icc a 0, (∃ z : L.space.M, B.solution.scalar t z ≤ 1) ∧
-          ∀ x y : L.space.M, Geometry.Metric.metricDistance (B.solution.base.metric t) x y ≤ D := by
+          ∀ x y : L.space.M, Geometry.Metric.metricDistance (B.solution.metric t) x y ≤ D := by
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : EMetricSpace L.space.M := L.space.emetricSpace
   have hfinite (x y : L.space.M) : edist x y ≠ ⊤ :=

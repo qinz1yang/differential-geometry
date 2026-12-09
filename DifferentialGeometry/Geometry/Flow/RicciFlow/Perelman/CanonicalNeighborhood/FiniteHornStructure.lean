@@ -762,8 +762,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
     ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
-      ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (ray.point (d i))), ∀ x : W,
+      ∀ (E : EndChart g H (ray.point (d i))), ∀ x : W,
         dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i →
           E.cross.tube.height x < 1 / 2 := by
   classical
@@ -777,7 +776,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_
       (max 1 ((2 * transverseShortcutConstant W / e) ^ 2 + 1)),
     hlim.eventually (eventually_lt_nhds hdeepRadius)] with i hbig hdi
   set x₀ : W := ray.point (d i) with hx₀
-  intro hx E x hxlt
+  intro E x hxlt
   have hdpos : 0 < d i := (hd i).1
   have hxend : dist (x₀ : UniformSpace.Completion W) H.endpoint = d i := ray.radial (d i) (hd i)
   have hsmul : 1 ≤ metricScalarAt g x₀ * d i ^ 2 := le_trans (le_max_left _ _) hbig
@@ -854,7 +853,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
     rw [neckTube, dite_eq_left hgood]
   refine ⟨?_, ?_⟩ <;> intro x hx
   · rw [htube]
-    exact htip hgood (endChart g H (ray.point (d i)) hgood) x hx
+    exact htip (endChart g H (ray.point (d i)) hgood) x hx
   · rw [htube]
     exact hex hgood (endChart g H (ray.point (d i)) hgood) x hx
 
@@ -916,7 +915,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
     rw [neckTube, dite_eq_left hgood]
   refine ⟨?_, ?_⟩ <;> intro x hx
   · rw [htube]
-    exact htip hgood (endChart g H (ray.point (d i)) hgood) x hx
+    exact htip (endChart g H (ray.point (d i)) hgood) x hx
   · rw [htube]
     exact hex hgood x hx
 
@@ -940,8 +939,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_endChart
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) (j : ℕ) :
     ∀ᶠ i in l,
-      ∀ (_ : w i ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (w i)),
+      ∀ (E : EndChart g H (w i)),
         {x : W | E.cross.tube.height x ≤ 1 / 2} ⊆ H.subend j := by
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H j
   obtain ⟨k, hk⟩ := H.curvature_diverges
@@ -949,7 +947,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_endChart
   obtain ⟨deltaK, hdeltaK, hballK⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H k
   filter_upwards [hw.eventually (Metric.ball_mem_nhds H.endpoint hdeltaK),
     hw.eventually (Metric.ball_mem_nhds H.endpoint (half_pos hdelta))] with i hi hdi
-  intro hx E x hxle
+  intro E x hxle
   have hbig := hk (w i) (hballK (w i) hi)
   have hroot : 2 * transverseShortcutConstant W / delta <
       Real.sqrt (metricScalarAt g (w i)) := by
@@ -982,14 +980,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_endChart
     (hw : Filter.Tendsto (fun i => (w i : UniformSpace.Completion W))
       l (nhds H.endpoint)) {R : ℝ} (hR : 0 < R) :
     ∀ᶠ i in l,
-      ∀ (_ : w i ∈ H.subend (tailIndex g H))
-        (E : EndChart g H (w i)), ∀ x : W,
+      ∀ (E : EndChart g H (w i)), ∀ x : W,
         E.cross.tube.height x ≤ 1 / 2 →
           dist (x : UniformSpace.Completion W) H.endpoint < R := by
   obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hR
   filter_upwards [eventually_endChart_tip_side_subset_subend H w hw j] with i hi
-  intro hx E x hxle
-  exact hj x (hi hx E hxle)
+  intro E x hxle
+  exact hj x (hi E hxle)
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
@@ -1027,7 +1024,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_dist_lt_sum_
       (1 / 2 : ℝ) < E.cross.tube.height (c.point c.length) := by
     apply lt_of_not_ge
     intro hc
-    have h := hi hgood E (c.point c.length) hc
+    have h := hi E (c.point c.length) hc
     rw [c.radial c.length ⟨c.length_pos, le_rfl⟩] at h
     linarith
   have haout : (1 / 2 : ℝ) < E.cross.tube.height (a.point a.length) :=
@@ -1102,7 +1099,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_point_dist_d
   have haout : (1 / 2 : ℝ) < E.cross.tube.height (a.point a.length) := by
     apply lt_of_not_ge
     intro ha
-    have h := htip hgood E (a.point a.length) ha
+    have h := htip E (a.point a.length) ha
     rw [a.radial a.length ⟨a.length_pos, le_rfl⟩] at h
     linarith [a.length_pos]
   obtain ⟨s, hs, p, hp⟩ := E.cross.endRay_meets_center g H a haout
@@ -1230,7 +1227,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPosit
   have hxle : E.cross.tube.height x ≤ 1 / 2 := le_of_not_gt hxnot
   let r : ℝ := dist (x : UniformSpace.Completion W) H.endpoint
   have hr : 0 < r := dist_pos.mpr (H.endpoint_missing x)
-  have hrsmall : r < min T rho := htip hx E x hxle
+  have hrsmall : r < min T rho := htip E x hxle
   obtain ⟨a, ha⟩ := hrays x (hrsmall.trans_le (min_le_right _ _))
   have hlength : a.length = r := by
     have h := a.radial a.length ⟨a.length_pos, le_rfl⟩
@@ -1245,7 +1242,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPosit
   have hout : (1 / 2 : ℝ) < E.cross.tube.height (ray.point T) := by
     apply lt_of_not_ge
     intro hle
-    have h := htip hx E (ray.point T) hle
+    have h := htip E (ray.point T) hle
     rw [ray.radial T ⟨hT, hTlen⟩] at h
     exact (not_lt_of_ge (min_le_left _ _)) h
   have hLip : LipschitzOnWith 1 ray.point (Ioc (0 : ℝ) ray.length) := by
@@ -1307,8 +1304,8 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.base.metric 0) patch
-  nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (flow.S.metric 0) patch
+  nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
@@ -1321,15 +1318,15 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
     Set.Icc (-delta / scale i) 0 ⊆ (X.interval (subseq i)).carrier
   converges : ∀ K : Set flow.M, IsCompact K → K ⊆ patch →
     ∀ m : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.base.metric s)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => flow.S.metric s)
         (rescaledMetric (X.term (subseq i)).S 0 (scale i) (scale_pos i))
         (map i) K (Set.Icc (-delta) 0) m eps)
 
 theorem cone_terminal_exclusion {delta : ℝ} (hd : 0 < delta)
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith)))
-    (U : Set P.M) (cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (P.S.base.metric 0) U)
-    (hsec : ∀ s ∈ Set.Icc (-delta) 0, SecLower (P.S.base.metric s) 0 U)
-    (hnonflat : ∃ x ∈ U, metricScalarAt (P.S.base.metric 0) x ≠ 0) : False := by
+    (U : Set P.M) (cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ConeChart (P.S.metric 0) U)
+    (hsec : ∀ s ∈ Set.Icc (-delta) 0, SecLower (P.S.metric s) 0 U)
+    (hnonflat : ∃ x ∈ U, metricScalarAt (P.S.metric 0) x ≠ 0) : False := by
   exact solution_cone_terminal_exclusion P.S P.isSolution (neg_lt_zero.mpr hd)
     (fun _ h => h) (fun _ h => h) U cone hsec hnonflat
 
@@ -1384,7 +1381,7 @@ theorem two_scale_comparison {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) :
 end RealizedFiniteHorn
 
 theorem ConeFlowLimit.scalar_eq_zero {X : FlowSequence.{u}} (C : ConeFlowLimit X) :
-    ∀ x ∈ C.patch, metricScalarAt (C.flow.S.base.metric 0) x = 0 := by
+    ∀ x ∈ C.patch, metricScalarAt (C.flow.S.metric 0) x = 0 := by
   by_contra hcon
   simp only [not_forall] at hcon
   obtain ⟨x, hx, hne⟩ := hcon
@@ -1392,10 +1389,10 @@ theorem ConeFlowLimit.scalar_eq_zero {X : FlowSequence.{u}} (C : ConeFlowLimit X
     C.nonnegative ⟨x, hx, hne⟩
 
 theorem ConeFlowLimit.false {X : FlowSequence.{u}} (C : ConeFlowLimit X) : False := by
-  have hzero : metricScalarAt (C.flow.S.base.metric 0) C.flow.basepoint = 0 :=
+  have hzero : metricScalarAt (C.flow.S.metric 0) C.flow.basepoint = 0 :=
     C.scalar_eq_zero C.flow.basepoint C.base_mem
-  have hone : metricScalarAt (C.flow.S.base.metric 0) C.flow.basepoint = 1 := by
-    simpa only [PointedFlowScalarAtBase, SolutionOn.scalar, SolutionFamily.scalar] using C.normalized
+  have hone : metricScalarAt (C.flow.S.metric 0) C.flow.basepoint = 1 := by
+    simpa only [PointedFlowScalarAtBase, SolutionFamily.scalar] using C.normalized
   rw [hzero] at hone
   exact zero_ne_one hone
 
@@ -1494,11 +1491,11 @@ private theorem scalar_le_of_pointedFlowRmNormSqBounded {eps kappa sigma : ℝ} 
     (hC : PointedFlowRmNormSqBounded (X.term i) C) {t : ℝ}
     (ht : t ∈ (X.interval i).carrier) (y : (X.term i).M) :
     (X.term i).S.scalar t y ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) := by
-  have hrm : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y) ≤ max C 0 :=
+  have hrm : Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y) ≤ max C 0 :=
     le_trans (hC t ht y) (le_max_left _ _)
   have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric t) y
+    (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric t) y
   have hdim : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) = Module.finrank ℝ ThreeSpace := rfl
   rw [hdim] at hscal
   exact le_trans (le_abs_self _) (le_trans hscal
@@ -1510,7 +1507,7 @@ theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : 
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
           ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
             (X.term i).S.scalar s z ≤ A →
-            Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
               (X.term i).S.scalar s y ≤ C) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X := by
@@ -1519,7 +1516,7 @@ theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : 
   intro eps hp hle X rho hrho
   obtain ⟨C, hC⟩ := hb eps hp hle 1 rho hrho.le
   have hmain : ∀ᶠ i in Filter.atTop, ∀ y : (X.term i).M,
-      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+      Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
         (X.term i).S.scalar 0 y ≤ C := by
     filter_upwards [hC X] with i hi y hy
     refine hi 0 ⟨by linarith [X.depth_pos i], le_rfl⟩ (X.term i).basepoint y ?_ hy

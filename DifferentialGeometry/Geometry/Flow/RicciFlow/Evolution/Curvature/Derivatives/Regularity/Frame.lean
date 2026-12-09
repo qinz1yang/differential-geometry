@@ -28,9 +28,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem frameTowerSmooth
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     {Idx : Type} [Fintype Idx]
     (frame : Idx -> (y : M) -> TangentSpace I y) {u : Set M}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
@@ -46,9 +45,9 @@ theorem frameTowerSmooth
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M =>
         iteratedRmComp (I := I) frame
-          (fun s y => christoffelSymbolInFrame (S.family.connection s) frame
+          (fun s y => christoffelSymbolInFrame (S.connection s) frame
             hframe1 y)
-          (fun s => frameComp0S (I := I) (S.base.rm04 s) frame)
+          (fun s => frameComp0S (I := I) (S.rm04 s) frame)
           k p.1 p.2 idx)
       ((t : Real), x) := by
   classical
@@ -98,8 +97,8 @@ theorem frameTowerSmooth
   let A := nablaKRm04Field (I := I) S p.1 k p.2
   calc
     iteratedRmComp (I := I) frame
-          (fun s y => christoffelSymbolInFrame (S.family.connection s) frame hframe1 y)
-          (fun s => frameComp0S (I := I) (S.base.rm04 s) frame)
+          (fun s y => christoffelSymbolInFrame (S.connection s) frame hframe1 y)
+          (fun s => frameComp0S (I := I) (S.rm04 s) frame)
           k p.1 p.2 idx =
         A (fun q => frame (idx q) p.2) := by
       have hargs : frameTuple frame p.2 idx = fun q => frame (idx q) p.2 := by

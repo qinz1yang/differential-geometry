@@ -52,17 +52,17 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.strict_original_error_of_time_towers
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S D x t)
     (A B : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := W.model.M) (n := ∞) 2)
     (U : Set W.model.M)
-    (hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆ U)
+    (hball : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps) ⊆ U)
     (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
-      A 0 s y v = (S.base.metric s).inner (W.embedding y)
+      A 0 s y v = (S.metric s).inner (W.embedding y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)))
-    (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.base.metric s))
+    (hB₀ : ∀ s, B 0 s = metricTensorField (W.model.S.metric s))
     (J L : Set ℝ)
     (hA : ∀ q s, s ∈ J → ∀ y,
       HasDerivWithinAt (fun r => A q r y) (A (q + 1) s y) J s)
@@ -71,14 +71,14 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
     (hsourceMap : MapsTo (parabolicTime t (S.scalar t x)) (Icc (-modelDepth eps) 0) J)
     (hmodelSub : Icc (-modelDepth eps) 0 ⊆ L)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
-          (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps) :
+          (W.model.S.metric s) (W.model.S.metric s) y < eps) :
     ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a
           ((S.scalar t x * (S.scalar t x)⁻¹ ^ b) • A b (t + s / S.scalar t x) - B b s)
-          (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps := by
+          (W.model.S.metric s) (W.model.S.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let A' := Geometry.Neck.rescaledTensorTimeTower A t (S.scalar t x)
   have hJ : UniqueDiffOn ℝ (Icc (-modelDepth eps) 0) :=
@@ -90,9 +90,9 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
     (hB q s (hmodelSub hs) y).mono hmodelSub
   have hzero (s : ℝ) (_hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M)
-      (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+      (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps))
       (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      W.comparison.pullback s y v - (W.model.S.base.metric s).inner y (v 0) (v 1) =
+      W.comparison.pullback s y v - (W.model.S.metric s).inner y (v 0) (v 1) =
         A' 0 s y v - B 0 s y v := by
     refine congrArg₂ (fun p q : ℝ => p - q) ?_ ?_
     · rw [W.comparison.pullback_eq s y hy v]
@@ -102,18 +102,18 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
     · rw [hB₀, metricTensorField_apply]
   have hjet := W.comparison.jet_eq_of_genuine_towers hJ A' B
     (fun q s hs y _hy => hA' q s hs y) (fun q s hs y _hy => hB' q s hs y) hzero
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   intro a b hab s hs y hy
   have heq := Geometry.Metric.tensor02CovDerivNormWith_eq_on_riemannianClosedBall
-    (W.model.S.base.metric 0) hcomplete W.model.basepoint
+    (W.model.S.metric 0) hcomplete W.model.basepoint
     (inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos))
-    (W.model.S.base.metric s) (W.model.S.base.metric s)
+    (W.model.S.metric s) (W.model.S.metric s)
     (W.comparison.jet b s) (A' b s - B b s) (fun z hz => hjet b s hs z hz) a hy
   change tensor02CovDerivNormWith a (A' b s - B b s)
-    (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps
+    (W.model.S.metric s) (W.model.S.metric s) y < eps
   rw [← heq]
   exact hstrict a b hab s hs y hy
 

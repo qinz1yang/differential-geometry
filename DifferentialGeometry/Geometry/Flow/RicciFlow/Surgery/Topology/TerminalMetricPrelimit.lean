@@ -49,14 +49,14 @@ theorem IncomingSlab.terminal_metric_sequence_bounds
     (G : P.IncomingSlab a s) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s)) :
     (∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K →
       ∃ C : ℝ, ∀ n : ℕ, ∀ x ∈ K,
-        metricCovDerivNorm q ((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen)
-          ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) x ≤ C) ∧
+        metricCovDerivNorm q ((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen)
+          ((G.flow.metric a).restrictOpen G.terminalRegularOpen) x ≤ C) ∧
     (∀ x : G.terminalRegularOpen, ∃ c : ℝ, 0 < c ∧ ∀ᶠ n in atTop,
       ∀ v : TangentSpace ThreeModel x,
-        c * ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen).inner x v v ≤
-          ((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen).inner x v v) := by
-  let gRef := (G.flow.base.metric a).restrictOpen G.terminalRegularOpen
-  let gSeq := fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+        c * ((G.flow.metric a).restrictOpen G.terminalRegularOpen).inner x v v ≤
+          ((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen).inner x v v) := by
+  let gRef := (G.flow.metric a).restrictOpen G.terminalRegularOpen
+  let gSeq := fun n => (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen
   have hbdd : ∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K →
       ∃ C : ℝ, ∀ n : ℕ, ∀ x ∈ K, metricCovDerivNorm q (gSeq n) gRef x ≤ C := by
     intro q K hK
@@ -90,12 +90,12 @@ theorem IncomingSlab.exists_smooth_positive_metric_prelimit
     ∃ (φ : ℕ → ℕ), StrictMono φ ∧
       ∃ gInf : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen,
         ∀ x : G.terminalRegularOpen,
-          Tendsto (fun n => ((G.flow.base.metric (τ (φ n))).restrictOpen
+          Tendsto (fun n => ((G.flow.metric (τ (φ n))).restrictOpen
             G.terminalRegularOpen).inner x) atTop (𝓝 (gInf.inner x)) := by
   obtain ⟨hbdd, hlow⟩ := G.terminal_metric_sequence_bounds hτ
   exact metricPreconv_gInf_of_eventual_pointwise_lower hne
-    ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen)
-    (fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen) hbdd hlow
+    ((G.flow.metric a).restrictOpen G.terminalRegularOpen)
+    (fun n => (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen) hbdd hlow
 
 namespace IncomingSlab
 
@@ -107,14 +107,14 @@ theorem TerminalLimitMetric.eventually_metricDerivNorm_source_on_compact
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝[<] s, ∀ j ≤ p, ∀ x ∈ K,
-      metricDerivNorm j ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-        L.metric ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x < ε := by
+      metricDerivNorm j ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
+        L.metric ((G.flow.metric t).restrictOpen G.terminalRegularOpen) x < ε := by
   refine eventually_metricDerivNorm_self_of_tendsto
-    (g := fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+    (g := fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen)
     (gInf := L.metric) (s := s) p ?_ hK ε hε
   intro K hK δ hδ
   have hpoint (j : Fin (p + 1)) : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
-      metricDerivNorm j.val ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      metricDerivNorm j.val ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
         L.metric L.metric x < δ := by
     obtain ⟨d, hd, hb⟩ := L.converges K hK j.val δ hδ
     filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht x hx
@@ -139,7 +139,7 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
     {Q : ℕ → ℝ} (hQ : ∀ n, 0 < Q n) {Qmax : ℝ}
     (hQmax : ∀ᶠ n in atTop, Q n ≤ Qmax) :
     let gSource := fun n => Diffeomorph.pullbackMetricCross
-      (((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
+      (((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen).restrictOpen (V n))
       (Φ n)
     (∀ᶠ n in atTop, ∀ x ∈ U n, ∀ v : TangentSpace I x,
       C⁻¹ * (gSource n).inner x v v ≤ gRef.inner x v v ∧
@@ -160,7 +160,7 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
   let : IsManifold I 1 X := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 X := IsManifold.of_le (n := ∞) (by decide)
   let gSeq : ℕ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    fun n => (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+    fun n => (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   have hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) L.metric L.metric y < δ := by

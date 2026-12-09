@@ -42,11 +42,11 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lLength_second_variation
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real)
-    (hgeo : IsLGeodesic S T (f 0) (Set.uIcc a b))
+    (hgeo : IsLGeodesic S D T (f 0) (Set.uIcc a b))
     (hfixa : ∀ u : Real, f u a = f 0 a)
     (hfixb : ∀ u : Real, f u b = f 0 b) :
     HasDerivAt
@@ -65,12 +65,12 @@ theorem lLength_second_variation
   let DY : (tau : Real) → TangentSpace I (gamma tau) :=
     lJacobiVelocity S T gamma Y
   let U : Real → Real := fun tau =>
-    (S.base.metric (T - tau)).inner (gamma tau) (DY tau) (Y tau)
+    (S.metric (T - tau)).inner (gamma tau) (DY tau) (Y tau)
   let P : Real → Real := fun tau =>
-    ((S.base.metric (T - tau)).inner (gamma tau)
-        (covDerivAlong (I := I) (S.base.metric (T - tau)) gamma DY tau)
+    ((S.metric (T - tau)).inner (gamma tau)
+        (covDerivAlong (I := I) (S.metric (T - tau)) gamma DY tau)
         (Y tau) +
-      (S.base.metric (T - tau)).inner (gamma tau) (DY tau) (DY tau)) +
+      (S.metric (T - tau)).inner (gamma tau) (DY tau) (DY tau)) +
       2 * S.ricciAt (T - tau) (gamma tau) (vec2 (DY tau) (Y tau))
   let J : Real → Real := fun tau =>
     Real.sqrt tau * lJacobiPair S T gamma Y tau (Y tau)

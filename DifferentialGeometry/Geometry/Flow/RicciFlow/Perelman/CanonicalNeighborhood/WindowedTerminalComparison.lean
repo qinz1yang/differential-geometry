@@ -38,7 +38,7 @@ def WindowedTerminalComparison {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
         Set.Icc a b ⊆ D.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
           ∀ᶠ i in Filter.atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-              (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.base.metric s)
+              (fun s => (X.term (L.subseq (B.subseq (diagonal i)))).S.metric s)
               (L.maps.partialDiffeomorph (B.subseq (diagonal i)))
               K (Set.Icc a b) order eps)
 
@@ -58,7 +58,7 @@ theorem windowedTerminalComparison_comp {eps kappa sigma : ℝ} {Phi : ℝ → �
 theorem terminalComparison_of_backwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) :
-    WindowedTerminalComparison B J B.solution.base.metric := by
+    WindowedTerminalComparison B J B.solution.metric := by
   refine ⟨B.terminal, id, strictMono_id, ?_⟩
   · intro K hK a b hab hsub order eps heps
     filter_upwards [B.convergence K hK a b hab hsub order eps heps] with i hi
@@ -67,10 +67,10 @@ theorem terminalComparison_of_backwardExtension {eps kappa sigma : ℝ} {Phi : �
 theorem halfLineExtensionExists_of_windowedTerminalComparison {eps kappa sigma : ℝ}
     {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
-    (h : WindowedTerminalComparison B ancientTimeInterval B.solution.base.metric) :
+    (h : WindowedTerminalComparison B ancientTimeInterval B.solution.metric) :
     HalfLineExtensionExists B := by
   obtain ⟨hg0, diagonal, hdiag, hcomp⟩ := h
-  exact ⟨B.solution.base.metric,
+  exact ⟨B.solution.metric,
     isHalfLineExtension_of_eventually_metricComparisonOn B hdiag hg0 (fun _ _ => rfl)
       (fun K hK a b hab hb order eps heps =>
         hcomp K hK a b hab (fun s hs => by
@@ -83,7 +83,7 @@ theorem halfLineExtensionExists_uniform_of_windowedTerminalComparison {kappa sig
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (delta : ℝ) (hd : 0 < delta)
         (B : BackwardExtension L (RealTimeInterval.closed (-delta) 0 (by linarith))),
-        WindowedTerminalComparison B ancientTimeInterval B.solution.base.metric) :
+        WindowedTerminalComparison B ancientTimeInterval B.solution.metric) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (delta : ℝ) (hd : 0 < delta)

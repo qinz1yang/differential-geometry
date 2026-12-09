@@ -93,14 +93,14 @@ theorem metric_transport
     (hE : HEq E F) {δ : ℝ}
     (f : C(neckBuffer δ, P.Carrier)) (t : ℝ) (x : neckBuffer δ)
     (V W : TangentSpace NeckCylinderModel x) :
-    (F.incoming.flow.base.metric t).inner (castStageMap hP f x)
+    (F.incoming.flow.metric t).inner (castStageMap hP f x)
       (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x V)
       (mfderiv NeckCylinderModel ThreeModel (castStageMap hP f) x W) =
-    (E.incoming.flow.base.metric t).inner (f x)
+    (E.incoming.flow.metric t).inner (f x)
       (mfderiv NeckCylinderModel ThreeModel f x V)
       (mfderiv NeckCylinderModel ThreeModel f x W) := by
   exact event_scalar_transport hP hQ ha hs hE f
-    (fun _ _ _ _ E f => (E.incoming.flow.base.metric t).inner (f x)
+    (fun _ _ _ _ E f => (E.incoming.flow.metric t).inner (f x)
       (mfderiv NeckCylinderModel ThreeModel f x V)
       (mfderiv NeckCylinderModel ThreeModel f x W))
 
@@ -177,7 +177,7 @@ def IncomingBackwardNeck.ofInitialEmbedding
     have hhi₀ : H.time i.succ + r ^ 2 * v < H.time j₀.succ := by
       rwa [htimeSucc, htimeOldSucc j hj] at hhi
     change (B.metric v).inner x V W = (r ^ 2)⁻¹ *
-      ((J.event j).incoming.flow.base.metric (J.time (i.castLE hcount).succ + r ^ 2 * v)).inner
+      ((J.event j).incoming.flow.metric (J.time (i.castLE hcount).succ + r ^ 2 * v)).inner
       (castStageMap (hstage j₀.castSucc).symm (B.stageChart j₀ hj ha₀) x)
       (mfderiv NeckCylinderModel ThreeModel
         (castStageMap (hstage j₀.castSucc).symm (B.stageChart j₀ hj ha₀)) x V)
@@ -194,7 +194,7 @@ def IncomingBackwardNeck.appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {δ r : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
@@ -437,7 +437,7 @@ protected def GeometricCutoffRecord.appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p) :
@@ -457,7 +457,7 @@ theorem GeometricCutoffRecord.appendEvent_neck_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p) :
@@ -469,7 +469,7 @@ theorem GeometricCutoffRecord.appendEvent_static_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p) :
@@ -507,7 +507,7 @@ theorem GeometricCutoffRecord.appendEvent_delta_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p) :
@@ -537,7 +537,7 @@ theorem GeometricCutoffRecord.appendEvent_order_heq
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory i p) :
@@ -555,7 +555,7 @@ theorem RetainedCoreHistory.exists_cutoff_records_at_appendEvent
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {p q : CutoffParameters}
     (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)

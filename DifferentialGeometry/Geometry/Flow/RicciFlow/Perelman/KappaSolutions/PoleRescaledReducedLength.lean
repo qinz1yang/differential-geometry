@@ -45,10 +45,10 @@ theorem poleRescaledFlowSeq_redLength_one
     redLength ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S 0 p x 1 =
       redLength F.S b p x (tau i + b) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  change redLength (parabolicSolution F.S b (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) hbmem)
+  change redLength (parabolicSolution F.S b (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)))
     0 p x 1 = _
   have h := redLength_parabolic F.S b (tau i + b)⁻¹ b (tau i + b)
-    (inv_pos.mpr (hsigma i)) hbmem (hsigma i).le p x
+    (inv_pos.mpr (hsigma i)) (hsigma i).le p x
   simpa only [parabolicBackward, sub_self, mul_zero, inv_mul_cancel₀ (hsigma i).ne'] using h
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

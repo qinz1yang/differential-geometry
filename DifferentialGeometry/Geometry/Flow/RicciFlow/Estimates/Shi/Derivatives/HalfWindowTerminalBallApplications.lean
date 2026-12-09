@@ -39,8 +39,7 @@ theorem exists_half_window_curvDerivNorm_bound_on_ball {τ K ρ : ℝ} (hτ : 0 
         [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
         (g : SmoothRiemannianMetric ThreeModel M) (W : Opens M)
         (h : ℝ → SmoothRiemannianMetric ThreeModel W) (y : M),
-        IsSolutionOn ({ base.metric := h } : SolutionOn (I := ThreeModel) (M := W)
-          (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le))) →
+        IsSolutionOn ({ metric := h } : SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-τ) 0 (neg_nonpos.mpr hτ.le)) →
         h 0 = g.restrictOpen W →
         (∀ s ∈ Icc (-τ) 0, ∀ x : W, curvDerivNormSq 0 (h s) x ≤ K ^ 2) →
         riemannianClosedBallOf g y (ρ + 1) ⊆ W →

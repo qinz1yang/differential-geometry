@@ -39,12 +39,12 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       ∀ orientation : ∀ i, TangentOrientationSection (X.term i).M,
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
-      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
+        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
       ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
@@ -67,10 +67,10 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
       ∃ P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
+      ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M),
       ∃ C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞,
-        IsSolutionOn S ∧ S.base.metric 0 = P.metric ∧
-        (∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ) ∧
+        IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
+        (∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧
         (∀ n, C n P.basepoint = x (j n)) ∧
         ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf P.metric P.basepoint r) ∧
@@ -117,24 +117,24 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) W ⟨x 0⟩
   let B : ∀ n, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W (Z.term n).M ∞ :=
     fun n => inc.trans (maps.partialDiffeomorph (k (ell n)))
-  have hZmetric (n) : (Z.term n).S.base.metric 0 =
+  have hZmetric (n) : (Z.term n).S.metric 0 =
       scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
-        ((X.term (f (k (ell n)))).S.base.metric 0) := by
+        ((X.term (f (k (ell n)))).S.metric 0) := by
     change scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
-      ((X.term (f (k (ell n)))).S.base.metric (parabolicTime 0 (q (ell n)) 0)) = _
+      ((X.term (f (k (ell n)))).S.metric (parabolicTime 0 (q (ell n)) 0)) = _
     simp only [parabolicTime, zero_div, add_zero]
   have hBbase (n) : B n (x (ell n)) = (Z.term n).basepoint := rfl
   have hBsource (n) : riemannianClosedBallOf (H n) (x (ell n)) R ⊆ (B n).source :=
     (hcmp (ell n)).2.1
-  have hBcapture (n) : riemannianClosedBallOf ((Z.term n).S.base.metric 0)
+  have hBcapture (n) : riemannianClosedBallOf ((Z.term n).S.metric 0)
       (Z.term n).basepoint (R / 4) ⊆ (B n) '' riemannianClosedBallOf (H n) (x (ell n)) R := by
     rw [hZmetric]
     exact (hcmp (ell n)).2.2.2.1
   have hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        (1 - eta) * (H n).inner y v v ≤ ((Z.term n).S.base.metric 0).inner (B n y)
+        (1 - eta) * (H n).inner y v v ≤ ((Z.term n).S.metric 0).inner (B n y)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) ∧
-        ((Z.term n).S.base.metric 0).inner (B n y)
+        ((Z.term n).S.metric 0).inner (B n y)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (B n) y v) ≤
             (1 + eta) * (H n).inner y v v := by
     intro eta heta
@@ -167,12 +167,12 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       ∀ orientation : ∀ i, TangentOrientationSection (X.term i).M,
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
-      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
+        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
       ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
@@ -201,10 +201,10 @@ theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kapp
       ∃ P : PointedRiemannianManifold.{0, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∃ hpath : PathConnectedSpace P.M,
       ∃ tau : ℝ, ∃ htau : 0 < tau,
-      ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (RealTimeInterval.closed (-tau) 0 (by linarith)),
+      ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M),
       ∃ C : ℕ → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P.M W ∞,
-        IsSolutionOn S ∧ S.base.metric 0 = P.metric ∧
-        (∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ) ∧
+        IsSolutionOn S (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧ S.metric 0 = P.metric ∧
+        (∀ t ∈ Icc (-tau) 0, SecLower (S.metric t) 0 univ) ∧
         metricScalarAt P.metric P.basepoint = 1 ∧
         (∀ n, C n P.basepoint = x (j n)) ∧
         ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf P.metric P.basepoint r) ∧
@@ -272,12 +272,12 @@ theorem end_cone_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa
       ∀ orientation : ∀ i, TangentOrientationSection (X.term i).M,
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
-      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
+        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
       ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
@@ -336,12 +336,12 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
       ∀ orientation : ∀ i, TangentOrientationSection (X.term i).M,
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
-      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
+        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
       ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
@@ -420,12 +420,12 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       ∀ orientation : ∀ i, TangentOrientationSection (X.term i).M,
       (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) →
       (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) →
-      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+      (∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
         (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)) →
       (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
         (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)) →
       (∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t) →
+        2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t) →
       ∀ f : ℕ → ℕ,
       ∀ L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel,
       ∀ maps : PointedRiemannianConvergenceMaps (X.atTime 0) L f,
@@ -443,7 +443,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
       ∀ gamma : ∀ n, ℝ → (X.term (f n)).M,
       (∀ n, gamma n 0 = (X.term (f n)).basepoint) →
       (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ t ∈ Icc 0 (ell n),
-        riemannianEDistOf ((X.term (f n)).S.base.metric 0) (gamma n s) (gamma n t) =
+        riemannianEDistOf ((X.term (f n)).S.metric 0) (gamma n s) (gamma n t) =
           ENNReal.ofReal |s - t|) →
       (∀ (x : L.M) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
         0 ≤ metricRm04StandardAt L.metric x v w w v) →
@@ -474,7 +474,7 @@ theorem finite_ray_exclusion_of_minimizing_segment_convergence {kappa : ℝ} (hk
   intro b hb ell hell hcompact gamma hstart hmin hsec g hg hconv hy hblow q hq
   have hmodels (tau : Ico 0 b) : ∀ᶠ n in atTop,
       2 ≤ (X.term (f n)).S.scalar 0 (gamma n tau) →
-        ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (gamma n tau) 0,
+        ∃ W : WindowedModelWitness eps kappa (X.term (f n)).S (X.interval (f n)) (gamma n tau) 0,
           (∀ s ∈ Ioo (-modelDepth eps) 0,
             parabolicTime 0 ((X.term (f n)).S.scalar 0 (gamma n tau)) s ∈
               (X.interval (f n)).regular) ∧

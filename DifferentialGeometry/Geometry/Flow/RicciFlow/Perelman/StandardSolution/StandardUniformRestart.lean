@@ -454,27 +454,27 @@ theorem standard_uniform_terminal_compact_flows :
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
           ∀ (north : StandardTerminalCompactFlows.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionOn (I := 𝓡 3) (M := StandardTerminalCompactFlows.S3) (RealTimeInterval.closed 0 τ hτ.le),
-              IsSolutionOn Z ∧ Z.base.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
-              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.base.metric t)) ∧
+            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCompactFlows.S3),
+              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
               (∀ (x₀ : StandardTerminalCompactFlows.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactFlows.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCompactFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.base.metric p.1) x₀ p.2 i j)
+                  (fun p : ℝ × StandardTerminalCompactFlows.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
                   (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCompactFlows.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
               (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) x),
-                HasDerivWithinAt (fun r => (Z.base.metric r).inner x v w)
-                  (-2 * ricciTensor (Z.base.metric t) x v w) (Ici 0) t) ∧
+                HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
+                  (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
               (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactFlows.S3,
-                Real.sqrt (normSq0S (Z.base.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.base.metric
+                Real.sqrt (normSq0S (Z.metric t) x (4 + a)
+                  (iteratedCovariantTimeDerivWithin Z.metric
                     (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
               (∀ x ∈ Metric.ball (0 : StandardTerminalCompactFlows.E3) (R + 1), ∀ v w : StandardTerminalCompactFlows.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
               (∀ (x : StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCompactFlows.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) := by
@@ -500,7 +500,7 @@ theorem standard_uniform_terminal_compact_flows :
   obtain ⟨Z, hZ, hz, hcomp, hg, hp, hm⟩ :=
     hflow (compactDoubleTruncationMetric north R hR (G T)) hcurv
   have hslot (p : StandardTerminalCompactFlows.S3) (v w : TangentSpace (𝓡 3) p) :
-      (Z.base.metric 0).inner p v w =
+      (Z.metric 0).inner p v w =
         (compactDoubleTruncationMetric north R hR (G T)).inner p v w :=
     congrArg (fun h : SmoothRiemannianMetric (𝓡 3) StandardTerminalCompactFlows.S3 => h.inner p v w) hz
   refine ⟨Z, hZ, hz, hcomp, hg, hp, hm, ?_, ?_⟩
@@ -581,37 +581,37 @@ theorem standard_uniform_terminal_compact_metric_bounds :
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
           ∀ (north : StandardTerminalCompactMetricBounds.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionOn (I := 𝓡 3) (M := StandardTerminalCompactMetricBounds.S3) (RealTimeInterval.closed 0 τ hτ.le),
-              IsSolutionOn Z ∧ Z.base.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
-              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.base.metric t)) ∧
+            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCompactMetricBounds.S3),
+              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
               (∀ (x₀ : StandardTerminalCompactMetricBounds.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactMetricBounds.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCompactMetricBounds.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.base.metric p.1) x₀ p.2 i j)
+                  (fun p : ℝ × StandardTerminalCompactMetricBounds.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
                   (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCompactMetricBounds.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
               (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCompactMetricBounds.S3) (v w : TangentSpace (𝓡 3) x),
-                HasDerivWithinAt (fun r => (Z.base.metric r).inner x v w)
-                  (-2 * ricciTensor (Z.base.metric t) x v w) (Ici 0) t) ∧
+                HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
+                  (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
               (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
-                Real.sqrt (normSq0S (Z.base.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.base.metric
+                Real.sqrt (normSq0S (Z.metric t) x (4 + a)
+                  (iteratedCovariantTimeDerivWithin Z.metric
                     (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
               (∀ x ∈ Metric.ball (0 : StandardTerminalCompactMetricBounds.E3) (R + 1), ∀ v w : StandardTerminalCompactMetricBounds.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
               (∀ (x : StandardTerminalCompactMetricBounds.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCompactMetricBounds.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-                (Z.base.metric 0) (Z.base.metric t) ΛZ) ∧
+                (Z.metric 0) (Z.metric t) ΛZ) ∧
               (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
-                metricCovDerivNorm N (Z.base.metric t) (Z.base.metric 0) x ≤ CZ N) ∧
+                metricCovDerivNorm N (Z.metric t) (Z.metric 0) x ≤ CZ N) ∧
               ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCompactMetricBounds.S3,
-                metricDerivNorm N (Z.base.metric s) (Z.base.metric t)
-                  (Z.base.metric 0) x ≤ LZ N * |s - t| := by
+                metricDerivNorm N (Z.metric s) (Z.metric t)
+                  (Z.metric 0) x ≤ LZ N * |s - t| := by
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
     τ, hτ, B, hB, hfamily⟩ := standard_uniform_terminal_compact_flows
   obtain ⟨ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, henrich⟩ :=
@@ -648,11 +648,11 @@ abbrev StandardTerminalCoreLimits.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardTerminalCoreLimits.S3 := Metric.sphere (0 : StandardTerminalCoreLimits.E4) 1
 
 private theorem ricci_bound_of_mixed_zero
-    (τ : ℝ) (hτ : 0 < τ)
-    (Z : SolutionOn (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3) (RealTimeInterval.closed 0 τ hτ.le))
+    (τ : ℝ)
+    (Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
     (B : ℝ)
     (hRm : ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S (Z.base.metric t) y 4 (nablaKRm04Field Z t 0 y)) ≤ B) :
+      Real.sqrt (normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y)) ≤ B) :
     ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3, ricciNorm Z t y ≤ 81 * B ^ 2 := by
   intro t ht y
   have hRsq := (Real.sqrt_le_iff.mp (hRm t ht y)).2
@@ -660,7 +660,7 @@ private theorem ricci_bound_of_mixed_zero
   norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
     Nat.reduceAdd, pow_succ, pow_zero] at hh
   change ricciNorm Z t y ≤ 81 *
-    normSq0S (Z.base.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
+    normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
 
 private theorem sqrt_rm_bound_of_ricci_bound
@@ -685,11 +685,10 @@ private theorem sqrt_rm_bound_of_ricci_bound
 private theorem compact_core_limit_rm_bound
     (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3)
     (north : StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
-    (Z : ℕ → SolutionOn (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3)
-      (RealTimeInterval.closed 0 τ hτ.le))
-    (hZ : ∀ j, IsSolutionOn (Z j)) (B Λ : ℝ) (hB : 0 ≤ B) (hΛ : 1 ≤ Λ)
+    (Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
+    (hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le)) (B Λ : ℝ) (hB : 0 ≤ B) (hΛ : 1 ≤ Λ)
     (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S ((Z j).base.metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
+      Real.sqrt (normSq0S ((Z j).metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
     ∀ (bf : BumpFamily Φ) (co : FlowMetricConvergenceData Φ g bf hsrc 0 τ),
@@ -705,7 +704,7 @@ private theorem compact_core_limit_rm_bound
         Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B := by
   intro Φ hsrc bf co hbound hcovTail t ht x
   have htgt : TargetIsSigmaCompact Φ := compactCorePointedMaps_targetSigma g north Z hZ
-  have hRicSeq := fun j => ricci_bound_of_mixed_zero τ hτ (Z j) B (hRm j)
+  have hRicSeq := fun j => ricci_bound_of_mixed_zero τ (Z j) B (hRm j)
   have hlow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hconv := co.ricNorm_convergence_at Φ g bf hsrc htgt 0 τ Λ⁻¹ hlow hbound hcovTail ht x
   have hRic : normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x) ≤ 81 * B ^ 2 := by
@@ -716,23 +715,22 @@ private theorem compact_core_limit_rm_bound
 private theorem exists_compact_core_reference_limit
     (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalCoreLimits.E3)
     (north : StandardTerminalCoreLimits.S3) (τ : ℝ) (hτ : 0 < τ)
-    (Z : ℕ → SolutionOn (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3)
-      (RealTimeInterval.closed 0 τ hτ.le))
-    (hZ : ∀ j, IsSolutionOn (Z j)) (hg : RiemannianMetricComplete g)
-    (hzero : ∀ j, (Z j).base.metric 0 =
+    (Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3))
+    (hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le)) (hg : RiemannianMetricComplete g)
+    (hzero : ∀ j, (Z j).metric 0 =
       compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) g)
     (B Λ : ℝ) (hB : 0 ≤ B) (hΛ : 1 ≤ Λ)
     (C L : ℕ → ℝ) (hC : ∀ N, 0 ≤ C N) (hL : ∀ N, 0 ≤ L N)
     (he : ∀ j, ∀ t ∈ Icc 0 τ,
-      MetricUniformEquivalentOn univ ((Z j).base.metric 0) ((Z j).base.metric t) Λ)
+      MetricUniformEquivalentOn univ ((Z j).metric 0) ((Z j).metric t) Λ)
     (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-      metricCovDerivNorm N ((Z j).base.metric t) ((Z j).base.metric 0) x ≤ C N)
+      metricCovDerivNorm N ((Z j).metric t) ((Z j).metric 0) x ≤ C N)
     (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-      metricDerivNorm N ((Z j).base.metric s) ((Z j).base.metric t)
-        ((Z j).base.metric 0) x ≤ L N * |s - t|)
+      metricDerivNorm N ((Z j).metric s) ((Z j).metric t)
+        ((Z j).metric 0) x ≤ L N * |s - t|)
     (hRm : ∀ j, ∀ t ∈ Icc 0 τ, ∀ y : StandardTerminalCoreLimits.S3,
-      Real.sqrt (normSq0S ((Z j).base.metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
+      Real.sqrt (normSq0S ((Z j).metric t) y 4 (nablaKRm04Field (Z j) t 0 y)) ≤ B) :
     let Φ := compactCorePointedMaps g north Z hZ
     let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
     ∃ bf : BumpFamily Φ,
@@ -826,73 +824,73 @@ theorem standard_uniform_terminal_core_limits :
                   (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k)) ∧
           (∀ (north : StandardTerminalCoreLimits.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
             transitionEnd + 4 ≤ R →
-            ∃ Z : SolutionOn (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3) (RealTimeInterval.closed 0 τ hτ.le),
-              IsSolutionOn Z ∧ Z.base.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
-              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.base.metric t)) ∧
+            ∃ Z : SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3),
+              IsSolutionOn Z (RealTimeInterval.closed 0 τ hτ.le) ∧ Z.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (Z.metric t)) ∧
               (∀ (x₀ : StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.base.metric p.1) x₀ p.2 i j)
+                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (Z.metric p.1) x₀ p.2 i j)
                   (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
               (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
-                HasDerivWithinAt (fun r => (Z.base.metric r).inner x v w)
-                  (-2 * ricciTensor (Z.base.metric t) x v w) (Ici 0) t) ∧
+                HasDerivWithinAt (fun r => (Z.metric r).inner x v w)
+                  (-2 * ricciTensor (Z.metric t) x v w) (Ici 0) t) ∧
               (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                Real.sqrt (normSq0S (Z.base.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin Z.base.metric
+                Real.sqrt (normSq0S (Z.metric t) x (4 + a)
+                  (iteratedCovariantTimeDerivWithin Z.metric
                     (fun r => nablaKRm04Field Z r a x) (Icc 0 τ) b t)) ≤ B N) ∧
               (∀ x ∈ Metric.ball (0 : StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : StandardTerminalCoreLimits.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
               (∀ (x : StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCoreLimits.E3,
-                (Z.base.metric 0).inner (compactDoubleCapMap north R x)
+                (Z.metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-                (Z.base.metric 0) (Z.base.metric t) ΛZ) ∧
+                (Z.metric 0) (Z.metric t) ΛZ) ∧
               (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricCovDerivNorm N (Z.base.metric t) (Z.base.metric 0) x ≤ CZ N) ∧
+                metricCovDerivNorm N (Z.metric t) (Z.metric 0) x ≤ CZ N) ∧
               ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricDerivNorm N (Z.base.metric s) (Z.base.metric t)
-                  (Z.base.metric 0) x ≤ LZ N * |s - t|) ∧
+                metricDerivNorm N (Z.metric s) (Z.metric t)
+                  (Z.metric 0) x ≤ LZ N * |s - t|) ∧
           ∀ north : StandardTerminalCoreLimits.S3,
-            ∃ Z : ℕ → SolutionOn (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3) (RealTimeInterval.closed 0 τ hτ.le),
-            ∃ hZ : ∀ j, IsSolutionOn (Z j),
+            ∃ Z : ℕ → SolutionFamily (I := 𝓡 3) (M := StandardTerminalCoreLimits.S3),
+            ∃ hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le),
               (∀ stage : ℕ,
                 let R := compactCapApproximationRadius (stage + 2)
                 let hR := compactCapApproximationRadius_large (stage + 2)
-                (Z stage).base.metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
-              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((Z stage).base.metric t)) ∧
+                (Z stage).metric 0 = compactDoubleTruncationMetric north R hR (G T) ∧
+              (∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((Z stage).metric t)) ∧
               (∀ (x₀ : StandardTerminalCoreLimits.S3) (i j : Fin (Module.finrank ℝ StandardTerminalCoreLimits.E3)),
                 ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((Z stage).base.metric p.1) x₀ p.2 i j)
+                  (fun p : ℝ × StandardTerminalCoreLimits.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((Z stage).metric p.1) x₀ p.2 i j)
                   (Icc 0 τ ×ˢ (trivializationAt StandardTerminalCoreLimits.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
               (∀ t ∈ Icc 0 τ, ∀ (x : StandardTerminalCoreLimits.S3) (v w : TangentSpace (𝓡 3) x),
-                HasDerivWithinAt (fun r => ((Z stage).base.metric r).inner x v w)
-                  (-2 * ricciTensor ((Z stage).base.metric t) x v w) (Ici 0) t) ∧
+                HasDerivWithinAt (fun r => ((Z stage).metric r).inner x v w)
+                  (-2 * ricciTensor ((Z stage).metric t) x v w) (Ici 0) t) ∧
               (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                Real.sqrt (normSq0S ((Z stage).base.metric t) x (4 + a)
-                  (iteratedCovariantTimeDerivWithin (Z stage).base.metric
+                Real.sqrt (normSq0S ((Z stage).metric t) x (4 + a)
+                  (iteratedCovariantTimeDerivWithin (Z stage).metric
                     (fun r => nablaKRm04Field (Z stage) r a x) (Icc 0 τ) b t)) ≤ B N) ∧
               (∀ x ∈ Metric.ball (0 : StandardTerminalCoreLimits.E3) (R + 1), ∀ v w : StandardTerminalCoreLimits.E3,
-                ((Z stage).base.metric 0).inner (compactDoubleCapMap north R x)
+                ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (metricTruncation (G T) R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
               (∀ (x : StandardTerminalCoreLimits.E3), ‖x‖ ≤ R - 2 → ∀ v w : StandardTerminalCoreLimits.E3,
-                ((Z stage).base.metric 0).inner (compactDoubleCapMap north R x)
+                ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                   (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                     (G T).inner x v w) ∧
               (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-                ((Z stage).base.metric 0) ((Z stage).base.metric t) ΛZ) ∧
+                ((Z stage).metric 0) ((Z stage).metric t) ΛZ) ∧
               (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricCovDerivNorm N ((Z stage).base.metric t) ((Z stage).base.metric 0) x ≤ CZ N) ∧
+                metricCovDerivNorm N ((Z stage).metric t) ((Z stage).metric 0) x ≤ CZ N) ∧
               ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : StandardTerminalCoreLimits.S3,
-                metricDerivNorm N ((Z stage).base.metric s) ((Z stage).base.metric t)
-                  ((Z stage).base.metric 0) x ≤ LZ N * |s - t|) ∧
+                metricDerivNorm N ((Z stage).metric s) ((Z stage).metric t)
+                  ((Z stage).metric 0) x ≤ LZ N * |s - t|) ∧
               let Φ := compactCorePointedMaps (G T) north Z hZ
               let hsrc := compactCorePointedMaps_sourceSigma (G T) north Z hZ
               ∃ bf : BumpFamily Φ,
@@ -939,7 +937,7 @@ theorem standard_uniform_terminal_core_limits :
   let hstage := fun j : ℕ => hflows north (compactCapApproximationRadius (j + 2))
     (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j)
   obtain ⟨Z, hdata⟩ := Classical.axiomOfChoice hstage
-  have hZ : ∀ j, IsSolutionOn (Z j) := fun j => (hdata j).1
+  have hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le) := fun j => (hdata j).1
   have hz := fun j => (hdata j).2.1
   have hm := fun j => (hdata j).2.2.2.2.2.1
   have hmetrics := fun j => (hdata j).2.2.2.2.2.2.2.2

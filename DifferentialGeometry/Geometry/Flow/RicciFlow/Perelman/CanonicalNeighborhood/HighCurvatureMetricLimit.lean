@@ -35,8 +35,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private theorem exists_highCurvatureFlowSequence_metric_compact_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -76,8 +76,8 @@ private theorem exists_highCurvatureFlowSequence_metric_compact_limit
 
 theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) :
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ)
         (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
@@ -137,7 +137,7 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
       P.convergence.metrics hcanonical hPhi (fun i => S.scalar (t i) (x i)) hpos
       (hscalar.comp P.strictMono.tendsto_atTop)
     intro i y
-    have hp := phiAlmostNonnegative_paraSolution S (hpos i) (htmem i) hpinching
+    have hp := phiAlmostNonnegative_paraSolution (tau := t i) S (hpos i) hpinching
       0 (by simpa only [Set.mem_ofPred_eq, parabolicTime, zero_div, add_zero] using htmem i) y
     exact hp
   have hlower (y : P.limit.M) : 0 ≤ metricScalarAt P.limit.metric y := by
@@ -154,7 +154,8 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     (fun i => Real.sqrt (S.scalar (t i) (x i))) hscales (by
       intro i p r hr hrscale hcurv
       let B : FlowMetricBall
-          (parabolicSolution S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i))
+          (D := parabolicInterval (RealTimeInterval.closedOpen 0 T hT) (t i) (S.scalar (t i) (x i)) (htmem i))
+          (parabolicSolution S (t i) (S.scalar (t i) (x i)) (hpos i))
           ⟨0, by simpa only [parabolicInterval, RealTimeInterval.closedOpen, Set.mem_ofPred_eq, parabolicTime, zero_div, add_zero]
             using htmem i⟩ := ⟨p, r, hr⟩
       have hn := parabolic_spatial_noncollapse S (t i)

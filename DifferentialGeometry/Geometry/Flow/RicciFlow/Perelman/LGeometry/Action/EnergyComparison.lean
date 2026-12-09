@@ -30,15 +30,15 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem curveEnergy_le_two_mul_lRegularizedAction
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (hdom : ∀ r ∈ Icc 0 b, (0 : ℝ) - r ^ 2 ∈ D.carrier)
     (hmono : ∀ r ∈ Icc a b, ∀ (x : M) (v : TangentSpace I x),
-      (S.base.metric (-(a ^ 2))).inner x v v ≤
-        (S.base.metric (-(r ^ 2))).inner x v v)
+      (S.metric (-(a ^ 2))).inner x v v ≤
+        (S.metric (-(r ^ 2))).inner x v v)
     (hscalar : ∀ r ∈ Icc 0 b, ∀ x : M, 0 ≤ S.scalar (-(r ^ 2)) x) :
-    curveEnergy (S.base.metric (-(a ^ 2))) alpha a b ≤
+    curveEnergy (S.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction S 0 alpha 0 b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hlag (r : ℝ) (hr : r ∈ Icc 0 b) : 0 ≤ lRegularizedLagrangian S 0 alpha r := by
@@ -57,23 +57,23 @@ theorem curveEnergy_le_two_mul_lRegularizedAction
     hcont.intervalIntegrable_of_Icc (ha.trans hab)
   have hLagTail : IntervalIntegrable (lRegularizedLagrangian S 0 alpha) volume a b :=
     (hcont.mono (Icc_subset_Icc ha le_rfl)).intervalIntegrable_of_Icc hab
-  have hEint : IntervalIntegrable (fun r => (S.base.metric (-(a ^ 2))).inner (alpha r)
+  have hEint : IntervalIntegrable (fun r => (S.metric (-(a ^ 2))).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
     simpa only [lVelocity] using
       DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
-        (g := S.base.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
+        (g := S.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
-      (S.base.metric (-(a ^ 2))).inner (alpha r)
+      (S.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
       2 * lRegularizedLagrangian S 0 alpha r := by
     intro r hr
     have hm := hmono r hr (alpha r) (lVelocity alpha r)
-    change (S.base.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
+    change (S.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
       2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq S 0 alpha r +
         2 * r ^ 2 * S.scalar (0 - r ^ 2) (alpha r))
-    have hm' : (S.base.metric (-(a ^ 2))).inner (alpha r)
+    have hm' : (S.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq S 0 alpha r := by
       simpa only [lRegularizedSpeedSq, zero_sub] using hm
     have hsr : 0 ≤ S.scalar (0 - r ^ 2) (alpha r) := by

@@ -23,12 +23,12 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
 
-def StrongNeck.region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) : Set M :=
+def StrongNeck.region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) : Set M :=
   nk.map '' (Set.univ ×ˢ Set.Icc (-10) 10)
 
-theorem StrongNeck.frontier_region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
+theorem StrongNeck.frontier_region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
     frontier nk.region = nk.map '' (Set.univ ×ˢ ({-10, 10} : Set ℝ)) := by
   have h11 : (10 : ℝ) < eps⁻¹ := by
     have h : (1 / 11 : ℝ)⁻¹ < eps⁻¹ :=
@@ -37,15 +37,15 @@ theorem StrongNeck.frontier_region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNec
     linarith
   exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.frontier_image_slab nk.toSpatialNeck) (by linarith) h11 (by norm_num)
 
-def StrongNeck.toLocalNeck {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
-    LocalNeck S eps x t nk.region where
+def StrongNeck.toLocalNeck {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t) :
+    LocalNeck S D eps x t nk.region where
   strong := nk
   region_eq := rfl
   boundary_eq := nk.frontier_region
 
 theorem canonicalAlternative_neck_of_strongNeck {eps : ℝ} {x : M} {t : ℝ} {C : ℝ}
-    (nk : StrongNeck S eps x t) :
-    Nonempty (CanonicalAlternative S eps C x t nk.region) :=
+    (nk : StrongNeck S D eps x t) :
+    Nonempty (CanonicalAlternative S D eps C x t nk.region) :=
   ⟨CanonicalAlternative.neck nk.toLocalNeck⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

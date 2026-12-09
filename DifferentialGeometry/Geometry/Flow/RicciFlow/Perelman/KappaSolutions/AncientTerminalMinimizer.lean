@@ -52,7 +52,7 @@ private theorem exists_lRegularized_minimizer_of_ancient_of_innerProductSpace
     ∃ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
         lCost F.S 0 x (alpha (Real.sqrt tau)) tau := by
   obtain ⟨alpha, halpha, hgeo, ha0, hab, hact, _⟩ :=
@@ -104,7 +104,7 @@ theorem exists_lRegularized_minimizer_of_ancient
     ∃ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
         lCost F.S 0 x (alpha (Real.sqrt tau)) tau := by
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean

@@ -44,10 +44,10 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
       Λ ≤ (K.toHistory.event j).incoming.flow.scalar v w * v →
       Λ ≤ ρ * Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w) →
     ∀ U : Set (K.stage j.castSucc).Carrier,
-      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)), x ∈ U) →
       (∀ x ∈ U, q < (K.toHistory.event j).incoming.flow.scalar v x →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       (∀ (first : Fin (K.eventCount + 1)) (hfl : first ≤ j.castSucc),
         ∀ z ∈ U, ∀ (B : BackwardPointTrace K.toHistory first j.castSucc hfl z)
@@ -74,7 +74,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
               Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-              Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) →
+              Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) →
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - 1 / 2 / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -89,7 +89,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv_guarded
         (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by

@@ -38,26 +38,26 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCut_null_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau rho : ℝ) (htau : 0 < tau) (htr : tau < rho)
     (hreg : Icc (T - rho) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - rho) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K)
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K)
     (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutImage S T x tau) = 0 := by
+      (lCutImage S D T x tau) = 0 := by
   have hsub : Icc (T - tau) T ⊆ Icc (T - rho) T := by
     intro t ht
     exact ⟨(sub_le_sub_left htr.le T).trans ht.1, ht.2⟩
   have hregTau : Icc (T - tau) T ⊆ D.regular := fun t ht ↦
     hreg (hsub ht)
   have hRmTau : ∀ t ∈ Icc (T - tau) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4
-        (S.base.rm04 t y) ≤ K := fun t ht y ↦
+      normSq0S (I := I) (S.metric t) y 4
+        (S.rm04 t y) ≤ K := fun t ht y ↦
     hRm t (hsub ht) y
   rw [lCut_split_of_rm S hS K T hg x tau rho htr hreg hRm]
   exact measure_union_null
@@ -112,20 +112,20 @@ variable {E H M : Type*}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lMin_slab_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (K T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (K T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x y : M) (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4
-        (S.base.rm04 t z) ≤ K) :
+      normSq0S (I := I) (S.metric t) z 4
+        (S.rm04 t z) ≤ K) :
     ∃ Z : TangentSpace I x,
-      (Z, tau) ∈ lMinDomain S T x ∧ lExp S T x Z tau = y := by
+      (Z, tau) ∈ lMinDomain S D T x ∧ lExp S D T x Z tau = y := by
   obtain ⟨alpha, halpha, ha0, hat⟩ :
       ∃ alpha : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
         alpha 0 = x ∧ alpha (Real.sqrt tau) = y := by
-    let g := S.base.metric T
+    let g := S.metric T
     let : RiemannianBundle (TangentSpace I : M → Type _) :=
       ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E
@@ -153,18 +153,18 @@ theorem exists_lMin_slab_of_rm
     x y alpha halpha ha0 hat
 
 theorem lExp_inj_image_eq_compl_cut_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
-    (fun Z : E ↦ lExp S T x Z tau) '' lInjDomain S T x tau =
-      (lCutImage S T x tau)ᶜ := by
+    (fun Z : E ↦ lExp S D T x Z tau) '' lInjDomain S D T x tau =
+      (lCutImage S D T x tau)ᶜ := by
   classical
   ext y
   constructor
@@ -173,7 +173,7 @@ theorem lExp_inj_image_eq_compl_cut_of_rm
     obtain ⟨hWmin, hWnot⟩ := (mem_lCutDomain S T x tau W).mp hWcut
     obtain ⟨sigma, hsigma, hZmin⟩ := hZ
     have hsigmapos : 0 < sigma := htau.trans hsigma
-    have hZdom : (Z, sigma) ∈ lExpPosDom S T x :=
+    have hZdom : (Z, sigma) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x Z sigma).mp hZmin).1
     have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
       intro t ht
@@ -196,44 +196,44 @@ theorem lExp_inj_image_eq_compl_cut_of_rm
     obtain ⟨K, hK⟩ := hRm tau htau hslab
     obtain ⟨Z, hZmin, hZy⟩ :=
       exists_lMin_slab_of_rm S hS K T hg x y tau htau hslab hK
-    have hZinj : (Z : E) ∈ lInjDomain S T x tau := by
+    have hZinj : (Z : E) ∈ lInjDomain S D T x tau := by
       by_contra hnot
       exact hy ⟨(Z : E),
         (mem_lCutDomain S T x tau (Z : E)).mpr ⟨hZmin, hnot⟩, hZy⟩
     exact ⟨(Z : E), hZinj, hZy⟩
 
 theorem exists_lExpPartial_full_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞,
-      Φ.source = lInjDomain S T x tau ∧
+      Φ.source = lInjDomain S D T x tau ∧
       Φ.target =
-        (fun Z : E ↦ lExp S T x Z tau) '' lInjDomain S T x tau ∧
-      Set.EqOn Φ (fun Z : E ↦ lExp S T x Z tau)
-        (lInjDomain S T x tau) ∧
-      Φ.target = (lCutImage S T x tau)ᶜ ∧
+        (fun Z : E ↦ lExp S D T x Z tau) '' lInjDomain S D T x tau ∧
+      Set.EqOn Φ (fun Z : E ↦ lExp S D T x Z tau)
+        (lInjDomain S D T x tau) ∧
+      Φ.target = (lCutImage S D T x tau)ᶜ ∧
       riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - tau)) (Φ.targetᶜ) = 0 := by
+        (S.metric (T - tau)) (Φ.targetᶜ) = 0 := by
   obtain ⟨Φ, hsource, himage, hmap⟩ :=
     exists_lExpPartial_of_rm S hS T hg x hRm tau htau
-  have hcut : Φ.target = (lCutImage S T x tau)ᶜ :=
+  have hcut : Φ.target = (lCutImage S D T x tau)ᶜ :=
     himage.trans
       (lExp_inj_image_eq_compl_cut_of_rm S hS T hg x hRm tau htau hslab)
   obtain ⟨rho, htr, hreg⟩ := exists_larger_regular_slab D T tau htau hslab
   obtain ⟨K, hK⟩ := hRm rho (htau.trans htr) hreg
   have hnull :
       riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - tau)) (lCutImage S T x tau) = 0 :=
+        (S.metric (T - tau)) (lCutImage S D T x tau) = 0 :=
     lCut_null_of_rm S hS K T hg x tau rho htau htr hreg hK
-      (S.base.metric (T - tau))
+      (S.metric (T - tau))
   refine ⟨Φ, hsource, himage, hmap, hcut, ?_⟩
   rw [hcut, compl_compl]
   exact hnull

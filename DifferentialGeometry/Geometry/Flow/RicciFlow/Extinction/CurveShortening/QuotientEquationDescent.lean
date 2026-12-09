@@ -22,10 +22,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
 private theorem continuousOn_metricScalarAt_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
     ContinuousOn (fun q : ℝ × N => metricScalarAt (I := J) (g q.1) q.2)
       (D.carrier ×ˢ (univ : Set N)) := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -58,7 +58,7 @@ private theorem continuousOn_metricScalarAt_of_surjective_localPullMetric
     intro r hr hrY
     have hfr : f (Y r.2) = r.2 := (hf x).localInverse_right_inv hrY
     rw [show S.scalar r.1 (Y r.2) =
-        metricScalarAt (I := I) (S.family.metric r.1) (Y r.2) from rfl,
+        metricScalarAt (I := I) (S.metric r.1) (Y r.2) from rfl,
       ← hpull r.1 hr, metricScalarAt_localPull (I := I) (J := J) (g r.1) f hf (Y r.2), hfr]
   have hev : (fun r : ℝ × N => S.scalar r.1 (Y r.2))
       =ᶠ[𝓝[D.carrier ×ˢ (univ : Set N)] q]
@@ -68,10 +68,10 @@ private theorem continuousOn_metricScalarAt_of_surjective_localPullMetric
   exact hcomp.congr_of_eventuallyEq hev.symm (hpoint q hq.1 hqY).symm
 
 private theorem differentiableWithinAt_metricScalarAt_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s)
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s)
     {K : Set ℝ} {t : ℝ} (ht : t ∈ K) (hK : K ⊆ D.carrier) (y : N) :
     DifferentiableWithinAt ℝ (fun s : ℝ => metricScalarAt (I := J) (g s) y) K t := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -81,15 +81,15 @@ private theorem differentiableWithinAt_metricScalarAt_of_surjective_localPullMet
   obtain ⟨x, rfl⟩ := hsurj y
   have hkey : ∀ s ∈ K, metricScalarAt (I := J) (g s) (f x) = S.scalar s x := by
     intro s hs
-    rw [show S.scalar s x = metricScalarAt (I := I) (S.family.metric s) x from rfl,
+    rw [show S.scalar s x = metricScalarAt (I := I) (S.metric s) x from rfl,
       ← hpull s (hK hs), metricScalarAt_localPull (I := I) (J := J) (g s) f hf x]
   exact (hS.scalarTime ht hK x).congr hkey (hkey t ht)
 
 private theorem tensor0SFamilyContinuousOnSet_ricciAt_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
     tensor0SFamilyContinuousOnSet (I := J) (M := N) 2 D.carrier
       (fun t y => metricRicciAt (I := J) (g t) y) := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -97,10 +97,10 @@ private theorem tensor0SFamilyContinuousOnSet_ricciAt_of_surjective_localPullMet
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   refine tensor0SFamilyContinuousOnSet.of_surjective_localPullMetric (I := I) (J := J)
-    (s := 2) (K := D.carrier) (k := fun t x => metricRicciAt (I := I) (S.family.metric t) x)
+    (s := 2) (K := D.carrier) (k := fun t x => metricRicciAt (I := I) (S.metric t) x)
     f hf hsurj ?_ ?_
-  · simpa only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
-      SolutionOn.family_metric] using hS.ricciCont
+  · simpa only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
+      SolutionFamily.family_metric] using hS.ricciCont
   · intro t ht x v
     rw [← hpull t ht]
     exact DifferentialGeometry.Geometry.Tensor.metricRicciAt_localPullMetric (I := I) (J := J)
@@ -108,10 +108,10 @@ private theorem tensor0SFamilyContinuousOnSet_ricciAt_of_surjective_localPullMet
 
 omit [I.Boundaryless] [J.Boundaryless] in
 private theorem tensor0SFamilyContinuousOnSet_rm04At_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
     tensor0SFamilyContinuousOnSet (I := J) (M := N) 4 D.carrier
       (fun t y => metricRm04At (I := J) (g t) y) := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -119,21 +119,21 @@ private theorem tensor0SFamilyContinuousOnSet_rm04At_of_surjective_localPullMetr
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   refine tensor0SFamilyContinuousOnSet.of_surjective_localPullMetric (I := I) (J := J)
-    (s := 4) (K := D.carrier) (k := fun t x => metricRm04At (I := I) (S.family.metric t) x)
+    (s := 4) (K := D.carrier) (k := fun t x => metricRm04At (I := I) (S.metric t) x)
     f hf hsurj ?_ ?_
-  · simpa only [SolutionFamily.rm04, metricRm04_apply, SolutionOn.family_metric] using hS.rm04Cont
+  · simpa only [SolutionFamily.rm04, metricRm04_apply, SolutionFamily.family_metric] using hS.rm04Cont
   · intro t ht x v
     rw [← hpull t ht]
     exact DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric (I := I) (J := J)
       (g t) f hf x v
 
 theorem IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
     (hsmooth : MetricFamilySmoothOn (I := J) (M := N) D g)
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
-    IsSolutionOn (I := J) ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) := by
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
+    IsSolutionOn (I := J) ({ metric := g } : SolutionFamily (I := J) (M := N)) D := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -152,11 +152,11 @@ theorem IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn
       hpull
 
 theorem IsSolutionOn.of_surjective_localPullMetric
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn S)
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn S D)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
-    (hpull : ∀ t, localPullMetric (g t) f hf = S.family.metric t) :
-    IsSolutionOn (I := J) ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) := by
+    (hpull : ∀ t, localPullMetric (g t) f hf = S.metric t) :
+    IsSolutionOn (I := J) ({ metric := g } : SolutionFamily (I := J) (M := N)) D := by
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -182,8 +182,8 @@ theorem isSolutionOn_quotientProductFamily (A : QuotientProductAtlas I M) [I.Bou
     letI := A.charts
     letI := A.smoothManifold
     IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-      (show SolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D from
-        ⟨quotientProductFamily A B.family lambda hlambda⟩) := by
+      (show SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) from
+        quotientProductFamily A B.family lambda hlambda) D := by
   let := A.charts
   let := A.smoothManifold
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -194,11 +194,11 @@ theorem isSolutionOn_quotientProductFamily (A : QuotientProductAtlas I M) [I.Bou
   have : IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × Surgery.Topology.Circle) := inferInstance
   have : IsManifold (I.prod 𝓘(ℝ, ℝ)) 1 (M × Surgery.Topology.Circle) := IsManifold.of_le (n := ∞) (by decide)
   have hcover : IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ)
-      ((show SolutionOn (I := I) (M := M) D from ⟨B.family⟩).prod
-        (SolutionOn.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2)
-          (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ))) D)) :=
+      ((show SolutionFamily (I := I) (M := M) from B.family).prod
+        (SolutionFamily.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2)
+          (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ))))) D :=
     isSolutionOn_prod_scaleMetric_euclideanMetric
-      (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) B.equation (lambda ^ 2)
+      (show SolutionFamily (I := I) (M := M) from B.family) B.equation (lambda ^ 2)
       (pow_pos hlambda 2)
   have hdescent := IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn hcover
     (productCoverProjection (M := M)) (isLocalDiffeomorph_productCoverProjection A)

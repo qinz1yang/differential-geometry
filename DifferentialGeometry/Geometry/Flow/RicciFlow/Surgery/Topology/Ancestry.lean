@@ -96,7 +96,7 @@ theorem exists_comparison_support_neighborhood_quad_bound
             ∀ v : TangentSpace ThreeModel
                 (⟨y.1, hy⟩ : (H.event i).incoming.terminalRegularOpen),
               (H.event i).terminal.metric.inner ⟨y.1, hy⟩ v v ≤ (1 + ε) *
-                (((H.event i).incoming.flow.base.metric t).restrictOpen
+                (((H.event i).incoming.flow.metric t).restrictOpen
                   (H.event i).incoming.terminalRegularOpen).inner ⟨y.1, hy⟩ v v := by
   obtain ⟨K, hK, hsupport⟩ := G.exists_compact_neighborhood_comparison_supports Kc
   obtain ⟨d, hd, hbound⟩ := (H.event i).terminal.exists_compact_quad_bound hK hε
@@ -131,14 +131,14 @@ theorem exists_compact_comparison_support_quad_modulus
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
         ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
           (H.event i).terminal.metric.inner x v v ≤ (ell t) ^ 2 *
-            (((H.event i).incoming.flow.base.metric t).restrictOpen
+            (((H.event i).incoming.flow.metric t).restrictOpen
               (H.event i).incoming.terminalRegularOpen).inner x v v := by
   obtain ⟨K, hK, hsupport⟩ := G.exists_compact_neighborhood_comparison_supports Kc
   obtain ⟨d, hd, ell, hell, htend, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_scaling_of_uniform_quad_bound
       (α := Σ x : K, TangentSpace ThreeModel x.1)
       (P := fun _ a => (H.event i).terminal.metric.inner a.1.1 a.2 a.2)
-      (Q := fun t a => (((H.event i).incoming.flow.base.metric t).restrictOpen
+      (Q := fun t a => (((H.event i).incoming.flow.metric t).restrictOpen
         (H.event i).incoming.terminalRegularOpen).inner a.1.1 a.2 a.2)
       (s₀ := H.time i.castSucc) (T := H.time i.succ)
       (fun t a => DifferentialGeometry.metric_inner_self_nonneg _ a.1.1 a.2)
@@ -166,7 +166,7 @@ theorem exists_comparison_support_neighborhood_quad_modulus
             ∀ v : TangentSpace ThreeModel
                 (⟨y.1, hy⟩ : (H.event i).incoming.terminalRegularOpen),
               (H.event i).terminal.metric.inner ⟨y.1, hy⟩ v v ≤ (ell t) ^ 2 *
-                (((H.event i).incoming.flow.base.metric t).restrictOpen
+                (((H.event i).incoming.flow.metric t).restrictOpen
                   (H.event i).incoming.terminalRegularOpen).inner ⟨y.1, hy⟩ v v := by
   obtain ⟨K, hK, hsupport, d, hd, ell, hell, htend, hbound⟩ :=
     G.exists_compact_comparison_support_quad_modulus Kc
@@ -221,14 +221,14 @@ def LocalLengthComparison
       ∃ U ∈ 𝓝 x, ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
         a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
         Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.castSucc).componentMetric
-          ((H.event i).incoming.flow.base.metric s)
+          ((H.event i).incoming.flow.metric s)
           (G.transition.childParent c)) γ a b ≠ ⊤ →
         Geometry.Metric.CurveVariation.riemannianCurveLength
           ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
           (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
         ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength
           ((H.stage i.castSucc).componentMetric
-            ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b
+            ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) γ a b
 
 theorem local_length_comparison
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
@@ -283,10 +283,10 @@ theorem local_length_comparison
       simp only [γT, projIcc_of_mem, ht₀, ht₁]
   have hmetric : Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).terminal.metric γT a b ≤
       ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength
-        (((H.event i).incoming.flow.base.metric s).restrictOpen
+        (((H.event i).incoming.flow.metric s).restrictOpen
           (H.event i).incoming.terminalRegularOpen) γT a b := by
     have hb := DifferentialGeometry.Geometry.riemannianCurveVariation_le_of_quad_on
-      (((H.event i).incoming.flow.base.metric s).restrictOpen
+      (((H.event i).incoming.flow.metric s).restrictOpen
         (H.event i).incoming.terminalRegularOpen) (H.event i).terminal.metric
       (⟨interior K, isOpen_interior⟩ : TopologicalSpace.Opens
         (H.event i).incoming.terminalRegularOpen)
@@ -296,17 +296,17 @@ theorem local_length_comparison
     simpa only [Geometry.Metric.CurveVariation.riemannianCurveLength, DifferentialGeometry.Geometry.riemannianCurveVariation,
       Real.sqrt_sq (zero_le_one.trans (hell s hs))] using hb
   have hincoming : Geometry.Metric.CurveVariation.riemannianCurveLength
-      (((H.event i).incoming.flow.base.metric s).restrictOpen
+      (((H.event i).incoming.flow.metric s).restrictOpen
         (H.event i).incoming.terminalRegularOpen) γT a b =
       Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.castSucc).componentMetric
-        ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b := by
+        ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) γ a b := by
     change DifferentialGeometry.Geometry.riemannianCurveVariation
-      (((H.event i).incoming.flow.base.metric s).restrictOpen
+      (((H.event i).incoming.flow.metric s).restrictOpen
         (H.event i).incoming.terminalRegularOpen) γT a b =
       DifferentialGeometry.Geometry.riemannianCurveVariation ((H.stage i.castSucc).componentMetric
-        ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b
+        ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) γ a b
     rw [DifferentialGeometry.Geometry.riemannianCurveVariation_restrictOpen _ _ _ _ _ hγT.continuousOn]
-    have hcongr := DifferentialGeometry.Geometry.riemannianCurveVariation_congr ((H.event i).incoming.flow.base.metric s)
+    have hcongr := DifferentialGeometry.Geometry.riemannianCurveVariation_congr ((H.event i).incoming.flow.metric s)
       (show EqOn (Subtype.val ∘ γT) (Subtype.val ∘ γ) (Icc a b) from hγeq)
     rw [hcongr]
     unfold DifferentialGeometry.Geometry.riemannianCurveVariation
@@ -326,12 +326,12 @@ theorem child_comparison_metric
           riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
             (f c x) (f c y) ≤ ENNReal.ofReal (ell s) *
             riemannianEDistOf ((H.stage i.castSucc).componentMetric
-              ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y := by
+              ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y := by
   obtain ⟨s₀, hs₀, ell, hell, htend, hloc⟩ := G.local_length_comparison Kc
   refine ⟨fun c => (Kc c).canonicalWholeParentMap, fun c => rfl, s₀, hs₀, ell, hell, htend, ?_⟩
   intro c s hs x y
   let gs : SmoothRiemannianMetric ThreeModel (G.Parent c).Carrier :=
-    (H.stage i.castSucc).componentMetric ((H.event i).incoming.flow.base.metric s)
+    (H.stage i.castSucc).componentMetric ((H.event i).incoming.flow.metric s)
       (G.transition.childParent c)
   let hc : SmoothRiemannianMetric ThreeModel (G.Child c).Carrier :=
     (H.stage i.succ).componentMetric (H.event i).outputMetric c
@@ -439,7 +439,7 @@ theorem rfs_child_comparison
         riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
           (f c x) (f c y) ≤ ENNReal.ofReal (ell s) *
             riemannianEDistOf ((H.stage i.castSucc).componentMetric
-              ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y := by
+              ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y := by
   let Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c :=
     fun c => by
       letI := hSC (G.transition.childParent c)

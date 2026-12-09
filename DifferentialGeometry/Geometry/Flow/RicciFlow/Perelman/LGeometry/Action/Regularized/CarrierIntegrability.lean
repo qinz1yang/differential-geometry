@@ -22,9 +22,9 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (p : M) (gamma : Real → M)
     (u : timeH1 E (b - a))
     (hsrc : MapsTo gamma (Icc a b) (chartAt H p).source)
@@ -44,9 +44,9 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_of_carrier
   exact hkin.add hpot
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : Real → M)
@@ -78,9 +78,9 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_chartH1_partition_of_carrie
   simpa only [ht0, htlast] using hprefix (Fin.last m)
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
@@ -92,7 +92,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
     htmono (Nat.le_succ n)
   have hkinPiece (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
       volume (t n) (t (n + 1)) := by
     obtain ⟨p, hsrc⟩ := hchart n
@@ -129,7 +129,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
           hs.2.trans (t (n + 1)).property.2⟩
   have hkin : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
       volume a b := by
     have ht0' : (t 0 : Real) = a := by

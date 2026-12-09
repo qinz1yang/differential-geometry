@@ -52,9 +52,9 @@ theorem TerminalLimitMetric.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegativ
     G.flow (Ico a s) Phi (by exact hdim)).mp hpinch
   have htime : ∀ᶠ t : ℝ in 𝓝[<] s, t ∈ Ioo a s := Ioo_mem_nhdsLT G.lt
   have heventual : ∀ᶠ t in 𝓝[<] s,
-      -Phi (metricScalarAt (G.flow.base.metric t) x.val) ≤
-        leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-          (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) :=
+      -Phi (metricScalarAt (G.flow.metric t) x.val) ≤
+        leastCurvatureOperatorEigenvalueAt (G.flow.metric t) x.val
+          (metricAlgebraicCurvatureTensorAt (G.flow.metric t) x.val) :=
     htime.mono fun t ht => hp t ⟨ht.1.le, ht.2⟩ x.val
   have hlimit : -Phi (metricScalarAt L.metric x) ≤
       leastCurvatureOperatorEigenvalueAt L.metric x

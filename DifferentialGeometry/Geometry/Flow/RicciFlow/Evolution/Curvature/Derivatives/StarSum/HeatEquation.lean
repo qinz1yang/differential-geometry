@@ -30,7 +30,7 @@ omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 theorem residualStarSum_bound_of_localFrame
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : RealTimeInterval.RegularTime D)
     {u : Set M}
     (frame : Fin 3 → (y : M) → TangentSpace I y)
@@ -38,13 +38,13 @@ theorem residualStarSum_bound_of_localFrame
     (hu : IsOpen u)
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Fin 3,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
     (hbase : ∀ (y : M) (bas : Module.Basis (Fin 3) Real (TangentSpace I y))
         (_horth : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
+          (S.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
         (I0 : Fin 4 → Fin 3),
         HasDerivWithinAt
-          (fun r : Real => S.base.rm04 r y (fun p => bas (I0 p)))
+          (fun r : Real => S.rm04 r y (fun p => bas (I0 p)))
           (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) bas (identityInvMetric (Idx := Fin 3))
                 (nablaKRm04Field (I := I) S (t : Real) 2 y)) (fun i => bas i) I0
@@ -87,7 +87,7 @@ theorem residualStarSum_bound_of_localFrame
         D.carrier (t : Real)) :
     ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
-      StarSum2 (I := I) S (t : Real) k T ∧
+      StarSum2 (I := I) S D (t : Real) k T ∧
       ∃ C : Real, C = resStarCost k ∧ 0 ≤ C ∧
         (∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Fin 3),
           HasDerivWithinAt
@@ -113,7 +113,7 @@ theorem residualStarSum_bound_of_localFrame
   refine ⟨T, hT, resStarCost k, rfl, hC0, hcomp, ?_⟩
   intro y hy m
   have horthFam : ∀ i j : Fin 3,
-      (S.family.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
+      (S.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
         = if i = j then (1 : Real) else 0 := by
     intro i j
     rw [hframe.toBasisAt_coe hy i, hframe.toBasisAt_coe hy j]

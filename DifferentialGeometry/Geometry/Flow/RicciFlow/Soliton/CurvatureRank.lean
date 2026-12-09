@@ -85,15 +85,15 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq
     have ht' : t < b := ht
     have hmul : σ * t ≤ σ * b := mul_le_mul_of_nonneg_left ht'.le hσ
     linarith
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (-1 : ℝ) 0 ⊆ D.regular := by
     intro t ht
     change t < b
     exact ht.2.trans_lt hb
   have hR : ∀ r ∈ Icc (-1 : ℝ) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -104,8 +104,8 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq
         (ht.trans_lt (hr.2.trans_lt hb))) hdim x
   have heq := curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim
     (show (-1 : ℝ) < 0 by norm_num) hreg hR x y
-  have hzero : S.family.metric 0 = g := by
-    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol D
+  have hzero : S.metric 0 = g := by
+    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol
   rw [hzero] at heq
   exact heq
 
@@ -143,15 +143,15 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
     have ht' : t < b := ht
     have hmul : σ * t ≤ σ * b := mul_le_mul_of_nonneg_left ht'.le hσ
     linarith
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (-1 : ℝ) 0 ⊆ D.regular := by
     intro t ht
     change t < b
     exact ht.2.trans_lt hb
   have hR : ∀ r ∈ Icc (-1 : ℝ) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -162,8 +162,8 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
         (ht.trans_lt (hr.2.trans_lt hb))) hdim x
   have heq := curvatureOperatorImageAt_finrank_trichotomy_at_later_time S hS hdim
     (show (-1 : ℝ) < 0 by norm_num) hreg hR x
-  have hzero : S.family.metric 0 = g := by
-    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol D
+  have hzero : S.metric 0 = g := by
+    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol
   rw [hzero] at heq
   exact heq
 

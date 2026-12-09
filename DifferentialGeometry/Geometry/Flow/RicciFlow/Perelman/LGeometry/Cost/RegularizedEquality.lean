@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem lCost_eq_lRegularizedCostC1
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 ≤ tau) :
     lCost S T x y tau = lRegularizedCostC1 S T 0 (Real.sqrt tau) x y := by
   unfold lCost lRegularizedCostC1

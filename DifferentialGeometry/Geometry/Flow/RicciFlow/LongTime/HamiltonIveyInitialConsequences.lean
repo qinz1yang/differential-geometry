@@ -42,7 +42,7 @@ theorem ObservedHistory.exists_subseq_forall_depthExtendable_of_firstExit_initia
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (ha₀ : ∀ n, 0 < a₀ n)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -70,7 +70,7 @@ theorem ObservedHistory.exists_subseq_forall_depthExtendable_of_firstExit_initia
     (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (y n))
     (hRt : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * t n) atTop atTop)
     (hanchor0 : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n))
     (Hs : ℕ → ObservedHistory.{u})
@@ -355,22 +355,22 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w : ((K n).toHistory.stage
           j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n)) ((K
                 n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          (∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)),
             Cg * R n < ((K n).toHistory.event j').incoming.flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness (((K n).toHistory.event j').incoming.flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness (((K n).toHistory.event j').incoming.flow.metric v)
               ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-          (∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((K n).toHistory.time j'.castSucc) v,
             v - θ₀ / ((K n).toHistory.event j').incoming.flow.scalar v w ≤ v' →
@@ -379,12 +379,12 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
               |scalarDifferential ((K n).toHistory.event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((K n).toHistory.event j').incoming.flow.scalar v' x *
                   Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v' x) *
-                  Real.sqrt ((((K n).toHistory.event j').incoming.flow.base.metric v').inner x ξ ξ))
+                  Real.sqrt ((((K n).toHistory.event j').incoming.flow.metric v').inner x ξ ξ))
                     ∧
           (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
             v - θ₀ / ((K n).toHistory.event j').incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (K n).toHistory.time j'.castSucc < τ → (τ : ℝ) < (K n).toHistory.time j'.succ →
-            ∀ z ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v) w
                   (Rad / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)),
             ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -405,23 +405,23 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ (Fin.last (K n).eventCount))
         (h2 : (Fin.last (K n).eventCount) ≤ (K n).toHistory.activeStage (Tn n)) (w : ((K
           n).toHistory.stage (Fin.last (K n).eventCount)).Carrier),
-        riemannianEDistOf ((G n).flow.base.metric v)
+        riemannianEDistOf ((G n).flow.metric v)
             ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n)) ((K
                 n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf ((G n).flow.base.metric v)
+        riemannianEDistOf ((G n).flow.metric v)
             (tr.point (Fin.last (K n).eventCount) le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R
               n)) →
         R n ≤ (G n).flow.scalar v w →
-          (∀ x ∈ riemannianBallOf ((G n).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n).flow.metric v) w
                 (Rad / Real.sqrt ((G n).flow.scalar v w)),
             Cg * R n < (G n).flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness ((G n).flow.metric v)
               ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-          (∀ x ∈ riemannianBallOf ((G n).flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf ((G n).flow.metric v) w
                 (Rad / Real.sqrt ((G n).flow.scalar v w)),
             ∀ v' ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) v,
             v - θ₀ / (G n).flow.scalar v w ≤ v' →
@@ -430,11 +430,11 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
               |scalarDifferential (G n).flow v' x ξ| ≤
                 Cgrad * (G n).flow.scalar v' x *
                   Real.sqrt ((G n).flow.scalar v' x) *
-                  Real.sqrt (((G n).flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt (((G n).flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
             v - θ₀ / (G n).flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (K n).time (Fin.last (K n).eventCount) < τ → (τ : ℝ) < (K n).horizon →
-            ∀ z ∈ riemannianBallOf ((G n).flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf ((G n).flow.metric v) w
                   (Rad / Real.sqrt ((G n).flow.scalar v w)),
             ∀ zz : ((K n).toHistory.stageAt τ).Carrier, HEq zz z →
             ∀ b : ℝ, 0 < b → b ≤ ρV n → (K n).toHistory.isParabolicallyRmControlledBall τ zz b →

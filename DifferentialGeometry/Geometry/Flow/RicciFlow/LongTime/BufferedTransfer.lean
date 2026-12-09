@@ -68,7 +68,7 @@ variable {E : MetricCutCapEvent P Q a s} {p : P.Carrier} {q : Q.Carrier}
 
 theorem BufferedFootprintData.ratio_tendsto_one
     (D : E.BufferedFootprintData p q ηout C1 C2 m k) :
-    Tendsto (fun n => metricScalarAt (E.incoming.flow.base.metric (D.v n)) p /
+    Tendsto (fun n => metricScalarAt (E.incoming.flow.metric (D.v n)) p /
       metricScalarAt E.outputMetric q) atTop (𝓝 1) := by
   have h := D.scalar_tendsto.div_const (metricScalarAt E.outputMetric q)
   rwa [div_self D.Q_pos.ne'] at h
@@ -90,10 +90,10 @@ theorem BufferedTransferData.gradient_bound
   obtain ⟨u, hu1, hu2⟩ := D.gradient_tendsto w
   have hev : ∀ᶠ n in atTop,
       |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
-          (metricScalarAt (E.incoming.flow.base.metric (D.v n))) p u)| ≤
-        C2 * metricScalarAt (E.incoming.flow.base.metric (D.v n)) p *
-          Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) *
-          Real.sqrt ((E.incoming.flow.base.metric (D.v n)).inner p u u) := by
+          (metricScalarAt (E.incoming.flow.metric (D.v n))) p u)| ≤
+        C2 * metricScalarAt (E.incoming.flow.metric (D.v n)) p *
+          Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p) *
+          Real.sqrt ((E.incoming.flow.metric (D.v n)).inner p u u) := by
     filter_upwards [D.fine] with n hn
     obtain ⟨W, -, -⟩ := hn
     exact W.gradient u
@@ -117,7 +117,7 @@ theorem spatialWitness_of_bufferedTransfer
     Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
       hsmall D.m_pos D.m_le D.one_le_C1 D.one_le_C2 (half_pos hQ)
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
-      metricScalarAt (E.incoming.flow.base.metric (D.v n)) p :=
+      metricScalarAt (E.incoming.flow.metric (D.v n)) p :=
     D.scalar_tendsto.eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨n, ⟨W, hWc, hWm⟩, hfoot, ⟨Cmp⟩, hQn⟩ :=
     (D.fine.and (D.footprint.and ((D.comparison δ hδ).and hlow))).exists
@@ -131,9 +131,9 @@ theorem spatialWitness_of_bufferedTransfer
     rw [h2α]
     exact D.order_le
   have hcpt := (Geometry.Metric.isClosed_riemannianClosedBallOf
-    (E.incoming.flow.base.metric (D.v n)) p
+    (E.incoming.flow.metric (D.v n)) p
     ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
-      Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (D.v n)) p))).isCompact
+      Real.sqrt (metricScalarAt (E.incoming.flow.metric (D.v n)) p))).isCompact
   have hC2 : C2 ≤ C2out := by linarith [D.one_le_C2]
   have hgrad : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel (D.J p),
       |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt E.outputMetric) (D.J p) w)| ≤
@@ -142,7 +142,7 @@ theorem spatialWitness_of_bufferedTransfer
           Real.sqrt (E.outputMetric.inner (D.J p) w w) := by
     rw [D.J_apply]
     exact D.gradient_bound hC2
-  obtain ⟨Wo, hWo, -⟩ := hT (E.incoming.flow.base.metric (D.v n)) p (W.monoEps hle hnt) hW'c
+  obtain ⟨Wo, hWo, -⟩ := hT (E.incoming.flow.metric (D.v n)) p (W.monoEps hle hnt) hW'c
     hW'm hQn D.U hcpt hfoot Q.Carrier E.outputMetric D.J D.U_sub
     (Cmp.mono (subset_refl _) hord le_rfl) C2out h2 hgrad
   rw [← h2α, ← D.J_apply]

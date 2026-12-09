@@ -32,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [SigmaCompactSpace M] in
 theorem christoffelSymbolInFrame_hasDerivAt_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (t : D.RegularTime) {x : M}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (t : D.RegularTime) {x : M}
     {Idx : Type*} [Fintype Idx]
     {frame : Idx → (y : M) → TangentSpace I y} {u : Set M}
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
@@ -42,23 +42,23 @@ theorem christoffelSymbolInFrame_hasDerivAt_of_solution
     (hbasis : ∀ᶠ p in 𝓝 x, ∀ a, basisOf p a = frame a p)
     (hx : x ∈ u) (i a p : Idx) :
     HasDerivAt
-      (fun s => christoffelSymbolInFrame (S.family.connection s) frame hframe x i a p)
-      (- ∑ l, basisInvMetric (I := I) (S.family.metric t) x (basisOf x) p l *
-        (totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
+      (fun s => christoffelSymbolInFrame (S.connection s) frame hframe x i a p)
+      (- ∑ l, basisInvMetric (I := I) (S.metric t) x (basisOf x) p l *
+        (totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x i) (vec2 (basisOf x a) (basisOf x l))) +
-          totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
+          totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x a) (vec2 (basisOf x i) (basisOf x l))) -
-          totalNabla0SFun 2 (leviCivitaConnection (S.family.metric t)) (S.ricci t) x
+          totalNabla0SFun 2 (leviCivitaConnection (S.metric t)) (S.ricci t) x
             (Fin.cons (basisOf x l) (vec2 (basisOf x i) (basisOf x a))))) (t : ℝ) := by
   have hfun : (fun s : ℝ =>
-      christoffelSymbolInFrame (S.family.connection s) frame hframe x i a p) =
+      christoffelSymbolInFrame (S.connection s) frame hframe x i a p) =
       fun s : ℝ => (basisOf x).repr
-        ((leviCivitaConnection (S.family.metric s)) (frame a) x (basisOf x i)) p := by
+        ((leviCivitaConnection (S.metric s)) (frame a) x (basisOf x i)) p := by
     funext s
     rw [christoffelSymbolInFrame_eval]
-    have h2 : ((S.family.connection s (frame a) x) (frame i x))
-        = ((leviCivitaConnection (S.family.metric s)) (frame a) x) (basisOf x i) := by
-      rw [show S.family.connection s = leviCivitaConnection (S.family.metric s) from rfl]
+    have h2 : ((S.connection s (frame a) x) (frame i x))
+        = ((leviCivitaConnection (S.metric s)) (frame a) x) (basisOf x i) := by
+      rw [show S.connection s = leviCivitaConnection (S.metric s) from rfl]
       rw [hbasis.self_of_nhds i]
     rw [h2]
     exact christoffel_coeff_eq_basis_repr hframe basisOf hbasis hx _ p
@@ -83,8 +83,8 @@ def curvatureJetVariableCastLe {n : ℕ} (N K : ℕ) (h : N ≤ K) :
   | Sum.inr js => Sum.inr ⟨⟨js.1.val, by omega⟩, js.2⟩
 
 omit [SigmaCompactSpace M'] in
-theorem curvatureJetPolynomialValues_castLe {D : RealTimeInterval}
-    (S : SolutionOn (I := I') (M := M') D) {n N K : ℕ} (h : N ≤ K) (t : ℝ) {x : M'}
+theorem curvatureJetPolynomialValues_castLe
+    (S : SolutionFamily (I := I') (M := M')) {n N K : ℕ} (h : N ≤ K) (t : ℝ) {x : M'}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I' x)) (v : CurvatureJetPolynomialVariable n N) :
     curvatureJetPolynomialValues S K t basis (curvatureJetVariableCastLe N K h v) =
       curvatureJetPolynomialValues S N t basis v := by
@@ -133,8 +133,8 @@ def curvatureExpressionPoly {n : ℕ} : {s : ℕ} → (A : CurvatureExpression s
 
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem component0S_curvatureExpressionPoly {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) :
+theorem component0S_curvatureExpressionPoly
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) :
     ∀ {s : ℕ} (A : CurvatureExpression s) (N : ℕ)
       (h : curvatureExpressionJetOrder A ≤ N) {n : ℕ} {x : M}
       (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin s → Fin n),
@@ -182,11 +182,10 @@ theorem component0S_curvatureExpressionPoly {D : RealTimeInterval}
       rename_i s'
       intro N h n x basis slots
       simp only [CurvatureExpression.eval, curvatureExpressionPoly, MvPolynomial.eval_sum]
-      rw [component0S_metricTraceFirstTwoField (s := s') (S.family.metric t) basis]
+      rw [component0S_metricTraceFirstTwoField (s := s') (S.metric t) basis]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       rw [MvPolynomial.eval_mul, MvPolynomial.eval_X, curvatureJetPolynomialValues,
         ih N h basis (Fin.cons i (Fin.cons j slots))]
-      simp only [SolutionOn.family_metric]
 
 theorem curvatureExpressionJetOrder_spatialDerivative :
     ∀ {s : ℕ} (A : CurvatureExpression s),
@@ -294,23 +293,23 @@ def curvatureJetTimeDerivativePoly {n : ℕ} (k : ℕ) (slots : Fin (4 + k) → 
       (le_trans (curvatureExpressionJetOrder_residual k) (by omega)) slots
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem eval_curvatureJetTracePoly {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) {k : ℕ} {n : ℕ} {x : M}
+theorem eval_curvatureJetTracePoly
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) {k : ℕ} {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin (4 + k) → Fin n) :
     component0S (I := I) basis
-        (metricTraceFirstTwo0STensor (I := I) (S.base.metric t)
+        (metricTraceFirstTwo0STensor (I := I) (S.metric t)
           (nablaKRm04Field S t (k + 2) x)) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S (k + 2) t basis)
         (curvatureJetTracePoly k slots) := by
   rw [← metricTraceFirstTwoField_apply]
-  rw [component0S_metricTraceFirstTwoField (s := 4 + k) (S.base.metric t) basis
+  rw [component0S_metricTraceFirstTwoField (s := 4 + k) (S.metric t) basis
     (nablaKRm04Field S t (k + 2))]
   simp only [curvatureJetTracePoly, MvPolynomial.eval_sum, MvPolynomial.eval_mul,
     MvPolynomial.eval_X, curvatureJetPolynomialValues]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem eval_curvatureExpressionPoly_residual {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {t : ℝ} (ht : t ∈ D.regular) {k : ℕ} {n : ℕ} {x : M}
+    (S : SolutionFamily (I := I) (M := M)) {t : ℝ} (ht : t ∈ D.regular) {k : ℕ} {n : ℕ} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin (4 + k) → Fin n) :
     component0S (I := I) basis (rmResidualField S ⟨t, ht⟩ k x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S (k + 2) t basis)
@@ -332,8 +331,8 @@ theorem exists_nablaKRm04Field_time_derivative_polynomial (n k : ℕ) :
         {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
         [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D),
-        IsSolutionOn S → ∀ t ∈ D.regular, ∀ x : M,
+        {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn S D → ∀ t ∈ D.regular, ∀ x : M,
         ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
         ∀ slots : Fin (4 + k) → Fin n,
           HasDerivWithinAt
@@ -353,10 +352,10 @@ theorem exists_nablaKRm04Field_time_derivative_polynomial (n k : ℕ) :
     simp only [Function.comp_apply, tensor0SEvalCLM_apply, component0S_apply]
   rw [hev] at hcomp
   have hsplit : (tensor0SEvalCLM (I := I) (M := M) (fun a : Fin (4 + k) => basis (slots a)))
-        (metricTraceFirstTwo0STensor (I := I) (S.base.metric t)
+        (metricTraceFirstTwo0STensor (I := I) (S.metric t)
             (nablaKRm04Field S t (k + 2) x) + rmResidualField S ⟨t, ht⟩ k x) =
       component0S (I := I) basis
-          (metricTraceFirstTwo0STensor (I := I) (S.base.metric t)
+          (metricTraceFirstTwo0STensor (I := I) (S.metric t)
             (nablaKRm04Field S t (k + 2) x)) slots +
         component0S (I := I) basis (rmResidualField S ⟨t, ht⟩ k x) slots := by
     rw [ContinuousLinearMap.map_add, tensor0SEvalCLM_apply, tensor0SEvalCLM_apply]

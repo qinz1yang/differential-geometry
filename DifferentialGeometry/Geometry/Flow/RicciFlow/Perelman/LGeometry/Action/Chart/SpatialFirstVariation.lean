@@ -37,39 +37,39 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 private noncomputable def lWeakCoeff
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     (r : Real) (x : E) : E →L[Real] E :=
-  (1 / 2 : Real) • chartGramOp (I := I) S.family p
+  (1 / 2 : Real) • chartGramOp (I := I) (S.family D) p
     (T - (a + r) ^ 2, x)
 
 private noncomputable def lWeakCoeffD
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     (r : Real) (x : E) : E →L[Real] (E →L[Real] E) :=
   (1 / 2 : Real) •
-    fderiv Real (fun y : E => chartGramOp (I := I) S.family p
+    fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p
       (T - (a + r) ^ 2, y)) x
 
 private noncomputable def lWeakScal
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     (r : Real) (x : E) : Real :=
   2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
     ((extChartAt I p).symm x)
 
 private noncomputable def lWeakScalLine
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     {L : Real} (u v : timeH1 E L) (q : Real × Real) : Real :=
   lWeakScal (I := I) S T a p q.2
     (u.toFun q.2 + q.1 • v.toFun q.2)
 
 private noncomputable def lWeakScalCov
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     (r : Real) (x : E) : E →L[Real] Real :=
   (2 * (a + r) ^ 2) •
     fderiv Real (scalarOnE (I := I) p (S.scalar (T - (a + r)^2))) x
 
 omit [SigmaCompactSpace M] in
 private theorem lWeakScal_fderiv
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T a : Real) (p : M)
     (r : Real) (x : E)
     (hx : x ∈ interior (extChartAt I p).target) :
@@ -92,7 +92,7 @@ private theorem lWeakScal_fderiv
 omit [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem lWeakScal_dcont
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T a : Real) (p : M)
     {L : Real} (u v : timeH1 E L)
     (J : Set Real)
@@ -136,8 +136,8 @@ private theorem lWeakScal_dcont
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem lWeakScalLine_cont
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u v : timeH1 E L)
     (J : Set Real) (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
@@ -166,7 +166,7 @@ private theorem lWeakScalLine_cont
   have hweight : ContinuousOn
       (fun q : Real × Real ↦ 2 * (a + q.2) ^ 2) K :=
     ((continuousOn_const.add continuousOn_snd).pow 2).const_mul 2
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   rw [continuousOn_iff_continuous_domRestrict]
   let tau' : K → {t : Real // t ∈ D.carrier} := fun q ↦
     ⟨tau q.1.2, hJ (htime q.1.2 q.2.2)⟩
@@ -182,8 +182,8 @@ private theorem lWeakScalLine_cont
 
 omit [SigmaCompactSpace M] in
 private theorem lWeakScal_line
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 ≤ L) (u v : timeH1 E L)
     (J : Set Real) (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
@@ -271,13 +271,13 @@ private theorem bilin_cont_bound
 
 omit [SigmaCompactSpace M] in
 private theorem coeff_int_deriv
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 ≤ L) (u v : timeH1 E L)
     (J : Set Real) (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hbuf : MapsTo
       (fun q : Real × Real ↦ u.toFun q.2 + q.1 • v.toFun q.2)
@@ -285,15 +285,15 @@ private theorem coeff_int_deriv
       (interior (extChartAt I p).target)) :
     IntervalIntegrable
         (coeffLineDeriv
-          (lWeakCoeff (I := I) S T a p)
-          (lWeakCoeffD (I := I) S T a p) u v 0) volume 0 L ∧
+          (lWeakCoeff (I := I) S D T a p)
+          (lWeakCoeffD (I := I) S D T a p) u v 0) volume 0 L ∧
       HasDerivAt
       (fun c : Real ↦
-        timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v))
+        timeCoeffAction (lWeakCoeff (I := I) S D T a p) (u + c • v))
       (∫ r in (0 : Real)..L,
         coeffLineDeriv
-          (lWeakCoeff (I := I) S T a p)
-          (lWeakCoeffD (I := I) S T a p) u v 0 r) 0 := by
+          (lWeakCoeff (I := I) S D T a p)
+          (lWeakCoeffD (I := I) S D T a p) u v 0 r) 0 := by
   classical
   let K : Set (Real × Real) :=
     Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L
@@ -316,26 +316,26 @@ private theorem coeff_int_deriv
     exact ⟨htime q.2 hq.2, hbuf hq⟩
   have hBJoint : ContinuousOn
       (fun q : Real × Real ↦
-        lWeakCoeff (I := I) S T a p q.2 (pos q)) K := by
+        lWeakCoeff (I := I) S D T a p q.2 (pos q)) K := by
     exact ((chartGramOp_continuousOn_of_carrier hS.smoothMetric hJ p interior_subset).comp hpair hpair_mem).const_smul (1 / 2 : Real)
   have hDBJoint : ContinuousOn
       (fun q : Real × Real ↦
-        lWeakCoeffD (I := I) S T a p q.2 (pos q)) K := by
+        lWeakCoeffD (I := I) S D T a p q.2 (pos q)) K := by
     exact (hGramFd.comp hpair hpair_mem).const_smul
       (1 / 2 : Real)
   have hKcompact : IsCompact K := isCompact_Icc.prod isCompact_Icc
   have hBNorm : ContinuousOn
-      (fun q ↦ ‖lWeakCoeff (I := I) S T a p q.2 (pos q)‖) K :=
+      (fun q ↦ ‖lWeakCoeff (I := I) S D T a p q.2 (pos q)‖) K :=
     continuous_norm.comp_continuousOn hBJoint
   obtain ⟨CB₀, hCB₀⟩ := hKcompact.bddAbove_image hBNorm
   let CB : Real := max CB₀ 0
   have hCB0 : 0 ≤ CB := le_max_right CB₀ 0
   have hCB : ∀ q ∈ K,
-      ‖lWeakCoeff (I := I) S T a p q.2 (pos q)‖ ≤ CB := by
+      ‖lWeakCoeff (I := I) S D T a p q.2 (pos q)‖ ≤ CB := by
     intro q hq
     exact (hCB₀ ⟨q, hq, rfl⟩).trans (le_max_left CB₀ 0)
   obtain ⟨CD, hCD0, hCD⟩ := bilin_cont_bound K hKcompact
-    (fun q ↦ lWeakCoeffD (I := I) S T a p q.2 (pos q)) hDBJoint
+    (fun q ↦ lWeakCoeffD (I := I) S D T a p q.2 (pos q)) hDBJoint
   obtain ⟨V₀, hV₀⟩ := isCompact_Icc.bddAbove_image
     v.continuousOn_toFun.norm
   let V : Real := max V₀ 0
@@ -345,8 +345,8 @@ private theorem coeff_int_deriv
     exact (hV₀ ⟨r, hr, rfl⟩).trans (le_max_left V₀ 0)
   have hB_on : ∀ᵐ r ∂volume, r ∈ uIoc (0 : Real) L →
       ∀ c ∈ Icc (-1 : Real) 1,
-        HasFDerivAt (lWeakCoeff (I := I) S T a p r)
-          (lWeakCoeffD (I := I) S T a p r
+        HasFDerivAt (lWeakCoeff (I := I) S D T a p r)
+          (lWeakCoeffD (I := I) S D T a p r
             (u.toFun r + c • v.toFun r))
           (u.toFun r + c • v.toFun r) := by
     filter_upwards [] with r hr c hc
@@ -356,76 +356,76 @@ private theorem coeff_int_deriv
         interior (extChartAt I p).target :=
       hbuf (show (c, r) ∈ K from ⟨hc, hr'⟩)
     have hs : ContDiffAt Real ∞
-        (fun y : E => chartGramOp (I := I) S.family p (tau r, y))
+        (fun y : E => chartGramOp (I := I) (S.family D) p (tau r, y))
         (u.toFun r + c • v.toFun r) := by
-      rw [show (fun y : E => chartGramOp (I := I) S.family p (tau r, y)) =
+      rw [show (fun y : E => chartGramOp (I := I) (S.family D) p (tau r, y)) =
         (IsCoercive.gramCLM (F := E)) ∘ (fun y : E =>
-          chartGramBilin (I := I) (S.family.metric (tau r)) p ((extChartAt I p).symm y)) from rfl]
+          chartGramBilin (I := I) (S.metric (tau r)) p ((extChartAt I p).symm y)) from rfl]
       apply (IsCoercive.gramCLM (F := E)).contDiff.contDiffAt.comp
       change ContDiffAt Real ∞ (fun y : E =>
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
-          chartGramOnE (I := I) (S.family.metric (tau r)) p i j y •
+          chartGramOnE (I := I) (S.metric (tau r)) p i j y •
             (chartCoordCLM E i).smulRight (chartCoordCLM E j)) _
       exact ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
-        ((chartGramOnE_contDiffOn (I := I) (S.family.metric (tau r)) p i j).contDiffAt
+        ((chartGramOnE_contDiffOn (I := I) (S.metric (tau r)) p i j).contDiffAt
           ((isOpen_extChartAt_target (I := I) p).mem_nhds (interior_subset hchart))).smul_const _
     exact (hs.differentiableAt (by simp) |>.hasFDerivAt).const_smul (1 / 2 : Real)
   have hself_on : ∀ᵐ r ∂volume, r ∈ uIoc (0 : Real) L →
       ∀ c ∈ Icc (-1 : Real) 1,
-        IsSelfAdjoint (lWeakCoeff (I := I) S T a p r
+        IsSelfAdjoint (lWeakCoeff (I := I) S D T a p r
           (u.toFun r + c • v.toFun r)) := by
     exact Eventually.of_forall fun r _ c _ ↦ by
       rw [lWeakCoeff]
       exact (IsSelfAdjoint.all (1 / 2 : Real)).smul
-        (chartGramOp_self (I := I) S.family p
+        (chartGramOp_self (I := I) (S.family D) p
           (T - (a + r) ^ 2, u.toFun r + c • v.toFun r))
   let CBn : NNReal := ⟨CB, hCB0⟩
   have hlagInt := intervalIntegrable_coeffLineLag hL
-    (lWeakCoeff (I := I) S T a p) u v CBn hBJoint
+    (lWeakCoeff (I := I) S D T a p) u v CBn hBJoint
     (fun q hq ↦ by
-      change ‖lWeakCoeff (I := I) S T a p q.2
+      change ‖lWeakCoeff (I := I) S D T a p q.2
         (u.toFun q.2 + q.1 • v.toFun q.2)‖ ≤ CB
       exact hCB q hq)
   have hlineMeas : ∀ᶠ c in nhds (0 : Real),
       AEStronglyMeasurable
-        (coeffLineLag (lWeakCoeff (I := I) S T a p) u v c)
+        (coeffLineLag (lWeakCoeff (I := I) S D T a p) u v c)
         (volume.restrict (uIoc (0 : Real) L)) :=
-    eventually_aestronglyMeasurable_coeffLineLag hL (lWeakCoeff (I := I) S T a p) u v hBJoint
+    eventually_aestronglyMeasurable_coeffLineLag hL (lWeakCoeff (I := I) S D T a p) u v hBJoint
   have hA0 : AEStronglyMeasurable
-      (fun r ↦ lWeakCoeff (I := I) S T a p r (u.toFun r))
+      (fun r ↦ lWeakCoeff (I := I) S D T a p r (u.toFun r))
       (timeMeasure L) := by
     have hc : ContinuousOn
-        (fun r ↦ lWeakCoeff (I := I) S T a p r (pos (0, r)))
+        (fun r ↦ lWeakCoeff (I := I) S D T a p r (pos (0, r)))
         (Icc (0 : Real) L) :=
       continuousOn_zero_slice hBJoint
     simpa only [timeMeasure, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hA0b : ∀ᵐ r ∂timeMeasure L,
-      ‖lWeakCoeff (I := I) S T a p r (u.toFun r)‖ ≤ (CBn : Real) := by
+      ‖lWeakCoeff (I := I) S D T a p r (u.toFun r)‖ ≤ (CBn : Real) := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-    change ‖lWeakCoeff (I := I) S T a p r (u.toFun r)‖ ≤ CB
+    change ‖lWeakCoeff (I := I) S D T a p r (u.toFun r)‖ ≤ CB
     have h := hCB (0, r) ⟨by norm_num, hr⟩
     simpa only [pos, zero_smul, add_zero] using h
   have hint : IntervalIntegrable
-      (coeffLineLag (lWeakCoeff (I := I) S T a p) u v 0) volume 0 L := by
+      (coeffLineLag (lWeakCoeff (I := I) S D T a p) u v 0) volume 0 L := by
     refine (timeQuad_int
-        (fun r ↦ lWeakCoeff (I := I) S T a p r (u.toFun r))
+        (fun r ↦ lWeakCoeff (I := I) S D T a p r (u.toFun r))
         hA0 CBn hA0b hL u.deriv).congr ?_
     intro r _
     simp only [coeffLineLag, zero_smul, add_zero]
   have hD0Meas : AEStronglyMeasurable
-      (fun r ↦ lWeakCoeffD (I := I) S T a p r (u.toFun r))
+      (fun r ↦ lWeakCoeffD (I := I) S D T a p r (u.toFun r))
       (timeMeasure L) := by
     have hc : ContinuousOn
-        (fun r ↦ lWeakCoeffD (I := I) S T a p r (pos (0, r)))
+        (fun r ↦ lWeakCoeffD (I := I) S D T a p r (pos (0, r)))
         (Icc (0 : Real) L) :=
       continuousOn_zero_slice hDBJoint
     simpa only [timeMeasure, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hdlineMeas : AEStronglyMeasurable
       (coeffLineDeriv
-        (lWeakCoeff (I := I) S T a p)
-        (lWeakCoeffD (I := I) S T a p) u v 0)
+        (lWeakCoeff (I := I) S D T a p)
+        (lWeakCoeffD (I := I) S D T a p) u v 0)
       (volume.restrict (uIoc (0 : Real) L)) := by
     have hpMeas := Lp.aestronglyMeasurable u.deriv
     have hvMeas : AEStronglyMeasurable v.toFun (timeMeasure L) := by
@@ -440,7 +440,7 @@ private theorem coeff_int_deriv
     have hforce := hcfCont.comp_aestronglyMeasurable
       (hD0Meas.prodMk hpMeas)
     have hBvec : AEStronglyMeasurable
-        (fun r ↦ lWeakCoeff (I := I) S T a p r (u.toFun r) (u.deriv r))
+        (fun r ↦ lWeakCoeff (I := I) S D T a p r (u.toFun r) (u.deriv r))
         (timeMeasure L) := by
       have heval : Continuous (fun q : (E →L[Real] E) × E ↦ q.1 q.2) := by
         fun_prop
@@ -455,10 +455,10 @@ private theorem coeff_int_deriv
         (fun r ↦
           inner Real
               (coeffForce
-                (lWeakCoeffD (I := I) S T a p r (u.toFun r)) (u.deriv r))
+                (lWeakCoeffD (I := I) S D T a p r (u.toFun r)) (u.deriv r))
               (v.toFun r) +
             2 * inner Real
-              (lWeakCoeff (I := I) S T a p r (u.toFun r) (u.deriv r))
+              (lWeakCoeff (I := I) S D T a p r (u.toFun r) (u.deriv r))
               (v.deriv r))
         (volume.restrict (uIoc (0 : Real) L)) := by
       simp only [timeMeasure] at hm
@@ -476,8 +476,8 @@ private theorem coeff_int_deriv
   have hbound : ∀ᵐ r ∂volume, r ∈ uIoc (0 : Real) L →
       ∀ c ∈ Icc (-1 : Real) 1,
         ‖coeffLineDeriv
-          (lWeakCoeff (I := I) S T a p)
-          (lWeakCoeffD (I := I) S T a p) u v c r‖ ≤ bound r := by
+          (lWeakCoeff (I := I) S D T a p)
+          (lWeakCoeffD (I := I) S D T a p) u v c r‖ ≤ bound r := by
     filter_upwards [] with r hr c hc
     have hr' : r ∈ Icc (0 : Real) L := by
       simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr
@@ -497,14 +497,14 @@ private theorem coeff_int_deriv
     have hforce :
         ‖inner Real
           (coeffForce
-            (lWeakCoeffD (I := I) S T a p r (pos q)) z)
+            (lWeakCoeffD (I := I) S D T a p r (pos q)) z)
           (v.toFun r)‖ ≤
           CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V := by
       rw [coeffForce_apply]
       calc
         ‖inner Real
-            (lWeakCoeffD (I := I) S T a p r (pos q) (v.toFun r) z) z‖ ≤
-            ‖lWeakCoeffD (I := I) S T a p r (pos q) (v.toFun r) z‖ *
+            (lWeakCoeffD (I := I) S D T a p r (pos q) (v.toFun r) z) z‖ ≤
+            ‖lWeakCoeffD (I := I) S D T a p r (pos q) (v.toFun r) z‖ *
               ‖z‖ := norm_inner_le_norm _ _
         _ ≤ (CD * ‖v.toFun r‖ * ‖z‖) * ‖z‖ := by
           gcongr
@@ -515,25 +515,25 @@ private theorem coeff_int_deriv
         _ = CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V := rfl
     have hmom :
         ‖2 * inner Real
-          (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤
+          (lWeakCoeff (I := I) S D T a p r (pos q) z) (v.deriv r)‖ ≤
           2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ := by
       rw [norm_mul, Real.norm_eq_abs,
         abs_of_nonneg (by norm_num : (0 : Real) ≤ 2)]
       calc
         2 * ‖inner Real
-            (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤
-            2 * (‖lWeakCoeff (I := I) S T a p r (pos q) z‖ *
+            (lWeakCoeff (I := I) S D T a p r (pos q) z) (v.deriv r)‖ ≤
+            2 * (‖lWeakCoeff (I := I) S D T a p r (pos q) z‖ *
               ‖v.deriv r‖) := by gcongr; exact norm_inner_le_norm _ _
-        _ ≤ 2 * ((‖lWeakCoeff (I := I) S T a p r (pos q)‖ * ‖z‖) *
+        _ ≤ 2 * ((‖lWeakCoeff (I := I) S D T a p r (pos q)‖ * ‖z‖) *
               ‖v.deriv r‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
         _ ≤ 2 * ((CB * (‖u.deriv r‖ + ‖v.deriv r‖)) *
               ‖v.deriv r‖) := by gcongr
         _ = 2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ := by ring
     change ‖inner Real
         (coeffForce
-          (lWeakCoeffD (I := I) S T a p r (pos q)) z) (v.toFun r) +
+          (lWeakCoeffD (I := I) S D T a p r (pos q)) z) (v.toFun r) +
       2 * inner Real
-        (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤ bound r
+        (lWeakCoeff (I := I) S D T a p r (pos q) z) (v.deriv r)‖ ≤ bound r
     have hsumSq : (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 ≤
         2 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
       nlinarith only [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖)]
@@ -564,9 +564,9 @@ private theorem coeff_int_deriv
     calc
       _ ≤ ‖inner Real
           (coeffForce
-            (lWeakCoeffD (I := I) S T a p r (pos q)) z) (v.toFun r)‖ +
+            (lWeakCoeffD (I := I) S D T a p r (pos q)) z) (v.toFun r)‖ +
           ‖2 * inner Real
-            (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ :=
+            (lWeakCoeff (I := I) S D T a p r (pos q) z) (v.deriv r)‖ :=
         norm_add_le _ _
       _ ≤ CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V +
           2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ :=
@@ -587,20 +587,20 @@ private theorem coeff_int_deriv
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL]
     with_unfolding_all exact (huSq.add hvSq).const_mul C
   have hmain := timeCoeff_line_on hL
-    (lWeakCoeff (I := I) S T a p)
-    (lWeakCoeffD (I := I) S T a p) u v hB_on hself_on bound
+    (lWeakCoeff (I := I) S D T a p)
+    (lWeakCoeffD (I := I) S D T a p) u v hB_on hself_on bound
     hlineMeas hint hdlineMeas hbound hboundInt
   exact hmain
 
 omit [SigmaCompactSpace M] in
 private theorem lWeakCoeff_line
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 ≤ L) (u v : timeH1 E L)
     (J : Set Real) (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hbuf : MapsTo
       (fun q : Real × Real ↦ u.toFun q.2 + q.1 • v.toFun q.2)
@@ -608,20 +608,20 @@ private theorem lWeakCoeff_line
       (interior (extChartAt I p).target)) :
     (∀ c ∈ Icc (-1 : Real) 1, IntervalIntegrable
       (fun r ↦ inner Real
-        (lWeakCoeff (I := I) S T a p r ((u + c • v).toFun r)
+        (lWeakCoeff (I := I) S D T a p r ((u + c • v).toFun r)
           ((u + c • v).deriv r))
         ((u + c • v).deriv r)) volume 0 L) ∧
       IntervalIntegrable
           (coeffLineDeriv
-            (lWeakCoeff (I := I) S T a p)
-            (lWeakCoeffD (I := I) S T a p) u v 0) volume 0 L ∧
+            (lWeakCoeff (I := I) S D T a p)
+            (lWeakCoeffD (I := I) S D T a p) u v 0) volume 0 L ∧
         HasDerivAt
         (fun c : Real ↦
-          timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v))
+          timeCoeffAction (lWeakCoeff (I := I) S D T a p) (u + c • v))
         (∫ r in (0 : Real)..L,
           coeffLineDeriv
-            (lWeakCoeff (I := I) S T a p)
-            (lWeakCoeffD (I := I) S T a p) u v 0 r) 0 := by
+            (lWeakCoeff (I := I) S D T a p)
+            (lWeakCoeffD (I := I) S D T a p) u v 0 r) 0 := by
   let K : Set (Real × Real) :=
     Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L
   let U : Set (Real × E) :=
@@ -639,16 +639,16 @@ private theorem lWeakCoeff_line
     intro q hq
     exact ⟨htime q.2 hq.2, hbuf hq⟩
   have hBJoint : ContinuousOn
-      (fun q : Real × Real ↦ lWeakCoeff (I := I) S T a p q.2 (pos q)) K :=
+      (fun q : Real × Real ↦ lWeakCoeff (I := I) S D T a p q.2 (pos q)) K :=
     ((chartGramOp_continuousOn_of_carrier hS.smoothMetric hJ p interior_subset).comp hpair hpair_mem).const_smul (1 / 2 : Real)
   have hKcompact : IsCompact K := isCompact_Icc.prod isCompact_Icc
   have hBNorm : ContinuousOn
-      (fun q ↦ ‖lWeakCoeff (I := I) S T a p q.2 (pos q)‖) K :=
+      (fun q ↦ ‖lWeakCoeff (I := I) S D T a p q.2 (pos q)‖) K :=
     continuous_norm.comp_continuousOn hBJoint
   obtain ⟨CB₀, hCB₀⟩ := hKcompact.bddAbove_image hBNorm
   let CB : Real := max CB₀ 0
   let CBn : NNReal := ⟨CB, le_max_right CB₀ 0⟩
-  have hlag := intervalIntegrable_coeffLineLag hL (lWeakCoeff (I := I) S T a p) u v CBn
+  have hlag := intervalIntegrable_coeffLineLag hL (lWeakCoeff (I := I) S D T a p) u v CBn
     hBJoint (fun q hq ↦ by
       exact (hCB₀ ⟨q, hq, rfl⟩).trans (le_max_left CB₀ 0))
   exact ⟨hlag, coeff_int_deriv (I := I) S hS T a p hL u v J hJ htime hGramFd hbuf⟩
@@ -656,18 +656,18 @@ private theorem lWeakCoeff_line
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem lWeak_pos_pair
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) (w : E) :
     T - (a + r) ^ 2 ∈ D.regular →
     u.toFun r ∈ interior (extChartAt I p).target →
     inner Real
-        (coeffForce (lWeakCoeffD (I := I) S T a p r (u.toFun r))
+        (coeffForce (lWeakCoeffD (I := I) S D T a p r (u.toFun r))
           (u.deriv r)) w +
       lWeakScalCov (I := I) S T a p r (u.toFun r) w =
-      inner Real (lChartForce (I := I) S T a p u r) w := by
+      inner Real (lChartForce (I := I) S D T a p u r) w := by
   intro ht hx
-  have hGramEq := chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p ht hx
+  have hGramEq := chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p ht hx
   have hScalEq := chartScalCov_eq (I := I) S hS p ht hx
   let f : M → Real := S.scalar (T - (a + r) ^ 2)
   let y : M := (extChartAt I p).symm (u.toFun r)
@@ -730,7 +730,7 @@ private theorem lWeak_pos_pair
   change
     inner Real
           (((1 / 2 : Real) •
-            (fderiv Real (chartGramOp (I := I) S.family p)
+            (fderiv Real (chartGramOp (I := I) (S.family D) p)
               (T - (a + r) ^ 2, u.toFun r)) (0, w)) (u.deriv r))
           (u.deriv r) +
         ∑ i : Fin (Module.finrank Real E),
@@ -743,7 +743,7 @@ private theorem lWeak_pos_pair
       ∑ i : Fin (Module.finrank Real E),
         (inner Real
             (((1 / 2 : Real) •
-              (fderiv Real (chartGramOp (I := I) S.family p)
+              (fderiv Real (chartGramOp (I := I) (S.family D) p)
                 (T - (a + r) ^ 2, u.toFun r))
                 (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (u.deriv r))
             (u.deriv r) +
@@ -757,7 +757,7 @@ private theorem lWeak_pos_pair
       (∑ i : Fin (Module.finrank Real E),
         (inner Real
             (((1 / 2 : Real) •
-              (fderiv Real (chartGramOp (I := I) S.family p)
+              (fderiv Real (chartGramOp (I := I) (S.family D) p)
                 (T - (a + r) ^ 2, u.toFun r))
                 (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (u.deriv r))
             (u.deriv r) +
@@ -770,7 +770,7 @@ private theorem lWeak_pos_pair
         (∑ i : Fin (Module.finrank Real E),
           inner Real
               (((1 / 2 : Real) •
-                (fderiv Real (chartGramOp (I := I) S.family p)
+                (fderiv Real (chartGramOp (I := I) (S.family D) p)
                   (T - (a + r) ^ 2, u.toFun r))
                   (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (u.deriv r))
               (u.deriv r) * chartCoordCLM E i w) +
@@ -793,7 +793,7 @@ private theorem lWeak_pos_pair
     conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr w]
     simp only [smul_apply, real_inner_smul_left]
     change (1 / 2 : Real) * inner Real
-        (((fderiv Real (chartGramOp (I := I) S.family p)
+        (((fderiv Real (chartGramOp (I := I) (S.family D) p)
           (T - (a + r) ^ 2, u.toFun r)).comp
             (ContinuousLinearMap.inr Real Real E))
           (∑ i, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w i) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (u.deriv r))
@@ -810,14 +810,14 @@ private theorem lWeak_pos_pair
 
 omit [SigmaCompactSpace M] in
 theorem hasDerivAt_lChartAction_line_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 ≤ L) (u v : timeH1 E L)
     {J : Set Real} (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -826,31 +826,31 @@ theorem hasDerivAt_lChartAction_line_of_spatial_derivatives
       (fun q : Real × Real ↦ u.toFun q.2 + q.1 • v.toFun q.2)
       (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L)
       (interior (extChartAt I p).target)) :
-    HasDerivAt (fun c : Real ↦ lChartAction S T a p (u + c • v))
+    HasDerivAt (fun c : Real ↦ lChartAction S D T a p (u + c • v))
       (∫ r in (0 : Real)..L,
-        inner Real (lChartForce (I := I) S T a p u r) (v.toFun r) +
+        inner Real (lChartForce (I := I) S D T a p u r) (v.toFun r) +
           inner Real
-            (chartGramOp (I := I) S.family p
+            (chartGramOp (I := I) (S.family D) p
               (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
             (v.deriv r)) 0 := by
   have hkin := lWeakCoeff_line (I := I) S hS T a p hL u v J hJ htime hGramFd hbuf
   have hpot := lWeakScal_line (I := I) S hS T a p hL u v J hJ htime hScalFd hbuf
   have hsum := hkin.2.2.add hpot.2.2
   have hsplit (c : Real) (hc : c ∈ Icc (-1 : Real) 1) :
-      lChartAction S T a p (u + c • v) =
-        timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v) +
+      lChartAction S D T a p (u + c • v) =
+        timeCoeffAction (lWeakCoeff (I := I) S D T a p) (u + c • v) +
           ∫ r in (0 : Real)..L,
             lWeakScal (I := I) S T a p r ((u + c • v).toFun r) := by
     unfold lChartAction lChartLagrangian timeCoeffAction
     change (∫ r in (0 : Real)..L,
       inner Real
-          (lWeakCoeff (I := I) S T a p r ((u + c • v).toFun r)
+          (lWeakCoeff (I := I) S D T a p r ((u + c • v).toFun r)
             ((u + c • v).deriv r)) ((u + c • v).deriv r) +
         lWeakScal (I := I) S T a p r ((u + c • v).toFun r)) = _
     rw [intervalIntegral.integral_add (hkin.1 c hc) (hpot.1 c hc)]
   have heq : ∀ᶠ c in nhds (0 : Real),
-      lChartAction S T a p (u + c • v) =
-        timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v) +
+      lChartAction S D T a p (u + c • v) =
+        timeCoeffAction (lWeakCoeff (I := I) S D T a p) (u + c • v) +
           ∫ r in (0 : Real)..L,
             lWeakScal (I := I) S T a p r ((u + c • v).toFun r) := by
     filter_upwards [Icc_mem_nhds (by norm_num : (-1 : Real) < 0)
@@ -877,28 +877,28 @@ theorem hasDerivAt_lChartAction_line_of_spatial_derivatives
 
 omit [SigmaCompactSpace M] in
 theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     {J : Set Real} (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
-    (hmin : IsLocalMinOn (lChartAction S T a p) (sameTimeEnds u) u) :
-    IntegrableOn (lChartForce (I := I) S T a p u)
+    (hmin : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) u) :
+    IntegrableOn (lChartForce (I := I) S D T a p u)
         (Icc (0 : Real) L) volume ∧
       ∀ v : timeH1 E L, v.initial = 0 → v.toFun L = 0 →
         (∫ r in (0 : Real)..L,
-          inner Real (lChartForce (I := I) S T a p u r) (v.toFun r) +
+          inner Real (lChartForce (I := I) S D T a p u r) (v.toFun r) +
             inner Real
-              (chartGramOp (I := I) S.family p
+              (chartGramOp (I := I) (S.family D) p
                 (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
               (v.deriv r)) = 0 := by
   refine ⟨integrableOn_lChartForce_of_spatial_derivatives (I := I) S hS T a p hL u (J := J) htime hreg hGramFd hScalFd hchart, ?_⟩
@@ -972,20 +972,20 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
     · change (u + c • w).toFun L = u.toFun L
       rw [timeH1.toFun_add u (c • w) ⟨hL.le, le_rfl⟩,
         timeH1.toFun_smul c w ⟨hL.le, le_rfl⟩, hwL, smul_zero, add_zero]
-  have hscalar : IsLocalMin (lChartAction S T a p ∘ line) 0 := by
+  have hscalar : IsLocalMin (lChartAction S D T a p ∘ line) 0 := by
     rw [← isLocalMinOn_univ_iff]
-    have hmin' : IsLocalMinOn (lChartAction S T a p) (sameTimeEnds u) (line 0) := by
+    have hmin' : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) (line 0) := by
       simpa only [hline0] using hmin
     exact hmin'.comp_continuousOn hmaps
       (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
       (mem_univ (0 : Real))
   have hline := hasDerivAt_lChartAction_line_of_spatial_derivatives (I := I) S hS T a p hL.le u w (J := J) hJ htime hreg hGramFd hScalFd hbuf
   have hzero := hscalar.deriv_eq_zero
-  have hline' : HasDerivAt (lChartAction S T a p ∘ line)
+  have hline' : HasDerivAt (lChartAction S D T a p ∘ line)
       (∫ r in (0 : Real)..L,
-        inner Real (lChartForce (I := I) S T a p u r) (w.toFun r) +
+        inner Real (lChartForce (I := I) S D T a p u r) (w.toFun r) +
           inner Real
-            (chartGramOp (I := I) S.family p
+            (chartGramOp (I := I) (S.family D) p
               (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
             (w.deriv r)) 0 := by
     exact hline
@@ -1006,15 +1006,15 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
     simpa only [timeMeasure] using hm
   have hscaled :
       (∫ r in (0 : Real)..L,
-        inner Real (lChartForce (I := I) S T a p u r) (w.toFun r) +
+        inner Real (lChartForce (I := I) S D T a p u r) (w.toFun r) +
           inner Real
-            (chartGramOp (I := I) S.family p
+            (chartGramOp (I := I) (S.family D) p
               (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
             (w.deriv r)) =
         scale * (∫ r in (0 : Real)..L,
-          inner Real (lChartForce (I := I) S T a p u r) (v.toFun r) +
+          inner Real (lChartForce (I := I) S D T a p u r) (v.toFun r) +
             inner Real
-              (chartGramOp (I := I) S.family p
+              (chartGramOp (I := I) (S.family D) p
                 (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
               (v.deriv r)) := by
     rw [← intervalIntegral.integral_const_mul]

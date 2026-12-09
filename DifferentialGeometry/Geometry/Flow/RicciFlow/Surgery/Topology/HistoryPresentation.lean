@@ -25,7 +25,7 @@ structure SamePresentation
   capped_eq : E.capped = F.capped
   transition_heq : HEq E.transition F.transition
   incomingMetric_heq : ∀ t ∈ Ico a s,
-    HEq (E.incoming.flow.base.metric t) (F.incoming.flow.base.metric t)
+    HEq (E.incoming.flow.metric t) (F.incoming.flow.metric t)
   terminalRegion_heq : HEq E.incoming.terminalRegularOpen F.incoming.terminalRegularOpen
   terminalMetric_heq : HEq E.terminal.metric F.terminal.metric
   outputMetric_heq : HEq E.outputMetric F.outputMetric

@@ -100,7 +100,7 @@ def InitialIdentification.toFiniteSurgeryHistory
         (H.stage i.succ).toClosedOrientedManifold
         (H.time i.castSucc) (H.time i.succ))
     (hbridge_initial : ∀ i : Fin H.eventCount,
-      (bridge i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc)
+      (bridge i).incoming.flow.metric (H.time i.castSucc) = H.initialMetric i.castSucc)
     (hbridge_output : ∀ i : Fin H.eventCount,
       (bridge i).outputMetric = H.initialMetric i.succ) :
     (H.toSurgeryFiniteSurgeryHistory hn bridge hbridge_initial hbridge_output).InitialIdentification

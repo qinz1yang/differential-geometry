@@ -37,7 +37,7 @@ theorem exists_standard_comparison_of_cap_window_trace_tube
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
     ∀ (t : ℝ) (hkt : H.time k < t), t < s →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
@@ -63,9 +63,9 @@ theorem exists_standard_comparison_of_cap_window_trace_tube
         qcan < Gk.flow.scalar τ x' →
         |derivWithin (fun v => Gk.flow.scalar v x') (Iic τ) τ| ≤ C * Gk.flow.scalar τ x' ^ 2) →
     ∃ (G : (H.stage k).IncomingSlab (H.time k) t) (L : G.TerminalLimitMetric),
-      (∀ v, G.flow.base.metric v = Gk.flow.base.metric v) ∧
+      (∀ v, G.flow.metric v = Gk.flow.metric v) ∧
       G.terminalRegularRegion = univ ∧
-      L.metric = (Gk.flow.base.metric t).restrictOpen G.terminalRegularOpen ∧
+      L.metric = (Gk.flow.metric t).restrictOpen G.terminalRegularOpen ∧
     ∃ (x₀ : (H.toHistory.event j).incoming.terminalRegularOpen) (δ : ℝ) (kd : ℕ)
       (d : normalizedDatum (H.toHistory.event j).terminal.metric x₀ δ kd)
       (w : StandardCap.CanonicalStaticInsertionWitness d p.fixed.collarLength p.fixed.collar_pos
@@ -90,41 +90,40 @@ theorem exists_standard_comparison_of_cap_window_trace_tube
       ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
         (gflow : ℝ → SmoothRiemannianMetric ThreeModel
           (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G))
-        (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed 0
-            (((records j).static b).neck.scale * (t - H.time j.succ))
-            (mul_nonneg ((records j).static b).neck.scale_pos.le
-              (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans hkt.le))))),
+        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
         (∀ (i : Fin H.eventCount) (hf : j.succ ≤ i.castSucc) (hi : i.succ ≤ k),
           ∀ τ ∈ Icc (H.time i.castSucc) (H.time i.succ),
             gflow τ = (H.toHistory.backwardSurvivorSlabMetric j.succ k hl i hf hi τ).restrictOpen
               (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G)) ∧
         (∀ τ ∈ Icc (H.time k) t,
           gflow τ = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L τ) ∧
-        IsSolutionOn S ∧ S.base.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
-        (∀ τ, S.base.metric τ =
+        IsSolutionOn S (RealTimeInterval.closed 0
+            (((records j).static b).neck.scale * (t - H.time j.succ))
+            (mul_nonneg ((records j).static b).neck.scale_pos.le
+              (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans hkt.le)))) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
+        (∀ τ, S.metric τ =
           localPullMetric (scaleMetric ((records j).static b).neck.scale
             ((records j).static b).neck.scale_pos
             (gflow (H.time j.succ + τ / ((records j).static b).neck.scale))) Ξ hΞ) ∧
         (∀ (v : standardCapWindow D) (i l : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) v z.2 i l)
+            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
             (Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) v).baseSet)) ∧
         (∀ τ ∈ Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)),
           ∀ v : standardCapWindow D,
-            normSq0S (S.base.metric τ) v 4 (S.base.rm04 τ v) ≤ P ^ 2 ∧
+            normSq0S (S.metric τ) v 4 (S.rm04 τ v) ≤ P ^ 2 ∧
               |S.scalar τ v| ≤ Creset) ∧
         ∃ Q : StandardSolution,
           ENNReal.ofReal (((records j).static b).neck.scale * (t - H.time j.succ)) <
             Q.val.lifetime ∧
           ∀ τ ∈ Icc 0 (((records j).static b).neck.scale * (t - H.time j.succ)),
             (∀ i ≤ N, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.base.metric τ)
+              metricDerivNorm i (S.metric τ)
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < ε) ∧
             ∀ i ≤ 2, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.base.metric τ)
+              metricDerivNorm i (S.metric τ)
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindowC⟩ :=
@@ -219,9 +218,9 @@ theorem nonResurgery_pair_of_tube
       ((
         ∃ (G : (H.stage e₂.castSucc).IncomingSlab (H.time e₂.castSucc) t) (L :
             G.TerminalLimitMetric),
-          (∀ v, G.flow.base.metric v = (H.toHistory.event e₂).incoming.flow.base.metric v) ∧
+          (∀ v, G.flow.metric v = (H.toHistory.event e₂).incoming.flow.metric v) ∧
           G.terminalRegularRegion = univ ∧
-          L.metric = ((H.toHistory.event e₂).incoming.flow.base.metric t).restrictOpen
+          L.metric = ((H.toHistory.event e₂).incoming.flow.metric t).restrictOpen
               G.terminalRegularOpen ∧
         ∃ (x₀ : (H.toHistory.event e₁).incoming.terminalRegularOpen) (δ : ℝ) (kd : ℕ)
           (d : normalizedDatum (H.toHistory.event e₁).terminal.metric x₀ δ kd)
@@ -247,11 +246,7 @@ theorem nonResurgery_pair_of_tube
           ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
             (gflow : ℝ → SmoothRiemannianMetric ThreeModel
               (H.toHistory.backwardSurvivorIncomingDomain e₁.succ e₂.castSucc hl G))
-            (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed 0
-                (((records e₁).static b).neck.scale * (t - H.time e₁.succ))
-                (mul_nonneg ((records e₁).static b).neck.scale_pos.le
-                  (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans ht.1.le))))),
+            (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
             (∀ (i : Fin H.eventCount) (hf : e₁.succ ≤ i.castSucc) (hi : i.succ ≤ e₂.castSucc),
               ∀ τ ∈ Icc (H.time i.castSucc) (H.time i.succ),
                 gflow τ = (H.toHistory.backwardSurvivorSlabMetric e₁.succ e₂.castSucc hl i hf hi
@@ -259,30 +254,33 @@ theorem nonResurgery_pair_of_tube
                   (H.toHistory.backwardSurvivorIncomingDomain e₁.succ e₂.castSucc hl G)) ∧
             (∀ τ ∈ Icc (H.time e₂.castSucc) t,
               gflow τ = H.toHistory.backwardSurvivorIncomingMetric e₁.succ e₂.castSucc hl G L τ) ∧
-            IsSolutionOn S ∧ S.base.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
-            (∀ τ, S.base.metric τ =
+            IsSolutionOn S (RealTimeInterval.closed 0
+                (((records e₁).static b).neck.scale * (t - H.time e₁.succ))
+                (mul_nonneg ((records e₁).static b).neck.scale_pos.le
+                  (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans ht.1.le)))) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
+            (∀ τ, S.metric τ =
               localPullMetric (scaleMetric ((records e₁).static b).neck.scale
                 ((records e₁).static b).neck.scale_pos
                 (gflow (H.time e₁.succ + τ / ((records e₁).static b).neck.scale))) Ξ hΞ) ∧
             (∀ (v : standardCapWindow D) (i l : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) v z.2 i l)
+                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
                 (Icc 0 (((records e₁).static b).neck.scale * (t - H.time e₁.succ)) ×ˢ
                   (trivializationAt ThreeSpace (TangentSpace ThreeModel) v).baseSet)) ∧
             (∀ τ ∈ Icc 0 (((records e₁).static b).neck.scale * (t - H.time e₁.succ)),
               ∀ v : standardCapWindow D,
-                normSq0S (S.base.metric τ) v 4 (S.base.rm04 τ v) ≤ P ^ 2 ∧
+                normSq0S (S.metric τ) v 4 (S.rm04 τ v) ≤ P ^ 2 ∧
                   |S.scalar τ v| ≤ Creset) ∧
             ∃ Q : StandardSolution,
               ENNReal.ofReal (((records e₁).static b).neck.scale * (t - H.time e₁.succ)) <
                 Q.val.lifetime ∧
               ∀ τ ∈ Icc 0 (((records e₁).static b).neck.scale * (t - H.time e₁.succ)),
                 (∀ i ≤ N, ∀ v : standardCapWindow D,
-                  metricDerivNorm i (S.base.metric τ)
+                  metricDerivNorm i (S.metric τ)
                     ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) v < ε) ∧
                 ∀ i ≤ 2, ∀ v : standardCapWindow D,
-                  metricDerivNorm i (S.base.metric τ)
+                  metricDerivNorm i (S.metric τ)
                     ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η) →
       (∀ (y₂ : (H.stage e₂.succ).Carrier), (H.toHistory.event e₂).RegularCrossing y y₂ →

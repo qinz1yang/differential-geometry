@@ -35,16 +35,16 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_tail_tendsto_zero
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M) :
     Tendsto
       (fun R : Real ↦
         ∫⁻ Z : E in
-          {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+          {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
           ENNReal.ofReal (lSourceGaussian S T x Z)
             ∂(modelHaar (E := E)))
       atTop (nhds 0) := by
   let q : E → Real := fun Z ↦
-    Real.sqrt ((S.base.metric T).inner x Z Z)
+    Real.sqrt ((S.metric T).inner x Z Z)
   let s : Real → Set E := fun R ↦ {Z | R < q Z}
   let ν : Measure E :=
     (modelHaar (E := E)).withDensity
@@ -79,7 +79,7 @@ theorem lSourceGaussian_tail_tendsto_zero
       (fun R ↦ ν (s R)) =
         (fun R : Real ↦
           ∫⁻ Z : E in
-            {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+            {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
             ENNReal.ofReal (lSourceGaussian S T x Z)
               ∂(modelHaar (E := E))) := by
     funext R
@@ -92,43 +92,43 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
     ∃ R : Real, 0 ≤ R ∧
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+      ∀ (S : SolutionFamily (I := I) (M := M))
         (T : Real) (x : M),
         (∫⁻ Z : E in
-            {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+            {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
             ENNReal.ofReal (lSourceGaussian S T x Z)
               ∂(modelHaar (E := E))) ≤ eps := by
   obtain ⟨R, hR, htail⟩ :=
     Geometry.Metric.exists_uniform_tail_gaussian_metric_of_finrank_eq
       (E := E) (n := Module.finrank Real E) rfl eps heps
   refine ⟨R, hR, ?_⟩
-  intro D S T x
+  intro S T x
   have hdens : ∀ Z : E, lSourceGaussian S T x Z =
       ((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
         Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
-          (S.base.metric T).inner x
+          (S.metric T).inner x
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
-        Real.exp (-(S.base.metric T).inner x Z Z) := by
+        Real.exp (-(S.metric T).inner x Z Z) := by
     intro Z
     rw [lSourceGaussian_eq_metric_norm]
     simp only [lSourceDensity, lSourceGram]
   calc
-    (∫⁻ Z : E in {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+    (∫⁻ Z : E in {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
         ENNReal.ofReal (lSourceGaussian S T x Z)
           ∂(modelHaar (E := E))) =
-        ∫⁻ Z : E in {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
+        ∫⁻ Z : E in {Z | R < Real.sqrt ((S.metric T).inner x Z Z)},
           ENNReal.ofReal
             (((Real.pi : Real) ^ ((Module.finrank Real E : Real) / 2))⁻¹ *
               Real.sqrt (Matrix.of fun i k : Fin (Module.finrank Real E) =>
-                (S.base.metric T).inner x
+                (S.metric T).inner x
                   (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
                   (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)).det *
-              Real.exp (-(S.base.metric T).inner x Z Z))
+              Real.exp (-(S.metric T).inner x Z Z))
           ∂(modelHaar (E := E)) := by
       refine lintegral_congr fun Z => ?_
       rw [hdens Z]
     _ ≤ eps := by
-      simpa only [Fintype.card_fin] using htail (S.base.metric T) x
+      simpa only [Fintype.card_fin] using htail (S.metric T) x
 
 end DifferentialGeometry.RicciFlow.Perelman

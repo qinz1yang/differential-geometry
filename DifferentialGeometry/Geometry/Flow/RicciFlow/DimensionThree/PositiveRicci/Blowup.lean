@@ -62,11 +62,9 @@ noncomputable def hamiltonRescaledSolution
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M) (hsel : hamiltonBlowupPointSelection (I := I) P Q) (i : Nat) :
-    SolutionOn (I := I) (M := M)
-      (parabolicInterval P.D (Q.time i) (hamiltonBlowupScale (I := I) P Q i)
-        (hsel.2.2.1 i)) :=
+    SolutionFamily (I := I) (M := M) :=
   parabolicSolution (I := I) P.S (Q.time i) (hamiltonBlowupScale (I := I) P Q i)
-    (hsel.1 i) (hsel.2.2.1 i)
+    (hsel.1 i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -114,9 +112,9 @@ structure HamiltonSourceRealization
     letI : SigmaCompactSpace (L.sourceTerm i).M := (L.sourceTerm i).sigmaCompact
     letI : T2Space (L.sourceTerm i).M := (L.sourceTerm i).t2
     forall t : Real, t ∈ L.D.carrier ->
-      (L.sourceTerm i).S.base.metric t =
+      (L.sourceTerm i).S.metric t =
         Diffeomorph.pullbackMetricCross
-          ((hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)).base.metric t)
+          ((hamiltonRescaledSolution (I := I) P Q hsel (L.origIndex i)).metric t)
           (L.sourceToOrig i)
 
 def hamiltonRescaledRicciNonnegative
@@ -135,7 +133,7 @@ def hamiltonFixedPinching
     0 < delta /\ delta < (1 : Real) / 3 /\
       forall T : Real, 0 <= T -> T < omega ->
         DifferentialGeometry.RicciFlow.PinchPres (I := I) (M := M)
-          (fun t : Real => P.S.base.metric t)
+          (fun t : Real => P.S.metric t)
           (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
             P.S.ricci)
           P.S.scalar T delta
@@ -232,7 +230,7 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_at_zero_bound
       congrFun
         (congrFun
           (DifferentialGeometry.RicciFlow.parabolicSolution_scalar
-            (I := I) P.S (Q.time i) R hR htimeMem) s) y
+            (I := I) P.S (Q.time i) R hR) s) y
   have hratio :=
     DifferentialGeometry.RicciFlow.parabolic_tracefree_ratio_invariant
       (M := M)
@@ -310,25 +308,25 @@ private theorem hamilton_rm_scalar_ctl
       DifferentialGeometry.Geometry.Curvature.RicciNonnegAt (I := I) (P.S.ricciAt t x) := by
     intro v
     simpa [DifferentialGeometry.Geometry.Curvature.vec2,
-      DifferentialGeometry.RicciFlow.SolutionOn.ricciAt] using
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using
       hricOn t ⟨ht0, le_rfl⟩ x v
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt t x) :=
-    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := M) P.S t x
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S t x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P t x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P t x) ^ 2 := by
     have hpoint :=
       DifferentialGeometry.Geometry.Curvature.normSqLeOfFirstTrace
-        (I := I) (M := M) (g := P.S.base.metric t)
+        (I := I) (M := M) (g := P.S.metric t)
         (Ric := P.S.ricciAt t x) (scalar := P.S.scalar t x)
-        (Rm04 := P.S.base.rm04 t x) hdimT hricSym hricNonneg
+        (Rm04 := P.S.rm04 t x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.SolutionOn.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
+          DifferentialGeometry.RicciFlow.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P t x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3
-        (I := I) (M := M) (P.S.base.metric t) (P.S.ricciAt t x)
+        (I := I) (M := M) (P.S.metric t) (P.S.ricciAt t x)
         hdimT hricSym hricNonneg with
       ⟨basis, l1, l2, l3, horth, hdiag, h1, h2, h3⟩
     have hScalarTrace :
@@ -336,9 +334,9 @@ private theorem hamilton_rm_scalar_ctl
           (P.S.scalar t x) (P.S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3
             basis := by
       have htr :=
-        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.base.metric t)
+        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.metric t)
           (P.S.ricciAt t x) horth
-      simpa [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace] using htr
+      simpa [DifferentialGeometry.RicciFlow.SolutionFamily.scalar_apply] using htr
     have hscalar_eq :
         P.S.scalar t x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
       DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag
@@ -621,11 +619,11 @@ theorem hamilton_fixed_pinching
           P.S.ricci) :=
     hamilton_initial_ricci_positive (I := I) (M := M) h0ω hpos P hD
   have hinit : DifferentialGeometry.RicciFlow.PinchInitialLt (I := I) (M := M)
-      (fun t : Real => P.S.base.metric t)
+      (fun t : Real => P.S.metric t)
       (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
       P.S.scalar :=
     DifferentialGeometry.RicciFlow.pinchInitialLt_pos (I := I) (M := M)
-      (G := fun t : Real => P.S.base.metric t)
+      (G := fun t : Real => P.S.metric t)
       (Ric := DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
         P.S.ricci)
       (scalar := P.S.scalar)
@@ -757,8 +755,8 @@ theorem hamilton_rescaled_ricci_nonnegative
     ⟨htau0, htauT⟩
   have hraw := hnonneg (hamiltonRescaledTime (I := I) P Q i s) htau x v
   simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
-    DifferentialGeometry.RicciFlow.SolutionOn.ricci,
-    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricci,
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt,
       DifferentialGeometry.RicciFlow.SolutionFamily.ricci,
     DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using hraw
 
@@ -934,25 +932,25 @@ theorem hamilton_rescaled_curvature_bound
       DifferentialGeometry.Geometry.Curvature.RicciNonnegAt (I := I) (P.S.ricciAt τ x) := by
     intro v
     simpa [τ, DifferentialGeometry.Geometry.Curvature.vec2,
-      DifferentialGeometry.RicciFlow.SolutionOn.ricciAt] using
+      DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt] using
       hric i s x v hsleft hsright
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt τ x) :=
-    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := M) P.S τ x
+    DifferentialGeometry.RicciFlow.SolutionFamily.ricciAt_symm (I := I) (M := M) P.S τ x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P τ x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P τ x) ^ 2 := by
     have hpoint :=
       DifferentialGeometry.Geometry.Curvature.normSqLeOfFirstTrace
-        (I := I) (M := M) (g := P.S.base.metric τ)
+        (I := I) (M := M) (g := P.S.metric τ)
         (Ric := P.S.ricciAt τ x) (scalar := P.S.scalar τ x)
-        (Rm04 := P.S.base.rm04 τ x) hdimT hricSym hricNonneg
+        (Rm04 := P.S.rm04 τ x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.SolutionOn.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
+          DifferentialGeometry.RicciFlow.SolutionFamily.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution, τ] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P τ x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3
-        (I := I) (M := M) (P.S.base.metric τ) (P.S.ricciAt τ x)
+        (I := I) (M := M) (P.S.metric τ) (P.S.ricciAt τ x)
         hdimT hricSym hricNonneg with
       ⟨basis, l1, l2, l3, horth, hdiag, h1, h2, h3⟩
     have hScalarTrace :
@@ -960,9 +958,9 @@ theorem hamilton_rescaled_curvature_bound
           (P.S.scalar τ x) (P.S.ricciAt τ x) DifferentialGeometry.Geometry.Curvature.delta3
             basis := by
       have htr :=
-        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.base.metric τ)
+        DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceAt_delta3 (I := I) (P.S.metric τ)
           (P.S.ricciAt τ x) horth
-      simpa [DifferentialGeometry.RicciFlow.SolutionOn.scalar_eq_metricTrace] using htr
+      simpa [DifferentialGeometry.RicciFlow.SolutionFamily.scalar_apply] using htr
     have hscalar_eq :
         P.S.scalar τ x = DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3 :=
       DifferentialGeometry.Geometry.Curvature.scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt (I := I) hScalarTrace hdiag

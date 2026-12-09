@@ -32,7 +32,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redLen_cover_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {t₀ t₁ omega : Real} (ht₀omega : t₀ ≤ omega)
     (hregFwd : Icc t₀ t₁ ⊆ D.regular) (tEarly : Real) (x₀ : M) :
     ∃ Cg Cs R : Real, ∃ v : ENNReal,
@@ -43,12 +43,12 @@ theorem redLen_cover_bound
           (∀ r ∈ Icc (0 : Real) (b - c),
             T - (c + r) ^ 2 ∈ Icc t₀ t₁) →
           T - b ^ 2 = tEarly →
-          b ∈ lRegularizedDomain S T x W → (W, c ^ 2) ∈ lMinDomain S T x →
-          redLength S T x (lRegularizedCurve S T x W c) (c ^ 2) ≤ l₀ →
+          b ∈ lRegularizedDomain S D T x W → (W, c ^ 2) ∈ lMinDomain S D T x →
+          redLength S T x (lRegularizedCurve S D T x W c) (c ^ 2) ≤ l₀ →
           ∃ A : Set M,
             MeasurableSet A ∧
               v ≤ riemannianVolumeMeasure (I := I) (M := M)
-                (S.base.metric (T - b ^ 2)) A ∧
+                (S.metric (T - b ^ 2)) A ∧
               ∀ y ∈ A,
                 redLength S T x y (b ^ 2) ≤
                   (2 * c * l₀ +
@@ -57,7 +57,7 @@ theorem redLen_cover_bound
                     (2 * b) := by
   classical
   obtain ⟨s, Rloc, v, hsne, hvpos, hchart, hcover⟩ :=
-    Geometry.Measure.finite_chart_balls (I := I) (M := M) (S.base.metric tEarly) x₀
+    Geometry.Measure.finite_chart_balls (I := I) (M := M) (S.metric tEarly) x₀
   have hattach : s.attach.Nonempty := hsne.attach
   have hlocal : ∀ p : {q : M // q ∈ s},
       ∃ Cg Cs : Real, 0 ≤ Cg ∧ 0 ≤ Cs ∧
@@ -66,16 +66,16 @@ theorem redLen_cover_bound
           Icc (T - b ^ 2) T ⊆ D.regular →
           (∀ r ∈ Icc (0 : Real) (b - c),
             T - (c + r) ^ 2 ∈ Icc t₀ t₁) →
-          b ∈ lRegularizedDomain S T x W → (W, c ^ 2) ∈ lMinDomain S T x →
-          lRegularizedCurve S T x W c ∈ (chartAt H p.1).source →
-          (extChartAt I p.1) (lRegularizedCurve S T x W c) ∈
+          b ∈ lRegularizedDomain S D T x W → (W, c ^ 2) ∈ lMinDomain S D T x →
+          lRegularizedCurve S D T x W c ∈ (chartAt H p.1).source →
+          (extChartAt I p.1) (lRegularizedCurve S D T x W c) ∈
             Metric.closedBall ((extChartAt I p.1) p.1) (Rloc p.1) →
-          redLength S T x (lRegularizedCurve S T x W c) (c ^ 2) ≤ l₀ →
+          redLength S T x (lRegularizedCurve S D T x W c) (c ^ 2) ≤ l₀ →
           let A := (extChartAt I p.1).symm ''
             Metric.ball ((extChartAt I p.1) p.1) (Rloc p.1)
           MeasurableSet A ∧
             0 < riemannianVolumeMeasure (I := I) (M := M)
-              (S.base.metric (T - b ^ 2)) A ∧
+              (S.metric (T - b ^ 2)) A ∧
             ∀ y ∈ A,
               redLength S T x y (b ^ 2) ≤
                 (2 * c * l₀ +
@@ -101,7 +101,7 @@ theorem redLen_cover_bound
   refine ⟨Cg, Cs, R, v, hCg, hCs, hR, hvpos, ?_⟩
   intro T b c l₀ x W hT hc hcb hslab hforward hEarly hbdom hmin hred
   obtain ⟨p, hp, hraySource, hrayBall⟩ :=
-    hcover (lRegularizedCurve S T x W c)
+    hcover (lRegularizedCurve S D T x W c)
   let p' : {q : M // q ∈ s} := ⟨p, hp⟩
   have hpAttach : p' ∈ s.attach := by
     simp only [p', Finset.mem_attach]
@@ -115,7 +115,7 @@ theorem redLen_cover_bound
     Metric.ball ((extChartAt I p) p) (Rloc p)
   change MeasurableSet A ∧
       0 < riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - b ^ 2)) A ∧
+        (S.metric (T - b ^ 2)) A ∧
       ∀ y ∈ A,
         redLength S T x y (b ^ 2) ≤
           (2 * c * l₀ +

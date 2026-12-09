@@ -25,43 +25,43 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {T : ℝ} {hT : 0 < T}
 
 theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (u : ℝ → C^∞⟮I, M; ℝ⟯)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
     (ut : C^∞⟮I, M; ℝ⟯) {t : ℝ} (ht : t ∈ Ioo 0 T)
     (hd : ∀ y, HasDerivAt (fun s => u s y) (ut y) t) (x : M) :
-    HasDerivAt (fun s => ΔG (S.family.metric s) (u s) x)
-      (ΔG (S.family.metric t) ut x + S.scalar t x * ΔG (S.family.metric t) (u t) x) t := by
+    HasDerivAt (fun s => ΔG (S.metric s) (u s) x)
+      (ΔG (S.metric t) ut x + S.scalar t x * ΔG (S.metric t) (u t) x) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : SigmaCompactSpace M := inferInstance
   have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := ht
   have hregN : (RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
     (RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
-  have hg : ∀ y (a b : TangentSpace I y), HasDerivAt (fun r => (S.family.metric r).inner y a b)
-      ((-2 : ℝ) * metricRicci (S.family.metric t) y (vec2 a b)) t := fun y a b =>
+  have hg : ∀ y (a b : TangentSpace I y), HasDerivAt (fun r => (S.metric r).inner y a b)
+      ((-2 : ℝ) * metricRicci (S.metric t) y (vec2 a b)) t := fun y a b =>
     metricDerivAt S hS ⟨t, hreg⟩ y a b
   have hgs : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ y,
       ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
-        (fun p : ℝ × M => (S.family.metric p.1).inner p.2 (Y p.2) (Z p.2)) (t, y) := by
+        (fun p : ℝ × M => (S.metric p.1).inner p.2 (Y p.2) (Z p.2)) (t, y) := by
     intro Y Z y
     exact (hS.smoothMetric.pairSmoothAt (x := y) hregN ![Y, Z]).of_le (by decide)
   have huj : ∀ y, ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2) (t, y) := fun y =>
     hu.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ y⟩)
-  have h := laplacian_leviCivita_hasDerivAt_of_ricci_deriv S.family.metric (-2) t hg hgs
+  have h := laplacian_leviCivita_hasDerivAt_of_ricci_deriv S.metric (-2) t hg hgs
     (fun s y => u s y) (fun r => (u r).contMDiff) ut ut.contMDiff huj hd x
-  have heq : ∀ r, laplacian (leviCivitaConnection (S.family.metric r)) (S.family.metric r)
-      (fun y => u r y) x = ΔG (S.family.metric r) (u r) x := fun r =>
-    laplacian_levi_eq (S.family.metric r) (u r).contMDiff x
+  have heq : ∀ r, laplacian (leviCivitaConnection (S.metric r)) (S.metric r)
+      (fun y => u r y) x = ΔG (S.metric r) (u r) x := fun r =>
+    laplacian_levi_eq (S.metric r) (u r).contMDiff x
   simp only [heq] at h
   have hcontract := inner_metricRicci_hessianSec_of_finrank_eq_two hdim
-    (S.family.metric t) (u t) x
+    (S.metric t) (u t) x
   rw [hcontract] at h
   refine h.congr_deriv ?_
-  change _ - _ * (metricScalarAt (S.family.metric t) x / 2 * _) = _
-  have hR : metricScalarAt (S.family.metric t) x = S.scalar t x := rfl
-  have hl : laplacian (leviCivitaConnection (S.family.metric t)) (S.family.metric t) ut x =
-      ΔG (S.family.metric t) ut x := laplacian_levi_eq (S.family.metric t) ut.contMDiff x
+  change _ - _ * (metricScalarAt (S.metric t) x / 2 * _) = _
+  have hR : metricScalarAt (S.metric t) x = S.scalar t x := rfl
+  have hl : laplacian (leviCivitaConnection (S.metric t)) (S.metric t) ut x =
+      ΔG (S.metric t) ut x := laplacian_levi_eq (S.metric t) ut.contMDiff x
   rw [hR, hl]
   ring
 

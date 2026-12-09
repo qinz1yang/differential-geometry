@@ -20,12 +20,12 @@ universe u
 
 theorem scalar_ge_of_initial_scalar_ge_on_slab
     {P : OrientedThreeStage.{u}} {D : RealTimeInterval} {a s c : ℝ} (hc : 0 < c)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S D)
     (hcarrier : Ico a s ⊆ D.carrier) (hregD : Ioo a s ⊆ D.regular)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Ico a s) (x : P.Carrier) :
-    -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
+    -3 / (2 * c) ≤ metricScalarAt (S.metric t) x := by
   have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     simp [ThreeSpace]
   have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge_on_Ico
@@ -39,14 +39,14 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
       exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun y => by
       change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
-        metricScalarAt (S.base.metric (0 + a)) y
+        metricScalarAt (S.metric (0 + a)) y
       rw [zero_add]
       have h := hinit y
       rw [neg_div] at h
       simpa only [hfr] using h)
     (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
   change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
-    metricScalarAt (S.base.metric (t - a + a)) x at hb
+    metricScalarAt (S.metric (t - a + a)) x at hb
   rw [sub_add_cancel] at hb
   have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
     rw [neg_le_neg_iff]
@@ -57,12 +57,12 @@ theorem scalar_ge_of_initial_scalar_ge_on_slab
 
 theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
     {P : OrientedThreeStage.{u}} {D : RealTimeInterval} {a s c : ℝ} (has : a < s) (hc : 0 < c)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S D)
     (hcarrier : Icc a s ⊆ D.carrier) (hregD : Ioo a s ⊆ D.regular)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * c) ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Icc a s) (x : P.Carrier) :
-    -3 / (2 * c) ≤ metricScalarAt (S.base.metric t) x := by
+    -3 / (2 * c) ≤ metricScalarAt (S.metric t) x := by
   have hfr : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     simp [ThreeSpace]
   have hb := DifferentialGeometry.RicciFlow.scalar_ge_of_initial_scalar_ge
@@ -77,14 +77,14 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
       exact hregD ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun y => by
       change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * c)) ≤
-        metricScalarAt (S.base.metric (0 + a)) y
+        metricScalarAt (S.metric (0 + a)) y
       rw [zero_add]
       have h := hinit y
       rw [neg_div] at h
       simpa only [hfr] using h)
     (t - a) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x
   change -((Module.finrank ℝ ThreeSpace : ℝ) / (2 * (t - a + c))) ≤
-    metricScalarAt (S.base.metric (t - a + a)) x at hb
+    metricScalarAt (S.metric (t - a + a)) x at hb
   rw [sub_add_cancel] at hb
   have hd : -(3 / (2 * c)) ≤ -(3 / (2 * (t - a + c))) := by
     rw [neg_le_neg_iff]
@@ -115,7 +115,7 @@ theorem exists_stageMetric_scalar_ge :
       simp only [stageDomain, Fin.lastCases_last] at ht
       by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
       · have hmetric : H.stageMetric (Fin.last H.eventCount) t =
-            (H.finalSlab hfin).flow.base.metric t := by
+            (H.finalSlab hfin).flow.metric t := by
           simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfin]
         rw [hmetric]
         exact scalar_ge_of_initial_scalar_ge_on_closed_slab hfin (hcpos _)
@@ -130,7 +130,7 @@ theorem exists_stageMetric_scalar_ge :
         exact hcinit _ x
     | cast i =>
       simp only [stageDomain, Fin.lastCases_castSucc] at ht
-      have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
+      have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.metric t := by
         simp only [stageMetric, Fin.lastCases_castSucc]
       rw [hmetric]
       exact scalar_ge_of_initial_scalar_ge_on_slab (hcpos _) (H.event i).incoming.flow

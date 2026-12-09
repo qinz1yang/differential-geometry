@@ -203,7 +203,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [SigmaCompactSpace M] in
 theorem inner_comparison_of_curvature
     (L : ℝ → SmoothRiemannianMetric ThreeModel M) {θ K : ℝ} (hθ : 0 ≤ θ) (hK : 0 ≤ K)
-    (hS : IsSolutionOn (flowOn L θ hθ))
+    (hS : IsSolutionOn (flowOn L) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
     (hcurv : ∀ s ∈ Icc (-θ) 0, ∀ x : M, curvDerivNormSq 0 (L s) x ≤ K ^ 2)
     (s : ℝ) (hs : s ∈ Icc (-θ) 0) (x : M) (v : TangentSpace ThreeModel x) :
     (L 0).inner x v v ≤ Real.exp (18 * K * θ) * (L s).inner x v v := by
@@ -211,7 +211,7 @@ theorem inner_comparison_of_curvature
       (metricRm04At (L r) x) ≤ K ^ 2 := by
     intro r hr
     simpa only [FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At] using hcurv r hr x
-  have h := (metric_inner_exp_bounds_of_curvature_bound (flowOn L θ hθ) hS
+  have h := (metric_inner_exp_bounds_of_curvature_bound (flowOn L) hS
     (fun _ h => h) (fun _ h => h) x hRm ⟨by linarith, le_rfl⟩ hs v).2
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp
   simp only [hdim, Real.sqrt_sq hK] at h
@@ -226,8 +226,8 @@ theorem eventually_defect_lt_of_realized_limit
     (g : ℝ → SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel M)
     {θ K : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hK : 0 ≤ K)
-    (hS : IsSolutionOn (flowOn g θ hθ.le))
-    (hLS : ∀ n, IsSolutionOn (flowOn (L n) θ hθ.le))
+    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
+    (hLS : ∀ n, IsSolutionOn (flowOn (L n)) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
     (hcurv : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ x : M, curvDerivNormSq 0 (L n s) x ≤ K ^ 2)
     (hconv : ∀ A : Set M, IsCompact A → ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -323,7 +323,7 @@ theorem exists_center_defect_lt_of_survivors
     (h : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel (W n))
     (hW : ∀ n, (W n : Set (S.slices n).stage.Carrier) =
       riemannianBallOf (S.slices n).normalizedMetric (S.point n) (2 * b))
-    (hsol : ∀ n, IsSolutionOn (flowOn (h n) θ hθ.le))
+    (hsol : ∀ n, IsSolutionOn (flowOn (h n)) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
     (hzero : ∀ n, h n 0 = (S.slices n).normalizedMetric.restrictOpen (W n))
     (hcurv : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ x : W n, curvDerivNormSq 0 (h n s) x ≤ K ^ 2)
     (hreal : ∀ n, ∀ s ∈ Icc (-θ) 0, ∃ (X : OrientedThreeStage.{u}) (m : X.Metric)
@@ -383,7 +383,7 @@ theorem exists_center_defect_lt_of_survivors
       (by linarith only [hrb', hb]) x hx
   have hlimit :=
     exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound X
-      (fun n => flowOn (h n) θ hθ.le) hsol hconn
+      (fun n => flowOn (h n)) hsol hconn
       (R := b) (r := r) (a := r) (κ := κ) (K := K)
       hr.le hr (by linarith only [hrb', hb]) hκ hK hrK (neg_neg_of_pos hθ)
       (fun _ hs => hs) (fun _ hs => hs) (fun _ => rfl) hcompact
@@ -408,7 +408,7 @@ theorem exists_center_defect_lt_of_survivors
     exact Subtype.ext ((Φ n).injOn (hsource n (subset_closure x.property))
       (hsource n (subset_closure y.property)) hxy)
   have hpull (n : ℕ) (s : ℝ) :
-      (L n).base.metric s = localPullMetric (h (φ n) s) (f n) (hf n) := by
+      (L n).metric s = localPullMetric (h (φ n) s) (f n) (hf n) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have hd (v : TangentSpace ThreeModel x) :
@@ -425,16 +425,16 @@ theorem exists_center_defect_lt_of_survivors
   have hsub : Icc (-(θ / 2)) 0 ⊆ Icc (-θ) 0 :=
     fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩
   simp only [add_zero, neg_div] at hgsol hconv
-  have hgsol' : IsSolutionOn (flowOn g (θ / 2) hhalf.le) := by
+  have hgsol' : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr hhalf.le)) := by
     exact isSolutionOn_timeRestrict hgsol
       (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
       (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
-  have hLS' : ∀ n, IsSolutionOn (flowOn (fun s => (L (ρ n)).base.metric s) (θ / 2) hhalf.le) := by
+  have hLS' : ∀ n, IsSolutionOn (flowOn (fun s => (L (ρ n)).metric s)) (RealTimeInterval.closed (-(θ / 2)) 0 (neg_nonpos.mpr hhalf.le)) := by
     intro n
     exact isSolutionOn_timeRestrict (hLS (ρ n)) hsub
       (fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩)
   have hcurv' : ∀ n, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : V,
-      curvDerivNormSq 0 ((L (ρ n)).base.metric s) x ≤ K ^ 2 := by
+      curvDerivNormSq 0 ((L (ρ n)).metric s) x ≤ K ^ 2 := by
     intro n s hs x
     rw [hpull, curvDerivNormSq_localPullMetric]
     exact hcurv (φ (ρ n)) s (hsub hs) _
@@ -442,7 +442,7 @@ theorem exists_center_defect_lt_of_survivors
       ∃ (Y : OrientedThreeStage.{u}) (m : Y.Metric)
         (k : V → Y.Carrier) (hk : IsLocalDiffeomorph ThreeModel ThreeModel ∞ k),
         Function.Injective k ∧
-        (L (ρ n)).base.metric s = scaleMetric (S.slices (φ (ρ n))).time⁻¹
+        (L (ρ n)).metric s = scaleMetric (S.slices (φ (ρ n))).time⁻¹
           (inv_pos.mpr (S.slices (φ (ρ n))).positive) (localPullMetric m k hk) ∧
         (∀ x : Y.Carrier, -3 / (2 * ((S.slices (φ (ρ n))).time * (1 + s) + Hp.scalarShift)) ≤
           metricScalarAt m x) ∧
@@ -455,9 +455,9 @@ theorem exists_center_defect_lt_of_survivors
     refine ⟨Y, m, k ∘ f (ρ n), isLocalDiffeomorph_comp hk (hf (ρ n)),
       hinj.comp (hfinj (ρ n)), ?_, hlow, hdef⟩
     rw [hpull, hm, localPullMetric_scaleMetric, localPullMetric_comp]
-  have hev : ∀ᶠ n in atTop, sSup (defectSet ((L (ρ n)).base.metric 0) ⟨q, hq⟩) < ε :=
+  have hev : ∀ᶠ n in atTop, sSup (defectSet ((L (ρ n)).metric 0) ⟨q, hq⟩) < ε :=
     eventually_defect_lt_of_realized_limit Hp g
-    (fun n s => (L (ρ n)).base.metric s) hhalf
+    (fun n s => (L (ρ n)).metric s) hhalf
     (by linarith only [hθ1, hθ]) hK.le hgsol' hLS' hcurv'
     (fun A hA ε hε => by simpa only [hgzero] using hconv A hA 2 ε hε)
     (fun n => (S.slices (φ (ρ n))).time) (fun n => (S.slices (φ (ρ n))).positive)

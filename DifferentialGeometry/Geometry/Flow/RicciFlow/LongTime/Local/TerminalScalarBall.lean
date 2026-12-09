@@ -24,9 +24,9 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     (hgradient : ∀ x ∈ U, ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x →
       ∀ v : TangentSpace ThreeModel x,
         |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
-          Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.base.metric t).inner x v v))
+          Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen)
-    (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.base.metric t) x.val
+    (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.metric t) x.val
       (2 * (localPropagationRadius C / Real.sqrt (2 * Q))) ⊆ U)
     (hx : metricScalarAt L.metric x ≤ Q)
     (y : G.terminalRegularOpen)
@@ -53,12 +53,12 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
       (v : TangentSpace ThreeModel w) :
       |scalarDifferential G.flow t w v| ≤
         2 * C * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
-          Real.sqrt ((G.flow.base.metric t).inner w v v) := by
+          Real.sqrt ((G.flow.metric t).inner w v v) := by
     have hhigh : q < G.flow.scalar t w := by linarith
     have : 0 ≤ G.flow.scalar t w := by linarith
     have := hgradient w hwU t ht hct.1.le hhigh v
     have : 0 ≤ (C : ℝ) * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
-        Real.sqrt ((G.flow.base.metric t).inner w v v) := by positivity
+        Real.sqrt ((G.flow.metric t).inner w v v) := by positivity
     nlinarith
   have hQsqrt : 0 < Real.sqrt (2 * Q) := Real.sqrt_pos.2 htwoQ
   have hsmall : (C : ℝ) *
@@ -78,13 +78,13 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
         |(NormedSpace.fromTangentSpace (G.flow.scalar t w))
           (mfderiv ThreeModel (modelWithCornersSelf ℝ ℝ) (G.flow.scalar t) w v)| ≤
           2 * (C : ℝ) * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
-            Real.sqrt ((G.flow.base.metric t).inner w v v) := by
+            Real.sqrt ((G.flow.metric t).inner w v v) := by
     intro w hwU hw v
     change |DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.scalarDifferential
       G.flow t w v| ≤ _
     exact hgrad w hwU hw v
   have hh := DifferentialGeometry.Geometry.Metric.le_on_ball_of_gradient_bound_on_open
-    (I := ThreeModel) (M := P.Carrier) (g := G.flow.base.metric t) (f := G.flow.scalar t)
+    (I := ThreeModel) (M := P.Carrier) (g := G.flow.metric t) (f := G.flow.scalar t)
     (scalarSmoothOfSolution G.flow t) C.coe_nonneg htwoQ hrad hsmall U hUt hgrad'
     hb.le hd.le
   change G.flow.scalar t y.val ≤ 6 * Q
@@ -97,9 +97,9 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_local
     (hgradient : ∀ x ∈ U, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       ∀ v : TangentSpace ThreeModel x,
         |scalarDifferential G.flow t x v| ≤ C * G.flow.scalar t x *
-          Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.base.metric t).inner x v v))
+          Real.sqrt (G.flow.scalar t x) * Real.sqrt ((G.flow.metric t).inner x v v))
     (x : G.terminalRegularOpen)
-    (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.base.metric t) x.val
+    (hU : ∀ᶠ t in 𝓝[<] s, riemannianBallOf (G.flow.metric t) x.val
       (2 * (localPropagationRadius C / Real.sqrt (2 * Q))) ⊆ U)
     (hx : metricScalarAt L.metric x ≤ Q)
     (y : G.terminalRegularOpen)

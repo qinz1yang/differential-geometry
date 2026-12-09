@@ -22,13 +22,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedCurve_eqOn_of_minimal
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →
       lRegularizedAction S T η 0 b ≤ lRegularizedAction S T δ 0 b) :
-    ∃ Z : TangentSpace I (η 0), b ∈ lRegularizedDomain S T (η 0) Z ∧
-      EqOn (lRegularizedCurve S T (η 0) Z) η (Icc 0 b) := by
+    ∃ Z : TangentSpace I (η 0), b ∈ lRegularizedDomain S D T (η 0) Z ∧
+      EqOn (lRegularizedCurve S D T (η 0) Z) η (Icc 0 b) := by
   let : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
   let K := η '' Icc 0 b
   have hK : IsCompact K := isCompact_Icc.image hη.continuous
@@ -48,7 +48,7 @@ theorem exists_lRegularizedCurve_eqOn_of_minimal
       simp only [Z]
       exact (smul_inv_smul₀ (by norm_num : (2 : ℝ) ≠ 0) _).symm
     exact hh.trans (Nat.cast_smul_eq_nsmul ℝ 2 Z)
-  have hcurve : IsLRegularizedCurveOn S T α (Ioo (-e) (b + e)) (η 0) Z := by
+  have hcurve : IsLRegularizedCurveOn S D T α (Ioo (-e) (b + e)) (η 0) Z := by
     refine ⟨hα0, hvel, ?_⟩
     simpa only [IsLRegularizedGeodesicOn, zero_sub] using hαsol
   have h0 : (0 : ℝ) ∈ Ioo (-e) (b + e) := by constructor <;> linarith
@@ -59,24 +59,24 @@ theorem exists_lRegularizedCurve_eqOn_of_minimal
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lMinimizingVector_of_minimal
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hreg : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular)
     (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →
       lRegularizedAction S T η 0 b ≤ lRegularizedAction S T δ 0 b) :
-    ∃ Z : TangentSpace I (η 0), (Z, b ^ 2) ∈ lMinDomain S T (η 0) ∧
-      lExp S T (η 0) Z (b ^ 2) = η b ∧
-      EqOn (lRegularizedCurve S T (η 0) Z) η (Icc 0 b) ∧
-      lRegularizedAction S T (lRegularizedCurve S T (η 0) Z) 0 b = lRegularizedAction S T η 0 b := by
+    ∃ Z : TangentSpace I (η 0), (Z, b ^ 2) ∈ lMinDomain S D T (η 0) ∧
+      lExp S D T (η 0) Z (b ^ 2) = η b ∧
+      EqOn (lRegularizedCurve S D T (η 0) Z) η (Icc 0 b) ∧
+      lRegularizedAction S T (lRegularizedCurve S D T (η 0) Z) 0 b = lRegularizedAction S T η 0 b := by
   let : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
   obtain ⟨Z, hbDom, heq⟩ := exists_lRegularizedCurve_eqOn_of_minimal S hS T hb hreg η hη hmin
   have hsqrt : Real.sqrt (b ^ 2) = b := Real.sqrt_sq hb.le
-  have hdom : (Z, b ^ 2) ∈ lExpPosDom S T (η 0) := by
+  have hdom : (Z, b ^ 2) ∈ lExpPosDom S D T (η 0) := by
     apply (mem_lExpPosDom S T (η 0) Z (b ^ 2)).mpr
     exact ⟨sq_pos_of_pos hb, sq_nonneg b, hsqrt.symm ▸ hbDom⟩
-  have hExp : lExp S T (η 0) Z (b ^ 2) = η b := by
+  have hExp : lExp S D T (η 0) Z (b ^ 2) = η b := by
     simpa only [lExp, hsqrt] using heq ⟨hb.le, le_rfl⟩
-  have hact : lRegularizedAction S T (lRegularizedCurve S T (η 0) Z) 0 b = lRegularizedAction S T η 0 b := by
+  have hact : lRegularizedAction S T (lRegularizedCurve S D T (η 0) Z) 0 b = lRegularizedAction S T η 0 b := by
     apply lRegularizedAction_congr
     intro s hs
     rw [uIoo_of_le hb.le] at hs
@@ -89,9 +89,9 @@ theorem exists_lMinimizingVector_of_minimal
       rintro c ⟨δ, hδ, hzero, hend, rfl⟩
       exact hmin δ hδ hzero hend
     exact le_antisymm (csInf_le ⟨_, hlow⟩ hmem) (le_csInf ⟨_, hmem⟩ hlow)
-  have hlength : lLength S T (fun r : ℝ => lExp S T (η 0) Z r) 0 (b ^ 2) =
-      lCost S T (η 0) (lExp S T (η 0) Z (b ^ 2)) (b ^ 2) := by
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T (η 0) Z)) 0 (b ^ 2) = _
+  have hlength : lLength S T (fun r : ℝ => lExp S D T (η 0) Z r) 0 (b ^ 2) =
+      lCost S T (η 0) (lExp S D T (η 0) Z (b ^ 2)) (b ^ 2) := by
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T (η 0) Z)) 0 (b ^ 2) = _
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T _ _ (sq_nonneg b),
       hsqrt, hact, hExp, lCost_eq_regularity S T _ _ _ (sq_nonneg b), hsqrt, hcost]
   exact ⟨Z, ⟨hdom, hlength⟩, hExp, heq, hact⟩

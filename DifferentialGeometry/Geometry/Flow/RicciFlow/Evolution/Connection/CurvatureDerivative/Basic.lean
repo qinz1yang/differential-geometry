@@ -30,28 +30,28 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem rm13Deriv_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
-    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S
+    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S D
       (coordInv (I := I) S x₀) gInvDt (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀))
     (hSmooth : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
-        (fun p : Real × M => (S.family.metric p.1).inner p.2
+        (fun p : Real × M => (S.metric p.1).inner p.2
           (coordinateFrameAt (I := I) x₀ a p.2) (coordinateFrameAt (I := I) x₀ b p.2)) (t, x))
     (hFdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.carrier ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S.family.metric s).inner y
+        (fun y : M => (S.metric s).inner y
           (coordinateFrameAt (I := I) x₀ a y) (coordinateFrameAt (I := I) x₀ b y)) x)
     (hFtdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t y a b) x)
-    (hmix : ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S
+    (hmix : ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
       (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
       (christoffelEvolutionRHSInFrame (M := M) (coordInv (I := I) S x₀)
@@ -62,15 +62,15 @@ theorem rm13Deriv_of_solution
     HasDerivWithinAt
       (fun s : Real =>
         DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt (I := I)
-          (S.family.connection s) x₀ i k j m)
+          (S.connection s) x₀ i k j m)
       (christoffelVariationCovDerivCoordAt (I := I)
-          (S.family.connection (t : Real))
+          (S.connection (t : Real))
           (christoffelEvolutionRHSInFrame (M := M) (coordInv (I := I) S x₀)
             (fun t x d a b => ricciCovDerivCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t
               x d a b))
           (t : Real) x₀ i m k j -
         christoffelVariationCovDerivCoordAt (I := I)
-          (S.family.connection (t : Real))
+          (S.connection (t : Real))
           (christoffelEvolutionRHSInFrame (M := M) (coordInv (I := I) S x₀)
             (fun t x d a b => ricciCovDerivCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t
               x d a b))

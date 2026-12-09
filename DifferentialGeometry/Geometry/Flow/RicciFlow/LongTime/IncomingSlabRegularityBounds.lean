@@ -216,7 +216,7 @@ theorem ObservedHistory.hderSelG_of_selection_sameSlab_Cg
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
@@ -333,7 +333,7 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (j n).castSucc) (t n),
       t n - B / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) ≤ v →
@@ -345,7 +345,7 @@ theorem ObservedHistory.hgradG_of_selection_sameSlab_Cg
           (C2'.toNNReal : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x *
             Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar v x) *
             Real.sqrt
-              ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
+              ((((K n).toHistory.event (j n)).incoming.flow.metric v).inner x w w) := by
   intro Rad B
   filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
@@ -501,7 +501,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
       K.time j.castSucc < τ →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) yG Rad,
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) yG Rad,
       (t - τ) * max qg ((K.toHistory.event j).incoming.flow.scalar t z) ≤ cg →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -575,7 +575,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (j n).castSucc).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
             (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)
               (yG n))),
         (t n - T) * max (Cg * R n) (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z) ≤
@@ -594,9 +594,9 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
   have hsingle := (K n).tested_kappaG_window_sameStage (j n) (hjt n) (htj n) (σ n) (hσ n)
     (y n) (yG n) (hyG n) (Rad := max Rad 1 / Real.sqrt (R n)) (θ := max B 1 / R n)
     (qg := Cg * R n) (cg := 1 / (2 * max (Ctime' : ℝ) 1)) hκ.le hn
-  have hU : ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+  have hU : ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
       (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
-      z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
         (max Rad 1 / Real.sqrt (R n)) := by
     intro z hz
     rw [← hRn n] at hz
@@ -608,7 +608,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
     linarith
   have hbridge := (K n).tested_noncollapse_eventPrefix (j n) (a := T) (t := t n)
     (ρ := ρnc n)
-    {z | z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+    {z | z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
         (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)))
       ∧ (t n - T) * max (Cg * R n) (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z) ≤
         1 / (2 * max (Ctime' : ℝ) 1)}
@@ -688,7 +688,7 @@ theorem ObservedHistory.hnc_window_of_freshG {K : ℕ → RetainedCoreHistory.{u
         let tm : Icc (0 : ℝ) Bh.horizon :=
           ⟨T, ((K n).prefixAt (j n).castSucc).horizon_nonneg.trans
             ((K n).prefixAt_time_last _ ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
             (yG n) (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n)
               (yG n))),
         (t n - T) * max (Cg * R n) (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z) ≤

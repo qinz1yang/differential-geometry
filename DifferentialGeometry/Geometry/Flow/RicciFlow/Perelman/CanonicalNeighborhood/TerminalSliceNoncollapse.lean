@@ -62,13 +62,13 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     linarith only [hr2le]
   have hQpos : 0 < Q := by linarith only [hQ1]
   have hzB : z ∈ B.set := by
-    change riemannianEDistOf ((X.term i).S.base.metric time) B.center B.center <
+    change riemannianEDistOf ((X.term i).S.metric time) B.center B.center <
       ENNReal.ofReal B.radius
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hrmz := hB z hzB
-  have hnnz := normSq0S_nonneg ((X.term i).S.base.metric time) z 4
-    ((X.term i).S.base.rm04 time z)
+  have hnnz := normSq0S_nonneg ((X.term i).S.metric time) z 4
+    ((X.term i).S.rm04 time z)
   have hρ : FlowMetricBall.rmNormSq (X.term i).S time z ≤ (1 / r ^ 2) ^ 2 := by
     have e : (1 / r ^ 2) ^ 2 = 1 / r ^ 4 := by ring
     rw [e, le_div_iff₀ (by positivity)]
@@ -76,7 +76,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   have hsqrtz : Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S time z) ≤ 1 / r ^ 2 :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hρ⟩
   have hscalarz : |(X.term i).S.scalar 0 z| ≤ 2 * Q := by
-    have habs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric time) z
+    have habs := scalar_abs_le_rm (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric time) z
     have hdimx : Module.finrank ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel z) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
@@ -110,7 +110,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     intro s hs
     rw [htime] at hs
     exact ⟨by linarith only [hs.1, hB'sq], hs.2⟩
-  have hball : B'.set ⊆ riemannianClosedBallOf ((X.term i).S.base.metric 0) z
+  have hball : B'.set ⊆ riemannianClosedBallOf ((X.term i).S.metric 0) z
       (c / Real.sqrt (3 * Q)) := by
     intro x hx
     have hsq : Real.sqrt (3 * Q) ≤ 14 / r := by
@@ -121,13 +121,13 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
       calc c / 14 * r = c / (14 / r) := by field_simp
         _ ≤ c / Real.sqrt (3 * Q) :=
           div_le_div_of_nonneg_left hc.le (Real.sqrt_pos.mpr (by positivity)) hsq
-    change riemannianEDistOf ((X.term i).S.base.metric time) B'.center x <
+    change riemannianEDistOf ((X.term i).S.metric time) B'.center x <
       ENNReal.ofReal B'.radius at hx
     rw [hcenter, htime] at hx
     exact hx.le.trans (ENNReal.ofReal_le_ofReal (hB'r.trans hle))
   refine ⟨fun s hs => hwin (hwindow hs), fun s hs x hx => ?_⟩
   have hbound := (hcurv x s (hwindow hs) (hball hx)).2
-  have hnn := normSq0S_nonneg ((X.term i).S.base.metric s) x 4 ((X.term i).S.base.rm04 s x)
+  have hnn := normSq0S_nonneg ((X.term i).S.metric s) x 4 ((X.term i).S.rm04 s x)
   have hrm : FlowMetricBall.rmNormSq (X.term i).S s x ≤ (A * Q) ^ 2 := by
     have h := (Real.sqrt_le_left (by positivity)).mp hbound
     simpa only [hA, mul_assoc] using h
@@ -159,17 +159,17 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 open _root_.MeasureTheory in
 theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {kappa rho : ℝ} (h : ParabolicallyKappaNoncollapsedBelowScale S kappa rho)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {kappa rho : ℝ} (h : ParabolicallyKappaNoncollapsedBelowScale S D kappa rho)
     (U : TopologicalSpace.Opens M) (hU : IsClosed (U : Set M)) [SigmaCompactSpace U] :
-    ParabolicallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) kappa rho := by
+    ParabolicallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) D kappa rho := by
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩
   refine ⟨h.1, ?_⟩
   intro t B hr hRm
   let B' : FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
   have hset : B'.set = (Subtype.val : U → M) '' B.set :=
-    riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.base.metric t) U hU B.center B.radius
+    riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.metric t) U hU B.center B.radius
   have hpre : B.set = (Subtype.val : U → M) ⁻¹' B'.set := by
     rw [hset, preimage_image_eq _ Subtype.val_injective]
   have hsubset : B'.set ⊆ U := by
@@ -179,15 +179,15 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
   have hnorm : ∀ (s : ℝ) (x : U), FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) s x =
       FlowMetricBall.rmNormSq S s x.val := by
     intro s x
-    have hsec : metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := U) ((S.base.metric s).restrictOpen U) x =
-        metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.base.metric s) x.val := by
+    have hsec : metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := U) ((S.metric s).restrictOpen U) x =
+        metricRm04 (I := Topology.Manifold.ThreeSpaceModel) (M := M) (S.metric s) x.val := by
       ext slots
-      have heq := metricRm04_restrictOpen_eval (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric s) U x slots
+      have heq := metricRm04_restrictOpen_eval (I := Topology.Manifold.ThreeSpaceModel) (S.metric s) U x slots
       simp only [mfderiv_subtype_val_apply] at heq
       exact heq
-    change normSq0S ((S.base.metric s).restrictOpen U) x 4
-        (metricRm04 ((S.base.metric s).restrictOpen U) x) =
-      normSq0S (S.base.metric s) x.val 4 (metricRm04 (S.base.metric s) x.val)
+    change normSq0S ((S.metric s).restrictOpen U) x 4
+        (metricRm04 ((S.metric s).restrictOpen U) x) =
+      normSq0S (S.metric s) x.val 4 (metricRm04 (S.metric s) x.val)
     rw [normSq0S_restrictOpen_apply, hsec]
   have hRm' : B'.IsParabolicallyRmControlled := by
     refine ⟨hRm.1, fun s hs y hy => ?_⟩
@@ -198,17 +198,17 @@ theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed
   have hvol : B.volume = B'.volume := by
     have hmeas : MeasurableSet B'.set := by
       have hd : Continuous (fun y : M ↦
-          riemannianEDistOf (S.base.metric t) B'.center y) := by
+          riemannianEDistOf (S.metric t) B'.center y) := by
         simpa only [riemannianEDistOf] using
-          Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t) B'.center
+          Geometry.Riemannian.continuous_riemannianEDist (S.metric t) B'.center
       exact (isOpen_lt hd continuous_const).measurableSet
     change DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := U)
-        ((S.base.metric t).restrictOpen U) B.set =
+        ((S.metric t).restrictOpen U) B.set =
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-        (S.base.metric t) B'.set
+        (S.metric t) B'.set
     rw [hpre]
     exact Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-      (S.base.metric t) U hmeas hsubset
+      (S.metric t) U hmeas hsubset
   have hnc := h.2 t B' hr hRm'
   exact ⟨hnc.1, hvol ▸ hnc.2⟩
 
@@ -299,7 +299,7 @@ theorem NormalizedSequence.TerminalSliceNoncollapsed.eventually_metricNoncollaps
   rw [ENNReal.ofReal_mul' (pow_nonneg hrpos.le 3), ENNReal.ofReal_pow hrpos.le]
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   simp only [hdim, B, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-    volumeMeasureOn_eq_metric, SolutionOn.family_metric, PointedFlowData.atTime,
+    volumeMeasureOn_eq_metric, PointedFlowData.atTime,
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol
 

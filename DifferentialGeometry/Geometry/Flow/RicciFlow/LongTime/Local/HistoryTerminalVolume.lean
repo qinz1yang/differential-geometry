@@ -57,7 +57,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
     {ρ : ℝ} (hρ : 0 < ρ) (hρr : ρ < r) :
     ∀ᶠ t in 𝓝[<] s,
       H.horizon < t ∧ t < s ∧ H.time first ≤ t - ρ ^ 2 ∧
-      riemannianBallOf (G.flow.base.metric t) p.val ρ ⊆
+      riemannianBallOf (G.flow.metric t) p.val ρ ⊆
         (fun z => (H.toHistory.backwardSurvivorIncomingFootprintMap first
           (Fin.last H.eventCount) (Fin.le_last first) G K z).val) '' U ∧
       ∀ v ∈ Icc (t - ρ ^ 2) t, ∀ z ∈ U,
@@ -95,7 +95,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
@@ -157,7 +157,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     A.toHistory.activeStage_at_horizon
   have hvolume := volume_ball_eq_of_activeStage_eq A.toHistory time (Fin.last H.eventCount)
     hactive q p.val hqp ρ
-  have hmetric : A.toHistory.stageMetric (Fin.last H.eventCount) t = G.flow.base.metric t :=
+  have hmetric : A.toHistory.stageMetric (Fin.last H.eventCount) t = G.flow.metric t :=
     A.toHistory.stageMetric_last_of_lt (h := H.time_le_horizon.trans_lt ht) t
   change ENNReal.ofReal κ * ENNReal.ofReal ρ ^ 3 ≤
     riemannianVolumeMeasure ThreeModel (A.toHistory.stageAt time).Carrier
@@ -174,30 +174,30 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     {c : ℝ} (hfirst : H.time first ≤ c) (hcs : c ≤ s)
-    (S : SolutionOn (I := ThreeModel)
+    (S : SolutionFamily (I := ThreeModel)
       (M := H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-        (Fin.le_last first) G K) (RealTimeInterval.closed c s hcs))
+        (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
       ∀ v ∈ Icc (H.time j.castSucc) (H.time j.succ),
-        S.base.metric v = ((H.toHistory.backwardSurvivorSlabMetric first (Fin.last H.eventCount)
+        S.metric v = ((H.toHistory.backwardSurvivorSlabMetric first (Fin.last H.eventCount)
           (Fin.le_last first) j hf (Fin.le_last _) v).restrictOpen
             (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount)
               (Fin.le_last first) G)).restrictOpen
                 (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
                   (Fin.le_last first) G K))
     (hlast : ∀ v ∈ Icc (H.time (Fin.last H.eventCount)) s,
-      S.base.metric v = (H.toHistory.backwardSurvivorIncomingMetric first (Fin.last H.eventCount)
+      S.metric v = (H.toHistory.backwardSurvivorIncomingMetric first (Fin.last H.eventCount)
         (Fin.le_last first) G L v).restrictOpen
           (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
             (Fin.le_last first) G K))
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier)
     (p : G.terminalRegularOpen) (hpU : p.val ∈ U)
-    (B : Perelman.FlowMetricBall S ⟨s, hcs, le_rfl⟩)
+    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric p B.radius))
     (himage : H.toHistory.backwardSurvivorIncomingFootprintMap first (Fin.last H.eventCount)
@@ -221,7 +221,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
   have hstart : c ≤ s - B.radius ^ 2 :=
     (hB.1 ⟨le_rfl, sub_le_self s (sq_nonneg B.radius)⟩).1
   apply H.terminal_volume_ball_ge_of_tested_incoming_footprint G L hinit hs first K
-    S.base.metric hslabs hlast U p hpU B.radius_pos hrσ (s - B.radius ^ 2) hcompact
+    S.metric hslabs hlast U p hpU B.radius_pos hrσ (s - B.radius ^ 2) hcompact
     (hfirst.trans hstart) le_rfl B.set himage.ge
   · intro v hv z hz
     exact hB.2 v ⟨hv.1, hv.2.le⟩ z hz
@@ -231,31 +231,31 @@ theorem RetainedCoreHistory.normalized_terminal_volume_ball_ge_of_tested_incomin
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hs : H.horizon < s)
     (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen)
     {c : ℝ} (hfirst : H.time first ≤ c) (hcs : c ≤ s)
-    (S : SolutionOn (I := ThreeModel)
+    (S : SolutionFamily (I := ThreeModel)
       (M := H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-        (Fin.le_last first) G K) (RealTimeInterval.closed c s hcs))
+        (Fin.le_last first) G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc),
       ∀ v ∈ Icc (H.time j.castSucc) (H.time j.succ),
-        S.base.metric v = ((H.toHistory.backwardSurvivorSlabMetric first (Fin.last H.eventCount)
+        S.metric v = ((H.toHistory.backwardSurvivorSlabMetric first (Fin.last H.eventCount)
           (Fin.le_last first) j hf (Fin.le_last _) v).restrictOpen
             (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount)
               (Fin.le_last first) G)).restrictOpen
                 (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
                   (Fin.le_last first) G K))
     (hlast : ∀ v ∈ Icc (H.time (Fin.last H.eventCount)) s,
-      S.base.metric v = (H.toHistory.backwardSurvivorIncomingMetric first (Fin.last H.eventCount)
+      S.metric v = (H.toHistory.backwardSurvivorIncomingMetric first (Fin.last H.eventCount)
         (Fin.le_last first) G L v).restrictOpen
           (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
             (Fin.le_last first) G K))
     (U : Set (H.stage (Fin.last H.eventCount)).Carrier)
     (x p : G.terminalRegularOpen) (hpU : p.val ∈ U)
     {Q r a R : ℝ} (hQ : 0 < Q) (hr : 0 ≤ r) (hra : r + a ≤ R)
-    (B : Perelman.FlowMetricBall S ⟨s, hcs, le_rfl⟩)
+    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled)
     (hradius : B.radius = a / Real.sqrt Q)
     (hcompact : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ L.metric) x R))

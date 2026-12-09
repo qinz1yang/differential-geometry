@@ -20,11 +20,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps C1 C2 t : ℝ} {p : M}
 
 theorem CanonicalWitness.scalar_le_on_union_region
-    (witness : CanonicalWitness S eps C1 C2 p t)
+    (witness : CanonicalWitness S D eps C1 C2 p t)
     {W V : Set M} (hV : V ⊆ W ∪ witness.domain.carrier) (hp : p ∈ W)
     {B : ℝ} (hB : ∀ x ∈ W, S.scalar t x ≤ B) :
     ∀ x ∈ V, S.scalar t x ≤ C2 * B := by
@@ -38,7 +38,7 @@ theorem CanonicalWitness.scalar_le_on_union_region
       (mul_le_mul_of_nonneg_left (hB p hp) (zero_le_one.trans hC2))
 
 theorem CanonicalWitness.scalar_le_sq_mul_at_mem_domain
-    (witness : CanonicalWitness S eps C1 C2 p t) {anchor : M}
+    (witness : CanonicalWitness S D eps C1 C2 p t) {anchor : M}
     (hanchor : anchor ∈ witness.domain.carrier) :
     ∀ x ∈ witness.domain.carrier, S.scalar t x ≤ C2 ^ 2 * S.scalar t anchor := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le witness.one_le_comparison_constant
@@ -50,7 +50,7 @@ theorem CanonicalWitness.scalar_le_sq_mul_at_mem_domain
   nlinarith
 
 theorem CanonicalWitness.scalar_le_max_on_union_region_of_anchor
-    (witness : CanonicalWitness S eps C1 C2 p t)
+    (witness : CanonicalWitness S D eps C1 C2 p t)
     {W V : Set M} (hV : V ⊆ W ∪ witness.domain.carrier)
     {anchor : M} (hanchor : anchor ∈ witness.domain.carrier)
     {B : ℝ} (hB : ∀ x ∈ W, S.scalar t x ≤ B) :
@@ -82,8 +82,7 @@ universe u v
 
 theorem admitsConstantPositiveSectionalCurvature_of_roundComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := ThreeModel) (M := M.Carrier) D}
+    {S : SolutionFamily (I := ThreeModel) (M := M.Carrier)}
     {eps : ℝ} {x : M.Carrier} {t : ℝ}
     (R : RoundComponent
       S eps x t Set.univ) :

@@ -23,13 +23,13 @@ namespace DifferentialGeometry.RicciFlow
 abbrev StandardMinimizerAction.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem ramp_action_eq_of_length {D : RealTimeInterval}
-    (Q : SolutionOn (I := 𝓡 3) (M := StandardMinimizerAction.E3) D) (hQ : IsSolutionOn Q)
+    (Q : SolutionFamily (I := 𝓡 3) (M := StandardMinimizerAction.E3)) (hQ : IsSolutionOn Q D)
     (T a b L : ℝ) (y z : StandardMinimizerAction.E3) (hL : 0 < L) (hlen : b - a = L)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     lRegularizedAction Q T
       (fun s => (extChartAt (𝓡 3) (0 : StandardMinimizerAction.E3)).symm
         ((lChartRamp y z hL.le).toFun (s - a))) a b =
-      lChartAction Q T a (0 : StandardMinimizerAction.E3) (lChartRamp y z hL.le) := by
+      lChartAction Q D T a (0 : StandardMinimizerAction.E3) (lChartRamp y z hL.le) := by
   subst L
   have hab : a < b := sub_pos.mp hL
   exact lRampAct_eq (I := 𝓡 3) Q hQ T a b (0 : StandardMinimizerAction.E3) hab
@@ -42,8 +42,8 @@ theorem standard_minimizer_action_bounds
     ∃ K : ℝ, 0 ≤ K ∧
       (∀ t ∈ Icc (0 : ℝ) T, ∀ z : StandardMinimizerAction.E3,
         normSq0S (I := 𝓡 3)
-          (S.val.toSolutionOn.base.metric t) z 4
-          (S.val.toSolutionOn.base.rm04 t z) ≤ K ^ 2) ∧
+          (S.val.toSolutionOn.metric t) z 4
+          (S.val.toSolutionOn.rm04 t z) ≤ K ^ 2) ∧
       ∀ x : StandardMinimizerAction.E3, ∀ tau : ℝ, 0 < tau → tau < T →
         ∀ R : ℝ, 0 < R →
           Icc (T - tau) T ⊆
@@ -54,11 +54,11 @@ theorem standard_minimizer_action_bounds
                 (fun s : ℝ ↦ x + (s / Real.sqrt tau) • (z - x))
                 0 (Real.sqrt tau) ≤ A) ∧
             (∀ W : TangentSpace (𝓡 3) x,
-              (W, tau) ∈ lMinDomain S.val.toSolutionOn T x →
-              lExp S.val.toSolutionOn T x W tau ∈
+              (W, tau) ∈ lMinDomain S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x →
+              lExp S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W tau ∈
                 Metric.closedBall x R →
               lRegularizedAction S.val.toSolutionOn T
-                (lRegularizedCurve S.val.toSolutionOn T x W)
+                (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W)
                 0 (Real.sqrt tau) ≤ A) := by
   classical
   let : NeZero (Module.finrank ℝ StandardMinimizerAction.E3) := ⟨by simp⟩
@@ -69,8 +69,8 @@ theorem standard_minimizer_action_bounds
     S.val.curvature_bound T hTpos.le hTlife
   have hRmClosed : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : StandardMinimizerAction.E3,
       normSq0S (I := 𝓡 3)
-        (S.val.toSolutionOn.base.metric t) z 4
-        (S.val.toSolutionOn.base.rm04 t z) ≤ K ^ 2 := by
+        (S.val.toSolutionOn.metric t) z 4
+        (S.val.toSolutionOn.rm04 t z) ≤ K ^ 2 := by
     intro t ht z
     change normSq0S (S.val.metric t) z 4
       (metricRm04 (S.val.metric t) z) ≤ K ^ 2
@@ -90,8 +90,8 @@ theorem standard_minimizer_action_bounds
           (ENNReal.ofReal_le_ofReal ht.2).trans_lt hTlife⟩
   have hRmSlab : ∀ t ∈ Icc (T - tau) T, ∀ z : StandardMinimizerAction.E3,
       normSq0S (I := 𝓡 3)
-        (S.val.toSolutionOn.base.metric t) z 4
-        (S.val.toSolutionOn.base.rm04 t z) ≤ K ^ 2 := by
+        (S.val.toSolutionOn.metric t) z 4
+        (S.val.toSolutionOn.rm04 t z) ≤ K ^ 2 := by
     intro t ht z
     exact hRmClosed t ⟨(hleft.trans_le ht.1).le, ht.2⟩ z
   have hregSq : Icc (T - b ^ 2) T ⊆
@@ -99,8 +99,8 @@ theorem standard_minimizer_action_bounds
     simpa only [hb2] using hreg
   have hRmSq : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : StandardMinimizerAction.E3,
       normSq0S (I := 𝓡 3)
-        (S.val.toSolutionOn.base.metric t) z 4
-        (S.val.toSolutionOn.base.rm04 t z) ≤ K ^ 2 := by
+        (S.val.toSolutionOn.metric t) z 4
+        (S.val.toSolutionOn.rm04 t z) ≤ K ^ 2 := by
     simpa only [hb2] using hRmSlab
   have hclock : ∀ s ∈ Icc (0 : ℝ) b,
       T - s ^ 2 ∈
@@ -144,13 +144,13 @@ theorem standard_minimizer_action_bounds
     abel
   have hactRamp (z : StandardMinimizerAction.E3) :
       lRegularizedAction S.val.toSolutionOn T (alpha z) 0 b =
-        lChartAction S.val.toSolutionOn T 0 (0 : StandardMinimizerAction.E3)
+        lChartAction S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T 0 (0 : StandardMinimizerAction.E3)
           (lChartRamp x z hb.le) := by
     have hramp :
         lRegularizedAction S.val.toSolutionOn T
           (fun s : ℝ ↦ (extChartAt (𝓡 3) (0 : StandardMinimizerAction.E3)).symm
             ((lChartRamp x z hb.le).toFun s)) 0 b =
-          lChartAction S.val.toSolutionOn T 0 (0 : StandardMinimizerAction.E3)
+          lChartAction S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T 0 (0 : StandardMinimizerAction.E3)
             (lChartRamp x z hb.le) := by
       simpa only [sub_zero] using
         ramp_action_eq_of_length S.val.toSolutionOn S.val.isSolutionOn
@@ -180,7 +180,7 @@ theorem standard_minimizer_action_bounds
       (sq_le_sq₀ (norm_nonneg _) hR.le).mpr hn
     calc
       lRegularizedAction S.val.toSolutionOn T (alpha z) 0 b =
-          lChartAction S.val.toSolutionOn T 0 (0 : StandardMinimizerAction.E3)
+          lChartAction S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T 0 (0 : StandardMinimizerAction.E3)
             (lChartRamp x z hb.le) := hactRamp z
       _ ≤ (Cg / 2) * (‖z - x‖ ^ 2 / b) + Cs * b :=
         hrampBound (a := 0) (L := b) (y := x) (z := z) hb
@@ -197,23 +197,23 @@ theorem standard_minimizer_action_bounds
     lRegularizedCosts_bdd_rm S.val.toSolutionOn S.val.isSolutionOn
       (K ^ 2) T 0 b le_rfl hb.le hregSq hRmSq x z
   have hAnyAct (W : TangentSpace (𝓡 3) x)
-      (hWmin : (W, tau) ∈ lMinDomain S.val.toSolutionOn T x)
-      (hEndBall : lExp S.val.toSolutionOn T x W tau ∈
+      (hWmin : (W, tau) ∈ lMinDomain S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x)
+      (hEndBall : lExp S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W tau ∈
         Metric.closedBall x R) :
       lRegularizedAction S.val.toSolutionOn T
-        (lRegularizedCurve S.val.toSolutionOn T x W) 0 b ≤ A := by
-    let z : StandardMinimizerAction.E3 := lExp S.val.toSolutionOn T x W tau
+        (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W) 0 b ≤ A := by
+    let z : StandardMinimizerAction.E3 := lExp S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W tau
     calc
       lRegularizedAction S.val.toSolutionOn T
-          (lRegularizedCurve S.val.toSolutionOn T x W) 0 b =
+          (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W) 0 b =
           lLength S.val.toSolutionOn T
-            (fun r : ℝ ↦ lExp S.val.toSolutionOn T x W r) 0 tau := by
+            (fun r : ℝ ↦ lExp S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W r) 0 tau := by
         change lRegularizedAction S.val.toSolutionOn T
-            (lRegularizedCurve S.val.toSolutionOn T x W) 0 (Real.sqrt tau) =
+            (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W) 0 (Real.sqrt tau) =
           lLength S.val.toSolutionOn T
-            (squareRootReparametrization (lRegularizedCurve S.val.toSolutionOn T x W)) 0 tau
+            (squareRootReparametrization (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W)) 0 tau
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := 𝓡 3) S.val.toSolutionOn T
-          (lRegularizedCurve S.val.toSolutionOn T x W) tau htau.le).symm
+          (lRegularizedCurve S.val.toSolutionOn (lifetimeInterval S.val.lifetime S.val.lifetime_pos) T x W) tau htau.le).symm
       _ = lCost S.val.toSolutionOn T x z tau :=
         ((mem_lMinDomain S.val.toSolutionOn T x W tau).mp hWmin).2
       _ = lRegularizedCostC1 S.val.toSolutionOn T 0 b x z :=

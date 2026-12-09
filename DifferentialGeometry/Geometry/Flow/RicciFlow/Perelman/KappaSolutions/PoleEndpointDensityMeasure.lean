@@ -32,7 +32,7 @@ theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
       0 p (1 - t) =
       Measure.withDensity
         (riemannianVolumeMeasure (I := I) (M := F.M)
-          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric t))
+          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric t))
         (fun y => ENNReal.ofReal (redDensity
           ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S
           0 p y (1 - t))) := by

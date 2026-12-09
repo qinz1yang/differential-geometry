@@ -32,12 +32,12 @@ variable [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
   {x : M} {t kappa : ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem witnessSourceBallCapture_on_window
-    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S x t)
+    (W : KappaModelWitness.{u, uE, uH} (I := I) (1 / 4) kappa S D x t)
     {s : ℝ} (hs : s ∈ Set.Icc (-(4 : ℝ)) 0) :
     IsCompact (riemannianClosedBallOf (I := I) (witnessGhat (I := I) W s) x 1) ∧
       riemannianClosedBallOf (I := I) (witnessGhat (I := I) W s) x 1 ⊆
@@ -50,7 +50,7 @@ theorem witnessSourceBallCapture_on_window
   let : SigmaCompactSpace W.model.M := W.model.sigmaCompact
   let : T2Space W.model.M := W.model.t2
   let : T2Space (TangentBundle I W.model.M) := W.model.t2TangentBundle
-  let B := riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint 2
+  let B := riemannianClosedBallOf (I := I) (W.model.S.metric 0) W.model.basepoint 2
   have hBcompact : IsCompact B := by
     apply RiemannianMetricComplete.closedEBall_isCompact
     refine ⟨?_⟩
@@ -58,19 +58,19 @@ theorem witnessSourceBallCapture_on_window
       exact MetricComplete.complete (I := I) (W.model.atTime (I := I) 0)
         (W.model_ancient.complete 0 (by simp))
   have hBsource : B ⊆ W.embedding.source :=
-    (riemannianClosedBallOf_mono (I := I) (W.model.S.base.metric 0) W.model.basepoint
+    (riemannianClosedBallOf_mono (I := I) (W.model.S.metric 0) W.model.basepoint
       (by rw [modelRadius_quarter]; norm_num : (2 : ℝ) ≤ modelRadius (1 / 4) + 1)).trans
       W.comparison.buffered_ball_subset
   have hcapture : riemannianClosedBallOf (I := I) (witnessGhat (I := I) W s)
       (W.embedding W.model.basepoint) 1 ⊆ (W.embedding : W.model.M → M) '' B := by
-    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
+    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.metric 0)
       (witnessGhat (I := I) W s) W.embedding W.model.basepoint
       (L := (3 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num) hBcompact hBsource
     intro y hy v
     have htime := ancientModel_metric_zero_le W.model W.model_ancient hs.2 y v
     have hswin : s ∈ Set.Icc (-(modelDepth (1 / 4))) (0 : ℝ) := by
       simpa only [modelDepth, one_div, inv_inv] using hs
-    have hywin : y ∈ riemannianClosedBallOf (I := I) (W.model.S.base.metric 0)
+    have hywin : y ∈ riemannianClosedBallOf (I := I) (W.model.S.metric 0)
         W.model.basepoint (modelRadius (1 / 4)) := by
       simpa only [modelRadius_quarter] using hy
     have hlower := (W.comparison.metric_equivalence s hswin y hywin v).1
@@ -79,15 +79,15 @@ theorem witnessSourceBallCapture_on_window
       at hlower
     have hnonneg := HasCurvDerivBound.inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
       (W.embedding y) (mfderiv I I (W.embedding : W.model.M → M) y v)
-    change (1 - (1 / 4 : ℝ)) * (W.model.S.base.metric s).inner y v v ≤
+    change (1 - (1 / 4 : ℝ)) * (W.model.S.metric s).inner y v v ≤
       (witnessGhat (I := I) W s).inner (W.embedding y)
         (mfderiv I I (W.embedding : W.model.M → M) y v)
         (mfderiv I I (W.embedding : W.model.M → M) y v) at hlower
     nlinarith
   rw [W.comparison.base_map] at hcapture
   have hmodelBall : B = witnessModelBall (I := I) W := by
-    change riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint 2 =
-      riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint
+    change riemannianClosedBallOf (I := I) (W.model.S.metric 0) W.model.basepoint 2 =
+      riemannianClosedBallOf (I := I) (W.model.S.metric 0) W.model.basepoint
         (modelRadius (1 / 4))
     rw [modelRadius_quarter]
   have himageCompact : IsCompact ((W.embedding : W.model.M → M) '' B) :=

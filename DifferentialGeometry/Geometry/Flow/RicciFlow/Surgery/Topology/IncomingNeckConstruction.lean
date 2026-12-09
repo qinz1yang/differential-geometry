@@ -62,7 +62,7 @@ theorem eventually_nonempty_incomingBackwardNeck
     (x : (H.event i).incoming.terminalRegularOpen)
     (hx : 0 < metricScalarAt (H.event i).terminal.metric x)
     {eps δ : ℝ} (hδ : δ < 1 / 4) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (nk : ∀ n, StrongNeck (H.event i).incoming.flow eps x.1 (τ n))
+    (nk : ∀ n, StrongNeck (H.event i).incoming.flow (RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps x.1 (τ n))
     (N : ℕ → NormalizedNeck (H.event i).terminal.metric δ k)
     (hcenter : ∀ n, (N n).center = x) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ n, ∀ z : neckBuffer δ, ((N n).chart z).1 = (nk n).map z.1)
@@ -194,7 +194,7 @@ private theorem localPullMetric_scale_backwardSurvivorSlabMetric_inner
         (H.backwardSurvivorFootprintInterior first i hle K))
     (x : M) (v w : TangentSpace I x) :
     (localPullMetric (scaleMetric Q hQ (G t)) Phi hPhi).inner x v w =
-      Q * ((H.event j).incoming.flow.base.metric t).inner
+      Q * ((H.event j).incoming.flow.metric t).inner
         (H.backwardSurvivorMap first i.castSucc hle j.castSucc hf
           (j.castSucc_lt_succ.le.trans hl) (Phi x).val.val)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
@@ -225,7 +225,7 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
       (H.backwardSurvivorFootprintInterior first i hle K))
     (x : M) (v w : TangentSpace I x) :
     (localPullMetric (scaleMetric Q hQ (G t)) Phi hPhi).inner x v w =
-      Q * ((H.event i).incoming.flow.base.metric t).inner
+      Q * ((H.event i).incoming.flow.metric t).inner
         (H.backwardSurvivorMap first i.castSucc hle i.castSucc hle le_rfl (Phi x).val.val)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first i.castSucc hle
           i.castSucc hle le_rfl (Phi y).val.val) x v)
@@ -293,11 +293,10 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     (G : ℝ → SmoothRiemannianMetric ThreeModel
       (H.backwardSurvivorFootprintInterior first i hle K))
     {θ : ℝ} (hθ : 1 < θ)
-    (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-θ) 0 (by linarith)))
-    (hS : IsSolutionOn S)
-    (hterminal : S.base.metric 0 = N.normalizedMetric)
-    (hmetric : ∀ t ∈ Ico (-1 : ℝ) 0, S.base.metric t = localPullMetric
+    (S : SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    (hS : IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (by linarith)))
+    (hterminal : S.metric 0 = N.normalizedMetric)
+    (hmetric : ∀ t ∈ Ico (-1 : ℝ) 0, S.metric t = localPullMetric
       (scaleMetric N.scale N.scale_pos (G (H.time i.succ + t / N.scale))) Φ hΦ)
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
       ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -311,7 +310,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     (Z : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
       Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (hZ : ∀ b v x, Z b v x = iteratedDerivWithin b
-      (fun t => metricTensorField (S.base.metric t) x -
+      (fun t => metricTensorField (S.metric t) x -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x)
       (Icc (-1 : ℝ) 0) v.1)
@@ -321,7 +320,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
           ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)
         Real.sqrt (normSq0S g x (a + 2) (cylinderTensorCovDeriv g (Z b v) a x)) ≤ η) :
     ∃ B : IncomingBackwardNeck H i N (Real.sqrt N.scale⁻¹),
-      B.metric = S.base.metric ∧ B.timeDifferenceJet = Z ∧
+      B.metric = S.metric ∧ B.timeDifferenceJet = Z ∧
       ∀ (j : Fin H.eventCount) (hj : j.val ≤ i.val)
         (ha : H.time i.succ - (Real.sqrt N.scale⁻¹)^2 < H.time j.succ)
         (hf : first ≤ j.castSucc) (x : neckBuffer δ),
@@ -347,7 +346,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     stageChart_smooth := ?_
     terminal_chart := ?_
     crossing := ?_
-    metric := S.base.metric
+    metric := S.metric
     terminal_metric := hterminal
     metric_on_slab := ?_
     timeDifferenceJet := Z
@@ -368,10 +367,10 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     have htime : H.time i.succ + r ^ 2 * v = H.time i.succ + v / N.scale := by
       rw [hrsq, div_eq_mul_inv, mul_comm]
     have hscale : (r ^ 2)⁻¹ = N.scale := by rw [hrsq, inv_inv]
-    have hmetric' : S.base.metric v = localPullMetric
+    have hmetric' : S.metric v = localPullMetric
         (scaleMetric N.scale N.scale_pos (G (H.time i.succ + r ^ 2 * v))) Φ hΦ := by
       simpa only [← htime] using hmetric v hv
-    have hmetric'' : (S.base.metric v).inner x V W =
+    have hmetric'' : (S.metric v).inner x V W =
         (localPullMetric (scaleMetric N.scale N.scale_pos
           (G (H.time i.succ + r ^ 2 * v))) Φ hΦ).inner x V W :=
       congrArg (fun g => g.inner x V W) hmetric'
@@ -396,7 +395,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
       (show Icc (-θ) 0 ⊆ (RealTimeInterval.closed (-θ) 0 (by linarith)).carrier from Subset.rfl)
       (show Ioo (-θ) 0 ⊆ (RealTimeInterval.closed (-θ) 0 (by linarith)).regular from Subset.rfl)
     obtain ⟨U, hU, hp, hUb, A, hA, hEq⟩ :=
-      Geometry.Metric.exists_local_metric_coefficient_extension S.base.metric
+      Geometry.Metric.exists_local_metric_coefficient_extension S.metric
         (by norm_num : (-1 : ℝ) < 0) hg p
     exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
       fun s hs x hx v w => hEq s hs.2 x hx v w⟩
@@ -430,11 +429,10 @@ theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
       (N n).chart)
     (G : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel
       ((H n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)))
-    (S : ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed (-θ) 0 (by linarith)))
-    (hS : ∀ n, IsSolutionOn (S n))
-    (hterminal : ∀ n, (S n).base.metric 0 = (N n).normalizedMetric)
-    (hmetric : ∀ n t, t ∈ Ico (-1 : ℝ) 0 → (S n).base.metric t = localPullMetric
+    (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
+    (hS : ∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-θ) 0 (by linarith)))
+    (hterminal : ∀ n, (S n).metric 0 = (N n).normalizedMetric)
+    (hmetric : ∀ n t, t ∈ Ico (-1 : ℝ) 0 → (S n).metric t = localPullMetric
       (scaleMetric (N n).scale (N n).scale_pos
         (G n ((H n).time (i n).succ + t / (N n).scale))) (Φ n) (hΦ n))
     (hslabs : ∀ n (j : Fin (H n).eventCount) (hf : first n ≤ j.castSucc)
@@ -448,12 +446,12 @@ theorem eventually_exists_incomingBackwardNeck_of_historical_spatial_convergence
     (hstart : ∀ n, (H n).time (first n) ≤ (H n).time (i n).succ - (N n).scale⁻¹)
     (hconv : ∀ A : Set (neckBuffer δ), IsCompact A → ∀ r : ℕ,
       ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc (-1 : ℝ) 0,
-        metricDerivNormSupOn A r ((S n).base.metric t)
+        metricDerivNormSupOn A r ((S n).metric t)
           ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) < ε) :
     ∀ᶠ n in atTop,
       ∃ B : IncomingBackwardNeck (H n) (i n) (N n) (Real.sqrt (N n).scale⁻¹),
-        B.metric = (S n).base.metric ∧
+        B.metric = (S n).metric ∧
         ∀ (j : Fin (H n).eventCount) (hj : j.val ≤ (i n).val)
           (ha : (H n).time (i n).succ - (Real.sqrt (N n).scale⁻¹)^2 < (H n).time j.succ)
           (hf : first n ≤ j.castSucc) (x : neckBuffer δ),
@@ -485,11 +483,10 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
       (N i).chart)
     (G : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel
       ((H i).backwardSurvivorFootprintInterior (first i) (event i) (hle i) (K i)))
-    (S : ∀ n, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n))
-      (RealTimeInterval.closed (-2) 0 (by norm_num)))
-    (hS : ∀ n i, IsSolutionOn (S n i))
-    (hzero : ∀ i, (S 0 i).base.metric 0 = (N i).normalizedMetric)
-    (hmetric : ∀ i t, t ∈ Ico (-1 : ℝ) 0 → (S 0 i).base.metric t = localPullMetric
+    (S : ∀ n, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-2) 0 (by norm_num)))
+    (hzero : ∀ i, (S 0 i).metric 0 = (N i).normalizedMetric)
+    (hmetric : ∀ i t, t ∈ Ico (-1 : ℝ) 0 → (S 0 i).metric t = localPullMetric
       (scaleMetric (N i).scale (N i).scale_pos
         (G i ((H i).time (event i).succ + t / (N i).scale))) (Phi i) (hPhi i))
     (hslabs : ∀ i (j : Fin (H i).eventCount) (hf : first i ≤ j.castSucc)
@@ -504,14 +501,14 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
         ((H i).backwardSurvivorFootprintInterior (first i) (event i) (hle i) (K i)))
     (hstart : ∀ i, (H i).time (first i) ≤ (H i).time (event i).succ - (N i).scale⁻¹)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric 0)
+      (fun i => (S n i).metric 0)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (offset : ℕ → ℕ) (hoffset : offset 0 = 0)
     (hcompat : ∀ n m t, t ∈ Icc (-2 : ℝ) 0 →
-      (fun i => ((S n (i - offset n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - offset n)).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m (i - offset m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - offset m)).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     (C : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ᶠ i in atTop, q i ≤ 1)
     (hscale : Tendsto (fun i => (N i).scale) atTop atTop)
@@ -526,7 +523,7 @@ theorem exists_subsequence_incomingBackwardNeck_of_historical_scalar_bounds
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∀ᶠ i in atTop,
       ∃ B : IncomingBackwardNeck (H (rho i)) (event (rho i)) (N (rho i))
           (Real.sqrt (N (rho i)).scale⁻¹),
-        B.metric = (S 0 (rho i)).base.metric ∧
+        B.metric = (S 0 (rho i)).metric ∧
         ∀ (j : Fin (H (rho i)).eventCount) (hj : j.val ≤ (event (rho i)).val)
           (ha : (H (rho i)).time (event (rho i)).succ - (Real.sqrt (N (rho i)).scale⁻¹)^2 <
             (H (rho i)).time j.succ)

@@ -106,11 +106,11 @@ local instance terminalTrichotomySemilocallySimplyConnectedDefs :
 
 def TerminalNullPlaneSplitting (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∀ x : F.M, ∀ a b : TangentSpace I x,
-    0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 →
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 →
+    0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 →
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 →
         (∀ y : F.M, F.rmNormSq (I := I) 0 y = 0) ∨
-          Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
+          Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

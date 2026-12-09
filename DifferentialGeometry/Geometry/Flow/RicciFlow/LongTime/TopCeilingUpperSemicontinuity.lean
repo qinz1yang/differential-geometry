@@ -20,14 +20,14 @@ universe u
 
 theorem edist_lt_near_left_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) (p q : P.Carrier) {X : ℝ≥0∞}
-    (hX : riemannianEDistOf (G.flow.base.metric b) p q < X) :
-    ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.base.metric s) p q < X :=
+    (hX : riemannianEDistOf (G.flow.metric b) p q < X) :
+    ∃ s₁ : ℝ, s₁ < b ∧ ∀ s ∈ Icc s₁ b, riemannianEDistOf (G.flow.metric s) p q < X :=
   edist_lt_near_right_of_regular G.flow G.equation G.lt subset_rfl subset_rfl p q hX
 
 theorem distance_lt_eventually_of_closedSlab {P : OrientedThreeStage.{u}} {a b : ℝ}
     (G : P.ClosedSlab a b) {σ : ℝ} (hσ : σ = b) (p q : P.Carrier) (X' : ℝ≥0∞)
-    (h : riemannianEDistOf (G.flow.base.metric σ) p q < X') :
-    ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ σ, riemannianEDistOf (G.flow.base.metric s') p q < X' := by
+    (h : riemannianEDistOf (G.flow.metric σ) p q < X') :
+    ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ σ, riemannianEDistOf (G.flow.metric s') p q < X' := by
   subst hσ
   exact edist_lt_near_left_closedSlab G p q h
 
@@ -37,9 +37,9 @@ theorem distance_lt_eventually_of_terminalClosedSlab (H : ObservedHistory.{u})
     (σ : Icc (0 : ℝ) H.horizon) :
     (σ : ℝ) = H.horizon → ∀ (hfT : H.time (Fin.last H.eventCount) < H.horizon)
       (p q : (H.stage (Fin.last H.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf ((H.finalSlab hfT).flow.base.metric σ) p q < X' →
+      riemannianEDistOf ((H.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
-        riemannianEDistOf ((H.finalSlab hfT).flow.base.metric s') p q < X' :=
+        riemannianEDistOf ((H.finalSlab hfT).flow.metric s') p q < X' :=
   fun hσ hfT p q X' h => distance_lt_eventually_of_closedSlab (H.finalSlab hfT) hσ p q X' h
 
 theorem exists_top_ceiling_general :

@@ -94,7 +94,7 @@ theorem nonempty_selected_restriction_retained_appendDeep
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s) (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {η δ θ : ℝ} {m k : ℕ}
     (O : NormalizedNeck
@@ -154,7 +154,7 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep
       (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qstage
         (H.time (Fin.last H.eventCount)) s)
       (hOld : E.old = E.transition.trace.retainedCore)
-      (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
     ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount,

@@ -67,7 +67,7 @@ theorem hderivLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             ∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
               (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -127,7 +127,7 @@ theorem hderivLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -141,7 +141,7 @@ theorem hderivLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -250,7 +250,7 @@ theorem hgradLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             ∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
               (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -309,7 +309,7 @@ theorem hgradLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -320,7 +320,7 @@ theorem hgradLStar_of_hgood_stayStar {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (C2.toNNReal : ℝ) * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ) := by
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ) := by
   intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   have hst := hstayStar T r hT hr

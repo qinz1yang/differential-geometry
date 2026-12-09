@@ -19,12 +19,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_ge_reference_energy_sub_scalar_bound
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (g : SmoothRiemannianMetric I M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (g : SmoothRiemannianMetric I M)
     (α : ℝ → M) {a b μ B : ℝ} (hab : a ≤ b)
     (href : IntervalIntegrable
       (fun t => g.inner (α t) (lVelocity α t) (lVelocity α t)) volume a b)
     (hmetric : ∀ t ∈ Ioo a b, μ * g.inner (α t) (lVelocity α t) (lVelocity α t) ≤
-      (S.base.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t))
+      (S.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t))
     (hscalar : ∀ t ∈ Ioo a b, -B ≤ S.scalar (T - t ^ 2) (α t))
     (hint : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b) :
     (μ / 2) * curveEnergy g α a b - (2 * B / 3) * (b ^ 3 - a ^ 3) ≤
@@ -42,7 +42,7 @@ theorem lRegularizedAction_ge_reference_energy_sub_scalar_bound
   nlinarith
 
 theorem sum_lRegularizedAction_ge_of_curve_chain_separation
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (g : SmoothRiemannianMetric I M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (g : SmoothRiemannianMetric I M)
     (n : ℕ) (t : ℕ → ℝ) (β : ℕ → ℝ → M)
     (ht : ∀ k < n, t k ≤ t (k + 1)) (hinterval : t 0 < t n)
     (hβ : ∀ k < n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (β k) (Icc (t k) (t (k + 1))))
@@ -50,7 +50,7 @@ theorem sum_lRegularizedAction_ge_of_curve_chain_separation
     {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 ≤ r)
     (hmetric : ∀ k < n, ∀ s ∈ Ioo (t k) (t (k + 1)),
       μ * g.inner (β k s) (lVelocity (β k) s) (lVelocity (β k) s) ≤
-        (S.base.metric (T - s ^ 2)).inner (β k s) (lVelocity (β k) s) (lVelocity (β k) s))
+        (S.metric (T - s ^ 2)).inner (β k s) (lVelocity (β k) s) (lVelocity (β k) s))
     (hscalar : ∀ k < n, ∀ s ∈ Ioo (t k) (t (k + 1)), -B ≤ S.scalar (T - s ^ 2) (β k s))
     (hint : ∀ k < n, IntervalIntegrable (lRegularizedLagrangian S T (β k)) volume (t k) (t (k + 1)))
     (hsep : ENNReal.ofReal r ≤ riemannianEDistOf g (β 0 (t 0)) (β (n - 1) (t n))) :

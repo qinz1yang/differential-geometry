@@ -22,19 +22,19 @@ theorem closedSlab_restrictOpen {P : OrientedThreeStage.{u}} {a b : ℝ} (C : P.
     (W : Opens P.Carrier) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3))
       ((𝓡 3).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × W => (⟨q.2, ((C.flow.base.metric q.1).restrictOpen W).inner q.2⟩ :
+      (fun q : ℝ × W => (⟨q.2, ((C.flow.metric q.1).restrictOpen W).inner q.2⟩ :
         TotalSpace (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
           (fun x => TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (Set.univ : Set W)) ∧
     ∀ t ∈ Ioo a b, ∀ x : W, ∀ v w : TangentSpace (𝓡 3) x,
-      HasDerivAt (fun s => ((C.flow.base.metric s).restrictOpen W).inner x v w)
-        (-2 * ricciTensor ((C.flow.base.metric t).restrictOpen W) x v w) t := by
+      HasDerivAt (fun s => ((C.flow.metric s).restrictOpen W).inner x v w)
+        (-2 * ricciTensor ((C.flow.metric t).restrictOpen W) x v w) t := by
   refine ⟨C.smoothUpTo.restrictOpen_jointContMDiffOn W, ?_⟩
   intro t ht x v w
   have hd := (C.equation.equation ⟨t, ht⟩ x.val v w).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
-  change HasDerivAt (fun s => (C.flow.base.metric s).inner x.val v w)
-    (-2 * metricRicciAt (C.flow.base.metric t) x.val (vec2 v w)) t at hd
-  erw [metricRicciAt_apply_eq_ricciTensor (C.flow.base.metric t) x.val v w] at hd
+  change HasDerivAt (fun s => (C.flow.metric s).inner x.val v w)
+    (-2 * metricRicciAt (C.flow.metric t) x.val (vec2 v w)) t at hd
+  erw [metricRicciAt_apply_eq_ricciTensor (C.flow.metric t) x.val v w] at hd
   rw [Geometry.Curvature.ricciTensor_restrictOpen]
   simpa only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] using hd
 
@@ -51,7 +51,7 @@ theorem rightPiece (K : ObservedHistory.{u}) (last : Fin (K.eventCount + 1))
       HasDerivAt (fun s => ((K.stageMetric last s).restrictOpen W).inner x v w)
         (-2 * ricciTensor ((K.stageMetric last t).restrictOpen W) x v w) t := by
   subst hlast
-  have hfun : K.stageMetric (K.activeStage c') = (K.closedPrefixAt c' hlc).flow.base.metric :=
+  have hfun : K.stageMetric (K.activeStage c') = (K.closedPrefixAt c' hlc).flow.metric :=
     funext fun τ => (K.closedPrefixAt_metric c' hlc τ).symm
   rw [hfun]
   exact closedSlab_restrictOpen _ W
@@ -101,16 +101,16 @@ theorem exists_windowFlow (K : ObservedHistory.{u}) (first last : Fin (K.eventCo
       first ≤ K.activeStage r ∧ K.activeStage r ≤ last)
     (g0 : SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered)) :
     ∃ (D : RealTimeInterval)
-      (G : SolutionOn (I := 𝓡 3) (M := K.backwardSurvivorDomain first last ordered) D),
-      IsSolutionOn (I := 𝓡 3) G ∧ Icc t (2 * t) ⊆ D.regular ∧
+      (G : SolutionFamily (I := 𝓡 3) (M := K.backwardSurvivorDomain first last ordered)),
+      IsSolutionOn (I := 𝓡 3) G D ∧ Icc t (2 * t) ⊆ D.regular ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3))
         ((𝓡 3).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)) ∞
         (fun q : ℝ × K.backwardSurvivorDomain first last ordered =>
-          (⟨q.2, (G.base.metric q.1).inner q.2⟩ :
+          (⟨q.2, (G.metric q.1).inner q.2⟩ :
             TotalSpace (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
               (fun x => TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) x →L[ℝ] ℝ)))
         (Icc t (2 * t) ×ˢ (Set.univ : Set (K.backwardSurvivorDomain first last ordered))) ∧
-      ∀ r ∈ Icc t (2 * t), G.base.metric r = gStage K first last ordered a b stages g0 r := by
+      ∀ r ∈ Icc t (2 * t), G.metric r = gStage K first last ordered a b stages g0 r := by
   classical
   have ht2 : t < 2 * t := by
     rw [two_mul]
@@ -123,7 +123,7 @@ theorem exists_windowFlow (K : ObservedHistory.{u}) (first last : Fin (K.eventCo
   · have hlt : first < last := K.time_strictMono.lt_iff_lt.mp (hfirst.trans (ht2.trans h2))
     obtain ⟨F, hslab, hinit, hsm, hsol⟩ := K.exists_backwardSurvivor_isSolutionOn first last hlt
     refine ⟨RealTimeInterval.closed (K.time first) (K.time last) (K.time_strictMono hlt).le,
-      { base := { metric := F } }, hsol, ?_, ?_, ?_⟩
+      { metric := F }, hsol, ?_, ?_, ?_⟩
     · intro r hr
       exact ⟨hfirst.trans_le hr.1, hr.2.trans_lt h2⟩
     · apply (config := { synthAssignedInstances := false }) @ContMDiffOn.mono
@@ -155,7 +155,7 @@ theorem exists_windowFlow (K : ObservedHistory.{u}) (first last : Fin (K.eventCo
     by_cases he : first = last
     · have hlt' : K.time last < t := by rw [← he]; exact hfirst
       refine ⟨RealTimeInterval.closed (K.time last) c hlc.le,
-        { base := { metric := gR } }, ?_, ?_, ?_, ?_⟩
+        { metric := gR }, ?_, ?_, ?_, ?_⟩
       · exact isSolutionOn_of_joint_metric (I := 𝓡 3)
           (M := K.backwardSurvivorDomain first last ordered)
           (RealTimeInterval.closed (K.time last) c hlc.le)
@@ -186,7 +186,7 @@ theorem exists_windowFlow (K : ObservedHistory.{u}) (first last : Fin (K.eventCo
         change _ = (K.stageMetric last (K.time last)).restrictOpen _
         rw [K.stageMetric_initial]
       refine ⟨RealTimeInterval.closed (K.time first) c (ha.le.trans hlc.le),
-        { base := { metric := fun τ => if τ ≤ K.time last then F τ else gR τ } },
+        { metric := fun τ => if τ ≤ K.time last then F τ else gR τ },
         isSolutionOn_ite_of_ricciFlow (I := 𝓡 3)
           (M := K.backwardSurvivorDomain first last ordered)
           (a := K.time first) (c := K.time last) (b := c)

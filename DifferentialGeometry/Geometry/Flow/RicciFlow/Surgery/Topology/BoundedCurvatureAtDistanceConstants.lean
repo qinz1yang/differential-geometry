@@ -41,13 +41,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -57,7 +57,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA
   have heps : 13000 * (13000 * ε) ≤
@@ -129,9 +129,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_slab_window_of_le
         ENNReal.ofReal (A + 1) := by
     rw [DifferentialGeometry.edistOf_scale, (S n).riemannianEDistOf_endpointTerminalLimitMetric]
     change ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
-      riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) < _
+      riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) < _
     calc ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
+          riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (y n))) *
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsq).ne' ENNReal.ofReal_ne_top (hz n)
@@ -157,13 +157,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -173,7 +173,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA Cq
   have heps : 13000 * (13000 * ε) ≤
@@ -203,10 +203,10 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     · exact (hqK n).trans hKy.le
     · exact (le_mul_of_one_le_left (hRpos n).le hK).trans hKy.le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
-    (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
+    (metricScalar_smooth ((S n).flow.metric (t n))).continuous
   choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
-    ((S n).flow.base.metric (t n)) (hcontR n)
-      (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
+    ((S n).flow.metric (t n)) (hcontR n)
+      (show riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)
   let x : ∀ n, ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen := fun n =>
     ⟨xc n, by
@@ -275,9 +275,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         ENNReal.ofReal (A * Real.sqrt K + 1) := by
     rw [DifferentialGeometry.edistOf_scale, (S n).riemannianEDistOf_endpointTerminalLimitMetric]
     change ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-      riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) < _
+      riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) < _
     calc ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) <
+          riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) <
         ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top (hxz n)
@@ -343,13 +343,13 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -359,7 +359,7 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           Q⁻¹ * S.flow.scalar t y ≤ S.flow.scalar t z ∧
             S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro A hA
@@ -389,12 +389,12 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
     have hinv : (2 * Q₁)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith only [hQ₁])
     exact (mul_le_mul_of_nonneg_right hinv hRy.le).trans_eq (one_mul _)
   have hcont : Continuous (S.flow.scalar t) :=
-    (metricScalar_smooth (S.flow.base.metric t)).continuous
-  have hzy : riemannianEDistOf (S.flow.base.metric t) z y <
+    (metricScalar_smooth (S.flow.metric t)).continuous
+  have hzy : riemannianEDistOf (S.flow.metric t) z y <
       ENNReal.ofReal (A / Real.sqrt (S.flow.scalar t y)) := by
     rw [riemannianEDistOf_comm]
     exact hz
-  obtain ⟨w, hw, hwy⟩ := exists_riemannianEDistOf_lt_of_mem_Icc (S.flow.base.metric t)
+  obtain ⟨w, hw, hwy⟩ := exists_riemannianEDistOf_lt_of_mem_Icc (S.flow.metric t)
     hcont hzy ⟨hlow.le, hcle⟩
   have hρ0 : 0 < ρ := by
     by_contra hρn
@@ -423,9 +423,9 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
       field_simp
     rw [this]
     exact hwin
-  have hyw : y ∈ riemannianBallOf (S.flow.base.metric t) w
+  have hyw : y ∈ riemannianBallOf (S.flow.metric t) w
       (A / Real.sqrt (S.flow.scalar t w)) := by
-    change riemannianEDistOf (S.flow.base.metric t) w y < _
+    change riemannianEDistOf (S.flow.metric t) w y < _
     rw [hw]
     refine hwy.trans_le (ENNReal.ofReal_le_ofReal ?_)
     exact div_le_div_of_nonneg_left hA.le (Real.sqrt_pos.mpr hc0) (Real.sqrt_le_sqrt hcle)
@@ -443,7 +443,7 @@ theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) {s τ : ℕ → ℝ}
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < τ n) (hτs : ∀ n, τ n < s n)
     (hext : ∀ n, Hext n = (H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n))
@@ -493,7 +493,7 @@ theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
     k at hk ⊢
   subst hk
   have hm : ((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.stageMetric
-      (Fin.last (H n).eventCount) (t n) = (G n).flow.base.metric (t n) :=
+      (Fin.last (H n).eventCount) (t n) = (G n).flow.metric (t n) :=
     (H n).stageMetric_extendHorizon_last _ _ _ (hat n) (t n)
   rw [hm, ht n]
   intro y0 hy0

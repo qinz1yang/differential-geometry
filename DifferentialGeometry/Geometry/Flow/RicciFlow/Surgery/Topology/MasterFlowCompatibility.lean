@@ -67,7 +67,7 @@ variable {H : ObservedHistory.{u}}
 
 theorem stageMetric_last_of_lt {h : H.time (Fin.last H.eventCount) < H.horizon} (τ : ℝ) :
     H.stageMetric (Fin.last H.eventCount) τ =
-      (H.finalSlab h).flow.base.metric τ := by
+      (H.finalSlab h).flow.metric τ := by
   rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
 
 theorem stageMetric_last_of_le (h : H.horizon ≤ H.time (Fin.last H.eventCount)) (τ : ℝ) :
@@ -95,7 +95,7 @@ abbrev eventMasterFlow (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}
   MasterFlow (H.stage (Fin.last H.eventCount))
     (Icc (H.time (Fin.last H.eventCount)) s)
     (Icc (H.time (Fin.last H.eventCount)) H.horizon)
-    E.incoming.flow.base.metric (fun τ => (H.toHistory).stageMetric (Fin.last H.eventCount) τ)
+    E.incoming.flow.metric (fun τ => (H.toHistory).stageMetric (Fin.last H.eventCount) τ)
 
 theorem appendEventCompatible_of_masterFlow (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ}
@@ -132,7 +132,7 @@ theorem exists_eventMasterFlow_of_time_eq_horizon (H : RetainedCoreHistory.{u})
     {Q : OrientedThreeStage.{u}} {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (htime : H.time (Fin.last H.eventCount) = H.horizon) :
     Nonempty (H.eventMasterFlow E) := by
@@ -145,7 +145,7 @@ theorem exists_eventMasterFlow_of_time_eq_horizon (H : RetainedCoreHistory.{u})
 
 theorem exists_eventMasterFlow_atZero (P : OrientedThreeStage.{u}) (g : P.Metric)
     {Q : OrientedThreeStage.{u}} {s : ℝ} (E : RetainedCoreEvent P Q 0 s)
-    (hinit : E.incoming.flow.base.metric 0 = g) :
+    (hinit : E.incoming.flow.metric 0 = g) :
     Nonempty ((RetainedCoreHistory.atZero P g).eventMasterFlow E) :=
   exists_eventMasterFlow_of_time_eq_horizon (RetainedCoreHistory.atZero P g) E hinit rfl
 
@@ -154,12 +154,12 @@ abbrev horizonMasterFlow (H : RetainedCoreHistory.{u}) (T : ℝ)
   MasterFlow (H.stage (Fin.last H.eventCount))
     (Icc (H.time (Fin.last H.eventCount)) T)
     (Icc (H.time (Fin.last H.eventCount)) H.horizon)
-    S.flow.base.metric (fun τ => (H.toHistory).stageMetric (Fin.last H.eventCount) τ)
+    S.flow.metric (fun τ => (H.toHistory).stageMetric (Fin.last H.eventCount) τ)
 
 def extendHorizonCompatible (H : RetainedCoreHistory.{u}) (T : ℝ)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T) : Prop :=
   ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
-    S.flow.base.metric τ = (H.toHistory).stageMetric (Fin.last H.eventCount) τ
+    S.flow.metric τ = (H.toHistory).stageMetric (Fin.last H.eventCount) τ
 
 theorem exists_horizonMasterFlow_iff_extendHorizonCompatible (H : RetainedCoreHistory.{u}) (T : ℝ)
     (hT : H.horizon ≤ T)
@@ -179,7 +179,7 @@ theorem exists_horizonMasterFlow_of_extendHorizonCompatible (H : RetainedCoreHis
 
 theorem extendHorizonCompatible_of_time_eq_horizon (H : RetainedCoreHistory.{u}) (T : ℝ)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (htime : H.time (Fin.last H.eventCount) = H.horizon) : H.extendHorizonCompatible T S := by
   intro τ hτ
@@ -196,13 +196,13 @@ theorem exists_horizonMasterFlow_finalSlab (H : RetainedCoreHistory.{u})
 
 theorem toHistory_extendHorizon_horizon (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).toHistory.horizon = T := rfl
 
 theorem extendHorizon_stageMetric_last (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hcompat : H.extendHorizonCompatible T S) {τ : ℝ}
     (hτ : τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon) :
@@ -230,7 +230,7 @@ theorem extendHorizon_stageMetric_last (H : RetainedCoreHistory.{u}) (T : ℝ) (
 theorem extendHorizon_restrict_samePresentation (H : RetainedCoreHistory.{u}) (T : ℝ)
     (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hcompat : H.extendHorizonCompatible T S)
     (b : Icc (0 : ℝ) (H.extendHorizon T hT S hS).toHistory.horizon) (hb : b.1 = H.horizon) :
@@ -290,7 +290,7 @@ theorem extendHorizon_restrict_samePresentation (H : RetainedCoreHistory.{u}) (T
 
 theorem extendHorizon_isPrefixOf (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hcompat : H.extendHorizonCompatible T S) :
     H.toHistory.IsPrefixOf (H.extendHorizon T hT S hS).toHistory :=
@@ -305,13 +305,13 @@ theorem appendEvent_extendHorizon_successor (H : RetainedCoreHistory.{u})
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (hhor : H.horizon < s) (hT : s ≤ T)
     (S : ((H.appendEvent hs E hinit).stage
         (Fin.last (H.appendEvent hs E hinit).eventCount)).ClosedSlab
       ((H.appendEvent hs E hinit).time (Fin.last (H.appendEvent hs E hinit).eventCount)) T)
-    (hS : S.flow.base.metric ((H.appendEvent hs E hinit).time
+    (hS : S.flow.metric ((H.appendEvent hs E hinit).time
         (Fin.last (H.appendEvent hs E hinit).eventCount)) =
       (H.appendEvent hs E hinit).initialMetric (Fin.last (H.appendEvent hs E hinit).eventCount))
     (hcompat : H.appendEventCompatible E)
@@ -367,13 +367,13 @@ universe u
 variable (H : RetainedCoreHistory.{u})
 
 private theorem stageMetric_cast_eq (A : RetainedCoreHistory.{u}) (i : Fin A.eventCount) (v : ℝ) :
-    A.toHistory.stageMetric i.castSucc v = (A.coreEvent i).toMetricCutCapEvent.incoming.flow.base.metric v := by
+    A.toHistory.stageMetric i.castSucc v = (A.coreEvent i).toMetricCutCapEvent.incoming.flow.metric v := by
   simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
 
 theorem stageMetric_closedPrefixes_eq
     {s t u : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (ht : H.horizon < t) (hu : H.horizon < u) (hts : t < s) (hus : u < s)
     (j : Fin (H.eventCount + 1)) (v : ℝ) :
     (H.extendHorizon t ht.le (G.closedPrefix t (H.time_le_horizon.trans_lt ht) hts) hinit).toHistory.stageMetric j v =
@@ -391,7 +391,7 @@ theorem stageMetric_closedPrefixes_eq
 theorem isParabolicallyRmControlledBall_closedPrefixes_iff
     {s t u : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+    (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
     (ht : H.horizon < t) (htu : t ≤ u) (hus : u < s)
     (time : Icc (0 : ℝ) t) (r : ℝ) :
     let htstart := H.time_le_horizon.trans_lt ht
@@ -495,7 +495,7 @@ private theorem stageEndTime_cast_eq (A : RetainedCoreHistory.{u}) (i : Fin A.ev
 
 variable (H : RetainedCoreHistory.{u}) {s t u : ℝ}
   (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-  (hinit : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+  (hinit : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
   (ht : H.horizon < t) (htu : t ≤ u) (hus : u < s)
 
 private theorem incoming_prefix_stageDomain_eq (j : Fin (H.eventCount + 1)) {v : ℝ} (hv : v ≤ t) :

@@ -354,71 +354,66 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def rmFrozenSlotField
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
-  tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.base.rm04 t) q Y
+  tensor0SFieldOneFormAtSlot (I := I) (M := M) (S.rm04 t) q Y
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 @[simp] theorem rmFrozenSlotField_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) :
     rmFrozenSlotField (I := I) S t q Y x =
-      oneFormAtSlot0S (I := I) (S.base.rm04 t x) (fun i : Fin 4 => Y i x) q :=
-  tensor0SFieldOneFormAtSlot_apply (I := I) (M := M) (S.base.rm04 t) q Y x
+      oneFormAtSlot0S (I := I) (S.rm04 t x) (fun i : Fin 4 => Y i x) q :=
+  tensor0SFieldOneFormAtSlot_apply (I := I) (M := M) (S.rm04 t) q Y x
 
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem rmFrozenSlotField_apply_vec
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : M) (W : TangentSpace I x) :
     rmFrozenSlotField (I := I) S t q Y x (fun _ : Fin 1 => W) =
-      S.base.rm04 t x (Function.update (fun i : Fin 4 => Y i x) q W) :=
-  tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) (S.base.rm04 t) q Y x W
+      S.rm04 t x (Function.update (fun i : Fin 4 => Y i x) q W) :=
+  tensor0SFieldOneFormAtSlot_apply_vec (I := I) (M := M) (S.rm04 t) q Y x W
 
 def nablaRmFrozenSlotField
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
+    1 (S.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
+      1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaRmFrozenSlotField_realizes
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (q : Fin 4)
     (Y : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
     TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
+      1 (S.connection t) (rmFrozenSlotField (I := I) S t q Y)
       (nablaRmFrozenSlotField (I := I) S t q Y) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
+    1 (S.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
+      1 (S.connection t) (SolutionFamily.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRmFrozenSlot_eval
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (q : Fin 4)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -427,7 +422,7 @@ theorem nablaRmFrozenSlot_eval
       (TangentSpace I : M → Type _))
     (x₀ : M)
     (hYzero : ∀ i : Fin 4, i ≠ q →
-      ((S.family.connection (t : Real) (fun p : M => Y i p) x₀) (X x₀)) = 0)
+      ((S.connection (t : Real) (fun p : M => Y i p) x₀) (X x₀)) = 0)
     (U : TangentSpace I x₀) :
     nablaRmFrozenSlotField (I := I) S (t : Real) q Y x₀
         (vec2 (I := I) (X x₀) U) =
@@ -438,7 +433,7 @@ theorem nablaRmFrozenSlot_eval
       nablaRmFrozenSlotField (I := I) S (t : Real) q Y x₀
           (vec2 (I := I) (X x₀) U) =
         totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          1 (S.family.connection (t : Real))
+          1 (S.connection (t : Real))
           (rmFrozenSlotField (I := I) S (t : Real) q Y) x₀
           (vec2 (I := I) (X x₀) U) := by
     rfl
@@ -447,12 +442,12 @@ theorem nablaRmFrozenSlot_eval
           (Fin.cons (X x₀)
             (Function.update (fun i : Fin 4 => Y i x₀) q U)) =
         totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          4 (S.family.connection (t : Real)) (S.base.rm04 (t : Real)) x₀
+          4 (S.connection (t : Real)) (S.rm04 (t : Real)) x₀
           (Fin.cons (X x₀)
             (Function.update (fun i : Fin 4 => Y i x₀) q U)) := by
     rfl
   rw [hBval, hAval]
   exact allBut04FreezeNabla (I := I) (M := M)
-    (S.family.connection (t : Real)) (S.base.rm04 (t : Real)) q X Y hYzero U
+    (S.connection (t : Real)) (S.rm04 (t : Real)) q X Y hYzero U
 
 end DifferentialGeometry.RicciFlow

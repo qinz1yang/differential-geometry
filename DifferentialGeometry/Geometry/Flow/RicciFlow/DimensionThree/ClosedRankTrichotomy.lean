@@ -58,22 +58,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (hdim : Module.finrank ℝ F = 3)
     (hcone : ∀ t ∈ Set.Icc a b, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric b).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
-    ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 0 ∨
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 1 ∨
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 3 := by
+    (h₀ : ∀ x v w, (S.metric b).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
+    ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 0 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 1 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 3 := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -83,7 +83,7 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι₀ y).toLinearEquiv)
     (hι₀.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (S.family.metric b))
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (S.metric b))
   obtain ⟨ι, hinit, A, hA, hpos, hsmooth, hmetric, hevo⟩ :=
     exists_nonnegative_curvatureOperator_sections_terminal_evolution
       (F := F) (V := V) S hS hab hslab hreg hdim hcone ι₀ hι₀ h₀
@@ -96,12 +96,12 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
     rw [exteriorPower.finrank_eq, VectorBundle.finrank_eq ℝ F V x, hdim]
     norm_num
   have hrank (x : M) : Module.finrank ℝ (A b x).range =
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) := by
     rw [hA b x]
     exact traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-      ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric b) x
-      (metricAlgebraicCurvatureTensorAt (S.family.metric b) x) (ι b x)
+      ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.metric b) x
+      (metricAlgebraicCurvatureTensorAt (S.metric b) x) (ι b x)
       (fun v w => by rw [hinit x]; exact h₀ x v w)
   have hker : ∀ x, Module.finrank ℝ (A b x).ker = Module.finrank ℝ (A b x₀).ker := by
     intro x
@@ -113,7 +113,7 @@ private theorem curvature_rank_trichotomy_at_right_endpoint_isometric
       S hS hdimE hab hslab hreg hcone x x₀
     omega
   obtain ⟨K, _, _, _, _, hann⟩ := PositiveSystem.exists_parallel_kernel_at_right_endpoint_of_constant_rank
-    (S.family.metric b) (cov.exteriorPower 2) hmetric A hab hpos
+    (S.metric b) (cov.exteriorPower 2) hmetric A hab hpos
     (fun _ => 0)
     (fun x => (curvatureOperatorReactionEndomorphism3 (A b x).toLinearMap).toContinuousLinearMap)
     (fun x v _ => (curvatureOperatorReactionEndomorphism3_isPositive
@@ -146,7 +146,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem curvature_rank_trichotomy_metric_at_right_endpoint
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
@@ -154,18 +154,18 @@ private theorem curvature_rank_trichotomy_metric_at_right_endpoint
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric b).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
+    (h₀ : ∀ x v w, (S.metric b).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
     (hR : ∀ t ∈ Set.Icc a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 0 ∨
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 1 ∨
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 3 := by
+    ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 0 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 1 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 3 := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let : RiemannianBundle V := ⟨h.toRiemannianMetric⟩
   let sourceNorm : ∀ y, NormedAddCommGroup (V y) := fun y =>
@@ -205,21 +205,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ConnectedSpace M]
 
 theorem curvatureOperatorImageAt_finrank_trichotomy_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc a b, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric r) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 0) ∨
-      (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 1) ∨
-      (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 3) := by
+    (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 0) ∨
+      (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 1) ∨
+      (∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 3) := by
   have hpoint := curvature_rank_trichotomy_metric_at_right_endpoint
-    (F := E) (V := TangentSpace I) S hS hdim hab hslab hreg (S.family.metric b)
+    (F := E) (V := TangentSpace I) S hS hdim hab hslab hreg (S.metric b)
     (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
     (show ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x

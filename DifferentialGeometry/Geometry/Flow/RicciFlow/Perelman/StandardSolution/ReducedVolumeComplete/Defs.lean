@@ -34,12 +34,12 @@ section VolumeDefinition
 variable [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def redVolume
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (tau : ℝ) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal
     (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
     ∂riemannianVolumeMeasure (I := I) (M := M)
-      (S.base.metric (T - tau))
+      (S.metric (T - tau))
 
 end VolumeDefinition
 

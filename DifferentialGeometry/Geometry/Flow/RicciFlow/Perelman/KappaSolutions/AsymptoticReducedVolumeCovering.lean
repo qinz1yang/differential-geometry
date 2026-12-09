@@ -35,7 +35,7 @@ private local instance : BorelSpace N := ⟨rfl⟩
 variable [NeZero (Module.finrank ℝ E)]
 
 private theorem redVolume_le_one_of_compact
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau : ℝ} (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular) : redVolume S T x tau ≤ 1 := by
   apply redVolume_le_one_of_rm S hS T (RiemannianMetricComplete.of_compact _) x ?_ htau hreg
@@ -44,7 +44,7 @@ private theorem redVolume_le_one_of_compact
   exact ⟨K, hK⟩
 
 theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (k : ℕ) (hcard : ∀ y : N, {x : M | p x = y}.encard = (k : ℕ∞))
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
@@ -101,7 +101,7 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompactSpace N] [ConnectedSpace N] {D : RealTimeInterval}
 
 theorem covering_injective_of_one_half_lt_asymptoticReducedVolume
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
     (hscalar : ∀ t ≤ T, ∀ y : N, 0 ≤ S.scalar t y) (x : M)

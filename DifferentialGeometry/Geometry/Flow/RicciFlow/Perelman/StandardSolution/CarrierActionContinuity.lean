@@ -33,9 +33,9 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lRegLag_time_cont_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     ContinuousOn
@@ -60,17 +60,17 @@ theorem lRegLag_time_cont_on_carrier
     halpha.continuous.comp (continuous_snd.comp continuous_subtype_val)
   have hquad :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hMet
+      (I := I) (M := M) S.metric hMet
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+      (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)) := by
     have heq : (DifferentialGeometry.metricTimeBundleQuad
-        (I := I) S.family.metric D.carrier ∘ fun q : P ↦
+        (I := I) S.metric D.carrier ∘ fun q : P ↦
           (timeLift q, velLift q)) = fun q : P ↦
-        (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+        (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2) := by
       funext q
@@ -80,7 +80,7 @@ theorem lRegLag_time_cont_on_carrier
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : ℝ) *
-          (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+          (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2)) :=
@@ -91,7 +91,7 @@ theorem lRegLag_time_cont_on_carrier
   have heq : U.domRestrict (fun q : ℝ × ℝ ↦
       lRegularizedLagrangian S q.1 alpha q.2) = fun q : P ↦
         (1 / 2 : ℝ) *
-            (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+            (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2) +
           2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2) := by
@@ -103,9 +103,9 @@ theorem lRegLag_time_cont_on_carrier
   exact hlag
 
 theorem lRegLag_integrable_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha)
     (hback : MapsTo (fun s : ℝ ↦ T - s ^ 2) (uIcc a b) D.carrier) :

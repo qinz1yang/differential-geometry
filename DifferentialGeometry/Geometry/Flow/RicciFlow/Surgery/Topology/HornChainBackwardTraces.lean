@@ -66,7 +66,7 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
     linarith
   have hreg' : w ∈ G.terminalRegularOpen := hreg
   have hlip := G.lipschitzOnWith_inv_max_scalar hq hder w
-  have hlim : Tendsto (fun t => metricScalarAt (G.flow.base.metric t) w) (𝓝[<] s)
+  have hlim : Tendsto (fun t => metricScalarAt (G.flow.metric t) w) (𝓝[<] s)
       (𝓝 (metricScalarAt L.metric ⟨w, hreg'⟩)) := L.tendsto_metricScalarAt ⟨w, hreg'⟩
   have hnear : ∀ t ∈ Ioo τ s, |(max q (G.flow.scalar t w))⁻¹ - (G.flow.scalar τ w)⁻¹| <
       1 / Mx / 4 := by
@@ -91,7 +91,7 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
       · exact max_eq_right h1
       · rw [max_eq_left h1] at hge
         linarith
-    change m / 2 ≤ metricScalarAt (G.flow.base.metric t) w
+    change m / 2 ≤ metricScalarAt (G.flow.metric t) w
     exact (hmx ▸ hge).le
   · filter_upwards [Ioo_mem_nhdsLT hτ.2] with t ht
     have h := (abs_lt.mp (hnear t ht)).1
@@ -102,7 +102,7 @@ theorem TerminalLimitMetric.eventually_forall_scalar_bounds_of_scalar_mem_Ioc
     have hle : max q (G.flow.scalar t w) < 2 * Mx := by
       have h' := inv_strictAnti₀ (by positivity) hinv
       rwa [inv_inv, one_div, inv_inv] at h'
-    change metricScalarAt (G.flow.base.metric t) w ≤ 2 * Mx
+    change metricScalarAt (G.flow.metric t) w ≤ 2 * Mx
     exact (le_max_right _ _).trans hle.le
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
@@ -162,7 +162,7 @@ private theorem lt_scalar_of_mem_closedBall_of_gradientBoundBefore {P : Oriented
     (hgrad : G.GradientBoundBefore Cgrad qcan s) (hτ : τ ∈ Ioo a s) (hDr : 0 ≤ Dr)
     {x w : P.Carrier} (hx : 0 < G.flow.scalar τ x)
     (hqm : qcan < G.flow.scalar τ x / (2 * (1 + (Cgrad : ℝ) * Dr) ^ 2))
-    (hw : w ∈ riemannianClosedBallOf (G.flow.base.metric τ) x
+    (hw : w ∈ riemannianClosedBallOf (G.flow.metric τ) x
       (Dr / Real.sqrt (G.flow.scalar τ x))) :
     G.flow.scalar τ x / (2 * (1 + (Cgrad : ℝ) * Dr) ^ 2) < G.flow.scalar τ w := by
   set κ := 1 + (Cgrad : ℝ) * Dr with hκdef
@@ -175,7 +175,7 @@ private theorem lt_scalar_of_mem_closedBall_of_gradientBoundBefore {P : Oriented
     div_le_self hx.le (by nlinarith)
   have key :=
     DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
-      (g := G.flow.base.metric τ) (f := G.flow.scalar τ)
+      (g := G.flow.metric τ) (f := G.flow.scalar τ)
       ((scalarSmoothOfSolution G.flow τ).of_le (by simp))
       Cgrad.coe_nonneg hqm (fun z hz v => hgrad z τ hτ hz v) hmx hle
       (div_nonneg hDr hsx.le) hw
@@ -230,12 +230,12 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     ∀ᶠ τ in 𝓝[<] s,
       ∀ (N : ℕ) (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ) (M : ℝ),
         p 0 = x.val → (∀ k ≤ N, 0 < δ k) →
-        (∀ k < N, p (k + 1) ∈ riemannianBallOf (G.flow.base.metric τ) (p k) (δ k)) →
-        (∀ k ≤ N, ∀ z ∈ riemannianBallOf (G.flow.base.metric τ) (p k) (δ k),
+        (∀ k < N, p (k + 1) ∈ riemannianBallOf (G.flow.metric τ) (p k) (δ k)) →
+        (∀ k ≤ N, ∀ z ∈ riemannianBallOf (G.flow.metric τ) (p k) (δ k),
           G.flow.scalar τ z ≤ M) →
         G.flow.scalar τ x.val ≤ M → M ≤ Dr ^ 2 * G.flow.scalar τ x.val →
         ∑ k ∈ Finset.range (N + 1), δ k ≤ Dr / Real.sqrt (G.flow.scalar τ x.val) →
-        ∀ k ≤ N, ∀ z ∈ riemannianBallOf (G.flow.base.metric τ) (p k) (δ k),
+        ∀ k ≤ N, ∀ z ∈ riemannianBallOf (G.flow.metric τ) (p k) (δ k),
           ∃ first : Fin (H.eventCount + 1), H.time first ≤ τ - 1 / 5 / M ∧
             Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
               (Fin.le_last first) z) := by
@@ -303,14 +303,14 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     rw [hmlowdef, div_le_div_iff₀ (by positivity) (by positivity)]
     nlinarith only [mul_le_mul_of_nonneg_right hRτx1.le (sq_nonneg κ)]
   set S : Set (H.stage (Fin.last H.eventCount)).Carrier :=
-    ⋃ j ∈ Iic N, riemannianBallOf (G.flow.base.metric τ) (p j) (δ j) with hSdef
+    ⋃ j ∈ Iic N, riemannianBallOf (G.flow.metric τ) (p j) (δ j) with hSdef
   have hSbounds : ∀ w ∈ S, mlow < G.flow.scalar τ w ∧ G.flow.scalar τ w ≤ Mmax := by
     intro w hw
     obtain ⟨j, hj, hwj⟩ := mem_iUnion₂.mp hw
     have hd := DifferentialGeometry.riemannianEDistOf_lt_of_mem_ball_chain
-      (G.flow.base.metric τ) hδ hch j hj w hwj
+      (G.flow.metric τ) hδ hch j hj w hwj
     rw [hp0] at hd
-    have hmem : w ∈ riemannianClosedBallOf (G.flow.base.metric τ) x.val
+    have hmem : w ∈ riemannianClosedBallOf (G.flow.metric τ) x.val
         (Dr / Real.sqrt (G.flow.scalar τ x.val)) :=
       hd.le.trans (ENNReal.ofReal_le_ofReal hsum)
     exact ⟨hmlowτ.trans_lt (lt_scalar_of_mem_closedBall_of_gradientBoundBefore hgrad hτ hDr
@@ -321,7 +321,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   have hS'pre : IsPreconnected S' := by
     refine Topology.IsInducing.subtypeVal.isPreconnected_image.mp ?_
     convert DifferentialGeometry.isPreconnected_biUnion_riemannianBallOf_chain
-      (G.flow.base.metric τ) hδ hch using 1
+      (G.flow.metric τ) hδ hch using 1
     ext w
     constructor
     · rintro ⟨w', hw', rfl⟩
@@ -337,7 +337,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     change x.val ∈ S
     rw [← hp0]
     refine mem_iUnion₂.mpr ⟨0, Nat.zero_le N, ?_⟩
-    change riemannianEDistOf (G.flow.base.metric τ) (p 0) (p 0) < ENNReal.ofReal (δ 0)
+    change riemannianEDistOf (G.flow.metric τ) (p 0) (p 0) < ENNReal.ofReal (δ 0)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (hδ 0 (Nat.zero_le N))
   have hS'horn : S' ⊆ P.hornHalfRange c e :=

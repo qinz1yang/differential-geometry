@@ -179,10 +179,9 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     refine ⟨hi', fun s hs => ?_⟩
     rw [hGlres k s hs]
     exact hb s hs
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
-          (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
+          (neg_nonpos.mpr (hτs0 k).le)) := fun k => (hblock k).mono fun _ hn => hn.2.1
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | (ts (σ m) : ℝ) ≤ (ts (σ m) : ℝ) + s / R (σ m)} ∪
       {s | ∃ i, (ts (σ m) : ℝ) + s / R (σ m) = (Hs (σ m)).time i})

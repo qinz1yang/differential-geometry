@@ -38,7 +38,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y →
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y * t →
       (∀ x, q < (H.toHistory.event j).incoming.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q j.castSucc →
       (H.toHistory.event j).incoming.DerivativeBoundBefore Ctime q t →
@@ -46,7 +46,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       H.EventSlabsPinched phi → H.NoncollapsedBefore κ ρ t →
       Λ ≤ ρ * Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y) →
       ¬ H.CapWindowPoint records j.castSucc y t Dcap θ →
-      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.base.metric t) y
+      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.metric t) y
         (A / Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y)),
         (H.toHistory.event j).incoming.flow.scalar t z ≤
           Q * (H.toHistory.event j).incoming.flow.scalar t y := by
@@ -83,7 +83,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
       t n) atTop atTop)
     (hW : ∀ n x, q n < ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) x →
       ∃ W : Geometry.Neck.SpatialCanonicalWitness
-        (((H n).toHistory.event (j n)).incoming.flow.base.metric (t n)) ε C1 C2 x,
+        (((H n).toHistory.event (j n)).incoming.flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (j n).castSucc)
     (hder : ∀ n, ((H n).toHistory.event (j n)).incoming.DerivativeBoundBefore Ctime (q n) (t n))
@@ -95,7 +95,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (D θ : ℕ → ℝ) (hD : Tendsto D atTop atTop) (hθ : ∀ n, θ₀ ≤ θ n)
     (hnot : ∀ n, ¬ (H n).CapWindowPoint (records n) (j n).castSucc (y n) (t n) (D n) (θ n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((H n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf (((H n).toHistory.event (j n)).incoming.flow.metric (t n)) (y n)
         (A / Real.sqrt (((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n))),
         ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n) := by

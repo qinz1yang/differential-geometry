@@ -25,11 +25,11 @@ def CanonicalBoundsOn (ε C1 C2 qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (t₀ 
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     S y t →
     (τmin ≤ G.flow.scalar t y * (t - a) →
-      ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
     |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
     ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-        Real.sqrt ((G.flow.base.metric t).inner y v v)
+        Real.sqrt ((G.flow.metric t).inner y v v)
 
 theorem canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : ℝ≥0} {t₀ η₁ η₂ η₃ : ℝ}
     {S₁ S₂ S₃ : P.Carrier → ℝ → Prop}
@@ -43,12 +43,12 @@ theorem canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : �
   have hall : ∀ y t, a < t → t₀ ≤ t → t < t₀ + min η₁ (min η₂ η₃) → t < s →
       qcan < G.flow.scalar t y →
       (τmin ≤ G.flow.scalar t y * (t - a) →
-        ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-            Real.sqrt ((G.flow.base.metric t).inner y v v) := by
+            Real.sqrt ((G.flow.metric t).inner y v v) := by
     intro y t hat ht₀ htη hts hR
     have hη₁ : t < t₀ + η₁ := htη.trans_le (by linarith [min_le_left η₁ (min η₂ η₃)])
     have hη₂ : t < t₀ + η₂ := htη.trans_le (by

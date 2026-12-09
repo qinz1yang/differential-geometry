@@ -262,7 +262,7 @@ private theorem eventually_source_weighted_integral
       ∫⁻ y in (Phi.chartParametrization (φ k) alpha) '' B,
         w ((Phi.chartParametrization (φ k) alpha).symm y) * F k y
           ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (φ k))).M)
-            ((X.term (subseq (φ k))).S.base.metric t) =
+            ((X.term (subseq (φ k))).S.metric t) =
         ∫⁻ z in B, w z * (ENNReal.ofReal (chartDensity
           (gSeqExt Phi R bf hSrc (φ k) t) alpha ((extChartAt I alpha).symm z)) *
           F k (Phi.map (φ k) ((extChartAt I alpha).symm z))) ∂(modelHaar (E := E)) := by
@@ -288,7 +288,7 @@ private theorem eventually_source_weighted_integral
       (extChartAt I alpha).symm ⁻¹' Phi.source (φ k)
     exact ⟨hBt hz, bf.grow_subset (φ k) (hGrow z hz)⟩
   obtain ⟨W, _, hGrowW, hOne⟩ := bf.chi_one (φ k)
-  have h := riemVol_param_lint ((X.term (subseq (φ k))).S.base.metric t)
+  have h := riemVol_param_lint ((X.term (subseq (φ k))).S.metric t)
     (Phi.chartParametrization (φ k) alpha)
     (fun y => w ((Phi.chartParametrization (φ k) alpha).symm y) * F k y)
     hBc.measurableSet hSource
@@ -384,7 +384,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_chartParametriza
           w ((Phi.chartParametrization (co.φ k) alpha).symm y) *
             ENNReal.ofReal (density k y)
             ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-              ((X.term (subseq (co.φ k))).S.base.metric t))
+              ((X.term (subseq (co.φ k))).S.metric t))
       atTop (nhds (∫⁻ y in (extChartAt I alpha).symm '' B,
         w (extChartAt I alpha y) * ENNReal.ofReal (densityLim y)
           ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by

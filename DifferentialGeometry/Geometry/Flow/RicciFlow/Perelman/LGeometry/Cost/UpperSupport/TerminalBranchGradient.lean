@@ -28,7 +28,7 @@ variable {D : RealTimeInterval}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -39,7 +39,7 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
@@ -59,7 +59,7 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
           ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective
             hVopen hA0V hbK halpha hinj).localInverse q, s))
         a b) y
-      ((S.base.metric (T - b ^ 2)).inner y
+      ((S.metric (T - b ^ 2)).inner y
         (lVelocity (I := I)
           (fun s : Real ↦ alpha
             ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective
@@ -72,7 +72,7 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
   let act : E → Real := fun B ↦
     lRegularizedAction S T (fun s ↦ alpha (B, s)) a b
   let flat : TangentSpace I (alpha (A, b)) →L[Real] Real :=
-    (S.base.metric (T - b ^ 2)).inner (alpha (A, b))
+    (S.metric (T - b ^ 2)).inner (alpha (A, b))
       (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
   have hright : endMap A = y := hloc.localInverse_right_inv hySource
   have hstartA : ∀ B ∈ V, alpha (B, a) = alpha (A, a) := by
@@ -126,7 +126,7 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
   have hderiv :
       (flat.comp (mfderiv 𝓘(Real, E) I endMap A)).comp
           (mfderiv I 𝓘(Real, E) hloc.localInverse y) =
-        (S.base.metric (T - b ^ 2)).inner y
+        (S.metric (T - b ^ 2)).inner y
           (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) := by
     apply ContinuousLinearMap.ext
     intro Y
@@ -135,9 +135,9 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
     change flat
         (mfderiv 𝓘(Real, E) I endMap A
           (mfderiv I 𝓘(Real, E) hloc.localInverse y Y)) =
-      (S.base.metric (T - b ^ 2)).inner y
+      (S.metric (T - b ^ 2)).inner y
         (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) Y
-    change (S.base.metric (T - b ^ 2)).inner (alpha (A, b))
+    change (S.metric (T - b ^ 2)).inner (alpha (A, b))
         (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
         (mfderiv 𝓘(Real, E) I endMap A
           (mfderiv I 𝓘(Real, E) hloc.localInverse y Y)) = _
@@ -146,23 +146,23 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
     change alpha (A, b) = y at hright
     rw [hright]
     exact congrArg
-      ((S.base.metric (T - b ^ 2)).inner y
+      ((S.metric (T - b ^ 2)).inner y
         (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) hc
   have hout := hcomp.congr_mfderiv hderiv
   change HasMFDerivAt I 𝓘(Real, Real)
     (act ∘ hloc.localInverse) y
-    ((S.base.metric (T - b ^ 2)).inner y
+    ((S.metric (T - b ^ 2)).inner y
       (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) at hout
   change HasMFDerivAt I 𝓘(Real, Real)
     (act ∘ hloc.localInverse) y
-    ((S.base.metric (T - b ^ 2)).inner y
+    ((S.metric (T - b ^ 2)).inner y
       (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b))
   exact hout
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_gradient_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -173,7 +173,7 @@ theorem exists_gradient_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
@@ -189,7 +189,7 @@ theorem exists_gradient_lRegularizedAction_endpointBranch
       ContMDiffOn I 𝓘(Real, Real) ∞ branch U ∧
       (∀ y ∈ U, y ∈ hloc.localInverse.source) ∧
       (∀ y ∈ U, hloc.localInverse y ∈ V) ∧
-      ∀ y ∈ U, gradientFun (I := I) (S.base.metric (T - b ^ 2))
+      ∀ y ∈ U, gradientFun (I := I) (S.metric (T - b ^ 2))
         branch y = lVelocity (I := I)
           (fun s : Real ↦ alpha (hloc.localInverse y, s)) b := by
   dsimp only
@@ -240,16 +240,16 @@ theorem exists_gradient_lRegularizedAction_endpointBranch
   let velocity : TangentSpace I y :=
     lVelocity (I := I) (fun s : Real ↦ alpha (hloc.localInverse y, s)) b
   have hcast :
-      ((S.base.metric (T - b ^ 2)).inner y velocity) Y =
+      ((S.metric (T - b ^ 2)).inner y velocity) Y =
         (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)).symm
-          (metricFlatEquiv (I := I) (S.base.metric (T - b ^ 2)) y velocity Y) := by
+          (metricFlatEquiv (I := I) (S.metric (T - b ^ 2)) y velocity Y) := by
     rfl
   calc
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y))
-        (((S.base.metric (T - b ^ 2)).inner y velocity) Y) := hd'
+        (((S.metric (T - b ^ 2)).inner y velocity) Y) := hd'
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y))
         ((NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)).symm
-          (metricFlatEquiv (I := I) (S.base.metric (T - b ^ 2)) y velocity Y)) :=
+          (metricFlatEquiv (I := I) (S.metric (T - b ^ 2)) y velocity Y)) :=
       congrArg (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 

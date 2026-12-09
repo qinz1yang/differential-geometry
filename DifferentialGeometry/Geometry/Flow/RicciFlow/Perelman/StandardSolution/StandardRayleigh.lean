@@ -82,13 +82,13 @@ theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
     finrank_euclideanSpace_fin
   have hcone :
-      metricAlgebraicCurvatureTensorAt (S.toSolutionOn.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (S.toSolutionOn.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
     change metricAlgebraicCurvatureTensorAt (S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone
     rw [S.initial]
     exact DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x
-  have hupper := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
+  have hupper := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
     S.toSolutionOn (t := 0) (x := x) hdim hcone
   apply leastUpperRicciAt_nonneg_of_ricci_upper
   intro v
@@ -104,7 +104,7 @@ theorem PartialStandardSolution.curvatureOperator_nonneg_of_leastUpperRicciAt_no
       algebraicCurvatureOperatorNonnegativeCone := by
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
     finrank_euclideanSpace_fin
-  apply SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar
+  apply SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar
     S.toSolutionOn (t := t) (x := x) hdim
   intro v
   change metricRicciAt (S.metric t) x (vec2 (I := 𝓡 3) v v) ≤

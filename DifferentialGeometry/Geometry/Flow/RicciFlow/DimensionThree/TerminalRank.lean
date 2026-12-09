@@ -41,28 +41,28 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_terminal_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular) (hdim : Module.finrank ℝ E = 3)
     (hR : ∀ t ∈ Icc a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∃ c ∈ Ioo a b, ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
       ∀ t ∈ Ioc c b, ∀ x,
-        Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = q := by
+        Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = q := by
   let c := (a + b) / 2
   have hac : a < c := by dsimp [c]; linarith
   have hcb : c < b := by dsimp [c]; linarith
   let T := b - c
   have hT : 0 < T := sub_pos.mpr hcb
   let rank (t : ℝ) (x : M) : ℕ :=
-    Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+    Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   have hcarrier' : Icc (a - c) T ⊆ (D.timeShift c).carrier := by
     intro s hs
     change s + c ∈ D.carrier
@@ -76,9 +76,9 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_terminal_interval
     dsimp [T] at hs
     constructor <;> linarith [hs.1, hs.2]
   have hR' : ∀ t ∈ Icc 0 T, ∀ x,
-      (⟨metricRm04At ((S.timeShift c).family.metric t) x,
+      (⟨metricRm04At ((S.timeShift c).metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          ((S.timeShift c).family.metric t) x⟩ :
+          ((S.timeShift c).metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro t ht x

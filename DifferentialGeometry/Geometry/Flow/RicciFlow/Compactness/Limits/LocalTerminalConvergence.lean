@@ -50,27 +50,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := M) D)
-    (hS : ∀ i, IsSolutionOn (S i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ico a b ⊆ D.regular)
-    (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric b) R R)
+    (hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric b) R R)
     (hcurv : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((S i).base.metric t) x ≤ C) :
+        curvDerivNorm q ((S i).metric t) x ≤ C) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I M,
       g b = R ∧
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.closed a b hab.le)) ∧
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) ∧
       ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a b,
-          metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t) R < epsilon := by
+          metricDerivNormSupOn K p ((S (rho i)).metric t) (g t) R < epsilon := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hM : Nonempty M
   swap
   · let _ : IsEmpty M := not_nonempty_iff.mp hM
-    have heq (t : ℝ) : (S 0).base.metric t = R := by
+    have heq (t : ℝ) : (S 0).metric t = R := by
       apply SmoothRiemannianMetric.ext_inner
       intro x
       exact isEmptyElim x
@@ -79,11 +78,11 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
         (Ioo_subset_Ico_self.trans hreg)).congr_metric (fun t _ => heq t)
     · intro K _ p epsilon hepsilon
       refine ⟨0, fun n _ t _ => ?_⟩
-      have hsame : (S n).base.metric t = R := by
+      have hsame : (S n).metric t = R := by
         apply SmoothRiemannianMetric.ext_inner
         intro x
         exact isEmptyElim x
-      change metricDerivNormSupOn K p ((S n).base.metric t) R R < epsilon
+      change metricDerivNormSupOn K p ((S n).metric t) R R < epsilon
       rw [hsame, metricDerivNormSupOn_self]
       exact hepsilon
   let _ : Nonempty M := hM
@@ -92,19 +91,19 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : ℕ → SolutionOn (I := J) (M := M) D := fun i => (S i).pullback Φ.symm
-  have hU : ∀ i, IsSolutionOn (U i) := fun i => (hS i).pullback (S i) Φ.symm
+  let U : ℕ → SolutionFamily (I := J) (M := M) := fun i => (S i).pullback Φ.symm
+  have hU : ∀ i, IsSolutionOn (U i) D := fun i => (hS i).pullback (S i) Φ.symm
   let R' : SmoothRiemannianMetric J M := Diffeomorph.pullbackMetricCross R Φ.symm
-  have hterminal' : MetricCInfConvergenceOnCompacts (fun i => (U i).base.metric b) R' R' :=
+  have hterminal' : MetricCInfConvergenceOnCompacts (fun i => (U i).metric b) R' R' :=
     Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
-      (fun i => (S i).base.metric b) R R Φ.symm hterminal
+      (fun i => (S i).metric b) R R Φ.symm hterminal
   have hcurv' : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm q ((U i).base.metric t) x ≤ C := by
+        curvDerivNorm q ((U i).metric t) x ≤ C := by
     intro K hK q
     obtain ⟨C, hC, hb⟩ := hcurv (Φ.symm '' K) (hK.image Φ.symm.continuous) q
     refine ⟨C, hC, hb.mono fun i hi t ht x hx => ?_⟩
-    change curvDerivNorm q (Diffeomorph.pullbackMetricCross ((S i).base.metric t) Φ.symm) x ≤ C
+    change curvDerivNorm q (Diffeomorph.pullbackMetricCross ((S i).metric t) Φ.symm) x ≤ C
     rw [DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross]
     exact hi t ht (Φ.symm x) (mem_image_of_mem _ hx)
   obtain ⟨rho, hrho, g, hgb, hconv⟩ :=
@@ -120,8 +119,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
     t2TangentBundle := inferInstance
     basepoint := Classical.choice hM
     metric := R' }
-  have hgsol : IsSolutionOn ({ base.metric := g } : SolutionOn (I := J) (M := M)
-      (RealTimeInterval.closed a b hab.le)) := by
+  have hgsol : IsSolutionOn ({ metric := g } : SolutionFamily (I := J) (M := M)) (RealTimeInterval.closed a b hab.le) := by
     apply isSolutionOn_of_fixed_domain_metric_convergence P U hU hab hslab
       (Ioo_subset_Ico_self.trans hreg) rho hrho g hconv
     intro K hK p
@@ -141,9 +139,9 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
     obtain ⟨N, hN⟩ := hconv (Φ '' K) (hK.image Φ.continuous) p epsilon hepsilon
     refine ⟨N, fun i hi t ht => ?_⟩
     have hpull := Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image
-      K p ((U (rho i)).base.metric t) (g t) R' Φ
+      K p ((U (rho i)).metric t) (g t) R' Φ
     change metricDerivNormSupOn K p
-      (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross ((S (rho i)).base.metric t) Φ.symm) Φ)
+      (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross ((S (rho i)).metric t) Φ.symm) Φ)
       (Diffeomorph.pullbackMetricCross (g t) Φ)
       (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross R Φ.symm) Φ) = _ at hpull
     rw [hcancel, hcancel] at hpull
@@ -176,8 +174,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem exists_local_flow_subsequence_of_terminal_metric_convergence
     (X : PointedRiemannianSeq.{u, uE, uH} I) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, SolutionOn (I := I) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    (S : ∀ n : ℕ, SolutionFamily (I := I) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     (V : TopologicalSpace.Opens Q)
     (Phi : ∀ n : ℕ, PartialDiffeomorph I I Q (X.obj n).M ∞)
     (hsource : ∀ n, (V : Set Q) ⊆ (Phi n).source)
@@ -185,46 +183,45 @@ theorem exists_local_flow_subsequence_of_terminal_metric_convergence
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hregular : Ico a b ⊆ D.regular)
     (hterminalMetric : ∀ n (x : V) (v w : TangentSpace I x),
-      (T n).inner x v w = ((S n).base.metric b).inner (Phi n x)
+      (T n).inner x v w = ((S n).metric b).inner (Phi n x)
         (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w))
     (hterminal : MetricCInfConvergenceOnCompacts T R R)
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((S n).base.metric t) (Phi n x) ≤ C) :
-    ∃ L : ℕ → SolutionOn (I := I) (M := V) D,
-      (∀ n, IsSolutionOn (L n)) ∧
+        curvDerivNorm m ((S n).metric t) (Phi n x) ≤ C) :
+    ∃ L : ℕ → SolutionFamily (I := I) (M := V),
+      (∀ n, IsSolutionOn (L n) D) ∧
       (∀ n t (x : V) (v w : TangentSpace I x),
-        ((L n).base.metric t).inner x v w = ((S n).base.metric t).inner (Phi n x)
+        ((L n).metric t).inner x v w = ((S n).metric t).inner (Phi n x)
           (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w)) ∧
-      (∀ n, (L n).base.metric b = T n) ∧
-      MetricCInfConvergenceOnCompacts (fun n => (L n).base.metric b) R R ∧
-      (∀ n m t (x : V), curvDerivNorm m ((L n).base.metric t) x =
-        curvDerivNorm m ((S n).base.metric t) (Phi n x)) ∧
+      (∀ n, (L n).metric b = T n) ∧
+      MetricCInfConvergenceOnCompacts (fun n => (L n).metric b) R R ∧
+      (∀ n m t (x : V), curvDerivNorm m ((L n).metric t) x =
+        curvDerivNorm m ((S n).metric t) (Phi n x)) ∧
       ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric I V,
         g b = R ∧
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := V)
-          (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
         ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K m ((L (rho n)).base.metric t) (g t) R < epsilon := by
+            metricDerivNormSupOn K m ((L (rho n)).metric t) (g t) R < epsilon := by
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I V.isOpen)
   choose L hL hmetric using fun n =>
     Perelman.KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (S n) (hS n) (Phi n) V (hsource n)
-  have hT (n : ℕ) : (L n).base.metric b = T n :=
+  have hT (n : ℕ) : (L n).metric b = T n :=
     SmoothRiemannianMetric.ext_inner fun x v w =>
       (hmetric n b x v w).trans (hterminalMetric n x v w).symm
-  have hterminalL : MetricCInfConvergenceOnCompacts (fun n => (L n).base.metric b) R R := by
+  have hterminalL : MetricCInfConvergenceOnCompacts (fun n => (L n).metric b) R R := by
     simpa only [hT] using hterminal
   have hjets (n m : ℕ) (t : ℝ) (x : V) :
-      curvDerivNorm m ((L n).base.metric t) x =
-        curvDerivNorm m ((S n).base.metric t) (Phi n x) :=
+      curvDerivNorm m ((L n).metric t) x =
+        curvDerivNorm m ((S n).metric t) (Phi n x) :=
     curvDerivNorm_eq_of_partialDiffeomorph_restriction (Phi n) V (hsource n)
-      ((L n).base.metric t) ((S n).base.metric t) (hmetric n t) m x
+      ((L n).metric t) ((S n).metric t) (hmetric n t) m x
   have hcurvL : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((L n).base.metric t) x ≤ C := by
+        curvDerivNorm m ((L n).metric t) x ≤ C := by
     intro K hK m
     obtain ⟨C, hC, hb⟩ := hcurv K hK m
     refine ⟨C, hC, hb.mono fun n hn t ht x hx => ?_⟩

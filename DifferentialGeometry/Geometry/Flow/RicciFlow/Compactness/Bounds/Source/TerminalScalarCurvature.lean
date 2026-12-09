@@ -24,11 +24,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_eventually_scalar_bound_of_terminal_convergence_of_deriv_nonneg_above
-    {D : ℕ → RealTimeInterval} (S : ∀ n, SolutionOn (I := I) (M := M) (D n))
-    (hS : ∀ n, IsSolutionOn (S n)) (R Rref : SmoothRiemannianMetric I M)
+    {D : ℕ → RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    (hS : ∀ n, IsSolutionOn (S n) (D n)) (R Rref : SmoothRiemannianMetric I M)
     {a b q0 : ℝ} {q : ℕ → ℝ} {K : Set M} (hK : IsCompact K)
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
-    (hterminal : MetricCPConvergenceOn K 2 (fun n => (S n).base.metric b) R Rref)
+    (hterminal : MetricCPConvergenceOn K 2 (fun n => (S n).metric b) R Rref)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hbound : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ t ∈ Ioo a b,
       q n < (S n).scalar t x →

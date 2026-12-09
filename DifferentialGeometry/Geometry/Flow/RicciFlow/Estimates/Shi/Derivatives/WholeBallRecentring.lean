@@ -84,17 +84,17 @@ theorem shiLocalUniformBound_recentred_eq (n m : ℕ) {τ s C₀ : ℝ} (hτ : 0
   ring
 
 theorem _root_.DifferentialGeometry.RicciFlow.shi_curvDerivNorm_le_on_ball_of_uniform_curvature_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t τ s C₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (hcarrier : Icc (t - τ * s ^ 2) t ⊆ D.carrier)
     (hregular : Ioo (t - τ * s ^ 2) t ⊆ D.regular)
-    (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric t) p (3 * s / 2)))
+    (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric t) p (3 * s / 2)))
     (hcurv : ∀ u ∈ Icc (t - τ * s ^ 2) t,
-      ∀ y ∈ riemannianClosedBallOf (S.base.metric t) p (3 * s / 2),
-        curvDerivNormSq (I := I) 0 (S.base.metric u) y ≤ (C₀ / s ^ 2) ^ 2)
+      ∀ y ∈ riemannianClosedBallOf (S.metric t) p (3 * s / 2),
+        curvDerivNormSq (I := I) 0 (S.metric u) y ≤ (C₀ / s ^ 2) ^ 2)
     (m : ℕ) :
-    ∀ q ∈ riemannianBallOf (S.base.metric t) p s,
-      curvDerivNorm (I := I) m (S.base.metric t) q ≤
+    ∀ q ∈ riemannianBallOf (S.metric t) p s,
+      curvDerivNorm (I := I) m (S.metric t) q ≤
         shiLocalUniformBound (Module.finrank ℝ E) m (C₀ * τ / 2)
             (Real.sqrt C₀ / (8 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * (C₀ * τ / 2)))) *
           C₀ / Real.sqrt (τ / 2) ^ m / s ^ (m + 2) := by
@@ -103,11 +103,11 @@ theorem _root_.DifferentialGeometry.RicciFlow.shi_curvDerivNorm_le_on_ball_of_un
   have hlt : t - τ * s ^ 2 / 2 < t := by linarith
   have hK : 0 < C₀ / s ^ 2 := by positivity
   have hR : 0 < s / 2 := by positivity
-  have hsub : riemannianClosedBallOf (S.base.metric t) q (s / 2) ⊆
-      riemannianClosedBallOf (S.base.metric t) p (3 * s / 2) :=
+  have hsub : riemannianClosedBallOf (S.metric t) q (s / 2) ⊆
+      riemannianClosedBallOf (S.metric t) p (3 * s / 2) :=
     riemannianClosedBallOf_subset_of_add_radius_le _ hs.le hR.le (by linarith)
-      (show riemannianEDistOf (S.base.metric t) p q ≤ ENNReal.ofReal s from le_of_lt hq)
-  have hcpt : IsCompact (riemannianClosedBallOf (S.base.metric t) q (s / 2)) :=
+      (show riemannianEDistOf (S.metric t) p q ≤ ENNReal.ofReal s from le_of_lt hq)
+  have hcpt : IsCompact (riemannianClosedBallOf (S.metric t) q (s / 2)) :=
     hcompact.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsub
   have hIcc : Icc (t - τ * s ^ 2 / 2) t ⊆ Icc (t - τ * s ^ 2) t :=
     Icc_subset_Icc (by linarith) le_rfl

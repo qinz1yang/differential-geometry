@@ -35,12 +35,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem scalar_zero_base_eq_one (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hbase : PointedFlowScalarAtBase P 1) :
     P.S.scalar 0 P.basepoint = 1 := by
-  simpa only [PointedFlowScalarAtBase, SolutionOn.scalar, SolutionFamily.scalar] using hbase
+  simpa only [PointedFlowScalarAtBase, SolutionFamily.scalar] using hbase
 
 theorem rescaledMetric_zero_of_scalar_one (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hbase : P.S.scalar 0 P.basepoint = 1) {hQ : 0 < P.S.scalar 0 P.basepoint} :
     rescaledMetric (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) P.S 0 (P.S.scalar 0 P.basepoint) hQ =
-      P.S.base.metric := by
+      P.S.metric := by
   funext s
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
@@ -50,11 +50,11 @@ theorem orientedWitness_self (P : PointedFlowData.{u, 0, 0} Topology.Manifold.Th
     {kappa delta : ℝ} (hanc : IsAncientKappaSolution kappa P)
     (hbase : PointedFlowScalarAtBase P 1) (o : TangentOrientationSection P.M)
     (hdelta : 0 < delta) (hdelta1 : delta < 1) :
-    OrientedWitness P.S o delta kappa P.basepoint 0 := by
+    OrientedWitness P.S ancientTimeInterval o delta kappa P.basepoint 0 := by
   have hbase' : P.S.scalar 0 P.basepoint = 1 := scalar_zero_base_eq_one P hbase
   have hQpos : 0 < P.S.scalar 0 P.basepoint := by rw [hbase']; norm_num
   let K : Set P.M :=
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.base.metric 0) P.basepoint (modelRadius delta)
+    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (P.S.metric 0) P.basepoint (modelRadius delta)
   refine ⟨{ eps_pos := hdelta
             eps_lt_one := hdelta1
             time_mem := by simp only [ancientTimeInterval_carrier, Set.mem_Iic]; exact le_rfl
@@ -70,7 +70,7 @@ theorem orientedWitness_self (P : PointedFlowData.{u, 0, 0} Topology.Manifold.Th
             base_map := rfl
             comparison := by
               rw [rescaledMetric_zero_of_scalar_one P hbase' (hQ := hQpos)]
-              exact Geometry.Metric.Comparison.metricComparisonOnRefl P.S.base.metric K
+              exact Geometry.Metric.Comparison.metricComparisonOnRefl P.S.metric K
                 (Set.Icc (-(modelDepth delta)) 0) (modelOrder delta) hdelta
             source_capture := fun y _ => ⟨y, Set.mem_univ y, rfl⟩ }, ?_⟩
   refine ⟨o, fun y _ => ?_⟩
@@ -88,7 +88,7 @@ theorem kappa_canonical_neighborhood_of_buffered_canonical_pullback :
         ∀ P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
           IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
           TangentOrientationSection P.M →
-            Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) := by
+            Nonempty (CanonicalWitness P.S ancientTimeInterval eps C1 C2 P.basepoint 0) := by
   obtain ⟨epsCan, hepsCan, hpb⟩ := buffered_canonical_pullback.{u}
   refine ⟨epsCan, hepsCan, fun eps heps hle => ?_⟩
   obtain ⟨C1, C2, hC1, hC2, htransfer⟩ := hpb eps heps hle

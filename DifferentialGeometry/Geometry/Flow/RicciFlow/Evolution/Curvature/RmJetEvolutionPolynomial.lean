@@ -91,53 +91,53 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem eval_curvatureJetRicciPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetRicciPoly (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (i j : Fin n) :
     MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S 2 t basis)
         (curvatureJetRicciPoly (n := n) 2 i j) =
-      metricRicciAt (S.base.metric t) x (vec2 (basis i) (basis j)) := by
+      metricRicciAt (S.metric t) x (vec2 (basis i) (basis j)) := by
   classical
-  have hrm04 : (S.base.rm04 t) x =
-      metricRm04At (I := I) (M := M) (S.base.metric t) x :=
-    metricRm04_apply (I := I) (M := M) (S.base.metric t) x
+  have hrm04 : (S.rm04 t) x =
+      metricRm04At (I := I) (M := M) (S.metric t) x :=
+    metricRm04_apply (I := I) (M := M) (S.metric t) x
   have hbridge : ∀ a c : Fin n,
       component0S (I := I) basis (nablaKRm04Field (I := I) S t 0 x) (slots4 a i j c) =
         component0S (I := I) basis
-          (metricRm04At (I := I) (M := M) (S.base.metric t) x) (slots4 a i j c) := by
+          (metricRm04At (I := I) (M := M) (S.metric t) x) (slots4 a i j c) := by
     intro a c
     rw [nablaKRm04Field_zero, hrm04]
-  let K := metricCurvatureSections (I := I) (M := M) (S.base.metric t)
-  have hLower := rm04LowersRm13At_of_realizes (I := I) (S.base.metric t)
-    (metricCov (S.base.metric t))
-    (metricRm13 (S.base.metric t)) (metricRm04 (S.base.metric t))
+  let K := metricCurvatureSections (I := I) (M := M) (S.metric t)
+  have hLower := rm04LowersRm13At_of_realizes (I := I) (S.metric t)
+    (metricCov (S.metric t))
+    (metricRm13 (S.metric t)) (metricRm04 (S.metric t))
     K.rm13Realizes K.rm04Realizes x
-  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (S.base.metric t) basis
-    (basisInvMetric (I := I) (S.base.metric t) x basis)
-    (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)
-    (metricRicci (S.base.metric t)) (metricRm13 (S.base.metric t))
-    (metricRm04 (S.base.metric t)) K.ricciRealizes hLower i j
+  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (S.metric t) basis
+    (basisInvMetric (I := I) (S.metric t) x basis)
+    (basisInvMetric_isInverse (I := I) (S.metric t) x basis)
+    (metricRicci (S.metric t)) (metricRm13 (S.metric t))
+    (metricRm04 (S.metric t)) K.ricciRealizes hLower i j
   simpa only [curvatureJetRicciPoly, curvatureJetRmVar, map_sum, map_mul,
     MvPolynomial.eval_X, curvatureJetPolynomialValues, hbridge,
     ← rm04CompAt_apply, rm04CompAt,
     metricRicci_apply, metricRm04_apply] using hTrace.symm
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem eval_curvatureJetRoughLapPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetRoughLapPoly (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin 4 → Fin n) :
-    roughLap0SField (I := I) (S.base.metric t) (S.base.rm04 t) x
+    roughLap0SField (I := I) (S.metric t) (S.rm04 t) x
         (fun q => basis (slots q)) =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S 2 t basis)
         (curvatureJetRoughLapPoly (n := n) slots) := by
-  have hT : metricNabla0S (I := I) (S.base.metric t)
-        (metricNabla0S (I := I) (S.base.metric t) (S.base.rm04 t)) x =
+  have hT : metricNabla0S (I := I) (S.metric t)
+        (metricNabla0S (I := I) (S.metric t) (S.rm04 t)) x =
       nablaKRm04Field (I := I) S t 2 x := by
     simp only [metricNabla0S_apply, totalNabla0S_apply, nablaKRm04Field_succ,
       nablaKRm04Field_zero]
     rfl
   rw [roughLap0SField_apply, roughLap0STensor_apply]
-  rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) (S.base.metric t) basis
-    (basisInvMetric (I := I) (S.base.metric t) x basis)
-    (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)]
+  rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) (S.metric t) basis
+    (basisInvMetric (I := I) (S.metric t) x basis)
+    (basisInvMetric_isInverse (I := I) (S.metric t) x basis)]
   rw [metricTrace0S2InBasis, hT]
   simp only [curvatureJetRoughLapPoly, map_sum, map_mul, MvPolynomial.eval_X,
     curvatureJetPolynomialValues, component0S_apply]
@@ -148,29 +148,29 @@ theorem eval_curvatureJetRoughLapPoly (S : SolutionOn (I := I) (M := M) D) (t : 
   fin_cases q <;> rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] in
-theorem eval_curvatureJetQuadraticPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetQuadraticPoly (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin 4 → Fin n) :
     component0S (I := I) basis
-        (curvatureQuadraticCombination (I := I) (S.base.metric t) (S.base.rm04 t) x) slots =
+        (curvatureQuadraticCombination (I := I) (S.metric t) (S.rm04 t) x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S 2 t basis)
         (curvatureJetQuadraticPoly (n := n) slots) := by
-  rw [curvatureQuadraticCombination_component (I := I) (S.base.metric t) basis
-    (basisInvMetric (I := I) (S.base.metric t) x basis)
-    (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis) (S.base.rm04 t) slots]
+  rw [curvatureQuadraticCombination_component (I := I) (S.metric t) basis
+    (basisInvMetric (I := I) (S.metric t) x basis)
+    (basisInvMetric_isInverse (I := I) (S.metric t) x basis) (S.rm04 t) slots]
   simp only [curvatureJetQuadraticPoly, curvatureJetRmVar, MvPolynomial.eval_sub,
     MvPolynomial.eval_add, MvPolynomial.eval_mul, MvPolynomial.eval_sum,
     MvPolynomial.eval_X, curvatureJetPolynomialValues, component0S_apply,
     nablaKRm04Field_zero]
 
 omit [SigmaCompactSpace M] in
-theorem eval_curvatureJetDriftPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetDriftPoly (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (slots : Fin 4 → Fin n) :
     component0S (I := I) basis
-        (ricciDrift (I := I) (S.base.metric t) x) slots =
+        (ricciDrift (I := I) (S.metric t) x) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S 2 t basis)
         (curvatureJetDriftPoly (n := n) slots) := by
-  have hrm04 : (S.base.rm04 t) x = metricRm04At (I := I) (M := M) (S.base.metric t) x :=
-    metricRm04_apply (I := I) (M := M) (S.base.metric t) x
+  have hrm04 : (S.rm04 t) x = metricRm04At (I := I) (M := M) (S.metric t) x :=
+    metricRm04_apply (I := I) (M := M) (S.metric t) x
   have hvec : (fun q : Fin 4 => basis (slots q)) =
       vec4 (I := I) (basis (slots 0)) (basis (slots 1)) (basis (slots 2)) (basis (slots 3)) := by
     funext q
@@ -200,12 +200,12 @@ theorem eval_curvatureJetDriftPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ
     funext q
     fin_cases q <;> simp [vec4]
   rw [component0S_apply, hvec]
-  change Tensor0SSpace.eval (ricciDrift (I := I) (S.base.metric t) x)
+  change Tensor0SSpace.eval (ricciDrift (I := I) (S.metric t) x)
       (vec4 (I := I) (basis (slots 0)) (basis (slots 1)) (basis (slots 2))
         (basis (slots 3))) = _
-  rw [ricciDrift_comp (I := I) (S.base.metric t) basis
-    (basisInvMetric (I := I) (S.base.metric t) x basis)
-    (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)
+  rw [ricciDrift_comp (I := I) (S.metric t) basis
+    (basisInvMetric (I := I) (S.metric t) x basis)
+    (basisInvMetric_isInverse (I := I) (S.metric t) x basis)
     (slots 0) (slots 1) (slots 2) (slots 3)]
   simp only [curvatureJetDriftPoly, curvatureJetRmVar, MvPolynomial.eval_add,
     MvPolynomial.eval_mul, MvPolynomial.eval_sum, MvPolynomial.eval_X,
@@ -220,8 +220,8 @@ theorem exists_curvatureJetRm_evolution_polynomial (n : ℕ) :
         {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
         [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D),
-        IsSolutionOn S → ∀ t ∈ D.regular, ∀ x : M,
+        {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)),
+        IsSolutionOn S D → ∀ t ∈ D.regular, ∀ x : M,
         ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x),
         ∀ slots : Fin 4 → Fin n,
           HasDerivWithinAt
@@ -236,7 +236,7 @@ theorem exists_curvatureJetRm_evolution_polynomial (n : ℕ) :
     (fun q => basis (slots q))).hasDerivWithinAt (s := D.carrier)
   have hfun :
       (fun s => component0S (I := I) basis (nablaKRm04Field (I := I) S s 0 x) slots) =
-        fun s => S.base.rm04 s x (fun q => basis (slots q)) := by
+        fun s => S.rm04 s x (fun q => basis (slots q)) := by
     funext s
     simp only [nablaKRm04Field_zero, component0S_apply]
   rw [hfun]
@@ -247,7 +247,6 @@ theorem exists_curvatureJetRm_evolution_polynomial (n : ℕ) :
   simp only [component0S_apply] at h2 h3
   rw [curvatureJetRmEvolutionPoly, MvPolynomial.eval_sub, MvPolynomial.eval_sub,
     MvPolynomial.eval_mul, MvPolynomial.eval_C, ← h1, ← h2, ← h3]
-  simp only [SolutionOn.family_metric]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

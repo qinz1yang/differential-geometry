@@ -38,8 +38,8 @@ theorem eventually_laplacian_gSeqExt_comp_map
         IsOpen V → ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V → ∀ y ∈ K, Phi.map k y ∈ V →
           laplacian (Geometry.Connection.leviCivitaConnection (gSeqExt Phi R bf hsrc k t))
             (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) y =
-          laplacian (Geometry.Connection.leviCivitaConnection ((X.term (phi k)).S.base.metric t))
-            ((X.term (phi k)).S.base.metric t) f (Phi.map k y) := by
+          laplacian (Geometry.Connection.leviCivitaConnection ((X.term (phi k)).S.metric t))
+            ((X.term (phi k)).S.metric t) f (Phi.map k y) := by
   filter_upwards [eventually_gSeqExt_eq_pullback Phi R bf hsrc K hK] with k hk
   let : TopologicalSpace (X.term (phi k)).M := (X.term (phi k)).topology
   let : ChartedSpace H (X.term (phi k)).M := (X.term (phi k)).charted
@@ -52,7 +52,7 @@ theorem eventually_laplacian_gSeqExt_comp_map
     intro z
     exact (Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ (hUs z.2)
   exact laplacian_comp_of_local_isometry_on
-    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.base.metric t)
+    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.metric t)
     hU hPhi (hm t) hV hf (hKU hy) hyV
 
 end DifferentialGeometry.CheegerGromovCompactness

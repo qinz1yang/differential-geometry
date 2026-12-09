@@ -49,11 +49,11 @@ private theorem slabRm04_formula
   rw [hdim] at hb
   obtain ⟨basis, hON⟩ := hb
   have horth : OrthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x basis := hON
-  have hdata := SolutionOn.riemannFromRicci3DTraceDataAt (I := Topology.Manifold.ThreeSpaceModel)
-    (flowOn (X.interval 0) g) (t := t) horth
+  have hdata := SolutionFamily.riemannFromRicci3DTraceDataAt (I := Topology.Manifold.ThreeSpaceModel)
+    (flowOn g) (t := t) horth
   have h := kn_gform hdata V W Y Z
-  dsimp only [flowOn, SolutionOn.ricciAt, SolutionFamily.ricciAt,
-    SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04] at h
+  dsimp only [flowOn, SolutionFamily.ricciAt,
+    SolutionFamily.scalar, SolutionFamily.scalar, SolutionFamily.rm04] at h
   simp only [neg_apply, metricRm04_apply, metricRicciAt_apply_eq_ricciTensor] at h
   linear_combination h
 

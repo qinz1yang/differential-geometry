@@ -34,13 +34,12 @@ private def s16d_rawBody {n : ℕ} (times : Fin (n + 1) → ℝ)
       ∀ τ ∈ Icc (times j.castSucc) (times j.succ),
         gflow τ = localPullMetric ((events j).terminal.extendedMetric τ) (f j hj hl)
           (hf j hj hl)) ∧
-    (∀ τ ∈ Ico (times k) s, gflow τ = (G.flow.base.metric τ).restrictOpen O) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen (times first) s hts)) ∧
+    (∀ τ ∈ Ico (times k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
+    IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (times first) s hts) ∧
     ∃ z : O, z.val = y ∧
-      Nonempty (StrongNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := O)
-          (RealTimeInterval.closedOpen (times first) s hts)) eps z t)
+      Nonempty (StrongNeck ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (times first) s hts) eps z t)
 
 private theorem s16d_full_iff_rawBody {K : ObservedHistory.{u}} {k : Fin (K.eventCount + 1)}
     {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s} {eps : ℝ} {y : (K.stage k).Carrier}
@@ -203,11 +202,11 @@ theorem incomingAgree_restrict_last (H : ObservedHistory.{u})
       ((H.restrict b).time (Fin.last (H.restrict b).eventCount)) s) {t : ℝ}
     (htb : t ≤ (b : ℝ))
     (hG : ∀ τ ∈ Icc ((H.restrict b).time (Fin.last (H.restrict b).eventCount)) t,
-      G.flow.base.metric τ = H.stageMetric
+      G.flow.metric τ = H.stageMetric
         (Fin.castLE (Nat.succ_le_succ (H.s16d_restrict_count_le b))
           (Fin.last (H.restrict b).eventCount)) τ) :
     ∀ τ ∈ Icc ((H.restrict b).time (Fin.last (H.restrict b).eventCount)) t,
-      G.flow.base.metric τ =
+      G.flow.metric τ =
         (H.restrict b).stageMetric (Fin.last (H.restrict b).eventCount) τ := by
   intro τ hτ
   have hdom : τ ∈ (H.restrict b).stageDomain (Fin.last (H.restrict b).eventCount) := by
@@ -260,9 +259,9 @@ theorem incomingAgree_of_samePresentation_last {H K : ObservedHistory.{u}}
     {G' : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) s}
     (hG : HEq G G') (htT : t ≤ H.horizon)
     (hagree : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) t,
-      G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ) :
+      G.flow.metric τ = H.stageMetric (Fin.last H.eventCount) τ) :
     ∀ τ ∈ Icc (K.time (Fin.last K.eventCount)) t,
-      G'.flow.base.metric τ = K.stageMetric (Fin.last K.eventCount) τ := by
+      G'.flow.metric τ = K.stageMetric (Fin.last K.eventCount) τ := by
   rcases H with ⟨T, hT, n, times, htimes, hzero, hlast, stages, initH, evH, hinitH, houtH,
     finH, hfinH⟩
   rcases K with ⟨T', hT', n', times', htimes', hzero', hlast', stages', initK, evK, hinitK,

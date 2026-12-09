@@ -32,8 +32,8 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
           Real.sqrt ((G n).flow.scalar t y) *
-            Real.sqrt (((G n).flow.base.metric t).inner y v v))
-    (hU : ∀ n, ∀ᶠ t in 𝓝[<] s n, riemannianBallOf ((G n).flow.base.metric t) (x n).val
+            Real.sqrt (((G n).flow.metric t).inner y v v))
+    (hU : ∀ n, ∀ᶠ t in 𝓝[<] s n, riemannianBallOf ((G n).flow.metric t) (x n).val
       (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n)
     (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
     (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,

@@ -34,27 +34,27 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lConjugateChart_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (alpha : M) :
     DifferentialGeometry.Integral.Measure.modelHaar (E := E)
-        ((fun Z : E => (extChartAt I alpha) (lExp S T x Z tau)) ''
-          {Z : E | IsLConjugate S T x Z tau ∧
-            lExp S T x Z tau ∈ (chartAt H alpha).source}) = 0 := by
-  let f : E → M := fun Z => lExp S T x Z tau
+        ((fun Z : E => (extChartAt I alpha) (lExp S D T x Z tau)) ''
+          {Z : E | IsLConjugate S D T x Z tau ∧
+            lExp S D T x Z tau ∈ (chartAt H alpha).source}) = 0 := by
+  let f : E → M := fun Z => lExp S D T x Z tau
   let g : E → E := fun Z => (extChartAt I alpha) (f Z)
-  let s : Set E := {Z : E | IsLConjugate S T x Z tau ∧
+  let s : Set E := {Z : E | IsLConjugate S D T x Z tau ∧
     f Z ∈ (chartAt H alpha).source}
   have hpair : ContMDiff 𝓘(Real, E)
       (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       (fun Z : E => (Z, tau)) :=
     contMDiff_id.prodMk contMDiff_const
   have hUopen : IsOpen
-      ((fun Z : E => (Z, tau)) ⁻¹' lExpPosDom S T x) :=
+      ((fun Z : E => (Z, tau)) ⁻¹' lExpPosDom S D T x) :=
     (lExpPosDom_open S hS T x).preimage hpair.continuous
   have hf (Z : E) (hZ : Z ∈ s) :
       MDifferentiableAt 𝓘(Real, E) I f Z := by
     have hfU : ContMDiffOn 𝓘(Real, E) I ∞ f
-        ((fun W : E => (W, tau)) ⁻¹' lExpPosDom S T x) := by
+        ((fun W : E => (W, tau)) ⁻¹' lExpPosDom S D T x) := by
       apply (lExp_smoothOn S hS T x).comp hpair.contMDiffOn
       intro W hW
       exact hW

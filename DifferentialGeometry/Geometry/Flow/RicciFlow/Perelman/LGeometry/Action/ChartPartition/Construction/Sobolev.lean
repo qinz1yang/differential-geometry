@@ -22,11 +22,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem exists_timeH1_chart_partition_of_intervalIntegrable_lRegularizedLagrangian
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (alpha : ℝ → M)
-    (hAC : let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace;
+    (hAC : let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
       AbsolutelyContinuousOnInterval alpha a b)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -38,9 +38,9 @@ theorem exists_timeH1_chart_partition_of_intervalIntegrable_lRegularizedLagrangi
         (Icc 0 (partitionIntervalLength t i))) ∧
       ∀ i, (u i).deriv =ᵐ[timeMeasure (partitionIntervalLength t i)]
         deriv (fun r ↦ extChartAt I (p i) (alpha (t i.castSucc + r))) := by
-  let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
   let cg : ContinuousRiemannianMetric E (TangentSpace I : M → Type _) :=
-    (S.base.metric T).toContinuousRiemannianMetric
+    (S.metric T).toContinuousRiemannianMetric
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨cg.toRiemannianMetric⟩
   let _ : IsRiemannianManifold I M := ⟨fun _ _ ↦ rfl⟩
   refine exists_timeH1_chart_partition_of_absolutelyContinuous hab
@@ -71,9 +71,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem exists_timeH1_chart_partition_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (alpha : ℝ → M)
     (hAC : Manifold.absolutelyContinuousOnInterval I alpha a b)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)

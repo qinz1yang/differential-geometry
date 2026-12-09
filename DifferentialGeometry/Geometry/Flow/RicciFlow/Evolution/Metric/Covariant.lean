@@ -43,15 +43,14 @@ def inverseMetricCovDerivCompInFrame
     (∑ a : Idx,
       christoffelSymbolInFrame cov frame hframe x d a l * gInv t x k a)
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem metricCompInFrame_mvfderiv_eq_christoffel
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (t : Real)
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (hg : g = S.family.metric t)
+    (hg : g = S.metric t)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hu : IsOpen u) {x : M} (hx : x ∈ u)
@@ -76,9 +75,9 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
       mvfderiv (I := I)
           (fun y : M => metricCompInFrame (I := I) S frame t y a b)
           x (frame d x) =
-        (S.family.metric t).inner x
+        (S.metric t).inner x
           ((cov (frame a) x) (frame d x)) (frame b x) +
-        (S.family.metric t).inner x (frame a x)
+        (S.metric t).inner x (frame a x)
           ((cov (frame b) x) (frame d x)) := by
     simpa only [metricCompInFrame] using hmetric
   rw [hmetric']
@@ -90,8 +89,8 @@ omit [SigmaCompactSpace M] in
 theorem inverseMetric_derivative_row_eq
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (gInvDt : Real -> M -> Idx -> Idx -> Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -151,11 +150,10 @@ theorem inverseMetric_derivative_row_eq
   have h0 := hconst.derivWithin (hunique t)
   exact h1.symm.trans h0
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem invCovZeroLocal
     [DecidableEq Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -163,7 +161,7 @@ theorem invCovZeroLocal
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (t : Real)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      cov (S.family.metric t))
+      cov (S.metric t))
     (hu : IsOpen u) {x : M} (hx : x ∈ u)
     (hginv_mdiff : ∀ a b : Idx,
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => gInv t y a b) x)
@@ -186,7 +184,7 @@ theorem invCovZeroLocal
     christoffelSymbolInFrame cov frame hframe x d a b
   have hinvAt :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) := by
     intro a b
     constructor
@@ -197,7 +195,7 @@ theorem invCovZeroLocal
   have hsymm : ∀ a b : Idx, U a b = U b a := by
     intro a b
     simpa [U] using
-      Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric t)
+      Tensor0SBundle.MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric t)
         x (hframe.toBasisAt hx) (fun a b : Idx => gInv t x a b) hinvAt a b
   have hDG : ∀ a b : Idx,
       DG a b =
@@ -206,7 +204,7 @@ theorem invCovZeroLocal
     intro a b
     simpa [DG, G, Γ] using
       metricCompInFrame_mvfderiv_eq_christoffel
-        (I := I) S cov t (S.family.metric t) hmc rfl frame hframe hu hx d a b
+        (I := I) S cov t (S.metric t) hmc rfl frame hframe hu hx d a b
   have hrow : ∀ m : Idx,
       (∑ a : Idx, (DU k a * G a m + U k a * DG a m)) = 0 := by
     intro m
@@ -290,7 +288,7 @@ theorem invCovZeroLocal
     (by
       intro a b
       simpa [G, metricCompInFrame] using
-        (S.family.metric t).symm x (frame a x) (frame b x))
+        (S.metric t).symm x (frame a x) (frame b x))
     l
   have hUG_left : ∀ p : Idx,
       (∑ a : Idx, U k a * G a p) = (if k = p then 1 else 0) := by

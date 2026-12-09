@@ -29,16 +29,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 def KappaNoncollapsedOnAllScales
-    (S : SolutionOn (I := I) (M := M) D) (kappa : Real) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa : Real) : Prop :=
   0 < kappa ∧
     ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
       (B : FlowMetricBall S t), B.IsRmControlled → B.IsKappaNoncollapsed kappa
 
 theorem kappa_noncollapsed_on_all_scales_iff
-    {S : SolutionOn (I := I) (M := M) D} {kappa : Real} :
-  KappaNoncollapsedOnAllScales S kappa ↔
+    {S : SolutionFamily (I := I) (M := M)} {kappa : Real} :
+  KappaNoncollapsedOnAllScales S D kappa ↔
       0 < kappa ∧
-        ∀ rho : Real, 0 < rho → KappaNoncollapsedBelowScale S kappa rho := by
+        ∀ rho : Real, 0 < rho → KappaNoncollapsedBelowScale S D kappa rho := by
   constructor
   · rintro ⟨hkappa, hS⟩
     refine ⟨hkappa, ?_⟩
@@ -59,11 +59,11 @@ theorem kappa_noncollapsed_on_all_scales_iff
       linarith) hB
 
 theorem kappa_noncollapsed_on_all_scales_of_kappa_le
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {kappa kappa' : Real}
-    (hS : KappaNoncollapsedOnAllScales S kappa')
+    (hS : KappaNoncollapsedOnAllScales S D kappa')
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
-    KappaNoncollapsedOnAllScales S kappa := by
+    KappaNoncollapsedOnAllScales S D kappa := by
   refine ⟨hkappa, ?_⟩
   intro t B hB
   rcases hS.2 t B hB with ⟨_, hvol⟩
@@ -71,11 +71,11 @@ theorem kappa_noncollapsed_on_all_scales_of_kappa_le
   exact (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans hvol
 
 theorem parabolic_noncollapse_all_scales
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
-    {kappa : Real} (hS : KappaNoncollapsedOnAllScales S kappa) :
+    {kappa : Real} (hS : KappaNoncollapsedOnAllScales S D kappa) :
     KappaNoncollapsedOnAllScales
-      (parabolicSolution (I := I) S tau R hR htau) kappa := by
+      (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau) kappa := by
   apply (kappa_noncollapsed_on_all_scales_iff).2
   refine ⟨hS.1, ?_⟩
   intro rho hrho
@@ -121,17 +121,17 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem SpatiallyKappaNoncollapsedBelowScale.restrictOpen
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : ℝ}
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho) (U : TopologicalSpace.Opens M)
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : ℝ}
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) (U : TopologicalSpace.Opens M)
     (hU : IsClosed (U : Set M)) :
     letI : SigmaCompactSpace U := hU.sigmaCompactSpace
-    SpatiallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) kappa rho := by
+    SpatiallyKappaNoncollapsedBelowScale (solutionOnRestrictOpen S U) D kappa rho := by
   let : SigmaCompactSpace U := hU.sigmaCompactSpace
   refine ⟨h.1, ?_⟩
   intro t B hr hRm
   let B' : FlowMetricBall S t := ⟨B.center.val, B.radius, B.radius_pos⟩
   have hset : B'.set = (Subtype.val : U → M) '' B.set :=
-    riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.base.metric t) U hU B.center B.radius
+    riemannianBallOf_eq_image_restrictOpen_of_isClosed (S.metric t) U hU B.center B.radius
   have hpre : B.set = (Subtype.val : U → M) ⁻¹' B'.set := by
     rw [hset, preimage_image_eq _ Subtype.val_injective]
   have hsubset : B'.set ⊆ U := by
@@ -142,31 +142,31 @@ theorem SpatiallyKappaNoncollapsedBelowScale.restrictOpen
     intro y hy
     rw [hset] at hy
     obtain ⟨x, hx, rfl⟩ := hy
-    have hsec : metricRm04 (I := I) (M := U) ((S.base.metric t).restrictOpen U) x =
-        metricRm04 (I := I) (M := M) (S.base.metric t) x.val := by
+    have hsec : metricRm04 (I := I) (M := U) ((S.metric t).restrictOpen U) x =
+        metricRm04 (I := I) (M := M) (S.metric t) x.val := by
       ext slots
-      have heq := metricRm04_restrictOpen_eval (I := I) (S.base.metric t) U x slots
+      have heq := metricRm04_restrictOpen_eval (I := I) (S.metric t) U x slots
       simp only [mfderiv_subtype_val_apply] at heq
       exact heq
     have hnorm : FlowMetricBall.rmNormSq (solutionOnRestrictOpen S U) t x =
         FlowMetricBall.rmNormSq S t x.val := by
-      change normSq0S ((S.base.metric t).restrictOpen U) x 4
-          (metricRm04 ((S.base.metric t).restrictOpen U) x) =
-        normSq0S (S.base.metric t) x.val 4 (metricRm04 (S.base.metric t) x.val)
+      change normSq0S ((S.metric t).restrictOpen U) x 4
+          (metricRm04 ((S.metric t).restrictOpen U) x) =
+        normSq0S (S.metric t) x.val 4 (metricRm04 (S.metric t) x.val)
       rw [normSq0S_restrictOpen_apply, hsec]
     simpa only [hnorm] using hRm x hx
   have hvol : B.volume = B'.volume := by
     have hmeas : MeasurableSet B'.set := by
       have hd : Continuous (fun y : M ↦
-          riemannianEDistOf (S.base.metric t) B'.center y) := by
+          riemannianEDistOf (S.metric t) B'.center y) := by
         simpa only [riemannianEDistOf] using
-          continuous_riemannianEDist (S.base.metric t) B'.center
+          continuous_riemannianEDist (S.metric t) B'.center
       exact (isOpen_lt hd continuous_const).measurableSet
-    change riemannianVolumeMeasure (I := I) (M := U) ((S.base.metric t).restrictOpen U)
-        B.set = riemannianVolumeMeasure (I := I) (M := M) (S.base.metric t) B'.set
+    change riemannianVolumeMeasure (I := I) (M := U) ((S.metric t).restrictOpen U)
+        B.set = riemannianVolumeMeasure (I := I) (M := M) (S.metric t) B'.set
     rw [hpre]
     exact Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-      (S.base.metric t) U hmeas hsubset
+      (S.metric t) U hmeas hsubset
   have hnc := h.2 t B' hr hRm'
   exact ⟨hnc.1, hvol ▸ hnc.2⟩
 

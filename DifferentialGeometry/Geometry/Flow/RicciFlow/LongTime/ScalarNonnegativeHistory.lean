@@ -27,11 +27,11 @@ universe u
 variable {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
 
 theorem scalar_nonnegative_on_Ico {a b : ℝ} (ha : 0 ≤ a)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Ico a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x)
+    (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
-    0 ≤ metricScalarAt (S.base.metric t) x := by
+    0 ≤ metricScalarAt (S.metric t) x := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   have hc : 0 < 3 / ε := div_pos (by norm_num) hε
   have ht0 : 0 ≤ t := ha.trans ht.1
@@ -46,10 +46,10 @@ theorem scalar_nonnegative_on_Ico {a b : ℝ} (ha : 0 ≤ a)
   linarith
 
 theorem scalar_nonnegative_on_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x) :
-    ∀ t ∈ Icc a b, ∀ x, 0 ≤ metricScalarAt (S.base.metric t) x := by
+    (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x) :
+    ∀ t ∈ Icc a b, ∀ x, 0 ≤ metricScalarAt (S.metric t) x := by
   rcases hab.eq_or_lt with rfl | hab
   · intro t ht x
     have : t = a := le_antisymm ht.2 ht.1
@@ -73,9 +73,9 @@ theorem scalar_nonnegative_on_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
     (by rw [hclosure]; exact ht)
 
 theorem flowVolume_antitone_of_nonnegative {a b : ℝ}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (hR : ∀ t ∈ Ioo a b, ∀ x, 0 ≤ metricScalarAt (S.base.metric t) x) :
+    (hR : ∀ t ∈ Ioo a b, ∀ x, 0 ≤ metricScalarAt (S.metric t) x) :
     AntitoneOn (flowVolume S) (Icc a b) := by
   refine antitoneOn_of_deriv_nonpos (convex_Icc a b)
     ((S.continuousOn_volume hS).mono hcar) ?_ ?_
@@ -90,18 +90,18 @@ theorem flowVolume_antitone_of_nonnegative {a b : ℝ}
     simpa only [zero_mul] using h
 
 theorem smooth_nonnegative_volume {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
-    (hinit : ∀ x, 0 ≤ metricScalarAt (S.base.metric a) x) :
-    (∀ x, 0 ≤ metricScalarAt (S.base.metric b) x) ∧
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric b) univ ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric a) univ := by
+    (hinit : ∀ x, 0 ≤ metricScalarAt (S.metric a) x) :
+    (∀ x, 0 ≤ metricScalarAt (S.metric b) x) ∧
+      riemannianVolumeMeasure ThreeModel P.Carrier (S.metric b) univ ≤
+        riemannianVolumeMeasure ThreeModel P.Carrier (S.metric a) univ := by
   have hR := scalar_nonnegative_on_Icc ha hab S hS hcar hreg hinit
   refine ⟨hR b ⟨hab, le_rfl⟩, ?_⟩
   have hanti := flowVolume_antitone_of_nonnegative S hS hcar hreg
     (fun t ht => hR t ⟨ht.1.le, ht.2.le⟩)
   have hfin (t : ℝ) :
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t) univ ≠ ⊤ :=
+      riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t) univ ≠ ⊤ :=
     (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := ThreeModel) (M := P.Carrier) _).measure_univ_lt_top.ne
   exact (ENNReal.toReal_le_toReal (hfin b) (hfin a)).mp
@@ -111,7 +111,7 @@ theorem event_nonnegative_of_eventually {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {parameters : CutoffParameters}
     (R : GeometricCutoffRecord H i parameters)
     (hR : ∀ᶠ t in 𝓝[<] H.time i.succ,
-      ∀ x, 0 ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x) :
+      ∀ x, 0 ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x) :
     ∀ x, 0 ≤ metricScalarAt (H.initialMetric i.succ) x := by
   apply R.scalar_lower_bound_output_of_incoming (b := fun _ => 0) le_rfl tendsto_const_nhds
   intro x
@@ -123,7 +123,7 @@ theorem event_volume_le_of_eventually {H : ObservedHistory.{u}}
     (R : GeometricCutoffRecord H i parameters) (V : ℝ≥0∞)
     (hV : ∀ᶠ t in 𝓝[<] H.time i.succ,
       riemannianVolumeMeasure ThreeModel (H.stage i.castSucc).Carrier
-        ((H.event i).incoming.flow.base.metric t) univ ≤ V) :
+        ((H.event i).incoming.flow.metric t) univ ≤ V) :
     riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
       (H.initialMetric i.succ) univ ≤ V := by
   let G := (H.event i).incoming
@@ -225,9 +225,9 @@ theorem history_nonnegative_volume (H : ObservedHistory.{u})
     have htime : H.time i.castSucc < H.time i.succ :=
       H.time_strictMono (Fin.castSucc_lt_succ (i := i))
     have htail : ∀ᶠ v in 𝓝[<] H.time i.succ,
-        (∀ x, 0 ≤ metricScalarAt ((H.event i).incoming.flow.base.metric v) x) ∧
+        (∀ x, 0 ≤ metricScalarAt ((H.event i).incoming.flow.metric v) x) ∧
           riemannianVolumeMeasure ThreeModel (H.stage i.castSucc).Carrier
-            ((H.event i).incoming.flow.base.metric v) univ ≤ V := by
+            ((H.event i).incoming.flow.metric v) univ ≤ V := by
       filter_upwards [Ioo_mem_nhdsLT (max_lt hanext htime)] with v hv
       have hvdom : v ∈ H.stageDomain i.castSucc := by
         simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico]

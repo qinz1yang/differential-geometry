@@ -29,25 +29,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-namespace SolutionOn
-
-theorem hasDerivAt_volume (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+namespace SolutionFamily
+theorem hasDerivAt_volume (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
-      (fun s : ℝ => (riemannianVolumeMeasure I M (S.family.metric s) univ).toReal)
-      (-(∫ x, S.scalar t x ∂riemannianVolumeMeasure I M (S.family.metric t))) t := by
+      (fun s : ℝ => (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
+      (-(∫ x, S.scalar t x ∂riemannianVolumeMeasure I M (S.metric t))) t := by
   have h := compact_ricciFlow_volumeVariation_on_regular S hS
     (fun _ _ => (1 : ℝ)) contMDiffOn_const ht
   simpa only [deriv_const, mul_one, zero_sub, integral_neg, integral_const,
     smul_eq_mul, Measure.real_def] using h
 
-theorem hasDerivAt_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (K : ℝ) {t : ℝ} (ht : t ∈ D.regular) :
+theorem hasDerivAt_exp_mul_volume (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (K : ℝ) {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : ℝ => Real.exp (-K * s) *
-        (riemannianVolumeMeasure I M (S.family.metric s) univ).toReal)
+        (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
       (∫ x, (Real.exp (-K * t) * (-K) - S.scalar t x * Real.exp (-K * t))
-        ∂riemannianVolumeMeasure I M (S.family.metric t)) t := by
+        ∂riemannianVolumeMeasure I M (S.metric t)) t := by
   have hweight : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1
       (fun s : ℝ => Real.exp (-K * s)) := by
     rw [contMDiff_iff_contDiff]
@@ -62,22 +61,22 @@ theorem hasDerivAt_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
   funext s
   exact mul_comm _ _
 
-theorem antitoneOn_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (K : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
+theorem antitoneOn_exp_mul_volume (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (K : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hregular : J ⊆ D.regular) (hscalar : ∀ t ∈ J, ∀ x : M, -K ≤ S.scalar t x) :
     AntitoneOn
       (fun t : ℝ => Real.exp (-K * t) *
-        (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal) J := by
+        (riemannianVolumeMeasure I M (S.metric t) univ).toReal) J := by
   apply DifferentialGeometry.Integral.Measure.antitoneOn_exp_mul_volume_of_scalar_lower_bound
-    (mu := fun t => riemannianVolumeMeasure I M (S.family.metric t))
+    (mu := fun t => riemannianVolumeMeasure I M (S.metric t))
     (V := fun t =>
-      (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal)
+      (riemannianVolumeMeasure I M (S.metric t) univ).toReal)
     (s := fun t x => S.scalar t x) hJ
   · intro t ht
     exact (S.hasDerivAt_volume hS (hregular ht)).continuousAt.continuousWithinAt
   · intro t ht
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (S.family.metric t)
+      (S.metric t)
   · intro t ht
     simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
   · intro t ht
@@ -86,12 +85,11 @@ theorem antitoneOn_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
     exact hscalar t (interior_subset ht)
   · intro t ht
     let : IsFiniteMeasure
-        (riemannianVolumeMeasure I M (S.family.metric t)) :=
+        (riemannianVolumeMeasure I M (S.metric t)) :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-        (S.family.metric t)
-    exact (metricScalar_smooth (S.family.metric t)).continuous.integrable_of_hasCompactSupport
+        (S.metric t)
+    exact (metricScalar_smooth (S.metric t)).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
-end SolutionOn
-
+end SolutionFamily
 end DifferentialGeometry.RicciFlow

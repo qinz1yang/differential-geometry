@@ -652,13 +652,15 @@ theorem no_normalized_scalar_blowup_of_not_cap_point (Hp : DifferentialGeometry.
                       (scaleMetric (metricScalarAt (s n).metric w) W.Q_pos (s n).metric) w b)) ∧
               ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
                 ∃ (U : TopologicalSpace.Opens (s n).stage.Carrier) (hxU : w ∈ U)
-                  (S : SolutionOn (I := ThreeModel) (M := U)
-                    (RealTimeInterval.closed
+                  (S : SolutionFamily (I := ThreeModel) (M := U)),
+                  IsSolutionOn S (RealTimeInterval.closed
                       ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
                       (sub_le_self _ (inv_nonneg.mpr
-                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-                  IsSolutionOn S ∧ S.base.metric (s n).time = (s n).metric.restrictOpen U ∧
-                  Nonempty (StrongNeck S Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric (s n).time = (s n).metric.restrictOpen U ∧
+                  Nonempty (StrongNeck S (RealTimeInterval.closed
+                      ((s n).time - (metricScalarAt (s n).metric w)⁻¹) (s n).time
+                      (sub_le_self _ (inv_nonneg.mpr
+                        (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨w, hxU⟩ (s n).time)) →
       False := by
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   obtain ⟨κ, a₀, hκ, ha₀, hev⟩ := hvc Hp s y z ρ h1 h2 h3 h8 h9 h10 h11

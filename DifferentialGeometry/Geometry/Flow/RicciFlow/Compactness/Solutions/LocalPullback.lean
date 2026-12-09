@@ -25,14 +25,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
 
 theorem exists_local_solution_of_partialDiffeomorph
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D)
-    (hS : IsSolutionOn S) (Phi : PartialDiffeomorph I I M N ∞)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := N))
+    (hS : IsSolutionOn S D) (Phi : PartialDiffeomorph I I M N ∞)
     (U : TopologicalSpace.Opens M)
     (hU : (U : Set M) ⊆ Phi.source) :
-    ∃ S' : SolutionOn (I := I) (M := U) D, IsSolutionOn S' ∧
+    ∃ S' : SolutionFamily (I := I) (M := U), IsSolutionOn S' D ∧
       ∀ t (x : U) (v w : TangentSpace I x),
-        (S'.base.metric t).inner x v w =
-          (S.base.metric t).inner (Phi x)
+        (S'.metric t).inner x v w =
+          (S.metric t).inner (Phi x)
             (mfderiv I I Phi x v) (mfderiv I I Phi x w) := by
   let V : TopologicalSpace.Opens N :=
     ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
@@ -42,25 +42,25 @@ theorem exists_local_solution_of_partialDiffeomorph
   let S' := solutionOnPullback (solutionOnRestrictOpen S V) e
   refine ⟨S', isSolutionOn_pullback _ (isSolutionOn_restrictOpen S hS V) e, ?_⟩
   intro t x v w
-  change (Diffeomorph.pullbackMetric ((S.base.metric t).restrictOpen V) e).inner x v w = _
+  change (Diffeomorph.pullbackMetric ((S.metric t).restrictOpen V) e).inner x v w = _
   rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  exact congrArg₂ (fun v' w' => (S.base.metric t).inner (Phi (x : M)) v' w')
+  exact congrArg₂ (fun v' w' => (S.metric t).inner (Phi (x : M)) v' w')
     (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x v)
     (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x w)
 
 theorem exists_local_solution_of_pullback
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := N))
+    (hS : IsSolutionOn (I := I) S D)
     (Phi : PartialDiffeomorph I I M N ∞)
     (U : TopologicalSpace.Opens M)
     (hU : (U : Set M) ⊆ Phi.source)
     (g : ℝ → SmoothRiemannianMetric I M)
     (hmet : ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-      (g t).inner x v w = (S.family.metric t).inner (Phi x)
+      (g t).inner x v w = (S.metric t).inner (Phi x)
         (mfderiv I I (Phi : M → N) x v) (mfderiv I I (Phi : M → N) x w)) :
-    ∃ S' : SolutionOn (I := I) (M := U) D,
-      IsSolutionOn (I := I) S' ∧
-      ∀ t : ℝ, S'.family.metric t = (g t).restrictOpen (I := I) U := by
+    ∃ S' : SolutionFamily (I := I) (M := U),
+      IsSolutionOn (I := I) S' D ∧
+      ∀ t : ℝ, S'.metric t = (g t).restrictOpen (I := I) U := by
   obtain ⟨S', hS', hmetric⟩ := exists_local_solution_of_partialDiffeomorph S hS Phi U hU
   refine ⟨S', hS', ?_⟩
   intro t

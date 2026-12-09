@@ -75,11 +75,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem continuous_curvature_on_closed_time_comp
     {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : Icc a b ⊆ D.carrier)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : Icc a b ⊆ D.carrier)
     (f : X → M) (hf : Continuous f) :
     Continuous (fun p : Icc a b × X =>
-      normSq0S (S.base.metric p.1.val) (f p.2) 4 (S.base.rm04 p.1.val (f p.2))) := by
+      normSq0S (S.metric p.1.val) (f p.2) 4 (S.rm04 p.1.val (f p.2))) := by
   have hmap : Continuous (fun p : Icc a b × X => (p.1.val, f p.2)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk (hf.comp continuous_snd)
   have hc := hS.continuousOn_rmNormSq
@@ -95,16 +95,15 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : SolutionFamily (I := ThreeModel) (M := U), IsSolutionOn S (RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   classical
@@ -115,8 +114,8 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
   let U := H.backwardSurvivorDomain first last hle
   let G := (H.closedPrefixAt t ht).restrictIncoming le_rfl (H.closedPrefixAt t ht).lt le_rfl
   let L := (H.closedPrefixAt t ht).endpointTerminalLimitMetric (H.stageAt t)
-  have hG (v : ℝ) : G.flow.base.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
+  have hG (v : ℝ) : G.flow.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
   have hregular (x : U) : x ∈ H.backwardSurvivorIncomingDomain first last hle G := by
     change x.val ∈ G.terminalRegularRegion
     rw [(H.closedPrefixAt t ht).terminalRegularRegion_eq_univ]
@@ -130,10 +129,8 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
     H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.val j.property.1 j.property.2
   obtain ⟨gflow, hslabs, hlast, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) t.val
-        ((H.time_strictMono.monotone hle).trans ht.le)) := { base := { metric := gflow } }
+  let S₀ : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
@@ -142,13 +139,13 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat.le)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat.le) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) le_rfl)
     (Ioo_subset_Ioo (H.activeStage_time_le a) le_rfl)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     rcases lt_or_eq_of_le hv.2 with hvt | rfl
     · rw [H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
@@ -207,16 +204,15 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_eq
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : SolutionFamily (I := ThreeModel) (M := U), IsSolutionOn S (RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   classical
@@ -232,11 +228,10 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_eq
     rw [he, ht] at hleft
     exact (not_le_of_gt hat) hleft)
   obtain ⟨g, hg, hstage, _, hsol⟩ := H.exists_backwardSurvivor_isSolutionOn first last hlt
-  let S₀ : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le) :=
-    { base := { metric := g } }
-  let S := S₀.timeRestrict (RealTimeInterval.closed a.val t.val hat.le)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict hsol
+  let S₀ : SolutionFamily (I := ThreeModel) (M := U) :=
+    { metric := g }
+  let S := S₀
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat.le) := isSolutionOn_timeRestrict hsol
     (Icc_subset_Icc (H.activeStage_time_le a) ht.ge)
     (Ioo_subset_Ioo (H.activeStage_time_le a) ht.ge)
   refine ⟨S, hS, ?_, ?_⟩
@@ -272,16 +267,15 @@ private theorem exists_trace_solution_on_closed_buffer
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : SolutionFamily (I := ThreeModel) (M := U), IsSolutionOn S (RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   rcases lt_or_eq_of_le (H.activeStage_time_le t) with ht | ht
@@ -306,14 +300,14 @@ private theorem exists_continuous_trace_curvature_on_closed_buffer
             (metricRm04At (H.event i).terminal.metric
               (H.backwardSurvivorTerminalMap first last hle i hf hl x))) := by
   obtain ⟨S, hS, hmetric, hterminal⟩ := exists_trace_solution_on_closed_buffer H a t hat
-  refine ⟨fun p => normSq0S (S.base.metric p.1.val) p.2 4 (S.base.rm04 p.1.val p.2), ?_, ?_, ?_⟩
+  refine ⟨fun p => normSq0S (S.metric p.1.val) p.2 4 (S.rm04 p.1.val p.2), ?_, ?_, ?_⟩
   · exact continuous_curvature_on_closed_time_comp S hS (Subset.refl _) id continuous_id
   · intro j hf hl v hv x
-    change normSq0S (S.base.metric v.val) x 4 (metricRm04At (S.base.metric v.val) x) = _
+    change normSq0S (S.metric v.val) x 4 (metricRm04At (S.metric v.val) x) = _
     rw [hmetric j hf hl v hv, normSq0S_metricRm04At_localPullMetric]
   · intro i hf hl hv x
-    change normSq0S (S.base.metric (H.time i.succ)) x 4
-      (metricRm04At (S.base.metric (H.time i.succ)) x) = _
+    change normSq0S (S.metric (H.time i.succ)) x 4
+      (metricRm04At (S.metric (H.time i.succ)) x) = _
     rw [hterminal i hf hl hv, normSq0S_metricRm04At_localPullMetric]
 
 private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buffer
@@ -1035,13 +1029,13 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
   let f := π ∘ inc
   have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
   obtain ⟨S, hS, hmetric, _⟩ := exists_trace_solution_on_closed_buffer H b t hbt
-  have hSb : S.base.metric b.val = localPullMetric (H.stageMetric first b.val) π hπ :=
+  have hSb : S.metric b.val = localPullMetric (H.stageMetric first b.val) π hπ :=
     hmetric first le_rfl hle ⟨b.val, le_rfl, hbt.le⟩ (H.activeStage_mem b)
-  have hSt : S.base.metric t.val = (H.stageMetric last t.val).restrictOpen U := by
+  have hSt : S.metric t.val = (H.stageMetric last t.val).restrictOpen U := by
     have h := hmetric last hle le_rfl ⟨t.val, hbt.le, le_rfl⟩ (H.activeStage_mem t)
     have he : H.backwardSurvivorMap first last hle last hle le_rfl =
         (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
-    change S.base.metric t.val = localPullMetric (H.stageMetric last t.val)
+    change S.metric t.val = localPullMetric (H.stageMetric last t.val)
       (H.backwardSurvivorMap first last hle last hle le_rfl)
       (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
     simp only [he] at h
@@ -1049,17 +1043,17 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   let T := S.localPullback inc hinc
-  have hT : IsSolutionOn T := hS.localPullback inc hinc
-  have hTb : T.base.metric b.val = localPullMetric (H.stageMetric first b.val) f hf := by
-    change localPullMetric (S.base.metric b.val) inc hinc = _
+  have hT : IsSolutionOn T _ := hS.localPullback inc hinc
+  have hTb : T.metric b.val = localPullMetric (H.stageMetric first b.val) f hf := by
+    change localPullMetric (S.metric b.val) inc hinc = _
     rw [hSb, localPullMetric_comp]
-  have hTt : T.base.metric t.val = (H.stageMetric last t.val).restrictOpen W := by
-    change localPullMetric (S.base.metric t.val) inc hinc = _
+  have hTt : T.metric t.val = (H.stageMetric last t.val).restrictOpen W := by
+    change localPullMetric (S.metric t.val) inc hinc = _
     rw [hSt, ← localPullMetric_subtype_val (H.stageMetric last t.val) U, localPullMetric_comp]
     exact localPullMetric_subtype_val (H.stageMetric last t.val) W
   have hσ4 : 0 < σ ^ 4 := pow_pos hσ 4
   have hRm : ∀ r ∈ Icc b.val t.val, ∀ y : W,
-      normSq0S (T.base.metric r) y 4 (T.base.rm04 r y) ≤ 1 / σ ^ 4 := by
+      normSq0S (T.metric r) y 4 (T.rm04 r y) ≤ 1 / σ ^ 4 := by
     intro r hr y
     have hq : y.val ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ := y.property
     let rH : Icc (0 : ℝ) H.horizon := ⟨r, b.property.1.trans hr.1, hr.2.trans t.property.2⟩
@@ -1067,11 +1061,11 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
     have hrt : rH ≤ t := hr.2
     let A : BackwardPointTrace H first last hle y.val := Classical.choice (hsurvive hq)
     have h := hcontrol y.val hq A rH hbr hrt
-    change normSq0S (localPullMetric (S.base.metric r) inc hinc) y 4
-      (metricRm04At (localPullMetric (S.base.metric r) inc hinc) y) ≤ 1 / σ ^ 4
+    change normSq0S (localPullMetric (S.metric r) inc hinc) y 4
+      (metricRm04At (localPullMetric (S.metric r) inc hinc) y) ≤ 1 / σ ^ 4
     rw [normSq0S_metricRm04At_localPullMetric]
     apply (le_div_iff₀ hσ4).mpr
-    change normSq0S (S.base.metric r) (inc y) 4 (metricRm04At (S.base.metric r) (inc y)) * σ ^ 4 ≤ 1
+    change normSq0S (S.metric r) (inc y) 4 (metricRm04At (S.metric r) (inc y)) * σ ^ 4 ≤ 1
     rw [hmetric (H.activeStage rH) (H.activeStage_mono hbr) (H.activeStage_mono hrt)
       ⟨r, hr⟩ (H.activeStage_mem rH), normSq0S_metricRm04At_localPullMetric,
       H.backwardSurvivorMap_eq_point first last hle (H.activeStage rH)
@@ -1348,29 +1342,28 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     let : MeasurableSpace W := borel W
     let : BorelSpace W := ⟨rfl⟩
     obtain ⟨S₀, hS₀, hmetric, hjump⟩ := exists_trace_solution_on_closed_buffer H b t hlt
-    let S : SolutionOn (I := ThreeModel) (M := W)
-        (RealTimeInterval.closed b.val t.val hlt.le) := S₀.localPullback inc hinc
-    have hS : IsSolutionOn (I := ThreeModel) (M := W) S := hS₀.localPullback inc hinc
-    have hS₀b : S₀.base.metric b.val = localPullMetric gb π hπ :=
+    let S : SolutionFamily (I := ThreeModel) (M := W) := S₀.localPullback inc hinc
+    have hS : IsSolutionOn (I := ThreeModel) (M := W) S (RealTimeInterval.closed b.val t.val hlt.le) := hS₀.localPullback inc hinc
+    have hS₀b : S₀.metric b.val = localPullMetric gb π hπ :=
       hmetric first le_rfl hle ⟨b.val, le_rfl, hbt⟩ (H.activeStage_mem b)
-    have hS₀t : S₀.base.metric t.val = gT.restrictOpen U := by
+    have hS₀t : S₀.metric t.val = gT.restrictOpen U := by
       as_aux_lemma =>
         have h := hmetric last hle le_rfl ⟨t.val, hbt, le_rfl⟩ (H.activeStage_mem t)
         have he : H.backwardSurvivorMap first last hle last hle le_rfl =
             (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
-        change S₀.base.metric t.val = localPullMetric gT
+        change S₀.metric t.val = localPullMetric gT
           (H.backwardSurvivorMap first last hle last hle le_rfl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
         simp only [he] at h
         exact h.trans (localPullMetric_subtype_val gT U)
-    have hSb : S.base.metric b.val = localPullMetric gb f hf := by
+    have hSb : S.metric b.val = localPullMetric gb f hf := by
       as_aux_lemma =>
-        change localPullMetric (S₀.base.metric b.val) inc hinc = _
+        change localPullMetric (S₀.metric b.val) inc hinc = _
         rw [hS₀b]
         exact localPullMetric_comp gb π inc hπ hinc hf
-    have hSt : S.base.metric t.val = gT.restrictOpen W := by
+    have hSt : S.metric t.val = gT.restrictOpen W := by
       as_aux_lemma =>
-        change localPullMetric (S₀.base.metric t.val) inc hinc = _
+        change localPullMetric (S₀.metric t.val) inc hinc = _
         rw [hS₀t, ← localPullMetric_subtype_val]
         rw [localPullMetric_comp _ Subtype.val inc (isLocalDiffeomorph_subtype_val U) hinc
           (isLocalDiffeomorph_subtype_val W)]
@@ -1381,7 +1374,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       have he : 1 / σ ^ 4 = (1 / σ ^ 2) ^ 2 := by ring
       rw [he, Real.sqrt_sq (by positivity)]
     have hRm (s : ℝ) (hs : s ∈ Icc b.val t.val) (x : W) :
-        normSq0S (S.base.metric s) x 4 (S.base.rm04 s x) ≤ 1 / σ ^ 4 := by
+        normSq0S (S.metric s) x 4 (S.rm04 s x) ≤ 1 / σ ^ 4 := by
       as_aux_lemma =>
         let sH : Icc (0 : ℝ) H.horizon := ⟨s, b.property.1.trans hs.1, hs.2.trans t.property.2⟩
         have hbs : b ≤ sH := hs.1
@@ -1389,8 +1382,8 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
         let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
         have h := hcontrol x.val x.property A sH hbs hst
         apply (le_div_iff₀ hσ4).mpr
-        change normSq0S (localPullMetric (S₀.base.metric s) inc hinc) x 4
-          (metricRm04At (localPullMetric (S₀.base.metric s) inc hinc) x) * σ ^ 4 ≤ 1
+        change normSq0S (localPullMetric (S₀.metric s) inc hinc) x 4
+          (metricRm04At (localPullMetric (S₀.metric s) inc hinc) x) * σ ^ 4 ≤ 1
         rw [normSq0S_metricRm04At_localPullMetric,
           hmetric (H.activeStage sH) (H.activeStage_mono hbs) (H.activeStage_mono hst)
             ⟨s, hs⟩ (H.activeStage_mem sH), normSq0S_metricRm04At_localPullMetric,
@@ -1416,7 +1409,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
         _ ≤ 9 * 1 := mul_le_mul_of_nonneg_left ((div_le_one hσ2).mpr hd) (by norm_num)
         _ = 9 := by norm_num
     have hdist (x : W) : riemannianEDistOf (gT.restrictOpen W) zW x ≤
-        ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.base.metric b.val) zW x := by
+        ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.metric b.val) zW x := by
       have h := (riemannianEDistOf_exp_bounds_of_curvature_bound S hS (Subset.refl _)
         (Subset.refl _) hRm ⟨hbt, le_rfl⟩ ⟨le_rfl, hbt⟩ zW x).2
       rw [hSt, abs_sub_comm t.val b.val] at h
@@ -1450,7 +1443,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       (Subset.refl _) hRm ⟨le_rfl, hbt⟩ hSt zW hcompact hRball hfit
     have hcpt' : IsCompact (riemannianClosedBallOf (localPullMetric gb f hf) zW (2 * ρ)) := by
       simpa only [hSb, hRb, riemannianClosedBallOf] using hcpt
-    let K := riemannianBallOf (S.base.metric b.val) zW ρ
+    let K := riemannianBallOf (S.metric b.val) zW ρ
     have hKopen : IsOpen K := isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ zW) continuous_const
     have hKimage : f '' K = riemannianBallOf gb (f zW) ρ := by
       as_aux_lemma =>
@@ -1460,7 +1453,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
           (by linarith only [hρ]) hcpt'
     have hKsub (y : W) (hy : y ∈ K) : y.val ∈ riemannianBallOf gT z (r / 2) := by
       have hbound := (riemannianEDistOf_le_restrictOpen gT W zW y).trans (hdist y)
-      have hm : ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.base.metric b.val) zW y ≤
+      have hm : ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.metric b.val) zW y ≤
           ENNReal.ofReal (Real.exp 9) * ENNReal.ofReal ρ := mul_le_mul_right hy.le _
       have hh := hbound.trans hm
       rw [← ENNReal.ofReal_mul (Real.exp_pos 9).le, hexpρ] at hh
@@ -1473,16 +1466,16 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       change (inc x).val ∈ riemannianBallOf gT z (r / 2)
       rw [hincval]
       exact hKsub x hx
-    · have hborn : riemannianVolumeMeasure ThreeModel W (S.base.metric b.val) K =
+    · have hborn : riemannianVolumeMeasure ThreeModel W (S.metric b.val) K =
           riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) := by
         as_aux_lemma =>
           rw [← hKimage]
           apply Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-            (S.base.metric b.val) gb f hf hfinj _ hKopen.measurableSet
+            (S.metric b.val) gb f hf hfinj _ hKopen.measurableSet
           intro x v w
           simp only [hSb, localPullMetric_inner]
       have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-        (S.base.metric t.val) (S.base.metric b.val) (Real.exp_pos 18) hKopen.measurableSet
+        (S.metric t.val) (S.metric b.val) (Real.exp_pos 18) hKopen.measurableSet
         (fun x _ v => by
           have h := (metric_inner_exp_bounds_of_curvature_bound S hS (Subset.refl _)
             (Subset.refl _) x (fun s hs => hRm s hs x) ⟨le_rfl, hbt⟩ ⟨hbt, le_rfl⟩ v).2

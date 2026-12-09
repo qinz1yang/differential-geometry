@@ -57,7 +57,7 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedLagrangian_sqrt_sub_sq_mul
-    (S : SolutionOn (I := I) (M := M) D) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
+    (S : SolutionFamily (I := I) (M := M)) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
     (alpha : ℝ → M) (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha r) :
     lRegularizedLagrangian S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
         (Real.sqrt (r ^ 2 + d)) * (r / Real.sqrt (r ^ 2 + d)) =
@@ -87,13 +87,13 @@ theorem lRegularizedLagrangian_sqrt_sub_sq_mul
   simp_rw [hinverse, htime]
   simp only [map_smul, smul_apply, smul_eq_mul]
   have hkin := congrArg
-    (fun u : ℝ => (S.base.metric (-d - r ^ 2)).inner (alpha u)
+    (fun u : ℝ => (S.metric (-d - r ^ 2)).inner (alpha u)
       (lVelocity (I := I) alpha u) (lVelocity (I := I) alpha u)) hinverse
   field_simp [hr.ne', hspos.ne']
   nlinarith only [hkin]
 
 theorem lRegularizedAction_sqrt_sub_sq
-    (S : SolutionOn (I := I) (M := M) D) {d a c : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lRegularizedAction S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
@@ -130,7 +130,7 @@ theorem lRegularizedAction_sqrt_sub_sq
 variable [T2Space M]
 
 theorem lRegularizedAction_sqrt_sub_sq_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) {d a c : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
     (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)
@@ -177,7 +177,7 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_sqrt_add_sq_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {d a c : ℝ} (hd : 0 < d) (ha : 0 < a) (hac : a ≤ c)
     (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
     (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)

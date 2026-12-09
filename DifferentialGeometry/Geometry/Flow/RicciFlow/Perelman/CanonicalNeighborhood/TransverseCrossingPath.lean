@@ -23,8 +23,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))

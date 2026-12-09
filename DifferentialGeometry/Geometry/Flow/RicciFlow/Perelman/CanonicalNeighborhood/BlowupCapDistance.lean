@@ -26,19 +26,19 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {o : TangentOrientationSection M} {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ}
 
 omit [SigmaCompactSpace M] in
 theorem BlowupLimit.eventually_deep_image
-    (L : BlowupLimit S o kappa x t)
+    (L : BlowupLimit S D o kappa x t)
     {K : Set L.model.M} (hK : IsCompact K) {H : ℝ}
     (hdeep : ∀ y ∈ K,
-      2 * H ≤ Geometry.Metric.metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
+      2 * H ≤ Geometry.Metric.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop, ∀ y ∈ (L.map i) '' K,
       H / Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) ≤
-        Geometry.Metric.metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) y := by
-  let g := L.model.S.base.metric 0
+        Geometry.Metric.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) y := by
+  let g := L.model.S.metric 0
   let p := L.model.basepoint
   let _ : ConnectedSpace L.model.M := L.ancient.connected
   have hfinite (y : L.model.M) : riemannianEDistOf g p y ≠ ⊤ :=
@@ -107,7 +107,7 @@ theorem BlowupLimit.eventually_deep_image
     nlinarith only [hd, hdpos, htwo, hsqrt]
   have hscale : Geometry.Metric.metricDistance gi (L.map i p) (L.map i z) =
       Real.sqrt (S.scalar (t (L.subseq i)) (x (L.subseq i))) *
-        Geometry.Metric.metricDistance (S.base.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
+        Geometry.Metric.metricDistance (S.metric (t (L.subseq i))) (x (L.subseq i)) (L.map i z) := by
     dsimp [gi]
     simp only [rescaledMetric, parabolicTime_zero, Geometry.Metric.metricDistance,
       Geometry.riemannianEDistOf_toReal_scaleMetric, p, L.base_eq]
@@ -117,14 +117,14 @@ theorem BlowupLimit.eventually_deep_image
 
 omit [SigmaCompactSpace M] in
 theorem BlowupLimit.eventually_canonicalAlternative_cap
-    (L : BlowupLimit S o kappa x t)
+    (L : BlowupLimit S D o kappa x t)
     {eps C : ℝ} {U : Set L.model.M}
-    (cap : LocalCap L.model.S eps L.model.basepoint 0 U)
+    (cap : LocalCap L.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps L.model.basepoint 0 U)
     (hdeep : ∀ y ∈ cap.tube,
-      20000 ≤ Geometry.Metric.metricDistance (L.model.S.base.metric 0) L.model.basepoint y) :
+      20000 ≤ Geometry.Metric.metricDistance (L.model.S.metric 0) L.model.basepoint y) :
     ∀ᶠ i in atTop,
-      OrderedNeckChain S eps (t (L.subseq i)) ((L.map i) '' cap.tube) →
-        Nonempty (CanonicalAlternative S eps C (x (L.subseq i)) (t (L.subseq i))
+      OrderedNeckChain S D eps (t (L.subseq i)) ((L.map i) '' cap.tube) →
+        Nonempty (CanonicalAlternative S D eps C (x (L.subseq i)) (t (L.subseq i))
           ((L.map i) '' U)) := by
   have htube : IsCompact cap.tube := by
     rw [← cap.tube_eq]

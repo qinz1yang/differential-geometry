@@ -97,7 +97,7 @@ theorem hstayΩ_of_hstop {P : OrientedThreeStage.{u}} {g : P.Metric}
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -152,7 +152,7 @@ theorem hstayΩ_of_hstop {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             ∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
               (m : Fin ((Kh k).eventCount + 1)) (hf : first ≤ m) (hm : m ≤ (i k).castSucc)
@@ -184,7 +184,7 @@ theorem hstayΩ_of_hstop {P : OrientedThreeStage.{u}} {g : P.Metric}
   have he : (Kh k).activeStage tt = (i k).castSucc :=
     (Kh k).activeStage_eq_castSucc (i k) tt hti.1.le hti.2
   exact (Kh k).stay_of_hstop_bridge (haT k) (hsT k) (seedTrace k) _ (t - T / R k) htσ he
-    (fun z => z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+    (fun z => z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
       (r / Real.sqrt (R k))) (ht tt rfl htσ) hfl z hz B m hf hm v hav hvt hlo hvm zz hzz
 
 theorem hderivL_of_hgood_firstExit {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -234,7 +234,7 @@ theorem hderivL_of_hgood_firstExit {P : OrientedThreeStage.{u}} {g : P.Metric}
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -289,7 +289,7 @@ theorem hderivL_of_hgood_firstExit {P : OrientedThreeStage.{u}} {g : P.Metric}
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -301,7 +301,7 @@ theorem hderivL_of_hgood_firstExit {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →

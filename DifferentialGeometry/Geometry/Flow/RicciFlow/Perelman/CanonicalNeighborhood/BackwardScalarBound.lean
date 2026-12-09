@@ -97,8 +97,8 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
           ∃ R C : ℝ, 0 < R ∧ 0 < C ∧
             ∀ (J : RealTimeInterval) (B : BackwardExtension L J) s, s ∈ J.carrier →
               (∀ x y : L.space.M,
-                Geometry.Metric.metricDistance L.space.metric x y ≤ Geometry.Metric.metricDistance (B.solution.base.metric s) x y ∧
-                Geometry.Metric.metricDistance (B.solution.base.metric s) x y ≤ Geometry.Metric.metricDistance L.space.metric x y + A) →
+                Geometry.Metric.metricDistance L.space.metric x y ≤ Geometry.Metric.metricDistance (B.solution.metric s) x y ∧
+                Geometry.Metric.metricDistance (B.solution.metric s) x y ≤ Geometry.Metric.metricDistance L.space.metric x y + A) →
               ∀ y : L.space.M, R < Geometry.Metric.metricDistance L.space.metric p y →
                 B.solution.scalar s y ≤ C := by
   obtain ⟨eta0, heta0, hsep⟩ := Geometry.Neck.exists_far_spatialNeck_unbounded_separated_component_of_nonnegative.{u}
@@ -152,7 +152,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     dsimp [R] at hy
     linarith only [hy, (le_max_right Rs r).trans (le_max_right Rn (max Rs r))]
   have habs : ∀ x z : L.space.M,
-      |Geometry.Metric.metricDistance (B.solution.base.metric s) x z - Geometry.Metric.metricDistance L.space.metric x z| ≤ A := by
+      |Geometry.Metric.metricDistance (B.solution.metric s) x z - Geometry.Metric.metricDistance L.space.metric x z| ≤ A := by
     intro x z
     rw [abs_of_nonneg (sub_nonneg.mpr (herror x z).1)]
     linarith only [(herror x z).2]
@@ -175,7 +175,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
       obtain ⟨u, hu, rfl⟩ := hw
       exact ⟨u, ⟨hu.1, by rw [show u.2 = 0 from hu.2]; norm_num⟩, rfl⟩
     have hd := (herror y w).1.trans_lt
-      ((hdiam (B.solution.base.metric s) (2 * alpha) y nk y hycore w hwcore).trans_lt hdiamr)
+      ((hdiam (B.solution.metric s) (2 * alpha) y nk y hycore w hwcore).trans_lt hdiamr)
     change riemannianEDistOf L.space.metric y w < ENNReal.ofReal r
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)]
     exact ENNReal.ofReal_lt_ofReal_iff hr |>.mpr hd
@@ -186,9 +186,9 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     rw [show Geometry.Metric.metricDistance L.space.metric y p = Geometry.Metric.metricDistance L.space.metric p y from
       by simp only [Geometry.Metric.metricDistance, riemannianEDistOf_comm]] at hsmall
     exact lt_asymm hyr hsmall
-  have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) := ⟨(B.complete s hs).complete⟩
-  have hsec := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
-  obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.base.metric s) hcomplete hsec
+  have hcomplete : RiemannianMetricComplete (B.solution.metric s) := ⟨(B.complete s hs).complete⟩
+  have hsec := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero (B.solution.metric s) (B.nonnegative s hs)
+  obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.metric s) hcomplete hsec
     (2 * alpha) y nk htol habs hyrs hqCs (Geometry.Metric.metricDistance L.space.metric p y + r)
   have hz : z ∈ (riemannianBallOf L.space.metric y r)ᶜ := by
     intro hmem
@@ -278,8 +278,8 @@ theorem exists_uniform_backward_scalar_bound_on_finite_horizon
     refine ⟨max Cfar Ccore, ?_⟩
     intro a ha hTa B t ht x
     have herror : ∀ y w : L.space.M,
-        Geometry.Metric.metricDistance L.space.metric y w ≤ Geometry.Metric.metricDistance (B.solution.base.metric t) y w ∧
-        Geometry.Metric.metricDistance (B.solution.base.metric t) y w ≤ Geometry.Metric.metricDistance L.space.metric y w + A := by
+        Geometry.Metric.metricDistance L.space.metric y w ≤ Geometry.Metric.metricDistance (B.solution.metric t) y w ∧
+        Geometry.Metric.metricDistance (B.solution.metric t) y w ≤ Geometry.Metric.metricDistance L.space.metric y w + A := by
       intro y w
       have h := B.metricDistance_sub_terminal_le_of_left_endpoint_ge ha hTa hQ hterminal ht y w
       dsimp [A]
@@ -287,7 +287,7 @@ theorem exists_uniform_backward_scalar_bound_on_finite_horizon
     by_cases hx : R < Geometry.Metric.metricDistance L.space.metric p x
     · exact (hCfar _ B t ht herror x hx).trans (le_max_left _ _)
     · have hRx : Geometry.Metric.metricDistance L.space.metric p x ≤ R := le_of_not_gt hx
-      have hzx : Geometry.Metric.metricDistance (B.solution.base.metric t) z x ≤ D := by
+      have hzx : Geometry.Metric.metricDistance (B.solution.metric t) z x ≤ D := by
         have htri := dist_triangle z p x
         rw [hdist, hdist, hdist] at htri
         have hd := (herror z x).2

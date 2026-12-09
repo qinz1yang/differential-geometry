@@ -30,7 +30,7 @@ theorem mem_ball (K : RetainedCoreHistory.{u})
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
     {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v r : ℝ)
     (z yG : (K.stage (Fin.last K.eventCount)).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
-    (hy : HEq y yG) (h : z ∈ riemannianBallOf (G.flow.base.metric v) yG r) :
+    (hy : HEq y yG) (h : z ∈ riemannianBallOf (G.flow.metric v) yG r) :
     x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r := by
   subst hG
   subst hm
@@ -60,7 +60,7 @@ theorem witness (K : RetainedCoreHistory.{u})
     (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
     (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
   subst hG
   subst hm
   obtain rfl := eq_of_heq hx
@@ -143,7 +143,7 @@ theorem ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
       t n - B / (G n).flow.scalar (t n) (yG n) ≤ v →
@@ -263,7 +263,7 @@ theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       ∀ v ∈ Ioo ((K n).time (Fin.last (K n).eventCount)) (t n),
       t n - B / (G n).flow.scalar (t n) (yG n) ≤ v →
@@ -275,7 +275,7 @@ theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x *
             Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt
-              (((G n).flow.base.metric v).inner x w w) := by
+              (((G n).flow.metric v).inner x w w) := by
   intro Rad B
   filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]

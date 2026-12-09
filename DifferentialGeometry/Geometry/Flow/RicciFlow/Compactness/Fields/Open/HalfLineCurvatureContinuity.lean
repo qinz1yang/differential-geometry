@@ -373,8 +373,8 @@ theorem gSeqExt_chartRicci_contOn
   have hricciMetric :
       (sourceFlow (I := I) Φ k).ricci q.1.1 (b q) =
         metricRicciAt (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q) := by
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
-      sourceMetric, SolutionOn.family_metric]
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt,
+      sourceMetric]
   calc (sourceFlow (I := I) Φ k).ricci q.1.1 (b q)
         (fun a : Fin 2 => v a q)
       = (metricRicciAt (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q))
@@ -471,10 +471,10 @@ theorem gSeqExt_metricRm04At_contOn
       (P := ↥S) (τ := fun q => q.1.1) (b := b) hτ hτK hb hv
   refine heval.congr (fun q => ?_)
   have hrmMetric :
-      (sourceFlow (I := I) Φ k).base.rm04 q.1.1 (b q) =
+      (sourceFlow (I := I) Φ k).rm04 q.1.1 (b q) =
         metricRm04At (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q) := by
-    simp only [SolutionFamily.rm04, SolutionOn.family_metric, sourceMetric, metricRm04_apply]
-  calc (sourceFlow (I := I) Φ k).base.rm04 q.1.1 (b q)
+    simp only [SolutionFamily.rm04, sourceMetric, metricRm04_apply]
+  calc (sourceFlow (I := I) Φ k).rm04 q.1.1 (b q)
         (fun a : Fin 4 => v a q)
       = (metricRm04At (I := I) (sourceMetric (I := I) Φ k q.1.1) (b q))
           (fun a : Fin 4 => v a q) := by simp only [hrmMetric]

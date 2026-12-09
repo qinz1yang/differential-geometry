@@ -82,29 +82,29 @@ end
 theorem incomingSlab_scalarLowerBarrier_le
     {P : OrientedThreeStage.{u}} {a s c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
     (G : P.IncomingSlab a s)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.metric a) x)
     {t : ℝ} (ht : t ∈ Set.Ico a s) (x : P.Carrier) :
-    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.base.metric t) x :=
+    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.metric t) x :=
   scalarLowerBarrier_le_on_slab ha hc G.flow G.equation
     (fun _ ht => ht) (fun _ ht => ht) hinit ht x
 
 theorem closedSlab_scalarLowerBarrier_le_interior
     {P : OrientedThreeStage.{u}} {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
     (G : P.ClosedSlab a b)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.metric a) x)
     {t : ℝ} (ht : t ∈ Set.Ico a b) (x : P.Carrier) :
-    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.base.metric t) x :=
+    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.metric t) x :=
   scalarLowerBarrier_le_on_slab ha hc G.flow G.equation
     (fun _ ht => ⟨ht.1, ht.2.le⟩) (fun _ ht => ht) hinit ht x
 
 theorem closedSlab_scalarLowerBarrier_le
     {P : OrientedThreeStage.{u}} {a b c : ℝ} (hab : a < b) (ha : 0 ≤ a) (hc : 0 < c)
     (G : P.ClosedSlab a b)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.metric a) x)
     {t : ℝ} (ht : t ∈ Set.Icc a b) (x : P.Carrier) :
-    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.base.metric t) x := by
+    -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.metric t) x := by
   rcases eq_or_lt_of_le ht.2 with htb | hltb
-  · have hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) G.flow := G.equation
+  · have hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed _ _ G.lt.le) := G.equation
     have hmap : Continuous (fun t : ℝ => (t, x)) := continuous_id.prodMk continuous_const
     have hcont_f : ContinuousOn (fun t : ℝ => G.flow.scalar t x) (Set.Icc a b) := by
       have hcar :
@@ -162,7 +162,7 @@ theorem stageInitial_scalarLowerBound_of_terminal
 theorem terminalScalarLowerBound_of_incomingSlab
     {P : OrientedThreeStage.{u}} {a s c : ℝ} (hab : a < s) (ha : 0 ≤ a) (hc : 0 < c)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
-    (hinit : ∀ y : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.base.metric a) y) :
+    (hinit : ∀ y : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.metric a) y) :
     ∀ x : G.terminalRegularOpen, -3 / (2 * (s + c)) ≤ metricScalarAt L.metric x := by
   intro x
   have hspos : 0 < s + c := by linarith only [hab, ha, hc]
@@ -251,7 +251,7 @@ theorem terminalScalarLowerBound_of_incomingSlab
   have e2 : -3 / (2 * (t + c)) = -(3 / (2 * (t + c))) := by ring
   have hLt : -(3 / (2 * (s + c))) - ε / 2 ≤ -(3 / (2 * (t + c))) := by
     linarith only [htsl]
-  let g := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let g := (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have hn0 : metricDerivNorm 0 g L.metric L.metric x ≤ ε₁ :=
     (hcv0 t htIoo0 x (Set.mem_singleton x)).le
   have hn1 : metricDerivNorm 1 g L.metric L.metric x ≤ ε₁ :=
@@ -347,12 +347,12 @@ theorem terminalScalarLowerBound_of_incomingSlab
         metricDerivNorm q g
           L.metric L.metric x) ≤ C * (3 * ε₁) := mul_le_mul_of_nonneg_left hsum hCpos.le
     exact h1.trans (by simpa only [mul_assoc] using hε₁small)
-  have hbar : -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.base.metric t) (x : P.Carrier) :=
+  have hbar : -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.metric t) (x : P.Carrier) :=
     incomingSlab_scalarLowerBarrier_le ha hc G hinit htIco (x : P.Carrier)
   have hbridge : metricScalarAt g x
-      = metricScalarAt (G.flow.base.metric t) (x : P.Carrier) :=
+      = metricScalarAt (G.flow.metric t) (x : P.Carrier) :=
     DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
-      (I := ThreeModel) (M := P.Carrier) (G.flow.base.metric t) G.terminalRegularOpen x
+      (I := ThreeModel) (M := P.Carrier) (G.flow.metric t) G.terminalRegularOpen x
   have hlow := (abs_le.mp hCbound).2
   rw [e1]
   rw [e2] at hbar
@@ -372,7 +372,7 @@ theorem stageInitial_scalarLowerBound_of_history
     (Extinction.Width.historyStageTime H i.castSucc).2.1
   have hinit : ∀ z : (H.stage i.castSucc).Carrier,
       -3 / (2 * (H.time i.castSucc + c)) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) z := by
+        metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) z := by
     intro z
     rw [H.event_initial i]
     exact ih z
@@ -391,7 +391,7 @@ theorem terminalScalarLowerBound_of_history
     (Extinction.Width.historyStageTime H i.castSucc).2.1
   have hinit : ∀ z : (H.stage i.castSucc).Carrier,
       -3 / (2 * (H.time i.castSucc + c)) ≤
-        metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) z := by
+        metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) z := by
     intro z
     rw [H.event_initial i]
     exact hstage i.castSucc z
@@ -421,13 +421,13 @@ theorem historyScalarLowerBound_of_stageInitial
           (Extinction.Width.historyStageTime H (Fin.last H.eventCount)).2.1
         have hinit : ∀ z : (H.stage (Fin.last H.eventCount)).Carrier,
             -3 / (2 * (H.time (Fin.last H.eventCount) + c)) ≤
-              metricScalarAt ((H.finalSlab hfin).flow.base.metric
+              metricScalarAt ((H.finalSlab hfin).flow.metric
                 (H.time (Fin.last H.eventCount))) z := by
           intro z
           rw [H.final_initial hfin]
           exact hstage (Fin.last H.eventCount) z
         have hmetric : Extinction.Width.historyStageMetric H (Fin.last H.eventCount) t.1
-            = (H.finalSlab hfin).flow.base.metric t.1 := by
+            = (H.finalSlab hfin).flow.metric t.1 := by
           simp only [Extinction.Width.historyStageMetric, Fin.lastCases_last]
           rw [dite_eq_left hfin]
         rw [hmetric]
@@ -447,12 +447,12 @@ theorem historyScalarLowerBound_of_stageInitial
         (Extinction.Width.historyStageTime H i.castSucc).2.1
       have hinit : ∀ z : (H.stage i.castSucc).Carrier,
           -3 / (2 * (H.time i.castSucc + c)) ≤
-            metricScalarAt ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) z := by
+            metricScalarAt ((H.event i).incoming.flow.metric (H.time i.castSucc)) z := by
         intro z
         rw [H.event_initial i]
         exact hstage i.castSucc z
       have hmetric : Extinction.Width.historyStageMetric H i.castSucc t.1
-          = (H.event i).incoming.flow.base.metric t.1 := by
+          = (H.event i).incoming.flow.metric t.1 := by
         simp only [Extinction.Width.historyStageMetric, Fin.lastCases_castSucc]
       rw [hmetric]
       exact incomingSlab_scalarLowerBarrier_le hle hc (H.event i).incoming hinit htIco x

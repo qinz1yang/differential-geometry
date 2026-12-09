@@ -51,12 +51,13 @@ def StrongCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
       W.capTubeHasNeckChart ε ∧
       ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
         ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
-          (S : SolutionOn (I := ThreeModel) (M := U)
-            (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+          (S : SolutionFamily (I := ThreeModel) (M := U)),
+          IsSolutionOn S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
               (sub_le_self _ (inv_nonneg.mpr
-                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le)))),
-          IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
-          Nonempty (StrongNeck S ε ⟨x, hxU⟩ s.time)
+                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+          Nonempty (StrongNeck S (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+              (sub_le_self _ (inv_nonneg.mpr
+                (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ε ⟨x, hxU⟩ s.time)
 
 theorem strongCanonicalSupply_of_backwardTrace {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}

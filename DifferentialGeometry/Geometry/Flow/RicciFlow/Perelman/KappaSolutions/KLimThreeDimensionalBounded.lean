@@ -42,7 +42,7 @@ attribute [local instance] terminalTrichotomyInhabited
 
 theorem KLim.rankOne_branch {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) :
-    ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
+    ∀ _P : TerminalSurfaceProduct (I := I) (F.S.metric 0),
       BddAbove (Set.range (F.S.scalar 0)) :=
   fun P => hK.rankOne_terminal_scalar_bddAbove hdim P
 

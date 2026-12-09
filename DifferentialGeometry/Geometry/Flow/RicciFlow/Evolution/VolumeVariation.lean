@@ -35,20 +35,20 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem compact_ricciFlow_volumeVariation_on_regular
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 1
       (fun p : ℝ × M => f p.1 p.2) (D.regular ×ˢ Set.univ))
     {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : ℝ => ∫ x, f s x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s)))
       (∫ x, (deriv (fun s : ℝ => f s x) t - S.scalar t x * f t x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) t := by
   classical
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (I := I) (S.family.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
         (D.regular ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞)
@@ -113,7 +113,7 @@ theorem compact_ricciFlow_volumeVariation_on_regular
       (RicciAtFamily.toTensorField (I := I) S.ricciAt) t := by
     intro x X Y
     simpa only [RicciAtFamily.toTensorField_apply, DifferentialGeometry.RicciFlow.flowG,
-      SolutionOn.family] using
+      SolutionFamily.family] using
       metricDerivAt (I := I) S hS ⟨t, ht⟩ x X Y
   have hScalar : scalarRealizesRicciTraceInFrame (I := I)
       (S.scalar t) ((RicciAtFamily.toTensorField (I := I) S.ricciAt) t)
@@ -139,13 +139,13 @@ theorem compact_ricciFlow_volumeVariation_on_regular
         ((chartGramMatrix (I := I) ((flowG (I := I) (M := M) S).metric t) y y)⁻¹) i j *
           (S.ricciAt t y (vec2 (I := I) (chartBasisVecFiber (I := I) y i y)
             (chartBasisVecFiber (I := I) y j y)))
-    rw [S.scalar_eq_metricTrace]
+    rw [S.scalar_apply]
     change metricTracePair0SAt (I := I) ((flowG (I := I) (M := M) S).metric t)
       (S.ricciAt t y) = _
     rw [htrace]
     simp only [chartBasisFamily_apply, chartInvGramMatrix]
   have htrace : ∀ x : M,
-      traceTimeDerivMetric (I := I) (S.family.metric) t x = (-2 : ℝ) * S.scalar t x := by
+      traceTimeDerivMetric (I := I) (S.metric) t x = (-2 : ℝ) * S.scalar t x := by
     intro x
     have h := traceTimeDerivMetricAt_eq_neg_two_scalar (I := I) (M := M)
       (flowG (I := I) (M := M) S) (RicciAtFamily.toTensorField (I := I) S.ricciAt)
@@ -156,18 +156,18 @@ theorem compact_ricciFlow_volumeVariation_on_regular
           ((flowG (I := I) (M := M) S).metric t))
         (volumeTraceFrame (I := I) (M := M)) hScalar x)
     simpa only [traceTimeDerivMetricAt_eq, metricFamilyForMeasure,
-      DifferentialGeometry.RicciFlow.flowG, SolutionOn.family] using h
+      DifferentialGeometry.RicciFlow.flowG, SolutionFamily.family] using h
   have hmass : (fun s : ℝ => ∫ x, f' s x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (g' s)))
       =ᶠ[𝓝 t] (fun s : ℝ => ∫ x, f s x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s))) := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s))) := by
     filter_upwards [hρeq, hg'eq] with s hs hgs
     simp only [f', hs, hgs]
   have hvalue : (∫ x, (deriv (fun s : ℝ => f' s x) t
           + (1 / 2) * traceTimeDerivMetric (I := I) g' t x * f' t x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) (g' t)))
       = ∫ x, (deriv (fun s : ℝ => f s x) t - S.scalar t x * f t x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) := by
     rw [hg'eq.eq_of_nhds]
     apply integral_congr_ae
     filter_upwards with x
@@ -178,7 +178,7 @@ theorem compact_ricciFlow_volumeVariation_on_regular
     have hft : f' t x = f t x := by
       simp only [f', hρeq.eq_of_nhds]
     have htr : traceTimeDerivMetric (I := I) g' t x =
-        traceTimeDerivMetric (I := I) (S.family.metric) t x :=
+        traceTimeDerivMetric (I := I) (S.metric) t x :=
       traceTimeDerivMetric_eq_of_eventuallyEq (I := I) hg'eq x
     rw [hder, hft, htr, htrace x]
     ring

@@ -38,8 +38,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
     [I.Boundaryless] [CompactSpace M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
@@ -85,8 +85,8 @@ theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
 theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
     [I.Boundaryless] [CompactSpace M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)

@@ -64,7 +64,7 @@ theorem not_Iic_zero_subset_ancientTimeInterval_regular :
 
 omit [I.Boundaryless] in
 theorem terminalReducedVolume_semicontinuous_of_metric_eq_const {p : F.M}
-    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.base.metric = fun _ => g) :
+    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.metric = fun _ => g) :
     TerminalReducedVolumeLowerSemicontinuous F p ∧
       TerminalReducedVolumeUpperSemicontinuous F p := by
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M

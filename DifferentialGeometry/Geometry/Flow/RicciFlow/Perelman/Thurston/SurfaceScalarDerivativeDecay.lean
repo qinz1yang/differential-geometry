@@ -37,8 +37,8 @@ variable {Tm : ℝ} {hTm : 0 < Tm}
 
 omit [CompactSpace M] in
 private theorem rm_tower [CompleteSpace E] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (k : ℕ) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (k : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ t ∈ Ioo 0 Tm, ∀ x, ∃ d : ℝ,
       HasDerivAt (fun s => nablaKRm04NormSqIntrinsic S k s x) d t ∧
       d ≤ laplacianAt (flowG S) t (nablaKRm04NormSqIntrinsic S k t) x +
@@ -126,13 +126,13 @@ private theorem tower_reaction_le {k : ℕ} (hk : 1 ≤ k) {τ c B : ℝ} (hτ :
       ring
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] in
-private theorem laplacianAt_affine_sq {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+private theorem laplacianAt_affine_sq (S : SolutionFamily (I := I) (M := M))
     (t a b : ℝ) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     laplacianAt (flowG S) t (fun y => (f y * a - b) ^ 2) x =
       2 * (f x * a - b) * (a * laplacianAt (flowG S) t f x) +
-        2 * a ^ 2 * (S.family.metric t).inner x (gradientFun (S.family.metric t) f x)
-          (gradientFun (S.family.metric t) f x) := by
-  set g := S.family.metric t with hg
+        2 * a ^ 2 * (S.metric t).inner x (gradientFun (S.metric t) f x)
+          (gradientFun (S.metric t) f x) := by
+  set g := S.metric t with hg
   have hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => f y * a - b) := (hf.mul contMDiff_const).sub
     contMDiff_const
   have hφd : ∀ y, MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f y * a - b) y := fun y =>
@@ -174,29 +174,29 @@ private theorem laplacianAt_affine_sq {D : RealTimeInterval} (S : SolutionOn (I 
   simp only [smul_eq_mul]
   ring
 
-private def dTower {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) :
+private def dTower (Tm : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) :
     ℕ → ℝ → M → ℝ
   | 0 => fun t x => (S.scalar t x * (2 * (Tm - t)) - 2) ^ 2
   | (q + 1) => fun t x => (2 * (Tm - t)) ^ (q + 3) * nablaKRm04NormSqIntrinsic S (q + 1) t x
 
 omit [CompactSpace M] in
 private theorem nablaKRm04NormSqIntrinsic_one_of_finrank_two (hdim : Module.finrank ℝ E = 2)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic S 1 t x =
-      (S.family.metric t).inner x (gradientFun (S.family.metric t) (S.scalar t) x)
-        (gradientFun (S.family.metric t) (S.scalar t) x) := by
+      (S.metric t).inner x (gradientFun (S.metric t) (S.scalar t) x)
+        (gradientFun (S.metric t) (S.scalar t) x) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
-  have h := normSq0S_covStep_metricRm04_of_finrank_two hdim (S.family.metric t)
+  have h := normSq0S_covStep_metricRm04_of_finrank_two hdim (S.metric t)
     (scalarSmoothOfSolution S t) x
   rw [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
   exact h
 
 omit [CompactSpace M] in
 private theorem dTower_joint {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (q : ℕ) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => dTower S q p.1 p.2)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (q : ℕ) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => dTower Tm S q p.1 p.2)
       (Ioo 0 Tm ×ˢ univ) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -211,20 +211,20 @@ private theorem dTower_joint {Tm : ℝ} {hTm : 0 < Tm}
     exact (hlin.contMDiffOn.pow (q + 3)).mul (towerNorm_joint hS (q + 1))
 
 omit [I.Boundaryless] [CompactSpace M] in
-private theorem dTower_nonneg {Tm : ℝ} {hTm : 0 < Tm}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (q : ℕ) {t : ℝ}
-    (ht : t < Tm) (x : M) : 0 ≤ dTower S q t x := by
+private theorem dTower_nonneg {Tm : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (q : ℕ) {t : ℝ}
+    (ht : t < Tm) (x : M) : 0 ≤ dTower Tm S q t x := by
   cases q with
   | zero => exact sq_nonneg _
   | succ q =>
     exact mul_nonneg (pow_nonneg (by linarith) _) (nablaKRm04NormSqIntrinsic_nonneg S _ t x)
 
 private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    {hTm : 0 < Tm} (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x) :
-    ∃ C : ℝ, ∀ t ∈ Ioo 0 Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower S 0 s x) d t ∧
-      d ≤ laplacianAt (flowG S) t (dTower S 0 t) x +
-        (-2 * dTower S 1 t x + C * ∑ j ∈ Finset.range (0 + 1), dTower S j t x) /
+    {hTm : 0 < Tm} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) :
+    ∃ C : ℝ, ∀ t ∈ Ioo 0 Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower Tm S 0 s x) d t ∧
+      d ≤ laplacianAt (flowG S) t (dTower Tm S 0 t) x +
+        (-2 * dTower Tm S 1 t x + C * ∑ j ∈ Finset.range (0 + 1), dTower Tm S j t x) /
           (2 * (Tm - t)) := by
   obtain ⟨K, hK⟩ := surfaceFlow_normalized_scalar_upper hdim S hS hscal
   have hTT := surfaceFlow_le_extinctionTime hTm S hS hdim hscal
@@ -235,19 +235,19 @@ private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   have hR0 : 0 < R := surfaceFlow_scalar_pos S hS hscal ⟨ht.1.le, ht.2⟩ x
   have hRa : R * a ≤ max K 0 := by
     have h1 := hK t ⟨ht.1.le, ht.2⟩ x
-    have h2 : R * a ≤ R * (2 * (surfaceArea (S.family.metric 0) /
-        totalScalarCurvature (S.family.metric 0) - t)) :=
+    have h2 : R * a ≤ R * (2 * (surfaceArea (S.metric 0) /
+        totalScalarCurvature (S.metric 0) - t)) :=
       mul_le_mul_of_nonneg_left (by rw [ha]; linarith) hR0.le
     exact (h2.trans h1).trans (le_max_left _ _)
   set L := laplacianAt (flowG S) t (S.scalar t) x with hL
-  set G := (S.family.metric t).inner x (gradientFun (S.family.metric t) (S.scalar t) x)
-    (gradientFun (S.family.metric t) (S.scalar t) x) with hG
+  set G := (S.metric t).inner x (gradientFun (S.metric t) (S.scalar t) x)
+    (gradientFun (S.metric t) (S.scalar t) x) with hG
   have hG0 : 0 ≤ G := by
     rw [hG]
-    exact metric_inner_self_nonneg (S.family.metric t) x _
+    exact metric_inner_self_nonneg (S.metric t) x _
   have hR' := surfaceScalar_hasDerivAt S hS hdim ht x
   have hlap : laplacianAt (flowG S) t (S.scalar t) x =
-      ΔG (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
+      ΔG (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
     laplacianAt_eq_delta (flowG S) t (scalarSmoothOfSolution S t) rfl x
   rw [← hlap, ← hL, ← hRdef] at hR'
   have hlin : HasDerivAt (fun s : ℝ => 2 * (Tm - s)) (-2) t := by
@@ -255,8 +255,8 @@ private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
     simpa using this
   have hd := ((hR'.mul hlin).sub_const 2).pow 2
   refine ⟨_, hd, ?_⟩
-  have hu0 : dTower S 0 t = fun y => (S.scalar t y * a - 2) ^ 2 := rfl
-  have hu1 : dTower S 1 t x = a ^ 3 * G := by
+  have hu0 : dTower Tm S 0 t = fun y => (S.scalar t y * a - 2) ^ 2 := rfl
+  have hu1 : dTower Tm S 1 t x = a ^ 3 * G := by
     change a ^ (0 + 3) * nablaKRm04NormSqIntrinsic S (0 + 1) t x = _
     rw [nablaKRm04NormSqIntrinsic_one_of_finrank_two hdim S t x]
   rw [hu0, laplacianAt_affine_sq S t a 2 (scalarSmoothOfSolution S t) x, hu1,
@@ -279,13 +279,13 @@ private theorem dTower_zero_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   nlinarith only [hkey]
 
 private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    {hTm : 0 < Tm} (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 Tm)
+    {hTm : 0 < Tm} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 Tm)
     (q : ℕ) :
-    ∃ C : ℝ, ∀ t ∈ Ioo t₀ Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower S (q + 1) s x) d t ∧
-      d ≤ laplacianAt (flowG S) t (dTower S (q + 1) t) x +
-        (-2 * dTower S (q + 1 + 1) t x +
-          C * ∑ j ∈ Finset.range (q + 1 + 1), dTower S j t x) / (2 * (Tm - t)) := by
+    ∃ C : ℝ, ∀ t ∈ Ioo t₀ Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower Tm S (q + 1) s x) d t ∧
+      d ≤ laplacianAt (flowG S) t (dTower Tm S (q + 1) t) x +
+        (-2 * dTower Tm S (q + 1 + 1) t x +
+          C * ∑ j ∈ Finset.range (q + 1 + 1), dTower Tm S j t x) / (2 * (Tm - t)) := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -306,31 +306,31 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
     simpa using this
   have hD := (hlin.pow (q + 3)).mul hd
   refine ⟨_, hD, ?_⟩
-  have hsm : dTower S (q + 1) t = a ^ (q + 3) • w (q + 1) t := by
+  have hsm : dTower Tm S (q + 1) t = a ^ (q + 3) • w (q + 1) t := by
     funext y; simp [dTower, smul_eq_mul, ha, hw]
   have hwsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (w (q + 1) t) := nablaKNorm_smooth S t (q + 1)
-  have hlap : laplacianAt (flowG S) t (dTower S (q + 1) t) x =
+  have hlap : laplacianAt (flowG S) t (dTower Tm S (q + 1) t) x =
       a ^ (q + 3) * laplacianAt (flowG S) t (w (q + 1) t) x := by
     rw [hsm]
     exact laplacianAt_smul (flowG S) t _ (fun y => (hwsm y).mdifferentiableAt (by simp))
       (gradientFun_mdiffAt ((flowG S).metric t) hwsm x)
-  have hnext : dTower S (q + 1 + 1) t x = a ^ (q + 4) * w (q + 2) t x := rfl
+  have hnext : dTower Tm S (q + 1 + 1) t x = a ^ (q + 4) * w (q + 2) t x := rfl
   have hreact := tower_reaction_le (k := q + 1) (τ := a) (B := B) (by omega) ha0 hc
     (fun i => w i t x)
     (fun i => nablaKRm04NormSqIntrinsic_nonneg S i t x)
     (fun i hi => by
       have h1 := hCb i t ⟨ht.1.le, ht.2⟩ x
-      have h2 : a ^ (i + 2) ≤ (2 * (surfaceArea (S.family.metric 0) /
-          totalScalarCurvature (S.family.metric 0) - t)) ^ (i + 2) :=
+      have h2 : a ^ (i + 2) ≤ (2 * (surfaceArea (S.metric 0) /
+          totalScalarCurvature (S.metric 0) - t)) ^ (i + 2) :=
         pow_le_pow_left₀ ha0.le (by rw [ha]; linarith) _
       have h3 : Cb i ≤ B := (le_abs_self _).trans (Finset.single_le_sum
         (fun j _ => abs_nonneg (Cb j)) (Finset.mem_range.mpr (by omega)))
-      calc a ^ (i + 2) * w i t x ≤ (2 * (surfaceArea (S.family.metric 0) /
-            totalScalarCurvature (S.family.metric 0) - t)) ^ (i + 2) * w i t x :=
+      calc a ^ (i + 2) * w i t x ≤ (2 * (surfaceArea (S.metric 0) /
+            totalScalarCurvature (S.metric 0) - t)) ^ (i + 2) * w i t x :=
             mul_le_mul_of_nonneg_right h2 (nablaKRm04NormSqIntrinsic_nonneg S i t x)
         _ ≤ Cb i := h1
         _ ≤ B := h3)
-    (fun i => dTower S i t x) (dTower_nonneg S 0 ht.2 x)
+    (fun i => dTower Tm S i t x) (dTower_nonneg S 0 ht.2 x)
     (fun i hi => by
       obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       rfl)
@@ -338,7 +338,7 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
   unfold towerReactionSum at hle
   set Rs := ∑ j ∈ Finset.range (q + 1 + 1), c * Real.sqrt (w j t x) *
     Real.sqrt (w (q + 1 - j) t x) * Real.sqrt (w (q + 1) t x) with hRs
-  set Sd := ∑ j ∈ Finset.range (q + 1 + 1), dTower S j t x with hSd
+  set Sd := ∑ j ∈ Finset.range (q + 1 + 1), dTower Tm S j t x with hSd
   set Lw := laplacianAt (flowG S) t (w (q + 1) t) x with hLw
   set K := 2 * ((q + 1 : ℕ) + 1 : ℝ) * c * Real.sqrt B with hK
   have hreact' : a ^ (q + 3) * Rs ≤ K * Sd / a := by
@@ -365,7 +365,7 @@ private theorem dTower_succ_tower [ConnectedSpace M] (hdim : Module.finrank ℝ 
 end Tower
 theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
     (hscal : ∀ x, 0 < S.scalar 0 x)
     (hrate : ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ)
@@ -376,15 +376,15 @@ theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.fi
   obtain ⟨C0, hC0⟩ := dTower_zero_tower hdim S hS hscal
   choose Cs hCs using dTower_succ_tower hdim S hS hscal ht₀
   let C : ℕ → ℝ := fun q => Nat.casesOn q C0 Cs
-  have htower : ∀ q, ∀ t ∈ Ioo t₀ Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower S q s x) d t ∧
-      d ≤ laplacianAt (flowG S) t (dTower S q t) x +
-        (-2 * dTower S (q + 1) t x + C q * ∑ j ∈ Finset.range (q + 1), dTower S j t x) /
+  have htower : ∀ q, ∀ t ∈ Ioo t₀ Tm, ∀ x, ∃ d : ℝ, HasDerivAt (fun s => dTower Tm S q s x) d t ∧
+      d ≤ laplacianAt (flowG S) t (dTower Tm S q t) x +
+        (-2 * dTower Tm S (q + 1) t x + C q * ∑ j ∈ Finset.range (q + 1), dTower Tm S j t x) /
           (2 * (Tm - t)) := by
     intro q
     cases q with
     | zero => exact fun t ht x => hC0 t ⟨ht₀.1.trans ht.1, ht.2⟩ x
     | succ q => exact hCs q
-  have h0 : ∃ K : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x, dTower S 0 t x ≤ K * (Tm - t) ^ (2 * δ) := by
+  have h0 : ∃ K : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x, dTower Tm S 0 t x ≤ K * (Tm - t) ^ (2 * δ) := by
     refine ⟨Cr ^ 2, fun t ht x => ?_⟩
     have hτ : 0 < Tm - t := by linarith [ht.2]
     have h := hr t ⟨ht₀.1.le.trans ht.1, ht.2⟩ x
@@ -397,7 +397,7 @@ theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.fi
           Nat.cast_ofNat, mul_comm δ 2]
   have hdec := DifferentialGeometry.Analysis.Parabolic.heat_tower_decay (flowG S) (Tst := Tm)
     (c := 2 * δ) le_rfl (by positivity) ht₀
-    (dTower S) (dTower_joint S hS) (fun q t ht x => dTower_nonneg S q ht.2 x) C htower h0
+    (dTower Tm S) (dTower_joint S hS) (fun q t ht x => dTower_nonneg S q ht.2 x) C htower h0
   intro q
   obtain ⟨K, hK⟩ := hdec (q + 1)
   exact ⟨K, 2 * δ, by positivity, fun t ht x => hK t ht x⟩

@@ -28,28 +28,28 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 def ConvergesOn {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D) : Prop :=
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (D : RealTimeInterval) : Prop :=
   ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
     ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in Filter.atTop,
       Set.Icc a b ⊆ (X.interval (f i)).carrier ∧
       K ⊆ (F.partialDiffeomorph i).source ∧
-      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.base.metric s)
-        (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
+      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.metric s)
+        (fun s => (X.term (f i)).S.metric s) (F.partialDiffeomorph i)
         K (Set.Icc a b) order eps)
 
 theorem convergesOn_of_eventually_metricComparisonOn {X : FlowSequence.{u}}
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) (X.atTime 0) P f)
-    {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
     (hwindow : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
       ∀ᶠ i in Filter.atTop, Set.Icc a b ⊆ (X.interval (f i)).carrier)
     (hcomparison : ∀ K : Set P.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
       Set.Icc a b ⊆ D.carrier → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
         ∀ᶠ i in Filter.atTop,
-          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.base.metric s)
-            (fun s => (X.term (f i)).S.base.metric s) (F.partialDiffeomorph i)
+          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => S.metric s)
+            (fun s => (X.term (f i)).S.metric s) (F.partialDiffeomorph i)
             K (Set.Icc a b) order eps)) :
-    ConvergesOn F S := by
+    ConvergesOn F S D := by
   intro K hK a b hab hsub order eps heps
   obtain ⟨k₀, hk₀⟩ := F.source_subset hK
   filter_upwards [hwindow a b hab hsub,

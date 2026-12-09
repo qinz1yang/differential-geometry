@@ -57,22 +57,21 @@ variable {δ : ℕ → ℝ}
 
 private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     (hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder))
-    {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
     {a b : ℝ} (N rho : ℕ → ℕ) (hrho : StrictMono rho)
     (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
     (hconv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+        metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
           ((G t).restrictOpen (neckBuffer (δ n)))
           (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
-      curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
-        (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
+      curvatureOperatorLowerBoundAt ((S n i).metric t) x
+        (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
-          (metricScalarAt ((S n i).base.metric t) x))) :
+          (metricScalarAt ((S n i).metric t) x))) :
     ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel) := by
@@ -94,13 +93,13 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     hQ.comp ((tendsto_add_atTop_nat (N n)).comp hj)
   have hqj : ∀ i, 0 < Q (j i + N n) := fun i => hQpos _
   have hpinchj : ∀ᶠ i in atTop, ∀ y : U, curvatureOperatorLowerBoundAt
-      ((S n (j i)).base.metric t) y
-      (metricAlgebraicCurvatureTensorAt ((S n (j i)).base.metric t) y)
+      ((S n (j i)).metric t) y
+      (metricAlgebraicCurvatureTensorAt ((S n (j i)).metric t) y)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (j i + N n)) Phi
-        (metricScalarAt ((S n (j i)).base.metric t) y)) := by
+        (metricScalarAt ((S n (j i)).metric t) y)) := by
     exact hj.eventually (hpinching n t ht)
   have hconvU : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (j i)).base.metric t)
+      (fun i => (S n (j i)).metric t)
       ((G t).restrictOpen U)
       (roundCylinderMetric.restrictOpen U) := by
     intro K hK p η hη
@@ -108,7 +107,7 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     exact ⟨k, fun i hi => hk i hi t ht⟩
   have hconeU :=
     DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
-      (fun i => (S n (j i)).base.metric t)
+      (fun i => (S n (j i)).metric t)
       ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U)
       hconvU hPhi (fun i => Q (j i + N n)) hjq hpinchj ⟨x, hxn⟩
   exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
@@ -118,8 +117,8 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
     {a b : ℝ} (hab : a < b)
     (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
     (hGb : G b = roundCylinderMetric)
-    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := NeckCylinderModel)
-      (M := NeckCylinder) (RealTimeInterval.closed a b hab.le)))
+    (hGsol : IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
+      (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le))
     (hnonneg : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) :
@@ -139,15 +138,14 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
     have h := metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       (G t) x (hnonneg t ht x) v
     rwa [metricRicciAt_apply_eq_ricciTensor] at h
-  let L : SolutionOn (I := NeckCylinderModel) (M := NeckCylinder)
-      (RealTimeInterval.closed a b hab.le) := { base.metric := G }
+  let L : SolutionFamily (I := NeckCylinderModel) (M := NeckCylinder) := { metric := G }
   have hRicAt : ∀ s ∈ Ioo a b, ∀ x : NeckCylinder,
       ∀ v : TangentSpace NeckCylinderModel x, 0 ≤ L.ricciAt s x (vec2 v v) := by
     intro s hs x v
     change 0 ≤ metricRicciAt (G s) x (vec2 v v)
     rw [metricRicciAt_apply_eq_ricciTensor]
     exact hRic s ⟨hs.1.le, hs.2.le⟩ x v
-  have hcompleteb : RiemannianMetricComplete (L.base.metric b) := by
+  have hcompleteb : RiemannianMetricComplete (L.metric b) := by
     change RiemannianMetricComplete (G b)
     rwa [hGb]
   have hcomplete : ∀ t ∈ Icc a b, RiemannianMetricComplete (G t) := by
@@ -161,35 +159,35 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
 theorem exists_global_complete_nonnegative_neck_limit
     (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric b)
+      (fun i => (S n i).metric b)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (hcurv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
-      curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
-        (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
+      curvatureOperatorLowerBoundAt ((S n i).metric t) x
+        (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
-          (metricScalarAt ((S n i).base.metric t) x))) :
+          (metricScalarAt ((S n i).metric t) x))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder,
         G b = roundCylinderMetric ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := NeckCylinderModel)
-          (M := NeckCylinder) (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
+          (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le) ∧
         (∀ t ∈ Icc a b, ∀ x : NeckCylinder,
           metricAlgebraicCurvatureTensorAt (G t) x ∈
             algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) ∧
@@ -198,7 +196,7 @@ theorem exists_global_complete_nonnegative_neck_limit
         (∀ t ∈ Icc a b, RiemannianMetricComplete (G t)) ∧
         ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               ((G t).restrictOpen (neckBuffer (δ n)))
               (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   have hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder) := by
@@ -219,13 +217,12 @@ theorem exists_global_complete_nonnegative_neck_limit
 theorem normSq_rm_le_of_neck_metric_limits
     {δ : ℕ → ℝ}
     (hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder))
-    {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
     {a b : ℝ} (N rho : ℕ → ℕ) (hrho : StrictMono rho)
     (G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder)
     (hconv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+        metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
           ((G t).restrictOpen (neckBuffer (δ n)))
           (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η)
     (hnonneg : ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
@@ -233,7 +230,7 @@ theorem normSq_rm_le_of_neck_metric_limits
         algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel))
     {C : ℝ}
     (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,
-      normSq0S ((S n i).base.metric t) x 4 (metricRm04At ((S n i).base.metric t) x) ≤ C) :
+      normSq0S ((S n i).metric t) x 4 (metricRm04At ((S n i).metric t) x) ≤ C) :
     ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ 100 ^ 2 * (9 * Real.sqrt C) ^ 2 := by
   let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
@@ -251,7 +248,7 @@ theorem normSq_rm_le_of_neck_metric_limits
   have hj : Tendsto (fun i => rho i - N n) atTop atTop :=
     (tendsto_sub_atTop_nat (N n)).comp hrho.tendsto_atTop
   have hconvU : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (rho i - N n)).base.metric t)
+      (fun i => (S n (rho i - N n)).metric t)
       ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U) := by
     intro K hK p η hη
     obtain ⟨k, hk⟩ := hconv n K hK p η hη
@@ -260,7 +257,7 @@ theorem normSq_rm_le_of_neck_metric_limits
     (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
       (G t) U y).mpr (hnonneg t ht x)
   have hR := normSq_rm_le_of_metricCP_of_curvatureOperator_nonnegative
-    (fun i => (S n (rho i - N n)).base.metric t)
+    (fun i => (S n (rho i - N n)).metric t)
     ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U) y
     (hconvU {y} isCompact_singleton 2)
     (by simp [Module.finrank_prod]) hconeU
@@ -274,38 +271,38 @@ theorem normSq_rm_le_of_neck_metric_limits
 theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
     (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))
     {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n)) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n)))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric b)
+      (fun i => (S n i).metric b)
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
       (roundCylinderMetric.restrictOpen (neckBuffer (δ n))))
     (hcurv : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ n, ∀ t ∈ Icc a b, ∀ᶠ i in atTop, ∀ x : neckBuffer (δ n),
-      curvatureOperatorLowerBoundAt ((S n i).base.metric t) x
-        (metricAlgebraicCurvatureTensorAt ((S n i).base.metric t) x)
+      curvatureOperatorLowerBoundAt ((S n i).metric t) x
+        (metricAlgebraicCurvatureTensorAt ((S n i).metric t) x)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (i + N n)) Phi
-          (metricScalarAt ((S n i).base.metric t) x)))
+          (metricScalarAt ((S n i).metric t) x)))
     {C : ℝ}
     (hbound : ∀ n, ∀ t ∈ Icc a b, ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,
-      normSq0S ((S n i).base.metric t) x 4 (metricRm04At ((S n i).base.metric t) x) ≤ C) :
+      normSq0S ((S n i).metric t) x 4 (metricRm04At ((S n i).metric t) x) ≤ C) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric NeckCylinderModel NeckCylinder,
         G b = roundCylinderMetric ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := NeckCylinderModel)
-          (M := NeckCylinder) (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := NeckCylinderModel)
+          (M := NeckCylinder)) (RealTimeInterval.closed a b hab.le) ∧
         (∀ t ∈ Icc a b, ∀ x : NeckCylinder,
           metricAlgebraicCurvatureTensorAt (G t) x ∈
             algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel)) ∧
@@ -316,7 +313,7 @@ theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
           normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ 100 ^ 2 * (9 * Real.sqrt C) ^ 2) ∧
         ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               ((G t).restrictOpen (neckBuffer (δ n)))
               (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   obtain ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete, hconv⟩ :=
@@ -329,7 +326,7 @@ theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
     rw [iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
     exact mem_univ x
   exact ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete,
-    normSq_rm_le_of_neck_metric_limits (δ := δ) (D := D) (a := a) (b := b) (C := C)
+    normSq_rm_le_of_neck_metric_limits (δ := δ) (a := a) (b := b) (C := C)
       hcover S N rho hrho G hconv hnonneg hbound, hconv⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

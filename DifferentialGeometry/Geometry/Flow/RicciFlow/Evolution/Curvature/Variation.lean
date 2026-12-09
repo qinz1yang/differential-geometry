@@ -28,8 +28,7 @@ variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def rm04VarRHS
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (nabla2Ric :
       Real → M → CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
@@ -45,7 +44,7 @@ def rm04VarRHS
         metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀)
           t x₀ (m 3) p +
       DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-          (I := I) (S.family.connection t) x₀ (m 0) (m 1) (m 2) p *
+          (I := I) (S.connection t) x₀ (m 0) (m 1) (m 2) p *
         ((-2 : Real) *
           ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀)
             t x₀ (m 3) p))
@@ -54,8 +53,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemann_covariant_variation_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt :
       Real → M → CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → Real)
@@ -64,7 +63,7 @@ theorem riemann_covariant_variation_of_solution
         CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → Real)
     (hmetricRegularity :
       MetricFrameSpacetimeRegularityInFrameOnLocal
-        (I := I) S (coordInv (I := I) S x₀) gInvDt
+        (I := I) S D (coordInv (I := I) S x₀) gInvDt
         (coordinateFrameAt (I := I) x₀) (coordinateFrameSet (I := I) x₀))
     (hnablaRegularity :
       Nabla2RicciComponentsRegularInFrameOnLocal
@@ -75,17 +74,17 @@ theorem riemann_covariant_variation_of_solution
         nabla2Ric)
     (hmix :
       ChristoffelVariationMixedDerivativeInFrameOnRegular
-        (I := I) S (coordinateFrameAt (I := I) x₀)
+        (I := I) S D (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
         (christoffelEvolutionRHSInFrame
           (M := M) (coordInv (I := I) S x₀)
           (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀))))
     (hRm : ∀ s, s ∈ D.carrier →
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection
-        (I := I) (S.family.connection s) (S.base.rm13 s))
+        (I := I) (S.connection s) (S.rm13 s))
     (hcurv : ∀ s, s ∈ D.carrier →
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt
-        (I := I) (S.family.connection s) x₀)
+        (I := I) (S.connection s) x₀)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
@@ -117,7 +116,7 @@ theorem riemann_covariant_variation_of_solution
       coordNablaRealOn (I := I) S x₀ s x hx l i j]
   have hmixLegacy :
       ChristoffelVariationMixedDerivativeInFrameOnRegular
-        (I := I) S (coordinateFrameAt (I := I) x₀)
+        (I := I) S D (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
         (christoffelEvolutionRHSInFrame
           (M := M) (coordInv (I := I) S x₀)
@@ -145,14 +144,14 @@ theorem riemann_covariant_variation_of_solution
       (deriv_congr_nhds (I := I) V hEq)
   have hmetricFrame :
       MetricFrameTimeRegularityInFrameOnLocal
-        (I := I) S (coordInv (I := I) S x₀) gInvDt frame u :=
+        (I := I) S D (coordInv (I := I) S x₀) gInvDt frame u :=
     hmetricRegularity.toMetricFrameTimeRegularityInFrameOnLocal
   have hSmooth :
       ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.regular →
         ∀ x : M, x ∈ u →
           ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
             (fun q : Real × M ↦
-              (S.family.metric q.1).inner q.2 (frame a q.2) (frame b q.2)) (s, x) := by
+              (S.metric q.1).inner q.2 (frame a q.2) (frame b q.2)) (s, x) := by
     intro a b s hs x hx
     have hOn := (hmetricRegularity.frameMetricSpacetimeSmooth a b).mono
       (Set.prod_mono D.regular_subset (Set.Subset.rfl))
@@ -163,7 +162,7 @@ theorem riemann_covariant_variation_of_solution
         ∀ x : M, x ∈ u →
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M ↦
-              (S.family.metric s).inner y (frame a y) (frame b y)) x := by
+              (S.metric s).inner y (frame a y) (frame b y)) x := by
     intro a b s hs x hx
     have hslice :
         ContMDiffOn I (𝓘(Real, Real).prod I) ∞
@@ -189,7 +188,7 @@ theorem riemann_covariant_variation_of_solution
   have hgamma
       (d k i j : CoordinateIdx (𝕜 := Real) E) :
       christoffelVariationCovDerivCoordAt
-          (I := I) (S.family.connection (t : Real))
+          (I := I) (S.connection (t : Real))
           (christoffelEvolutionRHSInFrame
             (M := M) (coordInv (I := I) S x₀)
             (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀)))
@@ -205,7 +204,7 @@ theorem riemann_covariant_variation_of_solution
   have hgammaLegacy
       (d k i j : CoordinateIdx (𝕜 := Real) E) :
       christoffelVariationCovDerivCoordAt
-          (I := I) (S.family.connection (t : Real))
+          (I := I) (S.connection (t : Real))
           (christoffelEvolutionRHSInFrame
             (M := M) (coordInv (I := I) S x₀)
             (fun τ y a b c ↦
@@ -217,7 +216,7 @@ theorem riemann_covariant_variation_of_solution
           (t : Real) x₀ d k i j := by
     calc
       _ = christoffelVariationCovDerivCoordAt
-          (I := I) (S.family.connection (t : Real))
+          (I := I) (S.connection (t : Real))
           (christoffelEvolutionRHSInFrame
             (M := M) (coordInv (I := I) S x₀)
             (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀)))

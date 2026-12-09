@@ -83,7 +83,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).sigmaCompact
-      (X.term (mc.subseq k)).S.family.metric 0
+      (X.term (mc.subseq k)).S.metric 0
   have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon
   dsimp only at hcanonRel
   obtain ⟨Crel, hCrel, hrelZero⟩ := hcanonRel
@@ -134,8 +134,8 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
           letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
           letI : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
           MetricUniformEquivalentOnWindow (I := I) Set.univ
-            (beta n) (psi n) ((X.term k).S.family.metric 0)
-            (fun _ t => (X.term k).S.family.metric t)
+            (beta n) (psi n) ((X.term k).S.metric 0)
+            (fun _ t => (X.term k).S.metric t)
             (fun t => metricEquivalenceFactor 1 A t 0) := by
     intro n
     simpa only [beta, psi] using
@@ -161,7 +161,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         (X.term (mc.subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Phi.target k)
         (beta n) (psi n) (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) (B n) := by
+        (fun _ t => (X.term (mc.subseq k)).S.metric t) (B n) := by
     intro k
     let : TopologicalSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).topology
@@ -199,7 +199,7 @@ theorem exists_smooth_flow_limit_subsequence_of_canonical_metric_compactness
         letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
           (X.term (mc.subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Phi.target k) (beta n) (psi n)
-          (fun _ t => (X.term (mc.subseq k)).S.family.metric t) N KShi := by
+          (fun _ t => (X.term (mc.subseq k)).S.metric t) N KShi := by
     obtain ⟨KShi, hKShi, hShiAll⟩ :=
       FlowCurvatureBoundedOnCompactWindows.movingShi_open (I := I) hzero X hD hcomplete hcurv n N
     refine ⟨KShi, hKShi, ?_⟩

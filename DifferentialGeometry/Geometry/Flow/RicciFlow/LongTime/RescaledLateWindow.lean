@@ -42,7 +42,7 @@ theorem exists_admissiblePinchingFunction_of_hamiltonIvey {P : OrientedThreeStag
           (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)).IncomingSlab
           (((F.tower.history (ind k)).rescale (c k) (hc k)).time
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k)),
-        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+        (∀ k, (G k).flow.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) =
           ((F.tower.history (ind k)).rescale (c k) (hc k)).initialMetric
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) →
@@ -112,7 +112,7 @@ theorem exists_admissiblePinchingFunction_with_eventual_slab_control_of_hamilton
           (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)).IncomingSlab
           (((F.tower.history (ind k)).rescale (c k) (hc k)).time
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) (s k)),
-        (∀ k, (G k).flow.base.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
+        (∀ k, (G k).flow.metric (((F.tower.history (ind k)).rescale (c k) (hc k)).time
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) =
           ((F.tower.history (ind k)).rescale (c k) (hc k)).initialMetric
             (Fin.last ((F.tower.history (ind k)).rescale (c k) (hc k)).eventCount)) →

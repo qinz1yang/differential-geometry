@@ -45,34 +45,34 @@ variable [T2Space M]
 
 theorem tendsto_forwardUniqueDensity_zero_of_connectionDifferenceSq_tendsto
     {D₁ D₂ : RealTimeInterval}
-    (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (S₂ : SolutionOn (I := I) (M := M) D₂)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂)
+    (S₁ : SolutionFamily (I := I) (M := M))
+    (S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂)
     {a b : ℝ} (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier) (hcarrier₂ : Icc a b ⊆ D₂.carrier)
-    (hinit : S₁.base.metric a = S₂.base.metric a) (x : M)
+    (hinit : S₁.metric a = S₂.metric a) (x : M)
     (hconn : Tendsto
-      (fun t => connectionDifferenceSq (S₁.base.metric t) (S₂.base.metric t) x)
+      (fun t => connectionDifferenceSq (S₁.metric t) (S₂.metric t) x)
       (𝓝[Ioo a b] a) (𝓝 0)) :
-    Tendsto (fun t => forwardUniqueDensity S₁.base.metric S₂.base.metric t x)
+    Tendsto (fun t => forwardUniqueDensity S₁.metric S₂.metric t x)
       (𝓝[Ioo a b] a) (𝓝 0) := by
   have hg₁ : tensor0SFamilyContinuousOnSet 2 (Icc a b)
-      (fun t y => metricTensorField (S₁.base.metric t) y) :=
+      (fun t y => metricTensorField (S₁.metric t) y) :=
     hS₁.smoothMetric.metricTensor_cont.mono hcarrier₁
   have hg₂ : tensor0SFamilyContinuousOnSet 2 (Icc a b)
-      (fun t y => metricTensorField (S₂.base.metric t) y) :=
+      (fun t y => metricTensorField (S₂.metric t) y) :=
     hS₂.smoothMetric.metricTensor_cont.mono hcarrier₂
   have hmetric := Geometry.Metric.Family.tendsto_metricDiffSq_of_metricTensor_continuous
-    S₁.base.metric S₂.base.metric hg₁ hg₂ (left_mem_Icc.mpr hab.le) hinit x
+    S₁.metric S₂.metric hg₁ hg₂ (left_mem_Icc.mpr hab.le) hinit x
   have hmetric' := hmetric.mono_left (nhdsWithin_mono a Ioo_subset_Icc_self)
   have hrm₁ : tensor0SFamilyContinuousOnSet 4 (Icc a b)
-      (fun t y => metricRm04At (S₁.base.metric t) y) :=
+      (fun t y => metricRm04At (S₁.metric t) y) :=
     hS₁.rm04Cont.mono hcarrier₁
   have hrm₂ : tensor0SFamilyContinuousOnSet 4 (Icc a b)
-      (fun t y => metricRm04At (S₂.base.metric t) y) :=
+      (fun t y => metricRm04At (S₂.metric t) y) :=
     hS₂.rm04Cont.mono hcarrier₂
   have hcurv := DifferentialGeometry.Geometry.tendsto_rmDiffSq_of_metricTensor_continuous
-    S₁.base.metric S₂.base.metric hg₁ hg₂ hrm₁ hrm₂
+    S₁.metric S₂.metric hg₁ hg₂ hrm₁ hrm₂
     (left_mem_Icc.mpr hab.le) hinit x
   have hcurv' := hcurv.mono_left (nhdsWithin_mono a Ioo_subset_Icc_self)
   simpa only [forwardUniqueDensity, zero_add] using (hmetric'.add hconn).add hcurv'

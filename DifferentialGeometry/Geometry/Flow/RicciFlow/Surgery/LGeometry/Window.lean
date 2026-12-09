@@ -44,8 +44,8 @@ structure LWindow (lo hi : Fin (H.eventCount + 1)) (T : ℝ) where
   upper : T - a ^ 2 ∈ H.stageDomain hi
   lower : T - b ^ 2 ∈ H.stageDomain lo
   D : RealTimeInterval
-  S : SolutionOn (I := ThreeModel) (M := X) D
-  solution : IsSolutionOn S
+  S : SolutionFamily (I := ThreeModel) (M := X)
+  solution : IsSolutionOn S D
   regular : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular
   f : (j : H.StageInterval lo hi) → X → (H.stage j.val).Carrier
   localDiffeomorph : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j)
@@ -55,7 +55,7 @@ structure LWindow (lo hi : Fin (H.eventCount + 1)) (T : ℝ) where
       (f ⟨i.succ, hl.trans i.castSucc_lt_succ.le, hh⟩ z)
   metric : ∀ j : H.StageInterval lo hi,
     ∀ s ∈ Ioo (H.regularizedStageStart T a j.val) (H.regularizedStageEnd T b j.val),
-      S.base.metric (T - s ^ 2) =
+      S.metric (T - s ^ 2) =
         localPullMetric (H.stageMetric j.val (T - s ^ 2)) (f j) (localDiffeomorph j)
 
 attribute [instance] LWindow.top LWindow.charts LWindow.smooth LWindow.t2 LWindow.sigma
@@ -922,9 +922,9 @@ variable {H : ObservedHistory.{u}} {T : ℝ}
 
 def ofStage (j : Fin (H.eventCount + 1)) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
     (hup : T - a ^ 2 ∈ H.stageDomain j) (hdown : T - b ^ 2 ∈ H.stageDomain j)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
-    (hS : IsSolutionOn S) (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
-    (hmetric : ∀ s ∈ Ioo a b, S.base.metric (T - s ^ 2) = H.stageMetric j (T - s ^ 2))
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier))
+    (hS : IsSolutionOn S D) (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
+    (hmetric : ∀ s ∈ Ioo a b, S.metric (T - s ^ 2) = H.stageMetric j (T - s ^ 2))
     (U : TopologicalSpace.Opens (H.stage j).Carrier) : H.LWindow j j T :=
   letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
@@ -954,7 +954,7 @@ def ofStage (j : Fin (H.eventCount + 1)) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b
     metric := fun k s hs => by
       obtain ⟨k, h1, h2⟩ := k
       obtain rfl := le_antisymm h1 h2
-      change (S.base.metric (T - s ^ 2)).restrictOpen U = localPullMetric
+      change (S.metric (T - s ^ 2)).restrictOpen U = localPullMetric
         (H.stageMetric j (T - s ^ 2)) (Subtype.val : U → (H.stage j).Carrier)
         (isLocalDiffeomorph_subtype_val U)
       rw [H.regularizedStageStart_eq_of_mem_Icc ha ⟨H.time_le_of_mem_stageDomain hup,
@@ -966,8 +966,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
     (G : (H.stage i.succ).IncomingSlab (H.time i.succ) e)
-    (hG : G.flow.base.metric (H.time i.succ) = (H.event i).outputMetric)
-    (hGstage : ∀ t ∈ Ioo (H.time i.succ) e, H.stageMetric i.succ t = G.flow.base.metric t)
+    (hG : G.flow.metric (H.time i.succ) = (H.event i).outputMetric)
+    (hGstage : ∀ t ∈ Ioo (H.time i.succ) e, H.stageMetric i.succ t = G.flow.metric t)
     (W : Opens (H.event i).incoming.terminalRegularOpen) (x₀ : W)
     (hW : ∀ x ∈ W, x.val ∈ interior (Subtype.val '' (H.event i).old))
     {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hup : T - a ^ 2 ∈ H.stageDomain i.succ)
@@ -1079,7 +1079,7 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
         linarith only [hsquare]
       change (if T - t ^ 2 ≤ H.time i.succ then
         ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
-        Splus.base.metric (T - t ^ 2)) = _
+        Splus.metric (T - t ^ 2)) = _
       rw [ite_eq_left hts.le, (H.event i).terminal.extendedMetric_before hts]
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
@@ -1102,7 +1102,7 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
       rw [hGstage _ ⟨hts, hte⟩]
       change (if T - t ^ 2 ≤ H.time i.succ then
         ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
-        Splus.base.metric (T - t ^ 2)) = _
+        Splus.metric (T - t ^ 2)) = _
       rw [ite_eq_right (not_le.2 hts)]
       apply SmoothRiemannianMetric.ext_inner
       intro z v w

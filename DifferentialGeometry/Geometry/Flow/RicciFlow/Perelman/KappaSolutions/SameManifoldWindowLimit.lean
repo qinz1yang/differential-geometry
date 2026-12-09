@@ -29,14 +29,14 @@ noncomputable def sourceRiemannianEDist (X : PointedFlowSeq (I := I)) (k : Nat) 
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-  exact fun x y => riemannianEDistOf (I := I) ((X.term k).S.family.metric t) x y
+  exact fun x y => riemannianEDistOf (I := I) ((X.term k).S.metric t) x y
 
 theorem sourceRiemannianEDist_self (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x : (X.term k).M) : sourceRiemannianEDist (I := I) X k t x x = 0 :=
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-  riemannianEDistOf_self (I := I) ((X.term k).S.family.metric t) x
+  riemannianEDistOf_self (I := I) ((X.term k).S.metric t) x
 
 theorem sourceRiemannianEDist_comm (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x y : (X.term k).M) :
@@ -44,7 +44,7 @@ theorem sourceRiemannianEDist_comm (X : PointedFlowSeq (I := I)) (k : Nat) (t : 
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-  riemannianEDistOf_comm (I := I) ((X.term k).S.family.metric t) x y
+  riemannianEDistOf_comm (I := I) ((X.term k).S.metric t) x y
 
 theorem sourceRiemannianEDist_triangle (X : PointedFlowSeq (I := I)) (k : Nat) (t : Real)
     (x y z : (X.term k).M) :
@@ -54,7 +54,7 @@ theorem sourceRiemannianEDist_triangle (X : PointedFlowSeq (I := I)) (k : Nat) (
   letI : TopologicalSpace (X.term k).M := (X.term k).topology
   letI : ChartedSpace H (X.term k).M := (X.term k).charted
   letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-  riemannianEDistOf_triangle (I := I) ((X.term k).S.family.metric t) x y z
+  riemannianEDistOf_triangle (I := I) ((X.term k).S.metric t) x y z
 
 noncomputable def pointedRiemannianEDist (P : PointedRiemannianManifold (I := I)) :
     P.M -> P.M -> ℝ≥0∞ := by
@@ -442,7 +442,7 @@ noncomputable def staticLineSameManifoldFlowSeq :
   horizon_pos n := by positivity
   basepoint _ := 0
   t2TangentBundle := inferInstance
-  solution n := SolutionOn.const (euclideanMetric (E := Real)) (arcInterval ((n : Real) + 1))
+  solution n := SolutionFamily.const (euclideanMetric (E := Real))
   isSolution n := isSolutionOn_const_euclidean_real (arcInterval ((n : Real) + 1))
 
 theorem staticLineSameManifoldFlowSeq_horizon_tendsto :
@@ -492,10 +492,10 @@ omit [SigmaCompactSpace M] in
 theorem exists_solutionOn_of_sameManifoldWindowLimitEquationInput
     (gInf : Real → SmoothRiemannianMetric I M)
     (h : SameManifoldWindowLimitEquationInput (I := I) gInf) :
-    ∃ S : SolutionOn (I := I) (M := M) CanonicalNeighborhood.ancientTimeInterval,
-      IsSolutionOn (I := I) S ∧
+    ∃ S : SolutionFamily (I := I) (M := M),
+      IsSolutionOn (I := I) S (CanonicalNeighborhood.ancientTimeInterval) ∧
         ∀ t : Real, t ∈ CanonicalNeighborhood.ancientTimeInterval.carrier →
-          S.family.metric t = gInf t := by
+          S.metric t = gInf t := by
   obtain ⟨H⟩ := h
   exact ⟨H.solution, H.isSolution, H.agrees⟩
 
@@ -565,7 +565,7 @@ def SameManifoldWindowComparisonTowerInput
   ∀ K : Set L.M, IsCompact K → ∀ A : Real, 0 < A →
     ∀ order : Nat, ∀ eta : Real, 0 < eta → ∀ᶠ k in Filter.atTop,
       K ⊆ (F.partialDiffeomorph k).source ∧
-        Nonempty (MetricComparisonOn (fun s : Real => L.S.base.metric s)
+        Nonempty (MetricComparisonOn (fun s : Real => L.S.metric s)
           (Y.windowMetricFamily (Y.toFiniteArcFlowSeq.windowShift hT m) (phi (m + k)))
           (fun x : L.M => F.map k x) K (Set.Icc (-A) 0) order eta)
 
@@ -580,7 +580,7 @@ theorem eventually_inner_bounds_of_windowComparisonTowerInput
     ∀ K : Set L.M, IsCompact K → ∀ A : Real, 0 < A → ∀ eta : Real, 0 < eta →
       ∀ᶠ k in Filter.atTop, ∀ s : Real, s ∈ Set.Icc (-A) 0 → ∀ y : L.M, y ∈ K →
         ∀ v : TangentSpace ThreeModel y,
-          (1 - eta) * (L.S.base.metric s).inner y v v ≤
+          (1 - eta) * (L.S.metric s).inner y v v ≤
               (Y.windowMetricFamily (Y.toFiniteArcFlowSeq.windowShift hT m)
                   (phi (m + k)) s).inner (F.map k y)
                 (mfderiv ThreeModel ThreeModel (fun x : L.M => F.map k x) y v)
@@ -589,7 +589,7 @@ theorem eventually_inner_bounds_of_windowComparisonTowerInput
                 (phi (m + k)) s).inner (F.map k y)
               (mfderiv ThreeModel ThreeModel (fun x : L.M => F.map k x) y v)
               (mfderiv ThreeModel ThreeModel (fun x : L.M => F.map k x) y v) ≤
-              (1 + eta) * (L.S.base.metric s).inner y v v := by
+              (1 + eta) * (L.S.metric s).inner y v v := by
   intro K hK A hA eta heta
   filter_upwards [h K hK A hA 0 eta heta] with k hk s hs y hy v
   let C := hk.2.some
@@ -609,13 +609,13 @@ theorem exists_jet_bound_of_windowComparisonTowerInput
     ∀ K : Set L.M, IsCompact K → ∀ A : Real, 0 < A →
       ∀ order : Nat, ∀ eta : Real, 0 < eta → ∀ᶠ k in Filter.atTop,
         K ⊆ (F.partialDiffeomorph k).source ∧
-          ∃ C : MetricComparisonOn (fun s : Real => L.S.base.metric s)
+          ∃ C : MetricComparisonOn (fun s : Real => L.S.metric s)
               (Y.windowMetricFamily (Y.toFiniteArcFlowSeq.windowShift hT m) (phi (m + k)))
               (fun x : L.M => F.map k x) K (Set.Icc (-A) 0) order eta,
             ∀ (a b : Nat), a + 2 * b ≤ order → ∀ s : Real, s ∈ Set.Icc (-A) 0 →
               ∀ y : L.M, y ∈ K →
                 tensor02CovDerivNormWith (I := ThreeModel) a (C.jet b s)
-                  (L.S.base.metric s) (L.S.base.metric s) y ≤ eta := by
+                  (L.S.metric s) (L.S.metric s) y ≤ eta := by
   intro K hK A hA order eta heta
   filter_upwards [h K hK A hA order eta heta] with k hk
   exact ⟨hk.1, hk.2.some, fun a b hab s hs y hy => hk.2.some.close a b hab s hs y hy⟩

@@ -89,22 +89,22 @@ local instance ancientSplittingRankFrontierSemilocallySimplyConnected :
 
 def ancientCurvatureOperatorImageRank (t : ℝ) (x : F.M) : ℕ :=
   Module.finrank ℝ
-    (curvatureOperatorImageAt (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+    (curvatureOperatorImageAt (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric t) x⟩)
+          (I := I) (F.S.metric t) x⟩)
 
 def AncientCurvatureOperatorConstantRank (q : ℕ) : Prop :=
   ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, ancientCurvatureOperatorImageRank (I := I) F t x = q
 
 def AncientCurvatureOperatorKernelParallel : Prop :=
   ∀ t : ℝ, t ≤ 0 →
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric t)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric t)
       (fun x : F.M =>
-        curvatureOperatorKernelAt (I := I) (F.S.base.metric t) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+        curvatureOperatorKernelAt (I := I) (F.S.metric t) x
+          ⟨metricRm04At (I := I) (F.S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t) x⟩)
+              (I := I) (F.S.metric t) x⟩)
 
 def AncientCurvatureOperatorConstantRankParallelKernel : Prop :=
   ∃ q : ℕ, (q = 0 ∨ q = 1) ∧
@@ -124,23 +124,23 @@ theorem ancientCurvatureOperatorConstantRankParallelKernel_of_terminal_null_plan
         F.rmNormSq (I := I) t x ≤ C)
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (x₀ : F.M) (v w : TangentSpace I x₀)
-    (hplane : 0 < (F.S.base.metric 0).inner x₀ v v * (F.S.base.metric 0).inner x₀ w w -
-      ((F.S.base.metric 0).inner x₀ v w) ^ 2)
-    (hnull : metricRm04StandardAt (F.S.base.metric 0) x₀ v w w v = 0) :
+    (hplane : 0 < (F.S.metric 0).inner x₀ v v * (F.S.metric 0).inner x₀ w w -
+      ((F.S.metric 0).inner x₀ v w) ^ 2)
+    (hnull : metricRm04StandardAt (F.S.metric 0) x₀ v w w v = 0) :
     AncientCurvatureOperatorConstantRankParallelKernel F := by
   let _ : ConnectedSpace F.M := hconnected
-  have hnonflat : ∃ t ≤ (0 : ℝ), ∃ x : F.M, metricRm04At (F.S.base.metric t) x ≠ 0 := by
+  have hnonflat : ∃ t ≤ (0 : ℝ), ∃ x : F.M, metricRm04At (F.S.metric t) x ≠ 0 := by
     obtain ⟨t, ht, x, hx⟩ := hnotFlat
     refine ⟨t, ht, x, ?_⟩
     intro hz
     apply hx
     exact (DifferentialGeometry.Tensor0SBundle.normSq0S_eq_zero_iff _ x 4 _).mpr hz
-  have hcomp (t : ℝ) (ht : t ≤ 0) : RiemannianMetricComplete (F.S.base.metric t) :=
+  have hcomp (t : ℝ) (ht : t ≤ 0) : RiemannianMetricComplete (F.S.metric t) :=
     ⟨hcomplete t ht⟩
   have hcar : Set.Iic (0 : ℝ) ⊆ ancientTimeInterval.carrier := fun _ ht => ht
   have hreg : Set.Iio (0 : ℝ) ⊆ ancientTimeInterval.regular := fun _ ht => ht
   have hcone (t : ℝ) (ht : t ≤ 0) (x : F.M) :
-      metricAlgebraicCurvatureTensorAt (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
     curvatureOperator_nonnegative_of_complete_ancient F.S F.isSolution
       (fun _ hr => hcar (hr.trans ht))
@@ -168,7 +168,7 @@ theorem scalar_pos_at_zero_of_constantRank_one
     ∀ x : F.M, 0 < F.S.scalar 0 x := by
   intro x
   have hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M)
-      (F.S.base.metric 0) x ∈
+      (F.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -176,7 +176,7 @@ theorem scalar_pos_at_zero_of_constantRank_one
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   exact metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
-    (I := I) hdim (F.S.base.metric 0) x hcone (hrank 0 le_rfl x)
+    (I := I) hdim (F.S.metric 0) x hcone (hrank 0 le_rfl x)
 
 theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
     (hconnected : ConnectedSpace F.M)
@@ -197,10 +197,10 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
           (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c :=
+            (G.S.metric t).inner y v w + a * c :=
   ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected hcomplete
     hfrontier.2
 
@@ -209,7 +209,7 @@ theorem nonempty_terminalSurfaceProduct_of_frontier
     (hconnected : ConnectedSpace F.M)
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
     (hfrontier : AncientNullPlaneSplittingFrontier (I := I) F) :
-    Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) := by
+    Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) := by
   let _ : ConnectedSpace F.M := hconnected
   obtain ⟨G, hG⟩ :=
     ancient_fixed_universal_cover_product_of_null_plane_of_frontier F hconnected hcomplete
@@ -231,13 +231,13 @@ theorem nonempty_terminalSurfaceProduct_of_frontier
     t2 := G.t2
     sigmaCompact := G.sigmaCompact
     connected := hconnG
-    h := G.S.family.metric 0
+    h := G.S.metric 0
     Phi := Phi
     product := fun y s v w a c => hprod 0 le_rfl y s v w a c
     complete := ⟨hcompleteG 0 le_rfl⟩
     positive :=
       hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two
-        (G.S.family.metric 0) hdim2 (fun y => hscalarG 0 le_rfl y) }⟩
+        (G.S.metric 0) hdim2 (fun y => hscalarG 0 le_rfl y) }⟩
 
 theorem terminalNullPlaneSplitting_of_frontier
     (hconnected : ConnectedSpace F.M)

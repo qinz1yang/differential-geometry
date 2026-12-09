@@ -39,7 +39,7 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
     regular_subset := Subset.rfl
     regular_isOpen := D.regular_isOpen
     regular_mem_nhds := fun ht => D.regular_isOpen.mem_nhds ht }
-  let S : SolutionOn (I := I) (M := M) D' := ⟨B.family⟩
+  let S : SolutionFamily (I := I) (M := M) := B.family
   have hD : UniqueDiffOn ℝ D'.carrier := D.regular_isOpen.uniqueDiffOn
   have hgj : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (B.family.metric p.1).inner p.2⟩ :
@@ -47,12 +47,12 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D'.carrier ×ˢ univ) := fun p hp =>
     (B.smooth.metricCLMSmoothAt (D.regular_isOpen.mem_nhds hp.1)).contMDiffWithinAt
-  have hS : DifferentialGeometry.RicciFlow.IsSolutionOn S := by
+  have hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D' := by
     apply isSolutionOn_of_joint_metric D' hD B.family.metric hgj
     intro t ht x v w
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
-      SolutionOn.family_metric] using
-      (metricDerivAt (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
+    simpa only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
+      SolutionFamily.family_metric] using
+      (metricDerivAt (show SolutionFamily (I := I) (M := M) from B.family)
         B.equation ⟨t, ht⟩ x v w).hasDerivWithinAt (s := D'.carrier)
   refine ⟨D', rfl, rfl, ?_⟩
   intro lambda hlambda
@@ -69,7 +69,7 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
     lt := B.lt
     regular := B.regular
     equation := by
-      simpa only [S, SolutionOn.family_metric, quotientProductFamily, quotientProductMetric,
+      simpa only [S, SolutionFamily.family_metric, quotientProductFamily, quotientProductMetric,
         coverProductMetric] using hd
     B₀ := B.B₀
     B₁ := B.B₁
@@ -155,7 +155,7 @@ theorem RicciBackground.exists_uniform_product_iterCov_bounds
         ∀ t ∈ Icc a b, ∀ q : M × Surgery.Topology.Circle,
           normSq0S (G.metric t) q (4 + m) (iterCov (G.metric t) 4 (G.rm04 t) m q) ≤ C ^ 2 ∧
           normSq0S (G.metric t) q (2 + m) (iterCov (G.metric t) 2 (G.ricci t) m q) ≤ C ^ 2) := by
-  let F : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
+  let F : SolutionFamily (I := I) (M := M) := B.family
   obtain ⟨_, _, hbound⟩ := rfs_csf_background F B.equation B.lt B.regular
   obtain ⟨K, hK, hRm⟩ := hbound m
   let N := (Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2) * K ^ 2

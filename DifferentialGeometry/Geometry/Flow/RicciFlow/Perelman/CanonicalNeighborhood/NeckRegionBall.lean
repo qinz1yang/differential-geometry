@@ -40,8 +40,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_trian
   exact Manifold.riemannianEDist_triangle (I := Topology.Manifold.ThreeSpaceModel) (x := x) (y := y) (z := z)
 
 private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) (p q : Sphere 2) :
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (nk : StrongNeck S D eps x t) (p q : Sphere 2) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) nk.Q_pos 0)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
   obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
@@ -74,16 +74,16 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
 theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
-    nk.region ⊆ riemannianBallOf (S.base.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (nk : StrongNeck S D eps x t) :
+    nk.region ⊆ riemannianBallOf (S.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hi : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
       (by linarith only [nk.eps_small])
     intro y hy
     exact ⟨hy.1, by constructor <;> linarith only [hi, hy.2.1, hy.2.2]⟩
   have hQ := Real.sqrt_pos.mpr nk.Q_pos
-  have heq := riemannianBallOf_scaleMetric (S.scalar t x) nk.Q_pos (S.base.metric t) x
+  have heq := riemannianBallOf_scaleMetric (S.scalar t x) nk.Q_pos (S.metric t) x
     (17 / Real.sqrt (S.scalar t x))
   rw [mul_div_cancel₀ _ hQ.ne'] at heq
   rintro y ⟨⟨p, z⟩, hz, rfl⟩
@@ -109,15 +109,15 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
     have hs := Real.sq_sqrt (by linarith only [nk.eps_pos] : 0 ≤ 1 + eps)
     nlinarith only [hs, nk.eps_small, Real.sqrt_nonneg (1 + eps)]
   have hfinal := hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hbound)
-  change nk.map (p, z) ∈ riemannianBallOf (S.base.metric t) x _
+  change nk.map (p, z) ∈ riemannianBallOf (S.metric t) x _
   rw [← heq]
   simpa only [g, rescaledMetric, parabolicTime_zero, riemannianBallOf, mem_ofPred_eq] using hfinal
 
-variable [T2Space M] {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+variable [T2Space M] {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
-    riemannianBallOf (S.base.metric t) x
+    (nk : StrongNeck S D eps x t) :
+    riemannianBallOf (S.metric t) x
       (10 * Real.sqrt (1 - eps) / Real.sqrt (S.scalar t x)) ⊆ nk.region := by
   have hminus : 0 < 1 - eps := by linarith [nk.eps_small]
   have hsqrt : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr hminus
@@ -144,15 +144,15 @@ theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
   have hscaled := hcapture.trans (image_mono hball)
   rw [div_inv_eq_mul, nk.center_eq] at hscaled
   have hQ := Real.sqrt_pos.mpr nk.Q_pos
-  have heq := riemannianBallOf_scaleMetric (S.scalar t x) nk.Q_pos (S.base.metric t) x
+  have heq := riemannianBallOf_scaleMetric (S.scalar t x) nk.Q_pos (S.metric t) x
     (10 * Real.sqrt (1 - eps) / Real.sqrt (S.scalar t x))
   rw [mul_div_cancel₀ _ hQ.ne'] at heq
   simpa only [rescaledMetric, parabolicTime_zero, heq, StrongNeck.region] using hscaled
 
 theorem StrongNeck.closedBall_subset_region {eps r : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t)
+    (nk : StrongNeck S D eps x t)
     (hr : r < 10 * Real.sqrt (1 - eps) / Real.sqrt (S.scalar t x)) :
-    riemannianClosedBallOf (S.base.metric t) x r ⊆ nk.region := by
+    riemannianClosedBallOf (S.metric t) x r ⊆ nk.region := by
   intro y hy
   apply nk.ball_subset_region
   exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by

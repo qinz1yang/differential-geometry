@@ -46,7 +46,7 @@ structure AncientExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) where
   extension : BackwardExtension L ancientTimeInterval
-  agrees : ∀ s ∈ J.carrier, extension.solution.base.metric s = B.solution.base.metric s
+  agrees : ∀ s ∈ J.carrier, extension.solution.metric s = B.solution.metric s
   diagonal : ℕ → ℕ
   strictMono : StrictMono diagonal
   maps_agree : extension.subseq = B.subseq ∘ diagonal
@@ -59,12 +59,12 @@ def IsHalfLineExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {J : RealTimeInterval} (B : BackwardExtension L J)
     (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M) : Prop :=
   g 0 = L.space.metric ∧
-    (∀ s ∈ J.carrier, g s = B.solution.base.metric s) ∧
+    (∀ s ∈ J.carrier, g s = B.solution.metric s) ∧
     ∃ diagonal : ℕ → ℕ, ∃ hdiag : StrictMono diagonal,
       ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ diagonal)
         (B.strictMono.comp hdiag))
-        ({ base := { metric := g } } :
-          SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
+        ({ metric := g } :
+          SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval
 
 def HalfLineExtensionExists {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
@@ -75,8 +75,8 @@ def HalfLineExtensionIsFlow {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
-    IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
+    IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval
 
 def HalfLineExtensionSliceGeometry {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
@@ -91,28 +91,28 @@ def HalfLineExtensionCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
     ∃ C : ℝ, ∀ t ∈ ancientTimeInterval.carrier, ∀ x : L.space.M,
-      FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval) t x ≤ C
+      FlowMetricBall.rmNormSq ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) t x ≤ C
 
 def HalfLineExtensionAncient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
-    ∃ hsol : IsSolutionOn ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
+    ∃ hsol : IsSolutionOn ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval,
       IsAncientKappaSolution kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
 theorem pointedFlowScalarAtBase_flowOfMetric {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} (hg : g 0 = L.space.metric)
-    (hsol : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)) :
+    (hsol : IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) ancientTimeInterval) :
     PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval L.space g hsol) 1 := by
   change (flowOfMetric ancientTimeInterval L.space g hsol).S.scalar 0
     (flowOfMetric ancientTimeInterval L.space g hsol).basepoint = 1
-  change metricScalarAt ((flowOfMetric ancientTimeInterval L.space g hsol).S.base.metric 0)
+  change metricScalarAt ((flowOfMetric ancientTimeInterval L.space g hsol).S.metric 0)
     (flowOfMetric ancientTimeInterval L.space g hsol).basepoint = 1
-  rw [show (flowOfMetric ancientTimeInterval L.space g hsol).S.base.metric 0 = g 0 from rfl,
+  rw [show (flowOfMetric ancientTimeInterval L.space g hsol).S.metric 0 = g 0 from rfl,
     show (flowOfMetric ancientTimeInterval L.space g hsol).basepoint = L.space.basepoint from rfl,
     hg]
   exact L.scalar_one
@@ -137,8 +137,8 @@ theorem ancientExtension_of_halfLine {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   obtain ⟨Cr, hCr⟩ := hrm g hlim
   obtain ⟨hg0, hagree, diagonal, hdiag, hconv⟩ := hlim
   let extension : BackwardExtension L ancientTimeInterval :=
-    { solution := ({ base := { metric := g } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval)
+    { solution := ({ metric := g } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M))
       isSolution := hsol
       terminal := hg0
       subseq := B.subseq ∘ diagonal

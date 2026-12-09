@@ -30,7 +30,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 def CanonicalBefore (ε C1 C2 qcan τmin t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
     τmin ≤ G.flow.scalar t y * (t - a) →
-    ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε
+    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
 
 def DerivativeBoundBefore (Ctime : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
@@ -40,16 +40,16 @@ def GradientBoundBefore (Cgrad : ℝ≥0) (qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
     ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-        Real.sqrt ((G.flow.base.metric t).inner y v v)
+        Real.sqrt ((G.flow.metric t).inner y v v)
 
 def SpatiallyCanonicalBefore (ε C1 C2 qcan t₀ : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), t ∈ Ioo a t₀ → qcan < G.flow.scalar t y →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
 
 def CanonicalOn (ε C1 C2 qcan τmin t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     τmin ≤ G.flow.scalar t y * (t - a) →
-    ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε
+    ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε
 
 def DerivativeBoundOn (Ctime : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
@@ -59,11 +59,11 @@ def GradientBoundOn (Cgrad : ℝ≥0) (qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-        Real.sqrt ((G.flow.base.metric t).inner y v v)
+        Real.sqrt ((G.flow.metric t).inner y v v)
 
 def SpatiallyCanonicalOn (ε C1 C2 qcan t₀ η : ℝ) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε
 
 theorem canonicalBefore_mono {ε C1 C2 qcan τmin t₀ t₁ : ℝ} (h : t₀ ≤ t₁)
     (hG : G.CanonicalBefore ε C1 C2 qcan τmin t₁) : G.CanonicalBefore ε C1 C2 qcan τmin t₀ :=
@@ -189,7 +189,7 @@ def InCutoffClass (g₀ : P₀.Metric) (B : ℝ) (p₀ : CutoffParameters) (δbo
 
 def IsContinuationSlab (B : ℝ) (k : Fin (H.eventCount + 1)) {s : ℝ}
     (G : (H.stage k).IncomingSlab (H.time k) s) : Prop :=
-  s ≤ B ∧ G.flow.base.metric (H.time k) = H.initialMetric k
+  s ≤ B ∧ G.flow.metric (H.time k) = H.initialMetric k
 
 def NoncollapsedBefore (κ ρ t₀ : ℝ) : Prop :=
   ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
@@ -215,7 +215,7 @@ theorem noncollapsedBefore_zero (κ ρ : ℝ) : H.NoncollapsedBefore κ ρ 0 := 
 
 def TerminalNoncollapsedBefore (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (κ ρ t₀ : ℝ) : Prop :=
   ∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t₀ →
     (H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG).NoncollapsedBefore κ ρ T
@@ -223,7 +223,7 @@ def TerminalNoncollapsedBefore (hend : H.time (Fin.last H.eventCount) = H.horizo
 theorem terminalNoncollapsedBefore_start (hend : H.time (Fin.last H.eventCount) = H.horizon)
     {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (κ ρ : ℝ) :
     H.TerminalNoncollapsedBefore hend G hG κ ρ (H.time (Fin.last H.eventCount)) :=
   fun _ hT _ hTle => absurd (hT.trans_le hTle) (lt_irrefl _)
@@ -437,34 +437,34 @@ theorem exists_bad_point_scaled_elapsed_lt_with_good_above_double
 theorem exists_noncanonical_point_scaled_elapsed_lt {ε C1 C2 q T β η : ℝ} (hq : 0 ≤ q)
     (hT : a ≤ T) (hTs : T < s) (hβ : 0 < β) (hη : 0 < η)
     (hbad : ∀ η' : ℝ, 0 < η' → ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t < T + η' ∧ t < s ∧
-      q < G.flow.scalar t x ∧ ¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x t,
+      q < G.flow.scalar t x ∧ ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t,
         W.capTubeHasNeckChart ε) :
     ∃ (x' : P.Carrier) (t' : ℝ), T ≤ t' ∧ t' < T + η ∧ t' < s ∧ q < G.flow.scalar t' x' ∧
-      (¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
+      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
       G.flow.scalar t' x' * (t' - T) < β ∧
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε :=
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε :=
   G.exists_bad_point_scaled_elapsed_lt_with_good_above_double
-    (Good := fun x t => ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε)
+    (Good := fun x t => ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
     hq hT hTs hβ hη hbad
 
 theorem exists_aged_noncanonical_point_scaled_elapsed_lt {ε C1 C2 q τmin T β η : ℝ}
     (hq : 0 ≤ q) (hT : a ≤ T) (hTs : T < s) (hβ : 0 < β) (hη : 0 < η)
     (hbad : ∀ η' : ℝ, 0 < η' → ∃ (x : P.Carrier) (t : ℝ), T ≤ t ∧ t < T + η' ∧ t < s ∧
       q < G.flow.scalar t x ∧ τmin ≤ G.flow.scalar t x * (t - a) ∧
-      ¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) :
+      ¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) :
     ∃ (x' : P.Carrier) (t' : ℝ), T ≤ t' ∧ t' < T + η ∧ t' < s ∧ q < G.flow.scalar t' x' ∧
       τmin ≤ G.flow.scalar t' x' * (t' - a) ∧
-      (¬ ∃ W : CanonicalWitness G.flow ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
+      (¬ ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x' t', W.capTubeHasNeckChart ε) ∧
       G.flow.scalar t' x' * (t' - T) < β ∧
       ∀ (y : P.Carrier) (t : ℝ), T ≤ t → t ≤ t' →
         2 * G.flow.scalar t' x' ≤ G.flow.scalar t y → τmin ≤ G.flow.scalar t y * (t - a) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε := by
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε := by
   obtain ⟨x', t', hTt', ht', hs', hq', hbad', hβ', habove⟩ :=
     G.exists_bad_point_scaled_elapsed_lt_with_good_above_double
       (Good := fun x t => τmin ≤ G.flow.scalar t x * (t - a) →
-        ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε)
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε)
       hq hT hTs hβ hη (fun η' hη' => by
         obtain ⟨x, t, h1, h2, h3, h4, h5, h6⟩ := hbad η' hη'
         exact ⟨x, t, h1, h2, h3, h4, fun h => h6 (h h5)⟩)

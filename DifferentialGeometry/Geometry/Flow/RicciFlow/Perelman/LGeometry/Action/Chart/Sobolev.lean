@@ -25,11 +25,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
-    (hAC : let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace;
+    (hAC : let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
       AbsolutelyContinuousOnInterval alpha A B)
     (hsrc : MapsTo alpha (Icc A B) (chartAt H p).source)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume A B)
@@ -38,7 +38,7 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
       EqOn u.toFun (fun r ↦ extChartAt I p (alpha (A + r))) (Icc 0 (B - A)) ∧
         u.deriv =ᵐ[timeMeasure (B - A)]
           deriv (fun r ↦ extChartAt I p (alpha (A + r))) := by
-  let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
   let L : ℝ := B - A
   let beta : ℝ → M := fun r ↦ alpha (A + r)
   let tau : ℝ → ℝ := fun r ↦ T - (A + r) ^ 2
@@ -50,7 +50,7 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     exact ⟨le_add_of_nonneg_right hr.1, by dsimp only [L] at hr; linarith [hr.2]⟩
   have hfAC : AbsolutelyContinuousOnInterval ((extChartAt I p) ∘ beta) 0 L := by
     let cg : ContinuousRiemannianMetric E (TangentSpace I : M → Type _) :=
-      (S.base.metric T).toContinuousRiemannianMetric
+      (S.metric T).toContinuousRiemannianMetric
     let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨cg.toRiemannianMetric⟩
     let _ : IsRiemannianManifold I M := ⟨fun _ _ ↦ rfl⟩
     have hshiftAC : AbsolutelyContinuousOnInterval beta 0 L :=
@@ -91,19 +91,19 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     intro s hs
     exact D.regular_subset (hreg s (by simpa only [uIcc_of_le hAB] using hs))
   have hEnergy : IntervalIntegrable
-      (fun s ↦ (S.base.metric (T - s ^ 2)).inner (alpha s)
+      (fun s ↦ (S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume A B := by
     convert (hLag.sub (lScalar_int S hSc T A B alpha hcarrier hαc)).const_mul 2 using 1
     funext s
     dsimp only [lRegularizedLagrangian]
     ring
   have hEnergyShift : IntervalIntegrable
-      (fun r ↦ (S.base.metric (tau r)).inner (beta r)
+      (fun r ↦ (S.metric (tau r)).inner (beta r)
         (lVelocity (I := I) alpha (A + r)) (lVelocity (I := I) alpha (A + r)))
         volume 0 L := by
     simpa only [L, sub_self] using
       (IntervalIntegrable.comp_add_left_iff (a := A) (b := B) (c := A)).2 hEnergy
-  have hInt : Integrable (fun r ↦ (S.family.metric (tau r)).inner (beta r)
+  have hInt : Integrable (fun r ↦ (S.metric (tau r)).inner (beta r)
       ((mfderiv 𝓘(ℝ, ℝ) I beta r : ℝ →L[ℝ] _) (1 : ℝ))
       ((mfderiv 𝓘(ℝ, ℝ) I beta r : ℝ →L[ℝ] _) (1 : ℝ))) (timeMeasure L) := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL] at hEnergyShift
@@ -118,12 +118,12 @@ theorem exists_timeH1_extChartAt_of_intervalIntegrable_lRegularizedLagrangian
     have hcomp := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
       (I'' := I) r hr hadd (1 : ℝ)
     rw [hd] at hcomp
-    change (S.family.metric (tau r)).inner (beta r)
+    change (S.metric (tau r)).inner (beta r)
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ))
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ)) = _
     rw [show (mfderiv 𝓘(ℝ, ℝ) I beta r) (1 : ℝ) =
       (mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ) from hcomp]
-  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt S.family hMet p beta tau hfAC hsrcShift
+  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt (S.family D) hMet p beta tau hfAC hsrcShift
     hchart (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 
@@ -148,9 +148,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T A B : ℝ) (hAB : A ≤ B) (alpha : ℝ → M) (p : M)
     (hAC : Manifold.absolutelyContinuousOnInterval I alpha A B)
     (hsrc : MapsTo alpha (Icc A B) (chartAt H p).source)
@@ -207,19 +207,19 @@ theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
       simpa only [Function.comp_def] using hSc.scalar_continuousOn.comp hpair hmapsScalar
     exact (((continuous_const.mul (continuous_id.pow 2)).continuousOn).mul hscalar).intervalIntegrable
   have hEnergy : IntervalIntegrable
-      (fun s ↦ (S.base.metric (T - s ^ 2)).inner (alpha s)
+      (fun s ↦ (S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume A B := by
     convert (hLag.sub hScalar).const_mul 2 using 1
     funext s
     dsimp only [lRegularizedLagrangian]
     ring
   have hEnergyShift : IntervalIntegrable
-      (fun r ↦ (S.base.metric (tau r)).inner (beta r)
+      (fun r ↦ (S.metric (tau r)).inner (beta r)
         (lVelocity (I := I) alpha (A + r)) (lVelocity (I := I) alpha (A + r)))
         volume 0 L := by
     simpa only [L, sub_self] using
       (IntervalIntegrable.comp_add_left_iff (a := A) (b := B) (c := A)).2 hEnergy
-  have hInt : Integrable (fun r ↦ (S.family.metric (tau r)).inner (beta r)
+  have hInt : Integrable (fun r ↦ (S.metric (tau r)).inner (beta r)
       ((mfderiv 𝓘(ℝ, ℝ) I beta r : ℝ →L[ℝ] _) (1 : ℝ))
       ((mfderiv 𝓘(ℝ, ℝ) I beta r : ℝ →L[ℝ] _) (1 : ℝ))) (timeMeasure L) := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL] at hEnergyShift
@@ -234,12 +234,12 @@ theorem exists_timeH1_extChartAt_of_absolutelyContinuousOnInterval
     have hcomp := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
       (I'' := I) r hr hadd (1 : ℝ)
     rw [hd] at hcomp
-    change (S.family.metric (tau r)).inner (beta r)
+    change (S.metric (tau r)).inner (beta r)
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ))
       ((mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ)) = _
     rw [show (mfderiv 𝓘(ℝ, ℝ) I beta r) (1 : ℝ) =
       (mfderiv 𝓘(ℝ, ℝ) I alpha (A + r)) (1 : ℝ) from hcomp]
-  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier S.family hMet p beta tau hfAC hsrcShift
+  exact MetricConnectionFamilyOn.exists_timeH1_extChartAt_of_carrier (S.family D) hMet p beta tau hfAC hsrcShift
     (continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2))
     (fun r hr ↦ hreg _ (hmaps hr)) hInt
 

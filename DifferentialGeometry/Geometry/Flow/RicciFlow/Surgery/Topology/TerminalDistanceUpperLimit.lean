@@ -27,10 +27,10 @@ theorem OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_e
     (hfin : riemannianEDistOf L.metric x y ≠ ⊤)
     (η : ℝ) (hη : 0 < η) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-      riemannianEDistOf (G.flow.base.metric t) x.val y.val ≤
+      riemannianEDistOf (G.flow.metric t) x.val y.val ≤
         riemannianEDistOf L.metric x y + ENNReal.ofReal η := by
   let g' : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+    fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have hconv : ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ ε : ℝ, 0 < ε →
       ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
         |(g' t).inner x v v - L.metric.inner x v v| ≤ ε * L.metric.inner x v v := by
@@ -52,17 +52,17 @@ theorem OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ambient_e
         mul_le_mul_of_nonneg_right hlt.le (metric_inner_self_nonneg L.metric x v)
   have hgen := eventually_edist_le_of_tendsto_inner (I := ThreeModel) hconv hfin hη
   have hex : ∀ᶠ t in 𝓝[<] s,
-      riemannianEDistOf (G.flow.base.metric t) x.val y.val ≤
+      riemannianEDistOf (G.flow.metric t) x.val y.val ≤
         riemannianEDistOf L.metric x y + ENNReal.ofReal η := by
     filter_upwards [hgen] with t ht
-    have hle : riemannianEDistOf (G.flow.base.metric t) x.val y.val ≤
+    have hle : riemannianEDistOf (G.flow.metric t) x.val y.val ≤
         riemannianEDistOf (g' t) x y := by
-      have htop : riemannianEDistOf ((G.flow.base.metric t).restrictOpen
+      have htop : riemannianEDistOf ((G.flow.metric t).restrictOpen
           (⊤ : TopologicalSpace.Opens P.Carrier)) ⟨x.val, mem_univ _⟩ ⟨y.val, mem_univ _⟩ =
-          riemannianEDistOf (G.flow.base.metric t) x.val y.val :=
-        riemannianEDistOf_restrictOpen_of_isClosed (G.flow.base.metric t) ⊤ isClosed_univ _ _
+          riemannianEDistOf (G.flow.metric t) x.val y.val :=
+        riemannianEDistOf_restrictOpen_of_isClosed (G.flow.metric t) ⊤ isClosed_univ _ _
       rw [← htop]
-      exact riemannianEDistOf_restrictOpen_le_of_subset (G.flow.base.metric t) le_top x y
+      exact riemannianEDistOf_restrictOpen_le_of_subset (G.flow.metric t) le_top x y
     exact hle.trans ht
   exact (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp hex
 

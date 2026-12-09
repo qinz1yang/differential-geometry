@@ -23,11 +23,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M] [CompactSpace M]
 
 theorem sectionalBoundedBelow_preserved_of_finrank_eq_two
-    (hdim : Module.finrank ℝ E = 2) {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b c : ℝ}
+    (hdim : Module.finrank ℝ E = 2) {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b c : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
-    (hinit : SectionalBoundedBelow (S.base.metric a) c) :
-    ∀ t ∈ Icc a b, SectionalBoundedBelow (S.base.metric t) c := by
+    (hinit : SectionalBoundedBelow (S.metric a) c) :
+    ∀ t ∈ Icc a b, SectionalBoundedBelow (S.metric t) c := by
   have h0 := (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).1 hinit
   intro t ht
   refine (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_

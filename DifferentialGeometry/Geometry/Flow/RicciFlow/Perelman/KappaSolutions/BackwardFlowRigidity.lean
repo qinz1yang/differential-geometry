@@ -56,37 +56,37 @@ theorem backward_flow_limit_perelmanDensity_distribution_le_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (a : L.M) (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ Ioo 1 T ×ˢ (extChartAt I a).target) (hφ0 : ∀ x, 0 ≤ φ x) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
       (fun x => ell (x, projIcc 1 T hT.le w.1)) ((extChartAt I a).symm w.2)
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (I := I) (L.S.base.metric (1 - w.1)) a i j w.2
+      chartInvGramOnE (I := I) (L.S.metric (1 - w.1)) a i j w.2
     let beta := fun w : ℝ × E => fun k : Fin (Module.finrank ℝ E) =>
-      ∑ i, ∑ j, A w i j * chartChristoffel (I := I) (L.S.base.metric (1 - w.1)) a i j k w.2;
+      ∑ i, ∑ j, A w i j * chartChristoffel (I := I) (L.S.metric (1 - w.1)) a i j k w.2;
     -(∑ i, ∑ j, ∫ w, u w * fderiv ℝ (fderiv ℝ (fun z => A z i j * φ z))
         w (0, chartModelBasis E j) (0, chartModelBasis E i) ∂μ) -
       (∫ w, u w * fderiv ℝ φ w (1, 0) ∂μ) -
       (∑ k, ∫ w, u w * fderiv ℝ (fun z => beta z k * φ z) w (0, chartModelBasis E k) ∂μ) +
-      (∫ w, (metricScalarAt (L.S.base.metric (1 - w.1)) ((extChartAt I a).symm w.2) * u w) * φ w ∂μ) ≤ 0 := by
+      (∫ w, (metricScalarAt (L.S.metric (1 - w.1)) ((extChartAt I a).symm w.2) * u w) * φ w ∂μ) ≤ 0 := by
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace H L.M
   have hu := (locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-    (L.S.base.metric 0) L.basepoint hT.le ell hLip a (Module.finrank ℝ E)).mono
+    (L.S.metric 0) L.basepoint hT.le ell hLip a (Module.finrank ℝ E)).mono
     (fun z (hz : z ∈ Ioo 1 T ×ˢ interior (extChartAt I a).target) =>
       ⟨zero_lt_one.trans hz.1.1, interior_subset hz.2⟩)
   have htests := fun z (hz : z ∈ Ioo 1 T ×ˢ interior (extChartAt I a).target) =>
@@ -111,34 +111,34 @@ theorem backward_flow_limit_perelmanDensity_weak_le_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (a : L.M) (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
     {φ : ℝ × E → ℝ} (hφ : LocallyLipschitzOn (Ioo 1 T ×ˢ (extChartAt I a).target) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ Ioo 1 T ×ˢ (extChartAt I a).target) (hφ0 : ∀ x, 0 ≤ φ x) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
       (fun x => ell (x, projIcc 1 T hT.le w.1)) ((extChartAt I a).symm w.2)
-    let ρ := fun w : ℝ × E => chartDensityOnE (L.S.base.metric (1 - w.1)) a w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (L.S.metric (1 - w.1)) a w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (L.S.base.metric (1 - w.1)) a i j w.2;
+      chartInvGramOnE (L.S.metric (1 - w.1)) a i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂μ) ≤
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂μ := by
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace H L.M
   have hu := (locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-    (L.S.base.metric 0) L.basepoint hT.le ell hLip a (Module.finrank ℝ E)).mono
+    (L.S.metric 0) L.basepoint hT.le ell hLip a (Module.finrank ℝ E)).mono
     (fun z (hz : z ∈ Ioo 1 T ×ˢ interior (extChartAt I a).target) =>
       ⟨zero_lt_one.trans hz.1.1, interior_subset hz.2⟩)
   have htests := fun z (hz : z ∈ Ioo 1 T ×ˢ interior (extChartAt I a).target) =>
@@ -162,26 +162,26 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_le
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (χ : C(L.M, ℝ)) (hχc : HasCompactSupport (χ : L.M → ℝ)) (hχ0 : ∀ x, 0 ≤ χ x)
-    {C : ℝ≥0} (hχ : ∀ x y, edist (χ x) (χ y) ≤ C * riemannianEDistOf (L.S.base.metric 0) x y)
+    {C : ℝ≥0} (hχ : ∀ x y, edist (χ x) (χ y) ≤ C * riemannianEDistOf (L.S.metric 0) x y)
     {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (hψs : tsupport ψ ⊆ Ioo 1 T) (hψ0 : ∀ t, 0 ≤ ψ t) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => ell (x, projIcc 1 T hT.le t))
-    let g := fun t => L.S.base.metric (1 - t)
+    let g := fun t => L.S.metric (1 - t)
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
       ∂riemannianVolumeMeasure (I := I) (M := L.M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * χ x
@@ -199,15 +199,15 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_le
       continuous_const.mul (Real.continuous_exp.comp
         (ell.continuous.comp (continuous_id.prodMk continuous_const)).neg)⟩
   apply Analysis.Parabolic.integral_tensor_test_le_of_chart_weak_le isOpen_Ioo
-    (fun t => L.S.base.metric (1 - t)) u
+    (fun t => L.S.metric (1 - t)) u
     (fun α => (locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-      (L.S.base.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
+      (L.S.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
       (fun _ hw => ⟨zero_lt_one.trans hw.1.1, hw.2⟩))
     (fun α i j => ?_)
     (fun α φ hφ hφc hφs hφ0 => backward_flow_limit_perelmanDensity_weak_le_in_chart
       F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip α
       (volume.prod (modelHaar (E := E))) hφ hφc hφs hφ0)
-    (L.S.base.metric 0) χ hχc hχ0 hχ hψ hψc hψs hψ0
+    (L.S.metric 0) χ hχc hχ0 hχ hψ hψc hψs hψ0
   have hmap : ContinuousOn (fun z : ℝ × L.M => (1 - z.1, z.2))
       (Ioo 1 T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     ((continuous_const.sub continuous_fst).prodMk continuous_snd).continuousOn
@@ -216,7 +216,7 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_le
       (ancientTimeInterval.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     fun z hz => ⟨show 1 - z.1 ≤ 0 from sub_nonpos.mpr hz.1.1.le, hz.2⟩
   have hc : ContinuousOn
-      ((fun z : ℝ × L.M => chartGramMatrix (L.S.base.metric z.1) α z.2 i j) ∘
+      ((fun z : ℝ × L.M => chartGramMatrix (L.S.metric z.1) α z.2 i j) ∘
         (fun z : ℝ × L.M => (1 - z.1, z.2)))
       (Ioo 1 T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     (L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier α i j).comp hmap hmaps
@@ -272,11 +272,11 @@ private theorem tendsto_backward_flow_cutoff_tensor_mass
     Tendsto (fun i => ∫ theta : Icc (1 : ℝ) T, ψ theta *
       ∫ x : L.M, perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta)) x *
         Analysis.CutoffProfile.evalue
-          ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint x)
-        ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric (1 - theta)) ∂μ)
+          ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint x)
+        ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric (1 - theta)) ∂μ)
       l (𝓝 ((∫ theta, ψ theta ∂μ) * (asymptoticReducedVolume F.S 0 p).toReal)) := by
-  let R := L.S.base.metric 0
-  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.base.metric (1 - theta)
+  let R := L.S.metric 0
+  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.metric (1 - theta)
   let u : Icc (1 : ℝ) T → L.M → ℝ := fun theta =>
     perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta))
   let χ : ι → L.M → ℝ := fun i x => Analysis.CutoffProfile.evalue
@@ -356,9 +356,9 @@ private theorem tendsto_backward_flow_cutoff_defect
     (a : ι → ℝ≥0) (ha : Tendsto a l (𝓝 0)) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => ell (x, projIcc 1 T hT.le t))
-    let g := fun t => L.S.base.metric (1 - t)
+    let g := fun t => L.S.metric (1 - t)
     let χ := fun i x => Analysis.CutoffProfile.evalue
-      ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint x)
+      ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint x)
     Tendsto (fun i =>
       (∫ t, deriv ψ t * ∫ x, u t x * χ i x
         ∂riemannianVolumeMeasure (I := I) (M := L.M) (g t)) -
@@ -452,21 +452,21 @@ private theorem integrable_backward_flow_cutoff_flux_slice
       Tendsto (fun i => redLength F.S 0 p (Phi.map i x) (tau (subseq i) * theta))
         atTop (𝓝 (ell (x, theta))))
     (a : ℝ≥0) (theta : Icc (1 : ℝ) T) :
-    Integrable (fun x : L.M => (L.S.base.metric (1 - theta)).inner x
-      (gradFun (L.S.base.metric (1 - theta))
+    Integrable (fun x : L.M => (L.S.metric (1 - theta)).inner x
+      (gradFun (L.S.metric (1 - theta))
         (perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta))) x)
-      (gradFun (L.S.base.metric (1 - theta)) (fun y => Analysis.CutoffProfile.evalue
-        ((a : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) x))
-      (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric (1 - theta))) := by
-  let _ := riemannianVolumeMeasure_sigmaFinite (L.S.base.metric 0)
+      (gradFun (L.S.metric (1 - theta)) (fun y => Analysis.CutoffProfile.evalue
+        ((a : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) x))
+      (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric (1 - theta))) := by
+  let _ := riemannianVolumeMeasure_sigmaFinite (L.S.metric 0)
   let ψ : C(Icc (1 : ℝ) T, ℝ) := ⟨fun _ => 1, continuous_const⟩
   have hi := integrable_backward_flow_limit_perelmanDensity_cutoff_flux
     F hF p tau htau q L hescape Phi hT hconv hcomplete ell hlim (Measure.dirac theta) ψ a
   simp only [ψ, ContinuousMap.coe_mk, mul_one] at hi
   have hi' := hi.prod_right_ae
   rw [ae_dirac_eq] at hi'
-  apply (integrable_riemannianVolumeMeasure_iff (L.S.base.metric 0)
-    (L.S.base.metric (1 - theta)) _).mpr
+  apply (integrable_riemannianVolumeMeasure_iff (L.S.metric 0)
+    (L.S.metric (1 - theta)) _).mpr
   exact hi'
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -506,19 +506,19 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -533,7 +533,7 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
     (hψs : tsupport ψ ⊆ Ioo 1 T) (hψ0 : ∀ t, 0 ≤ ψ t) :
     let u := fun t => perelmanDensity (Module.finrank ℝ E) t
       (fun x => ell (x, projIcc 1 T hT.le t))
-    let g := fun t => L.S.base.metric (1 - t)
+    let g := fun t => L.S.metric (1 - t)
     Integrable (fun t => ψ t * ∫ x, (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x)
       ∂riemannianVolumeMeasure (I := I) (M := L.M) (g t)) volume ∧
     Integrable (fun t => deriv ψ t * ∫ x, u t x * χ x
@@ -551,11 +551,11 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
     ⟨perelmanDensity (Module.finrank ℝ E) t (fun x => ell (x, projIcc 1 T hT.le t)),
       continuous_const.mul (Real.continuous_exp.comp
         (ell.continuous.comp (continuous_id.prodMk continuous_const)).neg)⟩
-  let g : ℝ → SmoothRiemannianMetric I L.M := fun t => L.S.base.metric (1 - t)
-  have hR : RiemannianMetricComplete (L.S.base.metric 0) :=
+  let g : ℝ → SmoothRiemannianMetric I L.M := fun t => L.S.metric (1 - t)
+  have hR : RiemannianMetricComplete (L.S.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) (hcomplete 0 ⟨sub_nonpos.mpr hT.le, le_rfl⟩)⟩
   obtain ⟨Cχ, hCχ⟩ := Geometry.Riemannian.exists_lipschitz_constant_of_smooth_compact_support
-    (L.S.base.metric 0) hR hχsm hχc
+    (L.S.metric 0) hR hχsm hχc
   have hwχ := backward_flow_limit_perelmanDensity_tensor_weak_le
     F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip χ hχc hχ0 hCχ hψ hψc hψs hψ0
   refine ⟨hwχ.1, hwχ.2.1, ?_⟩
@@ -564,10 +564,10 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
   have ha0 (n : ℕ) : 0 < a n := by dsimp only [a]; positivity
   let ζ : ℕ → C(L.M, ℝ) := fun n =>
     ⟨fun x => Analysis.CutoffProfile.evalue
-      ((a n : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint x),
+      ((a n : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint x),
       Analysis.CutoffProfile.continuous_evalue.comp
         ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).comp
-          (Geometry.Riemannian.continuous_riemannianEDist (L.S.base.metric 0) L.basepoint))⟩
+          (Geometry.Riemannian.continuous_riemannianEDist (L.S.metric 0) L.basepoint))⟩
   have hlim (theta : Icc (1 : ℝ) T) (x : L.M) :
       Tendsto (fun i => redLength F.S 0 p (Phi.map i x) (tau (subseq i) * theta))
         atTop (𝓝 (ell (x, theta))) :=
@@ -575,7 +575,7 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
   have hu : LocallyLipschitzOn (Ioo 1 T ×ˢ (extChartAt I α).target)
       (fun z : ℝ × E => u z.1 ((extChartAt I α).symm z.2)) :=
     (locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-      (L.S.base.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
+      (L.S.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
       (fun _ hw => ⟨zero_lt_one.trans hw.1.1, hw.2⟩)
   have hχi (t : ℝ) (ht : t ∈ Ioo 1 T) :
       Integrable (fun x => (g t).inner x (gradFun (g t) (u t) x) (gradFun (g t) χ x))
@@ -598,20 +598,20 @@ theorem backward_flow_limit_perelmanDensity_tensor_weak_eq_in_chart
       (scalarOnE_contDiffOn α hχsm).of_le (by simp)
     exact Analysis.integrable_inner_gradFun_of_locallyLipschitzOn_chart (g t) α (u t) χ hus
       (hχchart.locallyLipschitzOn_of_isOpen (isOpen_extChartAt_target (I := I) α)) hχc hχs
-  apply Analysis.Parabolic.integral_tensor_test_eq_of_exhaustion (L.S.base.metric 0) g u hψs
+  apply Analysis.Parabolic.integral_tensor_test_eq_of_exhaustion (L.S.metric 0) g u hψs
     (fun η hηc hη0 hηL => by
       obtain ⟨Cη, hCη⟩ := hηL
       exact backward_flow_limit_perelmanDensity_tensor_weak_le
         F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip η hηc hη0 hCη hψ hψc hψs hψ0)
     χ hχc hχ0 ⟨Cχ, hCχ⟩ hχi ζ
     (fun n => Geometry.Riemannian.hasCompactSupport_distance_cutoff
-      (L.S.base.metric 0) hR L.basepoint (ha0 n))
+      (L.S.metric 0) hR L.basepoint (ha0 n))
     (fun n x => (Analysis.CutoffProfile.evalue_mem_Icc _).1)
     (fun n => ⟨⟨Analysis.CutoffProfile.derivBound, Analysis.CutoffProfile.derivBound_nonneg⟩ * a n,
-      Geometry.Riemannian.edist_distance_cutoff_le (L.S.base.metric 0) L.basepoint (a n)⟩)
+      Geometry.Riemannian.edist_distance_cutoff_le (L.S.metric 0) L.basepoint (a n)⟩)
     (fun n t ht => ?_)
     (Geometry.Riemannian.eventually_distance_cutoff_eq_one_on_isCompact
-      (L.S.base.metric 0) L.basepoint hχc a ha)
+      (L.S.metric 0) L.basepoint hχc a ha)
     (tendsto_backward_flow_cutoff_defect F hF p tau htau q L hescape Phi hT
       hconv hcomplete ell hlim hψ hψs a ha)
   have ht' : t ∈ Icc (1 : ℝ) T := ⟨ht.1.le, ht.2.le⟩
@@ -635,19 +635,19 @@ theorem backward_flow_limit_perelmanDensity_weak_eq_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -659,9 +659,9 @@ theorem backward_flow_limit_perelmanDensity_weak_eq_in_chart
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo 1 T ×ˢ (extChartAt I α).target) :
     let u := fun w : ℝ × E => perelmanDensity (Module.finrank ℝ E) w.1
       (fun x => ell (x, projIcc 1 T hT.le w.1)) ((extChartAt I α).symm w.2)
-    let ρ := fun w : ℝ × E => chartDensityOnE (L.S.base.metric (1 - w.1)) α w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (L.S.metric (1 - w.1)) α w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (L.S.base.metric (1 - w.1)) α i j w.2;
+      chartInvGramOnE (L.S.metric (1 - w.1)) α i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂volume.prod (modelHaar (E := E))) =
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂volume.prod (modelHaar (E := E)) := by
@@ -673,9 +673,9 @@ theorem backward_flow_limit_perelmanDensity_weak_eq_in_chart
       continuous_const.mul (Real.continuous_exp.comp
         (ell.continuous.comp (continuous_id.prodMk continuous_const)).neg)⟩
   apply Analysis.Parabolic.integral_chart_test_eq_of_tensor_test isOpen_Ioo
-    (fun t => L.S.base.metric (1 - t)) α u
+    (fun t => L.S.metric (1 - t)) α u
     ((locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-      (L.S.base.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
+      (L.S.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ E)).mono
       (fun _ hw => ⟨zero_lt_one.trans hw.1.1, hw.2⟩))
     (fun i j => ?_)
     (fun ψ hψ hψc hψs hψ0 => backward_flow_limit_perelmanDensity_weak_le_in_chart
@@ -696,7 +696,7 @@ theorem backward_flow_limit_perelmanDensity_weak_eq_in_chart
       (ancientTimeInterval.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     fun z hz => ⟨show 1 - z.1 ≤ 0 from sub_nonpos.mpr hz.1.1.le, hz.2⟩
   have hc : ContinuousOn
-      ((fun z : ℝ × L.M => chartGramMatrix (L.S.base.metric z.1) α z.2 i j) ∘
+      ((fun z : ℝ × L.M => chartGramMatrix (L.S.metric z.1) α z.2 i j) ∘
         (fun z : ℝ × L.M => (1 - z.1, z.2)))
       (Ioo 1 T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     (L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier α i j).comp hmap hmaps
@@ -734,19 +734,19 @@ theorem backward_flow_limit_perelmanDensity_contDiffOn_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -765,7 +765,7 @@ theorem backward_flow_limit_perelmanDensity_contDiffOn_in_chart
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace H L.M
   let Dr := RealTimeInterval.openInfinite 1 2 (by norm_num)
-  have hGrev : MetricFamilySmoothOn Dr (fun t => L.S.base.metric (1 - t)) :=
+  have hGrev : MetricFamilySmoothOn Dr (fun t => L.S.metric (1 - t)) :=
     L.isSolution.smoothMetric.comp_time
       (contDiff_const.sub contDiff_id).contDiffOn
       (continuous_const.sub continuous_id).continuousOn
@@ -775,7 +775,7 @@ theorem backward_flow_limit_perelmanDensity_contDiffOn_in_chart
     (fun t ht => ht.1) α (isOpen_extChartAt_target (I := I) α)
     (by rw [(isOpen_extChartAt_target (I := I) α).interior_eq])
     ((locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
-      (L.S.base.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))).mono
+      (L.S.metric 0) L.basepoint hT.le ell hLip α (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))).mono
       (fun _ hw => ⟨zero_lt_one.trans hw.1.1, hw.2⟩))
   intro φ hφ hφc hφs
   exact (backward_flow_limit_perelmanDensity_weak_eq_in_chart
@@ -794,19 +794,19 @@ theorem backward_flow_reducedLength_limit_contDiffOn_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -848,19 +848,19 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq_in_chart
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -875,10 +875,10 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq_in_chart
     fderiv ℝ f z (1, 0) + (1 / 2 : ℝ) *
       ∑ k : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))),
         ∑ j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))),
-          chartInvGramOnE (L.S.base.metric (1 - z.1)) α k j z.2 *
+          chartInvGramOnE (L.S.metric (1 - z.1)) α k j z.2 *
             fderiv ℝ f z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) j) *
             fderiv ℝ f z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) k) -
-      (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - z.1)) ((extChartAt I α).symm z.2) +
+      (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - z.1)) ((extChartAt I α).symm z.2) +
       f z / (2 * z.1) = 0 := by
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := neZero_finrank_of_isAncientKappaSolution F hF
   let f := fun w : ℝ × EuclideanSpace ℝ (Fin n) =>
@@ -926,19 +926,19 @@ theorem backward_flow_limit_perelmanDensity_contMDiffOn
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -974,19 +974,19 @@ theorem backward_flow_limit_perelmanDensity_isHeatPotOn
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -1029,19 +1029,19 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -1051,7 +1051,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq
     (hcomplete : ∀ t ∈ Icc (1 - T) (0 : ℝ), MetricComplete (L.atTime t))
     {t : ℝ} (ht : t ∈ Ioo 1 T) (x : L.M) :
     let f := fun r y => ell (y, projIcc 1 T hT.le r)
-    2 * deriv (fun r => f r x) t + normGradSqFun (L.S.base.metric (1 - t)) (f t) x -
+    2 * deriv (fun r => f r x) t + normGradSqFun (L.S.metric (1 - t)) (f t) x -
       L.S.scalar (1 - t) x + f t x / t = 0 := by
   let f := fun r y => ell (y, projIcc 1 T hT.le r)
   let U := fun w : ℝ × EuclideanSpace ℝ (Fin n) => f w.1 ((extChartAt I x).symm w.2)
@@ -1074,7 +1074,7 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq
     change fderiv ℝ (fun y => f t ((extChartAt I x).symm y)) z _ = _
     simpa only [U, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using
       congrArg (fun A : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => A (chartModelBasis (EuclideanSpace ℝ (Fin n)) j)) h
-  have hgrad := normGradSqFun_eq_chartInvGram_sum (L.S.base.metric (1 - t)) x (f := f t)
+  have hgrad := normGradSqFun_eq_chartInvGram_sum (L.S.metric (1 - t)) x (f := f t)
     (show x ∈ (trivializationAt (EuclideanSpace ℝ (Fin n)) (TangentSpace I) x).baseSet from
       by
         rw [trivializationAt_baseSet_eq_chartAt_source]
@@ -1085,14 +1085,14 @@ theorem backward_flow_reducedLength_limit_hamilton_jacobi_eq
     F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip hescape hconv hcomplete x
       (z := (t, z)) ⟨ht, hz⟩
   change fderiv ℝ U (t, z) (1, 0) + (1 / 2 : ℝ) *
-    ∑ k, ∑ j, chartInvGramOnE (L.S.base.metric (1 - t)) x k j z *
+    ∑ k, ∑ j, chartInvGramOnE (L.S.metric (1 - t)) x k j z *
       fderiv ℝ U (t, z) (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) j) *
       fderiv ℝ U (t, z) (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) k) -
-    (1 / 2 : ℝ) * metricScalarAt (L.S.base.metric (1 - t)) ((extChartAt I x).symm z) +
+    (1 / 2 : ℝ) * metricScalarAt (L.S.metric (1 - t)) ((extChartAt I x).symm z) +
     U (t, z) / (2 * t) = 0 at hchart
   simp only [chartInvGramOnE_def, U, z, extChartAt_to_inv] at hchart
-  change 2 * deriv (fun r => f r x) t + normGradSqFun (L.S.base.metric (1 - t)) (f t) x -
-    metricScalarAt (L.S.base.metric (1 - t)) x + f t x / t = 0
+  change 2 * deriv (fun r => f r x) t + normGradSqFun (L.S.metric (1 - t)) (f t) x -
+    metricScalarAt (L.S.metric (1 - t)) x + f t x / t = 0
   rw [htime, hgrad]
   have hdiv : f t x / (2 * t) = f t x / t / 2 := by ring
   rw [hdiv] at hchart
@@ -1110,19 +1110,19 @@ theorem backward_flow_reducedLength_limit_gradientRicciSoliton_and_hamiltonNorma
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -1132,9 +1132,9 @@ theorem backward_flow_reducedLength_limit_gradientRicciSoliton_and_hamiltonNorma
     (hcomplete : ∀ t ∈ Icc (1 - T) (0 : ℝ), MetricComplete (L.atTime t))
     {t : ℝ} (ht : t ∈ Ioo 1 T) :
     ∃ hf : ContMDiff I 𝓘(ℝ) ∞ (fun x => ell (x, projIcc 1 T hT.le t)),
-      Geometry.gradientRicciSoliton (L.S.base.metric (1 - t))
+      Geometry.gradientRicciSoliton (L.S.metric (1 - t))
         ⟨(fun x => ell (x, projIcc 1 T hT.le t)), hf⟩ (1 / t) ∧
-      Geometry.hamiltonNormalized (L.S.base.metric (1 - t))
+      Geometry.hamiltonNormalized (L.S.metric (1 - t))
         ⟨(fun x => ell (x, projIcc 1 T hT.le t)), hf⟩ (1 / t) := by
   have hu := backward_flow_limit_perelmanDensity_isHeatPotOn
     F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip hescape hconv hcomplete

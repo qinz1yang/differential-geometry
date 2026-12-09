@@ -135,7 +135,7 @@ theorem exists_uniform_prepared_incoming_cap_window_survival_time
           linarith only [hx, hmargin]);
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       let J := Jbig ∘ inc;
@@ -256,7 +256,7 @@ theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bou
           linarith only [hx, hmargin]);
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       let J := Jbig ∘ inc;

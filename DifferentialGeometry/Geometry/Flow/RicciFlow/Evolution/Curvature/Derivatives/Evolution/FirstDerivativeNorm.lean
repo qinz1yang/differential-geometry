@@ -43,18 +43,15 @@ section Fields
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 def nablaRm04NormSqIntrinsic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Real -> M -> Real :=
-  fun t x => normSq0S (I := I) (S.base.metric t) x 5 (nablaRm04Field (I := I) S t x)
+    (S : SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
+  fun t x => normSq0S (I := I) (S.metric t) x 5 (nablaRm04Field (I := I) S t x)
 
 def nabla2Rm04NormSqIntrinsic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Real -> M -> Real :=
-  fun t x => normSq0S (I := I) (S.base.metric t) x 6 (nabla2Rm04Field (I := I) S t x)
+    (S : SolutionFamily (I := I) (M := M)) : Real -> M -> Real :=
+  fun t x => normSq0S (I := I) (S.metric t) x 6 (nabla2Rm04Field (I := I) S t x)
 
 def nablaRm04ReactionIntrinsic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
@@ -68,7 +65,7 @@ def nablaRm04ReactionIntrinsic
         (fun J0 : Fin 5 -> Idx =>
           tensor0SComponent (I := I) (nablaRm04Field (I := I) S t x)
             (fun i => basis x i) J0) +
-      2 * inner0S (I := I) (S.base.metric t) x 5
+      2 * inner0S (I := I) (S.metric t) x 5
             (Tdot t x -
               metricTrace0S2TensorInBasis (I := I) (basis x) (gInv t x)
                 (nabla3Rm04Field (I := I) S t x))
@@ -86,7 +83,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaRm04NormHeatEquationOn_intrinsic
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
@@ -100,14 +97,14 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
     (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 5 x)
     (hinv : ∀ (t : Real) (x : M),
-      MetricInverseInBasis (I := I) (S.base.metric t) x (basis x) (gInv t x))
+      MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x : M, SmoothBasisFieldsAt (I := I) (basis x) (Xb x))
     (hdu : ∀ t : Real,
       DuFieldRealizes (I := I)
-        (fun y : M => normSq0S (I := I) (S.base.metric t) y 5
+        (fun y : M => normSq0S (I := I) (S.metric t) y 5
           (nablaRm04Field (I := I) S t y)) (du t))
     (hHess : ∀ (t : Real) (x : M),
-      HessianRealizesNablaDuAt (I := I) (S.family.connection t) (du t)
+      HessianRealizesNablaDuAt (I := I) (S.connection t) (du t)
         (normSecond t) x)
     (hlapTrace : ∀ (t : Real) (x : M),
       nablaRmNormLap t x =
@@ -135,12 +132,12 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
   classical
   intro t x
   have hmc : IsMetricCompatible (I := I)
-      (S.family.connection (t : Real)) (S.base.metric (t : Real)) :=
+      (S.connection (t : Real)) (S.metric (t : Real)) :=
     solution_isMetricCompatible (I := I) S (t : Real)
   have hdt :=
     hasDerivWithinAt_normSq0S_of_metric_variation (I := I)
       (s := 5) (x := x) (u := D.carrier) (t := (t : Real))
-      (g := fun r : Real => S.base.metric r)
+      (g := fun r : Real => S.metric r)
       (gInv := fun r : Real => gInv r x)
       (gInvDt := fun i j => 2 * (∑ p : Idx, ∑ q : Idx,
         gInv (t : Real) x i p * gInv (t : Real) x j q * ric (t : Real) x p q))
@@ -157,8 +154,8 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
       (fun i j => rfl)
   have hsplit :=
     tensorNormBochnerSplit_mc (I := I) (s := 5)
-      (cov := S.family.connection (t : Real))
-      (g := S.base.metric (t : Real))
+      (cov := S.connection (t : Real))
+      (g := S.metric (t : Real))
       hmc (basis := basis x) (gInv := gInv (t : Real) x) (hinv t x)
       (Xb := Xb x) (hfields x)
       (T := nablaRm04Field (I := I) S (t : Real))
@@ -177,9 +174,9 @@ theorem nablaRm04NormHeatEquationOn_intrinsic
   rw [hsplit]
   rw [nablaRm04ReactionIntrinsic, nabla2Rm04NormSqIntrinsic]
   have hsub :
-      inner0S (I := I) (S.base.metric (t : Real)) x 5 (Tdot (t : Real) x - roughT) Rm =
-        inner0S (I := I) (S.base.metric (t : Real)) x 5 (Tdot (t : Real) x) Rm -
-          inner0S (I := I) (S.base.metric (t : Real)) x 5 roughT Rm := by
+      inner0S (I := I) (S.metric (t : Real)) x 5 (Tdot (t : Real) x - roughT) Rm =
+        inner0S (I := I) (S.metric (t : Real)) x 5 (Tdot (t : Real) x) Rm -
+          inner0S (I := I) (S.metric (t : Real)) x 5 roughT Rm := by
     simp only [inner0S, MetricFiberData.inner, map_sub, LinearMap.sub_apply]
   rw [hsub]
   ring
@@ -193,12 +190,11 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04NormSqIntrinsic_nonneg
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     0 ≤ nabla2Rm04NormSqIntrinsic (I := I) S t x := by
   unfold nabla2Rm04NormSqIntrinsic
   rw [normSq0S_eq_inner]
-  exact (tensor0SMetricData (I := I) (S.base.metric t) x 6).inner_nonneg
+  exact (tensor0SMetricData (I := I) (S.metric t) x 6).inner_nonneg
     (nabla2Rm04Field (I := I) S t x)
 
 omit [Module.Finite ℝ E] in
@@ -207,7 +203,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaRm04NormHeatBoundOn_intrinsic
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
@@ -222,14 +218,14 @@ theorem nablaRm04NormHeatBoundOn_intrinsic
       (I := I) (M := M) 5 x)
     (cReact : Real)
     (hinv : ∀ (t : Real) (x : M),
-      MetricInverseInBasis (I := I) (S.base.metric t) x (basis x) (gInv t x))
+      MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x : M, SmoothBasisFieldsAt (I := I) (basis x) (Xb x))
     (hdu : ∀ t : Real,
       DuFieldRealizes (I := I)
-        (fun y : M => normSq0S (I := I) (S.base.metric t) y 5
+        (fun y : M => normSq0S (I := I) (S.metric t) y 5
           (nablaRm04Field (I := I) S t y)) (du t))
     (hHess : ∀ (t : Real) (x : M),
-      HessianRealizesNablaDuAt (I := I) (S.family.connection t) (du t)
+      HessianRealizesNablaDuAt (I := I) (S.connection t) (du t)
         (normSecond t) x)
     (hlapTrace : ∀ (t : Real) (x : M),
       nablaRmNormLap t x =
@@ -254,13 +250,13 @@ theorem nablaRm04NormHeatBoundOn_intrinsic
       nablaRm04ReactionIntrinsic (I := I) S basis gInv ric Tdot (t : Real) x ≤
         cReact *
           Real.sqrt
-            (normSq0S (I := I) (S.base.metric (t : Real)) x 4
-              (S.base.rm04 (t : Real) x)) *
+            (normSq0S (I := I) (S.metric (t : Real)) x 4
+              (S.rm04 (t : Real) x)) *
           nablaRm04NormSqIntrinsic (I := I) S (t : Real) x) :
     NablaRm04NormHeatBoundOn (D := D)
       (nablaRm04NormSqIntrinsic (I := I) S)
       nablaRmNormLap
-      (fun t x => normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x))
+      (fun t x => normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x))
       cReact := by
   have h_heat :
       NablaRm04NormHeatEquationOn (D := D)
@@ -275,7 +271,7 @@ theorem nablaRm04NormHeatBoundOn_intrinsic
     nablaRmNormLap
     (nabla2Rm04NormSqIntrinsic (I := I) S)
     (nablaRm04ReactionIntrinsic (I := I) S basis gInv ric Tdot)
-    (fun t x => normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x))
+    (fun t x => normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x))
     cReact h_heat
     (fun t x => nabla2Rm04NormSqIntrinsic_nonneg (I := I) S (t : Real) x)
     hreact_bound

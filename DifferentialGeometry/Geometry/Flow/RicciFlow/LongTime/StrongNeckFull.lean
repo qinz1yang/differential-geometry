@@ -35,14 +35,12 @@ def HistoryStrongNeckFull (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ) ∧
     (∀ τ ∈ Ico (H.time k) s,
-      gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-        (RealTimeInterval.closedOpen (H.time first) s hts)) ∧
+      gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
+    IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) ∧
     ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
-      Nonempty (StrongNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-          (RealTimeInterval.closedOpen (H.time first) s hts)) eps z t)
+      Nonempty (StrongNeck ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) eps z t)
 
 variable {H : ObservedHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
   {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ}
@@ -63,35 +61,30 @@ theorem HistoryStrongNeckFull.truncate (h : H.HistoryStrongNeckFull k G eps y t)
         ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
           gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ) ∧
       (∀ τ ∈ Ico (H.time k) s,
-        gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-          (RealTimeInterval.closedOpen (H.time first) s hts)) ∧
+        gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) ∧
       ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
-        Nonempty (TruncatedNeck ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-            (RealTimeInterval.closedOpen (H.time first) s hts)) eps d z t) := by
+        Nonempty (TruncatedNeck ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)) (RealTimeInterval.closedOpen (H.time first) s hts) eps d z t) := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   have : SigmaCompactSpace (H.backwardSurvivorDomain first k hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorDomain first k hle).isOpen)
-  have hR : 0 ≤ (({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-        (RealTimeInterval.closedOpen (H.time first) s hts)).scalar t z)⁻¹ :=
+  have hR : 0 ≤ (({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹ :=
     inv_nonneg.mpr nk.Q_pos.le
   have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
   have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
-  have hreg : Ioo (t - (({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-        (RealTimeInterval.closedOpen (H.time first) s hts)).scalar t z)⁻¹) t ⊆
+  have hreg : Ioo (t - (({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z)⁻¹) t ⊆
       (RealTimeInterval.closedOpen (H.time first) s hts).regular :=
     fun r hr => ⟨hstart.1.trans_lt hr.1, hr.2.trans hend.2⟩
-  have hscal : (({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-        (RealTimeInterval.closedOpen (H.time first) s hts)).scalar t z) =
+  have hscal : (({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)).scalar t z) =
       G.flow.scalar t y := by
-    change metricScalarAt (gflow t) z = metricScalarAt (G.flow.base.metric t) y
+    change metricScalarAt (gflow t) z = metricScalarAt (G.flow.metric t) y
     rw [hcur t ⟨htk, hend.2⟩, metricScalarAt_restrictOpen, hz]
   have hRG : 0 ≤ (G.flow.scalar t y)⁻¹ := hscal ▸ hR
   refine ⟨first, hle, hts, gflow, hfirst.trans (sub_le_sub_left
@@ -105,7 +98,7 @@ theorem HistoryStrongNeckFull.toHistoryStrongNeck
 
 theorem historyStrongNeckFull_of_strongNeck (H : ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
-    {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow eps y t) :
+    {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps y t) :
     H.HistoryStrongNeckFull k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -113,7 +106,7 @@ theorem historyStrongNeckFull_of_strongNeck (H : ObservedHistory.{u})
   have hR : 0 ≤ (G.flow.scalar t y)⁻¹ := inv_nonneg.mpr nk.Q_pos.le
   have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
   have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
-  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.base.metric τ).restrictOpen U, hend.1, hstart.1,
+  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.metric τ).restrictOpen U, hend.1, hstart.1,
     ?_, fun _ _ => rfl,
     DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen G.flow G.equation U,
     ⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl,
@@ -134,13 +127,12 @@ private def s16b_fullBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
         gflow τ = localPullMetric ((K.event j).terminal.extendedMetric τ) (f j hj hl)
           (hf j hj hl)) ∧
-    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.base.metric τ).restrictOpen O) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen (K.time first) s hts)) ∧
+    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
+    IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
-      Nonempty (StrongNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := O)
-          (RealTimeInterval.closedOpen (K.time first) s hts)) eps z t)
+      Nonempty (StrongNeck ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen (K.time first) s hts) eps z t)
 
 private theorem s16b_full_iff_exists_body {K : ObservedHistory.{u}}
     {k : Fin (K.eventCount + 1)} {s : ℝ} {G : (K.stage k).IncomingSlab (K.time k) s}
@@ -178,7 +170,7 @@ section ExtendHorizon
 
 variable {H : RetainedCoreHistory.{u}} (T : ℝ) (hT : H.horizon ≤ T)
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-  (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem historyStrongNeckFull_extendHorizon_iff {k : Fin (H.eventCount + 1)} {s : ℝ}

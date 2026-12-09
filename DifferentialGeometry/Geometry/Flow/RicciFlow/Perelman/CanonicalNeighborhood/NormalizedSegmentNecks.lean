@@ -29,13 +29,13 @@ theorem exists_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
         eps ≤ epsStar → ∀ i : ℕ, ∀ t ∈ Icc (-X.depth i) 0,
           ∀ (γ : ℝ → (X.term i).M) (a b tau : ℝ) (x : (X.term i).M),
             (∀ s ∈ Icc a b, ∀ r ∈ Icc a b,
-              Geometry.Metric.metricDistance ((X.term i).S.base.metric t) (γ s) (γ r) = |s - r|) →
+              Geometry.Metric.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
             2 ≤ (X.term i).S.scalar t x →
             Real.sqrt ((X.term i).S.scalar t x) *
-              Geometry.Metric.metricDistance ((X.term i).S.base.metric t) x (γ tau) ≤ B →
+              Geometry.Metric.metricDistance ((X.term i).S.metric t) x (γ tau) ≤ B →
             A ≤ Real.sqrt ((X.term i).S.scalar t x) * (tau - a) →
             A ≤ Real.sqrt ((X.term i).S.scalar t x) * (b - tau) →
-            Nonempty (StrongNeck (X.term i).S (2 * alpha) x t) := by
+            Nonempty (StrongNeck (X.term i).S (X.interval i) (2 * alpha) x t) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_windowed_strongNeck_near_long_minimizing_segment.{u} kappa B hB ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -69,8 +69,8 @@ theorem exists_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
   · intro s hs r hr
     rw [← hsegment s hs r hr]
     exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)).symm
-  · have hdistCenter : riemannianEDistOf ((X.term i).S.base.metric t) x (γ tau) =
-        ENNReal.ofReal (Geometry.Metric.metricDistance ((X.term i).S.base.metric t) x (γ tau)) :=
+  · have hdistCenter : riemannianEDistOf ((X.term i).S.metric t) x (γ tau) =
+        ENNReal.ofReal (Geometry.Metric.metricDistance ((X.term i).S.metric t) x (γ tau)) :=
       (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top _ _ _)).symm
     rw [hdistCenter, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     exact ENNReal.ofReal_le_ofReal hnear
@@ -84,11 +84,11 @@ theorem exists_strongNeck_of_long_minimizing_segment (kappa : ℝ)
         eps ≤ epsStar → ∀ i : ℕ, ∀ t ∈ Icc (-X.depth i) 0,
           ∀ (γ : ℝ → (X.term i).M) (a b tau : ℝ),
             (∀ s ∈ Icc a b, ∀ r ∈ Icc a b,
-              Geometry.Metric.metricDistance ((X.term i).S.base.metric t) (γ s) (γ r) = |s - r|) →
+              Geometry.Metric.metricDistance ((X.term i).S.metric t) (γ s) (γ r) = |s - r|) →
             2 ≤ (X.term i).S.scalar t (γ tau) →
             A ≤ Real.sqrt ((X.term i).S.scalar t (γ tau)) * (tau - a) →
             A ≤ Real.sqrt ((X.term i).S.scalar t (γ tau)) * (b - tau) →
-            Nonempty (StrongNeck (X.term i).S (2 * alpha) (γ tau) t) := by
+            Nonempty (StrongNeck (X.term i).S (X.interval i) (2 * alpha) (γ tau) t) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_strongNeck_near_long_minimizing_segment.{u} kappa 0 le_rfl ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -104,12 +104,12 @@ theorem exists_eventually_strongNeck_near_minimizing_segment_limits (kappa : ℝ
           (x : ∀ n, (X.term (f n)).M) (ell : ℕ → ℝ) (rho tau R : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho → 2 < R →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           Tendsto (fun n => (X.term (f n)).S.scalar 0 (x n)) atTop (𝓝 R) →
-          Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0)
+          Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0)
             (x n) (γ n tau)) atTop (𝓝 0) →
           A ^ 2 < R * tau ^ 2 → A ^ 2 < R * (rho - tau) ^ 2 →
-          ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (2 * alpha) (x n) 0) := by
+          ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n)) (2 * alpha) (x n) 0) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_strongNeck_near_long_minimizing_segment.{u} kappa 1 zero_le_one ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -125,7 +125,7 @@ theorem exists_eventually_strongNeck_near_minimizing_segment_limits (kappa : ℝ
   have hright_lim := hsqrt.mul (hell.sub_const tau)
   have hnear_lim : Tendsto (fun n =>
       Real.sqrt ((X.term (f n)).S.scalar 0 (x n)) *
-        Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (x n) (γ n tau))
+        Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (x n) (γ n tau))
       atTop (𝓝 0) := by simpa only [Function.comp_def, mul_zero] using hsqrt.mul hnear
   filter_upwards [hnear_lim.eventually (gt_mem_nhds zero_lt_one), hscalar.eventually (eventually_gt_nhds hR),
     hleft_lim.eventually (eventually_gt_nhds hleft'),
@@ -144,10 +144,10 @@ theorem exists_eventually_strongNeck_of_minimizing_segment_limits (kappa : ℝ)
           (ell : ℕ → ℝ) (rho tau R : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho → 2 < R →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           Tendsto (fun n => (X.term (f n)).S.scalar 0 (γ n tau)) atTop (𝓝 R) →
           A ^ 2 < R * tau ^ 2 → A ^ 2 < R * (rho - tau) ^ 2 →
-          ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (2 * alpha) (γ n tau) 0) := by
+          ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n)) (2 * alpha) (γ n tau) 0) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_eventually_strongNeck_near_minimizing_segment_limits.{u} kappa ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -165,14 +165,14 @@ theorem exists_eventually_strongNeck_near_scalar_blowup_endpoint (kappa : ℝ)
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           ∀ R : Ico 0 rho → ℝ,
             (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-              Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+              Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
             (∀ tau : Ico 0 rho,
               Tendsto (fun n => (X.term (f n)).S.scalar 0 (γ n tau)) atTop (𝓝 (R tau))) →
             Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop →
             (∀ tau : Ico 0 rho, 2 < R tau → A ^ 2 ≤ R tau * (rho - tau) ^ 2) →
             ∀ᶠ (tau : Ico 0 rho) in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
               ∀ᶠ n in atTop,
-                Nonempty (StrongNeck (X.term (f n)).S (2 * alpha) (γ n tau) 0) := by
+                Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n)) (2 * alpha) (γ n tau) 0) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_eventually_strongNeck_of_minimizing_segment_limits.{u} kappa ha hsmall
   refine ⟨2 * A, epsStar, by positivity, hepsStar, ?_⟩
@@ -218,7 +218,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
           (ell : ℕ → ℝ) (rho tau : ℝ),
           Tendsto ell atTop (𝓝 rho) → 0 < tau → tau < rho →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
@@ -228,7 +228,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
               Tendsto (fun n => (maps.partialDiffeomorph n).symm (γ n tau)) atTop (𝓝 x) →
               A ^ 2 < metricScalarAt L.metric x * tau ^ 2 →
               A ^ 2 < metricScalarAt L.metric x * (rho - tau) ^ 2 →
-              ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S
+              ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n))
                 (2 * alpha) (maps.partialDiffeomorph n x) 0) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_eventually_strongNeck_near_minimizing_segment_limits.{u} kappa ha hsmall
@@ -251,7 +251,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
     linarith only [hh]
-  have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.base.metric 0)
+  have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
     apply hdist.congr'
     filter_upwards [hstay] with n hn
@@ -261,7 +261,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       ((maps.partialDiffeomorph n).symm (γ n tau))) = _
     rw [hinv]
     rfl
-  have hnear : Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0)
+  have hnear : Tendsto (fun n => Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
     simpa only [Geometry.Metric.metricDistance, Function.comp_def, ENNReal.toReal_zero] using
       (ENNReal.tendsto_toReal (by simp : (0 : ℝ≥0∞) ≠ ⊤)).comp hsource
@@ -276,7 +276,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
         eps ≤ epsStar → ∀ (f : ℕ → ℕ) (γ : ∀ n, ℝ → (X.term (f n)).M)
           (ell : ℕ → ℝ) (rho : ℝ), 0 < rho → Tendsto ell atTop (𝓝 rho) →
           (∀ n, ∀ s ∈ Icc 0 (ell n), ∀ r ∈ Icc 0 (ell n),
-            Geometry.Metric.metricDistance ((X.term (f n)).S.base.metric 0) (γ n s) (γ n r) = |s - r|) →
+            Geometry.Metric.metricDistance ((X.term (f n)).S.metric 0) (γ n s) (γ n r) = |s - r|) →
           ∀ (L : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel))
             (maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f)
             (C : MetricConvergenceData maps),
@@ -291,7 +291,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoi
               (∀ tau : Ico 0 rho, 2 < metricScalarAt L.metric (g tau) →
                 A ^ 2 ≤ metricScalarAt L.metric (g tau) * (rho - tau) ^ 2) →
               ∀ᶠ (tau : Ico 0 rho) in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-                ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S
+                ∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n))
                   (2 * alpha) (maps.partialDiffeomorph n (g tau)) 0) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_limits.{u}

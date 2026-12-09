@@ -46,18 +46,18 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 def LocalNeck.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
-    (L : LocalNeck S eps x t U) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    LocalNeck S eps' x t U where
+    (L : LocalNeck S D eps x t U) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
+    LocalNeck S D eps' x t U where
   strong := L.strong.mono heps hsmall
   region_eq := L.region_eq
   boundary_eq := L.boundary_eq
 
 def OrderedNeckChain.monoEps {eps eps' t : ℝ} {V : Set M}
-    (c : OrderedNeckChain S eps t V) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    OrderedNeckChain S eps' t V where
+    (c : OrderedNeckChain S D eps t V) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
+    OrderedNeckChain S D eps' t V where
   count := c.count
   count_pos := c.count_pos
   centers := c.centers
@@ -70,8 +70,8 @@ def OrderedNeckChain.monoEps {eps eps' t : ℝ} {V : Set M}
   transition_increasing := c.transition_increasing
 
 def LocalCap.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
-    (C : LocalCap S eps x t U) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    LocalCap S eps' x t U where
+    (C : LocalCap S D eps x t U) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
+    LocalCap S D eps' x t U where
   core := C.core
   core_inside := C.core_inside
   center_inside := C.center_inside
@@ -121,8 +121,8 @@ def RoundComponent.monoEps {eps eps' : ℝ} {x : M} {t : ℝ} {U : Set M}
       metric_bounds := R.metric_bounds }
 
 def CanonicalAlternative.monoEps {eps eps' C : ℝ} {x : M} {t : ℝ} {U : Set M}
-    (A : CanonicalAlternative S eps C x t U) (hpos : 0 < eps) (heps : eps ≤ eps')
-    (hsmall : eps' < 1 / 11) : CanonicalAlternative S eps' C x t U := by
+    (A : CanonicalAlternative S D eps C x t U) (hpos : 0 < eps) (heps : eps ≤ eps')
+    (hsmall : eps' < 1 / 11) : CanonicalAlternative S D eps' C x t U := by
   cases A with
   | neck data => exact CanonicalAlternative.neck (data.monoEps heps hsmall)
   | cap data deep => exact CanonicalAlternative.cap (data.monoEps heps hsmall) deep
@@ -131,15 +131,15 @@ def CanonicalAlternative.monoEps {eps eps' C : ℝ} {x : M} {t : ℝ} {U : Set M
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.mono_eps_requiresVolume {eps eps' C : ℝ} {x : M} {t : ℝ}
-    {U : Set M} (A : CanonicalAlternative S eps C x t U) (hpos : 0 < eps) (heps : eps ≤ eps')
+    {U : Set M} (A : CanonicalAlternative S D eps C x t U) (hpos : 0 < eps) (heps : eps ≤ eps')
     (hsmall : eps' < 1 / 11) :
     (A.monoEps hpos heps hsmall).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
 
 def CanonicalWitness.monoEps {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : CanonicalWitness S eps C1 C2 x t)
+    (W : CanonicalWitness S D eps C1 C2 x t)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
-    CanonicalWitness S eps' C1 C2 x t where
+    CanonicalWitness S D eps' C1 C2 x t where
   Q_pos := W.Q_pos
   time_mem := W.time_mem
   eps_pos := W.eps_pos.trans_le heps
@@ -162,9 +162,9 @@ def CanonicalWitness.monoEps {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
   time_derivative := W.time_derivative
 
 def BufferedCanonical.canonicalWitnessMono {alpha C H : ℝ} {x : M} {t : ℝ}
-    (B : BufferedCanonical S alpha C H x t) {eps : ℝ}
+    (B : BufferedCanonical S D alpha C H x t) {eps : ℝ}
     (heps : B.tolerance ≤ eps) (hsmall : eps < 1 / 11) :
-    CanonicalWitness S eps C C x t :=
+    CanonicalWitness S D eps C C x t :=
   B.witness.monoEps heps hsmall
 
 def kappaUniformCanonicalClassification : Prop :=
@@ -173,11 +173,11 @@ def kappaUniformCanonicalClassification : Prop :=
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-          IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+          IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
           Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          OrientedWitness S o delta kappa x t →
-            Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)
+          OrientedWitness S D o delta kappa x t →
+            Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)
 
 theorem buffered_canonical_pullback_of_classification
     (hclass : kappaUniformCanonicalClassification.{u}) :
@@ -186,11 +186,11 @@ theorem buffered_canonical_pullback_of_classification
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
             [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-            IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+            (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+            IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            OrientedWitness S o delta kappa x t →
-              Nonempty (CanonicalWitness S eps C1 C2 x t) := by
+            OrientedWitness S D o delta kappa x t →
+              Nonempty (CanonicalWitness S D eps C1 C2 x t) := by
   refine ⟨1 / 44, by norm_num, fun eps heps heps44 => ?_⟩
   obtain ⟨C1, C2, h1, h2, hmain⟩ := hclass eps heps heps44
   refine ⟨C1, C2, h1, h2, fun kappa hk => ?_⟩

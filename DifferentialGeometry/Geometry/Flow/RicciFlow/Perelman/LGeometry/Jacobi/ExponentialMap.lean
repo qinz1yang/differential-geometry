@@ -44,23 +44,23 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasLJacobiAt_lExp
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z V : TangentSpace I x) (tau : Real)
-    (hpos : (Z, tau) ∈ lExpPosDom S T x) :
+    (hpos : (Z, tau) ∈ lExpPosDom S D T x) :
     HasLJacobiAt S T
-      (fun q ↦ lExp S T x Z q)
+      (fun q ↦ lExp S D T x Z q)
       (fun q ↦ mfderiv 𝓘(Real, E) I
-        (fun W : E ↦ lExp S T x W q) Z V)
+        (fun W : E ↦ lExp S D T x W q) Z V)
       tau := by
   let s : Real := Real.sqrt tau
-  let alpha : Real → M := lRegularizedCurve S T x Z
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   let J : ∀ r, TangentSpace I (alpha r) :=
-    fun r ↦ lRegularizedJacobiField S T x Z V r
-  let gamma : Real → M := fun q ↦ lExp S T x Z q
+    fun r ↦ lRegularizedJacobiField S D T x Z V r
+  let gamma : Real → M := fun q ↦ lExp S D T x Z q
   let Y : ∀ q, TangentSpace I (gamma q) := fun q ↦
-    mfderiv 𝓘(Real, E) I (fun W : E ↦ lExp S T x W q) Z V
-  change 0 < tau ∧ Real.sqrt tau ∈ lRegularizedDomain S T x Z at hpos
+    mfderiv 𝓘(Real, E) I (fun W : E ↦ lExp S D T x W q) Z V
+  change 0 < tau ∧ Real.sqrt tau ∈ lRegularizedDomain S D T x Z at hpos
   rcases hpos with ⟨htau, hsdom⟩
   have hs : 0 < s := by
     simpa only [s] using Real.sqrt_pos.2 htau
@@ -69,12 +69,12 @@ theorem hasLJacobiAt_lExp
   have ht : T - s ^ 2 ∈ D.regular := by
     rcases hsdom with ⟨beta, K, _hKopen, _hKconn, _h0K, hsK, hbeta⟩
     exact (hbeta.2.2 s hsK).1
-  have hregAll : IsLRegularizedJacobi S T alpha J (lRegularizedDomain S T x Z) := by
+  have hregAll : IsLRegularizedJacobi S T alpha J (lRegularizedDomain S D T x Z) := by
     simpa only [alpha, J] using
       lRegularizedCurve_jacobi (I := I) S hS T x Z V
-        (lRegularizedDomain S T x Z) (fun _ hr ↦ hr)
+        (lRegularizedDomain S D T x Z) (fun _ hr ↦ hr)
   have hreg : HasLRegularizedJacobiAt S T alpha J s := hregAll s hsdom
-  have hdom : ∀ᶠ r in nhds s, r ∈ lRegularizedDomain S T x Z :=
+  have hdom : ∀ᶠ r in nhds s, r ∈ lRegularizedDomain S D T x Z :=
     (lRegularizedDomain_isOpen S T x Z).mem_nhds hsdom
   have hgamma_sq : ∀ᶠ r in nhds s,
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma (r ^ 2) := by

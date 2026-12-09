@@ -23,7 +23,7 @@ theorem exists_capWindow_persistence_inputs_eventually {P₀ : OrientedThreeStag
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
-    (hGinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (qcan n) (Fin.last (H n).eventCount))
     (hbefore : ∀ n, t₀ n ∈ Ico ((H n).time (Fin.last (H n).eventCount)) (s n) ∧
@@ -41,7 +41,7 @@ theorem exists_capWindow_persistence_inputs_eventually {P₀ : OrientedThreeStag
         (∀ i b, qcan n ≤ Cbirth * ((records n i).static b).neck.scale ∧
           1 ≤ a₀ * ((records n i).static b).neck.scale) ∧
         0 < qcan n ∧ (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n) ∧
-        (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+        (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
           (H n).initialMetric (Fin.last (H n).eventCount) ∧
         (H n).EventSlabsDerivative Ctime (qcan n) (Fin.last (H n).eventCount) ∧
         ∀ v : ℝ, (H n).time (Fin.last (H n).eventCount) < v → v ≤ t₀ n →

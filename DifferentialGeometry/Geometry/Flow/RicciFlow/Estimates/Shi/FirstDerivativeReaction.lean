@@ -154,8 +154,8 @@ section TowerBounds
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem exists_hasDerivAt_nablaKRm04NormSqIntrinsic
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (k : Nat)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (k : Nat)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     ∃ d : Real,
       HasDerivAt (fun s : Real => nablaKRm04NormSqIntrinsic (I := I) S k s x) d t ∧
@@ -171,8 +171,8 @@ theorem exists_hasDerivAt_nablaKRm04NormSqIntrinsic
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem differentiableAt_nablaKRm04NormSqIntrinsic
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (k : Nat)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (k : Nat)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     DifferentiableAt Real
       (fun s : Real => nablaKRm04NormSqIntrinsic (I := I) S k s x) t := by
@@ -182,8 +182,8 @@ theorem differentiableAt_nablaKRm04NormSqIntrinsic
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real} (hT : 0 < T) (k : Nat)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real} (hT : 0 < T) (k : Nat)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (x : M) :
     parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y))
@@ -204,8 +204,8 @@ theorem parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_le
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_zero_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real} (hT : 0 < T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real} (hT : 0 < T)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
     parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
@@ -248,8 +248,8 @@ theorem parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_zero_le
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_nablaKRm04NormSqIntrinsic_one_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real} (hT : 0 < T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real} (hT : 0 < T)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
     parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
@@ -315,7 +315,7 @@ section GradientCrossTerm
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem inner_gradient_nablaKRm04NormSqIntrinsic_sq_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     ((flowG (I := I) S).metric t).inner x
         (gradientAt (I := I) (flowG (I := I) S) t
           (nablaKRm04NormSqIntrinsic (I := I) S 0 t) x)
@@ -364,7 +364,7 @@ theorem inner_gradient_nablaKRm04NormSqIntrinsic_sq_le
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem neg_two_inner_gradient_nablaKRm04NormSqIntrinsic_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
     -2 * ((flowG (I := I) S).metric t).inner x
         (gradientAt (I := I) (flowG (I := I) S) t
@@ -416,20 +416,20 @@ end GradientCrossTerm
 section BernsteinQuantity
 
 def shiFirstBernsteinQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (a : Real) :
     Real -> M -> Real :=
   fun t x => (a + nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
     nablaKRm04NormSqIntrinsic (I := I) S 1 t x
 
 def shiFirstBernsteinTimeQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (a : Real) :
     Real -> M -> Real :=
   fun t x => t * shiFirstBernsteinQuantity (I := I) S a t x
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiFirstBernsteinQuantity_nonneg
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) {a : Real}
+    (S : SolutionFamily (I := I) (M := M)) {a : Real}
     (ha : 0 ≤ a) (t : Real) (x : M) :
     0 ≤ shiFirstBernsteinQuantity (I := I) S a t x := by
   have h0 := nablaKRm04NormSqIntrinsic_nonneg (I := I) S 0 t x
@@ -440,7 +440,7 @@ theorem shiFirstBernsteinQuantity_nonneg
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiFirstBernsteinTimeQuantity_nonneg
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) {a t : Real}
+    (S : SolutionFamily (I := I) (M := M)) {a t : Real}
     (ha : 0 ≤ a) (ht : 0 ≤ t) (x : M) :
     0 ≤ shiFirstBernsteinTimeQuantity (I := I) S a t x := by
   have h := shiFirstBernsteinQuantity_nonneg (I := I) S ha t x
@@ -450,7 +450,7 @@ theorem shiFirstBernsteinTimeQuantity_nonneg
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiFirstBernsteinTimeQuantity_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (a : Real) (x : M) :
     shiFirstBernsteinTimeQuantity (I := I) S a 0 x = 0 := by
   unfold shiFirstBernsteinTimeQuantity
   ring
@@ -458,7 +458,7 @@ theorem shiFirstBernsteinTimeQuantity_zero
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem contMDiff_shiFirstBernsteinQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (a t : Real) :
     ContMDiff I 𝓘(Real, Real) ∞ (shiFirstBernsteinQuantity (I := I) S a t) := by
   have h0 := nablaKNorm_smooth (I := I) S t 0
   have h1 := nablaKNorm_smooth (I := I) S t 1
@@ -467,14 +467,14 @@ theorem contMDiff_shiFirstBernsteinQuantity
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem contMDiff_shiFirstBernsteinTimeQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (a t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (a t : Real) :
     ContMDiff I 𝓘(Real, Real) ∞ (shiFirstBernsteinTimeQuantity (I := I) S a t) :=
   contMDiff_const.mul (contMDiff_shiFirstBernsteinQuantity (I := I) S a t)
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem differentiableAt_shiFirstBernsteinQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (a : Real)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (a : Real)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     DifferentiableAt Real
       (fun s : Real => shiFirstBernsteinQuantity (I := I) S a s x) t := by
@@ -484,8 +484,8 @@ theorem differentiableAt_shiFirstBernsteinQuantity
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem differentiableAt_shiFirstBernsteinTimeQuantity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (a : Real)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (a : Real)
     {t : Real} (htreg : t ∈ D.regular) (x : M) :
     DifferentiableAt Real
       (fun s : Real => shiFirstBernsteinTimeQuantity (I := I) S a s x) t :=
@@ -494,8 +494,8 @@ theorem differentiableAt_shiFirstBernsteinTimeQuantity
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiFirstBernsteinQuantity_le_of_mem_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
     parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
@@ -582,8 +582,8 @@ theorem parabolicOperatorWithDrift_shiFirstBernsteinQuantity_le_of_mem_regular
 
 omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem parabolicOperatorWithDrift_shiFirstBernsteinQuantity_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
     (hreg : Set.Icc 0 T ⊆ D.regular)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
@@ -596,8 +596,8 @@ theorem parabolicOperatorWithDrift_shiFirstBernsteinQuantity_le
     S hS hT ha ht (hreg ht) x hu
 
 theorem parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le_of_mem_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htreg : t ∈ D.regular) (htpos : 0 < t) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
     parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
@@ -651,8 +651,8 @@ theorem parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le_of_mem_regul
   exact hkey
 
 theorem parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T a : Real} (hT : 0 < T) (ha : 32 ≤ a)
     (hreg : Set.Icc 0 T ⊆ D.regular)
     {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M)
     (hu : nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1) :
@@ -673,9 +673,8 @@ omit [NeZero (Module.finrank Real E)]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem continuousOn_shiFirstBernsteinTimeQuantity
     {alpha omega T a : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S) (halpha : alpha < 0) (hTomega : T < omega) :
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega)) (halpha : alpha < 0) (hTomega : T < omega) :
     ContinuousOn
       (fun p : Real × M => shiFirstBernsteinTimeQuantity (I := I) S a p.1 p.2)
       (spacetimeSlab (M := M) T) := by
@@ -700,9 +699,8 @@ section CutoffConsequence
 
 theorem shiFirstBernsteinTimeQuantity_cutoff_le
     {alpha omega T a eps : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega halphaomega))
     (cut : ShiFixedCutoff (I := I) (flowG (I := I) S) T eps)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega) (ha : 32 ≤ a)
     (hu : ∀ s ∈ Set.Icc 0 T, ∀ y : M, 0 < cut.chi s y →

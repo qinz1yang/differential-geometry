@@ -46,12 +46,12 @@ theorem rfs_width_jump_of_child_comparison {H : ObservedHistory.{u}} {i : Fin H.
           riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
             (f c x) (f c y) ≤ ENNReal.ofReal (ell s) *
               riemannianEDistOf ((H.stage i.castSucc).componentMetric
-                ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y) :
+                ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y) :
     letI := hSC (G.transition.childParent c)
     ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
       (G.transition.child_simplyConnected c)) ≤
       liminf (fun s => ENNReal.ofReal
-        (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.base.metric s)
+        (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s)
           (G.transition.childParent c) (hSC (G.transition.childParent c))))
         (𝓝[<] (H.time i.succ)) := by
   let := (H.stage i.castSucc).component_connected (G.transition.childParent c)
@@ -125,7 +125,7 @@ abbrev ChildComparisonData {H : ObservedHistory.{u}} {i : Fin H.eventCount}
           riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
             (f c x) (f c y) ≤ ENNReal.ofReal (ell s) *
               riemannianEDistOf ((H.stage i.castSucc).componentMetric
-                ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y
+                ((H.event i).incoming.flow.metric s) (G.transition.childParent c)) x y
 
 theorem rfs_child_comparison_data
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
@@ -152,7 +152,7 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
   let c := chain.component i.succ
   let p := G.transition.childParent c
   let w : ℝ → ℝ≥0∞ := fun s => ENNReal.ofReal
-    (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.base.metric s) p
+    (componentWidth (H.stage i.castSucc) ((H.event i).incoming.flow.metric s) p
       (SC i.castSucc p))
   have hleft : ENNReal.ofReal (historyWidth H h0 terminal (historyStageTime H i.succ)) =
       ENNReal.ofReal (componentWidth (H.stage i.succ) (H.event i).outputMetric c
@@ -174,7 +174,7 @@ theorem historyWidth_event_jump_of_childComparison (H : ObservedHistory.{u})
     filter_upwards [hcoe.eventually (Ioo_mem_nhdsLT (H.event i).incoming.lt)] with t ht
     rw [historyWidth_incoming H h0 terminal i t ⟨ht.1.le, ht.2⟩]
     change w t.1 = ENNReal.ofReal (componentWidth (H.stage i.castSucc)
-      ((H.event i).incoming.flow.base.metric t.1) (chain.component i.castSucc)
+      ((H.event i).incoming.flow.metric t.1) (chain.component i.castSucc)
       (SC i.castSucc _))
     rw [chain.parent_eq i]
   exact h₁.trans (h₂.trans_eq (liminf_congr heq))

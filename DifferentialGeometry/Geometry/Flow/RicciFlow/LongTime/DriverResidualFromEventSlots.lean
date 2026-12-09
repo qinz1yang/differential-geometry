@@ -40,7 +40,7 @@ theorem exists_isTracedRegion_and_depthExtendable_of_crossingDepth
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →
@@ -204,7 +204,7 @@ def eventSlotResidual (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 
   let y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier := yG
   let hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon :=
     fun n => (K n).prefixAt_time_last _
-  let hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+  let hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount) := fun n => (K n).event_initial (j n)
   let hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n := hjt
   let hts : ∀ n, t n < s n := htj

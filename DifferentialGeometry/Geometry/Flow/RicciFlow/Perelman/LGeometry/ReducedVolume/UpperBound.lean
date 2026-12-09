@@ -24,13 +24,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem redVolume_le_one_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau : ℝ} (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau ≤ 1 := by
@@ -41,20 +41,20 @@ theorem redVolume_le_one_of_rm
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionOn (I := J) (M := M) D := S.pullback Φ.symm
+  let U : SolutionFamily (I := J) (M := M) := S.pullback Φ.symm
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
     ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
-  have hU : IsSolutionOn U := hS.pullback S Φ.symm
-  have hcomplete : RiemannianMetricComplete (I := J) (U.base.metric T) :=
-    RiemannianMetricComplete.pullbackCross (S.base.metric T) Φ.symm hg
+  have hU : IsSolutionOn U D := hS.pullback S Φ.symm
+  have hcomplete : RiemannianMetricComplete (I := J) (U.metric T) :=
+    RiemannianMetricComplete.pullbackCross (S.metric T) Φ.symm hg
   have hRmU : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := J) (U.base.metric t) z 4 (U.base.rm04 t z) ≤ K := by
+        normSq0S (I := J) (U.metric t) z 4 (U.rm04 t z) ≤ K := by
     intro sigma hsigma hreg
     obtain ⟨K, hK⟩ := hRm sigma hsigma hreg
     refine ⟨K, fun t ht z => ?_⟩
-    change normSq0S (Diffeomorph.pullbackMetricCross (S.base.metric t) Φ.symm) z 4
-      (metricRm04At (Diffeomorph.pullbackMetricCross (S.base.metric t) Φ.symm) z) ≤ K
+    change normSq0S (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z 4
+      (metricRm04At (Diffeomorph.pullbackMetricCross (S.metric t) Φ.symm) z) ≤ K
     rw [riemannNormSq_cross]
     exact hK t ht z
   have h := DifferentialGeometry.RicciFlow.redVolume_le_one_of_rm

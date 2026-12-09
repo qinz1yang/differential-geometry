@@ -23,22 +23,22 @@ theorem metric_eq_initial_of_ricci_flat_of_complete_forward_uniqueness
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
       (D := RealTimeInterval.closedOpen a b hab))
     (hbound : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
-      normSq0S (I := I) (S.solution.base.metric t) x 4
-        (metricRm04At (I := I) (S.solution.base.metric t) x) ≤ C)
+      normSq0S (I := I) (S.solution.metric t) x 4
+        (metricRm04At (I := I) (S.solution.metric t) x) ≤ C)
     (hunique : ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen a b hab),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
-        normSq0S (I := I) (S₁.solution.base.metric t) x 4
-          (metricRm04At (I := I) (S₁.solution.base.metric t) x) ≤ C) →
+        normSq0S (I := I) (S₁.solution.metric t) x 4
+          (metricRm04At (I := I) (S₁.solution.metric t) x) ≤ C) →
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
-        normSq0S (I := I) (S₂.solution.base.metric t) x 4
-          (metricRm04At (I := I) (S₂.solution.base.metric t) x) ≤ C) →
-      S₁.solution.base.metric a = S₂.solution.base.metric a →
-      ∀ t ∈ Ico a b, S₁.solution.base.metric t = S₂.solution.base.metric t)
+        normSq0S (I := I) (S₂.solution.metric t) x 4
+          (metricRm04At (I := I) (S₂.solution.metric t) x) ≤ C) →
+      S₁.solution.metric a = S₂.solution.metric a →
+      ∀ t ∈ Ico a b, S₁.solution.metric t = S₂.solution.metric t)
     (hRicci : ∀ (x : M) (v w : TangentSpace I x),
-      ricciTensor (I := I) (S.solution.base.metric a) x v w = 0) :
-    ∀ t ∈ Ico a b, S.solution.base.metric t = S.solution.base.metric a := by
-  let g₀ := S.solution.base.metric a
+      ricciTensor (I := I) (S.solution.metric a) x v w = 0) :
+    ∀ t ∈ Ico a b, S.solution.metric t = S.solution.metric a := by
+  let g₀ := S.solution.metric a
   let g : ℝ → SmoothRiemannianMetric I M := fun _ => g₀
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -60,8 +60,8 @@ theorem metric_eq_initial_of_ricci_flat_of_complete_forward_uniqueness
   let S₀ := completeBoundedCurvatureSolutionOfJointRicciFlow hab g hjoint hpde hcomplete
     (fun t ht => hcurv)
   have hbound₀ : ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico a b, ∀ x : M,
-      normSq0S (I := I) (S₀.solution.base.metric t) x 4
-        (metricRm04At (I := I) (S₀.solution.base.metric t) x) ≤ C := by
+      normSq0S (I := I) (S₀.solution.metric t) x 4
+        (metricRm04At (I := I) (S₀.solution.metric t) x) ≤ C := by
     obtain ⟨C, hC, hCb⟩ := hcurv
     exact ⟨C, hC, fun t ht x => hCb x⟩
   exact hunique S S₀ hbound hbound₀ rfl

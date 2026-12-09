@@ -152,9 +152,8 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed c (H.time i.succ) hcs)) ∧
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs) ∧
       ∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4*Q) + Phi 0)) ^ 2 := by

@@ -170,10 +170,10 @@ theorem derivative_bound_on_prefix {j : ℕ}
         (show u ∈ Ico (Y.history.time k) (Y.history.toHistory.stageEndTime k) from
           ⟨hu.1.le, hu.2⟩))
     have hY : HEq (Y.history.toHistory.stageMetric k u)
-        ((Y.history.toHistory.event iFull).incoming.flow.base.metric u) := by
+        ((Y.history.toHistory.event iFull).incoming.flow.metric u) := by
       rw [hkFull, ObservedHistory.stageMetric_castSucc_apply]
     have hXe : HEq (X.history.toHistory.stageMetric iOld.castSucc u)
-        ((X.history.toHistory.event iOld).incoming.flow.base.metric u) := by
+        ((X.history.toHistory.event iOld).incoming.flow.metric u) := by
       rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hY.trans (hPrefix.trans hXe.symm)
   have hGerm : (fun v => metricScalarAt (Y.history.toHistory.stageMetric k v) y) =ᶠ[𝓝 s]

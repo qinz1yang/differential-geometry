@@ -24,18 +24,18 @@ def HasStrongNeckAt (eps : ℝ) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v)
   ∃ (s : ℝ) (G : (H.stage (H.activeStage v)).IncomingSlab (H.time (H.activeStage v)) s),
     (v : ℝ) < s ∧
     (∀ τ ∈ Icc (H.time (H.activeStage v)) (v : ℝ),
-      G.flow.base.metric τ = H.stageMetric (H.activeStage v) τ) ∧
+      G.flow.metric τ = H.stageMetric (H.activeStage v) τ) ∧
     H.HistoryStrongNeck (H.activeStage v) G eps p v
 
 theorem metricScalarAt_backwardSurvivor_eq_stageMetric {first k : Fin (H.eventCount + 1)}
     (hle : first ≤ k) {s t : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
-    (hG : ∀ τ ∈ Icc (H.time k) t, G.flow.base.metric τ = H.stageMetric k τ)
+    (hG : ∀ τ ∈ Icc (H.time k) t, G.flow.metric τ = H.stageMetric k τ)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle))
     (hslab : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ)
     (hterm : ∀ τ ∈ Ico (H.time k) s,
-      gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle))
+      gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle))
     (m : Fin (H.eventCount + 1)) (hfm : first ≤ m) (hmk : m ≤ k) {v : ℝ}
     (hv : v ∈ H.stageDomain m) (hvt : v ≤ t) (hvs : v < s)
     (z : H.backwardSurvivorDomain first k hle) :
@@ -86,11 +86,10 @@ theorem exists_backwardPointTrace_scalar_bounds_of_hasStrongNeckAt {eps : ℝ}
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have htk : H.time k ≤ t := H.activeStage_time_le t
-  let S' : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closedOpen (H.time first) s hfs) := { base := { metric := gflow } }
+  let S' : SolutionFamily (I := ThreeModel) (M := U) := { metric := gflow }
   have hS'scalar (v : ℝ) : S'.scalar v z = metricScalarAt (gflow v) z := rfl
   have hGt : G.flow.scalar t z.val = metricScalarAt (H.stageMetric k t) z.val := by
-    change metricScalarAt (G.flow.base.metric t) z.val = _
+    change metricScalarAt (G.flow.metric t) z.val = _
     rw [hG t ⟨htk, le_rfl⟩]
   have hQ' : S'.scalar t z = G.flow.scalar t z.val := by
     rw [hS'scalar, hterm t ⟨htk, hts⟩, metricScalarAt_restrictOpen]

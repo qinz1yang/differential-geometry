@@ -63,20 +63,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-def curvatureNormalizedSolution (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
-    SolutionOn (I := I) (M := M) ancientTimeInterval :=
-  (parabolicSolution S t0 Q hQ ht0).timeRestrict ancientTimeInterval
+def curvatureNormalizedSolution (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q) :
+    SolutionFamily (I := I) (M := M) :=
+  (parabolicSolution S t0 Q hQ)
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
 
 variable [T2Space M]
 
 theorem isSolutionOn_curvatureNormalizedSolution
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
-    IsSolutionOn (curvatureNormalizedSolution S t0 Q hQ ht0) := by
+    IsSolutionOn (curvatureNormalizedSolution S t0 Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) := by
   have ht0le : t0 ≤ 0 := by simpa only [hcar, Set.mem_Iic] using ht0
   apply isSolutionOn_timeRestrict (parabolicSolution_isSolutionOn S hS t0 Q hQ ht0)
   · intro s hs
@@ -118,7 +118,7 @@ def curvatureNormalizedFlow
   t2 := F.t2
   t2TangentBundle := F.t2TangentBundle
   basepoint := x0
-  S := curvatureNormalizedSolution F.S t0 Q hQ ht0
+  S := curvatureNormalizedSolution F.S t0 Q hQ
   isSolution := isSolutionOn_curvatureNormalizedSolution
     F.S F.isSolution hcar hreg t0 Q hQ ht0
 

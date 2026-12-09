@@ -22,9 +22,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionOn (I := I) (M := M) D) {a b : ℝ}
+theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionFamily (I := I) (M := M)) {a b : ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ioc a b ×ˢ (univ : Set M)))
@@ -43,13 +43,13 @@ theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionOn (I := I) (M := M) D
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (Z0 : TangentSpace I x) {ρ : ℝ}
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (Z0 : TangentSpace I x) {ρ : ℝ}
     (hρ : 0 < ρ) (hreg : ∀ s : ℝ, s ^ 2 < ρ → T - s ^ 2 ∈ D.regular)
     (hF : ∀ (s : ℝ) (z : E × E), s ^ 2 < ρ → z.1 ∈ interior (extChartAt I x).target →
       ContDiffAt ℝ ∞ (Function.uncurry (lPhaseField S T x)) (s, z)) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧ ∃ α : E × ℝ → M,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ Ioo (-ε) ε) ∧
-      ∀ Z ∈ V, IsLRegularizedCurveOn S T (fun s => α (Z, s)) (Ioo (-ε) ε) x Z := by
+      ∀ Z ∈ V, IsLRegularizedCurveOn S D T (fun s => α (Z, s)) (Ioo (-ε) ε) x Z := by
   classical
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × (E × E)) :=
@@ -110,7 +110,7 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
     exact (interior_subset (hdata p.1 hp.1 p.2 hp.2).2.2 : (ph p).1 ∈ (extChartAt I x).target)
   intro Z hZ
   let z : ℝ → E × E := fun s => ph (Z, s)
-  have hgeo : IsLRegularizedGeodesicOn S T (lPhaseCurve (I := I) x z) (Ioo (-ε) ε) :=
+  have hgeo : IsLRegularizedGeodesicOn S D T (lPhaseCurve (I := I) x z) (Ioo (-ε) ε) :=
     isLRegularizedGeodesicOn_lPhaseCurve S T x isOpen_Ioo fun s hs => hdata Z hZ s hs
   have hz0 : z 0 = seed Z := by
     simpa only [z, ph] using hΦ0 (seed Z) hZ
@@ -144,32 +144,32 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_lRegularizedFamily_of_closed_end (S : SolutionOn (I := I) (M := M) D)
+theorem exists_lRegularizedFamily_of_closed_end (S : SolutionFamily (I := I) (M := M))
     {a b : ℝ} (hab : a < b)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ioc a b ×ˢ (univ : Set M)))
     (hreg : Ioc a b ⊆ D.regular) (x : M) (Z0 : TangentSpace I x) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧ ∃ α : E × ℝ → M,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ Ioo (-ε) ε) ∧
-      ∀ Z ∈ V, IsLRegularizedCurveOn S b (fun s => α (Z, s)) (Ioo (-ε) ε) x Z :=
+      ∀ Z ∈ V, IsLRegularizedCurveOn S D b (fun s => α (Z, s)) (Ioo (-ε) ε) x Z :=
   exists_lRegularizedFamily_of_lPhaseField_contDiffAt S b x Z0 (sub_pos.mpr hab)
     (fun s hs => hreg ⟨by linarith, by nlinarith [sq_nonneg s]⟩)
     (fun _ _ hs hz => lPhaseField_contDiffAt_of_closed_end S hmetric x hs hz)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem zero_mem_lRegularizedDomain_of_closed_end (S : SolutionOn (I := I) (M := M) D)
+theorem zero_mem_lRegularizedDomain_of_closed_end (S : SolutionFamily (I := I) (M := M))
     {a b : ℝ} (hab : a < b)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ioc a b ×ˢ (univ : Set M)))
     (hreg : Ioc a b ⊆ D.regular) (x : M) (Z : TangentSpace I x) :
-    (0 : ℝ) ∈ lRegularizedDomain S b x Z := by
+    (0 : ℝ) ∈ lRegularizedDomain S D b x Z := by
   obtain ⟨ε, hε, V, -, hZV, α, -, hcurves⟩ :=
     exists_lRegularizedFamily_of_closed_end S hab hmetric hreg x Z
   have hzero : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨by linarith, hε⟩

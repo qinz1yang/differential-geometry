@@ -25,30 +25,30 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_le_reference_energy_add_scalar_bound
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (g : SmoothRiemannianMetric I M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (g : SmoothRiemannianMetric I M)
     (α : ℝ → M) {a b Λ C : ℝ} (hab : a ≤ b)
     (href : IntervalIntegrable (fun t => g.inner (α t) (lVelocity α t) (lVelocity α t)) volume a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
     (hmetric : ∀ t ∈ Ioo a b,
-      (S.base.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t) ≤
+      (S.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t) ≤
         Λ * g.inner (α t) (lVelocity α t) (lVelocity α t))
     (hscalar : ∀ t ∈ Ioo a b, S.scalar (T - t ^ 2) (α t) ≤ C) :
     lRegularizedAction S T α a b ≤ Λ / 2 * curveEnergy g α a b + (2 * C / 3) * (b ^ 3 - a ^ 3) := by
   simpa only [lRegularizedAction, lRegularizedLagrangian, lVelocity] using
     intervalIntegral_energy_add_potential_le (g := g)
-      (h := fun t => S.base.metric (T - t ^ 2))
+      (h := fun t => S.metric (T - t ^ 2))
       (V := fun t x => S.scalar (T - t ^ 2) x) (alpha := α) hab hmetric hscalar href hint
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_le_of_compact_ball
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     (g : SmoothRiemannianMetric I M) (p q : M) {a b R Λ C : ℝ} (hab : a < b)
     (hR : riemannianEDistOf g p q < ENNReal.ofReal R)
     (hcompact : IsCompact (riemannianClosedBallOf g p R))
     (htime : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ t ∈ Ioo a b, ∀ z ∈ riemannianClosedBallOf g p R, ∀ w : TangentSpace I z,
-      (S.base.metric (T - t ^ 2)).inner z w w ≤ Λ * g.inner z w w)
+      (S.metric (T - t ^ 2)).inner z w w ≤ Λ * g.inner z w w)
     (hscalar : ∀ t ∈ Ioo a b, ∀ z ∈ riemannianClosedBallOf g p R, S.scalar (T - t ^ 2) z ≤ C) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α a = p ∧ α b = q ∧
       MapsTo α (Icc a b) (riemannianClosedBallOf g p R) ∧
@@ -96,22 +96,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem exists_lRegularizedAction_le_of_curvature_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K ^ 2)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K ^ 2)
     (p q : M) {R T a b : ℝ} (hab : a < b)
-    (hdist : riemannianEDistOf (S.base.metric s) p q < ENNReal.ofReal R)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric s) p R))
+    (hdist : riemannianEDistOf (S.metric s) p q < ENNReal.ofReal R)
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric s) p R))
     (hclock : ∀ t ∈ Icc a b, T - t ^ 2 ∈ Icc u s) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧ α a = p ∧ α b = q ∧
-      MapsTo α (Icc a b) (riemannianClosedBallOf (S.base.metric s) p R) ∧
+      MapsTo α (Icc a b) (riemannianClosedBallOf (S.metric s) p R) ∧
       lRegularizedAction S T α a b ≤
         Real.exp (2 * (Module.finrank ℝ E : ℝ)^2 * K * (s-u)) *
-          (riemannianEDistOf (S.base.metric s) p q).toReal ^ 2 / (2 * (b-a)) +
+          (riemannianEDistOf (S.metric s) p q).toReal ^ 2 / (2 * (b-a)) +
             (2 * ((Module.finrank ℝ E : ℝ)^2 * K) / 3) * (b^3-a^3) := by
-  apply exists_lRegularizedAction_le_of_compact_ball S hS T (S.base.metric s) p q hab hdist hcompact
+  apply exists_lRegularizedAction_le_of_compact_ball S hS T (S.metric s) p q hab hdist hcompact
     (fun t ht => hcarrier (hclock t ht))
   · intro t ht x _ v
     have htime := hclock t (Ioo_subset_Icc_self ht)
@@ -124,26 +124,26 @@ theorem exists_lRegularizedAction_le_of_curvature_bound
     exact mul_le_mul_of_nonneg_left (sub_le_sub_left htime.1 s) (by positivity)
   · intro t ht x _
     have htime := hclock t (Ioo_subset_Icc_self ht)
-    have hh := scalar_abs_le_rm (S.base.metric (T-t^2)) x
-    have hn : Real.sqrt (normSq0S (S.base.metric (T-t^2)) x 4 (S.base.rm04 (T-t^2) x)) ≤ K :=
+    have hh := scalar_abs_le_rm (S.metric (T-t^2)) x
+    have hn : Real.sqrt (normSq0S (S.metric (T-t^2)) x 4 (S.rm04 (T-t^2) x)) ≤ K :=
       (Real.sqrt_le_iff).mpr ⟨hK,hRm _ htime x⟩
     change S.scalar (T-t^2) x ≤ (Module.finrank ℝ E : ℝ)^2 * K
     exact (le_abs_self _).trans (hh.trans (mul_le_mul_of_nonneg_left hn (sq_nonneg _)))
 
 theorem exists_lRegularizedAction_le_of_backward_ball
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K ^ 2)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K ^ 2)
     (p q : M) {r T Emax : ℝ} (hr : 0 < r)
-    (hdist : riemannianEDistOf (S.base.metric s) p q < ENNReal.ofReal r)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric s) p r))
+    (hdist : riemannianEDistOf (S.metric s) p q < ENNReal.ofReal r)
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric s) p r))
     (hroom : u ≤ s - r ^ 2) (hsT : s ≤ T) (hE : T - s + r ^ 2 ≤ Emax) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧
       α (Real.sqrt (T-s)) = p ∧ α (Real.sqrt (T-s+r^2)) = q ∧
       MapsTo α (Icc (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)))
-        (riemannianClosedBallOf (S.base.metric s) p r) ∧
+        (riemannianClosedBallOf (S.metric s) p r) ∧
       lRegularizedAction S T α (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)) ≤
         (Real.exp (2 * (Module.finrank ℝ E : ℝ)^2 * K * (s-u)) +
           2 * (Module.finrank ℝ E : ℝ)^2 * K * r^2) * Real.sqrt Emax := by
@@ -164,21 +164,21 @@ theorem exists_lRegularizedAction_le_of_backward_ball
   obtain ⟨α,hα,hap,hbq,hstay,hact⟩ := exists_lRegularizedAction_le_of_curvature_bound
     S hS hK hus hcarrier hregular hRm p q hab hdist hcompact htime
   refine ⟨α,hα,hap,hbq,hstay,le_trans hact ?_⟩
-  have hd : 0 ≤ (riemannianEDistOf (S.base.metric s) p q).toReal := ENNReal.toReal_nonneg
-  have hdr : (riemannianEDistOf (S.base.metric s) p q).toReal ≤ r :=
+  have hd : 0 ≤ (riemannianEDistOf (S.metric s) p q).toReal := ENNReal.toReal_nonneg
+  have hdr : (riemannianEDistOf (S.metric s) p q).toReal ≤ r :=
     (ENNReal.toReal_le_of_le_ofReal hr.le hdist.le)
-  have hd2 : (riemannianEDistOf (S.base.metric s) p q).toReal^2 ≤ r^2 :=
+  have hd2 : (riemannianEDistOf (S.metric s) p q).toReal^2 ≤ r^2 :=
     pow_le_pow_left₀ hd hdr 2
   let Λ := Real.exp (2 * (Module.finrank ℝ E : ℝ)^2 * K * (s-u))
   let C := (Module.finrank ℝ E : ℝ)^2 * K
   have hΛ : 0 < Λ := Real.exp_pos _
   have hC : 0 ≤ C := by dsimp [C]; positivity
-  have hkin : Λ * (riemannianEDistOf (S.base.metric s) p q).toReal^2 / (2*(b-a)) ≤ Λ*b := by
+  have hkin : Λ * (riemannianEDistOf (S.metric s) p q).toReal^2 / (2*(b-a)) ≤ Λ*b := by
     apply (div_le_iff₀ (by linarith only [hab] : 0 < 2*(b-a))).mpr
     have hgap : r^2 ≤ 2*(b-a)*b := by
       nlinarith only [ha2, hb2, sq_nonneg (b-a)]
     calc
-      Λ * (riemannianEDistOf (S.base.metric s) p q).toReal^2 ≤ Λ*r^2 :=
+      Λ * (riemannianEDistOf (S.metric s) p q).toReal^2 ≤ Λ*r^2 :=
         mul_le_mul_of_nonneg_left hd2 hΛ.le
       _ ≤ Λ*(2*(b-a)*b) := mul_le_mul_of_nonneg_left hgap hΛ.le
       _ = Λ*b*(2*(b-a)) := by ring
@@ -225,39 +225,39 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem volume_and_connector_action_bound_of_backward_ball
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K ^ 2)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K ^ 2)
     (p : M) {r κ : ℝ} (hr : 0 < r)
-    (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric s) p r))
+    (hcompact : IsCompact (riemannianClosedBallOf (S.metric s) p r))
     (hroom : u ≤ s - r ^ 2)
     (hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-      riemannianVolumeMeasure I M (S.base.metric s) (riemannianBallOf (S.base.metric s) p r)) :
-    let V := riemannianBallOf (S.base.metric s) p r;
+      riemannianVolumeMeasure I M (S.metric s) (riemannianBallOf (S.metric s) p r)) :
+    let V := riemannianBallOf (S.metric s) p r;
     IsOpen V ∧
       ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ)^3 * K * r^2)) * κ) *
         ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-          riemannianVolumeMeasure I M (S.base.metric (s-r^2)) V ∧
+          riemannianVolumeMeasure I M (S.metric (s-r^2)) V ∧
       ∀ T Emax : ℝ, s ≤ T → T-s+r^2 ≤ Emax → ∀ q ∈ V,
         ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧
           α (Real.sqrt (T-s)) = p ∧ α (Real.sqrt (T-s+r^2)) = q ∧
           MapsTo α (Icc (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)))
-            (riemannianClosedBallOf (S.base.metric s) p r) ∧
+            (riemannianClosedBallOf (S.metric s) p r) ∧
           lRegularizedAction S T α (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)) ≤
             (Real.exp (2 * (Module.finrank ℝ E : ℝ)^2 * K * (s-u)) +
               2 * (Module.finrank ℝ E : ℝ)^2 * K * r^2) * Real.sqrt Emax := by
   intro V
   have hV : IsOpen V := isOpen_lt
-    (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric s) p) continuous_const
+    (Geometry.Riemannian.continuous_riemannianEDist (S.metric s) p) continuous_const
   have hmetric (x : M) (v w : TangentSpace I x) :
-      (S.base.metric s).inner x v w =
-        (S.base.metric s).inner (id x) (mfderiv I I (@id M) x v) (mfderiv I I (@id M) x w) := by
+      (S.metric s).inner x v w =
+        (S.metric s).inner (id x) (mfderiv I I (@id M) x v) (mfderiv I I (@id M) x w) := by
     rw [mfderiv_id]
     rfl
   have hvol := DifferentialGeometry.RicciFlow.riemannianVolumeMeasure_preimage_ge_of_curvature_bound
-    S hS (S.base.metric s) id (Diffeomorph.refl I M ∞).isLocalDiffeomorph Function.injective_id
+    S hS (S.metric s) id (Diffeomorph.refl I M ∞).isLocalDiffeomorph Function.injective_id
     hK hcarrier hregular hRm hmetric V hV.measurableSet (by simp)
     (show s-r^2 ∈ Icc u s from ⟨hroom, sub_le_self _ (sq_nonneg r)⟩)
   simp only [preimage_id_eq, sub_sub_cancel] at hvol
@@ -267,7 +267,7 @@ theorem volume_and_connector_action_bound_of_backward_ball
           (ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E) := by
             rw [ENNReal.ofReal_mul (Real.exp_pos _).le, mul_assoc]
       _ ≤ ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ)^3 * K * r^2))) *
-          riemannianVolumeMeasure I M (S.base.metric s) V := mul_le_mul' le_rfl hvolume
+          riemannianVolumeMeasure I M (S.metric s) V := mul_le_mul' le_rfl hvolume
       _ ≤ _ := hvol
   · intro T Emax hsT hE q hq
     exact exists_lRegularizedAction_le_of_backward_ball S hS hK hus hcarrier hregular hRm p q hr
@@ -293,14 +293,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem exists_volume_and_connector_action_bound_of_terminal_map
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I N) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Injective f)
     {u s K : ℝ} (hK : 0 ≤ K) (hus : u ≤ s)
     (hcarrier : Icc u s ⊆ D.carrier) (hregular : Ioo u s ⊆ D.regular)
     (hRm : ∀ t ∈ Icc u s, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K ^ 2)
-    (hterminal : S.base.metric s = localPullMetric g f hf)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K ^ 2)
+    (hterminal : S.metric s = localPullMetric g f hf)
     (x : N) {R r κ : ℝ} (hr : 0 < r) (hrR : r < R)
     (hcompact : IsCompact (riemannianClosedBallOf g x R))
     (hinside : riemannianBallOf g x R ⊆ range f)
@@ -308,22 +308,22 @@ theorem exists_volume_and_connector_action_bound_of_terminal_map
     (hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure I N g (riemannianBallOf g x r)) :
     ∃ p : M, f p = x ∧
-      let V := riemannianBallOf (S.base.metric s) p r;
+      let V := riemannianBallOf (S.metric s) p r;
       IsOpen V ∧ f '' V = riemannianBallOf g x r ∧
       ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ)^3 * K * r^2)) * κ) *
         ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-          riemannianVolumeMeasure I M (S.base.metric (s-r^2)) V ∧
+          riemannianVolumeMeasure I M (S.metric (s-r^2)) V ∧
       ∀ T Emax : ℝ, s ≤ T → T-s+r^2 ≤ Emax → ∀ q ∈ V,
         ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ α ∧
           α (Real.sqrt (T-s)) = p ∧ α (Real.sqrt (T-s+r^2)) = q ∧
           MapsTo α (Icc (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)))
-            (riemannianClosedBallOf (S.base.metric s) p r) ∧
+            (riemannianClosedBallOf (S.metric s) p r) ∧
           lRegularizedAction S T α (Real.sqrt (T-s)) (Real.sqrt (T-s+r^2)) ≤
             (Real.exp (2 * (Module.finrank ℝ E : ℝ)^2 * K * (s-u)) +
               2 * (Module.finrank ℝ E : ℝ)^2 * K * r^2) * Real.sqrt Emax := by
   obtain ⟨p, hp, hcompactp⟩ := exists_lift_isCompact_riemannianClosedBallOf_localPullMetric
     g f hf hinj x (hr.trans hrR) hcompact hinside
-  have hsourcecompact : IsCompact (riemannianClosedBallOf (S.base.metric s) p r) := by
+  have hsourcecompact : IsCompact (riemannianClosedBallOf (S.metric s) p r) := by
     rw [hterminal]
     exact hcompactp r hrR
   have hmid : r < (r+R)/2 := by linarith

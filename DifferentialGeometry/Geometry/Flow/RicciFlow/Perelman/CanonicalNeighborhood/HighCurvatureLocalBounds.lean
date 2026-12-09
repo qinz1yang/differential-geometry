@@ -22,8 +22,8 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
-        IsSolutionOn S → TangentOrientationSection M →
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT) → TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
           ∀ hQ : Q0 ≤ S.scalar t x,
@@ -102,7 +102,7 @@ theorem exists_high_curvature_rescaled_curvature_bounds :
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
         [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT)), IsSolutionOn S → TangentOrientationSection M →
+        (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT) → TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
           ∀ hQ : Q0 ≤ S.scalar t x,

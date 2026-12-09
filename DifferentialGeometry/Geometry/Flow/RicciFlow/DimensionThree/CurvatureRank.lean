@@ -26,17 +26,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem exists_curvature_rank_spreading_metric
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {T : ℝ} (hT : 0 < T) (hreg : Set.Icc 0 T ⊆ D.regular)
     (h : ContMDiffRiemannianMetric I ∞ F V)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric 0).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
+    (h₀ : ∀ x v w, (S.metric 0).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
@@ -48,11 +48,11 @@ private theorem exists_curvature_rank_spreading_metric
     ∃ ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι 0 x = ι₀ x) ∧
       (∀ t ∈ Set.Icc 0 T, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = h.inner x v w) ∧
+        (S.metric t).inner x (ι t x v) (ι t x w) = h.inner x v w) ∧
       (let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
-        ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
+        ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
         ((mem_algebraicCurvatureTensorSubmodule.mp
-          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x)).compContinuousLinearMap
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x)).compContinuousLinearMap
             (ι t x).toContinuousLinearMap)
        (∀ s t, 0 ≤ s → s < t → t ≤ T → ∀ x y,
          Module.finrank ℝ (R s x).range ≤ Module.finrank ℝ (R t y).range) ∧
@@ -96,32 +96,32 @@ private theorem exists_curvature_rank_spreading_metric
 
 theorem intrinsic_curvature_rank_spreading
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ s t, 0 ≤ s → s < t → t ≤ T → ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric s) x
-        ⟨metricRm04At (S.family.metric s) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x⟩) ≤
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric s) x
+        ⟨metricRm04At (S.metric s) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) x⟩) ≤
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩) := by
   intro s t hs hst ht x y
   have hT : 0 < T := hs.trans_lt (hst.trans_le ht)
   have h := exists_curvature_rank_spreading_metric (F := E) (V := TangentSpace I)
-    S hS hdim hT hreg (S.family.metric 0) (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
+    S hS hdim hT hreg (S.metric 0) (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
     (show ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
         (ContinuousLinearMap.id ℝ (TangentSpace I x))) from
       (contMDiff_id : ContMDiff I I ∞ (fun x : M => x)).clm_bundle_id)
     (fun _ _ _ => rfl) hR
   let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨(S.family.metric 0).toRiemannianMetric⟩
+    ⟨(S.metric 0).toRiemannianMetric⟩
   let sourceNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
   let : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := sourceNorm
@@ -131,47 +131,47 @@ theorem intrinsic_curvature_rank_spreading
   have hsT : s ∈ Set.Icc 0 T := ⟨hs, hst.le.trans ht⟩
   have htT : t ∈ Set.Icc 0 T := ⟨hs.trans hst.le, ht⟩
   have hx := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    hdim (S.family.metric s) x
-      ⟨metricRm04At (S.family.metric s) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x⟩ (ι s x) (hm s hsT x)
+    hdim (S.metric s) x
+      ⟨metricRm04At (S.metric s) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) x⟩ (ι s x) (hm s hsT x)
   have hy := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    hdim (S.family.metric t) y
-      ⟨metricRm04At (S.family.metric t) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩ (ι t y) (hm t htT y)
+    hdim (S.metric t) y
+      ⟨metricRm04At (S.metric t) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩ (ι t y) (hm t htT y)
   rw [← hx, ← hy]
   exact hr s t hs hst ht x y
 
 private theorem intrinsic_curvature_rank_constancy_and_trichotomy
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hT : 0 < T) (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     (∀ t ∈ Set.Ioc 0 T, ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) =
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩)) ∧
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) =
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩)) ∧
     (∀ t ∈ Set.Ioc 0 T, ∀ x,
-      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
       q = 0 ∨ q = 1 ∨ q = 3) := by
   have h := exists_curvature_rank_spreading_metric (F := E) (V := TangentSpace I)
-    S hS hdim hT hreg (S.family.metric 0) (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
+    S hS hdim hT hreg (S.metric 0) (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
     (show ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
         (ContinuousLinearMap.id ℝ (TangentSpace I x))) from
       (contMDiff_id : ContMDiff I I ∞ (fun x : M => x)).clm_bundle_id)
     (fun _ _ _ => rfl) hR
   let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨(S.family.metric 0).toRiemannianMetric⟩
+    ⟨(S.metric 0).toRiemannianMetric⟩
   let sourceNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
   let : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := sourceNorm
@@ -180,9 +180,9 @@ private theorem intrinsic_curvature_rank_constancy_and_trichotomy
   obtain ⟨ι, hi, hm, hr, hsp, htri⟩ := h
   have hRank (t : ℝ) (ht : t ∈ Set.Ioc 0 T) (x : M) :=
     traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-      hdim (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ (ι t x) (hm t ⟨ht.1.le, ht.2⟩ x)
+      hdim (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ (ι t x) (hm t ⟨ht.1.le, ht.2⟩ x)
   constructor
   · intro t ht x y
     rw [← hRank t ht x, ← hRank t ht y]
@@ -194,35 +194,35 @@ private theorem intrinsic_curvature_rank_constancy_and_trichotomy
 
 theorem curvatureOperatorImageAt_finrank_le_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric s) x
-        ⟨metricRm04At (S.family.metric s) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x⟩) ≤
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric s) x
+        ⟨metricRm04At (S.metric s) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric s) x⟩) ≤
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩) := by
   have hreg' : Set.Icc 0 (t - s) ⊆ (D.timeShift s).regular := by
     intro r hr
     exact hreg ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have hR' : ∀ r ∈ Set.Icc 0 (t - s), ∀ x,
-      (⟨metricRm04At ((S.timeShift s).family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift s).family.metric r) x⟩ :
+      (⟨metricRm04At ((S.timeShift s).metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift s).metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
     exact hR (r + s) ⟨by linarith [hr.1], by linarith [hr.2]⟩ x
   let q (r : ℝ) (x : M) := Module.finrank ℝ
-    (curvatureOperatorImageAt (S.family.metric r) x
-      ⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩)
+    (curvatureOperatorImageAt (S.metric r) x
+      ⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩)
   intro x y
   have h : q (0 + s) x ≤ q (t - s + s) y :=
     intrinsic_curvature_rank_spreading (S.timeShift s) (isSolutionOn_timeShift hS s)
@@ -231,32 +231,32 @@ theorem curvatureOperatorImageAt_finrank_le_at_later_time
 
 private theorem curvature_rank_constancy_and_trichotomy_on_interval
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     (∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) =
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩)) ∧
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) =
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩)) ∧
     (∀ x,
-      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
       q = 0 ∨ q = 1 ∨ q = 3) := by
   have hreg' : Set.Icc 0 (t - s) ⊆ (D.timeShift s).regular := by
     intro r hr
     exact hreg ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have hR' : ∀ r ∈ Set.Icc 0 (t - s), ∀ x,
-      (⟨metricRm04At ((S.timeShift s).family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift s).family.metric r) x⟩ :
+      (⟨metricRm04At ((S.timeShift s).metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift s).metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -264,9 +264,9 @@ private theorem curvature_rank_constancy_and_trichotomy_on_interval
   have h := intrinsic_curvature_rank_constancy_and_trichotomy (S.timeShift s)
     (isSolutionOn_timeShift hS s) hdim (sub_pos.mpr hst) hreg' hR'
   let q (r : ℝ) (x : M) := Module.finrank ℝ
-    (curvatureOperatorImageAt (S.family.metric r) x
-      ⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩)
+    (curvatureOperatorImageAt (S.metric r) x
+      ⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩)
   constructor
   · have heq : ∀ x y, q (t - s + s) x = q (t - s + s) y :=
       h.1 (t - s) ⟨sub_pos.mpr hst, le_rfl⟩
@@ -277,57 +277,57 @@ private theorem curvature_rank_constancy_and_trichotomy_on_interval
 
 theorem curvatureOperatorImageAt_finrank_eq_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) =
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) =
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩) := by
   exact (curvature_rank_constancy_and_trichotomy_on_interval S hS hdim hst hreg hR).1
 
 theorem curvatureOperatorImageAt_finrank_trichotomy_at_later_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {s t : ℝ} (hst : s < t) (hreg : Set.Icc s t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc s t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ x,
-      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
       q = 0 ∨ q = 1 ∨ q = 3 := by
   exact (curvature_rank_constancy_and_trichotomy_on_interval S hS hdim hst hreg hR).2
 
 theorem curvatureOperatorImageAt_finrank_eq_at_positive_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ t ∈ Set.Ioc 0 T, ∀ x y,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) =
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        ⟨metricRm04At (S.family.metric t) y,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) =
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        ⟨metricRm04At (S.metric t) y,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩) := by
   intro t ht x y
   apply curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim ht.1
     (fun _ hr => hreg ⟨hr.1, hr.2.trans ht.2⟩)
@@ -335,18 +335,18 @@ theorem curvatureOperatorImageAt_finrank_eq_at_positive_time
 
 theorem curvatureOperatorImageAt_finrank_trichotomy_at_positive_time
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {T : ℝ} (hreg : Set.Icc 0 T ⊆ D.regular)
     (hR : ∀ t ∈ Set.Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∀ t ∈ Set.Ioc 0 T, ∀ x,
-      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+      let q := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
       q = 0 ∨ q = 1 ∨ q = 3 := by
   intro t ht x
   apply curvatureOperatorImageAt_finrank_trichotomy_at_later_time S hS hdim ht.1

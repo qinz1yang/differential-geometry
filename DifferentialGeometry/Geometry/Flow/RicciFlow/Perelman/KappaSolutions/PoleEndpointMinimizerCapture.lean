@@ -52,7 +52,7 @@ private theorem metric_inner_at_later_time_le_of_ancient
     (G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
     {kappa : ℝ} (hG : IsAncientKappaSolution kappa G)
     {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0) (x : G.M) (v : TangentSpace I x) :
-    (G.S.base.metric t).inner x v v ≤ (G.S.base.metric s).inner x v v := by
+    (G.S.metric t).inner x v v ≤ (G.S.metric s).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 G.M := IsManifold.of_le (n := ∞) (by decide)
   have hRic : ∀ r ∈ Ioo s t, ∀ y : G.M, ∀ w : TangentSpace I y,
@@ -60,7 +60,7 @@ private theorem metric_inner_at_later_time_le_of_ancient
     intro r hr y w
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (G.S.base.metric r) y).mpr
+      (I := I) (G.S.metric r) y).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hG.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
@@ -83,13 +83,13 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
       redLength ((U).term (phi (co.φ k))).S 0 p
         (Phi.map (co.φ k) y) tau ≤ A)
     (hdist : ∀ᶠ k in atTop, ∀ y ∈ J,
-      riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
+      riemannianEDistOf (((Y).term (phi (co.φ k))).S.metric 0)
         (q (phi (co.φ k))) (Phi.map (co.φ k) y) ≤ ENNReal.ofReal D) :
     ∃ K : Set P.M, IsCompact K ∧ J ⊆ K ∧
       ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J,
         ∀ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-        IsLRegularizedGeodesicOn ((U).term (phi (co.φ k))).S 0 alpha
+        IsLRegularizedGeodesicOn ((U).term (phi (co.φ k))).S (U).D 0 alpha
           (Ioc 0 (Real.sqrt tau)) →
         alpha 0 = p →
         alpha (Real.sqrt tau) = Phi.map (co.φ k) y →
@@ -102,8 +102,8 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy⟩
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy⟩
   let L : ℝ := Real.sqrt T * Real.sqrt (2 * Real.exp (24 * A) * A)
   have hL : 0 ≤ L := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨C, _, hreference⟩ :=
@@ -128,7 +128,7 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
   have hcost' : redLength G.S 0
       (alpha 0) (alpha (Real.sqrt tau)) tau ≤ A := by
     simpa only [hstart, hend] using hcostk tau htau y hy
-  have hdist' : riemannianEDistOf (((Y).term i).S.base.metric 0)
+  have hdist' : riemannianEDistOf (((Y).term i).S.metric 0)
       (q i) (alpha (Real.sqrt tau)) ≤ ENNReal.ofReal D := by
     simpa only [i, hend] using hdistk y hy
   rintro z ⟨s, hs, rfl⟩
@@ -138,10 +138,10 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
     G hG alpha halpha
     (alpha 0) htaupos hsHalf
     (fun r hr ↦ hgeo r ⟨hr.1, hr.2.le⟩) haction' hcost'
-  have htail0 : riemannianEDistOf (((Y).term i).S.base.metric 0)
+  have htail0 : riemannianEDistOf (((Y).term i).S.metric 0)
       (alpha s) (alpha (Real.sqrt tau)) ≤ ENNReal.ofReal L := by
     calc
-      _ ≤ riemannianEDistOf (G.S.base.metric (-tau))
+      _ ≤ riemannianEDistOf (G.S.metric (-tau))
           (alpha s) (alpha (Real.sqrt tau)) := by
           rw [poleEndpointRescaledFlowSeq_metric_eq_shift, zero_sub]
           exact edistOf_mono _ _
@@ -152,18 +152,18 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
       _ ≤ ENNReal.ofReal L := ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt htau.2) (Real.sqrt_nonneg _))
   have hball : alpha s ∈ riemannianClosedBallOf
-      (((Y).term i).S.base.metric 0) (q i)
+      (((Y).term i).S.metric 0) (q i)
       (D + L) := by
     change riemannianEDistOf _ _ _ ≤ _
     calc
-      _ ≤ riemannianEDistOf (((Y).term i).S.base.metric 0)
+      _ ≤ riemannianEDistOf (((Y).term i).S.metric 0)
           (q i) (alpha (Real.sqrt tau)) +
-          riemannianEDistOf (((Y).term i).S.base.metric 0)
+          riemannianEDistOf (((Y).term i).S.metric 0)
             (alpha (Real.sqrt tau)) (alpha s) := riemannianEDistOf_triangle _ _ _ _
       _ ≤ ENNReal.ofReal D + ENNReal.ofReal L := by
         apply add_le_add hdist'
         exact (riemannianEDistOf_comm
-          (((Y).term i).S.base.metric 0)
+          (((Y).term i).S.metric 0)
           (alpha (Real.sqrt tau)) (alpha s)).trans_le htail0
       _ = ENNReal.ofReal (D + L) := (ENNReal.ofReal_add hD hL).symm
   obtain ⟨htarget, hinverse⟩ := (hcapture k hk).1 (alpha s) hball
@@ -190,7 +190,7 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
       ∀ᶠ k in atTop, ∀ tau ∈ Icc δ T, ∀ y ∈ J,
         ∀ alpha : ℝ → F.M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
-        IsLRegularizedGeodesicOn ((U).term (phi (co.φ k))).S 0 alpha
+        IsLRegularizedGeodesicOn ((U).term (phi (co.φ k))).S (U).D 0 alpha
           (Ioc 0 (Real.sqrt tau)) →
         alpha 0 = p →
         alpha (Real.sqrt tau) = Phi.map (co.φ k) y →
@@ -203,8 +203,8 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
     exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy⟩
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy⟩
   let coW := HalfLineMetricConvergenceData.atWindow Phi co 1
   have hcarrier : Icc (-((1 : ℕ) : ℝ)) 0 ⊆ (Y).D.carrier := by
     intro t ht
@@ -214,7 +214,7 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_of_basepoint_boun
     FlowMetricConvergenceData.exists_eventually_edist_map_le_on_compact
       Phi R hR bf hsrc coW hG hJ
   have hdistEv : ∀ᶠ k in atTop, ∀ y ∈ J,
-      riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
+      riemannianEDistOf (((Y).term (phi (co.φ k))).S.metric 0)
         (q (phi (co.φ k))) (Phi.map (co.φ k) y) ≤ ENNReal.ofReal D := by
     filter_upwards [eventually_ge_atTop N] with k hk
     exact hdist k hk 0 (by norm_num)

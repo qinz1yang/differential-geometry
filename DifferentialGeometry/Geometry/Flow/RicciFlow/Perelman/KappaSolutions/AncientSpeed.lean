@@ -23,7 +23,7 @@ theorem lRegularizedSpeedSq_le_six_action_div_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {b : ℝ} (hb : 0 < b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
     lRegularizedSpeedSq F.S 0 alpha b ≤
       6 * lRegularizedAction F.S 0 alpha 0 b / b := by
   have henergy := lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa F hF alpha halpha hb.le hgeo

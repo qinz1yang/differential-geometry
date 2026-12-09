@@ -192,7 +192,7 @@ theorem eventually_event_slab_ball_subset_seed_ball_of_fresh :
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
             t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
             (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
             ∀ (hav : aSeed k ≤ τ) (hvt : τ ≤ Tn k),
@@ -379,7 +379,7 @@ theorem local_kappa_of_fresh_traced_region :
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
               t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
               (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
               ∀ (b : ℝ), 0 < b → b ≤ ρ k →

@@ -323,7 +323,7 @@ theorem frequently_whole (Γ : ClosedBirthConstants) {E : Topology.MetricCutCapE
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
+    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, W.capTubeHasNeckChart (p6FineEta Γ.epsilon) →
         W.domain.carrier = connectedComponent p := by
   obtain ⟨D⟩ := hfoot
@@ -342,7 +342,7 @@ theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : Topology.MetricCutC
       W.capTubeHasNeckChart Γ.epsilon) :
     ∃ D : E.BufferedFootprintData p q Γ.epsilon (fineFirstComparisonConstant.{u} Γ) (fineSecondComparisonConstant.{u} Γ)
       (p6M.{u} Γ) (p6kk Γ),
-    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
+    ∃ᶠ n in atTop, ∀ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (D.v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, ¬ ∃ nn, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nn := by
   obtain ⟨D⟩ := hfoot
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
@@ -361,7 +361,7 @@ theorem frequently_not_wholeComponent (Γ : ClosedBirthConstants)
     (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
       W.capTubeHasNeckChart Γ.epsilon) :
-    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
+    ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p,
       (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
   have h13 := chain13_round.{u} Γ hC₁ hC₂
@@ -374,7 +374,7 @@ theorem wholeComponent_positive (Γ : ClosedBirthConstants)
     (hvt : Tendsto v atTop (𝓝 s)) (hQ : 0 < metricScalarAt E.outputMetric q) {C₁ C₂ : ℝ}
     (h1 : 1 ≤ C₁) (h2 : 1 ≤ C₂) (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon)
     (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon)
-    (hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
+    (hfine : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (E.incoming.flow.metric (v n))
       (p6FineEta Γ.epsilon) C₁ C₂ p, ∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) :
     ∃ W : Geometry.Neck.SpatialCanonicalWitness E.outputMetric Γ.epsilon
       (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,

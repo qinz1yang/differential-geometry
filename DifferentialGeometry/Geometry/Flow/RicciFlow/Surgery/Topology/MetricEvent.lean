@@ -35,16 +35,17 @@ def metricSmoothUpTo (M : ClosedOrientedManifold.{u} 3)
 
 structure IncomingSlab (M : ClosedOrientedManifold.{u} 3) (a s : ℝ) where
   lt : a < s
-  flow : SolutionOn (I := 𝓡 3) (M := M.Carrier) (RealTimeInterval.closedOpen a s lt)
-  equation : IsSolutionOn flow
-  smoothUpTo : metricSmoothUpTo M flow.base.metric (Ico a s)
+  flow : SolutionFamily (I := 𝓡 3) (M := M.Carrier)
+  equation : IsSolutionOn flow (RealTimeInterval.closedOpen a s lt)
+  smoothUpTo : metricSmoothUpTo M flow.metric (Ico a s)
+
 
 namespace IncomingSlab
 
 variable {M : ClosedOrientedManifold.{u} 3} {a s : ℝ} (G : IncomingSlab M a s)
 
 def riemannNorm (t : ℝ) (x : M.Carrier) : ℝ :=
-  Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+  Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x))
 
 def terminalRegularRegion : Set M.Carrier :=
   {x | ∃ U : Set M.Carrier, IsOpen U ∧ x ∈ U ∧
@@ -70,7 +71,7 @@ def terminalMetricConverges
   ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K,
       DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) gbar gbar x < ε
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) gbar gbar x < ε
 
 structure TerminalLimitMetric where
   metric : SmoothRiemannianMetric (𝓡 3) G.terminalRegularOpen

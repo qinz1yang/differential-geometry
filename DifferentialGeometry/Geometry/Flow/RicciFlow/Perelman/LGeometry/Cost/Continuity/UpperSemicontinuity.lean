@@ -24,12 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem upperSemicontinuous_lCost_of_complete_bounded_curvature
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (K T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K) :
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K) :
     UpperSemicontinuous (fun y : M ↦ lCost S T x y tau) := by
   apply UpperSemicontinuous.of_forall_exists_upper_support
   intro y

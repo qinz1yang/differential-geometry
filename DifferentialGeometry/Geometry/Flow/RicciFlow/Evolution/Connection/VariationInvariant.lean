@@ -33,23 +33,21 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M] [T2Space M]
 
 def nablaRicci
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : Real) (y : M) :
+    (S : SolutionFamily (I := I) (M := M)) (s : Real) (y : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y :=
-  metricNablaRic (I := I) (M := M) (S.base.metric s) y
+  metricNablaRic (I := I) (M := M) (S.metric s) y
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRicTraceAt_nablaRicci
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : Real)
+    (S : SolutionFamily (I := I) (M := M)) (s : Real)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {y : M} (basis : Module.Basis Idx Real (TangentSpace I y))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) (S.base.metric s) y basis gInv) :
+    (hinv : MetricInverseInBasis (I := I) (M := M) (S.metric s) y basis gInv) :
     NablaRicTraceAt (I := I) basis gInv
       (nablaKRm04Field (I := I) S s 1 y) (nablaRicci (I := I) S s y) := by
   have h := levi_civita_covariant_ricci_eq_riemann_trace (I := I) (M := M)
-    (S.base.metric s) basis gInv hinv
+    (S.metric s) basis gInv hinv
   intro A B C
   exact h A B C
 
@@ -145,28 +143,27 @@ private theorem normSq0S_le_of_nablaRicTraceAt
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRicciNormBoundOn_nablaRicci
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) :
     NablaRicciNormBoundOn (I := I) S T
       (Real.sqrt ((Module.finrank Real E : Real) ^ 5)) (nablaRicci (I := I) S) := by
   classical
   intro s _ y
-  obtain ⟨b, hON⟩ := exists_metricOrthonormalBasis (I := I) (S.base.metric s) y
-  have hinv := metricInverseInBasis_identity_of_orthonormal (I := I) (S.base.metric s) b hON
+  obtain ⟨b, hON⟩ := exists_metricOrthonormalBasis (I := I) (S.metric s) y
+  have hinv := metricInverseInBasis_identity_of_orthonormal (I := I) (S.metric s) b hON
   have htrace := nablaRicTraceAt_nablaRicci (I := I) S s b
     (identityInvMetric
       (Idx := Fin (Module.finrank Real (TangentSpace I y)))) hinv
-  have hbound := normSq0S_le_of_nablaRicTraceAt (I := I) (S.base.metric s) b hinv
+  have hbound := normSq0S_le_of_nablaRicTraceAt (I := I) (S.metric s) b hinv
     (nablaKRm04Field (I := I) S s 1 y) (nablaRicci (I := I) S s y) htrace
   have hcard : (Fintype.card (Fin (Module.finrank Real (TangentSpace I y))) : Real) =
       (Module.finrank Real E : Real) := by
     rw [Fintype.card_fin]
     rfl
   rw [hcard] at hbound
-  have hfinal : normSq0S (I := I) (S.base.metric s) y 3 (nablaRicci (I := I) S s y) ≤
+  have hfinal : normSq0S (I := I) (S.metric s) y 3 (nablaRicci (I := I) S s y) ≤
       (Module.finrank Real E : Real) ^ 5 *
         nablaKRm04NormSqIntrinsic (I := I) S 1 s y := hbound
-  calc Real.sqrt (normSq0S (I := I) (S.base.metric s) y 3 (nablaRicci (I := I) S s y))
+  calc Real.sqrt (normSq0S (I := I) (S.metric s) y 3 (nablaRicci (I := I) S s y))
       ≤ Real.sqrt ((Module.finrank Real E : Real) ^ 5 *
           nablaKRm04NormSqIntrinsic (I := I) S 1 s y) := Real.sqrt_le_sqrt hfinal
     _ = Real.sqrt ((Module.finrank Real E : Real) ^ 5) *
@@ -208,46 +205,42 @@ omit [IsManifold I 1 M] in
         + NRy (vec3 (I := I) v u w) := rfl
 
 def connectionVariationSpeed
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : Real) (y : M)
+    (S : SolutionFamily (I := I) (M := M)) (s : Real) (y : M)
     (u w : TangentSpace I y) : TangentSpace I y :=
-  metricSharp (I := I) (S.base.metric s) y
+  metricSharp (I := I) (S.metric s) y
     (koszulRicciCovector (I := I) (nablaRicci (I := I) S s y) u w)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connectionVariationKoszulOn_connectionVariationSpeed
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) :
     ConnectionVariationKoszulOn (I := I) S T
       (connectionVariationSpeed (I := I) S) (nablaRicci (I := I) S) := by
   intro s _ y u w v
-  exact inner_metricSharp (I := I) (S.base.metric s) y
+  exact inner_metricSharp (I := I) (S.metric s) y
     (koszulRicciCovector (I := I) (nablaRicci (I := I) S s y) u w) v
 
 def ConnectionDifferenceTimeDerivativeOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y) :
     Prop :=
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ x : M, ∀ u w v : TangentSpace I x,
     HasDerivWithinAt
-      (fun r : Real => (S.base.metric 0).inner x
+      (fun r : Real => (S.metric 0).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (I := I) (S.base.metric r))
-          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-      ((S.base.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s
+          (leviCivitaConnection (I := I) (S.metric r))
+          (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+      ((S.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in
 private theorem connectionDifference_metric_zero_self
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (x : M) (u w : TangentSpace I x) :
+    (S : SolutionFamily (I := I) (M := M)) (x : M) (u w : TangentSpace I x) :
     CovariantDerivative.difference
-        (leviCivitaConnection (I := I) (S.base.metric 0))
-        (leviCivitaConnection (I := I) (S.base.metric 0)) x u w = 0 := by
+        (leviCivitaConnection (I := I) (S.metric 0))
+        (leviCivitaConnection (I := I) (S.metric 0)) x u w = 0 := by
   have h := congrFun
     (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
-      (I := I) (S.base.metric 0)) x
+      (I := I) (S.metric 0)) x
   have h2 := congrArg
     (fun A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x =>
       A u w) h
@@ -256,12 +249,11 @@ private theorem connectionDifference_metric_zero_self
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in
 theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) {T : Real}
+    (S : SolutionFamily (I := I) (M := M)) {T : Real}
     {Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y}
     (hderiv : ConnectionDifferenceTimeDerivativeOn (I := I) S T Z)
     (hcont : ∀ x : M, ∀ u w v : TangentSpace I x,
-      ContinuousOn (fun s : Real => (S.base.metric 0).inner x (Z s x u w) v)
+      ContinuousOn (fun s : Real => (S.metric 0).inner x (Z s x u w) v)
         (Set.Icc (0 : Real) T)) :
     ConnectionDifferenceTimeIntegralOn (I := I) S T Z := by
   intro t ht x u w v
@@ -269,7 +261,7 @@ theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
   have hsub : Set.Icc (0 : Real) t ⊆ Set.Icc (0 : Real) T :=
     Set.Icc_subset_Icc le_rfl htT
   have hint : IntervalIntegrable
-      (fun s : Real => (S.base.metric 0).inner x (Z s x u w) v)
+      (fun s : Real => (S.metric 0).inner x (Z s x u w) v)
       MeasureTheory.volume 0 t := by
     refine ContinuousOn.intervalIntegrable ?_
     rw [Set.uIcc_of_le ht0.le]
@@ -277,27 +269,27 @@ theorem connectionDifferenceTimeIntegralOn_of_hasDerivWithinAt
   refine ⟨hint, ?_⟩
   have hpair : ∀ s ∈ Set.Icc (0 : Real) T,
       HasDerivWithinAt
-        (fun r : Real => (S.base.metric 0).inner x
+        (fun r : Real => (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric r))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-        ((S.base.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s :=
+            (leviCivitaConnection (I := I) (S.metric r))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+        ((S.metric 0).inner x (Z s x u w) v) (Set.Icc (0 : Real) T) s :=
     fun s hs => hderiv s hs x u w v
   have hcontF : ContinuousOn
-      (fun r : Real => (S.base.metric 0).inner x
+      (fun r : Real => (S.metric 0).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (I := I) (S.base.metric r))
-          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.metric r))
+          (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
       (Set.Icc (0 : Real) t) := by
     intro s hs
     exact ((hpair s (hsub hs)).continuousWithinAt).mono hsub
   have hright : ∀ s ∈ Set.Ioo (0 : Real) t,
       HasDerivWithinAt
-        (fun r : Real => (S.base.metric 0).inner x
+        (fun r : Real => (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric r))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-        ((S.base.metric 0).inner x (Z s x u w) v) (Set.Ioi s) s := by
+            (leviCivitaConnection (I := I) (S.metric r))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+        ((S.metric 0).inner x (Z s x u w) v) (Set.Ioi s) s := by
     intro s hs
     have hsT : s < T := lt_of_lt_of_le hs.2 htT
     have hnhds : Set.Icc (0 : Real) T ∈ nhds s := Icc_mem_nhds hs.1 hsT

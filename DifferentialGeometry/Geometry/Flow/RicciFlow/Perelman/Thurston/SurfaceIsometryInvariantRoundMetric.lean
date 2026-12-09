@@ -33,30 +33,30 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem a5_decay_of_iii [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)
-    (hmax : isMaximalAtTerminalTime (I := I) hTm S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
+    (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm)
     (hiii : ∀ (f : ℝ → C^∞⟮I, M; ℝ⟯)
       (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 Tm ×ˢ univ))
       (_ : ∀ t ∈ Ioo 0 Tm, ∀ x,
-        ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+        ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
       (a : ℝ → ℝ) (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, HasDerivAt (fun s => f s x)
         (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
       (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2)
-      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+      (_ : ∀ t ∈ Ioo 0 Tm, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
       (t₀ C₀ c : ℝ) (_ : t₀ ∈ Ioo 0 Tm) (_ : 0 < c)
       (_ : ∀ t ∈ Ico t₀ Tm, ∀ x,
-        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x) ≤
+        (flowExtinctionTime S - t) ^ 2 * normSq0S (S.metric t) x 2 (Mf t x) ≤
           C₀ * (flowExtinctionTime S - t) ^ c)
       (_ : ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x,
-        normSq0S (S.family.metric t) x (4 + q)
-            (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) ≤
+        normSq0S (S.metric t) x (4 + q)
+            (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) ≤
           B * (flowExtinctionTime S - t) ^ (-(2 + q : ℝ))),
       ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
         (flowExtinctionTime S - t) ^ (2 + q) *
-            normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+            normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
           C * (flowExtinctionTime S - t) ^ γ) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ :=
@@ -94,9 +94,9 @@ theorem surfaceFlow_scalar_curvature_rate {E : Type*} [NormedAddCommGroup E] [In
     [I.Boundaryless] {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)
-    (hmax : isMaximalAtTerminalTime (I := I) hTm S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hscal : ∀ x, 0 < S.scalar 0 x)
+    (hmax : isMaximalAtTerminalTime (I := I) S 0 Tm) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ :=
   a5_decay_of_iii hdim hTm S hS hscal hmax

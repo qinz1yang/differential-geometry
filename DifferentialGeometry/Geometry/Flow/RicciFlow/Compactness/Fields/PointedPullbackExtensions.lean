@@ -59,7 +59,7 @@ theorem pointed_srcMetric_inner_eq_pullback
     (i : ℕ) (t : ℝ) (x : P.M) (hx : x ∈ Phi.source i)
     (v w : TangentSpace I x) :
     (sourceMetric Phi i t).inner ⟨x, hx⟩ v w =
-      ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+      ((X.term (phi i)).S.metric t).inner (Phi.map i x)
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   let : TopologicalSpace (SourceDomain Phi i) := sourceDomTop Phi i
   let : ChartedSpace H (SourceDomain Phi i) := sourceDomCharted Phi i
@@ -87,7 +87,7 @@ theorem pointed_srcMetric_inner_eq_pullback
     exact hcomp.trans (congrArg (mfderiv I I (Phi.map i) x) hincl)
   rw [hmetric]
   exact (d.pullback_inner t ⟨x, hx⟩ v w).trans
-    (congrArg₂ (fun v' w' => ((X.term (phi i)).S.base.metric t).inner
+    (congrArg₂ (fun v' w' => ((X.term (phi i)).S.metric t).inner
       (Phi.map i x) v' w') (hderiv v) (hderiv w))
 
 theorem exists_pointed_pullback_metric_extensions
@@ -99,7 +99,7 @@ theorem exists_pointed_pullback_metric_extensions
         ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
           ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
             (G i t).inner x v w =
-              ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+              ((X.term (phi i)).S.metric t).inner (Phi.map i x)
                 (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   classical
   have hsrc : SourceIsSigmaCompact Phi := fun i =>
@@ -158,7 +158,7 @@ theorem eventually_gSeqExt_eq_pullback
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
           (gSeqExt Phi R bf hsrc i t).inner x v w =
-            ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+            ((X.term (phi i)).S.metric t).inner (Phi.map i x)
               (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   intro K hK
   obtain ⟨N, hN⟩ := bf.grow_cover K hK

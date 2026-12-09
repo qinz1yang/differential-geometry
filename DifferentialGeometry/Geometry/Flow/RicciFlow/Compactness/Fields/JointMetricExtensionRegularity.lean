@@ -39,7 +39,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
           sourceDomCharted (I := I) Φ k
       letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
           sourceDomSmooth (I := I) Φ k
-      SolutionOn (I := I) (M := SourceDomain (I := I) Φ k) D)
+      SolutionFamily (I := I) (M := SourceDomain (I := I) Φ k))
     (hS : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
@@ -50,7 +50,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
           sourceDomSmooth (I := I) Φ k
       letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
     (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
           sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
@@ -64,7 +64,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
         (sourceMetric (I := I) Φ k t).inner x v w =
-          (S.family.metric t).inner x v w)
+          (S.metric t).inner x v w)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E)) (q : Real × E)
     (hqt : q.1 ∈ D.regular)
     (hqtarget : letI : TopologicalSpace P.M := P.topology
@@ -175,7 +175,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     hS (D.regular_isOpen.mem_nhds hqt) V
   have hlocalMD := hsrcSmooth.comp q hmap
   let G : Real × E → Real := fun p =>
-    (S.family.metric p.1).inner (core p.2)
+    (S.metric p.1).inner (core p.2)
       (V 0 (core p.2)) (V 1 (core p.2))
   have hlocalMD' : ContMDiffAt (𝓘(Real, Real).prod 𝓘(Real, E))
       𝓘(Real, Real) (∞ : WithTop ℕ∞) G q := by

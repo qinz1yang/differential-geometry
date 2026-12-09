@@ -156,7 +156,7 @@ theorem strong_necks_full_uniform_of_youngWindowDeep (Deep : RecordHyp.{u})
   have hG2 : (Cgrad : ℝ) ≤ max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have key : ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (G : (H.stage k).IncomingSlab (H.time k) s),
-      G.flow.base.metric (H.time k) = H.initialMetric k →
+      G.flow.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
       H.StronglyCanonicalWhereFull k G ε ε Cx Cx qh

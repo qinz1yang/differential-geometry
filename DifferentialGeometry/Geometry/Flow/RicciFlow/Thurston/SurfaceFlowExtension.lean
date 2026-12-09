@@ -25,9 +25,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
 
 theorem circleProductFlow_extendsPastEndpoint (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    (hTm : 0 < Tm) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
-    extendsPastTerminalTime (I := circleProductModel I hdim) hTm (circleProductFlow hdim S) := by
+    (hTm : 0 < Tm) (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
+    extendsPastTerminalTime (I := circleProductModel I hdim) (circleProductFlow hdim S) 0 Tm := by
   obtain ⟨K, hK⟩ := hbound
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   refine extends_of_rmBounded (by simp) (isSolutionOn_circleProductFlow hdim S hS)
@@ -38,10 +38,10 @@ theorem circleProductFlow_extendsPastEndpoint (hdim : Module.finrank ℝ E = 2) 
   exact pow_le_pow_left₀ (abs_nonneg _) h 2
 
 theorem surfaceFlow_exists_smooth_endpoint_family (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
-    (hTm : 0 < Tm) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
+    (hTm : 0 < Tm) (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ k : ℝ → SmoothRiemannianMetric I M,
-      (∀ t ∈ Ico 0 Tm, k t = S.family.metric t) ∧
+      (∀ t ∈ Ico 0 Tm, k t = S.metric t) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
         (fun p : ℝ × M => (⟨p.2, (k p.1).inner p.2⟩ :
           TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -49,8 +49,8 @@ theorem surfaceFlow_exists_smooth_endpoint_family (hdim : Module.finrank ℝ E =
         (Ioo 0 (Tm + ε) ×ˢ (univ : Set M)) := by
   obtain ⟨ε, hε, hwide, Shat, hShat, hagree⟩ :=
     circleProductFlow_extendsPastEndpoint hdim hTm S hS hbound
-  refine ⟨ε, hε, fun t => sliceMetric hdim 0 (Shat.family.metric t), fun t ht => ?_, ?_⟩
-  · change sliceMetric hdim 0 (Shat.family.metric t) = S.family.metric t
+  refine ⟨ε, hε, fun t => sliceMetric hdim 0 (Shat.metric t), fun t ht => ?_, ?_⟩
+  · change sliceMetric hdim 0 (Shat.metric t) = S.metric t
     rw [← (hagree t ht).1]
     exact sliceMetric_circleProductFlow hdim 0 S t
   · exact (metricFamilySmoothOn_sliceMetric hdim 0 hShat.smoothMetric).metricCLMSection_contMDiffOn
@@ -58,9 +58,9 @@ theorem surfaceFlow_exists_smooth_endpoint_family (hdim : Module.finrank ℝ E =
 
 theorem surfaceFlow_extendsPastEndpoint_of_scalar_bounded (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
     (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
-    extendsPastTerminalTime (I := I) hTm S := by
+    extendsPastTerminalTime (I := I) S 0 Tm := by
   obtain ⟨ε, hε, k, hk, hksmooth⟩ := surfaceFlow_exists_smooth_endpoint_family hdim hTm S hS hbound
   exact DifferentialGeometry.RicciFlow.extendsPastEndpoint_of_smooth_endpoint_family
     hTm S hS hε k hk hksmooth

@@ -31,12 +31,12 @@ abbrev normalizedTerminalCurvatureRescale
     (orientation : ∀ i, TangentOrientationSection (X.term i).M)
     (hcomplete : ∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t))
     (hsource : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C)
-    (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+    (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
       (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-      2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t)
+      2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t)
     (x : ∀ i, (X.term i).M) (hQ : ∀ i, 1 ≤ (X.term i).S.scalar 0 (x i))
     (hbuffer : ∀ i, modelDepth eps ≤ (X.term i).S.scalar 0 (x i) * depth i)
     (hdepthlim : Tendsto (fun i => (X.term i).S.scalar 0 (x i) * depth i) atTop atTop)
@@ -72,18 +72,18 @@ abbrev normalizedTerminalCurvatureRescale
   connected i := hconnected i
   orientation i := orientation i
   complete i s hs := by
-    have hc : RiemannianMetricComplete ((X.term i).S.base.metric
+    have hc : RiemannianMetricComplete ((X.term i).S.metric
         (parabolicTime 0 ((X.term i).S.scalar 0 (x i)) s)) := ⟨hcomplete i _ hs⟩
     exact (hc.of_lower (lt_of_lt_of_le zero_lt_one (hQ i)) (fun _ _ => le_rfl)).complete
   source_bound i := by
     obtain ⟨C, hC⟩ := hsource i
     refine ⟨((X.term i).S.scalar 0 (x i))⁻¹ ^ 2 * C, fun s hs y => ?_⟩
     exact (parabolicRmNormSq (X.term i).S 0 ((X.term i).S.scalar 0 (x i))
-      (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i) s y).le.trans
+      (lt_of_lt_of_le zero_lt_one (hQ i)) s y).le.trans
       (mul_le_mul_of_nonneg_left (hC _ hs y) (sq_nonneg _))
   base_one i := by
     change (parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i))
-      (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i)).scalar 0 (x i) = 1
+      (lt_of_lt_of_le zero_lt_one (hQ i))).scalar 0 (x i) = 1
     simp only [parabolicSolution_scalar, parabolicTime_zero,
       inv_mul_cancel₀ (ne_of_gt (lt_of_lt_of_le zero_lt_one (hQ i)))]
   noncollapse i := by
@@ -94,7 +94,7 @@ abbrev normalizedTerminalCurvatureRescale
   pinching i := by
     rw [← DifferentialGeometry.Analysis.rescalePinchingFunction_comp]
     exact phiAlmostNonnegative_paraSolution (X.term i).S
-      (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i) (hpinching i)
+      (lt_of_lt_of_le zero_lt_one (hQ i)) (hpinching i)
   higher_good i s hs y hy := by
     have hp := lt_of_lt_of_le zero_lt_one (hQ i)
     apply (orientedWitness_paraSolution_iff (X.term i).S (orientation i)
@@ -105,7 +105,7 @@ abbrev normalizedTerminalCurvatureRescale
       rw [le_div_iff₀ hp, div_le_iff₀ hp]
       constructor <;> nlinarith [hs.1, hs.2]
     · change 2 ≤ (parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i))
-        hp (hzero i)).scalar s y at hy
+        hp).scalar s y at hy
       simp only [parabolicSolution_scalar] at hy
       rw [← div_eq_inv_mul, le_div_iff₀ hp] at hy
       exact (by linarith [hQ i] : 2 ≤ 2 * (X.term i).S.scalar 0 (x i)).trans hy
@@ -121,12 +121,12 @@ theorem FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bou
     (orientation : ∀ i, TangentOrientationSection (X.term i).M)
     (hcomplete : ∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t))
     (hsource : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C)
-    (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S
+    (hnoncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale (X.term i).S (X.interval i)
       (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma))
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi))
     (hgood : ∀ i t, t ∈ Icc (-depth i) 0 → ∀ x,
-      2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (orientation i) eps kappa x t)
+      2 ≤ (X.term i).S.scalar t x → OrientedWitness (X.term i).S (X.interval i) (orientation i) eps kappa x t)
     (x : ∀ i, (X.term i).M)
     (hQ : Tendsto (fun i => (X.term i).S.scalar 0 (x i)) atTop atTop) :
     ∃ k : ℕ → ℕ, StrictMono k ∧

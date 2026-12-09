@@ -126,7 +126,7 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
   have hmaps (n : ℕ) : mapsR.partialDiffeomorph n = mapsB.partialDiffeomorph n :=
     congrFun (eq_of_heq hmapR) n
   have hmet (n : ℕ) : (raw.obj n).metric = ((Z.scaleMetric B hB).obj n).metric := by
-    change ((standardParabolicSequence B hB S time point htime).term n).S.base.metric 0 = _
+    change ((standardParabolicSequence B hB S time point htime).term n).S.metric 0 = _
     simp only [standardParabolicSequence_metric, zero_div, add_zero]
     rfl
   have hk := Real.sqrt_pos.mpr hB
@@ -335,7 +335,7 @@ theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤
     hPhi X (fun _ => B / 4) (fun _ => B) (B / 4) B hdepth hB
     (fun _ => le_rfl) (fun _ => le_rfl) ?_ ?_ hconnected orientation hcomplete hsource
     (fun i => by
-      change ParabolicallyKappaNoncollapsedBelowScale _
+      change ParabolicallyKappaNoncollapsedBelowScale _ _
         (modelNoncollapseFactor * standardModelKappa) _
       rw [modelNoncollapseFactor_mul_standardModelKappa]
       exact parabolicallyKappaNoncollapsedBelowScale_of_spatially (hnc i))

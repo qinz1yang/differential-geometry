@@ -29,7 +29,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
         ∀ A : ℝ, ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ m : ℕ, ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
-              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C m := by
+              curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C m := by
   obtain ⟨epsStar, c, C₀, hepsStar, hc, hC₀, hprop⟩ :=
     local_propagation_of_modelBound hmod
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -99,9 +99,9 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
     ⟨by linarith only [X.depth_pos i], le_rfl⟩
   obtain ⟨_, hbound⟩ := hcyl 0 hs y
   let U : Set (X.term i).M :=
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) y radius
+    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) y radius
   have hcurv : ∀ t ∈ Icc (-delta) 0, ∀ z ∈ U,
-      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) z ≤ K ^ 2 := by
+      curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) z ≤ K ^ 2 := by
     intro t ht z hz
     have htime : delta ≤ c / ell := div_le_div_of_nonneg_left hc.le hell hellB
     have hrad : radius ≤ c / Real.sqrt ell :=
@@ -116,7 +116,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
       dsimp only [K]
       exact mul_le_mul_of_nonneg_left (by linarith only [herror, hellB]) hC₀.le
     exact (Real.sqrt_le_iff.mp hsqrt).2
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0) :=
     ⟨X.complete i 0 hzero⟩
   have hcpt : IsCompact U := hcomplete.closedEBall_isCompact y radius
   have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
@@ -128,8 +128,8 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
     (show -delta ∈ Icc (-delta) (0 : ℝ) from ⟨le_rfl, by linarith only [hdelta]⟩)
     hQ (fun t ht z hz v => hquad.2 0 t ht z hz v)
   have hmetric : ∀ z ∈ U, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-      ((X.term i).S.base.metric 0).inner z v v ≤
-        L ^ 2 * ((X.term i).S.base.metric (-delta)).inner z v v := by
+      ((X.term i).S.metric 0).inner z v v ≤
+        L ^ 2 * ((X.term i).S.metric (-delta)).inner z v v := by
     intro z hz v
     have hh := (hEq 0 0 ⟨by linarith only [hdelta], le_rfl⟩).2 z hz v
     have heq : metricEquivalenceFactor 1 Q 0 (-delta) = L := by
@@ -144,7 +144,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
     dsimp only [r]
     exact div_lt_div_of_pos_left hradius hLpos (by linarith only [hLpos])
   obtain ⟨hball, hcapture⟩ := DifferentialGeometry.Geometry.Metric.closedBall_isCompact_subset_of_local_metric_lower
-    ((X.term i).S.base.metric 0) ((X.term i).S.base.metric (-delta)) y
+    ((X.term i).S.metric 0) ((X.term i).S.metric (-delta)) y
     hradius hLpos hrs hcpt hmetric
   have hRr : R / Real.sqrt K = r := by
     dsimp only [R]

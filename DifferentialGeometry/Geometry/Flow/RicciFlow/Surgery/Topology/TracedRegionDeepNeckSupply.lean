@@ -165,8 +165,7 @@ theorem exists_tolerance_subseq_neckAlternative_of_isTracedRegion_uniform :
   have haT' : -((T' + T) / 2) ≤ -T' := by linarith
   obtain ⟨Nf, topN, csN, smN, t2N, sigN, hN, Phi, connN, -, hprod, -, -⟩ :=
     exists_surface_product_on_closed_interval_of_line (I := ThreeModel) (M := P.M)
-      ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 hT0))
+      ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M))
       hG hdim ha0 (fun s hs => ⟨haT.trans_le hs.1, hs.2⟩) (fun s hs => ⟨haT.trans hs.1, hs.2⟩)
       (fun s hs x => hcone s ⟨haT.trans_le hs.1, hs.2⟩ x) (hcompl 0 hT0)
       ⟨Kb ^ 2, by positivity, fun s hs x => hbound s ⟨haT.trans_le hs.1, hs.2⟩ x⟩

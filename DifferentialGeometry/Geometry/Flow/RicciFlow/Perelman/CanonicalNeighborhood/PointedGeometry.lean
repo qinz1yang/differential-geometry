@@ -29,10 +29,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {X : FlowSequence.{u}} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps (X.atTime 0) P f}
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)}
 
 theorem ConvergesOn.eventually_mem_carrier
-    (hconv : ConvergesOn F S) {t : ℝ} (ht : t ∈ D.carrier) :
+    (hconv : ConvergesOn F S D) {t : ℝ} (ht : t ∈ D.carrier) :
     ∀ᶠ i in atTop, t ∈ (X.interval (f i)).carrier := by
   have hsub : Icc t t ⊆ D.carrier := by
     intro s hs
@@ -42,14 +42,14 @@ theorem ConvergesOn.eventually_mem_carrier
     fun _ hi => hi.1 ⟨le_rfl, le_rfl⟩
 
 theorem ConvergesOn.scalar_le_of_eventually_le
-    (hconv : ConvergesOn F S) (hf : StrictMono f) {B : ℝ}
+    (hconv : ConvergesOn F S D) (hf : StrictMono f) {B : ℝ}
     (hbound : ∀ᶠ i in atTop, ∀ t ∈ (X.interval i).carrier,
       ∀ x : (X.term i).M, (X.term i).S.scalar t x ≤ B)
     {t : ℝ} (ht : t ∈ D.carrier) (x : P.M) :
     S.scalar t x ≤ B := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
   apply DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_limit_le_of_eventually_le
-    (X.sliceMaps F S.base.metric t)
+    (X.sliceMaps F S.metric t)
     C hcanonical B _ x
   intro y
   filter_upwards [hf.tendsto_atTop.eventually hbound,
@@ -57,13 +57,13 @@ theorem ConvergesOn.scalar_le_of_eventually_le
   exact hi t hit _
 
 theorem ConvergesOn.secLower_zero_of_admissible_pinching
-    (hconv : ConvergesOn F S) (hf : StrictMono f)
+    (hconv : ConvergesOn F S D) (hf : StrictMono f)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi))
     {t : ℝ} (ht : t ∈ D.carrier) :
-    SecLower (S.base.metric t) 0 Set.univ := by
+    SecLower (S.metric t) 0 Set.univ := by
   obtain ⟨C, hcanonical⟩ := hconv.exists_canonical_metric_convergence ht
   have hpin : ∀ᶠ i in atTop, ∀ y : ((X.atTime t).obj (f i)).M,
       curvatureOperatorLowerBoundAt ((X.atTime t).obj (f i)).metric y
@@ -72,20 +72,20 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
           (metricScalarAt ((X.atTime t).obj (f i)).metric y)) := by
     filter_upwards [hconv.eventually_mem_carrier ht] with i hi
     intro y
-    have h : curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
-        ⟨(X.term (f i)).S.base.rm04 t y,
+    have h : curvatureOperatorLowerBoundAt ((X.term (f i)).S.metric t) y
+        ⟨(X.term (f i)).S.rm04 t y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := Topology.Manifold.ThreeSpaceModel) ((X.term (f i)).S.base.metric t) y⟩
+            (I := Topology.Manifold.ThreeSpaceModel) ((X.term (f i)).S.metric t) y⟩
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f i)) Phi ((X.term (f i)).S.scalar t y)) :=
       hpinching (f i) t hi y
-    have hval : (X.term (f i)).S.base.rm04 t y =
-        metricRm04At ((X.term (f i)).S.base.metric t) y := by
+    have hval : (X.term (f i)).S.rm04 t y =
+        metricRm04At ((X.term (f i)).S.metric t) y := by
       simp only [SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term (f i)).S.scalar t y =
-        metricScalarAt ((X.term (f i)).S.base.metric t) y := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar]
-    simp only [FlowSequence.atTime, PointedFlowData.atTime, SolutionOn.family_metric]
+        metricScalarAt ((X.term (f i)).S.metric t) y := by
+      simp only [SolutionFamily.scalar]
+    simp only [FlowSequence.atTime, PointedFlowData.atTime]
     intro n c v w
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
@@ -100,7 +100,7 @@ theorem ConvergesOn.secLower_zero_of_admissible_pinching
   simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hvec] using hmain x v w
 
 theorem ConvergesOn.scalar_nonneg_of_admissible_pinching
-    (hconv : ConvergesOn F S) (hf : StrictMono f)
+    (hconv : ConvergesOn F S D) (hf : StrictMono f)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
@@ -111,7 +111,7 @@ theorem ConvergesOn.scalar_nonneg_of_admissible_pinching
     (hconv.secLower_zero_of_admissible_pinching hf hPhi Q hQpos hQ hpinching ht) (mem_univ x)
 
 theorem ConvergesOn.rmNormSq_le_of_admissible_pinching_of_scalar_le
-    (hconv : ConvergesOn F S) (hf : StrictMono f)
+    (hconv : ConvergesOn F S D) (hf : StrictMono f)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQpos : ∀ i, 0 < Q i) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier

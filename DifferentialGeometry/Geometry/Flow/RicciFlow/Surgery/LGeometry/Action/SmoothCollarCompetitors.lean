@@ -26,11 +26,11 @@ theorem smooth_curve_projected_action
     (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (T c d : ℝ) (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c d)
-    (hmetric : ∀ r ∈ uIoo c d, S.base.metric (T - r ^ 2) =
+    (hmetric : ∀ r ∈ uIoo c d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
     Manifold.absolutelyContinuousOnInterval ThreeModel (f ∘ eta) c d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian j T (f ∘ eta)) volume c d ∧
@@ -50,8 +50,8 @@ theorem smooth_survivor_curve_projected_actions
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D)
     (oldMap : X → (H.stage i.castSucc).Carrier)
     (newMap : X → (H.stage i.succ).Carrier)
     (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
@@ -59,9 +59,9 @@ theorem smooth_survivor_curve_projected_actions
     (hcross : ∀ x, (H.event i).RegularCrossing (oldMap x) (newMap x))
     (T : ℝ) {c w d : ℝ} (hcw : c ≤ w) (hwd : w ≤ d)
     (hclock : ∀ r ∈ Icc c d, T - r ^ 2 ∈ D.carrier)
-    (hmetricOld : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
+    (hmetricOld : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.castSucc (T - r ^ 2)) oldMap hold)
-    (hmetricNew : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
+    (hmetricNew : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.succ (T - r ^ 2)) newMap hnew)
     (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta) :
     Manifold.absolutelyContinuousOnInterval ThreeModel (newMap ∘ eta) c w ∧
@@ -122,26 +122,26 @@ theorem regularizedCost_le_smooth_collar_action
       (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : J) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
       (ordinary : (j : J) → ℝ → (H.stage j.val).Carrier)
       (survivor : (i : E) → ℝ → W i) (tail : ℝ → (H.stage first).Carrier),
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ j, ∀ r ∈ Icc (lo j) (hi j), T - r ^ 2 ∈ (DO j).carrier) →
       (∀ r ∈ Icc (hi jf) v, T - r ^ 2 ∈ DT.carrier) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (DS i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (ordinary j)) →
@@ -263,8 +263,8 @@ theorem regularizedCost_le_smooth_collar_action
   obtain ⟨right, hrightFirst, hrightNew⟩ := hfill (fun j => ℝ → (H.stage j.val).Carrier)
     jf jn hninj hnne hncover tail (fun i r => F i (survivor i r).val)
   have hpiece (j : J) {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D)
-      (hS : IsSolutionOn S) (hmetric : ∀ t, S.base.metric t = H.stageMetric j.val t)
+      (S : SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (hS : IsSolutionOn S D) (hmetric : ∀ t, S.metric t = H.stageMetric j.val t)
       (eta : ℝ → (H.stage j.val).Carrier) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
       {a b : ℝ} (hab : a ≤ b) (hclock : ∀ r ∈ Icc a b, T - r ^ 2 ∈ D.carrier) :
       Manifold.absolutelyContinuousOnInterval ThreeModel eta a b ∧
@@ -273,7 +273,7 @@ theorem regularizedCost_le_smooth_collar_action
     have hlag : H.stageRegularizedLagrangian j.val T eta = lRegularizedLagrangian S T eta := by
       funext r
       simp only [stageRegularizedLagrangian, lRegularizedLagrangian,
-        SolutionOn.scalar, SolutionFamily.scalar, hmetric]
+        SolutionFamily.scalar, SolutionFamily.scalar, hmetric]
     have hc := lRegularizedLagrangian_continuousOn_carrier S hS eta heta
     have hcont := hc.comp (s := Icc a b) (f := fun r : ℝ => (T, r))
       (continuous_const.prodMk continuous_id).continuousOn (fun r hr => hclock r hr)
@@ -339,7 +339,7 @@ theorem regularizedCost_le_smooth_collar_action
     exact (hSproj i).2.2.2.2.2.symm
   have hcost := H.regularizedCost_le_collar_piece_action first last hle hv hupper hpast B hscalar
     lo hi left ordinary right hbounds hleftAC (fun j => (hO j).1) hrightAC
-    hleftInt (fun j => (hO j).2.1) hrightInt hmatchL hmatchR W F DS SS survivor hcross
+    hleftInt (fun j => (hO j).2.1) hrightInt hmatchL hmatchR W F SS survivor hcross
     (fun i => by rw [hleftOld]) (fun i => by rw [hrightNew]) hseam
   have hOrdAction : (∑ j : J, H.stageRegularizedAction j.val T (ordinary j) (lo j) (hi j)) =
       ∑ j : J, lRegularizedAction (SO j) T (ordinary j) (lo j) (hi j) :=

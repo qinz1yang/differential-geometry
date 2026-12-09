@@ -43,7 +43,7 @@ theorem exists_fixed_kappa_compactness
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-              (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
+              (fun t => L.S.metric t) (fun t => (X.term (phi i)).S.metric t)
               (Phi.map i) K (Icc a b) order ε)) ∧
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) κ L := by
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, himp⟩ :=

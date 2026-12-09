@@ -23,32 +23,30 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (F
 
 private theorem exists_normalized_closed_localPullback
     {a b q : ℝ} (hab : a < b) (hq : 0 < q)
-    (S : SolutionOn (I := 𝓡 3) (M := Y) (RealTimeInterval.closed a b hab.le))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := 𝓡 3) (M := Y))
+    (hS : IsSolutionOn S (RealTimeInterval.closed a b hab.le))
     (hgram : ∀ (y : Y) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
-        (fun z : ℝ × Y => chartGramMatrix (S.base.metric z.1) y z.2 i j)
+        (fun z : ℝ × Y => chartGramMatrix (S.metric z.1) y z.2 i j)
         (Icc a b ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) y).baseSet))
     (Φ : X → Y) (hΦ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Φ) :
-    ∃ L : SolutionOn (I := 𝓡 3) (M := X)
-        (RealTimeInterval.closed 0 (q * (b - a)) (by positivity)),
-      IsSolutionOn L ∧
-      (∀ t, L.base.metric t = localPullMetric (scaleMetric q hq (S.base.metric (a + t / q))) Φ hΦ) ∧
+    ∃ L : SolutionFamily (I := 𝓡 3) (M := X),
+      IsSolutionOn L (RealTimeInterval.closed 0 (q * (b - a)) (by positivity)) ∧
+      (∀ t, L.metric t = localPullMetric (scaleMetric q hq (S.metric (a + t / q))) Φ hΦ) ∧
       ∀ (x : X) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
-          (fun z : ℝ × X => chartGramMatrix (L.base.metric z.1) x z.2 i j)
+          (fun z : ℝ × X => chartGramMatrix (L.metric z.1) x z.2 i j)
           (Icc 0 (q * (b - a)) ×ˢ
             (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x).baseSet) := by
   have ha : a ∈ (RealTimeInterval.closed a b hab.le).carrier := ⟨le_rfl, hab.le⟩
-  let P := parabolicSolution S a q hq ha
+  let P := parabolicSolution S a q hq
   have htime : ∀ t ∈ Icc 0 (q * (b - a)), a + t / q ∈ Icc a b := by
     intro t ht
     refine ⟨by linarith [div_nonneg ht.1 hq.le], ?_⟩
     have hh : t / q ≤ b - a := (div_le_iff₀ hq).mpr (by nlinarith [ht.2])
     linarith
-  let R := (P.localPullback Φ hΦ).timeRestrict
-    (RealTimeInterval.closed 0 (q * (b - a)) (by positivity))
-  have hsol : IsSolutionOn R := by
+  let R := (P.localPullback Φ hΦ)
+  have hsol : IsSolutionOn R (RealTimeInterval.closed 0 (q * (b - a)) (by positivity)) := by
     apply isSolutionOn_timeRestrict (IsSolutionOn.parabolic_localPullback hS a q hq ha Φ hΦ)
     · intro t ht
       exact htime t ht
@@ -60,7 +58,7 @@ private theorem exists_normalized_closed_localPullback
         linarith
   have hpgram : ∀ (y : Y) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
-        (fun z : ℝ × Y => chartGramMatrix (P.base.metric z.1) y z.2 i j)
+        (fun z : ℝ × Y => chartGramMatrix (P.metric z.1) y z.2 i j)
         (Icc 0 (q * (b - a)) ×ˢ
           (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) y).baseSet) := by
     intro y i j
@@ -140,15 +138,14 @@ theorem exists_normalized_backwardSurvivor_chart_solution
             (H.backwardSurvivorTerminalFace first i hle)) ∧
       (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
         G t = H.backwardSurvivorTerminalFaceMetric first i hle t) ∧
-      ∃ L : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
-            (by have ht := H.time_strictMono (hle.trans_lt i.castSucc_lt_succ); positivity)),
-        IsSolutionOn L ∧ L.base.metric 0 = g₀ ∧
-        (∀ t, L.base.metric t =
+      ∃ L : SolutionFamily (I := ThreeModel) (M := X),
+        IsSolutionOn L (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
+            (by have ht := H.time_strictMono (hle.trans_lt i.castSucc_lt_succ); positivity)) ∧ L.metric 0 = g₀ ∧
+        (∀ t, L.metric t =
           localPullMetric (scaleMetric q hq (G (H.time first + t / q))) Ξ hΞ) ∧
         ∀ (x : X) (k l : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × X => chartGramMatrix (L.base.metric z.1) x z.2 k l)
+            (fun z : ℝ × X => chartGramMatrix (L.metric z.1) x z.2 k l)
             (Icc 0 (q * (H.time i.succ - H.time first)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet) := by
   have hcomp : (H.backwardSurvivorMap first i.castSucc hle first le_rfl hle) ∘
@@ -157,9 +154,8 @@ theorem exists_normalized_backwardSurvivor_chart_solution
   obtain ⟨G, hslabs, hlast, hjoint, hG⟩ :=
     H.exists_backwardSurvivorTerminal_isSolutionOn first i hle
   have hab : H.time first < H.time i.succ := H.time_strictMono (hle.trans_lt i.castSucc_lt_succ)
-  let S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)
-      (RealTimeInterval.closed (H.time first) (H.time i.succ) hab.le) :=
-    { base := { metric := G } }
+  let S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle) :=
+    { metric := G }
   obtain ⟨L, hL, hmetric, hgram⟩ := exists_normalized_closed_localPullback hab hq S hG
     (chartGramMatrix_joint_contMDiffOn G _ hjoint) Ξ hΞ
   refine ⟨G, hslabs, hlast, L, hL, ?_, hmetric, hgram⟩
@@ -190,7 +186,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
 private theorem survivor_incoming_metric_initial
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorIncomingDomain first last hle G))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
       ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -217,7 +213,7 @@ private theorem survivor_incoming_metric_initial
     simpa only [hj] using hh
 
 theorem exists_normalized_backwardSurvivorIncoming_chart_solution
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     (Ξ : X → H.backwardSurvivorIncomingDomain first last hle G)
@@ -235,15 +231,14 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution
             (H.backwardSurvivorIncomingDomain first last hle G)) ∧
       (∀ t ∈ Icc (H.time last) s,
         gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-      ∃ S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed 0 (q * (s - H.time first))
-            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-        IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
-        (∀ t, S.base.metric t =
+      ∃ S : SolutionFamily (I := ThreeModel) (M := X),
+        IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ S.metric 0 = g₀ ∧
+        (∀ t, S.metric t =
           localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
         ∀ (x : X) (k l : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × X => chartGramMatrix (S.base.metric z.1) x z.2 k l)
+            (fun z : ℝ × X => chartGramMatrix (S.metric z.1) x z.2 k l)
             (Icc 0 (q * (s - H.time first)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet) := by
   obtain ⟨gflow, hslabs, hlast, hjoint, hG⟩ :=
@@ -255,9 +250,8 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution
   let : SecondCountableTopology (H.backwardSurvivorDomain first last hle) :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace
       (H.backwardSurvivorDomain first last hle)
-  let R : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) s hab.le) :=
-    { base := { metric := gflow } }
+  let R : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingDomain first last hle G) :=
+    { metric := gflow }
   obtain ⟨S, hS, hmetric, hgram⟩ := exists_normalized_closed_localPullback hab hq R hG
     (chartGramMatrix_joint_contMDiffOn gflow _ hjoint) Ξ hΞ
   refine ⟨gflow, hslabs, hlast, S, hS, ?_, hmetric, hgram⟩
@@ -329,7 +323,7 @@ theorem exists_backwardSurvivorIncoming_chart_of_scalar_bound_at_time
 
 theorem exists_normalized_backwardSurvivorIncoming_chart_solution_of_scalar_bound_at_time
     (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (Ψ : X → H.backwardSurvivorDomain first last hle)
     (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
     {r A τ : ℝ} {C : ℝ≥0} (hA : 0 < A) (hrA : r ≤ A)
@@ -356,15 +350,14 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_of_scalar_boun
             (H.backwardSurvivorIncomingDomain first last hle G)) ∧
       (∀ t ∈ Icc (H.time last) s,
         gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-      ∃ S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed 0 (q * (s - H.time first))
-            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-        IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
-        (∀ t, S.base.metric t =
+      ∃ S : SolutionFamily (I := ThreeModel) (M := X),
+        IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+            (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ S.metric 0 = g₀ ∧
+        (∀ t, S.metric t =
           localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
         ∀ (x : X) (k l : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × X => chartGramMatrix (S.base.metric z.1) x z.2 k l)
+            (fun z : ℝ × X => chartGramMatrix (S.metric z.1) x z.2 k l)
             (Icc 0 (q * (s - H.time first)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet) := by
   obtain ⟨Ξ, hΞ, hproj⟩ :=
@@ -392,7 +385,7 @@ universe u
 theorem exists_backwardSurvivorIncoming_chart_of_earlier_scalar_bound_at_time
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     {E Y X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace Y] {I : ModelWithCorners ℝ E Y}
     [TopologicalSpace X] [ChartedSpace Y X]
@@ -493,7 +486,7 @@ theorem exists_uniform_incoming_chart_extension_step_of_standard_metric_close
         isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hPsi
       ∀ S : StandardSolution, q * (tau - H.time first) ∈ Icc 0 theta →
       (∀ x : U, ∀ j ≤ 2,
-        metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.base.metric tau)) f hf)
+        metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.metric tau)) f hf)
           ((S.val.metric (q * (tau - H.time first))).restrictOpen U)
           (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ epsilon) →
       (∀ x : U, ∀ t ∈ Ioo tau s, A * q < G.flow.scalar t (f x) →
@@ -510,7 +503,7 @@ theorem exists_uniform_incoming_chart_extension_step_of_standard_metric_close
   refine ⟨epsilon, A, delta, hepsilon, hA, hdelta, ?_⟩
   intro H first last hle s G U Psi q hq tau hPsi htau f hf S htime hclose hbound hstep
   have hanchor (x : U) : G.flow.scalar tau (f x) ≤ A * q := by
-    have hh := hscalar U (localPullMetric (scaleMetric q hq (G.flow.base.metric tau)) f hf)
+    have hh := hscalar U (localPullMetric (scaleMetric q hq (G.flow.metric tau)) f hf)
       S (q * (tau - H.time first)) htime x (hclose x)
     rw [metricScalarAt_localPull, metricScalarAt_scaleMetric] at hh
     change |q⁻¹ * G.flow.scalar tau (f x)| ≤ A at hh
@@ -532,7 +525,7 @@ theorem exists_uniform_normalized_incoming_chart_step_of_standard_metric_close
     ∃ epsilon A delta : ℝ, 0 < epsilon ∧ 0 < A ∧ 0 < delta ∧
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (U : Opens E3) (Psi : U → H.backwardSurvivorDomain first last hle)
         (q : ℝ) (hq : 0 < q) (tau : ℝ)
         (hPsi : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Psi), tau ∈ Ico (H.time last) s →
@@ -541,7 +534,7 @@ theorem exists_uniform_normalized_incoming_chart_step_of_standard_metric_close
         isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hPsi
       ∀ S : StandardSolution, q * (tau - H.time first) ∈ Icc 0 theta →
       (∀ x : U, ∀ j ≤ 2,
-        metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.base.metric tau)) f hf)
+        metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.metric tau)) f hf)
           ((S.val.metric (q * (tau - H.time first))).restrictOpen U)
           (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ epsilon) →
       (∀ x : U, ∀ t ∈ Ioo tau s, A * q < G.flow.scalar t (f x) →
@@ -563,15 +556,14 @@ theorem exists_uniform_normalized_incoming_chart_step_of_standard_metric_close
             gflow t = (H.backwardSurvivorSlabMetric first last hle j hj hjl t).restrictOpen
               (H.backwardSurvivorIncomingDomain first last hle G)) ∧
         (∀ t ∈ Icc (H.time last) s, gflow t = H.backwardSurvivorIncomingMetric first last hle G L t) ∧
-        ∃ Q : SolutionOn (I := ThreeModel) (M := U)
-            (RealTimeInterval.closed 0 (q * (s - H.time first))
-              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)),
-          IsSolutionOn Q ∧ Q.base.metric 0 = g0 ∧
-          (∀ t, Q.base.metric t =
+        ∃ Q : SolutionFamily (I := ThreeModel) (M := U),
+          IsSolutionOn Q (RealTimeInterval.closed 0 (q * (s - H.time first))
+              (by have ht := (H.time_strictMono.monotone hle).trans_lt G.lt; positivity)) ∧ Q.metric 0 = g0 ∧
+          (∀ t, Q.metric t =
             localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Xi hXi) ∧
           ∀ (x : U) (i j : Fin (Module.finrank ℝ ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-              (fun z : ℝ × U => chartGramMatrix (Q.base.metric z.1) x z.2 i j)
+              (fun z : ℝ × U => chartGramMatrix (Q.metric z.1) x z.2 i j)
               (Icc 0 (q * (s - H.time first)) ×ˢ
                 (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet) := by
   obtain ⟨epsilon, A, delta, hepsilon, hA, hdelta, hstep⟩ :=

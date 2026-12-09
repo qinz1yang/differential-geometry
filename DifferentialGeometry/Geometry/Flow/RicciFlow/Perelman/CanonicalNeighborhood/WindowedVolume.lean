@@ -30,18 +30,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 theorem windowedVolumeTransport
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta) (μ : ℝ)
     (hmodel : ENNReal.ofReal μ ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.base.metric 0) K.domain.carrier) :
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel W.model.M (W.model.S.metric 0) K.domain.carrier) :
     ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * μ /
         (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
-  let gm := W.model.S.base.metric 0
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) := by
+  let gm := W.model.S.metric 0
   let V := riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta)
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
@@ -63,7 +63,7 @@ theorem windowedVolumeTransport
   simp only [rescaledMetric, parabolicTime_zero] at hge
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscale := volume_scale_apply (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos
-    (S.base.metric t) (W.embedding '' K.domain.carrier)
+    (S.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
   have hpow : ENNReal.ofReal (Real.sqrt (S.scalar t x)) ^ 3 =
       ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) := by
@@ -73,7 +73,7 @@ theorem windowedVolumeTransport
       Real.sqrt (S.scalar t x) ^ 2 * Real.sqrt (S.scalar t x) by ring,
       Real.sq_sqrt W.scalar_pos.le]
   have hchain : ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * μ) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) *
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) *
         ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) := by
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
     exact (mul_le_mul' le_rfl hmodel).trans (hge.trans_eq (by rw [hscale, hpow, mul_comm]))
@@ -85,23 +85,23 @@ theorem windowedVolumeTransport
   exact hchain
 
 theorem sourcedCanonicalDomainVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness δ κ S x t)
-    (K : CanonicalWitness W.model.S ε C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness δ κ S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius δ) :
     ENNReal.ofReal (Real.sqrt ((1 - δ)^3) * (κ * (C2⁻¹)^3) /
       (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) :=
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) :=
   windowedVolumeTransport W K hbuffer _
     (canonicalModelDomainVolume W.model W.model_ancient W.model_scalar_base K)
 
 theorem sourcedWholeComponentVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness δ κ S x t)
-    (K : CanonicalWitness W.model.S ε C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness δ κ S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) ε C1 C2 W.model.basepoint 0)
     (hδ : δ ≤ 1 / 2) (hbuffer : 2 * C1 ≤ modelRadius δ)
     (hwhole : K.domain.carrier = connectedComponent W.model.basepoint) :
     ENNReal.ofReal ((κ * (C2⁻¹)^3 / 4) /
       (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (connectedComponent x) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (connectedComponent x) := by
   have hvol := sourcedCanonicalDomainVolume W K hbuffer
   rw [W.image_canonical_domain_eq_connectedComponent K hbuffer hwhole] at hvol
   refine (ENNReal.ofReal_le_ofReal ?_).trans hvol
@@ -120,19 +120,19 @@ theorem sourcedWholeComponentVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
 theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
     (hκ : 0 < κ) (hCm2 : 0 < Cm2) :
     ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) D}
+      {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
       {δ εm εs : ℝ} {x : P.Carrier} {t : ℝ}
-      (W : WindowedModelWitness δ κ S x t)
-      (K : CanonicalWitness W.model.S εm Cm1 Cm2 W.model.basepoint 0)
-      (V : Geometry.Neck.SpatialCanonicalWitness (S.base.metric t) εs Cs1 Cs2 x),
+      (W : WindowedModelWitness δ κ S D x t)
+      (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) εm Cm1 Cm2 W.model.basepoint 0)
+      (V : Geometry.Neck.SpatialCanonicalWitness (S.metric t) εs Cs1 Cs2 x),
       δ ≤ 1 / 2 → 2 * Cm1 ≤ modelRadius δ →
       K.domain.carrier = connectedComponent W.model.basepoint →
       V.domain.carrier = connectedComponent x →
       ∀ r : ℝ, 0 < r →
-      r ^ 4 * normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ 1 →
+      r ^ 4 * normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ 1 →
       ENNReal.ofReal (k * r ^ 3) ≤
-        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier (S.base.metric t)
-          (riemannianBallOf (S.base.metric t) x r) := by
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier (S.metric t)
+          (riemannianBallOf (S.metric t) x r) := by
   have hν : 0 < κ * (Cm2⁻¹)^3 / 4 := by positivity
   obtain ⟨k,hk,hball⟩ :=
     exists_ball_volume_of_normalizedComponentVolume.{u} Cs1 Cs2 (κ * (Cm2⁻¹)^3 / 4) hν

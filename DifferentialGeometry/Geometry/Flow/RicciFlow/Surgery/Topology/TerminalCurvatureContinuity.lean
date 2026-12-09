@@ -20,11 +20,11 @@ universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 private theorem TerminalLimitMetric.closedSolution_riemannNorm
-    (L : G.TerminalLimitMetric) {c : ℝ} (hcs : c ≤ s) (t : ℝ)
+    (L : G.TerminalLimitMetric) (t : ℝ)
     (x : G.terminalRegularOpen) :
-    Real.sqrt (normSq0S ((L.closedSolution ⊤ hcs).base.metric t)
+    Real.sqrt (normSq0S ((L.closedSolution ⊤).metric t)
       (⟨x, mem_univ x⟩ : (⊤ : TopologicalSpace.Opens G.terminalRegularOpen)) 4
-      ((L.closedSolution ⊤ hcs).base.rm04 t ⟨x, mem_univ x⟩)) =
+      ((L.closedSolution ⊤).rm04 t ⟨x, mem_univ x⟩)) =
       Real.sqrt (normSq0S (L.extendedMetric t) x 4 (metricRm04At (L.extendedMetric t) x)) := by
   simp only [SolutionFamily.rm04, metricRm04_apply, L.closedSolution_metric]
   rw [Geometry.Neck.rmNormSq_restrictOpen]
@@ -44,7 +44,7 @@ theorem TerminalLimitMetric.tendsto_riemannNorm
       (metricRm04At (L.extendedMetric t) x))) (Icc a s) :=
     ((L.closedSolution_isSolutionOn ⊤ le_rfl G.lt).continuousOn_riemannNorm_time
       (⟨x, mem_univ x⟩ : (⊤ : TopologicalSpace.Opens G.terminalRegularOpen))).congr
-        (fun t _ => (L.closedSolution_riemannNorm G.lt.le t x).symm)
+        (fun t _ => (L.closedSolution_riemannNorm t x).symm)
   have hci := hc s ⟨G.lt.le, le_rfl⟩
   have hlim := hci.mono_left (nhdsWithin_mono s Ioo_subset_Icc_self)
   rw [nhdsWithin_Ioo_eq_nhdsLT G.lt] at hlim

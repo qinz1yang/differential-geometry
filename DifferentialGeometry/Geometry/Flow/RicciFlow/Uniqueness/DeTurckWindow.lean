@@ -59,10 +59,10 @@ private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     ∃ T : ℝ, 0 < T ∧
       ∀ t ∈ Icc (0 : ℝ) T, g₁ (c + t) = g₂ (c + t) := by
   let D : RealTimeInterval := RealTimeInterval.closedOpen a b hab
-  let Solution₁ : SolutionOn (I := I) (M := M) D := { base := { metric := g₁ } }
-  let Solution₂ : SolutionOn (I := I) (M := M) D := { base := { metric := g₂ } }
-  let G₁ : MetricConnectionFamilyOn (I := I) (M := M) D := Solution₁.family
-  let G₂ : MetricConnectionFamilyOn (I := I) (M := M) D := Solution₂.family
+  let Solution₁ : SolutionFamily (I := I) (M := M) := { metric := g₁ }
+  let Solution₂ : SolutionFamily (I := I) (M := M) := { metric := g₂ }
+  let G₁ : MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₁.family D)
+  let G₂ : MetricConnectionFamilyOn (I := I) (M := M) D := (Solution₂.family D)
   have hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁.metric := by
     simpa only [D, G₁, Solution₁] using
       metricFamilySmoothOn_of_chartGram (I := I) (M := M)
@@ -85,7 +85,7 @@ private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     intro t ht x v w
     change c + t ∈ Ioo a b at ht
     have hpde := hPDE₁ (t + c) (by simpa only [add_comm] using ht) x v w
-    simpa only [G₁, Solution₁, SolutionOn.family, SolutionFamily.connection,
+    simpa only [G₁, Solution₁, SolutionFamily.family, SolutionFamily.connection,
       add_comm] using hpde.comp_add_const t c
   have hshift₂ : ∀ t ∈ S, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (G₂.metric (c + tau)).inner x v w)
@@ -93,14 +93,14 @@ private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     intro t ht x v w
     change c + t ∈ Ioo a b at ht
     have hpde := hPDE₂ (t + c) (by simpa only [add_comm] using ht) x v w
-    simpa only [G₂, Solution₂, SolutionOn.family, SolutionFamily.connection,
+    simpa only [G₂, Solution₂, SolutionFamily.family, SolutionFamily.connection,
       add_comm] using hpde.comp_add_const t c
   obtain ⟨T, hT, huniq⟩ := ricciDeTurckFlow_local_unique (I := I) (M := M)
     G₁.metric G₂.metric hG₁ hG₂ (g₁ c) g_bg c hS h0S hmap rfl (by
-      simpa only [G₂, Solution₂, SolutionOn.family] using hagree.symm) hshift₁ hshift₂
+      simpa only [G₂, Solution₂, SolutionFamily.family] using hagree.symm) hshift₁ hshift₂
   refine ⟨T, hT, ?_⟩
   intro t ht
-  simpa only [G₁, G₂, Solution₁, Solution₂, SolutionOn.family] using huniq t ht
+  simpa only [G₁, G₂, Solution₁, Solution₂, SolutionFamily.family] using huniq t ht
 
 theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c : Real} (hab : a < b)

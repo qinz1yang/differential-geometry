@@ -200,7 +200,7 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
     ∃ C₀ η ε₀ δ₀ κ : ℝ, 0 < C₀ ∧ 0 < κ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}) (j : Fin H.eventCount) (last : Fin (H.eventCount + 1))
         (hle : j.succ ≤ last) (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s)
-        (L : G.TerminalLimitMetric), G.flow.base.metric (H.time last) = H.initialMetric last →
+        (L : G.TerminalLimitMetric), G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (parameters : CutoffParameters) (records : ∀ k : Fin H.eventCount, GeometricCutoffRecord H k parameters)
         (b : (H.event j).RetainedBoundaryIndex),
       ((records j).static b).hasCanonicalWindow → D + 1 ≤ parameters.modelRadius →

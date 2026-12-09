@@ -92,7 +92,7 @@ theorem OpenMetricConvergenceData.exists_tendstoUniformlyOn_chartGramMatrix_righ
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MovingShiBoundOn (Φ.target k) a b
-        (fun _ t => (X.term (subseq k)).S.family.metric t) 0 C)
+        (fun _ t => (X.term (subseq k)).S.metric t) 0 C)
     (bf : BumpFamily Φ)
     (co : OpenMetricConvergenceData Φ R bf hsrc a b t₀)
     (ht₀ : t₀ ∈ Ioo a b) :

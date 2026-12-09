@@ -41,14 +41,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem hasDerivAt_lRegularizedSpeedSq
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {J : Set Real} {x : M}
-    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S T alpha J x Z)
+    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
     {s : Real} (hs : s ∈ J) :
     HasDerivAt (lRegularizedSpeedSq S T alpha)
       (4 * s ^ 2 *
-          (S.base.metric (T - s ^ 2)).inner (alpha s)
-            (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+          (S.metric (T - s ^ 2)).inner (alpha s)
+            (gradientFun (I := I) (S.metric (T - s ^ 2))
               (S.scalar (T - s ^ 2)) (alpha s))
             (lVelocity (I := I) alpha s) -
         4 * s * S.ricciAt (T - s ^ 2) (alpha s)
@@ -62,11 +62,11 @@ theorem hasDerivAt_lRegularizedSpeedSq
   have hforce := lRegularizedAccel_inner (I := I) S T s (alpha s) (A s) (A s)
   rw [hacc] at hinner
   have hsymm :
-      (S.base.metric (T - s ^ 2)).inner (alpha s)
+      (S.metric (T - s ^ 2)).inner (alpha s)
           (lRegularizedAccel S T s (alpha s) (A s)) (A s) =
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (A s) (lRegularizedAccel S T s (alpha s) (A s)) :=
-    (S.base.metric (T - s ^ 2)).symm (alpha s) _ _
+    (S.metric (T - s ^ 2)).symm (alpha s) _ _
   change HasDerivAt (lRegularizedSpeedSq S T alpha) _ s at hinner ⊢
   rw [hsymm, hforce] at hinner
   simpa only [A] using hinner.congr_deriv (by ring)
@@ -76,15 +76,15 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {J : Set Real} {x : M}
-    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S T alpha J x Z)
+    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
     (a b G K R : Real) (hG : 0 ≤ G) (hK : 0 ≤ K)
     (hJ : Set.uIcc a b ⊆ J)
     (hsR : ∀ s ∈ Set.uIcc a b, |s| ≤ R)
     (hgrad : ∀ s ∈ Set.uIcc a b,
-      |(S.base.metric (T - s ^ 2)).inner (alpha s)
-          (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+      |(S.metric (T - s ^ 2)).inner (alpha s)
+          (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
           (lVelocity (I := I) alpha s)| ≤
         G * Real.sqrt (lRegularizedSpeedSq S T alpha s))
@@ -101,8 +101,8 @@ theorem lRegularizedSpeedSq_le_of_gradient_ricci_bounds
   let U : Real → Real := lRegularizedSpeedSq S T alpha
   let U' : Real → Real := fun s ↦
     4 * s ^ 2 *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
-          (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+        (S.metric (T - s ^ 2)).inner (alpha s)
+          (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
           (lVelocity (I := I) alpha s) -
       4 * s * S.ricciAt (T - s ^ 2) (alpha s)
@@ -129,14 +129,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {alpha : Real → M} {x : M} {Z : TangentSpace I x}
     (B eps C R K : Real) (hB : 0 < B) (hepsB : eps ≤ B)
     (hBR : B ≤ R) (hC : 0 ≤ C)
-    (halpha : IsLRegularizedCurveOn S T alpha (Set.Icc 0 B) x Z)
+    (halpha : IsLRegularizedCurveOn S D T alpha (Set.Icc 0 B) x Z)
     (hgrad : ∀ s ∈ Set.Icc 0 B,
-      |(S.base.metric (T - s ^ 2)).inner (alpha s)
-          (gradientFun (I := I) (S.base.metric (T - s ^ 2))
+      |(S.metric (T - s ^ 2)).inner (alpha s)
+          (gradientFun (I := I) (S.metric (T - s ^ 2))
             (S.scalar (T - s ^ 2)) (alpha s))
           (lVelocity (I := I) alpha s)| ≤
         C * Real.sqrt (lRegularizedSpeedSq S T alpha s))
@@ -146,7 +146,7 @@ theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
             (lVelocity (I := I) alpha s))| ≤
         C * lRegularizedSpeedSq S T alpha s)
     (hkin : (∫ s in 0..B, lRegularizedSpeedSq S T alpha s) ≤ K) :
-    4 * eps * (S.base.metric T).inner x Z Z ≤
+    4 * eps * (S.metric T).inner x Z Z ≤
       Real.exp ((1 + 2 * C * R ^ 2 + 4 * C * R) * R) *
         (K + R *
           ((1 + 2 * C * R ^ 2) /
@@ -227,26 +227,26 @@ theorem lRegularizedInitialVector_inner_le_of_integral_speedSq_le
   have hright : e * (K + B * (d / k)) ≤ e * (K + R * (d / k)) := by
     apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
     exact add_le_add_right (mul_le_mul_of_nonneg_right hBR hratio) K
-  have hU0 : U 0 = 4 * (S.base.metric T).inner x Z Z := by
+  have hU0 : U 0 = 4 * (S.metric T).inner x Z Z := by
     dsimp only [U, lRegularizedSpeedSq]
     norm_num only [zero_pow, sub_zero]
-    change (S.base.metric T).inner (alpha 0)
+    change (S.metric T).inner (alpha 0)
       (lVelocity (I := I) alpha 0) (lVelocity (I := I) alpha 0) = _
     rw [halpha.2.1, halpha.1]
     have htwo : (2 : Nat) • Z = (2 : Real) • Z := by
       simp only [two_smul]
     calc
-      (S.base.metric T).inner x ((2 : Nat) • Z) ((2 : Nat) • Z) =
-          (S.base.metric T).inner x ((2 : Real) • Z) ((2 : Real) • Z) := by
+      (S.metric T).inner x ((2 : Nat) • Z) ((2 : Nat) • Z) =
+          (S.metric T).inner x ((2 : Real) • Z) ((2 : Real) • Z) := by
         rw [htwo]
       _ =
-          (2 : Real) * 2 * (S.base.metric T).inner x Z Z :=
-        metric_smul2 (I := I) (S.base.metric T) (2 : Real) Z
-      _ = 4 * (S.base.metric T).inner x Z Z := by ring
-  change 4 * eps * (S.base.metric T).inner x Z Z ≤
+          (2 : Real) * 2 * (S.metric T).inner x Z Z :=
+        metric_smul2 (I := I) (S.metric T) (2 : Real) Z
+      _ = 4 * (S.metric T).inner x Z Z := by ring
+  change 4 * eps * (S.metric T).inner x Z Z ≤
     e * (K + R * (d / k))
   calc
-    4 * eps * (S.base.metric T).inner x Z Z = eps * U 0 := by
+    4 * eps * (S.metric T).inner x Z Z = eps * U 0 := by
       rw [hU0]
       ring
     _ ≤ e * (K + R * (d / k)) := hleft.trans (hmid.trans hright)

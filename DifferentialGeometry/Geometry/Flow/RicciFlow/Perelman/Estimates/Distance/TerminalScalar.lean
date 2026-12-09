@@ -24,29 +24,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) (hconnected : ConnectedSpace M)
     {a b : ℝ} (hcarrier : Ioc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
-    (hcomplete : ∀ r ∈ Ioc a b, RiemannianMetricComplete (S.base.metric r))
+    (hcomplete : ∀ r ∈ Ioc a b, RiemannianMetricComplete (S.metric r))
     (hbound : ∀ c d : ℝ, Icc c d ⊆ Ioc a b →
       ∃ C : ℝ, ∀ r ∈ Icc c d, ∀ x : M,
-        normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ C)
+        normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ C)
     (hnonnegative : ∀ r ∈ Ioc a b, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (S.base.metric r) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone)
     {Q : ℝ} (hQ : 0 ≤ Q) (hterminal : ∀ x : M, S.scalar b x ≤ Q)
     {t : ℝ} (ht : t ∈ Ioc a b) (x y : M) :
-    0 ≤ (riemannianEDistOf (S.base.metric t) x y).toReal -
-      (riemannianEDistOf (S.base.metric b) x y).toReal ∧
-    (riemannianEDistOf (S.base.metric t) x y).toReal -
-      (riemannianEDistOf (S.base.metric b) x y).toReal ≤
+    0 ≤ (riemannianEDistOf (S.metric t) x y).toReal -
+      (riemannianEDistOf (S.metric b) x y).toReal ∧
+    (riemannianEDistOf (S.metric t) x y).toReal -
+      (riemannianEDistOf (S.metric b) x y).toReal ≤
       (20 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) *
         (Real.sqrt (b - a) - Real.sqrt (t - a)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let D' := RealTimeInterval.openClosed a b b ⟨ht.1.trans_le ht.2, le_rfl⟩
-  let T := S.timeRestrict D'
-  have hT : IsSolutionOn T := isSolutionOn_timeRestrict hS hcarrier hregular
+  let T := S
+  have hT : IsSolutionOn T D' := isSolutionOn_timeRestrict hS hcarrier hregular
   have hscalar (r : ℝ) (hr : r ∈ Ioc a b) (z : M) :
       S.scalar r z ≤ (b - a) * Q / (r - a) := by
     apply hamilton_scalar_le_terminal_bound T hT
@@ -59,10 +59,10 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
   let C := (10 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q)
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hstep : ∀ u ∈ Icc t b, ∀ v ∈ Icc t b, u ≤ v →
-      0 ≤ (riemannianEDistOf (S.base.metric u) x y).toReal -
-        (riemannianEDistOf (S.base.metric v) x y).toReal ∧
-      (riemannianEDistOf (S.base.metric u) x y).toReal -
-        (riemannianEDistOf (S.base.metric v) x y).toReal ≤
+      0 ≤ (riemannianEDistOf (S.metric u) x y).toReal -
+        (riemannianEDistOf (S.metric v) x y).toReal ∧
+      (riemannianEDistOf (S.metric u) x y).toReal -
+        (riemannianEDistOf (S.metric v) x y).toReal ≤
         C / Real.sqrt (u - a) * (v - u) := by
     intro u hu v hv huv
     have hau : a < u := ht.1.trans_le hu.1
@@ -95,7 +95,7 @@ theorem ricciFlow_additive_distance_bound_of_finite_left_endpoint
       ring
     rwa [hfactor] at h
   have h := Analysis.sub_le_two_mul_sqrt_sub_sqrt_of_slope_bound ht.1 ht.2 hC
-    (fun r => (riemannianEDistOf (S.base.metric r) x y).toReal) hstep
+    (fun r => (riemannianEDistOf (S.metric r) x y).toReal) hstep
   have hconst : (20 / 3 : ℝ) *
       Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) = 2 * C := by
     dsimp [C]
@@ -122,22 +122,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_terminal_scalar
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : 2 ≤ Module.finrank ℝ E) (hconnected : ConnectedSpace M)
     {a b : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
-    (hcomplete : ∀ r ∈ Icc a b, RiemannianMetricComplete (S.base.metric r))
+    (hcomplete : ∀ r ∈ Icc a b, RiemannianMetricComplete (S.metric r))
     (hbound : ∃ C : ℝ, ∀ r ∈ Icc a b, ∀ x : M,
-      normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ C)
+      normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ C)
     (hnonnegative : ∀ r ∈ Icc a b, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (S.base.metric r) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone)
     {Q : ℝ} (hQ : 0 ≤ Q) (hterminal : ∀ x : M, S.scalar b x ≤ Q)
     {t : ℝ} (ht : t ∈ Icc a b) (x y : M) :
-    0 ≤ (riemannianEDistOf (S.base.metric t) x y).toReal -
-      (riemannianEDistOf (S.base.metric b) x y).toReal ∧
-    (riemannianEDistOf (S.base.metric t) x y).toReal -
-      (riemannianEDistOf (S.base.metric b) x y).toReal ≤
+    0 ≤ (riemannianEDistOf (S.metric t) x y).toReal -
+      (riemannianEDistOf (S.metric b) x y).toReal ∧
+    (riemannianEDistOf (S.metric t) x y).toReal -
+      (riemannianEDistOf (S.metric b) x y).toReal ≤
       (20 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) *
         (Real.sqrt (b - a) - Real.sqrt (t - a)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -146,14 +146,14 @@ theorem ricciFlow_additive_distance_bound_of_terminal_scalar
   have hU : 0 ≤ U := by dsimp [U]; positivity
   have hscalar (r : ℝ) (hr : r ∈ Icc a b) (z : M) : S.scalar r z ≤ U := by
     have hh := (le_abs_self (S.scalar r z)).trans
-      (scalar_abs_le_rm (S.base.metric r) z)
+      (scalar_abs_le_rm (S.metric r) z)
     exact hh.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hC r hr z))
       (sq_nonneg (Module.finrank ℝ E : ℝ)))
   have hstep (r s : ℝ) (hr : r ∈ Icc a b) (hs : s ∈ Icc a b) (hrs : r ≤ s) :
-      0 ≤ (riemannianEDistOf (S.base.metric r) x y).toReal -
-        (riemannianEDistOf (S.base.metric s) x y).toReal ∧
-      (riemannianEDistOf (S.base.metric r) x y).toReal -
-        (riemannianEDistOf (S.base.metric s) x y).toReal ≤
+      0 ≤ (riemannianEDistOf (S.metric r) x y).toReal -
+        (riemannianEDistOf (S.metric s) x y).toReal ∧
+      (riemannianEDistOf (S.metric r) x y).toReal -
+        (riemannianEDistOf (S.metric s) x y).toReal ≤
         (10 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * U) * (s - r) := by
     have hsub : Icc r s ⊆ Icc a b := Icc_subset_Icc hr.1 hs.2
     exact Perelman.KappaSolutions.ricciFlow_additive_distance_bound_of_scalar_upper
@@ -163,10 +163,10 @@ theorem ricciFlow_additive_distance_bound_of_terminal_scalar
       (fun q hq => hnonnegative q (hsub hq))
       (fun q hq => hscalar q (hsub hq)) x y
   have hinterior (r : ℝ) (hr : r ∈ Ioc a b) :
-      0 ≤ (riemannianEDistOf (S.base.metric r) x y).toReal -
-        (riemannianEDistOf (S.base.metric b) x y).toReal ∧
-      (riemannianEDistOf (S.base.metric r) x y).toReal -
-        (riemannianEDistOf (S.base.metric b) x y).toReal ≤
+      0 ≤ (riemannianEDistOf (S.metric r) x y).toReal -
+        (riemannianEDistOf (S.metric b) x y).toReal ∧
+      (riemannianEDistOf (S.metric r) x y).toReal -
+        (riemannianEDistOf (S.metric b) x y).toReal ≤
         (20 / 3 : ℝ) * Real.sqrt (((Module.finrank ℝ E : ℝ) - 1) * (b - a) * Q) *
           (Real.sqrt (b - a) - Real.sqrt (r - a)) :=
     ricciFlow_additive_distance_bound_of_finite_left_endpoint S hS hdim hconnected
@@ -186,8 +186,8 @@ theorem ricciFlow_additive_distance_bound_of_terminal_scalar
       hu.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     have hnear : ∀ᶠ r in 𝓝[>] a, r ∈ Ioc a b := Ioc_mem_nhdsGT hab
     have hmajor : ∀ᶠ r in 𝓝[>] a,
-        (riemannianEDistOf (S.base.metric a) x y).toReal -
-          (riemannianEDistOf (S.base.metric b) x y).toReal ≤ upper r := by
+        (riemannianEDistOf (S.metric a) x y).toReal -
+          (riemannianEDistOf (S.metric b) x y).toReal ≤ upper r := by
       filter_upwards [hnear] with r hr
       have hfirst := (hstep a r ⟨le_rfl, hab.le⟩ ⟨hr.1.le, hr.2⟩ hr.1.le).2
       have hsecond := (hinterior r hr).2

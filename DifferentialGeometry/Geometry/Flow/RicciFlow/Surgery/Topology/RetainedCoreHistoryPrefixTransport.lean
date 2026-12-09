@@ -70,7 +70,7 @@ theorem eventPrefix_stageMetric (j : Fin H.eventCount) {T : ℝ}
   cases m using Fin.lastCases with
   | last =>
     rw [ObservedHistory.stageMetric_last_of_lt (h := hjT)]
-    change (H.toHistory.event j).incoming.flow.base.metric v =
+    change (H.toHistory.event j).incoming.flow.metric v =
       H.toHistory.stageMetric j.castSucc v
     rw [ObservedHistory.stageMetric_castSucc_apply]
   | cast i =>

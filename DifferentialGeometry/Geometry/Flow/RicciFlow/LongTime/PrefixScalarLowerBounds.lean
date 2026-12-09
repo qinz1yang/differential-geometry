@@ -74,7 +74,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
       have hfun : (fun w => G.flow.scalar w y) =
           (fun w => metricScalarAt (H.stageMetric (H.activeStage t) w) y) := by
         funext w
-        change metricScalarAt (G.flow.base.metric w) y = _
+        change metricScalarAt (G.flow.metric w) y = _
         rw [H.closedPrefixAt_metric]
       have hh := G.equation.lipschitzOnWith_inv_max_scalar_Icc hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
@@ -374,7 +374,7 @@ theorem hslabs_of_sepRho_prefixDt {eps C1' C2' : ℝ}
     ∀ Rad B : ℝ, ∀ᶠ n in atTop,
       ∀ i : Fin ((K n).prefixAt (j n).castSucc).eventCount,
       ∀ (first : Fin (((K n).prefixAt (j n).castSucc).eventCount + 1)) (hf : first ≤ i.castSucc),
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n)) (yG n)
           (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ∀ Btr : BackwardPointTrace ((K n).prefixAt (j n).castSucc).toHistory first
         (Fin.last ((K n).prefixAt (j n).castSucc).eventCount) (Fin.le_last first) z,

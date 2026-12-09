@@ -63,7 +63,7 @@ theorem eventually_no_capTubeNeckChart_of_noCutTube {P : OrientedThreeStage.{u}}
         (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
           W.capTubeHasNeckChart ε) →
         ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-          ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
+          ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p', W.capTubeHasNeckChart η₁ :=
   htrans_of_transfers (F := F) hε hη₁ hη hsmall hC1₁ hC2₁ hC1f hC2f hm hm' h1 h2
     (fun nn cc hcc i _ _ _ j => ((hnoCut nn cc hcc i).false j).elim)
 

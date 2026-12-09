@@ -520,7 +520,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_O
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {t : ℝ} (ht : H.time (Fin.last H.eventCount) < t) (hts : t < s) {θ : ℝ}
     {p : CutoffParameters} (T₀ : ℝ) (hT₀t : T₀ + θ ≤ t)
@@ -545,23 +545,23 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
     (hδc : ∀ k < Nc, 0 < δc k)
     (hchainc : ∀ k < Nc, pc (k + 1) ∈
-      riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t) (pc k) (δc k))
+      riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t) (pc k) (δc k))
     {Mc lamc : ℝ}
-    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
       (pc k) (δc k), (G.closedPrefix t ht hts).flow.scalar t z ≤ Mc)
     (hlamc : ∑ k ∈ Finset.range Nc, δc k ≤ lamc) :
     ∀ (N : ℕ) (pp : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ) (M τ : ℝ),
       pp 0 = pc Nc → (∀ k ≤ N, 0 < δ k) →
       (∀ k < N, pp (k + 1) ∈
-        riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t) (pp k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+        riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t) (pp k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
       2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ t - τ ∧
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
@@ -583,7 +583,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     H.activeStage_extendHorizon_eq_last hHt S hG t' ht.le
   obtain ⟨h, hfp⟩ := RetainedCoreHistory.extendHorizon_finalSlab_phiAlmostNonnegative
     (H := H) (G := G) (hG := hG) (T := t) (hHT := hHt) (hT := ht) (hTs := hts) hpinchG
-  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.base.metric t :=
+  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.metric t :=
     H.stageMetric_extendHorizon_last hHt S hG ht t
   let records' : ∀ i : Fin H'.eventCount, T₀ ≤ H'.time i.succ →
       GeometricCutoffRecord H'.toHistory i p :=
@@ -612,7 +612,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     rw [hmet]
     by_cases hjc : j < Nc
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_left hjc, ite_eq_left hjc]
       by_cases hjc' : j + 1 < Nc
@@ -621,7 +621,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
       · rw [ite_eq_right hjc', show j + 1 - Nc = 0 by omega, h0, show Nc = j + 1 by omega]
         exact hchainc j (by omega)
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_right hjc, ite_eq_right hjc, ite_eq_right (show ¬ (j + 1 < Nc) by omega),
         show j + 1 - Nc = j - Nc + 1 by omega]
@@ -632,11 +632,11 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     intro j hj w hw
     rw [hmet] at hw ⊢
     by_cases hjc : j < Nc
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_left hjc, ite_eq_left hjc] at hw
       exact (hMc j hjc w hw).trans hMcM
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
@@ -675,7 +675,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
       linarith)
     hnot' (Nc + k) (by omega) z (by
       rw [hmet]
-      change z ∈ riemannianBallOf (S.flow.base.metric t)
+      change z ∈ riemannianBallOf (S.flow.metric t)
         (if Nc + k < Nc then pc (Nc + k) else pp (Nc + k - Nc))
         (if Nc + k < Nc then δc (Nc + k) else δ (Nc + k - Nc))
       rw [ite_eq_right (show ¬ (Nc + k < Nc) by omega), ite_eq_right (show ¬ (Nc + k < Nc) by omega),
@@ -753,13 +753,13 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
     (P : OrientedThreeStage.{u}) {a t : ℝ} (S : P.ClosedSlab a t)
     (x : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
     (y : P.Carrier) {κ ρ r : ℝ} (hr : 0 ≤ r)
-    (hxy : riemannianEDistOf (S.flow.base.metric t) y x.val < ENNReal.ofReal r)
+    (hxy : riemannianEDistOf (S.flow.metric t) y x.val < ENNReal.ofReal r)
     (hnc : ∀ w : P.Carrier,
-      riemannianEDistOf (S.flow.base.metric t) y w < ENNReal.ofReal ρ →
+      riemannianEDistOf (S.flow.metric t) y w < ENNReal.ofReal ρ →
       ∀ b : ℝ, 0 < b → b ≤ ρ →
         ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.base.metric t)
-            (riemannianBallOf (S.flow.base.metric t) w b)) :
+          riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.metric t)
+            (riemannianBallOf (S.flow.metric t) w b)) :
     ∀ z : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen,
       riemannianEDistOf (S.endpointTerminalLimitMetric P).metric x z <
         ENNReal.ofReal (ρ - r) →
@@ -770,14 +770,14 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
             (S.endpointTerminalLimitMetric P).metric
             (riemannianBallOf (S.endpointTerminalLimitMetric P).metric z b) := by
   let _ : PseudoEMetricSpace P.Carrier :=
-    PseudoEMetricSpace.ofEDist (riemannianEDistOf (S.flow.base.metric t))
-      (riemannianEDistOf_self (S.flow.base.metric t))
-      (riemannianEDistOf_comm (S.flow.base.metric t))
-      (riemannianEDistOf_triangle (S.flow.base.metric t))
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf (S.flow.metric t))
+      (riemannianEDistOf_self (S.flow.metric t))
+      (riemannianEDistOf_comm (S.flow.metric t))
+      (riemannianEDistOf_triangle (S.flow.metric t))
   let Pvol : P.Carrier → ℝ → Prop := fun w b =>
     ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.base.metric t)
-        (riemannianBallOf (S.flow.base.metric t) w b)
+      riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.metric t)
+        (riemannianBallOf (S.flow.metric t) w b)
   have hnc' : ∀ w : P.Carrier, edist y w < ENNReal.ofReal ρ →
       ∀ b : ℝ, 0 < b → b ≤ ρ → Pvol w b := by
     intro w hw b hb hbρ
@@ -794,14 +794,14 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
     rw [S.terminalRegularRegion_eq_univ P]
     exact isClosed_univ
   have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
-    (S.flow.base.metric t) (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
+    (S.flow.metric t) (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
     hclosed z b
   dsimp only at heq
   change _ ≤ riemannianVolumeMeasure ThreeModel
     (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
-    ((S.flow.base.metric t).restrictOpen
+    ((S.flow.metric t).restrictOpen
       (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
-    (riemannianBallOf ((S.flow.base.metric t).restrictOpen
+    (riemannianBallOf ((S.flow.metric t).restrictOpen
       (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen) z b)
   rw [heq]
   exact hv
@@ -816,7 +816,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hG : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     {p : ℕ → CutoffParameters}
     (T₀ : ℕ → ℝ)
@@ -834,7 +834,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (hΛ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n))
     (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n) * t n)
     (hW : ∀ n x, q n < (G n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, (G n).DerivativeBoundBefore Ctime (q n) (t n))
@@ -843,11 +843,11 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (hpinchG : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
       (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi)
     (hnc : ∀ n, (∀ (w : ((H n).stage (Fin.last (H n).eventCount)).Carrier),
-        riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
+        riemannianEDistOf ((G n).flow.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
         ∀ b : ℝ, 0 < b → b ≤ ρ n →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
-              ((G n).flow.base.metric (t n)) (riemannianBallOf ((G n).flow.base.metric (t n)) w b)))
+              ((G n).flow.metric (t n)) (riemannianBallOf ((G n).flow.metric (t n)) w b)))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
@@ -857,7 +857,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hj).static b).neck.scale)⁻¹)
     (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
-    (hz : ∀ n, z n ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    (hz : ∀ n, z n ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
@@ -956,11 +956,11 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     ⟨z n, hU n (z n)⟩
   have hsx : 0 < Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) :=
     Real.sqrt_pos.mpr (zero_lt_one.trans_le (hQ1 n))
-  have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
+  have hxz : riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
-    calc riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n)
-        ≤ riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (y n) +
-          riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) (z n) :=
+    calc riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n)
+        ≤ riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (y n) +
+          riemannianEDistOf ((G n).flow.metric (t n)) (y n) (z n) :=
           riemannianEDistOf_triangle _ _ _ _
       _ < ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) +
           ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) := by
@@ -975,7 +975,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
         ENNReal.ofReal (2 * A * Real.sqrt K + 1) := by
     rw [(Asl n).scaled_endpoint_edist_eq]
     calc ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((Asl n).flow.base.metric (t n)) (x n).val z'.val <
+          riemannianEDistOf ((Asl n).flow.metric (t n)) (x n).val z'.val <
         ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top hxz
@@ -1005,7 +1005,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     ∀ (H : RetainedCoreHistory.{u})
       (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (T₀ : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p),
@@ -1016,25 +1016,25 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
       0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
       Λ ≤ G.flow.scalar t y * t →
       (∀ x, q < G.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       G.DerivativeBoundBefore Ctime q t → G.GradientBoundBefore Cgrad q t →
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
       (∀ (w : ((H).stage (Fin.last (H).eventCount)).Carrier),
-        riemannianEDistOf ((G).flow.base.metric (t)) (y) w < ENNReal.ofReal (ρ) →
+        riemannianEDistOf ((G).flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
-              ((G).flow.base.metric (t)) (riemannianBallOf ((G).flow.base.metric (t)) w b)) →
+              ((G).flow.metric (t)) (riemannianBallOf ((G).flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
         (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
@@ -1075,7 +1075,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
 theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {θ : ℝ}
     {p : CutoffParameters} (T₀ : ℝ) (hT₀t : T₀ + θ ≤ t)
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p)
@@ -1099,23 +1099,23 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
     (hδc : ∀ k < Nc, 0 < δc k)
     (hchainc : ∀ k < Nc, pc (k + 1) ∈
-      riemannianBallOf (S.flow.base.metric t) (pc k) (δc k))
+      riemannianBallOf (S.flow.metric t) (pc k) (δc k))
     {Mc lamc : ℝ}
-    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf (S.flow.base.metric t)
+    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf (S.flow.metric t)
       (pc k) (δc k), S.flow.scalar t z ≤ Mc)
     (hlamc : ∑ k ∈ Finset.range Nc, δc k ≤ lamc) :
     ∀ (N : ℕ) (pp : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ) (M τ : ℝ),
       pp 0 = pc Nc → (∀ k ≤ N, 0 < δ k) →
       (∀ k < N, pp (k + 1) ∈
-        riemannianBallOf (S.flow.base.metric t) (pp k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t) (pp k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (S.flow.metric t)
         (pp k) (δ k), S.flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
       2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (S.flow.base.metric t)
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (S.flow.metric t)
         (pp k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ t - τ ∧
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
@@ -1139,7 +1139,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
       Perelman.PhiAlmostNonnegative ((H.extendHorizon t hHt S hS).finalSlab h).flow
         (Icc (H.time (Fin.last H.eventCount)) (H.extendHorizon t hHt S hS).horizon) phi :=
     ⟨ht, fun v hv x => hpinchS v hv x⟩
-  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.base.metric t :=
+  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.metric t :=
     H.stageMetric_extendHorizon_last hHt S hS ht t
   let records' : ∀ i : Fin H'.eventCount, T₀ ≤ H'.time i.succ →
       GeometricCutoffRecord H'.toHistory i p :=
@@ -1168,7 +1168,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     rw [hmet]
     by_cases hjc : j < Nc
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_left hjc, ite_eq_left hjc]
       by_cases hjc' : j + 1 < Nc
@@ -1177,7 +1177,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
       · rw [ite_eq_right hjc', show j + 1 - Nc = 0 by omega, h0, show Nc = j + 1 by omega]
         exact hchainc j (by omega)
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_right hjc, ite_eq_right hjc, ite_eq_right (show ¬ (j + 1 < Nc) by omega),
         show j + 1 - Nc = j - Nc + 1 by omega]
@@ -1188,11 +1188,11 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
     intro j hj w hw
     rw [hmet] at hw ⊢
     by_cases hjc : j < Nc
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_left hjc, ite_eq_left hjc] at hw
       exact (hMc j hjc w hw).trans hMcM
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
@@ -1230,7 +1230,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
       linarith)
     hnot' (Nc + k) (by omega) z (by
       rw [hmet]
-      change z ∈ riemannianBallOf (S.flow.base.metric t)
+      change z ∈ riemannianBallOf (S.flow.metric t)
         (if Nc + k < Nc then pc (Nc + k) else pp (Nc + k - Nc))
         (if Nc + k < Nc then δc (Nc + k) else δ (Nc + k - Nc))
       rw [ite_eq_right (show ¬ (Nc + k < Nc) by omega), ite_eq_right (show ¬ (Nc + k < Nc) by omega),
@@ -1250,7 +1250,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (t : ℕ → ℝ)
     (S : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (t n))
-    (hS : ∀ n, (S n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hS : ∀ n, (S n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     {p : ℕ → CutoffParameters}
     (T₀ : ℕ → ℝ)
@@ -1267,7 +1267,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
     (hΛ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n))
     (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n) * t n)
     (hW : ∀ n x, q n < (S n).flow.scalar (t n) x →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S n).flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((S n).flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (Fin.last (H n).eventCount))
     (hder : ∀ n, ((S n).restrictIncoming le_rfl (S n).lt le_rfl).DerivativeBoundBefore Ctime (q n) (t n))
@@ -1276,11 +1276,11 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
     (hpinchS : ∀ n, Perelman.PhiAlmostNonnegative (S n).flow
       (Icc ((H n).time (Fin.last (H n).eventCount)) (t n)) phi)
     (hnc : ∀ n, (∀ (w : ((H n).stage (Fin.last (H n).eventCount)).Carrier),
-        riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
+        riemannianEDistOf ((S n).flow.metric (t n)) (y n) w < ENNReal.ofReal (ρ n) →
         ∀ b : ℝ, 0 < b → b ≤ ρ n →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H n).stage (Fin.last (H n).eventCount)).Carrier
-              ((S n).flow.base.metric (t n)) (riemannianBallOf ((S n).flow.base.metric (t n)) w b)))
+              ((S n).flow.metric (t n)) (riemannianBallOf ((S n).flow.metric (t n)) w b)))
     (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (y n)))
     (hnot : ∀ n, ¬ ∃ (j : Fin (H n).eventCount) (hj : T₀ n ≤ (H n).time j.succ)
       (hl : j.succ ≤ Fin.last (H n).eventCount)
@@ -1290,7 +1290,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
       A.point j.succ le_rfl hl = ((records n j hj).static b).window x ∧ ‖x.val‖ < Dn n + 1 ∧
         t n - (H n).time j.succ ≤ θ * (((records n j hj).static b).neck.scale)⁻¹)
     (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
-    (hz : ∀ n, z n ∈ riemannianBallOf ((S n).flow.base.metric (t n)) (y n)
+    (hz : ∀ n, z n ∈ riemannianBallOf ((S n).flow.metric (t n)) (y n)
       (A / Real.sqrt ((S n).flow.scalar (t n) (y n))))
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (S n).flow.scalar (t n) (y n) <
       (S n).flow.scalar (t n) (z n)) : False := by
@@ -1399,11 +1399,11 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
     have hσρ : σ n ≤ ρ n := by
       change ρ n - A / Real.sqrt ((S n).flow.scalar (t n) (y n)) ≤ ρ n; linarith only [ha'0]
     rw [(Asl n).riemannianEDistOf_endpointTerminalLimitMetric] at hzz
-    have hyz : riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) zz.val <
+    have hyz : riemannianEDistOf ((S n).flow.metric (t n)) (y n) zz.val <
         ENNReal.ofReal (ρ n) := by
-      calc riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) zz.val
-          ≤ riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (xc n) +
-              riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) zz.val :=
+      calc riemannianEDistOf ((S n).flow.metric (t n)) (y n) zz.val
+          ≤ riemannianEDistOf ((S n).flow.metric (t n)) (y n) (xc n) +
+              riemannianEDistOf ((S n).flow.metric (t n)) (xc n) zz.val :=
             riemannianEDistOf_triangle _ _ _ _
         _ < ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) +
             ENNReal.ofReal (σ n) := ENNReal.add_lt_add (hxy n) hzz
@@ -1421,14 +1421,14 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
       rw [(Asl n).terminalRegularRegion_eq_univ _]
       exact isClosed_univ
     have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
-      ((Asl n).flow.base.metric (t n))
+      ((Asl n).flow.metric (t n))
       ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen hUc zz b
     dsimp only at heq
     change _ ≤ riemannianVolumeMeasure ThreeModel
       ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen
-      (((Asl n).flow.base.metric (t n)).restrictOpen
+      (((Asl n).flow.metric (t n)).restrictOpen
         ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen)
-      (riemannianBallOf (((Asl n).flow.base.metric (t n)).restrictOpen
+      (riemannianBallOf (((Asl n).flow.metric (t n)).restrictOpen
         ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen) zz b)
     rw [heq]
     exact hv
@@ -1457,11 +1457,11 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
       Real.sqrt K * Real.sqrt ((S n).flow.scalar (t n) (y n)) := by
     rw [← Real.sqrt_mul (by linarith only [hK1]), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
-  have hxz : riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) <
+  have hxz : riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((S n).flow.scalar (t n) (y n)))) := by
-    calc riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n)
-        ≤ riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (y n) +
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) :=
+    calc riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n)
+        ≤ riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (y n) +
+          riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) :=
           riemannianEDistOf_triangle _ _ _ _
       _ < ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) +
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) := by
@@ -1477,7 +1477,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
         ENNReal.ofReal (2 * A * Real.sqrt K + 1) := by
     rw [(Asl n).scaled_endpoint_edist_eq]
     calc ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((Asl n).flow.base.metric (t n)) (x n).val z'.val <
+          riemannianEDistOf ((Asl n).flow.metric (t n)) (x n).val z'.val <
         ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (2 * (A / Real.sqrt ((S n).flow.scalar (t n) (y n)))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top hxz
@@ -1523,7 +1523,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     ∀ (H : RetainedCoreHistory.{u})
       (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
       (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-      (_ : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : S.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (T₀ : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p),
@@ -1534,7 +1534,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
       0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
       Λ ≤ S.flow.scalar t y * t →
       (∀ x, q < S.flow.scalar t x →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -1542,18 +1542,18 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
       H.EventSlabsPinched phi →
       Perelman.PhiAlmostNonnegative S.flow (Icc (H.time (Fin.last H.eventCount)) t) phi →
       (∀ (w : ((H).stage (Fin.last (H).eventCount)).Carrier),
-        riemannianEDistOf ((S).flow.base.metric (t)) (y) w < ENNReal.ofReal (ρ) →
+        riemannianEDistOf ((S).flow.metric (t)) (y) w < ENNReal.ofReal (ρ) →
         ∀ b : ℝ, 0 < b → b ≤ ρ →
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             riemannianVolumeMeasure ThreeModel ((H).stage (Fin.last (H).eventCount)).Carrier
-              ((S).flow.base.metric (t)) (riemannianBallOf ((S).flow.base.metric (t)) w b)) →
+              ((S).flow.metric (t)) (riemannianBallOf ((S).flow.metric (t)) w b)) →
       Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
       (¬ ∃ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ Fin.last H.eventCount)
         (A : BackwardPointTrace H.toHistory j.succ (Fin.last H.eventCount) hl y)
         (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         A.point j.succ le_rfl hl = ((records j hj).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hj).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
         S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   have heps : 13000 * (13000 * ε) ≤
       min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by

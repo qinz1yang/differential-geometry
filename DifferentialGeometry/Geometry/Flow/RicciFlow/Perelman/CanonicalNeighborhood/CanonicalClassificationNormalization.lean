@@ -34,11 +34,11 @@ def windowedCanonicalPullback : Prop :=
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-          IsSolutionOn S → ∀ (x : M) (t : ℝ),
+          (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+          IsSolutionOn S D → ∀ (x : M) (t : ℝ),
           Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          WindowedModelWitness delta kappa S x t →
-            Nonempty (CanonicalWitness S eps C1 C2 x t)
+          WindowedModelWitness delta kappa S D x t →
+            Nonempty (CanonicalWitness S D eps C1 C2 x t)
 
 theorem kappaUniformCanonicalClassification_of_windowedCanonicalPullback
     (hpullback : windowedCanonicalPullback.{u}) :
@@ -62,11 +62,11 @@ theorem kappaUniformCanonicalClassification_iff_scaled_tolerance {c : ℝ}
           ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
             ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
               [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-              (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-              IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+              (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+              IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
               Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-              OrientedWitness S o delta kappa x t →
-                Nonempty (CanonicalWitness S (c * eps) C1 C2 x t)) := by
+              OrientedWitness S D o delta kappa x t →
+                Nonempty (CanonicalWitness S D (c * eps) C1 C2 x t)) := by
   constructor
   · intro hclass eps heps heps44
     have hpos : 0 < min eps (2 * (c * eps)) := lt_min heps (by positivity)
@@ -99,11 +99,11 @@ theorem kappaUniformCanonicalClassification_iff_lt_two_elevenths :
           ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
             ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
               [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-              (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-              IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+              (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+              IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
               Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-              OrientedWitness S o delta kappa x t →
-                Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) := by
+              OrientedWitness S D o delta kappa x t →
+                Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) := by
   constructor
   · intro hclass eps heps heps11
     have hpos : 0 < min eps (1 / 44) := lt_min heps (by norm_num)
@@ -122,18 +122,18 @@ theorem halfWindow_transfer_of_transfer {eps C1 C2 kappa : ℝ}
     (htransfer : ∀ (delta : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t) :=
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t) :=
   fun M _ _ _ _ _ D S hS x t hreg W hw => htransfer (1 / 2) M D S hS x t hreg W hw
 
 theorem kappaUniformCanonicalClassification_of_ancientModelClassification_halfWindow
@@ -148,15 +148,15 @@ theorem kappaUniformCanonicalClassification_of_ancientModelClassification_halfWi
           (IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P ∨
             IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant P) →
           PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-            Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
+            Nonempty (CanonicalWitness P.S ancientTimeInterval (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     kappaUniformCanonicalClassification.{u} := by
   intro eps heps heps44
   obtain ⟨C1, C2, hC1, hC2, hmain⟩ := hclass eps heps heps44
@@ -178,25 +178,25 @@ theorem buffered_canonical_pullback_of_ancientModelClassification_halfWindow
           (IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P ∨
             IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant P) →
           PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-            Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
+            Nonempty (CanonicalWitness P.S ancientTimeInterval (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
             [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-            IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+            (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+            IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            OrientedWitness S o delta kappa x t →
-              Nonempty (CanonicalWitness S eps C1 C2 x t) :=
+            OrientedWitness S D o delta kappa x t →
+              Nonempty (CanonicalWitness S D eps C1 C2 x t) :=
   buffered_canonical_pullback_of_classification
     (kappaUniformCanonicalClassification_of_ancientModelClassification_halfWindow
       hgap hclass htransfer)

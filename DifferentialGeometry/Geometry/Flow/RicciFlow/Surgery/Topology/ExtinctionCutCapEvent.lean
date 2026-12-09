@@ -110,7 +110,7 @@ def extinctionHistory {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s)
   time_zero := rfl
   time_le_horizon := le_rfl
   stage := Fin.cons P (fun _ : Fin 1 => Q)
-  initialMetric := Fin.cons (E.incoming.flow.base.metric 0) (fun _ : Fin 1 => E.outputMetric)
+  initialMetric := Fin.cons (E.incoming.flow.metric 0) (fun _ : Fin 1 => E.outputMetric)
   coreEvent := Fin.cons E (fun i : Fin 0 => Fin.elim0 i)
   event_initial := by
     intro i
@@ -148,7 +148,7 @@ universe u
 theorem OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric
     (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
     ∃ s : ℝ, a < s ∧ ∃ G : P.IncomingSlab a s,
-      Nonempty G.TerminalLimitMetric ∧ G.flow.base.metric a = g := by
+      Nonempty G.TerminalLimitMetric ∧ G.flow.metric a = g := by
   obtain ⟨b, hab, S, hS⟩ := exists_closedSlab_of_metric P g a
   exact ⟨b, hab, S.restrictIncoming le_rfl S.lt le_rfl,
     ⟨OrientedThreeStage.ClosedSlab.endpointTerminalLimitMetric P S⟩, hS⟩
@@ -160,7 +160,7 @@ theorem OrientedThreeStage.exists_retainedCoreEvent_of_isEmpty_output_of_attachi
       |>.outwardNormalFirstIsStandardSphereOrientation)
     (g : P.Metric) :
     ∃ (s : ℝ) (_ : 0 < s) (E : RetainedCoreEvent P Q 0 s),
-      E.incoming.flow.base.metric 0 = g ∧ E.transition.boundaryFrameReversing ∧
+      E.incoming.flow.metric 0 = g ∧ E.transition.boundaryFrameReversing ∧
         E.toMetricCutCapEvent.hasCutCapCompletion := by
   obtain ⟨s, hs, G, hL, hmet⟩ :=
     OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric P g 0
@@ -219,12 +219,12 @@ theorem extinctionHistory_time_last {P Q : OrientedThreeStage.{u}} {s : ℝ} (hs
 
 private def extinctionHistory_initial {P Q : OrientedThreeStage.{u}} {g : P.Metric}
     {s : ℝ} (hs : 0 < s) (E : RetainedCoreEvent P Q 0 s)
-    (hm : E.incoming.flow.base.metric 0 = g) :
+    (hm : E.incoming.flow.metric 0 = g) :
     InitialIdentification P g (extinctionHistory hs E).toHistory := by
   refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
     Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
   intro x v w
-  change (E.incoming.flow.base.metric 0).inner x
+  change (E.incoming.flow.metric 0).inner x
     (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
     (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
   rw [mfderiv_id, hm]
@@ -236,7 +236,7 @@ theorem hasControlledExtinctionWithin_of_extinctionEvent
     {Q : OrientedThreeStage.{u}} {s : ℝ} (hs : 0 < s) (hQ : IsEmpty Q.Carrier)
     (E : RetainedCoreEvent
       (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q 0 s)
-    (hm : E.incoming.flow.base.metric 0 = g)
+    (hm : E.incoming.flow.metric 0 = g)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.toMetricCutCapEvent.poincareStandardDiscarded)
     {B : ℝ} (hB : s ≤ B) :
@@ -456,7 +456,7 @@ namespace RetainedCoreEvent
 
 theorem exists_extinctHistory {P Q : OrientedThreeStage.{u}} {g : P.Metric} {s : ℝ} (hs : 0 < s)
     (hQ : IsEmpty Q.Carrier) (E : RetainedCoreEvent P Q 0 s)
-    (hm : E.incoming.flow.base.metric 0 = g)
+    (hm : E.incoming.flow.metric 0 = g)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.toMetricCutCapEvent.poincareStandardDiscarded) :
     ∃ (H : RetainedCoreHistory.{u}) (_ : InitialIdentification P g H.toHistory),
@@ -469,7 +469,7 @@ theorem exists_extinctHistory {P Q : OrientedThreeStage.{u}} {g : P.Metric} {s :
   · refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
       Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
     intro x v w
-    change (E.incoming.flow.base.metric 0).inner x
+    change (E.incoming.flow.metric 0).inner x
       (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
       (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x w) = g.inner x v w
     rw [mfderiv_id, hm]
@@ -515,7 +515,7 @@ theorem appendEvent_isPrefixOf_of_finalSlab_eq_closedPrefix (H : RetainedCoreHis
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (hhor : H.horizon < s)
     (hcap : ∀ hh : H.time (Fin.last H.eventCount) < H.horizon,
       H.finalSlab hh = E.incoming.closedPrefix H.horizon hh hhor) :

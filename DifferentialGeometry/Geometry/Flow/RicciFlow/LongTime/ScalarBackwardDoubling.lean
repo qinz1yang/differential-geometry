@@ -24,7 +24,7 @@ theorem incoming_scalar_backward_doubling {P : OrientedThreeStage.{u}} {a s : �
     (hb : G.flow.scalar b y ≤ M) (hwin : b - c ≤ (12 * ((C : ℝ) + 1) * M)⁻¹) :
     ∀ t ∈ Icc c b, G.flow.scalar t y ≤ 2 * M := by
   have hder : ∀ t ∈ Icc c b, HasDerivAt (fun v => G.flow.scalar v y)
-      (scalarEvolutionRate (G.flow.base.metric t) y) t := fun t ht =>
+      (scalarEvolutionRate (G.flow.metric t) y) t := fun t ht =>
     G.hasDerivAt_scalar_scalarEvolutionRate (hcb ht) y
   have hC1 : (0 : ℝ) < (C : ℝ) + 1 := by positivity
   refine DifferentialGeometry.Analysis.backward_doubling_of_quadratic_ode hC1 hM ?_ ?_ ?_ hb hwin

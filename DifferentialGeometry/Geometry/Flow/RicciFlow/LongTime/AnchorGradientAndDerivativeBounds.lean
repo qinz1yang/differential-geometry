@@ -118,7 +118,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -129,7 +129,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (C2.toNNReal : ℝ) * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ) := by
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ) := by
   intro T r hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   have hma := hmargin ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
@@ -190,7 +190,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [neg_div]
     linarith only [this, hσs]
   have htσ : t ≤ (σ k : ℝ) := by rw [hσs]; exact ht.2.le
-  have hmt' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+  have hmt' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
       ((seedTrace k).point (i k).castSucc h1 h2) p' ≤
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -200,12 +200,12 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
-  have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+  have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
       (r / Real.sqrt (R k)), ∀ v' : ℝ,
       (t - v') * max (max 4 Cg * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) ≤
         1 / (2 * max (Ctime : ℝ) 1) → v' ≤ t → (Kh k).time (i k).castSucc < v' →
       ((aSeed k : ℝ) ≤ v' ∧ (σ k : ℝ) - L k ^ 2 / R k ≤ v') ∧
-      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric v')
+      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric v')
           ((seedTrace k).point (i k).castSucc h1 h2) z ≤
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -242,7 +242,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
       linarith only [e3, hLk, hr]
     have hρL : L k - 2 * ρg + 2 * (localPropagationRadius C2 / Real.sqrt (2 * Λ)) ≤ L k :=
       le_of_eq (by rw [hρgdef]; ring)
-    have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t) p' z ≤
+    have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t) p' z ≤
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
     have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp
@@ -406,7 +406,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -420,7 +420,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -496,7 +496,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [neg_div]
     linarith only [this, hσs]
   have htσ : t ≤ (σ k : ℝ) := by rw [hσs]; exact ht.2.le
-  have hmt' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+  have hmt' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
       ((seedTrace k).point (i k).castSucc h1 h2) p' ≤
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -506,12 +506,12 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
   have hL2 : (2 : ℝ) ≤ L k := by
     have := Real.sqrt_nonneg MC
     linarith only [hLk, this, hρg0, hr]
-  have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+  have hcl : ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
       (r / Real.sqrt (R k)), ∀ v' : ℝ,
       (t - v') * max (max 4 Cg * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) ≤
         1 / (2 * max (Ctime : ℝ) 1) → v' ≤ t → (Kh k).time (i k).castSucc < v' →
       ((aSeed k : ℝ) ≤ v' ∧ (σ k : ℝ) - L k ^ 2 / R k ≤ v') ∧
-      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric v')
+      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric v')
           ((seedTrace k).point (i k).castSucc h1 h2) z ≤
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -548,7 +548,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       linarith only [e3, hLk, hr]
     have hρL : L k - 2 * ρg + 2 * (localPropagationRadius C2 / Real.sqrt (2 * Λ)) ≤ L k :=
       le_of_eq (by rw [hρgdef]; ring)
-    have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t) p' z ≤
+    have hzp : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t) p' z ≤
         ENNReal.ofReal (r / Real.sqrt (R k)) := le_of_lt hz
     have hxG := DifferentialGeometry.Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le hδ.le hδ.le
       (show r + r ≤ (L k - 2 * ρg) / 2 by linarith only [hLk, hρg0, Real.sqrt_nonneg MC]) hmt' hzp

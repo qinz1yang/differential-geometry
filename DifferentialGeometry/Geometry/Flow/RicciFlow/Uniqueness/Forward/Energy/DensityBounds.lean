@@ -83,22 +83,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem forwardUniqueDensity_uniform_bound_on_closed_interval
-    {D₁ D₂ : RealTimeInterval} (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (S₂ : SolutionOn (I := I) (M := M) D₂)
-    (hS₁ : IsSolutionOn S₁) (hS₂ : IsSolutionOn S₂) {a b C₁ C₂ : ℝ}
+    {D₁ D₂ : RealTimeInterval} (S₁ : SolutionFamily (I := I) (M := M))
+    (S₂ : SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D₁) (hS₂ : IsSolutionOn S₂ D₂) {a b C₁ C₂ : ℝ}
     (hab : a < b)
     (hcarrier₁ : Icc a b ⊆ D₁.carrier) (hcarrier₂ : Icc a b ⊆ D₂.carrier)
     (hregular₁ : Ioc a b ⊆ D₁.regular) (hregular₂ : Ioc a b ⊆ D₂.regular)
-    (hcomplete₁ : RiemannianMetricComplete (I := I) (S₁.base.metric a))
+    (hcomplete₁ : RiemannianMetricComplete (I := I) (S₁.metric a))
     (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂)
     (hcurv₁ : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S₁.base.metric t) x 4 (S₁.base.rm04 t x) ≤ C₁)
+      normSq0S (I := I) (S₁.metric t) x 4 (S₁.rm04 t x) ≤ C₁)
     (hcurv₂ : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S₂.base.metric t) x 4 (S₂.base.rm04 t x) ≤ C₂)
-    (hinit : S₁.base.metric a = S₂.base.metric a) :
+      normSq0S (I := I) (S₂.metric t) x 4 (S₂.rm04 t x) ≤ C₂)
+    (hinit : S₁.metric a = S₂.metric a) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc a b, ∀ x : M,
-      forwardUniqueDensity (I := I) S₁.base.metric S₂.base.metric t x ≤ B := by
-  have hcomplete₂ : RiemannianMetricComplete (I := I) (S₂.base.metric a) := by
+      forwardUniqueDensity (I := I) S₁.metric S₂.metric t x ≤ B := by
+  have hcomplete₂ : RiemannianMetricComplete (I := I) (S₂.metric a) := by
     rw [← hinit]
     exact hcomplete₁
   have hcurv₁' : ∀ t ∈ Icc a b, ∀ x : M,
@@ -126,19 +126,19 @@ theorem forwardUniqueDensity_uniform_bound_on_closed_interval
   let A : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * Λ₁ ^ 3 * (L₁ + L₂) ^ 2
   have hA : 0 ≤ A := by dsimp only [A]; positivity
   have hbound : ∀ t ∈ Icc a b, ∀ x : M,
-      connectionDifferenceSq (I := I) (S₁.base.metric t) (S₂.base.metric t) x ≤ A := by
+      connectionDifferenceSq (I := I) (S₁.metric t) (S₂.metric t) x ≤ A := by
     intro t ht x
     rcases ht.1.eq_or_lt with ha | ha
     · subst t
       rw [← hinit, connectionDifferenceSq_def, connectionDifferenceLowAt_self]
-      have hz : normSq0S (I := I) (S₁.base.metric a) x 3 0 = 0 :=
-        ((tensor0SMetricData (I := I) (S₁.base.metric a) x 3).inner_self_eq_zero_iff 0).2 rfl
+      have hz : normSq0S (I := I) (S₁.metric a) x 3 0 = 0 :=
+        ((tensor0SMetricData (I := I) (S₁.metric a) x 3).inner_self_eq_zero_iff 0).2 rfl
       rw [hz]
       exact hA
     · have ht' : t ∈ Ioc a b := ⟨ha, ht.2⟩
       apply connectionDifferenceSq_le_of_common_connection_bounds
-        (S₁.base.metric a) (S₁.base.metric t) (S₂.base.metric t)
-        (metricCov (I := I) (S₁.base.metric a)) x hΛ₁ hL₁ hL₂
+        (S₁.metric a) (S₁.metric t) (S₂.metric t)
+        (metricCov (I := I) (S₁.metric a)) x hΛ₁ hL₁ hL₂
         ((heq₁ t ht).2 x (mem_univ x))
       · intro u w
         have h := hconn₁ t ht' x u w
@@ -155,15 +155,15 @@ theorem forwardUniqueDensity_uniform_bound_on_closed_interval
         exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (sub_le_sub_right ht.2 a)) hP₂
   have hpair : ∀ t ∈ Icc a b,
       MetricUniformEquivalentOn (I := I) univ
-        (S₁.base.metric t) (S₂.base.metric t) (Λ₁ * Λ₂) := by
+        (S₁.metric t) (S₂.metric t) (Λ₁ * Λ₂) := by
     intro t ht
     have heq₂' : MetricUniformEquivalentOn (I := I) univ
-        (S₁.base.metric a) (S₂.base.metric t) Λ₂ := by
+        (S₁.metric a) (S₂.metric t) Λ₂ := by
       rw [hinit]
       exact heq₂ t ht
     exact (metricUniformEquivalentOn_symm (heq₁ t ht)).trans heq₂'
   apply forwardUniqueDensity_uniform_bound_of_curvature_connection_bounds
-    S₁.base.metric S₂.base.metric
+    S₁.metric S₂.metric
     (C := Λ₁ * Λ₂) (R₁ := C₁) (R₂ := C₂) (A := A)
     (by simpa only [one_mul] using mul_le_mul hΛ₁ hΛ₂ (by norm_num) hΛ₁0)
     (fun t ht x v => (hpair t ht).2 x (mem_univ x) v)

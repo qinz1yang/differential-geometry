@@ -20,22 +20,22 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem rescaledMetric_congr_scale {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (t : ℝ) {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q')
+theorem rescaledMetric_congr_scale
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (t : ℝ) {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q')
     (h : Q = Q') : rescaledMetric S t Q hQ = rescaledMetric S t Q' hQ' := by
   subst h
   rfl
 
-def StrongNeck.castTime {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {eps t t' : ℝ} {x : M} (nk : StrongNeck S eps x t) (h : t = t') : StrongNeck S eps x t' :=
+def StrongNeck.castTime {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps t t' : ℝ} {x : M} (nk : StrongNeck S D eps x t) (h : t = t') : StrongNeck S D eps x t' :=
   h ▸ nk
 
-def StrongNeck.ofMetricEq {D D' : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D'} {eps t : ℝ} {x : M} (nk : StrongNeck S eps x t)
-    (hmet : ∀ τ, S'.base.metric τ = S.base.metric τ)
-    (hD : Icc (t - (S.scalar t x)⁻¹) t ⊆ D'.carrier) : StrongNeck S' eps x t := by
+def StrongNeck.ofMetricEq {D D' : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} (nk : StrongNeck S D eps x t)
+    (hmet : ∀ τ, S'.metric τ = S.metric τ)
+    (hD : Icc (t - (S.scalar t x)⁻¹) t ⊆ D'.carrier) : StrongNeck S' D' eps x t := by
   have hQ : S'.scalar t x = S.scalar t x := by
-    change metricScalarAt (S'.base.metric t) x = metricScalarAt (S.base.metric t) x
+    change metricScalarAt (S'.metric t) x = metricScalarAt (S.metric t) x
     rw [hmet]
   have hQpos : 0 < S'.scalar t x := hQ ▸ nk.Q_pos
   have hresc : rescaledMetric S' t (S'.scalar t x) hQpos =
@@ -60,10 +60,10 @@ def StrongNeck.ofMetricEq {D D' : RealTimeInterval} {S : SolutionOn (I := Topolo
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-def StrongNeck.ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+def StrongNeck.ofLocalPullback {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {ι : N → M} (hι : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
-    {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) eps x t) :
-    StrongNeck S eps (ι x) t := by
+    {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) D eps x t) :
+    StrongNeck S D eps (ι x) t := by
   have hex : ∃ e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞, e.source = univ ∧ (e : N → M) = ι := by
     obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hι.isLocalDiffeomorphOn univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
@@ -73,8 +73,8 @@ def StrongNeck.ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topo
   have hmem : ∀ y : N, y ∈ e.source := fun y => hspec.1 ▸ mem_univ y
   have he : ((e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) : N → M) = ι := hspec.2
   have hQ : S.scalar t (ι x) = (S.localPullback ι hι).scalar t x := by
-    change metricScalarAt (S.base.metric t) (ι x) =
-      metricScalarAt (localPullMetric (S.base.metric t) ι hι) x
+    change metricScalarAt (S.metric t) (ι x) =
+      metricScalarAt (localPullMetric (S.metric t) ι hι) x
     rw [metricScalarAt_localPull]
   have hQpos : 0 < S.scalar t (ι x) := hQ ▸ nk.Q_pos
   have hiso : ∀ s, ∀ z ∈ e.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel z,
@@ -84,7 +84,7 @@ def StrongNeck.ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topo
           nk.Q_pos s).inner z v w := by
     intro s z _ v w
     rw [rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
-    simp only [rescaledMetric, scaleMetric_inner, SolutionOn.localPullback_metric,
+    simp only [rescaledMetric, scaleMetric_inner, SolutionFamily.localPullback_metric,
       localPullMetric_inner]
     rw [he]
   have hF : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, MDifferentiableAt Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map y := fun y hy =>

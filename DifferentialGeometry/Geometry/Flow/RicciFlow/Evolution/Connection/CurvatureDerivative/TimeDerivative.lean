@@ -31,22 +31,22 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem solutionChristoffelComponents_hasDerivWithinAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
-    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S
+    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S D
       (coordInv (I := I) S x₀) gInvDt (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀))
     (hSmooth : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
-        (fun p : Real × M => (S.family.metric p.1).inner p.2
+        (fun p : Real × M => (S.metric p.1).inner p.2
           (coordinateFrameAt (I := I) x₀ a p.2) (coordinateFrameAt (I := I) x₀ b p.2)) (t, x))
     (hFdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.carrier ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S.family.metric s).inner y
+        (fun y : M => (S.metric s).inner y
           (coordinateFrameAt (I := I) x₀ a y) (coordinateFrameAt (I := I) x₀ b y)) x)
     (hFtdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
@@ -71,23 +71,23 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm_timeDeriv_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (rm04Dt : Real -> M -> (Fin 4 -> CoordinateIdx (𝕜 := Real) E) -> Real)
-    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S
+    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S D
       (coordInv (I := I) S x₀) gInvDt (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀))
     (hSmooth : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
-        (fun p : Real × M => (S.family.metric p.1).inner p.2
+        (fun p : Real × M => (S.metric p.1).inner p.2
           (coordinateFrameAt (I := I) x₀ a p.2) (coordinateFrameAt (I := I) x₀ b p.2)) (t, x))
     (hFdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.carrier ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S.family.metric s).inner y
+        (fun y : M => (S.metric s).inner y
           (coordinateFrameAt (I := I) x₀ a y) (coordinateFrameAt (I := I) x₀ b y)) x)
     (hFtdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->

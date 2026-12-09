@@ -29,19 +29,19 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lChartLagrangian
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) : Real :=
   inner Real
-    (((1 / 2 : Real) • chartGramOp (I := I) S.family p
+    (((1 / 2 : Real) • chartGramOp (I := I) (S.family D) p
       (T - (a + r) ^ 2, u.toFun r)) (u.deriv r))
     (u.deriv r) +
   2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
     ((extChartAt I p).symm (u.toFun r))
 
 noncomputable def lChartAction
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) : Real :=
-  ∫ r in (0 : Real)..L, lChartLagrangian S T a p u r
+  ∫ r in (0 : Real)..L, lChartLagrangian S D T a p u r
 
 end DifferentialGeometry.RicciFlow.Perelman
 

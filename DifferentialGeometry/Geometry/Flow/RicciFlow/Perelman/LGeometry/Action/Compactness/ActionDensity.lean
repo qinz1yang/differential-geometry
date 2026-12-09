@@ -34,9 +34,9 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lAction_chart_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -88,12 +88,12 @@ theorem lAction_chart_lim
     Icc_subset_Icc (hleft i) (hright i)
   let kin : Fin m → Nat → Real := fun i n ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
       ((u i n).deriv r)
   let kinLim : Fin m → Real := fun i ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r) ((uLim i).deriv r))
       ((uLim i).deriv r)
   let pot : Fin m → Nat → Real := fun i n ↦
@@ -182,9 +182,9 @@ theorem lAction_chart_lim
 
 omit [CompactSpace M] in
 theorem lAction_h1_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -223,9 +223,9 @@ theorem lAction_h1_lim
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)

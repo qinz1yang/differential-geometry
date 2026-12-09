@@ -44,25 +44,25 @@ export DifferentialGeometry.CheegerGromovCompactness (mapCInfConvergence_chartIn
 
 variable [T2Space M]
 
-def chartCurvatureJetPolynomialValues {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M) (y : E) :
+def chartCurvatureJetPolynomialValues
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (p : M) (y : E) :
     CurvatureJetPolynomialVariable (Module.finrank ℝ E) N → ℝ
-  | Sum.inl ij => chartInvGramOnE (I := I) (S.base.metric t) p ij.1 ij.2 y
+  | Sum.inl ij => chartInvGramOnE (I := I) (S.metric t) p ij.1 ij.2 y
   | Sum.inr js => nablaKRm04Field S t js.1.val ((extChartAt I p).symm y)
       (fun k => chartBasisVecFiber (I := I) p (js.2 k) ((extChartAt I p).symm y))
 
-theorem chartCurvatureJetPolynomialValues_contDiffOn {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M)
+theorem chartCurvatureJetPolynomialValues_contDiffOn
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (p : M)
     {W : Set E} (hWt : W ⊆ (extChartAt I p).target)
     (v : CurvatureJetPolynomialVariable (Module.finrank ℝ E) N) :
     ContDiffOn ℝ ∞ (fun y => chartCurvatureJetPolynomialValues S N t p y v) W := by
   cases v with
-  | inl ij => exact (chartInvGramOnE_contDiffOn (I := I) (S.base.metric t) p ij.1 ij.2).mono hWt
+  | inl ij => exact (chartInvGramOnE_contDiffOn (I := I) (S.metric t) p ij.1 ij.2).mono hWt
   | inr js =>
     exact tensor_field_chart_components_contDiffOn (nablaKRm04Field S t js.1.val) p hWt js.2
 
-theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (p : M) {y : E}
+theorem curvatureJetPolynomialValues_eq_chart
+    (S : SolutionFamily (I := I) (M := M)) (N : ℕ) (t : ℝ) (p : M) {y : E}
     (hy : (extChartAt I p).symm y ∈ (trivializationAt E (TangentSpace I) p).baseSet) :
     curvatureJetPolynomialValues S N t (chartBasisFamily (I := I) p hy) =
       chartCurvatureJetPolynomialValues S N t p y := by
@@ -71,9 +71,9 @@ theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
   | inl ij =>
     simp only [curvatureJetPolynomialValues, chartCurvatureJetPolynomialValues,
       basisInvMetric_eq_matrix_inv, chartInvGramOnE_def, chartInvGramMatrix]
-    have hGram : Matrix.of (fun i j => (S.base.metric t).inner ((extChartAt I p).symm y)
+    have hGram : Matrix.of (fun i j => (S.metric t).inner ((extChartAt I p).symm y)
         (chartBasisFamily (I := I) p hy i) (chartBasisFamily (I := I) p hy j)) =
-        chartGramMatrix (S.base.metric t) p ((extChartAt I p).symm y) := by
+        chartGramMatrix (S.metric t) p ((extChartAt I p).symm y) := by
       ext i j
       simp only [Matrix.of_apply, chartBasisFamily_apply, chartGramMatrix_apply]
     rw [hGram]
@@ -84,13 +84,13 @@ theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
 variable [CompleteSpace E] [I.Boundaryless] [BoundarylessManifold I M]
 
 omit [BoundarylessManifold I M] in
-theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (S₀ : SolutionOn (I := I) (M := M) D₀)
+theorem curvature_jet_polynomial_mapCInf_of_gram
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (S₀ : SolutionFamily (I := I) (M := M))
     (τ : ℕ → ℝ) (t₀ : ℝ) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) p i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) p i j))
+      (fun n => chartGramOnE (I := I) ((S n).metric (τ n)) p i j)
+      (chartGramOnE (I := I) (S₀.metric t₀) p i j))
     (N : ℕ) (P : MvPolynomial (CurvatureJetPolynomialVariable (Module.finrank ℝ E) N) ℝ) :
     MapCInfConvergenceOnCompacts W
       (fun n y => MvPolynomial.eval (chartCurvatureJetPolynomialValues (S n) N (τ n) p y) P)
@@ -101,8 +101,8 @@ theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
   intro v
   cases v with
   | inl ij =>
-    exact mapCInfConvergence_chartInvGram_of_gram (fun n => (S n).base.metric (τ n))
-      (S₀.base.metric t₀) p hW hWt hgram ij.1 ij.2
+    exact mapCInfConvergence_chartInvGram_of_gram (fun n => (S n).metric (τ n))
+      (S₀.metric t₀) p hW hWt hgram ij.1 ij.2
   | inr js =>
     apply mapCInf_apply hW (spatial_curvature_jets_mapCInf_of_gram S S₀ τ t₀ p hW hWt hgram js.1.val)
     · intro n

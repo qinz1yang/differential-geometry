@@ -71,7 +71,7 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
     rw [hD]
     exact (le_rfl : (0 : ℝ) ≤ 0)
   obtain ⟨C0, hc0, _hr0⟩ := hconv 0 ht0
-  have hg : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
+  have hg : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) (hcomplete 0 ht0)⟩
   have hEuclidean : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
     let time0 : X.D.FlowTime := ⟨0, ht0⟩
@@ -84,12 +84,12 @@ theorem not_seed_unit_volume_with_base_scalar_tendsto_zero
     simpa only [hdim, one_pow, _root_.ENNReal.ofReal_one, mul_one] using h
   have hsourceComplete : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
     ⟨fun i => (hK i).complete 0 ht0⟩
-  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((X.term i).S.base.metric 0) 0 := by
+  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((X.term i).S.metric 0) 0 := by
     intro i z v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) ((X.term i).S.base.metric 0) z).mpr
+      (I := I) ((X.term i).S.metric 0) z).mpr
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 ht0 z n c u w
@@ -140,7 +140,7 @@ theorem exists_klim_seed_volume
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
           ENNReal.ofReal v ≤ riemannianVolumeMeasure (I := I) (M := F.M)
-            (F.S.base.metric 0) (riemannianBallOf (I := I) (F.S.base.metric 0) x 1) := by
+            (F.S.metric 0) (riemannianBallOf (I := I) (F.S.metric 0) x 1) := by
   obtain ⟨v, hv, hbound⟩ := exists_normalized_klim_seed_volume (I := I) hdim kappa
   refine ⟨v, hv, ?_⟩
   intro D F hK x hx
@@ -152,16 +152,16 @@ theorem exists_klim_seed_volume
   have hbase : G.S.scalar 0 G.basepoint = 1 :=
     curvatureNormalizedFlow_scalar_base F hK.carrier_eq hK.regular_eq
       0 1 zero_lt_one ht0 x hx
-  have hmetric : scaleMetric 1 zero_lt_one (F.S.base.metric 0) =
-      F.S.base.metric 0 := by
+  have hmetric : scaleMetric 1 zero_lt_one (F.S.metric 0) =
+      F.S.metric 0 := by
     apply SmoothRiemannianMetric.ext_inner
     intro y u w
     simp only [scaleMetric_inner, one_mul]
   have h := hbound G hG hbase
   change ENNReal.ofReal v ≤ riemannianVolumeMeasure (I := I) (M := F.M)
-    (scaleMetric 1 zero_lt_one (F.S.base.metric (parabolicTime 0 1 0)))
+    (scaleMetric 1 zero_lt_one (F.S.metric (parabolicTime 0 1 0)))
     (riemannianBallOf (I := I)
-      (scaleMetric 1 zero_lt_one (F.S.base.metric (parabolicTime 0 1 0))) x 1) at h
+      (scaleMetric 1 zero_lt_one (F.S.metric (parabolicTime 0 1 0))) x 1) at h
   rw [parabolicTime_zero, hmetric] at h
   exact h
 
@@ -170,7 +170,7 @@ theorem exists_normalized_bounded_distance_scalar_constant
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
-          ∀ y : F.M, riemannianEDistOf (I := I) (F.S.base.metric 0) x y ≤
+          ∀ y : F.M, riemannianEDistOf (I := I) (F.S.metric 0) x y ≤
             ENNReal.ofReal D → F.S.scalar 0 y ≤ C := by
   obtain ⟨v, hv, hseed⟩ := exists_klim_seed_volume (I := I) hdim kappa
   obtain ⟨C, hC, hbound⟩ := exists_anchored_scalar_bound (I := I) hdim

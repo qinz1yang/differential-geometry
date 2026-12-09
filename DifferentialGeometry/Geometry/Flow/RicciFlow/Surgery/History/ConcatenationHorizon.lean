@@ -52,13 +52,13 @@ def concatenationLayerSucc
   let c := H.time (Fin.last H.eventCount)
   let E₀ := translateRetainedCoreEvent (K.coreEvent i) c
   let E := RetainedCoreEvent.transport L.stage_eq.symm rfl L.time_eq.symm rfl E₀
-  have hinit : E.incoming.flow.base.metric
+  have hinit : E.incoming.flow.metric
       (L.history.time (Fin.last L.history.eventCount)) =
       L.history.initialMetric (Fin.last L.history.eventCount) := by
     apply eq_of_heq
     exact (RetainedCoreEvent.transport_incoming_metric_heq L.stage_eq.symm rfl
       L.time_eq.symm rfl E₀ (L.history.time (Fin.last L.history.eventCount))).trans
-      ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.base.metric t) L.time_eq)).trans
+      ((heq_of_eq (congrArg (fun t => E₀.incoming.flow.metric t) L.time_eq)).trans
       ((heq_of_eq (translated_event_initial (K.coreEvent i) c)).trans
       ((heq_of_eq (K.event_initial i)).trans L.metric_heq.symm)))
   have hE : SurgeryEventControl E := event_control_transport _ _ _ _ E₀
@@ -109,7 +109,7 @@ def castClosedSlab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
 
 theorem transport_closed_metric {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
     (hP : P = P') (ha : a = a') (hb : b = b') (S : P.ClosedSlab a b) (t : ℝ) :
-    HEq ((castClosedSlab hP ha hb S).flow.base.metric t) (S.flow.base.metric t) := by
+    HEq ((castClosedSlab hP ha hb S).flow.metric t) (S.flow.metric t) := by
   cases hP
   cases ha
   cases hb
@@ -134,11 +134,11 @@ theorem finite_history_concatenation
   rcases K.time_le_horizon.lt_or_eq with ht | ht
   · let S₀ := (K.finalSlab ht).timeTranslate c
     let S := castClosedSlab L.stage_eq.symm L.time_eq.symm rfl S₀
-    have hi : S.flow.base.metric (L.history.time (Fin.last L.history.eventCount)) =
+    have hi : S.flow.metric (L.history.time (Fin.last L.history.eventCount)) =
         L.history.initialMetric (Fin.last L.history.eventCount) := by
       apply eq_of_heq
       exact (transport_closed_metric L.stage_eq.symm L.time_eq.symm rfl S₀ _).trans
-        ((heq_of_eq (congrArg (fun t => S₀.flow.base.metric t) L.time_eq)).trans
+        ((heq_of_eq (congrArg (fun t => S₀.flow.metric t) L.time_eq)).trans
         ((heq_of_eq ((K.finalSlab ht).timeTranslate_initial_metric c)).trans
         ((heq_of_eq (K.horizon_slab_initial_metric ht)).trans L.metric_heq.symm)))
     let J := L.history.extendHorizon (K.horizon+c) hhor S hi

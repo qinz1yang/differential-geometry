@@ -91,9 +91,8 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion :
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -129,9 +128,8 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion :
               (riemannianBallOf (h k n σ) z r)) ∧
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ k : ℕ, 2 * C + 1 < ((k + 3 : ℕ) : ℝ) ∧ ∀ᶠ i in atTop,
         ∃ hy : (X.obj (ψ i)).basepoint ∈ W k (ψ i),
-        ∃ K : CanonicalWitness ({ base.metric := h k (ψ i) } :
-            SolutionOn (I := ThreeModel) (M := W k (ψ i))
-              (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+        ∃ K : CanonicalWitness ({ metric := h k (ψ i) } :
+            SolutionFamily (I := ThreeModel) (M := W k (ψ i))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
             ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
     exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
@@ -157,17 +155,17 @@ theorem exists_eventually_canonicalWitness_survivor_of_isTracedRegion :
       ((H n).le_stageEndTime_of_mem_stageDomain ((H n).activeStage_mem (t n)))⟩
   have hSR : ∀ n, ((H n).closedPrefixAt (t n) (hlt n)).flow.scalar (t n) (y n) = R n := by
     intro n
-    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) (y n) =
+    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) (y n) =
       R n
     rw [(H n).closedPrefixAt_metric]
     exact hscal n
   have hX : ∀ n, scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =
-      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) :=
+      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) :=
     fun n => by rw [(H n).closedPrefixAt_metric]
   have hid : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       (t n : ℝ) + s / R n ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ) →
       h k n s = scaleMetric (R n) (hR n)
-        ((((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric ((t n : ℝ) + s / R n)).restrictOpen
+        ((((H n).closedPrefixAt (t n) (hlt n)).flow.metric ((t n : ℝ) + s / R n)).restrictOpen
           (W k n)) := by
     intro k
     filter_upwards [hblock k] with n hn s hs hsD

@@ -98,7 +98,7 @@ theorem pickedBallKappa_of_fresh {nr : ℝ → ℝ} {A κ T : ℝ} (K : Retained
 theorem pickedBallFootprint_of_distortion (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) {v : ℝ} (hvj : v < K.time j.succ)
     {w O : (K.stage j.castSucc).Carrier} {β Rad ℓ : ℝ} {D₀ D : ℝ≥0∞} (hℓ : 0 < ℓ)
-    (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) O w ≤ D₀)
+    (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) O w ≤ D₀)
     (hRic : PickedBallTwoPointRicciLowerBound ℓ β Rad K j v w O)
     (hD : D₀ + ENNReal.ofReal (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) +
       ENNReal.ofReal (8 * β / (ℓ * (K.toHistory.event j).incoming.flow.scalar v w)) < D) :
@@ -123,7 +123,7 @@ theorem pickedBallFootprint_of_distortion (K : RetainedCoreHistory.{u})
     hτ3.le hnext hhor O z hRic'
   rw [ObservedHistory.stageMetric_castSucc_apply,
     ObservedHistory.stageMetric_castSucc_apply] at hdist
-  have htri : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) O z ≤
+  have htri : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) O z ≤
       D₀ + ENNReal.ofReal (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)) :=
     (riemannianEDistOf_triangle _ O w z).trans (add_le_add hw hz.le)
   have hlen : ENNReal.ofReal (8 / ℓ * (v - τ)) ≤
@@ -159,7 +159,7 @@ theorem pickedBallKappa_of_fresh_distortion {nr : ℝ → ℝ} {A κ T : ℝ}
     (ht : v ≤ (Tn : ℝ))
     (h1 : K.toHistory.activeStage aSeed ≤ j.castSucc)
     (h2 : j.castSucc ≤ K.toHistory.activeStage Tn)
-    (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v)
+    (hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) w ≤
       riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
           (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
@@ -266,14 +266,14 @@ theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < �
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallTwoPointRicciLowerBound
@@ -294,14 +294,14 @@ theorem pickedBallKappa_of_twoPointRicciLowerBound {θ₀ : ℝ} (hθ₀ : 0 < �
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w := by
@@ -411,14 +411,14 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallWindowSeed θ₀ Rad (Cg * R n) (K n) j' v w
@@ -459,14 +459,14 @@ theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_fresh
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
             ((K n).toHistory.stage j'.castSucc).Carrier),
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                   ((K n).toHistory.activeStage_mono (has n))
                 ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallTwoPointRicciLowerBound

@@ -26,8 +26,8 @@ private theorem continuousOn_ricci_add_metric {V : Type u} [TopologicalSpace V]
     [ChartedSpace ThreeSpace V] [IsManifold ThreeModel ∞ V] [T2Space V]
     (g : ℝ → SmoothRiemannianMetric ThreeModel V) {a b : ℝ} (hab : a ≤ b)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn
-      ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
-        (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab)))
+      ({ metric := g } : DifferentialGeometry.RicciFlow.SolutionFamily
+        (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab))
     {σ₀ : ℝ} (hpos : 0 < σ₀ + a) (x : V) (v w : TangentSpace ThreeModel x) :
     ContinuousOn (fun s => ricciTensor (g s) x v w + (2 * (σ₀ + s))⁻¹ * (g s).inner x v w)
       (Icc a b) := by
@@ -54,13 +54,12 @@ theorem ricci_eq_of_scalar_eq_of_ricci_flow {V : Type u} [TopologicalSpace V]
     {g : ℝ → SmoothRiemannianMetric ThreeModel V} {a b σ₀ : ℝ}
     (hab : a < b) (hpos : 0 < σ₀ + a)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn
-      ({ base.metric := g } : DifferentialGeometry.RicciFlow.SolutionOn
-        (I := ThreeModel) (M := V) (RealTimeInterval.closed a b hab.le)))
+      ({ metric := g } : DifferentialGeometry.RicciFlow.SolutionFamily
+        (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab.le))
     (hR : ∀ s ∈ Icc a b, ∀ x, metricScalarAt (g s) x = -3 / (2 * (σ₀ + s))) :
     ∀ s ∈ Icc a b, ∀ x (v w : TangentSpace ThreeModel x),
       ricciTensor (g s) x v w = -(2 * (σ₀ + s))⁻¹ * (g s).inner x v w := by
-  let S : DifferentialGeometry.RicciFlow.SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed a b hab.le) := { base.metric := g }
+  let S : DifferentialGeometry.RicciFlow.SolutionFamily (I := ThreeModel) (M := V) := { metric := g }
   have hint : ∀ s ∈ Ioo a b, ∀ x (v w : TangentSpace ThreeModel x),
       ricciTensor (g s) x v w + (2 * (σ₀ + s))⁻¹ * (g s).inner x v w = 0 := by
     intro s hs x v w

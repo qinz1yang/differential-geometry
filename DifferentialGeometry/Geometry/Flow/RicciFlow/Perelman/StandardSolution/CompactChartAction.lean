@@ -18,7 +18,7 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lRampAct_slab_of_compact_chart
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (p : M) {A B : ℝ}
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular)
     {K : Set E} (hKc : IsCompact K)
@@ -27,7 +27,7 @@ theorem lRampAct_slab_of_compact_chart
       ∀ {a L : ℝ} {y z : E} (hL : 0 < L),
         (∀ r ∈ Icc (0 : ℝ) L, a + r ∈ Icc A B) →
         MapsTo (lChartRamp y z hL.le).toFun (Icc (0 : ℝ) L) K →
-        lChartAction S T a p (lChartRamp y z hL.le) ≤
+        lChartAction S D T a p (lChartRamp y z hL.le) ≤
           (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
   let τ : ℝ → ℝ := fun s => T - s ^ 2
   let J : Set ℝ := τ '' Icc A B
@@ -52,7 +52,7 @@ theorem lRampAct_slab_of_compact_chart
       (Icc A B ×ˢ Kman) (D.carrier ×ˢ (univ : Set M)) := by
     intro q hq
     exact ⟨D.regular_subset (hreg q.1 hq.1), mem_univ _⟩
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar : ContinuousOn
       (fun q : ℝ × M => S.scalar (T - q.1 ^ 2) q.2) (Icc A B ×ˢ Kman) := by
     simpa only [Function.comp_def] using hSc.scalar_continuousOn.comp hpair hmaps

@@ -198,14 +198,13 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) := by
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) := by
   classical
   obtain ⟨hρ, -, a, hat, ha, htraces⟩ := h
   let U : Opens (H.stageAt t).Carrier :=
@@ -216,9 +215,9 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
   have hle : first ≤ last := H.activeStage_mono hat
   let G := (H.closedPrefixAt t ht).restrictIncoming le_rfl (H.closedPrefixAt t ht).lt le_rfl
   let L := (H.closedPrefixAt t ht).endpointTerminalLimitMetric (H.stageAt t)
-  have hG (v : ℝ) : G.flow.base.metric v = H.stageMetric last v :=
+  have hG (v : ℝ) : G.flow.metric v = H.stageMetric last v :=
     H.closedPrefixAt_metric t ht v
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last :=
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last :=
     H.closedPrefixAt_initial t ht
   have hsurv (x : U) : x.val ∈ H.backwardSurvivorDomain first last hle :=
     ⟨(htraces x.val x.property).choose⟩
@@ -247,10 +246,8 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
     H.backwardSurvivorMap_last first last hle (Ψ₀ x)
   obtain ⟨gflow, hslabs, hlast, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) t.val
-        ((H.time_strictMono.monotone hle).trans ht.le)) := { base := { metric := gflow } }
+  let S₀ : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
@@ -259,13 +256,13 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) le_rfl)
     (Ioo_subset_Ioo (H.activeStage_time_le a) le_rfl)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     rcases lt_or_eq_of_le hv.2 with hvt | rfl
     · rw [H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
@@ -309,7 +306,7 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
     have hvt : v' ≤ t := hv.2
     let j : H.StageInterval first last :=
       ⟨H.activeStage v', H.activeStage_mono hav, H.activeStage_mono hvt⟩
-    change normSq0S (S.base.metric v) x 4 (metricRm04At (S.base.metric v) x) ≤ K ^ 2
+    change normSq0S (S.metric v) x 4 (metricRm04At (S.metric v) x) ≤ K ^ 2
     rw [hmetric j v hv (H.activeStage_mem v'), normSq0S_metricRm04At_localPullMetric]
     obtain ⟨A, hA⟩ := htraces x.val x.property
     have hpoint : f j x = A.point j.val j.property.1 j.property.2 :=
@@ -337,14 +334,13 @@ theorem exists_common_flow_of_backwardTraces
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) := by
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) := by
   classical
   rcases lt_or_eq_of_le (H.activeStage_time_le t) with ht | ht
   · exact ObservedHistory.exists_common_flow_of_isTracedRegion_of_time_gt H t ht p h
@@ -378,20 +374,19 @@ theorem exists_common_flow_of_backwardTraces
     H.backwardSurvivorMap_last first last hle (Ψ x)
   obtain ⟨gflow, hslabs, hstages, _, hsol⟩ :=
     H.exists_backwardSurvivor_isSolutionOn first last hlt
-  let S₀ : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle)
-      (RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le) :=
-    { base := { metric := gflow } }
+  let S₀ : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle) :=
+    { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorDomain first last hle).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) ht.ge)
     (Ioo_subset_Ioo (H.activeStage_time_le a) ht.ge)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     let q := H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2
     have hq := H.backwardSurvivorMap_isLocalDiffeomorph first last hle
@@ -415,16 +410,16 @@ theorem exists_common_flow_of_backwardTraces
           ObservedHistory.backwardSurvivorSlabMetric,
           (H.event i).terminal.extendedMetric_before htt.2]
         have hinner :
-            localPullMetric (((H.event i).incoming.flow.base.metric v).restrictOpen
+            localPullMetric (((H.event i).incoming.flow.metric v).restrictOpen
               (H.event i).incoming.terminalRegularOpen)
               (H.backwardSurvivorTerminalMap first last hle i hjfirst hil)
               (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hjfirst hil) =
-            localPullMetric ((H.event i).incoming.flow.base.metric v) q hq := by
+            localPullMetric ((H.event i).incoming.flow.metric v) q hq := by
           rw [← localPullMetric_subtype_val]
           exact localPullMetric_comp _ _ _ _ _ hq
         rw [hinner]
         simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using
-          (localPullMetric_comp ((H.event i).incoming.flow.base.metric v) q Ψ hq hΨ
+          (localPullMetric_comp ((H.event i).incoming.flow.metric v) q Ψ hq hΨ
             (hf ⟨i.castSucc, hjfirst, hjlast⟩))
   refine ⟨a, hat, ha, U, rfl, f, hf, ?_, ?_, hflast, S, hS, hmetric, ?_⟩
   · intro j
@@ -439,7 +434,7 @@ theorem exists_common_flow_of_backwardTraces
     have hvt : v' ≤ t := hv.2
     let j : H.StageInterval first last :=
       ⟨H.activeStage v', H.activeStage_mono hav, H.activeStage_mono hvt⟩
-    change normSq0S (S.base.metric v) x 4 (metricRm04At (S.base.metric v) x) ≤ K ^ 2
+    change normSq0S (S.metric v) x 4 (metricRm04At (S.metric v) x) ≤ K ^ 2
     rw [hmetric j v hv (H.activeStage_mem v'), normSq0S_metricRm04At_localPullMetric]
     obtain ⟨A, hA⟩ := htraces x.val x.property
     have hpoint : f j x = A.point j.val j.property.1 j.property.2 :=

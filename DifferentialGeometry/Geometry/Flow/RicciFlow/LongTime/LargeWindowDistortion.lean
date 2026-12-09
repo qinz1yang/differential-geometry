@@ -175,19 +175,19 @@ theorem ObservedHistory.hdistL_large_single {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     (hfin : riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
         (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
           (H.activeStage_mono hsT)) y ≠ ⊤)
-    (hstay : ∀ s ∈ Icc τ₀ t, riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    (hstay : ∀ s ∈ Icc τ₀ t, riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (Ls / Real.sqrt R)) :
-    ∀ τ ∈ Icc τ₀ t, riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+    ∀ τ ∈ Icc τ₀ t, riemannianEDistOf ((H.event j).incoming.flow.metric τ)
         (seedTrace.point j.castSucc h1 h2) x ≤
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric t)
+      riemannianEDistOf ((H.event j).incoming.flow.metric t)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal (8 / ℓ * (t - τ)) := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hc8 : (0 : ℝ) ≤ 8 / ℓ := div_nonneg (by norm_num) hℓ.le
   refine DifferentialGeometry.Analysis.ODE.le_add_mul_of_forall_near_le (f := fun s => riemannianEDistOf
-    ((H.event j).incoming.flow.base.metric s) (seedTrace.point j.castSucc h1 h2) x) hh hc8 ?_
+    ((H.event j).incoming.flow.metric s) (seedTrace.point j.castSucc h1 h2) x) hh hc8 ?_
   intro v hv s hs hvs
   have hs1 : H.time j.castSucc < s := hτ1.trans_le hs.1
   have hv2 : v < H.time j.succ := hv.2.trans_lt ht2
@@ -198,7 +198,7 @@ theorem ObservedHistory.hdistL_large_single {eps C1' C2' : ℝ} {Ctime' : ℝ≥
     have := mul_le_mul_of_nonneg_left hs.1 (by positivity : (0 : ℝ) ≤ 2 * M)
     linarith
   have hd8 : 8 / ℓ * (v - s) ≤ 8 / ℓ * h := mul_le_mul_of_nonneg_left (by linarith) hc8
-  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal (8 / ℓ * (v - s)) <
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -383,11 +383,11 @@ theorem edist_le_add_one_of_traced_region :
             (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
   obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower.{u}
   refine ⟨ε₀, hε₀, ?_⟩
@@ -478,7 +478,7 @@ theorem edist_le_add_one_of_traced_region :
     change (aSeed k : ℝ) ≤ a₁
     linarith only [haSk, htσ0, ha₁eq', e2]
   have hP : ∀ zc : ((Kh k).stage (i k).castSucc).Carrier, HEq z' zc →
-      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (r / Real.sqrt (R k)) := by
     intro zc hzc
     have hzc' : zc = z := eq_of_heq (hzc.symm.trans hz')
@@ -487,7 +487,7 @@ theorem edist_le_add_one_of_traced_region :
   have hstay' := hst tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
-      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
+      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric s)
           ((seedTrace k).point (i k).castSucc h1 h2) z ≤
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))

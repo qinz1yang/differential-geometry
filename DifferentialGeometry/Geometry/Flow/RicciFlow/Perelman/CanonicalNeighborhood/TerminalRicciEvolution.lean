@@ -79,49 +79,49 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.tensor04_last_bas
   simpa only [hu] using tensor_eval_update_basis b T (vec4 u v w 0) 3 z
 
 theorem coordNab2Ric_eq_metricNabla2Ric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x : M) (t : ℝ) (a b i j : CoordinateIdx (𝕜 := ℝ) E) :
-    coordNab2Ric S x t x a b i j = metricNabla2Ric (S.base.metric t) x
+    coordNab2Ric S x t x a b i j = metricNabla2Ric (S.metric t) x
       (vec4 (coordinateFrameAt (I := I) x a x) (coordinateFrameAt (I := I) x b x)
         (coordinateFrameAt (I := I) x i x) (coordinateFrameAt (I := I) x j x)) := by
   rw [coordNab2Ric_eq_nabla2RicField S x t a b i j]
   rfl
 
 theorem ricciPairRHS_concurrent
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) {x : M}
     (hZ : ∀ᶠ y in 𝓝 x, ∀ v : TangentSpace I y,
-      metricCov (S.base.metric t) Z y v = v) :
-    ricciPairRHS S t x (Z x) (Z x) = 2 * metricScalarAt (S.base.metric t) x := by
+      metricCov (S.metric t) Z y v = v) :
+    ricciPairRHS S t x (Z x) (Z x) = 2 * metricScalarAt (S.metric t) x := by
   classical
   let b := coordinateFrameAtToBasis (I := I) x
   let c : CoordinateIdx (𝕜 := ℝ) E → ℝ := fun i => b.coord i (Z x)
   let frame := coordinateFrameAt (I := I) x
   let G := coordInv S x
-  let R := rmRicciContractionCompInFrame S S.base.rm04 G frame t x
+  let R := rmRicciContractionCompInFrame S S.rm04 G frame t x
   let Q := ricciQuadraticCompInFrame S G frame t x
   let L := coordRoughRic S x (coordNab2Ric S x) t x
   have hframe (i) : frame i x = b i :=
     (coordinateFrameAt_toBasis_apply (I := I) x i).symm
   have hRic (i j) : ricciCompInFrame S frame t x i j =
-      metricRicciAt (S.base.metric t) x (vec2 (b i) (b j)) := by
-    change metricRicciAt (S.base.metric t) x (vec2 (frame i x) (frame j x)) = _
+      metricRicciAt (S.metric t) x (vec2 (b i) (b j)) := by
+    change metricRicciAt (S.metric t) x (vec2 (frame i x) (frame j x)) = _
     rw [hframe, hframe]
-  have hRm (i k j l) : rm04Comp (S.base.rm04 t) frame x i k j l =
-      metricRm04At (S.base.metric t) x (vec4 (b i) (b k) (b j) (b l)) := by
-    change metricRm04At (S.base.metric t) x
+  have hRm (i k j l) : rm04Comp (S.rm04 t) frame x i k j l =
+      metricRm04At (S.metric t) x (vec4 (b i) (b k) (b j) (b l)) := by
+    change metricRm04At (S.metric t) x
       (vec4 (frame i x) (frame k x) (frame j x) (frame l x)) = _
     rw [hframe, hframe, hframe, hframe]
   have hRicRow (k) : (∑ j, c j * ricciCompInFrame S frame t x k j) = 0 := by
     simp_rw [hRic]
-    rw [← tensor02_second_basis b (metricRicciAt (S.base.metric t) x) (b k) (Z x)]
-    exact metricRicci_concurrent_eq_zero (S.base.metric t) Z hZ (b k)
-  have hRmRow (i k l) : (∑ j, c j * rm04Comp (S.base.rm04 t) frame x i k j l) = 0 := by
+    rw [← tensor02_second_basis b (metricRicciAt (S.metric t) x) (b k) (Z x)]
+    exact metricRicci_concurrent_eq_zero (S.metric t) Z hZ (b k)
+  have hRmRow (i k l) : (∑ j, c j * rm04Comp (S.rm04 t) frame x i k j l) = 0 := by
     simp_rw [hRm]
-    rw [← tensor04_third_basis b (metricRm04At (S.base.metric t) x) (b i) (b k) (Z x) (b l)]
-    exact metricRm04_concurrent_eq_zero (S.base.metric t) Z hZ (b i) (b k) (b l)
+    rw [← tensor04_third_basis b (metricRm04At (S.metric t) x) (b i) (b k) (Z x) (b l)]
+    exact metricRm04_concurrent_eq_zero (S.metric t) Z hZ (b i) (b k) (b l)
   have hR (i) : (∑ j, c j * R i j) = 0 := by
-    change (∑ j, c j * ∑ k, ∑ l, rm04Comp (S.base.rm04 t) frame x i k j l *
+    change (∑ j, c j * ∑ k, ∑ l, rm04Comp (S.rm04 t) frame x i k j l *
       raisedRicciCompInFrame S G frame t x k l) = 0
     simp_rw [Finset.mul_sum]
     rw [Finset.sum_comm]
@@ -147,13 +147,13 @@ theorem ricciPairRHS_concurrent
     rw [← Finset.mul_sum, hRicRow, mul_zero]
   have hHess (a d) :
       (∑ i, ∑ j, c i * c j * coordNab2Ric S x t x a d i j) =
-        metricNabla2Ric (S.base.metric t) x (vec4 (b a) (b d) (Z x) (Z x)) := by
+        metricNabla2Ric (S.metric t) x (vec4 (b a) (b d) (Z x) (Z x)) := by
     symm
     calc
-      _ = ∑ i, c i * metricNabla2Ric (S.base.metric t) x
+      _ = ∑ i, c i * metricNabla2Ric (S.metric t) x
           (vec4 (b a) (b d) (b i) (Z x)) :=
         tensor04_third_basis b _ (b a) (b d) (Z x) (Z x)
-      _ = ∑ i, ∑ j, c i * c j * metricNabla2Ric (S.base.metric t) x
+      _ = ∑ i, ∑ j, c i * c j * metricNabla2Ric (S.metric t) x
           (vec4 (b a) (b d) (b i) (b j)) := by
         apply Finset.sum_congr rfl
         intro i _
@@ -162,7 +162,7 @@ theorem ricciPairRHS_concurrent
       _ = _ := by
         simp only [coordNab2Ric_eq_metricNabla2Ric, b, coordinateFrameAt_toBasis_apply]
   have hL : (∑ i, ∑ j, c i * c j * L i j) =
-      2 * metricScalarAt (S.base.metric t) x := by
+      2 * metricScalarAt (S.metric t) x := by
     change (∑ i, ∑ j, c i * c j * ∑ a, ∑ d,
       G t x a d * coordNab2Ric S x t x a d i j) = _
     simp_rw [Finset.mul_sum]
@@ -183,7 +183,7 @@ theorem ricciPairRHS_concurrent
       ring
     rw [heq]
     simp_rw [hHess]
-    exact trace_metricNabla2Ric_concurrent (S.base.metric t) Z hZ b (G t x)
+    exact trace_metricNabla2Ric_concurrent (S.metric t) Z hZ b (G t x)
       (coordInvReal S x t)
   have hRpair : (∑ i, ∑ j, c i * c j * R i j) = 0 := by
     calc
@@ -227,8 +227,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (x : M) (v w : TangentSpace I x)
     (hrhs : ContinuousWithinAt (fun s => ricciPairRHS S s x v w) (Set.Iio b) b) :
@@ -253,8 +253,8 @@ theorem ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous
     (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hab) fun t ht => (hint t ht).deriv).symm
 
 theorem ricciPair_terminal_nonpos_of_nonnegative_of_rhsContinuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : a < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (x : M) (v : TangentSpace I x)
     (hrhs : ContinuousWithinAt (fun s => ricciPairRHS S s x v v) (Set.Iio b) b)

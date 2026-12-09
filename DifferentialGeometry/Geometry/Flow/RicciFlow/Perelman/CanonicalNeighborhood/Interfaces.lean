@@ -38,12 +38,12 @@ def PointedFlowCurvatureOperatorLowerBound
   letI : T2Space F.M := F.t2
   ∀ x : F.M, ∀ (n : Nat) (c : Fin n → Real) (v w : Fin n → TangentSpace I x),
     0 ≤ ∑ i, ∑ j, c i * c j *
-      (F.S.base.rm04 t x (vec4 (I := I) (v i) (w i) (w j) (v j)) +
+      (F.S.rm04 t x (vec4 (I := I) (v i) (w i) (w j) (v j)) +
         K (F.S.scalar t x) *
-          ((F.S.base.metric t).inner x (v i) (v j) *
-              (F.S.base.metric t).inner x (w i) (w j) -
-            (F.S.base.metric t).inner x (v i) (w j) *
-              (F.S.base.metric t).inner x (w i) (v j)))
+          ((F.S.metric t).inner x (v i) (v j) *
+              (F.S.metric t).inner x (w i) (w j) -
+            (F.S.metric t).inner x (v i) (w j) *
+              (F.S.metric t).inner x (w i) (v j)))
 
 def PointedFlowRmNormLeScalar
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (C : Real) : Prop :=
@@ -94,7 +94,7 @@ def SourceBallCapture
     letI : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
     {y : (X.term (subseq k)).M |
         DifferentialGeometry.riemannianEDistOf (I := I)
-          ((X.term (subseq k)).S.base.metric 0)
+          ((X.term (subseq k)).S.metric 0)
           (X.term (subseq k)).basepoint y < ENNReal.ofReal r} ⊆
       Set.range (Φ.map (I := I) k)
 

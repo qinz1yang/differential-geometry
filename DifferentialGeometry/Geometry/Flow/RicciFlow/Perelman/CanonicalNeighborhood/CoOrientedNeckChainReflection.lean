@@ -20,31 +20,31 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 section MapDistinctness
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.map_cast {y : M} (h : y = x) (nk : StrongNeck S eps x t) :
+theorem StrongNeck.map_cast {y : M} (h : y = x) (nk : StrongNeck S D eps x t) :
     (h ▸ nk).map = nk.map := by
   cases h
   rfl
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.one_lt_inv_eps (nk : StrongNeck S eps x t) : (1 : ℝ) < eps⁻¹ := by
+theorem StrongNeck.one_lt_inv_eps (nk : StrongNeck S D eps x t) : (1 : ℝ) < eps⁻¹ := by
   have h : (1 / 11 : ℝ)⁻¹ < eps⁻¹ :=
     (inv_lt_inv₀ (by norm_num : (0 : ℝ) < 1 / 11) nk.eps_pos).2 nk.eps_small
   norm_num at h
   linarith
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.mem_source_of_abs_lt_inv (nk : StrongNeck S eps x t) {a : ℝ}
+theorem StrongNeck.mem_source_of_abs_lt_inv (nk : StrongNeck S D eps x t) {a : ℝ}
     (ha : |a| < eps⁻¹) : (nk.center, a) ∈ nk.map.source := by
   refine nk.domain ⟨trivial, ?_⟩
   rwa [abs_lt] at ha
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.axialReflection_map_ne (nk : StrongNeck S eps x t) :
+theorem StrongNeck.axialReflection_map_ne (nk : StrongNeck S D eps x t) :
     nk.axialReflection.map ≠ nk.map := by
   rw [StrongNeck.axialReflection_map]
   exact Geometry.Neck.cylinderAxialReflection_trans_ne
@@ -56,7 +56,7 @@ end MapDistinctness
 section ReflectionObstruction
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S eps x t)
+theorem not_cylinderCoOriented_of_map_eq_axialReflection (nk : StrongNeck S D eps x t)
     {Ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞}
     (h : nk.axialReflection.map = Ψ.trans nk.map) : ¬ Geometry.Neck.CylinderCoOriented Ψ := by
   have hsource : (nk.axialReflection.map).source = (Ψ.trans nk.map).source :=
@@ -102,7 +102,7 @@ end ReflectionObstruction
 section PositiveInstance
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w : M}
+theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S D eps x t) {w : M}
     (hw : w ∈ nk.map.target) :
     nk.axialReflection.map.symm w = Geometry.Neck.cylinderAxialReflection.symm (nk.map.symm w) := by
   have hsrc : nk.map.symm w ∈ nk.map.source := nk.map.map_target' hw
@@ -111,7 +111,7 @@ theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w
   exact PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S eps x t}
+theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S D eps x t}
     {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) (hzt : nk₀.map z ∈ nk₁.map.target) :
     fderiv ℝ (fun a : ℝ => (nk₁.axialReflection.map.symm (nk₀.map (z.1, a))).2) z.2 1 =
       -fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
@@ -136,7 +136,7 @@ theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : S
   rw [hev.fderiv_eq, hval]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq {nk₀ nk₁ : StrongNeck S eps x t}
+theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq {nk₀ nk₁ : StrongNeck S D eps x t}
     (h : nk₁.map = nk₀.map) {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 = 1 := by
   have h' : nk₁.map = Geometry.Neck.cylinderIdentity.trans nk₀.map := by
@@ -155,7 +155,7 @@ section ChainObstruction
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem CoOrientedNeckChain.not_necks_eq_axialReflection {V : Set M}
-    (c : CoOrientedNeckChain S eps t V) {i j : Fin c.count} (hij : j.val = i.val + 1)
+    (c : CoOrientedNeckChain S D eps t V) {i j : Fin c.count} (hij : j.val = i.val + 1)
     (hc : c.centers j = c.centers i) :
     c.necks j ≠ hc ▸ (c.necks i).axialReflection := by
   intro h

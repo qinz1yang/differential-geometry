@@ -31,8 +31,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lKinetic_liminf
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (T a b : Real) (hab : a ≤ b)
     (p : M) (alpha : ℕ → Real → M)
     (u : ℕ → timeH1 E (b - a))
@@ -53,11 +53,11 @@ theorem lKinetic_liminf
       (nhds (inner Real uLim.deriv z)))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     (∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family p
+      (chartGramOp (I := I) (S.family D) p
         (T - (a + r) ^ 2, uLim.toFun r) (uLim.deriv r))
       (uLim.deriv r)) ≤
       liminf (fun n ↦ ∫ s in a..b, (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) atTop := by
   have hba : 0 ≤ b - a := sub_nonneg.mpr hab
   have hτc : ContinuousOn (fun r : Real ↦ T - (a + r) ^ 2)
@@ -72,11 +72,11 @@ theorem lKinetic_liminf
     u uLim huK huLimK hu hdu
   have hseq :
       (fun n ↦ ∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
         ((u n).deriv r)) =
       (fun n ↦ ∫ s in a..b, (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) := by
     funext n
     simpa only [smul_apply, real_inner_smul_left] using
@@ -91,9 +91,9 @@ variable {N : Type u} [UniformSpace N] [ChartedSpace H N]
 omit [CompactSpace N] in
 theorem lRegularizedAction_lim_compact
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : ℕ → Real → N)
     (u : ℕ → timeH1 E (b - a))
@@ -120,16 +120,16 @@ theorem lRegularizedAction_lim_compact
       (fun n ↦ lRegularizedAction S T (alpha n) a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     (∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, uLim.toFun r) (uLim.deriv r))
         (uLim.deriv r)) +
       (∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alphaLim s)) ≤
         liminf (fun n ↦ lRegularizedAction S T (alpha n) a b) atTop := by
   let kin : ℕ → Real := fun n ↦ ∫ s in a..b, (1 / 2 : Real) *
-    (S.base.metric (T - s ^ 2)).inner (alpha n s)
+    (S.metric (T - s ^ 2)).inner (alpha n s)
       (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)
   let kinLim : Real := ∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-    (chartGramOp (I := I) S.family p
+    (chartGramOp (I := I) (S.family D) p
       (T - (a + r) ^ 2, uLim.toFun r) (uLim.deriv r)) (uLim.deriv r)
   let pot : ℕ → Real := fun n ↦
     ∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha n s)
@@ -149,7 +149,7 @@ theorem lRegularizedAction_lim_compact
       alpha alphaLim hcont hval halpha
   have hkinInt (n : ℕ) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s)
           (lVelocity (I := I) (alpha n) s)) volume a b :=
     intervalIntegrable_lKinetic_of_chartH1 S hMet T (alpha n) p a b hab (u n)
@@ -165,15 +165,15 @@ theorem lRegularizedAction_lim_compact
       intervalIntegral.integral_add (hkinInt n) (hpotInt n)
   have hkin_nonneg (n : ℕ) : 0 ≤ kin n := by
     change 0 ≤ ∫ s in a..b, (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (alpha n s)
+      (S.metric (T - s ^ 2)).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)
-    rw [lKinetic_eq_chart_integral S T (alpha n) p a b hab (u n)
+    rw [lKinetic_eq_chart_integral (D := D) S T (alpha n) p a b hab (u n)
       (hsrc n) (hrep n)]
     apply intervalIntegral.integral_nonneg (sub_nonneg.mpr hab)
     intro r _hr
     rw [smul_apply, real_inner_smul_left]
     exact mul_nonneg (by norm_num)
-      (chartGramOp_nonneg (I := I) S.family p
+      (chartGramOp_nonneg (I := I) (S.family D) p
         (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
   have hkin_lo : IsBoundedUnder (· ≥ ·) atTop kin :=
     isBoundedUnder_of_eventually_ge (Eventually.of_forall hkin_nonneg)
@@ -197,9 +197,9 @@ theorem lRegularizedAction_lim_compact
 
 theorem lRegularizedAction_liminf
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : ℕ → Real → N)
     (u : ℕ → timeH1 E (b - a))
@@ -224,7 +224,7 @@ theorem lRegularizedAction_liminf
       (fun n ↦ lRegularizedAction S T (alpha n) a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     (∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (T - (a + r) ^ 2, uLim.toFun r) (uLim.deriv r))
         (uLim.deriv r)) +
       (∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alphaLim s)) ≤
@@ -236,9 +236,9 @@ theorem lRegularizedAction_liminf
 omit [CompactSpace N] in
 theorem lRegularizedAction_chart
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -253,7 +253,7 @@ theorem lRegularizedAction_chart
     lRegularizedAction S T gamma a b =
       ∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
           ((u i).deriv r)) +
         (∫ s in (t i.castSucc)..(t i.succ),
@@ -284,7 +284,7 @@ theorem lRegularizedAction_chart
     curve_cont_local I (p i) gamma (u i) (hseg i) (hsrc i) (hrep i)
   have hkinInt (i : Fin m) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (gamma s)
+        (S.metric (T - s ^ 2)).inner (gamma s)
           (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s))
       volume (t i.castSucc) (t i.succ) :=
     intervalIntegrable_lKinetic_of_chartH1 S hMet T gamma (p i) (t i.castSucc) (t i.succ)
@@ -297,7 +297,7 @@ theorem lRegularizedAction_chart
         simpa only [uIcc_of_le (hseg i)] using hcont i)
   let kin : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (gamma s)
+      (S.metric (T - s ^ 2)).inner (gamma s)
         (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s)
   let pot : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ,
@@ -308,7 +308,7 @@ theorem lRegularizedAction_chart
       intervalIntegral.integral_add (hkinInt i) (hpotInt i)
   have hkinChart (i : Fin m) : kin i =
       ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
         ((u i).deriv r) := by
     simpa only [kin, partitionIntervalLength, smul_apply, real_inner_smul_left] using
@@ -355,9 +355,9 @@ theorem lRegularizedAction_chart
 omit [CompactSpace N] in
 theorem lRegularizedAction_fin_compact
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -389,7 +389,7 @@ theorem lRegularizedAction_fin_compact
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     (∑ i : Fin m, (
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
           ((uLim i).deriv r))
         ((uLim i).deriv r)) +
@@ -427,7 +427,7 @@ theorem lRegularizedAction_fin_compact
     curve_cont_local I (p i) (alpha n) (u i n) (hseg i) (hsrc i n) (hrep i n)
   have hkinInt (i : Fin m) (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
       volume (t i.castSucc) (t i.succ) :=
     intervalIntegrable_lKinetic_of_chartH1 S hMet T (alpha n) (p i) (t i.castSucc) (t i.succ)
@@ -445,7 +445,7 @@ theorem lRegularizedAction_fin_compact
     lRegularizedAction S T (alpha n) (t i.castSucc) (t i.succ)
   let kin : Fin m → Nat → Real := fun i n ↦
     ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (alpha n s)
+      (S.metric (T - s ^ 2)).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)
   let pot : Fin m → Nat → Real := fun i n ↦
     ∫ s in t i.castSucc..t i.succ,
@@ -455,15 +455,15 @@ theorem lRegularizedAction_fin_compact
       intervalIntegral.integral_add (hkinInt i n) (hpotInt i n)
   have hkinNonneg (i : Fin m) (n : Nat) : 0 ≤ kin i n := by
     change 0 ≤ ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (alpha n s)
+      (S.metric (T - s ^ 2)).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)
-    rw [lKinetic_eq_chart_integral S T (alpha n) (p i) (t i.castSucc) (t i.succ)
+    rw [lKinetic_eq_chart_integral (D := D) S T (alpha n) (p i) (t i.castSucc) (t i.succ)
       (hseg i) (u i n) (hsrc i n) (hrep i n)]
     apply intervalIntegral.integral_nonneg (sub_nonneg.mpr (hseg i))
     intro r _hr
     rw [smul_apply, real_inner_smul_left]
     exact mul_nonneg (by norm_num)
-      (chartGramOp_nonneg (I := I) S.family (p i)
+      (chartGramOp_nonneg (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
   obtain ⟨C, hC⟩ := lScalar_lower_compact (I := I) S hSc T a b hcarrier Q hQ
   have hpotLower (i : Fin m) (n : Nat) : C * partitionIntervalLength t i ≤ pot i n := by
@@ -529,7 +529,7 @@ theorem lRegularizedAction_fin_compact
     exact Eventually.of_forall fun n ↦ huK i n r
   have hlocal (i : Fin m) :
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
             ((uLim i).deriv r))
           ((uLim i).deriv r)) +
@@ -562,7 +562,7 @@ theorem lRegularizedAction_fin_compact
   calc
     (∑ i : Fin m, (
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
           ((uLim i).deriv r))
         ((uLim i).deriv r)) +
@@ -578,9 +578,9 @@ theorem lRegularizedAction_fin_compact
 
 theorem lRegularizedAction_fin_lsc
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -610,7 +610,7 @@ theorem lRegularizedAction_fin_lsc
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     (∑ i : Fin m, (
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
           ((uLim i).deriv r))
         ((uLim i).deriv r)) +

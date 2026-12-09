@@ -46,15 +46,15 @@ def TerminalConstantRankParallelKernel
     (F : PointedFlowData.{0, 0, uH} (I := I) D) : Prop :=
   ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
     (∀ x : F.M, Module.finrank ℝ
-      (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+      (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (F.S.base.metric 0) x⟩) = q) ∧
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
-      (fun x => curvatureOperatorKernelAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+            (I := I) (F.S.metric 0) x⟩) = q) ∧
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
+      (fun x => curvatureOperatorKernelAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (F.S.base.metric 0) x⟩)
+            (I := I) (F.S.metric 0) x⟩)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

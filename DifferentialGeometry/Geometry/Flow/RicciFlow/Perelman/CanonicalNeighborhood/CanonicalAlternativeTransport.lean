@@ -25,26 +25,26 @@ universe u
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {eps C : ℝ} {U : Set P}
     (data : Geometry.Neck.PositiveComponent (M := P) U) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (he : U ⊆ e.source) (hwhole : e '' U = connectedComponent x)
-    (hsec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) (e '' U)) :
-    Nonempty (CanonicalAlternative S eps C x t (connectedComponent x)) := by
+    (hsec : SecLower (S.metric t) (C⁻¹ * S.scalar t x) (e '' U)) :
+    Nonempty (CanonicalAlternative S D eps C x t (connectedComponent x)) := by
   obtain ⟨d⟩ := positiveComponent_transport_of_partialDiffeomorph_lift data e he
   exact ⟨hwhole ▸ CanonicalAlternative.positive hwhole d hsec⟩
 
 theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {p : P} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {epsR : ℝ} {U V : Set P} {order' : ℕ} {eps : ℝ}
     (R : RoundComponent Sm epsR p 0 U) (hQ : 0 < S.scalar t x)
     (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (cmp : Geometry.Metric.Comparison.MetricComparisonOn
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.metric 0))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
@@ -71,7 +71,7 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
   have hmap_mem (y : R.Z) : R.map y ∈ R.map.target :=
     PartialEquiv.map_source R.map.toPartialEquiv (by rw [R.source_eq]; trivial)
   have hc₁ : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => R.metric)
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.metric 0))
       (R.map : R.Z → P) Set.univ {0} order epsR :=
     (R.comparison).mono (subset_refl _) horderR le_rfl
   have hV' : ∀ y ∈ (Set.univ : Set R.Z), Phi y ∈ V := fun y _ => hPhi y ▸ hUV (hmap_mem y)
@@ -131,15 +131,15 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
 theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {p : P} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {x : M} {t : ℝ} {epsR : ℝ} {U V : Set P} {order' : ℕ} {eps C : ℝ}
     (R : RoundComponent Sm epsR p 0 U)
     (hQ : 0 < S.scalar t x) (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (hconn : Fmap '' U = connectedComponent x)
     (cmp : Geometry.Metric.Comparison.MetricComparisonOn
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
-      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.metric 0))
+      (fun _ => scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
@@ -154,7 +154,7 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
     letI : CompactSpace R.Z := R.compact
     letI : ConnectedSpace R.Z := R.connected
     (Phi : R.Z ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P) → (∀ y, Phi y = R.map y) →
-      Nonempty (CanonicalAlternative S eps' C x t (connectedComponent x)) := by
+      Nonempty (CanonicalAlternative S D eps' C x t (connectedComponent x)) := by
   intro Phi hPhi
   refine ⟨?_⟩
   letI : TopologicalSpace R.Z := R.topology

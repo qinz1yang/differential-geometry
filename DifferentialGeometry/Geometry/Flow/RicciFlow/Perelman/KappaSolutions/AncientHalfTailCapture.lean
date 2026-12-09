@@ -39,7 +39,7 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (alpha : ℕ → ℝ → F.M) (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I 1 (alpha i))
     (p : F.M) {A D : ℝ} (hD : 0 ≤ D)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn F.S 0 (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 (alpha i)
       (Ioo 0 (Real.sqrt (tau i))))
     (hcost : ∀ i, lRegularizedAction F.S 0 (alpha i) 0 (Real.sqrt (tau i)) =
       lCost F.S 0 p (alpha i (Real.sqrt (tau i))) (tau i))
@@ -65,7 +65,7 @@ theorem exists_compact_inverse_capture_on_half_tail_of_ancient
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   have hrho : 0 ≤ D + Real.sqrt (2 * Real.exp (24 * A) * A) :=
     add_nonneg hD (Real.sqrt_nonneg _)
   obtain ⟨hcompact, k0, hk0⟩ := exists_pointed_inverse_distance_control

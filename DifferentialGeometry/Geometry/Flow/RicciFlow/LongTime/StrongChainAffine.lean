@@ -59,7 +59,7 @@ private theorem s16d_localPull_heq {P P' Q Q' : OrientedThreeStage.{u}} (hP : P'
 
 theorem castIncomingSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
     (ha : a = a') (G : P.IncomingSlab a s) (τ : ℝ) :
-    HEq ((castSlab hP ha G).flow.base.metric τ) (G.flow.base.metric τ) := by
+    HEq ((castSlab hP ha G).flow.metric τ) (G.flow.metric τ) := by
   subst hP
   subst ha
   rfl
@@ -73,13 +73,13 @@ def backwardPointTraceOfPointEq {H : ObservedHistory.{u}} {first last : Fin (H.e
   crossing := B.crossing
 
 def strongNeckTimeTranslate {P : OrientedThreeStage.{u}} {O : Opens P.Carrier}
-    {D D' : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := O) D}
-    {S' : SolutionOn (I := ThreeModel) (M := O) D'} {eps t c : ℝ} {x : O}
-    (nk : StrongNeck S eps x t) (hmet : ∀ τ, S'.base.metric τ = S.base.metric (τ + -c))
+    {D D' : RealTimeInterval} {S : SolutionFamily (I := ThreeModel) (M := O)}
+    {S' : SolutionFamily (I := ThreeModel) (M := O)} {eps t c : ℝ} {x : O}
+    (nk : StrongNeck S D eps x t) (hmet : ∀ τ, S'.metric τ = S.metric (τ + -c))
     (hD : ∀ τ ∈ Icc (t - (S.scalar t x)⁻¹) t, τ + c ∈ D'.carrier) :
-    StrongNeck S' eps x (t + c) := by
+    StrongNeck S' D' eps x (t + c) := by
   have hQ : S'.scalar (t + c) x = S.scalar t x := by
-    change metricScalarAt (S'.base.metric (t + c)) x = metricScalarAt (S.base.metric t) x
+    change metricScalarAt (S'.metric (t + c)) x = metricScalarAt (S.metric t) x
     rw [hmet, add_neg_cancel_right]
   have hQpos : 0 < S'.scalar (t + c) x := hQ ▸ nk.Q_pos
   have key : ∀ (Q Q' : ℝ) (hQ0 : 0 < Q) (hQ' : 0 < Q'), Q' = Q →
@@ -117,21 +117,21 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
     {y : P.Carrier} {y' : P'.Carrier} (hy : HEq y' y) (hts : f < s)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel O) (htk : a ≤ t)
     (hfirst : f ≤ t - (G.flow.scalar t y)⁻¹)
-    (hcur : ∀ τ ∈ Ico a s, gflow τ = (G.flow.base.metric τ).restrictOpen O)
-    (hsol : IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen f s hts)))
+    (hcur : ∀ τ ∈ Ico a s, gflow τ = (G.flow.metric τ).restrictOpen O)
+    (hsol : IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen f s hts))
     (z : O) (hz : z.val = y)
-    (nk : StrongNeck ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen f s hts)) eps z t) :
+    (nk : StrongNeck ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := O)) (RealTimeInterval.closedOpen f s hts) eps z t) :
     ∃ (hts' : f' < s') (gflow' : ℝ → SmoothRiemannianMetric ThreeModel O'),
       (∀ τ, HEq (gflow' τ) (gflow (τ + -c))) ∧ a' ≤ t + c ∧
       f' ≤ t + c - (G'.flow.scalar (t + c) y')⁻¹ ∧
-      (∀ τ ∈ Ico a' s', gflow' τ = (G'.flow.base.metric τ).restrictOpen O') ∧
-      IsSolutionOn ({ base := { metric := gflow' } } :
-        SolutionOn (I := ThreeModel) (M := O') (RealTimeInterval.closedOpen f' s' hts')) ∧
+      (∀ τ ∈ Ico a' s', gflow' τ = (G'.flow.metric τ).restrictOpen O') ∧
+      IsSolutionOn ({ metric := gflow' } :
+        SolutionFamily (I := ThreeModel) (M := O')) (RealTimeInterval.closedOpen f' s' hts') ∧
       ∃ z' : O', z'.val = y' ∧
-        Nonempty (StrongNeck ({ base := { metric := gflow' } } :
-          SolutionOn (I := ThreeModel) (M := O') (RealTimeInterval.closedOpen f' s' hts'))
+        Nonempty (StrongNeck ({ metric := gflow' } :
+          SolutionFamily (I := ThreeModel) (M := O')) (RealTimeInterval.closedOpen f' s' hts')
           eps z' (t + c)) := by
   subst hP ha hs hf
   cases eq_of_heq hO.symm
@@ -141,8 +141,8 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
   refine ⟨hts', fun τ => gflow (τ + -c), fun τ => HEq.rfl, by linarith, ?_, ?_, ?_, z, hz, ?_⟩
   · have hsc : ∀ w,
         (G.timeTranslate c).flow.scalar (t + c) w = G.flow.scalar t w := fun w => by
-      change metricScalarAt ((G.timeTranslate c).flow.base.metric (t + c)) w =
-        metricScalarAt (G.flow.base.metric t) w
+      change metricScalarAt ((G.timeTranslate c).flow.metric (t + c)) w =
+        metricScalarAt (G.flow.metric t) w
       rw [G.timeTranslate_metric_add]
     rw [hsc]
     linarith
@@ -177,9 +177,9 @@ theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s'
   · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _ hτ,
       OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_before _
         (by linarith : τ + -c < s)]
-    change HEq ((E.incoming.flow.base.metric (τ + -c)).restrictOpen
+    change HEq ((E.incoming.flow.metric (τ + -c)).restrictOpen
       (E.incoming.timeTranslate c).terminalRegularOpen)
-      ((E.incoming.flow.base.metric (τ + -c)).restrictOpen E.incoming.terminalRegularOpen)
+      ((E.incoming.flow.metric (τ + -c)).restrictOpen E.incoming.terminalRegularOpen)
     rw [hT]
   · have h1 : ¬ τ + -c < s := fun h => hτ (by linarith)
     simp only [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric, hτ, h1,
@@ -270,7 +270,7 @@ theorem stronglyCanonicalAtFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
     J.StronglyCanonicalAtFull (A.stageIndex k) (A.incomingSlabTimeTranslate k G) ε ε₁ C1 C2
       (Topology.castPoint (A.stageIndex_stage k).symm y) (t + c) := by
   obtain ⟨W, hW, himp⟩ := h
-  have hmet : HEq (G.flow.base.metric t) ((A.incomingSlabTimeTranslate k G).flow.base.metric (t + c)) :=
+  have hmet : HEq (G.flow.metric t) ((A.incomingSlabTimeTranslate k G).flow.metric (t + c)) :=
     (heq_of_eq (G.timeTranslate_metric_add c t)).symm.trans
       (castIncomingSlab_metric_heq _ _ (G.timeTranslate c) (t + c)).symm
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport (A.stageIndex_stage k).symm hmet
@@ -283,9 +283,9 @@ theorem incomingAgree_affine
       HEq (J.toHistory.stageMetric (Fin.last J.eventCount) (t + c))
         (K.toHistory.stageMetric (Fin.last K.eventCount) t))
     (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) {t : ℝ}
-    (hagree : ∀ τ ∈ Icc (K.time k) t, G.flow.base.metric τ = K.toHistory.stageMetric k τ) :
+    (hagree : ∀ τ ∈ Icc (K.time k) t, G.flow.metric τ = K.toHistory.stageMetric k τ) :
     ∀ τ ∈ Icc (J.time (A.stageIndex k)) (t + c),
-      (A.incomingSlabTimeTranslate k G).flow.base.metric τ = J.toHistory.stageMetric (A.stageIndex k) τ := by
+      (A.incomingSlabTimeTranslate k G).flow.metric τ = J.toHistory.stageMetric (A.stageIndex k) τ := by
   intro τ hτ
   have e := A.stageIndex_time k
   have hm := A.stageMetric_shift_heq hfinal k (τ - c)

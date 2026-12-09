@@ -25,7 +25,7 @@ private theorem stage_scalar_continuousOn
     change ContinuousOn (fun s => (H.event i).incoming.flow.scalar s x)
       (RealTimeInterval.closedOpen (H.time i.castSucc) (H.time i.succ) (H.event i).incoming.lt).carrier at hh
     simpa only [ObservedHistory.stageMetric_castSucc_apply, ObservedHistory.stageDomain,
-      Fin.lastCases_castSucc, SolutionOn.scalar, SolutionFamily.scalar, RealTimeInterval.closedOpen] using hh
+      Fin.lastCases_castSucc, SolutionFamily.scalar, SolutionFamily.scalar, RealTimeInterval.closedOpen] using hh
   | last =>
     by_cases h : H.time (Fin.last H.eventCount) < H.horizon
     · have hh := (H.finalSlab h).equation.scalarCont.comp
@@ -33,7 +33,7 @@ private theorem stage_scalar_continuousOn
       change ContinuousOn (fun s => (H.finalSlab h).flow.scalar s x)
         (RealTimeInterval.closed (H.time (Fin.last H.eventCount)) H.horizon h.le).carrier at hh
       simpa only [ObservedHistory.stageMetric_last_of_lt (h := h), ObservedHistory.stageDomain,
-        Fin.lastCases_last, SolutionOn.scalar, SolutionFamily.scalar, RealTimeInterval.closed] using hh
+        Fin.lastCases_last, SolutionFamily.scalar, SolutionFamily.scalar, RealTimeInterval.closed] using hh
     · simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right h]
       exact continuousOn_const
 

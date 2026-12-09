@@ -47,8 +47,8 @@ private theorem tendsto_chartInvGramMatrix_and_scalar_at_zero
         (𝓝 (chartInvGramMatrix (co.gInf 0) α x i j))) ∧
       Tendsto (fun n => metricScalarAt (co.gInf (t n)) x) atTop
         (𝓝 (metricScalarAt (co.gInf 0) x)) := by
-  let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
+  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  have hS : IsSolutionOn S (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
     exact Icc_subset_Iic_self

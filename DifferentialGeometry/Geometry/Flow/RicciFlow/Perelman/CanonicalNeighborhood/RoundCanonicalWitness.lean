@@ -142,9 +142,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_ball_e
     (hmax trivial).trans (le_max_left _ _)
   exact hle.trans_lt (lt_add_one _)
 
-theorem roundSphereThree_solution_scalar (D : RealTimeInterval) (t : ℝ)
+theorem roundSphereThree_solution_scalar (t : ℝ)
     (x : RoundSphereThree) :
-    (roundSphereThreeSolution D).scalar t x = 1 := by
+    (roundSphereThreeSolution).scalar t x = 1 := by
   change metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x = 1
   exact roundSphereThree_scalar_one x
 
@@ -174,30 +174,30 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_sqrt_three : (1
 theorem roundSphereThree_scalarDifferential_zero (x : RoundSphereThree)
     (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
     scalarDifferential (I := Topology.Manifold.ThreeSpaceModel)
-      (roundSphereThreeSolution (RealTimeInterval.univ 0)) 0 x v = 0 := by
+      (roundSphereThreeSolution) 0 x v = 0 := by
   simp only [scalarDifferential]
   have h : (fun y : RoundSphereThree =>
-      (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 y) = fun _ => 1 := by
+      (roundSphereThreeSolution).scalar 0 y) = fun _ => 1 := by
     funext y
-    exact roundSphereThree_solution_scalar _ _ y
+    exact roundSphereThree_solution_scalar _ y
   rw [h, mfderiv_const]
   rfl
 
 theorem roundSphereThree_time_derivative_zero (x : RoundSphereThree) :
     derivWithin (fun s : ℝ =>
-      (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar s x) (Set.Iic 0) 0 = 0 := by
+      (roundSphereThreeSolution).scalar s x) (Set.Iic 0) 0 = 0 := by
   have h : (fun s : ℝ =>
-      (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar s x) = fun _ => 1 := by
+      (roundSphereThreeSolution).scalar s x) = fun _ => 1 := by
     funext s
-    exact roundSphereThree_solution_scalar _ _ x
+    exact roundSphereThree_solution_scalar _ x
   rw [h]
   simp
 
 theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
     (x : RoundSphereThree) :
-    Nonempty (RoundComponent (roundSphereThreeSolution (RealTimeInterval.univ 0))
+    Nonempty (RoundComponent (roundSphereThreeSolution)
       eps x 0 Set.univ) := by
-  have hQ : 0 < (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x := by
+  have hQ : 0 < (roundSphereThreeSolution).scalar 0 x := by
     rw [roundSphereThree_solution_scalar]
     norm_num
   refine ⟨{
@@ -225,9 +225,9 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
     funext s
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    have hs : (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x = 1 :=
-      roundSphereThree_solution_scalar _ _ x
-    change (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x *
+    have hs : (roundSphereThreeSolution).scalar 0 x = 1 :=
+      roundSphereThree_solution_scalar _ x
+    change (roundSphereThreeSolution).scalar 0 x *
         roundSphereThreeMetric.inner y v w = roundSphereThreeMetric.inner y v w
     rw [hs, one_mul]
   · intro z v
@@ -238,7 +238,7 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
     rw [hmap]
     simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq]
     rw [roundSphereThree_solution_scalar]
-    simp only [roundSphereThreeSolution, SolutionOn.const]
+    simp only [roundSphereThreeSolution, SolutionFamily.const]
     simp only [one_mul]
     have hnn : 0 ≤ roundSphereThreeMetric.inner z v v :=
       metric_inner_self_nonneg roundSphereThreeMetric z v
@@ -247,11 +247,11 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
 theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     {eps : ℝ} (heps : 0 < eps) (heps_one : eps < 1) :
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-      Nonempty (CanonicalWitness (roundSphereThreeSolution (RealTimeInterval.univ 0))
+      Nonempty (CanonicalWitness (roundSphereThreeSolution) (RealTimeInterval.univ 0)
         eps C1 C2 x 0) := by
   obtain ⟨R, hRpos, hRball⟩ := exists_roundSphereThree_ball_eq_univ x
   obtain ⟨RC⟩ := nonempty_roundComponent_roundSphereThree heps x
-  have hQ : 0 < (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x := by
+  have hQ : 0 < (roundSphereThreeSolution).scalar 0 x := by
     simpa only [roundSphereThree_solution_scalar] using (zero_lt_one : (0 : ℝ) < 1)
   have hmax_one : 1 ≤ max R 1 := le_max_right R 1
   have hmax_nonneg : 0 ≤ max R 1 := zero_le_one.trans hmax_one
@@ -300,15 +300,15 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
   · intro y hy
     rw [roundSphereThree_solution_scalar]
     have hnn : curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel)
-        ((roundSphereThreeSolution (RealTimeInterval.univ 0)).base.metric 0) y
+        ((roundSphereThreeSolution).metric 0) y
         (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree)
-          ((roundSphereThreeSolution (RealTimeInterval.univ 0)).base.metric 0) y) 0 := by
+          ((roundSphereThreeSolution).metric 0) y) 0 := by
       change curvatureOperatorLowerBoundAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric y
         (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree)
           roundSphereThreeMetric y) 0
       exact roundSphereThree_curvatureOperatorLowerBoundAt y
     have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-      (S := roundSphereThreeSolution (RealTimeInterval.univ 0)) (by simp [ThreeSpace])
+      (S := roundSphereThreeSolution) (by simp [ThreeSpace])
       0 y hnn
     simpa only [roundSphereThree_solution_scalar, one_mul] using hbound
   · intro v
@@ -316,9 +316,9 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     simp only [abs_zero, Real.sqrt_one, mul_one]
     exact mul_nonneg (Real.sqrt_nonneg 3) (Real.sqrt_nonneg _)
   · change |derivWithin
-        (fun s => (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar s x)
+        (fun s => (roundSphereThreeSolution).scalar s x)
         (Set.Iic 0) 0| ≤ Real.sqrt 3 *
-      ((roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x) ^ 2
+      ((roundSphereThreeSolution).scalar 0 x) ^ 2
     rw [roundSphereThree_time_derivative_zero, roundSphereThree_solution_scalar]
     simpa only [abs_zero, one_pow, mul_one] using Real.sqrt_nonneg 3
 

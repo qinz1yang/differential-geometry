@@ -39,7 +39,7 @@ theorem exists_extension_of_compact_low_components
     (D : OneStepIncoming.{u})
     (hstage : H.stage (Fin.last H.eventCount) = D.stage)
     (hstart : H.time (Fin.last H.eventCount) = D.startTime)
-    (hinit : HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)))
+    (hinit : HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)))
     (hcompact : ∀ x : D.slab.terminalRegularOpen,
       metricScalarAt D.terminal.metric x ≤
         ((D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime) ^ 2)⁻¹ →
@@ -67,7 +67,7 @@ theorem exists_extension_of_compact_low_components
         i.val = H.eventCount ∧ K.stage i.castSucc = D.stage ∧ K.time i.castSucc = D.startTime ∧
         K.stage i.succ = Q ∧ K.time i.succ = D.endTime ∧
         HEq (K.coreEvent i) (E.toRetainedCoreEvent hOld) ∧
-        HEq (K.initialMetric i.castSucc) (D.slab.flow.base.metric D.startTime) ∧
+        HEq (K.initialMetric i.castSucc) (D.slab.flow.metric D.startTime) ∧
         HEq (K.initialMetric i.succ) E.outputMetric ∧
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
           riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
@@ -90,7 +90,7 @@ theorem exists_extension_of_compact_low_components
     have hvolE := compact_volume_of_terminal_heq E.incoming D.slab E.terminal D.terminal
       hG hL E.outputMetric hvol
     obtain ⟨F, hF, hvolF⟩ := hvolE
-    have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount) := by
       rw [hG]
       exact eq_of_heq hinit
@@ -106,9 +106,9 @@ theorem exists_extension_of_compact_low_components
     refine ⟨Q, E, hOld, hG, hL, hempty, hbfr, hprotected, hmeets,
       K, B, i, hprefix, hhorizon, hcount, hend, hout, hmetric, hi, hsource, htimeSource,
       htarget, htimeTarget, hevent, ?_, hmetricTarget, F', hF', ?_, hcurvature', hscalar'⟩
-    · have hGmetric : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
-          slab.flow.base.metric (H.time (Fin.last H.eventCount)) := by
-        exact congrArg (fun G => G.flow.base.metric (H.time (Fin.last H.eventCount))) hG
+    · have hGmetric : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
+          slab.flow.metric (H.time (Fin.last H.eventCount)) := by
+        exact congrArg (fun G => G.flow.metric (H.time (Fin.last H.eventCount))) hG
       exact hmetricSource.trans (heq_of_eq hGmetric)
     · simpa using hdebit'
 
@@ -228,7 +228,7 @@ theorem exists_extension_geometricCutoffRecord_of_compact_low_components
     (D : OneStepIncoming.{u})
     (hstage : H.stage (Fin.last H.eventCount) = D.stage)
     (hstart : H.time (Fin.last H.eventCount) = D.startTime)
-    (hinit : HEq (D.slab.flow.base.metric D.startTime)
+    (hinit : HEq (D.slab.flow.metric D.startTime)
       (H.initialMetric (Fin.last H.eventCount)))
     (hcompact : ∀ x : D.slab.terminalRegularOpen,
       metricScalarAt D.terminal.metric x ≤
@@ -248,7 +248,7 @@ theorem exists_extension_geometricCutoffRecord_of_compact_low_components
         K.time i.castSucc = D.startTime ∧ K.stage i.succ = Q ∧
         K.time i.succ = D.endTime ∧
         HEq (K.coreEvent i) (E.toRetainedCoreEvent hOld) ∧
-        HEq (K.initialMetric i.castSucc) (D.slab.flow.base.metric D.startTime) ∧
+        HEq (K.initialMetric i.castSucc) (D.slab.flow.metric D.startTime) ∧
         HEq (K.initialMetric i.succ) E.outputMetric ∧
         Nonempty (GeometricCutoffRecord K.toHistory i D.parameters.withCoreProtectedRadius) ∧
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧

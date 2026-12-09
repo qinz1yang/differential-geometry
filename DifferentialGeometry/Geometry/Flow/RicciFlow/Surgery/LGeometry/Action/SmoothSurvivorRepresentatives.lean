@@ -37,19 +37,18 @@ theorem exists_smooth_prefix_survivor_representatives
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
       (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i)
-        (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le))
+      (S : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
       (hlocalOld : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hlocalNew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
       (c0 d0 c d : E → ℝ) (eta : (i : E) → ℝ → W i),
-      (∀ i, IsSolutionOn (S i)) →
-      (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).base.metric t =
+      (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le)) →
+      (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).metric t =
         localPullMetric (H.stageMetric i.val.castSucc t) (fun z : W i => z.val.val) (hlocalOld i)) →
-      (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).base.metric t =
+      (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).metric t =
         localPullMetric (H.stageMetric i.val.succ t) (fun z : W i => F i z.val) (hlocalNew i)) →
       (∀ i, Manifold.absolutelyContinuousOnInterval ThreeModel (eta i) (c0 i) (d0 i)) →
       (∀ i, IntervalIntegrable (lRegularizedLagrangian (S i) T (eta i)) volume (c0 i) (d0 i)) →
-      (∀ i, IsLRegularizedGeodesicOn (S i) T (eta i) (Ioo (c0 i) (d0 i))) →
+      (∀ i, IsLRegularizedGeodesicOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i))) →
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ eta i) (gamma (jn i))
         (Icc (c0 i) (Real.sqrt (T - H.time i.val.succ)))) →
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ eta i) (gamma (jo i))
@@ -63,7 +62,7 @@ theorem exists_smooth_prefix_survivor_representatives
         T - r ^ 2 ∈ (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le).regular) ∧
       (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha i)) ∧
       (∀ i, ∀ r ∈ Icc (c i) (d i), alpha i =ᶠ[𝓝 r] eta i) ∧
-      (∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i) (Icc (c i) (d i))) ∧
+      (∀ i, IsLRegularizedGeodesicOn (S i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (alpha i) (Icc (c i) (d i))) ∧
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ alpha i) (gamma (jn i))
         (Icc (c i) (Real.sqrt (T - H.time i.val.succ)))) ∧
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ alpha i) (gamma (jo i))

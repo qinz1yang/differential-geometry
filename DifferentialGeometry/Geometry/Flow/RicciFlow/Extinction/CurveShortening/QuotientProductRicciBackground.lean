@@ -49,8 +49,8 @@ theorem exists_ricciBackground_quotientProduct_of_isSolutionOn (A : QuotientProd
     (hflow : letI := A.charts
       letI := A.smoothManifold
       IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-        (show SolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D from
-          ⟨quotientProductFamily A B.family lambda hlambda⟩)) :
+        (show SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) from
+          quotientProductFamily A B.family lambda hlambda) D) :
     letI := A.charts
     letI := A.smoothManifold
     ∃ Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D a b,
@@ -147,9 +147,9 @@ theorem isSolutionOn_const_quotientProductFamily_of_ricciTensor_eq_zero [T2Space
     letI := A.charts
     letI := A.smoothManifold
     IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle)
-      (show SolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D from
-        ⟨quotientProductFamily A
-          (show SolutionFamily (I := I) (M := M) from ⟨fun _ => g⟩) lambda hlambda⟩) := by
+      (show SolutionFamily (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) from
+        quotientProductFamily A
+          (show SolutionFamily (I := I) (M := M) from ⟨fun _ => g⟩) lambda hlambda) D := by
   let := A.charts
   let := A.smoothManifold
   exact DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero

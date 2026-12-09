@@ -31,16 +31,16 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := ballU H R) D),
-          IsSolutionOn S' ∧ Icc t (2 * t) ⊆ D.regular ∧
+        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+          IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S'.base.metric p.1) x₀ p.2 i j)
+                (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           (∀ r ∈ Icc t (2 * t),
-            S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
+            S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ j ≤ k + 3, ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),
           Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j p < δ') →
         (∀ r ∈ Icc t (2 * t), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R),

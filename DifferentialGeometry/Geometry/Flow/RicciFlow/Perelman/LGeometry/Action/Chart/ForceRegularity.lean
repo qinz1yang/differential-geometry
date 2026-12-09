@@ -32,13 +32,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lChartPositionDerivativeRepresentative
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) (r : Real) :
     E →L[Real] Real :=
   ∑ i : Fin (Module.finrank Real E),
     (inner Real
         (((1 / 2 : Real) •
-          (fderiv Real (chartGramOp (I := I) S.family p)
+          (fderiv Real (chartGramOp (I := I) (S.family D) p)
             (T - (a + r) ^ 2, u.toFun r))
             (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (q r))
         (q r) +
@@ -48,15 +48,15 @@ noncomputable def lChartPositionDerivativeRepresentative
       chartCoordCLM E i
 
 noncomputable def lChartForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) (r : Real) : E :=
-  (lChartPositionDerivativeRepresentative (I := I) S T a p u q r).adjoint 1
+  (lChartPositionDerivativeRepresentative (I := I) S D T a p u q r).adjoint 1
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem chartScalCov_basis
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (p : M)
     (z : Real × E)
     (hz : z ∈ D.regular ×ˢ interior (extChartAt I p).target)
     (i : Fin (Module.finrank Real E)) :
@@ -86,14 +86,14 @@ private theorem chartScalCov_basis
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem continuousOn_lChartForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
     (hq : ContinuousOn q (Icc (0 : Real) L)) :
-    ContinuousOn (lChartForceRepresentative (I := I) S T a p u q)
+    ContinuousOn (lChartForceRepresentative (I := I) S D T a p u q)
       (Icc (0 : Real) L) := by
   classical
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
@@ -109,11 +109,11 @@ theorem continuousOn_lChartForceRepresentative
     exact ⟨hreg r hr, hchart hr⟩
   have hUopen : IsOpen U := D.regular_isOpen.prod isOpen_interior
   have hGram : ContDiffOn Real ∞
-      (chartGramOp (I := I) S.family p) U := by
+      (chartGramOp (I := I) (S.family D) p) U := by
     simpa only [U] using chartGramOp_smooth (I := I) hS.smoothMetric p
       (K := interior (extChartAt I p).target) Subset.rfl
   have hGramFd : ContinuousOn
-      (fderiv Real (chartGramOp (I := I) S.family p)) U :=
+      (fderiv Real (chartGramOp (I := I) (S.family D) p)) U :=
     hGram.continuousOn_fderiv_of_isOpen hUopen (by simp)
   have hScal : ContinuousOn (chartScalCov (I := I) S p) U := by
     simpa only [U] using (chartScalCov_smooth (I := I) S hS p).continuousOn
@@ -121,7 +121,7 @@ theorem continuousOn_lChartForceRepresentative
       (fun r ↦
         inner Real
           (((1 / 2 : Real) •
-            (fderiv Real (chartGramOp (I := I) S.family p)
+            (fderiv Real (chartGramOp (I := I) (S.family D) p)
               (tau r, u.toFun r)) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (q r))
           (q r) +
         2 * (a + r) ^ 2 *
@@ -130,7 +130,7 @@ theorem continuousOn_lChartForceRepresentative
       (Icc (0 : Real) L) := by
     have hdir : ContinuousOn
         (fun z ↦ (1 / 2 : Real) •
-          (fderiv Real (chartGramOp (I := I) S.family p) z)
+          (fderiv Real (chartGramOp (I := I) (S.family D) p) z)
             (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) U :=
       by
         have hvec : ContinuousOn
@@ -140,13 +140,13 @@ theorem continuousOn_lChartForceRepresentative
         with_unfolding_all exact h
     have hdir' : ContinuousOn
         (fun r ↦ (1 / 2 : Real) •
-          (fderiv Real (chartGramOp (I := I) S.family p)
+          (fderiv Real (chartGramOp (I := I) (S.family D) p)
             (tau r, u.toFun r)) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))
         (Icc (0 : Real) L) := hdir.comp hpair hpair_mem
     have hkin : ContinuousOn
         (fun r ↦ inner Real
           (((1 / 2 : Real) •
-            (fderiv Real (chartGramOp (I := I) S.family p)
+            (fderiv Real (chartGramOp (I := I) (S.family D) p)
               (tau r, u.toFun r)) (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (q r))
           (q r)) (Icc (0 : Real) L) :=
       (hdir'.clm_apply hq).inner (𝕜 := Real) hq
@@ -158,7 +158,7 @@ theorem continuousOn_lChartForceRepresentative
       ((continuousOn_const.mul
         ((continuousOn_const.add continuousOn_id).pow 2)).mul hscal)
   have hpos : ContinuousOn
-      (lChartPositionDerivativeRepresentative (I := I) S T a p u q) (Icc (0 : Real) L) := by
+      (lChartPositionDerivativeRepresentative (I := I) S D T a p u q) (Icc (0 : Real) L) := by
     with_unfolding_all exact
       continuousOn_finsetSum Finset.univ fun i _ ↦
         (hcoord i).smul continuousOn_const
@@ -171,15 +171,15 @@ theorem continuousOn_lChartForceRepresentative
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem lChartForce_ae_eq_lChartForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E)
     (hreg : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
     (hq : u.deriv =ᵐ[timeMeasure L] q) :
-    lChartForce (I := I) S T a p u =ᵐ[timeMeasure L]
-      lChartForceRepresentative (I := I) S T a p u q := by
+    lChartForce (I := I) S D T a p u =ᵐ[timeMeasure L]
+      lChartForceRepresentative (I := I) S D T a p u q := by
   classical
   filter_upwards [hq, ae_restrict_mem measurableSet_Icc] with r hrq hr
   have hz : (T - (a + r) ^ 2, u.toFun r) ∈
@@ -187,8 +187,8 @@ theorem lChartForce_ae_eq_lChartForceRepresentative
     ⟨hreg r hr, hchart hr⟩
   have hscal := chartScalCov_basis (I := I) S hS p
     (T - (a + r) ^ 2, u.toFun r) hz
-  have hpos : lChartPositionDerivative (I := I) S T a p u r =
-      lChartPositionDerivativeRepresentative (I := I) S T a p u q r := by
+  have hpos : lChartPositionDerivative (I := I) S D T a p u r =
+      lChartPositionDerivativeRepresentative (I := I) S D T a p u q r := by
     rw [lChartPositionDerivative, lChartPositionDerivativeRepresentative]
     apply Finset.sum_congr rfl
     intro i _
@@ -227,12 +227,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def lChartSpatialForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) (r : Real) : E :=
   (∑ i : Fin (Module.finrank Real E),
     (inner Real
         (((1 / 2 : Real) •
-          fderiv Real (fun y : E => chartGramOp (I := I) S.family p
+          fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p
             (T - (a + r) ^ 2, y)) (u.toFun r))
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (q r)) (q r) +
       2 * (a + r) ^ 2 *
@@ -241,11 +241,11 @@ def lChartSpatialForceRepresentative
       chartCoordCLM E i).adjoint 1
 
 theorem continuousOn_lChartSpatialForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) {J : Set Real}
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -253,7 +253,7 @@ theorem continuousOn_lChartSpatialForceRepresentative
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
     (hq : ContinuousOn q (Icc (0 : Real) L)) :
-    ContinuousOn (lChartSpatialForceRepresentative S T a p u q) (Icc (0 : Real) L) := by
+    ContinuousOn (lChartSpatialForceRepresentative S D T a p u q) (Icc (0 : Real) L) := by
   let tau : Real → Real := fun r => T - (a + r) ^ 2
   have htau : ContinuousOn tau (Icc (0 : Real) L) :=
     continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2)
@@ -268,7 +268,7 @@ theorem continuousOn_lChartSpatialForceRepresentative
       (fun r =>
         inner Real
           (((1 / 2 : Real) •
-            fderiv Real (fun y : E => chartGramOp (I := I) S.family p
+            fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p
               (tau r, y)) (u.toFun r))
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (q r)) (q r) +
           2 * (a + r) ^ 2 *
@@ -289,7 +289,7 @@ theorem continuousOn_lChartSpatialForceRepresentative
       (fun r => ∑ i : Fin (Module.finrank Real E),
         (inner Real
           (((1 / 2 : Real) •
-            fderiv Real (fun y : E => chartGramOp (I := I) S.family p
+            fderiv Real (fun y : E => chartGramOp (I := I) (S.family D) p
               (tau r, y)) (u.toFun r))
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (q r)) (q r) +
           2 * (a + r) ^ 2 *
@@ -304,22 +304,22 @@ theorem continuousOn_lChartSpatialForceRepresentative
 variable [T2Space M]
 
 theorem lChartForce_ae_eq_lChartSpatialForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
     (hq : u.deriv =ᵐ[timeMeasure L] q) :
-    lChartForce (I := I) S T a p u =ᵐ[timeMeasure L]
-      lChartSpatialForceRepresentative S T a p u q := by
+    lChartForce (I := I) S D T a p u =ᵐ[timeMeasure L]
+      lChartSpatialForceRepresentative S D T a p u q := by
   have haeReg : ∀ᵐ r ∂timeMeasure L, r ∈ Ioo (0 : Real) L := by
     change ∀ᵐ r ∂volume.restrict (Icc (0 : Real) L), r ∈ Ioo (0 : Real) L
     rw [← restrict_Ioo_eq_restrict_Icc]
     exact ae_restrict_mem measurableSet_Ioo
   filter_upwards [haeReg, hq] with r hr hqr
   have hx := hchart ⟨hr.1.le, hr.2.le⟩
-  have hG := chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p (hreg r hr) hx
+  have hG := chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p (hreg r hr) hx
   have hscalar (i : Fin (Module.finrank Real E)) :
       fderiv Real (scalarOnE (I := I) p (S.scalar (T - (a + r)^2))) (u.toFun r)
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) =
@@ -372,14 +372,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lChartSpatialForceRepresentative_eq_lChartForceRepresentative
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) (r : Real)
     (ht : T - (a + r) ^ 2 ∈ D.regular)
     (hx : u.toFun r ∈ interior (extChartAt I p).target) :
-    lChartSpatialForceRepresentative S T a p u q r =
-      lChartForceRepresentative S T a p u q r := by
-  have hG := chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p ht hx
+    lChartSpatialForceRepresentative S D T a p u q r =
+      lChartForceRepresentative S D T a p u q r := by
+  have hG := chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p ht hx
   have hR := chartScalCov_eq S hS p ht hx
   unfold lChartSpatialForceRepresentative lChartForceRepresentative
   congr 2

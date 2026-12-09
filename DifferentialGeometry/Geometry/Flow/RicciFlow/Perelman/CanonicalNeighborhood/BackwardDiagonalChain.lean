@@ -51,30 +51,30 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {rho : ℕ → ℕ}
     (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P rho)
-    (Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) (hSm : IsSolutionOn Sm)
+    (Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (hSm : IsSolutionOn Sm ancientTimeInterval)
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ P.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (Sm.base.metric t) d) cylinderDiagonalQuotientMap
+      localPullMetric (Diffeomorph.pullbackMetricCross (Sm.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     (b : ℝ) (hsigma : ∀ i, 0 < tau (rho i) + b)
     (hcompare : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn Sm.metric
           (fun s => scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
-            (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)))
+            (F.S.metric (-tau (rho i) + (tau (rho i) + b) * s)))
           (Phi.map i) K (Icc (-A) 0) order delta))
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (p : Sphere 2) (L R : ℝ) (hL : (neckModelTolerance alpha)⁻¹ < L)
     (hLR : L < R) (hwidth : R - L < (2 * alpha)⁻¹) :
-    ∃ nk : StrongNeck Sm (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap (p, L))) 0,
+    ∃ nk : StrongNeck Sm ancientTimeInterval (neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap (p, L))) 0,
       nk.map.source = univ ×ˢ Ioi (-L) ∧
       (∀ z : Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
-      ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S (2 * alpha)
+      ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S ancientTimeInterval (2 * alpha)
           (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)),
         ns.map = nk.map.trans (Phi.partialDiffeomorph i) ∧
         univ ×ˢ Icc (0 : ℝ) (R - L) ⊆ ns.map.source ∧
-        ∃ chain : OrderedNeckChain F.S (2 * alpha) (-tau (rho i))
+        ∃ chain : OrderedNeckChain F.S ancientTimeInterval (2 * alpha) (-tau (rho i))
             (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)))),
           chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p, L))) ∧
             (chain.necks j).map = ns.map ∧ chain.lo j = 0 ∧ chain.hi j = R - L := by
@@ -105,8 +105,9 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     (eventually_ge_atTop N).mono fun i hi => subset_closure.trans (hN i hi)
   let htime (i : ℕ) : -tau (rho i) ∈ ancientTimeInterval.carrier := neg_nonpos.mpr (htau (rho i)).le
   let S i := parabolicSolution F.S (-tau (rho i)) (tau (rho i) + b)⁻¹
-    (inv_pos.mpr (hsigma i)) (htime i)
-  have hS i : IsSolutionOn (S i) := parabolicSolution_isSolutionOn F.S F.isSolution _ _ _ _
+    (inv_pos.mpr (hsigma i))
+  have hS i : IsSolutionOn (S i) _ := parabolicSolution_isSolutionOn F.S F.isSolution
+    (-tau (rho i)) (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i)) (htime i)
   have htimes : ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       Icc (-A) 0 ⊆ (parabolicInterval ancientTimeInterval (-tau (rho i))
         (tau (rho i) + b)⁻¹ (htime i)).carrier ∧
@@ -119,16 +120,16 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     · intro s hs
       exact parabolicTime_neg (neg_nonpos.mpr (htau (rho i)).le) (inv_pos.mpr (hsigma i)) hs.2
   have hcmp : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-      Nonempty (Metric.Comparison.MetricComparisonOn Sm.base.metric (S i).base.metric
+      Nonempty (Metric.Comparison.MetricComparisonOn Sm.metric (S i).metric
         (Phi.partialDiffeomorph i) O (Icc (-A) 0) order delta) := by
     intro A hA order delta hdelta
     filter_upwards [hcompare (closure U) hUc A hA order delta hdelta] with i hi
     obtain ⟨C⟩ := hi
-    have heq : (S i).base.metric = fun s => scaleMetric (tau (rho i) + b)⁻¹
-        (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s)) := by
+    have heq : (S i).metric = fun s => scaleMetric (tau (rho i) + b)⁻¹
+        (inv_pos.mpr (hsigma i)) (F.S.metric (-tau (rho i) + (tau (rho i) + b) * s)) := by
       funext s
       change scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
-        (F.S.base.metric (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ s)) = _
+        (F.S.metric (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ s)) = _
       rw [parabolicTime, div_inv_eq_mul, mul_comm s]
     rw [heq]
     exact ⟨Metric.Comparison.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
@@ -138,16 +139,16 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
   filter_upwards [nk.eventually_transport_of_comparisons hSm ha hsmall O hUc hK hKU
     houter S hS (fun i => Phi.partialDiffeomorph i) hcapture htimes hcmp] with i hi
   obtain ⟨ns, hns⟩ := hi
-  have hex : ∃ ns' : StrongNeck F.S (2 * alpha)
+  have hex : ∃ ns' : StrongNeck F.S ancientTimeInterval (2 * alpha)
       (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) (-tau (rho i)), ns'.map = ns.map := by
-    have hh : ∃ nt : StrongNeck F.S (2 * alpha)
+    have hh : ∃ nt : StrongNeck F.S ancientTimeInterval (2 * alpha)
         (Phi.map i (d (cylinderDiagonalQuotientMap (p, L))))
         (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ 0), nt.map = ns.map :=
       ⟨ns.ofParabolic (-tau (rho i)) (tau (rho i) + b)⁻¹
         (inv_pos.mpr (hsigma i)) (htime i) 0, rfl⟩
     have ht0 : parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ 0 = -tau (rho i) := by
       simp only [parabolicTime, zero_div, add_zero]
-    exact Eq.mp (congrArg (fun t : ℝ => ∃ nt : StrongNeck F.S (2 * alpha)
+    exact Eq.mp (congrArg (fun t : ℝ => ∃ nt : StrongNeck F.S ancientTimeInterval (2 * alpha)
       (Phi.map i (d (cylinderDiagonalQuotientMap (p, L)))) t, nt.map = ns.map) ht0) hh
   obtain ⟨ns', hmapNative⟩ := hex
   have htrans : Metric.partialDiffeomorphTransMixed nk.map (Phi.partialDiffeomorph i) =

@@ -32,14 +32,14 @@ theorem historyStrongNeck_of_product_chart (k : Fin (H.eventCount + 1)) {s : ℝ
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens (H.stage k).Carrier)
     (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), Topology.Manifold.ThreeSpaceModel⟯ V)
-    (hcapture : riemannianBallOf (G.flow.base.metric t) y
-      (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.base.metric t) y))) ⊆ V)
+    (hcapture : riemannianBallOf (G.flow.metric t) y
+      (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.metric t) y))) ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4)
-    (hsmall : 720 * eta < C2⁻¹ * metricScalarAt (G.flow.base.metric t) y / 16)
-    (hclose : ∀ z : V, z.val ∈ riemannianBallOf (G.flow.base.metric t) y
-        (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.base.metric t) y))) →
+    (hsmall : 720 * eta < C2⁻¹ * metricScalarAt (G.flow.metric t) y / 16)
+    (hclose : ∀ z : V, z.val ∈ riemannianBallOf (G.flow.metric t) y
+        (2 * (C1 / Real.sqrt (metricScalarAt (G.flow.metric t) y))) →
       ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross ((G.flow.base.metric t).restrictOpen V) Φ)
+      metricDerivNorm m (Diffeomorph.pullbackMetricCross ((G.flow.metric t).restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
     H.toHistory.HistoryStrongNeck k G ε₁ y t := by
@@ -56,7 +56,7 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
           (H.time (H.toHistory.activeStage v)) s),
         (v : ℝ) < s ∧
         (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-          G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+          G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
         H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s)
     (hq : qcan < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
@@ -80,7 +80,7 @@ theorem hasStrongNeckAt_of_product_chart {ε ε₁ C1 C2 qcan : ℝ} (hε : ε �
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
     H.toHistory.HasStrongNeckAt ε₁ v p := by
   obtain ⟨s, G, hvs, hG, hbefore⟩ := H.exists_currentSlab_stronglyCanonicalBefore hclass v hterm
-  have hGv : G.flow.base.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
+  have hGv : G.flow.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
     hG v ⟨H.toHistory.activeStage_time_le v, le_rfl⟩
   rw [← hGv] at hq hcapture hsmall hclose
   exact ⟨s, G, hvs, hG, H.historyStrongNeck_of_product_chart _ G hε

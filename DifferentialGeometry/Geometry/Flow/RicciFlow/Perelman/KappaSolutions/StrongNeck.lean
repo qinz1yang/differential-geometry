@@ -50,30 +50,30 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-def strongNeckNormalizedMetric (S : SolutionOn (I := I) (M := M) D)
+def strongNeckNormalizedMetric (S : SolutionFamily (I := I) (M := M))
     (p : M) (t : ℝ) (hQ : 0 < S.scalar t p) {epsilon : ℝ}
     {Phi : C(spatialNeckBuffer epsilon, M)}
     (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi) (s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
   scaleMetric (S.scalar t p) hQ
-    (Geometry.Metric.immersionInducedMetric (S.base.metric (parabolicTime t (S.scalar t p) s)) hPhi.isImmersion)
+    (Geometry.Metric.immersionInducedMetric (S.metric (parabolicTime t (S.scalar t p) s)) hPhi.isImmersion)
 
 omit [T2Space M] in
-theorem strongNeckNormalizedMetric_inner (S : SolutionOn (I := I) (M := M) D)
+theorem strongNeckNormalizedMetric_inner (S : SolutionFamily (I := I) (M := M))
     (p : M) (t : ℝ) (hQ : 0 < S.scalar t p) {epsilon : ℝ}
     {Phi : C(spatialNeckBuffer epsilon, M)}
     (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi) (s : ℝ)
     (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
     (strongNeckNormalizedMetric S p t hQ hPhi s).inner x v w =
-      S.scalar t p * (S.base.metric (t + s / S.scalar t p)).inner (Phi x)
+      S.scalar t p * (S.metric (t + s / S.scalar t p)).inner (Phi x)
         (mfderiv SpatialNeckCylinderModel I Phi x v)
         (mfderiv SpatialNeckCylinderModel I Phi x w) := by
   rfl
 
-structure StrongNeckWitness (S : SolutionOn (I := I) (M := M) D)
+structure StrongNeckWitness (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (yStar : SpatialNeckSphere) (p : M) (t epsilon : ℝ) where
   dimension_three : Module.finrank ℝ E = 3
-  isSolution : IsSolutionOn S
+  isSolution : IsSolutionOn S D
   epsilon_pos : 0 < epsilon
   epsilon_lt_one : epsilon < 1
   scalar_pos : 0 < S.scalar t p
@@ -92,14 +92,14 @@ structure StrongNeckWitness (S : SolutionOn (I := I) (M := M) D)
     HasDerivWithinAt (fun r => jet b r x v) (jet (b + 1) s x v) (Icc (-1 : ℝ) 0) s
   closeness : StrongNeckJetControl epsilon jet
 
-def IsStrongNeckCenter (S : SolutionOn (I := I) (M := M) D)
+def IsStrongNeckCenter (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (yStar : SpatialNeckSphere) (p : M) (t epsilon : ℝ) : Prop :=
-  Nonempty (StrongNeckWitness S yStar p t epsilon)
+  Nonempty (StrongNeckWitness S D yStar p t epsilon)
 
 namespace StrongNeckWitness
 
-variable {S : SolutionOn (I := I) (M := M) D} {yStar : SpatialNeckSphere}
-  {p : M} {t epsilon : ℝ} (W : StrongNeckWitness S yStar p t epsilon)
+variable {S : SolutionFamily (I := I) (M := M)} {yStar : SpatialNeckSphere}
+  {p : M} {t epsilon : ℝ} (W : StrongNeckWitness S D yStar p t epsilon)
 
 include W in
 theorem normalized_time_mem {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) :

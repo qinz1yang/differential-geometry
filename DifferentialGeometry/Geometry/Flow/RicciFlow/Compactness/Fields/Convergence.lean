@@ -18,7 +18,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold TopologicalSpace
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness

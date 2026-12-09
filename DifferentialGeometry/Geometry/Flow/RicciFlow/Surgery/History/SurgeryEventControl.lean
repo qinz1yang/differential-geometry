@@ -132,24 +132,23 @@ theorem exists_compatible_common_flows_of_common_depth (H : ObservedHistory.{u})
     (h : ∀ k, H.isTracedRegion t p (ρ k) τ K) :
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
       ∃ (U : ℕ → TopologicalSpace.Opens (H.stageAt t).Carrier)
-        (S : ∀ k, SolutionOn (I := ThreeModel) (M := U k)
-          (RealTimeInterval.closed a.val t.val hat)),
+        (S : ∀ k, SolutionFamily (I := ThreeModel) (M := U k)),
         (∀ k, (U k : Set (H.stageAt t).Carrier) =
           riemannianBallOf (H.stageMetric (H.activeStage t) t) p (ρ k)) ∧
-        (∀ k, IsSolutionOn (S k)) ∧
+        (∀ k, IsSolutionOn (S k) (RealTimeInterval.closed a.val t.val hat)) ∧
         (∀ k, ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
-          (S k).base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
+          (S k).metric v = (H.stageMetric (H.activeStage t) v).restrictOpen (U k)) ∧
         (∀ k, ∀ v ∈ Icc a.val t.val, ∀ x : U k,
-          normSq0S ((S k).base.metric v) x 4 ((S k).base.rm04 v x) ≤ K ^ 2) ∧
+          normSq0S ((S k).metric v) x 4 ((S k).rm04 v x) ≤ K ^ 2) ∧
         ∀ k l, ∀ v ∈ Icc a.val t.val,
-          ((S k).base.metric v).restrictOpenOfSubset (inf_le_left : U k ⊓ U l ≤ U k) =
-            ((S l).base.metric v).restrictOpenOfSubset (inf_le_right : U k ⊓ U l ≤ U l) := by
+          ((S k).metric v).restrictOpenOfSubset (inf_le_left : U k ⊓ U l ≤ U k) =
+            ((S l).metric v).restrictOpenOfSubset (inf_le_right : U k ⊓ U l ≤ U l) := by
   obtain ⟨a, hat, ha, U, S, hU, hS, hcurrent, hRm, hcompat⟩ :=
     ObservedHistory.exists_compatible_common_flows H t p ρ (fun _ => τ) (fun _ => K) h
   have hval : ∀ k, (a k).val = (a 0).val := fun k => by rw [ha k, ha 0]
   have hwin : ∀ k, Icc (a 0).val t.val = Icc (a k).val t.val := fun k => by rw [hval k]
   refine ⟨a 0, hat 0, ha 0, U,
-    fun k => (S k).timeRestrict (RealTimeInterval.closed (a 0).val t.val (hat 0)),
+    fun k => (S k),
     hU, fun k => ?_, fun k v hv => ?_, fun k v hv => ?_, fun k l v hv => ?_⟩
   · refine isSolutionOn_timeRestrict (hS k) ?_ ?_
     · change Icc (a 0).val t.val ⊆ Icc (a k).val t.val
@@ -182,7 +181,7 @@ theorem exists_stage_reducedAction_minimizer (H : ObservedHistory.{u})
     fun s hs => ⟨hleft.trans_le hs.1,hs.2.trans_lt hright⟩
   obtain ⟨α,hα,h0,h1,hadm,hact⟩ := exists_reducedAction_minimizer_of_regular_interval
     (H.closedPrefixAt t ht).flow (H.closedPrefixAt t ht).equation T τ hτ hreg x y α₀ hα₀ h₀ h₁
-  have hmetric : (H.closedPrefixAt t ht).flow.base.metric = H.stageMetric (H.activeStage t) :=
+  have hmetric : (H.closedPrefixAt t ht).flow.metric = H.stageMetric (H.activeStage t) :=
     funext (H.closedPrefixAt_metric t ht)
   exact ⟨α,hα,h0,h1,hadm,hmetric ▸ hact⟩
 
@@ -204,7 +203,7 @@ theorem exists_stage_reducedAction_minimizer_at_scale (H : ObservedHistory.{u})
     (by simpa only [Real.sqrt_sq hr.le] using h₁)
 
 theorem stageMetric_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+    H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
   unfold ObservedHistory.stageMetric
   rw [Fin.lastCases_castSucc]
 
@@ -330,7 +329,7 @@ theorem scalar_le_along_backward_traces_at_scale_of_depth_step (H : RetainedCore
 theorem extendAt_stageAt_iff (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (Q : ∀ K : OrientedThreeStage.{u},
@@ -342,13 +341,13 @@ theorem extendAt_stageAt_iff (H : RetainedCoreHistory.{u})
         ((H.extendAt hend G hG hat hts).toHistory.stageMetric
           ((H.extendAt hend G hG hat hts).toHistory.activeStage
             (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) yh ↔
-      Q (H.stage (Fin.last H.eventCount)) (G.flow.base.metric t) y := by
+      Q (H.stage (Fin.last H.eventCount)) (G.flow.metric t) y := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
       (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       (H.extendAtTime hend G hG hat hts) hat.le
   have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      (H.extendAtTime hend G hG hat hts) = G.flow.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
   revert yh
@@ -414,7 +413,7 @@ theorem history_control_append {Q : OrientedThreeStage.{u}}
     (H : RetainedCoreHistory.{u}) (hH : HistoryEventControl H) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (hE : SurgeryEventControl E) :
     HistoryEventControl (H.appendEvent E.incoming.lt E hi) := by
   intro i
@@ -433,7 +432,7 @@ theorem history_control_extend
     (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab
       (H.time (Fin.last H.eventCount)) T)
-    (hi : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     HistoryEventControl (H.extendHorizon T hT S hi) := hH
 

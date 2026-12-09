@@ -68,7 +68,7 @@ omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) :
     ∃ K : ℝ, ∀ t ∈ D.carrier, ∀ x : F.M,
-      normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ K := by
+      normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ K := by
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
   intro t ht x
@@ -78,14 +78,14 @@ theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
       (Module.finrank ℝ E : ℝ) ^ 2 * C :=
     hle.trans (mul_le_mul_of_nonneg_left hscalar (sq_nonneg _))
   have hnonneg : 0 ≤ F.rmNormSq (I := I) t x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
-      normSq0S_nonneg (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x)
+    simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
+      normSq0S_nonneg (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
   have hsq : Real.sqrt (F.rmNormSq (I := I) t x) ^ 2 = F.rmNormSq (I := I) t x :=
     Real.sq_sqrt hnonneg
   have hfinal : F.rmNormSq (I := I) t x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2 := by
     nlinarith [Real.sqrt_nonneg (F.rmNormSq (I := I) t x)]
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
+  simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
     metricRm04_apply] using hfinal
 
 omit [I.Boundaryless] in
@@ -93,7 +93,7 @@ theorem ancientKappa_regularSlabBound_finrank {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (a b : ℝ)
     (hslab : Set.Icc a b ⊆ D.regular) :
     ∃ K : ℝ, ∀ t ∈ Set.Icc a b, ∀ z : F.M,
-      normSq0S (I := I) (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (F.S.metric t) z 4 (F.S.rm04 t z) ≤ K := by
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank (I := I) F hF
   exact ⟨K, fun t ht z => hK t (D.regular_subset (hslab ht)) z⟩
 

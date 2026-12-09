@@ -23,10 +23,10 @@ variable {E H M : Type*}
 
 theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C R T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic b))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
     (hscalarTime : ∀ s ≤ b, ∀ t ≤ b, ∀ x : M,
       |S.scalar s x - S.scalar t x| ≤ C * |s - t|)
     (hscalar : ∀ t ≤ b, ∀ z : M, 0 ≤ S.scalar t z)
@@ -46,10 +46,10 @@ theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
 
 theorem lCost_lowerSemicontinuousWithinAt_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic b))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
     (hscalarTime : ∀ s ≤ b, ∀ t ≤ b, ∀ x : M,
       |S.scalar s x - S.scalar t x| ≤ C * |s - t|)
     (hscalar : ∀ t ≤ b, ∀ z : M, 0 ≤ S.scalar t z)
@@ -88,7 +88,7 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lCost_upperSemicontinuousWithinAt_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdown : ∀ {a b : ℝ}, b ∈ D.carrier → a ≤ b → a ∈ D.carrier)
     (hscalar : ∀ t ∈ D.carrier, ∀ z : M, 0 ≤ S.scalar t z)
     {T tau : ℝ} (hT : T ∈ D.carrier) (htau : 0 < tau) (x y : M) :

@@ -33,13 +33,13 @@ section FinalContract
 def TerminalPickedBallShortWindow (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) : Prop :=
-  (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
+  (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w
       (Rad / Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w)),
     qthr < ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v x →
     ∃ W : SpatialCanonicalWitness
-        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) ε C1 C2 x,
+        (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) ε C1 C2 x,
       W.capTubeHasNeckChart ε) ∧
-  (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
+  (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w
       (Rad / Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w)),
     ∀ v' ∈ Ioo (K.time (Fin.last K.eventCount)) v,
     v - β / ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w ≤ v' →
@@ -49,12 +49,12 @@ def TerminalPickedBallShortWindow (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : �
         Cgrad * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v' x *
           Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v' x) *
           Real.sqrt
-            ((((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v').inner x
+            ((((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v').inner x
               ξ ξ)) ∧
   (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
     v - β / ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w ≤ (τ : ℝ) →
     (τ : ℝ) ≤ v → K.time (Fin.last K.eventCount) < τ → (τ : ℝ) < K.horizon →
-    ∀ z ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
+    ∀ z ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.metric v) w
         (Rad / Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v w)),
     ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
     ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -82,7 +82,7 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     {ε : ℝ} (hε : ε ≤ coneAccuracy) {κ C1 C2 Cq : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {qcan qthr ρnc : ℕ → ℝ}
@@ -101,12 +101,12 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
     (hqthr : ∀ n, 0 < qthr n ∧ qthr n ≤ Cq * (G n).flow.scalar (t n) (y n))
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (y n))) atTop atTop)
     (hwg : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      (∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      (∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         qthr n < (G n).flow.scalar (t n) x →
-        ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+        ∃ W : SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
           W.capTubeHasNeckChart ε) ∧
-      (∀ x ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      (∀ x ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
         t n - β / (G n).flow.scalar (t n) (y n) ≤ v →
@@ -114,14 +114,14 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
         ∀ w : TangentSpace ThreeModel x,
           |scalarDifferential (G n).flow v x w| ≤
             Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-              Real.sqrt (((G n).flow.base.metric v).inner x w w)))
+              Real.sqrt (((G n).flow.metric v).inner x w w)))
     (hkap : ∀ Rad : ℝ, ∀ᶠ n in atTop,
       ∀ (T : ℝ) (hT : (H n).time (Fin.last (H n).eventCount) < T) (hTs : T < s n), T ≤ t n →
         t n - β / (G n).flow.scalar (t n) (y n) ≤ T →
         let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hGi n)
         let tm : Icc (0 : ℝ) B.horizon :=
           ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
-        ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+        ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
         ∀ (b : ℝ), 0 < b → b ≤ ρnc n →
@@ -136,11 +136,11 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
       ∀ Λ Rad : ℝ, 1 ≤ Λ → ∀ᶠ n in atTop,
       ∃ q ρ : ℝ, 0 < q ∧ q ≤ Cq * (G n).flow.scalar (t n) (y n) ∧
       ∃ U : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier,
-        (∀ w ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+        (∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
             (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
           w ∈ U) ∧
         (∀ x ∈ U, q < (G n).flow.scalar (t n) x →
-          ∃ W : SpatialCanonicalWitness ((G n).flow.base.metric (t n)) ε C1 C2 x,
+          ∃ W : SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
             W.capTubeHasNeckChart ε) ∧
         (∀ j : Fin (H n).eventCount,
           ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -165,7 +165,7 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
           ∀ w : TangentSpace ThreeModel x,
             |scalarDifferential (G n).flow v x w| ≤
               Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
-                Real.sqrt (((G n).flow.base.metric v).inner x w w)) ∧
+                Real.sqrt (((G n).flow.metric v).inner x w w)) ∧
         (∀ j : Fin (H n).eventCount,
           Perelman.PhiAlmostNonnegative ((H n).toHistory.event j).incoming.flow
             (Ico ((H n).time j.castSucc) ((H n).time j.succ) ∩
@@ -198,7 +198,7 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
       ((mul_le_mul_of_nonneg_left (hqR n).le (by norm_num : (0 : ℝ) ≤ 2)).trans
         (mul_le_mul_of_nonneg_right (le_max_right _ _) hR0))
   exact ⟨max (qthr n) (2 * qcan n), ρnc n, lt_max_of_lt_left (hqthr n).1, hqC,
-    riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+    riemannianBallOf ((G n).flow.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
     fun w hw => hw, fun x hx hqx => hwit x hx ((le_max_left _ _).trans_lt hqx),
     fun i first hf z _ B v hv _ hRv => DifferentialGeometry.Analysis.Estimates.le_two_mul_coe_mul_sq

@@ -44,9 +44,9 @@ theorem exists_normalized_klim_spatial_jet_constants
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ A : ℝ, 0 ≤ A → ∀ s : ℝ, s ≤ 0 → ∀ m : ℕ, ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
             ENNReal.ofReal A →
-          curvDerivNorm (I := I) m (F.S.base.metric s) y ≤
+          curvDerivNorm (I := I) m (F.S.metric s) y ≤
             shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_normalized_klim_local_curvature_constants (I := I) hdim kappa
@@ -62,18 +62,18 @@ theorem exists_normalized_klim_spatial_jet_constants
   have hspan : s - (s - 1) = 1 := by ring
   have hacar : s - 1 ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using ha
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric (s - 1)) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (s - 1)) :=
     ⟨MetricComplete.complete (I := I) (F.atTime (I := I) (s - 1))
       (hK.complete (s - 1) hacar)⟩
   have hball : IsCompact {z : F.M |
-      riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K)} := by
     rw [houter]
     exact hcomplete.closedEBall_isCompact y 1
   have hcurv : ∀ q ∈ Set.Icc (s - 1) s, ∀ z : F.M,
-      riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y z ≤
+      riemannianEDistOf (I := I) (F.S.metric (s - 1)) y z ≤
         ENNReal.ofReal (Real.sqrt K / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 (F.S.base.metric q) z ≤ K ^ 2 := by
+          curvDerivNormSq (I := I) 0 (F.S.metric q) z ≤ K ^ 2 := by
     intro q hq z hz
     rw [houter] at hz
     have hterminal := klim_buffered_ball_subset F hK ha hA zero_le_one
@@ -89,14 +89,14 @@ theorem exists_normalized_klim_spatial_jet_constants
   have hregular : Set.Ico (s - 1) s ⊆ D.regular := by
     intro q hq
     simpa only [hK.regular_eq, Set.mem_Iio] using hq.2.trans_le hs
-  have hcenter : riemannianEDistOf (I := I) (F.S.base.metric (s - 1)) y y ≤
+  have hcenter : riemannianEDistOf (I := I) (F.S.metric (s - 1)) y y ≤
       ENNReal.ofReal (Real.sqrt K / (2 * Real.sqrt K)) :=
-    (riemannianEDistOf_self (I := I) (F.S.base.metric (s - 1)) y).le.trans bot_le
+    (riemannianEDistOf_self (I := I) (F.S.metric (s - 1)) y).le.trans bot_le
   have hb := shi_local_curvDerivNorm_terminal_of_solution_jets F.S F.isSolution
     hK.dimension_ge_two (a := s - 1) (b := s) (K := K) (R := Real.sqrt K)
     (by linarith) hKpos hsqrt hcarrier hregular y hball hcurv
     m s ⟨by linarith, le_rfl⟩ y hcenter
-  change curvDerivNorm (I := I) m (F.S.base.metric s) y ≤
+  change curvDerivNorm (I := I) m (F.S.metric s) y ≤
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 

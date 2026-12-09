@@ -32,14 +32,13 @@ universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 def componentTimeShift (c : ConnectedComponents P.Carrier) :
-    SolutionOn (I := ThreeModel) (M := P.componentOpen c)
-      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) := by
+    SolutionFamily (I := ThreeModel) (M := P.componentOpen c) := by
   let : CompactSpace (P.componentOpen c) := P.component_compact c
-  exact (solutionOnRestrictOpen (G.flow.timeShift a) (P.componentOpen c)).timeRestrict _
+  exact (solutionOnRestrictOpen (G.flow.timeShift a) (P.componentOpen c))
 
 theorem componentTimeShift_metric (c : ConnectedComponents P.Carrier) (t : ℝ) :
-    (G.componentTimeShift c).base.metric t =
-      (G.flow.base.metric (t + a)).restrictOpen (P.componentOpen c) := rfl
+    (G.componentTimeShift c).metric t =
+      (G.flow.metric (t + a)).restrictOpen (P.componentOpen c) := rfl
 
 theorem componentTimeShift_scalar (c : ConnectedComponents P.Carrier)
     (t : ℝ) (x : P.componentOpen c) :
@@ -48,9 +47,10 @@ theorem componentTimeShift_scalar (c : ConnectedComponents P.Carrier)
   exact scalar_restrictOpen (G.flow.timeShift a) (P.componentOpen c) t x
 
 theorem isSolutionOn_componentTimeShift (c : ConnectedComponents P.Carrier) :
-    IsSolutionOn (G.componentTimeShift c) := by
+    IsSolutionOn (G.componentTimeShift c)
+      (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) := by
   let : CompactSpace (P.componentOpen c) := P.component_compact c
-  apply isSolutionOn_timeRestrict _
+  apply isSolutionOn_timeRestrict (D := (RealTimeInterval.closedOpen a s G.lt).timeShift a) _
   · rw [RealTimeInterval.timeShift_closedOpen_carrier]
     exact Subset.rfl
   · rw [RealTimeInterval.timeShift_closedOpen_regular]

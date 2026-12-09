@@ -299,7 +299,7 @@ private theorem standardVolume_modelHaar
     (fun y : StandardInitialVolumeUpperBounds.E3 ↦ ENNReal.ofReal (redDensity S.toSolutionOn T x y tau))
     (B := univ) MeasurableSet.univ (subset_refl _)
   unfold DifferentialGeometry.RicciFlow.redVolume
-  rw [show S.toSolutionOn.base.metric (T - tau) = S.metric (T - tau) from rfl]
+  rw [show S.toSolutionOn.metric (T - tau) = S.metric (T - tau) from rfl]
   simpa only [standardVolumeIdentity, PartialEquiv.refl_coe, image_id, id_eq,
     Measure.restrict_univ] using h
 
@@ -350,8 +350,8 @@ private theorem standardVolume_integrand_measurable
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
     (K : ℝ) (x : StandardInitialVolumeUpperBounds.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau < T)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
-      normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
-        (S.toSolutionOn.base.rm04 t y) ≤ K) :
+      normSq0S (I := 𝓡 3) (S.toSolutionOn.metric t) y 4
+        (S.toSolutionOn.rm04 t y) ≤ K) :
     Measurable (fun y : StandardInitialVolumeUpperBounds.E3 ↦
       ENNReal.ofReal (paramDensity (S.metric (T - tau)) standardVolumeIdentity y) *
         ENNReal.ofReal (redDensity S.toSolutionOn T x y tau)) := by
@@ -387,8 +387,8 @@ theorem PartialStandardSolution.redVolume_initial_le_liminf
   have hzero : (0 : ℝ) ∈ S.domain := hcarrier ⟨le_rfl, hTpos.le⟩
   obtain ⟨K, _hK, hbound⟩ := S.curvature_bound T hTpos.le hTlife
   have hRmClosed : ∀ t ∈ Icc (0 : ℝ) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
-      normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
-        (S.toSolutionOn.base.rm04 t y) ≤ K ^ 2 := by
+      normSq0S (I := 𝓡 3) (S.toSolutionOn.metric t) y 4
+        (S.toSolutionOn.rm04 t y) ≤ K ^ 2 := by
     intro t ht y
     change normSq0S (S.metric t) y 4 (metricRm04 (S.metric t) y) ≤ K ^ 2
     exact (Real.sqrt_le_iff.mp (hbound t ht y)).2
@@ -454,8 +454,8 @@ theorem PartialStandardSolution.redVolume_initial_le
   have hRm : ∀ sigma : ℝ, 0 < sigma →
       Icc (T - sigma) T ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
       ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
-        normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
-          (S.toSolutionOn.base.rm04 t y) ≤ K' := by
+        normSq0S (I := 𝓡 3) (S.toSolutionOn.metric t) y 4
+          (S.toSolutionOn.rm04 t y) ≤ K' := by
     intro sigma _hsigma hslab
     refine ⟨K ^ 2, ?_⟩
     intro t ht y
@@ -497,8 +497,8 @@ theorem PartialStandardSolution.redVolume_initial_le_one
   have hRm : ∀ sigma : ℝ, 0 < sigma →
       Icc (T - sigma) T ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
       ∃ K' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : StandardInitialVolumeUpperBounds.E3,
-        normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) y 4
-          (S.toSolutionOn.base.rm04 t y) ≤ K' := by
+        normSq0S (I := 𝓡 3) (S.toSolutionOn.metric t) y 4
+          (S.toSolutionOn.rm04 t y) ≤ K' := by
     intro sigma _hsigma hslab
     refine ⟨K ^ 2, ?_⟩
     intro t ht y

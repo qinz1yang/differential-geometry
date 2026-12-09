@@ -195,10 +195,9 @@ theorem exists_backwardSurvivorFootprint_isSolutionOn
           (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
             (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time i.succ) ×ˢ univ) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed (H.time first) (H.time i.succ)
-            (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le)))) := by
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed (H.time first) (H.time i.succ)
+            (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le))) := by
   obtain ⟨F, hslabs, hlast, hsm, hsol⟩ :=
     H.exists_backwardSurvivorTerminal_isSolutionOn first i hle
   let V := H.backwardSurvivorFootprintInterior first i hle K

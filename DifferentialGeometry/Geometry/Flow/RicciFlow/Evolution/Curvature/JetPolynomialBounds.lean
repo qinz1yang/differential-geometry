@@ -64,42 +64,42 @@ private local instance jetPolynomialBoundC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem norm_le_curvatureJetPolynomialNormBound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) {x : M} {n r N : ℕ}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (hON : ∀ i j, (S.base.metric t).inner x (basis i) (basis j) = if i = j then 1 else 0)
+    (hON : ∀ i j, (S.metric t).inner x (basis i) (basis j) = if i = j then 1 else 0)
     (P : (Fin r → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ)
     (A : Tensor0SSpace r I x)
     (hP : ∀ slots, component0S (I := I) basis A slots =
       MvPolynomial.eval (curvatureJetPolynomialValues S N t basis) (P slots))
     (C : ℕ → ℝ)
-    (hjet : ∀ j ≤ N, curvDerivNorm (I := I) j (S.base.metric t) x ≤ C j) :
-    Real.sqrt (normSq0S (I := I) (S.base.metric t) x r A) ≤
+    (hjet : ∀ j ≤ N, curvDerivNorm (I := I) j (S.metric t) x ≤ C j) :
+    Real.sqrt (normSq0S (I := I) (S.metric t) x r A) ≤
       curvatureJetPolynomialNormBound P C := by
   classical
-  have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis
+  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis
       (identityInvMetric (Idx := Fin n)) :=
-    metricInverseInBasis_of_orthonormal (I := I) (S.base.metric t) basis hON
-  have hinvEq : basisInvMetric (I := I) (S.base.metric t) x basis =
+    metricInverseInBasis_of_orthonormal (I := I) (S.metric t) basis hON
+  have hinvEq : basisInvMetric (I := I) (S.metric t) x basis =
       identityInvMetric (Idx := Fin n) :=
-    MetricInverseInBasis.unique (I := I) (S.base.metric t) x basis _ _
-      (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis) hinv
+    MetricInverseInBasis.unique (I := I) (S.metric t) x basis _ _
+      (basisInvMetric_isInverse (I := I) (S.metric t) x basis) hinv
   have hv (i : CurvatureJetPolynomialVariable n N) :
       |curvatureJetPolynomialValues S N t basis i| ≤ curvatureJetVariableBound n N C i := by
     cases i with
     | inl ij =>
-      change |basisInvMetric (I := I) (S.base.metric t) x basis ij.1 ij.2| ≤ 1
+      change |basisInvMetric (I := I) (S.metric t) x basis ij.1 ij.2| ≤ 1
       rw [hinvEq]
       by_cases h : ij.1 = ij.2 <;> simp [identityInvMetric, diagonalInvMetric, h]
     | inr js =>
-      have hcomp := abs_apply_le_sqrt_normSq_mul_prod (I := I) (S.base.metric t) x (4 + js.1.val)
+      have hcomp := abs_apply_le_sqrt_normSq_mul_prod (I := I) (S.metric t) x (4 + js.1.val)
         (nablaKRm04Field S t js.1.val x) (fun k => basis (js.2 k))
-      have hn : Real.sqrt (normSq0S (I := I) (S.base.metric t) x (4 + js.1.val)
+      have hn : Real.sqrt (normSq0S (I := I) (S.metric t) x (4 + js.1.val)
           (nablaKRm04Field S t js.1.val x)) =
-          curvDerivNorm (I := I) js.1.val (S.base.metric t) x :=
+          curvDerivNorm (I := I) js.1.val (S.metric t) x :=
         congrArg Real.sqrt (curvNormSq_eq (I := I) S js.1.val t x).symm
       have hc : |component0S (I := I) basis (nablaKRm04Field S t js.1.val x) js.2| ≤
-          curvDerivNorm (I := I) js.1.val (S.base.metric t) x := by
+          curvDerivNorm (I := I) js.1.val (S.metric t) x := by
         simpa only [component0S_apply, hON, ite_true, Real.sqrt_one,
           Finset.prod_const_one, mul_one, hn] using hcomp
       exact (hc.trans (hjet js.1.val (Nat.le_of_lt_succ js.1.isLt))).trans (le_max_right _ _)
@@ -118,7 +118,7 @@ theorem norm_le_curvatureJetPolynomialNormBound
           (curvatureJetVariableBound_nonneg n N C))
         (Finset.mem_univ slots))
   have hnorm := Real.sqrt_le_sqrt
-    (normSq0S_le_card_of_component_bound (I := I) (S.base.metric t) x r basis hinv A W hW hcomp)
+    (normSq0S_le_card_of_component_bound (I := I) (S.metric t) x r basis hinv A W hW hcomp)
   simpa only [curvatureJetPolynomialNormBound, Fintype.card_fun, Fintype.card_fin,
     Nat.cast_pow, W] using hnorm
 

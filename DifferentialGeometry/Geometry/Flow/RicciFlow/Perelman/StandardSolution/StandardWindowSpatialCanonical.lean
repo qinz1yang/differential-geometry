@@ -38,19 +38,18 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ (Θ r : ℝ), Θ < 1 →
     ∃ (D : ℝ) (N : ℕ) (e : ℝ), r < D ∧ 0 < e ∧
     ∀ (Q : StandardSolution) (T : ℝ) (hT : 0 ≤ T), T ≤ Θ →
-    ∀ (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-        (RealTimeInterval.closed 0 T hT)), IsSolutionOn S →
+    ∀ (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)), IsSolutionOn S (RealTimeInterval.closed 0 T hT) →
     (∀ τ ∈ Icc 0 T, ∀ i ≤ N, ∀ v : standardCapWindow D,
-      metricDerivNorm i (S.base.metric τ)
+      metricDerivNorm i (S.metric τ)
         ((Q.val.metric τ).restrictOpen (standardCapWindow D))
         (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
       (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) z v)| ≤
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) z v)| ≤
           C2 * S.scalar T z * Real.sqrt (S.scalar T z) *
-            Real.sqrt ((S.base.metric T).inner z v v)) →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.base.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
+            Real.sqrt ((S.metric T).inner z v v)) →
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.metric T) ε Cw C2 z, W.capTubeHasNeckChart ε := by
   obtain ⟨Cold, δ₀, hCold, hδ₀, hδ₀1, hpipe⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
   obtain ⟨τQ, hτQ, hL6⟩ := exists_uniform_orientedWitness_of_standard_close_endpoint hδ₀ hδ₀1
@@ -93,7 +92,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
   have hTT : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
   by_cases hold : Θ₃ ≤ T
   · have hT1 : T < 1 := hTΘ.trans_lt hΘ
-    have hlow := (hlower Q (standardCapWindow D) (S.base.metric T) T
+    have hlow := (hlower Q (standardCapWindow D) (S.metric T) T
       ⟨hT0, hTΘ.trans (le_max_left _ _)⟩ z (fun j hj =>
         ((hclose T hTT j (hj.trans ((le_max_left _ _).trans (le_max_right _ _))) z).le.trans
           ((min_le_right _ _).trans (min_le_left _ _))))).2
@@ -109,7 +108,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     have hRpos : 0 < S.scalar T z := by
       have h1 : 0 < metricScalarAt (Q.val.metric T) z.val :=
         lt_of_lt_of_le (by positivity) (hQlow Q z.val T ⟨hT0, hT1⟩)
-      change 0 < metricScalarAt (S.base.metric T) z
+      change 0 < metricScalarAt (S.metric T) z
       linarith only [h1, hlow]
     have hwin : Ioo (T - (δ₀ * S.scalar T z)⁻¹) T ⊆ (RealTimeInterval.closed 0 T hT0).regular := by
       have h1 : δ₀⁻¹ ≤ T * S.scalar T z := (hτ'def ▸ le_max_right τQ δ₀⁻¹).trans hτ
@@ -166,19 +165,19 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       have h := hplL y (hsubL hy)
       change ‖y‖ < D - 1 + 1
       linarith only [h, hz, hrD]
-    obtain ⟨Cmp⟩ := hM2 D hne Q T hTy (S.base.metric T) (fun i hi v =>
+    obtain ⟨Cmp⟩ := hM2 D hne Q T hTy (S.metric T) (fun i hi v =>
       (hclose T hTT i (hi.trans (le_max_right _ _)) v).trans_le
         ((min_le_right _ _).trans (min_le_right _ _))) (D - 1) (by linarith only)
     have hC2' : 1000 * Cs ≤ C2 := (le_max_right _ _).trans hC2
     have hgrad' : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (F z.val),
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) (F z.val) v)| ≤
-          C2 * metricScalarAt (S.base.metric T) (F z.val) *
-            Real.sqrt (metricScalarAt (S.base.metric T) (F z.val)) *
-            Real.sqrt ((S.base.metric T).inner (F z.val) v v) := by
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (S.metric T)) (F z.val) v)| ≤
+          C2 * metricScalarAt (S.metric T) (F z.val) *
+            Real.sqrt (metricScalarAt (S.metric T) (F z.val)) *
+            Real.sqrt ((S.metric T).inner (F z.val) v v) := by
       rw [hFz]
       exact hgrad
     obtain ⟨W', hW', -⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1 (standardCapWindow (D - 1))
-      hcpt hsub (standardCapWindow D) (S.base.metric T) F hUF
+      hcpt hsub (standardCapWindow D) (S.metric T) F hUF
       (Cmp.mono subset_rfl le_rfl (min_le_left _ _)) C2 hC2'
       hgrad'
     have hCw : 2 * Cs ≤ max Cold (1000 * Cs) :=

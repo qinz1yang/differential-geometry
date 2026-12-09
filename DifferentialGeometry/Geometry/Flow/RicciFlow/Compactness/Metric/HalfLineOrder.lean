@@ -34,8 +34,8 @@ theorem HalfLineMetricConvergenceData.inner_le_of_eventually_source_inner_le
     {s t : ℝ} (hs : s ≤ 0) (ht : t ≤ 0)
     (horder : ∀ᶠ k in atTop, ∀ (y : (X.term (phi (co.φ k))).M)
       (w : TangentSpace I y),
-      ((X.term (phi (co.φ k))).S.base.metric s).inner y w w ≤
-        ((X.term (phi (co.φ k))).S.base.metric t).inner y w w)
+      ((X.term (phi (co.φ k))).S.metric s).inner y w w ≤
+        ((X.term (phi (co.φ k))).S.metric t).inner y w w)
     (x : P.M) (v : TangentSpace I x) :
     (co.gInf s).inner x v v ≤ (co.gInf t).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E

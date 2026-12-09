@@ -48,29 +48,29 @@ abbrev terminalCurvatureNormalizedFlowSeq (hK : KLim kappa F)
 theorem terminalCurvatureNormalizedFlowSeq_metric (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) :
     (((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)).obj i).metric =
-      scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.base.metric 0) := by
+      scaleMetric (F.S.scalar 0 (x i)) (hQ i) (F.S.metric 0) := by
   change scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-    (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0)) = _
+    (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0)) = _
   rw [parabolicTime_zero]
 
 theorem terminalCurvatureNormalizedFlowSeq_atZero_eq (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
     (terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I) =
-      Geometry.Comparison.Toponogov.spatialRescaledPointedSeq (F.S.base.metric 0) x
+      Geometry.Comparison.Toponogov.spatialRescaledPointedSeq (F.S.metric 0) x
         (fun i => Real.sqrt (F.S.scalar 0 (x i))) (fun i => Real.sqrt_pos.mpr (hQ i)) := by
   unfold PointedFlowSeq.atZero PointedFlowSeq.atTime Geometry.Comparison.Toponogov.spatialRescaledPointedSeq
   congr 1
   funext i
   dsimp only [terminalCurvatureNormalizedFlowSeq, curvatureNormalizedFlow,
-    PointedFlowData.atTime, curvatureNormalizedSolution, SolutionOn.timeRestrict,
-    SolutionOn.family, parabolicSolution, parabolicFamily]
+    PointedFlowData.atTime, curvatureNormalizedSolution, SolutionFamily.family, parabolicSolution]
   simp only [parabolicTime_zero, Real.sq_sqrt (hQ i).le]
 
 theorem terminalCurvatureNormalizedFlowSeq_scalar (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (s : ℝ) (z : F.M) :
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z =
       (F.S.scalar 0 (x i))⁻¹ * F.S.scalar (s / F.S.scalar 0 (x i)) z := by
-  change (curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i) _).scalar s z = _
+  change (curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i)
+    ).scalar s z = _
   rw [curvatureNormalizedSolution_scalar]
   simp only [parabolicTime, zero_add]
 
@@ -87,7 +87,7 @@ theorem terminalCurvatureNormalizedFlowSeq_dist (hK : KLim kappa F)
     (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
       (((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)).obj i).metric
       y z).toReal = Real.sqrt (F.S.scalar 0 (x i)) *
-        (riemannianEDistOf (I := I) (F.S.base.metric 0) y z).toReal := by
+        (riemannianEDistOf (I := I) (F.S.metric 0) y z).toReal := by
   rw [terminalCurvatureNormalizedFlowSeq_metric, edistOf_scale,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
 
@@ -100,10 +100,10 @@ theorem terminalCurvatureNormalizedFlowSeq_complete (hK : KLim kappa F)
     rw [hK.carrier_eq]
     exact parabolicTime_nonpos le_rfl (hQ i) hs
   have hcomplete : RiemannianMetricComplete (I := I)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s)) :=
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s)) :=
     ⟨hK.complete _ hsource⟩
   exact (curvatureNormalizedSolution_complete F.S 0 (F.S.scalar 0 (x i))
-    (hQ i) (by simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))
+    (hQ i)
     s hcomplete).complete
 
 theorem terminalCurvatureNormalizedFlowSeq_connected (hK : KLim kappa F)
@@ -135,7 +135,7 @@ theorem terminalCurvatureNormalizedFlowSeq_nonnegativeCurvatureOperator (hK : KL
 theorem terminalCurvatureNormalizedFlowSeq_scalar_bound (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -144,7 +144,7 @@ theorem terminalCurvatureNormalizedFlowSeq_scalar_bound (hK : KLim kappa F)
     0 ≤ ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ∧
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ≤ 4 := by
   rw [terminalCurvatureNormalizedFlowSeq_dist F hK x hQ i z (x i)] at hz
-  have hz0 : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r :=
+  have hz0 : (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r :=
     (mul_lt_mul_iff_right₀ (Real.sqrt_pos.mpr (hQ i))).mp (by
       simpa only [mul_comm] using hz)
   have hs0 : s / F.S.scalar 0 (x i) ≤ 0 :=
@@ -162,7 +162,7 @@ theorem terminalCurvatureNormalizedFlowSeq_rmNormSq_bound (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -176,7 +176,7 @@ theorem terminalCurvatureNormalizedFlowSeq_rmNormSq_bound (hK : KLim kappa F)
         ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ^ 2 := by
     let g : SmoothRiemannianMetric I F.M :=
       scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-        (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s))
+        (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s))
     change normSq0S (I := I) g z 4 (metricRm04 (I := I) g z) =
       metricScalarAt (I := I) g z ^ 2
     rw [metricRm04_apply]
@@ -189,10 +189,10 @@ theorem noncompactSpace_of_terminal_scalar_unbounded
   constructor
   intro hcompact
   apply hunbounded
-  change BddAbove (Set.range (metricScalarAt (I := I) (M := F.M) (F.S.base.metric 0)))
+  change BddAbove (Set.range (metricScalarAt (I := I) (M := F.M) (F.S.metric 0)))
   simpa only [Set.image_univ] using
     hcompact.bddAbove_image
-      (metricScalar_smooth (I := I) (F.S.base.metric 0)).continuous.continuousOn
+      (metricScalar_smooth (I := I) (F.S.metric 0)).continuous.continuousOn
 
 variable [I.Boundaryless]
 
@@ -203,13 +203,13 @@ theorem exists_harnack_terminal_blowup_sequence (hK : KLim kappa F)
       Tendsto (fun i => F.S.scalar 0 (x i)) atTop atTop ∧
       Tendsto (fun i => F.S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
       Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop ∧
-      Tendsto (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      Tendsto (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
         atTop atTop ∧
       Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-        (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop ∧
+        (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop ∧
       Tendsto (fun i =>
-        (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal / r i) atTop atTop ∧
-      (∀ i z, (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+        (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal / r i) atTop atTop ∧
+      (∀ i z, (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i)) ∧
       (∀ i s, s ≤ 0 → ∀ z : F.M,
         (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -224,11 +224,11 @@ theorem exists_harnack_terminal_blowup_sequence (hK : KLim kappa F)
         0 ≤ ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ∧
           ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ≤ 4) := by
   let _ : ConnectedSpace F.M := hK.connected
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hK.complete 0 (by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))⟩
   obtain ⟨x, r, hpositive, hQescape, hQr, hdist, hratio, hlocal⟩ :=
-    Geometry.Metric.exists_scalarSpatialPointSelection (I := I) (F.S.base.metric 0) hcomplete
+    Geometry.Metric.exists_scalarSpatialPointSelection (I := I) (F.S.metric 0) hcomplete
       (hK.scalar_nonneg le_rfl) hunbounded p
   let hQ : ∀ i, 0 < F.S.scalar 0 (x i) := fun i => (hpositive i).2.2
   have hsqrt : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i))) atTop atTop :=

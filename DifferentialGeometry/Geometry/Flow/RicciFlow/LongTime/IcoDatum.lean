@@ -38,9 +38,9 @@ theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
     (hconv : G.TerminalMetricConverges gbar) (z : G.terminalRegularOpen)
     (V : TangentSpace ThreeModel z) {η a' : ℝ} (ha' : a' < s)
     (hdef : ∀ t ∈ Ico a' s,
-      |2 * t * ricciTensor ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) z V V +
-          ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner z V V| ≤
-        η * ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner z V V) :
+      |2 * t * ricciTensor ((G.flow.metric t).restrictOpen G.terminalRegularOpen) z V V +
+          ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner z V V| ≤
+        η * ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner z V V) :
     |2 * s * ricciTensor gbar z V V + gbar.inner z V V| ≤ η * gbar.inner z V V := by
   classical
   let _ : SecondCountableTopology P.Carrier :=
@@ -49,7 +49,7 @@ theorem terminal_defect_of_flow_defect {P : OrientedThreeStage.{u}} {a s : ℝ}
     ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   have hK : IsCompact ({z} : Set G.terminalRegularOpen) := isCompact_singleton
   set gt : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen with hgt
+    fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen with hgt
   have hev : ∀ δ : ℝ, 0 < δ → ∀ᶠ t in 𝓝[<] s, ∀ j : ℕ, j ≤ 2 →
       metricDerivNorm j (gt t) gbar gbar z < δ := by
     intro δ hδ
@@ -196,20 +196,20 @@ theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     ).mfderivToContinuousLinearEquiv (by simp)).surjective V
   have hd : mfderiv ThreeModel ThreeModel E ⟨z, h⟩ w = V := hw
   have hdefR : ∀ t' ∈ Ico a' (K.time i.succ),
-      |2 * t' * ricciTensor (((K.event i).incoming.flow.base.metric t').restrictOpen
+      |2 * t' * ricciTensor (((K.event i).incoming.flow.metric t').restrictOpen
           (K.event i).incoming.terminalRegularOpen) ⟨z, h⟩ w w +
-          (((K.event i).incoming.flow.base.metric t').restrictOpen
+          (((K.event i).incoming.flow.metric t').restrictOpen
             (K.event i).incoming.terminalRegularOpen).inner ⟨z, h⟩ w w| ≤
-        η * (((K.event i).incoming.flow.base.metric t').restrictOpen
+        η * (((K.event i).incoming.flow.metric t').restrictOpen
           (K.event i).incoming.terminalRegularOpen).inner ⟨z, h⟩ w w := by
     intro t' ht'
     have hd' := defectAllAt_transport K j0 J B (hact t' ht')
       (hW t' ⟨hta.trans ht'.1, ht'.2⟩).2 hj0 x hx z hz w
-    have hd'' : |2 * t' * ricciTensor ((K.event i).incoming.flow.base.metric t') z w w +
-        ((K.event i).incoming.flow.base.metric t').inner z w w| ≤
-        η * ((K.event i).incoming.flow.base.metric t').inner z w w := by
+    have hd'' : |2 * t' * ricciTensor ((K.event i).incoming.flow.metric t') z w w +
+        ((K.event i).incoming.flow.metric t').inner z w w| ≤
+        η * ((K.event i).incoming.flow.metric t').inner z w w := by
       simpa only [DefectAt, ObservedHistory.stageMetric_castSucc_apply] using hd'
-    obtain ⟨e1, e2⟩ := DifferentialGeometry.Geometry.Curvature.ricci_restrict ((K.event i).incoming.flow.base.metric t')
+    obtain ⟨e1, e2⟩ := DifferentialGeometry.Geometry.Curvature.ricci_restrict ((K.event i).incoming.flow.metric t')
       (K.event i).incoming.terminalRegularOpen ⟨z, h⟩ w
     rw [e1, e2]
     exact hd''

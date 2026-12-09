@@ -29,33 +29,33 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_rm04_of_coordinate_derivatives
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (V : (Fin 4 → CoordinateIdx (𝕜 := Real) E) → Real)
     (hD : ∀ m, HasDerivWithinAt
-      (fun s : Real ↦ S.base.rm04 s x₀
+      (fun s : Real ↦ S.rm04 s x₀
         (fun q ↦ coordinateFrameAt (I := I) x₀ (m q) x₀))
       (V m) D.carrier (t : Real))
     (v : Fin 4 → TangentSpace I x₀) :
     HasDerivWithinAt
-      (fun s : Real ↦ S.base.rm04 s x₀ v)
+      (fun s : Real ↦ S.rm04 s x₀ v)
       (∑ m : Fin 4 → CoordinateIdx (𝕜 := Real) E,
         V m * ∏ q : Fin 4,
           (coordinateFrameAtToBasis (I := I) x₀).coord (m q) (v q))
       D.carrier (t : Real) := by
   classical
   have hexp :
-      (fun s : Real ↦ S.base.rm04 s x₀ v) =
+      (fun s : Real ↦ S.rm04 s x₀ v) =
         fun s : Real ↦
           ∑ m : Fin 4 → CoordinateIdx (𝕜 := Real) E,
-            S.base.rm04 s x₀
+            S.rm04 s x₀
                 (fun q ↦ coordinateFrameAt (I := I) x₀ (m q) x₀) *
               ∏ q : Fin 4,
                 (coordinateFrameAtToBasis (I := I) x₀).coord (m q) (v q) := by
     funext s
     rw [tensor0S_apply_eq_sum
-      (I := I) (coordinateFrameAtToBasis (I := I) x₀) (S.base.rm04 s x₀) v]
+      (I := I) (coordinateFrameAtToBasis (I := I) x₀) (S.rm04 s x₀) v]
     refine Finset.sum_congr rfl fun m _ ↦ ?_
     rw [component0S_apply]
     congr 2

@@ -90,15 +90,15 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
     fun y => forwardUniquenessSfield_apply (I := I) g₁ g₂ t y
   have hgInv₁ : MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₁ x t x i j) := by
-    have hlocal := localFrameInv_real (I := I) (D := (RealTimeInterval.univ 0))
-      (solutionOfMetric (I := I) (D := (RealTimeInterval.univ 0)) g₁)
+    have hlocal := localFrameInv_real (I := I)
+      (solutionOfMetric (I := I) g₁)
       (chartFrame I x) (chartFrame_isFrameTop I x)
     simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
   have hgInv₂ : MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₂ x t x i j) := by
-    have hlocal := localFrameInv_real (I := I) (D := (RealTimeInterval.univ 0))
-      (solutionOfMetric (I := I) (D := (RealTimeInterval.univ 0)) g₂)
+    have hlocal := localFrameInv_real (I := I)
+      (solutionOfMetric (I := I) g₂)
       (chartFrame I x) (chartFrame_isFrameTop I x)
     simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
@@ -108,7 +108,7 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
           (metricNabla0S (I := I) (g₁ t) Ric₁ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
-    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := (RealTimeInterval.univ 0)) g₁) t
+    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) g₁) t
       (chartFrame I x) hframe hu hx d i j
     have hslots :
         (fun s : Fin 3 =>
@@ -120,17 +120,16 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
         simp [DifferentialGeometry.Geometry.Curvature.vec3]
     rw [component0S_apply, hslots, metricNabla0S_apply]
     convert hreal.symm using 1 <;>
-      simp [chartNablaRic, Ric₁, nablaRicComp, solutionOfMetric, SolutionOn.family,
-        SolutionOn.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
+      simp [chartNablaRic, Ric₁, nablaRicComp, solutionOfMetric,
+        SolutionFamily.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
         metricCov]
-    rfl
   have hNR₂ : ∀ d i j : Fin (Module.finrank Real E),
       chartNablaRic (I := I) g₂ x t x d i j =
         component0S (I := I) (hframe.toBasisAt hx)
           (metricNabla0S (I := I) (g₂ t) Ric₂ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
-    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := (RealTimeInterval.univ 0)) g₂) t
+    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) g₂) t
       (chartFrame I x) hframe hu hx d i j
     have hslots :
         (fun s : Fin 3 =>
@@ -142,10 +141,9 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
         simp [DifferentialGeometry.Geometry.Curvature.vec3]
     rw [component0S_apply, hslots, metricNabla0S_apply]
     convert hreal.symm using 1 <;>
-      simp [chartNablaRic, Ric₂, nablaRicComp, solutionOfMetric, SolutionOn.family,
-        SolutionOn.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
+      simp [chartNablaRic, Ric₂, nablaRicComp, solutionOfMetric,
+        SolutionFamily.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
         metricCov]
-    rfl
   have hΓcoeff := forwardUniquenessGamma (I := I) g₁ g₂ hab h1smooth h2smooth h1pde h2pde
     t ht x
   have hΓ : ∀ i j k : Fin (Module.finrank Real E),

@@ -27,16 +27,16 @@ theorem exists_uniform_neck_image_radius {beta alpha : ℝ}
     (hbeta : 0 < beta) (hba : beta < alpha) :
     ∃ R : ℝ, 0 < R ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
-        (x : M) (t : ℝ) (nk : StrongNeck S beta x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (x : M) (t : ℝ) (nk : StrongNeck S D beta x t),
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
           riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
             (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) x (nk.map y) ≤ ENNReal.ofReal R := by
   obtain ⟨R, hR, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius hbeta hba
   refine ⟨R, hR, ?_⟩
   intro M _ _ _ D S x t nk y hy
-  have hscale : S.scalar t x = metricScalarAt (S.base.metric t) x := rfl
+  have hscale : S.scalar t x = metricScalarAt (S.metric t) x := rfl
   simpa only [rescaledMetric, parabolicTime_zero, StrongNeck.toSpatialNeck_map, hscale] using
-    hbound M (S.base.metric t) x nk.toSpatialNeck y hy
+    hbound M (S.metric t) x nk.toSpatialNeck y hy
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

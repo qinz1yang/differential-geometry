@@ -83,7 +83,7 @@ theorem window_data_right_of_no_event (cores : PersistentHyperbolicCores F K)
   have : Nonempty ((F.observation.history N).backwardSurvivorDomain Fs Ls hFL) :=
     ⟨z i₀ (t₀, (cores.model i₀).basepoint)⟩
   have hsmX := contMDiff_isotopyExtend (hemb t₀ hτJ).1 hι₀ld hsmd hCc hsupp
-  refine ⟨b, Dt, S.base.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t, htb,
+  refine ⟨b, Dt, S.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t, htb,
     hb1.le, hSsm, fun t ht => hcar ⟨ht.1, ht.2.trans hb1⟩,
     fun t ht => hDreg ⟨ht.1, ht.2.trans hb1⟩, hmeq₀,
     fun t ht => hderI t ⟨ht.1, ht.2.trans hb1⟩, hderR, ?_, ?_, ?_⟩

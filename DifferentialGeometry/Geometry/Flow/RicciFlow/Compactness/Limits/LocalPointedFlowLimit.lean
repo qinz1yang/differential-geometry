@@ -77,9 +77,8 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
     (h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n))
     (hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆ W k n)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := I) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     (hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n))
     (hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
@@ -99,8 +98,7 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
           F.map j z) ∧
         ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric I (V k),
           (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-          (∀ k, IsSolutionOn ({ base.metric := Gloc k } : SolutionOn (I := I) (M := V k)
-            (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le)))) ∧
+          (∀ k, IsSolutionOn ({ metric := Gloc k } : SolutionFamily (I := I) (M := V k)) (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le))) ∧
           (∀ k l, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
             (Gloc k t).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
               (Gloc l t).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧
@@ -130,8 +128,7 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
           riemannianClosedBallOf (X.obj (f j)).metric (F.map j P.basepoint) (3 / 2 * r k)) ∧
       riemannianClosedBallOf (X.obj (f j)).metric (X.obj (f j)).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k (f j) ∧
-      IsSolutionOn ({ base.metric := h k (f j) } : SolutionOn (I := I) (M := W k (f j))
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))) ∧
+      IsSolutionOn ({ metric := h k (f j) } : SolutionFamily (I := I) (M := W k (f j))) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)) ∧
       h k (f j) 0 = (X.obj (f j)).metric.restrictOpen (W k (f j)) :=
     (F.eventually_image_closed_ball_subset Cd href hcomplete P.basepoint (hr k)
       (by norm_num : (1 : ℝ) < 3 / 2)).and
@@ -170,34 +167,34 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
       (hmem k j hj) z v
   let D : ℕ → RealTimeInterval := fun k =>
     RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)
-  let T : ∀ k j, N k ≤ j → SolutionOn (I := I) (M := V k) (D k) := fun k j hj =>
-    SolutionOn.localPullback ({ base.metric := h k (f j) } :
-      SolutionOn (I := I) (M := W k (f j)) (D k)) (φ k j hj) (hφ k j hj)
-  have hTsol (k j : ℕ) (hj : N k ≤ j) : IsSolutionOn (T k j hj) :=
+  let T : ∀ k j, N k ≤ j → SolutionFamily (I := I) (M := V k) := fun k j hj =>
+    SolutionFamily.localPullback ({ metric := h k (f j) } :
+      SolutionFamily (I := I) (M := W k (f j))) (φ k j hj) (hφ k j hj)
+  have hTsol (k j : ℕ) (hj : N k ≤ j) : IsSolutionOn (T k j hj) _ :=
     (hN k j hj).2.2.1.localPullback _ _
   have hTcongr (k j j' : ℕ) (hj : N k ≤ j) (hj' : N k ≤ j') (hjj : j = j') :
       T k j hj = T k j' hj' := by
     subst hjj
     rfl
   have hinner (k j : ℕ) (hj : N k ≤ j) (t : ℝ) (z : V k) (v w : TangentSpace I z) :
-      ((T k j hj).base.metric t).inner z v w =
+      ((T k j hj).metric t).inner z v w =
         (h k (f j) t).inner (φ k j hj z) (mfderiv I I (F.partialDiffeomorph j) z v)
           (mfderiv I I (F.partialDiffeomorph j) z w) := by
     change (localPullMetric (h k (f j) t) (φ k j hj) (hφ k j hj)).inner z v w = _
     rw [localPullMetric_inner, hdφ k j hj, hdφ k j hj]
-  let S : ∀ k, ℕ → SolutionOn (I := I) (M := V k) (D k) := fun k i =>
+  let S : ∀ k, ℕ → SolutionFamily (I := I) (M := V k) := fun k i =>
     T k (i + N k) (Nat.le_add_left _ _)
-  have hterminal (k : ℕ) : MetricCInfConvergenceOnCompacts (fun i => (S k i).base.metric 0)
+  have hterminal (k : ℕ) : MetricCInfConvergenceOnCompacts (fun i => (S k i).metric 0)
       (P.metric.restrictOpen (V k)) (P.metric.restrictOpen (V k)) := by
     apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical (V k) (N k)
       (fun i => hsrc k (i + N k) (Nat.le_add_left _ _))
     intro i z v w
-    change ((T k (i + N k) (Nat.le_add_left _ _)).base.metric 0).inner z v w = _
+    change ((T k (i + N k) (Nat.le_add_left _ _)).metric 0).inner z v w = _
     rw [hinner k (i + N k) (Nat.le_add_left _ _), (hN k (i + N k) (Nat.le_add_left _ _)).2.2.2]
     rfl
   have hcurv (k : ℕ) (K : Set (V k)) (_ : IsCompact K) (q : ℕ) : ∃ B : ℝ, 0 ≤ B ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-c k) 0, ∀ x ∈ K,
-        curvDerivNorm q ((S k i).base.metric t) x ≤ B := by
+        curvDerivNorm q ((S k i).metric t) x ≤ B := by
     obtain ⟨B, hB, hb⟩ := hjets k q
     refine ⟨B, hB, ?_⟩
     have htend : Tendsto (fun i => f (i + N k)) atTop atTop :=
@@ -208,9 +205,9 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
     rw [curvDerivNorm_localPullMetric]
     exact hi t ht _ (himg k (i + N k) (Nat.le_add_left _ _) x)
   have hcompatS : ∀ n m t, t ∈ Icc (-c n) 0 → t ∈ Icc (-c m) 0 →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : V n ⊓ V m ≤ V n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : V n ⊓ V m ≤ V m)) := by
     intro n m t htn htm
     filter_upwards [eventually_ge_atTop (N n), eventually_ge_atTop (N m),
@@ -279,9 +276,8 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
     (h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n))
     (hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆ W k n)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := I) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     (hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n))
     (hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
@@ -308,8 +304,7 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
               F.map j z) ∧
             ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric I (V k),
               (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-              (∀ k, IsSolutionOn ({ base.metric := Gloc k } : SolutionOn (I := I) (M := V k)
-                (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le)))) ∧
+              (∀ k, IsSolutionOn ({ metric := Gloc k } : SolutionFamily (I := I) (M := V k)) (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le))) ∧
               (∀ k l, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
                 (Gloc k t).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
                   (Gloc l t).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧

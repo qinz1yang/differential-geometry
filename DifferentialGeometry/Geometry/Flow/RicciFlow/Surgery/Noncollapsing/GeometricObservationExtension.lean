@@ -40,12 +40,12 @@ theorem exists_geometric_observation_step
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound old →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
           ∃ (Q : OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+            (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
               H.initialMetric (Fin.last H.eventCount))
             (A' : InitialIdentification P g (H.appendEvent E.incoming.lt E hinit).toHistory)
             (q : CutoffParameters)
@@ -259,12 +259,12 @@ theorem exists_geometric_observation_extension_preserving_control
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
-        G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
-          (hi : E.incoming.flow.base.metric (K.time (Fin.last K.eventCount)) =
+          (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
             K.initialMetric (Fin.last K.eventCount)),
           E.incoming = G ∧ K.appendEvent E.incoming.lt E hi ∈ S := by
     intro K hK hKB s G hs hG hsing

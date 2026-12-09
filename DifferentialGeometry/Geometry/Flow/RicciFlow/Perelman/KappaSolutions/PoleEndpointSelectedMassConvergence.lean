@@ -131,9 +131,9 @@ theorem ancient_redDensity_tail_le_of_redLength_le
     (p q : F.M) {tau B : ℝ} (htau : 0 < tau)
     (hq : redLength F.S 0 p q tau ≤ B) (N : ℕ) :
     (∫⁻ x in {x : F.M | (N : ℝ) ≤
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal},
+        (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal},
       ENNReal.ofReal (redDensity F.S 0 p x tau)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) ≤
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) ≤
     ENNReal.ofReal (Real.exp
       (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) * Real.exp (1 + B)) *
@@ -144,9 +144,9 @@ theorem ancient_redDensity_tail_le_of_redLength_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
-  let g := F.S.base.metric (-tau)
+  let g := F.S.metric (-tau)
   have htime : -tau ∈ ancientTimeInterval.carrier := by
     change -tau ≤ 0
     exact neg_nonpos.mpr htau.le
@@ -156,7 +156,7 @@ theorem ancient_redDensity_tail_le_of_redLength_le
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric (-tau)) x).mpr
+      (F.S.metric (-tau)) x).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-tau) htime x n c a b
@@ -236,9 +236,9 @@ theorem exists_uniform_ancient_redDensity_tail_bound
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
       (∫⁻ x in {x : F.M | (N : ℝ) ≤
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal},
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal},
         ENNReal.ofReal (redDensity F.S 0 p x tau)
-          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) < ε := by
+          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) < ε := by
   let c : ℝ := 1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)
   have hc : 0 < c := by dsimp only [c]; positivity
   have hb : 0 < b := lt_of_lt_of_le ha hab
@@ -334,28 +334,28 @@ theorem exists_uniform_ancient_redDensity_closedBall_compl_bound
     ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
-      (∫⁻ x in (riemannianClosedBallOf (I := I) (F.S.base.metric (-tau)) q (N : ℝ))ᶜ,
+      (∫⁻ x in (riemannianClosedBallOf (I := I) (F.S.metric (-tau)) q (N : ℝ))ᶜ,
         ENNReal.ofReal (redDensity F.S 0 p x tau)
-          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) < ε := by
+          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) < ε := by
   obtain ⟨N, hN⟩ := exists_uniform_ancient_redDensity_tail_bound
     (I := I) (B := B) ha hab hε
   refine ⟨N, ?_⟩
   intro F kappa hF p q tau htau hq
   let _ : ConnectedSpace F.M := hF.connected
   have hsubset :
-      (riemannianClosedBallOf (I := I) (F.S.base.metric (-tau)) q (N : ℝ))ᶜ ⊆
+      (riemannianClosedBallOf (I := I) (F.S.metric (-tau)) q (N : ℝ))ᶜ ⊆
         {x : F.M | (N : ℝ) ≤
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal} := by
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal} := by
     intro x hx
-    change ¬ riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x ≤
+    change ¬ riemannianEDistOf (I := I) (F.S.metric (-tau)) q x ≤
       ENNReal.ofReal (N : ℝ) at hx
     change (N : ℝ) ≤
-      (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal
+      (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal
     by_contra hsmall
     have hsmall' :
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal < (N : ℝ) :=
+        (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal < (N : ℝ) :=
       lt_of_not_ge hsmall
-    have hfinite := riemannianEDistOf_ne_top (I := I) (F.S.base.metric (-tau)) q x
+    have hfinite := riemannianEDistOf_ne_top (I := I) (F.S.metric (-tau)) q x
     exact hx ((ENNReal.ofReal_toReal hfinite).symm.trans_le
       (ENNReal.ofReal_le_ofReal hsmall'.le))
   exact (lintegral_mono_set hsubset).trans_lt (hN F hF p q htau hq)
@@ -516,10 +516,10 @@ theorem exists_uniform_poleEndpoint_redDensity_ball_tail
     {t : ℝ} (ht : t ≤ 0) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ r : ℝ, 0 ≤ r ∧ ∀ i,
       (∫⁻ y in (riemannianClosedBallOf (I := I) (M := F.M)
-          (((Y).term i).S.base.metric t) (q i) r)ᶜ,
+          (((Y).term i).S.metric t) (q i) r)ᶜ,
         ENNReal.ofReal (redDensity ((U).term i).S 0 p y (1 - t))
           ∂riemannianVolumeMeasure (I := I) (M := F.M)
-            (((Y).term i).S.base.metric t)) < ε := by
+            (((Y).term i).S.metric t)) < ε := by
   have hlag : 0 < 1 - t := sub_pos.mpr (ht.trans_lt zero_lt_one)
   let C : ℝ := max ((1 - t) ^ 2) ((1 / (1 - t)) ^ 2)
   have hC : 0 ≤ C := (sq_nonneg (1 - t)).trans (le_max_left _ _)
@@ -534,11 +534,11 @@ theorem exists_uniform_poleEndpoint_redDensity_ball_tail
   intro i
   have htail := hN ((U).term i) (hancient i) p (q i) ⟨le_rfl, le_rfl⟩ (hcost i)
   have htime : t - 1 = -(1 - t) := by ring
-  have hmetric : (((Y).term i).S.base.metric t) =
-      (((U).term i).S.base.metric (-(1 - t))) :=
+  have hmetric : (((Y).term i).S.metric t) =
+      (((U).term i).S.metric (-(1 - t))) :=
     (poleEndpointRescaledFlowSeq_metric_eq_shift
       F hcar hreg b hbmem tau q hsigma i t).trans
-      (congrArg (((U).term i).S.base.metric) htime)
+      (congrArg (((U).term i).S.metric) htime)
   let tail (g : SmoothRiemannianMetric I F.M) : ℝ≥0∞ :=
     ∫⁻ y in (riemannianClosedBallOf (I := I) (M := F.M) g (q i) (N : ℝ))ᶜ,
       ENNReal.ofReal (redDensity ((U).term i).S 0 p y (1 - t))
@@ -593,11 +593,11 @@ theorem HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
     {t : ℝ} (ht : t ≤ 0) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ r : ℝ, 0 ≤ r ∧ ∀ᶠ k in atTop,
       (∫⁻ y in (riemannianClosedBallOf (I := I) (M := F.M)
-          (((Y).term (phi (co.φ k))).S.base.metric t)
+          (((Y).term (phi (co.φ k))).S.metric t)
           (Phi.map (co.φ k) P.basepoint) r)ᶜ,
         ENNReal.ofReal (redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t))
           ∂riemannianVolumeMeasure (I := I) (M := ((Y).term (phi (co.φ k))).M)
-            (((Y).term (phi (co.φ k))).S.base.metric t)) < ε := by
+            (((Y).term (phi (co.φ k))).S.metric t)) < ε := by
   obtain ⟨r, hr, htail⟩ := exists_uniform_poleEndpoint_redDensity_ball_tail
     F hcar hreg b hbmem tau q hsigma kappa hancient p hbase ht hε
   refine ⟨r, hr, Filter.Eventually.of_forall ?_⟩
@@ -675,8 +675,8 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨s, _, x, hx⟩ := (hancient 0).notFlat
     exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric s) x (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 s x) hx⟩
+      (((U).term 0).S.metric s) x (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 s x) hx⟩
   have hlag : 0 < 1 - t := sub_pos.mpr (ht.trans_lt zero_lt_one)
   have hDensity (k : ℕ) : Measurable (fun y : F.M =>
       redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t)) :=
@@ -694,7 +694,7 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
   have hmass (i : ℕ) :
       (∫⁻ y : ((Y).term i).M, ENNReal.ofReal (redDensity ((U).term i).S 0 p y (1 - t))
         ∂riemannianVolumeMeasure (I := I) (M := ((Y).term i).M)
-          (((Y).term i).S.base.metric t)) =
+          (((Y).term i).S.metric t)) =
       redVolume ((U).term i).S 0 p (1 - t) := by
     unfold redVolume
     have htime : (0 : ℝ) - (1 - t) = t - 1 := by

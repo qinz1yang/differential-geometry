@@ -53,33 +53,33 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_tracelessHess_decay [CompactSpace M]
     [ConnectedSpace M] (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     {a : ℝ → ℝ} (hft : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => f s x)
       (S.scalar t x + f t x / (flowExtinctionTime S - t) + a t) t)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {c : ℝ}
     (hlow : ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t)))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) :
     ∃ C : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
-      (flowExtinctionTime S - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x) ≤
+      (flowExtinctionTime S - t) ^ 2 * normSq0S (S.metric t) x 2 (Mf t x) ≤
         C * (flowExtinctionTime S - t) ^ c := by
   have hTT : T ≤ flowExtinctionTime S := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   refine DifferentialGeometry.Analysis.Parabolic.le_rpow_of_heat_subsolution
     (I := I) (M := M) (DifferentialGeometry.RicciFlow.flowG S) hTT
-    (u := fun s y => normSq0S (S.family.metric s) y 2 (Mf s y))
+    (u := fun s y => normSq0S (S.metric s) y 2 (Mf s y))
     (surfaceFlow_tracelessHess_normSq_contMDiffOn hdim S hS f hf hTT hfeq Mf hM)
     (fun t _ x => Tensor0SBundle.normSq0S_nonneg _ x 2 _) (fun t ht x => ?_)
     (fun t ht x => hlow t (Ioo_subset_Ico_self ht) x) ht₀
   refine ⟨_, surfaceFlow_tracelessHess_normSq_evolution hdim S hS hscal f hf hfeq hft Mf hM t ht
     x, ?_⟩
-  have h := Tensor0SBundle.normSq0S_nonneg (S.family.metric t) x (2 + 1)
-    (iterCov (S.family.metric t) 2 (Mf t) 1 x)
+  have h := Tensor0SBundle.normSq0S_nonneg (S.metric t) x (2 + 1)
+    (iterCov (S.metric t) 2 (Mf t) 1 x)
   linarith
 
 end DifferentialGeometry.Geometry

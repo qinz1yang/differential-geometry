@@ -71,8 +71,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_param_usc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x y : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuousAt
@@ -94,8 +94,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_y_usc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuous (fun y : M ↦ lCost S T x y tau) := by
@@ -113,8 +113,8 @@ private theorem lCost_y_usc
 omit [NeZero (Module.finrank Real E)] in
 private theorem redDensity_param_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x y : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuousAt
@@ -145,8 +145,8 @@ private theorem redDensity_param_lsc
 omit [NeZero (Module.finrank Real E)] in
 private theorem redDensity_y_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuous (fun y : M ↦ redDensity S T x y tau) := by
@@ -175,44 +175,44 @@ private theorem redDensity_y_lsc
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 private theorem chartDensity_time_cont
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {t : Real} (ht : t ∈ D.regular)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {t : Real} (ht : t ∈ D.regular)
     (alpha : M) {z : E} (hz : z ∈ (extChartAt I alpha).target) :
     ContinuousAt
-      (fun r ↦ chartDensity (I := I) (S.base.metric r) alpha
+      (fun r ↦ chartDensity (I := I) (S.metric r) alpha
         ((extChartAt I alpha).symm z)) t := by
   classical
   have hzInt : z ∈ interior (extChartAt I alpha).target := by
     simpa only [(isOpen_extChartAt_target (I := I) alpha).interior_eq] using hz
   have hentry (i j : Fin (Module.finrank Real E)) : ContinuousAt
-      (fun r ↦ chartGramOnE (I := I) (S.base.metric r) alpha i j z) t := by
+      (fun r ↦ chartGramOnE (I := I) (S.metric r) alpha i j z) t := by
     have hjoint :=
       (MetricFamilySmoothOn.chartGramOnE_contDiffOn
-        (I := I) (g_fam := S.family.metric) hS.smoothMetric
+        (I := I) (g_fam := S.metric) hS.smoothMetric
         (J := D.regular) (fun _ hr ↦ hr) alpha i j).continuousOn
     have hat : ContinuousAt
         (fun q : Real × E ↦
-          chartGramOnE (I := I) (S.base.metric q.1) alpha i j q.2) (t, z) :=
+          chartGramOnE (I := I) (S.metric q.1) alpha i j q.2) (t, z) :=
       hjoint.continuousAt
         ((D.regular_isOpen.prod isOpen_interior).mem_nhds ⟨ht, hzInt⟩)
     have hpair : ContinuousAt (fun r : Real ↦ (r, z)) t := by fun_prop
     change Tendsto (fun r ↦
-      chartGramOnE (I := I) (S.base.metric r) alpha i j z)
-      (nhds t) (nhds (chartGramOnE (I := I) (S.base.metric t) alpha i j z))
+      chartGramOnE (I := I) (S.metric r) alpha i j z)
+      (nhds t) (nhds (chartGramOnE (I := I) (S.metric t) alpha i j z))
     simpa only [Function.comp_def] using
       (@Filter.Tendsto.comp Real (Real × E) Real
         (fun r : Real ↦ (r, z))
         (fun q : Real × E ↦
-          chartGramOnE (I := I) (S.base.metric q.1) alpha i j q.2)
+          chartGramOnE (I := I) (S.metric q.1) alpha i j q.2)
         (nhds t) (nhds (t, z))
-        (nhds (chartGramOnE (I := I) (S.base.metric t) alpha i j z))
+        (nhds (chartGramOnE (I := I) (S.metric t) alpha i j z))
         hat hpair)
   have hdet : ContinuousAt
       (fun r ↦
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric r) alpha
+        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric r) alpha
           ((extChartAt I alpha).symm z)).det) t := by
     have hmat : ContinuousAt
-        (fun r ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric r) alpha
+        (fun r ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric r) alpha
           ((extChartAt I alpha).symm z)) t :=
       continuousAt_pi.2 fun i ↦ continuousAt_pi.2 fun j ↦ by
         simpa only [chartGramOnE_def] using hentry i j
@@ -221,10 +221,10 @@ private theorem chartDensity_time_cont
     Real.continuous_sqrt.continuousAt.comp hdet
 
 private def chartRedTerm
-    (S : SolutionOn (I := I) (M := M) D) (tau : Real)
+    (S : SolutionFamily (I := I) (M := M)) (tau : Real)
     (p : Real × M) (alpha : M) : ENNReal :=
   ∫⁻ z in (extChartAt I alpha).target,
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric (p.1 - tau))
+    ENNReal.ofReal (chartDensity (I := I) (S.metric (p.1 - tau))
         alpha ((extChartAt I alpha).symm z)) *
       (ENNReal.ofReal
           ((chartAtlasPOU I M alpha : M → Real)
@@ -236,8 +236,8 @@ private def chartRedTerm
 omit [NeZero (Module.finrank Real E)] in
 private theorem redVolume_chart_sum
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau =
@@ -259,16 +259,16 @@ private theorem redVolume_chart_sum
     measurable_ofReal_pou_weight (chartAtlasPOU I M) alpha
   have hprod : Measurable (rho * F) := hrho.mul hF
   rw [lintegral_withDensity_eq_lintegral_mul
-      (μ := chartLocalMeasure (I := I) (S.base.metric (T - tau)) alpha)
+      (μ := chartLocalMeasure (I := I) (S.metric (T - tau)) alpha)
       (f := rho) hrho (g := F) hF,
-    chartLocalMeasure_lintegral (I := I) (S.base.metric (T - tau)) alpha hprod]
+    chartLocalMeasure_lintegral (I := I) (S.metric (T - tau)) alpha hprod]
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_liminf
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (q : Nat → Real × M) (hq : Tendsto q atTop (nhds (T, x)))
@@ -279,10 +279,10 @@ private theorem chartRedTerm_liminf
   let mu : Measure E :=
     (modelHaar (E := E)).restrict (extChartAt I alpha).target
   let A : Nat → E → ENNReal := fun n z ↦
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric ((q n).1 - tau))
+    ENNReal.ofReal (chartDensity (I := I) (S.metric ((q n).1 - tau))
       alpha ((extChartAt I alpha).symm z))
   let A₀ : E → ENNReal := fun z ↦
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric (T - tau))
+    ENNReal.ofReal (chartDensity (I := I) (S.metric (T - tau))
       alpha ((extChartAt I alpha).symm z))
   let B : E → ENNReal := fun z ↦
     ENNReal.ofReal ((chartAtlasPOU I M alpha : M → Real)
@@ -298,7 +298,7 @@ private theorem chartRedTerm_liminf
   have hA (n : Nat) : AEMeasurable (A n) mu := by
     simpa only [A, mu] using
       aemeasurable_chartDensity_symm_pullback
-        (I := I) (S.base.metric ((q n).1 - tau)) alpha
+        (I := I) (S.metric ((q n).1 - tau)) alpha
   have hB : AEMeasurable B mu := by
     have hpou : Measurable (fun y : M ↦
         (chartAtlasPOU I M alpha : M → Real) y) :=
@@ -322,9 +322,9 @@ private theorem chartRedTerm_liminf
   have hAtend : ∀ᵐ z ∂mu, Tendsto (fun n ↦ A n z) atTop (nhds (A₀ z)) := by
     filter_upwards [htarget] with z hz
     have hdensity : Tendsto
-        (fun n ↦ chartDensity (I := I) (S.base.metric ((q n).1 - tau))
+        (fun n ↦ chartDensity (I := I) (S.metric ((q n).1 - tau))
           alpha ((extChartAt I alpha).symm z)) atTop
-        (nhds (chartDensity (I := I) (S.base.metric (T - tau))
+        (nhds (chartDensity (I := I) (S.metric (T - tau))
           alpha ((extChartAt I alpha).symm z))) :=
       (chartDensity_time_cont S hS (hslab ⟨le_rfl, sub_le_self T htau.le⟩)
         alpha hz).tendsto.comp htime
@@ -366,8 +366,8 @@ private theorem slab_eventually
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_seq
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (alpha : M) (q : Nat → Real × M)
@@ -399,8 +399,8 @@ private theorem chartRedTerm_seq
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) (alpha : M) :
     LowerSemicontinuousAt
@@ -412,8 +412,8 @@ private theorem chartRedTerm_lsc
 omit [NeZero (Module.finrank Real E)] in
 theorem redVolume_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuousAt

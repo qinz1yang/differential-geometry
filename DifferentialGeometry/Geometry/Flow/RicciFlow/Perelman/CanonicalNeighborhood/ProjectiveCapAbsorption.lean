@@ -55,11 +55,11 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T2Space Z] [CompactSpace Z]
     (b : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
     (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
@@ -98,7 +98,7 @@ theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
   rw [hBi, hcore, cap.tube_eq, ← cap.union_eq]
 
 theorem LocalCap.exists_projective_model_of_core_projective_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
     (pr : Geometry.Neck.ProjectivePresentation Z)

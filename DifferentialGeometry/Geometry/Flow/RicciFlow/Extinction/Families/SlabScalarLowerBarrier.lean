@@ -48,8 +48,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem ricciNorm_ge_scalar_sq_div_finrank [NeZero (Module.finrank ℝ E)]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
     (1 / (Module.finrank ℝ E : ℝ)) * S.scalar t x ^ 2 ≤
       ricciNorm (I := I) S t x := by
   classical
@@ -57,21 +56,20 @@ theorem ricciNorm_ge_scalar_sq_div_finrank [NeZero (Module.finrank ℝ E)]
     ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   let basis := coordinateFrameAtToBasis (I := I) x
   let gInv := fun k l => inverseMetricFlatModelInChartComponent
-    (I := I) (S.family.metric t) x k l (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) (S.family.metric t) x basis gInv :=
-    inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) (S.family.metric t) x
+    (I := I) (S.metric t) x k l (extChartAt I x x)
+  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis gInv :=
+    inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) (S.metric t) x
   have h := metricTracePair_sq_div_finrank_le_normSq
-    (I := I) (S.family.metric t) basis gInv hinv (S.ricci t x)
-  rw [SolutionOn.scalar_eq_metricTrace]
-  simpa only [CoordinateIdx, Fintype.card_fin, SolutionOn.family_metric, SolutionOn.ricci,
-    SolutionFamily.ricci_apply, SolutionOn.ricciAt, ricciNorm] using h
+    (I := I) (S.metric t) basis gInv hinv (S.ricci t x)
+  rw [SolutionFamily.scalar_apply]
+  simpa only [CoordinateIdx, Fintype.card_fin, SolutionFamily.family_metric, SolutionFamily.ricci_apply, SolutionFamily.ricciAt, ricciNorm] using h
 
 omit [SigmaCompactSpace M] in
 theorem scalarEvolutionEquationOn_of_isSolutionOn
     [I.Boundaryless]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     ScalarEvolutionEquationOn (D := D) S.scalar
       (fun t x => laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x)
       (ricciNorm (I := I) S) :=
@@ -82,12 +80,12 @@ omit [SigmaCompactSpace M] in
 theorem scalarRegularity_of_isSolutionOn
     [I.Boundaryless]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : ℝ) (K : NNReal)
     (hsubset : ∀ t : ℝ, t ∈ Set.Icc 0 T → t ∈ D.carrier)
-    (hmetric : ∀ t : ℝ, t ∈ Set.Icc 0 T → G.metric t = S.family.metric t)
+    (hmetric : ∀ t : ℝ, t ∈ Set.Icc 0 T → G.metric t = S.metric t)
     (hden : ∀ t : ℝ, t ∈ Set.Icc 0 T → 1 - (2 / n) * c0 * t ≠ 0) :
     ScalarLowerBoundWeakMaximumPrincipleRegularity (I := I) G T n c0 S.scalar K :=
   scalarRegularityOfSmooth (I := I) (M := M) S (smoothOfSolution (I := I) S hS) G T n c0 K
@@ -103,18 +101,18 @@ theorem scalarLowerBarrier_neg {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t) :
 theorem scalarLowerBarrier_le_on_slab
     {P : OrientedThreeStage.{u}} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {a s c : ℝ} (ha : 0 ≤ a) (hc : 0 < c)
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (hS : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S D)
     (hcarrier : Set.Ico a s ⊆ D.carrier) (hregD : Set.Ioo a s ⊆ D.regular)
-    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (S.base.metric a) x)
+    (hinit : ∀ x : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (S.metric a) x)
     {t : ℝ} (ht : t ∈ Set.Ico a s) (x : P.Carrier) :
-    -3 / (2 * (t + c)) ≤ metricScalarAt (S.base.metric t) x := by
+    -3 / (2 * (t + c)) ≤ metricScalarAt (S.metric t) x := by
   rcases eq_or_lt_of_le ht.1 with hta | hat
   · rw [← hta]; exact hinit x
   · have hpos : 0 < a + c := by linarith [ha, hc]
     let c0 : ℝ := -3 / (2 * (a + c))
-    let S' : SolutionOn (I := ThreeModel) (M := P.Carrier) (D.timeShift a) := S.timeShift a
-    have hS' : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S' :=
+    let S' : SolutionFamily (I := ThreeModel) (M := P.Carrier) := S.timeShift a
+    have hS' : IsSolutionOn (I := ThreeModel) (M := P.Carrier) S' (D.timeShift a) :=
       isSolutionOn_timeShift hS a
     have hTpos : 0 < t - a := by linarith
     have hslab : Set.Icc 0 (t - a) ⊆ (D.timeShift a).carrier := by
@@ -166,12 +164,12 @@ theorem scalarLowerBarrier_le_on_slab
         (1 / 3 : ℝ) * (S'.scalar u y) ^ 2 ≤ ricciNorm (I := ThreeModel) S' u y := by
       intro u _ y
       have hfr : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-      have h := ricciNorm_ge_scalar_sq_div_finrank (D := D.timeShift a) S' u y
+      have h := ricciNorm_ge_scalar_sq_div_finrank S' u y
       simpa [hfr] using h
     have hinit' : InitialScalarLowerBound (M := P.Carrier) S'.scalar c0 := by
       intro y
-      have h0 : S'.scalar 0 y = metricScalarAt (S.base.metric a) y := by
-        change metricScalarAt (S.base.metric (0 + a)) y = metricScalarAt (S.base.metric a) y
+      have h0 : S'.scalar 0 y = metricScalarAt (S.metric a) y := by
+        change metricScalarAt (S.metric (0 + a)) y = metricScalarAt (S.metric a) y
         rw [zero_add]
       rw [h0]
       exact hinit y
@@ -196,8 +194,8 @@ theorem scalarLowerBarrier_le_on_slab
       have harg : t - a + (a + c) = t + c := by ring
       rw [harg] at h
       simpa only [c0] using h
-    have hval : S'.scalar (t - a) x = metricScalarAt (S.base.metric t) x := by
-      change metricScalarAt (S.base.metric (t - a + a)) x = metricScalarAt (S.base.metric t) x
+    have hval : S'.scalar (t - a) x = metricScalarAt (S.metric t) x := by
+      change metricScalarAt (S.metric (t - a + a)) x = metricScalarAt (S.metric t) x
       rw [sub_add_cancel]
     rw [hbar, hval] at hb
     exact hb

@@ -86,31 +86,31 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem eval_curvatureJetRicciPolyAtLevel (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetRicciPolyAtLevel (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {N n : ℕ} {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (i j : Fin n) :
     MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S N t basis)
         (curvatureJetRicciPoly (n := n) N i j) =
-      metricRicciAt (S.base.metric t) x (vec2 (basis i) (basis j)) := by
+      metricRicciAt (S.metric t) x (vec2 (basis i) (basis j)) := by
   classical
-  have hrm04 : (S.base.rm04 t) x =
-      metricRm04At (I := I) (M := M) (S.base.metric t) x :=
-    metricRm04_apply (I := I) (M := M) (S.base.metric t) x
+  have hrm04 : (S.rm04 t) x =
+      metricRm04At (I := I) (M := M) (S.metric t) x :=
+    metricRm04_apply (I := I) (M := M) (S.metric t) x
   have hbridge : ∀ a c : Fin n,
       component0S (I := I) basis (nablaKRm04Field (I := I) S t 0 x) (slots4 a i j c) =
         component0S (I := I) basis
-          (metricRm04At (I := I) (M := M) (S.base.metric t) x) (slots4 a i j c) := by
+          (metricRm04At (I := I) (M := M) (S.metric t) x) (slots4 a i j c) := by
     intro a c
     rw [nablaKRm04Field_zero, hrm04]
-  let K := metricCurvatureSections (I := I) (M := M) (S.base.metric t)
-  have hLower := rm04LowersRm13At_of_realizes (I := I) (S.base.metric t)
-    (metricCov (S.base.metric t))
-    (metricRm13 (S.base.metric t)) (metricRm04 (S.base.metric t))
+  let K := metricCurvatureSections (I := I) (M := M) (S.metric t)
+  have hLower := rm04LowersRm13At_of_realizes (I := I) (S.metric t)
+    (metricCov (S.metric t))
+    (metricRm13 (S.metric t)) (metricRm04 (S.metric t))
     K.rm13Realizes K.rm04Realizes x
-  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (S.base.metric t) basis
-    (basisInvMetric (I := I) (S.base.metric t) x basis)
-    (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)
-    (metricRicci (S.base.metric t)) (metricRm13 (S.base.metric t))
-    (metricRm04 (S.base.metric t)) K.ricciRealizes hLower i j
+  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (S.metric t) basis
+    (basisInvMetric (I := I) (S.metric t) x basis)
+    (basisInvMetric_isInverse (I := I) (S.metric t) x basis)
+    (metricRicci (S.metric t)) (metricRm13 (S.metric t))
+    (metricRm04 (S.metric t)) K.ricciRealizes hLower i j
   simpa only [curvatureJetRicciPoly, curvatureJetRmVar, map_sum, map_mul,
     MvPolynomial.eval_X, curvatureJetPolynomialValues, hbridge,
     ← rm04CompAt_apply, rm04CompAt,
@@ -134,32 +134,32 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
-theorem eval_curvatureJetSharpPoly (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+theorem eval_curvatureJetSharpPoly (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     {N n : ℕ} {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (i j : Fin n) :
     MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S N t basis)
         (curvatureJetSharpPoly (n := n) N i j) =
-      basis.repr (ricciSharp (I := I) (S.base.metric t) x (basis i)) j := by
+      basis.repr (ricciSharp (I := I) (S.metric t) x (basis i)) j := by
   simp only [curvatureJetSharpPoly, map_sum, map_mul, MvPolynomial.eval_X,
     curvatureJetPolynomialValues, eval_curvatureJetRicciPolyAtLevel (N := N) S t basis]
   symm
   simpa only [inner_ricciSharp, metricRicciAt_apply_eq_ricciTensor] using
-    (basis_repr_eq_sum_inv_inner (I := I) (S.base.metric t) x basis
-      (basisInvMetric (I := I) (S.base.metric t) x basis)
-      (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)
-      (ricciSharp (I := I) (S.base.metric t) x (basis i)) j)
+    (basis_repr_eq_sum_inv_inner (I := I) (S.metric t) x basis
+      (basisInvMetric (I := I) (S.metric t) x basis)
+      (basisInvMetric_isInverse (I := I) (S.metric t) x basis)
+      (ricciSharp (I := I) (S.metric t) x (basis i)) j)
 
 omit [SigmaCompactSpace M] in
 theorem component0S_covariantEndomorphismAction0S_correction
     {p N n : ℕ} {x : M} {A : Tensor0SSpace (4 + p) I x}
     {P : (Fin (4 + p) → Fin n) → MvPolynomial (CurvatureJetPolynomialVariable n N) ℝ}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hA : ∀ slots, component0S (I := I) basis A slots =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S N t basis) (P slots))
     (slots : Fin (4 + p) → Fin n) :
     component0S (I := I) basis
         (covariantEndomorphismAction0S (I := I) A
-          (ricciSharp (I := I) (S.base.metric t) x)) slots =
+          (ricciSharp (I := I) (S.metric t) x)) slots =
       MvPolynomial.eval (curvatureJetPolynomialValues (I := I) (M := M) S (N + 2) t basis)
         (∑ k : Fin (4 + p), ∑ e : Fin n,
           curvatureJetSharpPoly (n := n) (N + 2) (slots k) e *
@@ -168,12 +168,12 @@ theorem component0S_covariantEndomorphismAction0S_correction
               (P (Function.update slots k e))) := by
   have haction : component0S (I := I) basis
       (covariantEndomorphismAction0S (I := I) A
-        (ricciSharp (I := I) (S.base.metric t) x)) slots =
+        (ricciSharp (I := I) (S.metric t) x)) slots =
       ∑ k : Fin (4 + p), ∑ e : Fin n,
-        basis.repr (ricciSharp (I := I) (S.base.metric t) x (basis (slots k))) e *
+        basis.repr (ricciSharp (I := I) (S.metric t) x (basis (slots k))) e *
           component0S (I := I) basis A (Function.update slots k e) :=
     tensor0SComponent_covariantEndomorphismAction0S (I := I) basis A
-      (ricciSharp (I := I) (S.base.metric t) x) slots
+      (ricciSharp (I := I) (S.metric t) x) slots
   have hcast : (curvatureJetPolynomialValues (I := I) (M := M) S (N + 2) t basis) ∘
       (curvatureJetVariableCastLe N (N + 2) (Nat.le_add_right N 2)) =
       curvatureJetPolynomialValues (I := I) (M := M) S N t basis := by

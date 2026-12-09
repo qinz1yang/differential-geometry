@@ -98,7 +98,7 @@ theorem strongNecksOfCutoffClass_of_strongSpatialCrossing (P₀ : OrientedThreeS
     ((le_max_right _ _).trans hord) (hδb.trans (min_le_right _ _)) (hρb.trans (min_le_right _ _))
     H hH.1 hH.2.2.2.2 p records hrec
   have key : ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (G : (H.stage k).IncomingSlab (H.time k) s),
-      G.flow.base.metric (H.time k) = H.initialMetric k →
+      G.flow.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
       H.StronglyCanonicalWhere k G ε ε₁ Cx Cx qh

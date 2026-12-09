@@ -30,7 +30,7 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_join
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (a c b : Real) (hac : a < c) (hcb : c < b)
     (alpha beta : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha
@@ -41,7 +41,7 @@ theorem exists_lC1_join
     ∃ gamma : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 gamma ∧
         gamma a = alpha a ∧ gamma b = beta b := by
-  have _ : IsSolutionOn (I := I) S := hS
+  have _ : IsSolutionOn (I := I) S D := hS
   let _ : I.Boundaryless := inferInstance
   exact DifferentialGeometry.exists_contMDiffOn_join (I := I) (M := M)
     (α := alpha) (β := beta) (a := a) (c := c) (b := b)
@@ -50,7 +50,7 @@ theorem exists_lC1_join
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_move
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (x : M) (b : Real) (hb : 0 < b)
     (p : M) {K : Set E} (hK : Convex Real K)
     (hKtar : K ⊆ (extChartAt I p).target) {q q0 : E}
@@ -62,7 +62,7 @@ theorem exists_lC1_move
     ∃ gamma : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 gamma ∧
         gamma 0 = x ∧ gamma b = (extChartAt I p).symm q0 := by
-  have _ : IsSolutionOn (I := I) S := hS
+  have _ : IsSolutionOn (I := I) S D := hS
   let R : Set M := {y : M | ∃ γ : Real → M,
     ContMDiff (modelWithCornersSelf Real Real) I 1 γ ∧ γ 0 = x ∧ γ 1 = y}
   have hRclopen : IsClopen R :=
@@ -100,7 +100,7 @@ theorem exists_lC1_move
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem lCost_zero_no_curve
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (b : Real) (hb : 0 < b)
     (hno : ¬ ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -121,7 +121,7 @@ theorem lCost_zero_no_curve
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lNoCurve_nhds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (x : M) (b : Real) (hb : 0 < b)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,
@@ -131,7 +131,7 @@ theorem lNoCurve_nhds
       ¬ ∃ alpha : Real → M,
         ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
           alpha 0 = x ∧ alpha b = (extChartAt I p).symm q := by
-  have _ : IsSolutionOn (I := I) S := hS
+  have _ : IsSolutionOn (I := I) S D := hS
   let R : Set M := {y : M | ∃ γ : Real → M,
     ContMDiff (modelWithCornersSelf Real Real) I 1 γ ∧ γ 0 = x ∧ γ 1 = y}
   have hRclosed : IsClosed R :=
@@ -171,7 +171,7 @@ theorem lNoCurve_nhds
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lCost_zero_lip
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (b : Real) (hb : 0 < b)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,

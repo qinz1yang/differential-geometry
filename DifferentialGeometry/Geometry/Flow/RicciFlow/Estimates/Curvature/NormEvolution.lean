@@ -77,8 +77,7 @@ def derivProduct5RHS
     (((u * v) * w) * y) * dz)
 
 def raisedRm04DerivRHSInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -98,8 +97,7 @@ def raisedRm04DerivRHSInFrame
       (rm04Dt t x p q r s)
 
 def rm04NormDerivRHSInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -113,8 +111,7 @@ def rm04NormDerivRHSInFrame
           t x a b c d)
 
 def Rm04NormRawDerivativeEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -151,8 +148,7 @@ def nablaRm04NormSqInFrame
           nablaRm04 t x a i j k l * nablaRm04 t x b p q r s
 
 def Rm04NormDerivativeSimplifiesInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -176,16 +172,16 @@ def Rm04NormTimeDerivativeComponentsOn
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormTimeDerivativeComponentsOn_of_rawDerivative
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (rm04Dt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (roughLapInner reaction : Real -> M -> Real)
     (h_raw : Rm04NormRawDerivativeEquationOn
-      (I := I) S Rm04 gInv frame rm04Dt)
+      (I := I) S D Rm04 gInv frame rm04Dt)
     (h_simplify : Rm04NormDerivativeSimplifiesInFrame
-      (I := I) S Rm04 gInv frame rm04Dt roughLapInner reaction) :
+      (I := I) S D Rm04 gInv frame rm04Dt roughLapInner reaction) :
     Rm04NormTimeDerivativeComponentsOn
       (D := D) (rm04NormSqInFrame (I := I) Rm04 gInv frame)
       roughLapInner reaction := by
@@ -240,16 +236,16 @@ theorem rm04NormHeatEquationOn_of_components
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_rawDerivative
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (rm04Dt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (rmNormLap roughLapInner nablaRmNormSq reaction : Real -> M -> Real)
     (h_raw : Rm04NormRawDerivativeEquationOn
-      (I := I) S Rm04 gInv frame rm04Dt)
+      (I := I) S D Rm04 gInv frame rm04Dt)
     (h_simplify : Rm04NormDerivativeSimplifiesInFrame
-      (I := I) S Rm04 gInv frame rm04Dt roughLapInner reaction)
+      (I := I) S D Rm04 gInv frame rm04Dt roughLapInner reaction)
     (h_lap : Rm04NormLaplacianComponentsOn
       rmNormLap roughLapInner nablaRmNormSq) :
     Rm04NormHeatEquationOn

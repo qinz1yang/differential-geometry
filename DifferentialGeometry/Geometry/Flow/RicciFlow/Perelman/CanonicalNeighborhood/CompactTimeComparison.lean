@@ -31,21 +31,21 @@ private local instance openMetricJetsC2 : IsManifold I 2 M :=
 
 theorem exists_metric_time_jets_extension_on_compact
     (U : TopologicalSpace.Opens M) {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := U) D) (hS : ∀ n, IsSolutionOn (S n))
-    (G : SolutionOn (I := I) (M := M) D) (hG : IsSolutionOn G)
+    (S : ℕ → SolutionFamily (I := I) (M := U)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (G : SolutionFamily (I := I) (M := M)) (hG : IsSolutionOn G D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I U)
     (hconv : ∀ K : Set U, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r ((S n).base.metric t)
-          ((G.base.metric t).restrictOpen U) R < epsilon)
+        metricDerivNormSupOn K r ((S n).metric t)
+          ((G.metric t).restrictOpen U) R < epsilon)
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
     ∃ C : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
       (∀ n t x, ∀ hx : x ∈ K, ∀ v : Fin 2 → TangentSpace I x,
-        B n 0 t x v = ((S n).base.metric t).inner ⟨x, hKU hx⟩ (v 0) (v 1)) ∧
-      (∀ t, C 0 t = metricTensorField (G.base.metric t)) ∧
+        B n 0 t x v = ((S n).metric t).inner ⟨x, hKU hx⟩ (v 0) (v 1)) ∧
+      (∀ t, C 0 t = metricTensorField (G.metric t)) ∧
       (∀ n q t, t ∈ Icc c b → ∀ x : M,
         HasDerivWithinAt (fun s => B n q s x) (B n (q + 1) t x) (Icc c b) t) ∧
       (∀ q t, t ∈ Icc c b → ∀ x : M,
@@ -53,7 +53,7 @@ theorem exists_metric_time_jets_extension_on_compact
       ∀ r q : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ,
         ∀ n ≥ N, ∀ t ∈ Icc c b, ∀ x ∈ K,
           tensor02CovDerivNormWith r (B n q t - C q t)
-            (G.base.metric t) (G.base.metric t) x ≤ epsilon := by
+            (G.metric t) (G.metric t) x ≤ epsilon := by
   classical
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
@@ -66,10 +66,10 @@ theorem exists_metric_time_jets_extension_on_compact
   choose B hBvalue _hBout hBderiv using fun n => Geometry.Metric.exists_tensor_bump_time_tower U 2 (A n)
     chi hchi hsupp (Icc c b) (fun q t ht x => (hA n q t ht x).2)
   let L := solutionOnRestrictOpen G U
-  have hL : IsSolutionOn L := isSolutionOn_restrictOpen G hG U
+  have hL : IsSolutionOn L D := isSolutionOn_restrictOpen G hG U
   let C' : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) 2 :=
     fun q t => restrictOpen0S (I := I) 2 (V := U) (C q t)
-  have hC'zero (t : ℝ) : C' 0 t = metricTensorField (L.base.metric t) := by
+  have hC'zero (t : ℝ) : C' 0 t = metricTensorField (L.metric t) := by
     ext x v
     change C 0 t (x : M) v = _
     rw [hCzero]
@@ -106,7 +106,7 @@ theorem exists_metric_time_jets_extension_on_compact
       change B n q t (y : M) v - C q t (y : M) v = A n q t y v - C q t (y : M) v
       rw [hBvalue n q t (y : M) y.property v, hy, one_mul]
     have hnorm := tensor02CovDerivNormWith_eq_of_eventuallyEq
-      ((G.base.metric t).restrictOpen U) ((G.base.metric t).restrictOpen U)
+      ((G.metric t).restrictOpen U) ((G.metric t).restrictOpen U)
       (restrictOpen0S (I := I) 2 (V := U) (B n q t - C q t)) (A n q t - C' q t) r xU heq
     rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S] at hnorm
     rw [hnorm]
@@ -137,37 +137,37 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem eventually_metricComparisonOn_of_local_flow_convergence
     (U : TopologicalSpace.Opens N) {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := U) D) (hS : ∀ n, IsSolutionOn (S n))
-    (G : SolutionOn (I := I) (M := N) D) (hG : IsSolutionOn G)
+    (S : ℕ → SolutionFamily (I := I) (M := U)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (G : SolutionFamily (I := I) (M := N)) (hG : IsSolutionOn G D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     (R : SmoothRiemannianMetric I U)
     (hconv : ∀ K : Set U, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r ((S n).base.metric t)
-          ((G.base.metric t).restrictOpen U) R < epsilon)
+        metricDerivNormSupOn K r ((S n).metric t)
+          ((G.metric t).restrictOpen U) R < epsilon)
     (g : ∀ n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (M n)) (F : ∀ n, N → M n)
     (hpair : ∀ n t, ∀ x : U, ∀ v w : TangentSpace I x,
-      ((S n).base.metric t).inner x v w =
+      ((S n).metric t).inner x v w =
         (g n t).inner (F n x) (mfderiv I Topology.Manifold.ThreeSpaceModel (F n) (x : N) v) (mfderiv I Topology.Manifold.ThreeSpaceModel (F n) (x : N) w))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (hJsub : J ⊆ Icc c b)
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U)
     (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
-    ∀ᶠ n in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn G.base.metric (g n) (F n)
+    ∀ᶠ n in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn G.metric (g n) (F n)
       K J order epsilon) := by
   obtain ⟨B, C, hBzero, hCzero, hB, hC, hbound⟩ :=
     exists_metric_time_jets_extension_on_compact U S hS G hG hac hcb hcarrier hregular
       R hconv hK hKU
   have hclose : ∀ᶠ n in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc c b, ∀ x ∈ K,
       tensor02CovDerivNormWith (p : ℕ) (B n (q : ℕ) t - C (q : ℕ) t)
-        (G.base.metric t) (G.base.metric t) x ≤ epsilon := by
+        (G.metric t) (G.metric t) x ≤ epsilon := by
     rw [Filter.eventually_all]
     intro p
     rw [Filter.eventually_all]
     intro q
     exact eventually_atTop.mpr (hbound p q epsilon hepsilon)
   filter_upwards [hclose] with n hn
-  refine ⟨Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers G.base.metric (g n) (F n) K J
+  refine ⟨Geometry.Metric.Comparison.metricComparisonOnOfGenuineTimeTowers G.metric (g n) (F n) K J
     hJ order epsilon (B n) C ?_ ?_ ?_ ?_ ?_⟩
   · intro t x hx v
     exact (hBzero n t x hx v).trans (hpair n t ⟨x, hKU hx⟩ (v 0) (v 1))

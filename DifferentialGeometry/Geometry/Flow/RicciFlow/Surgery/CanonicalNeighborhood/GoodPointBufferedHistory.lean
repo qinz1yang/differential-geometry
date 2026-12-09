@@ -26,15 +26,15 @@ theorem exists_good_point_buffered_bounds_for_incoming_slabs
       ∃ epsStar C : ℝ, 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
         ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
           (o : TangentOrientationSection P.Carrier) (x : P.Carrier) (t : ℝ),
-          OrientedWitness G.flow o epsStar kappa x t →
-          Nonempty (BufferedCanonical G.flow alpha C H x t) ∧
-          ∀ a b : Topology.ThreeManifold.MinimizingArm (G.flow.base.metric t) x, ∀ s v : ℝ,
+          OrientedWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) o epsStar kappa x t →
+          Nonempty (BufferedCanonical G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) alpha C H x t) ∧
+          ∀ a b : Topology.ThreeManifold.MinimizingArm (G.flow.metric t) x, ∀ s v : ℝ,
             s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
             Real.sqrt (G.flow.scalar t x) * s ∈ Set.Icc Lmin Lmax →
             Real.sqrt (G.flow.scalar t x) * v ∈ Set.Icc Lmin Lmax →
             theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-              Geometry.Metric.metricDistance (G.flow.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-            ∃ (neck : StrongNeck G.flow (2 * alpha) x t)
+              Geometry.Metric.metricDistance (G.flow.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+            ∃ (neck : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -44,7 +44,7 @@ theorem exists_good_point_buffered_bounds_for_incoming_slabs
                 b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
               (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  Geometry.Metric.metricDistance (G.flow.base.metric t) y z ≤ C / Real.sqrt (G.flow.scalar t x)) := by
+                  Geometry.Metric.metricDistance (G.flow.metric t) y z ≤ C / Real.sqrt (G.flow.scalar t x)) := by
   obtain ⟨Lmin, Lmax, hLmin, hLmax, hmain⟩ :=
     good_point_buffered_canonical ha haSmall htheta
   refine ⟨Lmin, Lmax, hLmin, hLmax, ?_⟩

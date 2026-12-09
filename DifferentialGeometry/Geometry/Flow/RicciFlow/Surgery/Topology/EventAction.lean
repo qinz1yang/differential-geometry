@@ -61,7 +61,7 @@ theorem eventRegularizedC1ActionValues_bddBelow_of_scalar_lower
     have hs2 : r ^ 2 ≤ v ^ 2 := (sq_le_sq₀ hr.1.le (hd.trans hdv)).mpr (hr.2.le.trans hdv)
     have hsc := mul_le_mul_of_nonneg_left (hplus r hr (α r)) (by positivity : 0 ≤ 2 * r ^ 2)
     have hsq := mul_le_mul_of_nonneg_left hs2 (by positivity : 0 ≤ 2 * B)
-    have hkin := metric_inner_self_nonneg (G.flow.base.metric (T - r ^ 2)) (α r) (lVelocity α r)
+    have hkin := metric_inner_self_nonneg (G.flow.metric (T - r ^ 2)) (α r) (lVelocity α r)
     dsimp only [C, lRegularizedLagrangian]
     linarith only [hsc, hsq, hkin]
   have hlowMinus (β : ℝ → P.Carrier) (hint : IntervalIntegrable (lRegularizedLagrangian E.incoming.flow T β) volume d v) :
@@ -71,7 +71,7 @@ theorem eventRegularizedC1ActionValues_bddBelow_of_scalar_lower
     have hs2 : r ^ 2 ≤ v ^ 2 := (sq_le_sq₀ (hd.trans hr.1.le) (hd.trans hdv)).mpr hr.2.le
     have hsc := mul_le_mul_of_nonneg_left (hminus r hr (β r)) (by positivity : 0 ≤ 2 * r ^ 2)
     have hsq := mul_le_mul_of_nonneg_left hs2 (by positivity : 0 ≤ 2 * B)
-    have hkin := metric_inner_self_nonneg (E.incoming.flow.base.metric (T - r ^ 2)) (β r) (lVelocity β r)
+    have hkin := metric_inner_self_nonneg (E.incoming.flow.metric (T - r ^ 2)) (β r) (lVelocity β r)
     dsimp only [C, lRegularizedLagrangian]
     linarith only [hsc, hsq, hkin]
   refine ⟨C * v, ?_⟩
@@ -138,19 +138,18 @@ private theorem incoming_node_eq_of_admissible
   exact hq.symm.trans ((congrArg (fun p : E.old => p.val.val) heq).symm.trans hp)
 
 private theorem action_eq_of_metric_eqOn_localPullback
-    {D D' : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (S' : SolutionOn (I := ThreeModel) (M := P.Carrier) D')
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (S' : SolutionFamily (I := ThreeModel) (M := P.Carrier))
     (T u v : ℝ) (β : ℝ → X) (hβ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 β)
-    (hmet : ∀ r ∈ uIoo u v, S.base.metric (T - r ^ 2) =
-      localPullMetric (S'.base.metric (T - r ^ 2)) f hf) :
+    (hmet : ∀ r ∈ uIoo u v, S.metric (T - r ^ 2) =
+      localPullMetric (S'.metric (T - r ^ 2)) f hf) :
     lRegularizedAction S T β u v = lRegularizedAction S' T (f ∘ β) u v := by
   unfold lRegularizedAction
   apply intervalIntegral.integral_congr_uIoo
   intro r hr
   have hh : lRegularizedLagrangian S T β r =
       lRegularizedLagrangian (S'.localPullback f hf) T β r := by
-    unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+    unfold lRegularizedLagrangian SolutionFamily.scalar
     rw [hmet r hr]
     rfl
   exact hh.trans (lRegularizedLagrangian_localPullback S' f hf T
@@ -160,13 +159,13 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_survivor_curve_action_lt_of_confined_event_competitor
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (α : ℝ → Q.Carrier) (β : ℝ → P.Carrier)
     (hα : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α)
     (hβ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 β)
@@ -212,7 +211,7 @@ theorem exists_survivor_curve_action_lt_of_confined_event_competitor
       intro r hr
       rw [uIoo_of_le hd.le] at hr
       have hm : lRegularizedLagrangian S T α' r = lRegularizedLagrangian (G.flow.localPullback g hg) T α' r := by
-        unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+        unfold lRegularizedLagrangian SolutionFamily.scalar
         rw [hafter r hr]
         rfl
       exact hm.trans (lRegularizedLagrangian_localPullback G.flow g hg T
@@ -244,16 +243,16 @@ private local instance (W : Opens E.incoming.terminalRegularOpen) : SigmaCompact
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_survivor_solution_approximating_event_competitors
-    (G : Q.IncomingSlab s b) (hmetric : G.flow.base.metric s = E.outputMetric)
+    (G : Q.IncomingSlab s b) (hmetric : G.flow.metric s = E.outputMetric)
     (W : Opens E.incoming.terminalRegularOpen) (x₀ : W)
     (hW : ∀ x ∈ W, x.val ∈ interior (Subtype.val '' E.old))
     {c d : ℝ} (hac : a ≤ c) (hcs : c < s) (hsd : s < d) (hdb : d < b) :
     ∃ (F : PartialDiffeomorph ThreeModel ThreeModel E.incoming.terminalRegularOpen Q.Carrier ∞)
-      (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed c d (hcs.trans hsd).le)),
-      F.source = W ∧ (∀ x ∈ W, E.RegularCrossing x.val (F x)) ∧ IsSolutionOn S ∧
-      (∀ t ∈ Icc c s, S.base.metric t = (E.terminal.extendedMetric t).restrictOpen W) ∧
+      (S : SolutionFamily (I := ThreeModel) (M := W)),
+      F.source = W ∧ (∀ x ∈ W, E.RegularCrossing x.val (F x)) ∧ IsSolutionOn S (RealTimeInterval.closed c d (hcs.trans hsd).le) ∧
+      (∀ t ∈ Icc c s, S.metric t = (E.terminal.extendedMetric t).restrictOpen W) ∧
       (∀ t ∈ Ioo s d, ∀ (x : W) (v w : TangentSpace ThreeModel x),
-        (S.base.metric t).inner x v w = (G.flow.base.metric t).inner (F x.val)
+        (S.metric t).inner x v w = (G.flow.metric t).inner (F x.val)
           (mfderiv ThreeModel ThreeModel F x.val v) (mfderiv ThreeModel ThreeModel F x.val w)) ∧
       ∀ (T ξ v : ℝ), 0 < ξ → ξ < v → T - ξ ^ 2 = s →
       (∀ r ∈ Icc 0 v, T - r ^ 2 ∈ Icc c d) →
@@ -269,11 +268,11 @@ theorem exists_survivor_solution_approximating_event_competitors
           lRegularizedAction E.incoming.flow T β ξ v + ε := by
   obtain ⟨F, Splus, hFsource, hSplus, hFcross, hstart, hpull, _, hS, _, _⟩ :=
     E.exists_survivor_solution_across_event G hmetric W x₀ hW hac hcs hsd hdb
-  let S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed c d (hcs.trans hsd).le) :=
-    { base.metric := fun t => if t ≤ s then (E.terminal.extendedMetric t).restrictOpen W else Splus.base.metric t }
-  have hleft (t : ℝ) (ht : t ≤ s) : S.base.metric t = (E.terminal.extendedMetric t).restrictOpen W :=
+  let S : SolutionFamily (I := ThreeModel) (M := W) :=
+    { metric := fun t => if t ≤ s then (E.terminal.extendedMetric t).restrictOpen W else Splus.metric t }
+  have hleft (t : ℝ) (ht : t ≤ s) : S.metric t = (E.terminal.extendedMetric t).restrictOpen W :=
     ite_eq_left ht
-  have hright (t : ℝ) (ht : s < t) : S.base.metric t = Splus.base.metric t := ite_eq_right (not_le.mpr ht)
+  have hright (t : ℝ) (ht : s < t) : S.metric t = Splus.metric t := ite_eq_right (not_le.mpr ht)
   refine ⟨F, S, hFsource, hFcross, hS, (fun t ht => hleft t ht.2), ?_, ?_⟩
   · intro t ht x v w
     rw [hright t ht.1]
@@ -343,13 +342,13 @@ variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q
 
 include hfi hgi hcross in
 theorem action_le_event_competitor_of_survivor_minimal
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (η : ℝ → X)
     (hmin : ∀ γ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       γ 0 = η 0 → γ v = η v → lRegularizedAction S T η 0 v ≤ lRegularizedAction S T γ 0 v)
@@ -392,18 +391,18 @@ variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q
   (hcross : ∀ z : X, E.RegularCrossing (f z) (g z))
 
 private theorem lagrangian_eq_localPullback_on_interval
-    {D D' : RealTimeInterval} {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
+    {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
     [IsManifold ThreeModel ∞ Y] [T2Space Y]
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (S' : SolutionOn (I := ThreeModel) (M := Y) D') (p : X → Y)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (S' : SolutionFamily (I := ThreeModel) (M := Y)) (p : X → Y)
     (hp : IsLocalDiffeomorph ThreeModel ThreeModel ∞ p)
     (T u v : ℝ) (γ : ℝ → X) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
-    (hmet : ∀ r ∈ uIoo u v, S.base.metric (T - r ^ 2) =
-      localPullMetric (S'.base.metric (T - r ^ 2)) p hp) :
+    (hmet : ∀ r ∈ uIoo u v, S.metric (T - r ^ 2) =
+      localPullMetric (S'.metric (T - r ^ 2)) p hp) :
     EqOn (lRegularizedLagrangian S T γ) (lRegularizedLagrangian S' T (p ∘ γ)) (uIoo u v) := by
   intro r hr
   have hm : lRegularizedLagrangian S T γ r = lRegularizedLagrangian (S'.localPullback p hp) T γ r := by
-    unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+    unfold lRegularizedLagrangian SolutionFamily.scalar
     rw [hmet r hr]
     rfl
   exact hm.trans (lRegularizedLagrangian_localPullback S' p hp T (hγ.mdifferentiable one_ne_zero r))
@@ -412,16 +411,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem eventRegularizedC1Cost_eq_of_survivor_minimum_and_action_gap
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v A : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v A : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hmin : ∀ γ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       γ 0 = η 0 → γ v = η v → lRegularizedAction S T η 0 v ≤ lRegularizedAction S T γ 0 v)
@@ -500,10 +499,10 @@ theorem event_competitor_action_ge_of_leaves_closed_sets
     (hstart : α 0 ∈ interior KPlus) (hend : β v ∈ interior KMinus)
     (hmetricPlus : ∀ t ∈ Ioo 0 d, α t ∈ KPlus →
       μ * gPlus.inner (α t) (lVelocity α t) (lVelocity α t) ≤
-        (G.flow.base.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t))
+        (G.flow.metric (T - t ^ 2)).inner (α t) (lVelocity α t) (lVelocity α t))
     (hmetricMinus : ∀ t ∈ Ioo d v, β t ∈ KMinus →
       μ * gMinus.inner (β t) (lVelocity β t) (lVelocity β t) ≤
-        (E.incoming.flow.base.metric (T - t ^ 2)).inner (β t) (lVelocity β t) (lVelocity β t))
+        (E.incoming.flow.metric (T - t ^ 2)).inner (β t) (lVelocity β t) (lVelocity β t))
     (hscalarPlus : ∀ t ∈ Ioo 0 d, -B ≤ G.flow.scalar (T - t ^ 2) (α t))
     (hscalarMinus : ∀ t ∈ Ioo d v, -B ≤ E.incoming.flow.scalar (T - t ^ 2) (β t))
     (hfrontPlus : ∀ y ∈ frontier KPlus, ENNReal.ofReal r ≤ riemannianEDistOf gPlus (α 0) y)
@@ -554,16 +553,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem eventRegularizedC1Cost_eq_of_survivor_minimum_and_frontier_separation
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v μ B r : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v μ B r : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hmin : ∀ γ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ →
       γ 0 = η 0 → γ v = η v → lRegularizedAction S T η 0 v ≤ lRegularizedAction S T γ 0 v)
@@ -574,9 +573,9 @@ theorem eventRegularizedC1Cost_eq_of_survivor_minimum_and_frontier_separation
     (hKPlusRange : KPlus ⊆ range g) (hKMinusRange : KMinus ⊆ range f)
     (hstart : g (η 0) ∈ interior KPlus) (hend : f (η v) ∈ interior KMinus)
     (hmetricPlus : ∀ t ∈ Ioo 0 d, ∀ y ∈ KPlus, ∀ w : TangentSpace ThreeModel y,
-      μ * gPlus.inner y w w ≤ (G.flow.base.metric (T - t ^ 2)).inner y w w)
+      μ * gPlus.inner y w w ≤ (G.flow.metric (T - t ^ 2)).inner y w w)
     (hmetricMinus : ∀ t ∈ Ioo d v, ∀ y ∈ KMinus, ∀ w : TangentSpace ThreeModel y,
-      μ * gMinus.inner y w w ≤ (E.incoming.flow.base.metric (T - t ^ 2)).inner y w w)
+      μ * gMinus.inner y w w ≤ (E.incoming.flow.metric (T - t ^ 2)).inner y w w)
     (hscalarPlus : ∀ t ∈ Ioo 0 d, ∀ y : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) y)
     (hscalarMinus : ∀ t ∈ Ioo d v, ∀ y : P.Carrier, -B ≤ E.incoming.flow.scalar (T - t ^ 2) y)
     (hfrontPlus : ∀ y ∈ frontier KPlus, ENNReal.ofReal r ≤ riemannianEDistOf gPlus (g (η 0)) y)
@@ -620,13 +619,13 @@ variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q
 
 include hfi hgi in
 theorem exists_compact_balls_metric_lower_across_event
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 ≤ d) (hdv : d ≤ v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 ≤ d) (hdv : d ≤ v)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧
       IsCompact (riemannianClosedBallOf gPlus (g x) r) ∧
@@ -635,20 +634,20 @@ theorem exists_compact_balls_metric_lower_across_event
       riemannianClosedBallOf gMinus (f y) r ⊆ range f ∧
       (∀ t ∈ Ioo 0 d, ∀ z ∈ riemannianClosedBallOf gPlus (g x) r,
         ∀ w : TangentSpace ThreeModel z,
-        μ * gPlus.inner z w w ≤ (G.flow.base.metric (T - t ^ 2)).inner z w w) ∧
+        μ * gPlus.inner z w w ≤ (G.flow.metric (T - t ^ 2)).inner z w w) ∧
       (∀ t ∈ Ioo d v, ∀ z ∈ riemannianClosedBallOf gMinus (f y) r,
         ∀ w : TangentSpace ThreeModel z,
-        μ * gMinus.inner z w w ≤ (E.incoming.flow.base.metric (T - t ^ 2)).inner z w w) := by
+        μ * gMinus.inner z w w ≤ (E.incoming.flow.metric (T - t ^ 2)).inner z w w) := by
   have hclock : ContinuousOn (fun t : ℝ => T - t ^ 2) (Icc 0 v) :=
     (continuous_const.sub (continuous_id.pow 2)).continuousOn
   obtain ⟨rp, cp, hrp, hcp, hKp, hKprange, hboundp⟩ :=
     hS.smoothMetric.exists_pos_isCompact_riemannianClosedBallOf_metric_lower_of_localPullMetric
-      G.flow.base.metric g hg hgi (g x) ⟨x, rfl⟩ isCompact_Icc
+      G.flow.metric g hg hgi (g x) ⟨x, rfl⟩ isCompact_Icc
       (show Ioo 0 d ⊆ Icc 0 v from fun t ht => ⟨ht.1.le, ht.2.le.trans hdv⟩)
       (fun t => T - t ^ 2) hclock htime gPlus hafter
   obtain ⟨rm, cm, hrm, hcm, hKm, hKmrange, hboundm⟩ :=
     hS.smoothMetric.exists_pos_isCompact_riemannianClosedBallOf_metric_lower_of_localPullMetric
-      E.incoming.flow.base.metric f hf hfi (f y) ⟨y, rfl⟩ isCompact_Icc
+      E.incoming.flow.metric f hf hfi (f y) ⟨y, rfl⟩ isCompact_Icc
       (show Ioo d v ⊆ Icc 0 v from fun t ht => ⟨hd.trans ht.1.le, ht.2.le⟩)
       (fun t => T - t ^ 2) hclock htime gMinus hbefore
   let r := min rp rm
@@ -693,16 +692,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventRegularizedC1Cost_eq_of_low_survivor_minimum
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧ ∀ B : ℝ, 0 ≤ B →
       (∀ t ∈ Ioo 0 d, ∀ z : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) z) →
@@ -773,17 +772,17 @@ private theorem le_on_Icc_of_le_on_split_Ioo
 private theorem scalar_eq_of_metric_eq_localPullMetric
     {Y : Type*} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
     [IsManifold ThreeModel ∞ Y] [T2Space Y]
-    {D D' : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (S' : SolutionOn (I := ThreeModel) (M := Y) D')
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (S' : SolutionFamily (I := ThreeModel) (M := Y))
     (p : X → Y) (hp : IsLocalDiffeomorph ThreeModel ThreeModel ∞ p)
-    {t : ℝ} (hmetric : S.base.metric t = localPullMetric (S'.base.metric t) p hp) (z : X) :
+    {t : ℝ} (hmetric : S.metric t = localPullMetric (S'.metric t) p hp) (z : X) :
     S.scalar t z = S'.scalar t (p z) := by
-  simpa only [SolutionOn.scalar, SolutionFamily.scalar, hmetric] using
-    metricScalarAt_localPull (S'.base.metric t) p hp z
+  simpa only [SolutionFamily.scalar, hmetric] using
+    metricScalarAt_localPull (S'.metric t) p hp z
 
 private theorem scalar_clock_continuousOn
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T v : ℝ)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T v : ℝ)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier) (z : X) :
     ContinuousOn (fun t : ℝ => S.scalar (T - t ^ 2) z) (Icc 0 v) := by
   have hmap : ContinuousOn (fun t : ℝ => (T - t ^ 2, z)) (Icc 0 v) :=
@@ -793,13 +792,13 @@ private theorem scalar_clock_continuousOn
   exact hS.scalarCont.comp (f := fun t : ℝ => (T - t ^ 2, z)) hmap hmaps
 
 theorem scalar_lower_across_event_of_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v C : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v C : ℝ} (hd : 0 < d) (hdv : d < v)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (hscalarPlus : ∀ r ∈ Ioo 0 d, ∀ z : Q.Carrier, C ≤ G.flow.scalar (T - r ^ 2) z)
     (hscalarMinus : ∀ r ∈ Ioo d v, ∀ z : P.Carrier, C ≤ E.incoming.flow.scalar (T - r ^ 2) z) :
     ∀ r ∈ Icc 0 v, ∀ z : X, C ≤ S.scalar (T - r ^ 2) z := by
@@ -837,16 +836,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventRegularizedC1Cost_minimizer_of_low_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (hreg : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.regular)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧ ∀ B : ℝ, 0 ≤ B →
       (∀ t ∈ Ioo 0 d, ∀ z : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) z) →
@@ -865,7 +864,7 @@ theorem exists_eventRegularizedC1Cost_minimizer_of_low_seed
     G f g hf hg hfi hgi hcross S hS T hd hdv hclock htime htimePlus htimeMinus
     hbefore hafter x y gPlus gMinus
   obtain ⟨rl, μl, hrl, hμl, _, _, hlocal⟩ := exists_compact_ball_lRegularizedMinC1_of_action_lt
-    S hS T (a := 0) (b := v) (v := v) le_rfl hv le_rfl hreg x (S.base.metric T)
+    S hS T (a := 0) (b := v) (v := v) le_rfl hv le_rfl hreg x (S.metric T)
     (show (univ : Set X) ∈ 𝓝 x from Filter.univ_mem)
   let r := min re rl
   let μ := min μe μl
@@ -912,16 +911,16 @@ include hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem action_mem_eventRegularizedC1ActionValues_of_survivor_curve
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η) :
     lRegularizedAction S T η 0 v ∈ E.eventRegularizedC1ActionValues G T d v (g (η 0)) (f (η v)) := by
   have hint (u w : ℝ) (hu : 0 ≤ u) (huw : u ≤ w) (hw : w ≤ v) :
@@ -974,23 +973,23 @@ include hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_pos_volume_eventRegularizedC1Cost_lt_of_survivor_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v B L : ℝ} (hd : 0 < d) (hdv : d < v) (hB : 0 ≤ B)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v B L : ℝ} (hd : 0 < d) (hdv : d < v) (hB : 0 ≤ B)
     (hclock : T - d ^ 2 = s)
     (hreg : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.regular)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (hscalarPlus : ∀ t ∈ Ioo 0 d, ∀ z : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) z)
     (hscalarMinus : ∀ t ∈ Ioo d v, ∀ z : P.Carrier, -B ≤ E.incoming.flow.scalar (T - t ^ 2) z)
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hseed : lRegularizedAction S T η 0 v < L) :
     ∃ U : Set P.Carrier, IsOpen U ∧ f (η v) ∈ U ∧ U ⊆ range f ∧
       (∀ y ∈ U, E.eventRegularizedC1Cost G T d v (g (η 0)) y < (L : WithTop ℝ)) ∧
-      0 < riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric (T - v ^ 2)) U := by
+      0 < riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U := by
   obtain ⟨V, hV, hηV, α, hα, hstart, hend, _, hact⟩ :=
     exists_open_endpoint_family_of_lRegularizedAction_lt S hS T (hd.trans hdv)
       (fun t ht => D.regular_subset (hreg t ht)) η hη hseed
@@ -1005,7 +1004,7 @@ theorem exists_open_pos_volume_eventRegularizedC1Cost_lt_of_survivor_seed
       hscalarPlus hscalarMinus (g (η 0)) (f z) hmem
     exact hcost.trans_lt (WithTop.coe_lt_coe.mpr (hact z hz))
   · let _ : (riemannianVolumeMeasure ThreeModel P.Carrier
-        (E.incoming.flow.base.metric (T - v ^ 2))).IsOpenPosMeasure :=
+        (E.incoming.flow.metric (T - v ^ 2))).IsOpenPosMeasure :=
       riemannianVolumeMeasure_isOpenPosMeasure _
     exact hopen.measure_pos _ ⟨_, ⟨η v, hηV, rfl⟩⟩
 
@@ -1034,27 +1033,27 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_eventRegularizedC1Cost_minimizingVector_of_low_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (hreg : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.regular)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧ ∀ B : ℝ, 0 ≤ B →
       (∀ t ∈ Ioo 0 d, ∀ z : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) z) →
       (∀ t ∈ Ioo d v, ∀ z : P.Carrier, -B ≤ E.incoming.flow.scalar (T - t ^ 2) z) →
       ∀ α₀ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀ → α₀ 0 = x → α₀ v = y →
       lRegularizedAction S T α₀ 0 v < μ * r ^ 2 / (2 * v) - 2 * B * v ^ 3 →
-      ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S T x ∧
-        lExp S T x Z (v ^ 2) = y ∧
+      ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S D T x ∧
+        lExp S D T x Z (v ^ 2) = y ∧
         E.eventRegularizedC1Cost G T d v (g x) (f y) =
-          (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v : WithTop ℝ) ∧
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v ≤ lRegularizedAction S T α₀ 0 v := by
+          (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v : WithTop ℝ) ∧
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v ≤ lRegularizedAction S T α₀ 0 v := by
   let : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
   obtain ⟨r, μ, hr, hμ, hall⟩ := E.exists_eventRegularizedC1Cost_minimizer_of_low_seed
     G f g hf hg hfi hgi hcross S hS T hd hdv hclock hreg htimePlus htimeMinus hbefore hafter x y gPlus gMinus
@@ -1095,16 +1094,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_eventRegularizedC1Cost_eq_of_low_survivor_minimum
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (htime : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y₀ : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ U : Set X, IsOpen U ∧ y₀ ∈ U ∧ ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧
       ∀ B : ℝ, 0 ≤ B →
@@ -1175,16 +1174,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_eventRegularizedC1Cost_minimizer_of_low_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (hreg : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.regular)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y₀ : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ U : Set X, IsOpen U ∧ y₀ ∈ U ∧ ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧
       ∀ B : ℝ, 0 ≤ B →
@@ -1204,7 +1203,7 @@ theorem exists_open_eventRegularizedC1Cost_minimizer_of_low_seed
     G f g hf hg hfi hgi hcross S hS T hd hdv hclock htime htimePlus htimeMinus
     hbefore hafter x y₀ gPlus gMinus
   obtain ⟨rl, μl, hrl, hμl, _, _, hlocal⟩ := exists_compact_ball_lRegularizedMinC1_of_action_lt
-    S hS T (a := 0) (b := v) (v := v) le_rfl hv le_rfl hreg x (S.base.metric T)
+    S hS T (a := 0) (b := v) (v := v) le_rfl hv le_rfl hreg x (S.metric T)
     (show (univ : Set X) ∈ 𝓝 x from Filter.univ_mem)
   let r := min re rl
   let μ := min μe μl
@@ -1253,16 +1252,16 @@ include hfi hgi hcross in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_open_eventRegularizedC1Cost_minimizing_vectors_of_low_seed
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v : ℝ} (hd : 0 < d) (hdv : d < v)
     (hclock : T - d ^ 2 = s)
     (hreg : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.regular)
     (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (RealTimeInterval.closedOpen s b G.lt).carrier)
     (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo 0 d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (x y₀ : X) (gPlus : Q.Metric) (gMinus : P.Metric) :
     ∃ r μ : ℝ, 0 < r ∧ 0 < μ ∧ ∀ B : ℝ, 0 ≤ B →
       (∀ t ∈ Ioo 0 d, ∀ z : Q.Carrier, -B ≤ G.flow.scalar (T - t ^ 2) z) →
@@ -1270,11 +1269,11 @@ theorem exists_open_eventRegularizedC1Cost_minimizing_vectors_of_low_seed
       ∀ α₀ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α₀ → α₀ 0 = x → α₀ v = y₀ →
       lRegularizedAction S T α₀ 0 v < μ * r ^ 2 / (2 * v) - 2 * B * v ^ 3 →
       ∃ V : Set X, IsOpen V ∧ y₀ ∈ V ∧ ∀ y ∈ V,
-        ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S T x ∧
-          lExp S T x Z (v ^ 2) = y ∧
+        ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S D T x ∧
+          lExp S D T x Z (v ^ 2) = y ∧
           E.eventRegularizedC1Cost G T d v (g x) (f y) =
-            (lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v : WithTop ℝ) ∧
-          lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v <
+            (lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v : WithTop ℝ) ∧
+          lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v <
             μ * r ^ 2 / (2 * v) - 2 * B * v ^ 3 := by
   let : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
   obtain ⟨U, hU, hyU, r, μ, hr, hμ, hminima⟩ :=
@@ -1323,12 +1322,12 @@ theorem exists_survivor_curve_action_eq_of_confined_event_competitor
     (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ g)
     (hfi : Function.Injective f)
     (hcross : ∀ x : X, E.RegularCrossing (f x) (g x))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (T : ℝ) {u d v : ℝ} (hud : u ≤ d) (hdv : d ≤ v)
-    (hbefore : ∀ r ∈ Ioo d v, S.base.metric (T - r ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - r ^ 2)) f hf)
-    (hafter : ∀ r ∈ Ioo u d, S.base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) g hg)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo u d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
     (alpha : ℝ → Q.Carrier) (beta : ℝ → P.Carrier)
     (halpha : Manifold.absolutelyContinuousOnInterval ThreeModel alpha u d)
     (hbeta : Manifold.absolutelyContinuousOnInterval ThreeModel beta d v)
@@ -1418,8 +1417,8 @@ universe uLocalMin vLocalMin
 
 private theorem lagrangian_eqOn_of_eqOn_Icc
     {Y : Type uLocalMin} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-    [IsManifold ThreeModel ∞ Y] {D' : RealTimeInterval}
-    (R : SolutionOn (I := ThreeModel) (M := Y) D') (T : ℝ)
+    [IsManifold ThreeModel ∞ Y]
+    (R : SolutionFamily (I := ThreeModel) (M := Y)) (T : ℝ)
     (eta zeta : ℝ → Y) (x y : ℝ) (hxy : x ≤ y) (heq : EqOn eta zeta (Icc x y)) :
     EqOn (lRegularizedLagrangian R T eta) (lRegularizedLagrangian R T zeta) (uIoo x y) := by
   intro t ht
@@ -1442,13 +1441,13 @@ theorem lRegularizedAction_le_of_minimal_event_competitor
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (hg : IsLocalDiffeomorph ThreeModel ThreeModel ∞ g)
     (hcross : ∀ x : X, E.RegularCrossing (f x) (g x))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (T : ℝ) {l c w d r : ℝ} (hlc : l ≤ c) (hcw : c ≤ w)
     (hwd : w ≤ d) (hdr : d ≤ r)
-    (hbefore : ∀ t ∈ Ioo w d, S.base.metric (T - t ^ 2) =
-      localPullMetric (E.incoming.flow.base.metric (T - t ^ 2)) f hf)
-    (hafter : ∀ t ∈ Ioo c w, S.base.metric (T - t ^ 2) =
-      localPullMetric (G.flow.base.metric (T - t ^ 2)) g hg)
+    (hbefore : ∀ t ∈ Ioo w d, S.metric (T - t ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - t ^ 2)) f hf)
+    (hafter : ∀ t ∈ Ioo c w, S.metric (T - t ^ 2) =
+      localPullMetric (G.flow.metric (T - t ^ 2)) g hg)
     (alpha : ℝ → Q.Carrier) (beta : ℝ → P.Carrier)
     (halpha : Manifold.absolutelyContinuousOnInterval ThreeModel alpha l w)
     (hbeta : Manifold.absolutelyContinuousOnInterval ThreeModel beta w r)

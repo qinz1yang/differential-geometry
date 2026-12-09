@@ -59,7 +59,7 @@ def TerminalConstantRankDichotomyFrontier
     (F : PointedFlowData.{0, 0, uH} (I := I) D) : Prop :=
   TerminalConstantRankParallelKernel (I := I) F →
     (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))
 
 theorem terminalConstantRankDichotomyFrontier_of_terminal_flat
     (hflat : ∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) :
@@ -67,7 +67,7 @@ theorem terminalConstantRankDichotomyFrontier_of_terminal_flat
   fun _ => Or.inl hflat
 
 theorem terminalConstantRankDichotomyFrontier_of_terminal_product
-    (hprod : Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
+    (hprod : Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
     TerminalConstantRankDichotomyFrontier (I := I) F :=
   fun _ => Or.inr hprod
 
@@ -75,15 +75,15 @@ theorem terminalConstantRankParallelKernel_branch
     (h : TerminalConstantRankParallelKernel (I := I) F) :
     ∃ q : ℕ, (q = 0 ∨ q = 1 ∨ q = 3) ∧
       (∀ x : F.M, Module.finrank ℝ
-        (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-          ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+        (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+          ⟨metricRm04 (I := I) (F.S.metric 0) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric 0) x⟩) = q) ∧
-      IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
-        (fun x => curvatureOperatorKernelAt (I := I) (F.S.base.metric 0) x
-          ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+              (I := I) (F.S.metric 0) x⟩) = q) ∧
+      IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
+        (fun x => curvatureOperatorKernelAt (I := I) (F.S.metric 0) x
+          ⟨metricRm04 (I := I) (F.S.metric 0) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric 0) x⟩) := h
+              (I := I) (F.S.metric 0) x⟩) := h
 
 theorem terminalNullPlaneSplitting_of_constantRankDichotomyFrontier
     (hfrontier : TerminalConstantRankDichotomyFrontier (I := I) F)

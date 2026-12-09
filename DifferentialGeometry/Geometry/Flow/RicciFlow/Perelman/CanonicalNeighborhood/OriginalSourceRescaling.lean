@@ -38,15 +38,15 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
           ∀ᶠ j in atTop, K ⊆ (H.maps j).source ∧
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g)
               (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-                ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) K {0} order eps) ∧
+                ((X.term (H.subseq j)).S.metric 0)) (H.maps j) K {0} order eps) ∧
             riemannianClosedBallOf
               (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-                ((X.term (H.subseq j)).S.base.metric 0))
+                ((X.term (H.subseq j)).S.metric 0))
               (H.maps j (ray.point (d i))) (R / 4) ⊆ (H.maps j) '' K ∧
             MapsTo (H.maps j) (riemannianClosedBallOf g (ray.point (d i)) (R / 8))
               (riemannianClosedBallOf
                 (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-                  ((X.term (H.subseq j)).S.base.metric 0))
+                  ((X.term (H.subseq j)).S.metric 0))
                 (H.maps j (ray.point (d i))) (R / 4)) := by
   obtain ⟨c, hc, hlower⟩ := Geometry.Neck.FiniteHorn.twoScale_lower_bound H.horn ray d hd hzero
   let R := Real.sqrt c / 4
@@ -95,7 +95,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
   refine ⟨hj.1, ⟨scaled⟩, ?_, ?_⟩
   · apply PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-        ((X.term (H.subseq j)).S.base.metric 0))
+        ((X.term (H.subseq j)).S.metric 0))
       (H.maps j) (ray.point (d i)) (L := 2) hR (by norm_num) (by linarith) hK hj.1
     intro w hw v
     have hlo := (scaled.equivalence 0 (by simp) w hw v).1
@@ -109,7 +109,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
   · intro w hw
     have hup : ∀ y ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-          ((X.term (H.subseq j)).S.base.metric 0)).inner (H.maps j y)
+          ((X.term (H.subseq j)).S.metric 0)).inner (H.maps j y)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (H.maps j) y v) ≤
           (2 : ℝ) ^ 2 * g.inner y v v := by
       intro y hy v
@@ -125,12 +125,12 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
       exact bot_le
     have hmapdist := Geometry.Comparison.crossModel_edist_le_of_metric_upper g
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-        ((X.term (H.subseq j)).S.base.metric 0))
+        ((X.term (H.subseq j)).S.metric 0))
       (H.maps j) (ray.point (d i)) (L := 2) (by norm_num)
       (rho := R / 8) (by positivity) (by linarith) hj.1 hup hp hw
     change riemannianEDistOf
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
-        ((X.term (H.subseq j)).S.base.metric 0))
+        ((X.term (H.subseq j)).S.metric 0))
       (H.maps j (ray.point (d i))) (H.maps j w) ≤ ENNReal.ofReal (R / 4)
     exact hmapdist.trans (by
       have h := mul_le_mul' (le_rfl : ENNReal.ofReal (2 : ℝ) ≤ ENNReal.ofReal 2) hw
@@ -171,17 +171,17 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
           K n ⊆ (H.maps (j i)).source ∧
           Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
             (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-              ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) (K n) {0} i
+              ((X.term (H.subseq (j i))).S.metric 0)) (H.maps (j i)) (K n) {0} i
                 (1 / ((i : ℝ) + 2))) ∧
           riemannianClosedBallOf
             (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-              ((X.term (H.subseq (j i))).S.base.metric 0))
+              ((X.term (H.subseq (j i))).S.metric 0))
             (H.maps (j i) (ray.point (d (N + n)))) (R / 4) ⊆ (H.maps (j i)) '' K n ∧
           MapsTo (H.maps (j i))
             (riemannianClosedBallOf (g n) (ray.point (d (N + n))) (R / 8))
             (riemannianClosedBallOf
               (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-                ((X.term (H.subseq (j i))).S.base.metric 0))
+                ((X.term (H.subseq (j i))).S.metric 0))
               (H.maps (j i) (ray.point (d (N + n)))) (R / 4)) := by
   classical
   obtain ⟨R, hR, hcapture⟩ := H.exists_original_source_rescaled_ball_capture
@@ -196,17 +196,17 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
     K n ⊆ (H.maps j).source ∧
     Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
       (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-        ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) (K n) {0} i
+        ((X.term (H.subseq j)).S.metric 0)) (H.maps j) (K n) {0} i
           (1 / ((i : ℝ) + 2))) ∧
     riemannianClosedBallOf
       (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-        ((X.term (H.subseq j)).S.base.metric 0))
+        ((X.term (H.subseq j)).S.metric 0))
       (H.maps j (ray.point (d (N + n)))) (R / 4) ⊆ (H.maps j) '' K n ∧
     MapsTo (H.maps j)
       (riemannianClosedBallOf (g n) (ray.point (d (N + n))) (R / 8))
       (riemannianClosedBallOf
         (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-          ((X.term (H.subseq j)).S.base.metric 0))
+          ((X.term (H.subseq j)).S.metric 0))
         (H.maps j (ray.point (d (N + n)))) (R / 4))
   have hP : ∀ i, ∀ᶠ j in atTop, P i j := by
     intro i
@@ -218,17 +218,17 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
         K n ⊆ (H.maps j).source ∧
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => g n)
           (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-            ((X.term (H.subseq j)).S.base.metric 0)) (H.maps j) (K n) {0} i
+            ((X.term (H.subseq j)).S.metric 0)) (H.maps j) (K n) {0} i
               (1 / ((i : ℝ) + 2))) ∧
         riemannianClosedBallOf
           (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-            ((X.term (H.subseq j)).S.base.metric 0))
+            ((X.term (H.subseq j)).S.metric 0))
           (H.maps j (ray.point (d (N + n)))) (R / 4) ⊆ (H.maps j) '' K n ∧
         MapsTo (H.maps j)
           (riemannianClosedBallOf (g n) (ray.point (d (N + n))) (R / 8))
           (riemannianClosedBallOf
             (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-              ((X.term (H.subseq j)).S.base.metric 0))
+              ((X.term (H.subseq j)).S.metric 0))
             (H.maps j (ray.point (d (N + n)))) (R / 4)) := by
       rw [eventually_all_finset]
       intro n hn
@@ -269,7 +269,7 @@ def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} Topolo
   obj i := { (X.term (H.subseq (j i))).atTime 0 with
     basepoint := H.maps (j i) (ray.point (d (N + i)))
     metric := scaleMetric (metricScalarAt H.metric (ray.point (d (N + i)))) (hQ i)
-      ((X.term (H.subseq (j i))).S.base.metric 0) }
+      ((X.term (H.subseq (j i))).S.metric 0) }
 
 theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     {R : ℝ} (hR : 0 < R)

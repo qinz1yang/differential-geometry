@@ -37,13 +37,13 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
       ∀ eps : ℝ, 0 < eps → eps < 1 →
         ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
           [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-          {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+          {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
           {delta kappa eta : ℝ} {x : M} {t : ℝ}
-          (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
-          IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ K0 : CanonicalWitness W.model.S eta C1 C2 W.model.basepoint 0,
+          (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
+          IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+          ∀ K0 : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta C1 C2 W.model.basepoint 0,
           (∃ whole data sec, K0.alternative = CanonicalAlternative.positive whole data sec) →
-          Nonempty (CanonicalWitness S eps (2 * C1) C x t) := by
+          Nonempty (CanonicalWitness S D eps (2 * C1) C x t) := by
   let C := max (8 * C2) (max (sourceCurvatureBound 3 C2)
     (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2))))
   have hC8 : 8 * C2 ≤ C := le_max_left _ _
@@ -88,10 +88,10 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
         rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
         ring
       _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
-  let K : CanonicalWitness W.model.S eta (2 * C1) C2 W.model.basepoint 0 :=
+  let K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eta (2 * C1) C2 W.model.basepoint 0 :=
     K0.enlargeConstants (by linarith) le_rfl
   have hKuniv : K.domain.carrier = univ := hK0univ
-  have hKouter : K.domain.carrier ⊆ riemannianBallOf (W.model.S.base.metric 0)
+  have hKouter : K.domain.carrier ⊆ riemannianBallOf (W.model.S.metric 0)
       W.model.basepoint (2 * C1) := by
     have hr : K0.radius ≤ C1 := by
       simpa only [hbase, Real.sqrt_one, div_one] using K0.radius_upper
@@ -110,10 +110,10 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
     (W.canonical_domain_subset_source K hbuffer)
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := inv_anti₀ (by positivity) hC4
-  have hsrcsec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) U.carrier := by
-    have hsecuniv : SecLower (W.model.S.base.metric 0) C2⁻¹ univ := by
+  have hsrcsec : SecLower (S.metric t) (C⁻¹ * S.scalar t x) U.carrier := by
+    have hsecuniv : SecLower (W.model.S.metric 0) C2⁻¹ univ := by
       simpa only [hbase, mul_one, hK0univ] using sec
-    have hsecK : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier := by
+    have hsecK : SecLower (W.model.S.metric 0) C2⁻¹ K.domain.carrier := by
       simpa only [hKuniv] using hsecuniv
     have hsmall' : 2 * C2 * (25 + C2) * delta ≤ 1 := by
       have hcoef : 2 * C2 * (25 + C2) ≤ 486 * C2 * (1 + 3 * C2) := by
@@ -121,7 +121,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
       exact (mul_le_mul_of_nonneg_right hcoef W.eps_pos.le).trans hsmall
     have htarget := W.sectional_lower_bound_on_canonical_domain_of_small K hd4 hbuffer
       hsecK hsmall'
-    have htarget' : SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x) U.carrier := by
+    have htarget' : SecLower (S.metric t) ((8 * C2)⁻¹ * S.scalar t x) U.carrier := by
       simpa only [U, WindowedModelWitness.canonicalDomainImage_carrier] using htarget
     have hCinv8 : C⁻¹ ≤ (8 * C2)⁻¹ := inv_anti₀ (by positivity) hC8
     exact htarget'.mono (mul_le_mul_of_nonneg_right hCinv8 W.scalar_pos.le)
@@ -129,7 +129,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
   have hv : K.alternative.requiresVolume := by
     simpa only [K, CanonicalWitness.enlarge_constants_requiresVolume] using hv0
   have hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2,
         W.model.rmNormSq s y ≤ (2 * C2) ^ 2 := by
     intro s hs y _
     have hlim := ancientKappaThree_toKLim W.model W.model_ancient (by simp [ThreeSpace])

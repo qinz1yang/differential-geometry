@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem isFiniteActionLCurve_squareRootReparametrization
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (alpha : ℝ → M) (halpha : ContMDiffOn 𝓘(ℝ, ℝ) I 1 alpha (Icc a b))
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
@@ -34,11 +34,11 @@ theorem isFiniteActionLCurve_squareRootReparametrization
   have habSq : a ^ 2 ≤ b ^ 2 := (sq_le_sq₀ ha hb).2 hab
   refine ⟨?_, ?_, (intervalIntegrable_lDensity_squareRootReparametrization_sq_iff
     S T alpha a b ha hb).mpr hLag, ?_⟩
-  · let g := S.base.metric T
+  · let g := S.metric T
     let cg : ContinuousRiemannianMetric E (TangentSpace I : M → Type _) :=
       g.toContinuousRiemannianMetric
     let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨cg.toRiemannianMetric⟩
-    let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+    let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
     let _ : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
     obtain ⟨K, hLip⟩ :=
       (halpha.locallyLipschitzOn (convex_Icc a b)).exists_lipschitzOnWith_of_compact isCompact_Icc
@@ -74,7 +74,7 @@ theorem isFiniteActionLCurve_squareRootReparametrization
       hΩ (Real.sqrt tau) hroot
 
 theorem isFiniteActionLCurve_squareRootReparametrization_of_contMDiff
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hLag : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
@@ -102,9 +102,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem isFiniteActionLCurve.exists_timeH1_chart_partition
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) (Ω : Set (M × ℝ))
     (gamma : ℝ → M) (hgamma : isFiniteActionLCurve S T Ω (a ^ 2) (b ^ 2) gamma)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -118,9 +118,9 @@ theorem isFiniteActionLCurve.exists_timeH1_chart_partition
         (Icc 0 (partitionIntervalLength t i))) ∧
       ∀ i, (u i).deriv =ᵐ[timeMeasure (partitionIntervalLength t i)]
         deriv (fun r ↦ extChartAt I (p i) (squareReparametrization gamma (t i.castSucc + r))) := by
-  have hAC : let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace;
+  have hAC : let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
       AbsolutelyContinuousOnInterval (squareReparametrization gamma) a b := by
-    let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+    let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
     exact AbsolutelyContinuousOnInterval.comp_sq ha hab hgamma.1
   have hLag : IntervalIntegrable
       (lRegularizedLagrangian S T (squareReparametrization gamma)) volume a b :=
@@ -149,7 +149,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem lSegmentValue_le_lRegularizedAction
-    (S : SolutionOn (I := I) (M := M) D) (T K : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M) (alpha : ℝ → M)
@@ -170,7 +170,7 @@ theorem lSegmentValue_le_lRegularizedAction
   rwa [lLength_squareRootReparametrization_sq S T alpha a b ha hb] at hle
 
 theorem lSegmentValue_le_lRegularizedAction_of_contMDiff
-    (S : SolutionOn (I := I) (M := M) D) (T K : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T K : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M) (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
@@ -183,7 +183,7 @@ theorem lSegmentValue_le_lRegularizedAction_of_contMDiff
     halpha.contMDiffOn hLag hΩ hxa hyb
 
 theorem lSegmentValue_le_lRegularizedCostC1_of_intervalIntegrable
-    (S : SolutionOn (I := I) (M := M) D) (T K a b : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T K a b : ℝ)
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (x y : M)
@@ -228,9 +228,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem lSegmentValue_le_lRegularizedCostC1
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -258,9 +258,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -269,7 +269,7 @@ theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     (h0a : gamma0 (a ^ 2) = x) (h0b : gamma0 (b ^ 2) = y) :
     lSegmentValue S T univ (a ^ 2) (b ^ 2) x y =
       (lRegularizedCostC1 S T a b x y : WithTop ℝ) := by
-  let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
   have hb : 0 ≤ b := ha.trans hab
   have hfin : lSegmentValue S T univ (a ^ 2) (b ^ 2) x y ≠ ⊤ :=
     ne_top_of_le_ne_top WithTop.coe_ne_top
@@ -320,9 +320,9 @@ theorem lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     exact hcost.trans_eq hlen.symm
 
 theorem lSegmentValue_eq_lRegularizedCostC1_of_contMDiffOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T K a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (hR : ∀ tau ∈ Icc (a ^ 2) (b ^ 2), ∀ z : M, -K ≤ S.scalar (T - tau) z)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -330,7 +330,7 @@ theorem lSegmentValue_eq_lRegularizedCostC1_of_contMDiffOn
     (h0a : alpha0 a = x) (h0b : alpha0 b = y) :
     lSegmentValue S T univ (a ^ 2) (b ^ 2) x y =
       (lRegularizedCostC1 S T a b x y : WithTop ℝ) := by
-  let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
   have hLag := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
     S hMet hSc T a b hab alpha0 halpha0 hreg
   exact lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve S hMet hSc T K a b ha hab hR hreg

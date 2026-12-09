@@ -54,10 +54,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private theorem comparisonMetric_time_contDiff
     {D : RealTimeInterval}
-    (T : SolutionOn (I := J) (M := N) D) (hT : IsSolutionOn T)
+    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
     (hcarrier : D.carrier = Iic (0 : ℝ)) (hregular : D.regular = Iio (0 : ℝ))
     {a b : ℝ} (hab : a < b) (hb : b ≤ 0) (x : N) :
-    ContDiffOn ℝ ∞ (fun t => metricTensorField (T.base.metric t) x) (Icc a b) := by
+    ContDiffOn ℝ ∞ (fun t => metricTensorField (T.metric t) x) (Icc a b) := by
   classical
   have hslab : Icc (a - 1) b ⊆ D.carrier := by
     rw [hcarrier]
@@ -73,53 +73,53 @@ private theorem comparisonMetric_time_contDiff
   let basis := chartBasisFamily (I := J) x hx
   have hc (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
       ContDiffOn ℝ ∞
-        (fun t => component0S (I := J) basis (metricTensorField (T.base.metric t) x) slots)
+        (fun t => component0S (I := J) basis (metricTensorField (T.metric t) x) slots)
         (Icc a b) := by
     have hm := (hgram (slots 0) (slots 1)).comp
       (contDiffOn_id.prodMk contDiffOn_const) (fun _ ht => ⟨ht, hxV⟩)
     apply hm.congr
     intro t _ht
-    change (T.base.metric t).inner x (basis (slots 0)) (basis (slots 1)) =
-      chartGramOnE (I := J) (T.base.metric t) x (slots 0) (slots 1) (extChartAt J x x)
+    change (T.metric t).inner x (basis (slots 0)) (basis (slots 1)) =
+      chartGramOnE (I := J) (T.metric t) x (slots 0) (slots 1) (extChartAt J x x)
     dsimp only [basis]
     rw [chartBasisFamily_apply, chartBasisFamily_apply]
     simp only [chartGramOnE, chartGramMatrix_apply,
       (extChartAt J x).left_inv (mem_extChartAt_source x)]
   have hsum : ContDiffOn ℝ ∞
-      (fun t => ∑ slots, component0S (I := J) basis (metricTensorField (T.base.metric t) x) slots •
+      (fun t => ∑ slots, component0S (I := J) basis (metricTensorField (T.metric t) x) slots •
         tensor0SBasis (I := J) basis 2 slots) (Icc a b) :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 theorem metricComparison_hasDerivWithinAt
     {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)
-    (T : SolutionOn (I := J) (M := N) D) (hT : IsSolutionOn T)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn S D)
+    (T : SolutionFamily (I := J) (M := N)) (hT : IsSolutionOn T D)
     (hcarrier : D.carrier = Iic (0 : ℝ)) (hregular : D.regular = Iio (0 : ℝ))
     {f : N → M} {K : Set N} {a b epsilon : ℝ} {order : ℕ}
-    (C : Geometry.Metric.Comparison.MetricComparisonOn T.base.metric S.base.metric f K (Icc a b) order epsilon)
+    (C : Geometry.Metric.Comparison.MetricComparisonOn T.metric S.metric f K (Icc a b) order epsilon)
     (hab : a < b) (hb : b ≤ 0)
     (q : ℕ) (t : ℝ) (ht : t ∈ Icc a b) (x : N) (hx : x ∈ K)
     (v : Fin 2 → TangentSpace J x) :
     HasDerivWithinAt (fun s => C.jet q s x v) (C.jet (q + 1) t x v) (Icc a b) t := by
   let w : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel (f x) := fun j => mfderiv J Topology.Manifold.ThreeSpaceModel f x (v j)
   have hsource : ContDiffOn ℝ ∞
-      (fun s => (S.base.metric s).inner (f x) (w 0) (w 1)) (Icc a b) := by
+      (fun s => (S.metric s).inner (f x) (w 0) (w 1)) (Icc a b) := by
     have hh := (tensor0SEvalCLM (I := Topology.Manifold.ThreeSpaceModel) (x := f x) w).contDiff.comp_contDiffOn
       (comparisonMetric_time_contDiff S hS hcarrier hregular hab hb (f x))
-    change ContDiffOn ℝ ∞ (fun s => metricTensorField (S.base.metric s) (f x) w)
+    change ContDiffOn ℝ ∞ (fun s => metricTensorField (S.metric s) (f x) w)
       (Icc a b) at hh
     simpa only [metricTensorField_apply] using hh
   have hlimit : ContDiffOn ℝ ∞
-      (fun s => (T.base.metric s).inner x (v 0) (v 1)) (Icc a b) := by
+      (fun s => (T.metric s).inner x (v 0) (v 1)) (Icc a b) := by
     have hh := (tensor0SEvalCLM (I := J) (x := x) v).contDiff.comp_contDiffOn
       (comparisonMetric_time_contDiff T hT hcarrier hregular hab hb x)
-    change ContDiffOn ℝ ∞ (fun s => metricTensorField (T.base.metric s) x v)
+    change ContDiffOn ℝ ∞ (fun s => metricTensorField (T.metric s) x v)
       (Icc a b) at hh
     simpa only [metricTensorField_apply] using hh
   let g (r : ℕ) (s : ℝ) : ℝ := iteratedDerivWithin r
-    (fun u => (S.base.metric u).inner (f x) (w 0) (w 1) -
-      (T.base.metric u).inner x (v 0) (v 1)) (Icc a b) s
+    (fun u => (S.metric u).inner (f x) (w 0) (w 1) -
+      (T.metric u).inner x (v 0) (v 1)) (Icc a b) s
   have hg (r : ℕ) (s : ℝ) (hs : s ∈ Icc a b) :
       HasDerivWithinAt (g r) (g (r + 1) s) (Icc a b) s := by
     have hr : (r : WithTop ℕ∞) < ∞ :=

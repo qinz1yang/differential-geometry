@@ -25,34 +25,34 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
     (hSC : SimplyConnectedSpace (P.component c).Carrier)
     (hdata : ComponentInteriorRampDeformation P a b G.lt c) :
     ∀ s ∈ Ico a b, ∀ t ∈ Ico s b,
-      0 ≤ Width.componentWidth P (G.flow.base.metric t) c hSC ∧
-      Width.componentWidth P (G.flow.base.metric t) c hSC ≤
-        componentAffine P G.flow.base c s t
-          (Width.componentWidth P (G.flow.base.metric s) c hSC) ∧
-      componentFactor P G.flow.base c s t *
-          Width.componentWidth P (G.flow.base.metric t) c hSC ≤
-        Width.componentWidth P (G.flow.base.metric s) c hSC -
-          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
+      0 ≤ Width.componentWidth P (G.flow.metric t) c hSC ∧
+      Width.componentWidth P (G.flow.metric t) c hSC ≤
+        componentAffine P G.flow c s t
+          (Width.componentWidth P (G.flow.metric s) c hSC) ∧
+      componentFactor P G.flow c s t *
+          Width.componentWidth P (G.flow.metric t) c hSC ≤
+        Width.componentWidth P (G.flow.metric s) c hSC -
+          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow c s r := by
   let := P.component_connected c
   let := hSC
   obtain ⟨F, _hF, hmetric, hscalar, hbackground⟩ := incoming_component_solution G c
   have hrho (r : ℝ) (hr : r ∈ Ico a b) :
-      halfScalarMinimum F.base r = componentHalfScalar P G.flow.base c r := by
-    change sInf (range (F.base.scalar r)) / 2 =
-      sInf (range (fun x : (P.component c).Carrier => G.flow.base.scalar r x.1)) / 2
-    rw [show F.base.scalar r =
-      (fun x : (P.component c).Carrier => G.flow.base.scalar r x.1) from
+      halfScalarMinimum F r = componentHalfScalar P G.flow c r := by
+    change sInf (range (F.scalar r)) / 2 =
+      sInf (range (fun x : (P.component c).Carrier => G.flow.scalar r x.1)) / 2
+    rw [show F.scalar r =
+      (fun x : (P.component c).Carrier => G.flow.scalar r x.1) from
         funext (hscalar r hr)]
   have hwidth (r : ℝ) (hr : r ∈ Ico a b) :
-      Width.classWidth (F.base.metric r)
+      Width.classWidth (F.metric r)
           (Topology.positiveFreeContractibleClass (P.component c).orientation) =
-        Width.componentWidth P (G.flow.base.metric r) c hSC := by
+        Width.componentWidth P (G.flow.metric r) c hSC := by
     rw [hmetric r hr]
     rfl
   have hfactor {s t : ℝ} (hs : s ∈ Ico a b) (ht : t ∈ Ico s b) :
-      areaIntegratingFactor F.base s t = componentFactor P G.flow.base c s t := by
-    have hexp : areaIntegratingFactor F.base s t =
-        Real.exp (∫ r in s..t, halfScalarMinimum F.base r) := by
+      areaIntegratingFactor F s t = componentFactor P G.flow c s t := by
+    have hexp : areaIntegratingFactor F s t =
+        Real.exp (∫ r in s..t, halfScalarMinimum F r) := by
       unfold areaIntegratingFactor halfScalarMinimum
       rw [intervalIntegral.integral_div]
       congr 1
@@ -65,10 +65,10 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
     rw [uIcc_of_le ht.1] at hr
     exact hrho r ⟨hs.1.trans hr.1, hr.2.trans_lt ht.2⟩
   have hinterior {s t : ℝ} (hs : s ∈ Ioo a b) (ht : t ∈ Ioo s b) :
-      componentFactor P G.flow.base c s t *
-          Width.componentWidth P (G.flow.base.metric t) c hSC ≤
-        Width.componentWidth P (G.flow.base.metric s) c hSC -
-          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
+      componentFactor P G.flow c s t *
+          Width.componentWidth P (G.flow.metric t) c hSC ≤
+        Width.componentWidth P (G.flow.metric s) c hSC -
+          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow c s r := by
     obtain ⟨B, hB⟩ := hbackground s hs t ht
     have hess : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass
         (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
@@ -84,8 +84,8 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
     have hs' : s ∈ Ico a b := ⟨hs.1.le, hs.2⟩
     have ht' : t ∈ Ico a b := ⟨hs.1.le.trans ht.1.le, ht.2⟩
     rw [hwidth s hs', hwidth t ht', hfactor hs' ⟨ht.1.le, ht.2⟩] at h
-    have hJ : (∫ r in s..t, areaIntegratingFactor F.base s r) =
-        ∫ r in s..t, componentFactor P G.flow.base c s r := by
+    have hJ : (∫ r in s..t, areaIntegratingFactor F s r) =
+        ∫ r in s..t, componentFactor P G.flow c s r := by
       apply intervalIntegral.integral_congr
       intro r hr
       rw [uIcc_of_le ht.1.le] at hr
@@ -93,11 +93,11 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
     rwa [hJ] at h
   obtain ⟨hrho_cont, hwidth_cont⟩ := incoming_component_continuity G c hSC
   intro s hs t ht
-  have hnonneg := Width.componentWidth_nonneg P (G.flow.base.metric t) c hSC
-  have hbound : componentFactor P G.flow.base c s t *
-          Width.componentWidth P (G.flow.base.metric t) c hSC ≤
-        Width.componentWidth P (G.flow.base.metric s) c hSC -
-          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
+  have hnonneg := Width.componentWidth_nonneg P (G.flow.metric t) c hSC
+  have hbound : componentFactor P G.flow c s t *
+          Width.componentWidth P (G.flow.metric t) c hSC ≤
+        Width.componentWidth P (G.flow.metric s) c hSC -
+          2 * Real.pi * ∫ r in s..t, componentFactor P G.flow c s r := by
     rcases eq_or_lt_of_le ht.1 with rfl | hst
     · simp only [componentFactor, intervalIntegral.integral_same, Real.exp_zero,
         one_mul, mul_zero, sub_zero, le_refl]
@@ -116,13 +116,13 @@ theorem incoming_component_incrementBound_of_rampFamilyDeformation (G : P.Incomi
     (hdata : ComponentInteriorRampDeformation P a b G.lt c) :
     ∀ t ∈ Ico a b, ∀ epsilon > 0, ∃ delta > 0,
       ∀ h ∈ Ioo (0 : ℝ) delta, t + h < b →
-        (Width.componentWidth P (G.flow.base.metric (t + h)) c hSC -
-          Width.componentWidth P (G.flow.base.metric t) c hSC) / h ≤
-          -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-            Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon := by
+        (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+          Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+          -2 * Real.pi - componentHalfScalar P G.flow c t *
+            Width.componentWidth P (G.flow.metric t) c hSC + epsilon := by
   obtain ⟨hrho, _hw⟩ := incoming_component_continuity G c hSC
   have hcmp := incoming_component_integrated_width_of_rampFamilyDeformation G c hSC hdata
-  have hself (s z : ℝ) : componentAffine P G.flow.base c s s z = z := by
+  have hself (s z : ℝ) : componentAffine P G.flow c s s z = z := by
     simp only [componentAffine, componentFactor, intervalIntegral.integral_same,
       Real.exp_zero, inv_one, one_mul, mul_zero, sub_zero]
   intro t ht epsilon hepsilon
@@ -131,19 +131,19 @@ theorem incoming_component_incrementBound_of_rampFamilyDeformation (G : P.Incomi
   have hvb : v < b := by dsimp [v]; linarith [ht.2]
   have hsub : Icc t v ⊆ Ico a b :=
     fun r hr => ⟨ht.1.trans hr.1, hr.2.trans_lt hvb⟩
-  let f : ℝ → ℝ := fun r => componentAffine P G.flow.base c t r
-    (Width.componentWidth P (G.flow.base.metric t) c hSC)
+  let f : ℝ → ℝ := fun r => componentAffine P G.flow c t r
+    (Width.componentWidth P (G.flow.metric t) c hSC)
   have hd : HasDerivWithinAt f
-      (-2 * Real.pi - componentHalfScalar P G.flow.base c t *
-        Width.componentWidth P (G.flow.base.metric t) c hSC) (Icc t v) t := by
-    simpa only [hself] using componentAffine_hasDerivWithinAt G.flow.base c
+      (-2 * Real.pi - componentHalfScalar P G.flow c t *
+        Width.componentWidth P (G.flow.metric t) c hSC) (Icc t v) t := by
+    simpa only [hself] using componentAffine_hasDerivWithinAt G.flow c
       (hrho.mono hsub) ⟨le_rfl, htv.le⟩ ⟨le_rfl, htv.le⟩
-      (Width.componentWidth P (G.flow.base.metric t) c hSC)
+      (Width.componentWidth P (G.flow.metric t) c hSC)
   have hevent := hd.limsup_slope_le (by linarith :
-    -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-      Width.componentWidth P (G.flow.base.metric t) c hSC <
-    -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-      Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon)
+    -2 * Real.pi - componentHalfScalar P G.flow c t *
+      Width.componentWidth P (G.flow.metric t) c hSC <
+    -2 * Real.pi - componentHalfScalar P G.flow c t *
+      Width.componentWidth P (G.flow.metric t) c hSC + epsilon)
   obtain ⟨delta, hdelta, hclose⟩ := Metric.mem_nhdsWithin_iff.mp hevent
   refine ⟨min delta (v - t), lt_min hdelta (sub_pos.mpr htv), ?_⟩
   intro h hh htb
@@ -159,17 +159,17 @@ theorem incoming_component_incrementBound_of_rampFamilyDeformation (G : P.Incomi
     simp only [mem_singleton_iff]
     linarith [hh.1]
   have hslope : (f (t + h) - f t) / h <
-      -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-        Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon := by
+      -2 * Real.pi - componentHalfScalar P G.flow c t *
+        Width.componentWidth P (G.flow.metric t) c hSC + epsilon := by
     have hc := hclose ⟨hball, hwindow⟩
     change slope f t (t + h) < _ at hc
     simpa only [slope, vsub_eq_sub, add_sub_cancel_left, smul_eq_mul,
       div_eq_mul_inv, mul_comm] using hc
   have hup := (hcmp t ht (t + h) ⟨by linarith [hh.1], htb⟩).2.1
-  have heq : f t = Width.componentWidth P (G.flow.base.metric t) c hSC := hself _ _
+  have heq : f t = Width.componentWidth P (G.flow.metric t) c hSC := hself _ _
   calc
-    (Width.componentWidth P (G.flow.base.metric (t + h)) c hSC -
-        Width.componentWidth P (G.flow.base.metric t) c hSC) / h ≤
+    (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+        Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
         (f (t + h) - f t) / h := by
       rw [heq]
       exact div_le_div_of_nonneg_right (sub_le_sub_right hup _) hh.1.le
@@ -177,7 +177,7 @@ theorem incoming_component_incrementBound_of_rampFamilyDeformation (G : P.Incomi
 
 private def closedSlabIncoming (G : P.ClosedSlab a b) : P.IncomingSlab a b where
   lt := G.lt
-  flow := G.flow.timeRestrict (RealTimeInterval.closedOpen a b G.lt)
+  flow := G.flow
   equation := isSolutionOn_timeRestrict G.equation
     (fun _ ht => ⟨ht.1, ht.2.le⟩) (fun _ ht => ht)
   smoothUpTo := by
@@ -194,10 +194,10 @@ theorem closed_component_incrementBound_of_rampFamilyDeformation (G : P.ClosedSl
     (hdata : ComponentInteriorRampDeformation P a b G.lt c) :
     ∀ t ∈ Ico a b, ∀ epsilon > 0, ∃ delta > 0,
       ∀ h ∈ Ioo (0 : ℝ) delta, t + h ≤ b →
-        (Width.componentWidth P (G.flow.base.metric (t + h)) c hSC -
-          Width.componentWidth P (G.flow.base.metric t) c hSC) / h ≤
-          -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-            Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon := by
+        (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+          Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+          -2 * Real.pi - componentHalfScalar P G.flow c t *
+            Width.componentWidth P (G.flow.metric t) c hSC + epsilon := by
   have hincoming :=
     incoming_component_incrementBound_of_rampFamilyDeformation (closedSlabIncoming G) c hSC hdata
   intro t ht epsilon hepsilon

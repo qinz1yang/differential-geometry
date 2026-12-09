@@ -208,16 +208,16 @@ omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (rm04Dt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (rmNormLap roughLapInner nablaRmNormSq : Real -> M -> Real)
     (h_raw : Rm04NormRawDerivativeEquationOn
-      (I := I) S Rm04 gInv frame rm04Dt)
+      (I := I) S D Rm04 gInv frame rm04Dt)
     (h_simplify : Rm04NormDerivativeSimplifiesInFrame
-      (I := I) S Rm04 gInv frame rm04Dt roughLapInner
+      (I := I) S D Rm04 gInv frame rm04Dt roughLapInner
       (rmReactionInFrame (I := I) Rm04 gInv frame))
     (h_lap : Rm04NormLaplacianComponentsOn
       rmNormLap roughLapInner nablaRmNormSq) :

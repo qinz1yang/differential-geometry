@@ -37,15 +37,15 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem gallim_w_lt
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
@@ -55,21 +55,21 @@ theorem gallim_w_lt
       (fun s x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
       (fun s x =>
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i r => ulim r i) s x))
     (hreg : ∀ s ∈ Set.Icc (0 : Real) tau,
       (T : Real) - s ∈ D.regular)
     {a : Real} (ha : 0 < a)
     (hpos : ∀ q ∈ Set.Icc (0 : Real) tau, ∀ x : M,
       0 < scalarSpecSum (I := I) (M := M)
-        (S.family.metric (T : Real)) (fun i s => ulim s i) q x) :
+        (S.metric (T : Real)) (fun i s => ulim s i) q x) :
     ∀ q ∈ Set.Ico (0 : Real) tau,
       (let n := Module.finrank Real E
        let G := reverseFamily (I := I) (M := M)
          (flowG (I := I) S) (T : Real)
        let u : Real → M → Real := fun s x =>
          scalarSpecSum (I := I) (M := M)
-           (S.family.metric (T : Real)) (fun i r => ulim r i) s x
+           (S.metric (T : Real)) (fun i r => ulim r i) s x
        let f : Real → M → Real := fun s =>
          perelmanPotential n (a + s) (u s)
        let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -84,7 +84,7 @@ theorem gallim_w_lt
          (flowG (I := I) S) (T : Real)
        let u : Real → M → Real := fun s x =>
          scalarSpecSum (I := I) (M := M)
-           (S.family.metric (T : Real)) (fun i r => ulim r i) s x
+           (S.metric (T : Real)) (fun i r => ulim r i) s x
        let f : Real → M → Real := fun s =>
          perelmanPotential n (a + s) (u s)
        let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -99,7 +99,7 @@ theorem gallim_w_lt
   let G := reverseFamily (I := I) (M := M)
     (flowG (I := I) S) (T : Real)
   let u : Real → M → Real := fun s x =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun i r => ulim r i) s x
   let f : Real → M → Real := fun s => perelmanPotential n (a + s) (u s)
   let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -169,8 +169,8 @@ theorem gallim_w_lt
       n (fun r : Real => r) RShift QShift fShift
   have hWShift (q : Real) : WShift (a + q) = W q := by
     have hmetric : GShift.metric (a + q) = G.metric q := by
-      change S.family.metric ((T : Real) + a - (a + q)) =
-        S.family.metric ((T : Real) - q)
+      change S.metric ((T : Real) + a - (a + q)) =
+        S.metric ((T : Real) - q)
       rw [show (T : Real) + a - (a + q) = (T : Real) - q by ring]
     have huq : uShift (a + q) = u q := by
       funext x

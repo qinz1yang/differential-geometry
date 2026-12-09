@@ -272,7 +272,7 @@ end
 section
 
 open Set
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -294,15 +294,15 @@ theorem isPoincareStandard_component_of_capCore_frontier
     (C.image_capCore_union_cap_eq_componentSet cap hK b hfront x hx)
 
 theorem exists_isPoincareStandard_component_of_spatialNeck_center_close
-    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M.Carrier) J}
-    {eps epsc t : ℝ} {x p : M.Carrier} {U : Set M.Carrier} (cap : LocalCap S epsc x t U)
+    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M.Carrier)}
+    {eps epsc t : ℝ} {x p : M.Carrier} {U : Set M.Carrier} (cap : LocalCap S J epsc x t U)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : T.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : T.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       T.tube a q = nk.map (q.1, q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : T.Index, j ≠ a → ∃ z ∈ T.removedBand j, z ∉ interior cap.core.carrier) :
     ∃ (side : Bool) (K : Set M.Carrier), Nonempty (Geometry.Neck.CapCore K) ∧
@@ -343,7 +343,7 @@ section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold
@@ -377,9 +377,9 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier
 
 theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scalar_gap
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
     {eps C1 C2 t : ℝ} {x : P.Carrier}
-    (W : CanonicalWitness S eps C1 C2 x t)
+    (W : CanonicalWitness S J eps C1 C2 x t)
     {K : Set P.Carrier} (cap : Geometry.Neck.CapCore K) (hKU : K ⊆ W.domain.carrier)
     (hcore : K ⊆ E.trace.tubes.core) (b : E.trace.tubes.Boundary)
     (hfront : frontier K = range (E.trace.tubes.boundarySphere b))
@@ -409,17 +409,17 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
 
 theorem exists_isPoincareStandard_discardedComponent_of_spatialNeck_center_close
     (hc : SmoothCutCapCompletion E)
-    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) J}
+    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier)}
     {eps epsc C1 C2 t : ℝ} {x p : P.Carrier}
-    (W : CanonicalWitness S epsc C1 C2 x t)
-    (cap : LocalCap S epsc x t W.domain.carrier)
+    (W : CanonicalWitness S J epsc C1 C2 x t)
+    (cap : LocalCap S J epsc x t W.domain.carrier)
     (hdepth : ∀ y ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y)
-    (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : E.trace.tubes.Index)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y)
+    (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : E.trace.tubes.Index)
     (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
       E.trace.tubes.tube a q = nk.map (q.1, q.2.val))
-    (hclose : riemannianEDistOf (S.base.metric t) x p +
-      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) <
+    (hclose : riemannianEDistOf (S.metric t) x p +
+      ENNReal.ofReal (7 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.metric t) p)) <
         ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)))
     (hanchor : ∀ j : E.trace.tubes.Index, j ≠ a →
       ∃ z ∈ E.trace.tubes.removedBand j, z ∉ interior cap.core.carrier)
@@ -512,14 +512,14 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
     {eps η : ℝ} (hsmall : eps < 1 / 11) (heps : ∀ j, R.delta j ≤ eps) (hη : 0 < η) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (epsc C1 C2 : ℝ) (x : (H.stage i.castSucc).Carrier),
-        ∀ (W : CanonicalWitness (H.event i).incoming.flow epsc C1 C2 x t)
-          (cap : LocalCap (H.event i).incoming.flow epsc x t W.domain.carrier),
+        ∀ (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc C1 C2 x t)
+          (cap : LocalCap (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) epsc x t W.domain.carrier),
           (∀ y ∈ cap.tube, 10000 / Real.sqrt ((H.event i).incoming.flow.scalar t x) ≤
-            Geometry.Metric.metricDistance ((H.event i).incoming.flow.base.metric t) x y) →
+            Geometry.Metric.metricDistance ((H.event i).incoming.flow.metric t) x y) →
           ∀ j : (H.event i).transition.trace.tubes.Index,
-            riemannianEDistOf ((H.event i).incoming.flow.base.metric t) x (R.neck j).center.val +
+            riemannianEDistOf ((H.event i).incoming.flow.metric t) x (R.neck j).center.val +
               ENNReal.ofReal (7 * Real.sqrt (1 + eps) /
-                Real.sqrt (metricScalarAt ((H.event i).incoming.flow.base.metric t) (R.neck j).center.val)) <
+                Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t) (R.neck j).center.val)) <
               ENNReal.ofReal (10000 / Real.sqrt ((H.event i).incoming.flow.scalar t x)) →
             C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
               (H.event i).incoming.flow.scalar t x →

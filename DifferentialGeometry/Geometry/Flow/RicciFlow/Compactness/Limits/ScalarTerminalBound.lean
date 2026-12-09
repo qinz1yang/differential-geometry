@@ -21,16 +21,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 theorem metricScalarAt_le_max_terminal_of_deriv_nonneg_above
-    {D : ℕ → RealTimeInterval} (S : ∀ n, SolutionOn (I := I) (M := M) (D n))
+    {D : ℕ → RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
     (g r gRef rRef : SmoothRiemannianMetric I M) (x : M) {a b t q0 : ℝ}
     (ht : t ∈ Icc a b) (q : ℕ → ℝ)
-    (hS : ∀ᶠ n in atTop, IsSolutionOn (S n))
+    (hS : ∀ᶠ n in atTop, IsSolutionOn (S n) (D n))
     (hslab : ∀ᶠ n in atTop, Icc a b ⊆ (D n).carrier)
     (hq : ∀ᶠ n in atTop, q n ≤ q0)
     (hderiv : ∀ᶠ n in atTop, ∀ s ∈ Ioo a b, q n < (S n).scalar s x →
       0 ≤ deriv (fun u => (S n).scalar u x) s)
-    (hconv : MetricCPConvergenceOn {x} 2 (fun n => (S n).base.metric t) g gRef)
-    (hterminal : MetricCPConvergenceOn {x} 2 (fun n => (S n).base.metric b) r rRef) :
+    (hconv : MetricCPConvergenceOn {x} 2 (fun n => (S n).metric t) g gRef)
+    (hterminal : MetricCPConvergenceOn {x} 2 (fun n => (S n).metric b) r rRef) :
     metricScalarAt g x ≤ max q0 (metricScalarAt r x) := by
   have hleft :=
     (hconv.tendstoUniformlyOn_metricScalarAt isCompact_singleton).tendsto_at (mem_singleton x)
@@ -52,7 +52,7 @@ theorem metricScalarAt_le_max_terminal_of_deriv_nonneg_above
       exact ⟨(hn.scalarTime hs (Ioo_subset_Icc_self.trans hslabn) x).differentiableAt
         (Ioo_mem_nhds hs.1 hs.2), hderivn s hs hhigh⟩)
     ht
-    (by simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hleft)
-    (by simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hright)
+    (by simpa only [SolutionFamily.scalar] using hleft)
+    (by simpa only [SolutionFamily.scalar] using hright)
 
 end DifferentialGeometry.RicciFlow

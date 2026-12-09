@@ -55,12 +55,12 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
 private theorem strongNeck_rmNormSq_map_le_CXSP
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
-    {eps t : ℝ} {x : M} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
+    {eps t : ℝ} {x : M} (nk : StrongNeck S D eps x t)
     {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) {y : Cylinder}
     (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-    normSq0S (S.base.metric (t + s / S.scalar t x)) (nk.map y) 4
-        (metricRm04At (S.base.metric (t + s / S.scalar t x)) (nk.map y)) ≤
+    normSq0S (S.metric (t + s / S.scalar t x)) (nk.map y) 4
+        (metricRm04At (S.metric (t + s / S.scalar t x)) (nk.map y)) ≤
       (1200 * S.scalar t x) ^ 2 := by
   let O : TopologicalSpace.Opens Cylinder :=
     ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
@@ -69,7 +69,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
   let Phi : O ≃ₘ⟮Geometry.Neck.CylinderModel, Manifold.ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map nk.domain
   let Q := S.scalar t x
   let G := scaleMetric Q nk.Q_pos
-    (Diffeomorph.pullbackMetricCross ((S.base.metric (t + s / Q)).restrictOpen V) Phi)
+    (Diffeomorph.pullbackMetricCross ((S.metric (t + s / Q)).restrictOpen V) Phi)
   let z : O := ⟨y, hy⟩
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen Geometry.Neck.CylinderModel O.isOpen)
@@ -80,7 +80,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     simp only [G, Perelman.CanonicalNeighborhood.rescaledMetric,
       parabolicTime, scaleMetric_inner,
       Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
-    change Q * (S.base.metric (t + s / Q)).inner (nk.map w.val)
+    change Q * (S.metric (t + s / Q)).inner (nk.map w.val)
       (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v)
       (mfderiv Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) w v') = _
     rw [PartialDiffeomorph.mfderiv_toOpensDiffeo,
@@ -117,19 +117,19 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
   dsimp only [G] at hbound
   simp only [Geometry.Neck.rmNormSq_scaleMetric, riemannNormSq_cross,
     Geometry.Neck.rmNormSq_restrictOpen] at hbound
-  change Real.sqrt (Q⁻¹ ^ 2 * normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
-    (metricRm04At (S.base.metric (t + s / Q)) (nk.map y))) ≤ 1200 at hbound
+  change Real.sqrt (Q⁻¹ ^ 2 * normSq0S (S.metric (t + s / Q)) (nk.map y) 4
+    (metricRm04At (S.metric (t + s / Q)) (nk.map y))) ≤ 1200 at hbound
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_nonneg.mpr nk.Q_pos.le),
     inv_mul_le_iff₀ nk.Q_pos] at hbound
-  have hn := normSq0S_nonneg (S.base.metric (t + s / Q)) (nk.map y) 4
-    (metricRm04At (S.base.metric (t + s / Q)) (nk.map y))
+  have hn := normSq0S_nonneg (S.metric (t + s / Q)) (nk.map y) 4
+    (metricRm04At (S.metric (t + s / Q)) (nk.map y))
   have hsqrt := Real.sq_sqrt hn
   have hnonneg := Real.sqrt_nonneg
-    (normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
-      (metricRm04At (S.base.metric (t + s / Q)) (nk.map y)))
+    (normSq0S (S.metric (t + s / Q)) (nk.map y) 4
+      (metricRm04At (S.metric (t + s / Q)) (nk.map y)))
   calc
-    _ = (Real.sqrt (normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
-        (metricRm04At (S.base.metric (t + s / Q)) (nk.map y)))) ^ 2 := hsqrt.symm
+    _ = (Real.sqrt (normSq0S (S.metric (t + s / Q)) (nk.map y) 4
+        (metricRm04At (S.metric (t + s / Q)) (nk.map y)))) ^ 2 := hsqrt.symm
     _ ≤ _ := by simpa only [pow_two, mul_comm] using mul_self_le_mul_self hnonneg hbound
 
 private theorem spatialNeck_metric_cast_map_CXSP
@@ -146,19 +146,18 @@ theorem native_strong_branch_traced
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) (hyU : y ∈ U)
     (a : Icc (0 : ℝ) H.horizon)
     (E : RegularOpenBackwardTrace H (H.activeStage a) U)
-    (S : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closed
-        (H.horizon - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) y)⁻¹)
-        H.horizon (sub_le_self _ (inv_nonneg.mpr hQ.le))))
+    (S : SolutionFamily (I := ThreeModel) (M := U))
     (ha : (a : ℝ) = H.horizon -
       (metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) y)⁻¹)
     (hwindow : ∀ v : Icc (0 : ℝ) H.horizon, ∀ hav : a ≤ v,
-      S.base.metric v = localPullMetric (H.stageMetric (H.activeStage v) v)
+      S.metric v = localPullMetric (H.stageMetric (H.activeStage v) v)
         (E.atStage (H.activeStage v) (H.activeStage_mono hav) (Fin.le_last _))
         (E.atStage_isLocalDiffeomorph _ _ _))
-    (htop : S.base.metric H.horizon =
+    (htop : S.metric H.horizon =
       (H.stageMetric (Fin.last H.eventCount) H.horizon).restrictOpen U)
-    (nk : StrongNeck S eps ⟨y, hyU⟩ H.horizon) :
+    (nk : StrongNeck S (RealTimeInterval.closed
+        (H.horizon - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) y)⁻¹)
+        H.horizon (sub_le_self _ (inv_nonneg.mpr hQ.le))) eps ⟨y, hyU⟩ H.horizon) :
     ∀ yt : (H.stageAt ⟨H.horizon, H.horizon_nonneg, le_rfl⟩).Carrier, HEq yt y →
       H.isTracedRegion ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ yt
         (1 / (2 * Real.sqrt
@@ -168,7 +167,7 @@ theorem native_strong_branch_traced
   let g := H.stageMetric (Fin.last H.eventCount) H.horizon
   let Q := metricScalarAt g y
   have hscalar : S.scalar H.horizon ⟨y, hyU⟩ = Q := by
-    change metricScalarAt (S.base.metric H.horizon) ⟨y, hyU⟩ = Q
+    change metricScalarAt (S.metric H.horizon) ⟨y, hyU⟩ = Q
     rw [htop, metricScalarAt_restrictOpen]
   let ns : Geometry.Neck.SpatialNeck (g.restrictOpen U) eps ⟨y, hyU⟩ := htop ▸ nk.toSpatialNeck
   have hnsmap (z : Cylinder) : ns.ofRestrictOpen.map z = (nk.map z).val := by

@@ -552,10 +552,10 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
       |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
       ∀ v : TangentSpace ThreeModel x,
-        ((G n).flow.base.metric t').inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric (t₀ n)).inner x v v ∧
-        ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric t').inner x v v) ∧
+        ((G n).flow.metric t').inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
+        ((G n).flow.metric (t₀ n)).inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric t').inner x v v) ∧
     ∀ i b, ((records n i).static b).neck.scale * η n ≤ 1 / ((n : ℝ) + 2))
   (hbad : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n ∧ t₀ n ≤ t n ∧
     t n < t₀ n + η n ∧ qcan n < (G n).flow.scalar (t n) (y n) ∧
@@ -662,10 +662,9 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     refine ⟨hi', fun s hs => ?_⟩
     rw [hGlres k s hs]
     exact hb s hs
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
-          (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
+          (neg_nonpos.mpr (hτs0 k).le)) := fun k => (hblock k).mono fun _ hn => hn.2.1
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | t₀ (σ m) ≤ (τ (σ m) : ℝ) + s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m))} ∪
       {s | ∃ i, (τ (σ m) : ℝ) + s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) =

@@ -22,12 +22,12 @@ theorem pullback_smoothUpTo
     (G : Q.IncomingSlab a s)
     (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) :
     P.MetricSmoothUpTo
-      (fun t => Diffeomorph.pullbackMetricCross (G.flow.base.metric t) φ) (Ico a s) := by
+      (fun t => Diffeomorph.pullbackMetricCross (G.flow.metric t) φ) (Ico a s) := by
   let h : ℝ → SmoothRiemannianMetric ThreeModel P.Carrier :=
-    fun t => Diffeomorph.pullbackMetricCross (G.flow.base.metric t) φ
+    fun t => Diffeomorph.pullbackMetricCross (G.flow.metric t) φ
   have hj : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × Q.Carrier => (⟨q.2, (G.flow.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × Q.Carrier => (⟨q.2, (G.flow.metric q.1).inner q.2⟩ :
         TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (Ico a s ×ˢ (Set.univ : Set Q.Carrier)) := G.smoothUpTo.jointContMDiffOn
@@ -39,9 +39,9 @@ theorem pullback_smoothUpTo
           (TangentSpace ThreeModel) x₀).baseSet) := by
     intro x₀ i j
     exact chartGramMatrix_joint_contMDiffOn_of_pullback
-      G.flow.base.metric (Ico a s) hj h (fun x => φ x) φ.contMDiff
+      G.flow.metric (Ico a s) hj h (fun x => φ x) φ.contMDiff
       (fun t _ x v w => Diffeomorph.pullbackMetricCross_inner
-        (G.flow.base.metric t) φ x v w) x₀ i j
+        (G.flow.metric t) φ x v w) x₀ i j
   have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on h (Ico a s) hgram
   intro p t ht
   obtain ⟨b, htb, hbs⟩ := exists_between ht.2
@@ -72,7 +72,7 @@ def IncomingSlab.pullback
 theorem IncomingSlab.pullback_metric
     (G : Q.IncomingSlab a s)
     (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier) (t : ℝ) :
-    (G.pullback φ).flow.base.metric t =
-      Diffeomorph.pullbackMetricCross (G.flow.base.metric t) φ := rfl
+    (G.pullback φ).flow.metric t =
+      Diffeomorph.pullbackMetricCross (G.flow.metric t) φ := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

@@ -58,14 +58,14 @@ private theorem exists_pos_le_ancient_reducedVolume
   refine ⟨kappa * r ^ Module.finrank ℝ E * c, by positivity [hF.kappa_pos], ?_⟩
   intro p tau htau
   obtain ⟨q, hq⟩ := exists_redLength_le_half_finrank_of_ancient F hF p htau
-  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
   let B : Set F.M := {y | riemannianEDistOf g q y < ENNReal.ofReal r}
   let mu := riemannianVolumeMeasure (I := I) (M := F.M) g
   have hB : MeasurableSet B :=
     (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g q)
       continuous_const).measurableSet
   have hvol : ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤ mu B := by
-    apply volume_lower_bound_of_rescaled_distance_le F hF p q q htau (D := 0) le_rfl hq
+    apply volume_lower_bound_of_rescaled_distance_le F hF p q q htau le_rfl hq
     · simp only [riemannianEDistOf_self, ENNReal.ofReal_zero, le_refl]
     · exact hr
     · exact hr1
@@ -134,11 +134,10 @@ local instance reductionSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private theorem ancientReducedVolume_rmNormSq_eq_zero_of_finrank_le_one
     (hE : Module.finrank ℝ E ≤ 1) (t : ℝ) (x : F.M) :
     F.rmNormSq t x = 0 := by
-  have hzero : F.S.base.rm04 t x = 0 := by
+  have hzero : F.S.rm04 t x = 0 := by
     simpa only [SolutionFamily.rm04, metricRm04_apply] using
-      metricRm04At_eq_zero_of_finrank_le_one (I := I) (M := F.M) (F.S.base.metric t) hE x
+      metricRm04At_eq_zero_of_finrank_le_one (I := I) (M := F.M) (F.S.metric t) hE x
   rw [PointedFlowData.rmNormSq, hzero]
-  simp only [SolutionOn.family_metric]
   simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
     Tensor0SBundle.MetricFiberData.inner]
 
@@ -283,7 +282,7 @@ private theorem ancient_reducedVolume_le_one_of_regular_base
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := neZero_finrank_of_isAncientKappaSolution F hF
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric T) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric T) :=
     ⟨hF.complete T hT.le⟩
   apply Perelman.redVolume_le_one_of_rm F.S F.isSolution T hcomplete p
     (fun sigma _ hreg => ancientKappa_regularSlabBound_finrank F hF (T - sigma) T hreg) htau

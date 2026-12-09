@@ -47,24 +47,24 @@ omit [I.Boundaryless] in
 private theorem curvature_controlled_point_scalar_le
     (hdim : Module.finrank ℝ E = 3) {r : ℝ} (hr : 0 < r) (x : F.M)
     (hcontrol : r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) : F.S.scalar 0 x ≤ 9 / r ^ 2 := by
-  have hcontrol' : r ^ 4 * Tensor0SBundle.normSq0S (I := I) (F.S.family.metric 0) x 4
-      (metricRm04At (I := I) (F.S.family.metric 0) x) ≤ 1 := by
+  have hcontrol' : r ^ 4 * Tensor0SBundle.normSq0S (I := I) (F.S.metric 0) x 4
+      (metricRm04At (I := I) (F.S.metric 0) x) ≤ 1 := by
     simpa only [PointedFlowData.rmNormSq, SolutionFamily.rm04,
-      SolutionOn.family_metric, metricRm04_apply] using hcontrol
-  have hscalar := scalar_abs_le_div_sq_of_rm_bound (I := I) (F.S.family.metric 0) x
+      SolutionFamily.family_metric, metricRm04_apply] using hcontrol
+  have hscalar := scalar_abs_le_div_sq_of_rm_bound (I := I) (F.S.metric 0) x
     (ne_of_gt hr) hcontrol'
   have hdim' : (Module.finrank ℝ E : ℝ) = 3 := by exact_mod_cast hdim
   rw [hdim'] at hscalar
   norm_num at hscalar
-  simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family_metric] using
-    (le_abs_self (metricScalarAt (I := I) (F.S.family.metric 0) x)).trans hscalar
+  simpa only [SolutionFamily.scalar, SolutionFamily.family_metric] using
+    (le_abs_self (metricScalarAt (I := I) (F.S.metric 0) x)).trans hscalar
 
 private theorem ancientKappaThree_controlledBall_scalar_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r : ℝ} (hr : 0 < r)
-    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1)
-    {t : ℝ} (ht : t ≤ 0) {x : F.M} (hx : x ∈ riemannianBallOf (F.S.base.metric 0) p r) :
+    {t : ℝ} (ht : t ≤ 0) {x : F.M} (hx : x ∈ riemannianBallOf (F.S.metric 0) p r) :
     0 ≤ F.S.scalar t x ∧ F.S.scalar t x ≤ 9 / r ^ 2 := by
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   refine ⟨(hC t ht x).1, ?_⟩
@@ -74,19 +74,19 @@ private theorem ancientKappaThree_controlledBall_scalar_bound
 private theorem ancientKappaThree_controlledBall_backward_volume
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r theta : ℝ} (hr : 0 < r) (htheta : 0 < theta)
-    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) :
-    riemannianBallOf (F.S.base.metric (-(theta * r ^ 2))) p r ⊆
-        riemannianBallOf (F.S.base.metric 0) p r ∧
-    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-(theta * r ^ 2)))
-        (riemannianBallOf (F.S.base.metric (-(theta * r ^ 2))) p r) ≤
+    riemannianBallOf (F.S.metric (-(theta * r ^ 2))) p r ⊆
+        riemannianBallOf (F.S.metric 0) p r ∧
+    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-(theta * r ^ 2)))
+        (riemannianBallOf (F.S.metric (-(theta * r ^ 2))) p r) ≤
       ENNReal.ofReal (Real.exp ((27 / 2 : ℝ) * theta)) *
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-          (riemannianBallOf (F.S.base.metric 0) p r) := by
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+          (riemannianBallOf (F.S.metric 0) p r) := by
   have hK := ancientKappaThree_toKLim F hF hdim
   have htime : -(theta * r ^ 2) ≤ 0 := neg_nonpos.mpr (by positivity)
-  have hballs : riemannianBallOf (F.S.base.metric (-(theta * r ^ 2))) p r ⊆
-      riemannianBallOf (F.S.base.metric 0) p r := by
+  have hballs : riemannianBallOf (F.S.metric (-(theta * r ^ 2))) p r ⊆
+      riemannianBallOf (F.S.metric 0) p r := by
     intro x hx
     exact (hK.edist_le htime le_rfl p x).trans_lt hx
   refine ⟨hballs, ?_⟩
@@ -99,32 +99,32 @@ private theorem ancientKappaThree_controlledBall_backward_volume
       norm_num
       ring
     rw [← hsq, Real.sqrt_sq (Real.exp_pos _).le]
-  have hopen : MeasurableSet (riemannianBallOf (F.S.base.metric 0) p r) :=
-    (isOpen_lt (continuous_riemannianEDist (F.S.base.metric 0) p) continuous_const).measurableSet
-  have hmetric : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+  have hopen : MeasurableSet (riemannianBallOf (F.S.metric 0) p r) :=
+    (isOpen_lt (continuous_riemannianEDist (F.S.metric 0) p) continuous_const).measurableSet
+  have hmetric : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       ∀ v : TangentSpace I x,
-        (F.S.base.metric (-(theta * r ^ 2))).inner x v v ≤
-          Real.exp (9 * theta) * (F.S.base.metric 0).inner x v v := by
+        (F.S.metric (-(theta * r ^ 2))).inner x v v ≤
+          Real.exp (9 * theta) * (F.S.metric 0).inner x v v := by
     intro x hx v
     have h := hK.metric_inner_le_exp_terminal_bound htime x
       (curvature_controlled_point_scalar_le F hdim hr x (hcontrol x hx)) v
     have heq : (9 / r ^ 2) * (-(-(theta * r ^ 2))) = 9 * theta := by
       field_simp [hr.ne']
     simpa only [heq] using h
-  have hvolume := riemannianVolumeMeasure_le_on (F.S.base.metric 0)
-    (F.S.base.metric (-(theta * r ^ 2))) hopen (Real.exp_pos (9 * theta)) hmetric
+  have hvolume := riemannianVolumeMeasure_le_on (F.S.metric 0)
+    (F.S.metric (-(theta * r ^ 2))) hopen (Real.exp_pos (9 * theta)) hmetric
   rw [hQ] at hvolume
   exact (measure_mono hballs).trans hvolume
 
 private theorem ancientKappaThree_controlledBall_pole_reducedCost
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r theta : ℝ} (hr : 0 < r) (htheta : 0 < theta)
-    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) :
     lCost F.S 0 p p (theta * r ^ 2) / (2 * Real.sqrt (theta * r ^ 2)) ≤ 3 * theta := by
   have htau : 0 < theta * r ^ 2 := by positivity
-  have hp : p ∈ riemannianBallOf (F.S.base.metric 0) p r := by
-    change riemannianEDistOf (F.S.base.metric 0) p p < ENNReal.ofReal r
+  have hp : p ∈ riemannianBallOf (F.S.metric 0) p r := by
+    change riemannianEDistOf (F.S.metric 0) p p < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   have hscalar : ∀ s ∈ Icc 0 (theta * r ^ 2), ∀ x : F.M, 0 ≤ F.S.scalar (0 - s) x := by
@@ -196,10 +196,10 @@ private local instance : BorelSpace F.M := ⟨rfl⟩
 private theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r v theta : ℝ} (hr : 0 < r) (hv : 0 < v) (htheta : 0 < theta)
-    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1)
-    (hvolume : riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-      (riemannianBallOf (F.S.base.metric 0) p r) < ENNReal.ofReal (v * r ^ 3)) :
+    (hvolume : riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+      (riemannianBallOf (F.S.metric 0) p r) < ENNReal.ofReal (v * r ^ 3)) :
     intrinsicReducedVolume F.S 0 p (theta * r ^ 2) ≤
       ENNReal.ofReal ((4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) *
         Real.exp ((27 / 2 : ℝ) * theta) * v + collapsedReducedVolumeTail (27 / 2) theta) := by
@@ -217,14 +217,14 @@ private theorem ancientKappaThree_collapsedBall_reducedVolume_upper
   let ell : F.M → ℝ := fun x => lCost F.S 0 p x tau / (2 * Real.sqrt tau)
   let A : ℝ := (4 * Real.pi * tau) ^ (-(3 / 2 : ℝ))
   let B : ℝ := 1 + (27 / 2 : ℝ) * theta / 3
-  let mu := riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))
-  have hd (x : F.M) : riemannianEDistOf (F.S.base.metric (-tau)) p x = ENNReal.ofReal (d x) := by
+  let mu := riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))
+  have hd (x : F.M) : riemannianEDistOf (F.S.metric (-tau)) p x = ENNReal.ofReal (d x) := by
     have h := P.realizes p x
-    change riemannianEDistOf (F.S.base.metric (-tau)) p x = ENNReal.ofReal (d x) at h
+    change riemannianEDistOf (F.S.metric (-tau)) p x = ENNReal.ofReal (d x) at h
     exact h
-  have hballs (R : ℝ) : {x | d x < R} = riemannianBallOf (F.S.base.metric (-tau)) p R := by
+  have hballs (R : ℝ) : {x | d x < R} = riemannianBallOf (F.S.metric (-tau)) p R := by
     ext x
-    change d x < R ↔ riemannianEDistOf (F.S.base.metric (-tau)) p x < ENNReal.ofReal R
+    change d x < R ↔ riemannianEDistOf (F.S.metric (-tau)) p x < ENNReal.ofReal R
     rw [hd x, ENNReal.ofReal_lt_ofReal_iff_of_nonneg (dist_nonneg : 0 ≤ d x)]
   have hnonneg : ∀ x, 0 ≤ ell x := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -247,23 +247,23 @@ private theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     have h' := mul_le_mul_of_nonneg_left hvolume.le
       (bot_le : (0 : ENNReal) ≤ ENNReal.ofReal (Real.exp ((27 / 2 : ℝ) * theta)))
     simpa only [← ENNReal.ofReal_mul (Real.exp_pos _).le, mul_assoc] using h'
-  have hRic : RicciBoundedBelow (I := I) (F.S.base.metric (-tau)) 0 := by
+  have hRic : RicciBoundedBelow (I := I) (F.S.metric (-tau)) 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric (-tau)) x).mpr
+      (F.S.metric (-tau)) x).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-tau) htime x n c a b
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric (-tau)) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (-tau)) :=
     ⟨hF.complete (-tau) htime⟩
   have houter : ∀ j : ℕ, mu {x | d x < r * ((j : ℝ) + 2)} ≤
       ENNReal.ofReal ((4 * Real.pi / 3) * ((j : ℝ) + 2) ^ 3 * r ^ 3) := by
     intro j
     rw [hballs]
     have h := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
-      (F.S.base.metric (-tau)) hcomplete hRic p).2 (r * ((j : ℝ) + 2)) (by positivity)
+      (F.S.metric (-tau)) hcomplete hRic p).2 (r * ((j : ℝ) + 2)) (by positivity)
     have homega : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
       simp only [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
         _root_.ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
@@ -440,11 +440,11 @@ theorem ancientKappaThree_terminal_universal_noncollapsed
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow F) (p : F.M)
     {r : ℝ} (hr : 0 < r)
-    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) :
     ENNReal.ofReal (universalKappaConstant * r ^ 3) ≤
-      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-        (riemannianBallOf (F.S.base.metric 0) p r) := by
+      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+        (riemannianBallOf (F.S.metric 0) p r) := by
   by_contra hvolume
   have htheta := universalKappaTheta_spec.1
   have hlower := ancientKappaThree_reducedVolume_lower F hF hdim hnotround p

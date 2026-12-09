@@ -121,7 +121,7 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
     exact hvk
   have hKo : IsOpen (ch.K k ∩ Ioi 0) := (ch.isOpen_K k).inter isOpen_Ioi
   have hβ' := (ch.smooth k).mono (prod_mono subset_rfl (inter_subset_left (t := Ioi (0 : ℝ))))
-  have hgeo' : ∀ Z ∈ ch.V k, IsLRegularizedGeodesicOn (ch.W k).S T (fun r => ch.β k (Z, r))
+  have hgeo' : ∀ Z ∈ ch.V k, IsLRegularizedGeodesicOn (ch.W k).S (ch.W k).D T (fun r => ch.β k (Z, r))
       (ch.K k ∩ Ioi 0) := fun Z hZ s hs => ch.family k Z hZ s hs.1
   have hrep' := fun Z (hZ : Z ∈ ch.V k) (j : H.StageInterval (ch.lo k) (ch.hi k)) r
     (hr : r ∈ (ch.K k ∩ Ioi 0) ∩ Ioo (H.regularizedStageStart T (ch.W k).a j.val)
@@ -131,7 +131,7 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
         (chartModelBasis ThreeSpace i)) (v ^ 2)).det := by
     rw [ch.lGram_last hn hv]
     exact DifferentialGeometry.Geometry.Riemannian.Variation.curveGram_det_pos
-      ((ch.W k).S.base.metric (T - v ^ 2)) (fun _ => ch.γ k v) (fun i _ => ch.jacobiField i k v)
+      ((ch.W k).S.metric (T - v ^ 2)) (fun _ => ch.γ k v) (fun i _ => ch.jacobiField i k v)
       0 hli
   have hτ : Real.sqrt (v ^ 2) ∈ (ch.K k ∩ Ioi 0) ∩ Ioo
       (H.regularizedStageStart T (ch.W k).a (ch.bottom hk).val)

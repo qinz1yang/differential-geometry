@@ -325,7 +325,7 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
       (Set.range (E.transition.trace.tubes.tube i)))
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q) {ηfine C1 C2 : ℝ} (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
-    (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
+    (hfine : ∀ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.metric (v n))
       ηfine C1 C2 p, ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηout) (hη1 : ηout < 1) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
@@ -345,10 +345,10 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
     obtain ⟨u, hu1, hu2⟩ := E.gradient_tendsto_of_regularCrossing hcross hv hvt w
     have hev : ∀ᶠ n in atTop,
         |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ)
-            (metricScalarAt (E.incoming.flow.base.metric (v n))) p u)| ≤
-          C2 * metricScalarAt (E.incoming.flow.base.metric (v n)) p *
-            Real.sqrt (metricScalarAt (E.incoming.flow.base.metric (v n)) p) *
-            Real.sqrt ((E.incoming.flow.base.metric (v n)).inner p u u) := by
+            (metricScalarAt (E.incoming.flow.metric (v n))) p u)| ≤
+          C2 * metricScalarAt (E.incoming.flow.metric (v n)) p *
+            Real.sqrt (metricScalarAt (E.incoming.flow.metric (v n)) p) *
+            Real.sqrt ((E.incoming.flow.metric (v n)).inner p u u) := by
       filter_upwards [hfine] with n hn
       obtain ⟨W, -⟩ := hn
       exact W.gradient u
@@ -358,7 +358,7 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
       (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
   have hcmpn := (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually (hcmp 2 δ hδ)
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
-      metricScalarAt (E.incoming.flow.base.metric (v n)) p :=
+      metricScalarAt (E.incoming.flow.metric (v n)) p :=
     hsc.eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨n, ⟨W, hpos⟩, ⟨C⟩, hlo⟩ := (hfine.and (hcmpn.and hlow)).exists
   subst hJ

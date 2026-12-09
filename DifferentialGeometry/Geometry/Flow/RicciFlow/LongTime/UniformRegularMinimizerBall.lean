@@ -50,32 +50,31 @@ private theorem capture_terminal_quarter
     (U : Opens (H.stageAt t).Carrier)
     (hU : (U : Set (H.stageAt t).Carrier) =
       riemannianBallOf (H.stageMetric (H.activeStage t) t) p r)
-    (S : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closed aSeed.val t.val hSeedTime))
-    (hS : IsSolutionOn S)
-    (hterminal : S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U)
+    (S : SolutionFamily (I := ThreeModel) (M := U))
+    (hS : IsSolutionOn S (RealTimeInterval.closed aSeed.val t.val hSeedTime))
+    (hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U)
     (hRm : ∀ s ∈ Icc aSeed.val t.val, ∀ z : U,
-      normSq0S (S.base.metric s) z 4 (S.base.rm04 s z) ≤ ((3 * r ^ 2)⁻¹) ^ 2)
+      normSq0S (S.metric s) z 4 (S.rm04 s z) ≤ ((3 * r ^ 2)⁻¹) ^ 2)
     (f : U → (H.stageAt a).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (hinj : Function.Injective f)
-    (hpast : S.base.metric a = localPullMetric (H.stageMetric (H.activeStage a) a) f hf)
+    (hpast : S.metric a = localPullMetric (H.stageMetric (H.activeStage a) a) f hf)
     (pU : U) (hpU : pU.val = p) (L core : ℝ) (hL : 0 < L)
     (hExp : Real.exp (2 * (r ^ 2)⁻¹ * (t.val - a.val)) ≤ L ^ 2)
     (hmargin : core < (r / 4) / L) :
     riemannianClosedBallOf (H.stageMetric (H.activeStage a) a) (f pU) core ⊆
-      f '' riemannianClosedBallOf (S.base.metric t) pU (r / 4) := by
+      f '' riemannianClosedBallOf (S.metric t) pU (r / 4) := by
   classical
   have hSeedA' : (aSeed : ℝ) ≤ a := hSeedA
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc aSeed.val t.val) (z : U)
       (w : TangentSpace ThreeModel z) :
-      |ricciTensor (S.base.metric s) z w w| ≤
-        (r ^ 2)⁻¹ * (S.base.metric s).inner z w w := by
-    have hnorm : Real.sqrt (normSq0S (S.base.metric s) z 4
-        (metricRm04At (S.base.metric s) z)) ≤ (3 * r ^ 2)⁻¹ :=
+      |ricciTensor (S.metric s) z w w| ≤
+        (r ^ 2)⁻¹ * (S.metric s).inner z w w := by
+    have hnorm : Real.sqrt (normSq0S (S.metric s) z 4
+        (metricRm04At (S.metric s) z)) ≤ (3 * r ^ 2)⁻¹ :=
       (Real.sqrt_le_iff).mpr ⟨by positivity, hRm s hs z⟩
-    have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_apply_le_finrank_mul_norm (S.base.metric s) z w
+    have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_apply_le_finrank_mul_norm (S.metric s) z w
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     have hcoef : (3 : ℝ) * (3 * r ^ 2)⁻¹ = (r ^ 2)⁻¹ := by
@@ -85,16 +84,16 @@ private theorem capture_terminal_quarter
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnorm (by norm_num))
         (metric_inner_self_nonneg _ _ _))
   have hcompare (z : U) (w : TangentSpace ThreeModel z) :
-      (S.base.metric t).inner z w w ≤
+      (S.metric t).inner z w w ≤
         L ^ 2 * (localPullMetric (H.stageMetric (H.activeStage a) a) f hf).inner z w w := by
-    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
       (metricPDE_Icc S hS (Icc_subset_Icc hSeedA' le_rfl) (Ioo_subset_Ioo hSeedA' le_rfl))
       (fun s hs z w => hRic s ⟨hSeedA'.trans hs.1, hs.2⟩ z w)
       t ⟨hat, le_rfl⟩ z w
     have hupper := hh.2.trans
       (mul_le_mul_of_nonneg_right hExp (metric_inner_self_nonneg _ _ _))
     rwa [hpast] at hupper
-  have hcompact : IsCompact (riemannianClosedBallOf (S.base.metric t) pU (r / 4)) := by
+  have hcompact : IsCompact (riemannianClosedBallOf (S.metric t) pU (r / 4)) := by
     have hc := Geometry.Metric.isCompact_riemannianClosedBallOf_localPullMetric
       (H.stageMetric (H.activeStage t) t) (Subtype.val : U → (H.stageAt t).Carrier)
       (isLocalDiffeomorph_subtype_val U) Subtype.val_injective pU (r / 4)
@@ -115,7 +114,7 @@ private theorem capture_terminal_quarter
     change (z ∈ (univ : Set U) ∧ e z ∈ (univ : Set V)) ↔ z ∈ (univ : Set U)
     simp only [mem_univ, and_self]
   have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
-    (S.base.metric t) (H.stageMetric (H.activeStage a) a) Φ pU
+    (S.metric t) (H.stageMetric (H.activeStage a) a) Φ pU
     (by positivity : 0 < r / 4) hL hmargin hcompact
     (by rw [hsource]; exact subset_univ _) (fun z _ w => by
       have h := hcompare z w
@@ -327,14 +326,14 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         seedTrace.point (H.activeStage s) (H.activeStage_mono hss) (H.activeStage_mono hst) :=
     congrArg (fun A => A.point (H.activeStage s)
       (H.activeStage_mono hss) (H.activeStage_mono hst)) hTraceEq
-  have hterminal : S.base.metric t = (H.stageMetric last t).restrictOpen V := by
+  have hterminal : S.metric t = (H.stageMetric last t).restrictOpen V := by
     have hh := hmetric ⟨last, H.activeStage_mono hSeedTime, le_rfl⟩ t
       ⟨hSeedTime, le_rfl⟩ (H.activeStage_mem t)
     have he : f ⟨last, H.activeStage_mono hSeedTime, le_rfl⟩ = Subtype.val := funext hlast
     simp only [he] at hh
     rw [hh]
     exact localPullMetric_subtype_val _ _
-  have hHalfMetric : S.base.metric aHalf = localPullMetric (H.stageMetric middle aHalf)
+  have hHalfMetric : S.metric aHalf = localPullMetric (H.stageMetric middle aHalf)
       (f ⟨middle, H.activeStage_mono hSeedHalf, hml⟩)
       (hf ⟨middle, H.activeStage_mono hSeedHalf, hml⟩) :=
     hmetric _ aHalf ⟨hSeedHalf, hHalfTime⟩ (H.activeStage_mem aHalf)
@@ -356,7 +355,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     rw [hcenter aHalf hSeedHalf hHalfTime]
     exact hNearHalf.le
   obtain ⟨qV, hqV, hqImage⟩ := hcaptureHalf hqClosed
-  have hPastMetric : S.base.metric a = localPullMetric (H.stageMetric first a)
+  have hPastMetric : S.metric a = localPullMetric (H.stageMetric first a)
       (f ⟨first, H.activeStage_mono has, hle⟩) (hf ⟨first, H.activeStage_mono has, hle⟩) :=
     hmetric _ a ⟨has, hat⟩ (H.activeStage_mem a)
   have hPastExp : Real.exp (2 * (r ^ 2)⁻¹ * (t.val - a.val)) ≤ (3 : ℝ) ^ 2 := by
@@ -387,7 +386,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hh
     rw [localPullMetric_subtype_val, ← hterminal] at hh
     exact hh.trans hqV
-  have hcompactConnector : IsCompact (riemannianClosedBallOf (S.base.metric t) qV (5 * r / 8)) := by
+  have hcompactConnector : IsCompact (riemannianClosedBallOf (S.metric t) qV (5 * r / 8)) := by
     have hc := Geometry.Metric.isCompact_riemannianClosedBallOf_localPullMetric
       (H.stageMetric last t) (Subtype.val : V → (H.stageAt t).Carrier)
       (isLocalDiffeomorph_subtype_val V) Subtype.val_injective qV (5 * r / 8)
@@ -441,17 +440,17 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     exact (show riemannianEDistOf (H.stageMetric first a) O y < ENNReal.ofReal (r / 100)
       from hy).le
   obtain ⟨yV, hyV, hyImage⟩ := hcapturePast hyClosed
-  have hdist : riemannianEDistOf (S.base.metric t) qV yV ≤ ENNReal.ofReal (r / 2) := by
+  have hdist : riemannianEDistOf (S.metric t) qV yV ≤ ENNReal.ofReal (r / 2) := by
     calc
-      _ ≤ riemannianEDistOf (S.base.metric t) qV pV +
-          riemannianEDistOf (S.base.metric t) pV yV := riemannianEDistOf_triangle _ _ _ _
+      _ ≤ riemannianEDistOf (S.metric t) qV pV +
+          riemannianEDistOf (S.metric t) pV yV := riemannianEDistOf_triangle _ _ _ _
       _ ≤ ENNReal.ofReal (r / 4) + ENNReal.ofReal (r / 4) :=
         add_le_add (by rw [riemannianEDistOf_comm]; exact hqV) hyV
       _ = _ := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
         congr 1
         ring
-  have hdistlt : riemannianEDistOf (S.base.metric t) qV yV < ENNReal.ofReal (5 * r / 8) :=
+  have hdistlt : riemannianEDistOf (S.metric t) qV yV < ENNReal.ofReal (5 * r / 8) :=
     hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [hr]))
   have hclockConnector (w : ℝ) (hw : w ∈ Icc b v) : t.val - w ^ 2 ∈ Icc a.val t.val := by
     rw [ha]
@@ -485,12 +484,12 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     dsimp only [v]
     linarith only [mul_lt_mul_of_pos_right hthreeLower hr]
   have hgap : r / 8 < v - b := by linarith only [hbUpper, hvLower, hr]
-  have hreal : (riemannianEDistOf (S.base.metric t) qV yV).toReal ≤ r / 2 :=
+  have hreal : (riemannianEDistOf (S.metric t) qV yV).toReal ≤ r / 2 :=
     ENNReal.toReal_le_of_le_ofReal (by positivity) hdist
-  have hrealSq : (riemannianEDistOf (S.base.metric t) qV yV).toReal ^ 2 ≤ r ^ 2 / 4 := by
+  have hrealSq : (riemannianEDistOf (S.metric t) qV yV).toReal ^ 2 ≤ r ^ 2 / 4 := by
     nlinarith only [hreal, hr,
-      ENNReal.toReal_nonneg (a := riemannianEDistOf (S.base.metric t) qV yV)]
-  have henergy : (riemannianEDistOf (S.base.metric t) qV yV).toReal ^ 2 /
+      ENNReal.toReal_nonneg (a := riemannianEDistOf (S.metric t) qV yV)]
+  have henergy : (riemannianEDistOf (S.metric t) qV yV).toReal ^ 2 /
       (2 * (v - b)) ≤ r := by
     apply (div_le_iff₀ (by positivity : 0 < 2 * (v - b))).mpr
     linarith only [hrealSq, mul_lt_mul_of_pos_right hgap hr]
@@ -519,7 +518,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   have hmetricConnector (j : H.StageInterval first middle) (w : ℝ)
       (hw : w ∈ Ioo (H.regularizedStageStart t.val b j.val)
         (H.regularizedStageEnd t.val v j.val)) :
-      S.base.metric (t.val - w ^ 2) =
+      S.metric (t.val - w ^ 2) =
         localPullMetric (H.stageMetric j.val (t.val - w ^ 2)) (fConnector j) (hfConnector j) := by
     have hbounds := H.regularizedStage_bounds hb.le hbv.le hmiddleIcc hlower j
     have hwb : b ≤ w := hbounds.1.trans hw.1.le

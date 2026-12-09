@@ -601,7 +601,7 @@ structure SourceDomainMetricData
     forall (t : Real) (x : SourceDomain (I := I) Φ k)
       (v w : TangentSpace I x),
         (pullbackMetric t).inner x v w =
-          ((X.term (subseq k)).S.family.metric t).inner
+          ((X.term (subseq k)).S.metric t).inner
             (Φ.map k (x : P.M))
             ((mfderiv I I
               (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -686,7 +686,7 @@ noncomputable def ofCanonical
       forall (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
           (pullbackMetric t).inner x v w =
-            ((X.term (subseq k)).S.family.metric t).inner
+            ((X.term (subseq k)).S.metric t).inner
               (Φ.map k (x : P.M))
               ((mfderiv I I
                 (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -778,7 +778,7 @@ noncomputable def ofRestrictPullback
         @SmoothRiemannianMetric.restrictOpen E inferInstance inferInstance H inferInstance I
           (X.term (subseq k)).M (X.term (subseq k)).topology
           (X.term (subseq k)).charted (X.term (subseq k)).smooth inferInstance
-          ((X.term (subseq k)).S.family.metric t) (targetOpen (I := I) Φ k)
+          ((X.term (subseq k)).S.metric t) (targetOpen (I := I) Φ k)
           targetT2
       exact
         @Diffeomorph.pullbackMetric E inferInstance inferInstance inferInstance H inferInstance I
@@ -806,12 +806,12 @@ noncomputable def ofRestrictPullback
     rw [hvinc, hwinc]
   · intro t x v w
     rw [Diffeomorph.pullbackMetric_inner]
-    change ((X.term (subseq k)).S.family.metric t).inner
+    change ((X.term (subseq k)).S.metric t).inner
         ((sourceTargetDiff (I := I) Φ k x : TargetDomain (I := I) Φ k) :
           (X.term (subseq k)).M)
         ((mfderiv I I (sourceTargetDiff (I := I) Φ k) x) v)
         ((mfderiv I I (sourceTargetDiff (I := I) Φ k) x) w) =
-      ((X.term (subseq k)).S.family.metric t).inner
+      ((X.term (subseq k)).S.metric t).inner
         (Φ.map k (x : P.M))
         ((mfderiv I I
           (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -1216,7 +1216,7 @@ def MetricInnerPullbackTendsto
           (X.term (subseq k)).smooth
         letI : T2Space (TangentBundle I (X.term (subseq k)).M) :=
           (X.term (subseq k)).t2TangentBundle
-        ((X.term (subseq k)).S.family.metric t).inner (Phi.map k x)
+        ((X.term (subseq k)).S.metric t).inner (Phi.map k x)
           (mfderiv I I (Phi.map k) x v)
           (mfderiv I I (Phi.map k) x w))
       Filter.atTop (nhds ((gInf t).inner x v w))
@@ -1232,7 +1232,7 @@ def MetricPullbackTendsto
   letI : TopologicalSpace (L.atTime 0).M := L.topology
   letI : ChartedSpace H (L.atTime 0).M := L.charted
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
-  MetricInnerPullbackTendsto (I := I) Phi L.S.family.metric
+  MetricInnerPullbackTendsto (I := I) Phi L.S.metric
 
 theorem MetricInnerPullbackTendsto.congr_metric
     {X : PointedFlowSeq (I := I)}
@@ -1275,7 +1275,7 @@ def MetricRicciPullbackTendsto
         letI : T2Space (X.term (subseq k)).M :=
           (X.term (subseq k)).t2
         Geometry.Curvature.metricRicciAt (I := I)
-          ((X.term (subseq k)).S.family.metric t) (Φ.map k x)
+          ((X.term (subseq k)).S.metric t) (Φ.map k x)
           (Geometry.Curvature.vec2
             (mfderiv I I (Φ.map k) x v)
             (mfderiv I I (Φ.map k) x w)))
@@ -1310,7 +1310,7 @@ def RicciPullbackTendsto
   letI : TopologicalSpace (L.atTime 0).M := L.topology
   letI : ChartedSpace H (L.atTime 0).M := L.charted
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
-  MetricRicciPullbackTendsto (I := I) Φ L.S.family.metric
+  MetricRicciPullbackTendsto (I := I) Φ L.S.metric
 
 def RicNormPullback
     {X : PointedFlowSeq (I := I)}

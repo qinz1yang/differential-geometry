@@ -59,6 +59,6 @@ def translateTerminalLimitMetric {P : OrientedThreeStage.{u}} {a s : ℝ}
   metric := (translated_terminal_open G c).symm ▸ L.metric
   converges := translated_convergence G.terminalRegularOpen
     (G.timeTranslate c).terminalRegularOpen (translated_terminal_open G c).symm
-    G.flow.base.metric L.metric a s c L.converges
+    G.flow.metric L.metric a s c L.converges
 
 end DifferentialGeometry.RicciFlow.Surgery

@@ -93,7 +93,7 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
 
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_uniform_rescaled_pullback_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph I I N M ∞)

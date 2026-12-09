@@ -76,33 +76,33 @@ variable [ConnectedSpace M] [CompactSpace M] [Nonempty M]
 
 theorem surfaceEntropy_deriv_eq_zero_soliton
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (hdim : Module.finrank ℝ E = 2)
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : ℝ} (ht : t ∈ D.regular)
-    (hzero : deriv (fun s => surfaceEntropy (S.family.metric s)) t = 0) :
+    (hzero : deriv (fun s => surfaceEntropy (S.metric s)) t = 0) :
     ∃ F : C^∞⟮I, M; ℝ⟯,
-      (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) = 0 ∧
-      (∀ x : M, ΔG (I := I) (S.family.metric t) F x =
-        meanScalarCurvature (I := I) (M := M) (S.family.metric t) - S.scalar t x) ∧
-      (∀ x : M, metricRicciAt (I := I) (S.family.metric t) x +
-          hessTensorAt (I := I) (S.family.metric t) (F : M → ℝ) x =
-        (meanScalarCurvature (I := I) (M := M) (S.family.metric t) / 2) •
-          metricTensor0S (I := I) (S.family.metric t) x) := by
+      (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) = 0 ∧
+      (∀ x : M, ΔG (I := I) (S.metric t) F x =
+        meanScalarCurvature (I := I) (M := M) (S.metric t) - S.scalar t x) ∧
+      (∀ x : M, metricRicciAt (I := I) (S.metric t) x +
+          hessTensorAt (I := I) (S.metric t) (F : M → ℝ) x =
+        (meanScalarCurvature (I := I) (M := M) (S.metric t) / 2) •
+          metricTensor0S (I := I) (S.metric t) x) := by
   let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
-  have hmean : meanScalarCurvature (I := I) (M := M) (S.family.metric t) =
-      (∫ y, metricScalarAt (I := I) (S.family.metric t) y
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) /
-        (riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)).real
+  have hmean : meanScalarCurvature (I := I) (M := M) (S.metric t) =
+      (∫ y, metricScalarAt (I := I) (S.metric t) y
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) /
+        (riemannianVolumeMeasure (I := I) (M := M) (S.metric t)).real
           Set.univ := rfl
   rw [hmean]
-  let g := S.family.metric t
+  let g := S.metric t
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   have hd := surfaceEntropy_hasDerivAt_first (I := I) (M := M) S hS hdim hpositive ht
-  have h0 : -(∫ x, normGradSqFun (I := I) (S.family.metric t) (S.scalar t) x / S.scalar t x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) +
-      ∫ x, (S.scalar t x - meanScalarCurvature (I := I) (M := M) (S.family.metric t)) ^ 2
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) = 0 :=
+  have h0 : -(∫ x, normGradSqFun (I := I) (S.metric t) (S.scalar t) x / S.scalar t x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) +
+      ∫ x, (S.scalar t x - meanScalarCurvature (I := I) (M := M) (S.metric t)) ^ 2
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) = 0 :=
     hd.deriv.symm.trans hzero
   have hex : ∃ F : C^∞⟮I, M; ℝ⟯,
       (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 ∧
@@ -129,7 +129,7 @@ theorem surfaceEntropy_deriv_eq_zero_soliton
     have hfun : S.scalar t = fun y : M => metricScalarAt (I := I) g y := rfl
     rw [hmean] at h0
     rw [hfun] at h0
-    simpa only [g, μ, SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.family] using h0
+    simpa only [g, μ, SolutionFamily.scalar, SolutionFamily.family] using h0
   intro x
   have hsol := surfaceEntropy_static_soliton_equation_of_firstVariation_eq_zero
     (I := I) (M := M) g hdim hpos F hpoisson hLHS x

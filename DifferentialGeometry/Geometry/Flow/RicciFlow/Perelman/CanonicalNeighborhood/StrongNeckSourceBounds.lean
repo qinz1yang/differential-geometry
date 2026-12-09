@@ -27,17 +27,17 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps δ t : ℝ} {x : M}
 
-theorem StrongNeck.exists_neckBuffer_pullback_bound (nk : StrongNeck S eps x t)
+theorem StrongNeck.exists_neckBuffer_pullback_bound (nk : StrongNeck S D eps x t)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) :
     ∃ (V : TopologicalSpace.Opens M) (Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ V),
       (∀ z : neckBuffer δ, (Φ z : M) = nk.map z.val) ∧
       ∀ a ≤ ⌈eps⁻¹⌉₊, ∀ z : neckBuffer δ,
         metricDerivNorm a
           (scaleMetric (S.scalar t x) nk.Q_pos
-            (Diffeomorph.pullbackMetricCross ((S.base.metric t).restrictOpen V) Φ))
+            (Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
   have hdomain : (neckBuffer δ : Set Geometry.Neck.Cylinder) ⊆
@@ -51,14 +51,14 @@ theorem StrongNeck.exists_neckBuffer_pullback_bound (nk : StrongNeck S eps x t)
     ⟨nk.map '' (neckBuffer δ : Set Geometry.Neck.Cylinder), image_opens_isOpen nk.map hsource⟩
   let Φ : neckBuffer δ ≃ₘ⟮Geometry.Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ V := PartialDiffeomorph.toOpensDiffeo nk.map hsource
   let G := scaleMetric (S.scalar t x) nk.Q_pos
-    (Diffeomorph.pullbackMetricCross ((S.base.metric t).restrictOpen V) Φ)
+    (Diffeomorph.pullbackMetricCross ((S.metric t).restrictOpen V) Φ)
   have hG (z : neckBuffer δ) (v w : TangentSpace Geometry.Neck.CylinderModel z) :
       G.inner z v w = (rescaledMetric S t (S.scalar t x) nk.Q_pos 0).inner
         (nk.map z.val) (mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v) (mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val w) := by
     simp only [G, rescaledMetric, parabolicTime_zero, scaleMetric_inner,
       Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     rw [show (Φ z : M) = nk.map z.val from rfl]
-    change S.scalar t x * (S.base.metric t).inner (nk.map z.val)
+    change S.scalar t x * (S.metric t).inner (nk.map z.val)
       (mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z v)
       (mfderiv Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel (PartialDiffeomorph.toOpensDiffeo nk.map hsource) z w) = _
     rw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]

@@ -63,7 +63,7 @@ theorem exists_spliceSurvivor {H : RetainedCoreHistory.{u}} {p₀ p : CutoffPara
     {δbound ρbound : ℝ} {records : ∀ i, GeometricCutoffRecord H.toHistory i p}
     (hfam : H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records)
     {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
-    (hinit : Gk.flow.base.metric (H.time k) = H.initialMetric k)
+    (hinit : Gk.flow.metric (H.time k) = H.initialMetric k)
     {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum records k y t Dw θw)
     (hfar : StandardCap.transitionEnd < ‖d.x.val‖) {θ : ℝ}
     (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
@@ -149,7 +149,7 @@ theorem hwinFar_of_splicePost {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {�
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
         (∀ i b, ((records i).static b).witness.HasRadialCoordinates) →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        Gk.flow.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
       ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s →
       ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
@@ -312,7 +312,7 @@ theorem native_strongFull_uniform_of_classFull_radial {θ : ℝ} (hθ : 1 < θ) 
     hpin K.toHistory IK pK records j.castSucc (K.time j.succ) (K.toHistory.event j).incoming
       (K.event_initial j)
   have key : ∀ (k : Fin (K.eventCount + 1)) (s : ℝ) (G : (K.stage k).IncomingSlab (K.time k) s)
-      (hG0 : G.flow.base.metric (K.time k) = K.initialMetric k), K.time k < s → s ≤ K.horizon →
+      (hG0 : G.flow.metric (K.time k) = K.initialMetric k), K.time k < s → s ≤ K.horizon →
       G.CanonicalBefore ε C1 C2 qs τmin s → G.DerivativeBoundBefore Ctime qs s →
       G.GradientBoundBefore Cgrad qs s → G.SpatiallyCanonicalBefore ε C1s C2s qs s →
       (∀ t₀ ∈ Ioo (K.time k) s, (K.prefixAt k).TerminalNoncollapsedBefore rfl G hG0 κ ε t₀) →

@@ -55,17 +55,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [CompactSpace M] [SigmaCompactSpace M]
 
 private theorem ancient_ricci_pinching_regular
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a b c : ℝ} (hab : a ≤ b) (hb : b < 0) (hc : c < 1 / 3)
     (hinit : ∀ x : M, ∀ v : TangentSpace I x,
-      c * S.scalar a x * (S.family.metric a).inner x v v ≤
+      c * S.scalar a x * (S.metric a).inner x v v ≤
         S.ricciAt a x (vec2 v v)) :
     ∀ x : M, ∀ v : TangentSpace I x,
-      c * S.scalar b x * (S.family.metric b).inner x v v ≤
+      c * S.scalar b x * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v) := by
   let St := S.timeShift a
-  have hSt : IsSolutionOn St := isSolutionOn_timeShift hS a
+  have hSt : IsSolutionOn St (ancientTimeInterval.timeShift a) := isSolutionOn_timeShift hS a
   have hcarrier : Icc 0 (b - a) ⊆ (ancientTimeInterval.timeShift a).carrier := by
     intro s hs
     change s + a ≤ 0
@@ -75,26 +75,26 @@ private theorem ancient_ricci_pinching_regular
     change s + a < 0
     linarith [hs.2]
   have hstart : TwoTensorFamilyNonnegativeAtTime
-      (pinchTensor (fun t => St.base.metric t)
+      (pinchTensor (fun t => St.metric t)
         (twoTensorSecToFamily St.ricci) St.scalar c) 0 := by
     intro x v
     change 0 ≤ S.ricciAt (0 + a) x (vec2 v v) -
-      c * S.scalar (0 + a) x * (S.family.metric (0 + a)).inner x v v
+      c * S.scalar (0 + a) x * (S.metric (0 + a)).inner x v v
     simpa only [zero_add] using sub_nonneg.mpr (hinit x v)
   have hp := pinch_solution_closed (smoothOfSolution St hSt) (sub_nonneg.mpr hab) hc
     (fun _x => hdim) hcarrier hregular hstart
   intro x v
   have h := hp (b - a) ⟨sub_nonneg.mpr hab, le_rfl⟩ x v
   change 0 ≤ S.ricciAt ((b - a) + a) x (vec2 v v) -
-    c * S.scalar ((b - a) + a) x * (S.family.metric ((b - a) + a)).inner x v v at h
+    c * S.scalar ((b - a) + a) x * (S.metric ((b - a) + a)).inner x v v at h
   simpa only [sub_add_cancel] using sub_nonneg.mp h
 
 omit [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem ancient_ricci_pinch_gap_continuous
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (c : ℝ) (x : M) (v : TangentSpace I x) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (c : ℝ) (x : M) (v : TangentSpace I x) :
     ContinuousOn (fun s => S.ricciAt s x (vec2 v v) -
-      c * S.scalar s x * (S.family.metric s).inner x v v) (Iic 0) := by
+      c * S.scalar s x * (S.metric s).inner x v v) (Iic 0) := by
   have h := tensor0SFamilyContinuousOnSet.continuousOn_eval_vec2
     (pinchSecFamilyContinuousOnSet S hS c) x v v
   change ContinuousOn
@@ -103,14 +103,14 @@ private theorem ancient_ricci_pinch_gap_continuous
   exact h
 
 private theorem ancient_ricci_pinching_preserved
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a b c : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (hc : c < 1 / 3)
     (hinit : ∀ x : M, ∀ v : TangentSpace I x,
-      c * S.scalar a x * (S.family.metric a).inner x v v ≤
+      c * S.scalar a x * (S.metric a).inner x v v ≤
         S.ricciAt a x (vec2 v v)) :
     ∀ x : M, ∀ v : TangentSpace I x,
-      c * S.scalar b x * (S.family.metric b).inner x v v ≤
+      c * S.scalar b x * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v) := by
   rcases hab.eq_or_lt with hab | hab
   · subst b
@@ -125,39 +125,39 @@ private theorem ancient_ricci_pinching_preserved
       (ancient_ricci_pinching_regular S hS hdim hs.1.le (hs.2.trans_le hb) hc hinit x v)
 
 private theorem ancient_ricci_lower_bound_of_backward_pinching
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3)))
     (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
-      c i * S.scalar (a i) x * (S.family.metric (a i)).inner x v v ≤
+      c i * S.scalar (a i) x * (S.metric (a i)).inner x v v ≤
         S.ricciAt (a i) x (vec2 v v)) :
     ∀ b : ℝ, b ≤ 0 → ∀ x : M, ∀ v : TangentSpace I x,
-      (S.scalar b x / 3) * (S.family.metric b).inner x v v ≤
+      (S.scalar b x / 3) * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v) := by
   intro b hb x v
   have hle : ∀ᶠ i in atTop,
-      c i * S.scalar b x * (S.family.metric b).inner x v v ≤
+      c i * S.scalar b x * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v) := by
     filter_upwards [ha.eventually (eventually_le_atBot b)] with i hi
     exact ancient_ricci_pinching_preserved S hS hdim hi hb (hcUpper i) (hinit i) x v
   have h := le_of_tendsto
-    ((hc.mul_const (S.scalar b x)).mul_const ((S.family.metric b).inner x v v)) hle
+    ((hc.mul_const (S.scalar b x)).mul_const ((S.metric b).inner x v v)) hle
   have hcoef : (1 / 3 : ℝ) * S.scalar b x = S.scalar b x / 3 := by ring
   rwa [hcoef] at h
 
 omit [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M] in
 private theorem ricci_einstein_of_sharp_lower_bound
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
+    (S : SolutionFamily (I := I) (M := M))
     (hdim : Module.finrank ℝ E = 3) (b : ℝ) (x : M)
     (hlower : ∀ v : TangentSpace I x,
-      (S.scalar b x / 3) * (S.family.metric b).inner x v v ≤
+      (S.scalar b x / 3) * (S.metric b).inner x v v ≤
         S.ricciAt b x (vec2 v v)) :
     ∀ v w : TangentSpace I x, S.ricciAt b x (vec2 v w) =
-      (S.scalar b x / 3) * (S.family.metric b).inner x v w := by
+      (S.scalar b x / 3) * (S.metric b).inner x v w := by
   classical
-  let g : SmoothRiemannianMetric I M := S.family.metric b
+  let g : SmoothRiemannianMetric I M := S.metric b
   let Ric : Tensor02At (I := I) (M := M) x := S.ricciAt b x
   let T : TangentSpace I x →ₗ[ℝ] TangentSpace I x := ricciEndAt g Ric
   let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
@@ -176,14 +176,14 @@ private theorem ricci_einstein_of_sharp_lower_bound
   have htr : LinearMap.trace ℝ (TangentSpace I x) T = S.scalar b x := by
     change LinearMap.trace ℝ (TangentSpace I x) (ricciEndAt g Ric) = S.scalar b x
     rw [← metricTrace_eq_ricciEnd g Ric]
-    exact (SolutionOn.scalar_eq_metricTrace S b x).symm
+    exact (SolutionFamily.scalar_apply S b x).symm
   have hself : IsSelfAdjoint T := by
     rw [← LinearMap.isSymmetric_iff_isSelfAdjoint]
     intro u v
     rw [← hg (T u) v, ← hg u (T v)]
     change g.inner x (ricciEndAt g Ric u) v = g.inner x u (ricciEndAt g Ric v)
     rw [ricciEnd_inner, g.symm x u (ricciEndAt g Ric v), ricciEnd_inner]
-    exact SolutionOn.ricciAt_symm S b x u v
+    exact SolutionFamily.ricciAt_symm S b x u v
   have hhyp : ∀ v : TangentSpace I x,
       (Module.finrank ℝ (TangentSpace I x) : ℝ)⁻¹ *
         LinearMap.trace ℝ (TangentSpace I x) T * Inner.inner ℝ v v ≤
@@ -212,60 +212,60 @@ private theorem ricci_einstein_of_sharp_lower_bound
       rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
 
 theorem ancient_ricci_einstein_of_backward_pinching
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
-      c i * S.scalar (a i) x * (S.family.metric (a i)).inner x v v ≤
+      c i * S.scalar (a i) x * (S.metric (a i)).inner x v v ≤
         S.ricciAt (a i) x (vec2 v v)) :
     ∀ b : ℝ, b ≤ 0 → ∀ x : M, ∀ v w : TangentSpace I x,
       S.ricciAt b x (vec2 v w) =
-        (S.scalar b x / 3) * (S.family.metric b).inner x v w := by
+        (S.scalar b x / 3) * (S.metric b).inner x v w := by
   intro b hb x
   exact ricci_einstein_of_sharp_lower_bound S hdim b x
     (ancient_ricci_lower_bound_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb x)
 
 theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
-      c i * S.scalar (a i) x * (S.family.metric (a i)).inner x v v ≤
+      c i * S.scalar (a i) x * (S.metric (a i)).inner x v v ≤
         S.ricciAt (a i) x (vec2 v v)) :
     ∀ b : ℝ, b ≤ 0 → ∃ R : ℝ, ∀ x : M, S.scalar b x = R := by
   intro b hb
   have hEin := ancient_ricci_einstein_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb
-  let g := S.family.metric b
+  let g := S.metric b
   have hEinStatic : ∀ x : M, ∀ v w : TangentSpace I x,
       metricRicciAt g x (vec2 v w) = (metricScalarAt g x / 3) * g.inner x v w := hEin
   apply metricScalar_const_of_dScalar_zero g
   intro x X
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (SolutionOn.ricciAt_symm S b x)
+    ricciEigen3 g (S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm S b x)
   exact dScalar_zero_ein3_at g basis delta3 (orthonormal_invBasis3 g basis horth) hEinStatic X
 
 private theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval)
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S ancientTimeInterval) (hdim : Module.finrank ℝ E = 3)
     {a c : ℕ → ℝ} (ha : Tendsto a atTop atBot)
     (hc : Tendsto c atTop (𝓝 (1 / 3))) (hcUpper : ∀ i, c i < 1 / 3)
     (hinit : ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
-      c i * S.scalar (a i) x * (S.family.metric (a i)).inner x v v ≤
+      c i * S.scalar (a i) x * (S.metric (a i)).inner x v v ≤
         S.ricciAt (a i) x (vec2 v v)) :
     ∀ b : ℝ, b ≤ 0 → ∃ K : ℝ, ∀ x : M, ∀ X Y : TangentSpace I x,
-      metricRm04StandardAt (S.family.metric b) x X Y Y X =
-        K * ((S.family.metric b).inner x X X * (S.family.metric b).inner x Y Y -
-          (S.family.metric b).inner x X Y * (S.family.metric b).inner x X Y) := by
+      metricRm04StandardAt (S.metric b) x X Y Y X =
+        K * ((S.metric b).inner x X X * (S.metric b).inner x Y Y -
+          (S.metric b).inner x X Y * (S.metric b).inner x X Y) := by
   intro b hb
   obtain ⟨R, hR⟩ := ancient_scalar_constant_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb
   have hEin := ancient_ricci_einstein_of_backward_pinching S hS hdim ha hc hcUpper hinit b hb
   refine ⟨R / 6, fun x X Y => ?_⟩
-  let g := S.family.metric b
+  let g := S.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (SolutionOn.ricciAt_symm S b x)
-  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm S b x)
+  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(S.ricciAt b x)) i j =
       ((-S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -341,7 +341,7 @@ private theorem exists_backward_ricci_pinching_of_round_limit
     ∃ rho c : ℕ → ℝ, (∀ i, 0 < rho i) ∧ Tendsto rho atTop atTop ∧
       Tendsto c atTop (𝓝 (1 / 3)) ∧ (∀ i, c i < 1 / 3) ∧
       ∀ i, ∀ x : F.M, 0 < F.S.scalar (-rho i) x ∧ ∀ v : TangentSpace I x,
-        c i * F.S.scalar (-rho i) x * (F.S.family.metric (-rho i)).inner x v v ≤
+        c i * F.S.scalar (-rho i) x * (F.S.metric (-rho i)).inner x v v ≤
           F.S.ricciAt (-rho i) x (vec2 v v) := by
   classical
   let _ : CompactSpace L.M := hcompact
@@ -388,16 +388,16 @@ private theorem exists_backward_ricci_pinching_of_round_limit
   have hpinch := (DifferentialGeometry.Geometry.ricci_trace_pinching_pullback_iff
     ((backwardSliceSequence F tau htau q).obj (phi (k0 + j i))).metric (e (j i)) (c i)).mp
       (fun x v => (hg x).2 v)
-  have hsource := (DifferentialGeometry.Geometry.ricci_trace_pinching_scaleMetric_pullback_iff (F.S.family.metric (-rho i))
+  have hsource := (DifferentialGeometry.Geometry.ricci_trace_pinching_scaleMetric_pullback_iff (F.S.metric (-rho i))
     (rho i)⁻¹ (inv_pos.mpr (hrho i)) (c i)).mp hpinch
-  have hpositive := DifferentialGeometry.Geometry.scalar_pos_of_pullback_scaleMetric (F.S.family.metric (-rho i))
+  have hpositive := DifferentialGeometry.Geometry.scalar_pos_of_pullback_scaleMetric (F.S.metric (-rho i))
     (e (j i)) (rho i)⁻¹ (inv_pos.mpr (hrho i)) (fun x => (hg x).1)
   intro x
   refine ⟨hpositive x, fun v => ?_⟩
   have h := hsource x v
-  change c i * metricScalarAt (F.S.family.metric (-rho i)) x *
-    (F.S.family.metric (-rho i)).inner x v v ≤
-      metricRicciAt (F.S.family.metric (-rho i)) x (vec2 v v)
+  change c i * metricScalarAt (F.S.metric (-rho i)) x *
+    (F.S.metric (-rho i)).inner x v v ≤
+      metricRicciAt (F.S.metric (-rho i)) x (vec2 v v)
   rw [metricRicciAt_apply_eq_ricciTensor]
   exact h
 
@@ -414,9 +414,9 @@ private theorem ancient_constant_sectional_of_round_backward_convergence
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
       ricciTensor L.metric x v v = (R / 3) * L.metric.inner x v v) :
     ∀ b : ℝ, b ≤ 0 → ∃ K : ℝ, ∀ x : F.M, ∀ X Y : TangentSpace I x,
-      metricRm04StandardAt (F.S.family.metric b) x X Y Y X =
-        K * ((F.S.family.metric b).inner x X X * (F.S.family.metric b).inner x Y Y -
-          (F.S.family.metric b).inner x X Y * (F.S.family.metric b).inner x X Y) := by
+      metricRm04StandardAt (F.S.metric b) x X Y Y X =
+        K * ((F.S.metric b).inner x X X * (F.S.metric b).inner x Y Y -
+          (F.S.metric b).inner x X Y * (F.S.metric b).inner x X Y) := by
   let _ : CompactSpace F.M := hcompactF
   let _ : ConnectedSpace F.M := hconn
   obtain ⟨rho, c, _, hrho, hc, hcUpper, hpinch⟩ :=
@@ -432,7 +432,7 @@ theorem ancient_scalar_monotone_of_spatially_constant
   have hcont : ContinuousOn (fun t => F.S.scalar t x) (Iic 0) :=
     continuousOn_timeSlice (P := F.M) (f := F.S.scalar) F.isSolution.scalarCont x
   apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Iic 0) hcont
-    (f' := fun t => 2 * normSq0S (F.S.family.metric t) x 2 (F.S.ricci t x))
+    (f' := fun t => 2 * normSq0S (F.S.metric t) x 2 (F.S.ricci t x))
   · intro t ht
     have ht' : t < 0 := by simpa only [interior_Iic, mem_Iio] using ht
     have h := (smoothOfSolution F.S F.isSolution).scalarEvolution (flowG F.S)
@@ -457,9 +457,9 @@ private theorem ancient_positive_constant_sectional_of_round_backward_convergenc
     (hEin : ∀ x : L.M, ∀ v : TangentSpace I x,
       ricciTensor L.metric x v v = (R / 3) * L.metric.inner x v v) :
     ∀ b : ℝ, b ≤ 0 → ∃ K : ℝ, 0 < K ∧ ∀ x : F.M, ∀ X Y : TangentSpace I x,
-      metricRm04StandardAt (F.S.family.metric b) x X Y Y X =
-        K * ((F.S.family.metric b).inner x X X * (F.S.family.metric b).inner x Y Y -
-          (F.S.family.metric b).inner x X Y * (F.S.family.metric b).inner x X Y) := by
+      metricRm04StandardAt (F.S.metric b) x X Y Y X =
+        K * ((F.S.metric b).inner x X X * (F.S.metric b).inner x Y Y -
+          (F.S.metric b).inner x X Y * (F.S.metric b).inner x X Y) := by
   let _ : CompactSpace F.M := hcompactF
   let _ : ConnectedSpace F.M := hconn
   obtain ⟨rho, c, hrhoPos, hrho, hc, hcUpper, hpinch⟩ :=
@@ -483,10 +483,10 @@ private theorem ancient_positive_constant_sectional_of_round_backward_convergenc
   have hEinSlice := ancient_ricci_einstein_of_backward_pinching F.S F.isSolution hdim
     ha hc hcUpper hinitial b hb
   refine ⟨Rb / 6, div_pos hRbPos (by norm_num), fun x X Y => ?_⟩
-  let g := F.S.family.metric b
+  let g := F.S.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt b x) hdim (SolutionOn.ricciAt_symm F.S b x)
-  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt b x) hdim (SolutionFamily.ricciAt_symm F.S b x)
+  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt b x)) i j =
       ((-F.S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -556,35 +556,35 @@ private theorem einstein3_ricci_reaction
   ring
 
 private theorem ancient_einstein3_scalar_hasDerivAt
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t < 0)
     (hconstant : ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
     (hEin : ∀ x : M, ∀ v w : TangentSpace I x,
-      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.family.metric t).inner x v w)
+      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.metric t).inner x v w)
     (x : M) :
     HasDerivAt (fun s => S.scalar s x) ((2 / 3) * S.scalar t x ^ 2) t := by
   have he := (smoothOfSolution S hS).scalarEvolution (flowG S)
     (fun _ => rfl) (fun _ => rfl) ⟨t, ht⟩ x
   obtain ⟨R, hR⟩ := hconstant
   have hf : S.scalar t = fun _ => R := funext hR
-  have hricci : S.ricci t x = metricRicciAt (S.family.metric t) x := by
-    simpa only [SolutionOn.ricci, SolutionOn.family, SolutionFamily.ricciAt] using
-      SolutionFamily.ricci_apply S.base t x
-  have hreaction : 2 * normSq0S (S.family.metric t) x 2 (S.ricci t x) =
+  have hricci : S.ricci t x = metricRicciAt (S.metric t) x := by
+    simpa only [SolutionFamily.family, SolutionFamily.ricciAt] using
+      SolutionFamily.ricci_apply S t x
+  have hreaction : 2 * normSq0S (S.metric t) x 2 (S.ricci t x) =
       (2 / 3) * S.scalar t x ^ 2 := by
     rw [hricci]
-    exact einstein3_ricci_reaction (S.family.metric t) hdim x (hEin x)
+    exact einstein3_ricci_reaction (S.metric t) hdim x (hEin x)
   rw [hreaction] at he
   simp only [hf, laplacianAt, laplacian_const, zero_add] at he
   simpa only [hR x] using he.hasDerivAt (ancientTimeInterval.regular_mem_nhds ht)
 
 private theorem ancient_einstein3_scalar_profile
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
     (hEin : ∀ t ≤ 0, ∀ x : M, ∀ v w : TangentSpace I x,
-      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.family.metric t).inner x v w)
+      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.metric t).inner x v w)
     (x₀ : M) :
     let T := 3 / (2 * S.scalar 0 x₀)
     0 < T ∧ ∀ t ≤ 0, ∀ x : M, S.scalar t x = 3 / (2 * (T - t)) := by
@@ -599,18 +599,18 @@ private theorem ancient_einstein3_scalar_profile
   exact ((hR x).trans (hR x₀).symm).trans (hprofile t ht)
 
 theorem ancient_einstein3_roundScaling
-    (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S ancientTimeInterval)
     (hdim : Module.finrank ℝ E = 3)
     (hpositive : ∀ t ≤ 0, ∀ x : M, 0 < S.scalar t x)
     (hconstant : ∀ t ≤ 0, ∃ R : ℝ, ∀ x : M, S.scalar t x = R)
     (hEin : ∀ t ≤ 0, ∀ x : M, ∀ v w : TangentSpace I x,
-      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.family.metric t).inner x v w)
+      S.ricciAt t x (vec2 v w) = (S.scalar t x / 3) * (S.metric t).inner x v w)
     (x₀ : M) :
     let T := 3 / (2 * S.scalar 0 x₀)
     ∃ hT : 0 < T,
       (∀ t ≤ 0, ∀ x : M, S.scalar t x = 3 / (2 * (T - t))) ∧
-      ∀ (t : ℝ) (ht : t ≤ 0), S.family.metric t =
-        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (S.family.metric 0) := by
+      ∀ (t : ℝ) (ht : t ≤ 0), S.metric t =
+        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (S.metric 0) := by
   obtain ⟨hT, hscalar⟩ := ancient_einstein3_scalar_profile S hS hdim
     hpositive hconstant hEin x₀
   refine ⟨hT, hscalar, fun t ht => ?_⟩
@@ -620,7 +620,7 @@ theorem ancient_einstein3_roundScaling
   refine DifferentialGeometry.Analysis.ODE.eq_linear_scale_of_deriv_eq_neg_div hT (hS.smoothMetric.coeff_cont x v w) ?_ ht
   intro s hs
   have hd := metricDerivAt S hS ⟨s, hs⟩ x v w
-  change HasDerivAt (fun r => (S.family.metric r).inner x v w)
+  change HasDerivAt (fun r => (S.metric r).inner x v w)
     ((-2 : ℝ) * S.ricciAt s x (vec2 v w)) s at hd
   rw [hEin s hs.le x v w, hscalar s hs.le x] at hd
   exact hd.congr_deriv (by simp only [div_mul_eq_div_div]; ring)
@@ -678,13 +678,13 @@ private theorem ancient_roundScaling_of_round_backward_convergence
     let T := 3 / (2 * F.S.scalar 0 F.basepoint)
     ∃ hT : 0 < T,
       (∀ t ≤ 0, ∀ x : F.M, F.S.scalar t x = 3 / (2 * (T - t))) ∧
-      (∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
-        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (F.S.family.metric 0)) ∧
+      (∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
+        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (F.S.metric 0)) ∧
       ∀ t ≤ 0, ∀ x : F.M, ∀ X Y : TangentSpace I x,
-        metricRm04StandardAt (F.S.family.metric t) x X Y Y X =
-          (1 / (4 * (T - t))) * ((F.S.family.metric t).inner x X X *
-            (F.S.family.metric t).inner x Y Y -
-            (F.S.family.metric t).inner x X Y * (F.S.family.metric t).inner x X Y) := by
+        metricRm04StandardAt (F.S.metric t) x X Y Y X =
+          (1 / (4 * (T - t))) * ((F.S.metric t).inner x X X *
+            (F.S.metric t).inner x Y Y -
+            (F.S.metric t).inner x X Y * (F.S.metric t).inner x X Y) := by
   let _ : CompactSpace F.M := hcompactF
   let _ : ConnectedSpace F.M := hconn
   obtain ⟨rho, c, hrhoPos, hrho, hc, hcUpper, hpinch⟩ :=
@@ -704,10 +704,10 @@ private theorem ancient_roundScaling_of_round_backward_convergence
   obtain ⟨hT, hprofile, hmetric⟩ := ancient_einstein3_roundScaling F.S F.isSolution hdim
     hpositive hconstant hEinstein F.basepoint
   refine ⟨hT, hprofile, hmetric, fun t ht x X Y => ?_⟩
-  let g := F.S.family.metric t
+  let g := F.S.metric t
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt t x) hdim (SolutionOn.ricciAt_symm F.S t x)
-  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := t) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt t x) hdim (SolutionFamily.ricciAt_symm F.S t x)
+  have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := t) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt t x)) i j =
       ((-F.S.scalar t x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -720,8 +720,8 @@ private theorem ancient_roundScaling_of_round_backward_convergence
   rw [hprofile t ht x] at hRm
   calc
     _ = -(-(3 / (2 * (3 / (2 * F.S.scalar 0 F.basepoint) - t))) / 6) *
-        ((F.S.family.metric t).inner x X X * (F.S.family.metric t).inner x Y Y -
-          (F.S.family.metric t).inner x X Y * (F.S.family.metric t).inner x X Y) := hRm
+        ((F.S.metric t).inner x X X * (F.S.metric t).inner x Y Y -
+          (F.S.metric t).inner x X Y * (F.S.metric t).inner x X Y) := hRm
     _ = _ := by simp only [div_mul_eq_div_div]; ring
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -780,7 +780,7 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
     let T := 3 / (2 * F.S.scalar 0 F.basepoint)
     ∃ hT : 0 < T, ∃ D : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3,
       ∃ e : F.M ≃ₘ⟮I, 𝓡 3⟯ D.Q,
-        ∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
+        ∀ (t : ℝ) (ht : t ≤ 0), F.S.metric t =
           scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (by linarith))
             (Diffeomorph.pullbackMetricCross D.gQuot e) := by
   have hconnected : ∀ k : ℕ,
@@ -795,19 +795,19 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
   let c := 1 / (4 * T)
   have hc : 0 < c := one_div_pos.mpr (mul_pos (by norm_num) hT)
   have hsec : ∀ x : F.M, ∀ X Y : TangentSpace I x,
-      metricRm04StandardAt (F.S.family.metric 0) x X Y Y X = c *
-        ((F.S.family.metric 0).inner x X X * (F.S.family.metric 0).inner x Y Y -
-          (F.S.family.metric 0).inner x X Y * (F.S.family.metric 0).inner x X Y) := by
+      metricRm04StandardAt (F.S.metric 0) x X Y Y X = c *
+        ((F.S.metric 0).inner x X X * (F.S.metric 0).inner x Y Y -
+          (F.S.metric 0).inner x X Y * (F.S.metric 0).inner x X Y) := by
     simpa only [sub_zero] using hsection 0 le_rfl
   obtain ⟨D, e, hQ⟩ := Metric.exists_roundSphereQuotient_metric hcompactF hconn
-    (inferInstance : I.Boundaryless) hdim (F.S.family.metric 0) c hc hsec
+    (inferInstance : I.Boundaryless) hdim (F.S.metric 0) c hc hsec
   refine ⟨hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
   rw [hQ x v w]
-  change ((T - t) / T) * (F.S.family.metric 0).inner x v w =
-    (4 * (T - t)) * (c * (F.S.family.metric 0).inner x v w)
+  change ((T - t) / T) * (F.S.metric 0).inner x v w =
+    (4 * (T - t)) * (c * (F.S.metric 0).inner x v w)
   dsimp only [c]
   simp only [div_mul_eq_div_div]
   ring

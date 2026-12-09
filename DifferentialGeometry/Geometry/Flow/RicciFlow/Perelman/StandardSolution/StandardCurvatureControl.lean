@@ -26,7 +26,7 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
         Real.sqrt (2 * K ^ 2 + 1) := by
   let Q := S.toSolutionOn
-  have Qsol : IsSolutionOn Q := S.isSolutionOn
+  have Qsol : IsSolutionOn Q _ := S.isSolutionOn
   have hslab : Icc 0 T ⊆ S.domain := (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos T hT.le).mpr hTl
   have hreg (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) :
       t ∈ (lifetimeInterval S.lifetime S.lifetime_pos).regular :=
@@ -40,7 +40,7 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
   have hc : 0 ≤ c := rmTowerCost_nonneg _ _
   have hg := hgram
   have hu : ContinuousOn (fun p : ℝ × StandardCurvatureControl.E3 => u p.1 p.2) (Icc 0 T ×ˢ univ) := by
-    have hh := (covariantRiemannNormSq_contMDiffOn Q.base.metric (Icc 0 T)
+    have hh := (covariantRiemannNormSq_contMDiffOn Q.metric (Icc 0 T)
       (uniqueDiffOn_Icc hT) hg 0).continuousOn
     apply hh.congr
     intro p _

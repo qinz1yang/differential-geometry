@@ -39,21 +39,21 @@ theorem ancient_redLength_ge_rescaled_distance_sq
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q x : F.M) {tau A : ℝ}
     (htau : 0 < tau) (hbase : redLength F.S 0 p q tau ≤ A) :
-    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
     (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf g q x).toReal ^ 2 - 1 - A ≤
       redLength F.S 0 p x tau := by
   have h := ancient_reducedCost_two_point_between F hF p q x htau
   simp only [one_div] at h
   change (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ *
-    (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau - 1 -
+    (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal ^ 2 / tau - 1 -
     redLength F.S 0 p q tau ≤ redLength F.S 0 p x tau at h
   dsimp only
   rw [edistOf_scale, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _), Real.sqrt_inv, mul_pow, inv_pow,
     Real.sq_sqrt htau.le]
   have heq : (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ *
-      (tau⁻¹ * (riemannianEDistOf (F.S.base.metric (-tau)) q x).toReal ^ 2) =
-      (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau := by
+      (tau⁻¹ * (riemannianEDistOf (F.S.metric (-tau)) q x).toReal ^ 2) =
+      (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf (F.S.metric (-tau)) q x).toReal ^ 2 / tau := by
     ring
   rw [heq]
   linarith
@@ -62,7 +62,7 @@ private theorem rescaled_ricci_nonnegative
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} (htau : 0 < tau) :
     RicciBoundedBelow (I := I)
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) 0 := by
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) 0 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro x v
   rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
@@ -70,7 +70,7 @@ private theorem rescaled_ricci_nonnegative
   rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
   apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr htau).le
   apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-    (F.S.base.metric (-tau)) x).mpr
+    (F.S.metric (-tau)) x).mpr
   intro n c a b
   simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
     hF.nonnegativeCurvatureOperator (-tau) (neg_nonpos.mpr htau.le) x n c a b
@@ -79,7 +79,7 @@ theorem ancient_lintegral_exp_neg_redLength_tail_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau A : ℝ}
     (htau : 0 < tau) (hbase : redLength F.S 0 p q tau ≤ A) (N : ℕ) :
-    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
     ∫⁻ x in {x : F.M | (N : ℝ) ≤ (riemannianEDistOf g q x).toReal},
         ENNReal.ofReal (Real.exp (-redLength F.S 0 p x tau)) ∂riemannianVolumeMeasure (I := I) (M := F.M) g ≤
       ENNReal.ofReal (Real.exp (1 + A)) *
@@ -89,10 +89,10 @@ theorem ancient_lintegral_exp_neg_redLength_tail_le
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
     exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
-  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
-  have hc : RiemannianMetricComplete (I := I) (F.S.base.metric (-tau)) :=
+  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
+  have hc : RiemannianMetricComplete (I := I) (F.S.metric (-tau)) :=
     ⟨hF.complete (-tau) (neg_nonpos.mpr htau.le)⟩
   have hcomplete : RiemannianMetricComplete (I := I) g :=
     hc.of_lower (inv_pos.mpr htau) (fun _ _ => le_rfl)
@@ -127,7 +127,7 @@ theorem ancient_exp_neg_redLength_uniform_tightness
     (A : ℝ) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ (p q : F.M) (tau : ℝ) (htau : 0 < tau),
       redLength F.S 0 p q tau ≤ A →
-      let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+      let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
       ∫⁻ x in {x : F.M | (N : ℝ) ≤ (riemannianEDistOf g q x).toReal},
           ENNReal.ofReal (Real.exp (-redLength F.S 0 p x tau))
           ∂riemannianVolumeMeasure (I := I) (M := F.M) g ≤ ε := by

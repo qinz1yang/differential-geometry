@@ -518,8 +518,7 @@ theorem parabolicOperatorWithDrift_const_add_mul
 end
 
 theorem parabolicOperatorWithDrift_timeShift
-    {D : RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
     (F : ℝ → M → ℝ)
     {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
     (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
@@ -539,7 +538,7 @@ theorem parabolicOperatorWithDrift_timeShift
   congr 1
   simp only [heatOperatorWithDrift, laplacianAt, driftTerm,
     DifferentialGeometry.RicciFlow.flowG,
-    DifferentialGeometry.RicciFlow.SolutionOn.timeShift,
+    DifferentialGeometry.RicciFlow.SolutionFamily.timeShift,
     DifferentialGeometry.RicciFlow.SolutionFamily.timeShift,
     DifferentialGeometry.RicciFlow.SolutionFamily.connection,
     add_neg_cancel_right, map_zero, zero_apply, add_zero]

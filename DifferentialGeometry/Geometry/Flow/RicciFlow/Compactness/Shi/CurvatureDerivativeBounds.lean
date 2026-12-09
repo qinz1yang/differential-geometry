@@ -30,13 +30,13 @@ theorem movingShiBoundOn_of_curvDerivNorm_on_closed_interval
       letI : ChartedSpace H (X.term k).M := (X.term k).charted
       letI : T2Space (X.term k).M := (X.term k).t2
       letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-      ∀ x : (X.term k).M, curvDerivNorm m ((X.term k).S.base.metric t) x ≤ C m) :
+      ∀ x : (X.term k).M, curvDerivNorm m ((X.term k).S.metric t) x ≤ C m) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ k : ℕ,
       letI : TopologicalSpace (X.term k).M := (X.term k).topology
       letI : ChartedSpace H (X.term k).M := (X.term k).charted
       letI : T2Space (X.term k).M := (X.term k).t2
       letI : IsManifold I ∞ (X.term k).M := (X.term k).smooth
-      MovingShiBoundOn univ a b (fun _ t => (X.term k).S.base.metric t) N K := by
+      MovingShiBoundOn univ a b (fun _ t => (X.term k).S.metric t) N K := by
   classical
   let coeff : ℕ → ℝ := fun m =>
     max (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * C m) 0
@@ -52,8 +52,8 @@ theorem movingShiBoundOn_of_curvDerivNorm_on_closed_interval
   intro m hm _ t ht x _
   calc
     _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) *
-        curvDerivNorm m ((X.term k).S.base.metric t) x :=
-      sqrt_normSq0S_ricCovTower_le_curvDerivNorm ((X.term k).S.base.metric t) m x
+        curvDerivNorm m ((X.term k).S.metric t) x :=
+      sqrt_normSq0S_ricCovTower_le_curvDerivNorm ((X.term k).S.metric t) m x
     _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * C m :=
       mul_le_mul_of_nonneg_left (hcurv k m hm t ht x) (Real.sqrt_nonneg _)
     _ ≤ coeff m := le_max_left _ _

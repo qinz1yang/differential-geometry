@@ -554,7 +554,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
   obtain ⟨G, hGmetric⟩ := H.exists_stage_incomingSlab_metric first (hpast.1.trans hpast.2)
   have htG : t0 ∈ (RealTimeInterval.closedOpen (H.time first)
       (H.stageEndTime first) G.lt).regular := hpast
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.base.metric t0) :=
+  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.metric t0) :=
     RiemannianMetricComplete.of_compact _
   by_cases hnear : (riemannianEDistOf g O q).toReal < theta * r
   · have hplateauAt : actualArg t0 q < 1 / 20 := by
@@ -564,19 +564,19 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
         simpa only [tau, t0, sub_sub_cancel] using hgate
       change (riemannianEDistOf g O q).toReal / r - A * (1 - 2 * tau t0) < 1 / 20
       linarith only [hd, hgate']
-    have hmetricCont := continuousAt_riemannianEDistOf G.flow.base.metric
+    have hmetricCont := continuousAt_riemannianEDistOf G.flow.metric
       G.equation.smoothMetric.metricTensor_cont
       ((RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
     have hdistCont : ContinuousAt
         (fun z : ℝ × (H.stage first).Carrier =>
           (riemannianEDistOf (H.stageMetric first z.1) O z.2).toReal) (t0, q) := by
-      have hfinG : riemannianEDistOf (G.flow.base.metric t0) O q ≠ ⊤ := by
+      have hfinG : riemannianEDistOf (G.flow.metric t0) O q ≠ ⊤ := by
         simpa only [hGmetric] using hfinite
       have hcomp : ContinuousAt (fun z : ℝ × (H.stage first).Carrier =>
-          (riemannianEDistOf (G.flow.base.metric z.1) O z.2).toReal) (t0, q) :=
+          (riemannianEDistOf (G.flow.metric z.1) O z.2).toReal) (t0, q) :=
         ContinuousAt.comp (g := ENNReal.toReal)
           (f := fun z : ℝ × (H.stage first).Carrier =>
-            riemannianEDistOf (G.flow.base.metric z.1) O z.2) (x := (t0, q))
+            riemannianEDistOf (G.flow.metric z.1) O z.2) (x := (t0, q))
           (ENNReal.continuousAt_toReal hfinG) hmetricCont
       simpa only [hGmetric] using hcomp
     have hargCont : ContinuousAt
@@ -680,12 +680,12 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
     linarith
   · have hfar : theta * r ≤ (riemannianEDistOf g O q).toReal := le_of_not_gt hnear
     have hRicG : ∀ y : (H.stage first).Carrier,
-        riemannianEDistOf (G.flow.base.metric t0) O y < ENNReal.ofReal (theta * r) →
+        riemannianEDistOf (G.flow.metric t0) O y < ENNReal.ofReal (theta * r) →
         ∀ w : TangentSpace ThreeModel y,
-          ricciTensor (G.flow.base.metric t0) y w w ≤
-            (Lambda / r ^ 2) * (G.flow.base.metric t0).inner y w w := by
+          ricciTensor (G.flow.metric t0) y w w ≤
+            (Lambda / r ^ 2) * (G.flow.metric t0).inner y w w := by
       simpa only [hGmetric] using hRic
-    have hfarG : theta * r ≤ (riemannianEDistOf (G.flow.base.metric t0) O q).toReal := by
+    have hfarG : theta * r ≤ (riemannianEDistOf (G.flow.metric t0) O q).toReal := by
       simpa only [hGmetric] using hfar
     let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
     obtain ⟨dSup, hdcontact, hdUpper, hdTime, hdSpace, hdGrad, hdNorm, hdHeat⟩ :=

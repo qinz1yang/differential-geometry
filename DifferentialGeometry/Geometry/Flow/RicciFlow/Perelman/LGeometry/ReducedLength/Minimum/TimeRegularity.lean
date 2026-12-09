@@ -32,18 +32,18 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-def redMinVal (S : SolutionOn (I := I) (M := M) D)
+def redMinVal (S : SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (tau : Real) : Real :=
   sInf (range fun y : M ↦ redLength S T x y tau)
 
-def redMinAct (S : SolutionOn (I := I) (M := M) D)
+def redMinAct (S : SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (b : Real) : Real :=
   2 * b * redMinVal S T x (b ^ 2)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem redMinVal_eq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     (tau : Real)
     (hmin : ∀ z : M, redLength S T x y tau ≤ redLength S T x z tau) :
     redMinVal S T x tau = redLength S T x y tau := by
@@ -61,16 +61,16 @@ theorem redMinVal_eq
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_redMin_vec [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : Real) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ∃ (y : M) (Z : TangentSpace I x),
-      (Z, tau) ∈ lMinDomain S T x ∧ lExp S T x Z tau = y ∧
+      (Z, tau) ∈ lMinDomain S D T x ∧ lExp S D T x Z tau = y ∧
       redMinVal S T x tau = redLength S T x y tau ∧
       ∀ z : M, redLength S T x y tau ≤ redLength S T x z tau := by
   obtain ⟨y, hy⟩ := exists_redMin_rm (I := I) S hS K T hg tau htau hreg hRm x
@@ -79,7 +79,7 @@ theorem exists_redMin_vec [ConnectedSpace M]
   obtain ⟨alpha0, halpha0, halpha00, halpha0b⟩ :
       ∃ alpha0 : Real → M, ContMDiff 𝓘(Real, Real) I 1 alpha0 ∧
         alpha0 0 = x ∧ alpha0 (Real.sqrt tau) = y := by
-    let g := S.base.metric T
+    let g := S.metric T
     let : RiemannianBundle (TangentSpace I : M → Type _) :=
       ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E
@@ -110,22 +110,22 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 theorem redMinAct_eq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     (b : Real) (hb : 0 < b) (Z : TangentSpace I x)
-    (hZmin : (Z, b ^ 2) ∈ lMinDomain S T x)
-    (hZend : lExp S T x Z (b ^ 2) = y)
+    (hZmin : (Z, b ^ 2) ∈ lMinDomain S D T x)
+    (hZend : lExp S D T x Z (b ^ 2) = y)
     (hmin : ∀ z : M,
       redLength S T x y (b ^ 2) ≤ redLength S T x z (b ^ 2)) :
-    lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b = redMinAct S T x b := by
-  have hlen : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b =
-      lLength S T (fun r : Real ↦ lExp S T x Z r) 0 (b ^ 2) := by
-    change lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b =
-      lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 (b ^ 2)
+    lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b = redMinAct S T x b := by
+  have hlen : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b =
+      lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 (b ^ 2) := by
+    change lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b =
+      lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 (b ^ 2)
     simpa only [Real.sqrt_sq hb.le] using
-      (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z)
+      (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z)
         (b ^ 2) (sq_nonneg b)).symm
   have hcost := ((mem_lMinDomain S T x Z (b ^ 2)).1 hZmin).2
-  have hact : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b =
+  have hact : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b =
       lCost S T x y (b ^ 2) := by
     rw [hlen, hcost, hZend]
   rw [redMinAct, redMinVal_eq S T x y (b ^ 2) hmin, redLength,
@@ -137,10 +137,10 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem exists_contMDiff_curve_of_connected [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     {b : Real} (hb : 0 < b) :
     ∃ γ : Real → M, ContMDiff 𝓘(Real, Real) I 1 γ ∧ γ 0 = x ∧ γ b = y := by
-  let g := S.base.metric T
+  let g := S.metric T
   let : RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
@@ -170,10 +170,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem scalar_abs_rm
-    (S : SolutionOn (I := I) (M := M) D) (K T sigma : Real)
+    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (y : M) (s : Real)
     (hs : s ∈ Icc (0 : Real) (Real.sqrt sigma)) :
     |S.scalar (T - s ^ 2) y| ≤
@@ -183,22 +183,22 @@ private theorem scalar_abs_rm
     exact (sq_le_sq₀ hs.1 (Real.sqrt_nonneg sigma)).2 hs.2
   have ht : T - s ^ 2 ∈ Icc (T - sigma) T := by
     constructor <;> linarith [sq_nonneg s]
-  have hscalar := scalar_abs_le_rm (I := I) (S.base.metric (T - s ^ 2)) y
+  have hscalar := scalar_abs_le_rm (I := I) (S.metric (T - s ^ 2)) y
   have hout := hscalar.trans
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm _ ht y)) (sq_nonneg _))
   rw [show Module.finrank Real (TangentSpace I y) =
     Module.finrank Real E from rfl] at hout
-  simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04,
+  simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
     metricRm04_apply] using hout
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedLag_ge_rm
-    (S : SolutionOn (I := I) (M := M) D) (K T sigma : Real)
+    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha : Real → M) (s : Real)
     (hs : s ∈ Icc (0 : Real) (Real.sqrt sigma)) :
     -redPotBound E K sigma ≤ lRegularizedLagrangian S T alpha s := by
@@ -222,7 +222,7 @@ private theorem lRegularizedLag_ge_rm
     linarith
   have hspeed := lRegularizedSpeedSq_nonneg (I := I) S T alpha s
   dsimp only [lRegularizedLagrangian]
-  change 0 ≤ (S.base.metric (T - s ^ 2)).inner (alpha s)
+  change 0 ≤ (S.metric (T - s ^ 2)).inner (alpha s)
     (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) at hspeed
   linarith
 
@@ -230,10 +230,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedLag_const_le
-    (S : SolutionOn (I := I) (M := M) D) (K T sigma : Real)
+    (S : SolutionFamily (I := I) (M := M)) (K T sigma : Real)
     (hsigma : 0 ≤ sigma)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (y : M) (s : Real)
     (hs : s ∈ Icc (0 : Real) (Real.sqrt sigma)) :
     lRegularizedLagrangian S T (fun _ : Real ↦ y) s ≤ redPotBound E K sigma := by
@@ -265,12 +265,12 @@ omit [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedAct_const_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma b c : Real) (hsigma : 0 ≤ sigma)
     (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ Real.sqrt sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (y : M) :
     lRegularizedAction S T (fun _ : Real ↦ y) b c ≤
       redPotBound E K sigma * (c - b) := by
@@ -299,12 +299,12 @@ omit [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 private theorem lRegularizedAct_tail_ge
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma b c : Real) (hsigma : 0 ≤ sigma)
     (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ Real.sqrt sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc b c)) :
     -redPotBound E K sigma * (c - b) ≤ lRegularizedAction S T alpha b c := by
@@ -329,12 +329,12 @@ private theorem lRegularizedAct_tail_ge
     mul_comm] using hmono
 
 private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (K T sigma : Real) (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (K T sigma : Real) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) {b : Real} (hb : 0 < b) (hbs : b < Real.sqrt sigma) :
     redMinAct S T x b =
       sInf {r : Real | ∃ γ : Real → M,
@@ -350,7 +350,7 @@ private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
     intro q hq
     exact hreg ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩
   have hRmB : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩ z
   let P : Real := redPotBound E K sigma
@@ -456,12 +456,12 @@ private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 private theorem redMinAct_le_lCost
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) {b : Real} (hb : 0 < b) (hbs : b < Real.sqrt sigma) (y : M) :
     redMinAct S T x b ≤ lCost S T x y (b ^ 2) := by
   have hb2sigma : b ^ 2 ≤ sigma := by
@@ -471,7 +471,7 @@ private theorem redMinAct_le_lCost
     intro q hq
     exact hreg ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩
   have hRmB : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩ z
   let P : Real := redPotBound E K sigma
@@ -529,13 +529,13 @@ private theorem redMinAct_le_lCost
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem redMinAct_ord [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) {a b : Real} (ha : 0 < a) (hab : a < b)
     (hb : b < Real.sqrt sigma) :
     |redMinAct S T x b - redMinAct S T x a| ≤
@@ -565,7 +565,7 @@ private theorem redMinAct_ord [ConnectedSpace M]
       intro q hq
       exact hreg ⟨(sub_le_sub_left hb'2sigma T).trans hq.1, hq.2⟩
     have hRmB' : ∀ q ∈ Icc (T - b' ^ 2) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+        normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
       intro q hq z
       exact hRm q ⟨(sub_le_sub_left hb'2sigma T).trans hq.1, hq.2⟩ z
     have hbdd' := lRegularizedCosts_bdd_rm (I := I) S hS K T 0 b' le_rfl hb'0.le
@@ -636,13 +636,13 @@ private theorem redMinAct_ord [ConnectedSpace M]
     C L x A P (Real.sqrt sigma) hne hA hext hres ha hab.le hb
 
 theorem redMinAct_lip [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ∃ C : NNReal, LipschitzOnWith C (redMinAct S T x)
       (Ioo 0 (Real.sqrt sigma)) := by
@@ -664,13 +664,13 @@ theorem redMinAct_lip [ConnectedSpace M]
       abs_of_nonpos (sub_nonpos.mpr hab.le), neg_sub] using hord
 
 theorem redMinVal_cont [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hsigma : 0 < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ContinuousOn (redMinVal S T x) (Ioo 0 sigma) := by
   obtain ⟨C, hC⟩ := redMinAct_lip (I := I) S hS K T sigma hg hsigma hreg hRm x

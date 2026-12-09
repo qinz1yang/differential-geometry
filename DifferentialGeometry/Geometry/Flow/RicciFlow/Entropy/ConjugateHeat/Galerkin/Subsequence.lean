@@ -37,35 +37,35 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 open Classical in
 structure IsConjGalerkinSubseq
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (tau : Real) (u0 : SmoothCcTensor
-      (S.family.metric (T : Real)) 0 0)
+      (S.metric (T : Real)) 0 0)
     (V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real)
+      (S.metric (T : Real)) 0 0 → Real)
     (phi : Nat → Nat)
     (ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real) : Prop where
+      (S.metric (T : Real)) 0 0 → Real) : Prop where
   cont : ∀ N i, i ∈ eigenFinset (I := I) (M := M)
-    (S.family.metric (T : Real)) 0 0 N →
+    (S.metric (T : Real)) 0 0 N →
     ContinuousOn (fun t => V N t i) (Icc (0 : Real) tau)
   deriv : ∀ N t, t ∈ Ico (0 : Real) tau →
     ∀ i, i ∈ eigenFinset (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 N →
+      (S.metric (T : Real)) 0 0 N →
       HasDerivWithinAt (fun r => V N r i)
         (-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
           (scalarGalerkinPert (I := I) (M := M) S T t
             (scalarGalerkinVec (I := I) (M := M)
-              (S.family.metric (T : Real))
+              (S.metric (T : Real))
               (eigenFinset (I := I) (M := M)
-                (S.family.metric (T : Real)) 0 0 N) (V N t) 2)).coeff i)
+                (S.metric (T : Real)) 0 0 N) (V N t) 2)).coeff i)
         (Ici t) t
   initial : ∀ N i, i ∈ eigenFinset (I := I) (M := M)
-    (S.family.metric (T : Real)) 0 0 N →
+    (S.metric (T : Real)) 0 0 N →
     V N 0 i = tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0) (SmoothCcTensor.toL2 u0) i
+        (S.metric (T : Real)) 0 0) (SmoothCcTensor.toL2 u0) i
   support : ∀ N t i, i ∉ eigenFinset (I := I) (M := M)
-    (S.family.metric (T : Real)) 0 0 N → V N t i = 0
+    (S.metric (T : Real)) 0 0 N → V N t i = 0
   pert_cont : ContinuousOn
     (fun t => scalarGalerkinPert (I := I) (M := M) S T t)
     (Icc (0 : Real) tau)
@@ -73,14 +73,14 @@ structure IsConjGalerkinSubseq
     t ∈ Icc (0 : Real) tau →
       galerkinEnergy (I := I) (M := M)
         (eigenFinset (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 N) (V N) (k : Real) t ≤ Bound
+          (S.metric (T : Real)) 0 0 N) (V N) (k : Real) t ≤ Bound
   mono : StrictMono phi
   lim_cont : ∀ i, Continuous (fun t => ulim t i)
   convergence : ∀ i, TendstoUniformlyOn (fun n t => V (phi n) t i)
     (fun t => ulim t i) atTop (Icc (0 : Real) tau)
   lim_initial : ∀ i, ulim 0 i = tensorL2Coeff (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0) (SmoothCcTensor.toL2 u0) i
+      (S.metric (T : Real)) 0 0) (SmoothCcTensor.toL2 u0) i
   lim_mass : ∀ k : Nat, ∃ Bound : Real, ∀ t ∈ Icc (0 : Real) tau,
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (k : Real) *
       (ulim t i) ^ 2) ∧
@@ -187,18 +187,18 @@ private theorem support_right_lip
 
 omit [BoundarylessManifold I M] in
 private lemma scalarGalerkinPert_continuousOn_of_parts
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) {tau : Real}
-    (h2 : ContinuousOn (fun t => lapDiff (I := I) (M := M) S.family.metric T t)
+    (h2 : ContinuousOn (fun t => lapDiff (I := I) (M := M) S.metric T t)
       (Icc (0 : Real) tau))
     (h1 : ContinuousOn (fun t => conjugateHeatPotentialOperator (I := I) (M := M) S T t)
       (Icc (0 : Real) tau)) :
     ContinuousOn (fun t => scalarGalerkinPert (I := I) (M := M) S T t)
       (Icc (0 : Real) tau) := by
-  let Inc : TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 2 →L[Real]
-      TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 1 :=
+  let Inc : TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 2 →L[Real]
+      TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 1 :=
     tensorHsInclusion (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       (show (1 : Real) ≤ 2 by norm_num)
   have hPot := h1.clm_comp
     (continuousOn_const : ContinuousOn (fun _ : Real => Inc) (Icc (0 : Real) tau))
@@ -207,10 +207,10 @@ private lemma scalarGalerkinPert_continuousOn_of_parts
 
 omit [BoundarylessManifold I M] in
 theorem galerkin_subseq_on
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) {tau : Real} (htau : 0 < tau)
     (hsolve :
-      let q := S.family.metric (T : Real)
+      let q := S.metric (T : Real)
       ∀ (u0 : SmoothCcTensor q 0 0)
         (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)),
         ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
@@ -236,7 +236,7 @@ theorem galerkin_subseq_on
     (hpert_cont : ContinuousOn
       (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t)
       (Set.Icc (0 : Real) tau)) :
-    let q := S.family.metric (T : Real)
+    let q := S.metric (T : Real)
     ∀ u0 : SmoothCcTensor q 0 0,
         ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         ∃ phi : Nat → Nat,
@@ -244,7 +244,7 @@ theorem galerkin_subseq_on
           IsConjGalerkinSubseq (I := I) (M := M) S T tau u0 V phi ulim := by
   classical
   dsimp only at hsolve ⊢
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   intro u0
   let Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :=
     eigenFinset (I := I) (M := M) q 0 0
@@ -396,9 +396,9 @@ theorem galerkin_subseq_on
   }⟩
 
 theorem scalar_galerkin_subseq
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
-    let q := S.family.metric (T : Real)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
+    let q := S.metric (T : Real)
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∀ u0 : SmoothCcTensor q 0 0,
         ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
@@ -407,13 +407,13 @@ theorem scalar_galerkin_subseq
           IsConjGalerkinSubseq (I := I) (M := M) S T tau u0 V phi ulim := by
   classical
   dsimp only
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have hgal := scalar_galerkin_bound (I := I) (M := M) S hS T
   dsimp at hgal
   obtain ⟨tauE, htauE, htauE_one, hsolve⟩ := hgal
   obtain ⟨tau2, htau2, _htau2_one, hcont2, _hmeas2, _hbound2,
       _hboundAE2⟩ :=
-    lapDiff_short_time_continuous_bound (I := I) (M := M) S.family.metric hS.smoothMetric T
+    lapDiff_short_time_continuous_bound (I := I) (M := M) S.metric hS.smoothMetric T
       (epsilon := (1 : Real)) zero_lt_one
   obtain ⟨tau1, htau1, _htau1_one, _C1, hcont1, _hmeas1, _hbound1,
       _hboundAE1⟩ := exists_conjugateHeatPotentialOperator_bound_on_small_interval (I := I) (M := M) S hS T
@@ -446,7 +446,7 @@ theorem scalar_galerkin_subseq
       (Icc (0 : Real) tau) := by
     have hfun :
         (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t) =
-          ((fun t : Real ↦ lapDiff (I := I) (M := M) S.family.metric T t) +
+          ((fun t : Real ↦ lapDiff (I := I) (M := M) S.metric T t) +
             fun t : Real ↦ (conjugateHeatPotentialOperator (I := I) (M := M) S T t).comp Inc) := by
       funext t
       with_unfolding_all
@@ -470,53 +470,53 @@ theorem scalar_galerkin_subseq
 
 noncomputable def galerkinLimHs
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau) :
     TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (m : Real) where
+      (S.metric (T : Real)) 0 0 (m : Real) where
   coeff := ulim t
   weighted_summable := ((hlim.lim_mass m).choose_spec t ht).1
 
 noncomputable def galerkinLimPath
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (m : Nat) :
     Icc (0 : Real) tau → TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (m : Real) :=
+      (S.metric (T : Real)) 0 0 (m : Real) :=
   fun t => galerkinLimHs hlim m t t.2
 
 omit [BoundarylessManifold I M] in
 theorem galerkinLimPath_cont
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (m : Nat) :
     Continuous (galerkinLimPath hlim m) := by
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have hm : (m : Real) < ((m + 1 : Nat) : Real) := by
     exact_mod_cast Nat.lt_succ_self m
   let W : Icc (0 : Real) tau →
@@ -553,27 +553,27 @@ theorem galerkinLimPath_cont
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_tendsto
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau) :
     Tendsto
       (fun n =>
         scalarGalerkinVec (I := I) (M := M)
-          (S.family.metric (T : Real))
+          (S.metric (T : Real))
           (eigenFinset (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0 (phi n))
+            (S.metric (T : Real)) 0 0 (phi n))
           (V (phi n) t) (m : Real))
       atTop (𝓝 (galerkinLimHs hlim m t ht)) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have hm : (m : Real) < ((m + 1 : Nat) : Real) := by
     exact_mod_cast Nat.lt_succ_self m
   set u : Nat → TensorHs (I := I) (M := M) q 0 0

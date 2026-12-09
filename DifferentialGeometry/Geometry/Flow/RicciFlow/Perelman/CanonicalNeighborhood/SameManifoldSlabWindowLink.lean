@@ -29,68 +29,53 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem sameManifoldSlab_isSolutionOn_intervalCast {D₁ D₂ : RealTimeInterval} (h : D₁ = D₂)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D₁) (hS : IsSolutionOn (I := Topology.Manifold.ThreeSpaceModel) S) :
-    IsSolutionOn (I := Topology.Manifold.ThreeSpaceModel) (h ▸ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D₂) := by
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (hS : IsSolutionOn (I := Topology.Manifold.ThreeSpaceModel) S D₁) :
+    IsSolutionOn (I := Topology.Manifold.ThreeSpaceModel) S D₂ := by
   cases h
   exact hS
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem sameManifoldSlab_solutionOn_intervalCast_base_metric {D₁ D₂ : RealTimeInterval}
-    (h : D₁ = D₂) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D₁) (s : ℝ) :
-    ((h ▸ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D₂)).base.metric s = S.base.metric s := by
-  cases h
-  rfl
-
 theorem highCurvatureSlabIntervalEq {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).interval i =
       KappaSolutions.arcInterval (t i * S.scalar (t i) (x i)) :=
-  KappaSolutions.highCurvatureInterval_eq_arcInterval hT S x t htpos hpos i
+  KappaSolutions.highCurvatureInterval_eq_arcInterval S x t htpos hpos i
 
 noncomputable def highCurvatureSlabFlow {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
-      (KappaSolutions.arcInterval (t i * S.scalar (t i) (x i))) where
-  M := M
-  basepoint := x i
-  S :=
-    (highCurvatureSlabIntervalEq hT S hS x t htmem htpos hpos i) ▸
-      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S
-  isSolution :=
-    sameManifoldSlab_isSolutionOn_intervalCast
-      (highCurvatureSlabIntervalEq hT S hS x t htmem htpos hpos i)
-      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S
-      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).isSolution
+      (KappaSolutions.arcInterval (t i * S.scalar (t i) (x i))) :=
+  { (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i with
+    isSolution := by
+      have h := ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).isSolution
+      have he := highCurvatureSlabIntervalEq hT S hS x t htmem htpos hpos i
+      exact isSolutionOn_timeRestrict h (fun _ hx => by rwa [he]) (fun _ hx => by rwa [he]) }
 
 @[simp] theorem highCurvatureSlabFlow_basepoint {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureSlabFlow hT S hS x t htmem htpos hpos i).basepoint = x i :=
   rfl
 
 theorem highCurvatureSlabFlow_metric {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) (s : ℝ) :
-    (highCurvatureSlabFlow hT S hS x t htmem htpos hpos i).S.base.metric s =
+    (highCurvatureSlabFlow hT S hS x t htmem htpos hpos i).S.metric s =
       rescaledMetric (I := Topology.Manifold.ThreeSpaceModel) S (t i) (S.scalar (t i) (x i)) (hpos i) s :=
-  (sameManifoldSlab_solutionOn_intervalCast_base_metric
-      (highCurvatureSlabIntervalEq hT S hS x t htmem htpos hpos i)
-      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S s).trans
-    (congrFun (highCurvatureFlowSequence_metric hT S hS x t htmem htpos hpos i) s)
+  congrFun (highCurvatureFlowSequence_metric hT S hS x t htmem htpos hpos i) s
 
 noncomputable def highCurvatureSameManifoldFlowSeq {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) :
     KappaSolutions.SameManifoldFlowSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel M where
@@ -102,8 +87,8 @@ noncomputable def highCurvatureSameManifoldFlowSeq {T : ℝ} (hT : 0 < T)
   isSolution i := (highCurvatureSlabFlow hT S hS x t htmem htpos hpos i).isSolution
 
 @[simp] theorem highCurvatureSameManifoldFlowSeq_horizon {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).horizon i =
@@ -111,25 +96,25 @@ noncomputable def highCurvatureSameManifoldFlowSeq {T : ℝ} (hT : 0 < T)
   rfl
 
 @[simp] theorem highCurvatureSameManifoldFlowSeq_basepoint {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
     (highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).basepoint i = x i :=
   rfl
 
 @[simp] theorem highCurvatureSameManifoldFlowSeq_metricFamily {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) (s : ℝ) :
-    ((highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).solution i).family.metric s =
+    ((highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).solution i).metric s =
       rescaledMetric (I := Topology.Manifold.ThreeSpaceModel) S (t i) (S.scalar (t i) (x i)) (hpos i) s :=
   highCurvatureSlabFlow_metric hT S hS x t htmem htpos hpos i s
 
 @[simp] theorem highCurvatureSameManifoldFlowSeq_term_metric {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) (u : ℝ) :
     (((highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).toFiniteArcFlowSeq.term
@@ -139,8 +124,8 @@ noncomputable def highCurvatureSameManifoldFlowSeq {T : ℝ} (hT : 0 < T)
 
 theorem highCurvatureSameManifoldFlowSeq_horizon_tendsto {T theta : ℝ} (hT : 0 < T)
     (htheta : 0 < theta)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (htle : ∀ i, theta ≤ t i)
     (hscalar : Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop) :
@@ -154,16 +139,16 @@ theorem highCurvatureSameManifoldFlowSeq_horizon_tendsto {T theta : ℝ} (hT : 0
     (fun i => S.scalar (t i) (x i)) htle hscalar
 
 noncomputable def highCurvatureSlabArcSeq {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) :
     KappaSolutions.FiniteArcFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) :=
   (highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).toFiniteArcFlowSeq
 
 def SlabSameManifoldWindowCompactness {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hTend : Filter.Tendsto (highCurvatureSlabArcSeq hT S hS x t htmem htpos hpos).horizon
@@ -172,8 +157,8 @@ def SlabSameManifoldWindowCompactness {T : ℝ} (hT : 0 < T)
     (highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos) hTend
 
 noncomputable def SlabWindowEstimates {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hTend : Filter.Tendsto (highCurvatureSlabArcSeq hT S hS x t htmem htpos hpos).horizon
@@ -184,8 +169,8 @@ noncomputable def SlabWindowEstimates {T : ℝ} (hT : 0 < T)
     (fun k => X.le_horizon_add_windowShift hTend m k)
 
 theorem slabSameManifoldWindowCompactness_of_windowCompactnessFrontier {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hTend : Filter.Tendsto (highCurvatureSlabArcSeq hT S hS x t htmem htpos hpos).horizon
@@ -197,8 +182,8 @@ theorem slabSameManifoldWindowCompactness_of_windowCompactnessFrontier {T : ℝ}
 
 theorem finiteArcWindowCompactnessInput_of_slabSameManifoldWindowCompactness {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hTend : Filter.Tendsto (highCurvatureSlabArcSeq hT S hS x t htmem htpos hpos).horizon
@@ -211,8 +196,8 @@ theorem finiteArcWindowCompactnessInput_of_slabSameManifoldWindowCompactness {T 
 
 theorem exists_strictMono_windowConverges_of_slabSameManifoldWindowCompactness {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hTend : Filter.Tendsto (highCurvatureSlabArcSeq hT S hS x t htmem htpos hpos).horizon

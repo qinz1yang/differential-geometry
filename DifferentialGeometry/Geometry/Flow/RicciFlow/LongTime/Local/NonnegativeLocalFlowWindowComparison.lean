@@ -41,7 +41,7 @@ theorem
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
@@ -185,7 +185,7 @@ theorem
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
     (A : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hinit : ∀ n, (A n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (A n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)
     (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier) (c : ℕ → ℝ)
@@ -278,8 +278,7 @@ theorem
       (hp : P₂.basepoint ∈ V) (_ : PathConnectedSpace V) (tau : ℝ) (htau : 0 < tau)
       (g : ℝ → SmoothRiemannianMetric ThreeModel V),
       g 0 = P₂.metric.restrictOpen V ∧ metricScalarAt P₂.metric P₂.basepoint = 1 ∧
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-        (RealTimeInterval.closed (-tau) 0 (by linarith))) ∧
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-tau) 0 (by linarith)) ∧
       (∀ t ∈ Icc (-tau) 0, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
       ∃ C : ℕ → PartialDiffeomorph ThreeModel ThreeModel V N ∞,
@@ -386,7 +385,7 @@ theorem
     rw [hcanonical (j + N)]
     rfl
   have hterm : ∀ j (z : V) (v w : TangentSpace ThreeModel z),
-      ((S j).base.metric 0).inner z v w =
+      ((S j).metric 0).inner z v w =
         (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
           (L (f₂ (j + N))).metric).inner (F₃.partialDiffeomorph j z)
           (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z v)
@@ -396,7 +395,7 @@ theorem
       (hzero j)).trans ?_
     exact localPullMetric_restrict_inner _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
   have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
-      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
+      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).metric t) z ≤ B' :=
     fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
   have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
@@ -414,10 +413,10 @@ theorem
       (zero_lt_one.trans_le (hQ (f₂ (j + N)))) le_rfl (Ψ j) (hΨ j) (S j)
       (fun v _ => hmetric j v)
   have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
-      curvatureOperatorLowerBoundAt ((S j).base.metric t) z
-        (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
+      curvatureOperatorLowerBoundAt ((S j).metric t) z
+        (metricAlgebraicCurvatureTensorAt ((S j).metric t) z)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f₂ (j + N))) Phi
-          (metricScalarAt ((S j).base.metric t) z)) := by
+          (metricScalarAt ((S j).metric t) z)) := by
     intro t ht
     exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z
   have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,

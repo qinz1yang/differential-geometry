@@ -40,17 +40,15 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
     {T : ℝ} (hT : 0 < T) {c τ : ℕ → ℝ} (hτ : ∀ k, 0 < τ k) (hcτ : ∀ k, c k < τ k)
     (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
     {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}
-    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)))
+    (hG : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩))
     {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
     (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
         metricDerivNormSupOn K p
           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)))
     {E : ℕ → Set ℝ} {ζ : ℕ → ℝ} (hζ : Tendsto ζ atTop (𝓝 0))
     (hE : ∀ n, (E n \ Icc (-(ζ n)) 0).Finite) {q Ctime : ℝ}
     (hderiv : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Ioo (-τ k) 0, s ∉ E n →
@@ -120,9 +118,8 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
     change metricScalarAt (if hi : N k ≤ ψ i then _ else _) xk = _
     rw [dite_eq_left hi, metricScalarAt_localPull]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  have hsolψ : ∀ᶠ i in atTop, IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
-      SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) :=
+  have hsolψ : ∀ᶠ i in atTop, IsSolutionOn ({ metric := h k (f (ψ i)) } :
+      SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) :=
     hfψ.eventually (hsol k)
   have hhi : ∀ᶠ i in atTop, N k ≤ ψ i :=
     hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k))

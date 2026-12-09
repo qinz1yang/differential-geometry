@@ -53,9 +53,9 @@ private theorem monotone_pair {a c : Real} (hac : a < c) {f : Fin 2 → Real}
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 theorem chart_head_act_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c : Real) (hac : a < c) (p : M) (gamma : Real → M)
     (u₀ : timeH1 E (c - a))
     (hsrc₀ : MapsTo gamma (Icc a c) (chartAt H p).source)
@@ -237,7 +237,7 @@ theorem chart_head_act_lim
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_lt_of_joined_head
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t₀ t₁ tau : Real) (htau : 0 < tau)
     (htime : Icc t₀ t₁ ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -359,7 +359,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_x_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t₀ t₁ tau : Real) (htau : 0 < tau)
     (htime : Icc t₀ t₁ ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),

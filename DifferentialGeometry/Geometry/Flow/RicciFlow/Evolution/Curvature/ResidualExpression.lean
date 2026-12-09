@@ -38,8 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem CurvatureExpression.eval_sumFin {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) {s : ℕ} (n : ℕ)
+theorem CurvatureExpression.eval_sumFin
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) {s : ℕ} (n : ℕ)
     (A : Fin n → CurvatureExpression s) :
     (sumFin n A).eval S t = ∑ q : Fin n, (A q).eval S t := by
   induction n with
@@ -50,19 +50,19 @@ theorem CurvatureExpression.eval_sumFin {D : RealTimeInterval}
 
 variable [CompleteSpace E]
 
-theorem CurvatureExpression.eval_binaryContraction {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (k a b : ℕ)
+theorem CurvatureExpression.eval_binaryContraction
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (k a b : ℕ)
     (e : Fin ((4 + a) + (4 + b)) ≃ Fin ((4 + k) + 4)) :
     (binaryContraction k a b e).eval S t = starBaseField S t k a b 0 e := by
   rfl
 
-theorem CurvatureExpression.eval_gamma {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (k : ℕ) :
+theorem CurvatureExpression.eval_gamma
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (k : ℕ) :
     (gamma k).eval S t = gammaStarField S t k := by
   simp only [gamma, eval, eval_sumFin, eval_binaryContraction, gammaStarField]
 
 theorem CurvatureExpression.eval_comm {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
+    (S : SolutionFamily (I := I) (M := M)) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
     (CurvatureExpression.comm k).eval S (t : ℝ) = commStarField S t k := by
   simp only [CurvatureExpression.comm, eval, eval_sumFin, eval_binaryContraction, commStarField]
   congr 2
@@ -73,7 +73,7 @@ theorem CurvatureExpression.eval_comm {D : RealTimeInterval}
   · simp only [dite_eq_right hq, eval_binaryContraction]
 
 theorem CurvatureExpression.eval_residual {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
+    (S : SolutionFamily (I := I) (M := M)) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
     (CurvatureExpression.residual k).eval S (t : ℝ) = rmResidualField S t k := by
   induction k with
   | zero => exact eval_baseResidual S (t : ℝ)
@@ -84,12 +84,12 @@ theorem CurvatureExpression.eval_residual {D : RealTimeInterval}
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 
 theorem covariantTimeDerivWithin_curvature_fixed_expression {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
-    covariantTimeDerivWithin S.base.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
-      metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+    covariantTimeDerivWithin S.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
+      metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + (CurvatureExpression.residual k).eval S (t : ℝ) x +
-      ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
+      ricciTimeCorrection (S.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
   rw [CurvatureExpression.eval_residual]
   exact covariantTimeDerivWithin_curvature_canonical_residual S hS k t x
 end DifferentialGeometry.RicciFlow

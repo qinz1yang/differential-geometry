@@ -64,10 +64,10 @@ theorem lintegral_perelmanDensity_eq_asymptoticReducedVolume_of_backward_flow_li
   let sigma : ℕ → ℝ := fun i => tau i * theta
   have hsigma (i : ℕ) : 0 < sigma i := mul_pos (htau i) htheta
   let gs := fun i => scaleMetric (sigma i)⁻¹ (inv_pos.mpr (hsigma i))
-    (F.S.base.metric (-sigma i))
+    (F.S.metric (-sigma i))
   have hmetric0 (i : ℕ) : (X.obj i).metric =
-      scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-sigma i)) := by
-    change ((backwardFlowSequence F tau htau q).term i).S.base.metric (1 - theta) = _
+      scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-sigma i)) := by
+    change ((backwardFlowSequence F tau htau q).term i).S.metric (1 - theta) = _
     rw [backwardFlowSequence_metric]
     congr 2
     dsimp only [sigma]
@@ -198,25 +198,25 @@ theorem exists_backward_flow_reducedLength_limit_with_mass
           (∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
             ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
               ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-                (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner
+                (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner
                   (Phi.map i x) (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) ∧
           (∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
             ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ i ≥ N,
               ∀ t ∈ Icc a b,
-                metricDerivNormSupOn K r (G i t) (L.S.base.metric t) R < epsilon) ∧
+                metricDerivNormSupOn K r (G i t) (L.S.metric t) R < epsilon) ∧
         ∃ ell : C(L.M × Icc (1 : ℝ) T, ℝ),
           (∀ z, 0 ≤ ell z) ∧ ell (L.basepoint, ⟨1, le_rfl, hT⟩) ≤ A ∧
           (∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
-            ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R,
-            ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R,
+            ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint R,
+            ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint R,
             ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-              (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|)) ∧
+              (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|)) ∧
           (∀ S : Set (L.M × Icc (1 : ℝ) T), IsCompact S → TendstoUniformlyOn
             (fun i z => redLength F.S 0 p (Phi.map i z.1) (tau (phi i) * z.2)) ell atTop S) ∧
           ∀ theta : Icc (1 : ℝ) T,
             (∫⁻ x, ENNReal.ofReal (perelmanDensity (Module.finrank ℝ E) theta
               (fun y => ell (y, theta)) x)
-              ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric (1 - theta))) =
+              ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric (1 - theta))) =
                 asymptoticReducedVolume F.S 0 p := by
   let _ : NeZero (Module.finrank ℝ E) := neZero_finrank_of_isAncientKappaSolution F hF
   obtain ⟨L, phi, hphi, Phi, hconnected, hcomplete, hconv,
@@ -282,13 +282,13 @@ theorem integrable_backward_flow_limit_perelmanDensity
     (μ : MeasureTheory.Measure (Icc (1 : ℝ) T)) [IsFiniteMeasure μ]
     (R : SmoothRiemannianMetric I L.M) :
     Integrable (fun z : Icc (1 : ℝ) T × L.M =>
-      riemannianVolumeDensity R (L.S.base.metric (1 - z.1)) z.2 *
+      riemannianVolumeDensity R (L.S.metric (1 - z.1)) z.2 *
         perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1)) z.2)
       (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) R)) := by
-  have hρ := riemannianVolumeDensity_family_continuousOn R L.S.base.metric
+  have hρ := riemannianVolumeDensity_family_continuousOn R L.S.metric
     L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier
   have hρc : Continuous (fun z : Icc (1 : ℝ) T × L.M =>
-      riemannianVolumeDensity R (L.S.base.metric (1 - z.1)) z.2) :=
+      riemannianVolumeDensity R (L.S.metric (1 - z.1)) z.2) :=
     hρ.comp_continuous
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨show 1 - (z.1 : ℝ) ≤ 0 from sub_nonpos.mpr z.1.property.1, mem_univ _⟩)
@@ -305,7 +305,7 @@ theorem integrable_backward_flow_limit_perelmanDensity
   have hw := (hρc.mul hu).aestronglyMeasurable
     (μ := μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) R))
   apply integrable_prod_volumeDensity_smul_of_lintegral_norm_le μ R
-    (fun theta => L.S.base.metric (1 - theta))
+    (fun theta => L.S.metric (1 - theta))
     (fun z => perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1)) z.2) hw
     (C := 1) ENNReal.one_ne_top
   filter_upwards [] with theta
@@ -346,13 +346,13 @@ theorem tendsto_integral_backward_flow_limit_perelmanDensity_cutoff
     (a : ι → NNReal) (ha : Tendsto a l (𝓝 0)) :
     Tendsto (fun i => ∫ z : Icc (1 : ℝ) T × L.M,
       Analysis.CutoffProfile.evalue
-        ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint z.2) *
-      (ψ z.1 * (riemannianVolumeDensity R (L.S.base.metric (1 - z.1)) z.2 *
+        ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint z.2) *
+      (ψ z.1 * (riemannianVolumeDensity R (L.S.metric (1 - z.1)) z.2 *
         perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1)) z.2))
       ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) R)) l
       (𝓝 ((∫ theta, ψ theta ∂μ) * (asymptoticReducedVolume F.S 0 p).toReal)) := by
   let _ := riemannianVolumeMeasure_sigmaFinite R
-  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.base.metric (1 - theta)
+  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.metric (1 - theta)
   let ρ : Icc (1 : ℝ) T × L.M → ℝ := fun z => riemannianVolumeDensity R (g z.1) z.2
   let u : Icc (1 : ℝ) T → L.M → ℝ := fun theta =>
     perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta))
@@ -392,8 +392,8 @@ theorem tendsto_integral_backward_flow_limit_perelmanDensity_cutoff
     simp_rw [integral_const_mul, hmass]
     exact integral_mul_const _ _
   have h := Analysis.CutoffProfile.tendsto_integral_evalue_smul
-    ((DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (L.S.base.metric 0) L.basepoint).comp continuous_snd).aemeasurable
-    (Eventually.of_forall fun z => riemannianEDistOf_ne_top (L.S.base.metric 0) L.basepoint z.2)
+    ((DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (L.S.metric 0) L.basepoint).comp continuous_snd).aemeasurable
+    (Eventually.of_forall fun z => riemannianEDistOf_ne_top (L.S.metric 0) L.basepoint z.2)
     hw a ha
   rw [htotal] at h
   exact h
@@ -445,24 +445,24 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
     (μ : MeasureTheory.Measure (Icc (1 : ℝ) T)) [IsFiniteMeasure μ]
     (ψ : C(Icc (1 : ℝ) T, ℝ)) :
     let f : NNReal → Icc (1 : ℝ) T × L.M → ℝ := fun b z =>
-      riemannianVolumeDensity (L.S.base.metric 0) (L.S.base.metric (1 - z.1)) z.2 * ψ z.1 *
-        (L.S.base.metric (1 - z.1)).inner z.2
-          (gradFun (L.S.base.metric (1 - z.1))
+      riemannianVolumeDensity (L.S.metric 0) (L.S.metric (1 - z.1)) z.2 * ψ z.1 *
+        (L.S.metric (1 - z.1)).inner z.2
+          (gradFun (L.S.metric (1 - z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1))) z.2)
-          (gradFun (L.S.base.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((b : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) z.2);
+          (gradFun (L.S.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((b : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) z.2);
     (∀ b, Integrable (f b)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0)))) ∧
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0)))) ∧
       ∀ {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
         (a : ι → NNReal), Tendsto a l (𝓝 0) →
           Tendsto (fun i => ∫ z, |f (a i) z|
-            ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0)))) l (𝓝 0) := by
+            ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0)))) l (𝓝 0) := by
   intro f
   let _ : NeZero (Module.finrank ℝ E) := neZero_finrank_of_isAncientKappaSolution F hF
   let _ : SecondCountableTopology H := I.secondCountableTopology
   let _ : SecondCountableTopology L.M := ChartedSpace.secondCountable_of_sigmaCompact H L.M
-  let g := L.S.base.metric 0
-  let h : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.base.metric (1 - theta)
+  let g := L.S.metric 0
+  let h : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.metric (1 - theta)
   let ρ : Icc (1 : ℝ) T × L.M → ℝ := fun z => riemannianVolumeDensity g (h z.1) z.2
   let u : Icc (1 : ℝ) T → L.M → ℝ := fun theta =>
     perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta))
@@ -490,9 +490,9 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
     (mul_pos (prefactor_pos _ (zero_lt_one.trans_le theta.property.1)) (Real.exp_pos _)).le
   have hρ0 (z : Icc (1 : ℝ) T × L.M) : 0 ≤ ρ z := (riemannianVolumeDensity_pos _ _ _).le
   have hmc (t : ℝ) (ht : t ∈ Icc (1 - T) (0 : ℝ)) (x : L.M) (v : TangentSpace I x) :
-      Tendsto (fun n => (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+      Tendsto (fun n => (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
         (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x v))
-        atTop (𝓝 ((L.S.base.metric t).inner x v v)) := by
+        atTop (𝓝 ((L.S.metric t).inner x v v)) := by
     obtain ⟨C, hC⟩ := href t ht
     exact C.tendsto_pullback_inner hC x v v
   have hgh (theta : Icc (1 : ℝ) T) (x : L.M) (v : TangentSpace I x) :
@@ -504,7 +504,7 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
     F hF p tau htau q L Phi hT href
       hcomplete ell (fun w => hlim w.2 w.1)
   have hρc : Continuous ρ :=
-    (riemannianVolumeDensity_family_continuousOn g L.S.base.metric
+    (riemannianVolumeDensity_family_continuousOn g L.S.metric
       L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier).comp_continuous
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨show 1 - (z.1 : ℝ) ≤ 0 from sub_nonpos.mpr z.1.property.1, mem_univ _⟩)
@@ -565,13 +565,13 @@ theorem integrable_backward_flow_limit_perelmanDensity_cutoff_flux
     (ψ : C(Icc (1 : ℝ) T, ℝ))
     (b : NNReal) :
     Integrable (fun z : Icc (1 : ℝ) T × L.M =>
-      riemannianVolumeDensity (L.S.base.metric 0) (L.S.base.metric (1 - z.1)) z.2 * ψ z.1 *
-        (L.S.base.metric (1 - z.1)).inner z.2
-          (gradFun (L.S.base.metric (1 - z.1))
+      riemannianVolumeDensity (L.S.metric 0) (L.S.metric (1 - z.1)) z.2 * ψ z.1 *
+        (L.S.metric (1 - z.1)).inner z.2
+          (gradFun (L.S.metric (1 - z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1))) z.2)
-          (gradFun (L.S.base.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((b : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) z.2))
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) := by
+          (gradFun (L.S.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((b : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) z.2))
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) := by
   exact (backward_flow_limit_cutoff_flux_integrable_and_tendsto.{u, uE, uH, 0}
     F hF p tau htau q L hescape Phi hT hconv hcomplete ell hlim μ ψ).1 b
 
@@ -599,13 +599,13 @@ theorem tendsto_integral_abs_backward_flow_limit_perelmanDensity_cutoff_flux
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (a : ι → ℝ≥0) (ha : Tendsto a l (𝓝 0)) :
     Tendsto (fun i => ∫ z : Icc (1 : ℝ) T × L.M,
-      |riemannianVolumeDensity (L.S.base.metric 0) (L.S.base.metric (1 - z.1)) z.2 * ψ z.1 *
-        (L.S.base.metric (1 - z.1)).inner z.2
-          (gradFun (L.S.base.metric (1 - z.1))
+      |riemannianVolumeDensity (L.S.metric 0) (L.S.metric (1 - z.1)) z.2 * ψ z.1 *
+        (L.S.metric (1 - z.1)).inner z.2
+          (gradFun (L.S.metric (1 - z.1))
             (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1))) z.2)
-          (gradFun (L.S.base.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
-            ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) z.2)|
-      ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0)))) l (𝓝 0) := by
+          (gradFun (L.S.metric (1 - z.1)) (fun y => Analysis.CutoffProfile.evalue
+            ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) z.2)|
+      ∂(μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0)))) l (𝓝 0) := by
   exact (backward_flow_limit_cutoff_flux_integrable_and_tendsto
     F hF p tau htau q L hescape Phi hT hconv hcomplete ell hlim μ ψ).2 a ha
 
@@ -633,52 +633,52 @@ theorem tendsto_integral_backward_flow_limit_perelmanDensity_cutoff_flux
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     (a : ι → ℝ≥0) (ha : Tendsto a l (𝓝 0)) :
     Tendsto (fun i => ∫ theta : Icc (1 : ℝ) T, ψ theta *
-      ∫ x : L.M, (L.S.base.metric (1 - theta)).inner x
-        (gradFun (L.S.base.metric (1 - theta))
+      ∫ x : L.M, (L.S.metric (1 - theta)).inner x
+        (gradFun (L.S.metric (1 - theta))
           (perelmanDensity (Module.finrank ℝ E) theta (fun y => ell (y, theta))) x)
-        (gradFun (L.S.base.metric (1 - theta)) (fun y => Analysis.CutoffProfile.evalue
-          ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) x)
-        ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric (1 - theta)) ∂μ)
+        (gradFun (L.S.metric (1 - theta)) (fun y => Analysis.CutoffProfile.evalue
+          ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) x)
+        ∂riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric (1 - theta)) ∂μ)
       l (𝓝 0) := by
-  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.base.metric (1 - theta)
+  let g : Icc (1 : ℝ) T → SmoothRiemannianMetric I L.M := fun theta => L.S.metric (1 - theta)
   let V : ι → Icc (1 : ℝ) T × L.M → ℝ := fun i z =>
     (g z.1).inner z.2
       (gradFun (g z.1) (perelmanDensity (Module.finrank ℝ E) z.1 (fun y => ell (y, z.1))) z.2)
       (gradFun (g z.1) (fun y => Analysis.CutoffProfile.evalue
-        ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.base.metric 0) L.basepoint y)) z.2)
+        ((a i : ℝ≥0∞) * riemannianEDistOf (L.S.metric 0) L.basepoint y)) z.2)
   let w : ι → Icc (1 : ℝ) T × L.M → ℝ := fun i z =>
-    riemannianVolumeDensity (L.S.base.metric 0) (g z.1) z.2 * ψ z.1 * V i z
+    riemannianVolumeDensity (L.S.metric 0) (g z.1) z.2 * ψ z.1 * V i z
   have hi (i : ι) : Integrable (w i)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) :=
+      (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) :=
     integrable_backward_flow_limit_perelmanDensity_cutoff_flux F hF p tau htau q L hescape
       Phi hT hconv hcomplete ell hlim μ ψ (a i)
   have habs : Tendsto (fun i => ∫ z, |w i z|
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) l (𝓝 0) :=
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) l (𝓝 0) :=
     tendsto_integral_abs_backward_flow_limit_perelmanDensity_cutoff_flux F hF p tau htau q L hescape
       Phi hT hconv hcomplete ell hlim μ ψ a ha
   have hlimw : Tendsto (fun i => ∫ z, w i z
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) l (𝓝 0) := by
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) l (𝓝 0) := by
     apply squeeze_zero_norm (fun i => ?_) habs
     simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (w i)
   have heq (i : ι) : (∫ z, w i z
-      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) =
+      ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) =
       ∫ theta, ψ theta * ∫ x, V i (theta, x)
         ∂riemannianVolumeMeasure (I := I) (M := L.M) (g theta) ∂μ := by
     have hf : Integrable (fun z : Icc (1 : ℝ) T × L.M =>
-        riemannianVolumeDensity (L.S.base.metric 0) (g z.1) z.2 • (ψ z.1 * V i z))
-        (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0))) := by
+        riemannianVolumeDensity (L.S.metric 0) (g z.1) z.2 • (ψ z.1 * V i z))
+        (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0))) := by
       convert hi i using 1
       funext z
       simp only [w, smul_eq_mul, mul_assoc]
     calc
-      _ = ∫ z, riemannianVolumeDensity (L.S.base.metric 0) (g z.1) z.2 • (ψ z.1 * V i z)
-          ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.base.metric 0)) := by
+      _ = ∫ z, riemannianVolumeDensity (L.S.metric 0) (g z.1) z.2 • (ψ z.1 * V i z)
+          ∂μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) (L.S.metric 0)) := by
         apply integral_congr_ae
         filter_upwards [] with z
         simp only [w, smul_eq_mul, mul_assoc]
       _ = ∫ theta, ∫ x, ψ theta * V i (theta, x)
           ∂riemannianVolumeMeasure (I := I) (M := L.M) (g theta) ∂μ :=
-        integral_prod_volumeDensity_smul μ (L.S.base.metric 0) g (fun z => ψ z.1 * V i z) hf
+        integral_prod_volumeDensity_smul μ (L.S.metric 0) g (fun z => ψ z.1 * V i z) hf
       _ = _ := by simp only [integral_const_mul]
   simp_rw [heq] at hlimw
   exact hlimw

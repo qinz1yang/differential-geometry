@@ -226,60 +226,57 @@ def ShiSelfCoupledLowerSupportAt.toCutoffLowerSupport
   parabolic_le := h.parabolic_le.trans hΛ
 
 def InitialDistanceFlowLaplacianBound
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (p : M) (B : Set M) (r₁ Ksec Clap Cconn : Real)
     (Theta : Real → M → Real) : Prop :=
   ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x ∈ B, ∀ rho : M → Real, ∀ U : Set M,
     IsOpen U → x ∈ U → ContMDiffOn I 𝓘(Real, Real) ∞ rho U →
     r₁ ≤ rho x →
-    rho x = (riemannianEDistOf (I := I) (S.base.metric 0) p x).toReal →
+    rho x = (riemannianEDistOf (I := I) (S.metric 0) p x).toReal →
     (∀ᶠ y in 𝓝 x,
-      (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal ≤ rho y) →
-    (S.base.metric 0).inner x
-        (gradientFun (I := I) (S.base.metric 0) rho x)
-        (gradientFun (I := I) (S.base.metric 0) rho x) = 1 →
+      (riemannianEDistOf (I := I) (S.metric 0) p y).toReal ≤ rho y) →
+    (S.metric 0).inner x
+        (gradientFun (I := I) (S.metric 0) rho x)
+        (gradientFun (I := I) (S.metric 0) rho x) = 1 →
     (∀ Y : TangentSpace I x,
-      hessFun (I := I) (S.base.metric 0) rho x Y Y ≤
-        (2 / rho x + Real.sqrt (-Ksec)) * (S.base.metric 0).inner x Y Y) →
+      hessFun (I := I) (S.metric 0) rho x Y Y ≤
+        (2 / rho x + Real.sqrt (-Ksec)) * (S.metric 0).inner x Y Y) →
     laplacianAt (I := I) (flowG (I := I) S) t rho x ≤
       Clap + Cconn * Theta t x
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
   [T2Space M] in
 theorem initialDistanceFlowLaplacianBound_zero_iff
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (p : M) (B : Set M) (r₁ Clap Cconn : Real)
     (Theta : Real → M → Real) :
     InitialDistanceFlowLaplacianBound (I := I) S T p B r₁ 0 Clap Cconn Theta ↔
       ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x ∈ B, ∀ rho : M → Real, ∀ U : Set M,
         IsOpen U → x ∈ U → ContMDiffOn I 𝓘(Real, Real) ∞ rho U →
         r₁ ≤ rho x →
-        rho x = (riemannianEDistOf (I := I) (S.base.metric 0) p x).toReal →
+        rho x = (riemannianEDistOf (I := I) (S.metric 0) p x).toReal →
         (∀ᶠ y in 𝓝 x,
-          (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal ≤ rho y) →
-        (S.base.metric 0).inner x
-            (gradientFun (I := I) (S.base.metric 0) rho x)
-            (gradientFun (I := I) (S.base.metric 0) rho x) = 1 →
+          (riemannianEDistOf (I := I) (S.metric 0) p y).toReal ≤ rho y) →
+        (S.metric 0).inner x
+            (gradientFun (I := I) (S.metric 0) rho x)
+            (gradientFun (I := I) (S.metric 0) rho x) = 1 →
         (∀ Y : TangentSpace I x,
-          hessFun (I := I) (S.base.metric 0) rho x Y Y ≤
-            2 * (S.base.metric 0).inner x Y Y / rho x) →
+          hessFun (I := I) (S.metric 0) rho x Y Y ≤
+            2 * (S.metric 0).inner x Y Y / rho x) →
         laplacianAt (I := I) (flowG (I := I) S) t rho x ≤
           Clap + Cconn * Theta t x := by
   constructor
   · intro h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
     refine h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq fun Y => ?_
-    rw [DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
+    rw [DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.metric 0) rho x Y]
     exact hhess Y
   · intro h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
     refine h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq fun Y => ?_
-    rw [← DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
+    rw [← DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.metric 0) rho x Y]
     exact hhess Y
 
 structure ShiInitialDistanceCutoff
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (p : M) (r₁ r₂ A B Dcoef : Real)
     (Theta : Real → M → Real) where
   chi : M → Real
@@ -288,13 +285,13 @@ structure ShiInitialDistanceCutoff
   chi_mem_Icc : ∀ x : M, chi x ∈ Set.Icc (0 : Real) 1
   chi_eq_one :
     ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
         chi x = 1
   support_compact : IsCompact support
   support_subset_ball :
     support ⊆
       {y : M |
-        riemannianEDistOf (I := I) (S.base.metric 0) p y <
+        riemannianEDistOf (I := I) (S.metric 0) p y <
           ENNReal.ofReal r₂}
   support_zero : ∀ x : M, x ∉ support → chi x = 0
   lower_support :
@@ -306,36 +303,35 @@ structure ShiInitialDistanceCutoff
 
 omit [IsManifold I 1 M] in
 private theorem exists_initialDistance_calabi_support
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {R Ksec : Real} (p x : M)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hpx : p ≠ x)
-    (hx : riemannianEDistOf (I := I) (S.base.metric 0) p x <
+    (hx : riemannianEDistOf (I := I) (S.metric 0) p x <
       ENNReal.ofReal R) :
     ∃ rho : M → Real, ∃ U : Set M,
       IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(Real, Real) ∞ rho U ∧
       ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
       (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real) rho y) ∧
-      rho x = (riemannianEDistOf (I := I) (S.base.metric 0) p x).toReal ∧
+      rho x = (riemannianEDistOf (I := I) (S.metric 0) p x).toReal ∧
       (∀ᶠ y in 𝓝 x,
-        (riemannianEDistOf (I := I) (S.base.metric 0) p y).toReal ≤ rho y) ∧
-      (S.base.metric 0).inner x
-          (gradientFun (I := I) (S.base.metric 0) rho x)
-          (gradientFun (I := I) (S.base.metric 0) rho x) = 1 ∧
+        (riemannianEDistOf (I := I) (S.metric 0) p y).toReal ≤ rho y) ∧
+      (S.metric 0).inner x
+          (gradientFun (I := I) (S.metric 0) rho x)
+          (gradientFun (I := I) (S.metric 0) rho x) = 1 ∧
       ∀ Y : TangentSpace I x,
-        hessFun (I := I) (S.base.metric 0) rho x Y Y ≤
+        hessFun (I := I) (S.metric 0) rho x Y Y ≤
           (2 / rho x + Real.sqrt (-Ksec)) *
-            (S.base.metric 0).inner x Y Y := by
+            (S.metric 0).inner x Y Y := by
   classical
   obtain ⟨rho, U, hUopen, hxU, hrhoOn, hvalue, hupper, hgrad, hhess⟩ :=
     calabiDist_hess_support_on_of_sectional_lower_bound_of_isCompact_closedBall
-      (I := I) (M := M) (S.base.metric 0) hball hKsec hsec hpx hx
+      (I := I) (M := M) (S.metric 0) hball hKsec hsec hpx hx
   have hrhoAt : ContMDiffAt I 𝓘(Real, Real) ∞ rho x :=
     (hrhoOn x hxU).contMDiffAt (hUopen.mem_nhds hxU)
   have hrhoEv : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real) rho y := by
@@ -346,27 +342,27 @@ private theorem exists_initialDistance_calabi_support
 
 theorem nonempty_shiInitialDistanceCutoff_of_solution
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K Ksec R r₁ r₂ Clap Cconn : Real}
     (p : M)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     {Theta : Real → M → Real}
     (hTheta : ∀ t : Real, ∀ y : M, 0 ≤ Theta t y)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn Theta) :
     Nonempty
@@ -417,7 +413,7 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
       mul_le_mul_of_nonneg_right (by linarith) hk.le
     linarith [hstep ▸ hmono]
   set ed : M → ENNReal := fun y =>
-    riemannianEDistOf (I := I) (S.base.metric 0) p y with hedDef
+    riemannianEDistOf (I := I) (S.metric 0) p y with hedDef
   set dtr : M → Real := fun y =>
     ENNReal.truncateToReal (ENNReal.ofReal r₂) (ed y) with hdtrDef
   set chi : M → Real := fun y => shiftedCutoffProfile r₁ kk (dtr y) with hchiDef
@@ -446,7 +442,7 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
   have hed_cont : Continuous ed := by
     rw [hedDef]
     simpa only [riemannianEDistOf] using
-      continuous_riemannianEDist (I := I) (S.base.metric 0) p
+      continuous_riemannianEDist (I := I) (S.metric 0) p
   have hchi_cont : Continuous chi := by
     have h1 : Continuous dtr :=
       (ENNReal.continuous_truncateToReal hr₂top).comp hed_cont
@@ -491,9 +487,9 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
     exact lt_irrefl 0 hy
   set ball : Set M := {y : M | ed y ≤ ENNReal.ofReal R} with hballDef
   have hcurv0 : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ ball,
-      normSq0S (I := I) (S.base.metric s) y 4 (S.base.rm04 s y) ≤ K := by
+      normSq0S (I := I) (S.metric s) y 4 (S.rm04 s y) ≤ K := by
     intro s hs y hy
-    have hy' : riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+    have hy' : riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R := by
       rw [hballDef] at hy
       have hy'' : ed y ≤ ENNReal.ofReal R := hy
@@ -502,8 +498,8 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
       Nat.add_zero] using hcurv s hs y hy'
   have hricQuad : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ ball, ∀ v : TangentSpace I y,
-      |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-        Lam * (S.base.metric s).inner y v v := by
+      |ricciTensor (I := I) (S.metric s) y v v| ≤
+        Lam * (S.metric s).inner y v v := by
     intro s hs y hy v
     rw [hLam, hdR]
     exact ricci_quadratic_form_bound_of_solution_curvature_bound
@@ -511,23 +507,23 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
   have hpde := metricPDE_Icc (I := I) S hS hslab
     (fun _ h => hreg ⟨h.1, h.2.le⟩)
   have hequiv :=
-    metric_equiv_Icc_on_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s) ball hpde hricQuad
+    metric_equiv_Icc_on_of_abs_ricciTensor_le (I := I) (fun s => S.metric s) ball hpde hricQuad
   have hcompare : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ ball,
       ∀ v : TangentSpace I y,
-        (S.base.metric 0).inner y v v ≤
-          Real.exp (2 * Lam * s) * (S.base.metric s).inner y v v := by
+        (S.metric 0).inner y v v ≤
+          Real.exp (2 * Lam * s) * (S.metric s).inner y v v := by
     intro s hs y hy v
-    have hlo' : Real.exp (-(2 * Lam * s)) * (S.base.metric 0).inner y v v ≤
-        (S.base.metric s).inner y v v := by
+    have hlo' : Real.exp (-(2 * Lam * s)) * (S.metric 0).inner y v v ≤
+        (S.metric s).inner y v v := by
       simpa only [sub_zero] using (hequiv s hs y hy v).1
     have hmul := mul_le_mul_of_nonneg_left hlo' (Real.exp_pos (2 * Lam * s)).le
     calc
-      (S.base.metric 0).inner y v v =
+      (S.metric 0).inner y v v =
           Real.exp (2 * Lam * s) *
-            (Real.exp (-(2 * Lam * s)) * (S.base.metric 0).inner y v v) := by
+            (Real.exp (-(2 * Lam * s)) * (S.metric 0).inner y v v) := by
         rw [← mul_assoc, ← Real.exp_add]
         simp
-      _ ≤ Real.exp (2 * Lam * s) * (S.base.metric s).inner y v v := hmul
+      _ ≤ Real.exp (2 * Lam * s) * (S.metric s).inner y v v := hmul
   refine ⟨{ chi := chi
             support := supp
             chi_continuous := hchi_cont
@@ -548,7 +544,7 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
   · subst hpx
     have hedp : ed p = 0 := by
       rw [hedDef]
-      exact riemannianEDistOf_self (I := I) (S.base.metric 0) p
+      exact riemannianEDistOf_self (I := I) (S.metric 0) p
     have hchi_p : chi p = 1 := hchi_one p (by rw [hedp]; exact zero_le)
     have hnear : ∀ᶠ y in 𝓝 p, chi y = 1 := by
       have hlt : ed p < ENNReal.ofReal r₁ := by
@@ -621,11 +617,11 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
     have hxball : x ∈ ball := by
       rw [hballDef]
       exact hxRed.le
-    have hxR : riemannianEDistOf (I := I) (S.base.metric 0) p x <
+    have hxR : riemannianEDistOf (I := I) (S.metric 0) p x <
         ENNReal.ofReal R := by
       rw [hedDef] at hxRed
       exact hxRed
-    have hxB : x ∈ {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+    have hxB : x ∈ {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
       ENNReal.ofReal R} := hxR.le
     obtain ⟨rho, U, hUopen, hxU, hrhoOn, hrhoAt, hrhoEv, hrho_x, hrho_upper, hrho_grad0,
       hrho_hess⟩ :=
@@ -649,7 +645,7 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
           (gradientFun (I := I) ((flowG (I := I) S).metric t) rho x) ≤
           Ugrad := by
       have hle :=
-        gradientFun_sq_le_of_metric_le (I := I) (S.base.metric 0)
+        gradientFun_sq_le_of_metric_le (I := I) (S.metric 0)
           ((flowG (I := I) S).metric t)
           (Real.exp_pos (2 * Lam * t)).le zero_le_one
           (fun v => hcompare t htIcc x hxball v) rho (le_of_eq hrho_grad0)
@@ -896,27 +892,27 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
 
 theorem exists_shiInitialDistanceCutoff_of_solution
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K Ksec R r₁ r₂ Clap Cconn : Real}
     (p : M)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        SectionalBoundedBelowAt (I := I) (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        SectionalBoundedBelowAt (I := I) (S.metric 0) y Ksec)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     {Theta : Real → M → Real}
     (hTheta : ∀ t : Real, ∀ y : M, 0 ≤ Theta t y)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn Theta) :
     ∃ A B Dcoef : Real, 0 ≤ A ∧ 0 ≤ B ∧ 0 ≤ Dcoef ∧
@@ -933,25 +929,25 @@ theorem exists_shiInitialDistanceCutoff_of_solution
 
 theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K R r₁ r₂ Clap Cconn : Real}
     (p : M)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
-    (hsec : ∀ y : M, metricRm04At (I := I) (S.base.metric 0) y ∈
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
+    (hsec : ∀ y : M, metricRm04At (I := I) (S.metric 0) y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     {Theta : Real → M → Real}
     (hTheta : ∀ t : Real, ∀ y : M, 0 ≤ Theta t y)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ 0 Clap Cconn Theta) :
     ∃ A B Dcoef : Real, 0 ≤ A ∧ 0 ≤ B ∧ 0 ≤ Dcoef ∧
@@ -960,13 +956,12 @@ theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
   exists_shiInitialDistanceCutoff_of_solution (I := I) S hS p hslab hreg
     hball le_rfl
     (fun y _ => DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_mem_cone (I := I)
-      (S.base.metric 0) hsec y)
+      (S.metric 0) hsec y)
     hcurv hr₁ hr₁₂ hr₂R hClap hCconn hTheta hlap
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_shiFixedCutoff_of_initialDistanceCutoff
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {T r₁ r₂ A B Dcoef : Real} {p : M}
     {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta)

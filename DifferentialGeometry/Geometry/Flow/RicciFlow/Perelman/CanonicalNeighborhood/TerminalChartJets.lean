@@ -48,14 +48,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem solution_chartGram_jets_tendsto_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p p ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ E),
         TendstoUniformlyOn (fun t => iteratedFDeriv ℝ r
-          (chartGramOnE (I := I) (S.base.metric t) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric b) p i j)) (𝓝[<] b) W := by
+          (chartGramOnE (I := I) (S.metric t) p i j))
+          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.metric b) p i j)) (𝓝[<] b) W := by
   classical
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨V, c, L, hV, hpV, _hVc, _hac, hcb, hL, hlip⟩ :=
@@ -75,8 +75,8 @@ theorem solution_chartGram_jets_tendsto_terminal
   refine ⟨W, hW, hpW, fun _ hx => hx.1, ?_⟩
   intro r i j
   have hcauchy (q : ℕ) : UniformCauchySeqOn (fun t => iteratedFDeriv ℝ q
-      (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝[<] b) W := by
-    obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.base.metric c) p hK hKchart q
+      (chartGramOnE (I := I) (S.metric t) p i j)) (𝓝[<] b) W := by
+    obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.metric c) p hK hKchart q
     let B : ℝ≥0 := ⟨C * ∑ k ∈ Finset.range (q + 1), L k,
       mul_nonneg hC (Finset.sum_nonneg fun k _ => hL k)⟩
     apply DifferentialGeometry.Analysis.uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
@@ -88,26 +88,26 @@ theorem solution_chartGram_jets_tendsto_terminal
     have hxy : extChartAt I p x = y := (extChartAt I p).right_inv hy.1
     rw [dist_eq_norm, Real.dist_eq]
     have hsum : (∑ k ∈ Finset.range (q + 1),
-        metricDerivNorm (I := I) k (S.base.metric s) (S.base.metric t) (S.base.metric c) x)
+        metricDerivNorm (I := I) k (S.metric s) (S.metric t) (S.metric c) x)
         ≤ (∑ k ∈ Finset.range (q + 1), L k) * |s - t| := by
       rw [Finset.sum_mul]
       exact Finset.sum_le_sum fun k _ => hlip k s ⟨hs.1.le, hs.2⟩
         t ⟨ht.1.le, ht.2⟩ x (subset_closure (hKV hxK).1)
-    have hh := (hchart (S.base.metric s) (S.base.metric t) x hxK i j).trans
+    have hh := (hchart (S.metric s) (S.metric t) x hxK i j).trans
       (mul_le_mul_of_nonneg_left hsum hC)
     change _ ≤ (C * ∑ k ∈ Finset.range (q + 1), L k) * |s - t|
     simpa only [hxy, mul_assoc] using hh
   apply DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
-    (fun t => chartGramOnE (I := I) (S.base.metric t) p i j)
-    (chartGramOnE (I := I) (S.base.metric b) p i j) r
-    (fun t => (chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono
+    (fun t => chartGramOnE (I := I) (S.metric t) p i j)
+    (chartGramOnE (I := I) (S.metric b) p i j) r
+    (fun t => (chartGramOnE_contDiffOn (I := I) (S.metric t) p i j).mono
       (fun _ hy => hy.1)) (fun q _ => hcauchy q) ?_ r le_rfl
   intro y _hy
   have hnear : ∀ᶠ t in 𝓝[<] b, t ∈ Set.Ioo a b := Ioo_mem_nhdsLT hab
   have htime : Tendsto (fun t : ℝ => t) (𝓝[<] b) (𝓝[D.carrier] b) :=
     tendsto_nhdsWithin_iff.mpr ⟨nhdsWithin_le_nhds,
       hnear.mono fun t ht => hslab ⟨ht.1.le, ht.2.le⟩⟩
-  simpa only [chartGramOnE, chartGramMatrix_apply, Function.comp_def, SolutionOn.family] using
+  simpa only [chartGramOnE, chartGramMatrix_apply, Function.comp_def, SolutionFamily.family] using
     (hS.smoothMetric.coeff_cont ((extChartAt I p).symm y)
       (chartBasisVecFiber (I := I) p i ((extChartAt I p).symm y))
       (chartBasisVecFiber (I := I) p j ((extChartAt I p).symm y))

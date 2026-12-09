@@ -37,7 +37,7 @@ def IsAdaptedFrame (P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChai
         TangentBundle ThreeModel (ch.W k).X)) ∧
     ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧ IsLAdapted (ch.W k).S T (ch.γ k) (P l k) (Ioo a b)) ∧
   (∀ l, ch.toLWindowChain.IsGlued (P l)) ∧
-  ∀ l l', ((ch.W (ch.n - 1)).S.base.metric (T - ch.c ch.n ^ 2)).inner
+  ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - ch.c ch.n ^ 2)).inner
     (ch.γ (ch.n - 1) (ch.c ch.n)) (P l (ch.n - 1) (ch.c ch.n))
       (P l' (ch.n - 1) (ch.c ch.n)) = if l = l' then 1 else 0
 
@@ -46,9 +46,9 @@ theorem exists_isAdaptedFrame (hn : 0 < ch.n) : ∃ P, ch.IsAdaptedFrame P :=
 
 private theorem inner_node {A B : ch.toLWindowChain.Field} {k : ℕ} (hk : k + 1 < ch.n)
     (hA : ch.toLWindowChain.GluedAt A hk) (hB : ch.toLWindowChain.GluedAt B hk) :
-    ((ch.W k).S.base.metric (T - ch.c (k + 1) ^ 2)).inner (ch.γ k (ch.c (k + 1)))
+    ((ch.W k).S.metric (T - ch.c (k + 1) ^ 2)).inner (ch.γ k (ch.c (k + 1)))
         (A k (ch.c (k + 1))) (B k (ch.c (k + 1))) =
-      ((ch.W (k + 1)).S.base.metric (T - ch.c (k + 1) ^ 2)).inner
+      ((ch.W (k + 1)).S.metric (T - ch.c (k + 1) ^ 2)).inner
         (ch.γ (k + 1) (ch.c (k + 1))) (A (k + 1) (ch.c (k + 1))) (B (k + 1) (ch.c (k + 1))) := by
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
@@ -65,12 +65,12 @@ variable {ch}
 private theorem IsAdaptedFrame.inner_eq
     {P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field}
     (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) : ∀ k < ch.n, ∀ s ∈ Icc (ch.c k) (ch.c (k + 1)),
-      ∀ l l', ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (P l k s) (P l' k s) =
+      ∀ l l', ((ch.W k).S.metric (T - s ^ 2)).inner (ch.γ k s) (P l k s) (P l' k s) =
         if l = l' then 1 else 0 := by
   obtain ⟨hPs, hPg, hPon⟩ := hP
   have step : ∀ k (hk : k < ch.n), ∀ s ∈ Icc (ch.c k) (ch.c (k + 1)), ∀ l l',
-      ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (P l k s) (P l' k s) =
-        ((ch.W k).S.base.metric (T - ch.c (k + 1) ^ 2)).inner (ch.γ k (ch.c (k + 1)))
+      ((ch.W k).S.metric (T - s ^ 2)).inner (ch.γ k s) (P l k s) (P l' k s) =
+        ((ch.W k).S.metric (T - ch.c (k + 1) ^ 2)).inner (ch.γ k (ch.c (k + 1)))
           (P l k (ch.c (k + 1))) (P l' k (ch.c (k + 1))) := by
     intro k hk s hs l l'
     obtain ⟨a, b, ha, hb, hreg⟩ := ch.regular_of_mem_piece hk
@@ -87,7 +87,7 @@ private theorem IsAdaptedFrame.inner_eq
         ((hPs l' k hk).1.of_le (DifferentialGeometry.CheegerGromovCompactness.natCast_le_infty 2)) r)
       (fun r hr => had₁ r ⟨ha₁.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₁⟩)
       (fun r hr => had₂ r ⟨ha₂.trans_le (hsub r hr).1, (hsub r hr).2.trans_lt hb₂⟩)
-  have key : ∀ d, d < ch.n → ∀ l l', ((ch.W (ch.n - 1 - d)).S.base.metric
+  have key : ∀ d, d < ch.n → ∀ l l', ((ch.W (ch.n - 1 - d)).S.metric
       (T - ch.c (ch.n - 1 - d + 1) ^ 2)).inner (ch.γ (ch.n - 1 - d) (ch.c (ch.n - 1 - d + 1)))
         (P l (ch.n - 1 - d) (ch.c (ch.n - 1 - d + 1)))
         (P l' (ch.n - 1 - d) (ch.c (ch.n - 1 - d + 1))) = if l = l' then 1 else 0 := by
@@ -121,9 +121,9 @@ def energy (k : ℕ) (s : ℝ) : ℝ :=
 
 private theorem isLRegularizedCurveOn_of_geodesic {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeModel) (M := X) D} {γ : ℝ → X} {J : Set ℝ}
-    (h : IsLRegularizedGeodesicOn S T γ J) :
-    IsLRegularizedCurveOn S T γ J (γ 0)
+    {S : SolutionFamily (I := ThreeModel) (M := X)} {γ : ℝ → X} {J : Set ℝ}
+    (h : IsLRegularizedGeodesicOn S D T γ J) :
+    IsLRegularizedCurveOn S D T γ J (γ 0)
       ((2 : ℝ)⁻¹ • lVelocity (I := ThreeModel) γ 0) := by
   refine ⟨rfl, ?_, h⟩
   rw [two_nsmul, ← add_smul]
@@ -291,8 +291,8 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
   set c := ch.c (k + 1) with hc
   have hR : (ch.W k).S.scalar (T - c ^ 2) (ch.γ k c) =
       (ch.W (k + 1)).S.scalar (T - c ^ 2) (ch.γ (k + 1) c) := by
-    change metricScalarAt ((ch.W k).S.base.metric (T - c ^ 2)) (ch.γ k c) =
-      metricScalarAt ((ch.W (k + 1)).S.base.metric (T - c ^ 2)) (ch.γ (k + 1) c)
+    change metricScalarAt ((ch.W k).S.metric (T - c ^ 2)) (ch.γ k c) =
+      metricScalarAt ((ch.W (k + 1)).S.metric (T - c ^ 2)) (ch.γ (k + 1) c)
     rw [(ch.W k).metric (ch.bottom hk') _ (ch.node k hk).1,
       (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, metricScalarAt_localPull,
       metricScalarAt_localPull]
@@ -302,9 +302,9 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
     ((DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq (ch.comp_eventuallyEq_node hk)).trans
       (lVelocity_comp_of_isLocalDiffeomorph ((ch.W (k + 1)).localDiffeomorph (ch.top hk))
         ((ch.contMDiff (k + 1)).mdifferentiableAt (by simp) (x := c))))
-  have hI : ((ch.W k).S.base.metric (T - c ^ 2)).inner (ch.γ k c)
+  have hI : ((ch.W k).S.metric (T - c ^ 2)).inner (ch.γ k c)
       (lVelocity (I := ThreeModel) (ch.γ k) c) (lVelocity (I := ThreeModel) (ch.γ k) c) =
-      ((ch.W (k + 1)).S.base.metric (T - c ^ 2)).inner (ch.γ (k + 1) c)
+      ((ch.W (k + 1)).S.metric (T - c ^ 2)).inner (ch.γ (k + 1) c)
         (lVelocity (I := ThreeModel) (ch.γ (k + 1)) c)
         (lVelocity (I := ThreeModel) (ch.γ (k + 1)) c) := by
     rw [(ch.W k).metric (ch.bottom hk') _ (ch.node k hk).1,

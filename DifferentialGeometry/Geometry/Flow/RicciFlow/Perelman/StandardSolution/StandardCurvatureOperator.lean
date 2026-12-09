@@ -68,7 +68,7 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
     ∀ t ∈ Icc 0 T, ∀ x : StandardCurvatureOperator.E3, 0 ≤ leastUpperRicciAt (S.metric t) x := by
   let Q := S.toSolutionOn
   let G := flowG Q
-  have hQ : IsSolutionOn Q := S.isSolutionOn
+  have hQ : IsSolutionOn Q _ := S.isSolutionOn
   have hQs := smoothOfSolution Q hQ
   have hslab :=
     (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos T hT.le).mpr hTl
@@ -117,7 +117,7 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
     have hleft' : ∀ z : TangentSpace (𝓡 3) x,
         ricciUpperBoundSec Q t x (vec2 (I := 𝓡 3) (basis 0) z) =
           ((1 / 2 : ℝ) * Q.scalar t x - r1) *
-            (Q.base.metric t).inner x (basis 0) z := by
+            (Q.metric t).inner x (basis 0) z := by
       intro z
       change ricciUpperBoundSec S.toSolutionOn t x
         (vec2 (I := 𝓡 3) (basis 0) z) =
@@ -127,7 +127,7 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
     have hright' : ∀ z : TangentSpace (𝓡 3) x,
         ricciUpperBoundSec Q t x (vec2 (I := 𝓡 3) z (basis 0)) =
           ((1 / 2 : ℝ) * Q.scalar t x - r1) *
-            (Q.base.metric t).inner x z (basis 0) := by
+            (Q.metric t).inner x z (basis 0) := by
       intro z
       change ricciUpperBoundSec S.toSolutionOn t x
         (vec2 (I := 𝓡 3) z (basis 0)) =
@@ -234,7 +234,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_nonneg
       S.curvatureOperator_nonnegative_of_initial t hp htime.2 t ⟨hp.le, le_rfl⟩ x
     have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
       finrank_euclideanSpace_fin
-    have hupper := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
+    have hupper := SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
       S.toSolutionOn (t := t) (x := x) hdim hcone
     apply leastUpperRicciAt_nonneg_of_ricci_upper
     intro v

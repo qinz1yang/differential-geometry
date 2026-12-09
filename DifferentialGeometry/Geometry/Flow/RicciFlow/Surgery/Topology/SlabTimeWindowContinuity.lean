@@ -92,7 +92,7 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
           |G.flow.scalar t x - G.flow.scalar t' x| ≤ ζ ∧
           |G.riemannNorm t x - G.riemannNorm t' x| ≤ ζ ∧
           ∀ v : TangentSpace ThreeModel x,
-            (G.flow.base.metric t).inner x v v ≤ (1 + ζ) * (G.flow.base.metric t').inner x v v := by
+            (G.flow.metric t).inner x v v ≤ (1 + ζ) * (G.flow.metric t').inner x v v := by
   have hsc : ContinuousOn (fun z : ℝ × P.Carrier => G.flow.scalar z.1 z.2) (Ico a s ×ˢ univ) :=
     G.equation.scalarCont
   have hrn : ContinuousOn (fun z : ℝ × P.Carrier => G.riemannNorm z.1 z.2) (Ico a s ×ˢ univ) :=
@@ -141,11 +141,11 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
     rw [abs_le]
     constructor <;> linarith only [e.1, e.2, e'.1, e'.2]
   · have hRm : ∀ r ∈ Icc (max a (t₀ - δ)) (t₀ + δ),
-        normSq0S (G.flow.base.metric r) x 4 (G.flow.base.rm04 r x) ≤ K' ^ 2 := by
+        normSq0S (G.flow.metric r) x 4 (G.flow.rm04 r x) ≤ K' ^ 2 := by
       intro r hr
       have hle : G.riemannNorm r x ≤ K' := (hK r (hmem r hr).2.2.2 x).trans (le_max_left _ _)
-      have hsq := Real.sq_sqrt (normSq0S_nonneg (G.flow.base.metric r) x 4
-        (G.flow.base.rm04 r x))
+      have hsq := Real.sq_sqrt (normSq0S_nonneg (G.flow.metric r) x 4
+        (G.flow.rm04 r x))
       have hn : 0 ≤ G.riemannNorm r x := Real.sqrt_nonneg _
       rw [riemannNorm] at hle hn
       nlinarith only [hsq, hle, hn, hK'0]
@@ -168,13 +168,13 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
       have := mul_le_mul_of_nonneg_left habs (by positivity : (0 : ℝ) ≤ 18 * K')
       nlinarith only [this, hKδ, hδ]
     have hL1 : Real.exp L = 1 + ζ := Real.exp_log (by linarith only [hζ])
-    calc (G.flow.base.metric t).inner x v v
-        ≤ Real.exp (2 * (3 : ℝ) ^ 2 * K' * |t - t'|) * (G.flow.base.metric t').inner x v v :=
+    calc (G.flow.metric t).inner x v v
+        ≤ Real.exp (2 * (3 : ℝ) ^ 2 * K' * |t - t'|) * (G.flow.metric t').inner x v v :=
           hcmp
-      _ ≤ Real.exp L * (G.flow.base.metric t').inner x v v :=
+      _ ≤ Real.exp L * (G.flow.metric t').inner x v v :=
           mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hexp)
-            (metric_inner_self_nonneg (G.flow.base.metric t') x v)
-      _ = (1 + ζ) * (G.flow.base.metric t').inner x v v := by rw [hL1]
+            (metric_inner_self_nonneg (G.flow.metric t') x v)
+      _ = (1 + ζ) * (G.flow.metric t').inner x v v := by rw [hL1]
 
 theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < Ctime) (hCg : 0 < Cgrad)
     (hq : 0 < q) (hζ : 0 < ζ) (ht₀ : t₀ ∈ Ioo a s)
@@ -187,8 +187,8 @@ theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < 
         |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ ζ ∧
         |G.riemannNorm t x - G.riemannNorm t₀ x| ≤ ζ ∧
         ∀ v : TangentSpace ThreeModel x,
-          (G.flow.base.metric t).inner x v v ≤ Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-          (G.flow.base.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.base.metric t).inner x v v := by
+          (G.flow.metric t).inner x v v ≤ Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+          (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v := by
   have ht₀' : t₀ ∈ Ico a s := ⟨ht₀.1.le, ht₀.2⟩
   obtain ⟨η₁, hη₁, -, h₁⟩ := G.exists_derivative_gradientBoundBefore_extend hCt hCg hq ht₀ hder hgrad
   obtain ⟨K, hK⟩ := G.exists_forall_Icc_riemannNorm_le ht₀.2
@@ -219,8 +219,8 @@ theorem exists_sliver_data {Ctime Cgrad : ℝ≥0} {q t₀ ζ : ℝ} (hCt : 0 < 
     · nlinarith
     · exact (mul_le_mul_of_nonneg_left hηb hpos.le).trans hs
   · exact ((h₃ t hmt t₀ hm₀ x).2.2 v).trans (mul_le_mul_of_nonneg_right hζ'e
-      (metric_inner_self_nonneg (G.flow.base.metric t₀) x v))
+      (metric_inner_self_nonneg (G.flow.metric t₀) x v))
   · exact ((h₃ t₀ hm₀ t hmt x).2.2 v).trans (mul_le_mul_of_nonneg_right hζ'e
-      (metric_inner_self_nonneg (G.flow.base.metric t) x v))
+      (metric_inner_self_nonneg (G.flow.metric t) x v))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

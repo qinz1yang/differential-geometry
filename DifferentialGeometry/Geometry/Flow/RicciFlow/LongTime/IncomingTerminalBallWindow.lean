@@ -54,7 +54,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_local
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) (U : Set (H.stage last).Carrier)
     (hKU : ∀ x ∈ K, x.val ∈ U) {c : ℝ} {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
@@ -94,9 +94,8 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_local
       gflow s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      IsSolutionOn ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-          (RealTimeInterval.closed c s hcs.le)) ∧
+      IsSolutionOn ({ metric := gflow } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed c s hcs.le) ∧
       ∀ t ∈ Icc c s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
         normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
           (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -107,7 +106,7 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window_local
     hfinal hpinch hpinchFinal hscalar htrace hc hcs htime
 
 theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_local
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r q Q θ : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x (r / Real.sqrt Q)))
@@ -156,7 +155,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_of_backwardPointTrace_window_local
     hfinal hpinch hpinchFinal hscalar htrace hc htime
 
 theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrace_window_local
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {a r q Q θ : ℝ} {C : ℝ≥0}
     (ha : 0 ≤ a) (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ Q) (hQ : 1 ≤ Q) (hθ : 0 < θ)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q)))
@@ -206,7 +205,7 @@ theorem curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backwardPointTrac
     hfinal hpinch hpinchFinal hscalar htrace hc htime
 
 theorem exists_parabolically_controlled_incoming_terminal_ball_window_local
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x r))
     (U : Set (H.stage last).Carrier)
@@ -243,31 +242,30 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_window_local
     (hscale : ρ ^ 4 * (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 ≤ 1) :
     let K := riemannianClosedBallOf L.metric x r
     ∃ (p : H.backwardSurvivorIncomingFootprint first last hle G K)
-      (S : SolutionOn (I := ThreeModel)
-        (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-        (RealTimeInterval.closed c s hcs)),
+      (S : SolutionFamily (I := ThreeModel)
+        (M := H.backwardSurvivorIncomingFootprint first last hle G K)),
       H.backwardSurvivorIncomingFootprintMap first last hle G K p = x ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      IsSolutionOn S ∧
-      S.base.metric s = localPullMetric L.metric
+      IsSolutionOn S (RealTimeInterval.closed c s hcs) ∧
+      S.metric s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
-          S.base.metric t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+          S.metric t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
             (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
               (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
       (∀ t ∈ Icc (H.time last) s,
-        S.base.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+        S.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
           (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
-      ∃ B : Perelman.FlowMetricBall S ⟨s, hcs, le_rfl⟩,
+      ∃ B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c s hcs)) S ⟨s, hcs, le_rfl⟩,
         B.center = p ∧ B.radius = ρ ∧ B.IsParabolicallyRmControlled ∧
-        B.set = riemannianBallOf (S.base.metric s) p ρ ∧
+        B.set = riemannianBallOf (S.metric s) p ρ ∧
         H.backwardSurvivorIncomingFootprintMap first last hle G K '' B.set =
           riemannianBallOf L.metric x ρ ∧
         B.volume = riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
           (riemannianBallOf L.metric x ρ) ∧
-        IsCompact (riemannianClosedBallOf (S.base.metric s) p ρ) := by
+        IsCompact (riemannianClosedBallOf (S.metric s) p ρ) := by
   exact H.exists_parabolically_controlled_incoming_terminal_ball_window first last hle G L
     hinit x hr hcompact (U ∩ {z | Rt z ≤ 2 * Q})
     (fun y hy => ⟨hKU y hy, (hRt y hy).trans (hscalar y hy)⟩) hq hqQ hPhi
@@ -282,7 +280,7 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_wi
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
       {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
       (x : G.terminalRegularOpen) {r q Q : ℝ} {C : ℝ≥0} (hQ : 1 ≤ Q),
-    G.flow.base.metric (H.time last) = H.initialMetric last →
+    G.flow.metric (H.time last) = H.initialMetric last →
     0 < r → IsCompact (riemannianClosedBallOf L.metric x r) →
     ∀ U : Set (H.stage last).Carrier, (∀ y ∈ riemannianClosedBallOf L.metric x r, y.val ∈ U) →
     0 < q → q ≤ Q →
@@ -314,33 +312,32 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_wi
     α / Real.sqrt Q < r →
     let K := riemannianClosedBallOf L.metric x r
     ∃ (p : H.backwardSurvivorIncomingFootprint first last hle G K)
-      (S : SolutionOn (I := ThreeModel)
-        (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-        (RealTimeInterval.closed (s - θ / Q) s
-          (sub_le_self s (div_nonneg hθ.le (zero_le_one.trans hQ))))),
+      (S : SolutionFamily (I := ThreeModel)
+        (M := H.backwardSurvivorIncomingFootprint first last hle G K)),
       H.backwardSurvivorIncomingFootprintMap first last hle G K p = x ∧
       range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      IsSolutionOn S ∧
-      S.base.metric s = localPullMetric L.metric
+      IsSolutionOn S (RealTimeInterval.closed (s - θ / Q) s
+          (sub_le_self s (div_nonneg hθ.le (zero_le_one.trans hQ)))) ∧
+      S.metric s = localPullMetric L.metric
         (H.backwardSurvivorIncomingFootprintMap first last hle G K)
         (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
-          S.base.metric t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+          S.metric t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
             (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
               (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
       (∀ t ∈ Icc (H.time last) s,
-        S.base.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+        S.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
           (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
-      ∃ B : Perelman.FlowMetricBall S
+      ∃ B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed (s - θ / Q) s (sub_le_self s (div_nonneg hθ.le (zero_le_one.trans hQ))))) S
           ⟨s, sub_le_self s (div_nonneg hθ.le (zero_le_one.trans hQ)), le_rfl⟩,
         B.center = p ∧ B.radius = α / Real.sqrt Q ∧ B.IsParabolicallyRmControlled ∧
-        B.set = riemannianBallOf (S.base.metric s) p (α / Real.sqrt Q) ∧
+        B.set = riemannianBallOf (S.metric s) p (α / Real.sqrt Q) ∧
         H.backwardSurvivorIncomingFootprintMap first last hle G K '' B.set =
           riemannianBallOf L.metric x (α / Real.sqrt Q) ∧
         B.volume = riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
           (riemannianBallOf L.metric x (α / Real.sqrt Q)) ∧
-        IsCompact (riemannianClosedBallOf (S.base.metric s) p (α / Real.sqrt Q)) := by
+        IsCompact (riemannianClosedBallOf (S.metric s) p (α / Real.sqrt Q)) := by
   obtain ⟨α, hα, hα1, hαθ, hchoice⟩ :=
     exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_window hPhi hθ
   refine ⟨α, hα, hα1, hαθ, ?_⟩
@@ -359,7 +356,7 @@ variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
 
 theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_local
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     (gflow : ℝ → SmoothRiemannianMetric ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K))
@@ -373,10 +370,10 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_l
         (H.backwardSurvivorIncomingFootprint first last hle G K))
     (Ψ : M → H.backwardSurvivorIncomingFootprint first last hle G K)
     (hΨ : IsLocalDiffeomorph I ThreeModel ∞ Ψ)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {r q Q θ A : ℝ} {C : ℝ≥0}
     (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ A * Q) (hQ : 1 ≤ Q) (hA : 1 ≤ A) (hθ : 0 < θ)
-    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.base.metric t =
+    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.metric t =
       localPullMetric (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow (s + t / Q))) Ψ hΨ)
     (z : M)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric
@@ -413,7 +410,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace_window_l
     (hRt : ∀ y ∈ K, Rt y.val ≤ metricScalarAt L.metric y) (hcg : 2 * (A * θ) ≤ cg)
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ * A ≤ 1) :
     let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
-    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.base.metric t) z ≤
+    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.metric t) z ≤
       shiLocalUniformBound 3 m (B * (θ / 4))
         (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
           (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m := by

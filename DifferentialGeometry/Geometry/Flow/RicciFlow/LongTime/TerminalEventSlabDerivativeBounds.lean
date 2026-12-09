@@ -198,7 +198,7 @@ theorem ObservedHistory.stay_cstar_prefix_of_firstExitF {eps C1' C2' : ℝ} {Cti
     (i : Fin (K.prefixAt (Fin.last K.eventCount)).eventCount)
     (first : Fin ((K.prefixAt (Fin.last K.eventCount)).eventCount + 1)) (hf : first ≤ i.castSucc)
     (z : (K.stage (Fin.last K.eventCount)).Carrier)
-    (hz : z ∈ riemannianBallOf (G.flow.base.metric t) yG
+    (hz : z ∈ riemannianBallOf (G.flow.metric t) yG
       (D / Real.sqrt R))
     (Btr : BackwardPointTrace (K.prefixAt (Fin.last K.eventCount)).toHistory first
       (Fin.last (K.prefixAt (Fin.last K.eventCount)).eventCount) (Fin.le_last first) z)
@@ -344,7 +344,7 @@ theorem ObservedHistory.stay_cstar_prefix_sepRhoF {eps C1' C2' : ℝ} {Ctime' : 
     (i : Fin (K.prefixAt (Fin.last K.eventCount)).eventCount)
     (first : Fin ((K.prefixAt (Fin.last K.eventCount)).eventCount + 1)) (hf : first ≤ i.castSucc)
     (z : (K.stage (Fin.last K.eventCount)).Carrier)
-    (hz : z ∈ riemannianBallOf (G.flow.base.metric t) yG
+    (hz : z ∈ riemannianBallOf (G.flow.metric t) yG
       (D / Real.sqrt R))
     (Btr : BackwardPointTrace (K.prefixAt (Fin.last K.eventCount)).toHistory first
       (Fin.last (K.prefixAt (Fin.last K.eventCount)).eventCount) (Fin.le_last first) z)
@@ -524,7 +524,7 @@ theorem ObservedHistory.hslabs_of_sepRho_prefixDtF {eps C1' C2' : ℝ}
       ∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
       ∀ (first : Fin (((K n).prefixAt (Fin.last (K n).eventCount)).eventCount + 1)) (hf : first ≤
           i.castSucc),
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (yG n)
           (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       ∀ Btr : BackwardPointTrace ((K n).prefixAt (Fin.last (K n).eventCount)).toHistory first
         (Fin.last ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) (Fin.le_last first) z,

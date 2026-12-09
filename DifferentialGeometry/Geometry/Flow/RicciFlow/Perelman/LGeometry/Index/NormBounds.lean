@@ -26,36 +26,36 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     (alpha : ℝ → M) (Y : ∀ s, TangentSpace I (alpha s))
     (s R K C N V Q W : ℝ)
-    (hRm : Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 4
-      (S.base.rm04 (T - s ^ 2) (alpha s))) ≤ K)
-    (hHess : Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 2
-      (hessianSec (I := I) (S.base.connection (T - s ^ 2))
-        (metricCov_smooth (I := I) (S.base.metric (T - s ^ 2)))
+    (hRm : Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 4
+      (S.rm04 (T - s ^ 2) (alpha s))) ≤ K)
+    (hHess : Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 2
+      (hessianSec (I := I) (S.connection (T - s ^ 2))
+        (metricCov_smooth (I := I) (S.metric (T - s ^ 2)))
         (S.scalar (T - s ^ 2)) (scalarSmoothOfSolution S (T - s ^ 2)) (alpha s))) ≤ C)
-    (hRic : Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 3
-      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection (T - s ^ 2))
+    (hRic : Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 3
+      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
         (S.ricci (T - s ^ 2)) (alpha s))) ≤ N)
-    (hA : Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
+    (hA : Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
       (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) ≤ V)
-    (hY : Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
-    (hDY : Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
-      (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)
-      (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)) ≤ W)
+    (hY : Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
+    (hDY : Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
+      (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)
+      (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)) ≤ W)
     (hs : |s| ≤ R) :
     lRegularizedIndexIntegrand S T alpha Y Y s ≤
       (1 / 2 : ℝ) * (W ^ 2 + K * Q ^ 2 * V ^ 2) +
         R ^ 2 * C * Q ^ 2 + 3 * R * N * V * Q ^ 2 := by
-  let g := S.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
   let A := lVelocity (I := I) alpha s
   let Z := covDerivAlong (I := I) g alpha Y s
-  let Hess := hessianSec (I := I) (S.base.connection (T - s ^ 2))
+  let Hess := hessianSec (I := I) (S.connection (T - s ^ 2))
     (metricCov_smooth (I := I) g) (S.scalar (T - s ^ 2))
     (scalarSmoothOfSolution S (T - s ^ 2)) (alpha s)
   let dRic := totalNabla0SFun (𝕜 := ℝ) (I := I) 2
-    (S.base.connection (T - s ^ 2)) (S.ricci (T - s ^ 2)) (alpha s)
+    (S.connection (T - s ^ 2)) (S.ricci (T - s ^ 2)) (alpha s)
   let n : TangentSpace I (alpha s) → ℝ := fun X ↦ Real.sqrt (g.inner (alpha s) X X)
   have hn (X : TangentSpace I (alpha s)) : 0 ≤ n X := Real.sqrt_nonneg _
   have hK : 0 ≤ K := (Real.sqrt_nonneg _).trans hRm
@@ -69,15 +69,15 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
       simpa only [g, Z] using hDY
     have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hDY' 2
     rwa [Real.sq_sqrt (metric_inner_self_nonneg g (alpha s) Z)] at h
-  have hr : |S.base.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
+  have hr : |S.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
       K * Q ^ 2 * V ^ 2 := by
     have h := abs_apply_le_sqrt_normSq_mul_prod g (alpha s) 4
-      (S.base.rm04 (T - s ^ 2) (alpha s)) (vec4 (Y s) A A (Y s))
-    have heval : |S.base.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
-        Real.sqrt (normSq0S g (alpha s) 4 (S.base.rm04 (T - s ^ 2) (alpha s))) *
+      (S.rm04 (T - s ^ 2) (alpha s)) (vec4 (Y s) A A (Y s))
+    have heval : |S.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
+        Real.sqrt (normSq0S g (alpha s) 4 (S.rm04 (T - s ^ 2) (alpha s))) *
           n (Y s) ^ 2 * n A ^ 2 := by
-      change |S.base.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
-        Real.sqrt (normSq0S g (alpha s) 4 (S.base.rm04 (T - s ^ 2) (alpha s))) *
+      change |S.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
+        Real.sqrt (normSq0S g (alpha s) 4 (S.rm04 (T - s ^ 2) (alpha s))) *
           ∏ i : Fin 4, n (vec4 (Y s) A A (Y s) i) at h
       have hprod : (∏ i : Fin 4, n (vec4 (Y s) A A (Y s) i)) =
           n (Y s) ^ 2 * n A ^ 2 := by
@@ -138,30 +138,30 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
     hZsq hr hh hp hq hs
 
 theorem lRegularizedIndex_self_le_of_norm_bounds
-    (S : SolutionOn (I := I) (M := M) D) (T a b : ℝ) (hab : a ≤ b)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : ℝ) (hab : a ≤ b)
     (alpha : ℝ → M) (Y : ∀ s, TangentSpace I (alpha s))
     (R K C N V Q W : ℝ)
     (hRm : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 4
-        (S.base.rm04 (T - s ^ 2) (alpha s))) ≤ K)
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 4
+        (S.rm04 (T - s ^ 2) (alpha s))) ≤ K)
     (hHess : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 2
-        (hessianSec (I := I) (S.base.connection (T - s ^ 2))
-          (metricCov_smooth (I := I) (S.base.metric (T - s ^ 2)))
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 2
+        (hessianSec (I := I) (S.connection (T - s ^ 2))
+          (metricCov_smooth (I := I) (S.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2)) (scalarSmoothOfSolution S (T - s ^ 2)) (alpha s))) ≤ C)
     (hRic : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection (T - s ^ 2))
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
           (S.ricci (T - s ^ 2)) (alpha s))) ≤ N)
     (hA : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) ≤ V)
     (hY : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
     (hDY : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)) ≤ W)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)) ≤ W)
     (hs : ∀ s ∈ Icc a b, |s| ≤ R)
     (hint : IntervalIntegrable (lRegularizedIndexIntegrand S T alpha Y Y) volume a b) :
     lRegularizedIndex S T alpha Y Y a b ≤
@@ -183,31 +183,31 @@ theorem lRegularizedIndex_self_le_of_norm_bounds
 
 theorem lRegularizedIndex_self_le_of_contMDiffOn_norm_bounds
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : ℝ) (hab : a ≤ b)
     (alpha : ℝ → M) (Y : ∀ s, TangentSpace I (alpha s))
     (R K C N V Q W : ℝ)
     (hRm : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 4
-        (S.base.rm04 (T - s ^ 2) (alpha s))) ≤ K)
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 4
+        (S.rm04 (T - s ^ 2) (alpha s))) ≤ K)
     (hHess : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 2
-        (hessianSec (I := I) (S.base.connection (T - s ^ 2))
-          (metricCov_smooth (I := I) (S.base.metric (T - s ^ 2)))
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 2
+        (hessianSec (I := I) (S.connection (T - s ^ 2))
+          (metricCov_smooth (I := I) (S.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2)) (scalarSmoothOfSolution S (T - s ^ 2)) (alpha s))) ≤ C)
     (hRic : ∀ s ∈ Icc a b,
-      Real.sqrt (normSq0S (S.base.metric (T - s ^ 2)) (alpha s) 3
-        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection (T - s ^ 2))
+      Real.sqrt (normSq0S (S.metric (T - s ^ 2)) (alpha s) 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.connection (T - s ^ 2))
           (S.ricci (T - s ^ 2)) (alpha s))) ≤ N)
     (hA : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) ≤ V)
     (hY : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s) (Y s) (Y s)) ≤ Q)
     (hDY : ∀ s ∈ Icc a b,
-      Real.sqrt ((S.base.metric (T - s ^ 2)).inner (alpha s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)) ≤ W)
+      Real.sqrt ((S.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)
+        (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)) ≤ W)
     (hs : ∀ s ∈ Icc a b, |s| ≤ R)
     {Ω : Set ℝ} (hΩ : IsOpen Ω) (hseg : uIcc a b ⊆ Ω)
     (hfield : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2

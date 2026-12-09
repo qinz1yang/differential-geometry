@@ -41,7 +41,7 @@ theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     (D : RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := I) D
-    (DifferentialGeometry.RicciFlow.SolutionOn.const hInf D)
+    (DifferentialGeometry.RicciFlow.SolutionFamily.const hInf)
     (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
       (DifferentialGeometry.Geometry.Metric.ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
 
@@ -131,15 +131,16 @@ theorem scaleLineMetric_not_solution (h : SmoothRiemannianMetric 𝓘(Real, Real
     change (1 : Real) ≠ 0
     exact one_ne_zero
   have hK : 0 < h.inner x X X := h.pos x X hX
-  have hagree : H.solution.family.metric (-1 / 2) = scaleLineMetric h (-1 / 2) :=
+  have hagree : H.solution.metric (-1 / 2) = scaleLineMetric h (-1 / 2) :=
     H.agrees (-1 / 2) ht0c
   have hric0 : H.solution.ricciAt (-1 / 2) x (vec2 X X) = 0 := by
     change (DifferentialGeometry.Geometry.Curvature.metricRicciAt
-      (H.solution.family.metric (-1 / 2)) x) (vec2 X X) = 0
+      (H.solution.metric (-1 / 2)) x) (vec2 X X) = 0
     rw [hagree]
     exact metricRicciAt_scaleLineMetric_eq_zero h (-1 / 2) x X X
   have heq := H.isSolution.equation ⟨-1 / 2, ht0⟩ x X X
-  rw [DifferentialGeometry.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero] at heq
+  rw [DifferentialGeometry.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero,
+    SolutionFamily.family_metric] at heq
   have hcongr := heq.congr
     (fun y hy => by rw [H.agrees y hy])
     (by rw [hagree])
@@ -177,7 +178,7 @@ theorem nonempty_sameManifoldLimitEquationData_line
     Nonempty (SameManifoldLimitEquationData (I := 𝓘(Real, Real)) (M := Real)
       (fun _ : Real => h) (arcInterval 1)) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := 𝓘(Real, Real)) (arcInterval 1)
-    (DifferentialGeometry.RicciFlow.SolutionOn.const h (arcInterval 1))
+    (DifferentialGeometry.RicciFlow.SolutionFamily.const h)
     (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
       (fun x v w => ricciTensor_line_eq_zero h x v w) (arcInterval 1))⟩
 

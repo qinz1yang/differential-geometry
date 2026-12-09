@@ -136,11 +136,11 @@ theorem hfpL_of_gate_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
                 (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Ktr r T * R k)) →
             ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1) :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -200,7 +200,7 @@ theorem hfpL_of_gate_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
             t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
             (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
             ∀ (hav : aSeed k ≤ τ) (hvt : τ ≤ Tn k),
@@ -258,12 +258,12 @@ theorem hfpL_of_gate_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine key (i k).castSucc hact h1 h2 z hzz ?_
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rw [ObservedHistory.stageMetric_castSucc_apply] at hmt
-  have hz' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t) p' z ≤
+  have hz' : riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t) p' z ≤
       ENNReal.ofReal 1 := le_trans (le_of_lt hz) (ENNReal.ofReal_le_ofReal hr1)
-  have htri := riemannianEDistOf_triangle (((Kh k).event (i k)).incoming.flow.base.metric t)
+  have htri := riemannianEDistOf_triangle (((Kh k).event (i k)).incoming.flow.metric t)
     ((seedTrace k).point (i k).castSucc h1 h2) p' z
   have hd := hdt hTRt τ hτ1 hτ2 hτ3 z hz
-  calc riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+  calc riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
         ((seedTrace k).point (i k).castSucc h1 h2) z
       ≤ ENNReal.ofReal ((Aseed + 3) * 1) + ENNReal.ofReal 1 + ENNReal.ofReal 1 +
           ENNReal.ofReal 1 := by
@@ -339,7 +339,7 @@ theorem hkappaL_of_fresh_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
             t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
             (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
             ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
             ∀ (hav : aSeed k ≤ τ) (hvt : τ ≤ Tn k),
@@ -405,7 +405,7 @@ theorem hkappaL_of_fresh_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
               ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
               t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
               (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
               ∀ (b : ℝ), 0 < b → b ≤ ρ k →

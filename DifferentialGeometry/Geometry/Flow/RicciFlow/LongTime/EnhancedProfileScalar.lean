@@ -39,13 +39,13 @@ theorem exists_scalar_bound_at_distance_explicit
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -55,7 +55,7 @@ theorem exists_scalar_bound_at_distance_explicit
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   intro ε hεle A hA Cq
   have hεle' : ε ≤ min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) /
@@ -84,10 +84,10 @@ theorem exists_scalar_bound_at_distance_explicit
     · nlinarith [hbad n, hqK n, hRpos n, hn0 n]
     · nlinarith [hbad n, hRpos n, hn0 n]
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
-    (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
+    (metricScalar_smooth ((S n).flow.metric (t n))).continuous
   choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
-    ((S n).flow.base.metric (t n)) (hcontR n)
-      (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
+    ((S n).flow.metric (t n)) (hcontR n)
+      (show riemannianEDistOf ((S n).flow.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)
   let x : ∀ n, ((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen := fun n =>
     ⟨xc n, by
@@ -156,9 +156,9 @@ theorem exists_scalar_bound_at_distance_explicit
         ENNReal.ofReal (A * Real.sqrt K + 1) := by
     rw [DifferentialGeometry.edistOf_scale, (S n).riemannianEDistOf_endpointTerminalLimitMetric]
     change ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-      riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) < _
+      riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) < _
     calc ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
-          riemannianEDistOf ((S n).flow.base.metric (t n)) (xc n) (z n) <
+          riemannianEDistOf ((S n).flow.metric (t n)) (xc n) (z n) <
         ENNReal.ofReal (Real.sqrt ((S n).flow.scalar (t n) (x n).val)) *
           ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) :=
           ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top (hxz n)
@@ -198,13 +198,13 @@ def scalarBoundAtDistance {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Diffe
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) Hp.epsilon Hp.C1 Hp.C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) Hp.epsilon Hp.C1 Hp.C2 x,
             W.capTubeHasNeckChart Hp.epsilon) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -214,7 +214,7 @@ def scalarBoundAtDistance {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Diffe
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         H.TerminalNoncollapsedBefore hend (S.restrictIncoming le_rfl S.lt le_rfl) hS κ ρ t →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y
 
 theorem scalar_bound_at_distance_of_explicit_cone_tolerance {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -255,13 +255,13 @@ theorem scalar_bound_at_distance_of_local_volume_test_for_profile {P : OrientedT
       ∀ (H : RetainedCoreHistory.{u})
         (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (_ : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (_ : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) Hp.epsilon Hp.C1 Hp.C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) Hp.epsilon Hp.C1 Hp.C2 x,
             W.capTubeHasNeckChart Hp.epsilon) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -270,13 +270,13 @@ theorem scalar_bound_at_distance_of_local_volume_test_for_profile {P : OrientedT
         Perelman.PhiAlmostNonnegative (S.restrictIncoming le_rfl S.lt le_rfl).flow
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         (∀ z : (H.stage (Fin.last H.eventCount)).Carrier,
-          riemannianEDistOf (S.flow.base.metric t) y z < ENNReal.ofReal ρ →
+          riemannianEDistOf (S.flow.metric t) y z < ENNReal.ofReal ρ →
           ∀ b : ℝ, 0 < b → b ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
               riemannianVolumeMeasure ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
-                (S.flow.base.metric t) (riemannianBallOf (S.flow.base.metric t) z b)) →
+                (S.flow.metric t) (riemannianBallOf (S.flow.metric t) z b)) →
         Λ ≤ ρ * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y :=
   scalar_bound_at_distance_of_local_volume_test.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi Hp.epsilon hP4
 
@@ -287,19 +287,19 @@ theorem scalar_bound_of_local_volume_test (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
       ∀ (H : RetainedCoreHistory.{u})
         (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (_ : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (_ : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (p y : (H.stage (Fin.last H.eventCount)).Carrier) (r q : ℝ), 0 < r →
-        (∀ x ∈ riemannianBallOf (S.flow.base.metric t) p r,
-          SectionalBoundedBelowAt (S.flow.base.metric t) x (-(r ^ 2)⁻¹)) →
+        (∀ x ∈ riemannianBallOf (S.flow.metric t) p r,
+          SectionalBoundedBelowAt (S.flow.metric t) x (-(r ^ 2)⁻¹)) →
         ENNReal.ofReal (w * r ^ 3) ≤
           riemannianVolumeMeasure ThreeModel (H.stage (Fin.last H.eventCount)).Carrier
-            (S.flow.base.metric t) (riemannianBallOf (S.flow.base.metric t) p r) →
-        y ∈ riemannianBallOf (S.flow.base.metric t) p (r / 8) →
+            (S.flow.metric t) (riemannianBallOf (S.flow.metric t) p r) →
+        y ∈ riemannianBallOf (S.flow.metric t) p (r / 8) →
         0 < q → q ≤ Cq * S.flow.scalar t y → Λ ≤ S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -308,7 +308,7 @@ theorem scalar_bound_of_local_volume_test (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
         Perelman.PhiAlmostNonnegative (S.restrictIncoming le_rfl S.lt le_rfl).flow
           (Ico (H.time (Fin.last H.eventCount)) t) phi →
         Λ ≤ r / 8 * Real.sqrt (S.flow.scalar t y) →
-        ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
+        ∀ z ∈ riemannianBallOf (S.flow.metric t) y (A / Real.sqrt (S.flow.scalar t y)),
           S.flow.scalar t z ≤ Q * S.flow.scalar t y := by
   obtain ⟨κ, hκ, hvolκ⟩ := exists_local_ball_volume_lower_bound_of_volume_test.{u} w hw
   intro ε hε A hA Cq
@@ -318,7 +318,7 @@ theorem scalar_bound_of_local_volume_test (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
   intro H hend t S hS p y r q hr hsec hvol hy hq hqy hΛy hwin hW hderiv hfinal hgrad hpinch
     hpinchF hρ
   exact hker H hend S hS y q (r / 8) hq hqy hΛy hwin hW hderiv hfinal hgrad hpinch hpinchF
-    (hvolκ (H.stage (Fin.last H.eventCount)).Carrier (S.flow.base.metric t) p r hr hsec hvol y hy)
+    (hvolκ (H.stage (Fin.last H.eventCount)).Carrier (S.flow.metric t) p r hr hsec hvol y hy)
     hρ
 
 end DifferentialGeometry.RicciFlow.LongTime

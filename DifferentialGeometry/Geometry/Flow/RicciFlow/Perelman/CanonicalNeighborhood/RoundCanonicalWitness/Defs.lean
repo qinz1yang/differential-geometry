@@ -78,9 +78,9 @@ instance _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeConnected : C
   rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
   norm_num
 
-def roundSphereThreeSolution (D : RealTimeInterval) :
-    SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree) D :=
-  SolutionOn.const roundSphereThreeMetric D
+def roundSphereThreeSolution :
+    SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree) :=
+  SolutionFamily.const roundSphereThreeMetric
 
 def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
   carrier := Set.univ

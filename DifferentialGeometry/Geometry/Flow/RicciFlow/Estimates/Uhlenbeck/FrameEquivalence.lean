@@ -23,29 +23,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] in
+omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] [FiniteDimensional ℝ E] in
 private theorem endomorphism_isometry_of_gram
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx) {c t : ℝ}
     (hgram : ∀ x i j,
       movingFrameGramInFrame (metricCompInFrame S (fun k y => basisAt y k)) ι t x i j =
-        (S.family.metric c).inner x (basisAt x i) (basisAt x j))
+        (S.metric c).inner x (basisAt x i) (basisAt x j))
     (x : M) (v w : TangentSpace I x) :
-    (S.family.metric t).inner x
+    (S.metric t).inner x
       (uhlenbeckEndomorphismAt (basisAt x) ι t v)
       (uhlenbeckEndomorphismAt (basisAt x) ι t w) =
-        (S.family.metric c).inner x v w := by
+        (S.metric c).inner x v w := by
   let U := uhlenbeckEndomorphismAt (basisAt x) ι t
   let B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     { toFun := fun v =>
-        { toFun := fun w => (S.family.metric t).inner x (U v) (U w)
+        { toFun := fun w => (S.metric t).inner x (U v) (U w)
           map_add' := by intro w z; simp
           map_smul' := by intro r w; simp }
       map_add' := by intro v w; ext z; simp
       map_smul' := by intro r v; ext w; simp }
   let C : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
-    { toFun := fun v => ((S.family.metric c).inner x v).toLinearMap
+    { toFun := fun v => ((S.metric c).inner x v).toLinearMap
       map_add' := by intro v w; ext z; simp
       map_smul' := by intro r v; ext w; simp }
   have heq : B = C := by
@@ -53,7 +53,7 @@ private theorem endomorphism_isometry_of_gram
     intro i
     apply (basisAt x).ext
     intro j
-    change (S.family.metric t).inner x
+    change (S.metric t).inner x
       (uhlenbeckEndomorphismAt (basisAt x) ι t (basisAt x i))
       (uhlenbeckEndomorphismAt (basisAt x) ι t (basisAt x j)) = _
     rw [uhlenbeckEndomorphism_gram_pair]
@@ -62,18 +62,18 @@ private theorem endomorphism_isometry_of_gram
 
 omit [I.Boundaryless] [T2Space M] [DecidableEq Idx] [CompleteSpace E] in
 private theorem endomorphism_bijective_of_gram
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx) {c t : ℝ}
     (hgram : ∀ x i j,
       movingFrameGramInFrame (metricCompInFrame S (fun k y => basisAt y k)) ι t x i j =
-        (S.family.metric c).inner x (basisAt x i) (basisAt x j)) (x : M) :
+        (S.metric c).inner x (basisAt x i) (basisAt x j)) (x : M) :
     Function.Bijective (uhlenbeckEndomorphismAt (basisAt x) ι t) := by
   have hinj : Function.Injective (uhlenbeckEndomorphismAt (basisAt x) ι t) := by
     intro v w hvw
     apply sub_eq_zero.mp
     by_contra hne
-    have hpos := (S.family.metric c).pos x (v - w) hne
+    have hpos := (S.metric c).pos x (v - w) hne
     have heq := endomorphism_isometry_of_gram S basisAt ι hgram x (v-w) (v-w)
     have hzero : uhlenbeckEndomorphismAt (basisAt x) ι t (v-w) = 0 := by simp [hvw]
     rw [hzero] at heq
@@ -84,7 +84,7 @@ private theorem endomorphism_bijective_of_gram
     (f := (uhlenbeckEndomorphismAt (basisAt x) ι t).toLinearMap)).mp hinj⟩
 
 theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {c b : ℝ} (hcb : c < b)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x))
     (ι : MatrixComp M Idx)
@@ -94,7 +94,7 @@ theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
         (fun j y => basisAt y j) t x l k * ι t x i l) (Icc c b) t)
     (hgram : ∀ t ∈ Icc c b, ∀ x i j,
       movingFrameGramInFrame (metricCompInFrame S (fun k y => basisAt y k)) ι t x i j =
-        (S.family.metric c).inner x (basisAt x i) (basisAt x j))
+        (S.metric c).inner x (basisAt x i) (basisAt x j))
     (hι : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : ℝ × M => (⟨p.2, uhlenbeckEndomorphismAt (basisAt p.2) ι p.1⟩ :
         TotalSpace (E →L[ℝ] E)
@@ -110,10 +110,10 @@ theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
             (fun x => TangentSpace I x →L[ℝ] TangentSpace I x)))
         (Icc c b ×ˢ (univ : Set M)) ∧
       (∀ t ∈ Ioo c b, ∀ x v, HasDerivAt (fun s => U s x v)
-        (ricciSharp (S.family.metric t) x (U t x v)) t) ∧
+        (ricciSharp (S.metric t) x (U t x v)) t) ∧
       ∀ t ∈ Icc c b, ∀ x v w,
-        (S.family.metric t).inner x (U t x v) (U t x w) =
-          (S.family.metric c).inner x v w := by
+        (S.metric t).inner x (U t x v) (U t x w) =
+          (S.metric c).inner x v w := by
   classical
   let U : ℝ → ∀ x, TangentSpace I x ≃L[ℝ] TangentSpace I x := fun t x =>
     if ht : t ∈ Icc c b then
@@ -142,7 +142,7 @@ theorem exists_uhlenbeck_isometry_eq_endomorphism_on_Icc
   · exact hι.congr fun p hp => congrArg (TotalSpace.mk p.2) (hU p.1 hp.1 p.2)
   · intro t ht x v
     let D₀ := RealTimeInterval.closed c b hcb.le
-    let S₀ := S.timeRestrict D₀
+    let S₀ := S
     have hmat : FrameRicciODEInFrameOn (D := D₀) ι
         (uhlenbeckRupOfSolution S₀ (solutionInverseMetricComponents S₀ basisAt)
           (fun j y => basisAt y j)) := by

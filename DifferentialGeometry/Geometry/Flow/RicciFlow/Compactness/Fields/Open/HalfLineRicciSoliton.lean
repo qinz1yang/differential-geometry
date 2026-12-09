@@ -63,8 +63,8 @@ theorem gradientRicciSoliton_and_hamiltonNormalized_time_sub_of_hamilton_jacobi
   let : IsManifold I ∞ P.M := P.smooth
   intro G hu hHJ
   let D₀ : RealTimeInterval := RealTimeInterval.infiniteOpen 0 (-1) (by norm_num)
-  let S : SolutionOn (I := I) (M := P.M) D₀ := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S :=
+  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  have hS : IsSolutionOn S D₀ :=
     co.isSolutionOn_of_carrier_subset (htgt := htgt) (Φ := Φ) hreg (D := D₀) Subset.rfl
   have htime : a - t ∈ D₀.regular := by
     change a - t < 0

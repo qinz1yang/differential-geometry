@@ -22,13 +22,13 @@ variable {A E F H G X Y : Type*}
 
 omit [IsManifold J ∞ Y] in
 theorem exists_lRegularizedGeodesicFamily_lift_to_time
-    (S : SolutionOn (I := I) (M := X) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := X)) (hS : IsSolutionOn S D) (T : ℝ)
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f)
     {α : A × ℝ → Y} {V : Set A} {K : Set ℝ} {a0 : A} {s0 b : ℝ}
     (hV : IsOpen V) (hK : IsOpen K) (ha0 : a0 ∈ V) (hs0K : s0 ∈ K)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) J ∞ α (V ×ˢ K))
     {η : ℝ → X} {L : Set ℝ} (hL : IsOpen L) (hLconn : IsPreconnected L)
-    (hs0L : s0 ∈ L) (hbL : b ∈ L) (hη : IsLRegularizedGeodesicOn S T η L)
+    (hs0L : s0 ∈ L) (hbL : b ∈ L) (hη : IsLRegularizedGeodesicOn S D T η L)
     (hcenter : (fun r => α (a0, r)) =ᶠ[𝓝 s0] f ∘ η) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ C : Set ℝ, IsOpen C ∧ IsPreconnected C ∧ s0 ∈ C ∧ b ∈ C ∧
@@ -37,7 +37,7 @@ theorem exists_lRegularizedGeodesicFamily_lift_to_time
           (∀ a ∈ U, f (β (a, s0)) = α (a, s0) ∧
             mfderiv I J f (β (a, s0)) (lVelocity (I := I) (fun r => β (a, r)) s0) =
               lVelocity (I := J) (fun r => α (a, r)) s0 ∧
-            IsLRegularizedGeodesicOn S T (fun r => β (a, r)) C) ∧
+            IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) C) ∧
           EqOn (fun r => β (a0, r)) η (C ∩ L) := by
   have hpoint : α (a0, s0) = f (η s0) := hcenter.self_of_nhds
   obtain ⟨U₀, hU₀, haU₀, hU₀V, ε, hε, hεK, theta, htheta, hproj, htheta0⟩ :=

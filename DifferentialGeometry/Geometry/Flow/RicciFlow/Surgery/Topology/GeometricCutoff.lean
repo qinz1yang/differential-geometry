@@ -68,7 +68,7 @@ structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
     H.time j.castSucc ≤ H.time i.succ + r^2*v →
     H.time i.succ + r^2*v < H.time j.succ → ∀ x V W,
       (metric v).inner x V W = (r ^ 2)⁻¹ *
-        ((H.event j).incoming.flow.base.metric (H.time i.succ + r^2*v)).inner
+        ((H.event j).incoming.flow.metric (H.time i.succ + r^2*v)).inner
           (stageChart j hj ha x)
           (mfderiv NeckCylinderModel ThreeModel (stageChart j hj ha) x V)
           (mfderiv NeckCylinderModel ThreeModel (stageChart j hj ha) x W)

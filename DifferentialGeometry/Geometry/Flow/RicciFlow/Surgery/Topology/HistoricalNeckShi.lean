@@ -44,9 +44,9 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 private theorem abs_metric_deriv_le_riemannNorm
     (j : Fin H.eventCount) {t : ℝ} (ht : t ∈ Ioo (H.time j.castSucc) (H.time j.succ))
     (x : (H.stage j.castSucc).Carrier) (v : TangentSpace ThreeModel x) :
-    |deriv (fun u => ((H.event j).incoming.flow.base.metric u).inner x v v) t| ≤
+    |deriv (fun u => ((H.event j).incoming.flow.metric u).inner x v v) t| ≤
       18 * (H.event j).incoming.riemannNorm t x *
-        ((H.event j).incoming.flow.base.metric t).inner x v v := by
+        ((H.event j).incoming.flow.metric t).inner x v v := by
   let S := (H.event j).incoming.flow
   have h := DifferentialGeometry.RicciFlow.abs_deriv_metric_inner_le_riemannNorm
     S (H.event j).incoming.equation ht x v
@@ -67,7 +67,7 @@ private theorem abs_extendedMetric_derivWithin_le_riemannNorm
   let W : TopologicalSpace.Opens (H.event j).incoming.terminalRegularOpen := ⊤
   let z : W := ⟨y, mem_univ y⟩
   have hh := abs_metric_inner_derivWithin_le_riemannNorm
-    ((H.event j).terminal.closedSolution W (H.event j).incoming.lt.le)
+    ((H.event j).terminal.closedSolution W)
     ((H.event j).terminal.closedSolution_isSolutionOn W le_rfl (H.event j).incoming.lt)
     (H.event j).incoming.lt Subset.rfl Subset.rfl
     ht z v
@@ -117,10 +117,10 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
             4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0) ∧
           ∀ v : TangentSpace ThreeModel (A.point j.castSucc hf hl),
             H.time j.castSucc < t →
-            |deriv (fun u => ((H.event j).incoming.flow.base.metric u).inner
+            |deriv (fun u => ((H.event j).incoming.flow.metric u).inner
               (A.point j.castSucc hf hl) v v) t| ≤
                 72 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0) *
-                  ((H.event j).incoming.flow.base.metric t).inner
+                  ((H.event j).incoming.flow.metric t).inner
                     (A.point j.castSucc hf hl) v v) ∧
       ∀ x ∈ K, ∀ A : BackwardPointTrace H first i.castSucc hle x.val,
         ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.castSucc ≤ i.castSucc,
@@ -179,7 +179,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     have hd := abs_metric_deriv_le_riemannNorm j ⟨htlo, ht.2⟩
       (A.point j.castSucc hf hl) v
     apply hd.trans
-    have hv := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
+    have hv := CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg ((H.event j).incoming.flow.metric t)
       (A.point j.castSucc hf hl) v
     nlinarith only [hrm, hv]
   · intro x hx A j hf hl y hy t ht htime
@@ -236,24 +236,23 @@ theorem isCompact_intrinsic_closedBall_backwardSurvivorFootprint
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
     (p : (H.event i).incoming.terminalRegularOpen) (hp : p ∈ interior K)
     {c : ℝ} (hcs : c ≤ H.time i.succ)
-    (S : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorFootprintInterior first i hle K)
-      (RealTimeInterval.closed c (H.time i.succ) hcs))
-    (hS : IsSolutionOn S)
-    (hterminal : S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+    (S : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K))
+    (hS : IsSolutionOn S (RealTimeInterval.closed c (H.time i.succ) hcs))
+    (hterminal : S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
       (H.backwardSurvivorFootprintMap first i hle K)
       (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))
     {C t : ℝ}
     (hRm : ∀ u ∈ Icc c (H.time i.succ),
       ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
-        normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ C)
+        normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ C)
     (ht : t ∈ Icc c (H.time i.succ)) {r R : ℝ≥0}
     (hcompact : IsCompact {x | riemannianEDistOf (H.event i).terminal.metric p x ≤ R})
     (hball : {x | riemannianEDistOf (H.event i).terminal.metric p x ≤ R} ⊆ interior K)
     (hfit : ENNReal.ofReal (Real.exp (9 * Real.sqrt C * |t - H.time i.succ|)) *
       (r : ℝ≥0∞) ≤ R) :
     IsCompact {x : H.backwardSurvivorFootprintInterior first i hle K |
-      riemannianEDistOf (S.base.metric t)
+      riemannianEDistOf (S.metric t)
         (H.backwardSurvivorFootprintPoint first i hle K htrace p hp) x ≤ r} := by
   apply isCompact_intrinsic_closedBall_of_localPullMetric_terminal
     (H.event i).terminal.metric (H.backwardSurvivorFootprintMap first i hle K)
@@ -270,17 +269,16 @@ theorem riemannianEDistOf_exp_bounds_backwardSurvivorFootprint
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
     (p : (H.event i).incoming.terminalRegularOpen) (hp : p ∈ interior K)
     {c : ℝ} (hcs : c ≤ H.time i.succ)
-    (S : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorFootprintInterior first i hle K)
-      (RealTimeInterval.closed c (H.time i.succ) hcs))
-    (hS : IsSolutionOn S)
-    (hterminal : S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+    (S : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K))
+    (hS : IsSolutionOn S (RealTimeInterval.closed c (H.time i.succ) hcs))
+    (hterminal : S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
       (H.backwardSurvivorFootprintMap first i hle K)
       (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))
     {C t : ℝ}
     (hRm : ∀ u ∈ Icc c (H.time i.succ),
       ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
-        normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ C)
+        normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ C)
     (ht : t ∈ Icc c (H.time i.succ)) {R : ℝ≥0} (hR : 0 < R)
     (hball : {x | riemannianEDistOf (H.event i).terminal.metric p x < R} ⊆ interior K)
     (x : H.backwardSurvivorFootprintInterior first i hle K)
@@ -289,9 +287,9 @@ theorem riemannianEDistOf_exp_bounds_backwardSurvivorFootprint
     ENNReal.ofReal (Real.exp (-(9 * Real.sqrt C * |t - H.time i.succ|))) *
         riemannianEDistOf (H.event i).terminal.metric p
           (H.backwardSurvivorFootprintMap first i hle K x) ≤
-      riemannianEDistOf (S.base.metric t)
+      riemannianEDistOf (S.metric t)
         (H.backwardSurvivorFootprintPoint first i hle K htrace p hp) x ∧
-    riemannianEDistOf (S.base.metric t)
+    riemannianEDistOf (S.metric t)
         (H.backwardSurvivorFootprintPoint first i hle K htrace p hp) x ≤
       ENNReal.ofReal (Real.exp (9 * Real.sqrt C * |t - H.time i.succ|)) *
         riemannianEDistOf (H.event i).terminal.metric p
@@ -375,9 +373,8 @@ theorem NormalizedNeck.exists_historical_footprint_isSolutionOn_curvature_bound
         G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorFootprintMap first i hle K)
           (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-        IsSolutionOn ({ base := { metric := G } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-            (RealTimeInterval.closed c (H.time i.succ) hcs)) ∧
+        IsSolutionOn ({ metric := G } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs) ∧
         ∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
           normSq0S (G t) x 4 (metricRm04At (G t) x) ≤
             (4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0)) ^ 2 := by
@@ -428,9 +425,8 @@ theorem NormalizedNeck.exists_historical_footprint_distance_bounds
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed c (H.time i.succ) hcs)) ∧
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs) ∧
       (∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       (∀ t ∈ Icc c (H.time i.succ), ∀ r : ℝ≥0,
@@ -460,8 +456,7 @@ theorem NormalizedNeck.exists_historical_footprint_distance_bounds
     apply hballsub
     simp only [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self, zero_le]
   let p := H.backwardSurvivorFootprintPoint first i hle K htrace N.center hp
-  let S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-      (RealTimeInterval.closed c (H.time i.succ) hcs) := { base := { metric := G } }
+  let S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) := { metric := G }
   let R : ℝ≥0 := ⟨2*a / Real.sqrt N.scale, by
     have := Real.sqrt_pos.mpr N.scale_pos
     positivity⟩
@@ -528,9 +523,8 @@ theorem NormalizedNeck.exists_historical_footprint_curvature_derivative_bounds
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed c (H.time i.succ) hcs.le)) ∧
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (RealTimeInterval.closed c (H.time i.succ) hcs.le) ∧
       (∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       IsCompact (riemannianClosedBallOf (G (H.time i.succ)) p
@@ -567,8 +561,7 @@ theorem NormalizedNeck.exists_historical_footprint_curvature_derivative_bounds
     simp only [sub_self, abs_zero, mul_zero, Real.exp_zero, _root_.ENNReal.ofReal_one, one_mul]
     exact le_rfl
   refine ⟨p,G,hp,hslabs,hlast,hterminal,hsol,hRm,hcpt,?_⟩
-  let S : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-      (RealTimeInterval.closed c (H.time i.succ) hcs.le) := { base := { metric := G } }
+  let S : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K) := { metric := G }
   have hshi := shi_curvDerivNorm_on_terminal_ball S hsol hcs hB hR
     Subset.rfl Subset.rfl p hcpt (fun t ht x _ => hRm t ht x)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]

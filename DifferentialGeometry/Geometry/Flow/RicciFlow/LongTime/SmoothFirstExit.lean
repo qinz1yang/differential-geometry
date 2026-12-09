@@ -29,16 +29,16 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (γ : ℝ → P.Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Icc (0 : ℝ) 1))
-    (hlen : metricPathELength (S.base.metric b) γ 0 1 ≤ ENNReal.ofReal ℓ)
+    (hlen : metricPathELength (S.metric b) γ 0 1 ≤ ENNReal.ofReal ℓ)
     (hroom : Real.exp (9 * K * (b - a)) * ℓ < R)
-    (hRm : ∀ t ∈ Icc a b, ∀ x ∈ riemannianBallOf (S.base.metric t) (γ 0) R,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) :
+    (hRm : ∀ t ∈ Icc a b, ∀ x ∈ riemannianBallOf (S.metric t) (γ 0) R,
+      Real.sqrt (normSq0S (S.metric t) x 4 (S.rm04 t x)) ≤ K) :
     ∀ t ∈ Icc a b, ∀ s ∈ Icc (0 : ℝ) 1,
-      γ s ∈ riemannianBallOf (S.base.metric t) (γ 0) R := by
+      γ s ∈ riemannianBallOf (S.metric t) (γ 0) R := by
   let B := Real.exp (9 * K * (b - a))
   have hB : 0 < B := Real.exp_pos _
   have hB1 : 1 ≤ B := Real.one_le_exp (mul_nonneg (by positivity) (sub_nonneg.mpr hab))
@@ -46,21 +46,21 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
   have hR : 0 < R := hℓ.trans_lt hℓR
   obtain ⟨C, _, hC⟩ := exists_curvature_bound_on_carrier_interval_of_isSolutionOn S hS hcarrier
   have hric : ∀ t ∈ Icc a b, ∀ x : P.Carrier, ∀ v : TangentSpace ThreeModel x,
-      |ricciTensor (S.base.metric t) x v v| ≤
-        ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C) * (S.base.metric t).inner x v v := by
+      |ricciTensor (S.metric t) x v v| ≤
+        ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C) * (S.metric t).inner x v v := by
     intro t ht x v
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hC t ht x)
   have hdist := edistCont_Icc S hS hcarrier hregular hric (γ 0)
   let J := Icc (0 : ℝ) 1
   let : CompactSpace J := isCompact_iff_compactSpace.mp isCompact_Icc
-  let f : ℝ × J → ℝ≥0∞ := fun q => riemannianEDistOf (S.base.metric q.1) (γ 0) (γ q.2)
+  let f : ℝ × J → ℝ≥0∞ := fun q => riemannianEDistOf (S.metric q.1) (γ 0) (γ q.2)
   have hfc : ContinuousOn f (Icc a b ×ˢ (univ : Set J)) := by
     have hγc : Continuous (fun s : J => γ s) := hγ.continuousOn.domRestrict
     exact hdist.comp (continuous_fst.prodMk (hγc.comp continuous_snd)).continuousOn
       (fun q hq => ⟨hq.1, mem_univ _⟩)
   have hfinal : ∀ s : J, f (b, s) < ENNReal.ofReal R := by
     intro s
-    have hp := edistOf_le_metricPathELength (S.base.metric b) s.property.1
+    have hp := edistOf_le_metricPathELength (S.metric b) s.property.1
       (hγ.mono (Icc_subset_Icc le_rfl s.property.2))
     exact (hp.trans ((metricPathELength_mono _ γ le_rfl s.property.2).trans hlen)).trans_lt
       ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hℓR)
@@ -71,11 +71,11 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
     ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom) hfinal
   intro v hv hstay s
   have hquad : ∀ z ∈ Ioo (0 : ℝ) 1, ∀ V : TangentSpace ThreeModel (γ z),
-      (S.base.metric v).inner (γ z) V V ≤ B ^ 2 * (S.base.metric b).inner (γ z) V V := by
+      (S.metric v).inner (γ z) V V ≤ B ^ 2 * (S.metric b).inner (γ z) V V := by
     intro z hz V
     have hzJ : z ∈ J := ⟨hz.1.le, hz.2.le⟩
     have hcurv : ∀ w ∈ Icc v b,
-        normSq0S (S.base.metric w) (γ z) 4 (S.base.rm04 w (γ z)) ≤ K ^ 2 := by
+        normSq0S (S.metric w) (γ z) 4 (S.rm04 w (γ z)) ≤ K ^ 2 := by
       intro w hw
       exact (Real.sqrt_le_iff.mp (hRm w ⟨hv.1.trans hw.1, hw.2⟩ (γ z)
         (hstay w hw ⟨z, hzJ⟩))).2
@@ -93,8 +93,8 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
       nlinarith [mul_nonneg hK (sub_nonneg.mpr hv.1)]
     exact hm.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
   have hlength := DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)
-    (S.base.metric v) (S.base.metric b) γ hB.le hquad
-  have hp := edistOf_le_metricPathELength (S.base.metric v) s.property.1
+    (S.metric v) (S.metric b) γ hB.le hquad
+  have hp := edistOf_le_metricPathELength (S.metric v) s.property.1
     (hγ.mono (Icc_subset_Icc le_rfl s.property.2))
   have hb := hp.trans ((metricPathELength_mono _ γ le_rfl s.property.2).trans
     (hlength.trans (mul_le_mul' le_rfl hlen)))

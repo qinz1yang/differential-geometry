@@ -23,14 +23,14 @@ universe u
 theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     {B d : ℝ} (hd : d < s)
-    (hb : ∀ v ∈ Ioo d s, normSq0S (G.flow.base.metric v) (x : P.Carrier) 4
-        (metricRm04At (G.flow.base.metric v) (x : P.Carrier)) ≤ B) :
+    (hb : ∀ v ∈ Ioo d s, normSq0S (G.flow.metric v) (x : P.Carrier) 4
+        (metricRm04At (G.flow.metric v) (x : P.Carrier)) ≤ B) :
     normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ B := by
   classical
   have hK : IsCompact ({x} : Set G.terminalRegularOpen) := isCompact_singleton
   have hex : ∀ k : ℕ, ∃ τ ∈ Ioo d s, ∀ j : ℕ, j ≤ 2 →
       CheegerGromovCompactness.metricDerivNorm j
-        ((G.flow.base.metric τ).restrictOpen G.terminalRegularOpen) L.metric L.metric x <
+        ((G.flow.metric τ).restrictOpen G.terminalRegularOpen) L.metric L.metric x <
         1 / ((k : ℝ) + 1) := by
     intro k
     have hε : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
@@ -51,7 +51,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     · exact h2 _ ⟨by linarith, by linarith⟩ x rfl
   choose τ hτ hτb using hex
   have hconv : CheegerGromovCompactness.MetricCPConvergenceOn ({x} : Set G.terminalRegularOpen) 2
-      (fun k => (G.flow.base.metric (τ k)).restrictOpen G.terminalRegularOpen)
+      (fun k => (G.flow.metric (τ k)).restrictOpen G.terminalRegularOpen)
       L.metric L.metric := by
     intro ε hε
     obtain ⟨k0, hk0⟩ := exists_nat_one_div_lt hε

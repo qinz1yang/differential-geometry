@@ -63,10 +63,10 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
       (∀ t ∈ Icc t₀ (t₀ + η), ∀ x : (H.stage (Fin.last H.eventCount)).Carrier,
         G.flow.scalar t x * η ≤ ζ ∧ |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ ζ' ∧
         ∀ v : TangentSpace ThreeModel x,
-          (G.flow.base.metric t).inner x v v ≤
-            Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-          (G.flow.base.metric t₀).inner x v v ≤
-            Real.exp 1 * (G.flow.base.metric t).inner x v v) ∧
+          (G.flow.metric t).inner x v v ≤
+            Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+          (G.flow.metric t₀).inner x v v ≤
+            Real.exp 1 * (G.flow.metric t).inner x v v) ∧
       (∃ S : ℝ, 0 < S ∧ (∀ i b, ((records i).static b).neck.scale ≤ S) ∧ S * η ≤ ς) ∧
       ∃ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
         H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ t < s ∧
@@ -130,7 +130,7 @@ private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
 private theorem metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -145,7 +145,7 @@ private theorem metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       (H.extendAtTime hend G hG hat hts) hat.le
   have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      (H.extendAtTime hend G hG hat hts) = G.flow.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
   revert ŷ
@@ -163,7 +163,7 @@ private theorem metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
 private theorem slab_metric_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (Gs : ((H.extendAt hend G hG hat hts).toHistory.stage
@@ -176,7 +176,7 @@ private theorem slab_metric_of_extendAt (H : RetainedCoreHistory.{u})
     ∀ τ ∈ Icc ((H.extendAt hend G hG hat hts).toHistory.time
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts))) (H.extendAtTime hend G hG hat hts : ℝ),
-      Gs.flow.base.metric τ = (H.extendAt hend G hG hat hts).toHistory.stageMetric
+      Gs.flow.metric τ = (H.extendAt hend G hG hat hts).toHistory.stageMetric
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) τ := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
@@ -197,7 +197,7 @@ private theorem slab_metric_of_extendAt (H : RetainedCoreHistory.{u})
 private theorem strong_clause_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -218,7 +218,7 @@ private theorem strong_clause_of_extendAt (H : RetainedCoreHistory.{u})
       (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeck
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε₁ ŷ (H.extendAtTime hend G hG hat hts)) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
       W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
         H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
@@ -226,7 +226,7 @@ private theorem strong_clause_of_extendAt (H : RetainedCoreHistory.{u})
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       (H.extendAtTime hend G hG hat hts) hat.le
   have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      (H.extendAtTime hend G hG hat hts) = G.flow.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
   revert W hW hneck Gs hGs ŷ
@@ -308,16 +308,16 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan n / 4 ∧
           ∀ v : TangentSpace ThreeModel x,
-            (G.flow.base.metric t').inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-            (G.flow.base.metric t₀).inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t').inner x v v) ∧
+            (G.flow.metric t').inner x v v ≤
+              Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+            (G.flow.metric t₀).inner x v v ≤
+              Real.exp 1 * (G.flow.metric t').inner x v v) ∧
         ∀ i b, ((records i).static b).neck.scale * η ≤ 1 / ((n : ℝ) + 2)) ∧
       (H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ qcan n < G.flow.scalar t y ∧
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
         W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
           H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t) := by
     intro n
@@ -341,7 +341,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
               ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeck j.castSucc (H.toHistory.event j).incoming ε₁ y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
@@ -379,7 +379,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
               W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)

@@ -86,7 +86,7 @@ theorem pointedFlowRmNormLeScalar_of_nonnegativeCurvatureOperator
     (h : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t) :
     PointedFlowRmNormLeScalar (I := I) F ((Module.finrank ℝ E : ℝ) ^ 2) := by
   intro t ht x
-  have hoperator : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+  have hoperator : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -94,9 +94,9 @@ theorem pointedFlowRmNormLeScalar_of_nonnegativeCurvatureOperator
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using hquad
   have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
-    (F.S.base.metric t) x hoperator
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
-    metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound
+    (F.S.metric t) x hoperator
+  simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
+    metricRm04_apply, SolutionFamily.scalar, SolutionFamily.scalar] using hbound
 
 theorem uniformRmNormSqBound_of_uniformScalarBound_and_curvatureOperatorNonnegative
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}

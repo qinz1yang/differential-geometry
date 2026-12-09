@@ -57,18 +57,18 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore (2 * Ctime) (2 * qcan) t →
     ∀ y : (H.stage k).Carrier, H.CapWindowPoint records k y t Dcap θcap →
       qcan < Gk.flow.scalar t y →
       (τmin ≤ Gk.flow.scalar t y * (t - H.time k) →
-        ∃ W : CanonicalWitness Gk.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+        ∃ W : CanonicalWitness Gk.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ Gk.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤ Ctime * Gk.flow.scalar t y ^ 2 ∧
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
-            Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by
+            Real.sqrt ((Gk.flow.metric t).inner y v v) := by
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨Cε, δ0, hCε, hδ0, hδ01, hpipe⟩ :=
     OrientedThreeStage.IncomingSlab.exists_canonicalWitness_of_orientedWitness.{u} hε hε'
@@ -153,14 +153,14 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
     (by rw [htT]; exact hkt.le)
   rw [htT] at hST
   have hRS : S.scalar T z = q⁻¹ * Gk.flow.scalar t y := by
-    change metricScalarAt (S.base.metric T) z = _
+    change metricScalarAt (S.metric T) z = _
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hyz]
     rfl
   have hRpos : 0 < Gk.flow.scalar t y := hqcan.trans hR
   have hTRS : T * S.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
     rw [hRS, hTdef, mul_mul_mul_comm, mul_inv_cancel₀ hq.ne', one_mul, mul_comm]
   have hwit' : τQ ≤ T * S.scalar T z →
-      ∀ o, OrientedWitness S o δ standardModelKappa z T := by
+      ∀ o, OrientedWitness S (RealTimeInterval.closed 0 T hT0) o δ standardModelKappa z T := by
     intro hτ o
     exact hwit Q T hT0 (hTθ.trans hθΘ) S hS3 (fun τ hτ' => (hclose τ hτ').1) o z
       (by rw [hzx]; linarith only [hxD]) hτ
@@ -170,7 +170,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y v| ≤
           Cgrad * Gk.flow.scalar t y * Real.sqrt (Gk.flow.scalar t y) *
-            Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by
+            Real.sqrt ((Gk.flow.metric t).inner y v v) := by
     by_cases hyng : t - H.time j.succ ≤ Θ₃ * q⁻¹
     · obtain ⟨-, hd, hg⟩ := hyc H p₀ δbound ρbound records hrec (hδb.trans (min_le_right _ _))
         ((le_max_right _ _).trans hrad) ((le_max_right _ _).trans hord)
@@ -187,7 +187,7 @@ theorem exists_capWindowPoint_bounds (P₀ : OrientedThreeStage.{u}) (g₀ : P�
         have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
         rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
       have hT1 : T < 1 := by linarith only [hTθ, hθcap]
-      have hlow := (hlower Q (standardCapWindow DW) (S.base.metric T) T
+      have hlow := (hlower Q (standardCapWindow DW) (S.metric T) T
         ⟨hT0, hTθ.trans hθΘ⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
       rw [metricScalarAt_restrictOpen] at hlow
       have hτ := le_mul_of_half_standard_scalar_lower hτQ.le hc₀ hT1
@@ -236,7 +236,7 @@ theorem exists_capWindow_canonicalBoundsOn (P₀ : OrientedThreeStage.{u}) (g₀
     ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k →
     ∀ t₀ η : ℝ, Gk.DerivativeBoundBefore (2 * Ctime) (2 * qcan) (t₀ + η) →
       Gk.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
@@ -334,7 +334,7 @@ theorem capWindowContinuation_of_slab_start_bounds (P₀ : OrientedThreeStage.{u
       ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        Gk.flow.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k →
         (∀ y : (H.stage k).Carrier, ContinuousWithinAt (fun z : ℝ × (H.stage k).Carrier =>
           derivWithin (fun v => Gk.flow.scalar v z.2) (Ici z.1) z.1)

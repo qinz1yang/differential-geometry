@@ -97,42 +97,42 @@ local instance backwardSliceShrinkerAncientSemilocallySimplyConnected :
 omit [I.Boundaryless] in
 private theorem rmNormSq_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
     (hdim : Module.finrank ℝ E = 3) (t : ℝ) (x : F.M)
-    (hzero : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+    (hzero : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric t) x⟩) = 0) :
+          (I := I) (F.S.metric t) x⟩) = 0) :
     F.rmNormSq (I := I) t x = 0 := by
-  have hbot : curvatureOperatorImageAt (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+  have hbot : curvatureOperatorImageAt (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric t) x⟩ = ⊥ :=
+          (I := I) (F.S.metric t) x⟩ = ⊥ :=
     Submodule.finrank_eq_zero.mp hzero
-  have hop : curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+  have hop : curvatureOperatorEndomorphismAt (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric t) x⟩ = 0 := by
+          (I := I) (F.S.metric t) x⟩ = 0 := by
     refine ContinuousLinearMap.ext fun a => ?_
-    have ha : curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric t) x
-        ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+    have ha : curvatureOperatorEndomorphismAt (I := I) (F.S.metric t) x
+        ⟨metricRm04At (I := I) (F.S.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (F.S.base.metric t) x⟩ a ∈
-        (curvatureOperatorEndomorphismAt (I := I) (F.S.base.metric t) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+            (I := I) (F.S.metric t) x⟩ a ∈
+        (curvatureOperatorEndomorphismAt (I := I) (F.S.metric t) x
+          ⟨metricRm04At (I := I) (F.S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t) x⟩).range := ⟨a, rfl⟩
+              (I := I) (F.S.metric t) x⟩).range := ⟨a, rfl⟩
     rw [← curvatureOperatorImageAt_eq_range] at ha
     rw [hbot] at ha
     simpa using ha
-  have hrm : metricRm04At (I := I) (F.S.base.metric t) x = 0 :=
+  have hrm : metricRm04At (I := I) (F.S.metric t) x = 0 :=
     DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero
-      (I := I) (F.S.base.metric t) x hdim hop
-  have hrm' : F.S.base.rm04 t x = 0 := by
-    have h1 : F.S.base.rm04 t x =
-        metricRm04 (I := I) (M := F.M) (F.S.base.metric t) x := rfl
+      (I := I) (F.S.metric t) x hdim hop
+  have hrm' : F.S.rm04 t x = 0 := by
+    have h1 : F.S.rm04 t x =
+        metricRm04 (I := I) (M := F.M) (F.S.metric t) x := rfl
     rw [h1, metricRm04_apply, hrm]
   rw [show F.rmNormSq (I := I) t x = Tensor0SBundle.normSq0S (I := I)
-      (F.S.base.metric t) x 4 (F.S.base.rm04 t x) from by
-    simp only [PointedFlowData.rmNormSq, SolutionOn.family_metric]]
+      (F.S.metric t) x 4 (F.S.rm04 t x) from by
+    simp only [PointedFlowData.rmNormSq]]
   rw [hrm']
   simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
     Tensor0SBundle.MetricFiberData.inner, map_zero]
@@ -149,26 +149,26 @@ theorem nullPlane_scalar_pos_and_rank_one_at_negative_time
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (t₀ : ℝ) (ht₀ : t₀ < 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
-    0 < metricScalarAt (I := I) (F.S.base.metric t₀) x₀ ∧
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+    0 < metricScalarAt (I := I) (F.S.metric t₀) x₀ ∧
       ∀ x : F.M, Module.finrank ℝ
-        (curvatureOperatorImageAt (I := I) (F.S.base.metric t₀) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t₀) x,
+        (curvatureOperatorImageAt (I := I) (F.S.metric t₀) x
+          ⟨metricRm04At (I := I) (F.S.metric t₀) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t₀) x⟩) = 1 := by
+              (I := I) (F.S.metric t₀) x⟩) = 1 := by
   let _ : ConnectedSpace F.M := hconnected
   rcases nullPlane_slice_dichotomy_at_t₀ F hconnected hdim hcurvature t₀ ht₀ x₀ v₀ w₀
     hplane hnull with ⟨_, hendo⟩ | hpositive
   · exfalso
     have hflat : ∀ x : F.M, F.rmNormSq (I := I) t₀ x = 0 := by
       intro x
-      have hbot : curvatureOperatorImageAt (I := I) (F.S.base.metric t₀) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t₀) x,
+      have hbot : curvatureOperatorImageAt (I := I) (F.S.metric t₀) x
+          ⟨metricRm04At (I := I) (F.S.metric t₀) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t₀) x⟩ = ⊥ := by
+              (I := I) (F.S.metric t₀) x⟩ = ⊥ := by
         rw [curvatureOperatorImageAt_eq_range, hendo x]
         simp
       exact rmNormSq_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero F hdim t₀ x
@@ -190,9 +190,9 @@ theorem nullPlane_scalar_pos_and_rank_one_at_negative_time
         simp only [ancientTimeInterval_regular, Set.mem_Iio]
         exact lt_of_le_of_lt hr.2 ht₀
       have hcone : ∀ r ∈ Set.Icc t₁ t₀, ∀ x : F.M,
-          (⟨metricRm04At (I := I) (F.S.base.metric r) x,
+          (⟨metricRm04At (I := I) (F.S.metric r) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric r) x⟩ :
+              (I := I) (F.S.metric r) x⟩ :
             algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
         fun r hr => nullPlane_curvatureOperatorImageAt_finrank_cone_membership F hcurvature r
@@ -200,14 +200,14 @@ theorem nullPlane_scalar_pos_and_rank_one_at_negative_time
       have hrank := curvatureOperatorImageAt_finrank_le_at_later_time (S := F.S)
         F.isSolution hdim hlt hreg hcone x₁ x₀
       have hzero : Module.finrank ℝ (curvatureOperatorImageAt (I := I)
-          (F.S.base.metric t₁) x₁
-          ⟨metricRm04At (I := I) (F.S.base.metric t₁) x₁,
+          (F.S.metric t₁) x₁
+          ⟨metricRm04At (I := I) (F.S.metric t₁) x₁,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t₁) x₁⟩) = 0 := by
-        have hbot : curvatureOperatorImageAt (I := I) (F.S.base.metric t₀) x₀
-            ⟨metricRm04At (I := I) (F.S.base.metric t₀) x₀,
+              (I := I) (F.S.metric t₁) x₁⟩) = 0 := by
+        have hbot : curvatureOperatorImageAt (I := I) (F.S.metric t₀) x₀
+            ⟨metricRm04At (I := I) (F.S.metric t₀) x₀,
               metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (F.S.base.metric t₀) x₀⟩ = ⊥ := by
+                (I := I) (F.S.metric t₀) x₀⟩ = ⊥ := by
           rw [curvatureOperatorImageAt_eq_range, hendo x₀]
           simp
         exact Nat.le_zero.mp (hrank.trans_eq (Submodule.finrank_eq_zero.mpr hbot))

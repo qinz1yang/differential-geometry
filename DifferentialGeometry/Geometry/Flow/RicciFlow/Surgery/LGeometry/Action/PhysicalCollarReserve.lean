@@ -177,16 +177,16 @@ theorem exists_physical_collar_reserve_of_attained_action
     let jl : J := ⟨last, hle, le_rfl⟩;
     let N := last.val - first.val;
     ∃ (DT : RealTimeInterval)
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (b lowT highT : ℝ) (alphaT : ℝ → (H.stage first).Carrier),
-      IsSolutionOn ST ∧
-      (∀ t, ST.base.metric t = H.stageMetric first t) ∧
+      IsSolutionOn ST DT ∧
+      (∀ t, ST.metric t = H.stageMetric first t) ∧
       0 < b ∧ b < v ∧
       (H.regularizedStageStart T 0 first + H.regularizedStageEnd T v first) / 2 < b ∧
       lowT < b ∧ v < highT ∧
       (∀ r ∈ Ioo lowT highT, T - r ^ 2 ∈ DT.regular) ∧
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ alphaT ∧
-      IsLRegularizedGeodesicOn ST T alphaT (Icc b v) ∧
+      IsLRegularizedGeodesicOn ST DT T alphaT (Icc b v) ∧
       EqOn alphaT (gamma jf) (Icc b v) ∧
       alphaT =ᶠ[𝓝 b] gamma jf ∧
       alphaT v = gamma jf v ∧
@@ -199,8 +199,7 @@ theorem exists_physical_collar_reserve_of_attained_action
         (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
         (FC : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
           (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-        (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i)
-          (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le))
+        (SS : (i : E) → SolutionFamily (I := ThreeModel) (M := W i))
         (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞
           (fun z : W i => z.val.val))
         (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞
@@ -210,15 +209,15 @@ theorem exists_physical_collar_reserve_of_attained_action
           0 < Real.sqrt (T - H.time i.val.succ) ∧
           Real.sqrt (T - H.time i.val.succ) < v ∧
           H.time i.val.castSucc < C i ∧ D i < H.stageEndTime i.val.succ ∧
-          (FC i).source = W i ∧ IsSolutionOn (SS i) ∧
+          (FC i).source = W i ∧ IsSolutionOn (SS i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) ∧
           (∀ z : W i, (H.event i.val).RegularCrossing z.val.val (FC i z.val)) ∧
-          (∀ t ∈ Ico (C i) (H.time i.val.succ), (SS i).base.metric t =
+          (∀ t ∈ Ico (C i) (H.time i.val.succ), (SS i).metric t =
             localPullMetric (H.stageMetric i.val.castSucc t)
               (fun z : W i => z.val.val) (hold i)) ∧
-          (∀ t ∈ Icc (H.time i.val.succ) (D i), (SS i).base.metric t =
+          (∀ t ∈ Icc (H.time i.val.succ) (D i), (SS i).metric t =
             localPullMetric (H.stageMetric i.val.succ t)
               (fun z : W i => FC i z.val) (hnew i)) ∧
-          (SS i).base.metric (H.time i.val.succ) =
+          (SS i).metric (H.time i.val.succ) =
             (H.event i.val).terminal.metric.restrictOpen (W i) ∧
           0 < c0 i ∧ c0 i < Real.sqrt (T - H.time i.val.succ) ∧
           Real.sqrt (T - H.time i.val.succ) < d0 i ∧ d0 i < v ∧
@@ -227,7 +226,7 @@ theorem exists_physical_collar_reserve_of_attained_action
           (∀ r ∈ Icc (c0 i) (d0 i), T - r ^ 2 ∈ Ioo (C i) (D i)) ∧
           Manifold.absolutelyContinuousOnInterval ThreeModel (eta i) (c0 i) (d0 i) ∧
           ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (eta i) (Icc (c0 i) (d0 i)) ∧
-          IsLRegularizedGeodesicOn (SS i) T (eta i) (Ioo (c0 i) (d0 i)) ∧
+          IsLRegularizedGeodesicOn (SS i) (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i)) ∧
           EqOn ((fun z : W i => FC i z.val) ∘ eta i) (gamma (jn i))
             (Icc (c0 i) (Real.sqrt (T - H.time i.val.succ))) ∧
           EqOn ((fun z : W i => z.val.val) ∘ eta i) (gamma (jo i))

@@ -36,19 +36,19 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
       ∀ g₀ : SmoothRiemannianMetric I M,
       (∀ k : ℕ, ∀ x : M,
         Real.sqrt (normSq0S g₀ x (4 + k) (iterCov g₀ 4 (metricRm04 g₀) k x)) ≤ A k) →
-      ∃ S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 τ hτ.le),
-        IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
-        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.base.metric t)) ∧
+      ∃ S : SolutionFamily (I := I) (M := M),
+        IsSolutionOn S (RealTimeInterval.closed 0 τ hτ.le) ∧ S.metric 0 = g₀ ∧
+        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.metric t)) ∧
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
             (Icc 0 τ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         (∀ t ∈ Icc 0 τ, ∀ (x : M) (v w : TangentSpace I x),
-          HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
-            (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t) ∧
+          HasDerivWithinAt (fun r => (S.metric r).inner x v w)
+            (-2 * ricciTensor (S.metric t) x v w) (Ici 0) t) ∧
         ∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : M,
-          Real.sqrt (normSq0S (S.base.metric t) x (4 + a)
-            (iteratedCovariantTimeDerivWithin S.base.metric
+          Real.sqrt (normSq0S (S.metric t) x (4 + a)
+            (iteratedCovariantTimeDerivWithin S.metric
               (fun r => nablaKRm04Field S r a x) (Icc 0 τ) b t)) ≤ B N := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let τ := compactCurvatureControlTime 3 (A 0)
@@ -61,21 +61,21 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
   obtain ⟨T, hT, ⟨P⟩⟩ := exists_compact_flow_beyond_control_time g₀ hdim (A 0) hi
   have hτT : τ < T := by simpa only [hdim] using hT
   let D := RealTimeInterval.closed 0 τ hτ.le
-  let S := P.S.timeRestrict D
+  let S := P.S
   have hsub : Icc 0 τ ⊆ Ico 0 T := fun t ht => ⟨ht.1, ht.2.trans_lt hτT⟩
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict P.isSolution hsub
+  have hS : IsSolutionOn S (RealTimeInterval.closed 0 τ hτ.le) := isSolutionOn_timeRestrict P.isSolution hsub
     (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
-  have hstart : S.base.metric 0 = g₀ := P.start
+  have hstart : S.metric 0 = g₀ := P.start
   have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 τ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)
   have hcurv : ∀ t ∈ Icc 0 τ, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ K := by
-    have hinitial (x : M) : Real.sqrt (normSq0S (P.S.base.metric 0) x 4
-        (metricRm04 (P.S.base.metric 0) x)) ≤ A 0 := by
-      have he : P.S.base.metric 0 = g₀ := P.start
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K := by
+    have hinitial (x : M) : Real.sqrt (normSq0S (P.S.metric 0) x 4
+        (metricRm04 (P.S.metric 0) x)) ≤ A 0 := by
+      have he : P.S.metric 0 = g₀ := P.start
       rw [he]
       exact hi x
     exact curvature_bound_from_initial_compact τ hτ.le (A 0) (by simp only [τ, hdim, le_refl]) _ P.S P.isSolution hsub
@@ -89,8 +89,8 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
         Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 y) ≤ A j := by
       unfold nablaKRm04NormSqIntrinsic
       rw [nablaKRm_eq_iterCov]
-      change Real.sqrt (normSq0S (S.base.metric 0) y (4 + j)
-        (iterCov (S.base.metric 0) 4 (metricRm04 (S.base.metric 0)) j y)) ≤ A j
+      change Real.sqrt (normSq0S (S.metric 0) y (4 + j)
+        (iterCov (S.metric 0) 4 (metricRm04 (S.metric 0)) j y)) ≤ A j
       rw [hstart]
       exact hA j y
     have hdense : D.carrier ⊆ closure D.regular := by
@@ -391,11 +391,11 @@ theorem exists_uniform_compact_truncation_curvature_bounds
     (fun _ hx v w => metricTruncation_inner_end g R hRtwo hx v w) hcurv
 
 private theorem ricci_bound_of_mixed_zero
-    (τ : ℝ) (hτ : 0 < τ)
-    (Z : SolutionOn (I := 𝓡 3) (M := CapReferenceRestart.S3) (RealTimeInterval.closed 0 τ hτ.le))
+    (τ : ℝ)
+    (Z : SolutionFamily (I := 𝓡 3) (M := CapReferenceRestart.S3))
     (B : ℝ)
     (hRm : ∀ t ∈ Icc 0 τ, ∀ y : CapReferenceRestart.S3,
-      Real.sqrt (normSq0S (Z.base.metric t) y 4 (nablaKRm04Field Z t 0 y)) ≤ B) :
+      Real.sqrt (normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y)) ≤ B) :
     ∀ t ∈ Icc 0 τ, ∀ y : CapReferenceRestart.S3, ricciNorm Z t y ≤ 81 * B ^ 2 := by
   intro t ht y
   have hRsq := (Real.sqrt_le_iff.mp (hRm t ht y)).2
@@ -403,7 +403,7 @@ private theorem ricci_bound_of_mixed_zero
   norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
     Nat.reduceAdd, pow_succ, pow_zero] at hh
   change ricciNorm Z t y ≤ 81 *
-    normSq0S (Z.base.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
+    normSq0S (Z.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
   nlinarith only [hRsq, hh]
 
 theorem exists_uniform_complete_cap_reference_core_restarts
@@ -417,40 +417,40 @@ theorem exists_uniform_complete_cap_reference_core_restarts
       (∀ k : ℕ, ∀ x : CapReferenceRestart.E3, metricDerivNorm k g
         Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ C k) →
       ∀ north : CapReferenceRestart.S3,
-        ∃ Z : ℕ → SolutionOn (I := 𝓡 3) (M := CapReferenceRestart.S3) (RealTimeInterval.closed 0 τ hτ.le),
-        ∃ hZ : ∀ j, IsSolutionOn (Z j),
+        ∃ Z : ℕ → SolutionFamily (I := 𝓡 3) (M := CapReferenceRestart.S3),
+        ∃ hZ : ∀ j, IsSolutionOn (Z j) (RealTimeInterval.closed 0 τ hτ.le),
           (∀ stage : ℕ,
             let R := compactCapApproximationRadius (stage + 2)
             let hR := compactCapApproximationRadius_large (stage + 2)
-            (Z stage).base.metric 0 = compactDoubleTruncationMetric north R hR g ∧
-            (∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((Z stage).base.metric t)) ∧
+            (Z stage).metric 0 = compactDoubleTruncationMetric north R hR g ∧
+            (∀ t ∈ Icc 0 τ, RiemannianMetricComplete ((Z stage).metric t)) ∧
             (∀ (x₀ : CapReferenceRestart.S3) (i j : Fin (Module.finrank ℝ CapReferenceRestart.E3)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                (fun p : ℝ × CapReferenceRestart.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((Z stage).base.metric p.1) x₀ p.2 i j)
+                (fun p : ℝ × CapReferenceRestart.S3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix ((Z stage).metric p.1) x₀ p.2 i j)
                 (Icc 0 τ ×ˢ (trivializationAt CapReferenceRestart.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
             (∀ t ∈ Icc 0 τ, ∀ (x : CapReferenceRestart.S3) (v w : TangentSpace (𝓡 3) x),
-              HasDerivWithinAt (fun r => ((Z stage).base.metric r).inner x v w)
-                (-2 * ricciTensor ((Z stage).base.metric t) x v w) (Ici 0) t) ∧
+              HasDerivWithinAt (fun r => ((Z stage).metric r).inner x v w)
+                (-2 * ricciTensor ((Z stage).metric t) x v w) (Ici 0) t) ∧
             (∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : CapReferenceRestart.S3,
-              Real.sqrt (normSq0S ((Z stage).base.metric t) x (4 + a)
-                (iteratedCovariantTimeDerivWithin (Z stage).base.metric
+              Real.sqrt (normSq0S ((Z stage).metric t) x (4 + a)
+                (iteratedCovariantTimeDerivWithin (Z stage).metric
                   (fun r => nablaKRm04Field (Z stage) r a x) (Icc 0 τ) b t)) ≤ B N) ∧
             (∀ x ∈ Metric.ball (0 : CapReferenceRestart.E3) (R + 1), ∀ v w : CapReferenceRestart.E3,
-              ((Z stage).base.metric 0).inner (compactDoubleCapMap north R x)
+              ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                 (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                 (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) =
                   (metricTruncation g R (by linarith [le_max_right transitionEnd 2])).inner x v w) ∧
             (∀ (x : CapReferenceRestart.E3), ‖x‖ ≤ R - 2 → ∀ v w : CapReferenceRestart.E3,
-              ((Z stage).base.metric 0).inner (compactDoubleCapMap north R x)
+              ((Z stage).metric 0).inner (compactDoubleCapMap north R x)
                 (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
                 (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = g.inner x v w) ∧
             (∀ t ∈ Icc 0 τ, MetricUniformEquivalentOn univ
-              ((Z stage).base.metric 0) ((Z stage).base.metric t) ΛZ) ∧
+              ((Z stage).metric 0) ((Z stage).metric t) ΛZ) ∧
             (∀ N : ℕ, ∀ t ∈ Icc 0 τ, ∀ x : CapReferenceRestart.S3,
-              metricCovDerivNorm N ((Z stage).base.metric t) ((Z stage).base.metric 0) x ≤ CZ N) ∧
+              metricCovDerivNorm N ((Z stage).metric t) ((Z stage).metric 0) x ≤ CZ N) ∧
             ∀ N : ℕ, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : CapReferenceRestart.S3,
-              metricDerivNorm N ((Z stage).base.metric s) ((Z stage).base.metric t)
-                ((Z stage).base.metric 0) x ≤ LZ N * |s - t|) ∧
+              metricDerivNorm N ((Z stage).metric s) ((Z stage).metric t)
+                ((Z stage).metric 0) x ≤ LZ N * |s - t|) ∧
           let Φ := compactCorePointedMaps g north Z hZ
           let hsrc := compactCorePointedMaps_sourceSigma g north Z hZ
           ∃ bf : BumpFamily Φ,
@@ -531,7 +531,7 @@ theorem exists_uniform_complete_cap_reference_core_restarts
       exists_complete_closed_reference_limit Φ τ hτ subset_rfl subset_rfl
         hcomplete.complete hsrc htgt ΛZ hΛZ hi hesrc hbounds
     refine ⟨bf, co, hbound, hcovTail, hinit, hc, hjlim, hglim, hplim, hllim, ?_⟩
-    have hRicSeq := fun j => ricci_bound_of_mixed_zero τ hτ (Z j) (B 0)
+    have hRicSeq := fun j => ricci_bound_of_mixed_zero τ (Z j) (B 0)
       (hm j 0 0 0 (by norm_num))
     intro t ht x
     have hlow : 0 < ΛZ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛZ)

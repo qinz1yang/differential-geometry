@@ -51,10 +51,10 @@ theorem observed_history_scalar_lower {F : DifferentialGeometry.RicciFlow.Surger
     (Hp : AnalyticSurgeryProfile F δ) (b : ℝ) (hb : 0 ≤ b) :
     let H := F.observation.observe b hb
     (∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
-      -(3 / (2 * (t + Hp.scalarShift))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x) ∧
+      -(3 / (2 * (t + Hp.scalarShift))) ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x) ∧
     (∀ hlt : H.time (Fin.last H.eventCount) < H.horizon,
       ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, ∀ x,
-      -(3 / (2 * (t + Hp.scalarShift))) ≤ metricScalarAt ((H.finalSlab hlt).flow.base.metric t) x) := by
+      -(3 / (2 * (t + Hp.scalarShift))) ≤ metricScalarAt ((H.finalSlab hlt).flow.metric t) x) := by
   intro H
   have hlow := postMetric_lower_on_observe F.observation (fun t => -(3 / (2 * (t + Hp.scalarShift))))
     (fun t ht x => by rw [← neg_div]; exact Hp.scalar_lower t ht x) b hb
@@ -76,7 +76,7 @@ theorem observed_history_scalar_lower {F : DifferentialGeometry.RicciFlow.Surger
     generalize hj : H.activeStage ⟨t, ht0, htb⟩ = j at this
     rw [hj] at hact
     subst hact
-    have e : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+    have e : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
       unfold ObservedHistory.stageMetric
       rw [Fin.lastCases_castSucc]
     have h3 := this x
@@ -129,11 +129,11 @@ theorem normalized_volume_bounded_of_eventBound {F : DifferentialGeometry.RicciF
   have hvol0 : (riemannianVolumeMeasure ThreeModel (s.history.stage 0).Carrier
       (s.history.initialMetric 0) univ).toReal = V0 := by
     rw [initial_volume_eq s.initial]
-  have hmet : s.metric = (s.history.finalSlab hlt).flow.base.metric s.time :=
+  have hmet : s.metric = (s.history.finalSlab hlt).flow.metric s.time :=
     ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
   have hvolS : sliceTotalVolume s =
       riemannianVolumeMeasure ThreeModel (s.history.stage (Fin.last s.history.eventCount)).Carrier
-        ((s.history.finalSlab hlt).flow.base.metric s.time) univ := by
+        ((s.history.finalSlab hlt).flow.metric s.time) univ := by
     unfold sliceTotalVolume
     rw [hmet]
   have hfin : sliceTotalVolume s ≠ ⊤ := by

@@ -337,7 +337,7 @@ theorem isTracedRegion_at_event_of_driver :
               4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
               (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
       ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-        ∀ z ∈ riemannianBallOf (((Kh n).event (i n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((Kh n).event (i n)).incoming.flow.metric (t n))
             (pm n)
             (A / Real.sqrt (((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n))),
           ((Kh n).event (i n)).incoming.flow.scalar (t n) z ≤

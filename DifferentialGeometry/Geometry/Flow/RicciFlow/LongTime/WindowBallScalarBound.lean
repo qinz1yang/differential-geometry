@@ -89,15 +89,15 @@ theorem scalar_le_eight_mul_on_window_ball
       |derivWithin (fun z => G.flow.scalar z x) (Iic w) w| ≤
         Ctime * G.flow.scalar w x ^ 2)
     (hgrad : ∀ w ∈ Ioo v t,
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric w) x (2 * ℓ), q < G.flow.scalar w z →
+      ∀ z ∈ riemannianBallOf (G.flow.metric w) x (2 * ℓ), q < G.flow.scalar w z →
       ∀ ξ : TangentSpace ThreeModel z,
         |scalarDifferential G.flow w z ξ| ≤
           Cgrad * G.flow.scalar w z * Real.sqrt (G.flow.scalar w z) *
-            Real.sqrt ((G.flow.base.metric w).inner z ξ ξ))
+            Real.sqrt ((G.flow.metric w).inner z ξ ξ))
     (hM : 0 < M) (hqM : q ≤ M) (hscalar : G.flow.scalar t x ≤ M)
     (htime : Ctime * M * (t - v) ≤ 1 / 2) (hℓ : 0 < ℓ)
     (hspace : (Cgrad : ℝ) * ℓ * Real.sqrt (2 * M) ≤ 1 / 4) :
-    ∀ w ∈ Ioo v t, ∀ z ∈ riemannianClosedBallOf (G.flow.base.metric w) x ℓ,
+    ∀ w ∈ Ioo v t, ∀ z ∈ riemannianClosedBallOf (G.flow.metric w) x ℓ,
       G.flow.scalar w z ≤ 8 * M := by
   have hcenter := G.scalar_le_two_mul_on_window x hav hvt hts hderiv
     hM hqM hscalar htime

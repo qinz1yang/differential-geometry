@@ -100,10 +100,10 @@ theorem FiniteControlledRadius.eventually_escape_window
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in Filter.atTop,
-      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
+      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   have hdist : ∀ᶠ i in Filter.atTop,
-      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
+      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp h.distance_limit) eta heta
   have hcurv : ∀ᶠ i in Filter.atTop,
       C < (X.term i).S.scalar 0 (h.points i) :=
@@ -115,13 +115,13 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) :
     ∃ I : ℕ → ℕ, StrictMono I ∧ ∀ k : ℕ,
-      |Geometry.Metric.metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
+      |Geometry.Metric.metricDistance ((X.term (I k)).S.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term (I k)).S.scalar 0 (h.points (I k)) := by
   let N : ℕ → ℕ := fun k => Classical.choose
     (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)))
   have hN : ∀ k i, N k ≤ i →
-      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
+      |Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term i).S.scalar 0 (h.points i) := by
     intro k i hi

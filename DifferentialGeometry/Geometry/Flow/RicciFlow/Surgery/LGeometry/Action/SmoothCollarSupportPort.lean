@@ -79,7 +79,7 @@ private theorem contDiffOn_fixed_clock_action
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {X : Type uX} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (f : P × ℝ → X)
     (hf : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 f)
     {V : Set P} (hV : IsOpen V) {K : Set ℝ} (hK : IsOpen K)
@@ -191,23 +191,23 @@ theorem exists_smooth_collar_cost_support
       (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (SO : (j : Jstage) → SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : Eevent) → SolutionFamily (I := ThreeModel) (M := W i))
+      (ST : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier))
       (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
       (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
       (ordinary : (j : Jstage) → P × ℝ → (H.stage j.val).Carrier)
       (survivor : (i : Eevent) → P × ℝ → W i) (tail : P × ℝ → (H.stage first).Carrier),
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => FC i z.val) (hnew i)) →
       (∀ j, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (ordinary j)) →
@@ -235,7 +235,7 @@ theorem exists_smooth_collar_cost_support
       EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
     ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
       (fun z => tail (z, v)) =ᶠ[𝓝 (0 : P)]
-        (fun z => expMap (ST.base.metric (T - v ^ 2)) (gamma jf v)
+        (fun z => expMap (ST.metric (T - v ^ 2)) (gamma jf v)
           (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
     let action : P × ℝ → ℝ := fun z =>
       H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
@@ -331,7 +331,7 @@ theorem exists_smooth_collar_cost_support
       ∑ j : Jstage, H.stageRegularizedAction j.val T (gamma j)
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) :=
     H.smooth_collar_action_eq_sum_stage_action first last hle hv.le hupperClosed hpastD
-      gamma lo hi hbounds hInt W FC DO DS DT SO SS ST hold hnew
+      gamma lo hi hbounds hInt W FC DS SO SS ST hold hnew
       (fun j r => ordinary j (0, r)) (fun i r => survivor i (0, r)) (fun r => tail (0, r))
       hSS hmetricO hmetricT hcross hclockS hmetricOld hmetricNew (hSurv1 0)
       hcenterO hcenterOld hcenterNew hcenterTail
@@ -341,7 +341,7 @@ theorem exists_smooth_collar_cost_support
       exact hscalar j.val (T - r ^ 2) (H.mapsTo_regularizedStage_Ioo T 0 v j.val hr)
         (gamma j r))
   obtain ⟨U, psi, F, hU, hqU, hpsi, hF, hpsi0, hF0, hbranch⟩ :=
-    exists_joint_action_endpoint_branch tail hTail (ST.base.metric (T - v ^ 2))
+    exists_joint_action_endpoint_branch tail hTail (ST.metric (T - v ^ 2))
       (gamma jf v) v Bframe hexp action hV h0 hJclock hvJclock hJKT hAction
   have hFcontact := hF0.trans hcontact
   have hcostContact : H.regularizedCost first last hle T Bfloor 0 v

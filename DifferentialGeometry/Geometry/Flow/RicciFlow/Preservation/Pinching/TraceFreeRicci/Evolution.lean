@@ -105,7 +105,7 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_frame_evolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
     {Idx : Type*} [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -116,9 +116,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_frame_evolution
     (hscalar : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -156,7 +156,7 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_frame_and_eigenbasis
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -170,9 +170,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_frame_and_eigenbasis
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -180,13 +180,13 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_frame_and_eigenbasis
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (heig : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (eigBasis t x))
+        (I := I) (S.metric t) x (eigBasis t x))
     (htrace : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RiemannFromRicci3DTraceDataAt
-        (I := I) (S.base.metric t) (-(S.ricciAt t x))
+        (I := I) (S.metric t) (-(S.ricciAt t x))
         (-(scalar t x)) (Rm04 t x) (eigBasis t x))
     (hdiag : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
@@ -228,7 +228,7 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_and_eigenbasis
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -242,9 +242,9 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_and_eigenbasis
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -252,10 +252,10 @@ theorem trace_free_ricci_norm_sq_heat_equation_of_first_trace_and_eigenbasis
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (heig : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (eigBasis t x))
+        (I := I) (S.metric t) x (eigBasis t x))
     (hcurv : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
         (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) (eigBasis t x)
@@ -300,7 +300,7 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -313,9 +313,9 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -323,27 +323,27 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x))
     (hcurv : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
           (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis (Rm04 t x)))
     (hRicFirst : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (Rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
     (hScalarTrace : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (scalar t x)
           (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
@@ -357,7 +357,7 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
       (l1 l2 l3 ricciTraceCube : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -379,19 +379,19 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
       ∃ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
         ∃ l1 l2 l3 : Real,
           DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-            (I := I) (S.base.metric t) x basis ∧
+            (I := I) (S.metric t) x basis ∧
           DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
             (DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3) l1 l2 l3
               basis := by
     intro t x
-    exact DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
+    exact DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.metric t)
       (S.ricciAt t x) (hdim t x) (hRicSymAt t x)
   choose eigBasis l1 l2 l3 heig using heigExists
   let cube : Real -> M -> Real := fun t x =>
-    ricciCubeInvAt (I := I) (S.base.metric t) (S.ricciAt t x)
+    ricciCubeInvAt (I := I) (S.metric t) (S.ricciAt t x)
   have heigOn : ∀ t x,
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (eigBasis t x) := by
+        (I := I) (S.metric t) x (eigBasis t x) := by
     intro t x
     exact (heig t x).1
   have hdiag0 : ∀ t x,
@@ -416,7 +416,7 @@ theorem exists_eigenbasis_and_cubic_trace_with_trace_free_ricci_norm_sq_heat_equ
         DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 (l1 t x) (l2 t x)
           (l3 t x) := by
     intro t x
-    exact ricciCubeInv_diag (I := I) (S.base.metric t)
+    exact ricciCubeInv_diag (I := I) (S.metric t)
       (heigOn t x) (hdiag0 t x)
   refine ⟨eigBasis, l1, l2, l3, cube, heigOn, hdiag, hcube, ?_⟩
   exact trace_free_ricci_norm_sq_heat_equation_of_first_trace_and_eigenbasis (I := I) S Rm04 gInv frame heatBasis eigBasis
@@ -432,7 +432,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_frame_e
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -445,9 +445,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_frame_e
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -455,27 +455,27 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_frame_e
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x))
     (hcurv : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
           (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis (Rm04 t x)))
     (hRicFirst : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (Rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
     (hScalarTrace : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (scalar t x)
           (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
@@ -489,7 +489,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_frame_e
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -517,7 +517,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_frame_e
             hcube t x
       _ = ricciCube (I := I) S t x := by
             simpa [ricciCube] using
-              (ricciCubeInv_diag (I := I) (S.base.metric t)
+              (ricciCubeInv_diag (I := I) (S.metric t)
                 (heig t x) (hdiag t x)).symm
   refine ⟨eigBasis, l1, l2, l3, heig, hdiag, ?_⟩
   simpa [hcubeEq] using hheatEq
@@ -527,7 +527,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -549,27 +549,27 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x))
     (hcurv : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
           (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis (Rm04 t x)))
     (hRicFirst : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (Rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
     (hScalarTrace : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (scalar t x)
           (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis)
@@ -580,7 +580,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -598,17 +598,17 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
       ∃ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
         ∃ l1 l2 l3 : Real,
           DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-            (I := I) (S.base.metric t) x basis ∧
+            (I := I) (S.metric t) x basis ∧
           DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
             (DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3 l1 l2 l3) l1 l2 l3
               basis := by
     intro t x
-    exact DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
+    exact DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.metric t)
       (S.ricciAt t x) (hdim t x) (hRicSymAt t x)
   choose eigBasis l1 l2 l3 heig using heigExists
   have heigOn : ∀ t x,
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (eigBasis t x) := by
+        (I := I) (S.metric t) x (eigBasis t x) := by
     intro t x
     exact (heig t x).1
   have hdiag0 : ∀ t x,
@@ -633,7 +633,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reactio
         DifferentialGeometry.Geometry.Curvature.ricciEigenTraceCube3 (l1 t x) (l2 t x)
           (l3 t x) := by
     intro t x
-    exact ricciCubeInv_diag (I := I) (S.base.metric t)
+    exact ricciCubeInv_diag (I := I) (S.metric t)
       (heigOn t x) (hdiag0 t x)
   have hRel :
       TraceFreeRicciReactionRelation
@@ -667,7 +667,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
@@ -680,9 +680,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) S.scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -690,20 +690,20 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x))
     (hcurv : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
           (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis (Rm04 t x)))
     (hRicFirst : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
@@ -718,7 +718,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -736,16 +736,16 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_scalar_
     h_inv h_ricci h_lap hheatBasis hheat hdim hRicSymAt hcurv hRicFirst ?_
     hInv hRicSym
   intro t x basis horth
-  have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
+  have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.metric t)
     (S.ricciAt t x) horth
-  simpa [SolutionOn.scalar_eq_metricTrace] using htr
+  simpa [SolutionFamily.scalar_apply] using htr
 
 omit [Module.Finite ℝ E] in
 theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvature_trace
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
@@ -759,9 +759,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) S.scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -769,14 +769,14 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x))
     (hcurv : ∀ (t : Real) (x : M)
       (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.base.metric t) x basis
+      DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) (S.metric t) x basis
         ->
         DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
           (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis (Rm04 t x)))
@@ -784,7 +784,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
       S.ricciAt t x =
         DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M) (Rm13 t x))
     (hLower : ∀ t x,
-      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.metric t) x
         (Rm13 t x) (Rm04 t x))
     (hInv : ∀ (t : Real) (x : M) (i j : Fin 3),
       gInv t x i j = DifferentialGeometry.Geometry.Curvature.delta3 i j) :
@@ -793,7 +793,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -810,7 +810,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvatu
     ricciNormLap nablaRic scalarLap gradScalarNormSq hscalarHeat h_inv
     h_ricci h_lap hheatBasis hheat hdim hRicSymAt hcurv ?_ hInv ?_
   · intro t x basis horth
-    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
+    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.metric t) horth
       (S.ricciAt t x) (Rm13 t x) (Rm04 t x) (hRic13 t x) (hLower t x)
   · intro t x i j
     simpa [ricciCompInFrame] using
@@ -822,7 +822,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [IsManifold I 2 M] [IsManifold I 3 M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
@@ -836,9 +836,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) S.scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S Rm04 gInv frame roughLapRic)
+      (I := I) S D Rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -846,17 +846,17 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (Rm13 t))
+          (S.metric t)) (Rm13 t))
     (hRm04 : ∀ t,
-      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
+      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.metric t)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (Rm04 t))
+          (S.metric t)) (Rm04 t))
     (hRic13 : ∀ t x,
       S.ricciAt t x =
         DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M) (Rm13 t x))
@@ -867,7 +867,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -884,30 +884,30 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) := by
     intro t x
     have hLowerAt :
-        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
+        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.metric t) x
           (Rm13 t x) (Rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t))
+          (S.metric t))
         (Rm13 := Rm13 t) (Rm04 := Rm04 t)
         (hRm13 t) (hRm04 t) x
     have hTrace :
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
           (Rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.metric t) (hheat t x)
         (S.ricciAt t x) (Rm13 t x) (Rm04 t x) (hRic13 t x) hLowerAt
     exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
       (S.ricciAt t x) (Rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (Rm04 := Rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04OutputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (Rm04 := Rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (Rm04 := Rm04 t) (hRm04 := hRm04 t))
       delta3_symm
   refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvature_trace (I := I) S Rm13 Rm04 gInv frame heatBasis roughLapRic
@@ -916,13 +916,13 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
   · intro t x basis _horth
     exact
       DifferentialGeometry.Geometry.Curvature.algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (Rm04 := Rm04 t) (hRm04 := hRm04 t) basis
   · intro t x
     exact DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-      (I := I) (g := S.base.metric t)
+      (I := I) (g := S.metric t)
       (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-        (S.base.metric t))
+        (S.metric t))
       (Rm13 := Rm13 t) (Rm04 := Rm04 t)
       (hRm13 t) (hRm04 t) x
 
@@ -932,7 +932,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [IsManifold I 2 M] [IsManifold I 3 M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
     (heatBasis : (t : Real) -> (x : M) ->
@@ -944,9 +944,9 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) S.scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S S.base.rm04 gInv frame roughLapRic)
+      (I := I) S D S.rm04 gInv frame roughLapRic)
     (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
       (I := I) (M := M) (Time := Real) ricciNormLap roughLapRic
       (ricciTwoTensorField (I := I) S) gInv frame nablaRic)
@@ -954,7 +954,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hInv : ∀ (t : Real) (x : M) (i j : Fin 3),
@@ -964,7 +964,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -977,18 +977,18 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
         (ricciNormSqInFrame (I := I) S gInv frame)
         (cubicQ S.scalar (ricciNormSqInFrame (I := I) S gInv frame)
           (ricciCube (I := I) S)) := by
-  refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_civita_curvature (I := I) S S.base.rm13 S.base.rm04 gInv frame heatBasis
+  refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_civita_curvature (I := I) S S.rm13 S.rm04 gInv frame heatBasis
     roughLapRic ricciNormLap nablaRic scalarLap gradScalarNormSq hscalarHeat
     h_inv h_ricci h_lap hheatBasis hheat hdim ?_ ?_ ?_ hInv
   · intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm13Realizes
   · intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm04Realizes
   · intro t x
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricciRealizes x
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).ricciRealizes x
 
 omit [Module.Finite ℝ E] in
 theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_norm_heat_equation
@@ -996,7 +996,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [IsManifold I 2 M] [IsManifold I 3 M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
     (heatBasis : (t : Real) -> (x : M) ->
@@ -1013,12 +1013,12 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
       ricciNormLap
       (nablaRicciNormSqInFrame (M := M) nablaRic gInv)
       (ricciNormCurvatureReactionInFrame
-        (I := I) S S.base.rm04 gInv frame))
+        (I := I) S S.rm04 gInv frame))
     (hheatBasis : ∀ (t : Real) (x : M) (i : Fin 3),
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hInv : ∀ (t : Real) (x : M) (i j : Fin 3),
@@ -1028,7 +1028,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -1045,88 +1045,88 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (1 : WithTop ℕ∞) := by
+          (S.metric t)) (1 : WithTop ℕ∞) := by
     intro t
     exact
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
-        (I := I) (M := M) (S.base.metric t)
+        (I := I) (M := M) (S.metric t)
   have hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm13 t) := by
+          (S.metric t)) (S.rm13 t) := by
     intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm13Realizes
   have hRm04 : ∀ t,
-      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
+      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.metric t)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm04 t) := by
+          (S.metric t)) (S.rm04 t) := by
     intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm04Realizes
   have hRic13 : ∀ t x,
       S.ricciAt t x =
         DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
-          (S.base.rm13 t x) := by
+          (S.rm13 t x) := by
     intro t x
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricciRealizes x
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).ricciRealizes x
   have hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) := by
     intro t x
     have hLowerAt :
-        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
-          (S.base.rm13 t x) (S.base.rm04 t x) :=
+        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.metric t) x
+          (S.rm13 t x) (S.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t))
-        (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
+          (S.metric t))
+        (Rm13 := S.rm13 t) (Rm04 := S.rm04 t)
         (hRm13 t) (hRm04 t) x
     have hTrace :
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
-          (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
-        (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
+          (S.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.metric t) (hheat t x)
+        (S.ricciAt t x) (S.rm13 t x) (S.rm04 t x)
         (hRic13 t x) hLowerAt
     exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
-      (S.ricciAt t x) (S.base.rm04 t x) hTrace
+      (S.ricciAt t x) (S.rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04OutputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       delta3_symm
-  refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reaction_equation (I := I) S S.base.rm04 gInv frame heatBasis
+  refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reaction_equation (I := I) S S.rm04 gInv frame heatBasis
     ricciNormLap nablaRic S.scalar scalarLap gradScalarNormSq
     hscalarHeat hRicHeat hheatBasis hheat hdim hRicSymAt ?_ ?_ ?_ hInv
   · intro t x basis _horth
     exact
       DifferentialGeometry.Geometry.Curvature.algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t) basis
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t) basis
   · intro t x basis horth
     have hLowerAt :
-        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
-          (S.base.rm13 t x) (S.base.rm04 t x) :=
+        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.metric t) x
+          (S.rm13 t x) (S.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t))
-        (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
+          (S.metric t))
+        (Rm13 := S.rm13 t) (Rm04 := S.rm04 t)
         (hRm13 t) (hRm04 t) x
-    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
-      (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
+    exact ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.metric t) horth
+      (S.ricciAt t x) (S.rm13 t x) (S.rm04 t x)
       (hRic13 t x) hLowerAt
   · intro t x basis horth
-    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.metric t)
       (S.ricciAt t x) horth
-    simpa [SolutionOn.scalar_eq_metricTrace] using htr
+    simpa [SolutionFamily.scalar_apply] using htr
 
 omit [Module.Finite ℝ E] in
 theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_compatibility
@@ -1134,7 +1134,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [IsManifold I 2 M] [IsManifold I 3 M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M (Fin 3))
     (frame : Fin 3 -> (x : M) -> TangentSpace I x)
     (heatBasis : (t : Real) -> (x : M) ->
@@ -1160,14 +1160,14 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
     (hscalarHeat : ScalarEvolutionEquationOn
       (D := D) S.scalar scalarLap
       (ricciNormSqInFrame (I := I) S gInv frame))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
     (h_ricci : RicciEvolutionEquationInFrame
-      (I := I) S S.base.rm04 gInv frame roughLapRic)
+      (I := I) S D S.rm04 gInv frame roughLapRic)
     (hheatBasis : ∀ (t : Real) (x : M) (i : Fin 3),
       heatBasis t x i = frame i x)
     (hheat : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-        (I := I) (S.base.metric t) x (heatBasis t x))
+        (I := I) (S.metric t) x (heatBasis t x))
     (hdim : ∀ (_t : Real) (x : M),
       Module.finrank Real (TangentSpace I x) = 3)
     (hInv : ∀ (t : Real) (x : M) (i j : Fin 3),
@@ -1175,7 +1175,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
     (hframe : ∀ x i, basis x i = frame i x)
     (hinv : ∀ t x,
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := M)
-        (S.base.metric t) x (basis x) (gInv t x))
+        (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x,
       DifferentialGeometry.Geometry.Operator.SmoothBasisFieldsAt (I := I) (basis x) (X x))
     (hlapTrace : ∀ t x,
@@ -1184,18 +1184,18 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
           (normSecond t x) Fin.elim0)
     (hA : ∀ t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) 2 (S.base.connection t) (A t) (nablaA t))
+        (M := M) 2 (S.connection t) (A t) (nablaA t))
     (h2 : ∀ t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) 3 (S.base.connection t) (nablaA t) (nabla2A t))
+        (M := M) 3 (S.connection t) (nablaA t) (nabla2A t))
     (hdu : ∀ t,
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.metric t) y
           (A t y))
         (du t))
     (hHess : ∀ t x,
       DifferentialGeometry.Geometry.Operator.HessianRealizesNablaDuAt (I := I)
-        (S.base.connection t) (du t)
+        (S.connection t) (du t)
         (normSecond t) x)
     (hrough : ∀ t x,
       DifferentialGeometry.Geometry.Operator.RoughLap0SRealizesMetricTraceInBasis (I := I)
@@ -1215,7 +1215,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
       (l1 l2 l3 : Real -> M -> Real),
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-          (I := I) (S.base.metric t) x (eigBasis t x)) ∧
+          (I := I) (S.metric t) x (eigBasis t x)) ∧
       (∀ t x,
         DifferentialGeometry.Geometry.Curvature.RicciDiagAt (I := I) (S.ricciAt t x)
           (S.scalar t x) (l1 t x) (l2 t x) (l3 t x) (eigBasis t x)) ∧
@@ -1237,62 +1237,62 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (1 : WithTop ℕ∞) := by
+          (S.metric t)) (1 : WithTop ℕ∞) := by
     intro t
     exact
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
-        (I := I) (M := M) (S.base.metric t)
+        (I := I) (M := M) (S.metric t)
   have hRm13 : ∀ t,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm13 t) := by
+          (S.metric t)) (S.rm13 t) := by
     intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm13Realizes
   have hRm04 : ∀ t,
-      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
+      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.metric t)
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm04 t) := by
+          (S.metric t)) (S.rm04 t) := by
     intro t
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).rm04Realizes
   have hRic13 : ∀ t x,
       S.ricciAt t x =
         DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
-          (S.base.rm13 t x) := by
+          (S.rm13 t x) := by
     intro t x
     with_unfolding_all exact
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricciRealizes x
+      (metricCurvatureSections (I := I) (M := M) (S.metric t)).ricciRealizes x
   have hRicSymAt : ∀ (t : Real) (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) := by
     intro t x
     have hLowerAt :
-        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
-          (S.base.rm13 t x) (S.base.rm04 t x) :=
+        DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.metric t) x
+          (S.rm13 t x) (S.rm04 t x) :=
       DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-        (I := I) (g := S.base.metric t)
+        (I := I) (g := S.metric t)
         (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t))
-        (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
+          (S.metric t))
+        (Rm13 := S.rm13 t) (Rm04 := S.rm04 t)
         (hRm13 t) (hRm04 t) x
     have hTrace :
         DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
           (S.ricciAt t x)
-          (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
-      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) (hheat t x)
-        (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
+          (S.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 (heatBasis t x) :=
+      ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.metric t) (hheat t x)
+        (S.ricciAt t x) (S.rm13 t x) (S.rm04 t x)
         (hRic13 t x) hLowerAt
     exact ricciSymAt_of_rm04 (I := I) (heatBasis t x) DifferentialGeometry.Geometry.Curvature.delta3
-      (S.ricciAt t x) (S.base.rm04 t x) hTrace
+      (S.ricciAt t x) (S.rm04 t x) hTrace
       (DifferentialGeometry.Geometry.Connection.rm04PairSymmAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04OutputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
-        (I := I) (g := S.base.metric t)
-        (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
+        (I := I) (g := S.metric t)
+        (Rm04 := S.rm04 t) (hRm04 := hRm04 t))
       delta3_symm
   have hRicSym : ∀ t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -1304,8 +1304,8 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
         (D := D) (ricciNormSqInFrame (I := I) S gInv frame)
         ricciNormLap (nablaRicciNormSqInFrame (M := M) nablaRic gInv)
         (ricciNormCurvatureReactionInFrame
-          (I := I) S S.base.rm04 gInv frame) :=
-    ricci_heat_mc (I := I) S S.base.rm04 gInv frame roughLapRic
+          (I := I) S S.rm04 gInv frame) :=
+    ricci_heat_mc (I := I) S S.rm04 gInv frame roughLapRic
       ricciNormLap nablaRic basis X A roughA nablaA nabla2A du normSecond
       h_inv h_ricci hInvSym hRicSym hframe hinv hfields hlapTrace
       hA h2 hdu hHess hrough hAComp hroughComp hnablaComp

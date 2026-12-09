@@ -222,11 +222,11 @@ theorem hdistL_large_win_gate :
             (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
             t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+              riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                   ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                   ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
   obtain ⟨ε₀, hε₀, hST⟩ := hstopE_deep_tower_win_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩
@@ -332,7 +332,7 @@ theorem hdistL_large_win_gate :
     change (aSeed k : ℝ) ≤ a₁
     linarith only [haSk, htσ0, ha₁eq', e2]
   have hP : ∀ zc : ((Kh k).stage (i k).castSucc).Carrier, HEq z' zc →
-      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (r / Real.sqrt (R k)) := by
     intro zc hzc
     have hzc' : zc = z := eq_of_heq (hzc.symm.trans hz')
@@ -341,7 +341,7 @@ theorem hdistL_large_win_gate :
   have hstay' := hst tt htt htσ a₁ haSa₁ ha₁t (le_of_eq ha₁eq'.symm) z' hP A₁
   have hpt : ∀ s ∈ Icc τ t,
       ((Kh k).event (i k)).incoming.flow.scalar s z ≤ Q * R k ∧
-      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric s)
+      riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric s)
           ((seedTrace k).point (i k).castSucc h1 h2) z ≤
         riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -621,11 +621,11 @@ theorem windowed_edist_le_add_one_of_traced_region_supply :
               (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
               t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                  riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                  riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1 := by
   obtain ⟨ε₀, hε₀, hG1⟩ := hdistL_large_win_gate.{u}
   refine ⟨ε₀, hε₀, ?_⟩

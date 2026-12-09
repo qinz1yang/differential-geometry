@@ -244,7 +244,7 @@ theorem no_escape_of_cone_end (Hp : DifferentialGeometry.RicciFlow.LongTime.Anal
               ∃ first : Fin ((sliceHistory F (s (f n))).eventCount + 1),
                 (sliceHistory F (s (f n))).time first ≤ (s (f n)).time - θ₂ /
                   (sliceSlab F (s (f n))).flow.scalar (s (f n)).time (Fc.map n (xW m)).val ∧
-                ∀ w ∈ riemannianBallOf ((sliceSlab F (s (f n))).flow.base.metric (s (f n)).time)
+                ∀ w ∈ riemannianBallOf ((sliceSlab F (s (f n))).flow.metric (s (f n)).time)
                   (Fc.map n (xW m)).val
                   (Real.sqrt ((sliceSlab F (s (f n))).flow.scalar (s (f n)).time
                     (Fc.map n (xW m)).val))⁻¹,

@@ -47,17 +47,17 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.transition_eq_symm_of_map_eq_trans {nk₀ nk₁ : StrongNeck S eps x t}
+theorem StrongNeck.transition_eq_symm_of_map_eq_trans {nk₀ nk₁ : StrongNeck S D eps x t}
     {ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map) :
     ∀ y ∈ nk₀.map.source, nk₁.map.symm (nk₀.map y) = ψ.symm y := by
   intro y hy
   rw [h, PartialDiffeomorph.trans_symm_apply ψ nk₀.map hy]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.transition_axial_fderiv_eq_of_map_eq_trans {nk₀ nk₁ : StrongNeck S eps x t}
+theorem StrongNeck.transition_axial_fderiv_eq_of_map_eq_trans {nk₀ nk₁ : StrongNeck S D eps x t}
     {ψ : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞} (h : nk₁.map = ψ.trans nk₀.map)
     {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 =
@@ -75,7 +75,7 @@ theorem StrongNeck.transition_axial_fderiv_eq_of_map_eq_trans {nk₀ nk₁ : Str
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_eq_neg_one_of_axialReflection
-    {nk₀ nk₁ : StrongNeck S eps x t}
+    {nk₀ nk₁ : StrongNeck S D eps x t}
     (h : nk₁.map = Geometry.Neck.cylinderAxialReflection.trans nk₀.map) {z : Geometry.Neck.Cylinder}
     (hz : z ∈ nk₀.map.source) :
     fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 = -1 := by
@@ -88,7 +88,7 @@ theorem StrongNeck.transition_axial_fderiv_eq_neg_one_of_axialReflection
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.not_transition_axial_fderiv_pos_of_axialReflection
-    {nk₀ nk₁ : StrongNeck S eps x t}
+    {nk₀ nk₁ : StrongNeck S D eps x t}
     (h : nk₁.map = Geometry.Neck.cylinderAxialReflection.trans nk₀.map) {z : Geometry.Neck.Cylinder}
     (hz : z ∈ nk₀.map.source) :
     ¬ 0 < fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
@@ -96,7 +96,7 @@ theorem StrongNeck.not_transition_axial_fderiv_pos_of_axialReflection
   norm_num
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.transition_axial_fderiv_pos_of_map_eq {nk₀ nk₁ : StrongNeck S eps x t}
+theorem StrongNeck.transition_axial_fderiv_pos_of_map_eq {nk₀ nk₁ : StrongNeck S D eps x t}
     (h : nk₁.map = nk₀.map) {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     0 < fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
   rw [h]
@@ -111,8 +111,8 @@ theorem StrongNeck.transition_axial_fderiv_pos_of_map_eq {nk₀ nk₁ : StrongNe
 
 omit [T2Space M] [SigmaCompactSpace M] in
 noncomputable def OrderedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
-    (nk₀ nk₁ : StrongNeck S eps x t) (h : nk₁.map = nk₀.map) :
-    OrderedNeckChain S eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
+    (nk₀ nk₁ : StrongNeck S D eps x t) (h : nk₁.map = nk₀.map) :
+    OrderedNeckChain S D eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
   count := 2
   count_pos := by norm_num
   centers := fun _ => x
@@ -151,8 +151,8 @@ noncomputable def OrderedNeckChain.pairOfMapEq {eps t : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_orderedNeckChain_of_map_eq {eps t : ℝ} {x : M}
-    (nk₀ nk₁ : StrongNeck S eps x t) (h : nk₁.map = nk₀.map) :
-    Nonempty (OrderedNeckChain S eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
+    (nk₀ nk₁ : StrongNeck S D eps x t) (h : nk₁.map = nk₀.map) :
+    Nonempty (OrderedNeckChain S D eps t (nk₀.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
   ⟨OrderedNeckChain.pairOfMapEq nk₀ nk₁ h⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -115,7 +115,7 @@ omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem iteratedRmComp_one_hasDerivWithinAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (x₀ : M)
+    (S : SolutionFamily (I := I) (M := M)) (x₀ : M)
     (rm04Dt : Real → M → (Fin 4 → CoordinateIdx (𝕜 := Real) E) → Real)
     (chrDt : Real → M →
       CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →

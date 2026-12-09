@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 omit [CompactSpace M] in
 theorem FlowTo.isSmoothSolutionOn {g₀ : SmoothRiemannianMetric I M} {τ : ℝ} (F : FlowTo g₀ τ) :
-    IsSmoothSolutionOn F.S :=
+    IsSmoothSolutionOn F.S (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 _ F.time_pos) :=
   smoothOfSolution F.S F.isSolution
 
 omit [I.Boundaryless] [CompactSpace M] in

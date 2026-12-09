@@ -105,8 +105,8 @@ theorem HalfLineMetricConvergenceData.parabolicRescale_extension_converges
         (co.gInf s) R < eps := by
   let _ : NeZero (Module.finrank ℝ Surgery.Topology.ThreeSpace) :=
     ⟨by simp [Surgery.Topology.ThreeSpace]⟩
-  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := by
+  let L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
+  have hL : IsSolutionOn L ancientTimeInterval := by
     have hsol := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
     apply isSolutionOn_timeRestrict hsol
     · rw [hcarrier]; exact Subset.rfl

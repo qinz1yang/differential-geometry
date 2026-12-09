@@ -59,7 +59,7 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
             ∃ W : Geometry.Neck.SpatialCanonicalWitness
-                ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
+                ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε) ∧
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -83,7 +83,7 @@ def SpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
 
 def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
@@ -128,7 +128,7 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
             ∃ W : Geometry.Neck.SpatialCanonicalWitness
-                ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
+                ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck j.castSucc (H.toHistory.event j).incoming ε₁
@@ -155,7 +155,7 @@ def StrongSpatialCrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P�
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeck (Fin.last H.eventCount) G ε₁ y t)

@@ -70,13 +70,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    (hS : IsSolutionOn S D) {delta kappa : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => W.comparison.jet 0 r y v)
       (Icc (-modelDepth delta) 0) s := by
@@ -129,17 +129,17 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     · change t + r / Q ≤ t
       exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hr.2 hQ.le)
   have hsource : ContDiffOn ℝ ∞
-      (fun r => (S.base.metric (parabolicTime t Q r)).inner (W.embedding y) (w 0) (w 1))
+      (fun r => (S.metric (parabolicTime t Q r)).inner (W.embedding y) (w 0) (w 1))
       (Icc c 0) := by
     have hh := hsource0.comp htime.contDiffOn hmap
     change ContDiffOn ℝ ∞
-      (fun r => metricTensorField (S.base.metric (parabolicTime t Q r)) (W.embedding y) w)
+      (fun r => metricTensorField (S.metric (parabolicTime t Q r)) (W.embedding y) w)
       (Icc c 0) at hh
     simpa only [metricTensorField_apply] using hh
   have hscaled : ContDiffOn ℝ ∞
       (fun r => (rescaledMetric S t (S.scalar t x) W.scalar_pos r).inner
         (W.embedding y) (w 0) (w 1)) (Icc c 0) := by
-    simpa only [rescaledMetric, scaleMetric_inner, SolutionOn.family,
+    simpa only [rescaledMetric, scaleMetric_inner, SolutionFamily.family,
       Function.comp_def, smul_eq_mul, Q] using hsource.const_smul Q
   have hpull : ContDiffOn ℝ ∞ (fun r => W.comparison.pullback r y v) (Icc c 0) :=
     hscaled.congr (fun r _ => W.comparison.pullback_eq r y hy v)
@@ -147,9 +147,9 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     (metricTensor_contDiffOn_time W.model.S W.model.isSolution hac hc
       (fun _ hr => hr.2) (fun _ hr => hr.2) y)
   have hmodel : ContDiffOn ℝ ∞
-      (fun r => (W.model.S.base.metric r).inner y (v 0) (v 1)) (Icc c 0) := by
+      (fun r => (W.model.S.metric r).inner y (v 0) (v 1)) (Icc c 0) := by
     change ContDiffOn ℝ ∞
-      (fun r => metricTensorField (W.model.S.base.metric r) y v) (Icc c 0) at hmodel0
+      (fun r => metricTensorField (W.model.S.metric r) y v) (Icc c 0) at hmodel0
     simpa only [metricTensorField_apply] using hmodel0
   have hzero : ContDiffOn ℝ ∞ (fun r => W.comparison.jet 0 r y v) (Icc c 0) :=
     (hpull.sub hmodel).congr (fun r _ => W.comparison.jet_zero r y v)
@@ -161,13 +161,13 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
   simp only [hcr.le, har.le, true_and]
 
 theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    (hS : IsSolutionOn S D) {delta kappa : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => W.comparison.jet q r y v)
       (Icc (-modelDepth delta) 0) s := by
@@ -188,13 +188,13 @@ theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
   exact derivWithin_congr_set (hset r hr).symm
 
 theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    (hS : IsSolutionOn S D) {delta kappa : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     HasDerivWithinAt (fun r => W.comparison.jet q r y v)
       (W.comparison.jet (q + 1) s y v) (Icc (-modelDepth delta) 0) s := by
@@ -203,13 +203,13 @@ theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet
     (by simp)).hasDerivWithinAt
 
 theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet_unit
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    (hS : IsSolutionOn S) {delta kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    (hS : IsSolutionOn S D) {delta kappa : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S D x t)
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) (y : W.model.M)
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
     HasDerivWithinAt (fun r => W.comparison.jet q r y v)
       (W.comparison.jet (q + 1) s y v) (Icc (-1 : ℝ) 0) s := by
@@ -220,8 +220,8 @@ theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet_unit
   exact ⟨by linarith [hr.1], hr.2⟩
 
 private theorem StrongNeck.comparison_jet_zero_contDiffOn
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     {a c : ℝ} (hac : a < c) (hc : c < 0)
     (hslab : Icc (parabolicTime t (S.scalar t x) a) t ⊆ D.carrier)
     (hreg : Ioo (parabolicTime t (S.scalar t x) a) t ⊆ D.regular)
@@ -251,17 +251,17 @@ private theorem StrongNeck.comparison_jet_zero_contDiffOn
     · change t + r / Q ≤ t
       exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hr.2 hQ.le)
   have hsource : ContDiffOn ℝ ∞
-      (fun r => (S.base.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
+      (fun r => (S.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
       (Icc c 0) := by
     have hh := hsource0.comp htime.contDiffOn hmap
     change ContDiffOn ℝ ∞
-      (fun r => metricTensorField (S.base.metric (parabolicTime t Q r)) (nk.map y) w)
+      (fun r => metricTensorField (S.metric (parabolicTime t Q r)) (nk.map y) w)
       (Icc c 0) at hh
     simpa only [metricTensorField_apply] using hh
   have hscaled : ContDiffOn ℝ ∞
       (fun r => (rescaledMetric S t (S.scalar t x) nk.Q_pos r).inner
         (nk.map y) (w 0) (w 1)) (Icc c 0) := by
-    simpa only [rescaledMetric, scaleMetric_inner, SolutionOn.family,
+    simpa only [rescaledMetric, scaleMetric_inner, SolutionFamily.family,
       Function.comp_def, smul_eq_mul, Q] using hsource.const_smul Q
   have hpull : ContDiffOn ℝ ∞ (fun r => nk.comparison.pullback r y v) (Icc c 0) :=
     hscaled.congr (fun r _ => nk.comparison.pullback_eq r y hy v)
@@ -276,8 +276,8 @@ private theorem StrongNeck.comparison_jet_zero_contDiffOn
   exact (hpull.sub hcylinder).congr (fun r _ => nk.comparison.jet_zero r y v)
 
 private theorem StrongNeck.comparison_jet_zero_contDiffWithinAt
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
@@ -316,8 +316,8 @@ private theorem StrongNeck.comparison_jet_zero_contDiffWithinAt
   simp only [hcr.le, har.le, true_and]
 
 theorem StrongNeck.comparison_jet_contDiffWithinAt
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
@@ -340,8 +340,8 @@ theorem StrongNeck.comparison_jet_contDiffWithinAt
   exact derivWithin_congr_set (hset r hr).symm
 
 theorem StrongNeck.hasDerivWithinAt_comparison_jet
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S D)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-1 : ℝ) 0)
     (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
@@ -353,8 +353,8 @@ theorem StrongNeck.hasDerivWithinAt_comparison_jet
     (by simp)).hasDerivWithinAt
 
 theorem StrongNeck.comparison_jet_contDiffOn_of_ancient
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S ancientTimeInterval eps x t)
     (q : ℕ) (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
     (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     ContDiffOn ℝ ∞ (fun s => nk.comparison.jet q s y v) (Icc (-1 : ℝ) 0) := by
@@ -369,8 +369,8 @@ theorem StrongNeck.comparison_jet_contDiffOn_of_ancient
     (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q
 
 theorem StrongNeck.hasDerivWithinAt_comparison_jet_of_ancient
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S ancientTimeInterval eps x t)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0)
     (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
     (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :

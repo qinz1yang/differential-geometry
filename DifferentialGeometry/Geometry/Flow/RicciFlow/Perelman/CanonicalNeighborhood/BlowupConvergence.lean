@@ -63,23 +63,23 @@ structure NormalizedSequence (eps kappa sigma : ℝ) (Phi : ℝ → ℝ)
   source_bound : ∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (term i) C
   base_one : ∀ i, PointedFlowScalarAtBase (term i) 1
   noncollapse : ∀ i, ParabolicallyKappaNoncollapsedBelowScale
-    (term i).S (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)
+    (term i).S (interval i) (modelNoncollapseFactor * kappa) (Real.sqrt (scale i) * sigma)
   pinching : ∀ i, PhiAlmostNonnegative (term i).S (interval i).carrier
     (DifferentialGeometry.Analysis.rescalePinchingFunction (scale i) Phi)
   higher_good : ∀ i t, t ∈ Set.Icc (-depth i) 0 → ∀ x,
-    2 ≤ (term i).S.scalar t x → OrientedWitness (term i).S (orientation i) eps kappa x t
+    2 ≤ (term i).S.scalar t x → OrientedWitness (term i).S (interval i) (orientation i) eps kappa x t
 
 def BoundedAtDistance {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
+    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
       (X.term i).S.scalar 0 y ≤ C
 
 def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∀ a : ℕ, ∃ C : ℝ, ∀ i, ∀ y,
-    Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
+    Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) a ((X.term i).S.metric 0) y ≤ C
 
 def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
@@ -110,14 +110,14 @@ theorem blowup_limit_nonnegative {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
       rw [X.carrier_eq i]
       exact ⟨by linarith [X.depth_pos i], le_rfl⟩
     have h := X.pinching i 0 h0 y
-    have hval : ((X.term i).S.base.rm04 (0:ℝ)) y =
-        metricRm04At ((X.term i).S.base.metric 0) y := by
+    have hval : ((X.term i).S.rm04 (0:ℝ)) y =
+        metricRm04At ((X.term i).S.metric 0) y := by
       simp only [SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term i).S.scalar (0:ℝ) y =
-        metricScalarAt ((X.term i).S.base.metric 0) y := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar]
-    simp only [Y, FlowSequence.atTime, PointedFlowData.atTime, SolutionOn.family_metric]
+        metricScalarAt ((X.term i).S.metric 0) y := by
+      simp only [SolutionFamily.scalar]
+    simp only [Y, FlowSequence.atTime, PointedFlowData.atTime]
     refine fun n c v w => ?_
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
@@ -161,15 +161,15 @@ structure TerminalLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
 structure BackwardExtension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit X)
     (D : RealTimeInterval) where
-  solution : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) D
-  isSolution : IsSolutionOn solution
-  terminal : solution.base.metric 0 = L.space.metric
+  solution : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
+  isSolution : IsSolutionOn solution D
+  terminal : solution.metric 0 = L.space.metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution
+  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution D
   complete : ∀ t ∈ D.carrier,
-    MetricComplete { L.space with metric := solution.base.metric t }
-  nonnegative : ∀ t ∈ D.carrier, SecLower (solution.base.metric t) 0 Set.univ
+    MetricComplete { L.space with metric := solution.metric t }
+  nonnegative : ∀ t ∈ D.carrier, SecLower (solution.metric t) 0 Set.univ
   compact_time_bound : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
     ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq solution t x ≤ C
 
@@ -200,7 +200,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem metricNoncollapsed_atTime_of_spatiallyKappaNoncollapsedBelowScale
     {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
     {kappa radius : ℝ}
-    (h : SpatiallyKappaNoncollapsedBelowScale F.S kappa radius)
+    (h : SpatiallyKappaNoncollapsedBelowScale F.S D kappa radius)
     {s : ℝ} (hs : s ∈ D.carrier) :
     MetricNoncollapsed (F.atTime s) kappa (Ioc 0 radius) := by
   intro y r hr hrpos hcurv
@@ -210,7 +210,7 @@ theorem metricNoncollapsed_atTime_of_spatiallyKappaNoncollapsedBelowScale
   rw [ENNReal.ofReal_mul' (pow_nonneg hrpos.le 3), ENNReal.ofReal_pow hrpos.le]
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   simp only [hdim, B, FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-    volumeMeasureOn_eq_metric, SolutionOn.family_metric, PointedFlowData.atTime,
+    volumeMeasureOn_eq_metric, PointedFlowData.atTime,
     riemannianBallOf] at hvol ⊢
   with_unfolding_all exact hvol
 

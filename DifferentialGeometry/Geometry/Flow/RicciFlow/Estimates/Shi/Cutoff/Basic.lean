@@ -34,21 +34,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
-    {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {O x : M} {T t d Λ r a U Csq Cη : Real}
     (ha : 0 ≤ a)
     (heU : Real.exp (Λ * t) ≤ U)
     (hc : 0 ≤ d - 1)
-    (hr : r = (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal)
-    (hfin : riemannianEDistOf (I := I) (S.base.metric t) O x ≠ ⊤)
+    (hr : r = (riemannianEDistOf (I := I) (S.metric t) O x).toReal)
+    (hfin : riemannianEDistOf (I := I) (S.metric t) O x ≠ ⊤)
     (hfin_nhds : ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
-      riemannianEDistOf (I := I) (S.base.metric p.1) O p.2 ≠ ⊤)
+      riemannianEDistOf (I := I) (S.metric p.1) O p.2 ≠ ⊤)
     (χ : Real → M → Real)
     (hχ : χ = fun s y =>
       DifferentialGeometry.Analysis.CutoffProfile.evalue
         (ENNReal.ofReal (a * Real.exp (Λ * s)) *
-          riemannianEDistOf (I := I) (S.base.metric s) O y))
+          riemannianEDistOf (I := I) (S.metric s) O y))
     (hsq : ∀ s : Real,
       deriv DifferentialGeometry.Analysis.CutoffProfile.value s ^ 2 ≤
         Csq * DifferentialGeometry.Analysis.CutoffProfile.value s)
@@ -81,15 +80,15 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
   have hQ : 0 ≤ Q := Real.sqrt_nonneg _
   have hchi_real :
       ∀ s y,
-        riemannianEDistOf (I := I) (S.base.metric s) O y ≠ ⊤ →
+        riemannianEDistOf (I := I) (S.metric s) O y ≠ ⊤ →
           χ s y = DifferentialGeometry.Analysis.CutoffProfile.value
             (a * (Real.exp (Λ * s) *
-              (riemannianEDistOf (I := I) (S.base.metric s) O y).toReal)) := by
+              (riemannianEDistOf (I := I) (S.metric s) O y).toReal)) := by
     intro s y hy
     rw [hχ]
     change DifferentialGeometry.Analysis.CutoffProfile.evalue
         (ENNReal.ofReal (a * Real.exp (Λ * s)) *
-          riemannianEDistOf (I := I) (S.base.metric s) O y) = _
+          riemannianEDistOf (I := I) (S.metric s) O y) = _
     rw [DifferentialGeometry.Analysis.CutoffProfile.evalue_eq_value]
     · congr 1
       rw [ENNReal.toReal_mul,
@@ -104,8 +103,8 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
     filter_upwards [hρ.space_diff_nhds] with y hy
     convert hy.const_smul a using 1
   have hu_grad : MDifferentiableAt I (I.prod 𝓘(Real, E))
-      (T% fun y : M => gradientFun (I := I) (S.base.metric t) (u t) y) x := by
-    exact mdifferentiableAt_gradientFun_const_mul (S.base.metric t) a
+      (T% fun y : M => gradientFun (I := I) (S.metric t) (u t) y) x := by
+    exact mdifferentiableAt_gradientFun_const_mul (S.metric t) a
       hρ.space_diff_nhds hρ.grad_diff
   have hvalue : Differentiable Real
       DifferentialGeometry.Analysis.CutoffProfile.value :=
@@ -128,8 +127,8 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
     exact (hvalue (u t y)).mdifferentiableAt.comp y hy
   have hphi_grad : MDifferentiableAt I (I.prod 𝓘(Real, E))
       (T% fun y : M =>
-        gradientFun (I := I) (S.base.metric t) (phi t) y) x := by
-    exact grad_comp_mdiffAt (I := I) (S.base.metric t)
+        gradientFun (I := I) (S.metric t) (phi t) y) x := by
+    exact grad_comp_mdiffAt (I := I) (S.metric t)
       hvalue hvalue' hu_space hu_grad
   have hlower :
       ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
@@ -139,7 +138,7 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
     · exact (DifferentialGeometry.Analysis.CutoffProfile.mem_Icc (u p.1 p.2)).1
     · have hscaled :
           a * (Real.exp (Λ * p.1) *
-              (riemannianEDistOf (I := I) (S.base.metric p.1) O p.2).toReal) ≤
+              (riemannianEDistOf (I := I) (S.metric p.1) O p.2).toReal) ≤
             a * rho p.1 p.2 :=
         mul_le_mul_of_nonneg_left hp ha
       calc
@@ -147,7 +146,7 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
             (a * rho p.1 p.2) := rfl
         _ ≤ DifferentialGeometry.Analysis.CutoffProfile.value
             (a * (Real.exp (Λ * p.1) *
-              (riemannianEDistOf (I := I) (S.base.metric p.1) O p.2).toReal)) :=
+              (riemannianEDistOf (I := I) (S.metric p.1) O p.2).toReal)) :=
           DifferentialGeometry.Analysis.CutoffProfile.antitone_value hscaled
         _ = χ p.1 p.2 := (hchi_real p.1 p.2 hfin').symm
   have heq : phi t x = χ t x := by
@@ -165,20 +164,20 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
       parabolic_le := ?_ }
   · have hu_xdiff := hu_space.self_of_nhds
     have hgrad_u :
-        gradientFun (I := I) (S.base.metric t) (u t) x =
-          a • gradientFun (I := I) (S.base.metric t) (rho t) x := by
+        gradientFun (I := I) (S.metric t) (u t) x =
+          a • gradientFun (I := I) (S.metric t) (rho t) x := by
       have hu_eq : u t = a • rho t := by
         funext y
         simp only [u, Pi.smul_apply, smul_eq_mul]
       rw [hu_eq]
-      exact gradientFun_const_smul (I := I) (S.base.metric t) a
+      exact gradientFun_const_smul (I := I) (S.metric t) a
         hρ.space_diff_nhds.self_of_nhds
     have hgrad_phi :
-        gradientFun (I := I) (S.base.metric t) (phi t) x =
+        gradientFun (I := I) (S.metric t) (phi t) x =
           deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x) •
-            gradientFun (I := I) (S.base.metric t) (u t) x := by
+            gradientFun (I := I) (S.metric t) (u t) x := by
       simpa only [phi] using
-        (gradientFun_comp (I := I) (S.base.metric t)
+        (gradientFun_comp (I := I) (S.metric t)
           (hvalue (u t x)) hu_xdiff)
     have he_sq : Real.exp (2 * Λ * t) = Real.exp (Λ * t) ^ 2 := by
       rw [← Real.exp_nat_mul]
@@ -189,11 +188,11 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
       rw [he_sq]
       exact (sq_le_sq₀ (Real.exp_pos _).le hU).2 heU
     have hgrad_u_sq :
-        (S.base.metric t).inner x
-            (gradientFun (I := I) (S.base.metric t) (u t) x)
-            (gradientFun (I := I) (S.base.metric t) (u t) x) ≤
+        (S.metric t).inner x
+            (gradientFun (I := I) (S.metric t) (u t) x)
+            (gradientFun (I := I) (S.metric t) (u t) x) ≤
           a ^ 2 * U ^ 2 := by
-      rw [hgrad_u, metric_inner_smul_self (I := I) (S.base.metric t) x]
+      rw [hgrad_u, metric_inner_smul_self (I := I) (S.metric t) x]
       exact (mul_le_mul_of_nonneg_left hρ.grad_sq (sq_nonneg a)).trans
         (mul_le_mul_of_nonneg_left he2U (sq_nonneg a))
     have hprofile := hsq (u t x)
@@ -203,14 +202,14 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
       dsimp only [ε]
       exact le_add_of_nonneg_right (mul_nonneg hCη (by positivity))
     calc
-      (S.base.metric t).inner x
-          (gradientFun (I := I) (S.base.metric t) (phi t) x)
-          (gradientFun (I := I) (S.base.metric t) (phi t) x) =
+      (S.metric t).inner x
+          (gradientFun (I := I) (S.metric t) (phi t) x)
+          (gradientFun (I := I) (S.metric t) (phi t) x) =
           (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x)) ^ 2 *
-            (S.base.metric t).inner x
-              (gradientFun (I := I) (S.base.metric t) (u t) x)
-              (gradientFun (I := I) (S.base.metric t) (u t) x) := by
-        rw [hgrad_phi, metric_inner_smul_self (I := I) (S.base.metric t) x]
+            (S.metric t).inner x
+              (gradientFun (I := I) (S.metric t) (u t) x)
+              (gradientFun (I := I) (S.metric t) (u t) x) := by
+        rw [hgrad_phi, metric_inner_smul_self (I := I) (S.metric t) x]
       _ ≤ (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x)) ^ 2 *
             (a ^ 2 * U ^ 2) :=
         mul_le_mul_of_nonneg_left hgrad_u_sq (sq_nonneg _)
@@ -236,9 +235,9 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
             parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
               (fun _ y => (0 : TangentSpace I y)) u t x -
           deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x) *
-            (S.base.metric t).inner x
-              (gradientFun (I := I) (S.base.metric t) (u t) x)
-              (gradientFun (I := I) (S.base.metric t) (u t) x) := by
+            (S.metric t).inner x
+              (gradientFun (I := I) (S.metric t) (u t) x)
+              (gradientFun (I := I) (S.metric t) (u t) x) := by
       simpa only [phi, gradientAt, flowG] using
         (parabolic_comp_nhds (I := I) (flowG (I := I) S) T
           (fun _ y => (0 : TangentSpace I y))
@@ -252,9 +251,9 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
               parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
                 (fun _ y => (0 : TangentSpace I y)) u t x -
             deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x) *
-              (S.base.metric t).inner x
-                (gradientFun (I := I) (S.base.metric t) (u t) x)
-                (gradientFun (I := I) (S.base.metric t) (u t) x) := hcomp
+              (S.metric t).inner x
+                (gradientFun (I := I) (S.metric t) (u t) x)
+                (gradientFun (I := I) (S.metric t) (u t) x) := hcomp
         _ = 0 := by
           rw [DifferentialGeometry.Analysis.CutoffProfile.deriv_zero_of_le hsmall,
             DifferentialGeometry.Analysis.CutoffProfile.deriv2_zero_of_le hsmall]
@@ -264,12 +263,12 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
           positivity
     · let e : Real := Real.exp (Λ * t)
       let r0 : Real :=
-        (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal
+        (riemannianEDistOf (I := I) (S.metric t) O x).toReal
       let Pρ : Real := parabolicOperatorWithDrift (I := I) (flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y)) rho t x
-      let G2 : Real := (S.base.metric t).inner x
-        (gradientFun (I := I) (S.base.metric t) (u t) x)
-        (gradientFun (I := I) (S.base.metric t) (u t) x)
+      let G2 : Real := (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t) (u t) x)
+        (gradientFun (I := I) (S.metric t) (u t) x)
       have hu_gt : 1 < u t x := lt_of_not_ge hsmall
       have hu_eq : u t x = a * e * r0 := by
         dsimp only [u, e, r0, rho]
@@ -296,20 +295,20 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
         rw [he_sq]
         exact (sq_le_sq₀ (Real.exp_pos _).le hU).2 heU
       have hgrad_u :
-          gradientFun (I := I) (S.base.metric t) (u t) x =
-            a • gradientFun (I := I) (S.base.metric t) (rho t) x := by
+          gradientFun (I := I) (S.metric t) (u t) x =
+            a • gradientFun (I := I) (S.metric t) (rho t) x := by
         have hu_eq : u t = a • rho t := by
           funext y
           simp only [u, Pi.smul_apply, smul_eq_mul]
         rw [hu_eq]
-        exact gradientFun_const_smul (I := I) (S.base.metric t) a
+        exact gradientFun_const_smul (I := I) (S.metric t) a
           hρ.space_diff_nhds.self_of_nhds
       have hG2_nonneg : 0 ≤ G2 := by
         dsimp only [G2]
-        exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) (S.base.metric t) x _
+        exact DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) (S.metric t) x _
       have hG2 : G2 ≤ a ^ 2 * U ^ 2 := by
         dsimp only [G2]
-        rw [hgrad_u, metric_inner_smul_self (I := I) (S.base.metric t) x]
+        rw [hgrad_u, metric_inner_smul_self (I := I) (S.metric t) x]
         exact (mul_le_mul_of_nonneg_left hρ.grad_sq (sq_nonneg a)).trans
           (mul_le_mul_of_nonneg_left he_sq_le (sq_nonneg a))
       have hparρ : -e * (2 * (d - 1) / r0 + Q) ≤ Pρ := by
@@ -351,14 +350,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem nonempty_shi_barrier_cutoff_data_of_solution
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T K : Real}
     (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcomplete :
-      RiemannianMetricComplete (I := I) (S.base.metric 0))
+      RiemannianMetricComplete (I := I) (S.metric 0))
     (hK : 0 ≤ K)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K) :
@@ -376,11 +375,11 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
   let U : Real := Real.exp (Λ * T)
   let z : Nat → Real → M → ENNReal := fun n s y =>
     ENNReal.ofReal (Real.exp (Λ * s) / R n) *
-      riemannianEDistOf (I := I) (S.base.metric s) O y
+      riemannianEDistOf (I := I) (S.metric s) O y
   let chi : Nat → Real → M → Real := fun n s y =>
     DifferentialGeometry.Analysis.CutoffProfile.evalue (z n s y)
   let support : Nat → Set M := fun n =>
-    {y | riemannianEDistOf (I := I) (S.base.metric 0) O y ≤
+    {y | riemannianEDistOf (I := I) (S.metric 0) O y ≤
       ENNReal.ofReal (2 * R n)}
   have hdNat_pos : 0 < Module.finrank Real E :=
     Nat.pos_of_ne_zero (NeZero.ne _)
@@ -396,15 +395,15 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
     dsimp only [R]
     positivity
   have hcurv0 : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric s) y 4
-        (S.base.rm04 s y) ≤ K := by
+      normSq0S (I := I) (S.metric s) y 4
+        (S.rm04 s y) ≤ K := by
     intro s hs y
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
       Nat.add_zero] using hcurv s hs y
   have hricQuad : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
       ∀ v : TangentSpace I y,
-        |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-          Λ * (S.base.metric s).inner y v v := by
+        |ricciTensor (I := I) (S.metric s) y v v| ≤
+          Λ * (S.metric s).inner y v v := by
     intro s hs y v
     simpa only [Λ, d, dNat] using
       (ricci_quadratic_form_bound_of_solution_curvature_bound
@@ -412,7 +411,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
   have hpde :=
     metricPDE_Icc (I := I) S hS hslab (fun _ h => hreg ⟨h.1, h.2.le⟩)
   have hequiv :=
-    metric_equiv_Icc_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s)
+    metric_equiv_Icc_of_abs_ricciTensor_le (I := I) (fun s => S.metric s)
       hpde hricQuad
   have hedist :=
     edistCont_Icc (I := I) S hS hslab (fun _ h => hreg ⟨h.1, h.2.le⟩) hricQuad O
@@ -483,37 +482,37 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
       simp only [mul_zero, zero_le_one]
   have hanchor :
       ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) O y ≤
+        riemannianEDistOf (I := I) (S.metric 0) O y ≤
           ENNReal.ofReal (Real.exp (Λ * s)) *
             riemannianEDistOf
-              (I := I) (S.base.metric s) O y := by
+              (I := I) (S.metric s) O y := by
     intro s hs y
     have hmetric :
         ∀ z : M, ∀ v : TangentSpace I z,
-          (S.base.metric 0).inner z v v ≤
+          (S.metric 0).inner z v v ≤
             Real.exp (2 * Λ * s) *
-              (S.base.metric s).inner z v v := by
+              (S.metric s).inner z v v := by
       intro z v
       have hlo := (hequiv s hs z v).1
       have hlo' :
           Real.exp (-(2 * Λ * s)) *
-              (S.base.metric 0).inner z v v ≤
-            (S.base.metric s).inner z v v := by
+              (S.metric 0).inner z v v ≤
+            (S.metric s).inner z v v := by
         simpa only [sub_zero] using hlo
       calc
-        (S.base.metric 0).inner z v v =
+        (S.metric 0).inner z v v =
             Real.exp (2 * Λ * s) *
               (Real.exp (-(2 * Λ * s)) *
-                (S.base.metric 0).inner z v v) := by
+                (S.metric 0).inner z v v) := by
           rw [← mul_assoc, ← Real.exp_add]
           ring_nf
           simp only [Real.exp_zero, one_mul]
         _ ≤ Real.exp (2 * Λ * s) *
-              (S.base.metric s).inner z v v :=
+              (S.metric s).inner z v v :=
           mul_le_mul_of_nonneg_left hlo' (Real.exp_pos _).le
     have hdist :=
       DifferentialGeometry.edistOf_le_of_quad
-        (I := I) (S.base.metric s) (S.base.metric 0)
+        (I := I) (S.metric s) (S.metric 0)
         (Real.exp_pos (2 * Λ * s)) hmetric O y
     have hsqrt :
         Real.sqrt (Real.exp (2 * Λ * s)) =
@@ -550,7 +549,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
           (fun p : Real × M =>
             ENNReal.ofReal (Real.exp (Λ * p.1) / R n) *
               riemannianEDistOf
-                (I := I) (S.base.metric p.1) O p.2)
+                (I := I) (S.metric p.1) O p.2)
           (Set.Icc 0 T ×ˢ (Set.univ : Set M)) :=
       hcoef.continuousOn.ennreal_mul hedist
         (fun p _ => Or.inl
@@ -590,24 +589,24 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
         z n s y * ENNReal.ofReal (R n) =
           ENNReal.ofReal (Real.exp (Λ * s)) *
             riemannianEDistOf
-              (I := I) (S.base.metric s) O y := by
+              (I := I) (S.metric s) O y := by
       dsimp only [z]
       rw [ENNReal.ofReal_div_of_pos (hR n)]
       calc
         (ENNReal.ofReal (Real.exp (Λ * s)) /
               ENNReal.ofReal (R n) *
             riemannianEDistOf
-              (I := I) (S.base.metric s) O y) *
+              (I := I) (S.metric s) O y) *
               ENNReal.ofReal (R n) =
             (ENNReal.ofReal (Real.exp (Λ * s)) /
                 ENNReal.ofReal (R n) *
               ENNReal.ofReal (R n)) *
                 riemannianEDistOf
-                  (I := I) (S.base.metric s) O y := by
+                  (I := I) (S.metric s) O y := by
           ac_rfl
         _ = ENNReal.ofReal (Real.exp (Λ * s)) *
               riemannianEDistOf
-                (I := I) (S.base.metric s) O y := by
+                (I := I) (S.metric s) O y := by
           rw [ENNReal.div_mul_cancel hR0 hRtop]
     have hright :
         (2 : ENNReal) * ENNReal.ofReal (R n) =
@@ -621,19 +620,19 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
     have hsmall :
         ENNReal.ofReal (Real.exp (Λ * s)) *
             riemannianEDistOf
-              (I := I) (S.base.metric s) O y <
+              (I := I) (S.metric s) O y <
           ENNReal.ofReal (2 * R n) := by
       simpa only [hleft, hright] using hmul
     have hout :
         ¬ riemannianEDistOf
-            (I := I) (S.base.metric 0) O y ≤
+            (I := I) (S.metric 0) O y ≤
           ENNReal.ofReal (2 * R n) := by
       simpa only [support, Set.mem_ofPred_eq] using hy
     have hlarge :
         ENNReal.ofReal (2 * R n) <
           ENNReal.ofReal (Real.exp (Λ * s)) *
             riemannianEDistOf
-              (I := I) (S.base.metric s) O y :=
+              (I := I) (S.metric s) O y :=
       (lt_of_not_ge hout).trans_le (hanchor s hs y)
     exact (not_lt_of_ge hlarge.le) hsmall
   refine
@@ -735,7 +734,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
       exact herr_nonneg n
   · have hdist_fin :
         riemannianEDistOf
-            (I := I) (S.base.metric t) O x ≠ ⊤ := by
+            (I := I) (S.metric t) O x ≠ ⊤ := by
       intro htop
       have hcoef0 :
           ENNReal.ofReal (Real.exp (Λ * t) / R n) ≠ 0 :=
@@ -743,7 +742,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
           (div_pos (Real.exp_pos _) (hR n))
       have hz_top : z n t x = ⊤ := by
         change ENNReal.ofReal (Real.exp (Λ * t) / R n) *
-            riemannianEDistOf (I := I) (S.base.metric t) O x = ⊤
+            riemannianEDistOf (I := I) (S.metric t) O x = ⊤
         rw [htop, ENNReal.mul_top hcoef0]
       have hchi_zero : chi n t x = 0 := by
         dsimp only [chi]
@@ -764,7 +763,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
     have hrho_grad_sq := hrho_spec.2.2.2.2.2.1
     have hrho_par := hrho_spec.2.2.2.2.2.2
     let upper : DistanceBarrier.ScaledDistanceSupport (I := I) S O T t x d Λ
-        (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal :=
+        (riemannianEDistOf (I := I) (S.metric t) O x).toReal :=
       { rho := rho
         eq_at := hrho_eq
         upper_nhds := hrho_upper
@@ -776,19 +775,19 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
     have hdist_nhds :
         ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
           riemannianEDistOf
-              (I := I) (S.base.metric p.1) O p.2 ≠ ⊤ := by
+              (I := I) (S.metric p.1) O p.2 ≠ ⊤ := by
       have hdist_at :
           ContinuousWithinAt
             (fun p : Real × M =>
               riemannianEDistOf
-                (I := I) (S.base.metric p.1) O p.2)
+                (I := I) (S.metric p.1) O p.2)
             (spacetimeSlab (M := M) T) (t, x) := by
         simpa only [spacetimeSlab] using
           (hedist (t, x) ⟨ht, Set.mem_univ x⟩)
       have hev :
           ∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
             riemannianEDistOf
-                (I := I) (S.base.metric p.1) O p.2 < ⊤ :=
+                (I := I) (S.metric p.1) O p.2 < ⊤ :=
         hdist_at (Iio_mem_nhds hdist_fin.lt_top)
       filter_upwards [hev] with p hp
       exact ne_of_lt hp
@@ -797,7 +796,7 @@ theorem nonempty_shi_barrier_cutoff_data_of_solution
     have hchi : chi n = fun s y =>
         DifferentialGeometry.Analysis.CutoffProfile.evalue
           (ENNReal.ofReal (a n * Real.exp (Λ * s)) *
-            riemannianEDistOf (I := I) (S.base.metric s) O y) := by
+            riemannianEDistOf (I := I) (S.metric s) O y) := by
       funext s y
       dsimp only [chi, z, a]
       rw [div_eq_mul_inv, mul_comm (Real.exp (Λ * s))]

@@ -197,8 +197,7 @@ theorem exists_spatialCanonicalWitness_of_canonicalWitness_restrictOpen_margins
     (x : U) (hQ : metricScalarAt g x.val = R) {L : ℝ} (hL : -L ≤ 0)
     (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U) (hh0 : h 0 = scaleMetric R hR (g.restrictOpen U))
     {ε C m : ℝ} (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
-    (K : CanonicalWitness ({ base.metric := h } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U)
-      (RealTimeInterval.closed (-L) 0 hL)) ε C C x 0)
+    (K : CanonicalWitness ({ metric := h } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U)) (RealTimeInterval.closed (-L) 0 hL) ε C C x 0)
     (hK : K.capTubeHasNeckChart ε) (hKm : K.toSpatial.HasMargins m)
     (hball : riemannianClosedBallOf (scaleMetric R hR g) x.val (2 * C + 1) ⊆ U) :
     ∃ W : SpatialCanonicalWitness g ε C C x.val, W.capTubeHasNeckChart ε ∧ W.HasMargins m := by
@@ -277,13 +276,12 @@ def BufferedTransferData.ofRestrictOpenMargins
     (D : E.BufferedFootprintData p q ηout C C m k)
     (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hrec : ∀ᶠ n in atTop, ∃ (U : Opens P.Carrier) (hp : p ∈ U)
-      (hR : 0 < metricScalarAt (E.incoming.flow.base.metric (D.v n)) p) (L : ℝ) (hL : -L ≤ 0)
+      (hR : 0 < metricScalarAt (E.incoming.flow.metric (D.v n)) p) (L : ℝ) (hL : -L ≤ 0)
       (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel U)
-      (_ : h 0 = scaleMetric _ hR ((E.incoming.flow.base.metric (D.v n)).restrictOpen U))
-      (K : CanonicalWitness ({ base.metric := h } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U)
-        (RealTimeInterval.closed (-L) 0 hL)) ηfine C C ⟨p, hp⟩ 0),
+      (_ : h 0 = scaleMetric _ hR ((E.incoming.flow.metric (D.v n)).restrictOpen U))
+      (K : CanonicalWitness ({ metric := h } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U)) (RealTimeInterval.closed (-L) 0 hL) ηfine C C ⟨p, hp⟩ 0),
       K.capTubeHasNeckChart ηfine ∧ K.toSpatial.HasMargins m ∧
-        riemannianClosedBallOf (scaleMetric _ hR (E.incoming.flow.base.metric (D.v n))) p
+        riemannianClosedBallOf (scaleMetric _ hR (E.incoming.flow.metric (D.v n))) p
           (2 * C + 1) ⊆ U) :
     E.BufferedTransferData p q ηfine ηout C C m k :=
   BufferedTransferData.ofFootprint D hle (hrec.mono fun _ ⟨U, hp, hR, _, hL, h, hh0,

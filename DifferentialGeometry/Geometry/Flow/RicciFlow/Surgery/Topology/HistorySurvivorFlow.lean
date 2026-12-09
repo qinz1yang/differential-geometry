@@ -160,14 +160,12 @@ theorem backwardSurvivorSlabMetric_terminal
 
 def backwardSurvivorClosedSlab
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle)
-      (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ)
-        (H.time_strictMono i.castSucc_lt_succ).le) where
-  base := { metric := H.backwardSurvivorSlabMetric first last hle i hf hl }
+    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle) :=
+  { metric := H.backwardSurvivorSlabMetric first last hle i hf hl }
 
 theorem backwardSurvivorClosedSlab_isSolutionOn
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) :
-    IsSolutionOn (H.backwardSurvivorClosedSlab first last hle i hf hl) := by
+    IsSolutionOn (H.backwardSurvivorClosedSlab first last hle i hf hl) (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
   apply isSolutionOn_of_joint_metric _
     (uniqueDiffOn_Icc (H.time_strictMono i.castSucc_lt_succ))
     (H.backwardSurvivorSlabMetric first last hle i hf hl)
@@ -208,10 +206,9 @@ theorem exists_backwardSurvivor_isSolutionOn :
           (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
             (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time last) ×ˢ univ) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first last hlt.le)
-          (RealTimeInterval.closed (H.time first) (H.time last)
-            (H.time_strictMono hlt).le)) := by
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hlt.le)) (RealTimeInterval.closed (H.time first) (H.time last)
+            (H.time_strictMono hlt).le) := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, last.val = first.val + n + 1 := by
     exact ⟨last.val - first.val - 1, by omega⟩
   let stageIndex (j : Fin (n + 2)) : Fin (H.eventCount + 1) :=
@@ -439,7 +436,7 @@ theorem backwardSurvivorTerminalFaceMetric_hasDerivAt
 theorem backwardSurvivorTerminalFaceMetric_before
     {t : ℝ} (ht : t < H.time i.succ) :
     H.backwardSurvivorTerminalFaceMetric first i hle t =
-      (((H.event i).incoming.flow.base.metric t).restrictOpen
+      (((H.event i).incoming.flow.metric t).restrictOpen
         (H.backwardSurvivorDomain first i.castSucc hle)).restrictOpen
           (H.backwardSurvivorTerminalFace first i hle) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -456,7 +453,7 @@ theorem backwardSurvivorTerminalFaceMetric_initial :
   intro x v w
   rw [H.backwardSurvivorTerminalFaceMetric_inner,
     (H.event i).terminal.extendedMetric_before (H.event i).incoming.lt]
-  change ((H.event i).incoming.flow.base.metric (H.time i.castSucc)).inner x.val.val v w =
+  change ((H.event i).incoming.flow.metric (H.time i.castSucc)).inner x.val.val v w =
     (H.backwardSurvivorInitialMetric first i.castSucc hle i.castSucc hle le_rfl).inner x.val v w
   rw [H.event_initial i]
   dsimp only [backwardSurvivorInitialMetric]
@@ -477,13 +474,11 @@ theorem backwardSurvivorTerminalFaceMetric_terminal :
     OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
 
 def backwardSurvivorTerminalFaceClosedSlab :
-    SolutionOn (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)
-      (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ)
-        (H.time_strictMono i.castSucc_lt_succ).le) where
-  base := { metric := H.backwardSurvivorTerminalFaceMetric first i hle }
+    SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle) :=
+  { metric := H.backwardSurvivorTerminalFaceMetric first i hle }
 
 theorem backwardSurvivorTerminalFaceClosedSlab_isSolutionOn :
-    IsSolutionOn (H.backwardSurvivorTerminalFaceClosedSlab first i hle) := by
+    IsSolutionOn (H.backwardSurvivorTerminalFaceClosedSlab first i hle) (RealTimeInterval.closed (H.time i.castSucc) (H.time i.succ) (H.time_strictMono i.castSucc_lt_succ).le) := by
   apply isSolutionOn_of_joint_metric _
     (uniqueDiffOn_Icc (H.time_strictMono i.castSucc_lt_succ))
     (H.backwardSurvivorTerminalFaceMetric first i hle)
@@ -537,10 +532,9 @@ theorem exists_backwardSurvivorTerminal_isSolutionOn :
           (⟨q.2, (G q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
             (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
         (Icc (H.time first) (H.time i.succ) ×ˢ univ) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)
-          (RealTimeInterval.closed (H.time first) (H.time i.succ)
-            (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le)))) := by
+      IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorTerminalFace first i hle)) (RealTimeInterval.closed (H.time first) (H.time i.succ)
+            (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le))) := by
   rcases eq_or_lt_of_le hle with he | hlt
   · subst first
     refine ⟨H.backwardSurvivorTerminalFaceMetric i.castSucc i le_rfl, ?_, ?_,

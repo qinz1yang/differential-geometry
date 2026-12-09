@@ -37,40 +37,40 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_restrict_connCompOpen
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (p : M) :
-    IsSolutionOn (I := I) (solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) p)) := by
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) (p : M) :
+    IsSolutionOn (I := I) (solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) p)) D := by
   let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (connectedComponentOpen (I := I) p) := by
     simpa using (inferInstance : IsManifold I ∞ (connectedComponentOpen (I := I) p))
   exact isSolutionOn_restrictOpen (I := I) S hS (connectedComponentOpen (I := I) p)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem rmNormSq_solutionOnRestrictOpen
-    (S : SolutionOn (I := I) (M := M) D) (U : Opens M)
+    (S : SolutionFamily (I := I) (M := M)) (U : Opens M)
     (t : ℝ) (x : U) :
     FlowMetricBall.rmNormSq (solutionOnRestrictOpen (I := I) S U) t x =
       FlowMetricBall.rmNormSq S t (x : M) := by
-  have hsec : metricRm04 (I := I) (M := U) ((S.base.metric t).restrictOpen U) x =
-      metricRm04 (I := I) (M := M) (S.base.metric t) (x : M) := by
+  have hsec : metricRm04 (I := I) (M := U) ((S.metric t).restrictOpen U) x =
+      metricRm04 (I := I) (M := M) (S.metric t) (x : M) := by
     ext slots
-    have h := metricRm04_restrictOpen_eval (I := I) (S.base.metric t) U x slots
+    have h := metricRm04_restrictOpen_eval (I := I) (S.metric t) U x slots
     simp only [mfderiv_subtype_val_apply] at h
     exact h
-  change normSq0S (I := I) (M := U) ((S.base.metric t).restrictOpen U) x 4
-      (metricRm04 (I := I) (M := U) ((S.base.metric t).restrictOpen U) x) =
-    normSq0S (I := I) (M := M) (S.base.metric t) (x : M) 4
-      (metricRm04 (I := I) (M := M) (S.base.metric t) (x : M))
+  change normSq0S (I := I) (M := U) ((S.metric t).restrictOpen U) x 4
+      (metricRm04 (I := I) (M := U) ((S.metric t).restrictOpen U) x) =
+    normSq0S (I := I) (M := M) (S.metric t) (x : M) 4
+      (metricRm04 (I := I) (M := M) (S.metric t) (x : M))
   rw [normSq0S_restrictOpen_apply, hsec]
 
 omit [SigmaCompactSpace M] in
 theorem rmNormSq_restrict_connCompOpen
-    (S : SolutionOn (I := I) (M := M) D) (p : M) (t : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (p : M) (t : ℝ)
     (x : connectedComponentOpen (I := I) p) :
     FlowMetricBall.rmNormSq
         (solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) p)) t x =
       FlowMetricBall.rmNormSq S t (x : M) :=
   rmNormSq_solutionOnRestrictOpen S (connectedComponentOpen (I := I) p) t x
 
-variable {S : SolutionOn (I := I) (M := M) D} {time : RealTimeInterval.FlowTime D}
+variable {S : SolutionFamily (I := I) (M := M)} {time : RealTimeInterval.FlowTime D}
 
 def FlowMetricBall.onConnectedComponent (B : FlowMetricBall S time) :
     FlowMetricBall
@@ -82,36 +82,36 @@ def FlowMetricBall.onConnectedComponent (B : FlowMetricBall S time) :
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem FlowMetricBall.set_subset_connCompOpen (B : FlowMetricBall S time) :
     B.set ⊆ (connectedComponentOpen (I := I) B.center : Set M) :=
-  edistOf_ball_subset_connCompOpen (I := I) (S.base.metric (time : ℝ)) B.center B.radius
+  edistOf_ball_subset_connCompOpen (I := I) (S.metric (time : ℝ)) B.center B.radius
 
 omit [SigmaCompactSpace M] in
 theorem FlowMetricBall.onConnectedComponent_set (B : FlowMetricBall S time) :
     (FlowMetricBall.onConnectedComponent B).set = (Subtype.val : connectedComponentOpen (I := I) B.center → M) ⁻¹' B.set := by
   ext x
   change riemannianEDistOf (I := I)
-      ((S.base.metric (time : ℝ)).restrictOpen (connectedComponentOpen (I := I) B.center))
+      ((S.metric (time : ℝ)).restrictOpen (connectedComponentOpen (I := I) B.center))
       (connectedComponentPoint (I := I) B.center) x < ENNReal.ofReal B.radius ↔
-    riemannianEDistOf (I := I) (S.base.metric (time : ℝ)) B.center (x : M) <
+    riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center (x : M) <
       ENNReal.ofReal B.radius
   rw [edistOf_restrictOpen_connCompOpen (I := I)
-    (S.base.metric (time : ℝ)) B.center (connectedComponentPoint (I := I) B.center) x]
+    (S.metric (time : ℝ)) B.center (connectedComponentPoint (I := I) B.center) x]
   rfl
 
 theorem FlowMetricBall.onConnectedComponent_volume (B : FlowMetricBall S time) :
     (FlowMetricBall.onConnectedComponent B).volume = B.volume := by
   have hB : MeasurableSet B.set := by
     have hd : Continuous (fun y : M ↦
-        riemannianEDistOf (I := I) (S.base.metric (time : ℝ)) B.center y) := by
+        riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center y) := by
       simpa only [riemannianEDistOf] using
-        continuous_riemannianEDist (S.base.metric (time : ℝ)) B.center
+        continuous_riemannianEDist (S.metric (time : ℝ)) B.center
     exact (isOpen_lt hd continuous_const).measurableSet
   change riemannianVolumeMeasure (I := I) (M := connectedComponentOpen (I := I) B.center)
-      ((S.base.metric (time : ℝ)).restrictOpen (connectedComponentOpen (I := I) B.center))
+      ((S.metric (time : ℝ)).restrictOpen (connectedComponentOpen (I := I) B.center))
       (FlowMetricBall.onConnectedComponent B).set =
-    riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : ℝ)) B.set
+    riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ)) B.set
   rw [FlowMetricBall.onConnectedComponent_set B]
   exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    (I := I) (S.base.metric (time : ℝ)) (connectedComponentOpen (I := I) B.center)
+    (I := I) (S.metric (time : ℝ)) (connectedComponentOpen (I := I) B.center)
     hB (FlowMetricBall.set_subset_connCompOpen B)
 
 theorem FlowMetricBall.onConnectedComponent_noncollapsed_iff
@@ -127,14 +127,14 @@ theorem FlowMetricBall.fixed_terminal_rm_control_onConnectedComponent
     (B : FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ x ∈ B.set,
-      B.radius ^ 4 * normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 1) :
+      B.radius ^ 4 * normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 1) :
     Icc ((time : ℝ) - (FlowMetricBall.onConnectedComponent B).radius ^ 2) (time : ℝ) ⊆ D.carrier ∧
       ∀ t ∈ Icc ((time : ℝ) - (FlowMetricBall.onConnectedComponent B).radius ^ 2) (time : ℝ),
         ∀ x ∈ (FlowMetricBall.onConnectedComponent B).set,
           (FlowMetricBall.onConnectedComponent B).radius ^ 4 * normSq0S (I := I)
-            ((solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) B.center)).base.metric t)
+            ((solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) B.center)).metric t)
             x 4
-            ((solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) B.center)).base.rm04 t x)
+            ((solutionOnRestrictOpen (I := I) S (connectedComponentOpen (I := I) B.center)).rm04 t x)
             ≤ 1 := by
   refine ⟨hslab, ?_⟩
   intro t ht x hx

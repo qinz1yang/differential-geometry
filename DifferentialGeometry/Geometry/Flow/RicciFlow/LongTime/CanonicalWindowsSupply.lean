@@ -91,7 +91,7 @@ theorem RetainedCoreHistory.hasCanonicalCutoffRecords_appendEvent_spliceAfter
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hfuture : H.horizon < s) {p₀ q : CutoffParameters} {δ₀ ρ₀ : ℝ}
     (hH : H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀)

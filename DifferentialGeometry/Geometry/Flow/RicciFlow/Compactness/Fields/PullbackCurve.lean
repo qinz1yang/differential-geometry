@@ -67,7 +67,7 @@ theorem SourceDomainMetricData.pullbackMetric_inner_lVelocity
       (X.term (subseq k)).sigmaCompact
     (D.pullbackMetric t).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) =
-      ((X.term (subseq k)).S.family.metric t).inner
+      ((X.term (subseq k)).S.metric t).inner
         (Phi.map k (alpha s : P.M))
         (lVelocity (I := I) (fun r ↦ Phi.map k (alpha r : P.M)) s)
         (lVelocity (I := I) (fun r ↦ Phi.map k (alpha r : P.M)) s) := by
@@ -148,7 +148,7 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
       (X.term (subseq k)).sigmaCompact
     (sourceMetric (I := I) Phi k t).inner ⟨alpha s, hs⟩
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) =
-      ((X.term (subseq k)).S.family.metric t).inner
+      ((X.term (subseq k)).S.metric t).inner
         (Phi.map k (alpha s))
         (lVelocity (I := I) (fun r ↦ Phi.map k (alpha r)) s)
         (lVelocity (I := I) (fun r ↦ Phi.map k (alpha r)) s) := by
@@ -228,7 +228,7 @@ theorem PointedCGHMaps.sourceMetric_inner_lVelocity
     (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)
   rw [hmetric]
   calc
-    _ = ((X.term (subseq k)).S.family.metric t).inner
+    _ = ((X.term (subseq k)).S.metric t).inner
           (Phi.map k (↑(⟨alpha s, hs⟩ : SourceDomain (I := I) Phi k) : P.M))
           (mfderiv I I
             (fun y : SourceDomain (I := I) Phi k ↦ Phi.map k (y : P.M))

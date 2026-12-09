@@ -55,9 +55,9 @@ theorem exists_normalized_klim_mixed_jet_bound
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim kappa F → F.S.scalar 0 F.basepoint = 1 →
         ∀ t : ℝ, t ≤ 0 → ∀ y : F.M,
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤ ENNReal.ofReal A →
-          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
-          mixedCurvatureNorm F.S p q t y ≤ C := by
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤ ENNReal.ofReal A →
+          DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+          mixedCurvatureNorm F.S D p q t y ≤ C := by
   classical
   obtain ⟨K, _, hspatial⟩ := exists_normalized_klim_spatial_jet_constants (I := I) hdim kappa
   choose P hP using fun j : ℕ => exists_mixed_curvature_jet_polynomials 3 p j
@@ -67,12 +67,12 @@ theorem exists_normalized_klim_mixed_jet_bound
   intro D F hK hbase t ht y hy
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hdim_y : Module.finrank ℝ (TangentSpace I y) = 3 := hdim
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (F.S.base.metric t) y hdim_y
-  have hON : ∀ i j, (F.S.base.metric t).inner y (basis i) (basis j) =
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (F.S.metric t) y hdim_y
+  have hON : ∀ i j, (F.S.metric t).inner y (basis i) (basis j) =
       if i = j then 1 else 0 := horth
   have hactual : DifferentiableWithinAt ℝ
-        (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S p q t y) slots =
+        (fun s => mixedCurvatureTensor F.S D p q s y) (Set.Iic 0) t ∧
+      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S D p q t y) slots =
         MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
     rcases lt_or_eq_of_le ht with htneg | rfl
     · have htr : t ∈ D.regular := by simpa only [hK.regular_eq, Set.mem_Iio] using htneg
@@ -86,7 +86,7 @@ theorem exists_normalized_klim_mixed_jet_bound
         (fun j s hs => hP j F.S F.isSolution s (hreg hs) y basis) q
   refine ⟨hactual.1, ?_⟩
   have hbound := norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
-    (mixedCurvatureTensor F.S p q t y) hactual.2 B
+    (mixedCurvatureTensor F.S D p q t y) hactual.2 B
     (fun j _ => hspatial D F hK hbase A hA t ht j y hy)
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
@@ -150,65 +150,65 @@ theorem exists_pointed_buffered_mixed_curvature_bounds
     (hcomplete : MetricComplete (I := I) (L.atTime (I := I) 0))
     (A : ℝ) (hA : 0 ≤ A) :
     ∃ B : ℕ → ℕ → ℝ, (∀ p q, 0 < B p q) ∧ ∃ N : ℕ, ∀ i ≥ N,
-      riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A ⊆ Phi.source i ∧
-      ∀ x ∈ riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A,
-        riemannianEDistOf (I := I) ((X.term (phi i)).S.base.metric 0)
+      riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A ⊆ Phi.source i ∧
+      ∀ x ∈ riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A,
+        riemannianEDistOf (I := I) ((X.term (phi i)).S.metric 0)
           (X.term (phi i)).basepoint (Phi.map i x) ≤ ENNReal.ofReal (2 * A) ∧
         ∀ p q : ℕ, ∀ t : ℝ, t ≤ 0 →
           DifferentiableWithinAt ℝ
-            (fun s => mixedCurvatureTensor (X.term (phi i)).S p q s (Phi.map i x)) (Iic 0) t ∧
-          mixedCurvatureNorm (X.term (phi i)).S p q t (Phi.map i x) ≤ B p q := by
+            (fun s => mixedCurvatureTensor (X.term (phi i)).S X.D p q s (Phi.map i x)) (Iic 0) t ∧
+          mixedCurvatureNorm (X.term (phi i)).S X.D p q t (Phi.map i x) ≤ B p q := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   choose B hB hbound using
     fun p q : ℕ => exists_normalized_klim_mixed_jet_bound (I := I)
       hdim kappa (2 * A) (by positivity) p q
-  have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
+  have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
-  let K := riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint (A + 1)
+  let K := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1)
   have hK : IsCompact K := hmetricComplete.closedEBall_isCompact L.basepoint (A + 1)
   have href (i : ℕ) : (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     rw [hcanonical i]
     rfl
   obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href K hK 1 zero_lt_one
   refine ⟨B, hB, N, fun i hi => ?_⟩
-  have hin : riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A ⊆ K :=
+  have hin : riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A ⊆ K :=
     fun x hx => hx.trans (ENNReal.ofReal_le_ofReal (by linarith))
   refine ⟨fun x hx => (hN i hi).1 (hin hx), fun x hx => ?_⟩
   have hupper : ∀ y ∈ K, ∀ v : TangentSpace I y,
-      ((X.term (phi i)).S.base.metric 0).inner (Phi.map i y)
+      ((X.term (phi i)).S.metric 0).inner (Phi.map i y)
           (mfderiv I I (Phi.map i) y v) (mfderiv I I (Phi.map i) y v) ≤
-        (2 : ℝ) ^ 2 * (L.S.base.metric 0).inner y v v := by
+        (2 : ℝ) ^ 2 * (L.S.metric 0).inner y v v := by
     intro y hy v
     have herr := (abs_le.mp ((hN i hi).2 (y : L.M) hy v)).2
-    change ((X.term (phi i)).S.base.metric 0).inner (Phi.map i (y : L.M))
+    change ((X.term (phi i)).S.metric 0).inner (Phi.map i (y : L.M))
       (mfderiv I I (Phi.map i) (y : L.M) v) (mfderiv I I (Phi.map i) (y : L.M) v) -
-        (L.S.base.metric 0).inner y v v ≤ 1 * (L.S.base.metric 0).inner y v v at herr
-    have hnonneg : 0 ≤ (L.S.base.metric 0).inner y v v := by
+        (L.S.metric 0).inner y v v ≤ 1 * (L.S.metric 0).inner y v v at herr
+    have hnonneg : 0 ≤ (L.S.metric 0).inner y v v := by
       by_cases hv : v = 0
       · simp [hv]
-      · exact ((L.S.base.metric 0).pos y v hv).le
+      · exact ((L.S.metric 0).pos y v hv).le
     nlinarith
-  have hxR : riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x <
+  have hxR : riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x <
       ENNReal.ofReal (A + 1) :=
     hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < A + 1)).mpr (by linarith))
   have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
-    (L.S.base.metric 0) ((X.term (phi i)).S.base.metric 0)
+    (L.S.metric 0) ((X.term (phi i)).S.metric 0)
     ((Phi.atTime (L := L) 0).partialDiffeomorph i) L.basepoint x
     (by linarith : 0 < A + 1) (by norm_num : (0 : ℝ) < 2) (hN i hi).1 hupper hxR
-  change riemannianEDistOf (I := I) ((X.term (phi i)).S.base.metric 0)
+  change riemannianEDistOf (I := I) ((X.term (phi i)).S.metric 0)
     (Phi.map i L.basepoint) (Phi.map i x) ≤
-      ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x at hdist
+      ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x at hdist
   have hbase : Phi.map i L.basepoint = (X.term (phi i)).basepoint := Phi.basepoint_map i
-  have hdistBase : riemannianEDistOf (I := I) ((X.term (phi i)).S.base.metric 0)
+  have hdistBase : riemannianEDistOf (I := I) ((X.term (phi i)).S.metric 0)
       (X.term (phi i)).basepoint (Phi.map i x) ≤
-        ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x :=
-    (congrArg (fun y => riemannianEDistOf (I := I) ((X.term (phi i)).S.base.metric 0)
+        ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x :=
+    (congrArg (fun y => riemannianEDistOf (I := I) ((X.term (phi i)).S.metric 0)
       y (Phi.map i x)) hbase).symm.le.trans hdist
-  have hball : riemannianEDistOf (I := I) ((X.term (phi i)).S.base.metric 0)
+  have hball : riemannianEDistOf (I := I) ((X.term (phi i)).S.metric 0)
       (X.term (phi i)).basepoint (Phi.map i x) ≤ ENNReal.ofReal (2 * A) := by
     calc
-      _ ≤ ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.base.metric 0)
+      _ ≤ ENNReal.ofReal 2 * riemannianEDistOf (I := I) (L.S.metric 0)
           L.basepoint x := hdistBase
       _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal A := mul_le_mul' le_rfl hx
       _ = ENNReal.ofReal (2 * A) := (ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)).symm
@@ -270,12 +270,12 @@ theorem exists_pointed_fixed_reference_equivalence
       (I := I) (Phi.atTime (L := L) a) i) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
       ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
-        B⁻¹ * (L.S.base.metric a).inner x v v ≤
-          ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        B⁻¹ * (L.S.metric a).inner x v v ≤
+          ((X.term (phi i)).S.metric t).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) ∧
-        ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        ((X.term (phi i)).S.metric t).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) ≤
-          B * (L.S.base.metric a).inner x v v := by
+          B * (L.S.metric a).inner x v v := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hd := (hsource 0).dimension_ge_two
     omega⟩
@@ -296,9 +296,9 @@ theorem exists_pointed_fixed_reference_equivalence
   refine ⟨hi.1, ?_⟩
   intro t ht x hx v
   have hQ := (hN i hNi).2 (x : L.M) hx v
-  change |((X.term (phi i)).S.base.metric a).inner (Phi.map i (x : L.M))
+  change |((X.term (phi i)).S.metric a).inner (Phi.map i (x : L.M))
       (mfderiv I I (Phi.map i) (x : L.M) v) (mfderiv I I (Phi.map i) (x : L.M) v) -
-      (L.S.base.metric a).inner x v v| ≤ (1 / 2 : ℝ) * (L.S.base.metric a).inner x v v at hQ
+      (L.S.metric a).inner x v v| ≤ (1 / 2 : ℝ) * (L.S.metric a).inner x v v at hQ
   have hQlo := (abs_le.mp hQ).1
   have hQhi := (abs_le.mp hQ).2
   have hscalarBound : (X.term (phi i)).S.scalar 0 (Phi.map i x) ≤ C :=
@@ -310,20 +310,20 @@ theorem exists_pointed_fixed_reference_equivalence
   have hexp := (hsource (phi i)).metric_inner_le_exp_terminal_bound ha
     (Phi.map i x) hscalarBound (mfderiv I I (Phi.map i) x v)
   have hweighted := mul_le_mul_of_nonneg_left htimeLower hH0.le
-  have hnonneg : 0 ≤ (L.S.base.metric a).inner x v v := by
+  have hnonneg : 0 ≤ (L.S.metric a).inner x v v := by
     by_cases hv : v = 0
     · simp [hv]
-    · exact ((L.S.base.metric a).pos x v hv).le
-  have hmul : (L.S.base.metric a).inner x v v ≤
-      B * ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+    · exact ((L.S.metric a).pos x v hv).le
+  have hmul : (L.S.metric a).inner x v v ≤
+      B * ((X.term (phi i)).S.metric t).inner (Phi.map i x)
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) := by
     change _ ≤ (2 * H0) * _
     change _ ≤ H0 * _ at hexp
     nlinarith
   refine ⟨?_, ?_⟩
   · calc
-      B⁻¹ * (L.S.base.metric a).inner x v v ≤
-          B⁻¹ * (B * ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+      B⁻¹ * (L.S.metric a).inner x v v ≤
+          B⁻¹ * (B * ((X.term (phi i)).S.metric t).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v)) :=
         mul_le_mul_of_nonneg_left hmul (inv_nonneg.mpr hBpos.le)
       _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ hBpos.ne', one_mul]
@@ -394,7 +394,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     {a : ℝ} (ha : a < 0)
     (C0 : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
@@ -405,22 +405,22 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (I := I) (Phi.atTime (L := L) a) i)
     (A : ℝ) (hA : 0 ≤ A) (p : ℕ) (hp : 1 ≤ p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Ico a 0,
-      ∀ x ∈ riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A,
-        metricCovDerivNorm (I := I) p (G i t) (L.S.base.metric a) x ≤ C := by
+      ∀ x ∈ riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A,
+        metricCovDerivNorm (I := I) p (G i t) (L.S.metric a) x ≤ C := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
+  have hmetricComplete : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
-  let K := riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A
-  let Kbig := riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint (A + 1)
+  let K := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A
+  let Kbig := riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1)
   have hK : IsCompact K := hmetricComplete.closedEBall_isCompact L.basepoint A
   have hKbig : IsCompact Kbig := hmetricComplete.closedEBall_isCompact L.basepoint (A + 1)
   have hdist : Continuous (fun x : L.M =>
-      riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x) :=
+      riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x) :=
     DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist
-      (I := I) (L.S.base.metric 0) L.basepoint
+      (I := I) (L.S.metric 0) L.basepoint
   let U : TopologicalSpace.Opens L.M :=
-    ⟨riemannianBallOf (I := I) (L.S.base.metric 0) L.basepoint (A + 1),
+    ⟨riemannianBallOf (I := I) (L.S.metric 0) L.basepoint (A + 1),
       isOpen_lt hdist continuous_const⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
@@ -430,7 +430,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (by linarith : A < A + 1))
   have hUKbig : (U : Set L.M) ⊆ Kbig := by
     intro x hx
-    change riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x ≤
+    change riemannianEDistOf (I := I) (L.S.metric 0) L.basepoint x ≤
       ENNReal.ofReal (A + 1)
     exact le_of_lt hx
   obtain ⟨Bm, hBm, hequiv⟩ := exists_pointed_fixed_reference_equivalence
@@ -454,7 +454,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
   have hpair (i : ℕ) (t : ℝ) (x : L.M) (hx : x ∈ U)
       (v w : TangentSpace I x) :
       (gSeq i t).inner x v w =
-        ((X.term (phi (i + N0))).S.base.metric t).inner (Phi.map (i + N0) x)
+        ((X.term (phi (i + N0))).S.metric t).inner (Phi.map (i + N0) x)
           (mfderiv I I (Phi.map (i + N0)) x v)
           (mfderiv I I (Phi.map (i + N0)) x w) := by
     obtain ⟨V, _hV, hKV, _hVsource, hVpair⟩ := (hgate i).1
@@ -472,15 +472,15 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (X.term (phi (i + N0))).topology (X.term (phi (i + N0))).charted
       (X.term (phi (i + N0))).smooth (X.term (phi (i + N0))).t2
       (X.term (phi (i + N0))).sigmaCompact (Phi.partialDiffeomorph (i + N0))
-      U (hUmap i) (gSeq i t) ((X.term (phi (i + N0))).S.base.metric t)
+      U (hUmap i) (gSeq i t) ((X.term (phi (i + N0))).S.metric t)
       (hpair i t) q ⟨x, hx⟩]
     have htrace := Real.sqrt_le_sqrt (ricTower_normSq_le
       (X.term (phi (i + N0))).S t q (Phi.map (i + N0) x))
     rw [Real.sqrt_mul (by positivity)] at htrace
     have hbound := ((hNb (i + N0) (hgate i).2.2.2).2 x (hUKbig hx)).2 q 0 t ht
     exact htrace.trans (mul_le_mul_of_nonneg_left hbound.2 (Real.sqrt_nonneg _))
-  have hflow (i : ℕ) : ∃ S : SolutionOn (I := I) (M := U) X.D,
-      IsSolutionOn S ∧ ∀ t : ℝ, S.family.metric t = (gSeq i t).restrictOpen (I := I) U :=
+  have hflow (i : ℕ) : ∃ S : SolutionFamily (I := I) (M := U),
+      IsSolutionOn S (X.D) ∧ ∀ t : ℝ, S.metric t = (gSeq i t).restrictOpen (I := I) U :=
     @exists_local_solution_of_pullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (i + N0))).M
       (X.term (phi (i + N0))).topology (X.term (phi (i + N0))).charted
@@ -489,7 +489,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
       (X.term (phi (i + N0))).isSolution (Phi.partialDiffeomorph (i + N0)) U
       (hUmap i) (gSeq i) (hpair i)
   obtain ⟨Cw, hCw⟩ := covOrder_Ico_tail (I := I) (K := K) (U := U)
-    (t0 := a) (omega := 0) (gSeq := gSeq) (gRef := L.S.base.metric a)
+    (t0 := a) (omega := 0) (gSeq := gSeq) (gRef := L.S.metric a)
     hK U.isOpen hKU p Bm hBm KShi hKShi (fun _ => 1) (fun _ => zero_le_one)
     (-a) (fun _ => Bm)
     (by
@@ -506,7 +506,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
     (by
       intro psi hpsi q _hq _hqp i x hx t ht slots
       obtain ⟨S, hS, hmet⟩ := hflow i
-      apply metricCovDeriv_hasDerivAt_of_local_solution (gSeq i) (L.S.base.metric a)
+      apply metricCovDeriv_hasDerivAt_of_local_solution (gSeq i) (L.S.metric a)
         U S hS hmet q (x := ⟨x, hx⟩) (slots := slots)
       rw [(hsource 0).regular_eq]
       exact ht.2.trans_lt hpsi.2)
@@ -609,7 +609,7 @@ theorem exists_pointed_uniform_chart_jet_bound
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     {a : ℝ} (ha : a < 0)
     (C0 : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
@@ -621,7 +621,7 @@ theorem exists_pointed_uniform_chart_jet_bound
     (A : ℝ) (hA : 0 ≤ A) (x₀ : L.M) {Kc : Set L.M} (hKc : IsCompact Kc)
     (hKchart : Kc ⊆ (chartAt H x₀).source)
     (hKball : Kc ⊆ riemannianClosedBallOf (I := I)
-      (L.S.base.metric 0) L.basepoint A) (r : ℕ) :
+      (L.S.metric 0) L.basepoint A) (r : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a 0, ∀ y ∈ Kc,
       ∀ j k : Fin (Module.finrank ℝ E),
         ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G i t) x₀ j k)
@@ -629,7 +629,7 @@ theorem exists_pointed_uniform_chart_jet_bound
   classical
   have hregular : ∀ q : ℕ, q ≤ r → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ Ico a 0, ∀ z ∈ Kc,
-        metricCovDerivNorm (I := I) q (G i t) (L.S.base.metric a) z ≤ C := by
+        metricCovDerivNorm (I := I) q (G i t) (L.S.metric a) z ≤ C := by
     intro q _hq
     rcases q.eq_zero_or_pos with rfl | hqpos
     · obtain ⟨B, hB, hEq⟩ := exists_pointed_fixed_reference_equivalence
@@ -639,12 +639,12 @@ theorem exists_pointed_uniform_chart_jet_bound
       obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
       intro t ht z hz
       have hmetricEq : MetricUniformEquivalentOn (I := I) Kc
-          (L.S.base.metric a) (G i t) B := by
+          (L.S.metric a) (G i t) B := by
         refine ⟨hB, ?_⟩
         intro x hx v
         rw [hpair t x (hKU hx) v v]
         exact hi.2 t ⟨ht.1, ht.2.le⟩ x hx v
-      exact covNorm0_le (I := I) (G i t) (L.S.base.metric a) z hB
+      exact covNorm0_le (I := I) (G i t) (L.S.metric a) z hB
         ((metricUniformEquivalentOn_symm hmetricEq).2 z hz)
     · obtain ⟨C, _hC, hbdd⟩ := exists_pointed_uniform_positive_covariant_bound
         hdim Phi hsource hnormalized hcomplete G hG ha C0 hc0 Ca hca A hA q hqpos
@@ -652,13 +652,13 @@ theorem exists_pointed_uniform_chart_jet_bound
       filter_upwards [hbdd] with i hi
       exact fun t ht z hz => hi t ht z (hKball hz)
   obtain ⟨Breg, hBreg, hreg⟩ := eventually_uniform_chart_jet_bound
-    G (L.S.base.metric a) (Ico a 0) x₀ hKc hKchart r hregular
+    G (L.S.metric a) (Ico a 0) x₀ hKc hKchart r hregular
   have hterminal : ∀ q : ℕ, q ≤ r → ∃ C : ℝ, ∀ᶠ i in atTop,
       ∀ t ∈ ({0} : Set ℝ), ∀ z ∈ Kc,
-        metricCovDerivNorm (I := I) q (G i t) (L.S.base.metric 0) z ≤ C := by
+        metricCovDerivNorm (I := I) q (G i t) (L.S.metric 0) z ≤ C := by
     intro q hq
     obtain ⟨Cself, hself⟩ := metricCovDerivNorm_bddOn (I := I)
-      hKc q (L.S.base.metric 0) (L.S.base.metric 0)
+      hKc q (L.S.metric 0) (L.S.metric 0)
     have hclose := Geometry.Metric.Convergence.eventually_pointed_extension_metric_close
       (Phi.atTime (L := L) 0) C0 hc0 (fun i => G i 0) Kc hKc
       (by
@@ -671,12 +671,12 @@ theorem exists_pointed_uniform_chart_jet_bound
     intro t ht z hz
     have ht0 : t = 0 := mem_singleton_iff.mp ht
     subst t
-    exact (covNorm_le_add (I := I) q (G i 0) (L.S.base.metric 0)
-      (L.S.base.metric 0) z).trans (add_le_add (hself z hz)
+    exact (covNorm_le_add (I := I) q (G i 0) (L.S.metric 0)
+      (L.S.metric 0) z).trans (add_le_add (hself z hz)
         ((derivNorm_le_sup (I := I) hKc hq (G i 0)
-          (L.S.base.metric 0) (L.S.base.metric 0) hz).trans hi.le))
+          (L.S.metric 0) (L.S.metric 0) hz).trans hi.le))
   obtain ⟨Bzero, _hBzero, hzero⟩ := eventually_uniform_chart_jet_bound
-    G (L.S.base.metric 0) {0} x₀ hKc hKchart r hterminal
+    G (L.S.metric 0) {0} x₀ hKc hKchart r hterminal
   refine ⟨max Breg Bzero, hBreg.trans (le_max_left _ _), ?_⟩
   filter_upwards [hreg, hzero] with i hiReg hiZero
   intro t ht y hy j k
@@ -741,7 +741,7 @@ variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
     ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
     ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-      (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+      (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
   {a : ℝ}
   (hconv : ∀ t ∈ Icc a 0,
@@ -754,16 +754,16 @@ include hsource hG hconv
 theorem pointed_extension_inner_uniform_on_closed_time
     (ha : a ≤ 0) (x : L.M) (v w : TangentSpace I x) :
     TendstoUniformlyOn (fun i t => (G i t).inner x v w)
-      (fun t => (L.S.base.metric t).inner x v w) atTop (Icc a 0) := by
+      (fun t => (L.S.metric t).inner x v w) atTop (Icc a 0) := by
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
-  let S : ℝ := (L.S.base.metric 0).inner x (v + w) (v + w) +
-    (L.S.base.metric 0).inner x v v + (L.S.base.metric 0).inner x w w
-  have hnonneg (z : TangentSpace I x) : 0 ≤ (L.S.base.metric 0).inner x z z := by
+  let S : ℝ := (L.S.metric 0).inner x (v + w) (v + w) +
+    (L.S.metric 0).inner x v v + (L.S.metric 0).inner x w w
+  have hnonneg (z : TangentSpace I x) : 0 ≤ (L.S.metric 0).inner x z z := by
     by_cases hz : z = 0
     · subst z
       simp
-    · exact ((L.S.base.metric 0).pos x z hz).le
+    · exact ((L.S.metric 0).pos x z hz).le
   have hS : 0 ≤ S := add_nonneg (add_nonneg (hnonneg (v + w)) (hnonneg v)) (hnonneg w)
   let δ : ℝ := ε / (S + 1)
   have hδ : 0 < δ := div_pos hε (by positivity)
@@ -777,15 +777,15 @@ theorem pointed_extension_inner_uniform_on_closed_time
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   intro t ht
   have hquad (z : TangentSpace I x) :
-      |(G i t).inner x z z - (L.S.base.metric t).inner x z z| ≤
-        δ * (L.S.base.metric 0).inner x z z := by
+      |(G i t).inner x z z - (L.S.metric t).inner x z z| ≤
+        δ * (L.S.metric 0).inner x z z := by
     rw [hpair t x (hKU (mem_singleton x)) z z]
     exact hi.2 t ht x (mem_singleton x) z
   have huv := abs_le.mp (hquad (v + w))
   have hv := abs_le.mp (hquad v)
   have hw := abs_le.mp (hquad w)
-  rw [metric_add_self (G i t) x v w, metric_add_self (L.S.base.metric t) x v w] at huv
-  have hbound : |(G i t).inner x v w - (L.S.base.metric t).inner x v w| ≤ δ * S := by
+  rw [metric_add_self (G i t) x v w, metric_add_self (L.S.metric t) x v w] at huv
+  have hbound : |(G i t).inner x v w - (L.S.metric t).inner x v w| ≤ δ * S := by
     rw [abs_le]
     dsimp only [S]
     constructor <;> nlinarith [mul_nonneg hδ.le hS]
@@ -799,21 +799,21 @@ theorem pointed_spatial_jets_uniform_on_closed_time
     (j k : Fin (Module.finrank ℝ E))
     {U : Set E} (hU : IsOpen U) (hchart : U ⊆ (extChartAt I x₀).target)
     (hball : ∀ y ∈ U, (extChartAt I x₀).symm y ∈
-      riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A)
+      riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a 0, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G i t) x₀ j k) y -
-        iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.S.base.metric t) x₀ j k) y‖ ≤ ε := by
+        iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.S.metric t) x₀ j k) y‖ ≤ ε := by
   obtain ⟨C0, hc0⟩ := hconv 0 ⟨ha.le, le_rfl⟩
   obtain ⟨Ca, hca⟩ := hconv a ⟨le_rfl, ha.le⟩
   apply uniform_spatial_jets_on_compact_time_of_local_bounds hU isCompact_Icc
     (fun i t => chartGramOnE (I := I) (G i t) x₀ j k)
-    (fun t => chartGramOnE (I := I) (L.S.base.metric t) x₀ j k)
+    (fun t => chartGramOnE (I := I) (L.S.metric t) x₀ j k)
     (fun i t _ => (chartGramOnE_contDiffOn (I := I) (G i t) x₀ j k).mono hchart)
-    (fun t _ => (chartGramOnE_contDiffOn (I := I) (L.S.base.metric t) x₀ j k).mono hchart)
+    (fun t _ => (chartGramOnE_contDiffOn (I := I) (L.S.metric t) x₀ j k).mono hchart)
     ?_ ?_ ?_ hK hKU r
   · intro y _hy
-    change ContinuousOn (fun t => (L.S.base.metric t).inner ((extChartAt I x₀).symm y)
+    change ContinuousOn (fun t => (L.S.metric t).inner ((extChartAt I x₀).symm y)
       (chartBasisVecFiber (I := I) x₀ j ((extChartAt I x₀).symm y))
       (chartBasisVecFiber (I := I) x₀ k ((extChartAt I x₀).symm y))) (Icc a 0)
     apply (L.isSolution.smoothMetric.coeff_cont _ _ _).mono
@@ -829,7 +829,7 @@ theorem pointed_spatial_jets_uniform_on_closed_time
       have hs := (extChartAt I x₀).map_target (hchart (hK'U hy))
       rwa [extChartAt_source_eq_chartAt_source] at hs
     have hKcBall : Kc ⊆ riemannianClosedBallOf (I := I)
-        (L.S.base.metric 0) L.basepoint A := by
+        (L.S.metric 0) L.basepoint A := by
       rintro _ ⟨y, hy, rfl⟩
       exact hball y (hK'U hy)
     obtain ⟨B, _hB, hbdd⟩ := exists_pointed_uniform_chart_jet_bound
@@ -890,12 +890,12 @@ theorem pointed_time_jets_uniform_on_closed_time
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.base.metric s))
+    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.metric s))
     (hB : ∀ n q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Iic 0) s)
     (hC : ∀ q s, s ≤ 0 → ∀ x : L.M,
@@ -909,7 +909,7 @@ theorem pointed_time_jets_uniform_on_closed_time
     (p : V) (A : ℝ) (hA : 0 ≤ A)
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hball : ∀ y ∈ U, (extChartAt I (p : L.M)).symm y ∈
-      riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A)
+      riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a 0, ∀ y ∈ K,
@@ -929,13 +929,13 @@ theorem pointed_time_jets_uniform_on_closed_time
     obtain ⟨W, _hW, hVW, hWs, _hpair⟩ := hN₀ (n + N₀) (by omega)
     exact subset_closure.trans (hVW.trans hWs)
   have hpair (n : ℕ) (t : ℝ) (x : L.M) (hx : x ∈ V) (v w : TangentSpace I x) :
-      (G' n t).inner x v w = ((X.term (phi (n + N₀))).S.base.metric t).inner
+      (G' n t).inner x v w = ((X.term (phi (n + N₀))).S.metric t).inner
         (Phi.map (n + N₀) x) (mfderiv I I (Phi.map (n + N₀)) x v)
         (mfderiv I I (Phi.map (n + N₀)) x w) := by
     obtain ⟨W, _hW, hVW, _hWs, hp⟩ := hN₀ (n + N₀) (by omega)
     exact hp t x (hVW (subset_closure hx)) v w
-  have hflow (n : ℕ) : ∃ T : SolutionOn (I := I) (M := V) X.D,
-      IsSolutionOn T ∧ ∀ t, T.base.metric t = (G' n t).restrictOpen (I := I) V :=
+  have hflow (n : ℕ) : ∃ T : SolutionFamily (I := I) (M := V),
+      IsSolutionOn T (X.D) ∧ ∀ t, T.metric t = (G' n t).restrictOpen (I := I) V :=
     @exists_local_solution_of_pullback E _ _ _ _ H _ I _
       L.M L.topology L.charted L.smooth L.t2 (X.term (phi (n + N₀))).M
       (X.term (phi (n + N₀))).topology (X.term (phi (n + N₀))).charted
@@ -948,7 +948,7 @@ theorem pointed_time_jets_uniform_on_closed_time
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a 0, ∀ y ∈ Q,
         ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) (G' n t) (p : L.M) i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.S.base.metric t) (p : L.M) i j) y‖ ≤ ε := by
+          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.S.metric t) (p : L.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := pointed_spatial_jets_uniform_on_closed_time Phi hsource G hG hconv
       hdim hnormalized hcomplete ha A hA (p : L.M) i j hU
       (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p)) hball hQ hQU m ε hε
@@ -993,7 +993,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
-    {D₀ : RealTimeInterval} (L : SolutionOn (I := I) (M := P.M) D₀) (hL : IsSolutionOn L)
+    {D₀ : RealTimeInterval} (L : SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -1001,12 +1001,12 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.base.metric s))
+    (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : P.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Icc c b) s)
     (hC : ∀ q s, s ∈ Icc c b → ∀ x : P.M,
@@ -1016,7 +1016,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
       IsCompact Q → Q ⊆ (extChartAt I p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
         ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.base.metric t) p i j) y‖ ≤ ε)
+          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
     (V : TopologicalSpace.Opens P.M) (hV : IsCompact (closure (V : Set P.M)))
     (p : V) {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
@@ -1037,13 +1037,13 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
     obtain ⟨W, _hW, hVW, hWs, _hpair⟩ := hN₀ (n + N₀) (by omega)
     exact subset_closure.trans (hVW.trans hWs)
   have hpair (n : ℕ) (t : ℝ) (x : P.M) (hx : x ∈ V) (v w : TangentSpace I x) :
-      (G' n t).inner x v w = ((X.term (phi (n + N₀))).S.base.metric t).inner
+      (G' n t).inner x v w = ((X.term (phi (n + N₀))).S.metric t).inner
         (Phi.map (n + N₀) x) (mfderiv I I (Phi.map (n + N₀)) x v)
         (mfderiv I I (Phi.map (n + N₀)) x w) := by
     obtain ⟨W, _hW, hVW, _hWs, hp⟩ := hN₀ (n + N₀) (by omega)
     exact hp t x (hVW (subset_closure hx)) v w
-  have hflow (n : ℕ) : ∃ T : SolutionOn (I := I) (M := V) X.D,
-      IsSolutionOn T ∧ ∀ t, T.base.metric t = (G' n t).restrictOpen (I := I) V :=
+  have hflow (n : ℕ) : ∃ T : SolutionFamily (I := I) (M := V),
+      IsSolutionOn T (X.D) ∧ ∀ t, T.metric t = (G' n t).restrictOpen (I := I) V :=
     @exists_local_solution_of_pullback E _ _ _ _ H _ I _
       P.M P.topology P.charted P.smooth P.t2 (X.term (phi (n + N₀))).M
       (X.term (phi (n + N₀))).topology (X.term (phi (n + N₀))).charted
@@ -1056,7 +1056,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
       (hQU : Q ⊆ U) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
         ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) (G' n t) (p : P.M) i j) y -
-          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.base.metric t) (p : P.M) i j) y‖ ≤ ε := by
+          iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.metric t) (p : P.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := hgram p i j Q hQ
       (hQU.trans (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p))) m ε hε
     exact ⟨N, fun n hn t ht y hy => hN (n + N₀) (by omega) t ht y hy⟩
@@ -1115,12 +1115,12 @@ theorem pointed_error_jets_uniform_on_compacts
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.base.metric s))
+    (hCzero : ∀ s, C 0 s = metricTensorField (L.S.metric s))
     (hB : ∀ n q s, s ≤ 0 → ∀ x : L.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Iic 0) s)
     (hC : ∀ q s, s ≤ 0 → ∀ x : L.M,
@@ -1133,24 +1133,24 @@ theorem pointed_error_jets_uniform_on_compacts
     (K : Set L.M) (hK : IsCompact K) (r q : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a 0, ∀ x ∈ K,
       tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
-        (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
+        (L.S.metric t) (L.S.metric t) x ≤ ε := by
   classical
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let : ConnectedSpace L.M := hconnected
-  have hc : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
+  have hc : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
   obtain ⟨V, hKV, hV, A, hA, hVA⟩ :=
-    Geometry.Metric.exists_precompact_bounded_comparison_open (L.S.base.metric 0) hc L.basepoint hK
+    Geometry.Metric.exists_precompact_bounded_comparison_open (L.S.metric 0) hc L.basepoint hK
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
   apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKV
     (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
-      (L.S.base.metric t) (L.S.base.metric t) x) (Icc a 0)
+      (L.S.metric t) (L.S.metric t) x) (Icc a 0)
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
   have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p
   have hball : ∀ y ∈ (extChartAt I p).target, (extChartAt I (p : L.M)).symm y ∈
-      riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A := by
+      riemannianClosedBallOf (I := I) (L.S.metric 0) L.basepoint A := by
     intro y hy
     rw [← Geometry.Metric.extChartAt_subtype_symm_eq (I := I) V p hy]
     exact hVA ((extChartAt I p).symm y).property
@@ -1203,18 +1203,18 @@ theorem exists_pointed_uniform_error_jets
           (I := I) (Phi.atTime (L := L) t) k) :
     ∃ G : ℕ → ℝ → SmoothRiemannianMetric I L.M,
     ∃ J : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2,
-      (∀ i t, J i 0 t = metricTensorField (G i t) - metricTensorField (L.S.base.metric t)) ∧
+      (∀ i t, J i 0 t = metricTensorField (G i t) - metricTensorField (L.S.metric t)) ∧
       (∀ i q t, t ≤ 0 → ∀ x : L.M,
         HasDerivWithinAt (fun s => J i q s x) (J i (q + 1) t x) (Iic 0) t) ∧
       (∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
         ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
           ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-            (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+            (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
               (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) ∧
       ∀ a : ℝ, a < 0 → ∀ K : Set L.M, IsCompact K → ∀ r q : ℕ,
         ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc a 0, ∀ x ∈ K,
           tensor02CovDerivNormWith (I := I) r (J i q t)
-            (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
+            (L.S.metric t) (L.S.metric t) x ≤ ε := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨G, B, hBzero, hBderiv, hG⟩ :=
     exists_pointed_extension_time_jets Phi hlimit.carrier_eq hlimit.regular_eq
@@ -1274,7 +1274,7 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := I) X P phi)
-    {D₀ : RealTimeInterval} (L : SolutionOn (I := I) (M := P.M) D₀) (hL : IsSolutionOn L)
+    {D₀ : RealTimeInterval} (L : SolutionFamily (I := I) (M := P.M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -1282,12 +1282,12 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := I) (M := P.M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.base.metric s))
+    (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : P.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Icc c b) s)
     (hC : ∀ q s, s ∈ Icc c b → ∀ x : P.M,
@@ -1297,11 +1297,11 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
       IsCompact Q → Q ⊆ (extChartAt I p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ Q,
         ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) (G n t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.base.metric t) p i j) y‖ ≤ ε)
+          iteratedFDeriv ℝ r (chartGramOnE (I := I) (L.metric t) p i j) y‖ ≤ ε)
     (K : Set P.M) (hK : IsCompact K) (r q : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ x ∈ K,
       tensor02CovDerivNormWith (I := I) r (B n q t - C q t)
-        (L.base.metric t) (L.base.metric t) x ≤ ε := by
+        (L.metric t) (L.metric t) x ≤ ε := by
   classical
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
@@ -1312,7 +1312,7 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
     fun n t => B n q t - C q t
   apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKW
     (fun n t x => tensor02CovDerivNormWith (I := I) r (F n t)
-      (L.base.metric t) (L.base.metric t) x) J
+      (L.metric t) (L.metric t) x) J
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
   have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p

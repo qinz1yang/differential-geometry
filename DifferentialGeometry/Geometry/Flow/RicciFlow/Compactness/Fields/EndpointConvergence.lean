@@ -84,7 +84,7 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MovingShiBoundOn (Φ.target k) a b
-        (fun _ t => (X.term (subseq k)).S.family.metric t) 0 C)
+        (fun _ t => (X.term (subseq k)).S.metric t) 0 C)
     (bf : BumpFamily Φ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -204,7 +204,7 @@ theorem exists_tendstoUniformlyOn_gSeqExt_chartGramMatrix_right_endpoint
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MovingShiBoundOn (Φ.target k) a b
-        (fun _ t => (X.term (subseq k)).S.family.metric t) 0 C)
+        (fun _ t => (X.term (subseq k)).S.metric t) 0 C)
     (bf : BumpFamily Φ) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted

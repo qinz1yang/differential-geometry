@@ -76,7 +76,7 @@ theorem FlowMetricConvergenceData.eventually_lSegmentValue_lt_lLength_add
         let : T2Space L.M := L.t2
         let : IsManifold I ∞ L.M := L.smooth
         let : SigmaCompactSpace L.M := L.sigmaCompact
-      ∀ t ∈ Icc beta psi, L.S.family.metric t = co.gInf t)
+      ∀ t ∈ Icc beta psi, L.S.metric t = co.gInf t)
     (T a b : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (alpha : Real → (L.atTime 0).M)
     (halpha : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
@@ -283,7 +283,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
         let : T2Space L.M := L.t2
         let : IsManifold I ∞ L.M := L.smooth
         let : SigmaCompactSpace L.M := L.sigmaCompact
-      ∀ t ∈ Icc beta psi, L.S.family.metric t = co.gInf t)
+      ∀ t ∈ Icc beta psi, L.S.metric t = co.gInf t)
     (hLimPreconnected : let : TopologicalSpace L.M := L.topology
       PreconnectedSpace L.M)
     (T a b K0 : Real) (ha : 0 ≤ a) (hab : a ≤ b)
@@ -651,11 +651,11 @@ private theorem lSegmentValue_eq_lCost_of_minimizer
   let : RegularSpace P.M := inferInstance
   let : PreconnectedSpace P.M := hPreconnected
   let topM : TopologicalSpace P.M := inferInstance
-  let : PseudoMetricSpace P.M := (P.S.base.metric T).toPseudoMetricSpace
+  let : PseudoMetricSpace P.M := (P.S.metric T).toPseudoMetricSpace
   let : TopologicalSpace P.M := topM
-  have hMet : MetricFamilySmoothOn (I := I) (M := P.M) X.D P.S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := P.M) X.D (P.S.family X.D).metric :=
     P.isSolution.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := P.M) P.S := ⟨P.isSolution.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := P.M) P.S X.D := ⟨P.isSolution.scalarCont⟩
   have hEq := lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
     P.S hMet hSc T K0 0 (Real.sqrt tau) (le_refl 0) (Real.sqrt_nonneg tau)
     (fun r hr z ↦ hScalar (T - r)
@@ -716,7 +716,7 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
         let : T2Space L.M := L.t2
         let : IsManifold I ∞ L.M := L.smooth
         let : SigmaCompactSpace L.M := L.sigmaCompact
-      ∀ t ∈ Icc beta psi, L.S.family.metric t = co.gInf t)
+      ∀ t ∈ Icc beta psi, L.S.metric t = co.gInf t)
     (hLimPreconnected : let : TopologicalSpace L.M := L.topology
       PreconnectedSpace L.M)
     (T K0 tau : Real) (htau : 0 ≤ tau)

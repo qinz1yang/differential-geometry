@@ -21,27 +21,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T c : ℝ} (hT : 0 ≤ T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T c : ℝ} (hT : 0 ≤ T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (x : M) (u w v : TangentSpace I x)
     (hlow : ∀ s ∈ Ioc (0 : ℝ) T, ∀ z : TangentSpace I x,
-      Real.sqrt ((S.base.metric 0).inner x z z) ≤
-        Real.exp c * Real.sqrt ((S.base.metric s).inner x z z))
+      Real.sqrt ((S.metric 0).inner x z z) ≤
+        Real.exp c * Real.sqrt ((S.metric s).inner x z z))
     (hup : ∀ s ∈ Ioc (0 : ℝ) T, ∀ z : TangentSpace I x,
-      Real.sqrt ((S.base.metric s).inner x z z) ≤
-        Real.exp c * Real.sqrt ((S.base.metric 0).inner x z z))
+      Real.sqrt ((S.metric s).inner x z z) ≤
+        Real.exp c * Real.sqrt ((S.metric 0).inner x z z))
     (hint : IntervalIntegrable
       (fun s => Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x)) volume 0 T) :
     IntervalIntegrable
-      (fun s => (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v)
+      (fun s => (S.metric 0).inner x (connectionVariationSpeed S s x u w) v)
       volume 0 T := by
   let f : ℝ → ℝ := fun s =>
-    (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v
-  let F : ℝ → ℝ := fun s => (S.base.metric 0).inner x
+    (S.metric 0).inner x (connectionVariationSpeed S s x u w) v
+  let F : ℝ → ℝ := fun s => (S.metric 0).inner x
     (CovariantDerivative.difference
-      (leviCivitaConnection (S.base.metric s)) (leviCivitaConnection (S.base.metric 0)) x u w) v
+      (leviCivitaConnection (S.metric s)) (leviCivitaConnection (S.metric 0)) x u w) v
   have heq : deriv F =ᵐ[volume.restrict (uIoc 0 T)] f := by
     rw [uIoc_of_le hT]
     refine ae_restrict_of_ae_eq_of_ae_restrict Ioo_ae_eq_Ioc ?_
@@ -54,9 +54,9 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
     (aestronglyMeasurable_deriv F _).congr heq
   let cn : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5)
   let C : ℝ := 3 * cn * Real.exp (3 * c) *
-    Real.sqrt ((S.base.metric 0).inner x u u) *
-    Real.sqrt ((S.base.metric 0).inner x w w) *
-    Real.sqrt ((S.base.metric 0).inner x v v)
+    Real.sqrt ((S.metric 0).inner x u u) *
+    Real.sqrt ((S.metric 0).inner x w w) *
+    Real.sqrt ((S.metric 0).inner x v v)
   apply (hint.const_mul C).mono_fun' hmeas
   change ∀ᵐ s ∂volume.restrict (uIoc 0 T),
     ‖f s‖ ≤ C * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x)
@@ -64,7 +64,7 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
   refine Eventually.of_forall fun s hs => ?_
   have hscc : s ∈ Icc (0 : ℝ) T := ⟨hs.1.le, hs.2⟩
   have hspeed := norm_connection_variation_le_of_metric_comparison
-    (S.base.metric 0) (S.base.metric s) x (nablaRicci S s x)
+    (S.metric 0) (S.metric s) x (nablaRicci S s x)
     (connectionVariationSpeed S s x u w) u w
     (r := cn * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x)) (c := c)
     (fun z => connectionVariationKoszulOn_connectionVariationSpeed S T s hscc x u w z)
@@ -72,15 +72,15 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
     (hlow s hs) (hup s hs)
   rw [Real.norm_eq_abs]
   calc |f s|
-      ≤ Real.sqrt ((S.base.metric 0).inner x
+      ≤ Real.sqrt ((S.metric 0).inner x
           (connectionVariationSpeed S s x u w) (connectionVariationSpeed S s x u w)) *
-          Real.sqrt ((S.base.metric 0).inner x v v) :=
+          Real.sqrt ((S.metric 0).inner x v v) :=
         DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-          (S.base.metric 0) x (connectionVariationSpeed S s x u w) v
+          (S.metric 0) x (connectionVariationSpeed S s x u w) v
     _ ≤ (3 * (cn * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x)) *
-          Real.exp (3 * c) * Real.sqrt ((S.base.metric 0).inner x u u) *
-          Real.sqrt ((S.base.metric 0).inner x w w)) *
-          Real.sqrt ((S.base.metric 0).inner x v v) :=
+          Real.exp (3 * c) * Real.sqrt ((S.metric 0).inner x u u) *
+          Real.sqrt ((S.metric 0).inner x w w)) *
+          Real.sqrt ((S.metric 0).inner x v v) :=
         mul_le_mul_of_nonneg_right hspeed (Real.sqrt_nonneg _)
     _ = C * Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x) := by
         dsimp [C]
@@ -106,8 +106,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T K : ℝ} (hT : 0 ≤ T)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T K : ℝ} (hT : 0 ≤ T)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (x : M) (u w v : TangentSpace I x)
@@ -115,25 +115,25 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
     (hint : IntervalIntegrable
       (fun s => Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x)) volume 0 T) :
     IntervalIntegrable
-      (fun s => (S.base.metric 0).inner x (connectionVariationSpeed S s x u w) v)
+      (fun s => (S.metric 0).inner x (connectionVariationSpeed S s x u w) v)
       volume 0 T := by
   let L : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   have hL : 0 ≤ L := by dsimp [L]; positivity
   have hcurv0 : ∀ s ∈ Icc (0 : ℝ) T,
-      DifferentialGeometry.Tensor0SBundle.normSq0S (S.base.metric s) x 4
-        (S.base.rm04 s x) ≤ K := by
+      DifferentialGeometry.Tensor0SBundle.normSq0S (S.metric s) x 4
+        (S.rm04 s x) ≤ K := by
     intro s hs
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
       using hcurv s hs
   have hric : ∀ s ∈ Icc (0 : ℝ) T, ∀ y ∈ ({x} : Set M),
       ∀ z : TangentSpace I y,
-      |ricciTensor (S.base.metric s) y z z| ≤ L * (S.base.metric s).inner y z z := by
+      |ricciTensor (S.metric s) y z z| ≤ L * (S.metric s).inner y z z := by
     intro s hs y hy z
     have hyx : y = x := Set.mem_singleton_iff.mp hy
     subst y
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S x z (hcurv0 s hs)
   have hpde := metricPDE_Icc S hS hcarrier (fun _ h => hregular ⟨h.1, h.2.le⟩)
-  have hequiv := metric_equiv_Icc_on_of_abs_ricciTensor_le (fun s => S.base.metric s) {x} hpde hric
+  have hequiv := metric_equiv_Icc_on_of_abs_ricciTensor_le (fun s => S.metric s) {x} hpde hric
   have hsqrt {a b c : ℝ} (h : a ≤ Real.exp (2 * c) * b) :
       Real.sqrt a ≤ Real.exp c * Real.sqrt b := by
     have hrw : Real.exp (2 * c) * b = Real.exp c ^ 2 * b := by
@@ -146,24 +146,24 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
   apply intervalIntegrable_connectionVariationSpeed_pairing_of_metric_comparison
     S hS hT hcarrier hregular x u w v (c := L * T) ?_ ?_ hint
   · intro s hs z
-    have hlo : Real.exp (-(2 * L * s)) * (S.base.metric 0).inner x z z ≤
-        (S.base.metric s).inner x z z := by
+    have hlo : Real.exp (-(2 * L * s)) * (S.metric 0).inner x z z ≤
+        (S.metric s).inner x z z := by
       simpa only [sub_zero] using (hequiv s ⟨hs.1.le, hs.2⟩ x (by simp) z).1
     have hmul := mul_le_mul_of_nonneg_left hlo (Real.exp_pos (2 * L * s)).le
     have heq : Real.exp (2 * L * s) *
-        (Real.exp (-(2 * L * s)) * (S.base.metric 0).inner x z z) =
-        (S.base.metric 0).inner x z z := by
+        (Real.exp (-(2 * L * s)) * (S.metric 0).inner x z z) =
+        (S.metric 0).inner x z z := by
       rw [← mul_assoc, ← Real.exp_add]
       simp
     rw [heq] at hmul
-    have hcompare : (S.base.metric 0).inner x z z ≤
-        Real.exp (2 * (L * s)) * (S.base.metric s).inner x z z := by
+    have hcompare : (S.metric 0).inner x z z ≤
+        Real.exp (2 * (L * s)) * (S.metric s).inner x z z := by
       simpa only [mul_assoc] using hmul
     exact (hsqrt hcompare).trans (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hs.2 hL)) (Real.sqrt_nonneg _))
   · intro s hs z
-    have hupper : (S.base.metric s).inner x z z ≤
-        Real.exp (2 * (L * s)) * (S.base.metric 0).inner x z z := by
+    have hupper : (S.metric s).inner x z z ≤
+        Real.exp (2 * (L * s)) * (S.metric 0).inner x z z := by
       simpa only [sub_zero, mul_assoc] using
         (hequiv s ⟨hs.1.le, hs.2⟩ x (by simp) z).2
     exact (hsqrt hupper).trans (mul_le_mul_of_nonneg_right

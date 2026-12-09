@@ -34,23 +34,23 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {v : M}
 
 namespace StrongNeck
 
-def compactSideDomain (nk : StrongNeck S eps v t)
+def compactSideDomain (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     CompactDomain M :=
   DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides
     (isSmoothEmbedding_bicollarSliceMap nk.bicollar nk.bicollar_isSmoothEmbedding c)
     (nk.bicollarSides ψ c) (range_bicollarSliceMap nk.bicollar c)
 
-@[simp] theorem compactSideDomain_carrier (nk : StrongNeck S eps v t)
+@[simp] theorem compactSideDomain_carrier (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     (nk.compactSideDomain ψ c).carrier = closure (nk.bicollarSides ψ c).compactSide := rfl
 
-theorem bicollar_slice (nk : StrongNeck S eps v t) (a : AxialInterval eps⁻¹) :
+theorem bicollar_slice (nk : StrongNeck S D eps v t) (a : AxialInterval eps⁻¹) :
     sliceImage nk.bicollar a = nk.map '' (Set.univ ×ˢ ({(a : ℝ)} : Set ℝ)) := by
   refine Set.ext fun y => ⟨?_, ?_⟩
   · rintro ⟨p, hp, hpy⟩
@@ -61,13 +61,13 @@ theorem bicollar_slice (nk : StrongNeck S eps v t) (a : AxialInterval eps⁻¹) 
     have hcoord : (p.1, (a : ℝ)) = p := Prod.ext rfl hp.2.symm
     exact (congrArg nk.map hcoord).trans hpy
 
-def localCapOfCompactSide (nk : StrongNeck S eps v t)
+def localCapOfCompactSide (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides ψ))
     (core : CapCore (closure
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide)) (p : M)
     (hp : p ∈ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide) :
-    LocalCap S eps p t
+    LocalCap S D eps p t
       (closure (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∪
         nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) := by
   let _ : T2Space M := ψ.symm.toHomeomorph.t2Space
@@ -134,7 +134,7 @@ def localCapOfCompactSide (nk : StrongNeck S eps v t)
     rw [← nk.bicollar_slice a, ← nk.bicollar_slice b]
     exact (d b).compactSide_disjoint_sphere.mono_left (ho.slice_subset_later_compact hab)
 
-theorem localCapOfCompactSide_selected_neck (nk : StrongNeck S eps v t)
+theorem localCapOfCompactSide_selected_neck (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (ho : IsAxiallyOriented nk.bicollar (nk.bicollarSides ψ))
     (core : CapCore (closure
@@ -149,12 +149,12 @@ theorem localCapOfCompactSide_selected_neck (nk : StrongNeck S eps v t)
   refine ⟨rfl, rfl, rfl, fun _ => ⟨rfl, rfl, rfl, rfl⟩, ?_⟩
   exact ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
 
-theorem exists_localCap_of_capCore (nk : StrongNeck S eps v t)
+theorem exists_localCap_of_capCore (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
     (core : CapCore (closure
       (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide)) (p : M)
     (hp : p ∈ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide) :
-    ∃ (neck : StrongNeck S eps v t) (U : Set M) (cap : LocalCap S eps p t U),
+    ∃ (neck : StrongNeck S D eps v t) (U : Set M) (cap : LocalCap S D eps p t U),
       (neck = nk ∨ neck = nk.axialReflection) ∧
       U = closure (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∪
         neck.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1) ∧
@@ -214,12 +214,12 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {v : M}
 
 namespace StrongNeck
 
-theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
+theorem nonempty_capCore_compactSide (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     Nonempty (CapCore (closure (nk.bicollarSides ψ c).compactSide)) := by
   let e : SphereTwo → M := bicollarSliceMap nk.bicollar c
@@ -251,10 +251,10 @@ theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
   rw [image_comp, hcore]
   exact ψ.toHomeomorph.symm_image_image _
 
-theorem exists_localCap_of_mem_compactSide (nk : StrongNeck S eps v t)
+theorem exists_localCap_of_mem_compactSide (nk : StrongNeck S D eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (p : M)
     (hp : p ∈ (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide) :
-    ∃ (neck : StrongNeck S eps v t) (U : Set M) (cap : LocalCap S eps p t U),
+    ∃ (neck : StrongNeck S D eps v t) (U : Set M) (cap : LocalCap S D eps p t U),
       (neck = nk ∨ neck = nk.axialReflection) ∧
       U = closure (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).compactSide ∪
         neck.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1) ∧
@@ -294,10 +294,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_busemann_upper_bound_on_compactSide :
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
-        (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionFamily (I := ThreeSpaceModel) (M := M))
+        (eps time : ℝ) (v : M) (nk : StrongNeck S J eps v time)
         (psi : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞),
-        (∀ x y : M, dist x y = metricDistance (S.base.metric time) x y) →
+        (∀ x y : M, dist x y = metricDistance (S.metric time) x y) →
         ∀ c : ℝ≥0 → M, Isometry c →
           ∀ x ∈ closure (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide,
             Geometry.Topology.busemann c x ≤ Geometry.Topology.busemann c v +
@@ -308,7 +308,7 @@ theorem exists_busemann_upper_bound_on_compactSide :
   intro M _ _ _ _ J S eps time v nk psi hintrinsic c hc x hx
   let _ : SigmaCompactSpace M := psi.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : ConnectedSpace M := psi.toHomeomorph.connectedSpace_iff.mpr inferInstance
-  let g := S.base.metric time
+  let g := S.metric time
   let : RiemannianBundle (fun x : M => TangentSpace ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace ThreeSpaceModel x) :=
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
@@ -343,8 +343,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_busemann_upper_bound_on_localCapOfCompactSide :
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionOn (I := ThreeSpaceModel) (M := M) J)
-        (eps time : ℝ) (v : M) (nk : StrongNeck S eps v time)
+        [CompleteSpace M] (J : RealTimeInterval) (S : SolutionFamily (I := ThreeSpaceModel) (M := M))
+        (eps time : ℝ) (v : M) (nk : StrongNeck S J eps v time)
         (psi : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞)
         (ho : DifferentialGeometry.Topology.SphereSeparation.IsAxiallyOriented
           nk.bicollar (nk.bicollarSides psi))
@@ -352,7 +352,7 @@ theorem exists_busemann_upper_bound_on_localCapOfCompactSide :
           (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide))
         (p : M) (hp : p ∈ (nk.bicollarSides psi
           (axialZero (inv_pos.mpr nk.eps_pos))).compactSide),
-        (∀ x y : M, dist x y = metricDistance (S.base.metric time) x y) →
+        (∀ x y : M, dist x y = metricDistance (S.metric time) x y) →
         ∀ c : ℝ≥0 → M, Isometry c →
           let cap := nk.localCapOfCompactSide psi ho core p hp
           ∀ x ∈ cap.core.carrier ∪ cap.tube,

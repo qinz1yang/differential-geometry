@@ -25,22 +25,22 @@ variable {E H M : Type*}
   [ConnectedSpace M] {D : RealTimeInterval}
 
 theorem redDensity_hasDerivAt_of_redVolume_eq_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau s : ℝ} (hs : 0 < s) (hstau : s < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x s) :
-    HasDerivAt (fun r => redDensity S T x (lExp S T x Z s) r)
-      (laplacian (leviCivitaConnection (S.base.metric (T - s))) (S.base.metric (T - s))
-          (fun y => redDensity S T x y s) (lExp S T x Z s) -
-        S.scalar (T - s) (lExp S T x Z s) *
-          redDensity S T x (lExp S T x Z s) s) s := by
-  let y := lExp S T x Z s
-  let g := S.base.metric (T - s)
+    (hZ : Z ∈ lInjDomain S D T x s) :
+    HasDerivAt (fun r => redDensity S T x (lExp S D T x Z s) r)
+      (laplacian (leviCivitaConnection (S.metric (T - s))) (S.metric (T - s))
+          (fun y => redDensity S T x y s) (lExp S D T x Z s) -
+        S.scalar (T - s) (lExp S D T x Z s) *
+          redDensity S T x (lExp S D T x Z s) s) s := by
+  let y := lExp S D T x Z s
+  let g := S.metric (T - s)
   let f := fun z : M => redLength S T x z s
   let n : ℝ := Module.finrank ℝ E
   let c : ℝ := -(n / 2) * Real.log s - (n / 2) * Real.log (4 * Real.pi)

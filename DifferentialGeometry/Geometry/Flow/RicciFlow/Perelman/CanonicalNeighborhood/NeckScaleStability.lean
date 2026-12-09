@@ -30,8 +30,8 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
-    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
-    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (Geometry.Neck.neckModelTolerance alpha) p 0)
+    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hSm : IsSolutionOn Sm ancientTimeInterval)
+    {alpha : ℝ} {p : P} (nk : StrongNeck Sm ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
@@ -40,14 +40,14 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
       ∀ c : ℝ, ∀ hc : 0 < c, |c - Sm.scalar 0 p| < eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
       ∀ {x : M} {t : ℝ} (hQ : 0 < S.scalar t x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t (S.scalar t x)) (Icc b 0) D.carrier →
       MapsTo (parabolicTime t (S.scalar t x)) (Ioo b 0) D.regular →
       ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞, (U : Set P) ⊆ F.source → F p = x →
       Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric Sm 0 c hc) (rescaledMetric S t (S.scalar t x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
-      ∃ nk' : StrongNeck S (2 * alpha) x t,
+      ∃ nk' : StrongNeck S D (2 * alpha) x t,
         nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map F := by
   have htarget : 0 < Geometry.Neck.neckSourceTolerance alpha := Geometry.Neck.neckSourceTolerance_pos ha
   obtain ⟨eta, beta, heta, hbeta, htransfer⟩ :=
@@ -61,8 +61,8 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
   have ht : t ∈ D.carrier := by
     have hh := hdomain (show (0 : ℝ) ∈ Icc b 0 from ⟨by linarith, le_rfl⟩)
     simpa only [parabolicTime_zero] using hh
-  let T := parabolicSolution S t (S.scalar t x) hQ ht
-  have hT : IsSolutionOn T := parabolicSolution_isSolutionOn S hS t (S.scalar t x) hQ ht
+  let T := parabolicSolution S t (S.scalar t x) hQ
+  have hT : IsSolutionOn T (DifferentialGeometry.RicciFlow.parabolicInterval D t (S.scalar t x) ht) := parabolicSolution_isSolutionOn S hS t (S.scalar t x) hQ ht
   obtain ⟨cmp⟩ := htransfer c hc hnear M T hT hb hdomain hregular F hF C
   have htime : Icc (t - (S.scalar t x)⁻¹) t ⊆ D.carrier := by
     intro r hr
@@ -87,8 +87,8 @@ theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     have hzero : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
       change (0 : ℝ) ≤ 0
       exact le_rfl
-    let R := parabolicSolution Sm 0 (Sm.scalar 0 p) nk.Q_pos hzero
-    have hR : IsSolutionOn R := parabolicSolution_isSolutionOn Sm hSm 0 (Sm.scalar 0 p)
+    let R := parabolicSolution Sm 0 (Sm.scalar 0 p) nk.Q_pos
+    have hR : IsSolutionOn R (DifferentialGeometry.RicciFlow.parabolicInterval ancientTimeInterval 0 (Sm.scalar 0 p) hzero) := parabolicSolution_isSolutionOn Sm hSm 0 (Sm.scalar 0 p)
       nk.Q_pos hzero
     have hRdomain : Icc (-2 : ℝ) 0 ⊆
         (parabolicInterval ancientTimeInterval 0 (Sm.scalar 0 p) hzero).carrier := by

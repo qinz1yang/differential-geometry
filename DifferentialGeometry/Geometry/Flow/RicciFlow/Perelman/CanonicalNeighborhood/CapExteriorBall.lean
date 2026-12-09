@@ -31,11 +31,11 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
+theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S D eps x t U) :
     Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ (fun z : Sphere 2 => cap.tubeMap (z, 1)) :=
   (fun (_ : T2Space M) =>
     DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
@@ -43,7 +43,7 @@ theorem LocalCap.outer_boundary_isSmoothEmbedding (cap : LocalCap S eps x t U) :
       cap.tubeMap 1 (fun z => cap.tube_domain ⟨mem_univ z, zero_le_one, le_rfl⟩)) inferInstance
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem LocalCap.range_outer_boundary_eq (cap : LocalCap S eps x t U) :
+theorem LocalCap.range_outer_boundary_eq (cap : LocalCap S D eps x t U) :
     range (fun z : Sphere 2 => cap.tubeMap (z, 1)) = frontier U := by
   rw [← cap.outer_boundary]
   ext y
@@ -78,12 +78,12 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.isConnected_interior_and_compl [PreconnectedSpace M]
-    (cap : LocalCap S eps x t U) : IsConnected (interior U) ∧ IsConnected Uᶜ :=
+    (cap : LocalCap S D eps x t U) : IsConnected (interior U) ∧ IsConnected Uᶜ :=
   DifferentialGeometry.Topology.Manifold.isConnected_interior_and_compl_of_sphere_boundary
     cap.isCompact_carrier.isClosed
     ⟨x, cap.core_inside (interior_subset cap.center_inside)⟩
@@ -93,7 +93,7 @@ theorem LocalCap.isConnected_interior_and_compl [PreconnectedSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem LocalCap.complementary_region [PreconnectedSpace M] [CompactSpace M]
-    (cap : LocalCap S eps x t U) :
+    (cap : LocalCap S D eps x t U) :
     IsOpen Uᶜ ∧ IsConnected Uᶜ ∧ IsCompact (closure Uᶜ) ∧
       IsConnected (closure Uᶜ) ∧ closure Uᶜ = (interior U)ᶜ ∧
       frontier Uᶜ = frontier U ∧ U ∪ closure Uᶜ = univ ∧ U ∩ closure Uᶜ = frontier U ∧
@@ -138,16 +138,16 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
-theorem LocalCap.interior_closure_compl (cap : LocalCap S eps x t U) :
+theorem LocalCap.interior_closure_compl (cap : LocalCap S D eps x t U) :
     interior (closure Uᶜ) = Uᶜ := by
   obtain ⟨K, hK, _hx⟩ := cap.exists_compactDomain
   rw [closure_compl, interior_compl]
   exact congrArg compl (by simpa only [hK] using K.regular_closed)
 
-theorem LocalCap.frontier_closure_compl (cap : LocalCap S eps x t U) :
+theorem LocalCap.frontier_closure_compl (cap : LocalCap S D eps x t U) :
     frontier (closure Uᶜ) = frontier U := by
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   calc
@@ -156,7 +156,7 @@ theorem LocalCap.frontier_closure_compl (cap : LocalCap S eps x t U) :
     _ = frontier Uᶜ := by rw [frontier, hc.isOpen_compl.interior_eq]
     _ = frontier U := frontier_compl U
 
-theorem LocalCap.nonempty_smoothSideClosure_compl (cap : LocalCap S eps x t U) :
+theorem LocalCap.nonempty_smoothSideClosure_compl (cap : LocalCap S D eps x t U) :
     Nonempty (SmoothSideClosure Uᶜ (frontier U)) := by
   obtain ⟨K, hK, _hx⟩ := cap.exists_compactDomain
   have hregular : closure (interior U) = U := by
@@ -210,7 +210,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) [CompactSpace F.M]
-    {eps t : ℝ} {x : F.M} {U : Set F.M} (cap : LocalCap F.S eps x t U)
+    {eps t : ℝ} {x : F.M} {U : Set F.M} (cap : LocalCap F.S ancientTimeInterval eps x t U)
     (rp : SphereAntipodalQuotient → F.M)
     (hrp : Manifold.IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ rp) (hrpU : range rp ⊆ U) :
     ∃ G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace F.M ∞,

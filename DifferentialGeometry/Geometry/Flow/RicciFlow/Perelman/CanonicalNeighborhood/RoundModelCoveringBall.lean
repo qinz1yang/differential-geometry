@@ -25,7 +25,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem metricDistance_le_of_roundComponent_diameterBound
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (RC : RoundComponent S eps x t Set.univ)
     (heps0 : 0 ≤ eps) (heps1 : eps < 1) {Dia : ℝ} (hDia0 : 0 ≤ Dia) :
     letI : TopologicalSpace RC.Z := RC.topology
@@ -36,7 +36,7 @@ theorem metricDistance_le_of_roundComponent_diameterBound
     (∀ z : RC.Z,
       riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) RC.metric RC.p z ≤ ENNReal.ofReal Dia) →
       ∀ z : RC.Z,
-        Metric.metricDistance (S.base.metric t) (RC.map RC.p) (RC.map z) ≤
+        Metric.metricDistance (S.metric t) (RC.map RC.p) (RC.map z) ≤
           Real.sqrt (1 + eps) * Dia / Real.sqrt (S.scalar t x) := by
   intro hDia z
   let : TopologicalSpace RC.Z := RC.topology
@@ -74,14 +74,14 @@ theorem metricDistance_le_of_roundComponent_diameterBound
     change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) RC.metric RC.p z ≤ ENNReal.ofReal (Dia + 1)
     exact (hDia z).trans (ENNReal.ofReal_le_ofReal (by linarith))
   obtain ⟨-, hhi⟩ := Metric.Comparison.crossModel_edist_transfer_of_comparison RC.metric
-    (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.base.metric t)) RC.map
+    (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.metric t)) RC.map
     RC.comparison RC.p hRpos heps0 heps1 (by linarith) hcpt
     (fun _ _ => trivial) (by rw [RC.source_eq]; exact subset_univ _) hroom RC.p hpmem z hzmem
   have hb : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.base.metric t))
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.metric t))
       (RC.map RC.p) (RC.map z) ≤ ENNReal.ofReal (Real.sqrt (1 + eps) * Dia) := by
     have hstep : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.base.metric t))
+        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.metric t))
         (RC.map RC.p) (RC.map z) ≤
         ENNReal.ofReal (Real.sqrt (1 + eps)) * ENNReal.ofReal Dia :=
       hhi.trans ((ENNReal.mul_le_mul_iff_right
@@ -89,20 +89,20 @@ theorem metricDistance_le_of_roundComponent_diameterBound
         ENNReal.ofReal_ne_top).mpr (hDia z))
     rwa [← ENNReal.ofReal_mul (Real.sqrt_nonneg (1 + eps))] at hstep
   have hmd : Metric.metricDistance
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.base.metric t))
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.metric t))
       (RC.map RC.p) (RC.map z) ≤ Real.sqrt (1 + eps) * Dia := by
     rw [Metric.metricDistance]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hb).trans_eq
       (ENNReal.toReal_ofReal (by positivity))
   rw [Geometry.Metric.metricDistance, Geometry.riemannianEDistOf_toReal_scaleMetric
-    (S.scalar t x) RC.Q_pos (S.base.metric t) (RC.map RC.p) (RC.map z)] at hmd
+    (S.scalar t x) RC.Q_pos (S.metric t) (RC.map RC.p) (RC.map z)] at hmd
   rw [le_div_iff₀ hspos]
   simpa only [Geometry.Metric.metricDistance, mul_comm] using hmd
 
 def RoundComponentEdistDiameterBound (Dia : ℝ) : Prop :=
-  0 ≤ Dia ∧ ∀ {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
+  0 ≤ Dia ∧ ∀ {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
     (RC : RoundComponent S eps x t Set.univ),
     letI : TopologicalSpace RC.Z := RC.topology
     letI : ChartedSpace ThreeSpace RC.Z := RC.charted
@@ -113,7 +113,7 @@ def RoundComponentEdistDiameterBound (Dia : ℝ) : Prop :=
 
 theorem metricDistance_le_of_roundComponent_edistDiameter {Dia : ℝ}
     (h : RoundComponentEdistDiameterBound.{u} Dia)
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ} (RC : RoundComponent S eps x t Set.univ)
     (heps0 : 0 ≤ eps) (heps1 : eps < 1) :
     letI : TopologicalSpace RC.Z := RC.topology
@@ -122,7 +122,7 @@ theorem metricDistance_le_of_roundComponent_edistDiameter {Dia : ℝ}
     letI : T2Space RC.Z := RC.t2
     letI : CompactSpace RC.Z := RC.compact
     ∀ z : RC.Z,
-      Metric.metricDistance (S.base.metric t) (RC.map RC.p) (RC.map z) ≤
+      Metric.metricDistance (S.metric t) (RC.map RC.p) (RC.map z) ≤
         Real.sqrt (1 + eps) * Dia / Real.sqrt (S.scalar t x) := by
   let : TopologicalSpace RC.Z := RC.topology
   let : ChartedSpace ThreeSpace RC.Z := RC.charted
@@ -140,7 +140,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_edistD
 theorem roundComponent_edist_diameter_bound :
     RoundComponentEdistDiameterBound.{u} (Real.pi / Real.sqrt (1 / 6)) := by
   refine ⟨by positivity, ?_⟩
-  intro D M _ _ _ _ _ S eps x t RC
+  intro M _ _ _ _ _ S eps x t RC
   let _ : TopologicalSpace RC.Z := RC.topology
   let _ : ChartedSpace ThreeSpace RC.Z := RC.charted
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ RC.Z := RC.smooth

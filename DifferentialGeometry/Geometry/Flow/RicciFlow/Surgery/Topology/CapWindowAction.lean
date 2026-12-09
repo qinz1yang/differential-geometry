@@ -40,18 +40,17 @@ theorem ObservedHistory.exists_uniform_time_sum_stageRegularizedAction_gt_of_poi
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (T R v τ : ℝ), 0 < τ → τ ≤ w₀ → τ ≤ R → τ ≤ v → v ≤ E →
       ∀ (j : H.StageInterval control last) (hfirst : first ≤ j.val)
-        (S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R)))),
-      IsSolutionOn S → T ∈ Icc (H.time last) (H.stageEndTime last) →
+        (S : SolutionFamily (I := ThreeModel) (M := X)),
+      IsSolutionOn S (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R))) → T ∈ Icc (H.time last) (H.stageEndTime last) →
       T - v ^ 2 ∈ H.stageDomain first → T - τ ^ 2 ∈ H.stageDomain j.val →
       (∀ k : H.StageInterval control last, ∀ t ∈ Ico (T - R ^ 2) T,
         t ∈ H.stageDomain k.val →
-          S.base.metric t = localPullMetric (H.stageMetric k.val t) (f k) (hf k)) →
+          S.metric t = localPullMetric (H.stageMetric k.val t) (f k) (hf k)) →
       (∀ t ∈ Icc (T - R ^ 2) T, ∀ x : X,
-        normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) →
+        normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) →
       ∀ (K : Set X), IsCompact K → ∀ (xRecent : X), xRecent ∈ interior K →
       (∀ x ∈ frontier K,
-        ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) xRecent x) →
+        ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) xRecent x) →
       ∀ alpha : (k : H.StageInterval first last) → ℝ → (H.stage k.val).Carrier,
       (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha k)) →
       (∀ k, IntervalIntegrable (H.stageRegularizedLagrangian k.val T (alpha k)) volume
@@ -105,8 +104,8 @@ theorem ObservedHistory.exists_uniform_time_sum_stageRegularizedAction_gt_of_poi
         (metricRm04At (H.stageMetric j.val (T - τ ^ 2)) y) ≤ C := by
     obtain ⟨x, _, rfl⟩ := hy
     have h := hRm (T - τ ^ 2) ⟨htime.1, htime.2.le⟩ x
-    change normSq0S (S.base.metric (T - τ ^ 2)) x 4
-      (metricRm04At (S.base.metric (T - τ ^ 2)) x) ≤ C at h
+    change normSq0S (S.metric (T - τ ^ 2)) x 4
+      (metricRm04At (S.metric (T - τ ^ 2)) x) ≤ C at h
     rwa [hmetric j _ htime hphysical, normSq0S_metricRm04At_localPullMetric] at h
   have hseparate := hdisjoint (H.stage j.val).Carrier (H.stageMetric j.val (T - τ ^ 2))
     q hq Q U Phi hPhi z hz hclose (f j '' K) C hlarge hactual
@@ -125,16 +124,16 @@ theorem ObservedHistory.exists_uniform_lRegularizedAction_lower_bound_of_confine
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z)) →
       ∀ (Q : StandardSolution) (T b s q : ℝ) (hbs : b < s), s < T → ∀ (hq : 0 < q)
-        (S : SolutionOn (I := ThreeModel) (M := U) (RealTimeInterval.closed b s hbs.le)),
-      IsSolutionOn S → s ∈ Icc (H.time last) (H.stageEndTime last) →
+        (S : SolutionFamily (I := ThreeModel) (M := U)),
+      IsSolutionOn S (RealTimeInterval.closed b s hbs.le) → s ∈ Icc (H.time last) (H.stageEndTime last) →
       b ∈ H.stageDomain first → q * (s - b) ≤ theta →
       (∀ j : H.StageInterval first last,
         ∀ t ∈ Ioo (H.regularizedStageStart T (Real.sqrt (T - s)) j.val)
             (H.regularizedStageEnd T (Real.sqrt (T - b)) j.val),
-          S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2))
+          S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2))
             (f j) (hf j)) →
       (∀ t ∈ Icc 0 (q * (s - b)), ∀ x : U, ∀ j : ℕ, j ≤ 2 →
-        metricDerivNorm j (scaleMetric q hq (S.base.metric (b + t / q)))
+        metricDerivNorm j (scaleMetric q hq (S.metric (b + t / q)))
           ((Q.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U) x ≤ eta) →
       ∀ alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
@@ -196,7 +195,7 @@ theorem ObservedHistory.exists_uniform_lRegularizedAction_lower_bound_of_confine
   have hint := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
     S hS.smoothMetric ⟨hS.scalarCont⟩ T (Real.sqrt (T - s)) (Real.sqrt (T - b)) hbounds
     gamma hgamma.contMDiffOn htime
-  have hlarge := hmodel U _ S Q U id hid gamma T b s q hq hbs hsT horizon
+  have hlarge := hmodel U S Q U id hid gamma T b s q hq hbs hsT horizon
     hgamma.contMDiffOn (by simpa only [Function.id_comp] using hint)
     (fun t ht j hj => by
       rw [hpull]
@@ -218,14 +217,13 @@ theorem ObservedHistory.exists_uniform_lRegularizedAction_lower_bound_on_cap_pre
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (Q : StandardSolution) (T b s q : ℝ) (hbs : b < s), s ≤ T → ∀ (hq : 0 < q)
-        (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed b s hbs.le)),
-      IsSolutionOn S → s ∈ Icc (H.time last) (H.stageEndTime last) →
+        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+      IsSolutionOn S (RealTimeInterval.closed b s hbs.le) → s ∈ Icc (H.time last) (H.stageEndTime last) →
       b ∈ H.stageDomain first → q * (s - b) ≤ theta →
       (∀ j : H.StageInterval first last, ∀ t ∈ Ico b s, t ∈ H.stageDomain j.val →
-        S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
+        S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
       (∀ t ∈ Icc 0 (q * (s - b)), ∀ x : standardCapWindow D, ∀ j : ℕ, j ≤ 2 →
-        metricDerivNorm j (scaleMetric q hq (S.base.metric (b + t / q)))
+        metricDerivNorm j (scaleMetric q hq (S.metric (b + t / q)))
           ((Q.val.metric t).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ eta) →
       ∀ alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
@@ -335,8 +333,8 @@ theorem ObservedHistory.exists_uniform_lRegularizedAction_lower_bound_on_cap_pre
     have hτT : T - τ ^ 2 < T := sub_lt_self T (sq_pos_of_pos hτpos)
     have hτclock : Real.sqrt (T - (T - τ ^ 2)) = τ := by
       rw [sub_sub_cancel, Real.sqrt_sq hτpos.le]
-    let S' := S.timeRestrict (RealTimeInterval.closed b (T - τ ^ 2) hbτ.le)
-    have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+    let S' := S
+    have hS' : IsSolutionOn S' (RealTimeInterval.closed b (T - τ ^ 2) hbτ.le) := isSolutionOn_timeRestrict hS
       (Icc_subset_Icc le_rfl hτs.le) (Ioo_subset_Ioo le_rfl hτs.le)
     let f' (j : H.StageInterval first last') := f ⟨j.val, j.property.1, j.property.2.trans hlast⟩
     let alpha' (j : H.StageInterval first last') := alpha ⟨j.val, j.property.1, j.property.2.trans hlast⟩
@@ -439,14 +437,13 @@ theorem ObservedHistory.exists_uniform_lRegularizedAction_lower_bound_on_birth_p
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (Q : StandardSolution) (T b s q : ℝ) (hbs : b < s), s ≤ T → ∀ (hq : 0 < q)
-        (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed b s hbs.le)),
-      IsSolutionOn S → s ∈ Icc (H.time last) (H.stageEndTime last) →
+        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+      IsSolutionOn S (RealTimeInterval.closed b s hbs.le) → s ∈ Icc (H.time last) (H.stageEndTime last) →
       b ∈ H.stageDomain first → q * (s - b) ≤ theta →
       (∀ j : H.StageInterval first last, ∀ t ∈ Ico b s, t ∈ H.stageDomain j.val →
-        S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
+        S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
       (∀ t ∈ Icc 0 (q * (s - b)), ∀ x : standardCapWindow D, ∀ j : ℕ, j ≤ 2 →
-        metricDerivNorm j (scaleMetric q hq (S.base.metric (b + t / q)))
+        metricDerivNorm j (scaleMetric q hq (S.metric (b + t / q)))
           ((Q.val.metric t).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ eta) →
       ∀ alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
@@ -571,18 +568,17 @@ theorem ObservedHistory.exists_uniform_sum_stageRegularizedAction_gt_of_cap_pref
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (T v : ℝ), 0 ≤ v → v ≤ E →
-      ∀ (S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R)))),
-      IsSolutionOn S → T ∈ Icc (H.time last) (H.stageEndTime last) →
+      ∀ (S : SolutionFamily (I := ThreeModel) (M := X)),
+      IsSolutionOn S (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R))) → T ∈ Icc (H.time last) (H.stageEndTime last) →
       T - v ^ 2 ∈ H.stageDomain first → T - R ^ 2 ∈ H.stageDomain control →
       (∀ j : H.StageInterval control last, ∀ t ∈ Ico (T - R ^ 2) T,
         t ∈ H.stageDomain j.val →
-          S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
+          S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
       (∀ t ∈ Icc (T - R ^ 2) T, ∀ x : X,
-        normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) →
+        normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) →
       ∀ (K : Set X), IsCompact K → ∀ (xRecent : X), xRecent ∈ interior K →
       (∀ x ∈ frontier K,
-        ENNReal.ofReal rho ≤ riemannianEDistOf (S.base.metric T) xRecent x) →
+        ENNReal.ofReal rho ≤ riemannianEDistOf (S.metric T) xRecent x) →
       ∀ (D Rbirth Rball : ℝ), Rbirth + r ≤ Rball → Rball < D + 1 →
       ∀ (g : (j : H.StageInterval capFirst capLast) → standardCapWindow D → (H.stage j.val).Carrier)
         (hg : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (g j)),
@@ -593,14 +589,13 @@ theorem ObservedHistory.exists_uniform_sum_stageRegularizedAction_gt_of_cap_pref
           (g ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (Q : StandardSolution) (b s q : ℝ) (hbs : b < s), s ≤ T → T - v ^ 2 ≤ b →
       ∀ (hq : 0 < q), q₀ ≤ q →
-      ∀ (Scap : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed b s hbs.le)),
-      IsSolutionOn Scap → s ∈ Icc (H.time capLast) (H.stageEndTime capLast) →
+      ∀ (Scap : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
+      IsSolutionOn Scap (RealTimeInterval.closed b s hbs.le) → s ∈ Icc (H.time capLast) (H.stageEndTime capLast) →
       b ∈ H.stageDomain capFirst → q * (s - b) ≤ theta →
       (∀ j : H.StageInterval capFirst capLast, ∀ t ∈ Ico b s, t ∈ H.stageDomain j.val →
-        Scap.base.metric t = localPullMetric (H.stageMetric j.val t) (g j) (hg j)) →
+        Scap.metric t = localPullMetric (H.stageMetric j.val t) (g j) (hg j)) →
       (∀ t ∈ Icc 0 (q * (s - b)), ∀ x : standardCapWindow D, ∀ k : ℕ, k ≤ 2 →
-        metricDerivNorm k (scaleMetric q hq (Scap.base.metric (b + t / q)))
+        metricDerivNorm k (scaleMetric q hq (Scap.metric (b + t / q)))
           ((Q.val.metric t).restrictOpen (standardCapWindow D))
           (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ eta) →
       ∀ alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
@@ -647,7 +642,7 @@ theorem ObservedHistory.exists_uniform_sum_stageRegularizedAction_gt_of_cap_pref
   let beta (j : H.StageInterval capFirst capLast) :=
     alpha ⟨j.val, hfirst.trans j.property.1, j.property.2.trans hlast⟩
   have hcloseCap : ∀ t ∈ Icc 0 (q * (s - b)), ∀ x : standardCapWindow D, ∀ k : ℕ, k ≤ 2 →
-      metricDerivNorm k (scaleMetric q hq (Scap.base.metric (b + t / q)))
+      metricDerivNorm k (scaleMetric q hq (Scap.metric (b + t / q)))
         ((Q.val.metric t).restrictOpen (standardCapWindow D))
         (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ etaCap :=
     fun t ht x k hk => (hclose t ht x k hk).trans (min_le_left _ _)
@@ -757,7 +752,7 @@ theorem exists_uniform_prepared_cap_prefix_alternative_of_backward_trace
         TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)));
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      (∀ t ∈ Ico (H.time last) s, G.flow.base.metric t = H.stageMetric last t) →
+      (∀ t ∈ Ico (H.time last) s, G.flow.metric t = H.stageMetric last t) →
       ∀ (Jbig : standardCapWindow Dbig → (H.stage first).Carrier),
       IsSmoothEmbedding ThreeModel ThreeModel ∞ Jbig →
       ∀ (q q₀ a₀ : ℝ) (hq : 0 < q), 0 < q₀ → q₀ ≤ Cbirth * q → 1 ≤ a₀ * q →
@@ -933,18 +928,17 @@ theorem exists_uniform_prepared_discard_action_lower_bound
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ y)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ y)) →
       ∀ (T v : ℝ), 0 ≤ v → v ≤ Ebound →
-      ∀ (S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed (T - Rcontrol ^ 2) T (sub_le_self _ (sq_nonneg Rcontrol)))),
-      IsSolutionOn S → T ∈ Icc (H.time last) (H.stageEndTime last) →
+      ∀ (S : SolutionFamily (I := ThreeModel) (M := X)),
+      IsSolutionOn S (RealTimeInterval.closed (T - Rcontrol ^ 2) T (sub_le_self _ (sq_nonneg Rcontrol))) → T ∈ Icc (H.time last) (H.stageEndTime last) →
       T - v ^ 2 ∈ H.stageDomain first → T - Rcontrol ^ 2 ∈ H.stageDomain control →
       (∀ j : H.StageInterval control last, ∀ t ∈ Ico (T - Rcontrol ^ 2) T,
         t ∈ H.stageDomain j.val →
-          S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
+          S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
       (∀ t ∈ Icc (T - Rcontrol ^ 2) T, ∀ y : X,
-        normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) ≤ Ccurv) →
+        normSq0S (S.metric t) y 4 (S.rm04 t y) ≤ Ccurv) →
       ∀ (K : Set X), IsCompact K → ∀ (xRecent : X), xRecent ∈ interior K →
       (∀ y ∈ frontier K,
-        ENNReal.ofReal rho ≤ riemannianEDistOf (S.base.metric T) xRecent y) →
+        ENNReal.ofReal rho ≤ riemannianEDistOf (S.metric T) xRecent y) →
       T - v ^ 2 ≤ H.time capFirst →
       ∀ alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j)) →
@@ -989,7 +983,7 @@ theorem exists_uniform_prepared_discard_action_lower_bound
     hdiscard w hR hm hζ H capFirst lossLast hcapLoss Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq
       hzero parameters records hfixed hlower hdelta hderiv htime hnot
   have hG : ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
-      (H.event i).incoming.flow.base.metric t = H.stageMetric i.castSucc t := by
+      (H.event i).incoming.flow.metric t = H.stageMetric i.castSucc t := by
     intro t _
     simp only [stageMetric, Fin.lastCases_castSucc]
   obtain ⟨gcap, hgcap, hcapinj, hcapbirth, hcapcross, Scap, hScap, hcapmetric,
@@ -1141,9 +1135,8 @@ theorem exists_uniform_prepared_discard_action_lower_bound_of_parabolicallyRmCon
   obtain ⟨ta, hat, hta, U, hU, f, hf, hinj, hcross, hflast, S, hS, hmetric, hRm,
       hterminal, pU, K, hpU, himage, hK, hpinterior, hseparation⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlledBall t p rTest hball
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc hta.le le_rfl) (Ioo_subset_Ioo hta.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -1151,9 +1144,9 @@ theorem exists_uniform_prepared_discard_action_lower_bound_of_parabolicallyRmCon
     rw [← hta]
     exact H.activeStage_mem ta
   have hRm' : ∀ s ∈ Icc (t.val - rTest ^ 2) t.val, ∀ x : U,
-      normSq0S (S'.base.metric s) x 4 (S'.base.rm04 s x) ≤ 1 / rTest ^ 4 := by
+      normSq0S (S'.metric s) x 4 (S'.rm04 s x) ≤ 1 / rTest ^ 4 := by
     intro s hs x
-    change normSq0S (S.base.metric s) x 4 (S.base.rm04 s x) ≤ 1 / rTest ^ 4
+    change normSq0S (S.metric s) x 4 (S.rm04 s x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm s ⟨hta.le.trans hs.1, hs.2⟩ x
   apply haction w hR hm hζ H capFirst lossLast hcapLoss Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq
@@ -1270,9 +1263,8 @@ theorem exists_uniform_prepared_survival_action_lower_bound_of_parabolicallyRmCo
   obtain ⟨ta, hat, hta, U, hU, f, hf, hinj, hcross, hflast, S, hS, hmetric, hRm,
       hterminalPole, pU, K, hpU, himage, hK, hpinterior, hseparation⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlledBall t p rTest hball
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc hta.le le_rfl) (Ioo_subset_Ioo hta.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -1280,9 +1272,9 @@ theorem exists_uniform_prepared_survival_action_lower_bound_of_parabolicallyRmCo
     rw [← hta]
     exact H.activeStage_mem ta
   have hRm' : ∀ r ∈ Icc (t.val - rTest ^ 2) t.val, ∀ x : U,
-      normSq0S (S'.base.metric r) x 4 (S'.base.rm04 r x) ≤ 1 / rTest ^ 4 := by
+      normSq0S (S'.metric r) x 4 (S'.rm04 r x) ≤ 1 / rTest ^ 4 := by
     intro r hr x
-    change normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ 1 / rTest ^ 4
+    change normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm r ⟨hta.le.trans hr.1, hr.2⟩ x
   let xPastD : standardCapWindow D := ⟨xPast.val, by
@@ -1427,9 +1419,8 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
   obtain ⟨ta, hat, hta, U, hU, f, hf, hinj, hcross, hflast, S, hS, hmetric, hRm,
       hterminalPole, pU, K, hpU, himage, hK, hpinterior, hseparation⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlledBall t p rTest hball
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc hta.le le_rfl) (Ioo_subset_Ioo hta.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -1437,9 +1428,9 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     rw [← hta]
     exact H.activeStage_mem ta
   have hRm' : ∀ u ∈ Icc (t.val - rTest ^ 2) t.val, ∀ x : U,
-      normSq0S (S'.base.metric u) x 4 (S'.base.rm04 u x) ≤ 1 / rTest ^ 4 := by
+      normSq0S (S'.metric u) x 4 (S'.rm04 u x) ≤ 1 / rTest ^ 4 := by
     intro u hu x
-    change normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ 1 / rTest ^ 4
+    change normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm u ⟨hta.le.trans hu.1, hu.2⟩ x
   let xPastD : standardCapWindow D := ⟨xPast.val, by change ‖xPast.val‖ < D + 1; linarith⟩
@@ -2715,7 +2706,7 @@ private theorem continuousAt_stageScalar (j : Fin (H.eventCount + 1))
         t₀ := by
   cases j using Fin.lastCases with
   | cast i =>
-    have hmetric : H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by
+    have hmetric : H.stageMetric i.castSucc = (H.event i).incoming.flow.metric := by
       funext τ
       simp only [stageMetric, Fin.lastCases_castSucc]
     rw [hmetric]
@@ -2735,7 +2726,7 @@ private theorem continuousAt_stageScalar (j : Fin (H.eventCount + 1))
   | last =>
     have hlt : H.time (Fin.last H.eventCount) < H.horizon := by
       simpa only [H.stageEndTime_last] using ht₀.1.trans ht₀.2
-    have hmetric : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab hlt).flow.base.metric := by
+    have hmetric : H.stageMetric (Fin.last H.eventCount) = (H.finalSlab hlt).flow.metric := by
       funext τ
       simp only [stageMetric, Fin.lastCases_last, dite_eq_left hlt]
     rw [hmetric]

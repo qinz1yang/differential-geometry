@@ -92,9 +92,9 @@ theorem hcen_history (H : ObservedHistory.{u}) {ε C1f C2f m : ℝ} {kk : ℕ}
     rw [ht]
     exact (D.v_mem n).2
   have hmet : HEq (H.stageMetric (H.activeStage t) t)
-      ((H.event i).incoming.flow.base.metric (D.v n)) := by
-    have h2 : (H.event i).incoming.flow.base.metric (t : ℝ) =
-        (H.event i).incoming.flow.base.metric (D.v n) := by rw [ht]
+      ((H.event i).incoming.flow.metric (D.v n)) := by
+    have h2 : (H.event i).incoming.flow.metric (t : ℝ) =
+        (H.event i).incoming.flow.metric (D.v n) := by rw [ht]
     exact (stageMetric_slab_heq i ht0 ht1).trans (heq_of_eq h2)
   rw [edist_heq (congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)) hmet
     (hot t hav hvt ht0 ht1) hz, hRHS]

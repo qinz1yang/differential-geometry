@@ -55,10 +55,10 @@ def AncientKappaReducedVolumeUpperBound : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
     IsAncientKappaSolution (I := I) kappa F → Module.finrank ℝ E = 3 →
       ∀ p : F.M, ∀ {r v theta : ℝ}, 0 < r → 0 < v → 0 < theta →
-        (∀ x ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p r,
+        (∀ x ∈ riemannianBallOf (I := I) (F.S.metric 0) p r,
           r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) →
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) p r) <
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) p r) <
           ENNReal.ofReal (v * r ^ 3) →
         intrinsicReducedVolume F.S 0 p (theta * r ^ 2) ≤
           ENNReal.ofReal ((4 * Real.pi * theta) ^ (-(3 / 2 : ℝ)) *
@@ -78,11 +78,11 @@ theorem ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
     (hdim : Module.finrank ℝ E = 3)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I) F) (p : F.M)
     {r : ℝ} (hr : 0 < r)
-    (hcontrol : ∀ x ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p r,
+    (hcontrol : ∀ x ∈ riemannianBallOf (I := I) (F.S.metric 0) p r,
       r ^ 4 * F.rmNormSq (I := I) 0 x ≤ 1) :
     ENNReal.ofReal (universalKappaConstant * r ^ 3) ≤
-      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-        (riemannianBallOf (I := I) (F.S.base.metric 0) p r) := by
+      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+        (riemannianBallOf (I := I) (F.S.metric 0) p r) := by
   by_contra hvolume
   have htheta := universalKappaTheta_spec.1
   have hlower' := hlower kappa F hF hdim hnotround p
@@ -132,24 +132,23 @@ theorem ancientKappaThree_universal_noncollapsed_of_reducedVolume
   let Bhat := parabolicBall F.S t Q hQ t.2 s B0
   have hRmhat : Bhat.IsSpatiallyRmControlled :=
     parabolicBall_spatial_rm F.S t Q hQ t.2 s B0 hRm0
-  have hcontrol : ∀ x ∈ riemannianBallOf (I := I) (G.S.base.metric 0) Bhat.center Bhat.radius,
+  have hcontrol : ∀ x ∈ riemannianBallOf (I := I) (G.S.metric 0) Bhat.center Bhat.radius,
       Bhat.radius ^ 4 * G.rmNormSq (I := I) 0 x ≤ 1 := hRmhat
   have hvolume := ancientKappaThree_terminal_universal_noncollapsed_of_reducedVolume
     hlower hupper G hG hdim hnotroundG Bhat.center Bhat.radius_pos hcontrol
   dsimp (config := { instances := true }) only [G, curvatureNormalizedFlow,
-    curvatureNormalizedSolution, SolutionOn.timeRestrict] at hvolume
+    curvatureNormalizedSolution] at hvolume
   have hscaled : Bhat.IsKappaNoncollapsed universalKappaConstant := by
     refine ⟨universalKappaConstant_pos, ?_⟩
     rw [hdim]
     simpa only [ENNReal.ofReal_mul universalKappaConstant_pos.le,
       ENNReal.ofReal_pow Bhat.radius_pos.le, FlowMetricBall.volume,
-      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
+      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
       FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf, s, G,
-      curvatureNormalizedFlow, curvatureNormalizedSolution,
-      SolutionOn.timeRestrict] using hvolume
+      curvatureNormalizedFlow, curvatureNormalizedSolution] using hvolume
   have hback := (parabolicBall_kappa_iff F.S t Q hQ t.2 s B0 universalKappaConstant).mp hscaled
   simpa only [FlowMetricBall.IsKappaNoncollapsed, FlowMetricBall.volume,
-    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
+    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionFamily.family,
     FlowMetricBall.set, FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
 

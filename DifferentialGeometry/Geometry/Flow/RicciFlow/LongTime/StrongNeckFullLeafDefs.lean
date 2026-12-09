@@ -81,7 +81,7 @@ end Canonical
 theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     (y : (H.stage (Fin.last H.eventCount)).Carrier)
@@ -102,7 +102,7 @@ theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
       (H.extendAt hend G hG hat hts).toHistory.HistoryStrongNeckFull
         ((H.extendAt hend G hG hat hts).toHistory.activeStage (H.extendAtTime hend G hG hat hts))
         Gs ε ŷ (H.extendAtTime hend G hG hat hts)) :
-    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+    ∃ W' : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
       W'.capTubeHasNeckChart ε ∧ ((∃ n, W'.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
         H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
   have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
@@ -110,7 +110,7 @@ theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       (H.extendAtTime hend G hG hat hts) hat.le
   have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      (H.extendAtTime hend G hG hat hts) = G.flow.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
   revert W hW hneck Gs hGs ŷ

@@ -32,7 +32,7 @@ variable {D : RealTimeInterval}
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem lCost_eq_regularity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (tau : Real) (htau : 0 ≤ tau) :
     lCost S T x y tau =
       lRegularizedCostC1 S T 0 (Real.sqrt tau) x y := by
@@ -51,7 +51,7 @@ theorem lCost_eq_regularity
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 theorem exists_lRegularizedMinOn
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 b : Real) (hb : 0 < b)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ Icc t0 t1)
@@ -60,9 +60,9 @@ theorem exists_lRegularizedMinOn
     (h00 : alpha0 0 = x) (h0b : alpha0 b = y)
     (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular) :
     ∃ (alpha : Real → M) (Z : TangentSpace I x),
-      IsLRegularizedCurveOn S T alpha (Icc (0 : Real) b) x Z ∧
-        b ∈ lRegularizedDomain S T x Z ∧
-          Set.EqOn (lRegularizedCurve S T x Z) alpha (Icc (0 : Real) b) ∧
+      IsLRegularizedCurveOn S D T alpha (Icc (0 : Real) b) x Z ∧
+        b ∈ lRegularizedDomain S D T x Z ∧
+          Set.EqOn (lRegularizedCurve S D T x Z) alpha (Icc (0 : Real) b) ∧
             alpha b = y ∧
             lRegularizedAction S T alpha 0 b = lRegularizedCostC1 S T 0 b x y ∧
             ∀ delta : Real → M,
@@ -89,7 +89,7 @@ theorem exists_lRegularizedMinOn
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s =
           lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) :=
     lMinCurve_regularity (I := I) S hS T 0 b hb t htmono ht0 htlast p gamma
@@ -113,21 +113,21 @@ theorem exists_lRegularizedMinOn
       simp only [Z]
       exact (smul_inv_smul₀ (by norm_num : (2 : Real) ≠ 0) _).symm
     exact hreal.trans (Nat.cast_smul_eq_nsmul Real 2 Z)
-  have hcurve : IsLRegularizedCurveOn S T alpha (Icc (0 : Real) b) x Z :=
+  have hcurve : IsLRegularizedCurveOn S D T alpha (Icc (0 : Real) b) x Z :=
     ⟨ha0, hvel, fun s hs ↦ halphaSolution s
       ⟨by linarith [hs.1], by linarith [hs.2]⟩⟩
   have hcurveOpen :
-      IsLRegularizedCurveOn S T alpha (Ioo (-e) (b + e)) x Z := by
+      IsLRegularizedCurveOn S D T alpha (Ioo (-e) (b + e)) x Z := by
     refine ⟨ha0, hvel, ?_⟩
     simpa only [IsLRegularizedGeodesicOn, zero_sub] using halphaSolution
   have h0Open : (0 : Real) ∈ Ioo (-e) (b + e) := by
     constructor <;> linarith
   have hbOpen : b ∈ Ioo (-e) (b + e) := by
     constructor <;> linarith
-  have hbDom : b ∈ lRegularizedDomain S T x Z :=
+  have hbDom : b ∈ lRegularizedDomain S D T x Z :=
     ⟨alpha, Ioo (-e) (b + e), isOpen_Ioo, isPreconnected_Ioo,
       h0Open, hbOpen, hcurveOpen⟩
-  have hmax : Set.EqOn (lRegularizedCurve S T x Z) alpha (Icc (0 : Real) b) :=
+  have hmax : Set.EqOn (lRegularizedCurve S D T x Z) alpha (Icc (0 : Real) b) :=
     lRegularizedCurve_eqIcc S hS T b e hb.le he hcurveOpen
   refine ⟨alpha, Z, hcurve, hbDom, hmax, hab, haction.trans hcost, ?_⟩
   intro delta hdelta hda hdb
@@ -135,7 +135,7 @@ theorem exists_lRegularizedMinOn
   exact hmin delta hdelta hda hdb
 
 theorem exists_lMinimizer
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 tau : Real) (htau : 0 < tau)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -146,11 +146,11 @@ theorem exists_lMinimizer
     (hreg : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
       T - s ^ 2 ∈ D.regular) :
     ∃ (alpha : Real → M) (Z : TangentSpace I x),
-      IsLRegularizedCurveOn S T alpha (Icc (0 : Real) (Real.sqrt tau)) x Z ∧
-        Set.EqOn (lRegularizedCurve S T x Z) alpha
+      IsLRegularizedCurveOn S D T alpha (Icc (0 : Real) (Real.sqrt tau)) x Z ∧
+        Set.EqOn (lRegularizedCurve S D T x Z) alpha
             (Icc (0 : Real) (Real.sqrt tau)) ∧
-          (Z, tau) ∈ lExpPosDom S T x ∧
-            lExp S T x Z tau = y ∧
+          (Z, tau) ∈ lExpPosDom S D T x ∧
+            lExp S D T x Z tau = y ∧
               alpha (Real.sqrt tau) = y ∧
               lLength S T (squareRootReparametrization alpha) 0 tau = lCost S T x y tau ∧
               ∀ delta : Real → M,
@@ -162,11 +162,11 @@ theorem exists_lMinimizer
   obtain ⟨alpha, Z, hcurve, hbDom, hmax, hend, hcost, hmin⟩ :=
     exists_lRegularizedMinOn (I := I) S hS T t0 t1 (Real.sqrt tau) hsqrt
       htime hback x y alpha0 halpha0 h00 h0t hreg
-  have hdom : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdom : (Z, tau) ∈ lExpPosDom S D T x :=
     (mem_lExpPosDom S T x Z tau).2 ⟨htau, htau.le, hbDom⟩
-  have hExp : lExp S T x Z tau = y := by
+  have hExp : lExp S D T x Z tau = y := by
     have heq := hmax ⟨Real.sqrt_nonneg tau, le_rfl⟩
-    have heq' : lExp S T x Z tau = alpha (Real.sqrt tau) := by
+    have heq' : lExp S D T x Z tau = alpha (Real.sqrt tau) := by
       simpa only [lExp] using heq
     exact heq'.trans hend
   refine ⟨alpha, Z, hcurve, hmax, hdom, hExp, hend, ?_, ?_⟩
@@ -187,9 +187,9 @@ omit [NeZero (Module.finrank Real E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_minimizer
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {T u v : ℝ} (huv : u < v)
     (hreg : ∀ r ∈ Icc u v, T - r ^ 2 ∈ D.regular)
     {x y : M} (alpha0 : ℝ → M)
@@ -214,7 +214,7 @@ theorem exists_lRegularizedAction_minimizer
       (fun r hr => hreg r (Ioo_subset_Icc_self hr))
       (fun p => ((chartGramOp_smooth hS.smoothMetric p
         (K := interior (extChartAt I p).target) Subset.rfl).fderiv_snd
-        (G := fun t y => chartGramOp (I := I) S.family p (t, y))
+        (G := fun t y => chartGramOp (I := I) (S.family D) p (t, y))
         isOpen_interior (m := 0) (by simp)).continuousOn)
       (fun p => ((chartScalFun_smooth S hS p).fderiv_snd
         (G := fun t y => Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)

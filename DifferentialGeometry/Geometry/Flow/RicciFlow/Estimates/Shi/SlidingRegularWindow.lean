@@ -25,50 +25,50 @@ variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessMani
 omit [I.Boundaryless] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
 private theorem curvature_normSq_timeRestrict
-    {D D' : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (k : ℕ) (t : ℝ) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (S.timeRestrict D') k t x =
+    nablaKRm04NormSqIntrinsic (I := I) (S) k t x =
       nablaKRm04NormSqIntrinsic (I := I) S k t x := by
-  simp only [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov, SolutionOn.timeRestrict]
+  simp only [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
 
 theorem shi_bound_on_sliding_regular_window
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b tau K R t : ℝ} (hab : a < b) (htau : 0 < tau) (hK : 0 < K) (hR : 0 < R)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (ht : t ∈ Set.Ioo (a + tau) b) (p : M)
     (hball : IsCompact {y : M | riemannianEDistOf (I := I)
-      (S.base.metric (t - tau)) p y ≤ ENNReal.ofReal (R / Real.sqrt K)})
+      (S.metric (t - tau)) p y ≤ ENNReal.ofReal (R / Real.sqrt K)})
     (hcurv : ∀ s ∈ Set.Icc (t - tau) t, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric (t - tau)) p y ≤
+      riemannianEDistOf (I := I) (S.metric (t - tau)) p y ≤
         ENNReal.ofReal (R / Real.sqrt K) →
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2) :
     ∀ m : ℕ, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric (t - tau)) p x ≤
+      riemannianEDistOf (I := I) (S.metric (t - tau)) p x ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) →
       Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤
         shiLocalUniformBound (Module.finrank ℝ E) m (K * tau) R * K / Real.sqrt tau ^ m := by
-  let Sco := S.timeRestrict (RealTimeInterval.closedOpen a b hab)
-  have hSco : IsSolutionOn Sco := isSolutionOn_timeRestrict hS
+  let Sco := S
+  have hSco : IsSolutionOn Sco (RealTimeInterval.closedOpen a b hab) := isSolutionOn_timeRestrict hS
     (fun s hs => hslab ⟨hs.1, hs.2.le⟩) hreg
   let F := timeShiftSolution (I := I) Sco (t - tau)
-  have hF : IsSolutionOn F := isSolutionOn_timeShiftSolution hSco (t - tau)
+  have hF : IsSolutionOn F _ := isSolutionOn_timeShiftSolution hSco (t - tau)
   have hleft : a - (t - tau) < 0 := by linarith [ht.1]
   have hright : tau < b - (t - tau) := by linarith [ht.2]
   have h0 : (0 : ℝ) ∈
       (RealTimeInterval.closedOpen (a - (t - tau)) (b - (t - tau))
         (sub_lt_sub_right hab (t - tau))).carrier := ⟨hleft.le, htau.trans hright⟩
-  have hmetric : F.base.metric 0 = S.base.metric (t - tau) := by
-    change S.base.metric (0 + (t - tau)) = _
+  have hmetric : F.metric 0 = S.metric (t - tau) := by
+    change S.metric (0 + (t - tau)) = _
     rw [zero_add]
   have hnorm (k : ℕ) (s : ℝ) (x : M) :
       nablaKRm04NormSqIntrinsic (I := I) F k s x =
         nablaKRm04NormSqIntrinsic (I := I) S k (s + (t - tau)) x := by
     dsimp only [F]
     rw [nablaKRm04NormSqIntrinsic_timeShiftSolution, curvature_normSq_timeRestrict]
-  have hball' : IsCompact {y : M | riemannianEDistOf (I := I) (F.base.metric 0) p y ≤
+  have hball' : IsCompact {y : M | riemannianEDistOf (I := I) (F.metric 0) p y ≤
       ENNReal.ofReal (R / Real.sqrt K)} := by simpa only [hmetric] using hball
   have hcurv' : ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ y : M,
-      riemannianEDistOf (I := I) (F.base.metric 0) p y ≤
+      riemannianEDistOf (I := I) (F.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K) →
       nablaKRm04NormSqIntrinsic (I := I) F 0 s y ≤ K ^ 2 := by
     intro s hs y hy

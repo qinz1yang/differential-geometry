@@ -27,7 +27,7 @@ theorem scalar_stage_castSucc_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventC
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
     (p' : (H.stage i.castSucc).Carrier) (x : (H.stage m).Carrier) (hx : HEq x p') :
     metricScalarAt (H.stageMetric m v) x =
-      metricScalarAt ((H.event i).incoming.flow.base.metric v) p' := by
+      metricScalarAt ((H.event i).incoming.flow.metric v) p' := by
   subst hm
   obtain rfl := eq_of_heq hx
   rw [stageMetric_castSucc_apply]
@@ -68,7 +68,7 @@ theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
     (hle : ∀ᶠ n in atTop,
       metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n) ≤ C * R n)
     (hK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (ts n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (ts n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) z ≤

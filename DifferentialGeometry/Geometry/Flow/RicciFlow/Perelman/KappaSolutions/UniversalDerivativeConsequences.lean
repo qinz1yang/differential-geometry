@@ -38,7 +38,7 @@ theorem ancientKappa_scalar_scale_comparison_universal :
     ∃ η : ℝ, 1 ≤ η ∧
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ (0 : ℝ),
-          (∀ x y : F.M, riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) x y ≤
+          (∀ x y : F.M, riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric t) x y ≤
               ENNReal.ofReal (η⁻¹ / Real.sqrt (F.S.scalar t x)) →
             4 / 9 * F.S.scalar t x ≤ F.S.scalar t y ∧
               F.S.scalar t y ≤ 4 * F.S.scalar t x) ∧
@@ -54,7 +54,7 @@ theorem exists_kappa_universal_derivatives (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
       ∀ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa P → PointedFlowScalarAtBase P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C := by
+        ∀ J : MixedCurvatureJet P.S ancientTimeInterval, J.norm a b 0 P.basepoint ≤ C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   exact exists_kappa_universal_derivatives_of_round a b hround
 

@@ -34,14 +34,14 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     (hs1 : H.time j.castSucc < s) (hs2 : s < H.time j.succ) (has : (aSeed : ℝ) ≤ s)
     (hsT : s ≤ Tn) (hQs : 1 ≤ Q * s)
     (hscal : ∀ z : (H.stage j.castSucc).Carrier,
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z < ENNReal.ofReal ℓ →
+      riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ →
       (H.event j).incoming.flow.scalar s z ≤ C * Q) :
     ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+      (riemannianEDistOf ((H.event j).incoming.flow.metric s)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z < ENNReal.ofReal ℓ) →
-      ricciTensor ((H.event j).incoming.flow.base.metric s) z ξ ξ ≤
-        (3 / ℓ ^ 2) * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ := by
+        riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ) →
+      ricciTensor ((H.event j).incoming.flow.metric s) z ξ ξ ≤
+        (3 / ℓ ^ 2) * ((H.event j).incoming.flow.metric s).inner z ξ ξ := by
   intro z ξ hz
   have hs0 : 0 < s := by
     by_contra hneg
@@ -49,8 +49,8 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
     nlinarith
   let τI : Icc (0 : ℝ) H.horizon := ⟨s, hs0.le, hsT.trans Tn.2.2⟩
   have hk : H.activeStage τI = j.castSucc := H.activeStage_eq_castSucc j τI hs1.le hs2
-  have hK : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric s) z 4
-      (metricRm04At ((H.event j).incoming.flow.base.metric s) z)) ≤ K := by
+  have hK : Real.sqrt (normSq0S ((H.event j).incoming.flow.metric s) z 4
+      (metricRm04At ((H.event j).incoming.flow.metric s) z)) ≤ K := by
     rcases hz with hz | hz
     · have hzr : riemannianEDistOf (H.stageMetric j.castSucc τI)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal (r / 50) := by
@@ -62,18 +62,18 @@ theorem ObservedHistory.ricci_seed_or_scal (H : ObservedHistory.{u})
       exact h.trans hKr
     · have hfix := H.inFixedHamiltonIveyRegion_stage hpin τI j.castSucc hk z
       rw [ObservedHistory.stageMetric_castSucc_apply] at hfix
-      have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric s) z ≤ C * Q :=
+      have hsc : metricScalarAt ((H.event j).incoming.flow.metric s) z ≤ C * Q :=
         hscal z hz
       exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
-  have hg : 0 ≤ ((H.event j).incoming.flow.base.metric s).inner z ξ ξ :=
+  have hg : 0 ≤ ((H.event j).incoming.flow.metric s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
   have hK' : K ≤ 1 / ℓ ^ 2 := by
     rw [le_div_iff₀ (pow_pos hℓ 2)]
     exact hKℓ
-  calc ricciTensor ((H.event j).incoming.flow.base.metric s) z ξ ξ ≤
-        3 * K * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ :=
+  calc ricciTensor ((H.event j).incoming.flow.metric s) z ξ ξ ≤
+        3 * K * ((H.event j).incoming.flow.metric s).inner z ξ ξ :=
         ricciTensor_le_of_sqrt_rmNormSq_le _ z hK ξ
-    _ ≤ (3 / ℓ ^ 2) * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ := by
+    _ ≤ (3 / ℓ ^ 2) * ((H.event j).incoming.flow.metric s).inner z ξ ξ := by
       apply mul_le_mul_of_nonneg_right _ hg
       calc 3 * K ≤ 3 * (1 / ℓ ^ 2) := by linarith
         _ = 3 / ℓ ^ 2 := by ring
@@ -120,20 +120,20 @@ theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
     (hRr : 2500 * max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) ≤ R * r ^ 2)
     (hL : 2 * max Rad 0 +
       16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) * max B 0 ≤ L)
-    (hwv : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+    (hwv : riemannianEDistOf ((H.event j).incoming.flow.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
-    (hxw : x ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
+    (hxw : x ∈ riemannianBallOf ((H.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt Q))
     (hτB : v - B / Q ≤ τ) (hτv : τ ≤ v) (hτ1 : H.time j.castSucc < τ)
     (hv2 : v < H.time j.succ) (haτ : (aSeed : ℝ) ≤ τ) (hvT : v ≤ Tn) (hQτ : 1 ≤ Q * τ)
     (hscal : ∀ s : ℝ, v - B / Q ≤ s → s ≤ v → H.time j.castSucc < s →
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+      riemannianEDistOf ((H.event j).incoming.flow.metric s)
           (seedTrace.point j.castSucc h1 h2) x ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) →
       ∀ z : (H.stage j.castSucc).Carrier,
-        riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z <
+        riemannianEDistOf ((H.event j).incoming.flow.metric s) x z <
           ENNReal.ofReal (1 / Real.sqrt (C * Q)) →
         (H.event j).incoming.flow.scalar s z ≤ C * Q) :
-    riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+    riemannianEDistOf ((H.event j).incoming.flow.metric τ)
         (seedTrace.point j.castSucc h1 h2) x ≤ dσ + ENNReal.ofReal (L / Real.sqrt R) := by
   set K := max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) with hKdef
   have hK1 : 1 ≤ K := le_max_left _ _
@@ -172,16 +172,16 @@ theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=
     (div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le).trans
       (div_le_div_of_nonneg_left hRad0 hsR (Real.sqrt_le_sqrt hRQ))
-  have hwx : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x <
+  have hwx : riemannianEDistOf ((H.event j).incoming.flow.metric v) w x <
       ENNReal.ofReal (max Rad 0 / Real.sqrt R) :=
     lt_of_lt_of_le hxw (ENNReal.ofReal_le_ofReal hrad')
-  have hwv' : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+  have hwv' : riemannianEDistOf ((H.event j).incoming.flow.metric v)
       (seedTrace.point j.castSucc h1 h2) w ≤ ENNReal.ofReal (A + L / 2 / Real.sqrt R) := by
     rw [ENNReal.ofReal_add hA (by positivity), ← hdσ]
     exact hwv
-  have hd2 : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+  have hd2 : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) w +
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x <
+      riemannianEDistOf ((H.event j).incoming.flow.metric v) w x <
       ENNReal.ofReal (A + L / 2 / Real.sqrt R) + ENNReal.ofReal (max Rad 0 / Real.sqrt R) :=
     ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hwv') hwv' hwx
   have hd3 : ENNReal.ofReal (A + L / 2 / Real.sqrt R) +
@@ -197,16 +197,16 @@ theorem ObservedHistory.seed_closure_firstExit (H : ObservedHistory.{u})
     have hle : (L / 2 + max Rad 0 + 8 * Real.sqrt K * max B 0) / Real.sqrt R ≤
         L / Real.sqrt R := div_le_div_of_nonneg_right (by linarith) hsR.le
     linarith
-  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x +
       ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) <
       dσ + ENNReal.ofReal (L / Real.sqrt R) :=
-    calc riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+    calc riemannianEDistOf ((H.event j).incoming.flow.metric v)
           (seedTrace.point j.castSucc h1 h2) x +
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) ≤
-        (riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+        (riemannianEDistOf ((H.event j).incoming.flow.metric v)
             (seedTrace.point j.castSucc h1 h2) w +
-          riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x) +
+          riemannianEDistOf ((H.event j).incoming.flow.metric v) w x) +
           ENNReal.ofReal (8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ)) :=
           add_le_add (riemannianEDistOf_triangle _ _ _ _) le_rfl
       _ < ENNReal.ofReal (A + L / 2 / Real.sqrt R) +

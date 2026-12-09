@@ -39,8 +39,8 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
     (D : RealTimeInterval) {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
-    (hsol : ∀ᶠ i in atTop, ∃ S : SolutionOn (I := I) (M := U) D,
-      IsSolutionOn S ∧ ∀ t, S.family.metric t = (gSeq i t).restrictOpen U)
+    (hsol : ∀ᶠ i in atTop, ∃ S : SolutionFamily (I := I) (M := U),
+      IsSolutionOn S D ∧ ∀ t, S.metric t = (gSeq i t).restrictOpen U)
     {B : ℝ} (hB : 1 ≤ B)
     (hequiv : ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
       MetricUniformEquivalentOn U R (gSeq i t) B)
@@ -94,8 +94,8 @@ theorem exists_eventually_metric_bounds_from_terminal_values_of_local_solutions
       hab R U N B hB K hK A hA
   have hlip : ∀ q : Fin (N + 1), ∃ L : ℝ, 0 ≤ L ∧
       ∀ (g : ℝ → SmoothRiemannianMetric I M)
-        (S : SolutionOn (I := I) (M := U) D),
-      IsSolutionOn S → (∀ t, S.family.metric t = (g t).restrictOpen U) →
+        (S : SolutionFamily (I := I) (M := U)),
+      IsSolutionOn S D → (∀ t, S.metric t = (g t).restrictOpen U) →
       (∀ t ∈ Ico a b, MetricUniformEquivalentOn U R (g t) B) →
       (∀ r, 1 ≤ r → r ≤ N → ∀ t ∈ Ico a b, ∀ x ∈ U,
         metricCovDerivNorm r (g t) R x ≤ Ccov r) →

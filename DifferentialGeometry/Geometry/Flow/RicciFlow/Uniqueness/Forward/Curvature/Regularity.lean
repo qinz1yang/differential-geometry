@@ -50,12 +50,12 @@ theorem nablaKRmChartJoint
       (fun p : Real × M =>
         nablaKRm04Field (I := I)
           (solutionOfMetric (I := I)
-            (D := RealTimeInterval.univ 0) g) p.1 k p.2
+             g) p.1 k p.2
           (fun a : Fin (4 + k) =>
             chartBasisVecFiber (I := I) x₀ (K a) p.2))
       (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
   classical
-  let S := solutionOfMetric (I := I) (D := RealTimeInterval.univ 0) g
+  let S := solutionOfMetric (I := I) g
   have hbase : ∀ (K : Fin 4 → Fin (Module.finrank Real E)) {t : Real}, t ∈ J →
       ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M =>
@@ -92,10 +92,10 @@ theorem nablaKRmChartJoint
         refine hstep.congr ?_ ?_
         · intro p hp
           simp only [nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
-            SolutionOn.family, SolutionFamily.connection, metricCov]
+            SolutionFamily.connection, metricCov]
           rfl
         · simp only [nablaKRm04Field_succ, metricNabla0S, S, solutionOfMetric,
-            SolutionOn.family, SolutionFamily.connection, metricCov]
+            SolutionFamily.connection, metricCov]
           rfl
   exact hmain k K ht
 

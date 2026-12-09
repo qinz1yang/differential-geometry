@@ -34,20 +34,20 @@ theorem incoming_dist_le_terminal_of_ricci
     (x y : G.terminalRegularOpen)
     (hterminal : riemannianEDistOf L.metric x y ≤ ENNReal.ofReal ℓ)
     (hRic : ∀ v ∈ Ioo c e, ∀ z : P.Carrier, ∀ w : TangentSpace ThreeModel z,
-      (riemannianEDistOf (G.flow.base.metric v) x.val z <
+      (riemannianEDistOf (G.flow.metric v) x.val z <
           ENNReal.ofReal (Real.sqrt (3 * (v - a) / C)) ∨
-        riemannianEDistOf (G.flow.base.metric v) y.val z <
+        riemannianEDistOf (G.flow.metric v) y.val z <
           ENNReal.ofReal (Real.sqrt (3 * (v - a) / C))) →
-      ricciTensor (G.flow.base.metric v) z w w ≤
-        C / (v - a) * (G.flow.base.metric v).inner z w w) :
-    riemannianEDistOf (G.flow.base.metric c) x.val y.val ≤
+      ricciTensor (G.flow.metric v) z w w ≤
+        C / (v - a) * (G.flow.metric v).inner z w w) :
+    riemannianEDistOf (G.flow.metric c) x.val y.val ≤
       ENNReal.ofReal (ℓ + 16 * Real.sqrt (C / 3) *
         (Real.sqrt (e - a) - Real.sqrt (c - a))) := by
   have happrox (ℓ' : ℝ) (hℓ' : ℓ < ℓ') :
-      (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal +
+      (riemannianEDistOf (G.flow.metric c) x.val y.val).toReal +
           16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
         ℓ' + 16 * Real.sqrt (C / 3) * Real.sqrt (e - a) ∧
-      riemannianEDistOf (G.flow.base.metric c) x.val y.val ≠ ⊤ := by
+      riemannianEDistOf (G.flow.metric c) x.val y.val ≠ ⊤ := by
     let : RiemannianBundle (TangentSpace ThreeModel : G.terminalRegularOpen → Type _) :=
       ⟨L.metric.toRiemannianMetric⟩
     have hlt : riemannianEDist ThreeModel x y < ENNReal.ofReal ℓ' :=
@@ -58,37 +58,37 @@ theorem incoming_dist_le_terminal_of_ricci
     let γ' : ℝ → P.Carrier := Subtype.val ∘ γ
     have hγ' : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ' :=
       (contMDiff_subtype_val (n := 1)).comp hγ
-    have hdist (v : ℝ) : riemannianEDistOf (G.flow.base.metric v) x.val y.val ≤
-        metricPathELength (G.flow.base.metric v) γ' 0 1 := by
-      have hh := edistOf_le_metricPathELength (G.flow.base.metric v) zero_le_one hγ'.contMDiffOn
+    have hdist (v : ℝ) : riemannianEDistOf (G.flow.metric v) x.val y.val ≤
+        metricPathELength (G.flow.metric v) γ' 0 1 := by
+      have hh := edistOf_le_metricPathELength (G.flow.metric v) zero_le_one hγ'.contMDiffOn
       simpa only [γ', Function.comp_apply, hγ0, hγ1] using hh
-    have hlenfin (v : ℝ) : metricPathELength (G.flow.base.metric v) γ' 0 1 ≠ ⊤ := by
+    have hlenfin (v : ℝ) : metricPathELength (G.flow.metric v) γ' 0 1 ≠ ⊤ := by
       rw [DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength _ hγ']
       exact ENNReal.ofReal_ne_top
-    have hfin (v : ℝ) : riemannianEDistOf (G.flow.base.metric v) x.val y.val ≠ ⊤ :=
+    have hfin (v : ℝ) : riemannianEDistOf (G.flow.metric v) x.val y.val ≠ ⊤ :=
       ne_top_of_le_ne_top (hlenfin v) (hdist v)
     have hyc : y.val ∈ connectedComponent x.val := by
-      apply edistOf_ball_subset_connCompOpen (G.flow.base.metric c) x.val
-        ((riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal + 1)
+      apply edistOf_ball_subset_connCompOpen (G.flow.metric c) x.val
+        ((riemannianEDistOf (G.flow.metric c) x.val y.val).toReal + 1)
       exact (ENNReal.lt_ofReal_iff_toReal_lt (hfin c)).mpr (by linarith)
     let S := terminalPathSolution L
     have hS := terminalPathSolution_isSolution L
     have hcont := continuousOn_pathLength S hS
       (a := c) (b := e) (fun _ hv => ⟨hbc.trans hv.1, hv.2⟩) hγ
-    have hcR : ContinuousOn (fun v => (metricPathELength (S.base.metric v) γ 0 1).toReal +
+    have hcR : ContinuousOn (fun v => (metricPathELength (S.metric v) γ 0 1).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v - a)) (Icc c e) := by
       apply ContinuousOn.add
       · intro v hv
-        have hfin' : metricPathELength (S.base.metric v) γ 0 1 ≠ ⊤ := by
+        have hfin' : metricPathELength (S.metric v) γ 0 1 ≠ ⊤ := by
           rw [DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength _ hγ]
           exact ENNReal.ofReal_ne_top
         exact (ENNReal.continuousAt_toReal hfin').comp_continuousWithinAt
-          (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
+          (f := fun z => metricPathELength (S.metric z) γ 0 1) (hcont v hv)
       · fun_prop
     have hbound : ∀ v ∈ Ioo c e,
-        (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal +
+        (riemannianEDistOf (G.flow.metric c) x.val y.val).toReal +
             16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
-          (metricPathELength (S.base.metric v) γ 0 1).toReal +
+          (metricPathELength (S.metric v) γ 0 1).toReal +
             16 * Real.sqrt (C / 3) * Real.sqrt (v - a) := by
       intro v hv
       have hh := dist_le_of_ricci_inv_time_component G.flow G.equation hC hac hv.1.le
@@ -96,18 +96,18 @@ theorem incoming_dist_le_terminal_of_ricci
         (fun z hz => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
         (fun _ _ => RiemannianMetricComplete.of_compact _) x.val y.val hyc
         (fun z hz => hRic z ⟨hz.1, hz.2.trans_lt hv.2⟩)
-      have hmetric : S.base.metric v = (G.flow.base.metric v).restrictOpen G.terminalRegularOpen :=
+      have hmetric : S.metric v = (G.flow.metric v).restrictOpen G.terminalRegularOpen :=
         L.extendedMetric_before hv.2
       rw [hmetric, metricPathELength_restrictOpen _ _ _ hγ]
       exact hh.trans (add_le_add (ENNReal.toReal_mono (hlenfin v) (hdist v)) le_rfl)
     have hclosed := le_on_closure hbound continuousOn_const
       (by rw [closure_Ioo hce.ne]; exact hcR)
       (x := e) (by rw [closure_Ioo hce.ne]; exact ⟨hce.le, le_rfl⟩)
-    have hterminalmetric : S.base.metric e = L.metric := L.extendedMetric_terminal
+    have hterminalmetric : S.metric e = L.metric := L.extendedMetric_terminal
     rw [hterminalmetric] at hclosed
     exact ⟨hclosed.trans (add_le_add (ENNReal.toReal_lt_of_lt_ofReal hlen').le le_rfl), hfin c⟩
   have hfin := (happrox (ℓ + 1) (by linarith)).2
-  have hreal : (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal ≤
+  have hreal : (riemannianEDistOf (G.flow.metric c) x.val y.val).toReal ≤
       ℓ + 16 * Real.sqrt (C / 3) * (Real.sqrt (e - a) - Real.sqrt (c - a)) := by
     apply le_of_forall_pos_le_add
     intro ε hε
@@ -216,7 +216,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
       (hjt : j ≤ H.activeStage t) (b : ℝ) (hbt : b ≤ t)
       (G : (H.stage j).IncomingSlab (H.time j) b) (L : G.TerminalLimitMetric)
       (hactive : ∀ v : Icc (0 : ℝ) H.horizon, H.time j ≤ v.val → v.val < b → H.activeStage v = j)
-      (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.base.metric v)
+      (hmetric : ∀ v ∈ Ico (H.time j) b, H.stageMetric j v = G.flow.metric v)
       (xm ym : G.terminalRegularOpen) (hxm : xm.val = X.point j haj hjt)
       (hym : ym.val = A.point j haj hjt)
       (hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget b))
@@ -259,7 +259,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
     let xm : G.terminalRegularOpen := ⟨p, by change p ∈ G.terminalRegularRegion; rw [hfull]; trivial⟩
     let ym : G.terminalRegularOpen := ⟨q, by change q ∈ G.terminalRegularRegion; rw [hfull]; trivial⟩
     have hL : L.metric = (H.stageMetric (H.activeStage t) t).restrictOpen G.terminalRegularOpen := by
-      change (P.flow.base.metric t).restrictOpen G.terminalRegularOpen = _
+      change (P.flow.metric t).restrictOpen G.terminalRegularOpen = _
       rw [H.closedPrefixAt_metric]
     have hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget t) := by
       rw [hL, DifferentialGeometry.riemannianEDistOf_restrictOpen_eq_of_mem_ball _ _ xm ym (ρ := ρ) (by

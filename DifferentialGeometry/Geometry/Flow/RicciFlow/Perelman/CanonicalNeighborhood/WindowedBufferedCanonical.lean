@@ -27,11 +27,11 @@ theorem exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta : ℝ) (o : TangentOrientationSection M) (x : M) (t : ℝ),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta : ℝ) (o : TangentOrientationSection M) (x : M) (t : ℝ),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          OrientedWitness S o delta kappa x t →
-            ∃ B : BufferedCanonical S alpha C H x t, B.witness.capTubeHasNeckChart alpha := by
+          OrientedWitness S D o delta kappa x t →
+            ∃ B : BufferedCanonical S D alpha C H x t, B.witness.capTubeHasNeckChart alpha := by
   obtain ⟨Cn, dn, hCn, hdn, hdn1, hnonround⟩ :=
     exists_universal_nonround_windowed_bufferedCanonical_with_cap_neck_charts.{u} ha hsmall H
   obtain ⟨Cr, dr, hCr, hdr, hround⟩ := exists_windowed_bufferedCanonical_with_cap_neck_charts_of_round_model ha hsmall H
@@ -55,10 +55,10 @@ theorem exists_uniform_windowed_bufferedCanonical
     ∃ C delta0 : ℝ, 1 ≤ C ∧ 0 < delta0 ∧ delta0 < 1 ∧
       ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (delta : ℝ) (o : TangentOrientationSection M) (x : M) (t : ℝ),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (delta : ℝ) (o : TangentOrientationSection M) (x : M) (t : ℝ),
           delta ≤ delta0 → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          OrientedWitness S o delta kappa x t → Nonempty (BufferedCanonical S alpha C H x t) := by
+          OrientedWitness S D o delta kappa x t → Nonempty (BufferedCanonical S D alpha C H x t) := by
   obtain ⟨C, delta0, hC, hd, hd1, hmain⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{u} ha hsmall H
   refine ⟨C, delta0, hC, hd, hd1, ?_⟩

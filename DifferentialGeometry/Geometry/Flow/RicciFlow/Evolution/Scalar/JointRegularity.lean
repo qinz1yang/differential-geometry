@@ -36,8 +36,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_joint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M => S.scalar p.1 p.2)
@@ -113,14 +113,13 @@ theorem scalar_joint
     (I := I) S (coordInv (I := I) S x₀) frame
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
     (coordInvLocal (I := I) S x₀) q.1 hq.2]
-  rw [SolutionOn.scalar_eq_metricTrace]
-  simp only [SolutionOn.ricci, SolutionFamily.ricci_apply]
-  rfl
+  rw [SolutionFamily.scalar_apply]
+  simp only [SolutionFamily.ricci_apply]
 
 omit [SigmaCompactSpace M] in
 theorem chartScalFun_smooth
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M) :
     ContDiffOn Real ∞
       (fun q : Real × E =>
         S.scalar q.1 ((extChartAt I alpha).symm q.2))
@@ -155,7 +154,7 @@ theorem chartScalFun_smooth
   exact hdiff.contDiffWithinAt
 
 noncomputable def chartScalCov
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (alpha : M) (q : Real × E) : E →L[Real] Real :=
   (fderiv Real
     (fun z : Real × E =>
@@ -164,8 +163,8 @@ noncomputable def chartScalCov
 
 omit [SigmaCompactSpace M] in
 theorem chartScalCov_smooth
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M) :
     ContDiffOn Real ∞ (chartScalCov (I := I) S alpha)
       (D.regular ×ˢ interior (extChartAt I alpha).target) := by
   let U : Set (Real × E) :=
@@ -187,8 +186,8 @@ theorem chartScalCov_smooth
 
 omit [SigmaCompactSpace M] in
 theorem chartScalCov_eq
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M)
     {t : Real} {y : E} (ht : t ∈ D.regular)
     (hy : y ∈ interior (extChartAt I alpha).target) :
     chartScalCov (I := I) S alpha (t, y) =
@@ -208,8 +207,8 @@ theorem chartScalCov_eq
 
 omit [SigmaCompactSpace M] in
 theorem chartScalCov_apply
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M)
     {t : Real} {y : E} (ht : t ∈ D.regular)
     (hy : y ∈ interior (extChartAt I alpha).target) (w : E) :
     chartScalCov (I := I) S alpha (t, y) w =
@@ -218,8 +217,8 @@ theorem chartScalCov_apply
 
 omit [SigmaCompactSpace M] in
 theorem chartScalarDeriv
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (α : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (α : M)
     (j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
       (fun p : Real × E =>
@@ -274,8 +273,8 @@ theorem chartScalarDeriv
 
 omit [SigmaCompactSpace M] in
 private theorem scalarPart_joint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M)
     (j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
       (fun p : Real × E =>
@@ -303,13 +302,13 @@ private theorem scalarPart_joint
 
 omit [SigmaCompactSpace M] in
 theorem chartScalarHess
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (alpha : M)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (alpha : M)
     (i j : Fin (Module.finrank Real E)) :
     ContDiffOn Real ∞
       (fun p : Real × E =>
         let x := (extChartAt I alpha).symm p.2
-        chartHessianTensor (I := I) (S.family.metric p.1) alpha
+        chartHessianTensor (I := I) (S.metric p.1) alpha
           (S.scalar p.1) i j x)
       (D.regular ×ˢ interior (extChartAt I alpha).target) := by
   classical
@@ -337,14 +336,14 @@ theorem chartScalarHess
     exact hraw
   have hGamma (k : Fin (Module.finrank Real E)) : ContDiffOn Real ∞
       (fun p : Real × E => chartChristoffel (I := I)
-        (S.family.metric p.1) alpha i j k p.2) U :=
+        (S.metric p.1) alpha i j k p.2) U :=
     MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn
-      (I := I) (g_fam := S.family.metric) hS.smoothMetric
+      (I := I) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) (fun _ ht => ht) D.regular_isOpen.uniqueDiffOn alpha i j k
   have hchart : ContDiffOn Real ∞
       (fun p : Real × E =>
         chartIteratedPartialDeriv (I := I) alpha (S.scalar p.1) i j p.2 -
-          ∑ k, chartChristoffel (I := I) (S.family.metric p.1)
+          ∑ k, chartChristoffel (I := I) (S.metric p.1)
             alpha i j k p.2 * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
               (scalarOnE (I := I) alpha (S.scalar p.1)) p.2) U := by
     exact hsecond.sub (ContDiffOn.sum fun k _ => (hGamma k).mul (hfirst k))
@@ -356,11 +355,11 @@ theorem chartScalarHess
 
 omit [SigmaCompactSpace M] in
 theorem scalarHess_cont [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.regular
-      (fun t x => hessianSec (I := I) (S.base.connection t)
-        (metricCov_smooth (I := I) (S.base.metric t))
+      (fun t x => hessianSec (I := I) (S.connection t)
+        (metricCov_smooth (I := I) (S.metric t))
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x) := by
   classical
   apply tensor0SFamilyContinuousOnSet_of_chartBasisComp
@@ -394,21 +393,20 @@ theorem scalarHess_cont [I.Boundaryless]
   rw [hslots]
   have hx := chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hq
   have hmc := MetricConnectionFamilyOn.metricCompatibleAt_regular
-    (I := I) S.family q.1
-  rw [hessSec_inner_cov (I := I) (S.base.connection q.1.1)
-    (metricCov_smooth (I := I) (S.base.metric q.1.1))
-    (S.base.metric q.1.1) (by simpa using hmc)
+    (I := I) (S.family D) q.1
+  rw [hessSec_inner_cov (I := I) (S.connection q.1.1)
+    (metricCov_smooth (I := I) (S.metric q.1.1))
+    (S.metric q.1.1) (by simpa using hmc)
     (S.scalar q.1.1) (scalarSmoothOfSolution (I := I) S q.1.1)]
-  rw [show gradientFun (I := I) (S.base.metric q.1.1) (S.scalar q.1.1) =
-      gradFun (I := I) (S.base.metric q.1.1) (S.scalar q.1.1) from rfl]
-  rw [show S.base.connection q.1.1 =
-      leviCivitaConnection (I := I) (S.base.metric q.1.1) from rfl]
+  rw [show gradientFun (I := I) (S.metric q.1.1) (S.scalar q.1.1) =
+      gradFun (I := I) (S.metric q.1.1) (S.scalar q.1.1) from rfl]
+  rw [show S.connection q.1.1 =
+      leviCivitaConnection (I := I) (S.metric q.1.1) from rfl]
   rw [abstractHessian_eq_inner_cov_gradFun_extend (I := I)
-    (S.base.metric q.1.1) (scalarSmoothOfSolution (I := I) S q.1.1)]
-  rw [chartAlphaMatrixIdentity_holds (I := I) (S.base.metric q.1.1)
+    (S.metric q.1.1) (scalarSmoothOfSolution (I := I) S q.1.1)]
+  rw [chartAlphaMatrixIdentity_holds (I := I) (S.metric q.1.1)
     alpha (scalarSmoothOfSolution (I := I) S q.1.1) hx (idx 0) (idx 1)]
   rw [hleft]
-  simp only [SolutionOn.family_metric]
 
 end DifferentialGeometry.RicciFlow
 

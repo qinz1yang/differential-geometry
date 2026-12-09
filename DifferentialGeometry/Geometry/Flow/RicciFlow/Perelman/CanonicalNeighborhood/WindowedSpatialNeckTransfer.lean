@@ -28,17 +28,17 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t),
+        (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
-        ∀ K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0,
+        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
-        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.base.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
+        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
           (∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-            nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+            nk.map z ∈ riemannianClosedBallOf (W.model.S.metric 0)
               W.model.basepoint (modelRadius delta)) →
-          ∃ nk' : Geometry.Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.metric t) (2 * alpha) (W.embedding y),
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
   let n := ⌈(2 * alpha)⁻¹⌉₊
   let B := 2 * C2 * C2 ^ (n + 2) + 243 * (1 + 3 * C2) * C2 * Real.sqrt 3
@@ -82,7 +82,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
     K hdquarter hbuffer hscalar hy n hord
   exact nk.exists_transport_of_local_comparisons hQ W.embedding C ha hsmall
     (mul_nonneg hB.le W.eps_pos.le) hbudget le_rfl rfl houter
-    ((riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
+    ((riemannianClosedBallOf_mono (W.model.S.metric 0) W.model.basepoint
       (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans W.buffered_ball)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -109,19 +109,19 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t),
+        (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta0 → ∀ y : W.model.M,
-        y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho →
+        y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho →
         K⁻¹ ≤ W.model.S.scalar 0 y → W.model.S.scalar 0 y ≤ K →
         W.model.rmNormSq 0 y ≤ K ^ 2 →
-        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.base.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
-          ∃ nk' : Geometry.Neck.SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
+        ∀ nk : Geometry.Neck.SpatialNeck (W.model.S.metric 0) (Geometry.Neck.neckModelTolerance alpha) y,
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.metric t) (2 * alpha) (W.embedding y),
             nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding ∧
             (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
             S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
-            Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.base.metric t) x (W.embedding y) ≤
+            Real.sqrt (S.scalar t x) * Geometry.Metric.metricDistance (S.metric t) x (W.embedding y) ≤
               2 * rho := by
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
     (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
@@ -179,21 +179,21 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     simpa only [div_eq_mul_inv, Real.sqrt_inv] using
       mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hqinv) hR.le
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+      nk.map z ∈ riemannianClosedBallOf (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta) := by
     intro z hz
     have hscale := riemannianClosedBallOf_scaleMetric (W.model.S.scalar 0 y) nk.Q_pos
-      (W.model.S.base.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))
+      (W.model.S.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))
     have hcancel : Real.sqrt (W.model.S.scalar 0 y) *
         (R / Real.sqrt (W.model.S.scalar 0 y)) = R := by
       field_simp [(Real.sqrt_pos.mpr nk.Q_pos).ne']
     rw [hcancel] at hscale
     have hn : nk.map z ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 y) nk.Q_pos (W.model.S.base.metric 0)) y R :=
-      hneck W.model.M (W.model.S.base.metric 0) y nk z hz
+        (scaleMetric (W.model.S.scalar 0 y) nk.Q_pos (W.model.S.metric 0)) y R :=
+      hneck W.model.M (W.model.S.metric 0) y nk z hz
     rw [hscale] at hn
     have hnear := hn.trans (ENNReal.ofReal_le_ofReal hratioR)
-    have htri := (riemannianEDistOf_triangle (W.model.S.base.metric 0)
+    have htri := (riemannianEDistOf_triangle (W.model.S.metric 0)
       W.model.basepoint y (nk.map z)).trans (add_le_add hy hnear)
     rw [← ENNReal.ofReal_add hrho (mul_nonneg hR.le (Real.sqrt_nonneg K))] at htri
     exact htri.trans (ENNReal.ofReal_le_ofReal houterbuffer)
@@ -201,7 +201,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     ha (by linarith only [hsmall]) (mul_nonneg hB.le W.eps_pos.le) hbudget le_rfl rfl houter
     ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   refine ⟨nk', hmap, hlo, hhi, ?_⟩
-  have hp : W.model.basepoint ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+  have hp : W.model.basepoint ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint rho := by
     change riemannianEDistOf _ _ _ ≤ _
     rw [riemannianEDistOf_self]
@@ -209,7 +209,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hdistance := (W.metricDistance_bounds_on_model_ball hdquarter hrho hdistbuffer
     W.model.basepoint hp y hy).2
   rw [W.base_map] at hdistance
-  have hyreal : Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint y ≤ rho :=
+  have hyreal : Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint y ≤ rho :=
     ENNReal.toReal_le_of_le_ofReal hrho hy
   have hsqrt : Real.sqrt (1 + delta) ≤ 2 := by
     apply (Real.sqrt_le_iff).mpr

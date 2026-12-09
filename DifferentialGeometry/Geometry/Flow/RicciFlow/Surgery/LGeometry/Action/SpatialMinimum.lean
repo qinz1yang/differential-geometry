@@ -75,8 +75,8 @@ theorem exists_spatial_regularizedCost_minimizer
 private theorem exists_constant_tail_action_lt
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
-    (hS : IsSolutionOn S) (T a v : ℝ) (hav : a < v)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := M))
+    (hS : IsSolutionOn S D) (T a v : ℝ) (hav : a < v)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 gamma)
     (hreg : T - v ^ 2 ∈ D.regular) (hvel : lVelocity (I := ThreeModel) gamma v ≠ 0) :
     ∃ c ∈ Ioo a v,
@@ -135,7 +135,7 @@ private theorem exists_constant_tail_action_lt
     exact (h2.mul (hraw.comp (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) hinner)).continuousWithinAt
   have hpos : 0 < lRegularizedLagrangian S T gamma v -
       2 * v ^ 2 * S.scalar (T - v ^ 2) (gamma v) := by
-    have hp := (S.base.metric (T - v ^ 2)).pos (gamma v) (lVelocity gamma v) hvel
+    have hp := (S.metric (T - v ^ 2)).pos (gamma v) (lVelocity gamma v) hvel
     dsimp only [lRegularizedLagrangian]
     linarith
   obtain ⟨c₀, hc₀, hmain⟩ :=
@@ -224,8 +224,8 @@ theorem past_velocity_eq_zero_of_spatial_minimum
     rw [heq] at hphysical
     exact hstrict.ne hphysical
   obtain ⟨D, S, hS, hlag, hreg⟩ :
-      ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D),
-        IsSolutionOn S ∧
+      ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier)),
+        IsSolutionOn S D ∧
         (∀ eta : ℝ → (H.stage first).Carrier,
           H.stageRegularizedLagrangian first T eta = lRegularizedLagrangian S T eta) ∧
         T - v ^ 2 ∈ D.regular := by

@@ -21,10 +21,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 private theorem coord_metric_spacetime_of_carrier_eq_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (hD : D.carrier = D.regular) (x₀ : M) :
-    MetricFrameSpacetimeRegularityInFrameOnLocal S (coordInv S x₀)
-      (coordInvDt S x₀) (coordinateFrameAt (I := I) x₀)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (hD : D.carrier = D.regular) (x₀ : M) :
+    MetricFrameSpacetimeRegularityInFrameOnLocal S D (coordInv S x₀)
+      (coordInvDt S D x₀) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀) := by
   refine
     { metricSmooth := ?_
@@ -53,8 +53,8 @@ private theorem coord_metric_spacetime_of_carrier_eq_regular
     rfl
 
 theorem riemann_hasDerivAt_three_quadratic_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (x₀ : M) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (x₀ : M) (t : D.RegularTime)
     (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
     HasDerivAt
       (fun s : ℝ => solutionCurvatureComponents S x₀ s x₀ m)
@@ -73,10 +73,10 @@ theorem riemann_hasDerivAt_three_quadratic_of_solution
       regular_subset := Set.Subset.rfl
       regular_isOpen := D.regular_isOpen
       regular_mem_nhds := fun ht => D.regular_isOpen.mem_nhds ht }
-  let S' := S.timeRestrict D'
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS D.regular_subset Set.Subset.rfl
+  let S' := S
+  have hS' : IsSolutionOn S' D' := isSolutionOn_timeRestrict hS D.regular_subset Set.Subset.rfl
   have hreg := coord_metric_spacetime_of_carrier_eq_regular S' hS' rfl x₀
-  have h := (rm04Evolution_at S' hS' x₀ (coordInvDt S' x₀) hreg ⟨t, t.2⟩ m).hasDerivAt
+  have h := (rm04Evolution_at S' hS' x₀ (coordInvDt S' D' x₀) hreg ⟨t, t.2⟩ m).hasDerivAt
     (D.regular_isOpen.mem_nhds t.2)
   refine h.congr_deriv ?_
   rw [rmQuad_eq_b _ (rm04SymmOfSolution S x₀ t x₀)
@@ -85,21 +85,21 @@ theorem riemann_hasDerivAt_three_quadratic_of_solution
   rfl
 
 theorem riemann_hasDerivAt_three_quadratic_raised_of_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (x₀ : M) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (x₀ : M) (t : D.RegularTime)
     (m : Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
     HasDerivAt
-      (fun s : ℝ => S.base.rm04 s x₀ (fun q => coordBasisAt (I := I) x₀ (m q)))
+      (fun s : ℝ => S.rm04 s x₀ (fun q => coordBasisAt (I := I) x₀ (m q)))
       (roughLap0SField
-          (S.family.metric t) (S.base.rm04 t) x₀
+          (S.metric t) (S.rm04 t) x₀
           (fun q => coordBasisAt (I := I) x₀ (m q)) +
         (∑ p, ∑ q, ∑ r, coordInv S x₀ t x₀ p q *
-          (christoffelCurvCoeffAt (S.family.connection t) x₀ (m 0) (m 1) p r *
+          (christoffelCurvCoeffAt (S.connection t) x₀ (m 0) (m 1) p r *
               rmComp S x₀ t x₀ r q (m 2) (m 3) -
-            2 * christoffelCurvCoeffAt (S.family.connection t) x₀ p (m 0) (m 2) r *
+            2 * christoffelCurvCoeffAt (S.connection t) x₀ p (m 0) (m 2) r *
               rmComp S x₀ t x₀ (m 1) q r (m 3) +
             2 * rmComp S x₀ t x₀ p (m 0) r (m 3) *
-              christoffelCurvCoeffAt (S.family.connection t) x₀ (m 1) q (m 2) r)) -
+              christoffelCurvCoeffAt (S.connection t) x₀ (m 1) q (m 2) r)) -
         ((∑ p, ricciOneUpCompInFrame S (coordInv S x₀)
             (coordinateFrameAt (I := I) x₀) t x₀ (m 0) p *
               rmComp S x₀ t x₀ p (m 1) (m 2) (m 3)) +

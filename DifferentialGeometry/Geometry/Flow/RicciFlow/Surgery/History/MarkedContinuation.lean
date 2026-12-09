@@ -27,7 +27,7 @@ theorem marked_singular_event_extension {P Q : OrientedThreeStage.{u}} {g : P.Me
     (H : RetainedCoreHistory.{u}) (A : InitialIdentification P g H.toHistory) {s : ℝ}
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hs : E.incoming.SingularEndpoint) :
     ∃ A' : InitialIdentification P g (H.appendEvent E.incoming.lt E hi).toHistory,
@@ -39,7 +39,7 @@ theorem marked_closed_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab
       (H.time (Fin.last H.eventCount)) T)
-    (hi : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hi : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     ∃ A' : InitialIdentification P g (H.extendHorizon T hT S hi).toHistory,
       A.IsPrefixOf A' :=

@@ -24,15 +24,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank ℝ E = 2)
     {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm))
     (hscal : ∀ x, 0 < S.scalar 0 x) {t₀ : ℝ} (ht₀ : 0 < t₀) :
     ∀ m : ℕ, ∃ C : ℝ, ∀ t ∈ Ico t₀ Tm, ∀ x : M,
-      (2 * (surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) - t)) ^
+      (2 * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t)) ^
           (m + 2) * nablaKRm04NormSqIntrinsic S m t x ≤ C := by
   intro m
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   obtain ⟨C, hC⟩ := surfaceFlow_normalized_scalar_upper hdim S hS hscal
-  set Tst := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+  set Tst := surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
   have hTT : Tm ≤ Tst := surfaceFlow_le_extinctionTime hTm S hS hdim hscal
   set C' := max C 1
   have hC' : 0 < C' := lt_of_lt_of_le one_pos (le_max_right _ _)
@@ -56,7 +56,7 @@ theorem surfaceFlow_normalized_curvatureDerivative_bound (hdim : Module.finrank 
     have hu : s + (t - τ) ∈ Ico 0 Tm := ⟨by linarith [hs.1], by linarith [hs.2]⟩
     have hpos := surfaceFlow_scalar_pos S hS hscal hu y
     have hRm : nablaKRm04NormSqIntrinsic S 0 (s + (t - τ)) y = S.scalar (s + (t - τ)) y ^ 2 := by
-      have h := Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two (S.family.metric (s + (t - τ))) hdim y
+      have h := Curvature.metricRm_normSq_eq_scalar_sq_of_finrank_two (S.metric (s + (t - τ))) hdim y
       simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero]
       exact h
     rw [hRm]

@@ -30,7 +30,7 @@ local instance instIsManifoldSurvivorMetricSeam (W : TopologicalSpace.Opens E.in
     IsManifold ThreeModel 1 W := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_survivor_solution_across_event
-    (G : Q.IncomingSlab s b) (hmetric : G.flow.base.metric s = E.outputMetric)
+    (G : Q.IncomingSlab s b) (hmetric : G.flow.metric s = E.outputMetric)
     (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen) (x₀ : W)
     (hW : ∀ x ∈ W, x.val ∈ interior (Subtype.val '' E.old))
     {c d : ℝ} (hac : a ≤ c) (hcs : c < s) (hsd : s < d) (hdb : d < b) :
@@ -38,24 +38,23 @@ theorem exists_survivor_solution_across_event
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
     ∃ (F : PartialDiffeomorph ThreeModel ThreeModel
           E.incoming.terminalRegularOpen Q.Carrier ∞)
-      (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closedOpen s b G.lt)),
-      F.source = W ∧ IsSolutionOn S ∧
+      (S : SolutionFamily (I := ThreeModel) (M := W)),
+      F.source = W ∧ IsSolutionOn S (RealTimeInterval.closedOpen s b G.lt) ∧
       (∀ x ∈ W, E.RegularCrossing x.val (F x)) ∧
-      S.base.metric s = E.terminal.metric.restrictOpen W ∧
+      S.metric s = E.terminal.metric.restrictOpen W ∧
       (∀ t (x : W) (v w : TangentSpace ThreeModel x),
-        (S.base.metric t).inner x v w =
-          (G.flow.base.metric t).inner (F x)
+        (S.metric t).inner x v w =
+          (G.flow.metric t).inner (F x)
             (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x w)) ∧
-      IsSolutionOn (E.terminal.closedSolution W hcs.le) ∧
-      IsSolutionOn ({ base := { metric := fun t =>
-          if t ≤ s then (E.terminal.extendedMetric t).restrictOpen W else S.base.metric t } } :
-        SolutionOn (I := ThreeModel) (M := W)
-          (RealTimeInterval.closed c d (hcs.trans hsd).le)) ∧
+      IsSolutionOn (E.terminal.closedSolution W) (RealTimeInterval.closed _ _ hcs.le) ∧
+      IsSolutionOn ({ metric := fun t =>
+          if t ≤ s then (E.terminal.extendedMetric t).restrictOpen W else S.metric t } :
+        SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed c d (hcs.trans hsd).le) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
         (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
         (fun q : ℝ × W =>
           (⟨q.2, ((if q.1 ≤ s then (E.terminal.extendedMetric q.1).restrictOpen W
-            else S.base.metric q.1)).inner q.2⟩ :
+            else S.metric q.1)).inner q.2⟩ :
             TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
               (fun x => TangentSpace ThreeModel x →L[ℝ]
                 TangentSpace ThreeModel x →L[ℝ] ℝ)))
@@ -65,7 +64,7 @@ theorem exists_survivor_solution_across_event
           (fun t => Tensor0SBundle.metricTensorField
             ((E.terminal.extendedMetric t).restrictOpen W) x) (Icc c s) s =
         iteratedDerivWithin m
-          (fun t => Tensor0SBundle.metricTensorField (S.base.metric t) x) (Icc s d) s := by
+          (fun t => Tensor0SBundle.metricTensorField (S.metric t) x) (Icc s d) s := by
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   obtain ⟨F, S, hsource, hS, hcross, hstart, hpull⟩ :=
@@ -73,16 +72,16 @@ theorem exists_survivor_solution_across_event
   let gL := fun t => (E.terminal.extendedMetric t).restrictOpen W
   have hleft := E.terminal.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs
   have hright := metricCLMSection_jointContMDiffOn_of_chartGram_on
-    S.base.metric (Icc s d) (by
+    S.metric (Icc s d) (by
       have hFsmooth : ContMDiff ThreeModel ThreeModel ∞ (fun x : W => F x.val) :=
         F.contMDiffOn.comp_contMDiff contMDiff_subtype_val (by
           intro x
           rw [hsource]
           exact x.property)
       intro p i j
-      apply chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.base.metric (Icc s d)
+      apply chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.metric (Icc s d)
         (G.smoothUpTo.jointContMDiffOn.mono (fun q hq =>
-          ⟨⟨hq.1.1, hq.1.2.trans_lt hdb⟩, hq.2⟩)) S.base.metric
+          ⟨⟨hq.1.1, hq.1.2.trans_lt hdb⟩, hq.2⟩)) S.metric
         (fun x : W => F x.val) hFsmooth
       intro t ht x v w
       have hd := mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
@@ -90,7 +89,7 @@ theorem exists_survivor_solution_across_event
       have hv := DFunLike.congr_fun hd v
       have hw := DFunLike.congr_fun hd w
       exact (hpull t x v w).trans
-        (congrArg₂ (fun v w : ThreeSpace => (G.flow.base.metric t).inner (F x) v w)
+        (congrArg₂ (fun v w : ThreeSpace => (G.flow.metric t).inner (F x) v w)
           hv.symm hw.symm))
   have hpdeL : ∀ t ∈ Ioo c s, ∀ x : W, ∀ v w : TangentSpace ThreeModel x,
       HasDerivAt (fun u => (gL u).inner x v w) (-2 * ricciTensor (gL t) x v w) t := by
@@ -98,23 +97,23 @@ theorem exists_survivor_solution_across_event
     exact E.terminal.extendedMetric_restrictOpen_hasDerivAt W
       ⟨hac.trans_lt ht.1, ht.2⟩ x v w
   have hpdeR : ∀ t ∈ Ioo s d, ∀ x : W, ∀ v w : TangentSpace ThreeModel x,
-      HasDerivAt (fun u => (S.base.metric u).inner x v w)
-        (-2 * ricciTensor (S.base.metric t) x v w) t := by
+      HasDerivAt (fun u => (S.metric u).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) t := by
     intro t ht x v w
     have hd := metricDerivAt S hS ⟨t, ⟨ht.1, ht.2.trans hdb⟩⟩ x v w
-    have hr := metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v w
-    dsimp only [SolutionOn.ricciAt, SolutionFamily.ricciAt] at hd
+    have hr := metricRicciAt_apply_eq_ricciTensor (S.metric t) x v w
+    dsimp only [SolutionFamily.ricciAt] at hd
     erw [hr] at hd
     exact hd
-  have hmatch : gL s = S.base.metric s := by
+  have hmatch : gL s = S.metric s := by
     simpa only [gL, OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
       using hstart.symm
   exact ⟨F, S, hsource, hS, hcross, hstart, hpull,
     E.terminal.closedSolution_isSolutionOn W hac hcs,
-    isSolutionOn_ite_of_ricciFlow gL S.base.metric hcs hsd hleft hright hpdeL hpdeR hmatch,
-    metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL S.base.metric
+    isSolutionOn_ite_of_ricciFlow gL S.metric hcs hsd hleft hright hpdeL hpdeR hmatch,
+    metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL S.metric
       hcs hsd hleft hright hpdeL hpdeR hmatch,
-    fun m x => metricTensorField_iteratedDerivWithin_eq_of_ricciFlow gL S.base.metric
+    fun m x => metricTensorField_iteratedDerivWithin_eq_of_ricciFlow gL S.metric
       hcs hsd hleft hright hpdeL hpdeR hmatch m x⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

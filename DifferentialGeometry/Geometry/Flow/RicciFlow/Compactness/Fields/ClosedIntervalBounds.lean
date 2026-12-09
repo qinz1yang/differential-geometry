@@ -46,7 +46,7 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MovingShiBoundOn (Φ.target k) a b
-        (fun _ t => (X.term (subseq k)).S.family.metric t) 0 C)
+        (fun _ t => (X.term (subseq k)).S.metric t) 0 C)
     (k : ℕ) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
     letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -73,11 +73,11 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
   · exact metric_inner_hasDerivWithinAt_on_closed_interval
       (sourceFlow Φ k) hS hab hcarrier hregular ht x v w
   · have h := abs_ricci_pairing_le_of_metric_le (I := I)
-      ((sourceFlow Φ k).base.metric t) (sourceMetricRestriction Φ R k)
+      ((sourceFlow Φ k).metric t) (sourceMetricRestriction Φ R k)
       x v w (zero_le_one.trans hEq.1) (fun u => (hEq.2 x (mem_univ x) u).2) hShi hv hw
     have h' : |(sourceFlow Φ k).ricciAt t x (vec2 v w)| ≤
         C * B * (Rv * Rw) := by
-      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+      simpa only [SolutionFamily.ricciAt] using h
     rw [Real.norm_eq_abs, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
     calc
       2 * |(sourceFlow Φ k).ricciAt t x (vec2 v w)| ≤

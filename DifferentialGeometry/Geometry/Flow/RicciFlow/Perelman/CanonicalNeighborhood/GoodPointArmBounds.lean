@@ -82,14 +82,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.source_closedBall_compact_secLower
     {eps kappa R r K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t)
+    (W : WindowedModelWitness eps kappa S D x t)
     (heps : eps ≤ 1 / 4) (hR : 0 < R) (hRfull : R + 1 ≤ modelRadius eps)
     (hr : r < Real.sqrt (1 - eps) * R) (hK : 0 ≤ K)
-    (hrm : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+    (hrm : ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (R + 1), W.model.rmNormSq 0 y ≤ K ^ 2) :
     IsCompact (riemannianClosedBallOf
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ∧
@@ -101,16 +101,16 @@ theorem WindowedModelWitness.source_closedBall_compact_secLower
   obtain ⟨hcompact, hcapture⟩ := W.source_closedBall_compact_subset hR
     (by linarith) hr ht
   let U : TopologicalSpace.Opens W.model.M :=
-    ⟨riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (R + 1),
-      isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0) W.model.basepoint)
+    ⟨riemannianBallOf (W.model.S.metric 0) W.model.basepoint (R + 1),
+      isOpen_lt (continuous_riemannianEDist (W.model.S.metric 0) W.model.basepoint)
         continuous_const⟩
-  have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
+  have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (R + 1) := by
     intro y hy
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y <
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint y <
       ENNReal.ofReal (R + 1) at hy
     exact hy.le
-  have hUA : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
+  have hUA : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (modelRadius eps) :=
     hUball.trans (riemannianClosedBallOf_mono _ _ hRfull)
   have hUsource : (U : Set W.model.M) ⊆ W.embedding.source :=
@@ -137,10 +137,10 @@ theorem exists_source_closedBall_compact_secLower_tolerance
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
-        (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S D x t),
         eps ≤ delta →
-        (∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+        (∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0)
           W.model.basepoint (2 * r + 2), W.model.rmNormSq 0 y ≤ K ^ 2) →
         IsCompact (riemannianClosedBallOf
           (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ∧
@@ -163,7 +163,7 @@ theorem exists_source_closedBall_compact_secLower_tolerance
   have hsqrt : (1 / 2 : ℝ) < Real.sqrt (1 - eps) := by
     apply (Real.lt_sqrt (by norm_num)).mpr
     linarith
-  have hmodel : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+  have hmodel : ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint ((2 * r + 1) + 1), W.model.rmNormSq 0 y ≤ K ^ 2 := by
     simpa only [add_assoc, one_add_one_eq_two] using hrm
   obtain ⟨hc, hs⟩ := W.source_closedBall_compact_secLower heps4
@@ -199,8 +199,8 @@ theorem exists_uniform_source_closedBall_compact_secLower_tolerance
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
-        (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S x t),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (eps kappa : ℝ) (x : M) (t : ℝ) (W : WindowedModelWitness eps kappa S D x t),
         eps ≤ delta →
         IsCompact (riemannianClosedBallOf
           (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ∧
@@ -243,9 +243,9 @@ theorem exists_uniform_windowed_tolerances_for_growing_source_balls :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
-        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) → Tendsto eps atTop (𝓝 0) ∧
           ∀ i, IsCompact (riemannianClosedBallOf
               (rescaledMetric (S i) (t i) ((S i).scalar (t i) (x i)) (W i).scalar_pos 0)
@@ -424,17 +424,17 @@ theorem exists_windowed_tolerances_for_original_arm_lenses :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
-        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) →
-        ∀ (arms : ∀ i, Fin 2 → MinimizingArm ((S i).base.metric (t i)) (x i))
+        ∀ (arms : ∀ i, Fin 2 → MinimizingArm ((S i).metric (t i)) (x i))
           (ell : ℕ → Fin 2 → ℝ),
           (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
           (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
             Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
           let Q := fun i => (S i).scalar (t i) (x i)
-          let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).base.metric (t i))
+          let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).metric (t i))
           let normalized := fun i j => (arms i j).scaleMetric (Q i) (W i).scalar_pos
           let L := fun i j => Real.sqrt (Q i) * ell i j
           Tendsto eps atTop (𝓝 0) ∧
@@ -453,7 +453,7 @@ theorem exists_windowed_tolerances_for_original_arm_lenses :
   dsimp only
   obtain ⟨hepsZero, hballs⟩ := hsource M D S kappa x t eps W heps
   let Q := fun i => (S i).scalar (t i) (x i)
-  let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).base.metric (t i))
+  let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).metric (t i))
   let normalized := fun i j => (arms i j).scaleMetric (Q i) (W i).scalar_pos
   let L := fun i j => Real.sqrt (Q i) * ell i j
   have hL : ∀ (i : ℕ) j, L i j ∈ Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1)) := hlength
@@ -510,18 +510,18 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)] (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)) (kappa : ℝ)
+        (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)) (kappa : ℝ)
         (x : ∀ i, M i) (t eps : ℕ → ℝ)
-        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+        (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
         (∀ i, eps i ≤ delta i) →
-        ∀ (arms : ∀ i, Fin 2 → MinimizingArm ((S i).base.metric (t i)) (x i))
+        ∀ (arms : ∀ i, Fin 2 → MinimizingArm ((S i).metric (t i)) (x i))
           (ell : ℕ → Fin 2 → ℝ),
           (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
           (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
             Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
           ∀ theta : ℝ, 0 < theta →
             (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-              (Geometry.Metric.metricDistance ((S i).base.metric (t i))
+              (Geometry.Metric.metricDistance ((S i).metric (t i))
                 ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
             ∀ r : ℝ, 0 < r → ∀ᶠ i in atTop,
               theta / 2 ≤ comparisonAngle r r
@@ -534,7 +534,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
   intro M _ _ _ _ _ D S kappa x t eps W heps arms ell hell hlength theta htheta hangle
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let Q := fun i => (S i).scalar (t i) (x i)
-  let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).base.metric (t i))
+  let g := fun i => scaleMetric (Q i) (W i).scalar_pos ((S i).metric (t i))
   let normalized := fun i j => (arms i j).scaleMetric (Q i) (W i).scalar_pos
   let L := fun i j => Real.sqrt (Q i) * ell i j
   obtain ⟨_hepsZero, hcompact, hsec, hlong, hsmall⟩ :=
@@ -553,7 +553,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
     change (arms i j).point ((Real.sqrt (Q i) * ell i j) / Real.sqrt (Q i)) = _
     rw [mul_div_cancel_left₀ _ (Real.sqrt_pos.mpr (W i).scalar_pos).ne']
   have hdist (i : ℕ) (y z : M i) : Geometry.Metric.metricDistance (g i) y z =
-      Real.sqrt (Q i) * Geometry.Metric.metricDistance ((S i).base.metric (t i)) y z := by
+      Real.sqrt (Q i) * Geometry.Metric.metricDistance ((S i).metric (t i)) y z := by
     simp only [g, Geometry.Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
   have hangleNorm : ∀ᶠ i in atTop, theta ≤ comparisonAngle (L i 0) (L i 1)
@@ -609,10 +609,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
@@ -623,9 +623,9 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-B) 0) order eta))
-    (a b : ∀ i, Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+    (a b : ∀ i, Topology.ThreeManifold.MinimizingArm ((S (phi i)).metric (t (phi i))) (x (phi i)))
     (ha : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (a i).length) atTop atTop)
     (hb : Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
@@ -635,7 +635,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       (F.partialDiffeomorph i) (W (phi i)).embedding
     let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
     Tendsto (fun i =>
-      Geometry.Metric.metricDistance (L.S.base.metric 0)
+      Geometry.Metric.metricDistance (L.S.metric 0)
         ((Psi i).symm ((a i).point (r / Real.sqrt (Q i))))
         ((Psi i).symm ((b i).point (s / Real.sqrt (Q i)))) -
       Geometry.Metric.metricDistance (rescaledMetric (S (phi i)) (t (phi i)) (Q i)
@@ -651,7 +651,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i)) (Q i) (W (phi i)).scalar_pos
   let y := fun i => (Psi i).symm ((a i).point (r / Real.sqrt (Q i)))
   let z := fun i => (Psi i).symm ((b i).point (s / Real.sqrt (Q i)))
-  let K := riemannianClosedBallOf (L.S.base.metric 0) L.basepoint (4 * (A + 1))
+  let K := riemannianClosedBallOf (L.S.metric 0) L.basepoint (4 * (A + 1))
   obtain ⟨hK, hcapture⟩ := WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture hS W hdelta
     hreg L hcomplete hphi F hcmp A hA
   have hcaptured : ∀ᶠ i in atTop,
@@ -676,9 +676,9 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       (hcbs.2.2 _ ⟨hbs.1, le_rfl⟩).2.1,
       (hcar.2.2 _ ⟨har.1, le_rfl⟩).2.2.2,
       (hcbs.2.2 _ ⟨hbs.1, le_rfl⟩).2.2.2⟩
-  have he := Geometry.Metric.Comparison.tendsto_metricDistance_sub_of_comparisons L.S.base.metric g Psi
+  have he := Geometry.Metric.Comparison.tendsto_metricDistance_sub_of_comparisons L.S.metric g Psi
     (show (0 : ℝ) ∈ Icc (-1) 0 by norm_num)
-    (⟨MetricComplete.complete _ hcomplete⟩ : RiemannianMetricComplete (L.S.base.metric 0))
+    (⟨MetricComplete.complete _ hcomplete⟩ : RiemannianMetricComplete (L.S.metric 0))
     (fun eps heps K' hK' => WindowedModelWitness.eventually_composed_comparison hS W hdelta hreg L hcomplete
       hphi F hcmp hK' zero_lt_one 0 heps) hK y z (hcaptured.mono fun _ hi => ⟨hi.1, hi.2.1⟩)
   have he' := he.neg
@@ -686,7 +686,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
   apply he'.congr'
   filter_upwards [hcaptured] with i hi
   change -(Geometry.Metric.metricDistance (g i 0) (Psi i (y i)) (Psi i (z i)) -
-    Geometry.Metric.metricDistance (L.S.base.metric 0) (y i) (z i)) = _
+    Geometry.Metric.metricDistance (L.S.metric 0) (y i) (z i)) = _
   rw [hi.2.2.1, hi.2.2.2, neg_sub]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -720,10 +720,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.exists_composed_original_arm_rays
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
@@ -734,10 +734,10 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-B) 0) order eta))
     (arms : ∀ i, Fin 2 →
-      Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+      Topology.ThreeManifold.MinimizingArm ((S (phi i)).metric (t (phi i))) (x (phi i)))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (arms i j).length) atTop atTop)
     {theta : ℝ} (htheta : 0 < theta)
@@ -754,10 +754,10 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       MapClusterPt rays atTop
         (fun i z => (Psi i).symm ((arms i z.1).point ((z.2 : ℝ) / Real.sqrt (Q i)))) ∧
       (∀ j, rays (j, 0) = L.basepoint) ∧
-      (∀ j s t, Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (j, s)) (rays (j, t)) =
+      (∀ j s t, Geometry.Metric.metricDistance (L.S.metric 0) (rays (j, s)) (rays (j, t)) =
         |(s : ℝ) - t|) ∧
       ∀ r : ℝ≥0, 0 < r → theta / 2 ≤ comparisonAngle r r
-        (Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))) := by
+        (Geometry.Metric.metricDistance (L.S.metric 0) (rays (0, r)) (rays (1, r))) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : Nonempty L.M := ⟨L.basepoint⟩
   let _ : ConnectedSpace L.M := ⟨inferInstance⟩
@@ -771,8 +771,8 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     rw [hm]
     exact P.proper
   have hrealizes (y z : L.M) :
-      riemannianEDistOf (L.S.base.metric 0) y z = ENNReal.ofReal (dist y z) := P.realizes y z
-  have hdist (y z : L.M) : Geometry.Metric.metricDistance (L.S.base.metric 0) y z = dist y z := by
+      riemannianEDistOf (L.S.metric 0) y z = ENNReal.ofReal (dist y z) := P.realizes y z
+  have hdist (y z : L.M) : Geometry.Metric.metricDistance (L.S.metric 0) y z = dist y z := by
     exact (congrArg ENNReal.toReal (hrealizes y z)).trans
       (ENNReal.toReal_ofReal dist_nonneg)
   let Psi : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (M (phi i)) ∞ := fun i => Geometry.Metric.partialDiffeomorphTransMixed
@@ -814,7 +814,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (hq i).le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos (hq i), mul_div_cancel₀ _ (hq i).ne']
   have hsub (j k : Fin 2) (r s : ℝ≥0) :
-      Tendsto (fun i => Geometry.Metric.metricDistance (L.S.base.metric 0) (f i (j, r)) (f i (k, s)) -
+      Tendsto (fun i => Geometry.Metric.metricDistance (L.S.metric 0) (f i (j, r)) (f i (k, s)) -
         Geometry.Metric.metricDistance (g i) ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
           ((arms i k).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 0) :=
     WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
@@ -866,7 +866,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       (Eventually.of_forall fun _ => ENNReal.toReal_nonneg) he (hangle r hr)
     filter_upwards [ht] with i hi
     have hi' : theta / 2 ≤ comparisonAngle r r
-        (Geometry.Metric.metricDistance (L.S.base.metric 0) (f i (0, r)) (f i (1, r))) := hi.le
+        (Geometry.Metric.metricDistance (L.S.metric 0) (f i (0, r)) (f i (1, r))) := hi.le
     simpa only [hdist] using hi'
   obtain ⟨rays, hcluster, hiso, hbase, hang⟩ :=
     exists_isometric_rays_of_approximate_rays_comparisonAngle_lower f L.basepoint (theta / 2)
@@ -909,10 +909,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem WindowedModelWitness.orientable_limit_of_orientable_sources
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i s, s ∈ Ioo (-modelDepth (delta i)) 0 →
       parabolicTime (t i) ((S i).scalar (t i) (x i)) s ∈ (D i).regular)
@@ -924,7 +924,7 @@ theorem WindowedModelWitness.orientable_limit_of_orientable_sources
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ B : ℝ, 0 < B → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-B) 0) order eta)) :
     Nonempty (TangentOrientationSection L.M) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -982,35 +982,35 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
-        (∀ i, IsSolutionOn (S i)) →
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)),
+        (∀ i, IsSolutionOn (S i) (D i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
-          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
           (∀ i, eps i ≤ delta i) →
           (∀ i, Ioo (t i - (eps i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular) →
-          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).base.metric (t i)) (x i))
+          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).metric (t i)) (x i))
             (ell : ℕ → Fin 2 → ℝ),
             (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
             (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
               Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
             ∀ theta : ℝ, 0 < theta →
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-                (Geometry.Metric.metricDistance ((S i).base.metric (t i))
+                (Geometry.Metric.metricDistance ((S i).metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∃ (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) (phi : ℕ → ℕ),
                 StrictMono phi ∧ IsAncientKappaSolution kappa L ∧ PointedFlowScalarAtBase L 1 ∧
                 ∃ F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩ (L.atTime 0) phi,
                   (∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
                     ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-                      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+                      Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
                         (F.map i) K (Icc (-A) 0) order eta)) ∧
                   ∃ (p : Sphere 2) (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder L.M ∞),
                     e (p, 0) = L.basepoint ∧
-                    (∀ s : ℝ, s ≤ 0 → Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
+                    (∀ s : ℝ, s ≤ 0 → Diffeomorph.pullbackMetricCross (L.S.metric s) e =
                       Geometry.Neck.cylinderReferenceMetric s) ∧
                     (∀ beta : ℝ, 0 < beta → beta < 1 / 11 →
-                      ∃ nk : StrongNeck L.S beta L.basepoint 0,
+                      ∃ nk : StrongNeck L.S ancientTimeInterval beta L.basepoint 0,
                         nk.map = e.toPartialDiffeomorph ∧ nk.center = p) ∧
                     ∃ rays : Fin 2 × ℝ≥0 → L.M,
                       MapClusterPt rays atTop (fun i z =>
@@ -1018,10 +1018,10 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
                           ((arms (phi i) z.1).point
                             ((z.2 : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))))) ∧
                       (∀ j, rays (j, 0) = L.basepoint) ∧
-                      (∀ j s v, Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (j, s)) (rays (j, v)) =
+                      (∀ j s v, Geometry.Metric.metricDistance (L.S.metric 0) (rays (j, s)) (rays (j, v)) =
                         |(s : ℝ) - v|) ∧
                       ∀ r : ℝ≥0, 0 < r → theta / 4 ≤ comparisonAngle r r
-                        (Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))) := by
+                        (Geometry.Metric.metricDistance (L.S.metric 0) (rays (0, r)) (rays (1, r))) := by
   obtain ⟨delta, hdelta, hzero, hangleSource⟩ := exists_windowed_tolerances_for_original_arm_comparisonAngles.{u}
   refine ⟨delta, hdelta, hzero, ?_⟩
   intro M _ _ _ _ _ D S hS o kappa x t eps W heps hregular arms ell hell hlength theta htheta hangle
@@ -1037,7 +1037,7 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
     Phi.atTime (X := KappaSolutions.ancientPointedFlowSeq models) (L := L) 0
   have hcmp' : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta) :=
     fun K hK A hA order eta heta => hcmp (-A) 0 (by linarith) le_rfl K hK order eta heta
   have hreg : ∀ i s, s ∈ Ioo (-modelDepth (eps i)) 0 →
@@ -1058,7 +1058,7 @@ theorem exists_windowed_tolerances_for_original_arm_cylinder_limit :
   obtain ⟨O⟩ := WindowedModelWitness.orientable_limit_of_orientable_sources
     hS W hepsZero hreg L hL o hphi.tendsto_atTop F hcmp'
   have hangleEventually : ∀ᶠ r : ℝ≥0 in atTop, (theta / 2) / 2 ≤ comparisonAngle r r
-      (Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))) := by
+      (Geometry.Metric.metricDistance (L.S.metric 0) (rays (0, r)) (rays (1, r))) := by
     filter_upwards [eventually_gt_atTop (0 : ℝ≥0)] with r hr
     exact hrayangle r hr
   obtain ⟨C, htrivial⟩ := KappaSolutions.exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower
@@ -1101,10 +1101,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)]
   [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem exists_frequently_original_arm_opposite_neck_coordinates
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -1113,26 +1113,26 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
     (F : PointedRiemannianConvergenceMaps ⟨fun i => (W i).model.atTime 0⟩ (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S (phi i)).base.metric (t (phi i))) (x (phi i)))
+    (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S (phi i)).metric (t (phi i))) (x (phi i)))
     (hlength : ∀ j, Tendsto (fun i => Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
       (arms i j).length) atTop atTop)
     (e : Diffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder L.M ∞) (p : Sphere 2) (hmark : e (p, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross (L.S.base.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
+    (hmetric : Diffeomorph.pullbackMetricCross (L.S.metric 0) e = Geometry.Neck.cylinderReferenceMetric 0)
     (hnecks : ∀ beta : ℝ, 0 < beta → beta < 1 / 11 →
-      ∃ nk : StrongNeck L.S beta L.basepoint 0, nk.map = e.toPartialDiffeomorph ∧ nk.center = p)
+      ∃ nk : StrongNeck L.S ancientTimeInterval beta L.basepoint 0, nk.map = e.toPartialDiffeomorph ∧ nk.center = p)
     (rays : Fin 2 × ℝ≥0 → L.M)
-    (hradial : ∀ j r, Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint (rays (j, r)) = r)
+    (hradial : ∀ j r, Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint (rays (j, r)) = r)
     (hcluster : MapClusterPt rays atTop (fun i z =>
       (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding).symm
         ((arms i z.1).point ((z.2 : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i)))))))
     {theta : ℝ} (htheta : 0 < theta)
     (hangle : ∀ r : ℝ≥0, 0 < r → theta ≤ comparisonAngle r r
-      (Geometry.Metric.metricDistance (L.S.base.metric 0) (rays (0, r)) (rays (1, r))))
+      (Geometry.Metric.metricDistance (L.S.metric 0) (rays (0, r)) (rays (1, r))))
     {alpha : ℝ} (halpha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (H : ℝ) :
     ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
-      ∃ nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
+      ∃ nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
         nk.map = Geometry.Metric.partialDiffeomorphTransMixed e.toPartialDiffeomorph
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ∧
         (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
@@ -1147,7 +1147,7 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
   let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
   have hQ (i : ℕ) : 0 < Q i := (W (phi i)).scalar_pos
   obtain ⟨r, hr, hsides⟩ := exists_strict_original_inverse_arm_endpoint_sides L
-    (fun i => (S (phi i)).base.metric (t (phi i))) (fun i => x (phi i)) Psi Q hQ
+    (fun i => (S (phi i)).metric (t (phi i))) (fun i => x (phi i)) Psi Q hQ
     arms hlength e p hmark hmetric rays hradial hcluster htheta hangle H
   have heps : 0 < Geometry.Neck.neckModelTolerance alpha / 2 := half_pos (Geometry.Neck.neckModelTolerance_pos halpha)
   have hepslt : Geometry.Neck.neckModelTolerance alpha / 2 < Geometry.Neck.neckModelTolerance alpha :=
@@ -1162,7 +1162,7 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
   have htransport := modelNeck.eventually_transport_of_windowed_models hS W hdelta hreg L hcomplete
     hphi F hcmp halpha hsmall hepslt
   have hsourceNecks : ∀ᶠ i in atTop,
-      ∃ nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
+      ∃ nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i)),
         nk.map = Geometry.Metric.partialDiffeomorphTransMixed e.toPartialDiffeomorph (Psi i) := by
     filter_upwards [htransport] with i hi
     have hbase : (W (phi i)).embedding (F.map i L.basepoint) = x (phi i) := by
@@ -1252,26 +1252,26 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
-        (∀ i, IsSolutionOn (S i)) →
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)),
+        (∀ i, IsSolutionOn (S i) (D i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
-          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
           (∀ i, eps i ≤ delta i) →
           (∀ i, Ioo (t i - (eps i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular) →
-          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).base.metric (t i)) (x i))
+          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).metric (t i)) (x i))
             (ell : ℕ → Fin 2 → ℝ),
             (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
             (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
               Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
             ∀ theta : ℝ, 0 < theta →
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-                (Geometry.Metric.metricDistance ((S i).base.metric (t i))
+                (Geometry.Metric.metricDistance ((S i).metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ,
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
                   ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (W (phi i)).model.M ∞)
-                    (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
+                    (nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
                     nk.map = Geometry.Metric.partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
                       Ioo 0 (arms (phi i) j).length) ∧
@@ -1303,7 +1303,7 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
       fun i => (hlength i j).1.trans (mul_le_mul_of_nonneg_left (hell i j).2 (Real.sqrt_nonneg _))
     exact (tendsto_atTop_mono hl hnat).comp hphi.tendsto_atTop
   have hradial (j : Fin 2) (r : ℝ≥0) :
-      Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint (rays (j, r)) = r := by
+      Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint (rays (j, r)) = r := by
     rw [← hraybase j]
     simpa only [NNReal.coe_zero, zero_sub, abs_neg, abs_of_nonneg r.coe_nonneg] using hraymetric j 0 r
   obtain ⟨r, hr, hpositions⟩ := exists_frequently_original_arm_opposite_neck_coordinates
@@ -1347,26 +1347,26 @@ theorem exists_windowed_tolerances_for_original_arm_opposite_slices :
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
         [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)),
-        (∀ i, IsSolutionOn (S i)) →
+        (D : ℕ → RealTimeInterval) (S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)),
+        (∀ i, IsSolutionOn (S i) (D i)) →
         (∀ i, TangentOrientationSection (M i)) → ∀ (kappa : ℝ)
           (x : ∀ i, M i) (t eps : ℕ → ℝ)
-          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (x i) (t i)),
+          (W : ∀ i, WindowedModelWitness (eps i) kappa (S i) (D i) (x i) (t i)),
           (∀ i, eps i ≤ delta i) →
           (∀ i, Ioo (t i - (eps i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular) →
-          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).base.metric (t i)) (x i))
+          ∀ (arms : ∀ i, Fin 2 → Topology.ThreeManifold.MinimizingArm ((S i).metric (t i)) (x i))
             (ell : ℕ → Fin 2 → ℝ),
             (∀ i j, ell i j ∈ Ioc 0 (arms i j).length) →
             (∀ (i : ℕ) j, Real.sqrt ((S i).scalar (t i) (x i)) * ell i j ∈
               Icc ((i : ℝ) + 1) (2 * ((i : ℝ) + 1))) →
             ∀ theta : ℝ, 0 < theta →
               (∀ᶠ i in atTop, theta ≤ comparisonAngle (ell i 0) (ell i 1)
-                (Geometry.Metric.metricDistance ((S i).base.metric (t i))
+                (Geometry.Metric.metricDistance ((S i).metric (t i))
                   ((arms i 0).point (ell i 0)) ((arms i 1).point (ell i 1)))) →
               ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ H : ℝ, 0 < H →
                 ∃ phi : ℕ → ℕ, StrictMono phi ∧ ∃ r : ℝ≥0, 0 < r ∧ ∃ᶠ i in atTop,
                   ∃ (modelMap : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder (W (phi i)).model.M ∞)
-                    (nk : StrongNeck (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
+                    (nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i))),
                     nk.map = Geometry.Metric.partialDiffeomorphTransMixed modelMap (W (phi i)).embedding ∧
                     (∀ j : Fin 2, (r : ℝ) / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ∈
                       Ioo 0 (arms (phi i) j).length) ∧
@@ -1443,14 +1443,14 @@ theorem exists_good_point_neck_arm_bounds
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
       ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D),
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
-          WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
+          WindowedModelWitness eps kappa P.S D x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
-            ∃ (neck : StrongNeck P.S (2 * alpha) x t)
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.metric t) (a.point s) (b.point v)) →
+            ∃ (neck : StrongNeck P.S D (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -1458,7 +1458,7 @@ theorem exists_good_point_neck_arm_bounds
               (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               ∀ y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                 ∀ z ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                  Geometry.Metric.metricDistance (P.S.base.metric t) y z ≤ C / Real.sqrt (P.S.scalar t x) := by
+                  Geometry.Metric.metricDistance (P.S.metric t) y z ≤ C / Real.sqrt (P.S.scalar t x) := by
   classical
   obtain ⟨C, hC, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound neckCoreDiameterBound_holds.{u}
   let C' := max 1 C
@@ -1467,14 +1467,14 @@ theorem exists_good_point_neck_arm_bounds
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧
       ∀ (D : RealTimeInterval) (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D),
         TangentOrientationSection P.M → ∀ (eps : ℝ) (x : P.M) (t : ℝ),
-          WindowedModelWitness eps kappa P.S x t → eps ≤ epsStar →
+          WindowedModelWitness eps kappa P.S D x t → eps ≤ epsStar →
           Ioo (t - (eps * P.S.scalar t x)⁻¹) t ⊆ D.regular →
-          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.base.metric t) x) (s v : ℝ),
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (P.S.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (P.S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (P.S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.base.metric t) (a.point s) (b.point v)) →
-            ∃ (neck : StrongNeck P.S (2 * alpha) x t)
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (P.S.metric t) (a.point s) (b.point v)) →
+            ∃ (neck : StrongNeck P.S D (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -1542,16 +1542,16 @@ theorem good_point_neck_arm_bounds
       0 < Lmin ∧ Lmin < Lmax ∧ 0 < epsStar ∧ epsStar < alpha ∧ 1 ≤ C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
           Ioo (t - (epsStar * S.scalar t x)⁻¹) t ⊆ D.regular →
-          OrientedWitness S o epsStar kappa x t →
-          ∀ (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) (s v : ℝ),
+          OrientedWitness S D o epsStar kappa x t →
+          ∀ (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) (s v : ℝ),
             s ∈ Ioc 0 a.length → v ∈ Ioc 0 b.length →
             Real.sqrt (S.scalar t x) * s ∈ Icc Lmin Lmax →
             Real.sqrt (S.scalar t x) * v ∈ Icc Lmin Lmax →
-            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v)) →
-            ∃ (neck : StrongNeck S (2 * alpha) x t)
+            theta ≤ comparisonAngle s v (Geometry.Metric.metricDistance (S.metric t) (a.point s) (b.point v)) →
+            ∃ (neck : StrongNeck S D (2 * alpha) x t)
               (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
                 (neck.map '' (univ ×ˢ ({0} : Set ℝ)))),
               (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -1559,7 +1559,7 @@ theorem good_point_neck_arm_bounds
               (∀ w ∈ Icc v b.length, b.point w ∉ neck.map '' (univ ×ˢ ({0} : Set ℝ))) ∧
               ∀ y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
                 ∀ z ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-                  Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
+                  Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
   obtain ⟨Lmin, Lmax, epsStar, C, hLmin, hLmax, heps, hepsAlpha, hC, hbody⟩ :=
     exists_good_point_neck_arm_bounds kappa halpha hsmall htheta
   refine ⟨Lmin, Lmax, epsStar, C, hLmin, hLmax, heps, hepsAlpha, hC, ?_⟩

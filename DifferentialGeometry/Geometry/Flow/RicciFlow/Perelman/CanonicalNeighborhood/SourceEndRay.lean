@@ -41,7 +41,7 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
               Tendsto (fun i => (X.term i).S.scalar 0 (points i)) atTop atTop →
               ∀ Q r : ℝ,
                 Tendsto (fun i => (X.term i).S.scalar 0 (centers i)) atTop (nhds Q) →
-                Tendsto (fun i => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0)
+                Tendsto (fun i => Geometry.Metric.metricDistance ((X.term i).S.metric 0)
                   (centers i) (points i)) atTop (nhds r) →
                 1 ≤ Q * r ^ 2 := by
   obtain ⟨epsStar, D, hepsStar, hD, hcmp⟩ :=
@@ -56,11 +56,11 @@ theorem exists_scalar_mul_sq_distance_limit_lower_bound
   let _ : ConnectedSpace (X.term i).M := X.connected i
   have hpos : 0 < (X.term i).S.scalar 0 (centers i) := by linarith
   by_contra hnot
-  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+  have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
       (centers i) (points i) ≤
         ENNReal.ofReal (1 / Real.sqrt ((X.term i).S.scalar 0 (centers i))) :=
     (ENNReal.le_ofReal_iff_toReal_le
-      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
         (centers i) (points i)) (by positivity)).mpr
       (by simpa only [Geometry.Metric.metricDistance] using le_of_not_gt hnot)
   have htime : (0 : ℝ) ∈ Set.Icc (-X.depth i) 0 :=
@@ -92,7 +92,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
               (∀ s ∈ Ico 0 ell, Tendsto
                 (fun i => (X.term i).S.scalar 0 (y i s) - f (beta i s)) atTop (𝓝 0)) →
               (∀ s ∈ Ico 0 ell, Tendsto
-                (fun i => Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (y i s) (points i))
+                (fun i => Geometry.Metric.metricDistance ((X.term i).S.metric 0) (y i s) (points i))
                 atTop (𝓝 (ell - s))) →
               ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
                 StrictMono phi ∧ a.length = ell ∧

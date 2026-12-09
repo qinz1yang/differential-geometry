@@ -30,7 +30,7 @@ def ShortTimeScalarBound (θ : ℝ) : Prop :=
     ∀ (H : RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
@@ -42,10 +42,10 @@ def ShortTimeScalarBound (θ : ℝ) : Prop :=
       (∀ i hT b, ((records i hT).static b).hasCanonicalWindow) →
       Rrad ≤ p.modelRadius → 2 ≤ p.modelOrder → p.modelAccuracy ≤ ζ₀ →
       ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
-      (∀ w ∈ riemannianBallOf (G.flow.base.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
+      (∀ w ∈ riemannianBallOf (G.flow.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
         w ∈ U) →
       (∀ x ∈ U, q < G.flow.scalar t x →
-        ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 x,
+        ∃ W : SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
           W.capTubeHasNeckChart ε) →
       (∀ j : Fin H.eventCount,
         ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
@@ -66,7 +66,7 @@ def ShortTimeScalarBound (θ : ℝ) : Prop :=
         ∀ w : TangentSpace ThreeModel x,
           |scalarDifferential G.flow v x w| ≤
             Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
-              Real.sqrt ((G.flow.base.metric v).inner x w w)) →
+              Real.sqrt ((G.flow.metric v).inner x w w)) →
       (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ) ∩ Ici (t - θ / G.flow.scalar t y)) phi) →
       Perelman.PhiAlmostNonnegative G.flow
@@ -89,7 +89,7 @@ def ShortTimeScalarBound (θ : ℝ) : Prop :=
         (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point j.succ le_rfl hl = ((records j hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           t - H.time j.succ ≤ θ * (((records j hT).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
@@ -115,10 +115,10 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
       Λ ≤ (K.toHistory.event j).incoming.flow.scalar v w * v →
       Λ ≤ ρ * Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w) →
     ∀ U : Set (K.stage j.castSucc).Carrier,
-      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)), x ∈ U) →
       (∀ x ∈ U, q < (K.toHistory.event j).incoming.flow.scalar v x →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       ∀ qd : ℝ, qd ≤ q → K.EventSlabsDerivative Ctime qd j.castSucc →
       (K.toHistory.event j).incoming.DerivativeBoundBefore Ctime qd v →
@@ -129,7 +129,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
               Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-              Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) →
+              Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) →
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - θ / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -144,7 +144,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_short
         (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ θ * (((records i hT).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
@@ -209,17 +209,17 @@ def KappaScalarWindow (θ₀ : ℝ) : Prop :=
     ∀ d1 : ENNReal, riemannianEDistOf (K.toHistory.stageMetric k v) sk z ≤ d1 →
     ∀ zj : (K.stage j.castSucc).Carrier, HEq z zj →
     (∀ w : (K.stage j.castSucc).Carrier,
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sj w ≤
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sj w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) →
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) zj w <
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) zj w <
         ENNReal.ofReal (Dd / Real.sqrt Rn) →
       Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w →
-        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           Cg * Rn < (K.toHistory.event j).incoming.flow.scalar v x →
-          ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+          ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
             ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+        (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
               (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           ∀ v' ∈ Ioo (K.time j.castSucc) v,
           v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ v' →
@@ -228,11 +228,11 @@ def KappaScalarWindow (θ₀ : ℝ) : Prop :=
             |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
                 Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-                Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) ∧
         (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
           v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
           K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+          ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
                 (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
           ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
           ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -294,7 +294,7 @@ theorem kappa_scalar_window_of_short_time_scalar_bound {θ₀ : ℝ} (hθ₀ : 0
         v - K.time i.succ ≤ θ₀ * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
   · intro w hzw hncw hRw x hx
     rw [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
-    have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sk w ≤
+    have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) sk w ≤
         d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
       (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)
     obtain ⟨h1, h4, h5⟩ := hU w hw hzw hRw

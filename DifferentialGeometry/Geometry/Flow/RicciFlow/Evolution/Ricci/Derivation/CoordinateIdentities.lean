@@ -44,8 +44,7 @@ section CoordinateFrameRicciEvolution
 
 omit [SigmaCompactSpace M] in
 theorem coordNab2Regularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) :
     Nabla2RicciComponentsRegularInFrameOnLocal
       (I := I) S (coordinateFrameAt (I := I) x₀)
@@ -59,10 +58,9 @@ theorem coordNab2Regularity
         mdiffAt := coordNablaRegularityOn (I := I) S x₀ }
   · exact coordNab2On (I := I) S x₀
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem coordInvSymmOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (t : Real) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -71,7 +69,7 @@ theorem coordInvSymmOn
   have hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
   have hinvAt :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         (hframe.toBasisAt hx)
         (fun a b : CoordinateIdx (𝕜 := Real) E =>
           coordInv (I := I) S x₀ t x a b) :=
@@ -81,7 +79,7 @@ theorem coordInvSymmOn
       (coordInvLocal (I := I) S x₀) t hx
   exact
     Tensor0SBundle.MetricInverseInBasis.symmetric
-      (I := I) (M := M) (S.family.metric t) x
+      (I := I) (M := M) (S.metric t) x
       (hframe.toBasisAt hx)
       (fun a b : CoordinateIdx (𝕜 := Real) E =>
         coordInv (I := I) S x₀ t x a b)
@@ -89,8 +87,7 @@ theorem coordInvSymmOn
 
 omit [SigmaCompactSpace M] in
 theorem coordRicSymmOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (t : Real) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -99,7 +96,7 @@ theorem coordRicSymmOn
   have hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
   have hinvAt :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         (hframe.toBasisAt hx)
         (fun a b : CoordinateIdx (𝕜 := Real) E =>
           coordInv (I := I) S x₀ t x a b) :=
@@ -108,22 +105,21 @@ theorem coordRicSymmOn
       (coordinateFrameAt (I := I) x₀) hframe
       (coordInvLocal (I := I) S x₀) t hx
   have hsym :=
-    DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.family.metric t)
+    DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.metric t)
       (hframe.toBasisAt hx)
       (fun a b : CoordinateIdx (𝕜 := Real) E =>
         coordInv (I := I) S x₀ t x a b)
       hinvAt i j
-  simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt,
+  simpa [ricciCompInFrame, SolutionFamily.ricciAt,
     IsLocalFrameOn.toBasisAt_coe] using hsym
 
 omit [SigmaCompactSpace M] in
 theorem canNablaSymmAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     DifferentialGeometry.Geometry.Curvature.NablaRicSymmAt (I := I)
       (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (S.family.connection t) (S.ricci t) x) := by
+        2 (S.connection t) (S.ricci t) x) := by
   classical
   intro A B C
   obtain ⟨Xsec, hXsec⟩ :=
@@ -146,7 +142,7 @@ theorem canNablaSymmAt
       have hinv := coordInvReal (I := I) S y t
       have h :=
         DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M)
-          (S.family.metric t)
+          (S.metric t)
           basis (fun m n : CoordinateIdx (𝕜 := Real) E =>
             coordInv (I := I) S y t y m n)
           hinv p q
@@ -160,11 +156,11 @@ theorem canNablaSymmAt
         fin_cases r <;> rfl
       rw [hbasis p, hbasis q, hslots, hslots]
       change DifferentialGeometry.Geometry.Curvature.metricRicciAt
-          (I := I) (M := M) (S.family.metric t) y
+          (I := I) (M := M) (S.metric t) y
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
             (coordinateFrameAt (I := I) y p y) (coordinateFrameAt (I := I) y q y)) =
         DifferentialGeometry.Geometry.Curvature.metricRicciAt
-          (I := I) (M := M) (S.family.metric t) y
+          (I := I) (M := M) (S.metric t) y
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
             (coordinateFrameAt (I := I) y q y) (coordinateFrameAt (I := I) y p y))
       simpa only [hbasis p, hbasis q] using h
@@ -173,16 +169,16 @@ theorem canNablaSymmAt
         (I := I) basis (S.ricci t y) hcomp U V
   have hsymm :=
     DifferentialGeometry.Tensor.Coordinates.nabla0SFun_two_symm_of_symm
-      (I := I) (S.family.connection t) Xsec (S.ricci t) x hRicSymm B C
+      (I := I) (S.connection t) Xsec (S.ricci t) x hRicSymm B C
   have hleft :=
     totalNabla0SFun_apply_section
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) Xsec (S.ricci t) x
+      2 (S.connection t) Xsec (S.ricci t) x
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) B C)
   have hright :=
     totalNabla0SFun_apply_section
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) Xsec (S.ricci t) x
+      2 (S.connection t) Xsec (S.ricci t) x
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) C B)
   rw [← hXsec]
   rw [show
@@ -200,8 +196,7 @@ theorem canNablaSymmAt
 
 omit [SigmaCompactSpace M] in
 theorem coordNablaSymmOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M)
     (t : Real) (x : M)
     (a i j : CoordinateIdx (𝕜 := Real) E) :
@@ -213,8 +208,7 @@ theorem coordNablaSymmOn
 
 omit [SigmaCompactSpace M] in
 theorem canBianchiAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : Real) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀) :
     let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
@@ -223,7 +217,7 @@ theorem canBianchiAt
       fun a b => coordInv (I := I) S x₀ t x a b
     let nablaRicT :=
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (S.family.connection t) (S.ricci t) x
+        2 (S.connection t) (S.ricci t) x
     let dScalar := DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I)
       (S.scalar t) x
     ∃ nablaRm04 :
@@ -241,29 +235,28 @@ theorem canBianchiAt
     fun a b => coordInv (I := I) S x₀ t x a b
   have hinv :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x basis gInvAt := by
+        (I := I) (M := M) (S.metric t) x basis gInvAt := by
     have h :=
-      DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) (S.family.metric t) x₀ hx
+      DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) (S.metric t) x₀ hx
     change Tensor0SBundle.MetricInverseInBasis
-      (I := I) (M := M) (S.family.metric t) x basis gInvAt at h
+      (I := I) (M := M) (S.metric t) x basis gInvAt at h
     exact h
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.exists_levi_civita_bianchi_trace_identities (I := I) (M := M)
-      (g := S.family.metric t) basis gInvAt hinv
+      (g := S.metric t) basis gInvAt hinv
   change ∃ nablaRm04,
       DifferentialGeometry.Geometry.Curvature.SecondBianchiAt (I := I) nablaRm04 ∧
       DifferentialGeometry.Geometry.Curvature.NablaRmSymmAt (I := I) nablaRm04 ∧
       DifferentialGeometry.Geometry.Curvature.NablaRicTraceAt (I := I) basis gInvAt
         nablaRm04
         (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (S.ricci t) x) ∧
+          2 (S.connection t) (S.ricci t) x) ∧
       DifferentialGeometry.Geometry.Curvature.DScalarTraceAt (I := I) basis gInvAt
         (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (S.ricci t) x)
+          2 (S.connection t) (S.ricci t) x)
         (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I)
           (S.scalar t) x) at hmetric
-  simpa [SolutionOn.family, SolutionOn.ricci, SolutionOn.scalar,
-    SolutionFamily.connection, SolutionFamily.rm04, SolutionFamily.ricci,
+  simpa [SolutionFamily.family, SolutionFamily.connection, SolutionFamily.rm04, SolutionFamily.ricci,
     SolutionFamily.scalar, metricCov, metricRm04, metricRicci, metricScalarAt,
     DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Curvature.metricRm04,
@@ -273,7 +266,7 @@ theorem canBianchiAt
 omit [SigmaCompactSpace M] in
 theorem coordBianchiTr
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) :
     ContractedBianchiTraceInFrameOnLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
@@ -287,7 +280,7 @@ theorem coordBianchiTr
     fun a b => coordInv (I := I) S x₀ (t : Real) x a b
   let nablaRicT :=
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection (t : Real)) (S.ricci (t : Real)) x
+      2 (S.connection (t : Real)) (S.ricci (t : Real)) x
   let dScalar := DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I)
     (S.scalar (t : Real)) x
   obtain ⟨nablaRm04, hsecond, hRmSymm, hRicTrace, hScalar⟩ :=
@@ -320,7 +313,7 @@ theorem coordBianchiTr
 omit [SigmaCompactSpace M] in
 theorem coordBianchiOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) :
     DifferentiatedContractedBianchiInFrameOnLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
@@ -361,8 +354,7 @@ theorem coordBianchiOn
 
 omit [SigmaCompactSpace M] in
 theorem canHessAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : Real)
     (i j : CoordinateIdx (𝕜 := Real) E) :
     scalarHessianFromNabla2RicInFrame (M := M)
@@ -377,17 +369,17 @@ theorem canHessAt
     fun a b => coordInv (I := I) S x₀ t x₀ a b
   have hinv :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x₀ basis gInvAt := by
+        (I := I) (M := M) (S.metric t) x₀ basis gInvAt := by
     simpa [basis, gInvAt] using coordInvReal (I := I) S x₀ t
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (S.family.connection t) (∞ : WithTop ℕ∞) := by
+        (S.connection t) (∞ : WithTop ℕ∞) := by
     simpa [SolutionFamily.connection, metricCov] using
-      metricCov_smooth (I := I) (M := M) (S.base.metric t)
+      metricCov_smooth (I := I) (M := M) (S.metric t)
   let derivs :=
     CanonicalSpatialDerivs0S.ofSmoothConnection
       (E := E) (H := H) (I := I) (M := M)
-      (S.family.connection t) hcov (S.ricci t)
+      (S.connection t) hcov (S.ricci t)
   have hnabla : ∀ y a i j,
       (derivs.nablaA y)
           (DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
@@ -402,7 +394,7 @@ theorem canHessAt
     derivs.nablaA derivs.nabla2A derivs.second hnabla
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.scalar_curvature_hessian_trace_symmetric (I := I) (M := M)
-      (g := S.family.metric t) basis gInvAt hinv i j
+      (g := S.metric t) basis gInvAt hinv i j
   have hmetric' :
       (∑ k : CoordinateIdx (𝕜 := Real) E,
         ∑ l : CoordinateIdx (𝕜 := Real) E,
@@ -422,7 +414,7 @@ theorem canHessAt
                 (coordinateFrameAt (I := I) x₀ i x₀)
                 (coordinateFrameAt (I := I) x₀ k x₀)
                 (coordinateFrameAt (I := I) x₀ l x₀)) := by
-    simpa [SolutionOn.family, SolutionOn.ricci, SolutionFamily.connection,
+    simpa [SolutionFamily.family, SolutionFamily.connection,
       SolutionFamily.ricci, metricCov, metricRicci,
         DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Curvature.metricRicci, basis, gInvAt, derivs,
@@ -468,7 +460,7 @@ theorem canHessAt
 omit [SigmaCompactSpace M] in
 theorem coordHessOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) :
     HessSymmLocal
       (D := D) (M := M) (coordInv (I := I) S x₀)
@@ -481,10 +473,10 @@ theorem coordHessOn
 omit [SigmaCompactSpace M] in
 theorem coordCommAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) :
     RicciContractedCommutatorsInFrameOnLocal
-      (I := I) S S.base.rm04 (coordInv (I := I) S x₀)
+      (I := I) S D S.rm04 (coordInv (I := I) S x₀)
       (coordinateFrameAt (I := I) x₀) ({x₀} : Set M)
       (coordNab2Ric (I := I) S x₀) := by
   classical
@@ -510,22 +502,22 @@ theorem coordCommAt
       HessSymmLocal (D := D) (M := M) gInv nabla2Ric ({x₀} : Set M) := by
     exact hHessOn
   have hsecond :
-      RicciSecCommLocal (I := I) S S.base.rm04 gInv frame ({x₀} : Set M)
+      RicciSecCommLocal (I := I) S D S.rm04 gInv frame ({x₀} : Set M)
         nabla2Ric := by
     let derivs :
         (s : Real) ->
           CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
-            (M := M) (S.family.connection s) (S.ricci s) :=
+            (M := M) (S.connection s) (S.ricci s) :=
       fun s => by
         have hcov :
             CovariantDerivative.ContMDiffCovariantDerivativeLocally
-              (S.family.connection s) (∞ : WithTop ℕ∞) := by
+              (S.connection s) (∞ : WithTop ℕ∞) := by
           simpa [SolutionFamily.connection, metricCov] using
-            metricCov_smooth (I := I) (M := M) (S.base.metric s)
+            metricCov_smooth (I := I) (M := M) (S.metric s)
         exact
           CanonicalSpatialDerivs0S.ofSmoothConnection
             (E := E) (H := H) (I := I) (M := M)
-            (S.family.connection s) hcov (S.ricci s)
+            (S.connection s) hcov (S.ricci s)
     let nabla2Tensor : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I)
       (M := M) :=
       fun s => (derivs s).nabla2A
@@ -567,22 +559,22 @@ theorem coordCommAt
     have hRicciId :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
           DifferentialGeometry.Tensor.RSTensor.Tensor0SRicciIdentityAt (I := I)
-            (S.base.rm13 (t : Real))
+            (S.rm13 (t : Real))
             (S.ricci (t : Real) x) (nabla2Tensor (t : Real) x) := by
       intro t x
       have hcov :
           CovariantDerivative.ContMDiffCovariantDerivativeLocally
-            (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-        SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+            (S.connection (t : Real)) (1 : WithTop ℕ∞) :=
+        SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
       have hfirst :
           DifferentialGeometry.Tensor.RicciIdentity.Nabla0SSectionRealizes (I := I) 2
-            (S.family.connection (t : Real)) (S.ricci (t : Real))
+            (S.connection (t : Real)) (S.ricci (t : Real))
             (derivs (t : Real)).nablaA := by
         intro y X slots
         exact (derivs (t : Real)).first X y slots
       have h20 :
           DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 2
-            (S.family.connection (t : Real)) (S.ricci (t : Real))
+            (S.connection (t : Real)) (S.ricci (t : Real))
             (derivs (t : Real)).nablaA x (nabla2Tensor (t : Real) x) := by
         constructor
         · exact hfirst
@@ -590,48 +582,48 @@ theorem coordCommAt
           exact (derivs (t : Real)).second X x slots
       refine
         DifferentialGeometry.Tensor.RicciIdentity.tensor0S_ricciIdentity_of_torsionFree
-          (I := I) (S.family.connection (t : Real)) hcov (S.base.rm13 (t : Real))
+          (I := I) (S.connection (t : Real)) hcov (S.rm13 (t : Real))
           (S.ricci (t : Real)) (derivs (t : Real)).nablaA
           (S.ricci (t : Real) x) ((derivs (t : Real)).nablaA x)
           (nabla2Tensor (t : Real) x)
           ?_ rfl rfl h20 ?_
-      · exact SolutionOn.rm13RealizesConnection (I := I) S (t : Real)
+      · exact SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)
       · have htf :=
           DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-            (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
+            (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
         simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
     have hRicTrace13 :
         ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
           DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
-            (S.ricci (t : Real)) (S.base.rm13 (t : Real)) := by
+            (S.ricci (t : Real)) (S.rm13 (t : Real)) := by
       intro t
-      exact SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real)
+      exact SolutionFamily.ricciTensorRealizesRm13Trace (I := I) S (t : Real)
     have hRm13 :
         ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
           DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-            (S.family.connection (t : Real)) (S.base.rm13 (t : Real)) := by
+            (S.connection (t : Real)) (S.rm13 (t : Real)) := by
       intro t
-      exact SolutionOn.rm13RealizesConnection (I := I) S (t : Real)
+      exact SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)
     have hLower :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
           DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
-            (S.family.metric (t : Real)) x
-            (S.base.rm13 (t : Real) x) (S.base.rm04 (t : Real) x) := by
+            (S.metric (t : Real)) x
+            (S.rm13 (t : Real) x) (S.rm04 (t : Real) x) := by
       intro t x
       have h :=
         DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-          (I := I) (S.base.metric (t : Real)) (S.base.connection (t : Real))
-          (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-          (metricCurvatureSections (I := I) (M := M) (S.base.metric (t : Real))).rm13Realizes
-          (metricCurvatureSections (I := I) (M := M) (S.base.metric (t : Real))).rm04Realizes
+          (I := I) (S.metric (t : Real)) (S.connection (t : Real))
+          (S.rm13 (t : Real)) (S.rm04 (t : Real))
+          (metricCurvatureSections (I := I) (M := M) (S.metric (t : Real))).rm13Realizes
+          (metricCurvatureSections (I := I) (M := M) (S.metric (t : Real))).rm04Realizes
           x
-      simpa [SolutionOn.family, SolutionFamily.connection, SolutionFamily.rm13,
+      simpa [SolutionFamily.family, SolutionFamily.connection, SolutionFamily.rm13,
         SolutionFamily.rm04, metricCov] using h
     have hPair :=
-      SolutionOn.rm04_pair_symm_regular (I := I) S S.base.rm13 S.base.rm04
+      SolutionFamily.rm04_pair_symm_regular (I := I) S S.rm13 S.rm04
         hRm13 hLower
     have hOutput :=
-      SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
+      SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
         hRm13 hLower
     have hRic :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
@@ -643,24 +635,24 @@ theorem coordCommAt
       subst x
       have hsym :=
         DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M)
-          (S.family.metric (t : Real))
+          (S.metric (t : Real))
           (coordinateFrameAtToBasis (I := I) x₀)
           (fun a b => gInv (t : Real) x₀ a b)
           (by simpa [gInv] using coordInvReal (I := I) S x₀ (t : Real)) i j
-      simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt, frame]
+      simpa [ricciCompInFrame, SolutionFamily.ricciAt, frame]
         using hsym
     exact
-      ricciSecCommLocalId (I := I) S S.base.rm13 S.base.rm04 gInv frame
+      ricciSecCommLocalId (I := I) S S.rm13 S.rm04 gInv frame
         hframeSing hinvSing nabla2Tensor nabla2Ric hNabla2 hRicciId
         hRicTrace13 hLower hPair hOutput hRic
   exact
-    ricciCommLocal (I := I) S S.base.rm04 gInv frame ({x₀} : Set M)
+    ricciCommLocal (I := I) S S.rm04 gInv frame ({x₀} : Set M)
       nabla2Ric hbianchi hHess hsecond
 
 omit [SigmaCompactSpace M] in
 theorem ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv :
@@ -674,7 +666,7 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
         CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (x₀ : M)
     (hGamma :
-      ChristoffelEvolutionEquationInFrameOn (I := I) S gInv
+      ChristoffelEvolutionEquationInFrameOn (I := I) S D gInv
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) nablaRic)
     (hginv_mdiff :
@@ -691,7 +683,7 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
       ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
         ∀ d k l : CoordinateIdx (𝕜 := Real) E,
           inverseMetricCovDerivCompInFrame (I := I) gInv
-            (S.family.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
+            (S.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             (t : Real) x₀ d k l = 0)
     (hnabla2_at :
@@ -707,19 +699,19 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
         (Rm13 s))
     (hRm : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (S.family.connection s) (Rm13 s))
+        (S.connection s) (Rm13 s))
     (hcurv : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
-        (S.family.connection s) x₀)
+        (S.connection s) x₀)
     (hmix :
-      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S
+      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
         (christoffelEvolutionRHSInFrame (M := M) gInv nablaRic))
     (hcomm : RicciContractedCommutatorsInFrameOnLocal
-      (I := I) S Rm04 gInv (coordinateFrameAt (I := I) x₀)
+      (I := I) S D Rm04 gInv (coordinateFrameAt (I := I) x₀)
       ({x₀} : Set M) nabla2Ric) :
-    RicciEvolutionEquationInFrameOnLocal (I := I) S Rm04 gInv
+    RicciEvolutionEquationInFrameOnLocal (I := I) S D Rm04 gInv
       (coordinateFrameAt (I := I) x₀) ({x₀} : Set M)
       (roughLapRicInFrame (M := M) gInv nabla2Ric) :=
   ricciEvolutionLocal
@@ -734,8 +726,8 @@ theorem ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
 omit [SigmaCompactSpace M] in
 theorem ricciEvolutionEquationInCoordFrameAt_of_christoffelEvolution_nabla2_commutators
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv :
@@ -752,7 +744,7 @@ theorem ricciEvolutionEquationInCoordFrameAt_of_christoffelEvolution_nabla2_comm
     (x₀ : M)
     (hmetricRegularity :
       MetricFrameSpacetimeRegularityInFrameOnLocal
-        (I := I) S gInv gInvDt (coordinateFrameAt (I := I) x₀)
+        (I := I) S D gInv gInvDt (coordinateFrameAt (I := I) x₀)
         (coordinateFrameSet (I := I) x₀))
     (hnablaRegularity :
       Nabla2RicciComponentsRegularInFrameOnLocal
@@ -764,18 +756,18 @@ theorem ricciEvolutionEquationInCoordFrameAt_of_christoffelEvolution_nabla2_comm
         (Rm13 s))
     (hRm : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (S.family.connection s) (Rm13 s))
+        (S.connection s) (Rm13 s))
     (hcurv : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
-        (S.family.connection s) x₀)
+        (S.connection s) x₀)
     (hmix :
-      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S
+      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
         (christoffelEvolutionRHSInFrame (M := M) gInv nablaRic))
     (hcomm : RicciContractedCommutatorsInFrame
-      (I := I) S Rm04 gInv (coordinateFrameAt (I := I) x₀) nabla2Ric) :
-    RicciEvolutionEquationInFrameOnLocal (I := I) S Rm04 gInv
+      (I := I) S D Rm04 gInv (coordinateFrameAt (I := I) x₀) nabla2Ric) :
+    RicciEvolutionEquationInFrameOnLocal (I := I) S D Rm04 gInv
       (coordinateFrameAt (I := I) x₀) ({x₀} : Set M)
       (roughLapRicInFrame (M := M) gInv nabla2Ric) :=
   ricciEvolutionEquationInFrameOnLocal_of_variation_commutators
@@ -789,8 +781,8 @@ theorem ricciEvolutionEquationInCoordFrameAt_of_christoffelEvolution_nabla2_comm
 omit [SigmaCompactSpace M] in
 theorem evolution_ricci_coordFrameAt_of_christoffelEvolution_nabla2_commutators
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv :
@@ -807,7 +799,7 @@ theorem evolution_ricci_coordFrameAt_of_christoffelEvolution_nabla2_commutators
     (x₀ : M)
     (hmetricRegularity :
       MetricFrameSpacetimeRegularityInFrameOnLocal
-        (I := I) S gInv gInvDt (coordinateFrameAt (I := I) x₀)
+        (I := I) S D gInv gInvDt (coordinateFrameAt (I := I) x₀)
         (coordinateFrameSet (I := I) x₀))
     (hnablaRegularity :
       Nabla2RicciComponentsRegularInFrameOnLocal
@@ -819,17 +811,17 @@ theorem evolution_ricci_coordFrameAt_of_christoffelEvolution_nabla2_commutators
         (Rm13 s))
     (hRm : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (S.family.connection s) (Rm13 s))
+        (S.connection s) (Rm13 s))
     (hcurv : ∀ s : Real, s ∈ D.carrier ->
       DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
-        (S.family.connection s) x₀)
+        (S.connection s) x₀)
     (hmix :
-      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S
+      ChristoffelVariationMixedDerivativeInFrameOnRegular (I := I) S D
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
         (christoffelEvolutionRHSInFrame (M := M) gInv nablaRic))
     (hcomm : RicciContractedCommutatorsInFrame
-      (I := I) S Rm04 gInv (coordinateFrameAt (I := I) x₀) nabla2Ric)
+      (I := I) S D Rm04 gInv (coordinateFrameAt (I := I) x₀) nabla2Ric)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (i j : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
@@ -853,8 +845,8 @@ omit [SigmaCompactSpace M] in
 theorem coordRicciEvolution
     [I.Boundaryless]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -862,7 +854,7 @@ theorem coordRicciEvolution
       (fun s : Real =>
         ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) s x₀ i j)
       (ricciEvolutionRHSInFrame
-        (I := I) S S.base.rm04 (coordInv (I := I) S x₀)
+        (I := I) S S.rm04 (coordInv (I := I) S x₀)
         (coordinateFrameAt (I := I) x₀)
         (coordRoughRic (I := I) S x₀ (coordNab2Ric (I := I) S x₀))
         (t : Real) x₀ i j)
@@ -883,7 +875,7 @@ theorem coordRicciEvolution
     coordNab2Ric (I := I) S x₀
   have hmetric :
       MetricCovDerivDerivativeComponentsInFrameOnLocal
-        (I := I) S frame (coordinateFrameSet (I := I) x₀)
+        (I := I) S D frame (coordinateFrameSet (I := I) x₀)
         (fun t x d a b =>
           (-2 : Real) * nablaRic t x d a b) := by
     simpa [frame, nablaRic] using
@@ -891,7 +883,7 @@ theorem coordRicciEvolution
         (coordMetricDeriv (I := I) S hS x₀)
   have hGamma :
       ChristoffelEvolutionEquationInFrameOn
-        (I := I) S gInv frame
+        (I := I) S D gInv frame
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) nablaRic := by
     simpa [gInv, frame, nablaRic] using
       coordGammaEvolution (I := I) S hS x₀ hmetric
@@ -914,7 +906,7 @@ theorem coordRicciEvolution
       ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
         ∀ d k l : CoordinateIdx (𝕜 := Real) E,
           inverseMetricCovDerivCompInFrame (I := I) gInv
-            (S.family.connection (t : Real)) frame
+            (S.connection (t : Real)) frame
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             (t : Real) x₀ d k l = 0 := by
     intro τ d k l
@@ -932,26 +924,26 @@ theorem coordRicciEvolution
       coordNab2At (I := I) S x₀ (τ : Real) a b c e
   have hmix :
       ChristoffelVariationMixedDerivativeInFrameOnRegular
-          (I := I) S frame
+          (I := I) S D frame
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           (christoffelEvolutionRHSInFrame (M := M) gInv nablaRic) := by
     simpa [gInv, frame, nablaRic] using
       coordGammaMix (I := I) S hS x₀ hGamma
   have hcomm :
       RicciContractedCommutatorsInFrameOnLocal
-        (I := I) S S.base.rm04 gInv frame ({x₀} : Set M) nabla2Ric := by
+        (I := I) S D S.rm04 gInv frame ({x₀} : Set M) nabla2Ric := by
     simpa [gInv, frame, nabla2Ric] using
       coordCommAt (I := I) S x₀
   have hEvolution :
       RicciEvolutionEquationInFrameOnLocal
-        (I := I) S S.base.rm04 gInv frame ({x₀} : Set M)
+        (I := I) S D S.rm04 gInv frame ({x₀} : Set M)
         (roughLapRicInFrame (M := M) gInv nabla2Ric) :=
     ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
-      (I := I) S S.base.rm13 S.base.rm04 gInv nablaRic nabla2Ric x₀
+      (I := I) S S.rm13 S.rm04 gInv nablaRic nabla2Ric x₀
       hGamma hginv_mdiff hN_mdiff hginv_zero hnabla2_at
-      (fun s _ => SolutionOn.ricciTensorRealizesRm13Trace (I := I) S s)
-      (fun s _ => SolutionOn.rm13RealizesConnection (I := I) S s)
-      (fun s _ => SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s)
+      (fun s _ => SolutionFamily.ricciTensorRealizesRm13Trace (I := I) S s)
+      (fun s _ => SolutionFamily.rm13RealizesConnection (I := I) S s)
+      (fun s _ => SolutionFamily.connectionCurvatureCoordAt (I := I) S x₀ s)
       hmix hcomm
   have hAt := hEvolution t x₀ (by simp) i j
   have hrough : roughLapRicInFrame (M := M) gInv nabla2Ric =

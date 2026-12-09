@@ -170,13 +170,13 @@ private theorem isLocalDiffeomorph_transferMap :
 
 private theorem inner_transferMap {t : ℝ} {j : Fin (H.eventCount + 1)}
     (hj₁ : lo₁ ≤ j ∧ j ≤ hi₁) (hj₂ : lo₂ ≤ j ∧ j ≤ hi₂)
-    (h₁ : W₁.S.base.metric t =
+    (h₁ : W₁.S.metric t =
       localPullMetric (H.stageMetric j t) (W₁.f ⟨j, hj₁⟩) (W₁.localDiffeomorph _))
-    (h₂ : W₂.S.base.metric t =
+    (h₂ : W₂.S.metric t =
       localPullMetric (H.stageMetric j t) (W₂.f ⟨j, hj₂⟩) (W₂.localDiffeomorph _))
     (y : transferSet W₁ W₂ hk₁ hk₂) (v w : TangentSpace ThreeModel y) :
-    (W₂.S.base.metric t).inner y.val v w =
-      (W₁.S.base.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
+    (W₂.S.metric t).inner y.val v w =
+      (W₁.S.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
         (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y v)
         (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y w) := by
   set g := transferMap W₁ W₂ hk₁ hk₂
@@ -203,7 +203,7 @@ private theorem inner_transferMap {t : ℝ} {j : Fin (H.eventCount + 1)}
       (H.stageMetric j t).inner p a b = (H.stageMetric j t).inner q a' b' := by
     rintro p q a b a' b' rfl rfl rfl
     rfl
-  calc (W₂.S.base.metric t).inner y.val v w
+  calc (W₂.S.metric t).inner y.val v w
       = (H.stageMetric j t).inner (W₂.f ⟨j, hj₂⟩ y.val)
           (mfderiv ThreeModel ThreeModel (W₂.f ⟨j, hj₂⟩) y.val v)
           (mfderiv ThreeModel ThreeModel (W₂.f ⟨j, hj₂⟩) y.val w) := by
@@ -221,8 +221,8 @@ private theorem inner_transferMap {t : ℝ} {j : Fin (H.eventCount + 1)}
 
 private def TransferIsometricAt (t : ℝ) : Prop :=
   ∀ (y : transferSet W₁ W₂ hk₁ hk₂) (v w : TangentSpace ThreeModel y),
-    (W₂.S.base.metric t).inner y.val v w =
-      (W₁.S.base.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
+    (W₂.S.metric t).inner y.val v w =
+      (W₁.S.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
         (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y v)
         (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y w)
 
@@ -260,9 +260,9 @@ private theorem transferIsometricAt_of_lt {t : ℝ} (ht₁ : t ∈ W₁.D.regula
     (ht₂ : t ∈ W₂.D.regular) (hb₁ : T - W₁.b ^ 2 < t) (hb₂ : T - W₂.b ^ 2 < t)
     (ha₁ : t ≤ T - W₁.a ^ 2) (ha₂ : t ≤ T - W₂.a ^ 2) : TransferIsometricAt W₁ W₂ hk₁ hk₂ t := by
   intro y v w
-  have c₂ : ContinuousAt (fun t => (W₂.S.base.metric t).inner y.val v w) t :=
+  have c₂ : ContinuousAt (fun t => (W₂.S.metric t).inner y.val v w) t :=
     (W₂.solution.smoothMetric.coeff_cont y.val v w).continuousAt (W₂.D.regular_mem_nhds ht₂)
-  have c₁ : ContinuousAt (fun t => (W₁.S.base.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
+  have c₁ : ContinuousAt (fun t => (W₁.S.metric t).inner (transferMap W₁ W₂ hk₁ hk₂ y)
       (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y v)
       (mfderiv ThreeModel ThreeModel (transferMap W₁ W₂ hk₁ hk₂) y w)) t :=
     (W₁.solution.smoothMetric.coeff_cont _ _ _).continuousAt (W₁.D.regular_mem_nhds ht₁)
@@ -278,11 +278,11 @@ private theorem transferIsometricAt_of_lt {t : ℝ} (ht₁ : t ∈ W₁.D.regula
     (hev.mono fun t ht => ht y v w)) (c₁.tendsto.mono_left nhdsWithin_le_nhds)
 
 private theorem exists_isLRegularizedGeodesicOn_transfer {K : Set ℝ} (hK : IsOpen K) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ K) (γ : ℝ → W₂.X) (hγ : IsLRegularizedGeodesicOn W₂.S T γ K)
+    (hs₀ : s₀ ∈ K) (γ : ℝ → W₂.X) (hγ : IsLRegularizedGeodesicOn W₂.S W₂.D T γ K)
     (hU : ∀ r ∈ K, γ r ∈ transferSet W₁ W₂ hk₁ hk₂)
     (hreg : ∀ r ∈ K, T - r ^ 2 ∈ W₁.D.regular)
     (hmet : ∀ r ∈ K, TransferIsometricAt W₁ W₂ hk₁ hk₂ (T - r ^ 2)) :
-    ∃ δ : ℝ → W₁.X, IsLRegularizedGeodesicOn W₁.S T δ K ∧
+    ∃ δ : ℝ → W₁.X, IsLRegularizedGeodesicOn W₁.S W₁.D T δ K ∧
       ∀ r ∈ K, ∀ (j : Fin (H.eventCount + 1)) (hj₁ : lo₁ ≤ j ∧ j ≤ hi₁)
         (hj₂ : lo₂ ≤ j ∧ j ≤ hi₂), W₁.f ⟨j, hj₁⟩ (δ r) = W₂.f ⟨j, hj₂⟩ (γ r) := by
   classical
@@ -296,7 +296,7 @@ private theorem exists_isLRegularizedGeodesicOn_transfer {K : Set ℝ} (hK : IsO
     rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
     exact (show ContinuousOn γ K from fun r hr =>
       (hγ r hr).2.1.continuousAt.continuousWithinAt).congr fun r hr => hγU r hr
-  have hgeoU : IsLRegularizedGeodesicOn (CheegerGromovCompactness.solutionOnRestrictOpen W₂.S U)
+  have hgeoU : IsLRegularizedGeodesicOn (CheegerGromovCompactness.solutionOnRestrictOpen W₂.S U) W₂.D
       T γU K := by
     refine (isLRegularizedGeodesicOn_comp_iff_of_localPullMetric
       (isLocalDiffeomorph_subtype_val U) hK hcont
@@ -317,8 +317,8 @@ end Transfer
 
 private theorem exists_eq_of_eq_left {W₁ : H.LWindow lo₁ hi₁ T} {W₂ : H.LWindow lo₂ hi₂ T}
     {γ₁ : ℝ → W₁.X} {γ₂ : ℝ → W₂.X}
-    (hγ₁ : IsLRegularizedGeodesicOn W₁.S T γ₁ (Ioo W₁.a W₁.b))
-    (hγ₂ : IsLRegularizedGeodesicOn W₂.S T γ₂ (Ioo W₂.a W₂.b)) {s : ℝ}
+    (hγ₁ : IsLRegularizedGeodesicOn W₁.S W₁.D T γ₁ (Ioo W₁.a W₁.b))
+    (hγ₂ : IsLRegularizedGeodesicOn W₂.S W₂.D T γ₂ (Ioo W₂.a W₂.b)) {s : ℝ}
     (hs₁ : s ∈ Ioo W₁.a W₁.b) (hs₂ : s ∈ Ioo W₂.a W₂.b) {k : Fin (H.eventCount + 1)}
     (hk₁ : lo₁ ≤ k ∧ k ≤ hi₁) (hk₂ : lo₂ ≤ k ∧ k ≤ hi₂) {ε : ℝ} (hε : 0 < ε)
     (hleft : ∀ r ∈ Ioo (s - ε) s, W₁.f ⟨k, hk₁⟩ (γ₁ r) = W₂.f ⟨k, hk₂⟩ (γ₂ r)) :
@@ -385,26 +385,26 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
     {W₁ : H.LWindow lo₁ m T} {W₂ : H.LWindow lo₂ m T} (ha₁ : W₁.a = 0) (ha₂ : W₂.a = 0)
     {x₁ : W₁.X} {x₂ : W₂.X}
     {Z₁ : TangentSpace ThreeModel x₁} {Z₂ : TangentSpace ThreeModel x₂}
-    (hb₂ : W₂.b ∈ lRegularizedDomain W₂.S T x₂ Z₂)
+    (hb₂ : W₂.b ∈ lRegularizedDomain W₂.S W₂.D T x₂ Z₂)
     (hx : W₁.f ⟨m, W₁.le, le_rfl⟩ x₁ = W₂.f ⟨m, W₂.le, le_rfl⟩ x₂)
     (hZ : mfderiv ThreeModel ThreeModel (W₁.f ⟨m, W₁.le, le_rfl⟩) x₁ Z₁ =
       mfderiv ThreeModel ThreeModel (W₂.f ⟨m, W₂.le, le_rfl⟩) x₂ Z₂) :
     ∃ η > 0, ∀ r ∈ Ico 0 η, ∀ (j : Fin (H.eventCount + 1)) (hj₁ : lo₁ ≤ j ∧ j ≤ m)
-      (hj₂ : lo₂ ≤ j ∧ j ≤ m), W₁.f ⟨j, hj₁⟩ (lRegularizedCurve W₁.S T x₁ Z₁ r) =
-        W₂.f ⟨j, hj₂⟩ (lRegularizedCurve W₂.S T x₂ Z₂ r) := by
+      (hj₂ : lo₂ ≤ j ∧ j ≤ m), W₁.f ⟨j, hj₁⟩ (lRegularizedCurve W₁.S W₁.D T x₁ Z₁ r) =
+        W₂.f ⟨j, hj₂⟩ (lRegularizedCurve W₂.S W₂.D T x₂ Z₂ r) := by
   have hk₁ : lo₁ ≤ m ∧ m ≤ m := ⟨W₁.le, le_rfl⟩
   have hk₂ : lo₂ ≤ m ∧ m ≤ m := ⟨W₂.le, le_rfl⟩
   obtain ⟨α₂, J₂, hJo, hJc, h0J, -, hcurve₂⟩ := hb₂
   have hc₂ := lRegularizedCurve_eqOn W₂.S W₂.solution T hJo hJc h0J hcurve₂
-  have hgeo₂ : IsLRegularizedGeodesicOn W₂.S T (lRegularizedCurve W₂.S T x₂ Z₂) J₂ :=
+  have hgeo₂ : IsLRegularizedGeodesicOn W₂.S W₂.D T (lRegularizedCurve W₂.S W₂.D T x₂ Z₂) J₂ :=
     hcurve₂.2.2.congr_of_eventuallyEq fun r hr =>
       Filter.eventually_of_mem (hJo.mem_nhds hr) fun r' hr' => hc₂ hr'
-  have hU : lRegularizedCurve W₂.S T x₂ Z₂ 0 ∈ transferSet W₁ W₂ hk₁ hk₂ := by
+  have hU : lRegularizedCurve W₂.S W₂.D T x₂ Z₂ 0 ∈ transferSet W₁ W₂ hk₁ hk₂ := by
     rw [lRegularizedCurve_zero]
     exact ⟨x₁, hx⟩
   have hb₁ : 0 < W₁.b := ha₁ ▸ W₁.lt
   have hb₂' : 0 < W₂.b := ha₂ ▸ W₂.lt
-  have hev : ∀ᶠ r in 𝓝 (0 : ℝ), lRegularizedCurve W₂.S T x₂ Z₂ r ∈ transferSet W₁ W₂ hk₁ hk₂ ∧
+  have hev : ∀ᶠ r in 𝓝 (0 : ℝ), lRegularizedCurve W₂.S W₂.D T x₂ Z₂ r ∈ transferSet W₁ W₂ hk₁ hk₂ ∧
       r ∈ J₂ ∧ r ∈ Ioo (-W₁.b) W₁.b ∧ r ∈ Ioo (-W₂.b) W₂.b :=
     by
       filter_upwards [(hgeo₂ 0 h0J).2.1.continuousAt.preimage_mem_nhds
@@ -413,7 +413,7 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
         Ioo_mem_nhds (neg_lt_zero.mpr hb₂') hb₂'] with r h1 h2 h3 h4
       exact ⟨h1, h2, h3, h4⟩
   obtain ⟨η, hη, hηs⟩ := Metric.eventually_nhds_iff.1 hev
-  have hK : ∀ r ∈ Ioo (-η) η, lRegularizedCurve W₂.S T x₂ Z₂ r ∈ transferSet W₁ W₂ hk₁ hk₂ ∧
+  have hK : ∀ r ∈ Ioo (-η) η, lRegularizedCurve W₂.S W₂.D T x₂ Z₂ r ∈ transferSet W₁ W₂ hk₁ hk₂ ∧
       r ∈ J₂ ∧ r ∈ Ioo (-W₁.b) W₁.b ∧ r ∈ Ioo (-W₂.b) W₂.b := fun r hr => hηs (by
     rw [Real.dist_eq, sub_zero, abs_lt]
     exact hr)
@@ -442,7 +442,7 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
       (by rw [ha₂, zero_pow two_ne_zero, sub_zero]; exact sub_le_self _ hr0)
   have h0 : (0 : ℝ) ∈ Ioo (-η) η := ⟨neg_lt_zero.mpr hη, hη⟩
   obtain ⟨δ, hδ, hδf⟩ := exists_isLRegularizedGeodesicOn_transfer W₁ W₂ hk₁ hk₂ isOpen_Ioo h0
-    (lRegularizedCurve W₂.S T x₂ Z₂) (fun r hr => hgeo₂ r (hK r hr).2.1)
+    (lRegularizedCurve W₂.S W₂.D T x₂ Z₂) (fun r hr => hgeo₂ r (hK r hr).2.1)
     (fun r hr => (hK r hr).1) hreg₁ hmet
   have hδ0 : δ 0 = x₁ := by
     apply W₁.injective ⟨m, hk₁⟩
@@ -451,13 +451,13 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
   have hT₂ : T ∈ W₂.D.regular := by
     simpa only [zero_pow two_ne_zero, sub_zero] using hreg₂ 0 h0
   have hcomp : (W₁.f ⟨m, hk₁⟩ ∘ δ) =ᶠ[𝓝 (0 : ℝ)]
-      (W₂.f ⟨m, hk₂⟩ ∘ lRegularizedCurve W₂.S T x₂ Z₂) :=
+      (W₂.f ⟨m, hk₂⟩ ∘ lRegularizedCurve W₂.S W₂.D T x₂ Z₂) :=
     Filter.eventually_of_mem (isOpen_Ioo.mem_nhds h0) fun r hr => hδf r hr m hk₁ hk₂
   have hv1 := lVelocity_comp_of_isLocalDiffeomorph (W₁.localDiffeomorph ⟨m, hk₁⟩) (hδ 0 h0).2.1
   have hv2 := lVelocity_comp_of_isLocalDiffeomorph (W₂.localDiffeomorph ⟨m, hk₂⟩)
     (hgeo₂ 0 h0J).2.1
   have hv12 : lVelocity (I := ThreeModel) (W₁.f ⟨m, hk₁⟩ ∘ δ) 0 =
-      lVelocity (I := ThreeModel) (W₂.f ⟨m, hk₂⟩ ∘ lRegularizedCurve W₂.S T x₂ Z₂) 0 := by
+      lVelocity (I := ThreeModel) (W₂.f ⟨m, hk₂⟩ ∘ lRegularizedCurve W₂.S W₂.D T x₂ Z₂) 0 := by
     unfold lVelocity
     exact congrArg (fun L => L (1 : ℝ)) (hcomp.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
   have hvel : lVelocity (I := ThreeModel) δ 0 = 2 • Z₁ := by
@@ -468,7 +468,7 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
     rw [← hv1, hv12, hv2, lRegularizedCurve_velocity_zero W₂.S W₂.solution T x₂ Z₂ hT₂,
       lRegularizedCurve_zero, hδ0, map_smul, map_nsmul, ← hZ, two_smul]
     exact two_smul ℝ _
-  have hcurve : IsLRegularizedCurveOn W₁.S T δ (Ioo (-η) η) x₁ Z₁ := ⟨hδ0, hvel, hδ⟩
+  have hcurve : IsLRegularizedCurveOn W₁.S W₁.D T δ (Ioo (-η) η) x₁ Z₁ := ⟨hδ0, hvel, hδ⟩
   have hc₁ := lRegularizedCurve_eqOn W₁.S W₁.solution T isOpen_Ioo isPreconnected_Ioo h0 hcurve
   refine ⟨η, hη, fun r hr j hj₁ hj₂ => ?_⟩
   have hrK : r ∈ Ioo (-η) η := ⟨(neg_lt_zero.mpr hη).trans_le hr.1, hr.2⟩
@@ -495,7 +495,7 @@ def IsHistoryLGeodesicOn {first last : Fin (H.eventCount + 1)} (hle : first ≤ 
         (α ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ (Real.sqrt (T - H.time i.succ)))) ∧
     (∀ s ∈ Ioo 0 v, ∃ (lo hi : Fin (H.eventCount + 1)) (hlo : first ≤ lo) (hhi : hi ≤ last)
       (W : H.LWindow lo hi T), s ∈ Ioo W.a W.b ∧ W.b ≤ v ∧ ∃ γ : ℝ → W.X,
-        IsLRegularizedGeodesicOn W.S T γ (Ioo W.a W.b) ∧
+        IsLRegularizedGeodesicOn W.S W.D T γ (Ioo W.a W.b) ∧
         ∀ j : H.StageInterval lo hi,
           EqOn (W.f j ∘ γ) (α ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩)
             (Icc (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val))) ∧
@@ -508,9 +508,9 @@ def HasHistoryLInitialVector {first last : Fin (H.eventCount + 1)} (T : ℝ)
   ∃ (lo : Fin (H.eventCount + 1)) (hlo : first ≤ lo) (W : H.LWindow lo last T) (x : W.X)
     (Zx : TangentSpace ThreeModel x), W.a = 0 ∧ W.f ⟨last, W.le, le_rfl⟩ x = p ∧
     mfderiv ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩) x Zx = Z ∧
-    W.b ∈ lRegularizedDomain W.S T x Zx ∧
+    W.b ∈ lRegularizedDomain W.S W.D T x Zx ∧
     ∀ j : H.StageInterval lo last,
-      EqOn (W.f j ∘ lRegularizedCurve W.S T x Zx) (α ⟨j.val, hlo.trans j.property.1, j.property.2⟩)
+      EqOn (W.f j ∘ lRegularizedCurve W.S W.D T x Zx) (α ⟨j.val, hlo.trans j.property.1, j.property.2⟩)
         (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T W.b j.val))
 
 section Uniqueness

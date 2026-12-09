@@ -26,21 +26,21 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_on_region {P : Oriente
       ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
-            Real.sqrt ((A.flow.base.metric t).inner y v v))
+            Real.sqrt ((A.flow.metric t).inner y v v))
     (y z : P.Carrier) {r : ℝ}
-    (hyz : riemannianEDistOf (A.flow.base.metric T) y z < ENNReal.ofReal r)
+    (hyz : riemannianEDistOf (A.flow.metric T) y z < ENNReal.ofReal r)
     (hz : max q (A.flow.scalar T y) ≤ A.flow.scalar T z)
-    (hU : ∀ w, riemannianEDistOf (A.flow.base.metric T) y w < ENNReal.ofReal r →
-      riemannianBallOf (A.flow.base.metric T) w
+    (hU : ∀ w, riemannianEDistOf (A.flow.metric T) y w < ENNReal.ofReal r →
+      riemannianBallOf (A.flow.metric T) w
         (2 * (2 * (localPropagationRadius Cgrad /
           Real.sqrt (2 * max q (A.flow.scalar T y))))) ⊆ U) :
     ∃ (x : P.Carrier) (Nc : ℕ) (pc : ℕ → P.Carrier),
       A.flow.scalar T x = max q (A.flow.scalar T y) ∧
-      riemannianEDistOf (A.flow.base.metric T) y x < ENNReal.ofReal r ∧
+      riemannianEDistOf (A.flow.metric T) y x < ENNReal.ofReal r ∧
       pc 0 = y ∧ pc Nc = x ∧
-      (∀ k < Nc, pc (k + 1) ∈ riemannianBallOf (A.flow.base.metric T) (pc k)
+      (∀ k < Nc, pc (k + 1) ∈ riemannianBallOf (A.flow.metric T) (pc k)
         (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y))))) ∧
-      (∀ k < Nc, ∀ w ∈ riemannianBallOf (A.flow.base.metric T) (pc k)
+      (∀ k < Nc, ∀ w ∈ riemannianBallOf (A.flow.metric T) (pc k)
         (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * max q (A.flow.scalar T y)))),
         A.flow.scalar T w ≤ 6 * max q (A.flow.scalar T y)) ∧
       (Nc : ℝ) *
@@ -62,14 +62,14 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_on_region {P : Oriente
   · push Not at hyq
     have hmq : m = q := max_eq_left hyq.le
     have hcont : Continuous (A.flow.scalar T) :=
-      (metricScalar_smooth (A.flow.base.metric T)).continuous
+      (metricScalar_smooth (A.flow.metric T)).continuous
     have hK : IsCompact {w | A.flow.scalar T w ≤ q} :=
       (isClosed_le hcont continuous_const).isCompact
     obtain ⟨x, gamma, hxq, hfin, hxz, hg0, hgl, -, -, hbelow, hiso⟩ :=
       Geometry.exists_minimizing_segment_to_level_of_isCompact_sublevel
-        (A.flow.base.metric T) (A.flow.scalar T) hcont hK y z hyq (by rw [← hmq]; exact hz)
+        (A.flow.metric T) (A.flow.scalar T) hcont hK y z hyq (by rw [← hmq]; exact hz)
         (ne_top_of_lt hyz)
-    set ℓ := (riemannianEDistOf (A.flow.base.metric T) y x).toReal with hℓdef
+    set ℓ := (riemannianEDistOf (A.flow.metric T) y x).toReal with hℓdef
     have hℓ : 0 ≤ ℓ := ENNReal.toReal_nonneg
     set Nc := ⌈ℓ / (r₀ / 2)⌉₊ + 1 with hNcdef
     have hNc : (0 : ℝ) < Nc := by positivity
@@ -106,7 +106,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_on_region {P : Oriente
     · have hpk : A.flow.scalar T (pc k) ≤ m := by
         rw [hmq]
         exact hbelow _ (hmem k)
-      have hdk : riemannianEDistOf (A.flow.base.metric T) y (pc k) < ENNReal.ofReal r := by
+      have hdk : riemannianEDistOf (A.flow.metric T) y (pc k) < ENNReal.ofReal r := by
         change riemannianEDistOf _ y (gamma (min (k * ℓ / Nc) ℓ)) < _
         rw [← hg0, hiso 0 ⟨le_rfl, hℓ⟩ _ (hmem k), zero_sub, abs_neg,
           abs_of_nonneg (hmem k).1]

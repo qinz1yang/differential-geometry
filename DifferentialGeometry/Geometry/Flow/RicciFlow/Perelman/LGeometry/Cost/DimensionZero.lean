@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem lCost_eq_zero_of_finrank_eq_zero
     (hdim : Module.finrank ℝ E = 0)
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M) (tau : ℝ) :
     lCost S T x y tau = 0 := by
   let : Subsingleton E := Module.finrank_zero_iff.mp hdim
   let : Subsingleton H := I.injective.subsingleton
@@ -30,7 +30,7 @@ theorem lCost_eq_zero_of_finrank_eq_zero
     exact Subsingleton.elim _ _
   have hscalar (t : ℝ) (z : M) : S.scalar t z = 0 := by
     apply abs_eq_zero.mp
-    have h := scalar_abs_le_rm (S.base.metric t) z
+    have h := scalar_abs_le_rm (S.metric t) z
     change |S.scalar t z| ≤ (Module.finrank ℝ E : ℝ) ^ 2 * _ at h
     exact le_antisymm
       (by simpa only [hdim, Nat.cast_zero, zero_pow two_ne_zero, zero_mul] using h)

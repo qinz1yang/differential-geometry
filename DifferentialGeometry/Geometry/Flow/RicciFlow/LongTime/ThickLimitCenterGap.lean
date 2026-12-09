@@ -25,7 +25,7 @@ variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
 
 theorem uniform_scalar_close (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g θ hθ))
+    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     {K : Set V} (hK : IsCompact K)
@@ -179,7 +179,7 @@ private local instance borelV_O7 : BorelSpace V := ⟨rfl⟩
 theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex c : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex) (hc : 0 ≤ c)
-    (hS : IsSolutionOn (flowOn g θ hθ))
+    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -205,7 +205,7 @@ theorem scalar_upper_limit {F : DifferentialGeometry.RicciFlow.Surgery.RawSurger
     (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g θ hθ))
+    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,
@@ -440,7 +440,7 @@ theorem ricci_limit_of_realizations {F : DifferentialGeometry.RicciFlow.Surgery.
     (g : ℝ → SmoothRiemannianMetric ThreeModel V)
     (L : ℕ → ℝ → SmoothRiemannianMetric ThreeModel V) {θ Ex : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hEx : 0 < Ex)
-    (hS : IsSolutionOn (flowOn g θ hθ.le))
+    (hS : IsSolutionOn (flowOn g) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)))
     (hLeq : ∀ n, ∀ s ∈ Icc (-θ) 0, ∀ y (v : TangentSpace ThreeModel y),
       (L n 0).inner y v v ≤ Ex * (L n s).inner y v v)
     (hconv : ∀ K : Set V, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ s ∈ Icc (-θ) 0,

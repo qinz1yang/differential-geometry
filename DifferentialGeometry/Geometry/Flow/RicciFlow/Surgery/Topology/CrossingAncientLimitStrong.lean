@@ -88,7 +88,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
         ((H n).time ((H n).activeStage (t n))) (s n)),
         (∀ n, (t n : ℝ) < s n) →
         (∀ n, ∀ τ ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ),
-          (Gs n).flow.base.metric τ = (H n).stageMetric ((H n).activeStage (t n)) τ) →
+          (Gs n).flow.metric τ = (H n).stageMetric ((H n).activeStage (t n)) τ) →
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
         ∃ Wt : SpatialCanonicalWitness
             ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε C C (y (ψ i)),
@@ -120,12 +120,12 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       ((H n).le_stageEndTime_of_mem_stageDomain ((H n).activeStage_mem (t n)))⟩
   have hSR : ∀ n, ((H n).closedPrefixAt (t n) (hlt n)).flow.scalar (t n) (y n) = R n := by
     intro n
-    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) (y n) =
+    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) (y n) =
       R n
     rw [(H n).closedPrefixAt_metric]
     exact hscal n
   have hX : ∀ n, scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =
-      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) :=
+      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) :=
     fun n => by rw [(H n).closedPrefixAt_metric]
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
@@ -196,13 +196,12 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
           gflow τ =
             (H n).backwardSurvivorSlabMetric first ((H n).activeStage (t n)) hle j hf hl τ) ∧
       (∀ τ ∈ Ico ((H n).time ((H n).activeStage (t n))) (s n),
-        gflow τ = ((Gs n).flow.base.metric τ).restrictOpen
+        gflow τ = ((Gs n).flow.metric τ).restrictOpen
           ((H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) ∧
-      IsSolutionOn ({ base := { metric := gflow } } : SolutionOn (I := ThreeModel)
-        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)
-        (RealTimeInterval.closedOpen ((H n).time first) (s n)
+      IsSolutionOn ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) (RealTimeInterval.closedOpen ((H n).time first) (s n)
           (((H n).time_strictMono.monotone hle).trans_lt
-            (((H n).activeStage_time_le (t n)).trans_lt (hts n))))) ∧
+            (((H n).activeStage_time_le (t n)).trans_lt (hts n)))) ∧
       ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
         h k n σ = scaleMetric (R n) (hR n) (localPullMetric (gflow ((t n : ℝ) + σ / R n))
           (fun x : W k n =>
@@ -228,9 +227,8 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
   have hh'eq : ∀ k n (hn : Nb k ≤ n), ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, h' k n σ = h k n σ := by
     intro k n hn σ hσ
     rw [hh' k n hn, hid' k n hn σ hσ]
-  have hsolh' : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h' k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsolh' : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h' k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hblock k, eventually_ge_atTop (Nb k)] with n hn hNn
     exact hn.2.1.congr_metric fun σ hσ => (hh'eq k n hNn σ hσ).symm
@@ -241,7 +239,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
       ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       (t n : ℝ) + σ / R n ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ) →
       h' k n σ = scaleMetric (R n) (hR n)
-        ((((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric ((t n : ℝ) + σ / R n)).restrictOpen
+        ((((H n).closedPrefixAt (t n) (hlt n)).flow.metric ((t n : ℝ) + σ / R n)).restrictOpen
           (W k n)) := by
     intro k
     filter_upwards [hblock k, eventually_ge_atTop (Nb k)] with n hn hNn

@@ -51,8 +51,9 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
   {c : ConnectedComponents P.Carrier} {eps kappa t : ℝ} {x : P.componentOpen c}
 
 def WindowedModelWitness.ofComponentTimeShift
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
-    WindowedModelWitness eps kappa G.flow x.val (t + a) := by
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
+    WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) x.val (t + a) := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     (I := Topology.Manifold.ThreeSpaceModel) (P.componentOpen c) ⟨x⟩
   let F := W.embedding.trans j
@@ -70,7 +71,7 @@ def WindowedModelWitness.ofComponentTimeShift
     change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set (P.componentOpen c))) ↔
       y ∈ W.embedding.source
     simp only [mem_univ, and_true]
-  have hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  have hball : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius eps ≤ modelRadius eps + 1)).trans
       W.buffered_ball
@@ -132,21 +133,25 @@ def WindowedModelWitness.ofComponentTimeShift
     exact ⟨w, hsource.symm ▸ hw, congrArg Subtype.val hweq⟩
 
 @[simp] theorem WindowedModelWitness.ofComponentTimeShift_model
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.model = W.model := rfl
 
 @[simp] theorem WindowedModelWitness.ofComponentTimeShift_embedding_apply
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) (y : W.model.M) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) (y : W.model.M) :
     W.ofComponentTimeShift.embedding y = (W.embedding y).val := rfl
 
 theorem WindowedModelWitness.ofComponentTimeShift_embedding
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
         (I := Topology.Manifold.ThreeSpaceModel) (P.componentOpen c) ⟨x⟩) := rfl
 
 theorem WindowedModelWitness.ofComponentTimeShift_source
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding.source = W.embedding.source := by
   ext y
   change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set (P.componentOpen c))) ↔
@@ -154,7 +159,8 @@ theorem WindowedModelWitness.ofComponentTimeShift_source
   simp only [mem_univ, and_true]
 
 theorem WindowedModelWitness.ofComponentTimeShift_target
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding.target = Subtype.val '' W.embedding.target := by
   rw [← W.ofComponentTimeShift.embedding.toPartialEquiv.image_source_eq_target,
     W.ofComponentTimeShift_source]
@@ -176,11 +182,13 @@ universe u
 theorem componentTimeShift_model_activeStage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {c : ConnectedComponents (H.stage i.castSucc).Carrier}
     {eps kappa t : ℝ} {x : (H.stage i.castSucc).componentOpen c}
-    (W : WindowedModelWitness eps kappa ((H.event i).incoming.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa ((H.event i).incoming.componentTimeShift c)
+      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 _
+        (sub_pos.mpr (H.event i).incoming.lt)) x t) :
     ∃ ht : t + H.time i.castSucc ∈ Icc (0 : ℝ) H.horizon,
       H.activeStage ⟨t + H.time i.castSucc, ht⟩ = i.castSucc ∧
         H.stageMetric i.castSucc (t + H.time i.castSucc) =
-          (H.event i).incoming.flow.base.metric (t + H.time i.castSucc) := by
+          (H.event i).incoming.flow.metric (t + H.time i.castSucc) := by
   have ht : t + H.time i.castSucc ∈ H.stageDomain i.castSucc := by
     simpa only [stageDomain, Fin.lastCases_castSucc, RealTimeInterval.closedOpen] using
       W.ofComponentTimeShift.time_mem

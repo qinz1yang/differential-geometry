@@ -82,7 +82,7 @@ def ObservedHistory.toSurgeryFiniteSurgeryHistory (H : ObservedHistory.{u})
         (H.stage i.succ).toClosedOrientedManifold
         (H.time i.castSucc) (H.time i.succ))
     (hev_initial : ∀ i : Fin H.eventCount,
-      (hev i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc)
+      (hev i).incoming.flow.metric (H.time i.castSucc) = H.initialMetric i.castSucc)
     (hev_output : ∀ i : Fin H.eventCount,
       (hev i).outputMetric = H.initialMetric i.succ) :
     DifferentialGeometry.RicciFlow.Surgery.FiniteSurgeryHistory.{u} where
@@ -301,7 +301,7 @@ theorem toSurgeryEvents_initial
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
         (fun x : (H.event i).old => (H.event i).transition.trace.capping.coreInclusion x.1))
     (i : Fin H.eventCount) :
-    ((H.toSurgeryEvents hc hout) i).incoming.flow.base.metric (H.time i.castSucc) =
+    ((H.toSurgeryEvents hc hout) i).incoming.flow.metric (H.time i.castSucc) =
       H.initialMetric i.castSucc :=
   H.event_initial i
 

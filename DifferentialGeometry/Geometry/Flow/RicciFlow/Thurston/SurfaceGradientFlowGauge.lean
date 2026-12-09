@@ -36,29 +36,29 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem surfaceFlow_gradient_field_contMDiffOn
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (gradFun (S.family.metric q.1) (f q.1) q.2) :
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (gradFun (S.metric q.1) (f q.1) q.2) :
         TangentBundle I M)) (Ioo 0 T ×ˢ univ) :=
   MetricFamilySmoothOn.gradient_joint_contMDiffOn (D := RealTimeInterval.closedOpen 0 T hT)
     hS.smoothMetric (f := fun q : ℝ × M => f q.1 q.2) hf
 
 theorem surfaceFlow_exists_gradient_flow_window
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
     {t₀ t₁ : ℝ} (h0 : 0 < t₀) (h01 : t₀ < t₁) (h1 : t₁ < T) :
     ∃ Φ : ℝ → M → M, (∀ x, Φ t₀ x = x) ∧
       (∀ t ∈ Ioo t₀ t₁, ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x, d x = Φ t x) ∧
       (∀ t ∈ Ioo t₀ t₁, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (Φ t x)))) ∧
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (Φ t x)))) ∧
       ∃ lo hi : ℝ, lo < t₀ ∧ t₁ < hi ∧
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) (Ioo lo hi ×ˢ univ) := by
   have hfield := surfaceFlow_gradient_field_contMDiffOn S hS f hf
   let X : ℝ → ∀ x : M, TangentSpace I x := fun s y =>
-    gradFun (S.family.metric (s + t₀)) (f (s + t₀)) y
+    gradFun (S.metric (s + t₀)) (f (s + t₀)) y
   have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
       (fun q : ℝ × M => (q.1 + t₀, q.2)) :=
     ContMDiff.prodMk (contMDiff_fst.add contMDiff_const) contMDiff_snd
@@ -89,7 +89,7 @@ theorem surfaceFlow_exists_gradient_flow_window
       exact h
     have hcomp := hat.comp t htrans
     have hX' : X (t - t₀) (Φ₀ (t - t₀) x) =
-        gradFun (S.family.metric t) (f t) (Φ₀ (t - t₀) x) := by
+        gradFun (S.metric t) (f t) (Φ₀ (t - t₀) x) := by
       simp only [X, sub_add_cancel]
     rw [hX'] at hcomp
     exact hcomp.congr_mfderiv (by ext; rfl)
@@ -102,23 +102,23 @@ theorem surfaceFlow_exists_gradient_flow_window
 omit [CompactSpace M] in
 theorem surfaceFlow_pullback_normalized_hasDerivAt
     (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (f : ℝ → C^∞⟮I, M; ℝ⟯) {Tst : ℝ} (hTT : T ≤ Tst)
     (hfeq : ∀ t ∈ Ioo 0 T, ∀ x,
-      ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (Tst - t))
+      ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (Tst - t))
     {t₀ t₁ : ℝ} (h0 : 0 < t₀) (h1 : t₁ ≤ T) (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ t₁ ×ˢ univ))
     (hvel : ∀ t ∈ Ioo t₀ t₁, ∀ x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => ψ s x) t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.family.metric t) (f t) (ψ t x)))) :
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (gradFun (S.metric t) (f t) (ψ t x)))) :
     ∀ t ∈ Ioo t₀ t₁, ∀ x (v w : TangentSpace I x),
       HasDerivAt (fun s => 1 / (2 * (Tst - s)) *
-          (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
-        (1 / (Tst - t) * tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+          (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
+        (1 / (Tst - t) * tracelessHessAt (S.metric t) (f t) (ψ t x)
           (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t := by
   intro t ht x v w
   obtain ⟨u, rfl⟩ : ∃ u, t = u + t₀ := ⟨t - t₀, by ring⟩
   set T' := t₁ - t₀ with hT'
-  let g' : ℝ → SmoothRiemannianMetric I M := fun r => S.family.metric (r + t₀)
+  let g' : ℝ → SmoothRiemannianMetric I M := fun r => S.metric (r + t₀)
   let Φ' : ℝ → (M ≃ₘ⟮I, I⟯ M) := fun r => ψ (r + t₀)
   have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
       (fun q : ℝ × M => (q.1 + t₀, q.2)) :=
@@ -158,7 +158,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
       exact h'
     have hcomp := (h.comp r htrans).hasMFDerivWithinAt (s := Ici (0 : ℝ))
     have hX : -(X' r ((Φ' r : M → M) y)) =
-        gradFun (S.family.metric (r + t₀)) (f (r + t₀)) (ψ (r + t₀) y) := by
+        gradFun (S.metric (r + t₀)) (f (r + t₀)) (ψ (r + t₀) y) := by
       simp only [X', neg_smul, one_smul, ContMDiffSection.coe_neg, Pi.neg_apply, neg_neg]
       rfl
     rw [hX]
@@ -191,7 +191,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
     have h' : HasDerivAt (fun s => F (s + t₀)) d (u + t₀ - t₀) := by
       rwa [add_sub_cancel_right]
     simpa only [sub_add_cancel] using h'.comp_sub_const (u + t₀) t₀
-  have hat := key (fun s => (S.family.metric s).inner ((ψ s : M → M) x)
+  have hat := key (fun s => (S.metric s).inner ((ψ s : M → M) x)
     (mfderiv I I (ψ s : M → M) x v) (mfderiv I I (ψ s : M → M) x w)) _
     (htot.hasDerivAt (Ici_mem_nhds hu.1))
   have hgap : 0 < Tst - (u + t₀) := by linarith [ht.2]
@@ -206,11 +206,11 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt
   have hprod := hlam.mul hat
   have hric : S.ricciAt (u + t₀) ((Φ' u : M → M) x)
       (vec2 (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w)) =
-      S.scalar (u + t₀) ((Φ' u : M → M) x) / 2 * (S.family.metric (u + t₀)).inner
+      S.scalar (u + t₀) ((Φ' u : M → M) x) / 2 * (S.metric (u + t₀)).inner
         ((Φ' u : M → M) x) (mfderiv I I (Φ' u : M → M) x v)
         (mfderiv I I (Φ' u : M → M) x w) := by
-    simp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor,
-      SolutionOn.family_metric]
+    simp only [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor
+      ]
     exact ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two _ hdim _ _ _
   rw [hric] at hprod
   have hΔ := hfeq (u + t₀) ⟨h0.trans ht.1, ht.2.trans_le h1⟩ ((ψ (u + t₀) : M → M) x)

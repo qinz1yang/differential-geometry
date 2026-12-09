@@ -152,7 +152,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
           ((recordsK n i hi).static b).neck.scale ∧
         2 * (2 * (max (max 1 Cg) 1 * R n)) < ((recordsK n i hi).static b).neck.scale) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
@@ -195,7 +195,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
     b hl hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).1) (hsep4 := fun m i hi b hl
     hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).2) A hA
   exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := (fun n =>
-        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+        ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
@@ -330,7 +330,7 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_re
       t n - (K n).time i.succ ≤ (((recordsK n i hi).static b).neck.scale)⁻¹ →
       R n < η * ((recordsK n i hi).static b).neck.scale) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤

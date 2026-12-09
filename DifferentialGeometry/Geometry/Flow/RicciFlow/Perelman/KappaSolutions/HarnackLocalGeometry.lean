@@ -39,17 +39,17 @@ variable {F}
 
 theorem metric_inner_le (hK : KLim kappa F) {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0)
     (x : F.M) (v : TangentSpace I x) :
-    (F.S.base.metric t).inner x v v ≤ (F.S.base.metric s).inner x v v := by
+    (F.S.metric t).inner x v v ≤ (F.S.metric s).inner x v v := by
   have hRic : ∀ q ∈ Set.Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
       0 ≤ F.S.ricciAt q y (vec2 w w) := by
     intro q hq y w
     have hqmem : q ∈ D.carrier := by
       simpa only [hK.carrier_eq, Set.mem_Iic] using hq.2.le.trans ht
-    change 0 ≤ metricRicciAt (I := I) (M := F.M) (F.S.base.metric q) y (vec2 w w)
+    change 0 ≤ metricRicciAt (I := I) (M := F.M) (F.S.metric q) y (vec2 w w)
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       (I := I) (M := F.M)
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (F.S.base.metric q) y).mpr
+      (I := I) (F.S.metric q) y).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator q hqmem y n c a b
@@ -62,9 +62,9 @@ theorem metric_inner_le (hK : KLim kappa F) {s t : ℝ} (hst : s ≤ t) (ht : t 
 
 theorem edist_le (hK : KLim kappa F) {s t : ℝ} (hst : s ≤ t) (ht : t ≤ 0)
     (x y : F.M) :
-    riemannianEDistOf (I := I) (F.S.base.metric t) x y ≤
-      riemannianEDistOf (I := I) (F.S.base.metric s) x y :=
-  edistOf_mono (F.S.base.metric t) (F.S.base.metric s)
+    riemannianEDistOf (I := I) (F.S.metric t) x y ≤
+      riemannianEDistOf (I := I) (F.S.metric s) x y :=
+  edistOf_mono (F.S.metric t) (F.S.metric s)
     (hK.metric_inner_le hst ht) x y
 
 end KLim
@@ -92,13 +92,15 @@ theorem terminalCurvatureNormalizedFlowSeq_edist_zero_le (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
     {s : ℝ} (hs : s ≤ 0) (y z : F.M) :
     @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0) y z ≤
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0) y z ≤
     @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric s) y z := by
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric s) y z := by
   change @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-    ((curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i) _).base.metric 0) y z ≤
+    ((curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i)
+      ).metric 0) y z ≤
     @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-    ((curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i) _).base.metric s) y z
+    ((curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i)
+      ).metric s) y z
   rw [curvatureNormalizedSolution_edist, curvatureNormalizedSolution_edist, parabolicTime_zero]
   exact mul_le_mul_right
     (hK.edist_le (parabolicTime_nonpos le_rfl (hQ i) hs) le_rfl y z) _
@@ -107,10 +109,10 @@ theorem terminalCurvatureNormalizedFlowSeq_ball_subset (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
     {s : ℝ} (hs : s ≤ 0) (p : F.M) (R : ℝ) :
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric s) p z <
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric s) p z <
         ENNReal.ofReal R} ⊆
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0) p z <
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0) p z <
         ENNReal.ofReal R} := by
   intro z hz
   exact (terminalCurvatureNormalizedFlowSeq_edist_zero_le F hK x hQ i hs p z).trans_lt hz
@@ -119,24 +121,24 @@ theorem terminalCurvatureNormalizedFlowSeq_buffered_ball_subset (hK : KLim kappa
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
     {a A rho : ℝ} (ha : a ≤ 0) (hA : 0 ≤ A) (hrho : 0 ≤ rho) (y z : F.M)
     (hy : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       (x i) y ≤ ENNReal.ofReal A)
     (hz : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric a)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric a)
       y z ≤ ENNReal.ofReal rho) :
     @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       (x i) z ≤ ENNReal.ofReal (A + rho) := by
   have hz0 := (terminalCurvatureNormalizedFlowSeq_edist_zero_le
     F hK x hQ i ha y z).trans hz
   calc
     @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
         (x i) z ≤
       @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
         (x i) y + @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0) y z :=
+        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0) y z :=
       harnackLocal_edist_triangle F _ (x i) y z
     _ ≤ ENNReal.ofReal A + ENNReal.ofReal rho := add_le_add hy hz0
     _ = ENNReal.ofReal (A + rho) := (ENNReal.ofReal_add hA hrho).symm
@@ -145,15 +147,15 @@ theorem terminalCurvatureNormalizedFlowSeq_buffered_rmNormSq_bound (hK : KLim ka
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     {a s A rho : ℝ} (ha : a ≤ 0) (hs : s ≤ 0) (hA : 0 ≤ A) (hrho : 0 ≤ rho)
     (hmargin : A + rho < r * Real.sqrt (F.S.scalar 0 (x i))) (y z : F.M)
     (hy : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       (x i) y ≤ ENNReal.ofReal A)
     (hz : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric a)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric a)
       y z ≤ ENNReal.ofReal rho) :
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).rmNormSq (I := I) s z ≤ 16 := by
   have hz0 := terminalCurvatureNormalizedFlowSeq_buffered_ball_subset
@@ -161,11 +163,11 @@ theorem terminalCurvatureNormalizedFlowSeq_buffered_rmNormSq_bound (hK : KLim ka
   have hzlt := hz0.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
     (lt_of_le_of_lt (add_nonneg hA hrho) hmargin)).mpr hmargin)
   have hzreal : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
       z (x i)).toReal < r * Real.sqrt (F.S.scalar 0 (x i)) := by
     let g : SmoothRiemannianMetric I F.M :=
       scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-        (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+        (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
     change (riemannianEDistOf (I := I) g z (x i)).toReal <
       r * Real.sqrt (F.S.scalar 0 (x i))
     change riemannianEDistOf (I := I) g (x i) z <
@@ -204,7 +206,7 @@ theorem terminalCurvatureNormalizedFlowSeq_not_boundedGeometry (hK : KLim kappa 
   have hz := hgeom.bound 0 0 z
   let g : SmoothRiemannianMetric I F.M :=
     scaleMetric (F.S.scalar 0 (x 0)) (hQ 0)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x 0)) 0))
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x 0)) 0))
   change curvDerivNorm (I := I) 0 g z ≤ hgeom.C 0 at hz
   change Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
     g z 4 (metricRm04 (I := I) g z)) ≤ hgeom.C 0 at hz
@@ -220,11 +222,11 @@ theorem terminalCurvatureNormalizedFlowSeq_closedBall_isCompact (hK : KLim kappa
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
     {s : ℝ} (hs : s ≤ 0) (p : F.M) (R : ℝ) :
     IsCompact {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric s) p z ≤
+      (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric s) p z ≤
         ENNReal.ofReal R} := by
   let g : SmoothRiemannianMetric I F.M :=
     scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-      (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s))
+      (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) s))
   have hcomplete : RiemannianMetricComplete (I := I) g :=
     ⟨(terminalCurvatureNormalizedFlowSeq_complete F hK x hQ).complete_on i s hs⟩
   exact hcomplete.closedEBall_isCompact p R
@@ -243,7 +245,7 @@ theorem terminalHalfScaleVolData_curvature (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hlarge : 1 / 2 < r * Real.sqrt (F.S.scalar 0 (x i))) :
     (PointedFlowData.baseFlowBall (I := I)
@@ -255,15 +257,15 @@ theorem terminalHalfScaleVolData_curvature (hK : KLim kappa F)
   · intro s hs z hz
     change F.M at z
     have hz0 : @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
         (x i) z < ENNReal.ofReal (1 / 2) :=
       (terminalCurvatureNormalizedFlowSeq_edist_zero_le F hK x hQ i hs.2 (x i) z).trans_lt hz
     have hzreal : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.base.metric 0)
+        (((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.metric 0)
         z (x i)).toReal < r * Real.sqrt (F.S.scalar 0 (x i)) := by
       let g : SmoothRiemannianMetric I F.M :=
         scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-          (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+          (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
       change (riemannianEDistOf (I := I) g z (x i)).toReal <
         r * Real.sqrt (F.S.scalar 0 (x i))
       change riemannianEDistOf (I := I) g (x i) z < ENNReal.ofReal (1 / 2) at hz0
@@ -280,7 +282,7 @@ theorem terminalHalfScaleVolData_bound (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hlarge : ∀ i, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i))) :
     IsFlowNoncollapsingScaleBound (I := I) (terminalHalfScaleVolData F hK x hQ) := by
@@ -297,7 +299,7 @@ theorem exists_terminalHalfScaleVolData_bound_tail (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 2)
     (x : ℕ → F.M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hlocal : ∀ i z,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r i →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r i →
         F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop) :
     ∃ N : ℕ, IsFlowNoncollapsingScaleBound (I := I)

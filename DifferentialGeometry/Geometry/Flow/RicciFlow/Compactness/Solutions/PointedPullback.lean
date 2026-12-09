@@ -48,12 +48,12 @@ def pullback (Phi : M ≃ₘ⟮I, J⟯ F.M) : PointedFlowData.{u, uE, uH} (I := 
 
 theorem pullback_rmNormSq (Phi : M ≃ₘ⟮I, J⟯ F.M) (t : ℝ) (x : M) :
     (F.pullback Phi).rmNormSq t x = F.rmNormSq t (Phi x) := by
-  exact riemannNormSq_cross (F.S.base.metric t) Phi x
+  exact riemannNormSq_cross (F.S.metric t) Phi x
 
 theorem pullback_complete (Phi : M ≃ₘ⟮I, J⟯ F.M) (t : ℝ)
     (hF : MetricComplete (F.atTime t)) :
     MetricComplete ((F.pullback Phi).atTime t) := by
-  have hg : RiemannianMetricComplete (F.S.base.metric t) := ⟨hF⟩
-  exact (RiemannianMetricComplete.pullbackCross (F.S.base.metric t) Phi hg).complete
+  have hg : RiemannianMetricComplete (F.S.metric t) := ⟨hF⟩
+  exact (RiemannianMetricComplete.pullbackCross (F.S.metric t) Phi hg).complete
 
 end DifferentialGeometry.CheegerGromovCompactness.PointedFlowData

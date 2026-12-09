@@ -30,30 +30,30 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_pos_lRegularizedSpeedSq_le :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-          IsSolutionOn (I := I) S →
+        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+          IsSolutionOn (I := I) S D →
           ∀ {time : RealTimeInterval.FlowTime D}
             (B : FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc
               ((time : Real) - theta * B.radius ^ 2) (time : Real),
-                RiemannianMetricComplete (I := I) (S.base.metric q)) →
+                RiemannianMetricComplete (I := I) (S.metric q)) →
             ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
               ∀ Z : TangentSpace I B.center,
                 let b := Real.sqrt eps * B.radius
                 ∀ s ∈ Set.Icc (0 : Real) b,
-                  s ∈ lRegularizedDomain S (time : Real) B.center Z →
+                  s ∈ lRegularizedDomain S D (time : Real) B.center Z →
                   (∀ q ∈ Set.Icc (0 : Real) s,
                     riemannianEDistOf (I := I)
-                        (S.base.metric ((time : Real) - q ^ 2)) B.center
-                        (lRegularizedCurve S (time : Real) B.center Z q) <
+                        (S.metric ((time : Real) - q ^ 2)) B.center
+                        (lRegularizedCurve S D (time : Real) B.center Z q) <
                       ENNReal.ofReal (B.radius / 8)) →
                   lRegularizedSpeedSq S (time : Real)
-                      (lRegularizedCurve S (time : Real) B.center Z) s ≤
+                      (lRegularizedCurve S D (time : Real) B.center Z) s ≤
                     (4 / 3 : Real) *
                       (lRegularizedSpeedSq S (time : Real)
-                        (lRegularizedCurve S (time : Real) B.center Z) 0 + 1) := by
+                        (lRegularizedCurve S D (time : Real) B.center Z) 0 + 1) := by
   obtain ⟨theta, A, htheta, hthetaOne, hA, hgrad⟩ :=
     FlowMetricBall.scalar_gradient_estimate (E := E) (I := I) (M := M)
   refine ⟨theta, htheta, hthetaOne, ?_⟩
@@ -104,11 +104,11 @@ theorem exists_pos_lRegularizedSpeedSq_le :
   by_cases hsZero : s = 0
   · subst s
     have hU := lRegularizedSpeedSq_nonneg (I := I) S (time : Real)
-      (lRegularizedCurve S (time : Real) B.center Z) 0
+      (lRegularizedCurve S D (time : Real) B.center Z) 0
     nlinarith
   have hspos : 0 < s := lt_of_le_of_ne hs.1 (Ne.symm hsZero)
-  have halpha : IsLRegularizedCurveOn S (time : Real)
-      (lRegularizedCurve S (time : Real) B.center Z) (Set.Icc (0 : Real) s)
+  have halpha : IsLRegularizedCurveOn S D (time : Real)
+      (lRegularizedCurve S D (time : Real) B.center Z) (Set.Icc (0 : Real) s)
       B.center Z := by
     simpa only [Set.uIcc_of_le hs.1] using
       lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS (time : Real) B.center Z hspos hsdom
@@ -155,18 +155,18 @@ theorem exists_pos_lRegularizedSpeedSq_le :
       simpa only [G, lRegularizedSpeedSq] using
         hgrad hS B hB hreg hcomplete ((time : Real) - q ^ 2)
           (htimeGrad q hqI)
-          (lRegularizedCurve S (time : Real) B.center Z q)
-          (lVelocity (I := I) (lRegularizedCurve S (time : Real) B.center Z) q)
+          (lRegularizedCurve S D (time : Real) B.center Z q)
+          (lVelocity (I := I) (lRegularizedCurve S D (time : Real) B.center Z) q)
           (hpoint q hqS))
     (fun q hq ↦ by
       have hqI := hsub hq
       have hqS : q ∈ Set.Icc (0 : Real) s := by
         simpa only [Set.uIcc_of_le hs.1] using hq
-      have hmem : lRegularizedCurve S (time : Real) B.center Z q ∈
+      have hmem : lRegularizedCurve S D (time : Real) B.center Z q ∈
           B.setAt ((time : Real) - q ^ 2) := by
         change riemannianEDistOf (I := I)
-            (S.base.metric ((time : Real) - q ^ 2)) B.center
-            (lRegularizedCurve S (time : Real) B.center Z q) <
+            (S.metric ((time : Real) - q ^ 2)) B.center
+            (lRegularizedCurve S D (time : Real) B.center Z q) <
           ENNReal.ofReal B.radius
         exact (hpoint q hqS).trans_le
           (ENNReal.ofReal_le_ofReal (by nlinarith [B.radius_pos]))
@@ -262,23 +262,23 @@ theorem exists_pos_lRegularizedSpeedSq_le :
     apply (div_le_iff₀ (by linarith [hexpArg])).2
     nlinarith [hexpArg]
   have hterm : 0 ≤ lRegularizedSpeedSq S (time : Real)
-        (lRegularizedCurve S (time : Real) B.center Z) 0 + d₁ / k :=
+        (lRegularizedCurve S D (time : Real) B.center Z) 0 + d₁ / k :=
     add_nonneg (lRegularizedSpeedSq_nonneg (I := I) S (time : Real)
-      (lRegularizedCurve S (time : Real) B.center Z) 0) (div_nonneg hd₁.le hk.le)
+      (lRegularizedCurve S D (time : Real) B.center Z) 0) (div_nonneg hd₁.le hk.le)
   calc
     lRegularizedSpeedSq S (time : Real)
-        (lRegularizedCurve S (time : Real) B.center Z) s ≤
+        (lRegularizedCurve S D (time : Real) B.center Z) s ≤
       Real.exp (k * |s - 0|) *
         (lRegularizedSpeedSq S (time : Real)
-          (lRegularizedCurve S (time : Real) B.center Z) 0 + d₁ / k) := by
+          (lRegularizedCurve S D (time : Real) B.center Z) 0 + d₁ / k) := by
         simpa only [k, d₁] using hgr
     _ ≤ (4 / 3 : Real) *
         (lRegularizedSpeedSq S (time : Real)
-          (lRegularizedCurve S (time : Real) B.center Z) 0 + d₁ / k) :=
+          (lRegularizedCurve S D (time : Real) B.center Z) 0 + d₁ / k) :=
       mul_le_mul_of_nonneg_right hexp hterm
     _ ≤ (4 / 3 : Real) *
         (lRegularizedSpeedSq S (time : Real)
-          (lRegularizedCurve S (time : Real) B.center Z) 0 + 1) := by
+          (lRegularizedCurve S D (time : Real) B.center Z) 0 + 1) := by
       exact mul_le_mul_of_nonneg_left (add_le_add_right hratio _)
         (by norm_num)
 
@@ -325,22 +325,22 @@ private theorem reach_small {t eps r : Real} (ht : 0 < t) (heps : 0 < eps)
   nlinarith only [htSq, hscalePos]
 
 private theorem edist_move_lt
-    [NeZero (Module.finrank Real E)] {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    [NeZero (Module.finrank Real E)] {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {time : RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     (hreg : Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular)
     (hcompleteT :
-      RiemannianMetricComplete (I := I) (S.base.metric (time : Real)))
+      RiemannianMetricComplete (I := I) (S.metric (time : Real)))
     {eps q : Real} (heps : 0 < eps) (hepsOne : eps < 1)
     (hqSq : q ^ 2 ≤ eps * B.radius ^ 2)
     (hsmall : 2 * (Module.finrank Real E : Real) ^ 2 * eps ≤
       Real.log (4 / 3))
     {x : M}
-    (hx : riemannianEDistOf (I := I) (S.base.metric (time : Real))
+    (hx : riemannianEDistOf (I := I) (S.metric (time : Real))
       B.center x ≤ ENNReal.ofReal (B.radius / 32)) :
     riemannianEDistOf (I := I)
-        (S.base.metric ((time : Real) - q ^ 2)) B.center x <
+        (S.metric ((time : Real) - q ^ 2)) B.center x <
       ENNReal.ofReal (B.radius / 16) := by
   let n : Real := Module.finrank Real E
   let P : Real := Real.exp
@@ -401,12 +401,12 @@ private theorem edist_move_lt
       _ < B.radius / 16 := by nlinarith only [B.radius_pos]
   have hxP :
       ENNReal.ofReal P *
-            riemannianEDistOf (I := I) (S.base.metric (time : Real))
+            riemannianEDistOf (I := I) (S.metric (time : Real))
               B.center x <
           ENNReal.ofReal B.radius := by
     calc
       ENNReal.ofReal P *
-            riemannianEDistOf (I := I) (S.base.metric (time : Real))
+            riemannianEDistOf (I := I) (S.metric (time : Real))
               B.center x ≤
           ENNReal.ofReal P * ENNReal.ofReal (B.radius / 32) :=
         mul_le_mul_of_nonneg_left hx (by exact bot_le)
@@ -420,9 +420,9 @@ private theorem edist_move_lt
     (x := x) (by simpa only [P, n] using hxP)
   calc
     riemannianEDistOf (I := I)
-        (S.base.metric ((time : Real) - q ^ 2)) B.center x ≤
+        (S.metric ((time : Real) - q ^ 2)) B.center x ≤
         ENNReal.ofReal P *
-          riemannianEDistOf (I := I) (S.base.metric (time : Real))
+          riemannianEDistOf (I := I) (S.metric (time : Real))
             B.center x := hdist
     _ ≤ ENNReal.ofReal P * ENNReal.ofReal (B.radius / 32) :=
       mul_le_mul_of_nonneg_left hx (by exact bot_le)
@@ -437,29 +437,29 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_pos_lRegularizedCurve_mem_ball :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-          IsSolutionOn (I := I) S →
+        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+          IsSolutionOn (I := I) S D →
           ∀ {time : RealTimeInterval.FlowTime D}
             (B : FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc
               ((time : Real) - theta * B.radius ^ 2) (time : Real),
-                RiemannianMetricComplete (I := I) (S.base.metric q)) →
+                RiemannianMetricComplete (I := I) (S.metric q)) →
             ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
               ∀ Z : TangentSpace I B.center,
-                Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+                Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                   1 / (128 * Real.sqrt eps) →
                 let b := Real.sqrt eps * B.radius
                 ∀ s ∈ Set.Icc (0 : Real) b,
-                  s ∈ lRegularizedDomain S (time : Real) B.center Z ∧
+                  s ∈ lRegularizedDomain S D (time : Real) B.center Z ∧
                     riemannianEDistOf (I := I)
-                        (S.base.metric (time : Real)) B.center
-                        (lRegularizedCurve S (time : Real) B.center Z s) <
+                        (S.metric (time : Real)) B.center
+                        (lRegularizedCurve S D (time : Real) B.center Z s) <
                       ENNReal.ofReal (B.radius / 32) ∧
                     riemannianEDistOf (I := I)
-                        (S.base.metric ((time : Real) - s ^ 2)) B.center
-                        (lRegularizedCurve S (time : Real) B.center Z s) <
+                        (S.metric ((time : Real) - s ^ 2)) B.center
+                        (lRegularizedCurve S D (time : Real) B.center Z s) <
                       ENNReal.ofReal (B.radius / 16) := by
   by_cases hdim : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
@@ -485,7 +485,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hslab : Icc ((time : ℝ) - b ^ 2) (time : ℝ) ⊆ D.regular := by
       intro q hq
       exact hreg ⟨(sub_lt_sub_left hbSqLt (time : ℝ)).trans_le hq.1, hq.2⟩
-    let alpha := lRegularizedCurve S (time : ℝ) B.center Z
+    let alpha := lRegularizedCurve S D (time : ℝ) B.center Z
     have hv (x : M) (v : TangentSpace I x) : v = 0 := by
       apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
       exact Subsingleton.elim _ _
@@ -494,10 +494,10 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
       rw [hv (alpha s) (lVelocity (I := I) alpha s)]
       exact @InnerProductSpace.Core.inner_zero_left Real (TangentSpace I (alpha s))
         _ _ _ (@instCoreOfCore Real (TangentSpace I (alpha s)) _ _ _
-          ((S.base.metric ((time : ℝ) - s ^ 2)).toRiemannianMetric.toCore
+          ((S.metric ((time : ℝ) - s ^ 2)).toRiemannianMetric.toCore
             (alpha s))) 0
     have hconstant (s : ℝ) (hs : 0 ≤ s)
-        (hdom : s ∈ lRegularizedDomain S (time : ℝ) B.center Z) : alpha s = B.center := by
+        (hdom : s ∈ lRegularizedDomain S D (time : ℝ) B.center Z) : alpha s = B.center := by
       have hc := (lRegularizedCurve_c1On S hS (time : ℝ) B.center Z hdom).continuousOn
       have heq := isPreconnected_Icc.constant hc
         (right_mem_Icc.mpr hs) (left_mem_Icc.mpr hs)
@@ -510,10 +510,10 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hsdom := lRegularizedDomain_segment S (time : ℝ) B.center Z hbdom hs.1 hs.2
     have heq := hconstant s hs.1 hsdom
     refine ⟨hsdom, ?_, ?_⟩
-    · change riemannianEDistOf (S.base.metric (time : ℝ)) B.center (alpha s) < _
+    · change riemannianEDistOf (S.metric (time : ℝ)) B.center (alpha s) < _
       rw [heq, riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (div_pos B.radius_pos (by norm_num))
-    · change riemannianEDistOf (S.base.metric ((time : ℝ) - s ^ 2)) B.center (alpha s) < _
+    · change riemannianEDistOf (S.metric ((time : ℝ) - s ^ 2)) B.center (alpha s) < _
       rw [heq, riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr (div_pos B.radius_pos (by norm_num))
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
@@ -574,12 +574,12 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     apply hreg
     exact ⟨(sub_lt_sub_left hbSqLt (time : Real)).trans_le hq.1, hq.2⟩
   have hcompleteT :
-      RiemannianMetricComplete (I := I) (S.base.metric (time : Real)) :=
+      RiemannianMetricComplete (I := I) (S.metric (time : Real)) :=
     hcomplete (time : Real)
       ⟨sub_le_self _ (mul_nonneg htheta.le (sq_nonneg B.radius)), le_rfl⟩
-  let alpha : Real → M := lRegularizedCurve S (time : Real) B.center Z
+  let alpha : Real → M := lRegularizedCurve S D (time : Real) B.center Z
   let K : Set M := {y | riemannianEDistOf (I := I)
-    (S.base.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
+    (S.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
   have hKcompact : IsCompact K := by
     simpa only [K] using
       RiemannianMetricComplete.closedEBall_isCompact
@@ -611,7 +611,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     exact ⟨sub_le_sub_left hqSq _, sub_le_self _ (sq_nonneg q)⟩
   have hKmove : ∀ q ∈ Set.Icc (0 : Real) b, alpha q ∈ K →
       riemannianEDistOf (I := I)
-          (S.base.metric ((time : Real) - q ^ 2)) B.center (alpha q) <
+          (S.metric ((time : Real) - q ^ 2)) B.center (alpha q) <
         ENNReal.ofReal (B.radius / 16) := by
     intro q hq hqK
     have hqSq : q ^ 2 ≤ eps * B.radius ^ 2 := by
@@ -622,21 +622,21 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
       heps hepsOne hqSq harg
     simpa only [K, Set.mem_ofPred_eq] using hqK
   have hU0 : lRegularizedSpeedSq S (time : Real) alpha 0 =
-      4 * (S.base.metric (time : Real)).inner B.center Z Z := by
+      4 * (S.metric (time : Real)).inner B.center Z Z := by
     dsimp only [lRegularizedSpeedSq, alpha]
     norm_num only [zero_pow, sub_zero]
     rw [lRegularizedCurve_zero, lRegularizedCurve_velocity_zero S hS (time : Real) B.center Z hTreg]
     calc
-      (S.base.metric (time : Real)).inner B.center ((2 : Real) • Z)
+      (S.metric (time : Real)).inner B.center ((2 : Real) • Z)
           ((2 : Real) • Z) =
         (2 : Real) * 2 *
-          (S.base.metric (time : Real)).inner B.center Z Z :=
-            metric_smul2 (I := I) (S.base.metric (time : Real)) (2 : Real) Z
-      _ = 4 * (S.base.metric (time : Real)).inner B.center Z Z := by ring
-  have hZsq : (S.base.metric (time : Real)).inner B.center Z Z ≤
+          (S.metric (time : Real)).inner B.center Z Z :=
+            metric_smul2 (I := I) (S.metric (time : Real)) (2 : Real) Z
+      _ = 4 * (S.metric (time : Real)).inner B.center Z Z := by ring
+  have hZsq : (S.metric (time : Real)).inner B.center Z Z ≤
       (1 / (128 * Real.sqrt eps)) ^ 2 := by
-    have hZ0 : 0 ≤ (S.base.metric (time : Real)).inner B.center Z Z :=
-      metric_inner_self_nonneg (S.base.metric (time : Real)) B.center Z
+    have hZ0 : 0 ≤ (S.metric (time : Real)).inner B.center Z Z :=
+      metric_inner_self_nonneg (S.metric (time : Real)) B.center Z
     have hZrhs : 0 ≤ 1 / (128 * Real.sqrt eps) :=
       (one_div_pos.mpr (mul_pos (by norm_num) hsqrteps)).le
     rw [← Real.sq_sqrt hZ0]
@@ -644,7 +644,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
   have hU0le : lRegularizedSpeedSq S (time : Real) alpha 0 ≤ 1 / (4096 * eps) := by
     rw [hU0]
     calc
-      4 * (S.base.metric (time : Real)).inner B.center Z Z ≤
+      4 * (S.metric (time : Real)).inner B.center Z Z ≤
           4 * (1 / (128 * Real.sqrt eps)) ^ 2 :=
         mul_le_mul_of_nonneg_left hZsq (by norm_num)
       _ = 1 / (4096 * eps) := by
@@ -654,13 +654,13 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
   have hone : (1 : Real) ≤ 1 / (8192 * eps) :=
     one_le_scaled heps hepsTiny
   have hspeedBound : ∀ q ∈ Set.Icc (0 : Real) b,
-      q ∈ lRegularizedDomain S (time : Real) B.center Z →
+      q ∈ lRegularizedDomain S D (time : Real) B.center Z →
       (∀ u ∈ Set.Icc (0 : Real) q, alpha u ∈ K) →
       lRegularizedSpeedSq S (time : Real) alpha q ≤ 1 / (2048 * eps) := by
     intro q hq hqDom hqK
     have hmove : ∀ u ∈ Set.Icc (0 : Real) q,
         riemannianEDistOf (I := I)
-            (S.base.metric ((time : Real) - u ^ 2)) B.center (alpha u) <
+            (S.metric ((time : Real) - u ^ 2)) B.center (alpha u) <
           ENNReal.ofReal (B.radius / 16) := by
       intro u hu
       exact hKmove u ⟨hu.1, hu.2.trans hq.2⟩ (hqK u hu)
@@ -669,24 +669,24 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
         (hmove u hu).trans_le (ENNReal.ofReal_le_ofReal (by linarith only [B.radius_pos])))
     exact hqSpeed.trans (speed_absorb heps hU0le hone)
   have hcompare : ∀ q ∈ Set.Icc (0 : Real) b, ∀ y : M,
-      riemannianEDistOf (S.base.metric (time : Real)) B.center y ≤
+      riemannianEDistOf (S.metric (time : Real)) B.center y ≤
         ENNReal.ofReal (B.radius / 32) → ∀ v : TangentSpace I y,
-      (S.base.metric (time : Real)).inner y v v ≤
-        (4 / 3 : Real) * (S.base.metric ((time : Real) - q ^ 2)).inner y v v := by
+      (S.metric (time : Real)).inner y v v ≤
+        (4 / 3 : Real) * (S.metric ((time : Real) - q ^ 2)).inner y v v := by
     intro q hq y hy v
     have hpair := hmetric hS B hB (fun t ht => hreg ⟨ht.1, ht.2.le⟩)
       hcompleteT eps heps hepsM' ((time : Real) - q ^ 2) (htime q hq) y hy v
-    have hn := metric_inner_self_nonneg (S.base.metric ((time : Real) - q ^ 2)) y v
+    have hn := metric_inner_self_nonneg (S.metric ((time : Real) - q ^ 2)) y v
     calc
-      (S.base.metric (time : Real)).inner y v v =
+      (S.metric (time : Real)).inner y v v =
           Q * (Real.exp (-(2 * n ^ 2 * eps)) *
-            (S.base.metric (time : Real)).inner y v v) := by
+            (S.metric (time : Real)).inner y v v) := by
               rw [← mul_assoc]
               dsimp only [Q]
               rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
-      _ ≤ Q * (S.base.metric ((time : Real) - q ^ 2)).inner y v v :=
+      _ ≤ Q * (S.metric ((time : Real) - q ^ 2)).inner y v v :=
         mul_le_mul_of_nonneg_left hpair.1 hQpos.le
-      _ ≤ (4 / 3 : Real) * (S.base.metric ((time : Real) - q ^ 2)).inner y v v :=
+      _ ≤ (4 / 3 : Real) * (S.metric ((time : Real) - q ^ 2)).inner y v v :=
         mul_le_mul_of_nonneg_right hQle hn
   have hreach : b * Real.sqrt ((4 / 3 : Real) * (1 / (2048 * eps))) < B.radius / 32 := by
     have hraw := reach_small hbpos heps hbSq.le B.radius_pos
@@ -698,7 +698,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     exact heq ▸ hraw
   obtain ⟨hbdom, hrange⟩ :=
     mem_lRegularizedDomain_and_edist_lt_of_prefix_speed_le S hS (time : Real)
-      B.center Z (S.base.metric (time : Real)) b (B.radius / 32) (4 / 3)
+      B.center Z (S.metric (time : Real)) b (B.radius / 32) (4 / 3)
       (1 / (2048 * eps)) hbpos.le (div_pos B.radius_pos (by norm_num))
       (by norm_num) hslab hKcompact
       hcompare hspeedBound hreach
@@ -711,20 +711,20 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_pos_lExp_mem_ball :
     ∃ theta : Real, 0 < theta ∧ theta < 1 ∧
       ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-          IsSolutionOn (I := I) S →
+        ∀ {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)},
+          IsSolutionOn (I := I) S D →
           ∀ {time : RealTimeInterval.FlowTime D}
             (B : FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             (∀ q ∈ Set.Icc
               ((time : Real) - theta * B.radius ^ 2) (time : Real),
-                RiemannianMetricComplete (I := I) (S.base.metric q)) →
+                RiemannianMetricComplete (I := I) (S.metric q)) →
             ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
               ∀ Z : TangentSpace I B.center,
-                Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+                Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
                   1 / (128 * Real.sqrt eps) →
-                lExp S (time : Real) B.center Z (eps * B.radius ^ 2) ∈
+                lExp S D (time : Real) B.center Z (eps * B.radius ^ 2) ∈
                   B.set := by
   obtain ⟨theta, htheta, hthetaOne, hrange⟩ :=
     exists_pos_lRegularizedCurve_mem_ball (E := E) (I := I) (M := M)
@@ -741,8 +741,8 @@ theorem exists_pos_lExp_mem_ball :
       abs_of_pos B.radius_pos]
   have hrangeB := hrange' hS B hBrho hB hreg hcomplete eps heps heps₀ Z hZ b
     ⟨hbpos.le, le_rfl⟩
-  change riemannianEDistOf (I := I) (S.base.metric (time : Real)) B.center
-      (lExp S (time : Real) B.center Z (eps * B.radius ^ 2)) <
+  change riemannianEDistOf (I := I) (S.metric (time : Real)) B.center
+      (lExp S D (time : Real) B.center Z (eps * B.radius ^ 2)) <
         ENNReal.ofReal B.radius
   rw [lExp, hb]
   exact hrangeB.2.1.trans

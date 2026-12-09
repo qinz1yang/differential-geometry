@@ -65,11 +65,11 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 private theorem closedSolution_lagrangian_ae_eq_of_projection
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T u d : ℝ} (hcs : c ≤ s) (hu : 0 ≤ u) (hTu : T - u ^ 2 = s)
+    {T u d : ℝ} (hu : 0 ≤ u) (hTu : T - u ^ 2 = s)
     (η : ℝ → W) (γ : ℝ → P.Carrier)
     (hdiff : ∀ᵐ r ∂volume.restrict (Icc u d), MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel η r)
     (hproj : EqOn (fun r => (η r).val.val) γ (Icc u d)) :
-    lRegularizedLagrangian (L.closedSolution W hcs) T η =ᵐ[volume.restrict (Icc u d)]
+    lRegularizedLagrangian (L.closedSolution W) T η =ᵐ[volume.restrict (Icc u d)]
       lRegularizedLagrangian G.flow T γ := by
   rw [← restrict_Ioo_eq_restrict_Icc] at hdiff ⊢
   filter_upwards [hdiff, ae_restrict_mem measurableSet_Ioo] with r hdr hr
@@ -79,11 +79,11 @@ private theorem closedSolution_lagrangian_ae_eq_of_projection
   let hp := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
     (isLocalDiffeomorph_subtype_val (I := ThreeModel) W)
-  have hm : (L.closedSolution W hcs).base.metric (T - r ^ 2) =
-      (G.flow.localPullback p hp).base.metric (T - r ^ 2) := by
-    change (L.closedSolution W hcs).base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) p hp
-    rw [L.closedSolution_before W hcs htr,
+  have hm : (L.closedSolution W).metric (T - r ^ 2) =
+      (G.flow.localPullback p hp).metric (T - r ^ 2) := by
+    change (L.closedSolution W).metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) p hp
+    rw [L.closedSolution_before W htr,
       ← localPullMetric_subtype_val, ← localPullMetric_subtype_val, localPullMetric_comp]
     rfl
   have heq : p ∘ η =ᶠ[𝓝 r] γ := by
@@ -94,7 +94,7 @@ private theorem closedSolution_lagrangian_ae_eq_of_projection
       (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
   calc
     _ = lRegularizedLagrangian (G.flow.localPullback p hp) T η r := by
-      unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
+      unfold lRegularizedLagrangian SolutionFamily.scalar
       rw [hm]
     _ = lRegularizedLagrangian G.flow T (p ∘ η) r :=
       lRegularizedLagrangian_localPullback G.flow p hp T hdr
@@ -134,7 +134,7 @@ private theorem TerminalLimitMetric.exists_contMDiffOn_one_terminal_collar_of_ac
   obtain ⟨d, hd, hds, η, hη, hproj, had, hS, hclock, _, hact, _, hηint⟩ :=
     L.exists_absolutelyContinuous_closedSolution_collar hu huv hTu ha hα hterminal
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hds.le
+  let S := L.closedSolution W
   let : SigmaCompactSpace G.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -161,7 +161,7 @@ private theorem TerminalLimitMetric.exists_contMDiffOn_one_terminal_collar_of_ac
       have hc := lRegularizedLagrangian_continuousOn_carrier S hS δ hδ
       exact (hc.comp (f := fun r : ℝ => (T, r))
         (continuous_const.prodMk continuous_id).continuousOn hclock).intervalIntegrable_of_Icc hd.1.le
-    have hlag := closedSolution_lagrangian_ae_eq_of_projection L W (d := d) hds.le hu hTu δ β
+    have hlag := closedSolution_lagrangian_ae_eq_of_projection L W (d := d) hu hTu δ β
       (Filter.Eventually.of_forall fun r => hδ.mdifferentiable one_ne_zero r)
       (fun _ _ => rfl)
     have hlag' : lRegularizedLagrangian S T δ =ᵐ[volume.restrict (Ι u d)]

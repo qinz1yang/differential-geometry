@@ -77,7 +77,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [CompactSpace M] {D : RealTimeInterval}
 
 theorem exists_contMDiff_lCost_minimizer
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T τ : ℝ) (hτ : 0 < τ) (hreg : Icc (T - τ) T ⊆ D.regular)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) I 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ (Real.sqrt τ) = y) :
@@ -117,26 +117,26 @@ theorem exists_contMDiff_lCost_minimizer
   obtain ⟨_,_,hroot⟩ := (mem_lExpPosDom S T x Z τ).mp hdom
   obtain ⟨ρ,hρ,hρid,_,hρrange⟩ := exists_lRegularizedDomain_smoothClamp S T x Z
     (Real.sqrt_pos.mpr hτ) hroot
-  let α : ℝ → M := fun s => lRegularizedCurve S T x Z (ρ s)
+  let α : ℝ → M := fun s => lRegularizedCurve S D T x Z (ρ s)
   have hα : ContMDiff 𝓘(ℝ, ℝ) I ∞ α := by
     rw [← contMDiffOn_univ]
     exact (lRegularizedCurve_smoothOn S hS T x).comp
       (contMDiff_const.prodMk hρ.contMDiff).contMDiffOn (fun s _ => hρrange s)
-  have hαeq : EqOn α (lRegularizedCurve S T x Z) (Icc (0:ℝ) (Real.sqrt τ)) := by
+  have hαeq : EqOn α (lRegularizedCurve S D T x Z) (Icc (0:ℝ) (Real.sqrt τ)) := by
     intro s hs
-    exact congrArg (lRegularizedCurve S T x Z) (hρid hs)
+    exact congrArg (lRegularizedCurve S D T x Z) (hρid hs)
   have hα0 : α 0 = x := (hαeq ⟨le_rfl,Real.sqrt_nonneg τ⟩).trans (lRegularizedCurve_zero S T x Z)
   have hα1 : α (Real.sqrt τ) = y := (hαeq ⟨Real.sqrt_nonneg τ,le_rfl⟩).trans hend
   refine ⟨α,hα,hα0,hα1,?_⟩
   rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T α τ hτ.le]
   have heq : lRegularizedAction S T α 0 (Real.sqrt τ) =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt τ) := by
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt τ) := by
     apply lRegularizedAction_congr
     intro s hs
     have hs' : s ∈ Ioo (0:ℝ) (Real.sqrt τ) := by
       simpa only [uIoo_of_le (Real.sqrt_nonneg τ)] using hs
     exact hαeq ⟨hs'.1.le,hs'.2.le⟩
-  rw [heq,← lLength_squareRootReparametrization_eq_lRegularizedAction S T (lRegularizedCurve S T x Z) τ hτ.le]
+  rw [heq,← lLength_squareRootReparametrization_eq_lRegularizedAction S T (lRegularizedCurve S D T x Z) τ hτ.le]
   exact hcost.trans (congrArg (fun z => lCost S T x z τ) hend)
 
 end DifferentialGeometry.RicciFlow.Perelman
@@ -158,9 +158,9 @@ open DifferentialGeometry.RicciFlow.Perelman
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ M]
 
-theorem reducedAction_eq_lLength {D : RealTimeInterval}
-    (S : SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) D) (T τ : ℝ) (γ : ℝ → M) :
-    reducedAction S.base.metric T τ γ = lLength S T γ 0 τ := by
+theorem reducedAction_eq_lLength
+    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (γ : ℝ → M) :
+    reducedAction S.metric T τ γ = lLength S T γ 0 τ := by
   unfold reducedAction lLength lDensity lSpeedSq lVelocity
   congr 1
   funext s
@@ -171,9 +171,9 @@ theorem reducedAction_eq_lLength {D : RealTimeInterval}
 def isRegularizedAdmissible (γ : ℝ → M) : Prop :=
   ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 1 α ∧ squareRootReparametrization α = γ
 
-theorem reducedLength_eq_lCost {D : RealTimeInterval}
-    (S : SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) D) (T τ : ℝ) (x y : M) :
-    reducedLength S.base.metric T isRegularizedAdmissible x τ y = lCost S T x y τ := by
+theorem reducedLength_eq_lCost
+    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (T τ : ℝ) (x y : M) :
+    reducedLength S.metric T isRegularizedAdmissible x τ y = lCost S T x y τ := by
   unfold reducedLength lCost
   apply congrArg sInf
   ext r
@@ -190,14 +190,14 @@ theorem reducedLength_eq_lCost {D : RealTimeInterval}
 variable [T2Space M] [CompactSpace M]
 
 theorem exists_reducedAction_minimizer_of_regular_interval {D : RealTimeInterval}
-    (S : SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M)) (hS : IsSolutionOn S D)
     (T τ : ℝ) (hτ : 0 < τ) (hreg : Icc (T - τ) T ⊆ D.regular)
     (x y : M) (α₀ : ℝ → M) (hα₀ : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) 1 α₀)
     (h₀ : α₀ 0 = x) (h₁ : α₀ (Real.sqrt τ) = y) :
     ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ α ∧ α 0 = x ∧ α (Real.sqrt τ) = y ∧
       isRegularizedAdmissible (squareRootReparametrization α) ∧
-      reducedAction S.base.metric T τ (squareRootReparametrization α) =
-        reducedLength S.base.metric T isRegularizedAdmissible x τ y := by
+      reducedAction S.metric T τ (squareRootReparametrization α) =
+        reducedLength S.metric T isRegularizedAdmissible x τ y := by
   obtain ⟨α,hα,h0,h1,hmin⟩ := exists_contMDiff_lCost_minimizer S hS T τ hτ hreg x y α₀ hα₀ h₀ h₁
   refine ⟨α,hα,h0,h1,⟨α,hα.of_le (by simp),rfl⟩,?_⟩
   rw [reducedAction_eq_lLength,reducedLength_eq_lCost]

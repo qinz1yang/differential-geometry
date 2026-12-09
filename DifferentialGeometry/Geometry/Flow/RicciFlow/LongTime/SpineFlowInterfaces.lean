@@ -106,36 +106,35 @@ theorem exists_local_flow_at_cone_points
         (∀ n, C₂.domain n = CanonicalMetricCompactness.canonicalSourceData F₂ n) →
       ∀ (V : TopologicalSpace.Opens P₂.M) (hp : P₂.basepoint ∈ V) [PathConnectedSpace V],
         (∀ n, (V : Set P₂.M) ⊆ (F₂.partialDiffeomorph n).source) →
-      ∀ {D : RealTimeInterval} (S : ℕ → SolutionOn (I := ThreeModel) (M := V) D),
-        (∀ n, IsSolutionOn (S n)) →
+      ∀ {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := ThreeModel) (M := V)),
+        (∀ n, IsSolutionOn (S n) D) →
       ∀ {a b : ℝ} (hab : a < b), Icc a b ⊆ D.carrier → Ico a b ⊆ D.regular →
         (∀ n (z : V) (v w : TangentSpace ThreeModel z),
-          ((S n).base.metric b).inner z v w =
+          ((S n).metric b).inner z v w =
             (X₂.obj (f₂ n)).metric.inner (F₂.partialDiffeomorph n z)
               (mfderiv ThreeModel ThreeModel (F₂.partialDiffeomorph n) z v)
               (mfderiv ThreeModel ThreeModel (F₂.partialDiffeomorph n) z w)) →
         (∀ K : Set V, IsCompact K → ∀ m : ℕ,
           ∃ Bd : ℝ, 0 ≤ Bd ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ z ∈ K,
-            curvDerivNorm m ((S n).base.metric t) z ≤ Bd) →
+            curvDerivNorm m ((S n).metric t) z ≤ Bd) →
       ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ Qs : ℕ → ℝ, (∀ n, 0 < Qs n) → Tendsto Qs atTop atTop →
         (∀ t ∈ Icc a b, ∀ᶠ n in atTop, ∀ z : V,
-          curvatureOperatorLowerBoundAt ((S n).base.metric t) z
-            (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-            (DifferentialGeometry.Analysis.rescalePinchingFunction (Qs n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+          curvatureOperatorLowerBoundAt ((S n).metric t) z
+            (metricAlgebraicCurvatureTensorAt ((S n).metric t) z)
+            (DifferentialGeometry.Analysis.rescalePinchingFunction (Qs n) Phi (metricScalarAt ((S n).metric t) z))) →
       let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) V
         ⟨⟨P₂.basepoint, hp⟩⟩
       let A := fun n => inc.trans (F₂.partialDiffeomorph n)
       let comparison := fun n => (A n).trans (B (f₂ n)).symm
       ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric ThreeModel V,
         g b = P₂.metric.restrictOpen V ∧
-        IsSolutionOn ({ base.metric := g } : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := g } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
         (∀ t ∈ Icc a b, ∀ y : V, metricAlgebraicCurvatureTensorAt (g t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) ∧
         (∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
           ∃ n0 : ℕ, ∀ n ≥ n0, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K m ((S (rho n)).base.metric t) (g t)
+            metricDerivNormSupOn K m ((S (rho n)).metric t) (g t)
               (P₂.metric.restrictOpen V) < epsilon) ∧
         ∃ r : ℝ, 0 < r ∧ IsCompact (riemannianClosedBallOf (g b) ⟨P₂.basepoint, hp⟩ r) ∧
           (∀ n, comparison n ⟨P₂.basepoint, hp⟩ = x (f₂ n)) ∧

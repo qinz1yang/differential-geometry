@@ -240,7 +240,7 @@ private theorem exists_end_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T
       Ioo (w - η) (w + η) ⊆ Ioo Wv.a Wv.b ∧
       (∀ r ∈ Ioo (w - η) (w + η), T - r ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first)) ∧
       ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ Ioo (w - η) (w + η)) ∧
-      (∀ Z ∈ V, IsLRegularizedGeodesicOn Wv.S T (fun s => β (Z, s)) (Ioo (w - η) (w + η))) ∧
+      (∀ Z ∈ V, IsLRegularizedGeodesicOn Wv.S Wv.D T (fun s => β (Z, s)) (Ioo (w - η) (w + η))) ∧
       ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T w p),
         ∀ Z (hZ : Z ∈ V), ∀ r ∈ Ioc (w - η) w,
           H.historyLCurve hle T w p ⟨Z, hVdom Z hZ⟩ ⟨first, le_rfl, hle⟩ r =
@@ -285,9 +285,9 @@ private theorem exists_end_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T
 
 theorem paramDensity_eq_lJacobianDensity_sq {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (T : ℝ)
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (T : ℝ)
     (β : ThreeSpace × ℝ → X) (z : ThreeSpace) {s : ℝ} (hs : 0 ≤ s) :
-    DifferentialGeometry.Integral.Measure.paramDensity (S.base.metric (T - s ^ 2))
+    DifferentialGeometry.Integral.Measure.paramDensity (S.metric (T - s ^ 2))
         (fun Z => β (Z, s)) z =
       lJacobianDensity S T (fun q => β (z, Real.sqrt q))
         (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => β (Z, Real.sqrt q)) z
@@ -361,7 +361,7 @@ theorem continuousWithinAt_historyReducedJacobianAlong {B₀ : ℝ}
         ((hV.prod isOpen_Ioo).mem_nhds ⟨hZ₀V, hwI⟩)).comp (show ThreeSpace from Z₀.1)
         (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt (by simp)
     have h2 := DifferentialGeometry.Integral.Measure.paramDensity_comp_of_inner_eq
-      (Wv.S.base.metric (T - w ^ 2)) (H.stageMetric first (T - w ^ 2))
+      (Wv.S.metric (T - w ^ 2)) (H.stageMetric first (T - w ^ 2))
       (f := Wv.f ⟨first, hk⟩) (Ψ := fun Z => β (Z, w)) (w := Z₀.1)
       (((Wv.localDiffeomorph _) _).mdifferentiableAt (by simp)) hΨ (fun a b => by
         rw [Wv.metric ⟨first, hk⟩ w (hpiece w hwI), localPullMetric_inner])

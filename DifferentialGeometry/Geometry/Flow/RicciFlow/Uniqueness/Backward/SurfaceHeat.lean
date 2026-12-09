@@ -26,7 +26,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {V u : ℝ → M → ℝ}
     (hu : IsHeatPotOn D (flowG S) V u)
     {a b : ℝ} (hab : a < b) (hcar : Icc a b ⊆ D.carrier)
@@ -34,9 +34,9 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
     (hV : ContinuousOn (fun p : ℝ × M => V p.1 p.2) (Icc a b ×ˢ univ))
     (hVsmooth : ∀ t ∈ Ioo a b, ContMDiff I 𝓘(ℝ, ℝ) ∞ (V t))
     (hterminal : ∀ x, u b x = 0) : ∀ t ∈ Icc a b, ∀ x, u t x = 0 := by
-  let μ := fun t => riemannianVolumeMeasure I M (S.family.metric t)
+  let μ := fun t => riemannianVolumeMeasure I M (S.metric t)
   let energy := fun t => ∫ x, (u t x) ^ 2 ∂μ t
-  let dirichlet := fun t => ∫ x, normGradSqFun (S.family.metric t) (u t) x ∂μ t
+  let dirichlet := fun t => ∫ x, normGradSqFun (S.metric t) (u t) x ∂μ t
   have hEcont : ContinuousOn energy (Icc a b) :=
     (hu.continuousOn_integral_sq hS.smoothMetric).mono hcar
   have hDcont : ContinuousOn dirichlet (Ioo a b) :=
@@ -55,7 +55,7 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
     (hKr ⟨(t,x),⟨ht,mem_univ x⟩,rfl⟩).trans (le_max_left _ _)
   have hEnonneg (t : ℝ) : 0 ≤ energy t := integral_nonneg fun _ => sq_nonneg _
   have hDnonneg (t : ℝ) : 0 ≤ dirichlet t := integral_nonneg fun x =>
-    DifferentialGeometry.metric_inner_self_nonneg (S.family.metric t) x _
+    DifferentialGeometry.metric_inner_self_nonneg (S.metric t) x _
   have hEd (t : ℝ) (ht : t ∈ Ioo a b) :=
     S.hasDerivAt_integral_sq_of_heat_potential hS hu (hreg ht) (hVsmooth t ht).continuous
   have hDd (t : ℝ) (ht : t ∈ Ioo a b) :=
@@ -65,7 +65,7 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
       (deriv dirichlet t * energy t - dirichlet t * deriv energy t) / (energy t)^2 ≤
         K * (dirichlet t / energy t) + A^2/2 ∧
       -(2 * (dirichlet t / energy t) + (2*A+K)) * energy t ≤ deriv energy t := by
-    let g := S.family.metric t
+    let g := S.metric t
     let : IsFiniteMeasure (μ t) := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
     have huSmooth := hu.sliceSmooth t (D.regular_subset (hreg ht))
     let lap := laplacian (leviCivitaConnection g) g (u t)
@@ -97,8 +97,8 @@ theorem heat_potential_eq_zero_of_terminal_eq_zero_on_surface
       (fun t ht hp => (hbounds t ht hp).1) (fun t ht hp => (hbounds t ht hp).2)
     simp only [energy,hterminal,zero_pow (by decide : 2 ≠ 0),integral_zero]
   intro t ht x
-  let : IsFiniteMeasure (μ t) := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (S.family.metric t)
-  let : (μ t).IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.family.metric t)
+  let : IsFiniteMeasure (μ t) := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (S.metric t)
+  let : (μ t).IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (S.metric t)
   have huc := (hu.sliceSmooth t (hcar ht)).continuous
   have hint : Integrable (fun x => (u t x)^2) (μ t) :=
     (huc.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

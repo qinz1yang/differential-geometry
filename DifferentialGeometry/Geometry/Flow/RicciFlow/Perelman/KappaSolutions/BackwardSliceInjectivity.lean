@@ -122,11 +122,11 @@ theorem exists_backwardSliceSequence_injRadius_bound
     have hcone : metricAlgebraicCurvatureTensorAt (I := I) Y.metric y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := Y.M) := by
       change metricAlgebraicCurvatureTensorAt
-        (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) y ∈ _
+        (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) y ∈ _
       rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
       apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau i)).le
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) (F.S.base.metric (-tau i)) y).mpr
+        (I := I) (F.S.metric (-tau i)) y).mpr
       intro n c a b
       simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator (-tau i) (neg_nonpos.mpr (htau i).le) y n c a b

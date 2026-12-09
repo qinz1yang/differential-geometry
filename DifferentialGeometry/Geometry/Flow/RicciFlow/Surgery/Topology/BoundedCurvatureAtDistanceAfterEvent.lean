@@ -63,21 +63,21 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       Rrad ≤ p₀.modelRadius → 2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ζ₀ →
       ∀ (j : Fin H.eventCount) {s : ℝ}
         (Gk : (H.stage j.succ).IncomingSlab (H.time j.succ) s),
-        Gk.flow.base.metric (H.time j.succ) = H.initialMetric j.succ →
+        Gk.flow.metric (H.time j.succ) = H.initialMetric j.succ →
       ∀ {t : ℝ} (_ : H.time j.succ < t) (_ : t < s)
         (y : (H.stage j.succ).Carrier) (q ρ : ℝ),
       0 < q → q ≤ Cq * Gk.flow.scalar t y → Λ ≤ Gk.flow.scalar t y →
       Λ ≤ Gk.flow.scalar t y * H.time j.succ →
       (∀ x, |Gk.flow.scalar t x - Gk.flow.scalar (H.time j.succ) x| ≤ Gk.flow.scalar t y / 4) →
       (∀ x (v : TangentSpace ThreeModel x),
-        (Gk.flow.base.metric (H.time j.succ)).inner x v v ≤
-          Real.exp 1 * (Gk.flow.base.metric t).inner x v v) →
+        (Gk.flow.metric (H.time j.succ)).inner x v v ≤
+          Real.exp 1 * (Gk.flow.metric t).inner x v v) →
       H.EventSlabsSpatiallyCanonical ε C1 C2 q j.succ →
       H.EventSlabsDerivative Ctime q j.succ → H.EventSlabsGradient Cgrad q j.succ →
       H.EventSlabsPinched phi → H.NoncollapsedBefore κ ρ (H.time j.succ) →
       Λ ≤ ρ * Real.sqrt (Gk.flow.scalar t y) →
       ¬ H.CapWindowPoint records j.succ y (H.time j.succ) Dcap θ →
-      ∀ z ∈ riemannianBallOf (Gk.flow.base.metric t) y (A / Real.sqrt (Gk.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (Gk.flow.metric t) y (A / Real.sqrt (Gk.flow.scalar t y)),
         Gk.flow.scalar t z ≤ Q * Gk.flow.scalar t y := by
   obtain ⟨QB, ΛB, DB, RB, ζB, hQB, hΛB, hDB, hDRB, hζB, hB⟩ :=
     RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_event.{u} hεle κ
@@ -103,7 +103,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   have hsR := Real.sqrt_pos.mpr hR0
   have hRa (x : (H.stage j.succ).Carrier) :
       Gk.flow.scalar (H.time j.succ) x = metricScalarAt (H.initialMetric j.succ) x := by
-    change metricScalarAt (Gk.flow.base.metric (H.time j.succ)) x = _
+    change metricScalarAt (Gk.flow.metric (H.time j.succ)) x = _
     rw [hGk]
   have hRay := hclose y
   rw [hRa y, abs_le] at hRay
@@ -157,13 +157,13 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   set G := (H.toHistory.event j).incoming with hG
   have hyσ := hsc1 y'
   rw [abs_lt] at hyσ
-  change -(R / 8) < metricScalarAt (G.flow.base.metric σ) (Φ y') -
+  change -(R / 8) < metricScalarAt (G.flow.metric σ) (Φ y') -
       metricScalarAt (H.initialMetric j.succ) y ∧ _ at hyσ
   have hRσlo : R / 2 ≤ G.flow.scalar σ (Φ y') := by
-    change R / 2 ≤ metricScalarAt (G.flow.base.metric σ) (Φ y')
+    change R / 2 ≤ metricScalarAt (G.flow.metric σ) (Φ y')
     linarith only [hRay.2, hyσ.1, hR0]
   have hRσhi : G.flow.scalar σ (Φ y') ≤ 2 * R := by
-    change metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ 2 * R
+    change metricScalarAt (G.flow.metric σ) (Φ y') ≤ 2 * R
     linarith only [hRay.1, hyσ.2, hR0]
   have hRσ0 : 0 < G.flow.scalar σ (Φ y') := by linarith only [hRσlo, hR0]
   have hCq : 0 ≤ Cq := by
@@ -216,7 +216,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
         ENNReal.ofReal d :=
       Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset _ U y' w'
         hsub hw
-    have h3 : riemannianEDistOf (G.flow.base.metric σ) (Φ y') (Φ w') <
+    have h3 : riemannianEDistOf (G.flow.metric σ) (Φ y') (Φ w') <
         ENNReal.ofReal (Real.sqrt 2 * d) := by
       have hm := ENNReal.mul_lt_mul_left
         (ENNReal.ofReal_pos.mpr (by positivity : (0 : ℝ) < Real.sqrt 2)).ne'
@@ -230,12 +230,12 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     have h5 := hBσ (Φ w') (lt_of_lt_of_le h3 (ENNReal.ofReal_le_ofReal h4))
     have h6 := hsc1 w'
     rw [abs_lt] at h6
-    change metricScalarAt (G.flow.base.metric σ) (Φ w') ≤
-      QB * metricScalarAt (G.flow.base.metric σ) (Φ y') at h5
-    change metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ 2 * R at hRσhi
-    change -(R / 8) < metricScalarAt (G.flow.base.metric σ) (Φ w') -
+    change metricScalarAt (G.flow.metric σ) (Φ w') ≤
+      QB * metricScalarAt (G.flow.metric σ) (Φ y') at h5
+    change metricScalarAt (G.flow.metric σ) (Φ y') ≤ 2 * R at hRσhi
+    change -(R / 8) < metricScalarAt (G.flow.metric σ) (Φ w') -
       metricScalarAt (H.initialMetric j.succ) w ∧ _ at h6
-    have h7 : QB * metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ QB * (2 * R) :=
+    have h7 : QB * metricScalarAt (G.flow.metric σ) (Φ y') ≤ QB * (2 * R) :=
       mul_le_mul_of_nonneg_left hRσhi (by linarith only [hQB])
     change metricScalarAt (H.initialMetric j.succ) w ≤ (2 * QB + 1) * R
     linarith only [h5, h7, h6.1, hR0]
@@ -270,8 +270,8 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       (H.not_regularCrossing_of_not_mem_backwardSurvivorDomain j hq₀U) hRq
       (by rw [riemannianEDistOf_comm, hdeq]) hd₀.le hwin hDmodel hθ.le)
   have hzr : z ∈ riemannianBallOf (H.initialMetric j.succ) y r := by
-    have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (Gk.flow.base.metric t)
-      (Gk.flow.base.metric (H.time j.succ)) y (Real.exp_pos 1) (fun x _ v => hmet x v) hz
+    have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (Gk.flow.metric t)
+      (Gk.flow.metric (H.time j.succ)) y (Real.exp_pos 1) (fun x _ v => hmet x v) hz
     rwa [hGk] at h
   have hz1 := hbound r le_rfl hsubU z hzr
   have hz2 := hclose z

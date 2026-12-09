@@ -435,7 +435,7 @@ theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : Orient
     fun n i => (recQ (ind n) i).rescale (c n) (hc n)
   have hpinchK0 := (hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
     ha₀K hT₀K1 hHIK).1
-  have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n h, (G n h).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
     rw [hG n h]
     exact (K n).toHistory.final_initial h

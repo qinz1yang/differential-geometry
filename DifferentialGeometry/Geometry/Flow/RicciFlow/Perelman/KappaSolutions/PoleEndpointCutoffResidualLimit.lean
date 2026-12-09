@@ -112,9 +112,9 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
     (p q : F.M) {tau B : ℝ} (htau : 0 < tau)
     (hq : redLength F.S 0 p q tau ≤ B) (N : ℕ) :
     (∫⁻ x in {x : F.M | (N : ℝ) ≤
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal},
+        (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal},
       ENNReal.ofReal (Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) ≤
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) ≤
     ENNReal.ofReal (Real.exp
       (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) *
@@ -126,9 +126,9 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
-  let g := F.S.base.metric (-tau)
+  let g := F.S.metric (-tau)
   let A : ℝ := Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
   have htime : -tau ∈ ancientTimeInterval.carrier := by
@@ -140,7 +140,7 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric (-tau)) x).mpr
+      (F.S.metric (-tau)) x).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator (-tau) htime x n c a b
@@ -158,9 +158,9 @@ theorem ancient_sqrt_redLength_mul_redDensity_tail_le_of_redLength_le
         redLength F.S 0 p x tau := by
       dsimp only [g]
       have heq : ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) *
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 =
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal ^ 2 =
         (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau := by
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal ^ 2 / tau := by
         ring
       rw [heq]
       linarith
@@ -187,7 +187,7 @@ theorem lintegral_sqrt_redLength_mul_redDensity_lt_top_of_ancient
     (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     (∫⁻ x : F.M,
       ENNReal.ofReal (Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) < ⊤ := by
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) < ⊤ := by
   have hdecay : 0 < ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) / 2 := by
     positivity
   have hseries : gaussianTail (Module.finrank ℝ E)
@@ -209,7 +209,7 @@ theorem integrable_sqrt_redLength_mul_redDensity_of_ancient
     (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     Integrable (fun x : F.M =>
       Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-      (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) := by
+      (riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) := by
   have hell := continuous_redLength_of_ancient F hF p htau
   have hdensity : Continuous (fun x : F.M => redDensity F.S 0 p x tau) := by
     unfold redDensity
@@ -268,9 +268,9 @@ theorem exists_uniform_ancient_sqrt_redLength_mul_redDensity_tail_bound
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
       (∫⁻ x in {x : F.M | (N : ℝ) ≤
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal},
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal},
         ENNReal.ofReal (Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) < ε := by
+          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) < ε := by
   let c : ℝ := 1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)
   have hc : 0 < c := by dsimp only [c]; positivity
   have hb : 0 < b := lt_of_lt_of_le ha hab
@@ -324,7 +324,7 @@ theorem exists_uniform_ancient_sqrt_redLength_mul_redDensity_integral_bound
           redLength F.S 0 p q tau ≤ B →
           (∫⁻ x : F.M,
             ENNReal.ofReal (Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-              ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) ≤ C := by
+              ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) ≤ C := by
   let c : ℝ := 1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)
   have hc : 0 < c := by dsimp only [c]; positivity
   have hb : 0 < b := ha.trans_le hab
@@ -424,28 +424,28 @@ theorem exists_uniform_ancient_sqrt_redLength_mul_redDensity_closedBall_compl_bo
     ∃ N : ℕ, ∀ (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval),
       ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F →
       ∀ (p q : F.M) {tau : ℝ}, tau ∈ Icc a b → redLength F.S 0 p q tau ≤ B →
-      (∫⁻ x in (riemannianClosedBallOf (I := I) (F.S.base.metric (-tau)) q (N : ℝ))ᶜ,
+      (∫⁻ x in (riemannianClosedBallOf (I := I) (F.S.metric (-tau)) q (N : ℝ))ᶜ,
         ENNReal.ofReal (Real.sqrt (redLength F.S 0 p x tau) * redDensity F.S 0 p x tau)
-          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric (-tau))) < ε := by
+          ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric (-tau))) < ε := by
   obtain ⟨N, hN⟩ := exists_uniform_ancient_sqrt_redLength_mul_redDensity_tail_bound
     (I := I) (B := B) ha hab hε
   refine ⟨N, ?_⟩
   intro F kappa hF p q tau htau hq
   let _ : ConnectedSpace F.M := hF.connected
   have hsubset :
-      (riemannianClosedBallOf (I := I) (F.S.base.metric (-tau)) q (N : ℝ))ᶜ ⊆
+      (riemannianClosedBallOf (I := I) (F.S.metric (-tau)) q (N : ℝ))ᶜ ⊆
         {x : F.M | (N : ℝ) ≤
-          (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal} := by
+          (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal} := by
     intro x hx
-    change ¬ riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x ≤
+    change ¬ riemannianEDistOf (I := I) (F.S.metric (-tau)) q x ≤
       ENNReal.ofReal (N : ℝ) at hx
     change (N : ℝ) ≤
-      (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal
+      (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal
     by_contra hsmall
     have hsmall' :
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal < (N : ℝ) :=
+        (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal < (N : ℝ) :=
       lt_of_not_ge hsmall
-    have hfinite := riemannianEDistOf_ne_top (I := I) (F.S.base.metric (-tau)) q x
+    have hfinite := riemannianEDistOf_ne_top (I := I) (F.S.metric (-tau)) q x
     exact hx ((ENNReal.ofReal_toReal hfinite).symm.trans_le
       (ENNReal.ofReal_le_ofReal hsmall'.le))
   exact (lintegral_mono_set hsubset).trans_lt (hN F hF p q htau hq)
@@ -517,7 +517,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
       ENNReal.ofReal (Real.sqrt (redLength ((U).term (phi (co.φ k))).S 0 p y (1 - t)) *
         redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t))
         ∂riemannianVolumeMeasure (I := I) (M := F.M)
-          (((U).term (phi (co.φ k))).S.base.metric (-(1 - t)))) atTop
+          (((U).term (phi (co.φ k))).S.metric (-(1 - t)))) atTop
       (𝓝 (∫⁻ y, ENNReal.ofReal (Real.sqrt (ell y) * Real.exp (-ell y -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
@@ -525,8 +525,8 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨s, _, x, hx⟩ := (hancient 0).notFlat
     exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric s) x (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 s x) hx⟩
+      (((U).term 0).S.metric s) x (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 s x) hx⟩
   have hlag : 0 < 1 - t := by linarith
   let f : ℝ → ℝ := fun r => Real.sqrt r * Real.exp (-r -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
@@ -581,18 +581,18 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
   have hmass (k : ℕ) :
       (∫⁻ y : ((Y).term (phi (co.φ k))).M, ENNReal.ofReal (density k y)
         ∂riemannianVolumeMeasure (I := I) (M := ((Y).term (phi (co.φ k))).M)
-          (((Y).term (phi (co.φ k))).S.base.metric t)) =
+          (((Y).term (phi (co.φ k))).S.metric t)) =
       ∫⁻ y : F.M, ENNReal.ofReal (density k y)
         ∂riemannianVolumeMeasure (I := I) (M := F.M)
-          (((U).term (phi (co.φ k))).S.base.metric (-(1 - t))) := by
+          (((U).term (phi (co.φ k))).S.metric (-(1 - t))) := by
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift, htime]
     rfl
   have htail (ε : ℝ≥0∞) (hε : 0 < ε) : ∃ r : ℝ, 0 ≤ r ∧ ∀ᶠ k in atTop,
       (∫⁻ y in (riemannianClosedBallOf (I := I) (M := F.M)
-        (((Y).term (phi (co.φ k))).S.base.metric t) (Phi.map (co.φ k) P.basepoint) r)ᶜ,
+        (((Y).term (phi (co.φ k))).S.metric t) (Phi.map (co.φ k) P.basepoint) r)ᶜ,
         ENNReal.ofReal (density k y)
           ∂riemannianVolumeMeasure (I := I) (M := ((Y).term (phi (co.φ k))).M)
-            (((Y).term (phi (co.φ k))).S.base.metric t)) < ε := by
+            (((Y).term (phi (co.φ k))).S.metric t)) < ε := by
     obtain ⟨N, hN⟩ := exists_uniform_ancient_sqrt_redLength_mul_redDensity_closedBall_compl_bound
       (I := I) (a := 1 - t) (b := 1 - t) (B := K * A) hlag le_rfl hε
     refine ⟨N, Nat.cast_nonneg N, Eventually.of_forall ?_⟩
@@ -687,7 +687,7 @@ theorem tendsto_lintegral_poleEndpoint_sqrt_redLength_mul_redDensity_of_redLengt
       ENNReal.ofReal (Real.sqrt (redLength ((U).term (phi (co.φ (psi k)))).S 0 p y (1 - t)) *
         redDensity ((U).term (phi (co.φ (psi k)))).S 0 p y (1 - t))
         ∂riemannianVolumeMeasure (I := I) (M := F.M)
-          (((U).term (phi (co.φ (psi k)))).S.base.metric (-(1 - t)))) atTop
+          (((U).term (phi (co.φ (psi k)))).S.metric (-(1 - t)))) atTop
       (𝓝 (∫⁻ y, ENNReal.ofReal (Real.sqrt (ell (y, lag)) * Real.exp (-ell (y, lag) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))

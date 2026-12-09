@@ -42,7 +42,7 @@ theorem scalar_nonneg (hK : KLim kappa F) {t : ℝ} (ht : t ≤ 0) (x : F.M) :
     0 ≤ F.S.scalar t x := by
   have htcar : t ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using ht
-  have hR : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+  have hR : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
@@ -51,15 +51,15 @@ theorem scalar_nonneg (hK : KLim kappa F) {t : ℝ} (ht : t ≤ 0) (x : F.M) :
       metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
       metricRm04_apply] using h
   exact metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
-    (I := I) (F.S.base.metric t) x hR
+    (I := I) (F.S.metric t) x hR
 
 theorem scalar_derivWithin_nonneg (hK : KLim kappa F)
     {t : ℝ} (ht : t ∈ D.carrier) (x : F.M) :
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t := by
   have htrace := hK.traceHarnack t ht x (0 : TangentSpace I x)
-  have hRicZero : metricRicci (I := I) (M := F.M) (F.S.base.metric t) x
+  have hRicZero : metricRicci (I := I) (M := F.M) (F.S.metric t) x
       (vec2 (0 : TangentSpace I x) 0) = 0 := by
-    exact (metricRicci (I := I) (M := F.M) (F.S.base.metric t) x).map_coord_zero
+    exact (metricRicci (I := I) (M := F.M) (F.S.metric t) x).map_coord_zero
       (i := 0) (by simp [vec2])
   rw [hRicZero] at htrace
   simpa using htrace

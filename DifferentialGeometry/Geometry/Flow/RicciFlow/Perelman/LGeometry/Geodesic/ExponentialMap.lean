@@ -43,9 +43,9 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem lRegularizedState_contOn
-    {S : SolutionOn (I := I) (M := M) D} {T : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T : Real}
     {alpha : Real → M} {J : Set Real} {x : M}
-    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S T alpha J x Z) :
+    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S D T alpha J x Z) :
     ContinuousOn
       (fun s => (TotalSpace.mk' E (alpha s)
         (lVelocity (I := I) alpha s) : TangentBundle I M)) J := by
@@ -60,14 +60,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_eqOn_of_initial_data
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha beta : Real → M} {J K : Set Real} {x : M}
     {Z : TangentSpace I x}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J) (h0J : (0 : Real) ∈ J)
     (hKopen : IsOpen K) (hKconn : IsPreconnected K) (h0K : (0 : Real) ∈ K)
-    (halpha : IsLRegularizedCurveOn S T alpha J x Z)
-    (hbeta : IsLRegularizedCurveOn S T beta K x Z) :
+    (halpha : IsLRegularizedCurveOn S D T alpha J x Z)
+    (hbeta : IsLRegularizedCurveOn S D T beta K x Z) :
     Set.EqOn alpha beta (J ∩ K) := by
   let va : ∀ s, TangentSpace I (alpha s) :=
     fun s => lVelocity (I := I) alpha s
@@ -95,7 +95,7 @@ theorem lRegularizedCurve_eqOn_of_initial_data
         MDifferentiableAt 𝓘(Real, Real) I alpha r ∧
           DifferentiableAt Real
             (chartRepAt (I := I) alpha va r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) alpha va r =
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) alpha va r =
             lRegularizedAccel S T r (alpha r) (va r) := by
       filter_upwards [hJopen.mem_nhds hsJ] with r hr
       obtain ⟨_, hmd, hv, hacc⟩ := halpha.2.2 r hr
@@ -105,7 +105,7 @@ theorem lRegularizedCurve_eqOn_of_initial_data
         MDifferentiableAt 𝓘(Real, Real) I beta r ∧
           DifferentiableAt Real
             (chartRepAt (I := I) beta vb r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) beta vb r =
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) beta vb r =
             lRegularizedAccel S T r (beta r) (vb r) := by
       filter_upwards [hKopen.mem_nhds hsK] with r hr
       obtain ⟨_, hmd, hv, hacc⟩ := hbeta.2.2 r hr
@@ -170,8 +170,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedSolution_eqOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha beta : Real → M} {J K : Set Real} {s0 : Real}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J) (hs0J : s0 ∈ J)
     (hKopen : IsOpen K) (hKconn : IsPreconnected K) (hs0K : s0 ∈ K)
@@ -181,7 +181,7 @@ theorem lRegularizedSolution_eqOn
         DifferentiableAt Real
           (chartRepAt (I := I) alpha
             (fun r : Real => lVelocity (I := I) alpha r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
             (fun r : Real => lVelocity (I := I) alpha r) s =
           lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s))
     (hbeta : ∀ s ∈ K,
@@ -190,7 +190,7 @@ theorem lRegularizedSolution_eqOn
         DifferentiableAt Real
           (chartRepAt (I := I) beta
             (fun r : Real => lVelocity (I := I) beta r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) beta
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) beta
             (fun r : Real => lVelocity (I := I) beta r) s =
           lRegularizedAccel S T s (beta s) (lVelocity (I := I) beta s))
     (hpos : alpha s0 = beta s0)
@@ -230,7 +230,7 @@ theorem lRegularizedSolution_eqOn
     have ha_germ : ∀ᶠ r in 𝓝 s,
         MDifferentiableAt 𝓘(Real, Real) I alpha r ∧
           DifferentiableAt Real (chartRepAt (I := I) alpha va r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) alpha va r =
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) alpha va r =
             lRegularizedAccel S T r (alpha r) (va r) := by
       filter_upwards [hJopen.mem_nhds hsJ] with r hr
       obtain ⟨_, hmd, hv, hacc⟩ := halpha r hr
@@ -239,7 +239,7 @@ theorem lRegularizedSolution_eqOn
     have hb_germ : ∀ᶠ r in 𝓝 s,
         MDifferentiableAt 𝓘(Real, Real) I beta r ∧
           DifferentiableAt Real (chartRepAt (I := I) beta vb r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) beta vb r =
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) beta vb r =
             lRegularizedAccel S T r (beta r) (vb r) := by
       filter_upwards [hKopen.mem_nhds hsK] with r hr
       obtain ⟨_, hmd, hv, hacc⟩ := hbeta r hr
@@ -303,14 +303,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedData_congr
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T s : Real)
     {gamma eta : Real → M} (heq : gamma =ᶠ[𝓝 s] eta)
     (heta : T - s ^ 2 ∈ D.regular ∧
       MDifferentiableAt 𝓘(Real, Real) I eta s ∧
       DifferentiableAt Real
         (chartRepAt (I := I) eta
           (fun r : Real => lVelocity (I := I) eta r) s) s ∧
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) eta
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) eta
           (fun r : Real => lVelocity (I := I) eta r) s =
         lRegularizedAccel S T s (eta s) (lVelocity (I := I) eta s)) :
     T - s ^ 2 ∈ D.regular ∧
@@ -318,7 +318,7 @@ theorem lRegularizedData_congr
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
           (fun r : Real => lVelocity (I := I) gamma r) s) s ∧
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
           (fun r : Real => lVelocity (I := I) gamma r) s =
         lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
   have hpos : gamma s = eta s := heq.eq_of_nhds
@@ -350,9 +350,9 @@ theorem lRegularizedData_congr
       (chartRepAt (I := I) gamma
         (fun r : Real => lVelocity (I := I) gamma r) s) s :=
     heta.2.2.1.congr_of_eventuallyEq hrep
-  have hcov : covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+  have hcov : covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
         (fun r : Real => lVelocity (I := I) gamma r) s =
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) eta
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) eta
         (fun r : Real => lVelocity (I := I) eta r) s := by
     simp only [covDerivAlong_def, chartCovDerivAlong_def]
     rw [hpos, hrep.deriv_eq, hrep.eq_of_nhds,
@@ -370,8 +370,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lPhaseFlow
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (z0 : E × E)
     (hT : T ∈ D.regular)
     (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
@@ -417,8 +417,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lPhaseAt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (s0 : Real) (z0 : E × E)
     (hT : T - s0 ^ 2 ∈ D.regular)
     (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
@@ -461,8 +461,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lPhaseComp
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x0 : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x0 : M)
     {C : Set (Real × (E × E))} (hC : IsCompact C)
     (hCreg : C ⊆ {p : Real × (E × E) |
       T - p.1 ^ 2 ∈ D.regular ∧
@@ -551,8 +551,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedFamily
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z0 : TangentSpace I x)
     (hT : T ∈ D.regular) :
     ∃ epsilon : Real, 0 < epsilon ∧
@@ -561,7 +561,7 @@ theorem exists_lRegularizedFamily
           ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha
               (V ×ˢ Set.Ioo (-epsilon) epsilon) ∧
             ∀ Z ∈ V,
-              IsLRegularizedCurveOn S T (fun s => alpha (Z, s))
+              IsLRegularizedCurveOn S D T (fun s => alpha (Z, s))
                 (Set.Ioo (-epsilon) epsilon) x Z := by
   let seed : E → E × E := fun Z =>
     (extChartAt I x x, (2 : Real) • Z)
@@ -695,11 +695,11 @@ theorem exists_lRegularizedFamily
       (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) gamma hfield)
   refine ⟨hsdata.1, hgamma, hveldiff, ?_⟩
   calc
-    covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+    covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
         (fun r : Real => lVelocity (I := I) gamma r) s =
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma A s :=
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma A s :=
         covDerivAlong_congr_of_eventuallyEq
-          (I := I) (S.base.metric (T - s ^ 2)) gamma hfield
+          (I := I) (S.metric (T - s ^ 2)) gamma hfield
     _ = lRegularizedAccel S T s (gamma s) (A s) := by
       simpa only [gamma, A] using
         lPhase_accel S T x z s hzs hsdata.2
@@ -712,8 +712,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedFamily_step_of
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {alpha : E × Real → M} {V : Set E} {J : Set Real}
     {Z0 : E} {s0 : Real} (x0 : M)
     (hVopen : IsOpen V) (hZ0V : Z0 ∈ V)
@@ -722,7 +722,7 @@ theorem lRegularizedFamily_step_of
     (halpha : ContMDiffOn
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ J))
     (hcurves : ∀ Z ∈ V,
-      IsLRegularizedCurveOn S T (fun s => alpha (Z, s)) J x Z)
+      IsLRegularizedCurveOn S D T (fun s => alpha (Z, s)) J x Z)
     (hZ0src : alpha (Z0, s0) ∈ (chartAt H x0).source)
     (epsilon : Real) (hepsilon : 0 < epsilon)
     {U : Set (E × E)} (hUopen : IsOpen U)
@@ -749,7 +749,7 @@ theorem lRegularizedFamily_step_of
         ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ beta
           (W ×ˢ (J ∪ Set.Ioo (s0 - epsilon) (s0 + epsilon))) ∧
         ∀ Z ∈ W,
-          IsLRegularizedCurveOn S T (fun s => beta (Z, s))
+          IsLRegularizedCurveOn S D T (fun s => beta (Z, s))
             (J ∪ Set.Ioo (s0 - epsilon) (s0 + epsilon)) x Z := by
   classical
   let pos : E → M := fun Z => alpha (Z, s0)
@@ -821,7 +821,7 @@ theorem lRegularizedFamily_step_of
         DifferentiableAt Real
           (chartRepAt (I := I) (fun r => eta (Z, r))
             (fun r : Real => lVelocity (I := I) (fun q => eta (Z, q)) r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+        covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (fun r => eta (Z, r))
             (fun r : Real => lVelocity (I := I) (fun q => eta (Z, q)) r) s =
           lRegularizedAccel S T s (eta (Z, s))
@@ -873,15 +873,15 @@ theorem lRegularizedFamily_step_of
           (fun r : Real => lVelocity (I := I) gamma r) s) s :=
       hAdiff.congr_of_eventuallyEq
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) gamma hfield)
-    have hacc : covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+    have hacc : covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
           (fun r : Real => lVelocity (I := I) gamma r) s =
         lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
       calc
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
             (fun r : Real => lVelocity (I := I) gamma r) s =
-          covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma A s :=
+          covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma A s :=
             covDerivAlong_congr_of_eventuallyEq
-              (I := I) (S.base.metric (T - s ^ 2)) gamma hfield
+              (I := I) (S.metric (T - s ^ 2)) gamma hfield
         _ = lRegularizedAccel S T s (gamma s) (A s) := by
           simpa only [gamma, A] using lPhase_accel S T x0 z s hzs hsdata.2
         _ = lRegularizedAccel S T s (gamma s)
@@ -1008,8 +1008,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedFamily_step
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {alpha : E × Real → M} {V : Set E} {J : Set Real}
     {Z0 : E} {s0 : Real}
     (hVopen : IsOpen V) (hZ0V : Z0 ∈ V)
@@ -1018,14 +1018,14 @@ theorem lRegularizedFamily_step
     (halpha : ContMDiffOn
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ J))
     (hcurves : ∀ Z ∈ V,
-      IsLRegularizedCurveOn S T (fun s => alpha (Z, s)) J x Z) :
+      IsLRegularizedCurveOn S D T (fun s => alpha (Z, s)) J x Z) :
     ∃ epsilon : Real, 0 < epsilon ∧
       ∃ W : Set E, IsOpen W ∧ Z0 ∈ W ∧ W ⊆ V ∧
         ∃ beta : E × Real → M,
           ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ beta
             (W ×ˢ (J ∪ Set.Ioo (s0 - epsilon) (s0 + epsilon))) ∧
           ∀ Z ∈ W,
-            IsLRegularizedCurveOn S T (fun s => beta (Z, s))
+            IsLRegularizedCurveOn S D T (fun s => beta (Z, s))
               (J ∪ Set.Ioo (s0 - epsilon) (s0 + epsilon)) x Z := by
   let x0 : M := alpha (Z0, s0)
   let z0 : E × E :=
@@ -1054,13 +1054,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedFamily_extend
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {gamma : Real → M} {J : Set Real} {x : M}
     {Z0 : TangentSpace I x} {s0 : Real}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J)
     (h0J : (0 : Real) ∈ J) (hs0J : s0 ∈ J)
-    (hgamma : IsLRegularizedCurveOn S T gamma J x Z0) :
+    (hgamma : IsLRegularizedCurveOn S D T gamma J x Z0) :
     ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
         (0 : Real) ∈ K ∧ s0 ∈ K ∧
@@ -1068,7 +1068,7 @@ theorem lRegularizedFamily_extend
           ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha
               (V ×ˢ K) ∧
             ∀ Z ∈ V,
-              IsLRegularizedCurveOn S T (fun s => alpha (Z, s)) K x Z := by
+              IsLRegularizedCurveOn S D T (fun s => alpha (Z, s)) K x Z := by
   classical
   let Good : Set Real := {s | ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧
     ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
@@ -1077,7 +1077,7 @@ theorem lRegularizedFamily_extend
         ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha
             (V ×ˢ K) ∧
           ∀ Z ∈ V,
-            IsLRegularizedCurveOn S T (fun r => alpha (Z, r)) K x Z}
+            IsLRegularizedCurveOn S D T (fun r => alpha (Z, r)) K x Z}
   have hT : T ∈ D.regular := by
     simpa using (hgamma.2.2 0 h0J).1
   have hGood0 : (0 : Real) ∈ Good := by
@@ -1226,9 +1226,9 @@ theorem lRegularizedFamily_extend
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_isOpen
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) :
-    IsOpen (lRegularizedDomain S T x Z) := by
+    IsOpen (lRegularizedDomain S D T x Z) := by
   rw [isOpen_iff_mem_nhds]
   intro s hs
   obtain ⟨alpha, J, hJ, hJconn, h0, hsJ, halpha⟩ := hs
@@ -1239,9 +1239,9 @@ theorem lRegularizedDomain_isOpen
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_preconn
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) :
-    IsPreconnected (lRegularizedDomain S T x Z) := by
+    IsPreconnected (lRegularizedDomain S D T x Z) := by
   apply isPreconnected_of_forall 0
   intro s hs
   obtain ⟨alpha, J, hJopen, hJconn, h0J, hsJ, halpha⟩ := hs
@@ -1252,11 +1252,11 @@ theorem lRegularizedDomain_preconn
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_segment
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {r s : Real}
-    (hs : s ∈ lRegularizedDomain S T x Z) (hr0 : 0 ≤ r) (hrs : r ≤ s) :
-    r ∈ lRegularizedDomain S T x Z := by
-  have hzero : (0 : Real) ∈ lRegularizedDomain S T x Z := by
+    (hs : s ∈ lRegularizedDomain S D T x Z) (hr0 : 0 ≤ r) (hrs : r ≤ s) :
+    r ∈ lRegularizedDomain S D T x Z := by
+  have hzero : (0 : Real) ∈ lRegularizedDomain S D T x Z := by
     obtain ⟨alpha, J, hJopen, hJconn, h0J, _hsJ, halpha⟩ := hs
     exact ⟨alpha, J, hJopen, hJconn, h0J, h0J, halpha⟩
   exact (lRegularizedDomain_preconn S T x Z).ordConnected.out hzero hs ⟨hr0, hrs⟩
@@ -1264,18 +1264,18 @@ theorem lRegularizedDomain_segment
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_regularity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {s : Real}
-    (hs : s ∈ lRegularizedDomain S T x Z) : T - s ^ 2 ∈ D.regular := by
+    (hs : s ∈ lRegularizedDomain S D T x Z) : T - s ^ 2 ∈ D.regular := by
   obtain ⟨_alpha, _J, _hJopen, _hJconn, _h0J, hsJ, halpha⟩ := hs
   exact (halpha.2.2 s hsJ).1
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem zero_mem_lRegularizedDomain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (hT : T ∈ D.regular) :
-    (0 : Real) ∈ lRegularizedDomain S T x Z := by
+    (0 : Real) ∈ lRegularizedDomain S D T x Z := by
   obtain ⟨epsilon, hepsilon, alpha, hstart, hvel, halpha⟩ :=
     exists_lRegularizedCurve S hS T x Z hT
   have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
@@ -1286,26 +1286,26 @@ theorem zero_mem_lRegularizedDomain
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedCurve_of_mem
-    {S : SolutionOn (I := I) (M := M) D} {T : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T : Real}
     {x : M} {Z : TangentSpace I x} {s : Real}
-    (hs : s ∈ lRegularizedDomain S T x Z) :
-    lRegularizedCurve S T x Z s = lRegularizedChosen S T x Z hs s := by
-  change HasLRegularizedCurveAt S T x Z s at hs
+    (hs : s ∈ lRegularizedDomain S D T x Z) :
+    lRegularizedCurve S D T x Z s = lRegularizedChosen S T x Z hs s := by
+  change HasLRegularizedCurveAt S D T x Z s at hs
   unfold lRegularizedCurve
   rw [dite_eq_left hs]
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_eqOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : Real → M} {J : Set Real} {x : M}
     {Z : TangentSpace I x}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J) (h0J : (0 : Real) ∈ J)
-    (halpha : IsLRegularizedCurveOn S T alpha J x Z) :
-    Set.EqOn (lRegularizedCurve S T x Z) alpha J := by
+    (halpha : IsLRegularizedCurveOn S D T alpha J x Z) :
+    Set.EqOn (lRegularizedCurve S D T x Z) alpha J := by
   intro s hs
-  have hsdom : s ∈ lRegularizedDomain S T x Z :=
+  have hsdom : s ∈ lRegularizedDomain S D T x Z :=
     ⟨alpha, J, hJopen, hJconn, h0J, hs, halpha⟩
   rw [lRegularizedCurve_of_mem hsdom]
   obtain ⟨K, hKopen, hKconn, h0K, hsK, hchosen⟩ :=
@@ -1316,12 +1316,12 @@ theorem lRegularizedCurve_eqOn
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_eqIcc
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T b e : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T b e : Real)
     (hb : 0 ≤ b) (he : 0 < e)
     {alpha : Real → M} {x : M} {Z : TangentSpace I x}
-    (halpha : IsLRegularizedCurveOn S T alpha (Ioo (-e) (b + e)) x Z) :
-    Set.EqOn (lRegularizedCurve S T x Z) alpha (Icc (0 : Real) b) := by
+    (halpha : IsLRegularizedCurveOn S D T alpha (Ioo (-e) (b + e)) x Z) :
+    Set.EqOn (lRegularizedCurve S D T x Z) alpha (Icc (0 : Real) b) := by
   have h0 : (0 : Real) ∈ Ioo (-e) (b + e) := by
     constructor <;> linarith
   have heq := lRegularizedCurve_eqOn S hS T isOpen_Ioo isPreconnected_Ioo h0 halpha
@@ -1333,12 +1333,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_smooth
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z0 : TangentSpace I x} {s0 : Real}
-    (hs0 : s0 ∈ lRegularizedDomain S T x Z0) :
+    (hs0 : s0 ∈ lRegularizedDomain S D T x Z0) :
     ContMDiffAt (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞
-      (fun p : E × Real => lRegularizedCurve S T x p.1 p.2) (Z0, s0) := by
+      (fun p : E × Real => lRegularizedCurve S D T x p.1 p.2) (Z0, s0) := by
   obtain ⟨J, hJopen, hJconn, h0J, hs0J, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z0 hs0
   obtain ⟨V, hVopen, hZ0V, K, hKopen, hKconn, h0K, hs0K,
@@ -1359,23 +1359,23 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_smoothAt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z0 : TangentSpace I x) (hT : T ∈ D.regular) :
     ContMDiffAt (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞
-      (fun p : E × Real => lRegularizedCurve S T x p.1 p.2) (Z0, 0) := by
+      (fun p : E × Real => lRegularizedCurve S D T x p.1 p.2) (Z0, 0) := by
   exact lRegularizedCurve_smooth S hS T x
     (zero_mem_lRegularizedDomain S hS T x Z0 hT)
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedJointDom_open
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M) :
-    IsOpen (lRegularizedJointDom S T x) := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M) :
+    IsOpen (lRegularizedJointDom S D T x) := by
   rw [isOpen_iff_mem_nhds]
   intro p hp
-  change p.2 ∈ lRegularizedDomain S T x p.1 at hp
+  change p.2 ∈ lRegularizedDomain S D T x p.1 at hp
   obtain ⟨J, hJopen, hJconn, h0J, hpJ, hchosen⟩ :=
     lRegularizedChosen_spec S T x p.1 hp
   obtain ⟨V, hVopen, hpV, K, hKopen, hKconn, h0K, hpK,
@@ -1384,7 +1384,7 @@ theorem lRegularizedJointDom_open
   have hVKopen : IsOpen (V ×ˢ K) := hVopen.prod hKopen
   apply Filter.mem_of_superset (hVKopen.mem_nhds ⟨hpV, hpK⟩)
   intro q hq
-  change q.2 ∈ lRegularizedDomain S T x q.1
+  change q.2 ∈ lRegularizedDomain S D T x q.1
   exact ⟨fun s => alpha (q.1, s), K, hKopen, hKconn, h0K, hq.2,
     hcurves q.1 hq.1⟩
 
@@ -1393,11 +1393,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_smoothOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M) :
     ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞
-      (fun p : E × Real => lRegularizedCurve S T x p.1 p.2)
-      (lRegularizedJointDom S T x) := by
+      (fun p : E × Real => lRegularizedCurve S D T x p.1 p.2)
+      (lRegularizedJointDom S D T x) := by
   intro p hp
   exact (lRegularizedCurve_smooth S hS T x hp).contMDiffWithinAt
 
@@ -1406,14 +1406,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_c1On
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb : b ∈ lRegularizedDomain S D T x Z) :
     ContMDiffOn (modelWithCornersSelf Real Real) I 1
-      (lRegularizedCurve S T x Z) (Set.Icc (0 : Real) b) := by
+      (lRegularizedCurve S D T x Z) (Set.Icc (0 : Real) b) := by
   intro s hs
-  have hsDom : s ∈ lRegularizedDomain S T x Z :=
+  have hsDom : s ∈ lRegularizedDomain S D T x Z :=
     lRegularizedDomain_segment S T x Z hb hs.1 hs.2
   have hpair : ContMDiffAt (modelWithCornersSelf Real Real)
       ((modelWithCornersSelf Real E).prod (modelWithCornersSelf Real Real)) ∞
@@ -1425,21 +1425,21 @@ theorem lRegularizedCurve_c1On
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedCurve_of_not_mem
-    {S : SolutionOn (I := I) (M := M) D} {T : Real}
+    {S : SolutionFamily (I := I) (M := M)} {T : Real}
     {x : M} {Z : TangentSpace I x} {s : Real}
-    (hs : s ∉ lRegularizedDomain S T x Z) :
-    lRegularizedCurve S T x Z s = x := by
-  change ¬HasLRegularizedCurveAt S T x Z s at hs
+    (hs : s ∉ lRegularizedDomain S D T x Z) :
+    lRegularizedCurve S D T x Z s = x := by
+  change ¬HasLRegularizedCurveAt S D T x Z s at hs
   unfold lRegularizedCurve
   rw [dite_eq_right hs]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 @[simp] theorem lRegularizedCurve_zero
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (Z : TangentSpace I x) :
-    lRegularizedCurve S T x Z 0 = x := by
-  by_cases h0 : (0 : Real) ∈ lRegularizedDomain S T x Z
+    lRegularizedCurve S D T x Z 0 = x := by
+  by_cases h0 : (0 : Real) ∈ lRegularizedDomain S D T x Z
   · rw [lRegularizedCurve_of_mem h0]
     obtain ⟨J, hJ, hJconn, hz, hs, hcurve⟩ :=
       lRegularizedChosen_spec S T x Z h0
@@ -1449,16 +1449,16 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_velocity_zero
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) (hT : T ∈ D.regular) :
-    lVelocity (I := I) (lRegularizedCurve S T x Z) 0 = (2 : Real) • Z := by
-  have h0 : (0 : Real) ∈ lRegularizedDomain S T x Z :=
+    lVelocity (I := I) (lRegularizedCurve S D T x Z) 0 = (2 : Real) • Z := by
+  have h0 : (0 : Real) ∈ lRegularizedDomain S D T x Z :=
     zero_mem_lRegularizedDomain S hS T x Z hT
   obtain ⟨J, hJopen, hJconn, h0J, _h0J, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z h0
   have heqOn := lRegularizedCurve_eqOn S hS T hJopen hJconn h0J hchosen
-  have heq : lRegularizedCurve S T x Z =ᶠ[𝓝 (0 : Real)]
+  have heq : lRegularizedCurve S D T x Z =ᶠ[𝓝 (0 : Real)]
       lRegularizedChosen S T x Z h0 := by
     filter_upwards [hJopen.mem_nhds h0J] with r hr
     exact heqOn hr
@@ -1469,9 +1469,9 @@ theorem lRegularizedCurve_velocity_zero
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem zero_mem_lExpDomain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (hT : T ∈ D.regular) :
-    (0 : Real) ∈ lExpDomain S T x Z := by
+    (0 : Real) ∈ lExpDomain S D T x Z := by
   exact ⟨le_rfl, by simpa using zero_mem_lRegularizedDomain S hS T x Z hT⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -1479,25 +1479,25 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExp_velocity_sqrt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {tau : Real} (htau : 0 < tau) :
-    lVelocity (I := I) (lRegularizedCurve S T x Z) (Real.sqrt tau) =
+    lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau) =
       (2 * Real.sqrt tau) •
-        lVelocity (I := I) (fun r : Real ↦ lExp S T x Z r) tau := by
+        lVelocity (I := I) (fun r : Real ↦ lExp S D T x Z r) tau := by
   let s : Real := Real.sqrt tau
-  let gamma : Real → M := fun r ↦ lExp S T x Z r
+  let gamma : Real → M := fun r ↦ lExp S D T x Z r
   have hs : 0 < s := Real.sqrt_pos.2 htau
-  have heq : lRegularizedCurve S T x Z =ᶠ[𝓝 s] squareReparametrization gamma := by
+  have heq : lRegularizedCurve S D T x Z =ᶠ[𝓝 s] squareReparametrization gamma := by
     filter_upwards [eventually_gt_nhds hs] with r hr
     simp only [squareReparametrization, gamma, lExp, Real.sqrt_sq hr.le]
   have hvel :
-      lVelocity (I := I) (lRegularizedCurve S T x Z) s =
+      lVelocity (I := I) (lRegularizedCurve S D T x Z) s =
         lVelocity (I := I) (squareReparametrization gamma) s := by
     unfold lVelocity
     rw [Filter.EventuallyEq.mfderiv_eq
       (I := 𝓘(Real, Real)) (I' := I) heq]
     rfl
-  change lVelocity (I := I) (lRegularizedCurve S T x Z) s =
+  change lVelocity (I := I) (lRegularizedCurve S D T x Z) s =
     (2 * s) • lVelocity (I := I) gamma tau
   have hsq := lVelocity_squareReparametrization_of_pos (I := I) gamma s hs
   rw [← hvel] at hsq
@@ -1507,10 +1507,10 @@ theorem lExp_velocity_sqrt
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem mem_lExpPosDom
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) (tau : Real) :
-    (Z, tau) ∈ lExpPosDom S T x ↔
-      0 < tau ∧ tau ∈ lExpDomain S T x Z := by
+    (Z, tau) ∈ lExpPosDom S D T x ↔
+      0 < tau ∧ tau ∈ lExpDomain S D T x Z := by
   simp only [lExpPosDom, lRegularizedJointDom, lExpDomain, mem_ofPred_eq]
   constructor
   · rintro ⟨htau, hreg⟩
@@ -1521,11 +1521,11 @@ theorem mem_lExpPosDom
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpPosDom_down
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {sigma tau : Real}
-    (htau : (Z, tau) ∈ lExpPosDom S T x)
+    (htau : (Z, tau) ∈ lExpPosDom S D T x)
     (hsigma : 0 < sigma) (hle : sigma ≤ tau) :
-    (Z, sigma) ∈ lExpPosDom S T x := by
+    (Z, sigma) ∈ lExpPosDom S D T x := by
   rcases (mem_lExpPosDom S T x Z tau).1 htau with ⟨_htau, _htau0, htauDom⟩
   apply (mem_lExpPosDom S T x Z sigma).2
   refine ⟨hsigma, hsigma.le, ?_⟩
@@ -1535,9 +1535,9 @@ theorem lExpPosDom_down
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpPosDom_regularity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {tau s : Real}
-    (htau : (Z, tau) ∈ lExpPosDom S T x)
+    (htau : (Z, tau) ∈ lExpPosDom S D T x)
     (hs : s ∈ Set.Icc (0 : Real) (Real.sqrt tau)) :
     T - s ^ 2 ∈ D.regular := by
   rcases (mem_lExpPosDom S T x Z tau).1 htau with ⟨_htau, _htau0, htauDom⟩
@@ -1547,18 +1547,18 @@ theorem lExpPosDom_regularity
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExpPosDom_open
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M) :
-    IsOpen (lExpPosDom S T x) := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M) :
+    IsOpen (lExpPosDom S D T x) := by
   let reparam : E × Real → E × Real := fun p => (p.1, Real.sqrt p.2)
   have hreparam : Continuous reparam :=
     continuous_fst.prodMk (Real.continuous_sqrt.comp continuous_snd)
   have hopen : IsOpen ({p : E × Real | 0 < p.2} ∩
-      reparam ⁻¹' lRegularizedJointDom S T x) :=
+      reparam ⁻¹' lRegularizedJointDom S D T x) :=
     (isOpen_lt continuous_const continuous_snd).inter
       ((lRegularizedJointDom_open S hS T x).preimage hreparam)
   change IsOpen ({p : E × Real | 0 < p.2} ∩
-    reparam ⁻¹' lRegularizedJointDom S T x)
+    reparam ⁻¹' lRegularizedJointDom S D T x)
   exact hopen
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -1566,11 +1566,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_smoothOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M) :
     ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞
-      (fun p : E × Real => lExp S T x p.1 p.2)
-      (lExpPosDom S T x) := by
+      (fun p : E × Real => lExp S D T x p.1 p.2)
+      (lExpPosDom S D T x) := by
   intro p hp
   let reparam : E × Real → E × Real := fun q => (q.1, Real.sqrt q.2)
   have hreparam : ContDiffAt Real ∞ reparam p :=
@@ -1591,14 +1591,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExp_contMDiffAt_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
-    (hdom : (Z, tau) ∈ lExpPosDom S T x) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x) :
     ContMDiffAt 𝓘(Real, Real) I ∞
-      (fun r : Real ↦ lExp S T x Z r) tau := by
+      (fun r : Real ↦ lExp S D T x Z r) tau := by
   let z : E := Z
-  have hzdom : (z, tau) ∈ lExpPosDom S T x := hdom
+  have hzdom : (z, tau) ∈ lExpPosDom S D T x := hdom
   have hpair : ContMDiffAt 𝓘(Real, Real)
       (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       (fun r : Real ↦ (z, r)) tau :=
@@ -1612,13 +1612,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExp_contMDiffOn_Icc
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {a b tau : Real}
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
     (ha : 0 < a) (hb : b ≤ tau) :
     ContMDiffOn 𝓘(Real, Real) I ∞
-      (fun r : Real ↦ lExp S T x Z r) (Icc a b) := by
+      (fun r : Real ↦ lExp S D T x Z r) (Icc a b) := by
   intro r hr
   exact (lExp_contMDiffAt_time S hS T x
     (lExpPosDom_down S T x Z hdom (ha.trans_le hr.1) (hr.2.trans hb))).contMDiffWithinAt
@@ -1628,13 +1628,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lExpFamily
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z0 : TangentSpace I x) (hT : T ∈ D.regular) :
     ∃ delta : Real, 0 < delta ∧
       ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧
         ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞
-          (fun p : E × Real => lExp S T x p.1 p.2)
+          (fun p : E × Real => lExp S D T x p.1 p.2)
           (V ×ˢ Set.Ioo 0 delta) := by
   obtain ⟨epsilon, hepsilon, V, hVopen, hZ0V, alpha, halpha, hcurves⟩ :=
     exists_lRegularizedFamily S hS T x Z0 hT
@@ -1675,9 +1675,9 @@ theorem exists_lExpFamily
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 @[simp] theorem lExp_zero
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : Real) (x : M) (Z : TangentSpace I x) :
-    lExp S T x Z 0 = x := by
+    lExp S D T x Z 0 = x := by
   simpa only [lExp, Real.sqrt_zero] using lRegularizedCurve_zero S T x Z
 
 end normedSpaceCompatibility

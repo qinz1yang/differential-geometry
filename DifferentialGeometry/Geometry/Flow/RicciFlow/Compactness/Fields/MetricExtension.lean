@@ -30,7 +30,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold TopologicalSpace
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -81,7 +81,7 @@ noncomputable def sourceMetric (k : Nat) :
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
     change IsManifold I ∞ (SourceDomain (I := I) Φ k); infer_instance
-  fun t => (sourceFlow (I := I) Φ k).family.metric t
+  fun t => (sourceFlow (I := I) Φ k).metric t
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem sourceMetric_compSubseq
@@ -448,7 +448,7 @@ theorem gSeqExt_gram_cont (k : Nat) (x₀ : P.M)
     refine heval.congr ?_
     intro q
     rw [Tensor0SBundle.metricTensorField_apply]
-    simp [v, sourceMetric, SolutionOn.family]
+    simp [v, sourceMetric]
   have hχ : Continuous (fun q : ↥sU => bf.chi k q.1.2) :=
     (bf.chi_smooth k).continuous.comp
       (continuous_snd.comp continuous_subtype_val)

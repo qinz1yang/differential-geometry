@@ -33,7 +33,7 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
     ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
     ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
       {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-    G.flow.base.metric (H.time last) = H.initialMetric last →
+    G.flow.metric (H.time last) = H.initialMetric last →
     ∀ (x : G.terminalRegularOpen) {q Q : ℝ}, 0 < q → q ≤ Q → ∀ hQ : 1 ≤ Q,
     IsCompact (riemannianClosedBallOf (scaleMetric Q (zero_lt_one.trans_le hQ) L.metric) x (a + r)) →
     (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -108,7 +108,7 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
     (hderiv : ∀ n, ∀ j : Fin (H n).eventCount,
@@ -167,7 +167,7 @@ theorem exists_terminal_pointed_convergence_of_buffered_backward_traces
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
     (hderiv : ∀ n, ∀ j : Fin (H n).eventCount,
@@ -264,7 +264,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_backward_traces_and_vo
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hscale : ∀ n, Q n = metricScalarAt (L n).metric (x n))
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
@@ -305,7 +305,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_backward_traces_and_vo
         ∀ b : ℝ, 0 < b → b < a / Real.sqrt (Q n) → ∀ᶠ t in 𝓝[<] s n,
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stage (last n)).Carrier
-              ((G n).flow.base.metric t) (riemannianBallOf ((G n).flow.base.metric t) y.val b)) :
+              ((G n).flow.metric t) (riemannianBallOf ((G n).flow.metric t) y.val b)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
@@ -375,7 +375,7 @@ theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (last n)).IncomingSlab ((H n).time (last n)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (last n)) = (H n).initialMetric (last n))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (last n)) = (H n).initialMetric (last n))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hscale : ∀ n, Q n = metricScalarAt (L n).metric (x n))
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
@@ -422,7 +422,7 @@ theorem exists_normalized_terminal_pointed_convergence_at_scalar_escape_radius
         ∀ b : ℝ, 0 < b → b < a / Real.sqrt (Q n) → ∀ᶠ t in 𝓝[<] s n,
           ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
             Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stage (last n)).Carrier
-              ((G n).flow.base.metric t) (riemannianBallOf ((G n).flow.base.metric t) y.val b)) :
+              ((G n).flow.metric t) (riemannianBallOf ((G n).flow.metric t) y.val b)) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
       { obj := fun n =>
           { M := (G n).terminalRegularOpen
@@ -526,7 +526,7 @@ private theorem RetainedCoreHistory.normalized_inner_ball_volume_lower_bound_of_
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
@@ -665,7 +665,7 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_te
     (s : ℕ → ℝ)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) = (H n).initialMetric (Fin.last (H n).eventCount))
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) = (H n).initialMetric (Fin.last (H n).eventCount))
     (hs : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hscale : ∀ n, Q n = metricScalarAt (L n).metric (x n))
@@ -885,7 +885,7 @@ theorem exists_eventually_historical_solution_of_pointed_convergence
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {phi : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps
@@ -916,8 +916,7 @@ theorem exists_eventually_historical_solution_of_pointed_convergence
           ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (hQ (phi i)) (L (phi i)).metric) (x (phi i)) R)))
-        (S : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))),
+        (S : SolutionFamily (I := ThreeModel) (M := V)),
         (∀ y ∈ riemannianClosedBallOf
           (scaleMetric (Q (phi i)) (hQ (phi i)) (L (phi i)).metric) (x (phi i)) R,
           Nonempty (BackwardPointTrace (H (phi i)) first (last (phi i)) hle y.val)) ∧
@@ -927,11 +926,11 @@ theorem exists_eventually_historical_solution_of_pointed_convergence
           (G (phi i)) (riemannianClosedBallOf
             (scaleMetric (Q (phi i)) (hQ (phi i)) (L (phi i)).metric) (x (phi i)) R) ∘ Ψ =
               (fun z : V => F.map i z.val) ∧
-        IsSolutionOn S ∧
-        S.base.metric 0 = localPullMetric
+        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        S.metric 0 = localPullMetric
           (scaleMetric (Q (phi i)) (hQ (phi i)) (L (phi i)).metric)
           (fun z : V => F.map i z.val) hFv ∧
-        (∀ t, S.base.metric t = localPullMetric
+        (∀ t, S.metric t = localPullMetric
           (scaleMetric (Q (phi i)) (hQ (phi i)) (gflow (s (phi i) + t / Q (phi i)))) Ψ hΨ) ∧
         (∀ (j : Fin (H (phi i)).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi i)),
           ∀ t ∈ Icc ((H (phi i)).time j.castSucc) ((H (phi i)).time j.succ),
@@ -983,7 +982,7 @@ theorem exists_eventually_historical_solution_of_pointed_convergence
     apply (H (phi i)).backwardSurvivorIncomingFootprintMap_injective first (last (phi i)) hle
       (G (phi i)) K
     exact (congrFun hmap' z).trans (congrFun hmap z).symm
-  have hmetric' (t : ℝ) : S.base.metric t = localPullMetric
+  have hmetric' (t : ℝ) : S.metric t = localPullMetric
       (scaleMetric (Q (phi i)) (hQ (phi i)) (gflow (s (phi i) + t / Q (phi i)))) Ψ hΨ := by
     simpa only [heq] using hmetric t
   exact ⟨first, hle, Ψ, hΨ, hFv, gflow, S, htrace, hstart, hinj, hmap, hS, hzero, hmetric', hslabs, hlast, hterminal⟩
@@ -1013,7 +1012,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (q Q : ℕ → ℝ) (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
     (hQ : ∀ i, 1 ≤ Q i)
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {phi : ℕ → ℕ}
@@ -1071,8 +1070,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
           ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))))
-        (S : SolutionOn (I := ThreeModel) (M := V)
-          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))),
+        (S : SolutionFamily (I := ThreeModel) (M := V)),
         (V : Set P.M) ⊆ F.source i ∧
         IsCompact (riemannianClosedBallOf
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
@@ -1089,11 +1087,11 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
           (G (phi i)) (riemannianClosedBallOf
             (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)) ∘ Ψ =
               (fun z : V => F.map i z.val) ∧
-        IsSolutionOn S ∧
-        S.base.metric 0 = localPullMetric
+        IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+        S.metric 0 = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
           (fun z : V => F.map i z.val) hFv ∧
-        (∀ t, S.base.metric t = localPullMetric
+        (∀ t, S.metric t = localPullMetric
           (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (gflow (s (phi i) + t / Q (phi i)))) Ψ hΨ) ∧
         (∀ (j : Fin (H (phi i)).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi i)),
           ∀ t ∈ Icc ((H (phi i)).time j.castSucc) ((H (phi i)).time j.succ),
@@ -1116,7 +1114,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
             (G (phi i)) (riemannianClosedBallOf
               (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))) ∧
         ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z : V,
-          curvDerivNorm m (S.base.metric t) z ≤ B m := by
+          curvDerivNorm m (S.metric t) z ≤ B m := by
   obtain ⟨R, hR, hRrho, hmaps⟩ :=
     F.exists_eventually_image_compact_subset_inner_ball hrho hradial hcompact hupper hV
   obtain ⟨r, A, θ, hr, hRr, hA, hθ, htime, hbuffer⟩ := hbuffer R hR hRrho
@@ -1203,12 +1201,12 @@ private theorem metricCInfConvergenceOnCompacts_terminal_of_pointed_localPullbac
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (V : TopologicalSpace.Opens P.M) (N : ℕ)
     (hsource : ∀ i, (V : Set P.M) ⊆ F.source (i + N))
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := V) D)
+    (S : ℕ → SolutionFamily (I := I) (M := V))
     (hF : ∀ i, IsLocalDiffeomorph I I ∞
       (fun z : V => F.map (i + N) z.val))
-    (hterminal : ∀ i, (S i).base.metric 0 =
+    (hterminal : ∀ i, (S i).metric 0 =
       localPullMetric (X.obj (f (i + N))).metric (fun z : V => F.map (i + N) z.val) (hF i)) :
-    MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
+    MetricCInfConvergenceOnCompacts (fun i => (S i).metric 0)
       (P.metric.restrictOpen V) (P.metric.restrictOpen V) := by
   apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical V N hsource
   intro i z v w
@@ -1327,32 +1325,30 @@ private theorem exists_compatible_solution_limits_of_pointed_terminal_pullbacks
     (V : ℕ → TopologicalSpace.Opens P.M) (N : ℕ → ℕ)
     (hsource : ∀ n i, (V n : Set P.M) ⊆ F.source (i + N n))
     (θ : ℕ → ℝ) (hθ : ∀ n, 0 < θ n)
-    (S : ∀ n, ℕ → SolutionOn (I := I) (M := V n)
-      (RealTimeInterval.closed (-(θ n)) 0 (neg_nonpos.mpr (hθ n).le)))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n, ℕ → SolutionFamily (I := I) (M := V n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-(θ n)) 0 (neg_nonpos.mpr (hθ n).le)))
     (hF : ∀ n i, IsLocalDiffeomorph I I ∞ (fun z : V n => F.map (i + N n) z.val))
-    (hterminal : ∀ n i, (S n i).base.metric 0 = localPullMetric
+    (hterminal : ∀ n i, (S n i).metric 0 = localPullMetric
       (X.obj (f (i + N n))).metric (fun z : V n => F.map (i + N n) z.val) (hF n i))
     (hcurv : ∀ n m, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
-      ∀ t ∈ Icc (-(θ n / 2)) 0, ∀ z : V n, curvDerivNorm m ((S n i).base.metric t) z ≤ B)
+      ∀ t ∈ Icc (-(θ n / 2)) 0, ∀ z : V n, curvDerivNorm m ((S n i).metric t) z ≤ B)
     (hcompat : ∀ n m t, t ∈ Icc (-(θ n / 4)) 0 → t ∈ Icc (-(θ m / 4)) 0 →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : V n ⊓ V m ≤ V n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : V n ⊓ V m ≤ V m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (V n),
         (∀ n, g n 0 = P.metric.restrictOpen (V n)) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := V n)
-          (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n])))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := V n)) (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n]))) ∧
         (∀ n, ∀ K : Set (V n), IsCompact K → ∀ q : ℕ, ∀ ε : ℝ, 0 < ε →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(θ n / 4)) 0,
-            metricDerivNormSupOn K q ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K q ((S n (rho i - N n)).metric t)
               (g n t) (P.metric.restrictOpen (V n)) < ε) ∧
         ∀ n m t, t ∈ Icc (-(θ n / 4)) 0 → t ∈ Icc (-(θ m / 4)) 0 →
           (g n t).restrictOpenOfSubset (inf_le_left : V n ⊓ V m ≤ V n) =
             (g m t).restrictOpenOfSubset (inf_le_right : V n ⊓ V m ≤ V m) := by
-  have ht : ∀ n, MetricCInfConvergenceOnCompacts (fun i => (S n i).base.metric 0)
+  have ht : ∀ n, MetricCInfConvergenceOnCompacts (fun i => (S n i).metric 0)
       (P.metric.restrictOpen (V n)) (P.metric.restrictOpen (V n)) :=
     fun n => metricCInfConvergenceOnCompacts_terminal_of_pointed_localPullback
       F C hcanonical (V n) (N n) (hsource n) (S n) (hF n) (hterminal n)
@@ -1393,7 +1389,7 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
     {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
     (x : ∀ i, (G i).terminalRegularOpen)
     (L : ∀ i, (G i).TerminalLimitMetric)
-    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (hinit : ∀ i, (G i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
     (q Q : ℕ → ℝ) (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
     (hQ : ∀ i, 1 ≤ Q i)
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {phi : ℕ → ℕ}
@@ -1436,8 +1432,7 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
           (H (phi i)).time first ≤ s (phi i) - θ / Q (phi i))
     (V : ℕ → TopologicalSpace.Opens P.M) (hV : ∀ n, IsCompact (closure (V n : Set P.M))) :
     ∃ R r A θ : ℕ → ℝ, ∃ hθ : ∀ n, 0 < θ n, ∃ B : ℕ → ℕ → ℝ, ∃ N : ℕ → ℕ,
-    ∃ S : ∀ n, ℕ → SolutionOn (I := ThreeModel) (M := V n)
-      (RealTimeInterval.closed (-(θ n)) 0 (neg_nonpos.mpr (hθ n).le)),
+    ∃ S : ∀ n, ℕ → SolutionFamily (I := ThreeModel) (M := V n),
       (∀ n, 0 < R n ∧ 0 < r n ∧ R n + r n < rho ∧ 1 ≤ A n ∧
         6 * C * (A n * θ n) ≤ 1 ∧ ∀ m, 0 ≤ B n m) ∧
       (∀ n i,
@@ -1467,11 +1462,11 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
           (G (phi (i + N n))) (riemannianClosedBallOf
             (scaleMetric (Q (phi (i + N n))) (zero_lt_one.trans_le (hQ (phi (i + N n)))) (L (phi (i + N n))).metric) (x (phi (i + N n))) ((R n) + (r n))) ∘ Ψ =
               (fun z : (V n) => F.map (i + N n) z.val) ∧
-        IsSolutionOn (S n i) ∧
-        (S n i).base.metric 0 = localPullMetric
+        IsSolutionOn (S n i) (RealTimeInterval.closed (-(θ n)) 0 (neg_nonpos.mpr (hθ n).le)) ∧
+        (S n i).metric 0 = localPullMetric
           (scaleMetric (Q (phi (i + N n))) (zero_lt_one.trans_le (hQ (phi (i + N n)))) (L (phi (i + N n))).metric)
           (fun z : (V n) => F.map (i + N n) z.val) hFv ∧
-        (∀ t, (S n i).base.metric t = localPullMetric
+        (∀ t, (S n i).metric t = localPullMetric
           (scaleMetric (Q (phi (i + N n))) (zero_lt_one.trans_le (hQ (phi (i + N n)))) (gflow (s (phi (i + N n)) + t / Q (phi (i + N n))))) Ψ hΨ) ∧
         (∀ (j : Fin (H (phi (i + N n))).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi (i + N n))),
           ∀ t ∈ Icc ((H (phi (i + N n))).time j.castSucc) ((H (phi (i + N n))).time j.succ),
@@ -1494,15 +1489,14 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
             (G (phi (i + N n))) (riemannianClosedBallOf
               (scaleMetric (Q (phi (i + N n))) (zero_lt_one.trans_le (hQ (phi (i + N n)))) (L (phi (i + N n))).metric) (x (phi (i + N n))) ((R n) + (r n)))) ∧
         ∀ m : ℕ, ∀ t ∈ Icc (-((θ n) / 2)) 0, ∀ z : (V n),
-          curvDerivNorm m ((S n i).base.metric t) z ≤ (B n) m ) ∧
+          curvDerivNorm m ((S n i).metric t) z ≤ (B n) m ) ∧
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric ThreeModel (V n),
         (∀ n, g n 0 = P.metric.restrictOpen (V n)) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := ThreeModel) (M := V n)
-          (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n])))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := ThreeModel) (M := V n)) (RealTimeInterval.closed (-(θ n / 4)) 0 (by linarith [hθ n]))) ∧
         (∀ n, ∀ K : Set (V n), IsCompact K → ∀ k : ℕ, ∀ ε : ℝ, 0 < ε →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(θ n / 4)) 0,
-            metricDerivNormSupOn K k ((S n (ψ i - N n)).base.metric t)
+            metricDerivNormSupOn K k ((S n (ψ i - N n)).metric t)
               (g n t) (P.metric.restrictOpen (V n)) < ε) ∧
         ∀ n m t, t ∈ Icc (-(θ n / 4)) 0 → t ∈ Icc (-(θ m / 4)) 0 →
           (g n t).restrictOpenOfSubset (inf_le_left : V n ⊓ V m ≤ V n) =
@@ -1540,9 +1534,9 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
       hmap n j, hS n j, hzero n j, hmetric n j, hslabs n j, hlast n j,
       hterminal n j, hcurv n j⟩
   · have hcompat : ∀ n m t, t ∈ Icc (-(θ n / 4)) 0 → t ∈ Icc (-(θ m / 4)) 0 →
-        (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+        (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
           (inf_le_left : V n ⊓ V m ≤ V n)) =ᶠ[atTop]
-        (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+        (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
           (inf_le_right : V n ⊓ V m ≤ V m)) := by
       intro n m t htn htm
       filter_upwards [eventually_ge_atTop (N n), eventually_ge_atTop (N m)] with i hin him
@@ -1550,9 +1544,9 @@ theorem exists_compatible_historical_solution_limits_of_pointed_convergence
           ⟨i, hin⟩ := Subtype.ext (Nat.sub_add_cancel hin)
       have eim : (⟨i - N m + N m, Nat.le_add_left (N m) (i - N m)⟩ : {k : ℕ // N m ≤ k}) =
           ⟨i, him⟩ := Subtype.ext (Nat.sub_add_cancel him)
-      change ((rowS n ⟨i - N n + N n, Nat.le_add_left _ _⟩).base.metric t).restrictOpenOfSubset
+      change ((rowS n ⟨i - N n + N n, Nat.le_add_left _ _⟩).metric t).restrictOpenOfSubset
           (inf_le_left : V n ⊓ V m ≤ V n) =
-        ((rowS m ⟨i - N m + N m, Nat.le_add_left _ _⟩).base.metric t).restrictOpenOfSubset
+        ((rowS m ⟨i - N m + N m, Nat.le_add_left _ _⟩).metric t).restrictOpenOfSubset
           (inf_le_right : V n ⊓ V m ≤ V m)
       rw [ein, eim, hmetric n ⟨i, hin⟩ t, hmetric m ⟨i, him⟩ t]
       have hclockn : (H (phi i)).time (first n ⟨i, hin⟩) ≤ s (phi i) + t / Q (phi i) := by

@@ -67,36 +67,36 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem ricciFlowPDE_Ici_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S) :
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω)) :
     ∀ t ∈ Set.Ico alpha omega, ∀ (x : M) (v w : TangentSpace I x),
-      HasDerivWithinAt (fun s : ℝ => (S.base.metric s).inner x v w)
-        ((-2 : ℝ) * ricciTensor (I := I) (S.base.metric t) x v w) (Set.Ici alpha) t := by
+      HasDerivWithinAt (fun s : ℝ => (S.metric s).inner x v w)
+        ((-2 : ℝ) * ricciTensor (I := I) (S.metric t) x v w) (Set.Ici alpha) t := by
   have hinterior : ∀ t ∈ Set.Ioo alpha omega, ∀ (x : M) (v w : TangentSpace I x),
-      HasDerivWithinAt (fun s : ℝ => (S.base.metric s).inner x v w)
-        ((-2 : ℝ) * ricciTensor (I := I) (S.base.metric t) x v w) (Set.Ici alpha) t := by
+      HasDerivWithinAt (fun s : ℝ => (S.metric s).inner x v w)
+        ((-2 : ℝ) * ricciTensor (I := I) (S.metric t) x v w) (Set.Ici alpha) t := by
     intro t ht x v w
-    have hval : S.ricciAt t x (vec2 v w) = ricciTensor (I := I) (S.base.metric t) x v w :=
-      metricRicciAt_apply_eq_ricciTensor (S.base.metric t) x v w
+    have hval : S.ricciAt t x (vec2 v w) = ricciTensor (I := I) (S.metric t) x v w :=
+      metricRicciAt_apply_eq_ricciTensor (S.metric t) x v w
     have h := metricDerivAt (I := I) S hS ⟨t, ht⟩ x v w
     rw [hval] at h
     exact h.hasDerivWithinAt
   have hric_cont : ∀ (x : M) (v w : TangentSpace I x),
-      ContinuousOn (fun s : ℝ => ricciTensor (I := I) (S.base.metric s) x v w)
+      ContinuousOn (fun s : ℝ => ricciTensor (I := I) (S.metric s) x v w)
         (Set.Ico alpha omega) := by
     intro x v w
     refine (tensor2_eval_contOn hS.ricciCont x v w).congr (fun s _ => ?_)
-    have e1 : S.ricci s x = metricRicciAt (S.base.metric s) x := by
-      simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
-    change ricciTensor (I := I) (S.base.metric s) x v w =
+    have e1 : S.ricci s x = metricRicciAt (S.metric s) x := by
+      simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    change ricciTensor (I := I) (S.metric s) x v w =
       S.ricci s x (vec2 v w)
     rw [e1]
-    exact (metricRicciAt_apply_eq_ricciTensor (S.base.metric s) x v w).symm
+    exact (metricRicciAt_apply_eq_ricciTensor (S.metric s) x v w).symm
   intro t ht x v w
   rcases eq_or_lt_of_le ht.1 with rfl | hlt
   · refine hasDerivWithinAt_Ici_boundary hαω
-      (fun s => (S.base.metric s).inner x v w)
-      (fun s => (-2 : ℝ) * ricciTensor (I := I) (S.base.metric s) x v w) ?_ ?_
+      (fun s => (S.metric s).inner x v w)
+      (fun s => (-2 : ℝ) * ricciTensor (I := I) (S.metric s) x v w) ?_ ?_
       (fun s hs => hinterior s hs x v w)
     · refine (tensor2_eval_contOn hS.smoothMetric.metricTensor_cont x v w).congr
         (fun s _ => ?_)
@@ -111,16 +111,16 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem hell_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     {K : ℝ} (hK : 0 ≤ K)
     (hric : ∀ t ∈ Set.Ico alpha omega, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (I := I) (S.base.metric t) x v v| ≤ K * (S.base.metric t).inner x v v) :
+      |ricciTensor (I := I) (S.metric t) x v v| ≤ K * (S.metric t).inner x v v) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico alpha omega, ∀ s ∈ Set.Ico t₁ omega,
       ∀ x : M, ∀ v : TangentSpace I x,
-        Λ⁻¹ * (S.base.metric alpha).inner x v v ≤ (S.base.metric s).inner x v v ∧
-          (S.base.metric s).inner x v v ≤ Λ * (S.base.metric alpha).inner x v v :=
-  exists_metric_equiv_Ico_of_ricciTensor_bound (fun t => S.base.metric t) hαω hK
+        Λ⁻¹ * (S.metric alpha).inner x v v ≤ (S.metric s).inner x v v ∧
+          (S.metric s).inner x v v ≤ Λ * (S.metric alpha).inner x v v :=
+  exists_metric_equiv_Ico_of_ricciTensor_bound (fun t => S.metric t) hαω hK
     (ricciFlowPDE_Ici_of_solution hS) hric
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
@@ -237,12 +237,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem chartGram_smooth_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1) x₀ p.2 i j)
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
       (Set.Ioo alpha omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   set e := trivializationAt E (TangentSpace I) x₀ with he
   have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
@@ -258,19 +258,19 @@ theorem chartGram_smooth_of_solution
   have h := hS.smoothMetric.frameCompSmooth (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j
   refine h.congr fun p hp => ?_
   have hx : p.2 ∈ e.baseSet := hp.2
-  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hx i, hbridge hx j,
-    SolutionOn.family]
+  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hx i, hbridge hx j
+    ]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [SigmaCompactSpace M] in
 theorem chartGram_cont_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1) x₀ p.2 i j)
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
       (Set.Ico alpha omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
   rw [continuousOn_iff_continuous_domRestrict]
@@ -303,37 +303,37 @@ theorem chartGram_cont_of_solution
     (hS.smoothMetric.metricTensor_cont).eval_continuous (P := ↥s) hτ hτK hb hv
   refine heval.congr (fun q => ?_)
   rw [Tensor0SBundle.metricTensorField_apply]
-  simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, SolutionOn.family]
+  simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
 
 omit [SigmaCompactSpace M] in
 theorem movingShi_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : SolutionFamily (I := I) (M := M)}
     (_hdim : Module.finrank ℝ E = 3)
-    (_hS : IsSolutionOn (I := I) S)
+    (_hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (_hbound : ∃ K : ℝ, ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
-      normSq0S (I := I) (S.base.metric t) x 4 ((S.base.rm04 t) x) ≤ K) :
+      normSq0S (I := I) (S.metric t) x 4 ((S.rm04 t) x) ≤ K) :
     ∃ KShi : ℝ, 0 ≤ KShi ∧ ∃ tShi ∈ Set.Ico alpha omega,
       ∀ ψ ∈ Set.Ico tShi omega,
         MovingShiBoundOn (I := I) Set.univ tShi ψ
-          (fun _ t => S.base.metric t) 3 KShi := by
+          (fun _ t => S.metric t) 3 KShi := by
   exact movingShiBoundSolution (I := I) _hdim _hS _hbound
 
 omit [SigmaCompactSpace M] in
 theorem shiCovBound_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : SolutionFamily (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (_hS : IsSolutionOn (I := I) S)
+    (_hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     (_hbound : ∃ K : ℝ, ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
-      normSq0S (I := I) (S.base.metric t) x 4 ((S.base.rm04 t) x) ≤ K)
+      normSq0S (I := I) (S.metric t) x 4 ((S.rm04 t) x) ≤ K)
     (hEquiv : ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico alpha omega,
       ∀ s ∈ Set.Ico t₁ omega, ∀ x : M, ∀ v : TangentSpace I x,
-        Λ⁻¹ * (S.base.metric alpha).inner x v v ≤ (S.base.metric s).inner x v v ∧
-          (S.base.metric s).inner x v v ≤ Λ * (S.base.metric alpha).inner x v v) :
+        Λ⁻¹ * (S.metric alpha).inner x v v ≤ (S.metric s).inner x v v ∧
+          (S.metric s).inner x v v ≤ Λ * (S.metric alpha).inner x v v) :
     ∃ C : ℝ, 1 ≤ C ∧ ∃ t₂ ∈ Set.Ico alpha omega, ∀ s ∈ Set.Ico t₂ omega,
       ∀ a : ℕ, a ≤ 3 →
-        MetricCovDerivOrderBoundOn Set.univ a (S.base.metric s) (S.base.metric alpha) C := by
+        MetricCovDerivOrderBoundOn Set.univ a (S.metric s) (S.metric alpha) C := by
   classical
   obtain ⟨Λ, hΛ, t₁, ht₁, hEquivTail⟩ := hEquiv
   obtain ⟨KShi, hKShi0, tShi, htShi, hShi⟩ :=
@@ -345,8 +345,8 @@ theorem shiCovBound_of_solution
   have hαt₂ : alpha < t₂ :=
     lt_of_le_of_lt (le_trans ht₁.1 (le_max_left _ _)) hmaxt₂
   let D := RealTimeInterval.closedOpen alpha omega hαω
-  let gSeq : Nat → ℝ → SmoothRiemannianMetric I M := fun _ t => S.base.metric t
-  let gRef : SmoothRiemannianMetric I M := S.base.metric alpha
+  let gSeq : Nat → ℝ → SmoothRiemannianMetric I M := fun _ t => S.metric t
+  let gRef : SmoothRiemannianMetric I M := S.metric alpha
   have hequivWindow : ∀ ψ ∈ Set.Ico t₂ omega,
       MetricUniformEquivalentOnWindow (I := I) Set.univ t₂ ψ gRef gSeq (fun _ => Λ) := by
     intro ψ hψ i t ht
@@ -373,7 +373,7 @@ theorem shiCovBound_of_solution
         change t ∈ Set.Ioo alpha omega
         exact ⟨lt_of_lt_of_le hαt₂ ht.1, lt_of_le_of_lt ht.2 hψ.2⟩)
       (fun _ p hp V x₀ => solutionTowerSwap_regularity (I := I) gRef S _hS q hDreg p hp V x₀)) i x
-  obtain ⟨initialC, hinitC0, hinit⟩ := exists_metricCovDerivNorm_bound (I := I) (S.base.metric t₂) gRef
+  obtain ⟨initialC, hinitC0, hinit⟩ := exists_metricCovDerivNorm_bound (I := I) (S.metric t₂) gRef
   have htime : ∀ t ∈ Set.Ico t₂ omega, |t - t₂| ≤ omega - t₂ := by
     intro t ht
     rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
@@ -390,7 +390,7 @@ theorem shiCovBound_of_solution
   obtain ⟨C₃, hC₃⟩ := hpos 3 (by omega) (by omega)
   let Cpos := max C₁ (max C₂ C₃)
   have hposAll : ∀ s ∈ Set.Ico t₂ omega, ∀ a : Nat, 1 ≤ a → a ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ a (S.base.metric s) gRef Cpos := by
+      MetricCovDerivOrderBoundOn (I := I) Set.univ a (S.metric s) gRef Cpos := by
     intro s hs a ha1 ha3
     have ha : a = 1 ∨ a = 2 ∨ a = 3 := by omega
     rcases ha with rfl | rfl | rfl
@@ -402,7 +402,7 @@ theorem shiCovBound_of_solution
       exact le_trans (hC₃ 0 s hs x hx) (le_trans (le_max_right _ _) (le_max_right _ _))
   let C₀ := Λ * Real.sqrt (Module.finrank Real E : Real)
   have hC₀ : ∀ s ∈ Set.Ico t₂ omega,
-      MetricCovDerivOrderBoundOn (I := I) Set.univ 0 (S.base.metric s) gRef C₀ := by
+      MetricCovDerivOrderBoundOn (I := I) Set.univ 0 (S.metric s) gRef C₀ := by
     intro s hs
     apply covOrder_zero_le (I := I)
     refine ⟨hΛ, ?_⟩
@@ -422,21 +422,21 @@ theorem shiCovBound_of_solution
 omit [SigmaCompactSpace M] in
 theorem exists_metric_equivalence_and_covariant_derivative_bounds_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : SolutionFamily (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hαω))
     {K : ℝ} (hK : 0 ≤ K)
     (hric : ∀ t ∈ Set.Ico alpha omega, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (I := I) (S.base.metric t) x v v| ≤ K * (S.base.metric t).inner x v v)
+      |ricciTensor (I := I) (S.metric t) x v v| ≤ K * (S.metric t).inner x v v)
     (hbound : ∃ K' : ℝ, ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
-      normSq0S (I := I) (S.base.metric t) x 4 ((S.base.rm04 t) x) ≤ K') :
+      normSq0S (I := I) (S.metric t) x 4 ((S.rm04 t) x) ≤ K') :
     (∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico alpha omega, ∀ s ∈ Set.Ico t₁ omega,
       ∀ x : M, ∀ v : TangentSpace I x,
-        Λ⁻¹ * (S.base.metric alpha).inner x v v ≤ (S.base.metric s).inner x v v ∧
-          (S.base.metric s).inner x v v ≤ Λ * (S.base.metric alpha).inner x v v) ∧
+        Λ⁻¹ * (S.metric alpha).inner x v v ≤ (S.metric s).inner x v v ∧
+          (S.metric s).inner x v v ≤ Λ * (S.metric alpha).inner x v v) ∧
     (∃ C : ℝ, 1 ≤ C ∧ ∃ t₂ ∈ Set.Ico alpha omega, ∀ s ∈ Set.Ico t₂ omega,
       ∀ a : ℕ, a ≤ 3 →
-        MetricCovDerivOrderBoundOn Set.univ a (S.base.metric s) (S.base.metric alpha) C) := by
+        MetricCovDerivOrderBoundOn Set.univ a (S.metric s) (S.metric alpha) C) := by
   have hEquiv := hell_of_solution hS hK hric
   exact ⟨hEquiv, shiCovBound_of_solution hdim hS hbound hEquiv⟩
 

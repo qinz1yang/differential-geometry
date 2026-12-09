@@ -37,9 +37,9 @@ private def actionRmFactor (E : Type uE) [NormedAddCommGroup E]
 omit [NeZero (Module.finrank Real E)] [T2Space M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem regularitySpeed_int_c1
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -66,11 +66,11 @@ private theorem regularitySpeed_int_c1
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedCosts_bdd_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T a b : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : M) :
     BddBelow {r : Real | ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -85,9 +85,9 @@ theorem lRegularizedCosts_bdd_rm
   refine ⟨C * (b - a), ?_⟩
   intro r hr
   obtain ⟨alpha, halpha, _hstart, _hend, rfl⟩ := hr
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hkin := regularitySpeed_int_c1 (I := I) S hMet hSc T a b hab alpha
     halpha.contMDiffOn hregBack
   have hLag := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T a b hab alpha
@@ -124,12 +124,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [PreconnectedSpace M] in
 theorem lRegularizedAction_ge_riemannianEDistOf_sq_div
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {tau : ℝ} (htau : 0 < tau) (g : SmoothRiemannianMetric I M)
     (htime : ∀ s ∈ Icc 0 (Real.sqrt tau), T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc 0 (Real.sqrt tau), ∀ z : M, ∀ v : TangentSpace I z,
-      g.inner z v v ≤ (S.base.metric (T - s ^ 2)).inner z v v)
+      g.inner z v v ≤ (S.metric (T - s ^ 2)).inner z v v)
     (hscalar : ∀ s ∈ Icc 0 (Real.sqrt tau), ∀ z : M,
       0 ≤ S.scalar (T - s ^ 2) z) :
     (riemannianEDistOf (I := I) g (alpha 0) (alpha (Real.sqrt tau))).toReal ^ 2 /
@@ -167,12 +167,12 @@ theorem lRegularizedAction_ge_riemannianEDistOf_sq_div
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lCost_ge_riemannianEDistOf_sq_div
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x y : M) {tau : ℝ} (htau : 0 < tau)
     (g : SmoothRiemannianMetric I M)
     (htime : ∀ s ∈ Icc 0 (Real.sqrt tau), T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc 0 (Real.sqrt tau), ∀ z : M, ∀ v : TangentSpace I z,
-      g.inner z v v ≤ (S.base.metric (T - s ^ 2)).inner z v v)
+      g.inner z v v ≤ (S.metric (T - s ^ 2)).inner z v v)
     (hscalar : ∀ s ∈ Icc 0 (Real.sqrt tau), ∀ z : M,
       0 ≤ S.scalar (T - s ^ 2) z) :
     (riemannianEDistOf (I := I) g x y).toReal ^ 2 / (2 * Real.sqrt tau) ≤
@@ -205,7 +205,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : RealTimeInterval}
 
 private theorem lRegularizedAction_ge_of_scalar_lower_bound
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (γ : ℝ → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (γ : ℝ → M)
     {a b B : ℝ} (hab : a ≤ b)
     (hscalar : ∀ t ∈ Ioo a b, -B ≤ S.scalar (T - t ^ 2) (γ t))
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b) :
@@ -223,7 +223,7 @@ variable [T2Space M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedCosts_bdd_of_scalar_lower
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b B : ℝ} (hab : a ≤ b)
     (htime : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (hscalar : ∀ t ∈ Ioo a b, ∀ z : M, -B ≤ S.scalar (T - t ^ 2) z)
@@ -245,7 +245,7 @@ theorem lRegularizedCosts_bdd_of_scalar_lower
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedCosts_bdd_of_compact [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b : ℝ} (hab : a ≤ b) (htime : ∀ t ∈ Icc a b, T - t ^ 2 ∈ D.carrier)
     (x y : M) :
     BddBelow {r : ℝ | ∃ α : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 α ∧

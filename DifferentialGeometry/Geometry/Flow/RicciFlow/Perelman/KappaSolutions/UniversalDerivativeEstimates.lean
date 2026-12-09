@@ -64,8 +64,8 @@ theorem exists_universal_precompactness
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-              (fun s => L.S.base.metric s)
-              (fun s => ((universalNormalizedSeq X hX ht p).term (phi i)).S.base.metric s)
+              (fun s => L.S.metric s)
+              (fun s => ((universalNormalizedSeq X hX ht p).term (phi i)).S.metric s)
               (Phi.map i) K (Icc a b) order ε)) ∧
         ((∀ i, NoncompactSpace (X i).M) → NoncompactSpace L.M) := by
   have hnorm (i : ℕ) : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant
@@ -104,20 +104,20 @@ def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
     IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F → ∀ t ≤ 0, ∀ x : F.M,
-      mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
+      mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
     IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
     IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
-      mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
+      mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval),
         IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F →
         ¬ IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
-          mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
+          mixedCurvatureNorm F.S ancientTimeInterval a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
   obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := Topology.Manifold.ThreeSpaceModel)
     Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
@@ -132,14 +132,14 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x
   have hdist : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
-      ((universalNormalizedFlow F hF ht x).S.base.metric 0)
+      ((universalNormalizedFlow F hF ht x).S.metric 0)
       (universalNormalizedFlow F hF ht x).basepoint
       (universalNormalizedFlow F hF ht x).basepoint ≤ ENNReal.ofReal 0 := by
     rw [riemannianEDistOf_self]
     exact bot_le
   have hnorm := (hbound ancientTimeInterval (universalNormalizedFlow F hF ht x) hG hbase
     0 le_rfl (universalNormalizedFlow F hF ht x).basepoint hdist).2
-  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=
+  have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ) (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) a b 0 x ≤ C :=
     hnorm
   have hscale := mixedCurvatureNorm_curvatureNormalizedSolution (I := Topology.Manifold.ThreeSpaceModel) F.S F.isSolution
     hF.carrier_eq hF.regular_eq t Q hQ ht a b (le_refl (0 : ℝ)) x

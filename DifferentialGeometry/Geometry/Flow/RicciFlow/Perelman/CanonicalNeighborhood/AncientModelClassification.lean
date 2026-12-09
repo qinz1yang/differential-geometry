@@ -64,15 +64,15 @@ theorem kappaUniformCanonicalClassification_of_ancientModelClassification
           (IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) P ∨
             IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) universalKappaConstant P) →
           PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) P 1 →
-            Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
+            Nonempty (CanonicalWitness P.S ancientTimeInterval (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa delta : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     kappaUniformCanonicalClassification.{u} := by
   intro eps heps heps44
   obtain ⟨C1, C2, hC1, hC2, hmain⟩ := hclass eps heps heps44

@@ -31,18 +31,18 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_ray_near
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z)
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (A : Real)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b < A)
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b < A)
     (q : Nat → M)
-    (hq : Tendsto q atTop (nhds (lRegularizedCurve S T x Z b))) :
+    (hq : Tendsto q atTop (nhds (lRegularizedCurve S D T x Z b))) :
     ∀ᶠ n in atTop, lCost S T x (q n) (b ^ 2) < A := by
   obtain ⟨rho, hrho, hrho_id, _hrho_deriv, hrho_range⟩ :=
     exists_lRegularizedDomain_smoothClamp S T x Z hb0 hb
   let z : E := Z
-  let gamma : Real → M := fun s ↦ lRegularizedCurve S T x Z (rho s)
+  let gamma : Real → M := fun s ↦ lRegularizedCurve S D T x Z (rho s)
   have hrhoM : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞ rho :=
     contMDiff_iff_contDiff.mpr hrho
@@ -54,16 +54,16 @@ theorem lCost_ray_near
   have hgammaInf : ContMDiff (modelWithCornersSelf Real Real) I ∞ gamma := by
     rw [← contMDiffOn_univ]
     change ContMDiffOn (modelWithCornersSelf Real Real) I ∞
-      (fun s ↦ lRegularizedCurve S T x Z (rho s)) univ
+      (fun s ↦ lRegularizedCurve S D T x Z (rho s)) univ
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_range s)
   have hgamma : ContMDiff (modelWithCornersSelf Real Real) I 1 gamma :=
     hgammaInf.of_le (by norm_num)
-  have heq : EqOn gamma (lRegularizedCurve S T x Z) (Icc (0 : Real) b) := by
+  have heq : EqOn gamma (lRegularizedCurve S D T x Z) (Icc (0 : Real) b) := by
     intro s hs
-    exact congrArg (lRegularizedCurve S T x Z) (hrho_id hs)
+    exact congrArg (lRegularizedCurve S D T x Z) (hrho_id hs)
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     exact lRegularizedDomain_regularity S T x Z
@@ -89,8 +89,8 @@ theorem lCost_ray_near
       (sq_le_sq₀ hs.1 hb0.le).2 hs.2
     exact ⟨by linarith, by nlinarith [sq_nonneg s]⟩
   have hact : lRegularizedAction S T gamma 0 b =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
-    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S T x Z) 0 b
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
+    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S D T x Z) 0 b
     intro s hs
     apply heq
     have hs' : s ∈ Ioo (0 : Real) b := by
@@ -110,43 +110,43 @@ theorem lCost_ray_near
     rw [Real.sqrt_sq_eq_abs, abs_of_pos hb0, hact]
     exact hA
   exact lCost_lt_event (I := I) S hS T (T - b ^ 2) T (b ^ 2)
-    (sq_pos_of_pos hb0) htime hback' x (lRegularizedCurve S T x Z b) gamma hgamma
+    (sq_pos_of_pos hb0) htime hback' x (lRegularizedCurve S D T x Z b) gamma hgamma
     (by simp only [gamma, hrho0, lRegularizedCurve_zero])
     (by simp only [gamma, Real.sqrt_sq_eq_abs, abs_of_pos hb0, hrhob])
     hreg' A hA' q hq
 
 theorem lMinimizingVector_end_bdd
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z)
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (W : Nat → TangentSpace I x)
-    (hmin : ∀ n, (W n, b ^ 2) ∈ lMinDomain S T x)
-    (hend : Tendsto (fun n ↦ lExp S T x (W n) (b ^ 2)) atTop
-      (nhds (lRegularizedCurve S T x Z b))) :
+    (hmin : ∀ n, (W n, b ^ 2) ∈ lMinDomain S D T x)
+    (hend : Tendsto (fun n ↦ lExp S D T x (W n) (b ^ 2)) atTop
+      (nhds (lRegularizedCurve S D T x Z b))) :
     Bornology.IsBounded (Set.range W) := by
   let act : Nat → Real := fun n ↦
-    lRegularizedAction S T (lRegularizedCurve S T x (W n)) 0 b
-  let A : Real := lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b + 1
-  have hA : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b < A := by
+    lRegularizedAction S T (lRegularizedCurve S D T x (W n)) 0 b
+  let A : Real := lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b + 1
+  have hA : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b < A := by
     dsimp only [A]
     linarith
   have hcost : ∀ᶠ n in atTop,
-      lCost S T x (lExp S T x (W n) (b ^ 2)) (b ^ 2) < A :=
+      lCost S T x (lExp S D T x (W n) (b ^ 2)) (b ^ 2) < A :=
     lCost_ray_near (I := I) S hS T x Z b hb0 hb A hA
-      (fun n ↦ lExp S T x (W n) (b ^ 2)) hend
+      (fun n ↦ lExp S D T x (W n) (b ^ 2)) hend
   obtain ⟨N, hN⟩ := eventually_atTop.1 hcost
   have hactEq (n : Nat) : act n =
-      lCost S T x (lExp S T x (W n) (b ^ 2)) (b ^ 2) := by
+      lCost S T x (lExp S D T x (W n) (b ^ 2)) (b ^ 2) := by
     have hminEq := ((mem_lMinDomain S T x (W n) (b ^ 2)).1 (hmin n)).2
     calc
       act n = lLength S T
-          (squareRootReparametrization (lRegularizedCurve S T x (W n))) 0 (b ^ 2) := by
+          (squareRootReparametrization (lRegularizedCurve S D T x (W n))) 0 (b ^ 2) := by
         simpa only [act, Real.sqrt_sq_eq_abs, abs_of_pos hb0] using
-          (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x (W n))
+          (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x (W n))
             (b ^ 2) (sq_nonneg b)).symm
-      _ = lCost S T x (lExp S T x (W n) (b ^ 2)) (b ^ 2) := by
-        rw [show squareRootReparametrization (lRegularizedCurve S T x (W n)) =
-          (fun r ↦ lRegularizedCurve S T x (W n) (Real.sqrt r)) by rfl]
+      _ = lCost S T x (lExp S D T x (W n) (b ^ 2)) (b ^ 2) := by
+        rw [show squareRootReparametrization (lRegularizedCurve S D T x (W n)) =
+          (fun r ↦ lRegularizedCurve S D T x (W n) (Real.sqrt r)) by rfl]
         exact hminEq
   let A' : Real := max A 0 + ∑ i ∈ Finset.range N, |act i|
   have hact (n : Nat) : act n ≤ A' := by
@@ -185,7 +185,7 @@ theorem lMinimizingVector_end_bdd
       rw [Real.sq_sqrt hnonneg]
       ring
     simpa only [heq] using hreg
-  have hdom (n : Nat) : b ∈ lRegularizedDomain S T x (W n) := by
+  have hdom (n : Nat) : b ∈ lRegularizedDomain S D T x (W n) := by
     have hpos := ((mem_lMinDomain S T x (W n) (b ^ 2)).1 (hmin n)).1
     have hdata := (mem_lExpPosDom S T x (W n) (b ^ 2)).1 hpos
     simpa only [Real.sqrt_sq_eq_abs, abs_of_pos hb0] using hdata.2.2

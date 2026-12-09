@@ -527,7 +527,7 @@ def rescaledHighScalarCapWindowResidual (K : ℕ → RetainedCoreHistory.{u}) (�
   let y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier := yG
   let hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon :=
     fun n => (K n).prefixAt_time_last _
-  let hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+  let hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
         (H n).initialMetric (Fin.last (H n).eventCount) := fun n => (K n).event_initial (j n)
   let hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n := hjt
   let hts : ∀ n, t n < s n := htj

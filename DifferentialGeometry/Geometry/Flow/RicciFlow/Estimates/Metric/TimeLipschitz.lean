@@ -66,26 +66,26 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of_local_bounds
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Set.Ico a b ⊆ D.regular)
     {U K : Set M} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (gRef : SmoothRiemannianMetric I M) {B : ℝ} (hB : 1 ≤ B)
     (heq : ∀ t ∈ Set.Ico a b,
-      MetricUniformEquivalentOn (I := I) U gRef (S.base.metric t) B)
+      MetricUniformEquivalentOn (I := I) U gRef (S.metric t) B)
     (N : ℕ) (C : ℕ → ℝ)
     (hC : ∀ q ≤ N, ∀ t ∈ Set.Ico a b, ∀ x ∈ U,
-      metricCovDerivNorm (I := I) q (S.base.metric t) gRef x ≤ C q)
+      metricCovDerivNorm (I := I) q (S.metric t) gRef x ≤ C q)
     {KShi : ℝ} (hKShi : 0 ≤ KShi)
     (hShi : ∀ ψ ∈ Set.Ico a b,
-      MovingShiBoundOn (I := I) U a ψ (fun _ t => S.base.metric t) N KShi) :
+      MovingShiBoundOn (I := I) U a ψ (fun _ t => S.metric t) N KShi) :
     ∀ q ≤ N, ∃ L : ℝ, 0 ≤ L ∧ ∀ s ∈ Set.Ico a b, ∀ t ∈ Set.Ico a b,
-      ∀ x ∈ K, metricDerivNorm (I := I) q (S.base.metric s) (S.base.metric t) gRef x
+      ∀ x ∈ K, metricDerivNorm (I := I) q (S.metric s) (S.metric t) gRef x
         ≤ L * |s - t| := by
-  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I M := fun _ t => S.base.metric t
+  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I M := fun _ t => S.metric t
   intro q hq
   have hev (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :
       ∀ x : M, ∀ r ∈ Set.Icc a ψ, ∀ v : Fin (q + 2) → TangentSpace I x,
-        HasDerivAt (fun t => metricCovDeriv (I := I) (S.base.metric t) gRef q x v)
+        HasDerivAt (fun t => metricCovDeriv (I := I) (S.metric t) gRef q x v)
           (((-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q 0 r x) v) r := by
     exact (hevComp_of_solutions (I := I) (β := a) (ψ := ψ) (N := q)
       (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl)
@@ -101,9 +101,9 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of
       intro t ht x hx
       have hsym := metricUniformEquivalentOn_symm (I := I) (heq t ht)
       have hcomp := sqrt_normSq0S_le_of_metric_equiv (I := I)
-        (g := S.base.metric t) (h := gRef) x 2 hB
+        (g := S.metric t) (h := gRef) x 2 hB
         (fun v => hsym.2 x (hKU hx) v)
-        (ricCovTower (I := I) (S.base.metric t) gRef 0 x)
+        (ricCovTower (I := I) (S.metric t) gRef 0 x)
       have hmove := hShi t ht 0 (Nat.zero_le N) 0 t ⟨ht.1, le_rfl⟩ x (hKU hx)
       rw [sqrt_normSq0S_smul, nablaRicReal_normSq]
       norm_num only [abs_neg, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
@@ -130,7 +130,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of
   let ψ := max s t
   have hψ : ψ ∈ Set.Ico a b :=
     ⟨hs.1.trans (le_max_left _ _), max_lt hs.2 ht.2⟩
-  exact timeLipschitz_of_hasDerivAt (I := I) gRef q (fun r => S.base.metric r)
+  exact timeLipschitz_of_hasDerivAt (I := I) gRef q (fun r => S.metric r)
     (fun r y => (-2 : ℝ) • nablaRicReal (I := I) gSeq gRef q 0 r y) K a ψ L
     (fun y _ r hr => hev ψ hψ y r hr)
     (fun y hy r hr => hric r ⟨hr.1, hr.2.trans_lt hψ.2⟩ y hy)

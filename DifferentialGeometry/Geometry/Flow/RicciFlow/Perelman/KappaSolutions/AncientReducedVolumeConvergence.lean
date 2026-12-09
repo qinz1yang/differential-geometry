@@ -114,14 +114,14 @@ theorem ancient_reducedVolume_tendsto_terminal
     Tendsto (fun T : ℝ => intrinsicReducedVolume F.S T p tau) (𝓝[<] (0 : ℝ))
       (𝓝 (intrinsicReducedVolume F.S 0 p tau)) := by
   let mu : Measure F.M := riemannianVolumeMeasure (I := I) (M := F.M)
-    (F.S.base.metric (0 - tau))
+    (F.S.metric (0 - tau))
   let nu : ℝ → Measure F.M := fun T => riemannianVolumeMeasure (I := I) (M := F.M)
-    (F.S.base.metric (T - tau))
+    (F.S.metric (T - tau))
   let density : ℝ → F.M → ℝ≥0∞ := fun T q => ENNReal.ofReal (redDensity F.S T p q tau)
   let A : ℝ := Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
   let bound : F.M → ℝ≥0∞ := fun q => ENNReal.ofReal (A * Real.exp
-    (-(1 / (4 * tau)) * (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal ^ 2))
+    (-(1 / (4 * tau)) * (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal ^ 2))
   obtain ⟨K, hK, hvol⟩ := exists_ancientKappa_volumeMeasure_le_exp F hF
   let c : ℝ → ℝ≥0∞ := fun T =>
     ENNReal.ofReal (Real.sqrt (Real.exp (2 * K * (0 - T)) ^ Module.finrank ℝ E))
@@ -174,9 +174,9 @@ theorem ancient_reducedVolume_antitone
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
-      simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
+      simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
         DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg
-          (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x)
+          (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
     have hz : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=
       le_antisymm hb (Real.sqrt_nonneg _)
     exact hx ((Real.sqrt_eq_zero hn).mp hz)

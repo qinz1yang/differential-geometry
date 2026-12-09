@@ -17,20 +17,20 @@ variable {A E H M : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
  {D : RealTimeInterval}
 
 theorem exists_lRegularizedGeodesicFamily_extension_to_time
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {s0 b : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀) (hs0J₀ : s0 ∈ J₀)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ J₀))
-    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S T (fun s => α (a, s)) J₀)
+    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) J₀)
     {γ : ℝ → M} {J : Set ℝ} (hJ : IsOpen J) (hconn : IsPreconnected J) (hs0J : s0 ∈ J) (hbJ : b ∈ J)
-    (hγ : IsLRegularizedGeodesicOn S T γ J)
+    (hγ : IsLRegularizedGeodesicOn S D T γ J)
     (hcenter : (fun r => α (a0, r)) =ᶠ[𝓝 s0] γ) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ J₀ ⊆ K ∧ b ∈ K ∧
         ∃ β : A × ℝ → M,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ β (U ×ˢ K) ∧
           EqOn β α (U ×ˢ J₀) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (a, r)) K) ∧
+          (∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) K) ∧
           EqOn (fun r => β (a0, r)) γ (K ∩ J) := by
   classical
   let ζ : A → TangentBundle I M := fun a => ⟨α (a, s0), lVelocity (I := I) (fun r => α (a, r)) s0⟩
@@ -65,7 +65,7 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_time
         ((hV.prod hJ₀).mem_nhds ⟨hUV hp.1, hpJ⟩)).congr_of_eventuallyEq (hβα p hpJ)).contMDiffWithinAt
     · exact (((hη p ⟨hp.1, hpK⟩).contMDiffAt
         ((hU.prod hK).mem_nhds ⟨hp.1, hpK⟩)).congr_of_eventuallyEq (hβη p ⟨hp.1, hpK⟩)).contMDiffWithinAt
-  have hβgeo (a : A) (ha : a ∈ U) : IsLRegularizedGeodesicOn S T (fun r => β (a, r)) (J₀ ∪ K) := by
+  have hβgeo (a : A) (ha : a ∈ U) : IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) (J₀ ∪ K) := by
     intro s hs
     rcases hs with hsJ | hsK
     · have heq : (fun r => β (a, r)) =ᶠ[𝓝 s] (fun r => α (a, r)) := by
@@ -92,20 +92,20 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_time
       (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
 
 theorem exists_lRegularizedGeodesicFamily_extension_from_boundary
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {w s0 b e : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀)
     (hwJ₀ : w ∈ J₀) (hs0J₀ : s0 ∈ J₀) (hs0 : s0 ∈ Ioo w e) (hb : b ∈ Ioo w e)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ J₀))
-    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
-    {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S T γ (Ioo w e))
+    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
+    {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S D T γ (Ioo w e))
     (hcenter : EqOn (fun r => α (a0, r)) γ (J₀ ∩ Icc w e)) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ w ∈ K ∧ b ∈ K ∧
         ∃ β : A × ℝ → M,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ β (U ×ˢ K) ∧
           EqOn β α (U ×ˢ (J₀ ∩ Iio e)) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (a, r)) (K ∩ Ioo w e)) ∧
+          (∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) (K ∩ Ioo w e)) ∧
           EqOn (fun r => β (a0, r)) γ (K ∩ Icc w e) := by
   classical
   let J₁ := J₀ ∩ Ioo w e
@@ -170,14 +170,14 @@ theorem exists_lRegularizedGeodesicFamily_extension_from_boundary
       exact (show β (a0, r) = η (a0, r) from ite_eq_right hrO).trans (hηcenter ⟨hrC.1, hrC.2⟩)
 
 theorem exists_lRegularizedGeodesicFamily_extension_to_boundary
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {α : A × ℝ → M} {V : Set A} {J₀ : Set ℝ} {a0 : A} {w c s0 e : ℝ}
     (hV : IsOpen V) (ha0 : a0 ∈ V) (hJ₀ : IsOpen J₀) (hconn₀ : IsPreconnected J₀)
     (hwJ₀ : w ∈ J₀) (hs0J₀ : s0 ∈ J₀) (hwc : w ≤ c) (hcs0 : c < s0) (hs0e : s0 < e)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ J₀))
-    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
+    (hcurves : ∀ a ∈ V, IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) (J₀ ∩ Ioo w e))
     {γ τ : ℝ → M} {W : Set ℝ} (hW : IsOpen W) (htail : Icc c e ⊆ W)
-    (hτ : IsLRegularizedGeodesicOn S T τ W)
+    (hτ : IsLRegularizedGeodesicOn S D T τ W)
     (hτγ : EqOn τ γ (Icc c e))
     (hcenter : EqOn (fun r => α (a0, r)) γ (J₀ ∩ Icc w e)) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
@@ -185,7 +185,7 @@ theorem exists_lRegularizedGeodesicFamily_extension_to_boundary
         ∃ β : A × ℝ → M,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ β (U ×ˢ K) ∧
           EqOn β α (U ×ˢ (J₀ ∩ Iio e)) ∧
-          (∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (a, r)) (K ∩ Ioi w)) ∧
+          (∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) (K ∩ Ioi w)) ∧
           EqOn (fun r => β (a0, r)) γ (K ∩ Icc w e) := by
   classical
   have hs0 : s0 ∈ Ioo w e := ⟨hwc.trans_lt hcs0, hs0e⟩
@@ -266,21 +266,21 @@ theorem exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
-    {D_G : RealTimeInterval} {G : SolutionOn (I := I) (M := Q) D_G}
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D_G : RealTimeInterval} {G : SolutionFamily (I := I) (M := Q)}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (g : M → Q) (hg : IsLocalDiffeomorph I I ∞ g)
     {T r c w d t₀ : ℝ} (hrc : r < c) (ht₀ : t₀ ∈ Ioo c w) (hwd : w < d)
     (hclock : ∀ q ∈ Ioo c w, T - q ^ 2 ∈ D_G.regular)
     (hmetric : ∀ q ∈ Ioo c w,
-      S.base.metric (T - q ^ 2) = localPullMetric (G.base.metric (T - q ^ 2)) g hg)
+      S.metric (T - q ^ 2) = localPullMetric (G.metric (T - q ^ 2)) g hg)
     {α : A × ℝ → Q} {θ : A × ℝ → M} {V U : Set A} {K L : Set ℝ} {a0 : A}
     (hU : IsOpen U) (hUV : U ⊆ V) (haU : a0 ∈ U)
     (hK : IsOpen K) (hKconn : IsPreconnected K) (hrK : r ∈ K) (ht₀K : t₀ ∈ K)
     (hL : IsOpen L) (hLconn : IsPreconnected L) (ht₀L : t₀ ∈ L) (hwL : w ∈ L)
     (hα : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ K))
     (hθ : ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ θ (U ×ˢ L))
-    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G T (fun q => α (z, q)) (K ∩ Ioo r w))
-    (hθgeo : ∀ z ∈ U, IsLRegularizedGeodesicOn S T (fun q => θ (z, q)) L)
+    (hαgeo : ∀ z ∈ V, IsLRegularizedGeodesicOn G D_G T (fun q => α (z, q)) (K ∩ Ioo r w))
+    (hθgeo : ∀ z ∈ U, IsLRegularizedGeodesicOn S D T (fun q => θ (z, q)) L)
     (heq : EqOn (fun p : A × ℝ => g (θ p)) α (U ×ˢ (L ∩ K ∩ Ioo c w)))
     {γ : ℝ → Q}
     (hαcenter : EqOn (fun q => α (a0, q)) γ (K ∩ Icc r w))
@@ -290,7 +290,7 @@ theorem exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ δ (U ×ˢ J) ∧
         EqOn δ α (U ×ˢ (K ∩ Iio w)) ∧
         (∀ z ∈ U, δ (z, w) = g (θ (z, w))) ∧
-        (∀ z ∈ U, IsLRegularizedGeodesicOn G T (fun q => δ (z, q)) (J ∩ Ioo r w)) ∧
+        (∀ z ∈ U, IsLRegularizedGeodesicOn G D_G T (fun q => δ (z, q)) (J ∩ Ioo r w)) ∧
         EqOn (fun q => δ (a0, q)) γ (J ∩ Icc r w) ∧
         EqOn δ (fun p : A × ℝ => g (θ p)) (U ×ˢ (L ∩ Ioo c d)) := by
   classical
@@ -323,7 +323,7 @@ theorem exists_lRegularizedGeodesicFamily_glue_of_localPullMetric
         filter_upwards [(hK.inter isOpen_Iio).mem_nhds hqK] with x hx
         exact hδα ⟨hz, hx⟩
       exact lRegularizedData_congr G T q hgerm (hαgeo z (hUV hz) q ⟨hqK.1, hq.2⟩)
-    · have hgeo := (show IsLRegularizedGeodesicOn S T (fun x => θ (z, x)) (L ∩ Ioo c w) from
+    · have hgeo := (show IsLRegularizedGeodesicOn S D T (fun x => θ (z, x)) (L ∩ Ioo c w) from
           fun x hx => hθgeo z hz x hx.1).comp_of_localPullMetric (S' := G) hg
           (fun x hx => by exact hmetric x hx.2) (fun x hx _ => by exact hclock x hx.2) (fun x hx => by
             filter_upwards [hL.mem_nhds hx.1] with v hv

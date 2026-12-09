@@ -34,13 +34,13 @@ def FarPointSeparatingNeckInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :
       (J : RealTimeInterval) (B : BackwardExtension L J),
       ¬ CompactSpace L.space.M → ∀ D : ℝ, 0 ≤ D →
       (∀ s ∈ J.carrier, ∀ y z : L.space.M,
-        |Geometry.Metric.metricDistance (B.solution.base.metric s) y z -
+        |Geometry.Metric.metricDistance (B.solution.metric s) y z -
           Geometry.Metric.metricDistance L.space.metric y z| ≤ D) →
       ∀ p : L.space.M, ∃ alpha D0 C0 : ℝ, 0 < alpha ∧ alpha < 1 / 11 ∧
         0 < D0 ∧ 0 < C0 ∧ ∀ s ∈ J.carrier, ∀ y : L.space.M,
           D0 < Geometry.Metric.metricDistance L.space.metric p y →
           C0 < B.solution.scalar s y →
-          ∃ (neck : Geometry.Neck.SpatialNeck (B.solution.base.metric s) alpha y) (z : L.space.M)
+          ∃ (neck : Geometry.Neck.SpatialNeck (B.solution.metric s) alpha y) (z : L.space.M)
             (c : Topology.ThreeManifold.TransversePath p z (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))))
             (d : TwoSidedSeparation (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
             Geometry.Metric.metricDistance L.space.metric p y < Geometry.Metric.metricDistance L.space.metric p z ∧
@@ -51,7 +51,7 @@ def FarPointSeparatingNeckInput (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :
               (p ∈ d.negativeSide ∧ z ∈ d.positiveSide)) ∧
             ∀ v ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
               ∀ w ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                Geometry.Metric.metricDistance (B.solution.base.metric s) v w ≤
+                Geometry.Metric.metricDistance (B.solution.metric s) v w ≤
                   C0 / Real.sqrt (B.solution.scalar s y)
 
 theorem far_point_separating_neck_of_input {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -61,20 +61,20 @@ theorem far_point_separating_neck_of_input {kappa sigma : ℝ} {Phi : ℝ → �
         (J : RealTimeInterval) (B : BackwardExtension L J),
         ¬ CompactSpace L.space.M → ∀ D : ℝ, 0 ≤ D →
         (∀ s ∈ J.carrier, ∀ y z : L.space.M,
-          |Geometry.Metric.metricDistance (B.solution.base.metric s) y z -
+          |Geometry.Metric.metricDistance (B.solution.metric s) y z -
             Geometry.Metric.metricDistance L.space.metric y z| ≤ D) →
         ∀ p : L.space.M, ∃ alpha D0 C0 : ℝ, 0 < alpha ∧ alpha < 1 / 11 ∧
           0 < D0 ∧ 0 < C0 ∧ ∀ s ∈ J.carrier, ∀ y : L.space.M,
             D0 < Geometry.Metric.metricDistance L.space.metric p y →
             C0 < B.solution.scalar s y →
-            ∃ (neck : Geometry.Neck.SpatialNeck (B.solution.base.metric s) alpha y) (z : L.space.M),
+            ∃ (neck : Geometry.Neck.SpatialNeck (B.solution.metric s) alpha y) (z : L.space.M),
               Geometry.Metric.metricDistance L.space.metric p y <
                 Geometry.Metric.metricDistance L.space.metric p z ∧
               p ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)) ∧
               z ∉ connectedComponentIn (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ p ∧
               ∀ v ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
                 ∀ w ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-                  Geometry.Metric.metricDistance (B.solution.base.metric s) v w ≤
+                  Geometry.Metric.metricDistance (B.solution.metric s) v w ≤
                     C0 / Real.sqrt (B.solution.scalar s y) := by
   obtain ⟨epsStar, hpos, hmain⟩ := h
   refine ⟨epsStar, hpos, fun eps heps hle X L J B hnc D hD hdist p => ?_⟩

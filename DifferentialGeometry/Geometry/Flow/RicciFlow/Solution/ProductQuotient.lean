@@ -304,7 +304,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [ConnectedSpace N] [LocallyPathConnectedSpace U] in
 theorem localPullMetric_eq_prod_real_of_initial_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := J) (M := B) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := J) (M := B)) (hS : IsSolutionOn S D)
     (g : ℝ → SmoothRiemannianMetric I N) {a b : ℝ} (hab : a < b)
     (hreg : Ico a b ⊆ D.regular)
     (hdim : Module.finrank ℝ E = 2)
@@ -320,15 +320,15 @@ theorem localPullMetric_eq_prod_real_of_initial_of_compact
     (F : (N × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), J⟯ U)
     (f : U → B) (hf : IsLocalDiffeomorph J J ∞ f)
     (hcover : IsCoveringMap f) (hsurj : Function.Surjective f)
-    (hinit : localPullMetric (S.family.metric a) f hf =
+    (hinit : localPullMetric (S.metric a) f hf =
       Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
-    ∀ t ∈ Ico a b, localPullMetric (S.family.metric t) f hf =
+    ∀ t ∈ Ico a b, localPullMetric (S.metric t) f hf =
       Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
   obtain ⟨h, hinit', hjoint', hpde', hpull⟩ :=
     exists_ricciFlow_of_prod_real_initial_localPullMetric g hab hdim hscalar hjoint hpde
-      F (S.family.metric a) f hf hcover hsurj hinit
+      F (S.metric a) f hf hcover hsurj hinit
   have hSjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod J) (J.prod 𝓘(ℝ, V →L[ℝ] V →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × B => (⟨p.2, (S.family.metric p.1).inner p.2⟩ :
+      (fun p : ℝ × B => (⟨p.2, (S.metric p.1).inner p.2⟩ :
         TotalSpace (V →L[ℝ] V →L[ℝ] ℝ)
           (fun x => TangentSpace J x →L[ℝ] TangentSpace J x →L[ℝ] ℝ)))
       (Ico a b ×ˢ (Set.univ : Set B)) := by
@@ -336,14 +336,14 @@ theorem localPullMetric_eq_prod_real_of_initial_of_compact
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
   have hSpde : ∀ t ∈ Ico a b, ∀ x : B, ∀ v w : TangentSpace J x,
-      HasDerivWithinAt (fun s => (S.family.metric s).inner x v w)
-        (-2 * ricciTensor (S.family.metric t) x v w) (Ici a) t := by
+      HasDerivWithinAt (fun s => (S.metric s).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) (Ici a) t := by
     intro t ht x v w
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
+    simpa only [SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, SolutionFamily.family_metric] using
       (metricDerivAt S hS ⟨t, hreg ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   have heq := ricci_flow_forward_unique_of_joint_contMDiffOn
-    h S.family.metric hab hjoint' hSjoint hpde' hSpde hinit'
+    h S.metric hab hjoint' hSjoint hpde' hSpde hinit'
   intro t ht
   rw [← heq t ht]
   exact hpull t ht

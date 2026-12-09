@@ -38,24 +38,24 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space M] [SigmaCompactSpace M]
 
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps L D t : ℝ}
-    (hg : RiemannianMetricComplete (S.base.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
-    (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S eps (c k) t) {i₀ m : ℕ}
+    {S : SolutionFamily (I := ThreeSpaceModel) (M := M)} {eps L D t : ℝ}
+    (hg : RiemannianMetricComplete (S.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
+    (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S J eps (c k) t) {i₀ m : ℕ}
     (hi₀ : i₀ ≤ m) (hstep : ∀ k < m, c (k + 1) = (nk k).map ((nk k).center, L))
     (hscalar : ∀ k ≤ m, S.scalar t (c i₀) ≤ 4 * S.scalar t (c k))
     (hsep : ∀ i k, i < k → k < m →
       Disjoint ((nk (k + 1)).map '' (univ ×ˢ ({0} : Set ℝ)))
         (connectedComponentIn ((nk k).map '' (univ ×ˢ ({0} : Set ℝ)))ᶜ (c i)))
     (hlow : D ≤ Real.sqrt (S.scalar t (c i₀)) *
-      metricDistance (S.base.metric t) (c i₀) (c 0))
+      metricDistance (S.metric t) (c i₀) (c 0))
     (hhigh : D ≤ Real.sqrt (S.scalar t (c i₀)) *
-      metricDistance (S.base.metric t) (c i₀) (c m)) :
-    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (S.base.metric t) (c i₀)) (ell : Fin 2 → ℝ),
+      metricDistance (S.metric t) (c i₀) (c m)) :
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm (S.metric t) (c i₀)) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (S.scalar t (c i₀)) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos (9 / 2 * (14 / (Real.sqrt (1 - eps) * L)) - 1) ≤
         comparisonAngle (ell 0) (ell 1)
-          (metricDistance (S.base.metric t) ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) :=
+          (metricDistance (S.metric t) ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) :=
   exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c (fun k => (nk k).toSpatialNeck) hi₀
     hstep hscalar hsep hlow hhigh
 
@@ -75,7 +75,7 @@ theorem exists_strongNeck_threshold_of_neckNecklace
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ D Q₀ theta : ℝ, 0 < D ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s) (t : ℝ)
-        (c : ℕ → P.Carrier) (nk : ∀ k, Geometry.Neck.SpatialNeck (G.flow.base.metric t) (3000)⁻¹ (c k))
+        (c : ℕ → P.Carrier) (nk : ∀ k, Geometry.Neck.SpatialNeck (G.flow.metric t) (3000)⁻¹ (c k))
         (i₀ m : ℕ), i₀ ≤ m →
         (∀ k < m, c (k + 1) = (nk k).map ((nk k).center, 100)) →
         (∀ k ≤ m, G.flow.scalar t (c i₀) ≤ 4 * G.flow.scalar t (c k)) →
@@ -83,9 +83,9 @@ theorem exists_strongNeck_threshold_of_neckNecklace
           Disjoint ((nk (k + 1)).map '' (Set.univ ×ˢ ({0} : Set ℝ)))
             (connectedComponentIn ((nk k).map '' (Set.univ ×ˢ ({0} : Set ℝ)))ᶜ (c i))) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          Geometry.Metric.metricDistance (G.flow.base.metric t) (c i₀) (c 0) →
+          Geometry.Metric.metricDistance (G.flow.metric t) (c i₀) (c 0) →
         D ≤ Real.sqrt (G.flow.scalar t (c i₀)) *
-          Geometry.Metric.metricDistance (G.flow.base.metric t) (c i₀) (c m) →
+          Geometry.Metric.metricDistance (G.flow.metric t) (c i₀) (c m) →
         t < s → Q₀ ≤ G.flow.scalar t (c i₀) →
         a ≤ t - theta / G.flow.scalar t (c i₀) →
         Perelman.PhiAlmostNonnegative G.flow
@@ -94,13 +94,13 @@ theorem exists_strongNeck_threshold_of_neckNecklace
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t (c i₀) ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        Nonempty (StrongNeck G.flow delta (c i₀) t) := by
+        Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta (c i₀) t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
   refine ⟨D, Q₀, theta, hD, hQ₀, htheta, ?_⟩
   intro P a s G t c nk i₀ m hi₀ hstep hscalar hsep hlow hhigh hts hQ hwin hpinch hnc
-  have hcomplete := RiemannianMetricComplete.of_compact (G.flow.base.metric t)
+  have hcomplete := RiemannianMetricComplete.of_compact (G.flow.metric t)
   rcases lt_or_ge (9 * D) ((3000 : ℝ)⁻¹)⁻¹ with hsmall | hlarge
   · obtain ⟨arms, ell, hell, hlen, hang⟩ :=
       Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hcomplete (nk i₀) hD hsmall
@@ -272,7 +272,7 @@ theorem exists_strongNeck_threshold_of_localNeckChain
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ D Q₀ theta : ℝ, 0 < D ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s) (t : ℝ)
-        (c : ℕ → P.Carrier) (nk : ∀ k, SpatialNeck (G.flow.base.metric t) (3000)⁻¹ (c k))
+        (c : ℕ → P.Carrier) (nk : ∀ k, SpatialNeck (G.flow.metric t) (3000)⁻¹ (c k))
         (m : ℕ), D ≤ 40 * m →
         (∀ k < 2 * m, c (k + 1) = (nk k).map ((nk k).center, 100)) →
         (∀ k ≤ 2 * m, G.flow.scalar t (c m) ≤ 4 * G.flow.scalar t (c k) ∧
@@ -288,13 +288,13 @@ theorem exists_strongNeck_threshold_of_localNeckChain
           (B : Perelman.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t (c m) ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        Nonempty (StrongNeck G.flow delta (c m) t) := by
+        Nonempty (StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) delta (c m) t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
   refine ⟨D, Q₀, theta, hD, hQ₀, htheta, ?_⟩
   intro P a s G t c nk m hDm hstep hscalar hsep hts hQ hwin hpinch hnc
-  have hcomplete := RiemannianMetricComplete.of_compact (G.flow.base.metric t)
+  have hcomplete := RiemannianMetricComplete.of_compact (G.flow.metric t)
   rcases lt_or_ge (9 * D) ((3000 : ℝ)⁻¹)⁻¹ with hsmall | hlarge
   · obtain ⟨arms, ell, hell, hlen, hang⟩ :=
       (nk m).exists_axial_minimizingArms hcomplete hD hsmall

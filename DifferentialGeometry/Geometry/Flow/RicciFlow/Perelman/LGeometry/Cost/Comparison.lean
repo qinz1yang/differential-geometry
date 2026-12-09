@@ -25,15 +25,15 @@ variable {E H M : Type*}
   [T2Space M] {D D' : RealTimeInterval}
 
 theorem lRegularizedAction_le_mul_of_metric_le_of_scalar_le
-    (S : SolutionOn (I := I) (M := M) D) (U : SolutionOn (I := I) (M := M) D')
-    (hS : IsSolutionOn S) (hU : IsSolutionOn U)
+    (S : SolutionFamily (I := I) (M := M)) (U : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (hU : IsSolutionOn U D')
     {T R a A : ℝ} (ha : 0 ≤ a)
     (hT : ∀ s ∈ Icc 0 a, T - s ^ 2 ∈ D.carrier)
     (hR : ∀ s ∈ Icc 0 a, R - s ^ 2 ∈ D'.carrier)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     (hmetric : ∀ s ∈ Icc 0 a,
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (lVelocity alpha s) (lVelocity alpha s) ≤
-        A * (U.base.metric (R - s ^ 2)).inner (alpha s) (lVelocity alpha s) (lVelocity alpha s))
+      (S.metric (T - s ^ 2)).inner (alpha s) (lVelocity alpha s) (lVelocity alpha s) ≤
+        A * (U.metric (R - s ^ 2)).inner (alpha s) (lVelocity alpha s) (lVelocity alpha s))
     (hscalar : ∀ s ∈ Icc 0 a, S.scalar (T - s ^ 2) (alpha s) ≤ A * U.scalar (R - s ^ 2) (alpha s)) :
     lRegularizedAction S T alpha 0 a ≤ A * lRegularizedAction U R alpha 0 a := by
   have hlam : ∀ t ∈ Icc 0 a, 0 ≤ 2 * t ^ 2 := by
@@ -58,21 +58,21 @@ theorem lRegularizedAction_le_mul_of_metric_le_of_scalar_le
     exact hc
   have hTint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
-          (S.base.metric (T - t ^ 2)).inner (alpha t)
+          (S.metric (T - t ^ 2)).inner (alpha t)
             (lVelocity alpha t) (lVelocity alpha t) +
         2 * t ^ 2 * S.scalar (T - t ^ 2) (alpha t)) volume 0 a := by
     change IntervalIntegrable (lRegularizedLagrangian S T alpha) volume 0 a
     exact hST.intervalIntegrable_of_Icc ha
   have hRint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
-          (U.base.metric (R - t ^ 2)).inner (alpha t)
+          (U.metric (R - t ^ 2)).inner (alpha t)
             (lVelocity alpha t) (lVelocity alpha t) +
         2 * t ^ 2 * U.scalar (R - t ^ 2) (alpha t)) volume 0 a := by
     change IntervalIntegrable (lRegularizedLagrangian U R alpha) volume 0 a
     exact hUR.intervalIntegrable_of_Icc ha
   have h := action_le_mul_add_of_metric_le_of_potential_le
-    (g₁ := fun t : ℝ => S.base.metric (T - t ^ 2))
-    (g₂ := fun t : ℝ => U.base.metric (R - t ^ 2))
+    (g₁ := fun t : ℝ => S.metric (T - t ^ 2))
+    (g₂ := fun t : ℝ => U.metric (R - t ^ 2))
     (V₁ := fun t : ℝ => S.scalar (T - t ^ 2))
     (V₂ := fun t : ℝ => U.scalar (R - t ^ 2))
     (γ := alpha) (v := fun t : ℝ => lVelocity (I := I) alpha t)
@@ -101,13 +101,13 @@ variable {E H M : Type*}
   [T2Space M] {D D' : RealTimeInterval}
 
 theorem lCost_le_mul_of_metric_le_of_scalar_le [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (U : SolutionOn (I := I) (M := M) D')
-    (hS : IsSolutionOn S) (hU : IsSolutionOn U)
+    (S : SolutionFamily (I := I) (M := M)) (U : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (hU : IsSolutionOn U D')
     {T R tau A : ℝ} (htau : 0 < tau) (hA : 0 ≤ A)
     (hT : Icc (T - tau) T ⊆ D.carrier) (hR : Icc (R - tau) R ⊆ D'.carrier)
     (hscalarS : ∀ s ∈ Icc 0 tau, ∀ y : M, 0 ≤ S.scalar (T - s) y)
     (hmetric : ∀ s ∈ Icc 0 tau, ∀ y : M, ∀ v : TangentSpace I y,
-      (S.base.metric (T - s)).inner y v v ≤ A * (U.base.metric (R - s)).inner y v v)
+      (S.metric (T - s)).inner y v v ≤ A * (U.metric (R - s)).inner y v v)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ y : M, S.scalar (T - s) y ≤ A * U.scalar (R - s) y)
     (p q : M) : lCost S T p q tau ≤ A * lCost U R p q tau := by
   have happrox (B : ℝ) (hB : lCost U R p q tau < B) : lCost S T p q tau ≤ A * B := by

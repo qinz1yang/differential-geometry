@@ -81,8 +81,8 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
           ENNReal.ofReal (Real.exp (-(27 * L * τ))) * (ENNReal.ofReal (1 / 4 : ℝ) *
             riemannianVolumeMeasure (𝓡 3) (EuclideanSpace ℝ (Fin 3)) StandardCap.metric
               (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) (Real.exp (-(9 * L * τ)) * ρ / 4))) ≤
-          riemannianVolumeMeasure (𝓡 3) CurvGRet (G.S.base.metric t)
-            (riemannianBallOf (G.S.base.metric t) (F ((w b).data.tip)) ρ) := by
+          riemannianVolumeMeasure (𝓡 3) CurvGRet (G.S.metric t)
+            (riemannianBallOf (G.S.metric t) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -120,12 +120,12 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
   have hnorm := hbound (t / Q) ⟨div_nonneg ht.1 hQ.le,
     (div_le_div_iff_of_pos_right hQ).mpr ht.2⟩ x
   have hscale := CheegerGromovCompactness.curvDerivNorm_scaleMetric
-    (G.S.base.metric (t / Q)) Q hQ 0 x
-  have heq : Real.sqrt (Tensor0SBundle.normSq0S (H.S.base.metric t) x 4
-      (H.S.base.rm04 t x)) =
-      Real.sqrt (Tensor0SBundle.normSq0S (G.S.base.metric (t / Q)) x 4
-        (metricRm04 (G.S.base.metric (t / Q)) x)) / Q := by
-    rw [show H.S.base.metric t = scaleMetric Q hQ (G.S.base.metric (t / Q)) from rfl]
+    (G.S.metric (t / Q)) Q hQ 0 x
+  have heq : Real.sqrt (Tensor0SBundle.normSq0S (H.S.metric t) x 4
+      (H.S.rm04 t x)) =
+      Real.sqrt (Tensor0SBundle.normSq0S (G.S.metric (t / Q)) x 4
+        (metricRm04 (G.S.metric (t / Q)) x)) / Q := by
+    rw [show H.S.metric t = scaleMetric Q hQ (G.S.metric (t / Q)) from rfl]
     convert! hscale using 1
     simp only [pow_zero, mul_one]
     rfl

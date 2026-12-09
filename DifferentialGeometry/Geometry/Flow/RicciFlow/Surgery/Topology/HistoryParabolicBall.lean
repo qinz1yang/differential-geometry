@@ -89,7 +89,7 @@ theorem isParabolicallyRmControlledBall.mono_radius
 
 theorem isParabolicallyRmControlledBall_of_closedPrefixAt
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (H.activeStage t) < (t : ℝ))
-    (B : Perelman.FlowMetricBall (H.closedPrefixAt t ht).flow
+    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed _ _ (H.closedPrefixAt t ht).lt.le)) (H.closedPrefixAt t ht).flow
       ⟨t, (H.activeStage_time_le t), le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled) :
     H.isParabolicallyRmControlledBall t B.center B.radius := by
@@ -119,11 +119,11 @@ theorem isParabolicallyRmControlledBall_of_closedPrefixAt
   · intro s has hst
     have hs := hstage s has hst
     have hxB : x ∈ B.set := by
-      change x ∈ riemannianBallOf ((H.closedPrefixAt t ht).flow.base.metric t) B.center B.radius
+      change x ∈ riemannianBallOf ((H.closedPrefixAt t ht).flow.metric t) B.center B.radius
       rwa [H.closedPrefixAt_metric]
     have hb := hB.2 s ⟨has, hst⟩ x hxB
-    change B.radius ^ 4 * normSq0S ((H.closedPrefixAt t ht).flow.base.metric s) x 4
-      (metricRm04At ((H.closedPrefixAt t ht).flow.base.metric s) x) ≤ 1 at hb
+    change B.radius ^ 4 * normSq0S ((H.closedPrefixAt t ht).flow.metric s) x 4
+      (metricRm04At ((H.closedPrefixAt t ht).flow.metric s) x) ≤ 1 at hb
     rw [H.closedPrefixAt_metric] at hb
     rw [A.normSq0S_point_eq_of_stage_eq (hat := hat) hs
       (H.activeStage_mono has) (H.activeStage_mono hst) (H.activeStage_mono hat) le_rfl]
@@ -137,7 +137,7 @@ theorem exists_pos_isParabolicallyRmControlledBall_of_time_gt_stageTime
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (H.activeStage t) < (t : ℝ)) :
     ∃ r : ℝ, 0 < r ∧ ∀ p : (H.stageAt t).Carrier, H.isParabolicallyRmControlledBall t p r := by
   let S := (H.closedPrefixAt t ht).flow
-  have hS : IsSolutionOn S := (H.closedPrefixAt t ht).equation
+  have hS : IsSolutionOn S _ := (H.closedPrefixAt t ht).equation
   obtain ⟨C, hC⟩ := (isCompact_Icc.prod (isCompact_univ :
       IsCompact (univ : Set (H.stageAt t).Carrier))).bddAbove_image hS.continuousOn_rmNormSq
   have hsmall : ∀ᶠ r : ℝ in 𝓝 0, r ^ 2 < (t : ℝ) - H.time (H.activeStage t) ∧
@@ -153,7 +153,7 @@ theorem exists_pos_isParabolicallyRmControlledBall_of_time_gt_stageTime
   obtain ⟨r, hrpos, hrsmall⟩ := (hpos.and hsmall').exists
   refine ⟨r, hrpos, ?_⟩
   intro p
-  let B : Perelman.FlowMetricBall S ⟨t, H.activeStage_time_le t, le_rfl⟩ := ⟨p, r, hrpos⟩
+  let B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed _ _ (H.closedPrefixAt t ht).lt.le)) S ⟨t, H.activeStage_time_le t, le_rfl⟩ := ⟨p, r, hrpos⟩
   have hB : B.IsParabolicallyRmControlled := by
     refine ⟨?_, ?_⟩
     · intro s hs
@@ -464,21 +464,20 @@ theorem isParabolicallyRmControlledBall_of_incomingFootprint_flow_ball
     {c : ℝ} (hfirst : H.time first ≤ c) (hct : c ≤ (t : ℝ))
     (G : (H.stage (H.activeStage t)).IncomingSlab (H.time (H.activeStage t)) t)
     (L : G.TerminalLimitMetric) (K : Set G.terminalRegularOpen)
-    (S : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
-      (RealTimeInterval.closed c t hct))
+    (S : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
       ∀ v ∈ Icc (H.time j.castSucc) (H.time j.succ),
-        S.base.metric v = ((H.backwardSurvivorSlabMetric first (H.activeStage t) hle j hf hl v).restrictOpen
+        S.metric v = ((H.backwardSurvivorSlabMetric first (H.activeStage t) hle j hf hl v).restrictOpen
           (H.backwardSurvivorIncomingDomain first (H.activeStage t) hle G)).restrictOpen
             (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K))
     (hlast : ∀ v ∈ Icc (H.time (H.activeStage t)) t,
-      S.base.metric v = (H.backwardSurvivorIncomingMetric first (H.activeStage t) hle G L v).restrictOpen
+      S.metric v = (H.backwardSurvivorIncomingMetric first (H.activeStage t) hle G L v).restrictOpen
         (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K))
     (hmatch : ∀ v ∈ Icc (H.time (H.activeStage t)) t,
       L.extendedMetric v = (H.stageMetric (H.activeStage t) v).restrictOpen G.terminalRegularOpen)
     (p : (H.stageAt t).Carrier)
-    (B : Perelman.FlowMetricBall S ⟨t, hct, le_rfl⟩)
+    (B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed c t hct)) S ⟨t, hct, le_rfl⟩)
     (hB : B.IsParabolicallyRmControlled)
     (himage : (fun z : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K =>
         (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K z).val) '' B.set =
@@ -491,7 +490,7 @@ theorem isParabolicallyRmControlledBall_of_incomingFootprint_flow_ball
       (sub_le_self _ (sq_nonneg _)).trans t.property.2⟩
   have hat : a ≤ t := show (t : ℝ) - B.radius ^ 2 ≤ t from sub_le_self _ (sq_nonneg _)
   apply H.isParabolicallyRmControlledBall_of_incomingFootprint_on_ball a t hat first hle
-    (hfirst.trans hstart) G L K S.base.metric hslabs hlast hmatch p B.radius_pos rfl
+    (hfirst.trans hstart) G L K S.metric hslabs hlast hmatch p B.radius_pos rfl
   · rw [← himage]
     exact image_subset_range _ _
   · intro v hv z hz
@@ -582,13 +581,13 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U) (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                r ^ 4 * normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ 1) := by
+                r ^ 4 * normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ 1) := by
   classical
   obtain ⟨hr, a, hat, ha, htraces⟩ := hball
   let U : Opens (H.stageAt t).Carrier :=
@@ -599,8 +598,8 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
   have hle : first ≤ last := H.activeStage_mono hat
   let G := (H.closedPrefixAt t ht).restrictIncoming le_rfl (H.closedPrefixAt t ht).lt le_rfl
   let L := (H.closedPrefixAt t ht).endpointTerminalLimitMetric (H.stageAt t)
-  have hG (v : ℝ) : G.flow.base.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
+  have hG (v : ℝ) : G.flow.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
   have hsurv (x : U) : x.val ∈ H.backwardSurvivorDomain first last hle :=
     ⟨(htraces x.val x.property).choose⟩
   let Ψ₀ : U → H.backwardSurvivorDomain first last hle := fun x => ⟨x.val, hsurv x⟩
@@ -624,10 +623,8 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
     H.backwardSurvivorMap_last first last hle (Ψ₀ x)
   obtain ⟨gflow, hslabs, hlast, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) t.val
-        ((H.time_strictMono.monotone hle).trans ht.le)) := { base := { metric := gflow } }
+  let S₀ : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
@@ -636,13 +633,13 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) le_rfl)
     (Ioo_subset_Ioo (H.activeStage_time_le a) le_rfl)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     rcases lt_or_eq_of_le hv.2 with hvt | rfl
     · have hg := H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
@@ -705,7 +702,7 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
     have hvt : v' ≤ t := hv.2
     let j : H.StageInterval first last :=
       ⟨H.activeStage v', H.activeStage_mono hav, H.activeStage_mono hvt⟩
-    change r ^ 4 * normSq0S (S.base.metric v) x 4 (metricRm04At (S.base.metric v) x) ≤ 1
+    change r ^ 4 * normSq0S (S.metric v) x 4 (metricRm04At (S.metric v) x) ≤ 1
     have hnorm := (congrArg
       (fun g => normSq0S g x 4 (metricRm04At g x))
       (hmetric j v hv (H.activeStage_mem v'))).trans
@@ -735,13 +732,13 @@ theorem exists_common_flow_of_parabolicallyRmControlledBall
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U) (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                r ^ 4 * normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ 1) := by
+                r ^ 4 * normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ 1) := by
   classical
   rcases lt_or_eq_of_le (H.activeStage_time_le t) with ht | ht
   · exact H.exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt t ht p r hball
@@ -773,20 +770,19 @@ theorem exists_common_flow_of_parabolicallyRmControlledBall
     H.backwardSurvivorMap_last first last hle (Ψ x)
   obtain ⟨gflow, hslabs, hstages, _, hsol⟩ :=
     H.exists_backwardSurvivor_isSolutionOn first last hlt
-  let S₀ : SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle)
-      (RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le) :=
-    { base := { metric := gflow } }
+  let S₀ : SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first last hle) :=
+    { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel
         (H.backwardSurvivorDomain first last hle).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) ht.ge)
     (Ioo_subset_Ioo (H.activeStage_time_le a) ht.ge)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     let q := H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2
     have hq := H.backwardSurvivorMap_isLocalDiffeomorph first last hle
@@ -810,16 +806,16 @@ theorem exists_common_flow_of_parabolicallyRmControlledBall
           ObservedHistory.backwardSurvivorSlabMetric,
           (H.event i).terminal.extendedMetric_before htt.2]
         have hinner :
-            localPullMetric (((H.event i).incoming.flow.base.metric v).restrictOpen
+            localPullMetric (((H.event i).incoming.flow.metric v).restrictOpen
               (H.event i).incoming.terminalRegularOpen)
               (H.backwardSurvivorTerminalMap first last hle i hjfirst hil)
               (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hjfirst hil) =
-            localPullMetric ((H.event i).incoming.flow.base.metric v) q hq := by
+            localPullMetric ((H.event i).incoming.flow.metric v) q hq := by
           rw [← localPullMetric_subtype_val]
           exact localPullMetric_comp _ _ _ _ _ hq
         rw [hinner]
         simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using
-          (localPullMetric_comp ((H.event i).incoming.flow.base.metric v) q Ψ hq hΨ
+          (localPullMetric_comp ((H.event i).incoming.flow.metric v) q Ψ hq hΨ
             (hf ⟨i.castSucc, hjfirst, hjlast⟩))
   refine ⟨a, hat, ha, U, rfl, f, hf, ?_, ?_, hflast, S, hS, hmetric, ?_⟩
   · intro j
@@ -833,7 +829,7 @@ theorem exists_common_flow_of_parabolicallyRmControlledBall
     have hvt : v' ≤ t := hv.2
     let j : H.StageInterval first last :=
       ⟨H.activeStage v', H.activeStage_mono hav, H.activeStage_mono hvt⟩
-    change r ^ 4 * normSq0S (S.base.metric v) x 4 (metricRm04At (S.base.metric v) x) ≤ 1
+    change r ^ 4 * normSq0S (S.metric v) x 4 (metricRm04At (S.metric v) x) ≤ 1
     rw [hmetric j v hv (H.activeStage_mem v'), normSq0S_metricRm04At_localPullMetric]
     obtain ⟨A, hA⟩ := htraces x.val x.property
     have hpoint : f j x = A.point j.val j.property.1 j.property.2 :=
@@ -858,24 +854,24 @@ theorem exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlle
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U) (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                r ^ 4 * normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ 1) ∧
-              S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U ∧
+                r ^ 4 * normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ 1) ∧
+              S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U ∧
               ∃ (pU : U) (K : Set U), pU.val = p ∧
                 Subtype.val '' K = riemannianClosedBallOf (H.stageMetric (H.activeStage t) t) p (r / 2) ∧
                 IsCompact K ∧ pU ∈ interior K ∧
                 ∀ x ∈ frontier K,
-                  ENNReal.ofReal (r / 2) ≤ riemannianEDistOf (S.base.metric t) pU x := by
+                  ENNReal.ofReal (r / 2) ≤ riemannianEDistOf (S.metric t) pU x := by
   classical
   have hr : 0 < r := hball.1
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
     H.exists_common_flow_of_parabolicallyRmControlledBall t p r hball
-  have hterminal : S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
+  have hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
     have h := hmetric ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ t
       ⟨hat, le_rfl⟩ (H.activeStage_mem t)
     have heq : f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ = Subtype.val :=
@@ -952,19 +948,19 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_parabolicallyRmCont
                   (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                   (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
               (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-              ∃ S : SolutionOn (I := ThreeModel) (M := U) (RealTimeInterval.closed a.val t.val hat),
-                IsSolutionOn S ∧
+              ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+                IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
                 (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                   ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                    S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                    S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
                 (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                  r ^ 4 * normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ 1) ∧
-                S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U ∧
+                  r ^ 4 * normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ 1) ∧
+                S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U ∧
                 ∃ (pU : U) (K : Set U), pU.val = p ∧
                   Subtype.val '' K = riemannianClosedBallOf (H.stageMetric (H.activeStage t) t) p (r / 2) ∧
                   IsCompact K ∧ pU ∈ interior K ∧
                   (∀ x ∈ frontier K,
-                    ENNReal.ofReal (r / 2) ≤ riemannianEDistOf (S.base.metric t) pU x) ∧
+                    ENNReal.ofReal (r / 2) ≤ riemannianEDistOf (S.metric t) pU x) ∧
                   ∀ (first : Fin (H.eventCount + 1)) (v τ : ℝ),
                     0 < τ → τ ≤ w → τ ≤ v → v ≤ E →
                     ∀ (j : H.StageInterval (H.activeStage a) (H.activeStage t))
@@ -1000,9 +996,8 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_parabolicallyRmCont
   refine ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm,
     hterminal, pU, K, hpU, himage, hK, hpinterior, hseparation, ?_⟩
   intro first v τ hτ hτw hτv hvE j hfirst hlower hphysical α hα hint hscalar hrecent hnode hout
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (t.val - r ^ 2) t.val (sub_le_self _ (sq_nonneg r)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - r ^ 2) t.val (sub_le_self _ (sq_nonneg r))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc ha.le le_rfl) (Ioo_subset_Ioo ha.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -1011,7 +1006,7 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_parabolicallyRmCont
     (hτw.trans (min_le_left _ _)) hτv hvE j hfirst S' hS' hupper hlower hphysical
     (fun k s hs hstage => hmetric k s ⟨ha.le.trans hs.1, hs.2.le⟩ hstage)
     (fun s hs x => by
-      change normSq0S (S.base.metric s) x 4 (S.base.rm04 s x) ≤ 1 / r ^ 4
+      change normSq0S (S.metric s) x 4 (S.rm04 s x) ≤ 1 / r ^ 4
       apply (le_div_iff₀ (pow_pos hr 4)).mpr
       simpa only [mul_comm] using hRm s ⟨ha.le.trans hs.1, hs.2⟩ x)
     K hK pU hpinterior hseparation α hα hint hscalar ?_ hnode hout

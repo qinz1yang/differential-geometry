@@ -23,11 +23,11 @@ universe u
 theorem seed_triangle (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
     (O w x : (H.stage j.castSucc).Carrier) (dσ : ℝ≥0∞) {L Rad R Rw : ℝ} (hR : 0 < R)
     (hRw : R ≤ Rw) (hL0 : 0 ≤ L) (hRad : 2 * max Rad 0 ≤ L)
-    (hw : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) O w ≤
+    (hw : riemannianEDistOf ((H.event j).incoming.flow.metric v) O w ≤
       dσ + ENNReal.ofReal (L / 2 / Real.sqrt R))
-    (hx : riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x <
+    (hx : riemannianEDistOf ((H.event j).incoming.flow.metric v) w x <
       ENNReal.ofReal (Rad / Real.sqrt Rw)) :
-    riemannianEDistOf ((H.event j).incoming.flow.base.metric v) O x ≤
+    riemannianEDistOf ((H.event j).incoming.flow.metric v) O x ≤
       dσ + ENNReal.ofReal (L / Real.sqrt R) := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hsRw : Real.sqrt R ≤ Real.sqrt Rw := Real.sqrt_le_sqrt hRw
@@ -38,9 +38,9 @@ theorem seed_triangle (H : ObservedHistory.{u}) (j : Fin H.eventCount) (v : ℝ)
   have h2 : L / 2 / Real.sqrt R + max Rad 0 / Real.sqrt R ≤ L / Real.sqrt R := by
     rw [← add_div]
     exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  calc riemannianEDistOf ((H.event j).incoming.flow.base.metric v) O x
-      ≤ riemannianEDistOf ((H.event j).incoming.flow.base.metric v) O w +
-          riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x :=
+  calc riemannianEDistOf ((H.event j).incoming.flow.metric v) O x
+      ≤ riemannianEDistOf ((H.event j).incoming.flow.metric v) O w +
+          riemannianEDistOf ((H.event j).incoming.flow.metric v) w x :=
         riemannianEDistOf_triangle _ _ _ _
     _ ≤ (dσ + ENNReal.ofReal (L / 2 / Real.sqrt R)) +
           ENNReal.ofReal (max Rad 0 / Real.sqrt R) :=
@@ -104,7 +104,7 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
     (ha : (Tn : ℝ) - r ^ 2 / 2 ≤ a) (ht : t ≤ (Tn : ℝ))
     (h1 : H.activeStage aSeed ≤ j.castSucc) (h2 : j.castSucc ≤ H.activeStage Tn)
     (hcl : ∀ τ : ℝ, a ≤ τ → τ ≤ t → H.time j.castSucc < τ → τ < H.time j.succ → ∀ x ∈ U,
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+      riemannianEDistOf ((H.event j).incoming.flow.metric τ)
           (seedTrace.point j.castSucc h1 h2) x ≤
         riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)

@@ -24,16 +24,16 @@ variable {E F H G M N : Type*}
   {D : RealTimeInterval}
 
 theorem lRegularizedCurve_eqOn_comp_of_localPullMetric
-    {D' : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (Q : SolutionOn (I := J) (M := N) D') (hQ : IsSolutionOn Q)
+    {D' : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     {T : ℝ} {α : ℝ → M} {K : Set ℝ} (hK : IsOpen K) (hconn : IsPreconnected K)
     (hzero : (0 : ℝ) ∈ K)
-    (hmetric : ∀ r ∈ K, S.base.metric (T - r ^ 2) = localPullMetric (Q.base.metric (T - r ^ 2)) f hf)
+    (hmetric : ∀ r ∈ K, S.metric (T - r ^ 2) = localPullMetric (Q.metric (T - r ^ 2)) f hf)
     (hclock : ∀ r ∈ K, T - r ^ 2 ∈ D'.regular)
-    {x : M} {Z : TangentSpace I x} (hα : IsLRegularizedCurveOn S T α K x Z) :
-    K ⊆ lRegularizedDomain Q T (f x) (mfderiv I J f x Z) ∧
-      EqOn (lRegularizedCurve Q T (f x) (mfderiv I J f x Z)) (f ∘ α) K := by
+    {x : M} {Z : TangentSpace I x} (hα : IsLRegularizedCurveOn S D T α K x Z) :
+    K ⊆ lRegularizedDomain Q D' T (f x) (mfderiv I J f x Z) ∧
+      EqOn (lRegularizedCurve Q D' T (f x) (mfderiv I J f x Z)) (f ∘ α) K := by
   have hmap := hα.comp_of_localPullMetric (S' := Q) hf hK hzero hmetric
     (fun r hr _ => hclock r hr)
   refine ⟨fun r hr => ⟨f ∘ α, K, hK, hconn, hzero, hr, hmap⟩, ?_⟩
@@ -58,14 +58,14 @@ variable {A E F H G X Y : Type*}
  {D D' : RealTimeInterval}
 
 theorem lRegularizedGeodesicFamily_eqOn_of_localPullMetric
-    (S : SolutionOn (I := I) (M := X) D)
-    (Q : SolutionOn (I := J) (M := Y) D') (hQ : IsSolutionOn Q)
+    (S : SolutionFamily (I := I) (M := X))
+    (Q : SolutionFamily (I := J) (M := Y)) (hQ : IsSolutionOn Q D')
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f) (T : ℝ)
     {α : A × ℝ → Y} {β : A × ℝ → X} {U : Set A} {K : Set ℝ} {t0 : ℝ}
     (hK : IsOpen K) (hconn : IsPreconnected K) (ht0 : t0 ∈ K)
-    (hβ : ∀ a ∈ U, IsLRegularizedGeodesicOn S T (fun r => β (a, r)) K)
-    (hα : ∀ a ∈ U, IsLRegularizedGeodesicOn Q T (fun r => α (a, r)) K)
-    (hmetric : ∀ r ∈ K, S.base.metric (T - r ^ 2) = localPullMetric (Q.base.metric (T - r ^ 2)) f hf)
+    (hβ : ∀ a ∈ U, IsLRegularizedGeodesicOn S D T (fun r => β (a, r)) K)
+    (hα : ∀ a ∈ U, IsLRegularizedGeodesicOn Q D' T (fun r => α (a, r)) K)
+    (hmetric : ∀ r ∈ K, S.metric (T - r ^ 2) = localPullMetric (Q.metric (T - r ^ 2)) f hf)
     (hclock : ∀ r ∈ K, T - r ^ 2 ∈ D'.regular)
     (hpos : ∀ a ∈ U, f (β (a, t0)) = α (a, t0))
     (hvel : ∀ a ∈ U, mfderiv I J f (β (a, t0))

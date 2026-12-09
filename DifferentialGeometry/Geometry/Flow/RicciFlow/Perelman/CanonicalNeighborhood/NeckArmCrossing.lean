@@ -29,8 +29,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 
 theorem StrongNeck.sqrt_one_sub_mul_le_edistOf_of_height
-    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J}
-    {eps : ℝ} {x : M} {t : ℝ} (neck : StrongNeck S eps x t)
+    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps : ℝ} {x : M} {t : ℝ} (neck : StrongNeck S J eps x t)
     {R : ℝ} (hR : 0 < R) {q : Sphere 2} {l : ℝ}
     (hRl : R < |l|) (hl : |l| < eps⁻¹) :
     ENNReal.ofReal (Real.sqrt (1 - eps) * R) ≤
@@ -80,11 +80,11 @@ open DifferentialGeometry.Topology.ThreeManifold
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps : ℝ} {x : M} {t : ℝ}
 
 theorem StrongNeck.exists_arm_slice_crossing
-    (neck : StrongNeck S eps x t) (a : MinimizingArm (S.base.metric t) x)
+    (neck : StrongNeck S D eps x t) (a : MinimizingArm (S.metric t) x)
     {s h : ℝ} (hs : s ∈ Ioc 0 a.length) (hh : h ≠ 0)
     (himage : ∀ v ∈ Icc 0 s, a.point v ∈ neck.map.target)
     (hbetween : h ∈ uIcc 0 (neck.map.symm (a.point s)).2) :
@@ -130,7 +130,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -141,9 +141,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Manifold.ThreeSpaceModel ∞ M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_scaled_radius
-    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ}
-    (a : MinimizingArm (S.base.metric t) x) (nk : StrongNeck S eps x t)
+    (a : MinimizingArm (S.metric t) x) (nk : StrongNeck S D eps x t)
     {s : ℝ} (hfar : 17 ≤ Real.sqrt (S.scalar t x) * s) :
     ∀ w ∈ Icc s a.length, a.point w ∉ nk.map '' (univ ×ˢ ({0} : Set ℝ)) := by
   have hQ : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr nk.Q_pos
@@ -157,7 +157,7 @@ theorem MinimizingArm.not_mem_centralSphere_of_scaled_radius
     rw [hz0]
     norm_num
   have hball := nk.region_subset_ball hregion
-  change riemannianEDistOf (S.base.metric t) x (a.point w) <
+  change riemannianEDistOf (S.metric t) x (a.point w) <
     ENNReal.ofReal (17 / Real.sqrt (S.scalar t x)) at hball
   rw [a.edistOf_start hw0] at hball
   have hwlt : w < 17 / Real.sqrt (S.scalar t x) :=
@@ -178,7 +178,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily)
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -189,9 +189,9 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem MinimizingArm.not_mem_centralSphere_of_height_reserve
-    {D : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
     {eps : ℝ} {x : M} {t : ℝ}
-    (a : MinimizingArm (S.base.metric t) x) (nk : StrongNeck S eps x t)
+    (a : MinimizingArm (S.metric t) x) (nk : StrongNeck S D eps x t)
     {R : ℝ} (hR : 0 < R) (hreserve : 17 ≤ Real.sqrt (1 - eps) * R)
     {s : ℝ} (hs : s ∈ Icc 0 a.length)
     {p : Sphere 2} {l : ℝ} (hpoint : a.point s = nk.map (p, l))
@@ -219,11 +219,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_transversePath_of_opposite_slices_of_radial_reserve
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
-    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
+    {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S D eps x t)
     {R H : ℝ} (hR : 0 < R) (hRH : R < H)
     (hreserve : 17 ≤ Real.sqrt (1 - eps) * R) (hinside : H < eps⁻¹)
-    (a b : MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    (a b : MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc 0 a.length) (hv : v ∈ Icc 0 b.length) {p q : Sphere 2}
     (hsides : (a.point s = nk.map (p, -H) ∧ b.point v = nk.map (q, H)) ∨
       (a.point s = nk.map (p, H) ∧ b.point v = nk.map (q, -H))) :

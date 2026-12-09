@@ -89,7 +89,7 @@ structure SmoothFlowLimitAlongMetricSubsequence
             ((SourceDomainMetricData.ofRestrictPullback (I := I)
               (Φ := maps) (k := k) (source_sigmaCompact k)
               (refMetric k) (letI : TopologicalSpace L.M := L.topology; letI : ChartedSpace H L.M :=
-                                                                          L.charted; letI : IsManifold I ∞ L.M := L.smooth; letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := (by change IsManifold I ∞ L.M; infer_instance); letI : SigmaCompactSpace L.M := L.sigmaCompact; letI : T2Space L.M := L.t2; L.S.family.metric)).derivNormSupOn (I := I) K p t) < ε
+                                                                          L.charted; letI : IsManifold I ∞ L.M := L.smooth; letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := (by change IsManifold I ∞ L.M; infer_instance); letI : SigmaCompactSpace L.M := L.sigmaCompact; letI : T2Space L.M := L.t2; L.S.metric)).derivNormSupOn (I := I) K p t) < ε
 
 namespace SmoothFlowLimitAlongMetricSubsequence
 
@@ -110,7 +110,7 @@ theorem hasSmoothCheegerGromovLimit
          infer_instance
        letI : SigmaCompactSpace d.L.M := d.L.sigmaCompact
        letI : T2Space d.L.M := d.L.t2
-       d.L.S.family.metric) d.convergence⟩⟩
+       d.L.S.metric) d.convergence⟩⟩
 
 end SmoothFlowLimitAlongMetricSubsequence
 

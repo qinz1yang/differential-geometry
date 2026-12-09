@@ -136,14 +136,14 @@ theorem solutionMetricLipschitzBounds_pullback
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionMetricField_pullback
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
     (r : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :
     solutionMetricField (I := I) (solutionOnPullback (I := I) S Φ) r y slots
       = solutionMetricField (I := I) S r (Φ y)
           (fun q : Fin 2 => mfderiv I I (Φ : M → N) y (slots q)) := by
   simp only [solutionMetricField]
   rw [Tensor0SBundle.metricTensorField_apply, Tensor0SBundle.metricTensorField_apply]
-  exact Diffeomorph.pullbackMetric_inner (I := I) (S.family.metric r) Φ y (slots 0) (slots 1)
+  exact Diffeomorph.pullbackMetric_inner (I := I) (S.metric r) Φ y (slots 0) (slots 1)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionRicField_pullback
@@ -151,12 +151,12 @@ theorem solutionRicField_pullback
     [IsManifold I 1 M]
     [IsManifold I 1 N]
     [T2Space N]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
     (t : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :
     solutionRicField (I := I) (solutionOnPullback (I := I) S Φ) t y slots
       = solutionRicField (I := I) S t (Φ y)
           (fun q : Fin 2 => mfderiv I I (Φ : M → N) y (slots q)) :=
-  ricciSection_pullback (I := I) (S.family.metric t) Φ y slots
+  ricciSection_pullback (I := I) (S.metric t) Φ y slots
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem solutionEvolutionField_pullback
@@ -164,7 +164,7 @@ theorem solutionEvolutionField_pullback
     [IsManifold I 1 M]
     [IsManifold I 1 N]
     [T2Space N]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N)
     (t : ℝ) (y : M) (slots : Fin 2 → TangentSpace I y) :
     solutionEvolutionField (I := I) (solutionOnPullback (I := I) S Φ) t y slots
       = solutionEvolutionField (I := I) S t (Φ y)
@@ -181,7 +181,7 @@ theorem solutionTimeDerivativeCommutation_pullback
     [IsManifold I 1 N] [IsManifold I 2 N]
     [T2Space N]
     {D : ℕ → RealTimeInterval} (gRef : SmoothRiemannianMetric I N)
-    (S : (i : ℕ) → SolutionOn (I := I) (M := N) (D i))
+    (S : (i : ℕ) → SolutionFamily (I := I) (M := N))
     (hData : SolutionTimeDerivativeCommutation (I := I) gRef D S) (Φ : M ≃ₘ⟮I, I⟯ N) :
     SolutionTimeDerivativeCommutation (I := I) (Diffeomorph.pullbackMetric (I := I) gRef Φ) D
       (fun i => solutionOnPullback (I := I) (S i) Φ) := by

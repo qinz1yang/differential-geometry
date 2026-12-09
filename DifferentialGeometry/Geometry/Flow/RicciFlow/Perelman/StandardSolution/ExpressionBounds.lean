@@ -82,14 +82,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem CurvatureExpression.eval_norm_le {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) (C : ℝ) (hC : 0 ≤ C)
+theorem CurvatureExpression.eval_norm_le
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) (C : ℝ) (hC : 0 ≤ C)
     {s : ℕ} (A : CurvatureExpression s)
     (hbound : ∀ k ≤ A.maxOrder, Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤ C) :
-    Real.sqrt (normSq0S (S.base.metric t) x s (A.eval S t x)) ≤
+    Real.sqrt (normSq0S (S.metric t) x s (A.eval S t x)) ≤
       A.normBound (Module.finrank ℝ E) C := by
-  let g := S.base.metric t
-  obtain ⟨n, frame, basis, _, horth⟩ := SolutionOn.exists_orthonormal_basis_at S t x
+  let g := S.metric t
+  obtain ⟨n, frame, basis, _, horth⟩ := SolutionFamily.exists_orthonormal_basis_at S t x
   have hinv := metricInverseInBasis_identity_of_orthonormal g basis horth
   induction A with
   | curvature k => exact hbound k le_rfl
@@ -128,11 +128,11 @@ theorem CurvatureExpression.eval_norm_le {D : RealTimeInterval}
 variable [CompleteSpace E] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 theorem curvature_mixed_time_bound {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (a b : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ k ≤ a + 2 * b, Real.sqrt (nablaKRm04NormSqIntrinsic S k (t : ℝ) x) ≤ C) :
-    Real.sqrt (normSq0S (S.base.metric (t : ℝ)) x (4 + a)
-      (iteratedCovariantTimeDerivWithin S.base.metric
+    Real.sqrt (normSq0S (S.metric (t : ℝ)) x (4 + a)
+      (iteratedCovariantTimeDerivWithin S.metric
         (fun r => nablaKRm04Field S r a x) D.carrier b (t : ℝ))) ≤
       ((CurvatureExpression.curvature a).timeIter b).normBound (Module.finrank ℝ E) C := by
   have he := CurvatureExpression.eval_timeIter S hS (.curvature a) b t x
@@ -140,5 +140,5 @@ theorem curvature_mixed_time_bound {D : RealTimeInterval}
   have hb := CurvatureExpression.eval_norm_le S (t : ℝ) x C hC
     ((CurvatureExpression.curvature a).timeIter b) (fun k hk => hbound k (hk.trans ho))
   exact (congrArg (fun U : Tensor0SSpace (4 + a) I x =>
-    Real.sqrt (normSq0S (S.base.metric (t : ℝ)) x (4 + a) U)) he).trans_le hb
+    Real.sqrt (normSq0S (S.metric (t : ℝ)) x (4 + a) U)) he).trans_le hb
 end DifferentialGeometry.RicciFlow

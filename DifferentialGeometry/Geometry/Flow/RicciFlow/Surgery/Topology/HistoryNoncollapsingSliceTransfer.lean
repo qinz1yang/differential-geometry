@@ -62,7 +62,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
   let j' : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage t', H.activeStage_mono hat', H.activeStage_mono ht't'⟩
   set G := H.stageMetric j'.val t' with hG
-  have hS' : S.base.metric t' = localPullMetric G (f j') (hf j') :=
+  have hS' : S.metric t' = localPullMetric G (f j') (hf j') :=
     hmetric j' t' ⟨hat', ht't'⟩ (H.activeStage_mem t')
   have hn3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hn : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by rw [hn3]; norm_num
@@ -86,25 +86,25 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     rw [abs_sub_comm]
     exact hexp
   have hup : ∀ y : U, ∀ v : TangentSpace ThreeModel y,
-      (S.base.metric t).inner y v v ≤ Real.exp 2 * (S.base.metric t').inner y v v := by
+      (S.metric t).inner y v v ≤ Real.exp 2 * (S.metric t').inner y v v := by
     intro y v
     refine (Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
       (right_mem_Icc.mpr ht't') (left_mem_Icc.mpr ht't') v).trans ?_
-    exact mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg (S.base.metric t') y v)
+    exact mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg (S.metric t') y v)
   have hdown : ∀ y : U, ∀ v : TangentSpace ThreeModel y,
-      (S.base.metric t').inner y v v ≤ Real.exp 2 * (S.base.metric t).inner y v v := by
+      (S.metric t').inner y v v ≤ Real.exp 2 * (S.metric t).inner y v v := by
     intro y v
     refine (Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS hr hslab hreg (hcurvU y)
       (left_mem_Icc.mpr ht't') (right_mem_Icc.mpr ht't') v).trans ?_
-    exact mul_le_mul_of_nonneg_right hexp' (metric_inner_self_nonneg (S.base.metric t) y v)
+    exact mul_le_mul_of_nonneg_right hexp' (metric_inner_self_nonneg (S.metric t) y v)
   have he3 : Real.exp 1 < 3 := Real.exp_one_lt_d9.trans (by norm_num)
   have hfront' : ∀ q ∈ frontier K,
-      ENNReal.ofReal (r / 6) ≤ riemannianEDistOf (S.base.metric t') pU q := by
+      ENNReal.ofReal (r / 6) ≤ riemannianEDistOf (S.metric t') pU q := by
     intro q hq
     by_contra hlt
     rw [not_le] at hlt
     have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
-      (S.base.metric t') (S.base.metric t) pU (Real.exp_pos 2)
+      (S.metric t') (S.metric t) pU (Real.exp_pos 2)
       (fun y _ v => hup y v) (r := r / 6) hlt
     have hsqrt : Real.sqrt (Real.exp 2) = Real.exp 1 := by
       rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add,
@@ -113,9 +113,9 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     have hfar := hfront q hq
     have : Real.exp 1 * (r / 6) ≤ r / 2 := by nlinarith
     exact absurd (hsub.trans_le (ENNReal.ofReal_le_ofReal this)) (not_lt.mpr hfar)
-  have hclosed : riemannianClosedBallOf (S.base.metric t') pU (r / 6) ⊆ K :=
+  have hclosed : riemannianClosedBallOf (S.metric t') pU (r / 6) ⊆ K :=
     Geometry.Metric.riemannianEDistOf_closedBall_subset_of_le_frontier_distance
-      (S.base.metric t') hK.isClosed hpK ENNReal.ofReal_ne_top hfront'
+      (S.metric t') hK.isClosed hpK ENNReal.ofReal_ne_top hfront'
   have hcpt : IsCompact (riemannianClosedBallOf (localPullMetric G (f j') (hf j')) pU (r / 6)) := by
     rw [← hS']
     exact hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hclosed
@@ -151,7 +151,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
         ⟨H.activeStage s, H.activeStage_mono has, H.activeStage_mono hst'⟩
       have hms := hmetric js s ⟨has, hst'⟩ (H.activeStage_mem s)
       have hb := hRm s ⟨has, hst'⟩ w
-      change r ^ 4 * normSq0S (S.base.metric s) w 4 (metricRm04At (S.base.metric s) w) ≤ 1 at hb
+      change r ^ 4 * normSq0S (S.metric s) w 4 (metricRm04At (S.metric s) w) ≤ 1 at hb
       rw [hms, normSq0S_metricRm04At_localPullMetric] at hb
       have hpow : (r / 8) ^ 4 ≤ r ^ 4 := pow_le_pow_left₀ hr8.le (by linarith) 4
       exact (mul_le_mul_of_nonneg_right hpow (normSq0S_nonneg _ _ _ _)).trans hb
@@ -171,7 +171,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     change (r / 8) ^ 4 * normSq0S (H.event i).terminal.metric _ 4 (metricRm04At _ _) ≤ 1
     rw [hx, H.event_output i, ← H.stageMetric_initial]
     exact hb
-  · have hmeas : MeasurableSet (riemannianBallOf (S.base.metric t') pU (r / 8)) :=
+  · have hmeas : MeasurableSet (riemannianBallOf (S.metric t') pU (r / 8)) :=
       (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ pU)
         continuous_const).measurableSet
     have hveq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
@@ -179,18 +179,18 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
       (fun x v w => localPullMetric_inner G (f j') (hf j') x v w) (hS' ▸ hmeas)
     rw [himg] at hveq
     have hcmp := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-      (S.base.metric t) (S.base.metric t') (Real.exp_pos 2) hmeas (fun y _ v => hdown y v)
+      (S.metric t) (S.metric t') (Real.exp_pos 2) hmeas (fun y _ v => hdown y v)
     have hsqrt3 : Real.sqrt (Real.exp 2 ^ 3) = Real.exp 3 := by
       rw [← Real.exp_nat_mul, show ((3 : ℕ) : ℝ) * 2 = 3 + 3 by norm_num,
         Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 3).le]
     rw [hn3, hsqrt3] at hcmp
-    have hmeasU : MeasurableSet (riemannianBallOf (S.base.metric t') pU (r / 8)) := hmeas
+    have hmeasU : MeasurableSet (riemannianBallOf (S.metric t') pU (r / 8)) := hmeas
     have hval := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-      (S.base.metric t) (H.stageMetric (H.activeStage t) t) (Subtype.val : U → _)
+      (S.metric t) (H.stageMetric (H.activeStage t) t) (Subtype.val : U → _)
       (isLocalDiffeomorph_subtype_val U) Subtype.val_injective
       (fun x v w => by
         rw [hterm, ← localPullMetric_subtype_val, localPullMetric_inner]) hmeasU
-    have hsubU : (Subtype.val : U → _) '' riemannianBallOf (S.base.metric t') pU (r / 8) ⊆
+    have hsubU : (Subtype.val : U → _) '' riemannianBallOf (S.metric t') pU (r / 8) ⊆
         riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
       rintro _ ⟨y, -, rfl⟩
       rw [← hU]
@@ -198,12 +198,12 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     calc riemannianVolumeMeasure ThreeModel (H.stageAt t').Carrier
           (H.stageMetric (H.activeStage t') t')
           (riemannianBallOf (H.stageMetric (H.activeStage t') t') (f j' pU) (r / 8))
-        = riemannianVolumeMeasure ThreeModel U (S.base.metric t')
-            (riemannianBallOf (S.base.metric t') pU (r / 8)) := by
+        = riemannianVolumeMeasure ThreeModel U (S.metric t')
+            (riemannianBallOf (S.metric t') pU (r / 8)) := by
           rw [hS']
           exact hveq.symm
-      _ ≤ ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure ThreeModel U (S.base.metric t)
-            (riemannianBallOf (S.base.metric t') pU (r / 8)) := hcmp
+      _ ≤ ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure ThreeModel U (S.metric t)
+            (riemannianBallOf (S.metric t') pU (r / 8)) := hcmp
       _ ≤ _ := by
           rw [hval]
           exact mul_le_mul' le_rfl (MeasureTheory.measure_mono hsubU)

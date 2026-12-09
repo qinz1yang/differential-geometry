@@ -29,7 +29,7 @@ theorem isSolutionOn_of_joint_metric
     (hflow : ∀ t ∈ D.regular, ∀ x (v w : TangentSpace I x),
       HasDerivWithinAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (I := I) (g t) x v w) D.carrier t) :
-    IsSolutionOn ({ base := { metric := g } } : SolutionOn (I := I) (M := M) D) := by
+    IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) D := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hgram := chartGramMatrix_joint_contMDiffOn g D.carrier hg
   apply isSolutionOn_of_reg g (metricFamilySmoothOn_of_contMDiffOn D g hg)

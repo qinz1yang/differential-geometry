@@ -29,29 +29,29 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 theorem hamilton_trace_harnack
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (clock : HarnackClock)
     (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
     (x : M) (V : TangentSpace I x) :
     0 ≤ deriv (fun s : Real => S.scalar s x) clock.time +
         S.scalar clock.time x / clock.elapsed +
-      2 * (S.base.metric clock.time).inner x
+      2 * (S.metric clock.time).inner x
         (gradientAt (I := I) (flowG (I := I) S) clock.time
           (S.scalar clock.time) x) V +
-      2 * metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      2 * metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 V V) := by
   classical
-  let g := S.base.metric clock.time
+  let g := S.metric clock.time
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
   have hinv : MetricInverseInBasis (I := I) (M := M) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
@@ -69,15 +69,15 @@ theorem hamilton_trace_harnack
   let scalarFun : M → Real := fun y => metricScalarAt (I := I) (M := M) g y
   have hscalarFun : scalarFun = S.scalar clock.time := by
     funext y
-    simp [scalarFun, g, metricScalarAt, SolutionOn.scalar_eq_metricTrace,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt]
+    simp [scalarFun, g, metricScalarAt, SolutionFamily.scalar_apply,
+      SolutionFamily.ricciAt, SolutionFamily.ricciAt]
   let dR : Fin (Module.finrank Real (TangentSpace I x)) → Real := fun a =>
     differential1FormFun (I := I) scalarFun x (fun _ : Fin 1 => basis a)
   let R : Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) → Real := fun a b c d =>
-    tensor04StandardAt (I := I) (M := M) (S.base.rm04 clock.time x)
+    tensor04StandardAt (I := I) (M := M) (S.rm04 clock.time x)
       (basis a) (basis b) (basis c) (basis d)
   let P : Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) →
@@ -156,10 +156,10 @@ theorem hamilton_trace_harnack
           (fun _ : Fin 1 => basis a) := by
         simpa [scalarFun, identityInvMetric, diagonalInvMetric] using h
   have hForm : IsAlgCurvForm (fun X Y Z W : TangentSpace I x =>
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 clock.time x) X Y Z W) :=
+      tensor04StandardAt (I := I) (M := M) (S.rm04 clock.time x) X Y Z W) :=
     mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric clock.time) x)
+        (I := I) (S.metric clock.time) x)
   have hRFirst : ∀ a b c d, R a b c d = -R b a c d := by
     intro a b c d
     exact hForm.anti_first _ _ _ _

@@ -24,7 +24,7 @@ theorem exists_universal_normalized_ancient_curvature_bounds :
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval),
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
           ∀ A : ℝ, ∀ y : F.M,
-            riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric 0) F.basepoint y ≤
+            riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (F.S.metric 0) F.basepoint y ≤
               ENNReal.ofReal A → ∀ t : ℝ, t ≤ 0 → F.rmNormSq t y ≤ C A := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨B, hB, hbound⟩ := exists_normalized_klim_local_curvature_constants

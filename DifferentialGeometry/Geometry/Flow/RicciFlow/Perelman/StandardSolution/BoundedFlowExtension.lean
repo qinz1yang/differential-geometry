@@ -17,19 +17,19 @@ namespace DifferentialGeometry.RicciFlow
 abbrev BoundedFlowExtension.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_solution_extending_bounded_flow
-    {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := BoundedFlowExtension.E3) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := BoundedFlowExtension.E3)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioo 0 T ⊆ D.regular)
-    (hinitial : S.base.metric 0 = Geometry.Neck.StandardCap.metric)
+    (hinitial : S.metric 0 = Geometry.Neck.StandardCap.metric)
     (hgram : ∀ (x : BoundedFlowExtension.E3) (i j : Fin (Module.finrank ℝ BoundedFlowExtension.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × BoundedFlowExtension.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric p.1) x p.2 i j)
+          (S.metric p.1) x p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt BoundedFlowExtension.E3 (TangentSpace (𝓡 3)) x).baseSet))
     {C : ℝ} (hcurv : ∀ t ∈ Icc 0 T, ∀ x : BoundedFlowExtension.E3,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) :
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) :
     ∃ Q : StandardSolution, ENNReal.ofReal T ≤ Q.val.lifetime ∧
-      ∀ t ∈ Ico 0 T, Q.val.metric t = S.base.metric t := by
-  have hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (S.base.metric t) := by
+      ∀ t ∈ Ico 0 T, Q.val.metric t = S.metric t := by
+  have hcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (S.metric t) := by
     intro t ht
     apply complete_of_curvature_bound S hS hslab hreg hcurv ht ⟨le_rfl, hT.le⟩
     rw [hinitial]
@@ -39,10 +39,10 @@ theorem exists_standard_solution_extending_bounded_flow
   let P : PartialStandardSolution := {
     lifetime := ENNReal.ofReal T
     lifetime_pos := ENNReal.ofReal_pos.mpr hT
-    metric := S.base.metric
+    metric := S.metric
     smooth := by
       rw [hdomain]
-      exact (Geometry.Metric.Family.cartesian_contDiffOn_of_chartGram S.base.metric (Icc 0 T) hgram).mono
+      exact (Geometry.Metric.Family.cartesian_contDiffOn_of_chartGram S.metric (Icc 0 T) hgram).mono
         (prod_mono Ico_subset_Icc_self Subset.rfl)
     equation := by
       rw [hdomain]

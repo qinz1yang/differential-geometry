@@ -129,15 +129,14 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     {Q θ : ℝ} (hQ : 0 < Q)
     (hstart : H.time first ≤ H.time i.succ - θ / Q)
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (S : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K))
     (hmetric : ∀ s ∈ Icc (-θ) 0,
-      S.base.metric s = scaleMetric Q hQ (G (H.time i.succ + s / Q))) :
+      S.metric s = scaleMetric Q hQ (G (H.time i.succ + s / Q))) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
-  let U : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
-    { base.metric := G }
+  let U : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K) :=
+    { metric := G }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (H.time first) (H.time i.succ)) Phi := by
     intro t ht x
     exact H.curvatureOperatorLowerBoundAt_backwardSurvivorFootprint first i hle K G
@@ -182,20 +181,20 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
     (hstart : H.time first ≤ H.time i.succ - θ / Q)
     (f : M → H.backwardSurvivorFootprintInterior first i hle K)
     (hf : IsLocalDiffeomorph I ThreeModel ∞ f)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (hmetric : ∀ s ∈ Icc (-θ) 0,
-      S.base.metric s = localPullMetric
+      S.metric s = localPullMetric
         (scaleMetric Q hQ (G (H.time i.succ + s / Q))) f hf) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
-  let U : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorFootprintInterior first i hle K) D :=
-    { base.metric := fun t => scaleMetric Q hQ (G (H.time i.succ + t / Q)) }
+  let U : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K) :=
+    { metric := fun t => scaleMetric Q hQ (G (H.time i.succ + t / Q)) }
   have hp := (H.phiAlmostNonnegative_parabolic_backwardSurvivorFootprint first i hle K G
     hslabs hlast hPhi hpinch hQ hstart U (fun _ _ => rfl)).localPullback f hf
   intro s hs x
-  change curvatureOperatorLowerBoundAt (S.base.metric s) x
-    (metricAlgebraicCurvatureTensorAt (S.base.metric s) x)
-    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric s) x))
+  change curvatureOperatorLowerBoundAt (S.metric s) x
+    (metricAlgebraicCurvatureTensorAt (S.metric s) x)
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.metric s) x))
   rw [hmetric s hs]
   exact hp s hs x
 

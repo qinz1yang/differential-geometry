@@ -70,32 +70,32 @@ private theorem tensor_zero_dim {s : ℕ} (hs : 0 < s) {x : M}
 variable [CompleteSpace E] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
 
 theorem mixed_curvature_bound_on_slab (T : ℝ) (hT : 0 ≤ T) (N : ℕ) (K : ℝ) (A : ℕ → ℝ)
-    (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hJ : UniqueDiffOn ℝ D.carrier)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (D.carrier ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdense : D.carrier ⊆ closure D.regular)
-    (hkind : RiemannianMetricComplete (I := I) (S.base.metric 0) ∨ CompactSpace M)
+    (hkind : RiemannianMetricComplete (I := I) (S.metric 0) ∨ CompactSpace M)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ K)
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
     (hinit : ∀ j ≤ 3 * N, ∀ x : M, Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 x) ≤ A j) :
     ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x (4 + a)
-        (iteratedCovariantTimeDerivWithin S.base.metric
+      Real.sqrt (normSq0S (S.metric t) x (4 + a)
+        (iteratedCovariantTimeDerivWithin S.metric
           (fun r => nablaKRm04Field S r a x) D.carrier b t)) ≤
         endpointMixedCurvatureBound (Module.finrank ℝ E) N T K A := by
   by_cases h0 : Module.finrank ℝ E = 0
   · intro a b _ t _ x
     have hu := tensor_zero_dim (by omega : 0 < 4 + a) h0
-      (iteratedCovariantTimeDerivWithin S.base.metric
+      (iteratedCovariantTimeDerivWithin S.metric
         (fun r => nablaKRm04Field S r a x) D.carrier b t)
     rw [hu]
-    have hz : normSq0S (S.base.metric t) x (4 + a) (0 : Tensor0SSpace (4 + a) I x) = 0 := by
+    have hz : normSq0S (S.metric t) x (4 + a) (0 : Tensor0SSpace (4 + a) I x) = 0 := by
       simpa only [zero_smul, zero_pow (by decide : 2 ≠ 0), zero_mul] using
-        normSq0S_smul (S.base.metric t) (0 : ℝ) (0 : Tensor0SSpace (4 + a) I x)
+        normSq0S_smul (S.metric t) (0 : ℝ) (0 : Tensor0SSpace (4 + a) I x)
     rw [hz, Real.sqrt_zero]
     exact endpointMixedCurvatureBound_nonneg _ _ _ _ _
   · let : NeZero (Module.finrank ℝ E) := ⟨h0⟩
@@ -130,6 +130,6 @@ theorem mixed_curvature_bound_on_slab (T : ℝ) (hT : 0 ≤ T) (N : ℕ) (K : �
       ((CurvatureExpression.curvature a).timeIter b)
       (fun j hj => hb j (hj.trans (ho.trans hab)) t ht x)
     exact ((congrArg (fun U : Tensor0SSpace (4 + a) I x =>
-      Real.sqrt (normSq0S (S.base.metric t) x (4 + a) U)) he).trans_le hn).trans
+      Real.sqrt (normSq0S (S.metric t) x (4 + a) U)) he).trans_le hn).trans
         (program_bound_le _ N T K A a b hab)
 end DifferentialGeometry.RicciFlow

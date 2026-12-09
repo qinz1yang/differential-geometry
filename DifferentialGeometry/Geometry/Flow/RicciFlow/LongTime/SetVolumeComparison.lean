@@ -24,18 +24,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 theorem inner_le_exp_of_ricci_lower
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) (x : M) (v : TangentSpace ThreeModel x)
     (hRic : ∀ t ∈ Icc a b,
-      -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
-    (S.base.metric b).inner x v v ≤
-      Real.exp (2 * k * (b - a)) * (S.base.metric a).inner x v v := by
+      -k * (S.metric t).inner x v v ≤ ricciTensor (S.metric t) x v v) :
+    (S.metric b).inner x v v ≤
+      Real.exp (2 * k * (b - a)) * (S.metric a).inner x v v := by
   let _ : CompleteSpace ThreeSpace := FiniteDimensional.completeSpace ℝ ThreeSpace
   exact DifferentialGeometry.RicciFlow.metric_inner_le_exp_mul_of_ricci_lower_bound
     (I := ThreeModel) (M := M) S hS hab hcar hreg x v
     (fun t ht => by
-      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+      simpa only [SolutionFamily.ricciAt,
         metricRicciAt_apply_eq_ricciTensor] using
         hRic t (Ioo_subset_Icc_self ht))
 
@@ -43,28 +43,28 @@ local instance instMeasurableSpaceSetVolumeComparison : MeasurableSpace M := bor
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem setVolume_le_exp_of_ricci_lower [SigmaCompactSpace M]
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) {A : Set M} (hA : MeasurableSet A)
     (hRic : ∀ t ∈ Icc a b, ∀ x ∈ A, ∀ v : TangentSpace ThreeModel x,
-      -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
-    riemannianVolumeMeasure ThreeModel M (S.base.metric b) A ≤
+      -k * (S.metric t).inner x v v ≤ ricciTensor (S.metric t) x v v) :
+    riemannianVolumeMeasure ThreeModel M (S.metric b) A ≤
       ENNReal.ofReal (Real.exp (3 * k * (b - a))) *
-        riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
+        riemannianVolumeMeasure ThreeModel M (S.metric a) A := by
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   convert DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
     (I := ThreeModel) (M := M) S hS hab hcar hreg hA hRic using 2
   norm_num [hfin]
 
 theorem setVolume_ge_exp_of_ricci_lower [SigmaCompactSpace M]
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := M)) (hS : IsSolutionOn S D)
     {a b k : ℝ} (hab : a ≤ b) (hcar : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular) {A : Set M} (hA : MeasurableSet A)
     (hRic : ∀ t ∈ Icc a b, ∀ x ∈ A, ∀ v : TangentSpace ThreeModel x,
-      -k * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v) :
+      -k * (S.metric t).inner x v v ≤ ricciTensor (S.metric t) x v v) :
     ENNReal.ofReal (Real.exp (-(3 * k * (b - a)))) *
-        riemannianVolumeMeasure ThreeModel M (S.base.metric b) A ≤
-      riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
+        riemannianVolumeMeasure ThreeModel M (S.metric b) A ≤
+      riemannianVolumeMeasure ThreeModel M (S.metric a) A := by
   have hh := mul_le_mul'
     (le_refl (ENNReal.ofReal (Real.exp (-(3 * k * (b - a))))))
     (setVolume_le_exp_of_ricci_lower S hS hab hcar hreg hA hRic)

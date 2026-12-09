@@ -52,7 +52,7 @@ theorem movingShi_of_ancient_kappa_solution
       letI : SigmaCompactSpace F.M := F.sigmaCompact
       letI : T2Space F.M := F.t2
       MovingShiBoundOn (I := I) Set.univ beta psi
-        (fun _ t => F.S.family.metric t) N KShi := by
+        (fun _ t => F.S.metric t) N KShi := by
   have hslab : Set.Icc alpha psi ⊆ D.carrier := by
     rw [hF.carrier_eq]
     intro s hs

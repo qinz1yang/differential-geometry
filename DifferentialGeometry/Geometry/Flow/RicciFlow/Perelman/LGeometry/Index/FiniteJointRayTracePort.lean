@@ -27,14 +27,14 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     {D : Fin (n + 1) → RealTimeInterval}
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : Monotone s) (ha : 0 < s 0)
     (hav : s 0 < s (Fin.last (n + 1)))
     (Pframe : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) →
       ∀ t, TangentSpace I (alpha i t))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Ioo (s i.castSucc) (s i.succ)))
     (hLag : ∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (alpha i))
       (Icc (s i.castSucc) (s i.succ)))
@@ -48,7 +48,7 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     (hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (Pframe i k)
       (Icc (s i.castSucc) (s i.succ)))
     (hON : ∀ i k l,
-      ((S i).base.metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
+      ((S i).metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
         (Pframe i k (s i.succ)) (Pframe i l (s i.succ)) = if k = l then 1 else 0)
     (hindexInt : ∀ i k, IntervalIntegrable
       (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -84,7 +84,7 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
         (∑ i : Fin (n + 1), ∫ t in (s i.castSucc)..(s i.succ),
           (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
             (2 * (v - a) ^ 2) +
-        ((S (Fin.last n)).base.metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
+        ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
           (lVelocity (I := I) (alpha (Fin.last n)) v)
           (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical

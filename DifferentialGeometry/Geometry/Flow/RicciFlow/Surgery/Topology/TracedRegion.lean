@@ -89,34 +89,33 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) ∧
               (∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
-                S.base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U) ∧
+                S.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U) ∧
               ∃ (pU : U) (C : Set U), pU.val = p ∧
                 Subtype.val '' C =
                   riemannianClosedBallOf (H.stageMetric (H.activeStage t) t) p (ρ / 2) ∧
                 IsCompact C ∧ pU ∈ interior C ∧
                 ∀ x ∈ frontier C,
-                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.base.metric t) pU x := by
+                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.metric t) pU x := by
   classical
   have hρ : 0 < ρ := h.1
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
     DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
   have hcurrent : ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
-      S.base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U := by
+      S.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U := by
     intro v hv hvd
     have h := hmetric ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ v hv hvd
     have heq : f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ = Subtype.val :=
       funext hlast
     simpa only [heq, localPullMetric_subtype_val] using h
-  have hterminal : S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U :=
+  have hterminal : S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U :=
     hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t)
   have hpU : p ∈ U := by
     change p ∈ (U : Set (H.stageAt t).Carrier)
@@ -179,21 +178,20 @@ theorem exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨k, hk ▸ H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) k,
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) ∧
               (∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain k →
-                S.base.metric v = (H.stageMetric k v).restrictOpen U) ∧
+                S.metric v = (H.stageMetric k v).restrictOpen U) ∧
               ∃ (pU : U) (C : Set U), pU.val = p ∧
                 Subtype.val '' C = riemannianClosedBallOf (H.stageMetric k t) p (ρ / 2) ∧
                 IsCompact C ∧ pU ∈ interior C ∧
                 ∀ x ∈ frontier C,
-                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.base.metric t) pU x := by
+                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.metric t) pU x := by
   subst hk
   obtain rfl := eq_of_heq hpq
   exact H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t q h
@@ -227,7 +225,7 @@ theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
       ∃ U : Opens (H.stage i.castSucc).Carrier,
         (U : Set (H.stage i.castSucc).Carrier) =
-          riemannianBallOf ((H.event i).incoming.flow.base.metric t) p ρ ∧
+          riemannianBallOf ((H.event i).incoming.flow.metric t) p ρ ∧
         ∃ f : (j : H.StageInterval (H.activeStage a) i.castSucc) → U →
             (H.stage j.val).Carrier,
           ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
@@ -238,22 +236,21 @@ theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion
                 (f ⟨i'.castSucc, hi', i'.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i'.succ, hi'.trans i'.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨i.castSucc, hi ▸ H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val t.val hat) ∧
               (∀ j : H.StageInterval (H.activeStage a) i.castSucc,
                 ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                  S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) ∧
               (∀ v ∈ Icc a.val t.val, H.time i.castSucc ≤ v →
-                S.base.metric v = ((H.event i).incoming.flow.base.metric v).restrictOpen U) ∧
+                S.metric v = ((H.event i).incoming.flow.metric v).restrictOpen U) ∧
               ∃ (pU : U) (C : Set U), pU.val = p ∧
                 Subtype.val '' C =
-                  riemannianClosedBallOf ((H.event i).incoming.flow.base.metric t) p (ρ / 2) ∧
+                  riemannianClosedBallOf ((H.event i).incoming.flow.metric t) p (ρ / 2) ∧
                 IsCompact C ∧ pU ∈ interior C ∧
                 ∀ x ∈ frontier C,
-                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.base.metric t) pU x := by
+                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.metric t) pU x := by
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, hcur, pU, C,
       hpU, himage, hC, hpC, hsep⟩ :=
     H.exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion t i.castSucc hi p q hpq h
@@ -272,7 +269,7 @@ variable (H : RetainedCoreHistory.{u})
 
 theorem activeStage_extendHorizon_eq_last {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (t : Icc (0 : ℝ) (H.extendHorizon T hT S hS).toHistory.horizon)
     (ht : H.time (Fin.last H.eventCount) ≤ t) :
@@ -281,17 +278,17 @@ theorem activeStage_extendHorizon_eq_last {T : ℝ} (hT : H.horizon ≤ T)
 
 theorem stageMetric_extendHorizon_last {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hlt : H.time (Fin.last H.eventCount) < T) (v : ℝ) :
     (H.extendHorizon T hT S hS).toHistory.stageMetric (Fin.last H.eventCount) v =
-      S.flow.base.metric v :=
+      S.flow.metric v :=
   ObservedHistory.stageMetric_last_of_lt (H := (H.extendHorizon T hT S hS).toHistory)
     (h := hlt) v
 
 def isTerminalTracedRegion (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {T : ℝ} (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s)
     (p : (H.stage (Fin.last H.eventCount)).Carrier) (ρ τ K : ℝ) : Prop :=
@@ -305,7 +302,7 @@ def isTerminalTracedRegion (hend : H.time (Fin.last H.eventCount) = H.horizon) {
 
 variable {H} {hend : H.time (Fin.last H.eventCount) = H.horizon} {s : ℝ}
   {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
-  {hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  {hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount)}
   {T : ℝ} {hT : H.time (Fin.last H.eventCount) < T} {hTs : T < s}
   {p : (H.stage (Fin.last H.eventCount)).Carrier}
@@ -352,7 +349,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
     ∃ (a : Icc (0 : ℝ) H'.toHistory.horizon) (hat : a ≤ t), a.val = T - τ ∧
       ∃ U : Opens (H.stage (Fin.last H.eventCount)).Carrier,
         (U : Set (H.stage (Fin.last H.eventCount)).Carrier) =
-          riemannianBallOf (G.flow.base.metric T) p ρ ∧
+          riemannianBallOf (G.flow.metric T) p ρ ∧
         ∃ f : (j : H'.toHistory.StageInterval (H'.toHistory.activeStage a)
             (Fin.last H.eventCount)) → U → (H.stage j.val).Carrier,
           ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
@@ -363,28 +360,27 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
                 (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
                 (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
             (∀ x : U, f ⟨Fin.last H.eventCount, Fin.le_last _, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val T hat),
-              IsSolutionOn S ∧
+            ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+              IsSolutionOn S (RealTimeInterval.closed a.val T hat) ∧
               (∀ j : H'.toHistory.StageInterval (H'.toHistory.activeStage a)
                   (Fin.last H.eventCount),
                 ∀ v ∈ Icc a.val T, v ∈ H'.toHistory.stageDomain j.val →
-                  S.base.metric v =
+                  S.metric v =
                     localPullMetric (H'.toHistory.stageMetric j.val v) (f j) (hf j)) ∧
               (∀ v ∈ Icc a.val T, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
+                normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) ∧
               (∀ v ∈ Icc a.val T, H.time (Fin.last H.eventCount) ≤ v →
-                S.base.metric v = (G.flow.base.metric v).restrictOpen U) ∧
+                S.metric v = (G.flow.metric v).restrictOpen U) ∧
               ∃ (pU : U) (C : Set U), pU.val = p ∧
-                Subtype.val '' C = riemannianClosedBallOf (G.flow.base.metric T) p (ρ / 2) ∧
+                Subtype.val '' C = riemannianClosedBallOf (G.flow.metric T) p (ρ / 2) ∧
                 IsCompact C ∧ pU ∈ interior C ∧
                 ∀ x ∈ frontier C,
-                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.base.metric T) pU x := by
+                  ENNReal.ofReal (ρ / 2) ≤ riemannianEDistOf (S.metric T) pU x := by
   intro H' t
   have hk : H'.toHistory.activeStage t = Fin.last H.eventCount :=
     H.activeStage_extendHorizon_eq_last (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG t hT.le
   have hmet (v : ℝ) : H'.toHistory.stageMetric (Fin.last H.eventCount) v =
-      G.flow.base.metric v :=
+      G.flow.metric v :=
     H.stageMetric_extendHorizon_last (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG hT v
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, hcur, pU, C,
       hpU, himage, hC, hpC, hsep⟩ :=
@@ -404,8 +400,8 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion {
 theorem isTerminalTracedRegion.normSq_le {ρ τ K : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K)
     (x : (H.stage (Fin.last H.eventCount)).Carrier)
-    (hx : x ∈ riemannianBallOf (G.flow.base.metric T) p ρ) :
-    normSq0S (G.flow.base.metric T) x 4 (metricRm04At (G.flow.base.metric T) x) ≤ K ^ 2 := by
+    (hx : x ∈ riemannianBallOf (G.flow.metric T) p ρ) :
+    normSq0S (G.flow.metric T) x 4 (metricRm04At (G.flow.metric T) x) ≤ K ^ 2 := by
   obtain ⟨a, hat, -, U, hU, -, -, -, -, -, S, -, -, hRm, hcur, -⟩ :=
     exists_common_flow_with_compact_neighborhood_of_isTerminalTracedRegion h
   have hxU : x ∈ U := by
@@ -413,7 +409,7 @@ theorem isTerminalTracedRegion.normSq_le {ρ τ K : ℝ}
     rw [hU]
     exact hx
   have hb := hRm T ⟨hat, le_rfl⟩ ⟨x, hxU⟩
-  change normSq0S (S.base.metric T) ⟨x, hxU⟩ 4 (metricRm04At (S.base.metric T) ⟨x, hxU⟩) ≤
+  change normSq0S (S.metric T) ⟨x, hxU⟩ 4 (metricRm04At (S.metric T) ⟨x, hxU⟩) ≤
     K ^ 2 at hb
   rw [hcur T ⟨hat, le_rfl⟩ hT.le,
     Geometry.Neck.rmNormSq_restrictOpen] at hb
@@ -501,7 +497,7 @@ theorem isTracedRegion_of_forall_nonempty_backwardPointTrace
 theorem eventSlabsPinched_extendHorizon {phi : ℝ → ℝ} (hpinch : H.EventSlabsPinched phi)
     {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).EventSlabsPinched phi :=
   hpinch
@@ -510,7 +506,7 @@ theorem eventSlabsDerivative_extendHorizon {Ctime : ℝ≥0} {qcan : ℝ}
     {k : Fin (H.eventCount + 1)} (hder : H.EventSlabsDerivative Ctime qcan k)
     {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).EventSlabsDerivative Ctime qcan k :=
   hder
@@ -519,14 +515,14 @@ theorem eventSlabsGradient_extendHorizon {Cgrad : ℝ≥0} {qcan : ℝ}
     {k : Fin (H.eventCount + 1)} (hgrad : H.EventSlabsGradient Cgrad qcan k)
     {T : ℝ} (hT : H.horizon ≤ T)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T hT S hS).EventSlabsGradient Cgrad qcan k :=
   hgrad
 
 variable {H} {s : ℝ}
   {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s}
-  {hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  {hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount)}
   {T : ℝ} {hHT : H.horizon ≤ T} {hT : H.time (Fin.last H.eventCount) < T} {hTs : T < s}
 

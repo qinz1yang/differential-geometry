@@ -86,7 +86,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
       have htube : neckTube g H ray d i = (endChart g H (ray.point (d i)) hgood).cross.tube := by
         rw [neckTube, dite_eq_left hgood]
       rw [htube]
-      exact htip hgood (endChart g H (ray.point (d i)) hgood) x hx
+      exact htip (endChart g H (ray.point (d i)) hgood) x hx
     · intro x hx
       exact houter x hx
 

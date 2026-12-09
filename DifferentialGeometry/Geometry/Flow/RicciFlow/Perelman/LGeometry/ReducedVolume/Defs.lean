@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 def redDensity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x y : M)
     (tau : Real) : Real :=
   Real.exp
     (-redLength S T x y tau -

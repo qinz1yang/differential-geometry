@@ -33,7 +33,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointw
     (hmin : ∀ s ∈ Icc l r, ∀ v ∈ Icc l r, riemannianEDistOf
       (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) (γ s) (γ v) =
         ENNReal.ofReal |s - v|)
-    (hWt : ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric b) eps C1 C2 (γ t).val,
+    (hWt : ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric b) eps C1 C2 (γ t).val,
       W.capTubeHasNeckChart eps)
     (hleft : C2 * A.flow.scalar b (γ l).val < A.flow.scalar b (γ t).val)
     (hright : C2 * A.flow.scalar b (γ t).val < A.flow.scalar b (γ r).val) :
@@ -50,7 +50,7 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment_with_pointw
       linarith
   have hmin' : ∀ s ∈ Icc (l / Real.sqrt Q) (r / Real.sqrt Q),
       ∀ v ∈ Icc (l / Real.sqrt Q) (r / Real.sqrt Q),
-        riemannianEDistOf (A.flow.base.metric b) (γc s) (γc v) = ENNReal.ofReal |s - v| := by
+        riemannianEDistOf (A.flow.metric b) (γc s) (γc v) = ENNReal.ofReal |s - v| := by
     intro s hsI v hvI
     have h := hmin _ (hmem s hsI) _ (hmem v hvI)
     rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric,
@@ -106,7 +106,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
         |Perelman.CanonicalNeighborhood.scalarDifferential
             ((A i).restrictIncoming le_rfl (A i).lt le_rfl).flow t y v| ≤
           Cgrad * (A i).flow.scalar t y * Real.sqrt ((A i).flow.scalar t y) *
-            Real.sqrt (((A i).flow.base.metric t).inner y v v))
+            Real.sqrt (((A i).flow.metric t).inner y v v))
     (x : ∀ i, ((A i).restrictIncoming le_rfl (A i).lt le_rfl).terminalRegularOpen)
     (hQ : ∀ i, 1 ≤ (A i).flow.scalar (s i) (x i).val)
     (hqQ : ∀ i, q i ≤ (A i).flow.scalar (s i) (x i).val)
@@ -114,7 +114,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
     (heps : 13000 * (13000 * eps) ≤
       min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64))
     (hW : ∀ i, ∀ y ∈ U i, q i < (A i).flow.scalar (s i) y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.base.metric (s i)) eps C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A i).flow.metric (s i)) eps C1 C2 y,
         W.capTubeHasNeckChart eps)
     {rho : ℝ} (hrho : 0 < rho) (f : ℕ → ℕ) (hf : StrictMono f)
     (r : ℕ → ℝ) (hr : ∀ n, 0 < r n) (hrlim : Tendsto r atTop (𝓝 rho))
@@ -159,7 +159,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_on_region
       riemannianEDistOf (scaleMetric ((A i).flow.scalar (s i) (x i).val)
         (zero_lt_one.trans_le (hQ i)) ((A i).endpointTerminalLimitMetric (P i)).metric)
         (x i) y < ENNReal.ofReal Rad → ∀ᶠ τ in 𝓝[<] s i,
-        riemannianBallOf ((A i).flow.base.metric τ) y.val
+        riemannianBallOf ((A i).flow.metric τ) y.val
           (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
             Real.sqrt (2 * (A i).flow.scalar (s i) (x i).val))) ⊆ U i) :
     let _ : EMetricSpace Pl.M := Pl.emetricSpace

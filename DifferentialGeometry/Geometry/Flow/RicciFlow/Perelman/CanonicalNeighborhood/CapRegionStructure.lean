@@ -36,21 +36,21 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
-    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
-    (L : LocalCap S eps x t U) {r : ℝ}
+    {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
+    (L : LocalCap S D eps x t U) {r : ℝ}
     (hr : 10000 / Real.sqrt (S.scalar t x) ≤ r)
-    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x r) :
-    Nonempty (CanonicalAlternative S eps C x t U) :=
+    (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := ThreeSpaceModel) (S.metric t) x r) :
+    Nonempty (CanonicalAlternative S D eps C x t U) :=
   ⟨CanonicalAlternative.cap L fun y hy =>
-    hr.trans (DifferentialGeometry.Geometry.Metric.metricDistance_ge_of_not_mem_riemannianBallOf (S.base.metric t) (havoid y hy))⟩
+    hr.trans (DifferentialGeometry.Geometry.Metric.metricDistance_ge_of_not_mem_riemannianBallOf (S.metric t) (havoid y hy))⟩
 
 section NeckChain
 
-variable {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+variable {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.tube_window_subset_source {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
+    (nk : StrongNeck S D eps x t) :
     Set.univ ×ˢ Set.Icc (0 : ℝ) 1 ⊆ nk.map.source := by
   have h1 : (1 : ℝ) < eps⁻¹ := by
     have h : (1 / 11 : ℝ)⁻¹ < eps⁻¹ :=
@@ -62,7 +62,7 @@ theorem StrongNeck.tube_window_subset_source {eps : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.self_transition_deriv_pos {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) {z : Cylinder} (hz : z ∈ nk.map.source) :
+    (nk : StrongNeck S D eps x t) {z : Cylinder} (hz : z ∈ nk.map.source) :
     0 < fderiv ℝ (fun a : ℝ => (nk.map.symm (nk.map (z.1, a))).2) z.2 1 := by
   have hpre : {a : ℝ | (z.1, a) ∈ nk.map.source} ∈ 𝓝 z.2 :=
     (nk.map.open_source.preimage (by continuity)).mem_nhds hz
@@ -76,8 +76,8 @@ theorem StrongNeck.self_transition_deriv_pos {eps : ℝ} {x : M} {t : ℝ}
   simp
 
 noncomputable def OrderedNeckChain.single {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
-    OrderedNeckChain S eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
+    (nk : StrongNeck S D eps x t) :
+    OrderedNeckChain S D eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
   count := 1
   count_pos := by norm_num
   centers := fun _ => x
@@ -92,8 +92,8 @@ noncomputable def OrderedNeckChain.single {eps : ℝ} {x : M} {t : ℝ}
     simp at hij
 
 noncomputable def OrderedNeckChain.pair {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
-    OrderedNeckChain S eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
+    (nk : StrongNeck S D eps x t) :
+    OrderedNeckChain S D eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) where
   count := 2
   count_pos := by norm_num
   centers := fun _ => x
@@ -109,20 +109,20 @@ noncomputable def OrderedNeckChain.pair {eps : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_orderedNeckChain_of_strongNeck {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
-    Nonempty (OrderedNeckChain S eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
+    (nk : StrongNeck S D eps x t) :
+    Nonempty (OrderedNeckChain S D eps t (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1))) :=
   ⟨OrderedNeckChain.single nk⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem OrderedNeckChain.exists_neck_of_mem {eps t : ℝ} {V : Set M}
-    (c : OrderedNeckChain S eps t V) {y : M} (hy : y ∈ V) :
+    (c : OrderedNeckChain S D eps t V) {y : M} (hy : y ∈ V) :
     ∃ i : Fin c.count, y ∈ (c.necks i).map '' (Set.univ ×ˢ Set.Icc (c.lo i) (c.hi i)) := by
   rw [c.swept_eq] at hy
   simpa only [Set.mem_iUnion] using hy
 
 omit [SigmaCompactSpace M] in
 theorem StrongNeck.frontier_region_eq_union_boundary_spheres {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
+    (nk : StrongNeck S D eps x t) :
     frontier nk.region = nk.map '' (Set.univ ×ˢ ({-10} : Set ℝ)) ∪
       nk.map '' (Set.univ ×ˢ ({10} : Set ℝ)) := by
   rw [nk.frontier_region]
@@ -132,7 +132,7 @@ theorem StrongNeck.frontier_region_eq_union_boundary_spheres {eps : ℝ} {x : M}
 
 omit [SigmaCompactSpace M] in
 theorem StrongNeck.frontier_window_eq_union_boundary_spheres {eps : ℝ} {x : M} {t : ℝ}
-    (nk : StrongNeck S eps x t) :
+    (nk : StrongNeck S D eps x t) :
     frontier (nk.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) =
       nk.map '' (Set.univ ×ˢ ({0} : Set ℝ)) ∪ nk.map '' (Set.univ ×ˢ ({1} : Set ℝ)) := by
   have hsub := nk.tube_window_subset_source
@@ -153,18 +153,18 @@ theorem StrongNeck.frontier_window_eq_union_boundary_spheres {eps : ℝ} {x : M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem OrderedNeckChain.isCompact_swept {eps t : ℝ} {V : Set M}
-    (c : OrderedNeckChain S eps t V) : IsCompact V := by
+    (c : OrderedNeckChain S D eps t V) : IsCompact V := by
   rw [c.swept_eq]
   exact isCompact_iUnion fun i => (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
     ((c.necks i).map.contMDiffOn_toFun.continuousOn.mono (c.inside i))
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem LocalCap.isCompact_tube {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
-    (c : LocalCap S eps x t U) : IsCompact c.tube := c.chain.isCompact_swept
+    (c : LocalCap S D eps x t U) : IsCompact c.tube := c.chain.isCompact_swept
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem LocalCap.isCompact_carrier {eps t : ℝ} {x : M} {U : Set M}
-    (c : LocalCap S eps x t U) : IsCompact U := by
+    (c : LocalCap S D eps x t U) : IsCompact U := by
   rw [c.union_eq]
   exact c.core.compact.union c.isCompact_tube
 
@@ -187,12 +187,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {p : M} {U : Set M}
 
 omit [T2Space M] in
 theorem LocalCap.tube_depth_of_ball_subset_core_interior
-    (cap : LocalCap S eps p t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
+    (cap : LocalCap S D eps p t U) (g : SmoothRiemannianMetric ThreeSpaceModel M) {r : ℝ}
     (hball : riemannianBallOf g p r ⊆ interior cap.core.carrier) :
     ∀ y ∈ cap.tube, r ≤ metricDistance g p y := by
   intro y hy

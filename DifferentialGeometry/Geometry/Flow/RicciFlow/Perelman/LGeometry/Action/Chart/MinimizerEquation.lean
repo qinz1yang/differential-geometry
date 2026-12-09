@@ -34,18 +34,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lChartAction_minimizer_acceleration_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
-    (hmin : IsLocalMinOn (lChartAction S T a p) (sameTimeEnds u) u) :
+    (hmin : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) u) :
     ∀ r ∈ Ioo (0 : Real) L,
       let alpha : Real → M := fun s =>
         (extChartAt I p).symm (u.toFun (s - a))
-      covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+      covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
           alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
         lRegularizedAccel S T (a + r) (alpha (a + r))
           (lVelocity (I := I) alpha (a + r)) := by
@@ -77,22 +77,22 @@ theorem lChartAction_minimizer_acceleration_eq
   have hPAt : DifferentiableAt Real P r :=
     (hP1.differentiableOn (by norm_num) r hrcc).differentiableAt hIcc
   have hPDeriv : deriv P r =
-      (2 : Real) • lChartForceRepresentative (I := I) S T a p u q r := by
+      (2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r := by
     rw [← derivWithin_of_mem_nhds hIcc]
     exact hPder hrcc
   have hPHas : HasDerivAt P
-      ((2 : Real) • lChartForceRepresentative (I := I) S T a p u q r) r :=
+      ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPAt.hasDerivAt.congr_deriv hPDeriv
   let mom : Real → E := fun s =>
-    chartGramOp (I := I) S.family p
+    chartGramOp (I := I) (S.family D) p
       (T - (a + s) ^ 2, u.toFun s) (q s)
   have hPmom : P =ᶠ[nhds r] fun s => (2 : Real) • mom s := by
     exact hPeq.eventuallyEq_of_mem hIcc
   have htwo : HasDerivAt (fun s => (2 : Real) • mom s)
-      ((2 : Real) • lChartForceRepresentative (I := I) S T a p u q r) r :=
+      ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPHas.congr_of_eventuallyEq hPmom.symm
   have hmom : HasDerivAt mom
-      (lChartForceRepresentative (I := I) S T a p u q r) r := by
+      (lChartForceRepresentative (I := I) S D T a p u q r) r := by
     convert htwo.const_smul (1 / 2 : Real) using 1
     · funext s
       simp only [Pi.smul_apply, smul_smul]
@@ -170,17 +170,17 @@ theorem lChartAction_minimizer_acceleration_eq
     constructor <;> linarith [hr.1, hr.2]
   have hfield : (fun s => lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
     hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds harIoo)
-  change covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+  change covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
       alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
     lRegularizedAccel S T (a + r) (alpha (a + r))
       (lVelocity (I := I) alpha (a + r))
   calc
-    covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+    covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
-      covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+      covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha A (a + r) :=
       covDerivAlong_congr_of_eventuallyEq
-        (I := I) (S.base.metric (T - (a + r) ^ 2)) alpha hfield
+        (I := I) (S.metric (T - (a + r) ^ 2)) alpha hfield
     _ = lRegularizedAccel S T (a + r) (alpha (a + r)) (A (a + r)) := by
       simpa only [alpha, A] using hphase
     _ = lRegularizedAccel S T (a + r) (alpha (a + r))
@@ -219,25 +219,25 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T a : Real) (p : M)
     {L : Real} (hL : 0 < L) (u : timeH1 E L)
     {J : Set Real} (hJ : J ⊆ D.carrier)
     (htime : ∀ r ∈ Icc (0 : Real) L, T - (a + r) ^ 2 ∈ J)
     (hreg : ∀ r ∈ Ioo (0 : Real) L, T - (a + r) ^ 2 ∈ D.regular)
     (hGramFd : ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hScalFd : ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target))
     (hchart : MapsTo u.toFun (Icc (0 : Real) L)
       (interior (extChartAt I p).target))
-    (hmin : IsLocalMinOn (lChartAction S T a p) (sameTimeEnds u) u) :
+    (hmin : IsLocalMinOn (lChartAction S D T a p) (sameTimeEnds u) u) :
     ∀ r ∈ Ioo (0 : Real) L,
       let alpha : Real → M := fun s =>
         (extChartAt I p).symm (u.toFun (s - a))
-      covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+      covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
           alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
         lRegularizedAccel S T (a + r) (alpha (a + r))
           (lVelocity (I := I) alpha (a + r)) := by
@@ -268,24 +268,24 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
   have hqAt : DifferentiableAt Real q r :=
     (hq1.contDiffAt (isOpen_Ioo.mem_nhds hr)).differentiableAt (by norm_num)
   have hPDeriv : deriv P r =
-      (2 : Real) • lChartForceRepresentative (I := I) S T a p u q r := by
+      (2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r := by
     rw [← derivWithin_of_mem_nhds hIcc]
     exact (hPder hrcc).trans (congrArg (fun z : E => (2 : Real) • z)
       (lChartSpatialForceRepresentative_eq_lChartForceRepresentative S hS T a p u q r
         (hreg r hr) (hchart hrcc)))
   have hPHas : HasDerivAt P
-      ((2 : Real) • lChartForceRepresentative (I := I) S T a p u q r) r :=
+      ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPAt.hasDerivAt.congr_deriv hPDeriv
   let mom : Real → E := fun s =>
-    chartGramOp (I := I) S.family p
+    chartGramOp (I := I) (S.family D) p
       (T - (a + s) ^ 2, u.toFun s) (q s)
   have hPmom : P =ᶠ[nhds r] fun s => (2 : Real) • mom s := by
     exact hPeq.eventuallyEq_of_mem hIcc
   have htwo : HasDerivAt (fun s => (2 : Real) • mom s)
-      ((2 : Real) • lChartForceRepresentative (I := I) S T a p u q r) r :=
+      ((2 : Real) • lChartForceRepresentative (I := I) S D T a p u q r) r :=
     hPHas.congr_of_eventuallyEq hPmom.symm
   have hmom : HasDerivAt mom
-      (lChartForceRepresentative (I := I) S T a p u q r) r := by
+      (lChartForceRepresentative (I := I) S D T a p u q r) r := by
     convert htwo.const_smul (1 / 2 : Real) using 1
     · funext s
       simp only [Pi.smul_apply, smul_smul]
@@ -363,17 +363,17 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
     constructor <;> linarith [hr.1, hr.2]
   have hfield : (fun s => lVelocity (I := I) alpha s) =ᶠ[nhds (a + r)] A :=
     hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds harIoo)
-  change covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+  change covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
       alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
     lRegularizedAccel S T (a + r) (alpha (a + r))
       (lVelocity (I := I) alpha (a + r))
   calc
-    covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+    covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha (fun s => lVelocity (I := I) alpha s) (a + r) =
-      covDerivAlong (I := I) (S.base.metric (T - (a + r) ^ 2))
+      covDerivAlong (I := I) (S.metric (T - (a + r) ^ 2))
         alpha A (a + r) :=
       covDerivAlong_congr_of_eventuallyEq
-        (I := I) (S.base.metric (T - (a + r) ^ 2)) alpha hfield
+        (I := I) (S.metric (T - (a + r) ^ 2)) alpha hfield
     _ = lRegularizedAccel S T (a + r) (alpha (a + r)) (A (a + r)) := by
       simpa only [alpha, A] using hphase
     _ = lRegularizedAccel S T (a + r) (alpha (a + r))

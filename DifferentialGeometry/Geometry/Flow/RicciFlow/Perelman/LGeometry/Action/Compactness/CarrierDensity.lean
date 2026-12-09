@@ -32,9 +32,9 @@ variable {D : RealTimeInterval}
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem lAction_chart_lim_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -86,12 +86,12 @@ theorem lAction_chart_lim_of_carrier
     Icc_subset_Icc (hleft i) (hright i)
   let kin : Fin m → Nat → Real := fun i n ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
       ((u i n).deriv r)
   let kinLim : Fin m → Real := fun i ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r) ((uLim i).deriv r))
       ((uLim i).deriv r)
   let pot : Fin m → Nat → Real := fun i n ↦
@@ -180,9 +180,9 @@ theorem lAction_chart_lim_of_carrier
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem lAction_h1_lim_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -221,9 +221,9 @@ theorem lAction_h1_lim_of_carrier
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -337,9 +337,9 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -374,9 +374,9 @@ theorem lAction_c1_dense_of_carrier
 
 omit [CompactSpace M] in
 theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -400,7 +400,7 @@ theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
     rintro r ⟨alpha, _, _, _, rfl⟩
     apply intervalIntegral.integral_nonneg hab
     intro s hs
-    change 0 ≤ (1 / 2 : ℝ) * (S.base.metric (T - s ^ 2)).inner (alpha s)
+    change 0 ≤ (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (alpha s)
       (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
       2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)
     exact add_nonneg (mul_nonneg (by norm_num)
@@ -434,9 +434,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem exists_lRegularizedAction_c1_approx_const_nhds_endpoints
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -456,9 +456,9 @@ theorem exists_lRegularizedAction_c1_approx_const_nhds_endpoints
   exact ⟨α, hα, ha, hb, hlim, hflatLeft, hflatRight⟩
 
 theorem exists_lRegularizedAction_c1_approx_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -473,9 +473,9 @@ theorem exists_lRegularizedAction_c1_approx_of_absolutelyContinuousOnInterval
   exact ⟨α, hα, ha, hb, hlim⟩
 
 theorem exists_lRegularizedAction_c1_lt_const_nhds_endpoints
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -489,9 +489,9 @@ theorem exists_lRegularizedAction_c1_lt_const_nhds_endpoints
   exact ⟨α n, hα n, ha n, hb n, hn, hflatLeft n, hflatRight n⟩
 
 theorem exists_lRegularizedAction_c1_lt_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)

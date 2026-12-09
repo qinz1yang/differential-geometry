@@ -111,26 +111,26 @@ theorem pickedBallTop_of_witness_spread {Rad qthr ε C1 C2 Λ₀ : ℝ}
       calc Rad ^ 2 / q * (2 * C2 * (Λ₀ * q)) = Rad ^ 2 * (2 * C2 * Λ₀) := by
             field_simp
         _ ≤ 1 := hRad
-    have hw : metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) w ≤ Λ₀ * q := by
+    have hw : metricScalarAt ((K.toHistory.event j).incoming.flow.metric v) w ≤ Λ₀ * q := by
       change q ≤ Λ₀ * q
       nlinarith
-    have hcn : ∀ y ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+    have hcn : ∀ y ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt q),
-        qthr < metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) y →
-        Nonempty (SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        qthr < metricScalarAt ((K.toHistory.event j).incoming.flow.metric v) y →
+        Nonempty (SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
           ε C1 C2 y) := by
       intro y hy hyq
       obtain ⟨W, _⟩ := hW y hy hyq
       exact ⟨W⟩
-    have h := scalar_spread_local ((K.toHistory.event j).incoming.flow.base.metric v) hC2
+    have h := scalar_spread_local ((K.toHistory.event j).incoming.flow.metric v) hC2
       hMb hthr w hw hρ hρM hcn x hx
-    change metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) x ≤ 2 * C2 * Λ₀ * q
-    calc metricScalarAt ((K.toHistory.event j).incoming.flow.base.metric v) x
+    change metricScalarAt ((K.toHistory.event j).incoming.flow.metric v) x ≤ 2 * C2 * Λ₀ * q
+    calc metricScalarAt ((K.toHistory.event j).incoming.flow.metric v) x
         ≤ 2 * C2 * (Λ₀ * q) := h.le
       _ = 2 * C2 * Λ₀ * q := by ring
   · exfalso
     have hle : Rad / Real.sqrt q ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.mp hR0) hsq.le
-    have hx' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) w x <
+    have hx' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric v) w x <
         ENNReal.ofReal (Rad / Real.sqrt q) := hx
     rw [ENNReal.ofReal_of_nonpos hle] at hx'
     exact (ENNReal.not_lt_zero hx')
@@ -153,7 +153,7 @@ theorem pickedBallTop_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     (w : ((K n).stage j.castSucc).Carrier) {Rad : ℝ} (hRn : 0 < R n)
     (hRw : R n ≤ ((K n).toHistory.event j).incoming.flow.scalar v w) (hRad0 : 0 ≤ Rad)
     (hRadL : Rad ≤ L n / 2)
-    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.base.metric v)
+    (hw : riemannianEDistOf (((K n).toHistory.event j).incoming.flow.metric v)
         ((seedTrace n).point j.castSucc h1 h2) w ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
@@ -198,23 +198,23 @@ theorem ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (x : (H.stage j.castSucc).Carrier) (hMb : 0 < Mb) (hCgM : Cg * R ≤ Mb) (hC2 : 1 ≤ C2')
     (hxs : (H.event j).incoming.flow.scalar s x ≤ Mb)
     (hℓ : 0 < ℓ) (hℓM : ℓ ^ 2 * (2 * C2' * Mb) ≤ 1)
-    (hGx : riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    (hGx : riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ℓ ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R)) :
     ∀ z : (H.stage j.castSucc).Carrier,
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z < ENNReal.ofReal ℓ →
+      riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ →
       (H.event j).incoming.flow.scalar s z ≤ 2 * C2' * Mb := by
   intro z hz
-  have hcn : ∀ y' ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric s) x ℓ,
-      Cg * R < metricScalarAt ((H.event j).incoming.flow.base.metric s) y' →
-      Nonempty (SpatialCanonicalWitness ((H.event j).incoming.flow.base.metric s)
+  have hcn : ∀ y' ∈ riemannianBallOf ((H.event j).incoming.flow.metric s) x ℓ,
+      Cg * R < metricScalarAt ((H.event j).incoming.flow.metric s) y' →
+      Nonempty (SpatialCanonicalWitness ((H.event j).incoming.flow.metric s)
         eps C1' C2' y') := by
     intro y' hy' hR'
-    have hy'' : riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x y' <
+    have hy'' : riemannianEDistOf ((H.event j).incoming.flow.metric s) x y' <
         ENNReal.ofReal ℓ := hy'
-    have hd : riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    have hd : riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) y' ≤
         riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -224,7 +224,7 @@ theorem ObservedHistory.scalar_ball_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ�
     obtain ⟨W, _⟩ := H.witness_of_hgood_slab_Cg haT hsT has seedTrace y R L hgood j s hs1
       hs2 haS hsσ hLs h1 h2 y' hd hR'.le
     exact ⟨W⟩
-  exact (scalar_spread_local ((H.event j).incoming.flow.base.metric s) hC2 hMb hCgM x hxs
+  exact (scalar_spread_local ((H.event j).incoming.flow.metric s) hC2 hMb hCgM x hxs
     hℓ hℓM hcn z hz).le
 
 theorem ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
@@ -260,17 +260,17 @@ theorem ObservedHistory.endpointRicci_of_witness {eps C1' C2' : ℝ} {Ctime' : �
     (hKℓ : K * ℓ ^ 2 ≤ 1) (hKr : 1 / r ^ 2 ≤ K)
     (hKC : 2 * Real.sqrt 3 * (2 * C2' / 2 + max (2 * C2') (2 * Real.exp 4)) * Q ≤ K)
     (hQs : 1 ≤ Q * s)
-    (hGx : riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    (hGx : riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ℓ ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R)) :
     ∀ z : (H.stage j.castSucc).Carrier, ∀ ξ : TangentSpace ThreeModel z,
-      (riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+      (riemannianEDistOf ((H.event j).incoming.flow.metric s)
           (seedTrace.point j.castSucc h1 h2) z < ENNReal.ofReal ℓ ∨
-        riemannianEDistOf ((H.event j).incoming.flow.base.metric s) x z < ENNReal.ofReal ℓ) →
-      ricciTensor ((H.event j).incoming.flow.base.metric s) z ξ ξ ≤
-        (3 / ℓ ^ 2) * ((H.event j).incoming.flow.base.metric s).inner z ξ ξ := by
+        riemannianEDistOf ((H.event j).incoming.flow.metric s) x z < ENNReal.ofReal ℓ) →
+      ricciTensor ((H.event j).incoming.flow.metric s) z ξ ξ ≤
+        (3 / ℓ ^ 2) * ((H.event j).incoming.flow.metric s).inner z ξ ξ := by
   have hσT : (σ : ℝ) ≤ Tn := Subtype.coe_le_coe.mpr hsT
   have hC0 : (0 : ℝ) ≤ 2 * C2' := by linarith
   exact H.ricci_seed_or_scal haT hsmall hclock seedTrace ha₀ hpin j h1 h2 x hQ hℓ hKℓ hℓr
@@ -317,14 +317,14 @@ theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (hKC : 2 * Real.sqrt 3 * (2 * C2' / 2 + max (2 * C2') (2 * Real.exp 4)) * (2 * M) ≤ K)
     (hMτ : 1 ≤ 2 * M * τ)
     (hLc : Lc / Real.sqrt R + ℓ ≤ L / Real.sqrt R) (hLc0 : 0 ≤ Lc)
-    (hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+    (hmargin : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (v - τ)) <
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (Lc / Real.sqrt R)) :
-    ∀ s ∈ Icc τ v, riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    ∀ s ∈ Icc τ v, riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) x ≤
-      riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+      riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (v - s)) := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hLcL : ENNReal.ofReal (Lc / Real.sqrt R) ≤ ENNReal.ofReal (L / Real.sqrt R) :=
@@ -342,7 +342,7 @@ theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   have haS : (aSeed : ℝ) ≤ s := haτ.trans hs.1.le
   have hsσ : s ≤ (σ : ℝ) := hs.2.le.trans hvσ
   have hLs : (σ : ℝ) - L ^ 2 / R ≤ s := hLτ.trans hs.1.le
-  have hGood : ∀ r' ∈ Icc s v, riemannianEDistOf ((H.event j).incoming.flow.base.metric r')
+  have hGood : ∀ r' ∈ Icc s v, riemannianEDistOf ((H.event j).incoming.flow.metric r')
       (seedTrace.point j.castSucc h1 h2) x ≤ riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R) :=
@@ -361,7 +361,7 @@ theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   have hxs : (H.event j).incoming.flow.scalar s x ≤ 2 * M :=
     H.scalar_le_two_mul_of_localDeriv j hM hs1.le hs.2.le hv2 x hloc hxv hbud' s
       ⟨le_rfl, hs.2.le⟩
-  have hGx : riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+  have hGx : riemannianEDistOf ((H.event j).incoming.flow.metric s)
       (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ℓ ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -422,7 +422,7 @@ theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (hKC : 2 * Real.sqrt 3 * (2 * C2' / 2 + max (2 * C2') (2 * Real.exp 4)) * (2 * M) ≤ K)
     (hMτ : 1 ≤ 2 * M * τ)
     (hLc : Lc / Real.sqrt R + ℓ ≤ L / Real.sqrt R) (hLc0 : 0 ≤ Lc) (hLv0 : 0 ≤ Lv)
-    (hdv : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+    (hdv : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -431,7 +431,7 @@ theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ�
     (hfin : riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
             (H.activeStage_mono hsT)) y ≠ ⊤) :
-    ∀ s ∈ Icc τ v, riemannianEDistOf ((H.event j).incoming.flow.base.metric s)
+    ∀ s ∈ Icc τ v, riemannianEDistOf ((H.event j).incoming.flow.metric s)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -440,7 +440,7 @@ theorem ObservedHistory.footprint_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ�
   have hv0 : 0 ≤ Lv / Real.sqrt R := div_nonneg hLv0 hsR.le
   have hd0 : 0 ≤ (8 / ℓ) * (v - τ) :=
     mul_nonneg (div_nonneg (by norm_num) hℓ.le) (sub_nonneg.mpr hτv)
-  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
+  have hmargin : riemannianEDistOf ((H.event j).incoming.flow.metric v)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (v - τ)) <
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)

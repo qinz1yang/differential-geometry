@@ -37,9 +37,9 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
     {τ : ℝ} (G : (H.stage next.castSucc).IncomingSlab (H.time next.castSucc) τ)
     (L : G.TerminalLimitMetric)
-    (hsource : ∀ t, G.flow.base.metric t = (H.event next).incoming.flow.base.metric t)
+    (hsource : ∀ t, G.flow.metric t = (H.event next).incoming.flow.metric t)
     (hterminal : L.metric =
-      ((H.event next).incoming.flow.base.metric τ).restrictOpen G.terminalRegularOpen)
+      ((H.event next).incoming.flow.metric τ).restrictOpen G.terminalRegularOpen)
     (hτ : τ ∈ Ico (H.time next.castSucc) (H.time next.succ))
     (Ψ : X → H.backwardSurvivorIncomingDomain first next.castSucc hnext G)
     (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
@@ -59,11 +59,11 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     (hzero : ∀ x (v w : TangentSpace ThreeModel x),
       g₀.inner x v w = q * (H.initialMetric first).inner (J x)
         (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x w))
-    {D₀ : RealTimeInterval} (S₀ : SolutionOn (I := ThreeModel) (M := X) D₀)
-    (hmetric₀ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.base.metric t =
+    (S₀ : SolutionFamily (I := ThreeModel) (M := X))
+    (hmetric₀ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.metric t =
       localPullMetric (scaleMetric q hq (gflow₀ (H.time first + t / q))) Ψ hΨ)
     (hpast : ∀ t ∈ Icc 0 (q * (τ - H.time first)), ∀ x : X,
-      normSq0S (S₀.base.metric t) x 4 (S₀.base.rm04 t x) ≤ Kpast)
+      normSq0S (S₀.metric t) x 4 (S₀.rm04 t x) ≤ Kpast)
     (hscalar : ∀ x, (H.event next).incoming.flow.scalar τ (Ψ x).val.val ≤ C₀ * q)
     (hderiv : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -73,7 +73,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     (hpinch : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ), τ ≤ t →
         ∀ x : (H.stage j.castSucc).Carrier,
-          InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) a₀ x)
+          InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) a₀ x)
     (htime : 2 * C * C₀ * (q * (H.time last - τ)) ≤ 1)
     (hnot : ¬ range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle)) :
     ∃ (i : Fin H.eventCount) (hf : first ≤ i.castSucc),
@@ -94,20 +94,19 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
                 (H.backwardSurvivorTerminalFace first i hf)) ∧
           (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
             gflow t = H.backwardSurvivorTerminalFaceMetric first i hf t) ∧
-          ∃ S : SolutionOn (I := ThreeModel) (M := X)
-              (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
-                (by have ht := H.time_strictMono (hf.trans_lt i.castSucc_lt_succ); positivity)),
-            IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
-            (∀ t, S.base.metric t =
+          ∃ S : SolutionFamily (I := ThreeModel) (M := X),
+            IsSolutionOn S (RealTimeInterval.closed 0 (q * (H.time i.succ - H.time first))
+                (by have ht := H.time_strictMono (hf.trans_lt i.castSucc_lt_succ); positivity)) ∧ S.metric 0 = g₀ ∧
+            (∀ t, S.metric t =
               localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
             (∀ (x : X) (k l : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × X => chartGramMatrix (S.base.metric z.1) x z.2 k l)
+                (fun z : ℝ × X => chartGramMatrix (S.metric z.1) x z.2 k l)
                 (Icc 0 (q * (H.time i.succ - H.time first)) ×ˢ
                   (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet)) ∧
-            (∀ t ∈ Icc 0 (q * (τ - H.time first)), S.base.metric t = S₀.base.metric t) ∧
+            (∀ t ∈ Icc 0 (q * (τ - H.time first)), S.metric t = S₀.metric t) ∧
             ∀ t ∈ Icc 0 (q * (H.time i.succ - H.time first)), ∀ x : X,
-              normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤
+              normSq0S (S.metric t) x 4 (S.rm04 t x) ≤
                 max Kpast ((2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2) := by
   have hsurvived : range J ⊆ range
       (H.backwardSurvivorMap first next.castSucc hnext first le_rfl hnext) := by
@@ -138,7 +137,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
   obtain ⟨gflow, hslabs, hlast, S, hS, hSzero, hmetric, hgram⟩ :=
     H.exists_normalized_backwardSurvivor_chart_solution first i hf Ξ hΞ J hbirth q hq g₀ hzero
   have hoverlap : ∀ t ∈ Icc 0 (q * (τ - H.time first)),
-      S.base.metric t = S₀.base.metric t := by
+      S.metric t = S₀.metric t := by
     intro t ht
     have htphys : H.time first + t / q ∈ Icc (H.time first) τ := by
       constructor
@@ -182,7 +181,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     hslabs, hlast, S, hS, hSzero, hmetric, hgram, hoverlap, ?_⟩
   intro t ht x
   by_cases hp : t ≤ q * (τ - H.time first)
-  · change normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ _
+  · change normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ _
     rw [hoverlap t ⟨ht.1, hp⟩]
     exact (hpast t ⟨ht.1, hp⟩ x).trans (le_max_left _ _)
   · exact (hlate t ⟨(lt_of_not_ge hp).le, ht.2⟩ x).trans (le_max_right _ _)
@@ -220,9 +219,9 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     (J : standardCapWindow D → (H.stage first).Carrier) (_ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
     {τ : ℝ} (G : (H.stage next.castSucc).IncomingSlab (H.time next.castSucc) τ)
     (L : G.TerminalLimitMetric)
-    (_ : ∀ t, G.flow.base.metric t = (H.event next).incoming.flow.base.metric t)
+    (_ : ∀ t, G.flow.metric t = (H.event next).incoming.flow.metric t)
     (_ : L.metric =
-      ((H.event next).incoming.flow.base.metric τ).restrictOpen G.terminalRegularOpen)
+      ((H.event next).incoming.flow.metric τ).restrictOpen G.terminalRegularOpen)
     (_ : τ ∈ Ico (H.time next.castSucc) (H.time next.succ))
     (Ψ : standardCapWindow D → H.backwardSurvivorIncomingDomain first next.castSucc hnext G)
     (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
@@ -241,11 +240,11 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     (_ : ∀ x (v z : TangentSpace ThreeModel x),
       w.windowMetric.inner x v z = q * (H.initialMetric first).inner (J x)
         (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z))
-    {D₀ : RealTimeInterval} (S₀ : SolutionOn (I := ThreeModel) (M := standardCapWindow D) D₀)
-    (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.base.metric t =
+    (S₀ : SolutionFamily (I := ThreeModel) (M := standardCapWindow D))
+    (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.metric t =
       localPullMetric (scaleMetric q hq (gflow₀ (H.time first + t / q))) Ψ hΨ)
     (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), ∀ x : standardCapWindow D,
-      normSq0S (S₀.base.metric t) x 4 (S₀.base.rm04 t x) ≤ Kpast)
+      normSq0S (S₀.metric t) x 4 (S₀.rm04 t x) ≤ Kpast)
     (_ : ∀ x, (H.event next).incoming.flow.scalar τ (Ψ x).val.val ≤ C₀ * q)
     (_ : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -255,11 +254,11 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     (_ : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ), τ ≤ t →
         ∀ x : (H.stage j.castSucc).Carrier,
-          InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) a₀ x),
+          InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) a₀ x),
       q * (H.time last - H.time first) ≤ Θ → q * (H.time last - τ) ≤ δstep →
       ∀ (Q : StandardSolution) (s₀ : ℝ), s₀ ∈ Icc 0 Θ →
       ∀ (tip : standardCapWindow D), tip.val = 0 →
-      (∀ j ≤ 2, metricDerivNorm j (S₀.base.metric (q * (τ - H.time first)))
+      (∀ j ≤ 2, metricDerivNorm j (S₀.metric (q * (τ - H.time first)))
         ((Q.val.metric s₀).restrictOpen (standardCapWindow D))
         (StandardCap.metric.restrictOpen (standardCapWindow D)) tip ≤ ε) →
       ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
@@ -282,7 +281,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
   refine ⟨η, hη, ?_⟩
   intro E H₀ M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA m ζ w hm hζ hupper
     H first last hle next hnext J hJ τ G L hsource hterminal hτ Ψ hΨ hΨbirth
-    gflow₀ hslabs₀ hlast₀ r q a₀ hq hrQ haq hzero D₀ S₀ hmetric₀ hpast hscalar
+    gflow₀ hslabs₀ hlast₀ r q a₀ hq hrQ haq hzero S₀ hmetric₀ hpast hscalar
     hderiv hpinch hfulltime hremaining Q s₀ hs₀ tip htipzero hclose parameters records hdelta
     z endpoint Atrace hanchor
   have hbudget : 2 * C * C₀ * (q * (H.time last - τ)) ≤ 1 := by
@@ -322,7 +321,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     have hcurv : ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D,
         nablaKRm04NormSqIntrinsic S 0 t x ≤ K := by
       simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hRm
-    have htipclose : ∀ j ≤ 2, metricDerivNorm j (S.base.metric uτ)
+    have htipclose : ∀ j ≤ 2, metricDerivNorm j (S.metric uτ)
         ((Q.val.metric s₀).restrictOpen (standardCapWindow D))
         (StandardCap.metric.restrictOpen (standardCapWindow D)) tip ≤ ε := by
       intro j hj
@@ -334,7 +333,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close
     let Φ := H.backwardSurvivorTerminalFaceMap first i hf ∘ Ξ
     have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
       isLocalDiffeomorph_comp (H.backwardSurvivorTerminalFaceMap_isLocalDiffeomorph first i hf) hΞ
-    have hmet : S.base.metric θ = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ := by
+    have hmet : S.metric θ = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ := by
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       rw [hmetric, show H.time first + θ / q = H.time i.succ by dsimp only [θ]; field_simp; ring,
@@ -376,9 +375,9 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
     (J : standardCapWindow D → (H.stage first).Carrier) (_ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
     {τ : ℝ} (G : (H.stage next.castSucc).IncomingSlab (H.time next.castSucc) τ)
     (L : G.TerminalLimitMetric)
-    (_ : ∀ t, G.flow.base.metric t = (H.event next).incoming.flow.base.metric t)
+    (_ : ∀ t, G.flow.metric t = (H.event next).incoming.flow.metric t)
     (_ : L.metric =
-      ((H.event next).incoming.flow.base.metric τ).restrictOpen G.terminalRegularOpen)
+      ((H.event next).incoming.flow.metric τ).restrictOpen G.terminalRegularOpen)
     (_ : τ ∈ Ico (H.time next.castSucc) (H.time next.succ))
     (Ψ : standardCapWindow D → H.backwardSurvivorIncomingDomain first next.castSucc hnext G)
     (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
@@ -397,11 +396,11 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
     (_ : ∀ x (v z : TangentSpace ThreeModel x),
       w.windowMetric.inner x v z = q * (H.initialMetric first).inner (J x)
         (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z))
-    {D₀ : RealTimeInterval} (S₀ : SolutionOn (I := ThreeModel) (M := standardCapWindow D) D₀)
-    (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.base.metric t =
+    (S₀ : SolutionFamily (I := ThreeModel) (M := standardCapWindow D))
+    (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), S₀.metric t =
       localPullMetric (scaleMetric q hq (gflow₀ (H.time first + t / q))) Ψ hΨ)
     (_ : ∀ t ∈ Icc 0 (q * (τ - H.time first)), ∀ x : standardCapWindow D,
-      normSq0S (S₀.base.metric t) x 4 (S₀.base.rm04 t x) ≤ Kpast)
+      normSq0S (S₀.metric t) x 4 (S₀.rm04 t x) ≤ Kpast)
     (_ : ∀ x, (H.event next).incoming.flow.scalar τ (Ψ x).val.val ≤ C₀ * q)
     (_ : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -410,14 +409,14 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
           C * (H.event j).incoming.flow.scalar t x ^ 2)
     {s : ℝ} (Gfinal : (H.stage last).IncomingSlab (H.time last) s)
     (Lfinal : Gfinal.TerminalLimitMetric)
-    (_ : Gfinal.flow.base.metric (H.time last) = H.initialMetric last)
+    (_ : Gfinal.flow.metric (H.time last) = H.initialMetric last)
     (_ : ∀ x : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s,
       r < Gfinal.flow.scalar t x →
       |derivWithin (fun v => Gfinal.flow.scalar v x) (Iic t) t| ≤ C * Gfinal.flow.scalar t x ^ 2),
       q * (s - H.time first) ≤ Θ → q * (s - τ) ≤ δstep →
       ∀ (Q : StandardSolution) (s₀ : ℝ), s₀ ∈ Icc 0 Θ →
       ∀ (tip : standardCapWindow D), tip.val = 0 →
-      (∀ j ≤ 2, metricDerivNorm j (S₀.base.metric (q * (τ - H.time first)))
+      (∀ j ≤ 2, metricDerivNorm j (S₀.metric (q * (τ - H.time first)))
         ((Q.val.metric s₀).restrictOpen (standardCapWindow D))
         (StandardCap.metric.restrictOpen (standardCapWindow D)) tip ≤ ε) →
       ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
@@ -438,20 +437,19 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
                 (H.backwardSurvivorIncomingDomain first last hle Gfinal)) ∧
           (∀ t ∈ Icc (H.time last) s,
             gflow t = H.backwardSurvivorIncomingMetric first last hle Gfinal Lfinal t) ∧
-          ∃ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed 0 (q * (s - H.time first))
-                (by have ht := (H.time_strictMono.monotone hle).trans_lt Gfinal.lt; positivity)),
-            IsSolutionOn S ∧ S.base.metric 0 = w.windowMetric ∧
-            (∀ t, S.base.metric t =
+          ∃ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+            IsSolutionOn S (RealTimeInterval.closed 0 (q * (s - H.time first))
+                (by have ht := (H.time_strictMono.monotone hle).trans_lt Gfinal.lt; positivity)) ∧ S.metric 0 = w.windowMetric ∧
+            (∀ t, S.metric t =
               localPullMetric (scaleMetric q hq (gflow (H.time first + t / q))) Ξ hΞ) ∧
             (∀ (x : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) x z.2 i j)
+                (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) x z.2 i j)
                 (Icc 0 (q * (s - H.time first)) ×ˢ
                   (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet)) ∧
-            (∀ t ∈ Icc 0 (q * (τ - H.time first)), S.base.metric t = S₀.base.metric t) ∧
+            (∀ t ∈ Icc 0 (q * (τ - H.time first)), S.metric t = S₀.metric t) ∧
             ∀ t ∈ Icc 0 (q * (s - H.time first)), ∀ x : standardCapWindow D,
-              normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤
+              normSq0S (S.metric t) x 4 (S.rm04 t x) ≤
                 max Kpast ((2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2) := by
   obtain ⟨ε, δsurvive, hε, hδsurvive, hsurvive⟩ :=
     exists_uniform_cap_window_survival_step_of_standard_tip_metric_close Θ Kpast C₀ C hΘ hΘ1 hC₀
@@ -463,7 +461,7 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
   refine ⟨η, hη, ?_⟩
   intro E H₀ M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA m ζ w hm hζ hupper
     H first last hle next hnext hnextlast J hJ τ G L hsource hterminal hτ Ψ hΨ hΨbirth
-    gflow₀ hslabs₀ hlast₀ r q a₀ hq hrQ haq hzero D₀ S₀ hmetric₀ hpast hscalar hderiv
+    gflow₀ hslabs₀ hlast₀ r q a₀ hq hrQ haq hzero S₀ hmetric₀ hpast hscalar hderiv
     s Gfinal Lfinal hinit hfinal hfulltime hremaining Q s₀ hs₀ tip htipzero hclose
     parameters records hfixed hlower hdelta z endpoint Atrace hanchor
   have hbudget : 2 * C * C₀ * (q * (s - τ)) ≤ 1 := by
@@ -487,11 +485,11 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
   have hpinch (j : Fin H.eventCount) (_ : next.castSucc ≤ j.castSucc) (_ : j.succ ≤ last)
       (t : ℝ) (ht : t ∈ Ico (H.time j.castSucc) (H.time j.succ)) (_ : τ ≤ t)
       (x : (H.stage j.castSucc).Carrier) :
-      InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) a₀ x := by
+      InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) a₀ x := by
     have ht0 : 0 ≤ t := (H.time_nonneg j.castSucc).trans ht.1
     have hstage : t ∈ H.stageDomain j.castSucc := by
       simpa only [stageDomain, Fin.lastCases_castSucc] using ht
-    have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) x := by
+    have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) (a₀ + t) x := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage x).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ x).mpr
     exact fixedHamiltonIveyRegion_antitoneOn ha₀ (add_pos_of_pos_of_nonneg ha₀ ht0)

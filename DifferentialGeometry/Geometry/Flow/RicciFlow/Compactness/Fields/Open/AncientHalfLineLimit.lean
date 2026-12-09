@@ -58,7 +58,7 @@ def HalfLineMetricConvergenceData.pointedFlow
           t2 := P.t2
           t2TangentBundle := P.t2TangentBundle
           basepoint := P.basepoint
-          S := { base := { metric := co.gInf } }
+          S := { metric := co.gInf }
           isSolution := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular }
 
 end DifferentialGeometry.CheegerGromovCompactness

@@ -53,16 +53,16 @@ local instance instMeasurableSpaceWeakEquation : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem hasDerivAt_of_conjugate_heat_weak_equation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ s ∈ J, T - s ∈ D.regular)
     {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ))
     (hweak : ∀ a : M, ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ J ×ˢ (extChartAt I a).target →
-      (∫ p, chartDensityOnE (S.base.metric (T - p.1)) a p.2 *
+      (∫ p, chartDensityOnE (S.metric (T - p.1)) a p.2 *
           u p.1 ((extChartAt I a).symm p.2) * fderiv ℝ φ p (1, 0) ∂volume.prod (modelHaar (E := E))) =
-        ∑ i, ∑ j, ∫ p, (chartInvGramOnE (S.base.metric (T - p.1)) a i j p.2 *
-          chartDensityOnE (S.base.metric (T - p.1)) a p.2) *
+        ∑ i, ∑ j, ∫ p, (chartInvGramOnE (S.metric (T - p.1)) a i j p.2 *
+          chartDensityOnE (S.metric (T - p.1)) a p.2) *
           lineDeriv ℝ (fun q : ℝ × E => u q.1 ((extChartAt I a).symm q.2)) p (0, chartModelBasis E j) *
           fderiv ℝ φ p (0, chartModelBasis E i) ∂volume.prod (modelHaar (E := E)))
     {t : ℝ} (ht : t ∈ J) (x : M) :
@@ -71,9 +71,9 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   let a := x
   let Ω := J ×ˢ (extChartAt I a).target
   let U := fun p : ℝ × E => u p.1 ((extChartAt I a).symm p.2)
-  let ρ := fun p : ℝ × E => chartDensityOnE (S.base.metric (T - p.1)) a p.2
+  let ρ := fun p : ℝ × E => chartDensityOnE (S.metric (T - p.1)) a p.2
   let A := fun i j : Fin (Module.finrank ℝ E) => fun p : ℝ × E =>
-    chartInvGramOnE (S.base.metric (T - p.1)) a i j p.2 * ρ p
+    chartInvGramOnE (S.metric (T - p.1)) a i j p.2 * ρ p
   let b := fun i : Fin (Module.finrank ℝ E) => ((0 : ℝ), chartModelBasis E i)
   let ν := (volume : Measure ℝ).prod (modelHaar (E := E))
   have hΩ : IsOpen Ω := hJ.prod (isOpen_extChartAt_target (I := I) a)
@@ -136,7 +136,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
       (extChartAt_symm_mem_trivializationAt_baseSet a hz)).comp t
       ((hasDerivAt_id t).const_sub T)
     simpa only [Function.comp_def, ρ, chartDensityOnE, hzInv, neg_mul, mul_neg_one, neg_neg] using h
-  have hρpos : 0 < ρ (t, z) := chartDensity_pos (S.base.metric (T - t)) a
+  have hρpos : 0 < ρ (t, z) := chartDensity_pos (S.metric (T - t)) a
     (extChartAt_symm_mem_trivializationAt_baseSet a hz)
   let B := fun i : Fin (Module.finrank ℝ E) => fun p : ℝ × E =>
     ∑ j, A i j p * fderiv ℝ U p (b j)
@@ -147,7 +147,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
       (s := (univ : Set M)) (fun y _ => ⟨ht, mem_univ y⟩)
     exact contMDiffOn_univ.mp h
   have hBslice (i) : (fun y => B i (t, y)) =ᶠ[𝓝 z]
-      chartVossWeylIntegrand (S.base.metric (T - t)) a (u t) i := by
+      chartVossWeylIntegrand (S.metric (T - t)) a (u t) i := by
     filter_upwards [(isOpen_extChartAt_target (I := I) a).mem_nhds hz] with y hy
     have hp : (t, y) ∈ Ω := ⟨ht, hy⟩
     have hd := Analysis.fderiv_const_prod ((hU.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp))
@@ -163,7 +163,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
     rw [hdir]
     exact mul_right_comm _ _ _
   have hflux (i) : fderiv ℝ (B i) (t, z) (b i) =
-      partialDeriv i (chartVossWeylIntegrand (S.base.metric (T - t)) a (u t) i) z := by
+      partialDeriv i (chartVossWeylIntegrand (S.metric (T - t)) a (u t) i) z := by
     have hd := Analysis.fderiv_const_prod (((hB i).contDiffAt (hΩ.mem_nhds htz)).differentiableAt one_ne_zero)
     have he := congrArg (fun L : E →L[ℝ] ℝ => L (chartModelBasis E i)) hd
     rw [(hBslice i).fderiv_eq] at he
@@ -176,7 +176,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
       fderiv_fun_sum (fun j _ =>
         ((((hA i j).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).mul (hDU j)).contDiffAt
           (hΩ.mem_nhds htz)).differentiableAt one_ne_zero), sum_apply]
-  have hlap := voss_weyl_laplacian_formula_of_closed (S.base.metric (T - t)) a hsmooth
+  have hlap := voss_weyl_laplacian_formula_of_closed (S.metric (T - t)) a hsmooth
     (mem_chart_source H x)
   have hprod := ((hρ.mul hU).contDiffAt (hΩ.mem_nhds htz)).differentiableAt (by simp)
   have hprodTime := hprod.hasFDerivAt.comp_hasDerivAt t
@@ -190,11 +190,11 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   rw [hP (t, z) htz, hsum] at heq
   simp_rw [hflux] at heq
   have hlap' : laplacianAt (reverseFamily (flowG S) T) t (u t) x =
-      (∑ i, partialDeriv i (chartVossWeylIntegrand (S.base.metric (T - t)) a (u t) i) z) /
+      (∑ i, partialDeriv i (chartVossWeylIntegrand (S.metric (T - t)) a (u t) i) z) /
         ρ (t, z) := by
     rw [show laplacianAt (reverseFamily (flowG S) T) t (u t) x =
-      ΔG (I := I) (S.base.metric (T - t)) ⟨u t, hsmooth⟩ x from
-        laplacian_levi_eq (S.base.metric (T - t)) hsmooth x, hlap]
+      ΔG (I := I) (S.metric (T - t)) ⟨u t, hsmooth⟩ x from
+        laplacian_levi_eq (S.metric (T - t)) hsmooth x, hlap]
     simp only [chartVossWeylLaplacian, ρ, chartDensityOnE, hzInv, z]
   apply huTime.congr_deriv
   rw [hlap']

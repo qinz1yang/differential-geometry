@@ -32,24 +32,24 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M]
 
 theorem galerkin_span
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
       ∀ (T : D.RegularTime), (T : Real) ∈ Set.Icc a b →
         ∀ h : Real, ∀ _hh : 0 < h, h ≤ ρ → a ≤ (T : Real) - h →
           (∀ s ∈ Set.Icc (0 : Real) h, (T : Real) - s ∈ D.regular) ∧
-          ∀ u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
+          ∀ u0 : SmoothCcTensor (S.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
                 Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-                  (S.family.metric (T : Real)) 0 0 → Real,
+                  (S.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
             ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-                (S.family.metric (T : Real)) 0 0 → Real,
+                (S.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim := by
   classical
   obtain ⟨ρ2, hρ2, hρ2one, hA2⟩ :=
-    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.family.metric hS.smoothMetric hab
+    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.metric hS.smoothMetric hab
   obtain ⟨ρc, hρc, hρcone, hcritSpan⟩ :=
     scalar_crit_span (I := I) (M := M) S hS hab
   let ρ : Real := min ρ2 ρc
@@ -65,7 +65,7 @@ theorem galerkin_span
     hcritSpan T hT h hh hhc hleft
   obtain ⟨_C1, hcont1, _hbound1⟩ :=
     exists_conjugateHeatPotentialOperator_bound_on_interval (I := I) (M := M) S hS T hreg
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let Inc : TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
       TensorHs (I := I) (M := M) q 0 0 1 :=
     tensorHsInclusion (I := I) (M := M)
@@ -76,7 +76,7 @@ theorem galerkin_span
       (fun s : Real ↦ scalarGalerkinPert (I := I) (M := M) S T s)
       (Set.Icc (0 : Real) h) := by
     change ContinuousOn (fun s : Real =>
-      lapDiff (I := I) (M := M) S.family.metric T s +
+      lapDiff (I := I) (M := M) S.metric T s +
         (conjugateHeatPotentialOperator (I := I) (M := M) S T s).comp Inc) (Set.Icc 0 h)
     exact hcont2.add hPot
   have hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨h⟩ :=
@@ -87,19 +87,19 @@ theorem galerkin_span
   exact ⟨hreg, hsub⟩
 
 theorem gallim_span
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
       ∀ (T : D.RegularTime), (T : Real) ∈ Set.Icc a b →
         ∀ h : Real, ∀ hh : 0 < h, h ≤ ρ → a ≤ (T : Real) - h →
-          ∀ u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
+          ∀ u0 : SmoothCcTensor (S.metric (T : Real)) 0 0,
             ∃ V : Nat → Real →
                 Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-                  (S.family.metric (T : Real)) 0 0 → Real,
+                  (S.metric (T : Real)) 0 0 → Real,
             ∃ phi : Nat → Nat,
             ∃ ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-                (S.family.metric (T : Real)) 0 0 → Real,
+                (S.metric (T : Real)) 0 0 → Real,
               IsConjGalerkinSubseq (I := I) (M := M) S T h u0 V phi ulim ∧
               DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
                 (RealTimeInterval.closed 0 h hh.le)
@@ -110,13 +110,13 @@ theorem gallim_span
                     S ((T : Real) - s) : M → Real) x)
                 (fun s x =>
                   scalarSpecSum (I := I) (M := M)
-                    (S.family.metric (T : Real))
+                    (S.metric (T : Real))
                     (fun i r => ulim r i) s x) := by
   classical
   obtain ⟨ρg, hρg, hρgone, hgal⟩ :=
     galerkin_span (I := I) (M := M) S hS hab
   obtain ⟨ρa, hρa, hρaone, hA20⟩ :=
-    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.family.metric hS.smoothMetric hab
+    lapDiff_short_time_uniform_bound_core_apply (I := I) (M := M) S.metric hS.smoothMetric hab
   let ρ : Real := min ρg ρa
   have hρ : 0 < ρ := lt_min hρg hρa
   have hρone : ρ ≤ 1 := (min_le_left ρg ρa).trans hρgone
@@ -133,8 +133,8 @@ theorem gallim_span
   exact gallim_on (I := I) (M := M) hS hh hlim hreg hcore
 
 theorem gallim_unit_span
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : Set.Icc a b ⊆ D.regular) :
     IsEmpty M ∨
       ∃ ρ : Real, 0 < ρ ∧ ρ ≤ 1 ∧
@@ -164,12 +164,12 @@ theorem gallim_unit_span
     refine ⟨ρ, hρ, hρone, ?_⟩
     intro T hT h hh hhρ hleft
     rcases unit_initial_or_empty (I := I) (M := M)
-        (S.family.metric (T : Real)) with hEmpty | ⟨u0, hinit, hunit⟩
+        (S.metric (T : Real)) with hEmpty | ⟨u0, hinit, hunit⟩
     · exact (hEmpty.false (Classical.choice hM)).elim
     · obtain ⟨V, phi, ulim, hlim, hpot⟩ :=
         hspan T hT h hh hhρ hleft u0
       let u : Real → M → Real := fun s x =>
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i r => ulim r i) s x
       have hpos : ∀ s ∈ Set.Icc (0 : Real) h, ∀ x : M, 0 < u s x := by
         exact gallim_pos_on (I := I) (M := M) (tau := h)
@@ -192,7 +192,7 @@ theorem gallim_unit_span
           (u0 := u0) (V := V) (phi := phi) (ulim := ulim) hlim]
         simpa only [volumeMeasureFamily, metricFamilyForMeasure,
           riemannianMeasureFamily, reverseFamily, flowG, sub_zero,
-          SolutionOn.family_metric] using hunit
+          SolutionFamily.family_metric] using hunit
       refine ⟨u, ?_, hpos, ?_⟩
       · exact hpot
       · intro s hs

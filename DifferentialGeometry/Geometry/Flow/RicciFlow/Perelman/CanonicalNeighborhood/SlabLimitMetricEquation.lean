@@ -80,7 +80,7 @@ theorem slabComparison_metric_hasDerivAt
     exact L.open_window_subset_regular hle i
       ⟨hleft.trans_le hs.1, hs.2.trans_lt hright⟩
   let f : ℕ → ℝ → ℝ := fun i s =>
-    ((X.term (L.subseq (k i))).S.base.metric s).inner
+    ((X.term (L.subseq (k i))).S.metric s).inner
       (L.maps.partialDiffeomorph (k i) x)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
@@ -95,11 +95,11 @@ theorem slabComparison_metric_hasDerivAt
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
     have hr := metricRicciAt_apply_eq_ricciTensor (I := Topology.Manifold.ThreeSpaceModel)
-      ((X.term (L.subseq (k i))).S.base.metric s)
+      ((X.term (L.subseq (k i))).S.metric s)
       (L.maps.partialDiffeomorph (k i) x)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x v)
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (k i)) x w)
-    dsimp only [SolutionOn.ricciAt, SolutionFamily.ricciAt] at hd
+    dsimp only [SolutionFamily.ricciAt] at hd
     erw [hr] at hd
     exact hd.hasDerivWithinAt
   have hvalue : ∀ s ∈ Set.Icc a b,

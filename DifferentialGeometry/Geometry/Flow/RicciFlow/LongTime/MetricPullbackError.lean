@@ -85,14 +85,14 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
 theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
-    {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := U) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
     {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t) (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric p.1) x₀ p.2 i j)
+          (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hmet : ∀ r ∈ Icc t u, S.base.metric r = pullbackRestrict H (g r) f U hF hinj)
+    (hmet : ∀ r ∈ Icc t u, S.metric r = pullbackRestrict H (g r) f U hF hinj)
     (N' : ℕ) (K : Set U) {η : ℝ} (hη : 0 ≤ η)
     (hdef : ∀ x ∈ K, ∀ r ∈ Ioo t u,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (N' + 2)
@@ -100,7 +100,7 @@ theorem ckErr_window (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     ∀ s ∈ Icc t u, ∀ x ∈ K,
       Geometry.Hyperbolic.ckErr H (g s) s⁻¹ f N' x ≤ Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f N' x + η := by
   intro s hs x hx
-  have hres : ∀ r ∈ Icc t u, rescaledMetric S.base.metric t ht r =
+  have hres : ∀ r ∈ Icc t u, rescaledMetric S.metric t ht r =
       rescaledMetric (fun r => pullbackRestrict H (g r) f U hF hinj) t ht r := by
     intro r hr
     unfold rescaledMetric
@@ -116,14 +116,14 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature in
 theorem ckErr_window_lt (g : ℝ → SmoothRiemannianMetric (𝓡 3) N)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
-    {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := U) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S D)
     {t u : ℝ} (ht : 0 < t) (htu : t ≤ u) (hu : u ≤ 2 * t) (hreg : Icc t u ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric p.1) x₀ p.2 i j)
+          (S.metric p.1) x₀ p.2 i j)
         (Icc t u ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hmet : ∀ r ∈ Icc t u, S.base.metric r = pullbackRestrict H (g r) f U hF hinj)
+    (hmet : ∀ r ∈ Icc t u, S.metric r = pullbackRestrict H (g r) f U hF hinj)
     (k : ℕ) (K : Set U) {δ η ε : ℝ} (hη : 0 ≤ η) (hδη : δ + η ≤ ε)
     (h0 : ∀ j ≤ k, ∀ x ∈ K, Geometry.Hyperbolic.ckErr H (g t) t⁻¹ f j x < δ)
     (hdef : ∀ j ≤ k, ∀ x ∈ K, ∀ r ∈ Ioo t u,

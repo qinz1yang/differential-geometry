@@ -55,9 +55,9 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
       W₀.a = 0 ∧ Function.Injective L ∧ 0 < c₁ ∧ c₁ < m ∧ c₁ < W₀.b ∧ c₁ < w ∧ IsOpen V ∧
       Z₀.1 ∈ V ∧ IsOpen K ∧ Icc 0 W₀.b ⊆ K ∧
       ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β₀ (V ×ˢ K) ∧
-      (∀ Z ∈ V, IsLRegularizedGeodesicOn W₀.S T (fun r => β₀ (Z, r)) K) ∧
-      (∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W₀.S T x (L Z) ∧
-        β₀ (Z, s) = lRegularizedCurve W₀.S T x (L Z) s) ∧
+      (∀ Z ∈ V, IsLRegularizedGeodesicOn W₀.S W₀.D T (fun r => β₀ (Z, r)) K) ∧
+      (∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W₀.S W₀.D T x (L Z) ∧
+        β₀ (Z, s) = lRegularizedCurve W₀.S W₀.D T x (L Z) s) ∧
       ∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T w p),
       ∀ Z (hZ : Z ∈ V) (j : H.StageInterval first last) (hj : lo₀ ≤ j.val), ∀ r ∈ Icc 0 c₁,
         T - r ^ 2 ∈ Icc (H.time j.val) (H.stageEndTime j.val) →
@@ -120,10 +120,10 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
         (fun q : ThreeSpace × ℝ => (L q.1, q.2)) :=
       (L.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd
     exact hfam.comp hmap.contMDiffOn fun q hq => ⟨hq.1.1, hq.2⟩
-  have hcurveZ : ∀ Z ∈ V, IsLRegularizedCurveOn W₀.S T (fun s => β₀ (Z, s)) K x (L Z) :=
+  have hcurveZ : ∀ Z ∈ V, IsLRegularizedCurveOn W₀.S W₀.D T (fun s => β₀ (Z, s)) K x (L Z) :=
     fun Z hZ => hfamc (L Z) hZ.1
-  have hlreg : ∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W₀.S T x (L Z) ∧
-      β₀ (Z, s) = lRegularizedCurve W₀.S T x (L Z) s := fun Z hZ s hs =>
+  have hlreg : ∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W₀.S W₀.D T x (L Z) ∧
+      β₀ (Z, s) = lRegularizedCurve W₀.S W₀.D T x (L Z) s := fun Z hZ s hs =>
     ⟨⟨fun r => β₀ (Z, r), K, hK, hKc, h0K, hs, hcurveZ Z hZ⟩,
       (lRegularizedCurve_eqOn W₀.S W₀.solution T hK hKc h0K (hcurveZ Z hZ) hs).symm⟩
   refine ⟨lo₀, hlo₀, W₀, x, L, V, K, β₀, c₁, ha₀, hLinj, hc₁.1, hc₁m, hc₁b, hc₁w, hV, hZ₀V, hK,
@@ -148,7 +148,7 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
     refine ⟨k₀, le_rfl, W', x, L Z, hW'a, hx, hLe Z, ?_, fun j r hr => ?_⟩
     · exact (hlreg Z hZ c₁ (hsub c₁ ⟨hc₁.1.le, le_rfl⟩)).1
     · have hr' : r ∈ Icc (0 : ℝ) c₁ := W'.piece_subset j hr
-      change W₀.f _ (lRegularizedCurve W₀.S T x (L Z) r) = W₀.f _ (β₀ (Z, r))
+      change W₀.f _ (lRegularizedCurve W₀.S W₀.D T x (L Z) r) = W₀.f _ (β₀ (Z, r))
       rw [(hlreg Z hZ r (hsub r hr')).2]
   have hA := (isHistoryLGeodesicOn_historyLCurve ⟨Z, hVdom Z hZ⟩).truncate hfk₀ hk₀l hc₁.1
     hc₁w.le hk₀d
@@ -163,7 +163,7 @@ def FamilyPiece {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst) (T w v : �
   ∃ (lo hi : Fin (H.eventCount + 1)) (hlo : fst ≤ lo) (hhi : hi ≤ last) (W : H.LWindow lo hi T)
     (γ : ℝ → W.X) (V : Set ThreeSpace) (K : Set ℝ) (β : ThreeSpace × ℝ → W.X),
     ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧
-    (∃ a b, a < x ∧ y < b ∧ IsLRegularizedGeodesicOn W.S T γ (Ioo a b)) ∧
+    (∃ a b, a < x ∧ y < b ∧ IsLRegularizedGeodesicOn W.S W.D T γ (Ioo a b)) ∧
     Icc x y ⊆ Icc W.a W.b ∧ (0 < x → W.a < x) ∧ (y < v → y < W.b) ∧
     (∀ j : H.StageInterval lo hi, EqOn (W.f j ∘ γ)
       (H.historyLCurve hle T w p Z₀
@@ -172,7 +172,7 @@ def FamilyPiece {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst) (T w v : �
     (∀ j, T - y ^ 2 ∈ H.stageDomain j → lo ≤ j) ∧ (∀ j, T - x ^ 2 ∈ H.stageDomain j → j ≤ hi) ∧
     IsOpen V ∧ Z₀.1 ∈ V ∧ IsOpen K ∧ Icc x y ⊆ K ∧ K ∩ Ioi 0 ⊆ Ioo W.a W.b ∧
     ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K) ∧
-    (∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K) ∧
+    (∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K) ∧
     (∀ s ∈ K, β (Z₀.1, s) = γ s) ∧
     (∃ hVdom : (∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T w p),
       ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
@@ -181,8 +181,8 @@ def FamilyPiece {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst) (T w v : �
             ⟨j.val, (hfst.trans hlo).trans j.property.1, j.property.2.trans hhi⟩ r =
             W.f j (β (Z, r))) ∧
     (x = 0 → ∃ (xb : W.X) (L : ThreeSpace →L[ℝ] ThreeSpace), Function.Injective L ∧
-      ∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W.S T xb (L Z) ∧
-        β (Z, s) = lRegularizedCurve W.S T xb (L Z) s)
+      ∀ Z ∈ V, ∀ s ∈ K, s ∈ lRegularizedDomain W.S W.D T xb (L Z) ∧
+        β (Z, s) = lRegularizedCurve W.S W.D T xb (L Z) s)
 
 theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v) (hvw : v < w)
@@ -193,7 +193,7 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
     (hVdom : ∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T w p)
     (hK : IsOpen K) (hKW : K ⊆ Ioo W.a W.b)
     (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
-    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K)
+    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K)
     (hrep : ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
       ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val),
         H.historyLCurve hle T w p ⟨Z, hVdom Z hZ⟩
@@ -282,7 +282,7 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
     fun s hs => hs.1.2, hβ.mono (prod_mono subset_rfl inter_subset_left),
     fun Z hZ s hs => hgeo Z hZ s hs.1, fun s hs => (hγeq ⟨by linarith only [hr0, hs.2.1],
       by linarith only [hr0, hs.2.2]⟩).symm, ⟨hVdom, fun Z hZ j s hs => ?_⟩, fun h => absurd h hx0.ne'⟩
-  · have hg : IsLRegularizedGeodesicOn W.S T (fun s => β (Z₀.1, s))
+  · have hg : IsLRegularizedGeodesicOn W.S W.D T (fun s => β (Z₀.1, s))
         (Ioo (a' - r / 2) (b' + r / 2)) := fun s hs =>
       hgeo Z₀.1 hZ₀V s (hsubK ⟨by linarith only [hr0, hs.1], by linarith only [hr0, hs.2]⟩)
     exact hg.congr_of_eventuallyEq fun s hs =>
@@ -369,7 +369,7 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     fun Z hZ s hs => hgeo Z hZ s hs.1,
     fun s hs => (hγeq ⟨by linarith only [hδ, hs.2.1], by linarith only [hδ, hs.2.2]⟩).symm, ⟨hVdom, ?_⟩,
     fun _ => ⟨xb, L, hL, fun Z hZ s hs => hlreg Z hZ s hs.1⟩⟩
-  · have hg : IsLRegularizedGeodesicOn W₀.S T (fun s => β₀ (Z₀.1, s))
+  · have hg : IsLRegularizedGeodesicOn W₀.S W₀.D T (fun s => β₀ (Z₀.1, s))
         (Ioo (0 - δ / 2) (b' + δ / 2)) := fun s hs =>
       hgeo Z₀.1 hZ₀V s (hIoo ⟨by linarith only [hδ, hs.1], by linarith only [hδ, hs.2]⟩)
     exact hg.congr_of_eventuallyEq fun s hs =>

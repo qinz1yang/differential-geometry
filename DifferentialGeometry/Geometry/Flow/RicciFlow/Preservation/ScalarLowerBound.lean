@@ -265,13 +265,13 @@ structure ScalarLowerBoundWeakMaximumPrincipleRegularity
 omit [SigmaCompactSpace M] in
 theorem scalarRegularityOfSmooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (K : NNReal)
     (hsubset : ∀ t : Real, t ∈ Set.Icc 0 T -> t ∈ D.carrier)
     (hmetric : ∀ t : Real, t ∈ Set.Icc 0 T ->
-      G.metric t = S.family.metric t)
+      G.metric t = S.metric t)
     (hden : ∀ t : Real, t ∈ Set.Icc 0 T ->
       1 - (2 / n) * c0 * t ≠ 0) :
     ScalarLowerBoundWeakMaximumPrincipleRegularity (I := I) G T n c0 S.scalar K := by
@@ -480,9 +480,8 @@ theorem scalar_parabolic_inequality_of_scalarEvolutionAllTimes
 omit [SigmaCompactSpace M] in
 theorem scalar_parabolic_inequality_of_scalarEvolutionAllTimes_inFrame
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n : Real) (hT : 0 < T)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -760,7 +759,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T)
     (hn_ne : n ≠ 0)
@@ -860,8 +859,7 @@ theorem scalar_curvature_lower_bound_of_scalarEvolution_inFrame_closedOpen
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {omega : Real} (h0ω : 0 < omega)
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω))
+    (S : SolutionFamily (I := I) (M := M))
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (T n c0 : Real) (hT : 0 < T) (hTω : T < omega)
     (hn_ne : n ≠ 0)

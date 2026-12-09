@@ -41,7 +41,7 @@ theorem NativeEstimates.time_derivative_gradient_on_stage
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
           Cgrad * G.flow.scalar t x * Real.sqrt (G.flow.scalar t x) *
-            Real.sqrt ((G.flow.base.metric t).inner x v v) := by
+            Real.sqrt ((G.flow.metric t).inner x v v) := by
     intro Q a b G hder hgrad t ht x hx
     refine ⟨fun hstrict => hder x t ⟨hstrict, ht.2⟩ hx, ?_⟩
     rcases eq_or_lt_of_le ht.1 with heq | hstrict
@@ -54,14 +54,14 @@ theorem NativeEstimates.time_derivative_gradient_on_stage
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hs.1.trans_lt hs.2
     let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
     have hfun : K.toHistory.stageMetric (Fin.last K.eventCount) =
-        (K.finalSlab hfinal).flow.base.metric := funext fun τ =>
+        (K.finalSlab hfinal).flow.metric := funext fun τ =>
       ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) τ
     rw [hfun] at hscalar ⊢
     exact onSlab G (hEst.2 hfinal).1 (hEst.2 hfinal).2.1 s hs y hscalar
   | cast i =>
     rw [K.toHistory.stageEndTime_castSucc] at hs
     have hfun : K.toHistory.stageMetric i.castSucc =
-        (K.toHistory.event i).incoming.flow.base.metric := funext fun τ =>
+        (K.toHistory.event i).incoming.flow.metric := funext fun τ =>
       ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i τ
     rw [hfun] at hscalar ⊢
     exact onSlab (K.toHistory.event i).incoming (hEst.1 i).1 (hEst.1 i).2.1 s hs y hscalar

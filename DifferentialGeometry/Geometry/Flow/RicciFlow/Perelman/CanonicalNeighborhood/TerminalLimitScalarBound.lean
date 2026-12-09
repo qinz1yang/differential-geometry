@@ -81,13 +81,13 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
     have hroot : 1 ≤ Real.sqrt ((X.term (P.subseq i)).S.scalar 0 (P.maps.map i x)) := by
       simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt (show 1 ≤
         (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) by linarith)
-    have hdist0 : Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0)
+    have hdist0 : Metric.metricDistance ((X.term (P.subseq i)).S.metric 0)
         (P.maps.map i x) (W.embedding y) ≤ r := by
-      have hnn : 0 ≤ Metric.metricDistance ((X.term (P.subseq i)).S.base.metric 0)
+      have hnn : 0 ≤ Metric.metricDistance ((X.term (P.subseq i)).S.metric 0)
           (P.maps.map i x) (W.embedding y) := ENNReal.toReal_nonneg
       nlinarith
     have hball : W.embedding y ∈ riemannianClosedBallOf
-        ((X.term (P.subseq i)).S.base.metric 0) (P.maps.map i x) r :=
+        ((X.term (P.subseq i)).S.metric 0) (P.maps.map i x) r :=
       (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top _ _ _) hr.le).mpr hdist0
     have hcompare : (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) ≤
         C * (X.term (P.subseq i)).S.scalar 0 (W.embedding y) := by

@@ -39,8 +39,8 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
           (H.toHistory.event j).incoming.flow.scalar t₀ x| ≤
         (H.toHistory.event j).incoming.flow.scalar t y / 4) →
       (∀ x (v : TangentSpace ThreeModel x),
-        ((H.toHistory.event j).incoming.flow.base.metric t₀).inner x v v ≤
-          Real.exp 1 * ((H.toHistory.event j).incoming.flow.base.metric t).inner x v v) →
+        ((H.toHistory.event j).incoming.flow.metric t₀).inner x v v ≤
+          Real.exp 1 * ((H.toHistory.event j).incoming.flow.metric t).inner x v v) →
       (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1 C2 q t₀ →
       H.EventSlabsDerivative Ctime q j.castSucc →
       (H.toHistory.event j).incoming.DerivativeBoundBefore Ctime q t₀ →
@@ -48,7 +48,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       H.EventSlabsPinched phi → H.NoncollapsedBefore κ ρ t₀ →
       Λ ≤ ρ * Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y) →
       ¬ H.CapWindowPoint records j.castSucc y t₀ Dcap θ →
-      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.base.metric t) y
+      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.metric t) y
         (A / Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y)),
         (H.toHistory.event j).incoming.flow.scalar t z ≤
           Q * (H.toHistory.event j).incoming.flow.scalar t y := by
@@ -80,7 +80,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     ∀ (H : RetainedCoreHistory.{u})
       (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
@@ -92,7 +92,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       Λ ≤ G.flow.scalar t y * t₀ →
       (∀ x, |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ G.flow.scalar t y / 4) →
       (∀ x (v : TangentSpace ThreeModel x),
-        (G.flow.base.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.base.metric t).inner x v v) →
+        (G.flow.metric t₀).inner x v v ≤ Real.exp 1 * (G.flow.metric t).inner x v v) →
       G.SpatiallyCanonicalBefore ε C1 C2 q t₀ →
       H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
       G.DerivativeBoundBefore Ctime q t₀ → G.GradientBoundBefore Cgrad q t₀ →
@@ -101,7 +101,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       H.TerminalNoncollapsedBefore hend G hG κ ρ t₀ →
       Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
       ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t₀ Dcap θ →
-      ∀ z ∈ riemannianBallOf (G.flow.base.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
         G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
     RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal.{u} hεle

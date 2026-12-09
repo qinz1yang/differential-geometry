@@ -33,7 +33,7 @@ theorem exists_regularizedC1ActionValues_extend_at_event
   have hzx : z.val.val = x.val := (E.oldTerminal_eq z).symm
   let W : TopologicalSpace.Opens E.incoming.terminalRegularOpen := ⊤
   let y : W := ⟨x, mem_univ x⟩
-  let S := L.closedSolution W E.incoming.lt.le
+  let S := L.closedSolution W
   have hS := L.closedSolution_isSolutionOn W le_rfl E.incoming.lt
   let d := Real.sqrt (T - H.time i.castSucc)
   have hTd : 0 ≤ T - H.time i.castSucc := by
@@ -90,8 +90,8 @@ theorem exists_regularizedC1ActionValues_extend_at_event
       simp only [lVelocity, mfderiv_const]
       rfl
     rw [H.stageRegularizedLagrangian_castSucc]
-    dsimp only [f, S, SolutionOn.scalar, SolutionFamily.scalar]
-    rw [L.closedSolution_before W E.incoming.lt.le hrt,
+    dsimp only [f, S, SolutionFamily.scalar]
+    rw [L.closedSolution_before W hrt,
       DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen, DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen]
     simp only [lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
     rfl

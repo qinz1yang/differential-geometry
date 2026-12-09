@@ -21,15 +21,15 @@ private theorem exists_closedSlab_control_time_zero (P : OrientedThreeStage.{u})
     (g : P.Metric) (K : ℝ)
     (hK : ∀ x : P.Carrier, Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ K) :
     ∃ G : P.ClosedSlab 0 (compactCurvatureControlTime 3 K),
-      G.flow.base.metric 0 = g ∧
+      G.flow.metric 0 = g ∧
       ∀ t ∈ Icc 0 (compactCurvatureControlTime 3 K), ∀ x : P.Carrier,
-        Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (metricRm04 (G.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (G.flow.metric t) x 4 (metricRm04 (G.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) := by
   obtain ⟨τ, hτ, ⟨F⟩⟩ := exists_compact_flow_beyond_control_time g (by simp : Module.finrank ℝ ThreeSpace = 3) K hK
   have hT : 0 < compactCurvatureControlTime 3 K := compactCurvatureControlTime_pos 3 K
   have hτ' : compactCurvatureControlTime 3 K < τ := by simpa only [finrank_euclideanSpace_fin] using hτ
   have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on
-    F.S.family.metric (Ico 0 τ) F.joint
+    F.S.metric (Ico 0 τ) F.joint
   let G := OrientedThreeStage.ClosedSlab.ofClosedOpen P F.time_pos F.S F.isSolution hjoint hT hτ'
   refine ⟨G, F.start, ?_⟩
   have hsub : Icc 0 (compactCurvatureControlTime 3 K) ⊆ (RealTimeInterval.closedOpen 0 τ F.time_pos).carrier :=
@@ -39,7 +39,7 @@ private theorem exists_closedSlab_control_time_zero (P : OrientedThreeStage.{u})
     (fun t ht => ⟨ht.1, ht.2.trans hτ'⟩)
     (fun x i j => (F.joint x i j).mono (Set.prod_mono hsub subset_rfl))
     (fun x => by
-      have hstart : F.S.base.metric 0 = g := F.start
+      have hstart : F.S.metric 0 = g := F.start
       rw [hstart]
       exact hK x)
 
@@ -47,15 +47,15 @@ theorem exists_closedSlab_of_curvature_bound (P : OrientedThreeStage.{u})
     (g : P.Metric) (K : ℝ)
     (hK : ∀ x : P.Carrier, Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ K) (a : ℝ) :
     ∃ G : P.ClosedSlab a (a + compactCurvatureControlTime 3 K),
-      G.flow.base.metric a = g ∧
+      G.flow.metric a = g ∧
       ∀ t ∈ Icc a (a + compactCurvatureControlTime 3 K), ∀ x : P.Carrier,
-        Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (metricRm04 (G.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (G.flow.metric t) x 4 (metricRm04 (G.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) := by
   obtain ⟨G, hG, hbound⟩ := exists_closedSlab_control_time_zero P g K hK
   have h : ∃ H : P.ClosedSlab (0 + a) (compactCurvatureControlTime 3 K + a),
-      H.flow.base.metric a = g ∧
+      H.flow.metric a = g ∧
       ∀ t ∈ Icc a (a + compactCurvatureControlTime 3 K), ∀ x : P.Carrier,
-        Real.sqrt (normSq0S (H.flow.base.metric t) x 4 (metricRm04 (H.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (H.flow.metric t) x 4 (metricRm04 (H.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) := by
     refine ⟨G.timeTranslate a, ?_, ?_⟩
     · rw [OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
@@ -74,9 +74,9 @@ theorem exists_closedSlab_restart_of_curvature_bound (E : MetricCutCapEvent P Q 
     (K : ℝ) (hK : ∀ x : Q.Carrier,
       Real.sqrt (normSq0S E.outputMetric x 4 (metricRm04 E.outputMetric x)) ≤ K) :
     ∃ G : Q.ClosedSlab s (s + compactCurvatureControlTime 3 K),
-      G.flow.base.metric s = E.outputMetric ∧
+      G.flow.metric s = E.outputMetric ∧
       ∀ t ∈ Icc s (s + compactCurvatureControlTime 3 K), ∀ x : Q.Carrier,
-        Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (metricRm04 (G.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (G.flow.metric t) x 4 (metricRm04 (G.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) :=
   exists_closedSlab_of_curvature_bound Q E.outputMetric K hK s
 
@@ -95,7 +95,7 @@ theorem exists_compact_flow_of_normalized_scalar_bound_of_fixedHamiltonIveyRegio
     ∃ T : ℝ, compactCurvatureControlTime 3 K / Q < T ∧
       ∃ F : FlowTo g T,
         ∀ t ∈ Icc 0 (compactCurvatureControlTime 3 K / Q), ∀ x : M,
-          Real.sqrt (normSq0S (F.S.base.metric t) x 4 (metricRm04 (F.S.base.metric t) x)) ≤
+          Real.sqrt (normSq0S (F.S.metric t) x 4 (metricRm04 (F.S.metric t) x)) ≤
             Real.sqrt (2 * K ^ 2 + 1) * Q := by
   apply exists_compact_flow_scaled_curvature_bound g (by simp [ThreeSpace]) _ hQ
   intro x
@@ -121,7 +121,7 @@ theorem exists_uniform_compact_flow_of_normalized_scalar_bound_of_fixedHamiltonI
           (∀ x, metricScalarAt g x ≤ b * Q) →
           ∃ T : ℝ, τ / Q < T ∧ ∃ F : FlowTo g T,
             ∀ t ∈ Icc 0 (τ / Q), ∀ x : X,
-              Real.sqrt (normSq0S (F.S.base.metric t) x 4 (metricRm04 (F.S.base.metric t) x)) ≤
+              Real.sqrt (normSq0S (F.S.metric t) x 4 (metricRm04 (F.S.metric t) x)) ≤
                 C * Q := by
   let K := 2 * Real.sqrt 3 * (max b 0 / 2 + max b (Real.exp 4 / A))
   refine ⟨compactCurvatureControlTime 3 K, Real.sqrt (2 * K ^ 2 + 1),
@@ -139,9 +139,9 @@ theorem MetricCutCapEvent.exists_closedSlab_restart_of_normalized_scalar_bound_o
     (hscalar : ∀ x, metricScalarAt E.outputMetric x ≤ b * Q) :
     let K := 2 * Real.sqrt 3 * (max b 0 / 2 + max b (Real.exp 4 / A))
     ∃ G : R.ClosedSlab s (s + compactCurvatureControlTime 3 K / Q),
-      G.flow.base.metric s = E.outputMetric ∧
+      G.flow.metric s = E.outputMetric ∧
       ∀ t ∈ Icc s (s + compactCurvatureControlTime 3 K / Q), ∀ x : R.Carrier,
-        Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (metricRm04 (G.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (G.flow.metric t) x 4 (metricRm04 (G.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) * Q := by
   let K := 2 * Real.sqrt 3 * (max b 0 / 2 + max b (Real.exp 4 / A))
   obtain ⟨T, hT, F, hbound⟩ :=
@@ -150,14 +150,14 @@ theorem MetricCutCapEvent.exists_closedSlab_restart_of_normalized_scalar_bound_o
   have htime : 0 < compactCurvatureControlTime 3 K / Q :=
     div_pos (compactCurvatureControlTime_pos 3 K) hQ
   have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on
-    F.S.family.metric (Ico 0 T) F.joint
+    F.S.metric (Ico 0 T) F.joint
   let G := OrientedThreeStage.ClosedSlab.ofClosedOpen R F.time_pos F.S F.isSolution
     hjoint htime hT
-  have hstart : G.flow.base.metric 0 = E.outputMetric := F.start
+  have hstart : G.flow.metric 0 = E.outputMetric := F.start
   have h : ∃ H : R.ClosedSlab (0 + s) (compactCurvatureControlTime 3 K / Q + s),
-      H.flow.base.metric s = E.outputMetric ∧
+      H.flow.metric s = E.outputMetric ∧
       ∀ t ∈ Icc s (s + compactCurvatureControlTime 3 K / Q), ∀ x : R.Carrier,
-        Real.sqrt (normSq0S (H.flow.base.metric t) x 4 (metricRm04 (H.flow.base.metric t) x)) ≤
+        Real.sqrt (normSq0S (H.flow.metric t) x 4 (metricRm04 (H.flow.metric t) x)) ≤
           Real.sqrt (2 * K ^ 2 + 1) * Q := by
     refine ⟨G.timeTranslate s, ?_, ?_⟩
     · rw [OrientedThreeStage.ClosedSlab.timeTranslate_metric, sub_self]
@@ -175,7 +175,7 @@ theorem curvature_bound_of_normalized_scalar_bound_of_fixedHamiltonIveyRegion
     (hscalar : ∀ x, metricScalarAt g x ≤ b * Q) :
     let K := 2 * Real.sqrt 3 * (max b 0 / 2 + max b (Real.exp 4 / A))
     ∀ t ∈ Icc 0 (compactCurvatureControlTime 3 K / Q), t < T → ∀ x : M,
-      Real.sqrt (normSq0S (F.S.base.metric t) x 4 (metricRm04 (F.S.base.metric t) x)) ≤
+      Real.sqrt (normSq0S (F.S.metric t) x 4 (metricRm04 (F.S.metric t) x)) ≤
         Real.sqrt (2 * K ^ 2 + 1) * Q := by
   obtain ⟨U, hU, G, hbound⟩ :=
     exists_compact_flow_of_normalized_scalar_bound_of_fixedHamiltonIveyRegion
@@ -184,7 +184,7 @@ theorem curvature_bound_of_normalized_scalar_bound_of_fixedHamiltonIveyRegion
   intro t ht htT x
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by omega⟩
-  have heq : F.S.base.metric t = G.S.base.metric t :=
+  have heq : F.S.metric t = G.S.metric t :=
     flow_to_eq F G ht.1 htT (ht.2.trans_lt hU)
   rw [heq]
   exact hbound t ht x

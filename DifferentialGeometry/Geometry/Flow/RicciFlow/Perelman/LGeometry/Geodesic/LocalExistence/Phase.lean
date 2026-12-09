@@ -30,8 +30,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem exists_lPhaseSolution_at
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x0 : M) (s0 : Real) (z0 : E × E)
     (hT : T - s0 ^ 2 ∈ D.regular)
     (hz : z0.1 ∈ interior (extChartAt I x0).target) :

@@ -30,10 +30,10 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 theorem RetainedCoreHistory.phiAlmostNonnegative_finalSlab_rescale {Phi : ℝ → ℝ}
     (hphi : ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [T2Space X],
-        ∀ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := X) D)
+        ∀ (S : SolutionFamily (I := ThreeModel) (M := X))
           (W : Set ℝ) (a : ℝ → ℝ),
           (∀ t ∈ W, 1 ≤ a t) →
-          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.base.metric t) (a t) x) →
+          (∀ t ∈ W, ∀ x : X, InFixedHamiltonIveyRegion (S.metric t) (a t) x) →
           Perelman.PhiAlmostNonnegative S W Phi)
     (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c) {pF : CutoffParameters}
     (recordsF : ∀ i, GeometricCutoffRecord K.toHistory i pF) {a₀ : ℝ} (ha₀ : 0 < a₀)
@@ -50,14 +50,14 @@ theorem RetainedCoreHistory.phiAlmostNonnegative_finalSlab_rescale {Phi : ℝ �
     (div_lt_div_iff_of_pos_right hc).mp hfin
   have hhistory := K.toHistory.fixedHamiltonIveyRegion_and_scalar_lower recordsF ha₀
     (fun x => (hHI x).1) (fun x => (hHI x).2)
-  refine hphi _ _ _ _ (fun t => a₀ / c + t) ?_ ?_
+  refine hphi _ _ _ (fun t => a₀ / c + t) ?_ ?_
   · intro t ht
     have h1 : T₀ ≤ t := ht.2
     have h2 : 0 < a₀ / c := div_pos ha₀ hc
     linarith
   · intro t ht x
     suffices key : ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-        InFixedHamiltonIveyRegion (((K.finalSlab h').rescale c hc).flow.base.metric t)
+        InFixedHamiltonIveyRegion (((K.finalSlab h').rescale c hc).flow.metric t)
           (a₀ / c + t) z from key x
     intro z
     rw [OrientedThreeStage.ClosedSlab.rescale_metric,
@@ -96,8 +96,8 @@ theorem RetainedCoreHistory.derivativeBoundBefore_finalSlab_rescale
       c * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * v) y := by
     intro v
     suffices key : ∀ z : (K.stage (Fin.last K.eventCount)).Carrier,
-        metricScalarAt (((K.finalSlab h').rescale c hc).flow.base.metric v) z =
-          c * metricScalarAt ((K.finalSlab h').flow.base.metric (c * v)) z from key y
+        metricScalarAt (((K.finalSlab h').rescale c hc).flow.metric v) z =
+          c * metricScalarAt ((K.finalSlab h').flow.metric (c * v)) z from key y
     intro z
     rw [OrientedThreeStage.ClosedSlab.rescale_metric, metricScalarAt_scaleMetric, inv_inv]
   have hct : c * t ∈ Ioo (K.time (Fin.last K.eventCount)) K.horizon := by
@@ -530,27 +530,27 @@ theorem canonical_cutoff_fourfold_gap_at_horizon_of_prepared_spatial_chain {P : 
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
             (Kh n).time j'.castSucc < s →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric s)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)) →
             ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-              riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
+              riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
                   ENNReal.ofReal
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
@@ -794,20 +794,20 @@ theorem canonical_cutoff_fourfold_gap_at_horizon_of_prepared_spatial_chain {P : 
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -1276,27 +1276,27 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_at_horizon_of_prepa
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
             (Kh n).time j'.castSucc < s →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric s)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)) →
             ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-              riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
+              riemannianEDistOf (((Kh n).event j').incoming.flow.metric s) x z <
                   ENNReal.ofReal
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
@@ -1543,20 +1543,20 @@ theorem canonical_cutoff_eightfold_gap_with_spatial_ceilings_at_horizon_of_prepa
           (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
         ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
           (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               ((seedTrace n).point j'.castSucc h1 h2) w ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+          riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
               (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
               (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
           ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ → τ ≤ v →
             (Kh n).time j'.castSucc < τ →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+            riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
                 ((seedTrace n).point j'.castSucc h1 h2) x ≤
               riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
                   ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))

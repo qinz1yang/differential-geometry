@@ -316,7 +316,7 @@ theorem hDrvJ_of_drvRes2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hPK := hP K (fun n => q.rescale (c n) (hc n)) hrecF (fun n => a₀ / c n)
   have hP1 := hPK T₁ ha₀K (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
   have hpinchK0 := hP1.1
-  have hGinit : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+  have hGinit : ∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).toHistory.final_initial (hfin n)

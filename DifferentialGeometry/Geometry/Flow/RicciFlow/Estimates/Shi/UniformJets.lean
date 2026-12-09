@@ -68,10 +68,10 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metri
       K ⊆ (F.partialDiffeomorph i).source ∧
       ∀ t ∈ Icc (-width) 0, ∀ x ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         B⁻¹ * L.metric.inner x v v ≤
-          ((X.term (f i)).S.base.metric t).inner (F.partialDiffeomorph i x)
+          ((X.term (f i)).S.metric t).inner (F.partialDiffeomorph i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v) ∧
-        ((X.term (f i)).S.base.metric t).inner (F.partialDiffeomorph i x)
+        ((X.term (f i)).S.metric t).inner (F.partialDiffeomorph i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v) ≤
           B * L.metric.inner x v v := by
@@ -110,7 +110,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metri
     (F.partialDiffeomorph i x) (Set.mem_image_of_mem _ hx)
     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
   have hstartAbs :
-      |((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
+      |((X.term (f i)).S.metric 0).inner (F.partialDiffeomorph i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v) - L.metric.inner x v v| ≤
         (1 / 2 : ℝ) * L.metric.inner x v v := hinit x hx v
@@ -122,13 +122,13 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metri
       _ = Bt⁻¹ * ((1 - (1 / 2 : ℝ)) * L.metric.inner x v v) := by
         rw [mul_inv_rev]
         ring
-      _ ≤ Bt⁻¹ * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
+      _ ≤ Bt⁻¹ * (((X.term (f i)).S.metric 0).inner (F.partialDiffeomorph i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)) :=
         mul_le_mul_of_nonneg_left (by linarith only [hstart.1]) (inv_nonneg.mpr hBt0)
       _ ≤ _ := htime.1
   · calc
-      _ ≤ Bt * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
+      _ ≤ Bt * (((X.term (f i)).S.metric 0).inner (F.partialDiffeomorph i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) x v)) := htime.2
       _ ≤ Bt * ((1 + (1 / 2 : ℝ)) * L.metric.inner x v v) :=
@@ -218,8 +218,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_un
   have hcpt (s : ℝ) (hs : s ∈ Set.Icc (-width') 0)
       (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) P.limit.metric p radius) :
       IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-        ((X.term (P.subseq i)).S.base.metric s) (P.maps.map i x) r) ∧
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term (P.subseq i)).S.base.metric s)
+        ((X.term (P.subseq i)).S.metric s) (P.maps.map i x) r) ∧
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term (P.subseq i)).S.metric s)
         (P.maps.map i x) r ⊆ (P.maps.partialDiffeomorph i) '' K := by
     have hball := hcomplete.closedEBall_isCompact x 1
     have hsmall := hsub x hx
@@ -228,15 +228,15 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_un
       hball.image_of_continuousOn
         ((P.maps.partialDiffeomorph i).contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsource))
     have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower P.limit.metric
-      ((X.term (P.subseq i)).S.base.metric s) (P.maps.partialDiffeomorph i) x
+      ((X.term (P.subseq i)).S.metric s) (P.maps.partialDiffeomorph i) x
       zero_lt_one hBp hrB hball (hsmall.trans hsource) (fun y hy v => by
         have hh := (hi.2 s hs y (hsmall hy) v).1
         have hmul := mul_le_mul_of_nonneg_left hh hBp.le
         rw [← mul_assoc, mul_inv_cancel₀ hBp.ne', one_mul] at hmul
-        have hnn : 0 ≤ ((X.term (P.subseq i)).S.base.metric s).inner
+        have hnn : 0 ≤ ((X.term (P.subseq i)).S.metric s).inner
             (P.maps.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.map i) y v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.map i) y v) := by
-          let g := (X.term (P.subseq i)).S.base.metric s
+          let g := (X.term (P.subseq i)).S.metric s
           let z : (X.term (P.subseq i)).M := P.maps.map i y
           let w : TangentSpace Topology.Manifold.ThreeSpaceModel z := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.map i) y v
           change 0 ≤ g.inner z w w
@@ -247,7 +247,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_un
         exact hmul.trans (mul_le_mul_of_nonneg_right (by nlinarith only [hB] : B ≤ B ^ 2) hnn))
     refine ⟨himage.of_isClosed_subset ?_ hcap, hcap.trans (Set.image_mono hsmall)⟩
     exact isClosed_le
-      (continuous_riemannianEDist ((X.term (P.subseq i)).S.base.metric s) (P.maps.map i x))
+      (continuous_riemannianEDist ((X.term (P.subseq i)).S.metric s) (P.maps.map i x))
       continuous_const
   have hbound (m : ℕ) (t : ℝ) (ht : t ∈ Set.Ico (-width) 0)
       (x : P.limit.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) P.limit.metric p radius) :
@@ -267,12 +267,12 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_un
       (by
         intro s hs y hy
         have hy' : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-            ((X.term (P.subseq i)).S.base.metric (t - tau)) (P.maps.map i x) r := by
+            ((X.term (P.subseq i)).S.metric (t - tau)) (P.maps.map i x) r := by
           simpa only [hrad, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy
         obtain ⟨y, hyK, rfl⟩ := (hcpt _ hstart x hx).2 hy'
         have hh := (hcurv s ⟨hstart.1.trans hs.1, hs.2.trans ht.2.le⟩ y hyK).trans hCK
         simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
-          PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04] using hh)
+          PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04] using hh)
       m (P.maps.map i x) (by erw [riemannianEDistOf_self]; exact bot_le)
     exact hshi.trans (le_max_right _ _)
   intro m t ht x hx

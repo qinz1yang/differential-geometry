@@ -32,10 +32,10 @@ theorem closed_slab_volume_window_of_jets
     (x : ∀ n, ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen)
     (ε C1 C2 : ℝ) {rho : ℝ}
     (hcan : ∀ᶠ n in atTop,
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A n).flow.base.metric (s n)) ε C1 C2 (x n).val,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness ((A n).flow.metric (s n)) ε C1 C2 (x n).val,
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (x n).val,
-          C2 * metricScalarAt ((A n).flow.base.metric (s n)) y <
-            metricScalarAt ((A n).flow.base.metric (s n)) (x n).val) :
+          C2 * metricScalarAt ((A n).flow.metric (s n)) y <
+            metricScalarAt ((A n).flow.metric (s n)) (x n).val) :
     let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
       { obj := fun n =>
           { M := ((A n).restrictIncoming le_rfl (A n).lt le_rfl).terminalRegularOpen

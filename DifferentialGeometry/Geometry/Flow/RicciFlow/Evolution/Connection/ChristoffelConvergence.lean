@@ -33,22 +33,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem exists_tendstoUniformlyOn_chartChristoffel_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B KShi : ℝ} (hab : a < b) (hregular : Ioo a b ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) α)
     {U : Set E} (hU : U ⊆ (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 1 KShi)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi)
     (i j k : Fin (Module.finrank ℝ E)) :
     ∃ Γ : E → ℝ, TendstoUniformlyOn
-      (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k)
+      (fun t => chartChristoffel (I := I) (S.metric t) α i j k)
       Γ (𝓝[Ioo a b] b) U := by
   classical
   obtain ⟨C, _, hC⟩ := exists_bound_christoffel_evolution_rhs_on_compact
     R α hK hchart a b B KShi
-  let γ := fun t x p q r => christoffelSymbolInFrame (S.family.connection t)
+  let γ := fun t x p q r => christoffelSymbolInFrame (S.connection t)
     (coordinateFrameAt (I := I) α) (coordinateFrameAt_isLocalFrame_one α) x p q r
   have hLip : ∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, ∀ x ∈ K, ∀ p q r,
       |γ s x p q r - γ t x p q r| ≤ C * |s - t| := by
@@ -69,10 +69,10 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_right_endpoint
       (Module.finBasis ℝ E).repr (chartModelBasis E i) q *
         (chartModelBasis E).repr (Module.finBasis ℝ E r) k
   have hbridge : ∀ t y, y ∈ U →
-      chartChristoffel (I := I) (S.family.metric t) α i j k y =
+      chartChristoffel (I := I) (S.metric t) α i j k y =
         ∑ p, ∑ q, ∑ r, c p q r * γ t ((extChartAt I α).symm y) q p r := by
     intro t y hy
-    have h := chartChristoffel_eq_sum_coordinateFrame (S.family.metric t) α
+    have h := chartChristoffel_eq_sum_coordinateFrame (S.metric t) α
       (hchart (hUK hy)) i j k
     rw [(extChartAt I α).right_inv (hU hy)] at h
     exact h
@@ -86,50 +86,50 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_right_endpoint
     (fun p q r => hLip s hs t ht _ (hUK hy) q p r)).trans_eq (mul_assoc _ _ _).symm
 
 private theorem tendstoUniformlyOn_chartChristoffel_right_endpoint_of_metric_convergence
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B KShi : ℝ} (hab : a < b) (hregular : Ioo a b ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) α)
     {U : Set E} (hU : IsOpen U) (hUchart : U ⊆ interior (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 1 KShi)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi)
     (hgram : ∀ i j, TendstoLocallyUniformlyOn
-      (fun t => chartGramOnE (I := I) (S.family.metric t) α i j)
-      (chartGramOnE (I := I) (S.family.metric b) α i j)
+      (fun t => chartGramOnE (I := I) (S.metric t) α i j)
+      (chartGramOnE (I := I) (S.metric b) α i j)
       (𝓝[Ioo a b] b) U)
     (i j k : Fin (Module.finrank ℝ E)) :
     TendstoUniformlyOn
-      (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k)
-      (chartChristoffel (I := I) (S.family.metric b) α i j k) (𝓝[Ioo a b] b) U := by
+      (fun t => chartChristoffel (I := I) (S.metric t) α i j k)
+      (chartChristoffel (I := I) (S.metric b) α i j k) (𝓝[Ioo a b] b) U := by
   classical
   let : NeBot (𝓝[Ioo a b] b) := right_nhdsWithin_Ioo_neBot hab
   have hex := fun p q r => exists_tendstoUniformlyOn_chartChristoffel_right_endpoint
     S hS R α hab hregular hK hchart (hUchart.trans interior_subset) hUK hmetric hShi p q r
   choose Γ hΓ using hex
   have heq := DifferentialGeometry.Geometry.Connection.chartChristoffel_limit_eq
-    (fun t => S.family.metric t) (S.family.metric b) α hU hUchart Γ hgram
+    (fun t => S.metric t) (S.metric b) α hU hUchart Γ hgram
       (fun p q r => (hΓ p q r).tendstoLocallyUniformlyOn)
   exact (hΓ i j k).congr_right fun x hx => heq x hx i j k
 
 theorem tendstoUniformlyOn_chartChristoffel_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B KShi : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) α)
     {U : Set E} (hU : IsOpen U) (hUchart : U ⊆ interior (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 1 KShi)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 1 KShi)
     (i j k : Fin (Module.finrank ℝ E)) :
     TendstoUniformlyOn
-      (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k)
-      (chartChristoffel (I := I) (S.family.metric b) α i j k) (𝓝[Ioo a b] b) U := by
+      (fun t => chartChristoffel (I := I) (S.metric t) α i j k)
+      (chartChristoffel (I := I) (S.metric b) α i j k) (𝓝[Ioo a b] b) U := by
   apply tendstoUniformlyOn_chartChristoffel_right_endpoint_of_metric_convergence
     S hS R α hab hregular hK hchart hU hUchart hUK hmetric hShi
   intro p q
-  have hShi₀ : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0 KShi :=
+  have hShi₀ : MovingShiBoundOn K a b (fun _ t => S.metric t) 0 KShi :=
     fun n hn => hShi n (hn.trans (by decide))
   exact (tendstoUniformlyOn_chartGramOnE_right_endpoint S hS hab hcarrier hregular R α
     hK hchart hmetric hShi₀ hUK p q).tendstoLocallyUniformlyOn
@@ -156,25 +156,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B : ℝ} (hab : a < b) (hregular : Ioo a b ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) α)
     {U : Set E} (hU : U ⊆ (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
-    (hmetric : ∀ t ∈ Ioo a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
+    (hmetric : ∀ t ∈ Ioo a b, MetricUniformEquivalentOn K R (S.metric t) B)
     (F : ℝ → ℝ) (hF : IntervalIntegrable F volume a b)
     (hRic : ∀ t ∈ Ioo a b, ∀ x ∈ K,
-      Real.sqrt (normSq0S (S.family.metric t) x 3
-        (ricCovTower (S.family.metric t) (S.family.metric t) 1 x)) ≤ F t)
+      Real.sqrt (normSq0S (S.metric t) x 3
+        (ricCovTower (S.metric t) (S.metric t) 1 x)) ≤ F t)
     (i j k : Fin (Module.finrank ℝ E)) :
     ∃ Γ : E → ℝ, TendstoUniformlyOn
-      (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k)
+      (fun t => chartChristoffel (I := I) (S.metric t) α i j k)
       Γ (𝓝[Ioo a b] a) U := by
   classical
   obtain ⟨C, hCnonneg, hC⟩ :=
     exists_bound_christoffel_evolution_rhs_by_nablaRic_on_compact R α hK hchart B
-  let γ := fun t x p q r => christoffelSymbolInFrame (S.family.connection t)
+  let γ := fun t x p q r => christoffelSymbolInFrame (S.connection t)
     (coordinateFrameAt (I := I) α) (coordinateFrameAt_isLocalFrame_one α) x p q r
   let d := fun t x p q r => deriv (fun s => γ s x p q r) t
   have hd : ∀ t ∈ Ioo a b, ∀ x ∈ K, ∀ p q r,
@@ -197,10 +197,10 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
       (Module.finBasis ℝ E).repr (chartModelBasis E i) q *
         (chartModelBasis E).repr (Module.finBasis ℝ E r) k
   have hbridge : ∀ t y, y ∈ U →
-      chartChristoffel (I := I) (S.family.metric t) α i j k y =
+      chartChristoffel (I := I) (S.metric t) α i j k y =
         ∑ p, ∑ q, ∑ r, c p q r * γ t ((extChartAt I α).symm y) q p r := by
     intro t y hy
-    have h := chartChristoffel_eq_sum_coordinateFrame (S.family.metric t) α
+    have h := chartChristoffel_eq_sum_coordinateFrame (S.metric t) α
       (hchart (hUK hy)) i j k
     rw [(extChartAt I α).right_inv (hU hy)] at h
     exact h
@@ -208,10 +208,10 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
     c p q r * d t ((extChartAt I α).symm y) q p r
   let L := ∑ p, ∑ q, ∑ r, |c p q r|
   apply exists_tendstoUniformlyOn_left_endpoint_of_integrable_deriv_bound hab
-    (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k) D
+    (fun t => chartChristoffel (I := I) (S.metric t) α i j k) D
     (fun t => (L * C) * F t)
   · intro t ht y hy
-    rw [show (fun s => chartChristoffel (I := I) (S.family.metric s) α i j k y) =
+    rw [show (fun s => chartChristoffel (I := I) (S.metric s) α i j k y) =
       (fun s => ∑ p, ∑ q, ∑ r, c p q r * γ s ((extChartAt I α).symm y) q p r) by
         funext s; exact hbridge s y hy]
     exact HasDerivAt.fun_sum fun p _ => HasDerivAt.fun_sum fun q _ =>
@@ -225,23 +225,23 @@ private theorem exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
   · exact hF.const_mul (L * C)
 
 theorem tendstoUniformlyOn_chartChristoffel_left_endpoint_of_integrable_nablaRic_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (R : SmoothRiemannianMetric I M) (α : M)
     {a b B C : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     {K : Set M} (hK : IsCompact K) (hchart : K ⊆ coordinateFrameSet (I := I) α)
     {U : Set E} (hU : IsOpen U) (hUchart : U ⊆ interior (extChartAt I α).target)
     (hUK : MapsTo (extChartAt I α).symm U K)
-    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.family.metric t) B)
-    (hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0 C)
+    (hmetric : ∀ t ∈ Icc a b, MetricUniformEquivalentOn K R (S.metric t) B)
+    (hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 0 C)
     (F : ℝ → ℝ) (hF : IntervalIntegrable F volume a b)
     (hRic : ∀ t ∈ Ioo a b, ∀ x ∈ K,
-      Real.sqrt (normSq0S (S.family.metric t) x 3
-        (ricCovTower (S.family.metric t) (S.family.metric t) 1 x)) ≤ F t)
+      Real.sqrt (normSq0S (S.metric t) x 3
+        (ricCovTower (S.metric t) (S.metric t) 1 x)) ≤ F t)
     (i j k : Fin (Module.finrank ℝ E)) :
     TendstoUniformlyOn
-      (fun t => chartChristoffel (I := I) (S.family.metric t) α i j k)
-      (chartChristoffel (I := I) (S.family.metric a) α i j k) (𝓝[Ioo a b] a) U := by
+      (fun t => chartChristoffel (I := I) (S.metric t) α i j k)
+      (chartChristoffel (I := I) (S.metric a) α i j k) (𝓝[Ioo a b] a) U := by
   classical
   let : NeBot (𝓝[Ioo a b] a) := left_nhdsWithin_Ioo_neBot hab
   have hex := fun p q r => exists_tendstoUniformlyOn_chartChristoffel_left_endpoint
@@ -249,13 +249,13 @@ theorem tendstoUniformlyOn_chartChristoffel_left_endpoint_of_integrable_nablaRic
     (fun t ht => hmetric t (Ioo_subset_Icc_self ht)) F hF hRic p q r
   choose Γ hΓ using hex
   have hgram : ∀ p q, TendstoLocallyUniformlyOn
-      (fun t => chartGramOnE (S.family.metric t) α p q)
-      (chartGramOnE (S.family.metric a) α p q) (𝓝[Ioo a b] a) U := by
+      (fun t => chartGramOnE (S.metric t) α p q)
+      (chartGramOnE (S.metric a) α p q) (𝓝[Ioo a b] a) U := by
     intro p q
     exact (tendstoUniformlyOn_chartGramOnE_left_endpoint S hS hcarrier hregular R α
       hK hchart hmetric hShi hUK p q).tendstoLocallyUniformlyOn
   have heq := DifferentialGeometry.Geometry.Connection.chartChristoffel_limit_eq
-    (fun t => S.family.metric t) (S.family.metric a) α hU hUchart Γ hgram
+    (fun t => S.metric t) (S.metric a) α hU hUchart Γ hgram
     (fun p q r => (hΓ p q r).tendstoLocallyUniformlyOn)
   exact (hΓ i j k).congr_right fun x hx => heq x hx i j k
 
@@ -282,17 +282,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b C : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b C : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (x : M) (i j k : Fin (Module.finrank ℝ E)) :
-    Tendsto (fun t => chartChristoffel (I := I) (S.family.metric t) x i j k
+    Tendsto (fun t => chartChristoffel (I := I) (S.metric t) x i j k
       (extChartAt I x x)) (𝓝[Ioo a b] a)
-      (𝓝 (chartChristoffel (I := I) (S.family.metric a) x i j k (extChartAt I x x))) := by
+      (𝓝 (chartChristoffel (I := I) (S.metric a) x i j k (extChartAt I x x))) := by
   classical
   obtain ⟨F, hF, hFbound⟩ := exists_integrable_nablaRic_bound_on_initial_interval
     S hS hcarrier hregular hcomplete hC hcurv
@@ -302,16 +302,16 @@ theorem tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
   let A := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C
   have hA : 0 ≤ A := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   have hquad : ∀ t ∈ Icc a b, ∀ y ∈ K, ∀ v : TangentSpace I y,
-      |S.ricciAt t y (vec2 v v)| ≤ A * (S.base.metric t).inner y v v := by
+      |S.ricciAt t y (vec2 v v)| ≤ A * (S.metric t).inner y v v := by
     intro t ht y _ v
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+    simpa only [SolutionFamily.ricciAt,
       metricRicciAt_apply_eq_ricciTensor, A] using
       ricci_quadratic_form_bound_of_solution_curvature_bound S y v (hcurv t ht y)
   have heq := metric_uniform_equivalent_on_closed_interval_of_solution
     S hS hab hcarrier hreg (left_mem_Icc.mpr hab.le) hA hquad
   let B := Real.exp (2 * A * (b - a))
   have hmetric : ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn K (S.family.metric a) (S.family.metric t) B := by
+      MetricUniformEquivalentOn K (S.metric a) (S.metric t) B := by
     intro t ht
     apply metricUniformEquivalentOn_of_le (heq 0 t ht)
     simp only [metricEquivalenceFactor, one_mul, B]
@@ -320,7 +320,7 @@ theorem tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
       rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
       exact sub_le_sub_right ht.2 a
     exact mul_le_mul_of_nonneg_left hdist (mul_nonneg (by norm_num) hA)
-  have hShi : MovingShiBoundOn K a b (fun _ t => S.family.metric t) 0
+  have hShi : MovingShiBoundOn K a b (fun _ t => S.metric t) 0
       (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 4 * C)) := by
     intro n hn q t ht y _
     have hn0 : n = 0 := Nat.eq_zero_of_le_zero hn
@@ -333,7 +333,7 @@ theorem tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
     simpa only [coordinateFrameSet, coordinateTrivializationAt,
       trivializationAt_baseSet_eq_chartAt_source, extChartAt_source] using hKchart
   exact (tendstoUniformlyOn_chartChristoffel_left_endpoint_of_integrable_nablaRic_bound
-    S hS (S.family.metric a) x hab hcarrier hreg hK hchart hU hUchart hUK hmetric hShi
+    S hS (S.metric a) x hab hcarrier hreg hK hchart hU hUchart hUK hmetric hShi
       F hF (fun t ht y _ => hFbound t ⟨ht.1, ht.2.le⟩ y) i j k).tendsto_at hxU
 
 end DifferentialGeometry.RicciFlow
@@ -361,40 +361,40 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem continuousWithinAt_initial_connection_pairing_of_complete_bounded_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b C : ℝ} (hab : a < b)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b C : ℝ} (hab : a < b)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (x : M) (u w v : TangentSpace I x) :
     ContinuousWithinAt
-      (fun r => (S.base.metric a).inner x (CovariantDerivative.difference
-        (leviCivitaConnection (I := I) (S.base.metric r))
-        (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v) (Icc a b) a := by
+      (fun r => (S.metric a).inner x (CovariantDerivative.difference
+        (leviCivitaConnection (I := I) (S.metric r))
+        (leviCivitaConnection (I := I) (S.metric a)) x u w) v) (Icc a b) a := by
   have hconn : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (S.base.metric t) x i j k
+      Tendsto (fun t => chartChristoffel (I := I) (S.metric t) x i j k
         (extChartAt I x x)) (𝓝[Ioo a b] a)
-        (𝓝 (chartChristoffel (I := I) (S.base.metric a) x i j k (extChartAt I x x))) := by
+        (𝓝 (chartChristoffel (I := I) (S.metric a) x i j k (extChartAt I x x))) := by
     intro i j k
-    simpa only [SolutionOn.family_metric] using
+    simpa only [SolutionFamily.family_metric] using
       tendsto_chartChristoffel_left_endpoint_of_complete_bounded_curvature
         S hS hab hcarrier hregular hcomplete hC hcurv x i j k
   have hlim := tendsto_leviCivita_difference_pairing_zero_of_chartChristoffel
-    S.base.metric (S.base.metric a) (S.base.metric a) x hconn u w v
-  have hz := connectionDifferenceLowAt_self (I := I) (S.base.metric a) x
+    S.metric (S.metric a) (S.metric a) x hconn u w v
+  have hz := connectionDifferenceLowAt_self (I := I) (S.metric a) x
   have hz' := congrArg (fun A : Tensor0SSpace 3 I x =>
       Tensor0SSpace.eval A (vec3 (I := I) w u v)) hz
   rw [connectionDifferenceLowAt_apply] at hz'
-  have hzero : (S.base.metric a).inner x (CovariantDerivative.difference
-      (leviCivitaConnection (I := I) (S.base.metric a))
-      (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v = 0 := by
+  have hzero : (S.metric a).inner x (CovariantDerivative.difference
+      (leviCivitaConnection (I := I) (S.metric a))
+      (leviCivitaConnection (I := I) (S.metric a)) x u w) v = 0 := by
     simpa [vec3, Tensor0SSpace.eval, metricCov, leviCivitaConnection] using hz'
   have hi : ContinuousWithinAt
-      (fun r => (S.base.metric a).inner x (CovariantDerivative.difference
-        (leviCivitaConnection (I := I) (S.base.metric r))
-        (leviCivitaConnection (I := I) (S.base.metric a)) x u w) v) (Ioi a) a :=
+      (fun r => (S.metric a).inner x (CovariantDerivative.difference
+        (leviCivitaConnection (I := I) (S.metric r))
+        (leviCivitaConnection (I := I) (S.metric a)) x u w) v) (Ioi a) a :=
     (continuousWithinAt_Ioo_iff_Ioi hab).mp (by
       change Tendsto _ _ _
       dsimp only

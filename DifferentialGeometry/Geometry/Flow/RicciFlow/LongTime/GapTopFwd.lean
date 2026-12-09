@@ -680,7 +680,7 @@ theorem exists_enhancedSurgeryProfileFull_of_small_volume_spine (P : OrientedThr
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g := by
@@ -834,7 +834,7 @@ theorem enhanced_surgery_full_existence_of_gaps_without_K (P : OrientedThreeStag
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g :=
@@ -897,7 +897,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g := by
@@ -1015,7 +1015,7 @@ theorem hfull_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) :
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time :=
   ⟨fun _ => 1, fun _ => one_pos, fun S F q hTower hdiag _ _ _ =>

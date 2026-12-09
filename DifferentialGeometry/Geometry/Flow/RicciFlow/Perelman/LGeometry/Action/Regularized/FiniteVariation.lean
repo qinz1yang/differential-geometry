@@ -54,8 +54,8 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ)
     (α : (i : Fin (n + 1)) → ℝ → ℝ → M i)
     (hα : ∀ i, IsSmoothVariation (I := I) (α i))
@@ -69,9 +69,9 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
     (hleft : ∀ i, IsLocalDiffeomorph I I ∞ (leftMap i))
     (hright : ∀ i, IsLocalDiffeomorph I I ∞ (rightMap i))
     (hmetricLeft : ∀ i : Fin n, g i = localPullMetric
-      ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
+      ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
     (hmetricRight : ∀ i : Fin n, g i = localPullMetric
-      ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
+      ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
     (hη : ∀ i : Fin n, MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I
       (fun z : ℝ × ℝ => η i z.1 z.2) (0, t i.castSucc.succ))
     (hmatchLeft : ∀ i : Fin n,
@@ -82,16 +82,16 @@ theorem hasDerivAt_sum_lRegularizedAction_of_local_isometries
         (rightMap i) ∘ (fun z => η i z.1 z.2)) :
     HasDerivAt (fun z : ℝ => ∑ i : Fin (n + 1),
       lRegularizedAction (S i) T (α i z) (t i.castSucc) (t i.succ))
-      (((S (Fin.last n)).base.metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
+      (((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
         (α (Fin.last n) 0 (t (Fin.last (n + 1))))
         (lVelocity (I := I) (fun z => α (Fin.last n) z (t (Fin.last (n + 1)))) 0)
         (lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
-      ((S 0).base.metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
+      ((S 0).metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
         (lVelocity (I := I) (fun z => α 0 z (t 0)) 0) (lVelocity (I := I) (α 0 0) (t 0)) -
       ∑ i : Fin (n + 1), ∫ s in t i.castSucc..t i.succ,
         lRegularizedEulerPair (S i) T (α i 0) s
           (lVelocity (I := I) (fun z => α i z s) 0)) 0 := by
-  let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).base.metric (T - r ^ 2)).inner (α i 0 r)
+  let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).metric (T - r ^ 2)).inner (α i 0 r)
     (lVelocity (I := I) (fun z => α i z r) 0) (lVelocity (I := I) (α i 0) r)
   have hmatch (i : Fin n) : pair i.castSucc (t i.castSucc.succ) = pair i.succ (t i.succ.castSucc) := by
     have htime : i.succ.castSucc = i.castSucc.succ := Fin.ext rfl
@@ -192,12 +192,12 @@ theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
     (D : Fin (n + 1) → RealTimeInterval)
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (t : Fin (n + 2) → ℝ)
     (α : (i : Fin (n + 1)) → ℝ → ℝ → M i)
     (hα : ∀ i, IsSmoothVariation (I := I) (α i))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (α i 0)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (α i 0)
       (uIcc (t i.castSucc) (t i.succ)))
     (X : Fin n → Type*) [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
     [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (X i)]
@@ -208,9 +208,9 @@ theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
     (hleft : ∀ i, IsLocalDiffeomorph I I ∞ (leftMap i))
     (hright : ∀ i, IsLocalDiffeomorph I I ∞ (rightMap i))
     (hmetricLeft : ∀ i : Fin n, g i = localPullMetric
-      ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
+      ((S i.castSucc).metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i))
     (hmetricRight : ∀ i : Fin n, g i = localPullMetric
-      ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
+      ((S i.succ).metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i))
     (hη : ∀ i : Fin n, ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
       (fun z : ℝ × ℝ => η i z.1 z.2) (0, t i.castSucc.succ))
     (hmatchLeft : ∀ i : Fin n,
@@ -225,18 +225,18 @@ theorem hasDerivAt_deriv_sum_lRegularizedAction_of_local_isometries
       (2 * (∑ i : Fin (n + 1), lRegularizedIndex (S i) T (α i 0)
           (fun s => lVelocity (I := I) (fun z => α i z s) 0)
           (fun s => lVelocity (I := I) (fun z => α i z s) 0) (t i.castSucc) (t i.succ)) +
-        ((S (Fin.last n)).base.metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
+        ((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2)).inner
           (α (Fin.last n) 0 (t (Fin.last (n + 1))))
-          (covDerivAlong (I := I) ((S (Fin.last n)).base.metric (T - (t (Fin.last (n + 1))) ^ 2))
+          (covDerivAlong (I := I) ((S (Fin.last n)).metric (T - (t (Fin.last (n + 1))) ^ 2))
             (fun z => α (Fin.last n) z (t (Fin.last (n + 1))))
             (fun z => lVelocity (I := I) (fun y => α (Fin.last n) y (t (Fin.last (n + 1)))) z) 0)
           (lVelocity (I := I) (α (Fin.last n) 0) (t (Fin.last (n + 1)))) -
-        ((S 0).base.metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
-          (covDerivAlong (I := I) ((S 0).base.metric (T - (t 0) ^ 2))
+        ((S 0).metric (T - (t 0) ^ 2)).inner (α 0 0 (t 0))
+          (covDerivAlong (I := I) ((S 0).metric (T - (t 0) ^ 2))
             (fun z => α 0 z (t 0)) (fun z => lVelocity (I := I) (fun y => α 0 y (t 0)) z) 0)
           (lVelocity (I := I) (α 0 0) (t 0))) 0 := by
-  let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).base.metric (T - r ^ 2)).inner (α i 0 r)
-    (covDerivAlong (I := I) ((S i).base.metric (T - r ^ 2))
+  let pair (i : Fin (n + 1)) (r : ℝ) := ((S i).metric (T - r ^ 2)).inner (α i 0 r)
+    (covDerivAlong (I := I) ((S i).metric (T - r ^ 2))
       (fun z => α i z r) (fun z => lVelocity (I := I) (fun y => α i y r) z) 0)
     (lVelocity (I := I) (α i 0) r)
   let index (i : Fin (n + 1)) := lRegularizedIndex (S i) T (α i 0)

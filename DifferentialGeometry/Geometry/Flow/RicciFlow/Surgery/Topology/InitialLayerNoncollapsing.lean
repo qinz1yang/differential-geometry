@@ -25,21 +25,21 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
       ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
         (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
         (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-          (G.flow.base.metric 0).inner (φ x)
+          (G.flow.metric 0).inner (φ x)
             (mfderiv ThreeModel ThreeModel φ x v)
             (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
         ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
-                (riemannianBallOf (G.flow.base.metric t) x r) := by
+              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.metric t)
+                (riemannianBallOf (G.flow.metric t) x r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
     DifferentialGeometry.RicciFlow.exists_uniform_initial_ball_volume_lower_bound g
   refine ⟨τ, ρ, κ, hτ, hρ, hκ, ?_⟩
   intro Q b G φ hmetric t ht htτ x r hr hrρ
   let S := G.flow.pullback φ
-  have hS : IsSolutionOn S := G.equation.pullback G.flow φ
-  have hinit : S.base.metric 0 = g := by
+  have hS : IsSolutionOn S _ := G.equation.pullback G.flow φ
+  have hinit : S.metric 0 = g := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     exact hmetric y v w
@@ -48,17 +48,17 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
   have hregular : Ioo (0 : ℝ) t ⊆ (RealTimeInterval.closed 0 b G.lt.le).regular :=
     fun u hu => ⟨hu.1, hu.2.trans_le ht.2⟩
   have hgram := fun (x₀ : P.Carrier) (i j : Fin (Module.finrank ℝ ThreeSpace)) =>
-    (chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.base.metric (Icc (0 : ℝ) b)
-      G.smoothUpTo.jointContMDiffOn S.base.metric φ φ.contMDiff
+    (chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.metric (Icc (0 : ℝ) b)
+      G.smoothUpTo.jointContMDiffOn S.metric φ φ.contMDiff
       (fun u _ y v w => Diffeomorph.pullbackMetricCross_inner _ φ y v w) x₀ i j).mono
       (prod_mono hslab subset_rfl)
   obtain ⟨y, rfl⟩ := φ.surjective x
   have hv := hbound S hS hinit hslab hregular hgram t ⟨ht.1, le_rfl⟩ htτ y r hr hrρ
   have hvolume := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross
-    (G.flow.base.metric t) φ y r
+    (G.flow.metric t) φ y r
   apply (show ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-    riemannianVolumeMeasure ThreeModel P.Carrier (S.base.metric t)
-      (riemannianBallOf (S.base.metric t) y r) from by
+    riemannianVolumeMeasure ThreeModel P.Carrier (S.metric t)
+      (riemannianBallOf (S.metric t) y r) from by
       simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hv).trans_eq
   exact hvolume
 
@@ -70,21 +70,21 @@ theorem ball_volume_lower_bound_of_closedSlab_stage_zero
     (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
         (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
         (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-          (G.flow.base.metric 0).inner (φ x)
+          (G.flow.metric 0).inner (φ x)
             (mfderiv ThreeModel ThreeModel φ x v)
             (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
         ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
-                (riemannianBallOf (G.flow.base.metric t) x r))
+              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.metric t)
+                (riemannianBallOf (G.flow.metric t) x r))
     (k : Fin (H.eventCount + 1)) (hk : k = 0) {a b : ℝ} (ha : a = H.time k)
-    (G : (H.stage k).ClosedSlab a b) (hG : G.flow.base.metric a = H.initialMetric k)
+    (G : (H.stage k).ClosedSlab a b) (hG : G.flow.metric a = H.initialMetric k)
     (t : ℝ) (ht : t ∈ Icc a b) (htτ : t ≤ τ) (x : (H.stage k).Carrier)
     (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.base.metric t)
-        (riemannianBallOf (G.flow.base.metric t) x r) := by
+      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.metric t)
+        (riemannianBallOf (G.flow.metric t) x r) := by
   subst hk
   rw [H.time_zero] at ha
   subst ha

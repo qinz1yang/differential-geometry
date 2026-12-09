@@ -140,11 +140,11 @@ omit [SigmaCompactSpace M] in
 theorem curvactStarPos
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurvPos k q hq) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
@@ -269,10 +269,10 @@ omit [SigmaCompactSpace M] in
 theorem curvactStar0
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurv0 k) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
@@ -428,9 +428,9 @@ omit [SigmaCompactSpace M] in
 theorem slotdiffStarA
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaDiffA k q) x
@@ -696,9 +696,9 @@ omit [SigmaCompactSpace M] in
 theorem slotdiffStarB
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 0 (k + 1) 0 (sigmaDiffB k q) x
@@ -793,9 +793,9 @@ omit [SigmaCompactSpace M] in
 theorem slotRic1
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic1 k q) x
@@ -959,9 +959,9 @@ omit [SigmaCompactSpace M] in
 theorem slotRic2
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic2 k q) x
@@ -1125,9 +1125,9 @@ omit [SigmaCompactSpace M] in
 theorem slotRic3
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic3 k q) x

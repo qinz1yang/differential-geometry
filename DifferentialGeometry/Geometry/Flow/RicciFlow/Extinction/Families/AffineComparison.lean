@@ -118,7 +118,7 @@ private theorem scalar_window_cont (B : RicciBackground (I := I) (M := Q) D a b)
     Continuous (fun p : Icc a b × Q => B.family.scalar p.1 p.2) := by
   have hraw : ContinuousOn (fun p : ℝ × Q => B.family.scalar p.1 p.2)
       (D.carrier ×ˢ (univ : Set Q)) := by
-    simpa only [SolutionOn.scalar] using B.equation.scalarCont
+    simpa only [] using B.equation.scalarCont
   have hmap : Continuous (fun p : Icc a b × Q => ((p.1 : ℝ), p.2)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
   have hmem : ∀ p : Icc a b × Q, ((p.1 : ℝ), p.2) ∈ D.carrier ×ˢ (univ : Set Q) :=

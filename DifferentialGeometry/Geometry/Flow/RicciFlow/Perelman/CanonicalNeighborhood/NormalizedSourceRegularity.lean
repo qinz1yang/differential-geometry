@@ -24,7 +24,7 @@ theorem NormalizedSequence.regular_window_of_higher_good
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
     {s : ℝ} (hs : s ∈ Icc (-X.depth i) 0) {y : (X.term i).M}
     (hq : 2 ≤ (X.term i).S.scalar s y)
-    (W : WindowedModelWitness eps kappa (X.term i).S y s) :
+    (W : WindowedModelWitness eps kappa (X.term i).S (X.interval i) y s) :
     Ioo (s - (eps * (X.term i).S.scalar s y)⁻¹) s ⊆ (X.interval i).regular := by
   rw [X.regular_eq i]
   intro t ht

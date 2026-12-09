@@ -17,9 +17,9 @@ section Abstract
 variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
-abbrev flowOn (L : ℝ → SmoothRiemannianMetric ThreeModel V) (θ' : ℝ) (hθ' : 0 ≤ θ') :
-    SolutionOn (I := ThreeModel) (M := V) (RealTimeInterval.closed (-θ') 0 (by linarith)) :=
-  { base.metric := L }
+abbrev flowOn (L : ℝ → SmoothRiemannianMetric ThreeModel V) :
+    SolutionFamily (I := ThreeModel) (M := V) :=
+  { metric := L }
 
 end Abstract
 

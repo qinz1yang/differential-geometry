@@ -57,8 +57,8 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem rev_gram_smooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T : Real) {U : Set Real}
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T : Real) {U : Set Real}
     (hU : Set.MapsTo (fun r : Real => T - r) U D.regular)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -85,7 +85,7 @@ private theorem rev_gram_smooth
     exact ⟨hU hp.1, hp.2⟩
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       ((fun q : Real × M =>
-        (S.family.metric q.1).inner q.2
+        (S.metric q.1).inner q.2
           (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i q.2)
           (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j q.2)) ∘
         fun p : Real × M => (T - p.1, p.2)) (U ×ˢ e.baseSet) :=
@@ -104,7 +104,7 @@ private theorem rev_gram_smooth
     exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
   rw [hbasis i, hbasis j]
   have hmetric : (flowG (I := I) S).metric (T - p.1) =
-      S.family.metric (T - p.1) := by
+      S.metric (T - p.1) := by
     rfl
   rw [hmetric]
 
@@ -112,8 +112,8 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem rev_trace_eq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T s : Real)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T s : Real)
     (hs : T - s ∈ D.regular) (x : M) :
     traceTimeDerivMetricAt (I := I)
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) s x =
@@ -133,7 +133,7 @@ private theorem rev_trace_eq
   have hEq : MetricVariationEquationDerivAt (I := I) G Ric s := by
     intro y X Y
     have hcomp := (metricDerivAt (I := I) S hS ⟨T - s, hs⟩ y X Y).comp s hsub
-    have hfun : ((fun r : Real => (S.family.metric r).inner y X Y) ∘
+    have hfun : ((fun r : Real => (S.metric r).inner y X Y) ∘
         fun r : Real => T - r) = fun r : Real => (G.metric r).inner y X Y := by
       funext r
       rfl
@@ -162,7 +162,7 @@ private theorem rev_trace_eq
             (-S.ricciAt (T - s) y
               (vec2 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y i y)
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y j y)))
-    rw [S.scalar_eq_metricTrace]
+    rw [S.scalar_apply]
     change -metricTracePair0SAt (I := I) (G.metric s)
       (S.ricciAt (T - s) y) = _
     rw [htrace]
@@ -188,8 +188,8 @@ private theorem rev_trace_eq
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_deriv
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 ≤ tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
       (RealTimeInterval.closed 0 tau htau)
@@ -265,8 +265,8 @@ theorem heatpot_mass_deriv
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_eq
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 < tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
       (RealTimeInterval.closed 0 tau htau.le)
@@ -337,8 +337,8 @@ theorem heatpot_mass_eq
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_on
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 < tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
       (RealTimeInterval.closed 0 tau htau.le)
@@ -384,20 +384,20 @@ theorem heatpot_mass_on
 omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_coeff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) {t : Real} (ht : t ∈ Icc (0 : Real) tau)
     (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0) :
+      (S.metric (T : Real)) 0 0) :
     (galerkinLimExt hτ hlim m t).coeff i = ulim t i := by
   rw [galerkinLimExt_mem hτ hlim m ht]
   rfl
@@ -405,21 +405,21 @@ theorem galerkinLimExt_coeff
 omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) :
     galerkinLimExt hτ hlim m 0 =
       ccTensorToHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 (m : Real) u0 := by
+        (S.metric (T : Real)) 0 (m : Real) u0 := by
   apply TensorHs.ext
   funext i
   rw [galerkinLimExt_coeff hτ hlim m ⟨le_rfl, hτ⟩,
@@ -427,15 +427,15 @@ theorem galerkinLimExt_zero
 
 theorem galerkinLim_jet_mass
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
@@ -443,7 +443,7 @@ theorem galerkinLim_jet_mass
         (∀ i, ContDiffOn Real ∞ (fun t => ulim t i) (Icc a b)) ∧
         ∀ (j m : Nat),
           ∃ B : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-              (S.family.metric (T : Real)) 0 0 → Real,
+              (S.metric (T : Real)) 0 0 → Real,
             Summable B ∧
             ∀ i, ∀ t ∈ Icc a b,
               tensorSobolevWeight (I := I) (M := M) i (m : Real) *
@@ -451,7 +451,7 @@ theorem galerkinLim_jet_mass
   classical
   obtain ⟨tau', htau', htau'_tau, hsmooth⟩ :=
     galerkinLimExt_smooth (I := I) (M := M) hS hτ hlim
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨p, _hp, hpsum⟩ := htail
@@ -463,7 +463,7 @@ theorem galerkinLim_jet_mass
   have hcoeff_smooth (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0) :
       ContDiffOn Real ∞ (fun t => ulim t i) (Icc a b) := by
     let L := tensorHsCoeffL (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       (a := ((0 : Nat) : Real)) i
     have hcomp : ContDiffOn Real ∞
         (fun t => L (galerkinLimExt hτ.le hlim 0 t))
@@ -552,26 +552,26 @@ theorem galerkinLim_jet_mass
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_mass0
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∀ m : Nat,
       ∃ B : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 → Real,
+          (S.metric (T : Real)) 0 0 → Real,
         Summable B ∧
         ∀ i, ∀ t ∈ Icc (0 : Real) tau,
           tensorSobolevWeight (I := I) (M := M) i (m : Real) *
             (ulim t i) ^ 2 ≤ B i := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨p, _hp, hpsum⟩ := htail
@@ -604,47 +604,47 @@ theorem galerkinLim_mass0
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_slice_cc
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     {t : Real} (ht : t ∈ Icc (0 : Real) tau) :
-    ∃ U : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
+    ∃ U : SmoothCcTensor (S.metric (T : Real)) 0 0,
       (∀ m : Nat,
         ccTensorToHs (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 (m : Real) U =
+            (S.metric (T : Real)) 0 (m : Real) U =
           galerkinLimExt hτ hlim m t) ∧
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t =
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection := by
   classical
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M)
-    (S.family.metric (T : Real)) 0 0
+    (S.metric (T : Real)) 0 0
   have h0 : 0 ≤ ((0 : Nat) : Real) := by positivity
-  let u : TensorL2 0 0 (S.family.metric (T : Real)) :=
+  let u : TensorL2 0 0 (S.metric (T : Real)) :=
     tensorHsToL2 (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       hc h0 (galerkinLimExt hτ hlim 0 t)
   have htail : EigenvalueTailSummable (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 :=
-    scalar_eigen_tail (I := I) (M := M) (S.family.metric (T : Real))
+      (S.metric (T : Real)) 0 0 :=
+    scalar_eigen_tail (I := I) (M := M) (S.metric (T : Real))
   have hmem : ∀ σ : Real, ∀ hσ : 0 ≤ σ,
       ∃ v : TensorHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 σ,
+          (S.metric (T : Real)) 0 0 σ,
         tensorHsToL2 (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+            (g := S.metric (T : Real)) (r := 0) (s := 0)
             hc hσ v = u := by
     intro σ hσ
     obtain ⟨m, hm⟩ := exists_nat_ge σ
     let J := tensorHsInclusion (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0) hm
+      (g := S.metric (T : Real)) (r := 0) (s := 0) hm
     refine ⟨J (galerkinLimExt hτ hlim m t), ?_⟩
     let b :=
       Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma
@@ -653,7 +653,7 @@ theorem galerkinLim_slice_cc
     ext i
     change tensorL2Coeff (I := I) (M := M) hc
         (tensorHsToL2 (I := I) (M := M)
-          (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+          (g := S.metric (T : Real)) (r := 0) (s := 0)
             hc hσ (J (galerkinLimExt hτ hlim m t))) i =
       tensorL2Coeff (I := I) (M := M) hc u i
     rw [tensorHsToL2_tensorL2Coeff, tensorHsInclusion_coeff_apply,
@@ -663,13 +663,13 @@ theorem galerkinLim_slice_cc
         rw [tensorHsToL2_tensorL2Coeff]
         exact galerkinLimExt_coeff hτ hlim 0 ht i]
   have hgate : SpectralSmoothRealizesAsSmooth (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 :=
+      (S.metric (T : Real)) 0 0 :=
     spectralSmoothRealizesAsSmooth_of_eigenvalueTailSummable
-      (I := I) (M := M) (S.family.metric (T : Real)) 0 0 htail
+      (I := I) (M := M) (S.metric (T : Real)) 0 0 htail
   obtain ⟨U, hU⟩ := hgate u hmem
   have hrealize (m : Nat) :
       ccTensorToHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 (m : Real) U =
+          (S.metric (T : Real)) 0 (m : Real) U =
         galerkinLimExt hτ hlim m t := by
     apply TensorHs.ext
     funext i
@@ -685,9 +685,9 @@ theorem galerkinLim_slice_cc
   · intro m
     exact hrealize m
   · calc
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t =
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i _ => tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 U) i) 0 := by
             funext x
@@ -703,31 +703,31 @@ theorem galerkinLim_slice_cc
             simp only [hcoeff]
       _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection := by
         simpa only [hc] using scalarSpec_cc (I := I) (M := M)
-          (S.family.metric (T : Real)) U
+          (S.metric (T : Real)) U
 
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_initial
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i t => ulim t i) 0 =
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection := by
   calc
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i t => ulim t i) 0 =
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i _ => tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0)
+            (S.metric (T : Real)) 0 0)
           (SmoothCcTensor.toL2 u0) i) 0 := by
       funext x
       unfold scalarSpecSum
@@ -736,35 +736,35 @@ theorem galerkinLim_initial
       change ulim 0 i * _ =
         tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0)
+            (S.metric (T : Real)) 0 0)
           (SmoothCcTensor.toL2 u0) i * _
       rw [hlim.lim_initial i]
     _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection :=
-      scalarSpec_cc (I := I) (M := M) (S.family.metric (T : Real)) u0
+      scalarSpec_cc (I := I) (M := M) (S.metric (T : Real)) u0
 
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (x : M) (X : TangentSpace I x) :
     Tendsto
       (fun t => mvfderiv (I := I)
-        (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t) x X)
       (𝓝[Set.Icc (0 : Real) tau] 0)
       (𝓝 (mvfderiv (I := I)
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection) x X)) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let f : Real → M → Real := fun t =>
     scalarSpecSum (I := I) (M := M) q (fun i s => ulim s i) t
   let f0 : Real := mvfderiv (I := I)
@@ -861,28 +861,28 @@ theorem galerkinLim_d_zero
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_joint
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (a : M) (i : Fin (Module.finrank Real E)) :
     ContinuousWithinAt
       (fun p : Real × M => mvfderiv (I := I)
-        (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun k s => ulim s k) p.1) p.2
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i p.2))
       (Set.Icc (0 : Real) tau ×ˢ
         (trivializationAt E (TangentSpace I) a).baseSet)
       ((0 : Real), a) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let e := trivializationAt E (TangentSpace I) a
   let Xf : (y : M) → TangentSpace I y := fun y =>
     DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i y
@@ -1040,15 +1040,15 @@ theorem galerkinLim_d_joint
 omit [BoundarylessManifold I M] in
 theorem galerkinLim_grad_zero
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau sigma : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 ≤ tau)
     (hσ : 0 ≤ sigma) (hστ : sigma ≤ tau)
     (hmap : Set.MapsTo (fun r : Real => (T : Real) - r)
@@ -1060,7 +1060,7 @@ theorem galerkinLim_grad_zero
         let g := (reverseFamily (I := I) (M := M)
           (flowG (I := I) S) (T : Real)).metric p.1
         let u := scalarSpecSum (I := I) (M := M)
-          (S.family.metric (T : Real)) (fun k s => ulim s k) p.1
+          (S.metric (T : Real)) (fun k s => ulim s k) p.1
         g.inner p.2 (gradientFun (I := I) g u p.2)
           (gradientFun (I := I) g u p.2))
       (Set.Icc (0 : Real) sigma ×ˢ (Set.univ : Set M))
@@ -1070,7 +1070,7 @@ theorem galerkinLim_grad_zero
     (flowG (I := I) S) (T : Real)
   let e := trivializationAt E (TangentSpace I) a
   let f : Real → M → Real := fun t =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun k s => ulim s k) t
   let L : Set (Real × M) := Set.Icc (0 : Real) sigma ×ˢ (Set.univ : Set M)
   let O : Set (Real × M) := (Set.univ : Set Real) ×ˢ e.baseSet
@@ -1202,24 +1202,24 @@ theorem galerkinLim_grad_zero
 
 theorem galerkinLim_joint_cont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ContinuousOn
       (fun q : Real × M =>
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i t => ulim t i) q.1 q.2)
       (Icc (0 : Real) tau ×ˢ (Set.univ : Set M)) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   have hc : ∀ i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0,
@@ -1245,28 +1245,28 @@ theorem galerkinLim_joint_cont
 
 theorem galerkinLim_joint_smooth
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ∀ ⦃a b : Real⦄, 0 < a → a < b → b < tau' → ∀ N : Nat,
         ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) (N : Nat)
           (fun q : Real × M =>
-            scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+            scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
               (fun i t => ulim t i) q.1 q.2)
           (Icc a b ×ˢ (Set.univ : Set M)) := by
   classical
   obtain ⟨tau', htau', htau'_tau, hjet⟩ :=
     galerkinLim_jet_mass (I := I) (M := M) hS hτ hlim
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   refine ⟨tau', htau', htau'_tau, ?_⟩
@@ -1299,21 +1299,21 @@ theorem galerkinLim_joint_smooth
 
 theorem galerkinLim_joint_top
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun q : Real × M =>
-          scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i t => ulim t i) q.1 q.2)
         (Ioo (0 : Real) tau' ×ˢ (Set.univ : Set M)) := by
   obtain ⟨tau', htau', htau'_tau, hfin⟩ :=
@@ -1346,15 +1346,15 @@ theorem galerkinLim_joint_top
 
 theorem galerkinLim_grad_cont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
@@ -1364,7 +1364,7 @@ theorem galerkinLim_grad_cont
           let g := (reverseFamily (I := I) (M := M)
             (flowG (I := I) S) (T : Real)).metric p.1
           let u := scalarSpecSum (I := I) (M := M)
-            (S.family.metric (T : Real)) (fun k s => ulim s k) p.1
+            (S.metric (T : Real)) (fun k s => ulim s k) p.1
           g.inner p.2 (gradientFun (I := I) g u p.2)
             (gradientFun (I := I) g u p.2))
         (Set.Icc (0 : Real) tau' ×ˢ (Set.univ : Set M)) := by
@@ -1408,7 +1408,7 @@ theorem galerkinLim_grad_cont
   let G := reverseFamily (I := I) (M := M)
     (flowG (I := I) S) (T : Real)
   let f : Real → M → Real := fun t =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun k s => ulim s k) t
   have hmapOpen : Set.MapsTo (fun r : Real => (T : Real) - r)
       (Set.Ioo (0 : Real) tauCore) D.regular := by
@@ -1439,21 +1439,21 @@ theorem galerkinLim_grad_cont
 
 theorem galerkinLim_slice_pos
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ∀ t ∈ Ioo (0 : Real) tau',
         ContMDiff I 𝓘(Real) ∞
-          (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i s => ulim s i) t) := by
   obtain ⟨tau', htau', htau'_tau, htop⟩ :=
     galerkinLim_joint_top (I := I) (M := M) hS hτ hlim
@@ -1470,15 +1470,15 @@ theorem galerkinLim_slice_pos
 
 theorem galerkinLim_pde
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
@@ -1486,25 +1486,25 @@ theorem galerkinLim_pde
         HasDerivAt
           (fun s =>
             scalarSpecSum (I := I) (M := M)
-              (S.family.metric (T : Real))
+              (S.metric (T : Real))
               (fun i r => ulim r i) s x)
           (laplacianAt (I := I) (flowG (I := I) S) ((T : Real) - t)
               (scalarSpecSum (I := I) (M := M)
-                (S.family.metric (T : Real))
+                (S.metric (T : Real))
                 (fun i r => ulim r i) t) x +
             (conjCoeff (I := I) (M := M) S ((T : Real) - t) : M → Real) x *
               scalarSpecSum (I := I) (M := M)
-                (S.family.metric (T : Real))
+                (S.metric (T : Real))
                 (fun i r => ulim r i) t x) t := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨tauJ, htauJ, htauJ_tau, hjet⟩ :=
     galerkinLim_jet_mass (I := I) (M := M) hS hτ hlim
   obtain ⟨tauD, htauD, _htauD_one, _hreg, hcore⟩ :=
-    exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) S.family.metric hS.smoothMetric T
+    exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) S.metric hS.smoothMetric T
   obtain ⟨tauV, htauV, _htauV_tau, hlift⟩ :=
     galerkinLimVelocity_lift (I := I) (M := M) hS hτ hlim
   obtain ⟨w, _hwcont, hw0, hwcan⟩ := hlift 0
@@ -1542,7 +1542,7 @@ theorem galerkinLim_pde
       scalarSpecSum (I := I) (M := M) q
           (fun i s => ulim s i) t = f := by
     simpa only [q, f] using hscalar
-  let h : SmoothRiemannianMetric I M := S.family.metric ((T : Real) - t)
+  let h : SmoothRiemannianMetric I M := S.metric ((T : Real) - t)
   let zeta : C^∞⟮I, M; Real⟯ :=
     conjCoeff (I := I) (M := M) S ((T : Real) - t)
   let W : SmoothCcTensor q 0 0 :=
@@ -1747,7 +1747,7 @@ theorem galerkinLim_pde
       laplacianAt (I := I) (flowG (I := I) S) ((T : Real) - t) f x =
         ΔG (I := I) h ⟨_, hf⟩ x := by
     with_unfolding_all
-      simpa only [h, flowG, SolutionOn.family] using
+      simpa only [h, flowG, SolutionFamily.family] using
         (laplacianAt_eq_delta (I := I) (M := M)
           (flowG (I := I) S) ((T : Real) - t) hf (by rfl) x)
   refine htime.congr_deriv ?_
@@ -1757,15 +1757,15 @@ theorem galerkinLim_pde
 
 theorem heatpot_of_gallim
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
     {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
     {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ tau ∧
@@ -1775,7 +1775,7 @@ theorem heatpot_of_gallim
         (fun s x =>
           (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
         (fun s x =>
-          scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i r => ulim r i) s x) := by
   obtain ⟨tauP, htauP, htauP_tau, hpde⟩ :=
     galerkinLim_pde (I := I) (M := M) hS hτ hlim
@@ -1838,14 +1838,14 @@ theorem heatpot_of_gallim
     have hsP : s ∈ Ioo (0 : Real) tauP :=
       ⟨hs.1, hs.2.trans htau'P⟩
     with_unfolding_all
-      simpa only [laplacianAt, reverseFamily, flowG, SolutionOn.family] using hpde s hsP x
+      simpa only [laplacianAt, reverseFamily, flowG, SolutionFamily.family] using hpde s hsP x
 
 omit [SigmaCompactSpace M] in
 theorem exists_heat_potential
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
@@ -1861,7 +1861,7 @@ theorem exists_heat_potential
   obtain ⟨tau', htau', htau'_tau, hpot⟩ :=
     heatpot_of_gallim (I := I) (M := M) hS htau hlim
   let u : Real → M → Real := fun s x =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun i r => ulim r i) s x
   refine ⟨tau', htau', htau'_tau.trans htau_one, u, ?_, ?_⟩
   · simpa only [u] using hpot
@@ -1870,9 +1870,9 @@ theorem exists_heat_potential
 omit [SigmaCompactSpace M] in
 theorem exists_conjugate_heat_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         IsConjHeatOn
@@ -1901,9 +1901,9 @@ theorem exists_conjugate_heat_solution
 omit [SigmaCompactSpace M] in
 theorem gallim_nonneg
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0)
     (hinit : ∀ x : M,
       0 ≤ TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection x) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
@@ -1961,9 +1961,9 @@ theorem gallim_nonneg
 omit [SigmaCompactSpace M] in
 theorem gallim_pos
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0)
     (hinit : ∀ x : M,
       0 < TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection x) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
@@ -2019,8 +2019,8 @@ theorem gallim_pos
 
 theorem gallim_unit_pos
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     IsEmpty M ∨
       ∃ tau : Real, ∃ htau : 0 < tau, tau ≤ 1 ∧
         ∃ u : Real → M → Real,
@@ -2036,7 +2036,7 @@ theorem gallim_unit_pos
               (reverseFamily (I := I) (M := M)
                 (flowG (I := I) S) (T : Real)) s)) = 1 := by
   rcases unit_initial_or_empty (I := I) (M := M)
-      (S.family.metric (T : Real)) with hM | ⟨u0, hinit, hunit⟩
+      (S.metric (T : Real)) with hM | ⟨u0, hinit, hunit⟩
   · exact Or.inl hM
   · right
     obtain ⟨tau, htau, htau_one, u, hu, hu0, hpos⟩ :=
@@ -2053,7 +2053,7 @@ theorem gallim_unit_pos
         rw [hu0]
         with_unfolding_all
           simpa only [volumeMeasureFamily, metricFamilyForMeasure,
-            riemannianMeasureFamily, reverseFamily, flowG, SolutionOn.family, sub_zero] using hunit
+            riemannianMeasureFamily, reverseFamily, flowG, SolutionFamily.family, sub_zero] using hunit
       intro s hs
       exact (hmass s hs).trans hmass0
 

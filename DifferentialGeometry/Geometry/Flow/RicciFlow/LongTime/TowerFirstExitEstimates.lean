@@ -122,9 +122,9 @@ theorem hstopE_short_tower :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
@@ -171,7 +171,7 @@ theorem hstopE_short_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -344,9 +344,9 @@ theorem hstopE_tower :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -394,7 +394,7 @@ theorem hstopE_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -454,7 +454,7 @@ theorem hstopE_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -574,9 +574,9 @@ theorem hderivL_of_hgood_firstExit_tower :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
     (
@@ -624,7 +624,7 @@ theorem hderivL_of_hgood_firstExit_tower :
               t - T / R k ≤ (a : ℝ) →
             ∀ z' : ((Kh k).stageAt tt).Carrier,
               (∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq z' z →
-                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+                z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k))) →
             ∀ (A : BackwardPointTrace (Kh k) ((Kh k).activeStage a) ((Kh k).activeStage tt)
                 ((Kh k).activeStage_mono hat) z')
@@ -680,7 +680,7 @@ theorem hderivL_of_hgood_firstExit_tower :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -692,7 +692,7 @@ theorem hderivL_of_hgood_firstExit_tower :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -802,9 +802,9 @@ theorem hderivL_short_tower :
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
-              metricScalarAt (((Kh k).event (i k)).incoming.flow.base.metric t) z ≤
+              metricScalarAt (((Kh k).event (i k)).incoming.flow.metric t) z ≤
                 Cball r * R k
     ) →
       ∀ (T r : ℝ), 0 < T → 0 < r → 2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T ≤ 1 →
@@ -847,7 +847,7 @@ theorem hderivL_short_tower :
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -859,7 +859,7 @@ theorem hderivL_short_tower :
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Ctime * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 4 * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -923,7 +923,7 @@ theorem hderivL_short_tower :
       hwin hlt.le haA hbσ haL hRv'
       (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge (haT k) (hsT k)
         (seedTrace k) _ (t - T / R k) htσ he
-        (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+        (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
           (r / Real.sqrt (R k))) (hstt tt rfl htσ) hfl z hz B i'.castSucc hf hij.le v hav hvt
         hlo hvm zz hzz)
   · intro z hz v' hv' hwin hRv'
@@ -932,7 +932,7 @@ theorem hderivL_short_tower :
       haA hbσ haL hRv'
       (fun v hav _ hlo hvt hvm zz hzz => (Kh k).stay_of_hstop_bridge (haT k) (hsT k)
         (seedTrace k) _ (t - T / R k) htσ he
-        (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+        (fun w => w ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
           (r / Real.sqrt (R k))) (hstt tt rfl htσ) le_rfl z hz
         (BackwardPointTrace.singleton (Kh k) (i k).castSucc z) (i k).castSucc le_rfl le_rfl v hav
         hvt hlo hvm zz hzz)

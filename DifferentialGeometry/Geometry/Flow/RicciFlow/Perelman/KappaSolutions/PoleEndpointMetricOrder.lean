@@ -40,8 +40,8 @@ private theorem poleEndpointRescaledFlowSeq_inner_le_of_ancient
     (i : ℕ) {kappa : ℝ} (hancient : IsAncientKappaSolution kappa ((U).term i))
     {s t : ℝ} (hs : s ≤ 0) (ht : t ≤ 0) (hst : s ≤ t)
     (y : F.M) (w : TangentSpace I y) :
-    (((Y).term i).S.base.metric t).inner y w w ≤
-      (((Y).term i).S.base.metric s).inner y w w := by
+    (((Y).term i).S.metric t).inner y w w ≤
+      (((Y).term i).S.metric s).inner y w w := by
   have hanti := IsAncientKappaSolution.metric_inner_antitoneOn ((U).term i) hancient y w
   have hle := hanti (by change s - 1 ≤ 0; exact sub_nonpos.mpr (hs.trans zero_le_one))
     (by change t - 1 ≤ 0; exact sub_nonpos.mpr (ht.trans zero_le_one))

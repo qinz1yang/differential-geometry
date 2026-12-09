@@ -37,8 +37,8 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 theorem lAction_subseq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b A : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)
@@ -72,8 +72,8 @@ theorem lAction_subseq
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 theorem lAction_subseq_fix
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b A : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)
@@ -116,9 +116,9 @@ variable {N : Type u} [UniformSpace N] [ChartedSpace HF N]
 variable {D' : RealTimeInterval}
 
 private theorem lChartKin_bound
-    (S : SolutionOn (I := J) (M := N) D')
-    (hMet : MetricFamilySmoothOn (I := J) (M := N) D' S.family.metric)
-    (hSc : ScalarContinuousOn (I := J) (M := N) S)
+    (S : SolutionFamily (I := J) (M := N))
+    (hMet : MetricFamilySmoothOn (I := J) (M := N) D' (S.family D').metric)
+    (hSc : ScalarContinuousOn (I := J) (M := N) S D')
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : Nat → Real → N)
     (u : Nat → timeH1 F (b - a))
@@ -129,11 +129,11 @@ private theorem lChartKin_bound
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D'.regular) :
     ∃ B : Real, ∀ n,
       (∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := J) S.family p
+        (chartGramOp (I := J) (S.family D') p
           (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
         ((u n).deriv r)) ≤ B := by
   let kin : Nat → Real := fun n ↦ ∫ s in a..b, (1 / 2 : Real) *
-    (S.base.metric (T - s ^ 2)).inner (alpha n s)
+    (S.metric (T - s ^ 2)).inner (alpha n s)
       (lVelocity (I := J) (alpha n) s) (lVelocity (I := J) (alpha n) s)
   let pot : Nat → Real := fun n ↦
     ∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha n s)
@@ -143,7 +143,7 @@ private theorem lChartKin_bound
     fun s hs ↦ D'.regular_subset (hreg s hs)
   have hkinInt (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha n s)
+        (S.metric (T - s ^ 2)).inner (alpha n s)
           (lVelocity (I := J) (alpha n) s)
           (lVelocity (I := J) (alpha n) s)) volume a b :=
     intervalIntegrable_lKinetic_of_chartH1 S hMet T (alpha n) p a b hab (u n)
@@ -172,7 +172,7 @@ private theorem lChartKin_bound
     linarith [ha, hpotLower n]
   have heq :
       (∫ r in (0 : Real)..b - a, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := J) S.family p
+        (chartGramOp (I := J) (S.family D') p
           (T - (a + r) ^ 2, (u n).toFun r) ((u n).deriv r))
         ((u n).deriv r)) = kin n := by
     simpa only [kin, smul_apply, real_inner_smul_left] using
@@ -182,9 +182,9 @@ private theorem lChartKin_bound
   exact hkinBound
 
 theorem lChartH1_subseq
-    (S : SolutionOn (I := J) (M := N) D')
-    (hMet : MetricFamilySmoothOn (I := J) (M := N) D' S.family.metric)
-    (hSc : ScalarContinuousOn (I := J) (M := N) S)
+    (S : SolutionFamily (I := J) (M := N))
+    (hMet : MetricFamilySmoothOn (I := J) (M := N) D' (S.family D').metric)
+    (hSc : ScalarContinuousOn (I := J) (M := N) S D')
     (T a b : Real) (hab : a ≤ b)
     (p : N) (alpha : Nat → Real → N)
     (u : Nat → timeH1 F (b - a))
@@ -245,7 +245,7 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lAction_chart_lsc
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b A : Real) (hab : a ≤ b)
     (htime : Icc t0 t1 ⊆ D.carrier)
@@ -275,15 +275,15 @@ theorem lAction_chart_lsc
         (Icc (0 : Real) (partitionIntervalLength t i))) ∧
       (∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
             ((uLim i).deriv r)) ((uLim i).deriv r)) +
         (∫ s in t i.castSucc..t i.succ,
           2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)))) ≤
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S :=
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D :=
     ⟨hS.scalarCont⟩
   obtain ⟨phi0, g, hphi0, hconv0, hga, hgb⟩ :=
     lAction_subseq_fix (I := I) S hS T t0 t1 gRef a b A hab htime hback
@@ -411,7 +411,7 @@ theorem lAction_chart_lsc
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lAction_liminf
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b A : Real) (hab : a ≤ b)
     (htime : Icc t0 t1 ⊆ D.carrier)
@@ -437,9 +437,9 @@ theorem lAction_liminf
       htmono, ht0, htlast, hsrc, hrep, hchart⟩ :=
     lAction_chart_lsc (I := I) S hS T t0 t1 gRef a b A hab htime hback
       alpha halpha hE hLag hact x y hfixa hfixb hreg
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S :=
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D :=
     ⟨hS.scalarCont⟩
   refine ⟨chi, gamma, hchi, hgamma, hga, hgb, hconv, ?_⟩
   rw [lRegularizedAction_chart S hMet hSc T a b t htmono ht0 htlast p gamma uLim
@@ -474,7 +474,7 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
 theorem exists_lRegularizedMinC1
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real)
     (a b : Real) (hab : a ≤ b)
     (htime : Icc t0 t1 ⊆ D.carrier)
@@ -518,10 +518,10 @@ theorem exists_lRegularizedMinC1
       alpha a = x ∧ alpha b = y ∧ lRegularizedAction S T alpha a b = r}
   have hcosts : costs.Nonempty := by
     refine ⟨lRegularizedAction S T alpha0 a b, alpha0, halpha0, h0a, h0b, rfl⟩
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
-  let gRef : SmoothRiemannianMetric I M := S.family.metric t0
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
+  let gRef : SmoothRiemannianMetric I M := S.metric t0
   obtain ⟨c, C, hc, hcoerc⟩ :=
     exists_lRegularizedAction_coercivity_constants (I := I) S hS T t0 t1 gRef a b hab htime hback
   have hcosts_bdd : BddBelow costs := by
@@ -610,7 +610,7 @@ theorem exists_lRegularizedMinC1
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lRegularizedCostC1_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (a b : Real) (hab : a ≤ b)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc a b, T - s ^ 2 ∈ Icc t0 t1)

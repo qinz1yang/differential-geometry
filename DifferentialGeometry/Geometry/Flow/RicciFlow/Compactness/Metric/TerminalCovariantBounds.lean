@@ -63,13 +63,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_local_metric_covariant_bounds_before_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ (U : Set M) (c : ℝ) (C : ℕ → ℝ), IsOpen U ∧ p ∈ U ∧
       IsCompact (closure U) ∧ a < c ∧ c < b ∧ (∀ r, 0 ≤ C r) ∧
       ∀ r : ℕ, ∀ t ∈ Set.Ico c b, ∀ x ∈ closure U,
-        metricCovDerivNorm (I := I) r (S.base.metric t) (S.base.metric c) x ≤ C r := by
+        metricCovDerivNorm (I := I) r (S.metric t) (S.metric c) x ≤ C r := by
   classical
   obtain ⟨V, d, C₀, hV, hpV, hVc, had, hdb, hcurv⟩ :=
     exists_local_curvature_derivative_bounds_before_terminal S hS hab hslab hreg p
@@ -83,7 +83,7 @@ theorem exists_local_metric_covariant_bounds_before_terminal
   have hbound := _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS
     (a := c) (b := b) (fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩)
     (fun t ht => hreg ⟨had.trans (hdc.trans_le ht.1), ht.2⟩)
-    hV hVc (S.base.metric c) C₀
+    hV hVc (S.metric c) C₀
     (fun m t ht x hx => hcurv m t ⟨hdc.trans_le ht.1, ht.2⟩ x hx) hK hKV
   choose C hC0 hC using hbound
   have hclosure : closure (interior K) ⊆ K :=

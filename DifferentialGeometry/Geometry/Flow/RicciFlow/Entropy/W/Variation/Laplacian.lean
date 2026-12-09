@@ -22,11 +22,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem reverseMetric_pair_contMDiffAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (T t : ℝ) (ht : T - t ∈ D.regular)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (T t : ℝ) (ht : T - t ∈ D.regular)
     (Y Z : ContMDiffSection I E ∞ (TangentSpace I)) (x : M) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (S.base.metric (T - p.1)).inner p.2 (Y p.2) (Z p.2)) (t, x) := by
+      (fun p : ℝ × M => (S.metric (T - p.1)).inner p.2 (Y p.2) (Z p.2)) (t, x) := by
   have hp := hS.smoothMetric.pairSmoothAt (x := x) (D.regular_isOpen.mem_nhds ht) ![Y, Z]
   have hmap : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
       (fun p : ℝ × M => (T - p.1, p.2)) (t, x) :=
@@ -57,7 +57,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem revLaplacianPotential_time
     [I.Boundaryless] [T2Space M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (u : ℝ → M → ℝ)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (flowG S) T) (fun r x => -S.scalar (T - r) x) u)

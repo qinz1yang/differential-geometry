@@ -28,8 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
 noncomputable def uhlenbeckEndomorphismLinearEquivAt
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : Real}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -45,12 +45,12 @@ noncomputable def uhlenbeckEndomorphismLinearEquivAt
     TangentSpace I x ≃ₗ[Real] TangentSpace I x :=
   LinearEquiv.ofBijective
     (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap
-    (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x)
+    (uhlenbeckEndomorphism_invertible S basisAt iota hiota0 hgram ht x)
 
 theorem uhlenbeckPulledRm04At_eq_pullback
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : Real}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -69,10 +69,10 @@ theorem uhlenbeckPulledRm04At_eq_pullback
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x) =
       algebraicCurvatureTensorPullbackCLE
         (uhlenbeckEndomorphismLinearEquivAt
-          hT S basisAt iota hiota0 hgram ht x)
-        ⟨S.base.rm04 t x,
+          S basisAt iota hiota0 hgram ht x)
+        ⟨S.rm04 t x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ := by
+            (I := I) (S.metric t) x⟩ := by
   apply Subtype.ext
   apply tensor0SSpace_ext 4 x
   intro v
@@ -80,8 +80,8 @@ theorem uhlenbeckPulledRm04At_eq_pullback
 
 theorem curvatureOperatorKernelAt_map_uhlenbeckEndomorphism
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : Real}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -95,31 +95,31 @@ theorem curvatureOperatorKernelAt_map_uhlenbeckEndomorphism
           iota 0 x a b)
     {t : Real} (ht : t ∈ Icc 0 T) (x : M) :
     let e := uhlenbeckEndomorphismLinearEquivAt
-      hT S basisAt iota hiota0 hgram ht x
+      S basisAt iota hiota0 hgram ht x
     Submodule.map
         (e.toContinuousLinearEquiv.continuousAlternatingMapCongrLeft
           (ι := Fin 2)).toLinearMap
-        (curvatureOperatorKernelAt (I := I) (S.family.metric 0) x
+        (curvatureOperatorKernelAt (I := I) (S.metric 0) x
           ⟨uhlenbeckPulledRm04At S basisAt iota t x,
             uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule
               S basisAt iota t x⟩) =
-      curvatureOperatorKernelAt (I := I) (S.family.metric t) x
-        ⟨S.base.rm04 t x,
+      curvatureOperatorKernelAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ := by
+            (I := I) (S.metric t) x⟩ := by
   dsimp only
   rw [uhlenbeckPulledRm04At_eq_pullback
-    hT S basisAt iota hiota0 hgram ht x]
+    S basisAt iota hiota0 hgram ht x]
   apply curvatureOperatorKernelAt_map_congrLeft
   intro v w
   exact uhlenbeckEndomorphism_isometry
-    hT S basisAt iota hiota0 hgram ht x v w
+    S basisAt iota hiota0 hgram ht x v w
 
 omit [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_parallelTransport_intertwining
     [I.Boundaryless]
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : Real}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -136,13 +136,13 @@ theorem uhlenbeckEndomorphism_parallelTransport_intertwining
     (hgamma : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) gamma)
     {a b : Real} (hab : a < b) :
     let phi := fun x => uhlenbeckEndomorphismLinearEquivAt
-      hT S basisAt iota hiota0 hgram ht x
+      S basisAt iota hiota0 hgram ht x
     let PSource :=
       (_root_.CovariantDerivative.pullbackParallelTransportLinearEquivBetween
-        phi (S.family.metric t) gamma hgamma hab).toContinuousLinearEquiv
+        phi (S.metric t) gamma hgamma hab).toContinuousLinearEquiv
     let PTarget :=
       (parallelTransportLinearEquivBetween
-        (I := I) (S.family.metric t) gamma hgamma hab).toContinuousLinearEquiv
+        (I := I) (S.metric t) gamma hgamma hab).toContinuousLinearEquiv
     let FSource := (phi (gamma a)).toContinuousLinearEquiv
       |>.continuousAlternatingMapCongrLeft (ι := Fin 2) (F := Real)
     let FTarget := (phi (gamma b)).toContinuousLinearEquiv
@@ -155,15 +155,15 @@ theorem uhlenbeckEndomorphism_parallelTransport_intertwining
   dsimp only
   exact _root_.CovariantDerivative.pullbackParallelTransportContinuousAlternatingMap_intertwining
       (fun x => uhlenbeckEndomorphismLinearEquivAt
-        hT S basisAt iota hiota0 hgram ht x)
-      (S.family.metric t) gamma hgamma hab
+        S basisAt iota hiota0 hgram ht x)
+      (S.metric t) gamma hgamma hab
 
 theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
     [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     {s t : Real} (hs : 0 < s) (hst : s < t) (htT : t < T) :
     ∃ (phi : ∀ x : M, TangentSpace I x ≃ₗ[Real] TangentSpace I x)
       (hphi : ContMDiff (I.prod 𝓘(Real, E)) (I.prod 𝓘(Real, E)) ∞
@@ -173,34 +173,34 @@ theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
         (fun p : TangentBundle I M =>
           (⟨p.1, (phi p.1).symm p.2⟩ : TangentBundle I M)) ∧
       (∀ x : M, ∀ v w : TangentSpace I x,
-        (S.family.metric t).inner x (phi x v) (phi x w) =
-          (S.family.metric s).inner x v w) ∧
-      (let cov := leviCivitaConnection (I := I) (S.family.metric t)
+        (S.metric t).inner x (phi x v) (phi x w) =
+          (S.metric s).inner x v w) ∧
+      (let cov := leviCivitaConnection (I := I) (S.metric t)
        let D := _root_.CovariantDerivative.pullbackFiberwiseLinearEquiv
          phi (hphi.of_le (by norm_num)) cov
        ∀ (sigma : ∀ x : M, TangentSpace I x) (x : M) (X : TangentSpace I x),
          phi x (D sigma x X) = cov (fun y => phi y (sigma y)) x X) ∧
       (∀ x : M,
         let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-          ⟨S.base.rm04 t x,
+          ⟨S.rm04 t x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩
+              (I := I) (S.metric t) x⟩
         let e := (phi x).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2) (F := Real)
         Submodule.map e.toLinearMap
-            (curvatureOperatorKernelAt (I := I) (S.family.metric s) x
+            (curvatureOperatorKernelAt (I := I) (S.metric s) x
               (algebraicCurvatureTensorPullbackCLE (I := I) (M := M)
                 (phi x) A)) =
-          curvatureOperatorKernelAt (I := I) (S.family.metric t) x A) ∧
+          curvatureOperatorKernelAt (I := I) (S.metric t) x A) ∧
       ∀ (gamma : Real → M)
         (hgamma : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) gamma)
         {a b : Real} (hab : a < b),
         let PSource :=
           (_root_.CovariantDerivative.pullbackParallelTransportLinearEquivBetween
-            phi (S.family.metric t) gamma hgamma hab).toContinuousLinearEquiv
+            phi (S.metric t) gamma hgamma hab).toContinuousLinearEquiv
         let PTarget :=
           (parallelTransportLinearEquivBetween
-            (I := I) (S.family.metric t) gamma hgamma hab).toContinuousLinearEquiv
+            (I := I) (S.metric t) gamma hgamma hab).toContinuousLinearEquiv
         let FSource := (phi (gamma a)).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2) (F := Real)
         let FTarget := (phi (gamma b)).toContinuousLinearEquiv
@@ -225,6 +225,6 @@ theorem exists_uhlenbeck_curvatureOperatorKernel_intertwining
   · intro gamma hgamma a b hab
     dsimp only
     exact _root_.CovariantDerivative.pullbackParallelTransportContinuousAlternatingMap_intertwining
-      phi (S.family.metric t) gamma hgamma hab
+      phi (S.metric t) gamma hgamma hab
 
 end DifferentialGeometry.RicciFlow

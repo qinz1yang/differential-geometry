@@ -50,9 +50,9 @@ structure KLim (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop
   notFlat : PointedFlowNotFlat (I := I) F
   traceHarnack : ∀ t ∈ D.carrier, ∀ (x : F.M) (V : TangentSpace I x),
     0 ≤ derivWithin (fun s : ℝ => F.S.scalar s x) D.carrier t +
-      2 * (F.S.base.metric t).inner x
+      2 * (F.S.metric t).inner x
         (gradientAt (I := I) (flowG (I := I) F.S) t (F.S.scalar t) x) V +
-      2 * metricRicci (I := I) (M := F.M) (F.S.base.metric t) x (vec2 V V)
+      2 * metricRicci (I := I) (M := F.M) (F.S.metric t) x (vec2 V V)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

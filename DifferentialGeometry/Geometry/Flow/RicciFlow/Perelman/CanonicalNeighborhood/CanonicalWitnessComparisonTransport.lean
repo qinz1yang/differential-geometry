@@ -32,8 +32,8 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space P] [SigmaCompactSpace P]
 
 private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
-    {eps a t : ℝ} {x : P} (nk : StrongNeck S eps x t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hS : IsSolutionOn S D)
+    {eps a t : ℝ} {x : P} (nk : StrongNeck S D eps x t)
     (hbuffer : a < t - (S.scalar t x)⁻¹) (hslab : Icc a t ⊆ D.carrier)
     (hreg : Ioo a t ⊆ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0)
@@ -62,17 +62,17 @@ private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
     · change t + r / Q ≤ t
       exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hr.2 hQ.le)
   have hsource : ContDiffOn ℝ ∞
-      (fun r => (S.base.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
+      (fun r => (S.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
       (Icc (-1) 0) := by
     have hh := hsource0.comp htime.contDiffOn hmap
     change ContDiffOn ℝ ∞
-      (fun r => metricTensorField (S.base.metric (parabolicTime t Q r)) (nk.map y) w)
+      (fun r => metricTensorField (S.metric (parabolicTime t Q r)) (nk.map y) w)
       (Icc (-1) 0) at hh
     simpa only [metricTensorField_apply] using hh
   have hscaled : ContDiffOn ℝ ∞
       (fun r => (rescaledMetric S t (S.scalar t x) nk.Q_pos r).inner
         (nk.map y) (w 0) (w 1)) (Icc (-1) 0) := by
-    simpa only [rescaledMetric, scaleMetric_inner, SolutionOn.family,
+    simpa only [rescaledMetric, scaleMetric_inner, SolutionFamily.family,
       Function.comp_def, smul_eq_mul, Q] using hsource.const_smul Q
   have hpull : ContDiffOn ℝ ∞ (fun r => nk.comparison.pullback r y v) (Icc (-1) 0) :=
     hscaled.congr (fun r _ => nk.comparison.pullback_eq r y hy v)
@@ -92,8 +92,8 @@ private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
     (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q).differentiableWithinAt (by simp)
 
 theorem StrongNeck.exists_rescaled_transport_tolerances
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
-    {alpha a t : ℝ} {p : P} (nk : StrongNeck S (Geometry.Neck.neckModelTolerance alpha) p t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hS : IsSolutionOn S D)
+    {alpha a t : ℝ} {p : P} (nk : StrongNeck S D (Geometry.Neck.neckModelTolerance alpha) p t)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
     (hreg : Ioo a t ⊆ D.regular)
@@ -104,14 +104,14 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
       ∀ c : ℝ, ∀ hc : 0 < c, |c - S.scalar t p| < eta →
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
+      ∀ {D' : RealTimeInterval} (S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N)), IsSolutionOn S' D' →
       ∀ {x : N} {t' : ℝ} (hQ : 0 < S'.scalar t' x) {b : ℝ}, b < -1 →
       MapsTo (parabolicTime t' (S'.scalar t' x)) (Icc b 0) D'.carrier →
       MapsTo (parabolicTime t' (S'.scalar t' x)) (Ioo b 0) D'.regular →
       ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source → F p = x →
       Geometry.Metric.Comparison.MetricComparisonOn (rescaledMetric S t c hc) (rescaledMetric S' t' (S'.scalar t' x) hQ)
         F U (Icc (-1 : ℝ) 0) ⌈(2 * alpha)⁻¹⌉₊ beta →
-      ∃ nk' : StrongNeck S' (2 * alpha) x t',
+      ∃ nk' : StrongNeck S' D' (2 * alpha) x t',
         nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map F := by
   have htarget : 0 < Geometry.Neck.neckSourceTolerance alpha := Geometry.Neck.neckSourceTolerance_pos ha
   have hQ₀ : 0 < S.scalar t p := nk.Q_pos
@@ -124,8 +124,8 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
   have ht' : t' ∈ D'.carrier := by
     have hh := hdomain (show (0 : ℝ) ∈ Icc b 0 from ⟨by linarith, le_rfl⟩)
     simpa only [parabolicTime_zero] using hh
-  let T := parabolicSolution S' t' (S'.scalar t' x) hQ ht'
-  have hT : IsSolutionOn T := parabolicSolution_isSolutionOn S' hS' t' (S'.scalar t' x) hQ ht'
+  let T := parabolicSolution S' t' (S'.scalar t' x) hQ
+  have hT : IsSolutionOn T (DifferentialGeometry.RicciFlow.parabolicInterval D' t' (S'.scalar t' x) ht') := parabolicSolution_isSolutionOn S' hS' t' (S'.scalar t' x) hQ ht'
   obtain ⟨cmp⟩ := htransfer c hc hnear N T hT hb hdomain hregular F hF C
   have htime : Icc (t' - (S'.scalar t' x)⁻¹) t' ⊆ D'.carrier := by
     intro r hr
@@ -145,8 +145,8 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
     rwa [heq] at hh
   have hat : a < t := hbuffer.trans (sub_lt_self _ (inv_pos.mpr hQ₀))
   have ht : t ∈ D.carrier := hslab ⟨hat.le, le_rfl⟩
-  let R := parabolicSolution S t (S.scalar t p) hQ₀ ht
-  have hR : IsSolutionOn R := parabolicSolution_isSolutionOn S hS t (S.scalar t p) hQ₀ ht
+  let R := parabolicSolution S t (S.scalar t p) hQ₀
+  have hR : IsSolutionOn R (DifferentialGeometry.RicciFlow.parabolicInterval D t (S.scalar t p) ht) := parabolicSolution_isSolutionOn S hS t (S.scalar t p) hQ₀ ht
   have ha₁ : (a - t) * S.scalar t p < -1 := by
     have hh := mul_lt_mul_of_pos_right hbuffer hQ₀
     rw [sub_mul, inv_mul_cancel₀ hQ₀.ne'] at hh
@@ -182,8 +182,8 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
       (hsub hy) v
 
 theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
-    {alpha a t : ℝ} {p : P} (nk : StrongNeck S (Geometry.Neck.neckModelTolerance alpha) p t)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hS : IsSolutionOn S D)
+    {alpha a t : ℝ} {p : P} (nk : StrongNeck S D (Geometry.Neck.neckModelTolerance alpha) p t)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - 2 * (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
     (hreg : Ioo a t ⊆ D.regular)
@@ -193,12 +193,12 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
+      ∀ {D' : RealTimeInterval} (S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N)), IsSolutionOn S' D' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
       ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source →
-      Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S'.base.metric F U
+      Geometry.Metric.Comparison.MetricComparisonOn S.metric S'.metric F U
         (Icc (t - 2 * (S.scalar t p)⁻¹) t) ⌈(2 * alpha)⁻¹⌉₊ delta →
-      ∃ nk' : StrongNeck S' (2 * alpha) (F p) t,
+      ∃ nk' : StrongNeck S' D' (2 * alpha) (F p) t,
         nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map F := by
   set Q := S.scalar t p
   have hQ : 0 < Q := nk.Q_pos
@@ -207,7 +207,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   obtain ⟨eta, beta, heta, hbeta, htransfer⟩ := nk.exists_rescaled_transport_tolerances hS ha
     hsmall hbuffer' hslab hreg U hUcompact hK hKU houter
   obtain ⟨delta₁, hdelta₁, hscalar⟩ :=
-    _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt S.base.metric t p (lt_min heta (half_pos hQ))
+    _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt S.metric t p (lt_min heta (half_pos hQ))
   set order := ⌈(2 * alpha)⁻¹⌉₊
   set L := (max 1 (Real.sqrt (Q / 2))⁻¹) ^ order
   have hL1 : 1 ≤ L := one_le_pow₀ (le_max_left _ _)
@@ -224,7 +224,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   have hpU : p ∈ (U : Set P) := by
     have hh := hKU (houter _ hcenter)
     rwa [nk.center_eq] at hh
-  have C₁ : Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S'.base.metric F U
+  have C₁ : Geometry.Metric.Comparison.MetricComparisonOn S.metric S'.metric F U
       (Icc (t - 2 * Q⁻¹) t) order delta₁ :=
     C.mono (subset_refl _) le_rfl (min_le_left _ _)
   have hclose : |S'.scalar t (F p) - Q| < min eta (Q / 2) :=
@@ -296,8 +296,8 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   exact htransfer c hc hceta N S' hS' hc hb hdomain hregular F hF rfl C₂
 
 theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
-    {alpha a t : ℝ} {p : P} {V : Set P} (L : LocalNeck S (Geometry.Neck.neckModelTolerance alpha) p t V)
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)} (hS : IsSolutionOn S D)
+    {alpha a t : ℝ} {p : P} {V : Set P} (L : LocalNeck S D (Geometry.Neck.neckModelTolerance alpha) p t V)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (hbuffer : a < t - 2 * (S.scalar t p)⁻¹) (hslab : Icc a t ⊆ D.carrier)
     (hreg : Ioo a t ⊆ D.regular)
@@ -307,12 +307,12 @@ theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N],
-      ∀ {D' : RealTimeInterval} (S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D'), IsSolutionOn S' →
+      ∀ {D' : RealTimeInterval} (S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N)), IsSolutionOn S' D' →
       Icc a t ⊆ D'.carrier → Ioo a t ⊆ D'.regular →
       ∀ F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞, (U : Set P) ⊆ F.source →
-      Geometry.Metric.Comparison.MetricComparisonOn S.base.metric S'.base.metric F U
+      Geometry.Metric.Comparison.MetricComparisonOn S.metric S'.metric F U
         (Icc (t - 2 * (S.scalar t p)⁻¹) t) ⌈(2 * alpha)⁻¹⌉₊ delta →
-      ∃ L' : LocalNeck S' (2 * alpha) (F p) t (F '' V),
+      ∃ L' : LocalNeck S' D' (2 * alpha) (F p) t (F '' V),
         L'.strong.map = Geometry.Metric.partialDiffeomorphTransMixed L.strong.map F := by
   obtain ⟨delta, hdelta, htransport⟩ := L.strong.exists_transport_tolerance_of_metricComparisonOn
     hS ha hsmall hbuffer hslab hreg U hUcompact hK hKU houter
@@ -324,7 +324,7 @@ theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
     rw [hmap]
     exact (Set.image_image (fun y : P => F y) L.strong.map (univ ×ˢ Icc (-10 : ℝ) 10)).symm.trans
       (congrArg (fun W : Set P => F '' W) L.region_eq.symm)
-  have hout : ∃ out : LocalNeck S' (2 * alpha) (F p) t nk'.region,
+  have hout : ∃ out : LocalNeck S' D' (2 * alpha) (F p) t nk'.region,
       out.strong.map = Geometry.Metric.partialDiffeomorphTransMixed L.strong.map F :=
     ⟨nk'.toLocalNeck, hmap⟩
   rwa [hregion] at hout

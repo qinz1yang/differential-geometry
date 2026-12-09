@@ -104,7 +104,7 @@ def perelmanV
 theorem perelman_v_evolution
     [I.Boundaryless] [T2Space M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (u : ℝ → M → ℝ)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (flowG S) T) (fun r x => -S.scalar (T - r) x) u)

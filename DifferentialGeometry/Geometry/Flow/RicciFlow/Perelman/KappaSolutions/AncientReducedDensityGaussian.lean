@@ -32,7 +32,7 @@ local instance terminalGaussianSigma : SigmaCompactSpace F.M := F.sigmaCompact
 theorem ancient_lCost_ge_terminal_distance_sq
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T : ℝ} (hT : T ≤ 0) (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
-    (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 / (2 * Real.sqrt tau) ≤
+    (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 / (2 * Real.sqrt tau) ≤
       lCost F.S T p q tau := by
   let : ConnectedSpace F.M := hF.connected
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
@@ -42,14 +42,14 @@ theorem ancient_lCost_ge_terminal_distance_sq
     nlinarith [sq_nonneg s]
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   exact Perelman.lCost_ge_riemannianEDistOf_sq_div F.S F.isSolution T p q htau
-    (F.S.base.metric 0) (fun s _ => htime s)
+    (F.S.metric 0) (fun s _ => htime s)
     (fun s _ => CanonicalNeighborhood.ancientModel_metric_zero_le F hF (htime s))
     (fun s _ z => (hC (T - s ^ 2) (htime s) z).1)
 
 theorem ancient_redLength_ge_terminal_distance_sq
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {T : ℝ} (hT : T ≤ 0) (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
-    (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 / (4 * tau) ≤
+    (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 / (4 * tau) ≤
       redLength F.S T p q tau := by
   have hcost := ancient_lCost_ge_terminal_distance_sq F hF hT p q htau
   have hquot := div_le_div_of_nonneg_right hcost
@@ -64,12 +64,12 @@ theorem ancient_redDensity_le_terminal_gaussian
     redDensity F.S T p q tau ≤
       Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) *
-      Real.exp (-(1 / (4 * tau)) * (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2) := by
+      Real.exp (-(1 / (4 * tau)) * (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2) := by
   have hlength := ancient_redLength_ge_terminal_distance_sq F hF hT p q htau
   rw [redDensity, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
-  have heq : -(1 / (4 * tau)) * (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 =
-      -(riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 / (4 * tau) := by ring
+  have heq : -(1 / (4 * tau)) * (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 =
+      -(riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 / (4 * tau) := by ring
   rw [heq, neg_div]
   simp only [neg_mul]
   linarith

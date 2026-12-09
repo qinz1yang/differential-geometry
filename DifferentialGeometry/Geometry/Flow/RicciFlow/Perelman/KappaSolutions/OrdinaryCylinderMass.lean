@@ -51,7 +51,7 @@ theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
 
 theorem one_half_lt_asymptoticReducedVolume_of_ordinary_cylinder
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := (𝓡 3)) (M := M) D) (b : ℝ) (p : M)
+    (S : SolutionFamily (I := (𝓡 3)) (M := M)) (b : ℝ) (p : M)
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)

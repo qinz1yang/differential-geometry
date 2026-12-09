@@ -27,7 +27,7 @@ theorem mem_backwardSurvivorDomain_self (H : ObservedHistory.{u}) (k : Fin (H.ev
 
 theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ} {y : (H.stage k).Carrier}
-    {t : ℝ} (nk : StrongNeck G.flow eps y t) : H.HistoryStrongNeck k G eps y t := by
+    {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps y t) : H.HistoryStrongNeck k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
@@ -38,10 +38,10 @@ theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.ev
   have hreg : Ioo (t - (G.flow.scalar t y)⁻¹) t ⊆
       (RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
     fun r hr => ⟨hstart.trans_lt hr.1, hr.2.trans hend⟩
-  let tk : TruncatedNeck G.flow eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
+  let tk : TruncatedNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
     (by norm_num) fun b r hr z hz v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one G.equation (by norm_num) hreg b hr z hz v
-  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.base.metric τ).restrictOpen U,
+  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.metric τ).restrictOpen U,
     ?_, ?_, ?_, ?_, ?_⟩
   · exact (tk.time_domain ⟨le_rfl, sub_le_self _ (mul_nonneg (by norm_num) hR)⟩).1
   · intro j hf hl

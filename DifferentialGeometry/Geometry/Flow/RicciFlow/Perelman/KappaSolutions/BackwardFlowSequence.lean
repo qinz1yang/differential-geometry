@@ -26,10 +26,10 @@ def backwardFlowSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ 
 
 theorem backwardFlowSequence_metric
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) (t : ℝ) :
-    ((backwardFlowSequence F tau htau q).term i).S.base.metric t =
+    ((backwardFlowSequence F tau htau q).term i).S.metric t =
       scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i))
-        (F.S.base.metric (tau i * (t - 1))) := by
-  change scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i + t / (tau i)⁻¹)) = _
+        (F.S.metric (tau i * (t - 1))) := by
+  change scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i + t / (tau i)⁻¹)) = _
   congr 2
   rw [div_inv_eq_mul]
   ring
@@ -39,7 +39,7 @@ theorem backwardFlowSequence_atZero
     (backwardFlowSequence F tau htau q).atZero = backwardSliceSequence F tau htau q := by
   simp only [backwardFlowSequence, PointedFlowSeq.atZero, PointedFlowSeq.atTime,
     PointedFlowData.atTime, curvatureNormalizedFlow, curvatureNormalizedSolution,
-    SolutionOn.timeRestrict, parabolicSolution, parabolicFamily, SolutionOn.family, backwardSliceSequence,
+    parabolicSolution, backwardSliceSequence,
     parabolicTime_zero]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

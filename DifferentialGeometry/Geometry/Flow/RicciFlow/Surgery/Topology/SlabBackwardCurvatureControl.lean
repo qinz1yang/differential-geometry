@@ -28,9 +28,9 @@ theorem scalar_le_on_backward_cylinder_of_canonicalWitness
     (hx' : G.flow.scalar t' x' ≤ Q) (ht' : t' < s)
     (ha : a < t' - 2 * localPropagationRadius C2 / Q)
     (hcan : ∀ (y : P.Carrier) (t : ℝ), a < t → t ≤ t' → 2 * Q ≤ G.flow.scalar t y →
-      Nonempty (CanonicalWitness G.flow eps C1 C2 y t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 y t))
     {y : P.Carrier} {t : ℝ}
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.base.metric t') x'
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.metric t') x'
       (localPropagationRadius C2 / Real.sqrt (2 * Q)))
     (ht : t ∈ Icc (t' - localPropagationRadius C2 / (2 * Q)) t') :
     G.flow.scalar t y ≤ 8 * Q := by
@@ -49,7 +49,7 @@ theorem scalar_le_on_backward_cylinder_of_canonicalWitness
       refine ⟨fun v => ?_, W.time_derivative⟩
       have hR0 : 0 ≤ G.flow.scalar r w := W.Q_pos.le
       have hnn : 0 ≤ C2 * (G.flow.scalar r w * Real.sqrt (G.flow.scalar r w)) *
-          Real.sqrt ((G.flow.base.metric r).inner w v v) :=
+          Real.sqrt ((G.flow.metric r).inner w v v) :=
         mul_nonneg (mul_nonneg hC2 (mul_nonneg hR0 (Real.sqrt_nonneg _)))
           (Real.sqrt_nonneg _)
       linarith only [W.gradient v, hnn])
@@ -68,9 +68,9 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
     (hx' : G.flow.scalar t' x' ≤ Q) (ht' : t' < s)
     (ha : a < t' - 2 * localPropagationRadius C2 / Q)
     (hcan : ∀ (y : P.Carrier) (t : ℝ), a < t → t ≤ t' → 2 * Q ≤ G.flow.scalar t y →
-      Nonempty (CanonicalWitness G.flow eps C1 C2 y t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 y t))
     {y : P.Carrier} {t : ℝ}
-    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.base.metric t') x'
+    (hy : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (G.flow.metric t') x'
       (localPropagationRadius C2 / Real.sqrt (2 * Q)))
     (ht : t ∈ Icc (t' - localPropagationRadius C2 / (2 * Q)) t') :
     Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow t y) ≤

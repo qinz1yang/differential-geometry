@@ -18,17 +18,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := I) (M := M) D)
-    (hS : ∀ i, IsSolutionOn (S i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := I) (M := M))
+    (hS : ∀ i, IsSolutionOn (S i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     {c : ℝ} (hc : c ∈ Icc a b)
     (K : Set M) (hK : IsCompact K)
-    (hconverges : MetricCPConvergenceOn K 0 (fun i => (S i).base.metric c) R R) {C : ℝ}
+    (hconverges : MetricCPConvergenceOn K 0 (fun i => (S i).metric c) R R) {C : ℝ}
     (hcurv : ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-      curvDerivNorm 0 ((S i).base.metric t) x ≤ C) :
+      curvDerivNorm 0 ((S i).metric t) x ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b,
-      MetricUniformEquivalentOn K R ((S i).base.metric t) B := by
+      MetricUniformEquivalentOn K R ((S i).metric t) B := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
@@ -36,15 +36,15 @@ theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
   have hepsilon : 0 < epsilon := by dsimp [epsilon]; positivity
   obtain ⟨N, hN⟩ := hconverges epsilon hepsilon
   have hinit : ∀ᶠ i in atTop,
-      MetricUniformEquivalentOn K R ((S i).base.metric c) 2 := by
+      MetricUniformEquivalentOn K R ((S i).metric c) 2 := by
     filter_upwards [eventually_ge_atTop N] with i hi
     rw [show (2 : ℝ) = (1 - (1 / 2 : ℝ))⁻¹ by norm_num]
-    apply metricUniformEquivalentOn_of_metricDerivNorm ((S i).base.metric c) R
+    apply metricUniformEquivalentOn_of_metricDerivNorm ((S i).metric c) R
       (by norm_num) (by norm_num)
     intro x hx
-    change n * metricDerivNorm 0 ((S i).base.metric c) R R x ≤ 1 / 2
-    have hxnorm : metricDerivNorm 0 ((S i).base.metric c) R R x ≤ epsilon :=
-      (derivNorm_le_sup hK (le_refl 0) ((S i).base.metric c) R R hx).trans (hN i hi).le
+    change n * metricDerivNorm 0 ((S i).metric c) R R x ≤ 1 / 2
+    have hxnorm : metricDerivNorm 0 ((S i).metric c) R R x ≤ epsilon :=
+      (derivNorm_le_sup hK (le_refl 0) ((S i).metric c) R R hx).trans (hN i hi).le
     calc
       _ ≤ n * epsilon := mul_le_mul_of_nonneg_left hxnorm hn
       _ ≤ 1 / 2 := by
@@ -60,7 +60,7 @@ theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
   have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => S i) K a b (C ^ 2)
     (fun _ t ht x hx => by
       have hsq := (Real.sqrt_le_iff.mp (hi t ht x hx)).2
-      change curvDerivNormSq 0 ((S i).base.metric t) x ≤ C ^ 2
+      change curvDerivNormSq 0 ((S i).metric t) x ≤ C ^ 2
       exact hsq)
   have htime := metric_uniform_equivalent_on_closed_interval_of_solution
     (S i) (hS i) hab hslab hreg hc

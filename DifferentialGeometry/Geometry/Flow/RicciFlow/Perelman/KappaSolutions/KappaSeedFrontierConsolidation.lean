@@ -49,8 +49,8 @@ theorem exists_klim_seed_volume_of_seedAncientLimit
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
           ENNReal.ofReal v ≤
-            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-              (riemannianBallOf (I := I) (F.S.base.metric 0) x 1) :=
+            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+              (riemannianBallOf (I := I) (F.S.metric 0) x 1) :=
   kLimSeedVolumeBound_of_seedAncientLimit (I := I) hdim h
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -63,9 +63,9 @@ theorem exists_anchored_scalar_bound_of_almostAncientCollapse
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
         ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
           F.S.scalar 0 q ≤ C :=
   kLimAnchoredScalarBound_of_almostAncientCollapse (I := I) hdim h v D hv hD
 
@@ -93,8 +93,8 @@ theorem exists_klim_seed_volume_of_nonpos
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
           ENNReal.ofReal v ≤
-            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-              (riemannianBallOf (I := I) (F.S.base.metric 0) x 1) :=
+            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+              (riemannianBallOf (I := I) (F.S.metric 0) x 1) :=
   (kLimHarnackCollapseBound_of_nonpos (I := I) hdim hkappa).1
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -106,9 +106,9 @@ theorem exists_anchored_scalar_bound_of_nonpos
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
         ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
           F.S.scalar 0 q ≤ C :=
   (kLimHarnackCollapseBound_of_nonpos (I := I) hdim hkappa).2 v D hv hD
 

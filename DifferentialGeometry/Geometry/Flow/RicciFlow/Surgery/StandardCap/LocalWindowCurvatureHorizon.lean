@@ -21,10 +21,10 @@ open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 theorem initial_curvature_norm_le_of_metric_bound
-    {D : ℝ} {J : RealTimeInterval}
-    (L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J)
+    {D : ℝ}
+    (L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D))
     (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (hzero : L.base.metric 0 = g₀) (j : ℕ) (x : standardCapWindow D) {C : ℝ}
+    (hzero : L.metric 0 = g₀) (j : ℕ) (x : standardCapWindow D) {C : ℝ}
     (hb : Real.sqrt (normSq0S g₀ x (4 + j) (iterCov g₀ 4 (metricRm04 g₀) j x)) ≤ C) :
     nablaKRm04NormSqIntrinsic L j 0 x ≤ C ^ 2 := by
   rw [← curvNormSq_eq,hzero]
@@ -45,12 +45,12 @@ theorem exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature
       ζ ≤ 1/2 → N+2 ≤ m → ρ < D →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
@@ -68,10 +68,10 @@ theorem exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature
   obtain ⟨p,hp,hcompact,hcapture,hinner⟩ :=
     CanonicalStaticInsertionWitness.exists_window_intrinsic_ball_control w hζ hρ hρD
   have hcompactL : IsCompact {y : standardCapWindow D |
-      riemannianEDistOf (L.base.metric 0) p y ≤ ENNReal.ofReal (ρ/4)} := by
+      riemannianEDistOf (L.metric 0) p y ≤ ENNReal.ofReal (ρ/4)} := by
     rwa [hzero]
   have houter (y : standardCapWindow D)
-      (hy : riemannianEDistOf (L.base.metric 0) p y ≤ ENNReal.ofReal (ρ/4)) :
+      (hy : riemannianEDistOf (L.metric 0) p y ≤ ENNReal.ofReal (ρ/4)) :
       ‖y.val‖ ≤ ρ := by
     rw [hzero] at hy
     exact hcapture hy

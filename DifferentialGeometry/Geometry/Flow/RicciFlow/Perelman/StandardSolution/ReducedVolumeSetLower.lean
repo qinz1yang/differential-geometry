@@ -51,14 +51,14 @@ local instance ReducedVolumeSetLower.instMeasurableSpaceBorel : MeasurableSpace 
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_set_lower
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (tau L : ℝ) (htau : 0 < tau) {A : Set M} (hA : MeasurableSet A)
     (hL : ∀ y ∈ A, redLength S T x y tau ≤ L) :
-    riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A *
+    riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) A *
         ENNReal.ofReal ((4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
           Real.exp (-L)) ≤
       DifferentialGeometry.RicciFlow.redVolume S T x tau := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
+  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau))
   let c := (4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)
   have hc : ∀ y ∈ A, ENNReal.ofReal c ≤ ENNReal.ofReal (redDensity S T x y tau) := by
     intro y hy
@@ -79,15 +79,15 @@ theorem redVolume_set_lower
     _ = DifferentialGeometry.RicciFlow.redVolume S T x tau := rfl
 
 theorem redVolume_toReal_set_lower
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (tau L : ℝ) (htau : 0 < tau) {A : Set M} (hA : MeasurableSet A)
     (hL : ∀ y ∈ A, redLength S T x y tau ≤ L)
     (hfinite : DifferentialGeometry.RicciFlow.redVolume S T x tau ≠ ⊤) :
-    riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A ≠ ⊤ ∧
-      (riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) A).toReal *
+    riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) A ≠ ⊤ ∧
+      (riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau)) A).toReal *
           ((4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)) ≤
         (DifferentialGeometry.RicciFlow.redVolume S T x tau).toReal := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
+  let μ := riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau))
   let c := (4 * Real.pi * tau) ^ (-(Module.finrank ℝ E : ℝ) / 2) * Real.exp (-L)
   have hc : 0 < c := setVolume_density_factor_pos (Module.finrank ℝ E) tau L htau
   have hlow : μ A * ENNReal.ofReal c ≤ DifferentialGeometry.RicciFlow.redVolume S T x tau :=

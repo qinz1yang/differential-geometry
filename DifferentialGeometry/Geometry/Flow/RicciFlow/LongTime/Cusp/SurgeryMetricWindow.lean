@@ -132,10 +132,10 @@ theorem terminal_close (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {K : Set (H.event i).incoming.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
       ∀ v : TangentSpace ThreeModel x,
-        ((H.event i).incoming.flow.base.metric t).inner x.1 v v ≤
+        ((H.event i).incoming.flow.metric t).inner x.1 v v ≤
             Real.exp ε * (H.event i).terminal.metric.inner x v v ∧
           (H.event i).terminal.metric.inner x v v ≤
-            Real.exp ε * ((H.event i).incoming.flow.base.metric t).inner x.1 v v := by
+            Real.exp ε * ((H.event i).incoming.flow.metric t).inner x.1 v v := by
   have hexp : Real.exp (-ε) < 1 := by
     have := Real.exp_lt_exp.mpr (show -ε < 0 by linarith)
     simpa using this
@@ -144,15 +144,15 @@ theorem terminal_close (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   refine ⟨d, hd, fun t ht x hx v => ?_⟩
   have hb := DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le
     (H.event i).terminal.metric
-    (((H.event i).incoming.flow.base.metric t).restrictOpen
+    (((H.event i).incoming.flow.metric t).restrictOpen
       (H.event i).incoming.terminalRegularOpen) x (hdd t ht x hx).le v
   obtain ⟨hb1, hb2⟩ := hb
   have hnn : 0 ≤ (H.event i).terminal.metric.inner x v v := metric_inner_self_nonneg _ x v
   have h1 : 1 - (1 - Real.exp (-ε)) = Real.exp (-ε) := by ring
   rw [h1] at hb1
   change Real.exp (-ε) * (H.event i).terminal.metric.inner x v v ≤
-    ((H.event i).incoming.flow.base.metric t).inner x.1 v v at hb1
-  change ((H.event i).incoming.flow.base.metric t).inner x.1 v v ≤
+    ((H.event i).incoming.flow.metric t).inner x.1 v v at hb1
+  change ((H.event i).incoming.flow.metric t).inner x.1 v v ≤
     (1 + (1 - Real.exp (-ε))) * (H.event i).terminal.metric.inner x v v at hb2
   have h2 : 1 + (1 - Real.exp (-ε)) ≤ Real.exp ε := by
     have e1 := Real.add_one_le_exp ε
@@ -185,7 +185,7 @@ theorem left_event_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 
     {K : Set (H.backwardSurvivorDomain Fs Ls hFL)} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ), ∀ x ∈ K,
       ∀ u : TangentSpace ThreeModel x,
-        ((H.event i).incoming.flow.base.metric t).inner (survPre H Fs Ls hFL i hf hl x)
+        ((H.event i).incoming.flow.metric t).inner (survPre H Fs Ls hFL i hf hl x)
             (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
             (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) ≤
           Real.exp ε * (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
@@ -194,7 +194,7 @@ theorem left_event_close (H : ObservedHistory.{u}) (Fs Ls : Fin (H.eventCount + 
         (H.initialMetric i.succ).inner (survPost H Fs Ls hFL i hf hl x)
             (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u)
             (mfderiv ThreeModel ThreeModel (survPost H Fs Ls hFL i hf hl) x u) ≤
-          Real.exp ε * ((H.event i).incoming.flow.base.metric t).inner
+          Real.exp ε * ((H.event i).incoming.flow.metric t).inner
             (survPre H Fs Ls hFL i hf hl x)
             (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u)
             (mfderiv ThreeModel ThreeModel (survPre H Fs Ls hFL i hf hl) x u) := by

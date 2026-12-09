@@ -27,22 +27,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     {alpha : ℝ} {y : P.M}
-    (nk : StrongNeck P.S (Geometry.Neck.neckModelTolerance alpha) y 0)
+    (nk : StrongNeck P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P.M) (hUc : IsCompact (closure (U : Set P.M)))
     {K : Set P.M} (hK : IsCompact K) (hKU : K ⊆ U)
     (houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ K)
     {R : ℝ} (hR : 0 < R)
-    (hUR : (U : Set P.M) ⊆ riemannianClosedBallOf (P.S.base.metric 0) P.basepoint R) :
+    (hUR : (U : Set P.M) ⊆ riemannianClosedBallOf (P.S.metric 0) P.basepoint R) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
-        IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
+        IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
-          ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
+          ∃ nk' : StrongNeck S D (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
   have : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold Topology.Manifold.ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
@@ -91,7 +91,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hrad : radius ≤ modelRadius delta := by
     have hh := modelRadius_anti W.eps_pos hdradius
     rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hradius.le), inv_inv] at hh
-  have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
+  have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta) :=
     hUR.trans (riemannianClosedBallOf_mono _ _
       ((le_add_of_nonneg_right zero_le_one).trans hrad))
@@ -114,7 +114,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hnorm : metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
       (W.embedding y) = (S.scalar t x)⁻¹ * S.scalar t (W.embedding y) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, metricScalarAt_scaleMetric,
-      SolutionOn.scalar, SolutionFamily.scalar]
+      SolutionFamily.scalar, SolutionFamily.scalar]
   rw [hnorm] at hcomp
   have hconstant := scalarComparisonC_le (n := 3) W.eps_pos.le hd4
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hH.le)
@@ -207,21 +207,21 @@ theorem StrongNeck.exists_windowed_transport_tolerance
     {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
     [PreconnectedSpace P.M]
     {alpha : ℝ} {y : P.M}
-    (nk : StrongNeck P.S (Geometry.Neck.neckModelTolerance alpha) y 0)
+    (nk : StrongNeck P.S ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) y 0)
     (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
         (delta kappa : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
-        IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta₀ →
+        IsSolutionOn S D → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
         ∀ hmodel : W.model = P,
-          ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
+          ∃ nk' : StrongNeck S D (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
   let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional Topology.Manifold.ThreeSpaceModel
   let _ : RegularSpace P.M := inferInstance
-  let _ : PseudoMetricSpace P.M := (P.S.base.metric 0).toPseudoMetricSpace
+  let _ : PseudoMetricSpace P.M := (P.S.metric 0).toPseudoMetricSpace
   have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
     (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
       (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
@@ -239,10 +239,10 @@ theorem StrongNeck.exists_windowed_transport_tolerance
   obtain ⟨R, hR, hVR⟩ := hVc.isBounded.subset_closedBall_lt 0 P.basepoint
   let U : TopologicalSpace.Opens P.M := ⟨V, hVo⟩
   have hUR : (U : Set P.M) ⊆ riemannianClosedBallOf
-      (P.S.base.metric 0) P.basepoint R := by
+      (P.S.metric 0) P.basepoint R := by
     intro z hz
     have hd := hVR (subset_closure hz)
-    change riemannianEDistOf (P.S.base.metric 0) P.basepoint z ≤ ENNReal.ofReal R
+    change riemannianEDistOf (P.S.metric 0) P.basepoint z ≤ ENNReal.ofReal R
     rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist, edist_dist]
     exact ENNReal.ofReal_le_ofReal (by simpa only [Metric.mem_closedBall, dist_comm] using hd)
   exact nk.exists_windowed_transport_tolerance_on_compact ha (by linarith) U hVc hK hKV

@@ -21,10 +21,10 @@ theorem TerminalLimitMetric.eventually_canonical_neck_or_cap
     (L : G.TerminalLimitMetric) (x y : G.terminalRegularOpen)
     (hy : y.val ∈ connectedComponent x.val) {eps C1 C2 : ℝ}
     (hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x) :
-    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow eps C1 C2 x.val t,
-      (∃ neck : LocalNeck G.flow eps x.val t W.domain.carrier,
+    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
+      (∃ neck : LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier,
         W.alternative = CanonicalAlternative.neck neck) ∨
-      ∃ cap : LocalCap G.flow eps x.val t W.domain.carrier,
+      ∃ cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier,
         ∃ depth, W.alternative = CanonicalAlternative.cap cap depth := by
   have hc := ((L.tendsto_metricScalarAt y).const_mul C2).eventually_lt
     (L.tendsto_metricScalarAt x) hscalar
@@ -35,10 +35,10 @@ theorem TerminalLimitMetric.eventually_canonical_neck_or_cap
 theorem TerminalLimitMetric.eventually_canonical_neck_or_cap_of_not_isCompact
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     (hnoncompact : ¬ IsCompact (connectedComponent x)) (eps C1 C2 : ℝ) :
-    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow eps C1 C2 x.val t,
-      (∃ neck : LocalNeck G.flow eps x.val t W.domain.carrier,
+    ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
+      (∃ neck : LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier,
         W.alternative = CanonicalAlternative.neck neck) ∨
-      ∃ cap : LocalCap G.flow eps x.val t W.domain.carrier,
+      ∃ cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier,
         ∃ depth, W.alternative = CanonicalAlternative.cap cap depth := by
   obtain ⟨y, hy, hscalar⟩ :=
     L.exists_scalar_gt_on_connectedComponent_of_not_isCompact x hnoncompact
@@ -61,22 +61,22 @@ theorem TerminalLimitMetric.eventually_canonical_neck_or_cap_of_not_isCompact
 theorem exists_canonical_neck_or_cap_sequence_of_eventually
     {x : P.Carrier} {eps C1 C2 q : ℝ}
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 x t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t, W.capTubeHasNeckChart eps)
     (hhigh : ∀ᶠ t in 𝓝[<] s, q < G.flow.scalar t x)
-    (hbranch : ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow eps C1 C2 x t,
-      (∃ neck : LocalNeck G.flow eps x t W.domain.carrier,
+    (hbranch : ∀ᶠ t in 𝓝[<] s, ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t,
+      (∃ neck : LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x t W.domain.carrier,
         W.alternative = CanonicalAlternative.neck neck) ∨
-      ∃ cap : LocalCap G.flow eps x t W.domain.carrier,
+      ∃ cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x t W.domain.carrier,
         ∃ depth, W.alternative = CanonicalAlternative.cap cap depth) :
     ∃ τ : ℕ → ℝ, StrictMono τ ∧ (∀ n, τ n ∈ Ioo a s) ∧ Tendsto τ atTop (𝓝[<] s) ∧
-      ∃ W : ∀ n, CanonicalWitness G.flow eps C1 C2 x (τ n),
+      ∃ W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x (τ n),
         (∀ n, (W n).capTubeHasNeckChart eps) ∧
-        ((∃ neck : ∀ n, LocalNeck G.flow eps x (τ n) (W n).domain.carrier,
+        ((∃ neck : ∀ n, LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ n) (W n).domain.carrier,
           ∀ n, (W n).alternative = CanonicalAlternative.neck (neck n)) ∨
-         ∃ cap : ∀ n, LocalCap G.flow eps x (τ n) (W n).domain.carrier,
+         ∃ cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ n) (W n).domain.carrier,
            ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
              10000 / Real.sqrt (G.flow.scalar (τ n) x) ≤
-               Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x z,
+               Geometry.Metric.metricDistance (G.flow.metric (τ n)) x z,
              ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   classical
   obtain ⟨d, hd, hlate⟩ := (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp
@@ -85,31 +85,31 @@ theorem exists_canonical_neck_or_cap_sequence_of_eventually
   have hτ : Tendsto τ atTop (𝓝[<] s) :=
     tendsto_nhdsWithin_iff.mpr ⟨hτlim, Eventually.of_forall (fun n => (hτmem n).2)⟩
   have hτdomain (n : ℕ) : τ n ∈ Ioo a s := ⟨hd.1.trans_lt (hτmem n).1, (hτmem n).2⟩
-  let W (n : ℕ) : CanonicalWitness G.flow eps C1 C2 x (τ n) :=
+  let W (n : ℕ) : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x (τ n) :=
     (hcanonical (τ n) (hτdomain n) (hlate (hτmem n)).1).choose
   have hW (n : ℕ) : (W n).capTubeHasNeckChart eps :=
     (hcanonical (τ n) (hτdomain n) (hlate (hτmem n)).1).choose_spec
   have halt (n : ℕ) := (hlate (hτmem n)).2 (W n)
-  let isNeck (n : ℕ) : Prop := ∃ neck : LocalNeck G.flow eps x (τ n) (W n).domain.carrier,
+  let isNeck (n : ℕ) : Prop := ∃ neck : LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ n) (W n).domain.carrier,
     (W n).alternative = CanonicalAlternative.neck neck
   by_cases hfrequent : ∃ᶠ n in atTop, isNeck n
   · obtain ⟨φ, hφ, hφneck⟩ := extraction_of_frequently_atTop hfrequent
-    let neck (n : ℕ) : LocalNeck G.flow eps x (τ (φ n)) (W (φ n)).domain.carrier :=
+    let neck (n : ℕ) : LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ (φ n)) (W (φ n)).domain.carrier :=
       (hφneck n).choose
     have hneck (n : ℕ) : (W (φ n)).alternative = CanonicalAlternative.neck (neck n) :=
       (hφneck n).choose_spec
     exact ⟨fun n => τ (φ n), hτmono.comp hφ, fun n => hτdomain (φ n), hτ.comp hφ.tendsto_atTop,
       fun n => W (φ n), fun n => hW (φ n), Or.inl ⟨neck, hneck⟩⟩
-  · have hcaps : ∀ᶠ n in atTop, ∃ cap : LocalCap G.flow eps x (τ n) (W n).domain.carrier,
+  · have hcaps : ∀ᶠ n in atTop, ∃ cap : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ n) (W n).domain.carrier,
         ∃ depth, (W n).alternative = CanonicalAlternative.cap cap depth := by
       filter_upwards [not_frequently.mp hfrequent] with n hn
       exact (halt n).resolve_left hn
     obtain ⟨φ, hφ, hφcap⟩ := extraction_of_eventually_atTop hcaps
-    let cap (n : ℕ) : LocalCap G.flow eps x (τ (φ n)) (W (φ n)).domain.carrier :=
+    let cap (n : ℕ) : LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x (τ (φ n)) (W (φ n)).domain.carrier :=
       (hφcap n).choose
     let depth (n : ℕ) : ∀ z ∈ (cap n).tube,
         10000 / Real.sqrt (G.flow.scalar (τ (φ n)) x) ≤
-          Geometry.Metric.metricDistance (G.flow.base.metric (τ (φ n))) x z :=
+          Geometry.Metric.metricDistance (G.flow.metric (τ (φ n))) x z :=
       (hφcap n).choose_spec.choose
     have hcap (n : ℕ) :
         (W (φ n)).alternative = CanonicalAlternative.cap (cap n) (depth n) :=
@@ -125,14 +125,14 @@ theorem exists_uniform_canonical_neck_or_cap_sequence
           y.val ∈ connectedComponent x.val →
           C * metricScalarAt L.metric y < metricScalarAt L.metric x →
           ∃ τ : ℕ → ℝ, StrictMono τ ∧ (∀ n, τ n ∈ Ioo a s) ∧ Tendsto τ atTop (𝓝[<] s) ∧
-            ∃ W : ∀ n, CanonicalWitness G.flow eps C C x.val (τ n),
+            ∃ W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C C x.val (τ n),
               (∀ n, (W n).capTubeHasNeckChart eps) ∧
-              ((∃ neck : ∀ n, LocalNeck G.flow eps x.val (τ n) (W n).domain.carrier,
+              ((∃ neck : ∀ n, LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                 ∀ n, (W n).alternative = CanonicalAlternative.neck (neck n)) ∨
-               ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
+               ∃ cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   obtain ⟨C, hC, hmain⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u} heps hsmall
@@ -154,14 +154,14 @@ theorem exists_uniform_canonical_neck_or_cap_sequence_of_not_isCompact
         ∀ (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen), q < metricScalarAt L.metric x →
           ¬ IsCompact (connectedComponent x) →
           ∃ τ : ℕ → ℝ, StrictMono τ ∧ (∀ n, τ n ∈ Ioo a s) ∧ Tendsto τ atTop (𝓝[<] s) ∧
-            ∃ W : ∀ n, CanonicalWitness G.flow eps C C x.val (τ n),
+            ∃ W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C C x.val (τ n),
               (∀ n, (W n).capTubeHasNeckChart eps) ∧
-              ((∃ neck : ∀ n, LocalNeck G.flow eps x.val (τ n) (W n).domain.carrier,
+              ((∃ neck : ∀ n, LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                 ∀ n, (W n).alternative = CanonicalAlternative.neck (neck n)) ∨
-               ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
+               ∃ cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   obtain ⟨C, hC, hmain⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u} heps hsmall
@@ -184,14 +184,14 @@ theorem TerminalLimitMetric.exists_canonical_neck_or_cap_sequence
           y.val ∈ connectedComponent x.val →
           C2 * metricScalarAt L.metric y < metricScalarAt L.metric x →
           ∃ τ : ℕ → ℝ, StrictMono τ ∧ (∀ n, τ n ∈ Ioo a s) ∧ Tendsto τ atTop (𝓝[<] s) ∧
-            ∃ W : ∀ n, CanonicalWitness G.flow eps C1 C2 x.val (τ n),
+            ∃ W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n),
               (∀ n, (W n).capTubeHasNeckChart eps) ∧
-              ((∃ neck : ∀ n, LocalNeck G.flow eps x.val (τ n) (W n).domain.carrier,
+              ((∃ neck : ∀ n, LocalNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                 ∀ n, (W n).alternative = CanonicalAlternative.neck (neck n)) ∨
-               ∃ cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier,
+               ∃ cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier,
                  ∃ depth : ∀ n, ∀ z ∈ (cap n).tube,
                    10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-                     Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val z,
+                     Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val z,
                    ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) := by
   refine ⟨1 / 44, by norm_num, ?_⟩
   intro eps heps hsmall

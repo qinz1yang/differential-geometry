@@ -20,14 +20,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T η Astar eps A : ℝ} (hT : 0 < T) (hη : 0 < η) (hAstar : 1 ≤ Astar)
     (m : ℕ) (cut : ShiFixedCutoff (flowG S) T eps)
     (hreg : Ioc 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric p.1) x₀ p.2 i j)
+          (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Ω Ω' : Set M} (hsupp : cut.support ⊆ Ω)
     (hone : ∀ t ∈ Icc 0 T, ∀ x ∈ Ω', cut.chi t x = 1)
@@ -84,7 +84,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
   have hcont : ContinuousOn (fun p : ℝ × M => F p.1 p.2) (spacetimeSlab (M := M) T) := by
     have hn (j : ℕ) : ContinuousOn (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S j p.1 p.2)
         (Icc 0 T ×ˢ univ) := by
-      have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+      have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
         (uniqueDiffOn_Icc hT) hgram j).continuousOn
       apply hh.congr
       intro p _
@@ -141,12 +141,12 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S →
+      (S : SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Ioc 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       ∀ (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) →
@@ -159,13 +159,13 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
   classical
   let Good := fun (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
       [IsManifold I ∞ X] [T2Space X] (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D) (θ : ℝ)
+      (S : SolutionFamily (I := I) (M := X)) (θ : ℝ)
       (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)) =>
-    IsSolutionOn S ∧ Ioc 0 θ ⊆ D.regular ∧
+    IsSolutionOn S D ∧ Ioc 0 θ ⊆ D.regular ∧
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) ∧
       (∀ k : Fin N, (fc k).support ⊆ Ω k.val) ∧
@@ -174,7 +174,7 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
       (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Ω 0, nablaKRm04NormSqIntrinsic S k 0 x ≤ A k)
   have hb : ∀ m : ℕ, m ≤ N → ∃ B : ℝ, 1 ≤ B ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval) (S : SolutionOn (I := I) (M := X) D)
+      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := X))
         (θ : ℝ) (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
       0 < θ → θ ≤ T → Good X D S θ Ω fc → ∀ k ≤ m, ∀ t ∈ Icc 0 θ, ∀ x ∈ Ω m,
         (t + 1) ^ k * nablaKRm04NormSqIntrinsic S k t x ≤ B ^ 2 := by

@@ -45,7 +45,7 @@ theorem exists_preliminary_klim_compactness
         ∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-              (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
+              (fun t => L.S.metric t) (fun t => (X.term (phi i)).S.metric t)
               (Phi.map i) K (Icc a b) order ε) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨L, phi, hphi, Phi, hL, hbaseL, hconv⟩ :=
@@ -105,9 +105,9 @@ theorem exists_fixed_kappa_compactness_of_rankOne
         (∀ a b : ℝ, a ≤ b → b ≤ 0 → ∀ K : Set L.M, IsCompact K →
           ∀ order : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
             Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-              (fun t => L.S.base.metric t) (fun t => (X.term (phi i)).S.base.metric t)
+              (fun t => L.S.metric t) (fun t => (X.term (phi i)).S.metric t)
               (Phi.map i) K (Icc a b) order ε)) ∧
-        ((∀ _P : TerminalSurfaceProduct (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0),
+        ((∀ _P : TerminalSurfaceProduct (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0),
             BddAbove (Set.range (L.S.scalar 0))) →
           IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) κ L) := by
   obtain ⟨L, phi, hphi, Phi, hL, hbaseL, hcanonical, hmixed⟩ :=

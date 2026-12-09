@@ -24,10 +24,10 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
       (G : (K.stage (K.toHistory.activeStage t)).IncomingSlab
         (K.time (K.toHistory.activeStage t)) s),
       (t : ℝ) < s ∧ s ≤ K.horizon ∧
-      G.flow.base.metric (K.time (K.toHistory.activeStage t)) =
+      G.flow.metric (K.time (K.toHistory.activeStage t)) =
         K.initialMetric (K.toHistory.activeStage t) ∧
       (∀ v : ℝ,
-        G.flow.base.metric v = K.toHistory.stageMetric (K.toHistory.activeStage t) v) ∧
+        G.flow.metric v = K.toHistory.stageMetric (K.toHistory.activeStage t) v) ∧
       G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s ∧
       G.CanonicalBefore ε C1 C2 qcan τmin s ∧

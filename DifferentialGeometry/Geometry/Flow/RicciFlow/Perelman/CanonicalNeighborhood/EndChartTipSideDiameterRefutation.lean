@@ -30,21 +30,20 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_tipSide_pa
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     (c : ℝ) (hc : 1 / 40 < c) (hc1 : c < 1) :
-    ∀ᶠ i in Filter.atTop, ∀ (_ : ray.point (d i) ∈ H.subend (tailIndex g H))
-      (E : EndChart g H (ray.point (d i))),
+    ∀ᶠ i in Filter.atTop, ∀ (E : EndChart g H (ray.point (d i))),
       E.cross.tube.height (ray.point ((1 - c) * d i)) ≤ 1 / 2 ∧
         E.cross.tube.height (ray.point (d i)) = 1 / 2 ∧
         c * d i ≤ dist (ray.point ((1 - c) * d i)) (ray.point (d i)) := by
   filter_upwards [endChart_height_lt_half_of_dist_lt H ray d hd hzero hlarge
     (1 / 40) (by norm_num) (by norm_num)] with i htip
-  intro hx E
+  intro E
   have hdpos : 0 < d i := (hd i).1
   have hmem : (1 - c) * d i ∈ Set.Ioc 0 ray.length := by
     have hcpos : 0 < 1 - c := by linarith
     have hle : (1 - c) * d i ≤ d i := by nlinarith only [hc, hdpos]
     exact ⟨mul_pos hcpos hdpos, le_trans hle (hd i).2⟩
   have hheight_x : E.cross.tube.height (ray.point ((1 - c) * d i)) < 1 / 2 := by
-    refine htip hx E (ray.point ((1 - c) * d i)) ?_
+    refine htip E (ray.point ((1 - c) * d i)) ?_
     rw [ray.radial ((1 - c) * d i) hmem]
     nlinarith only [hc, hdpos]
   have hheight_y : E.cross.tube.height (ray.point (d i)) = 1 / 2 := by

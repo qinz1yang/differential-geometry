@@ -189,7 +189,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   have hyG : y ∈ G.terminalRegularRegion := hall y
   let x' : G.terminalRegularOpen := ⟨y, hyG⟩
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
-    change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
+    change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
     rw [sliceSlab_metric_time F s]
     rfl
   let z : standardCapWindow (32 * (Dc + 1) + 1) := ⟨x.val, by
@@ -232,7 +232,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
     nlinarith only [this, hθ2']
   have hlow0 := cap_scalar_lower c hc hlap B₂ _ q hT0 hq S hS z
     (by
-      change 1 / 2 ≤ metricScalarAt (S.base.metric 0) z
+      change 1 / 2 ≤ metricScalarAt (S.metric 0) z
       rw [hS0]
       exact hinit w _ hDD (min_le_right _ _) (by decide) z hzD)
     (fun t ht => h10 2 le_rfl t ht z hzr) L.metric _ hΞloc.1 hΞloc.2

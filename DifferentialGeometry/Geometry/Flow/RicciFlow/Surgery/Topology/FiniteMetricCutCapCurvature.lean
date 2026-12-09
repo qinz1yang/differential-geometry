@@ -266,12 +266,12 @@ variable {t₀ t₁ : ℝ}
   (G : (OrientedThreeStage.ofSmoothOrientation M o).IncomingSlab t₀ t₁)
 
 local notation "U₀" => DifferentialGeometry.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel)
-  (SolutionFamily.metric (SolutionOn.base (OrientedThreeStage.IncomingSlab.flow G))) t₀ t₁
+  (SolutionFamily.metric ((OrientedThreeStage.IncomingSlab.flow G))) t₀ t₁
 local notation "Uc" => (TopologicalSpace.Opens.mk
   (fun x : M => OrientedThreeStage.IncomingSlab.terminalRegularRegion G x)
   (OrientedThreeStage.IncomingSlab.terminalRegularRegion_isOpen G) : TopologicalSpace.Opens M)
 variable (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-  (DifferentialGeometry.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel) G.flow.base.metric t₀ t₁))
+  (DifferentialGeometry.RicciFlow.terminalRegularRegion (M := M) (I := ThreeModel) G.flow.metric t₀ t₁))
 
 include hs in
 omit [Nonempty M] in

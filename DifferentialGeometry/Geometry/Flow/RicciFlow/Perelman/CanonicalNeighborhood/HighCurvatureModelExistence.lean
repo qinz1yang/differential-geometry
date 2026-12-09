@@ -30,8 +30,8 @@ def HighCurvatureModelExistence : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ kappa : ℝ, 0 < kappa ∧ ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ico 0 T →
       Q0 ≤ S.scalar t x →
         ∃ P : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval,
@@ -42,27 +42,27 @@ def HighCurvatureModelWitnessExistence : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (o : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M),
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ eps : ℝ, 0 < eps → eps < 1 →
       ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ Set.Ico 0 T → Q0 ≤ S.scalar t x →
-        OrientedWitness S o eps kappa x t
+        OrientedWitness S (RealTimeInterval.closedOpen 0 T hT) o eps kappa x t
 
 def WindowedWitnessJetTransfer (a b : ℕ) (eta : ℝ) : Prop :=
   ∀ (kappa : ℝ) (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (_ : IsSolutionOn S) (_ : TangentOrientationSection M),
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (_ : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (_ : TangentOrientationSection M),
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ (eps : ℝ) (x : M) (t : ℝ)
-      (W : WindowedModelWitness eps kappa S x t),
+      (W : WindowedModelWitness eps kappa S (RealTimeInterval.closedOpen 0 T hT) x t),
       t ∈ Set.Ioo 0 T → Q0 ≤ S.scalar t x →
-        ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+        ∀ y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
             (eta / Real.sqrt (S.scalar t x)),
           0 < S.scalar t y ∧
-            mixedCurvatureNorm S a b t y ≤
+            mixedCurvatureNorm S (RealTimeInterval.closedOpen 0 T hT) a b t y ≤
               Real.rpow (S.scalar t y) (1 + (a : ℝ) / 2 + b) *
-                mixedCurvatureNorm W.model.S a b 0 W.model.basepoint
+                mixedCurvatureNorm W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) a b 0 W.model.basepoint
 
 theorem modelCurvatureBoundNearBase_of_kappa_le {kappa kappa' : ℝ} (hkappa : 0 < kappa)
     (hle : kappa ≤ kappa') (h : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :
@@ -121,41 +121,41 @@ theorem windowedWitnessJetTransfer_of_eta_le {a b : ℕ} {eta eta' : ℝ} (hle :
   refine ⟨Q0, hQ0, fun eps x t W ht hQ => ?_⟩
   intro y hy
   exact hmain eps x t W ht hQ y
-    (DifferentialGeometry.riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+    (DifferentialGeometry.riemannianBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
       (div_le_div_of_nonneg_right hle (Real.sqrt_nonneg _)) hy)
 
 theorem highCurvatureModelWitnessExistence_of_scalar_nonpositive
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
       (x : M) (t : ℝ), S.scalar t x ≤ 0) :
     HighCurvatureModelWitnessExistence.{u} := by
   intro M _ _ _ _ _ _ _ T hT S hS o
   refine ⟨1, one_pos, fun eps _ _ => ⟨1, one_pos, fun x t _ hx => ?_⟩⟩
-  exact absurd (h M T hT S x t) (by linarith)
+  exact absurd (h M S x t) (by linarith)
 
 theorem windowedWitnessJetTransfer_of_scalar_nonpositive (a b : ℕ) (eta : ℝ)
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+      [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
       (x : M) (t : ℝ), S.scalar t x ≤ 0) :
     WindowedWitnessJetTransfer.{u} a b eta := by
   intro kappa M _ _ _ _ _ _ _ T hT S hS o
   refine ⟨1, one_pos, fun eps x t W _ hx => ?_⟩
-  exact absurd (h M T hT S x t) (by linarith)
+  exact absurd (h M S x t) (by linarith)
 
 section SourceCurvatureTransfer
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 private theorem mixedCurvatureNorm_zero_zero_eq (t : ℝ) (y : M) :
-    mixedCurvatureNorm S 0 0 t y = Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) y)) := rfl
+    mixedCurvatureNorm S D 0 0 t y = Real.sqrt (normSq0S (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) y)) := rfl
 
 omit [SigmaCompactSpace M] in
 private theorem _root_.DifferentialGeometry.Geometry.Curvature.iterCov_metricRm04_zero (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (x : M) :
@@ -177,39 +177,39 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.curvatureNormScal
 
 omit [SigmaCompactSpace M] in
 theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta : ℝ} {x : M}
-    {t : ℝ} (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4)
+    {t : ℝ} (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4)
     (hK : 0 ≤ K)
     (hmodel : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y ∈
-      DifferentialGeometry.riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+      DifferentialGeometry.riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
         W.model.basepoint 2, W.model.rmNormSq s y ≤ K ^ 2)
     (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
-    mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
+    mixedCurvatureNorm S D 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
   have hR : 0 < S.scalar t x := W.scalar_pos
   have hsqrt : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.2 hR
   have hsq : (Real.sqrt (S.scalar t x)) ^ 2 = S.scalar t x := Real.sq_sqrt hR.le
   obtain ⟨-, hbound⟩ :=
     W.unitBall_compact_curvature_bound heps4 hK hmodel (a := 0) (by norm_num)
   have hres : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
-      scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.base.metric t) := by
+      scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero]
   have hmetric : rescaledMetric S t (S.scalar t x) W.scalar_pos 0 =
       scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (Real.sqrt (S.scalar t x) ^ 2) (pow_pos hsqrt 2)
-        (S.base.metric t) := by
+        (S.metric t) := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, hsq]
   have hmemBase : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.base.metric t)) x 1 := by
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos (S.metric t)) x 1 := by
     have hone : Real.sqrt (S.scalar t x) * (1 / Real.sqrt (S.scalar t x)) = 1 := by
       rw [mul_one_div, div_self (ne_of_gt hsqrt)]
     rw [← hone,
       DifferentialGeometry.riemannianClosedBallOf_scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x)
-        W.scalar_pos (S.base.metric t) x (1 / Real.sqrt (S.scalar t x))]
-    refine (DifferentialGeometry.riemannianClosedBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+        W.scalar_pos (S.metric t) x (1 / Real.sqrt (S.scalar t x))]
+    refine (DifferentialGeometry.riemannianClosedBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
       (div_le_div_of_nonneg_right heta hsqrt.le)) ?_
-    change DifferentialGeometry.riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x y <
+    change DifferentialGeometry.riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x y <
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x)) at hy
-    change DifferentialGeometry.riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x y ≤
+    change DifferentialGeometry.riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x y ≤
       ENNReal.ofReal (eta / Real.sqrt (S.scalar t x))
     exact hy.le
   have hmem : y ∈ DifferentialGeometry.riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
@@ -218,10 +218,10 @@ theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta
     exact hmemBase
   have hcurv := hbound 0 (by norm_num) y hmem
   rw [hmetric] at hcurv
-  have hstep : (Real.sqrt (S.scalar t x) ^ 2)⁻¹ * mixedCurvatureNorm S 0 0 t y ≤
+  have hstep : (Real.sqrt (S.scalar t x) ^ 2)⁻¹ * mixedCurvatureNorm S D 0 0 t y ≤
       sourceCurvatureBound 3 K := by
     have hs := Real.sqrt_le_sqrt hcurv
-    rw [curvatureNormScale (S.base.metric t) (Real.sqrt (S.scalar t x)) hsqrt y,
+    rw [curvatureNormScale (S.metric t) (Real.sqrt (S.scalar t x)) hsqrt y,
       ← mixedCurvatureNorm_zero_zero_eq (S := S) t y] at hs
     exact hs.trans_eq (Real.sqrt_sq (sourceCurvatureBound_pos 3 hK).le)
   have hpos2 : 0 < (Real.sqrt (S.scalar t x)) ^ 2 := pow_pos hsqrt 2
@@ -232,27 +232,27 @@ theorem mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness {eps kappa K eta
 omit [SigmaCompactSpace M] in
 theorem exists_sourceCurvatureBound_of_modelCurvatureBound {eps kappa eta : ℝ} {x : M} {t : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa)
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
     ∃ K : ℝ, 0 ≤ K ∧
-      mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
+      mixedCurvatureNorm S D 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x := by
   obtain ⟨K, hK, hmodel⟩ := hmod
   refine ⟨K, hK, ?_⟩
   refine mixedCurvatureNorm_zero_zero_le_of_windowedModelWitness W heps4 hK ?_ heta hy
   intro s hs y hy
   exact hmodel W.model W.model_ancient W.model_scalar_base s hs y
-    (DifferentialGeometry.riemannianClosedBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0)
+    (DifferentialGeometry.riemannianClosedBallOf_mono (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0)
       W.model.basepoint (by norm_num : (2 : ℝ) ≤ 3) hy)
 
 omit [SigmaCompactSpace M] in
 theorem exists_sourceCurvatureBound_of_harnackCollapseBound {eps kappa eta : ℝ} {x : M} {t : ℝ}
     (hcollapse : KLimHarnackCollapseBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) kappa)
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
-    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (heta : eta ≤ 1)
+    {y : M} (hy : y ∈ DifferentialGeometry.riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x
       (eta / Real.sqrt (S.scalar t x))) :
     ∃ K : ℝ, 0 ≤ K ∧
-      mixedCurvatureNorm S 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x :=
+      mixedCurvatureNorm S D 0 0 t y ≤ sourceCurvatureBound 3 K * S.scalar t x :=
   exists_sourceCurvatureBound_of_modelCurvatureBound
     (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace])
       hcollapse) W heps4 heta hy

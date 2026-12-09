@@ -58,7 +58,7 @@ theorem ricci_lower_of_buffer
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
@@ -191,7 +191,7 @@ theorem ricci_lower_of_buffer
     rw [h1, Real.sqrt_sq (div_nonneg (mul_pos hAp hQp).le (sq_nonneg α))] at h2
     exact h2
   have hR := fun v => Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := ThreeModel)
-    (S.base.metric (s n)) hroot v
+    (S.metric (s n)) hroot v
   rw [hSs] at hR
   have key := ricci_lower_of_localPull_O23 (L n).metric _ _ p _ hR
   have key' := hfp ▸ key
@@ -213,7 +213,7 @@ theorem hvol_of_buffer_centre
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)
@@ -277,7 +277,7 @@ theorem exists_normalized_terminal_pointed_convergence_kcan
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
-    (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hinit : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hscale : ∀ n, Q n = metricScalarAt (L n).metric (x n))

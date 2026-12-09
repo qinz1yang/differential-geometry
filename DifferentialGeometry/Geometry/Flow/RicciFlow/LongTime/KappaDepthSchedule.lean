@@ -88,8 +88,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) ∧
         (∀ s ∈ Icc (-τ k) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -166,10 +165,9 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS
                 F.map j z) ∧
               ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric ThreeModel (V k),
                 (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-                (∀ k, IsSolutionOn ({ base.metric := Gloc k } :
-                  SolutionOn (I := ThreeModel) (M := V k)
-                    (RealTimeInterval.closed (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0
-                      (neg_nonpos.mpr (mul_pos (by positivity) (hτ k)).le)))) ∧
+                (∀ k, IsSolutionOn ({ metric := Gloc k } :
+                  SolutionFamily (I := ThreeModel) (M := V k)) (RealTimeInterval.closed (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0
+                      (neg_nonpos.mpr (mul_pos (by positivity) (hτ k)).le))) ∧
                 (∀ k l, ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
                   s ∈ Icc (-(((l + 1 : ℕ) : ℝ) / ((l + 2 : ℕ) : ℝ) * τ l)) 0 →
                   (Gloc k s).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
@@ -377,10 +375,9 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
     refine ⟨hi', fun s hs => ?_⟩
     rw [hGlres k s hs]
     exact hb s hs
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
-          (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
+          (neg_nonpos.mpr (hτs0 k).le)) := fun k => (hblock k).mono fun _ hn => hn.2.1
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | (ts (σ m) : ℝ) ≤ (ts (σ m) : ℝ) + s / R (σ m)} ∪
       {s | ∃ i, (ts (σ m) : ℝ) + s / R (σ m) = (Hs (σ m)).time i})

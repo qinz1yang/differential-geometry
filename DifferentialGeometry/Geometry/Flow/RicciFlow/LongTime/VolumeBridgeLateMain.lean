@@ -43,7 +43,7 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem flowVolume_le_of_anti {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) {c a t T : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) {c a t T : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (hat : a ≤ t) (htT : t ≤ T)
     (hanti : AntitoneOn (fun t => flowVolume S t * (t + c) ^ (-(3 / 2 : ℝ))) D.carrier)
     (haD : a ∈ D.carrier) (htD : t ∈ D.carrier) :
@@ -59,9 +59,9 @@ theorem flowVolume_le_of_anti {P : OrientedThreeStage.{u}} {D : RealTimeInterval
 theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)
     (hRev : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), ∀ x,
-      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hRfin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, ∀ x,
-      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.finalSlab hlt).flow.base.metric t) x)
+      -(3 / (2 * (t + c))) ≤ metricScalarAt ((H.finalSlab hlt).flow.metric t) x)
     (t : ℝ) (j : Fin (H.eventCount + 1)) (hj : H.time j ≤ t) (hth : t ≤ H.horizon)
     (hnext : ∀ i : Fin H.eventCount, j = i.castSucc → t < H.time i.succ) :
     (riemannianVolumeMeasure ThreeModel (H.stage j).Carrier (H.stageMetric j t) univ).toReal ≤
@@ -96,8 +96,8 @@ theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
       (show H.time (Fin.last H.eventCount) ∈ Icc _ _ from ⟨le_rfl, hlt.le⟩)
       (show t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon from ⟨hj, hth⟩)
     have hi := H.final_initial hlt
-    change (riemannianVolumeMeasure ThreeModel _ ((H.finalSlab hlt).flow.base.metric t) univ).toReal ≤ _ at h
-    change _ ≤ (riemannianVolumeMeasure ThreeModel _ ((H.finalSlab hlt).flow.base.metric (H.time (Fin.last H.eventCount))) univ).toReal * _ at h
+    change (riemannianVolumeMeasure ThreeModel _ ((H.finalSlab hlt).flow.metric t) univ).toReal ≤ _ at h
+    change _ ≤ (riemannianVolumeMeasure ThreeModel _ ((H.finalSlab hlt).flow.metric (H.time (Fin.last H.eventCount))) univ).toReal * _ at h
     rw [hi] at h
     exact h.trans (mul_le_mul_of_nonneg_right (hsum _) hK)
   · intro i hj hnext
@@ -114,8 +114,8 @@ theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
       (show H.time i.castSucc ∈ Ico _ _ from ⟨le_rfl, (H.event i).incoming.lt⟩)
       (show t ∈ Ico (H.time i.castSucc) (H.time i.succ) from ⟨hj, hti⟩)
     have hi := H.event_initial i
-    change (riemannianVolumeMeasure ThreeModel _ ((H.event i).incoming.flow.base.metric t) univ).toReal ≤ _ at h
-    change _ ≤ (riemannianVolumeMeasure ThreeModel _ ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) univ).toReal * _ at h
+    change (riemannianVolumeMeasure ThreeModel _ ((H.event i).incoming.flow.metric t) univ).toReal ≤ _ at h
+    change _ ≤ (riemannianVolumeMeasure ThreeModel _ ((H.event i).incoming.flow.metric (H.time i.castSucc)) univ).toReal * _ at h
     rw [hi] at h
     exact h.trans (mul_le_mul_of_nonneg_right (hsum _) hK)
 
@@ -283,11 +283,11 @@ theorem normalized_volume_bounded_of_lateEventBound {F : DifferentialGeometry.Ri
       (fun k hk => s.history.le_activeStage _ k hk)
       (fun i hi => hTn (cast i) (le_of_lt (hB1T.trans hi)))
     have h1 := slice_vol_eq F.observation B1 s.time hB1pos.le ht.le hBs.le
-    have hmet : s.metric = (s.history.finalSlab hlt).flow.base.metric s.time :=
+    have hmet : s.metric = (s.history.finalSlab hlt).flow.metric s.time :=
       ObservedHistory.stageMetric_last_of_lt (H := s.history) (h := hlt) s.time
     have hvolS : (sliceTotalVolume s).toReal =
         (riemannianVolumeMeasure ThreeModel (s.history.stage (Fin.last s.history.eventCount)).Carrier
-          ((s.history.finalSlab hlt).flow.base.metric s.history.horizon) univ).toReal := by
+          ((s.history.finalSlab hlt).flow.metric s.history.horizon) univ).toReal := by
       unfold sliceTotalVolume
       rw [hmet]
       rfl

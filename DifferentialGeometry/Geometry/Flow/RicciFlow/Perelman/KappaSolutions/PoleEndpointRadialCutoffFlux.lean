@@ -65,8 +65,8 @@ theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) z (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t z) hz⟩
+      (((U).term 0).S.metric t) z (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t z) hz⟩
   have hs0 : 0 < s := zero_lt_one.trans_le hs
   have ht : 1 - s ≤ 0 := sub_nonpos.mpr hs
   let Q : PointedRiemannianManifold.{u, uE, uH} (I := I) :=
@@ -100,18 +100,18 @@ theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
       (continuous_redLength_of_ancient ((U).term i) (hancient i) p hs0)
       (fun z => exists_lRegularized_minimizer_of_ancient ((U).term i) (hancient i) p z hs0)
     have hdist := hk.2 x hxBall y hyBall
-    change riemannianEDistOf (((Y).term i).S.base.metric (1 - s))
+    change riemannianEDistOf (((Y).term i).S.metric (1 - s))
       (Phi.map (co.φ (rho k)) x) (Phi.map (co.φ (rho k)) y) ≤
         ENNReal.ofReal L * riemannianEDistOf Q.metric x y at hdist
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift,
       show (1 - s) - 1 = -s by ring] at hdist
     have hsourceFinite := DifferentialGeometry.riemannianEDistOf_ne_top
-      (((U).term i).S.base.metric (-s))
+      (((U).term i).S.metric (-s))
       (Phi.map (co.φ (rho k)) x) (Phi.map (co.φ (rho k)) y)
     have hreal := (ENNReal.toReal_le_toReal hsourceFinite (by finiteness)).2 hdist
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (zero_lt_one.trans hL).le] at hreal
     calc
-      _ ≤ A * (riemannianEDistOf (((U).term i).S.base.metric (-s))
+      _ ≤ A * (riemannianEDistOf (((U).term i).S.metric (-s))
           (Phi.map (co.φ (rho k)) x) (Phi.map (co.φ (rho k)) y)).toReal := by
         exact (sub_le_iff_le_add').2 hlip
       _ ≤ A * (L * d) := mul_le_mul_of_nonneg_left hreal hA

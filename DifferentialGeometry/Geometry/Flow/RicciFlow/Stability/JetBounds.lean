@@ -22,16 +22,15 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def localStabilityPointwiseVanishing
-    (L : ℕ → ℝ) (v : ℕ → ℝ) (hv : ∀ i, 0 < v i)
+    (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-      (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) : Prop :=
+    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m → ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ i : ℕ, N ≤ i → ∀ r : ℝ, ∀ hr : r ≤ L i,
       ∀ u ∈ Set.Icc (0 : ℝ) (v i), ∀ a : ℕ, a ≤ m →
         ∀ x : ↥(ModelBall r), (x : (EuclideanSpace ℝ (Fin 3))) ∈ A →
           metricDerivNorm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
-            (((ℓ i).base.metric u).restrictOpenOfSubset (modelBall_mono hr))
+            (((ℓ i).metric u).restrictOpenOfSubset (modelBall_mono hr))
             ((γ.restrictOpen (ModelBall r))) ((γ.restrictOpen (ModelBall r))) x ≤ ε
 
 def IsLocalStabilityPointwiseVanishingInput : Prop :=
@@ -39,15 +38,14 @@ def IsLocalStabilityPointwiseVanishingInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-        (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))),
-      (∀ i, IsSolutionOn (ℓ i)) →
+      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
-        curvatureNormSq ((ℓ i).base.metric (v i)) x
+        curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-            ((ℓ i).base.metric (v i)) x) ≤ K ^ 2) →
-      localStabilityInitialJetHypothesis L v hv γ ℓ →
-      localStabilityPointwiseVanishing L v hv γ ℓ
+            ((ℓ i).metric (v i)) x) ≤ K ^ 2) →
+      localStabilityInitialJetHypothesis L γ ℓ →
+      localStabilityPointwiseVanishing L v γ ℓ
 
 theorem isLocalStabilityInput_of_pointwiseVanishingInput
     (h : IsLocalStabilityPointwiseVanishingInput) : isLocalStabilityInput :=
@@ -82,14 +80,13 @@ theorem metricDerivNorm_restrictOpenOfSubset_le_of_supOn_le
     hx, rfl⟩).trans hsup
 
 def localStabilityReferenceJetBounded
-    (L : ℕ → ℝ) (v : ℕ → ℝ) (hv : ∀ i, 0 < v i)
+    (L : ℕ → ℝ) (v : ℕ → ℝ)
     (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-    (ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-      (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) : Prop :=
+    (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))) : Prop :=
   ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, ∀ i : ℕ, ∀ u ∈ Set.Icc (0 : ℝ) (v i),
     BddAbove {s : ℝ | ∃ a : ℕ, a ≤ m ∧ ∃ x : ↥(ModelBall (L i)),
       (x : (EuclideanSpace ℝ (Fin 3))) ∈ A ∧
-        metricDerivNorm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) a ((ℓ i).base.metric u)
+        metricDerivNorm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) a ((ℓ i).metric u)
           (γ.restrictOpen (ModelBall (L i))) (γ.restrictOpen (ModelBall (L i))) x = s}
 
 def IsLocalStabilityReferenceJetBoundedInput : Prop :=
@@ -97,30 +94,28 @@ def IsLocalStabilityReferenceJetBoundedInput : Prop :=
     ∀ (L : ℕ → ℝ) (_hLpos : ∀ i, 0 < L i) (_hLtop : Tendsto L atTop atTop)
       (v : ℕ → ℝ) (hv : ∀ i, 0 < v i) (_hvθ : ∀ i, v i ≤ θ)
       (γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)))
-      (ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-        (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))),
-      (∀ i, IsSolutionOn (ℓ i)) →
+      (ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))),
+      (∀ i, IsSolutionOn (ℓ i) (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
-        curvatureNormSq ((ℓ i).base.metric (v i)) x
+        curvatureNormSq ((ℓ i).metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-            ((ℓ i).base.metric (v i)) x) ≤ K ^ 2) →
-      localStabilityInitialJetHypothesis L v hv γ ℓ →
-      localStabilityReferenceJetBounded L v hv γ ℓ
+            ((ℓ i).metric (v i)) x) ≤ K ^ 2) →
+      localStabilityInitialJetHypothesis L γ ℓ →
+      localStabilityReferenceJetBounded L v γ ℓ
 
 theorem localStabilityPointwiseVanishing_of_vanishing_of_referenceJetBounded
-    {L : ℕ → ℝ} {v : ℕ → ℝ} {hv : ∀ i, 0 < v i}
+    {L : ℕ → ℝ} {v : ℕ → ℝ}
     {γ : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3))}
-    {ℓ : (i : ℕ) → SolutionOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
-      (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))}
-    (hb : localStabilitySlabDerivativeBound L v hv γ ℓ)
-    (hbdd : localStabilityReferenceJetBounded L v hv γ ℓ)
-    (h : localStabilityConclusion L v hv γ ℓ) :
-    localStabilityPointwiseVanishing L v hv γ ℓ := by
+    {ℓ : (i : ℕ) → SolutionFamily (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))}
+    (hb : localStabilitySlabDerivativeBound L v γ ℓ)
+    (hbdd : localStabilityReferenceJetBounded L v γ ℓ)
+    (h : localStabilityConclusion L v γ ℓ) :
+    localStabilityPointwiseVanishing L v γ ℓ := by
   intro A hA m hm ε hε
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     ((h A hA m hm).eventually (Iio_mem_nhds (half_pos hε)))
   refine ⟨N, fun i hi r hr u hu a ha x hx => ?_⟩
-  have hsup : metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).base.metric u)
+  have hsup : metricDerivNormSupOn (Subtype.val ⁻¹' A) m ((ℓ i).metric u)
       (γ.restrictOpen (ModelBall (L i))) (γ.restrictOpen (ModelBall (L i))) ≤ ε :=
     (le_csSup (bddAbove_localStabilityIccValues hb A hA m hm i)
       ⟨u, hu, rfl⟩).trans ((le_of_lt (hN i hi)).trans (le_of_lt (half_lt_self hε)))

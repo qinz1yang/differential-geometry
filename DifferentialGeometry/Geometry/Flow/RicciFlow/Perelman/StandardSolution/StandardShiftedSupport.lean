@@ -61,7 +61,7 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
       S.lifetime S.lifetime_pos (s + a)).mpr
         ⟨add_pos_of_pos_of_nonneg hs.1 ha,
           (ENNReal.ofReal_le_ofReal (hupper s hs.2)).trans_lt hTl⟩
-  have hQ : IsSolutionOn Q := isSolutionOn_timeShift S.isSolutionOn a
+  have hQ : IsSolutionOn Q _ := isSolutionOn_timeShift S.isSolutionOn a
   have hQs := smoothOfSolution Q hQ
   have hdim (y : StandardShiftedSupport.E3) :
       Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 :=
@@ -70,16 +70,16 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
   let vec (y : StandardShiftedSupport.E3) (v w : TangentSpace (𝓡 3) y) :=
     vec2 (I := 𝓡 3) v w
   have hsec (s : ℝ) (y : StandardShiftedSupport.E3) :
-      upperRicciTensorAt (Q.base.metric s) y =
+      upperRicciTensorAt (Q.metric s) y =
         sec s y := by
     rw [ricci_upper_bound_sec_at_point]
     change
-      (metricScalarAt (Q.base.metric s) y / 2) •
-          metricTensorField (Q.base.metric s) y -
-        metricRicciAt (Q.base.metric s) y =
-      ((1 / 2 : ℝ) * metricScalarAt (Q.base.metric s) y) •
-          metricTensorField (Q.base.metric s) y -
-        metricRicci (Q.base.metric s) y
+      (metricScalarAt (Q.metric s) y / 2) •
+          metricTensorField (Q.metric s) y -
+        metricRicciAt (Q.metric s) y =
+      ((1 / 2 : ℝ) * metricScalarAt (Q.metric s) y) •
+          metricTensorField (Q.metric s) y -
+        metricRicci (Q.metric s) y
     rw [metricRicci_apply, div_eq_mul_inv, mul_comm]
     ring_nf
   change ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : StandardShiftedSupport.E3,
@@ -88,31 +88,31 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
   have htOriginal : t + a ∈ S.domain := hcarrier t ht
   obtain ⟨basis, r1, r2, r3, horth, h21, h32, hdiag,
     hmin, _hunit, _hRayleigh, hleft, hright⟩ :=
-      exists_ordered_ricci_frame_leastUpperRicciAt (Q.base.metric t) x
+      exists_ordered_ricci_frame_leastUpperRicciAt (Q.metric t) x
   let ell : ℝ := (1 / 2 : ℝ) * Q.scalar t x - r1
   have hell : u t x = ell := by
-    change leastUpperRicciAt (Q.base.metric t) x = ell
+    change leastUpperRicciAt (Q.metric t) x = ell
     rw [hmin]
-    change metricScalarAt (Q.base.metric t) x / 2 - r1 =
-      (1 / 2 : ℝ) * metricScalarAt (Q.base.metric t) x - r1
+    change metricScalarAt (Q.metric t) x / 2 - r1 =
+      (1 / 2 : ℝ) * metricScalarAt (Q.metric t) x - r1
     rw [div_eq_mul_inv, mul_comm]
     ring
   have hleft' : ∀ z : TangentSpace (𝓡 3) x,
       sec t x (vec x (basis 0) z) =
         ((1 / 2 : ℝ) * Q.scalar t x - r1) *
-          (Q.base.metric t).inner x (basis 0) z := by
+          (Q.metric t).inner x (basis 0) z := by
     intro z
     change sec t x (vec x (basis 0) z) =
-        ell * (Q.base.metric t).inner x (basis 0) z
+        ell * (Q.metric t).inner x (basis 0) z
     rw [← hsec t x, ← hell]
     exact hleft z
   have hright' : ∀ z : TangentSpace (𝓡 3) x,
       sec t x (vec x z (basis 0)) =
         ((1 / 2 : ℝ) * Q.scalar t x - r1) *
-          (Q.base.metric t).inner x z (basis 0) := by
+          (Q.metric t).inner x z (basis 0) := by
     intro z
     change sec t x (vec x z (basis 0)) =
-        ell * (Q.base.metric t).inner x z (basis 0)
+        ell * (Q.metric t).inner x z (basis 0)
     rw [← hsec t x, ← hell]
     exact hright z
   have hdiagQ : ∀ i j : Fin 3,
@@ -127,7 +127,7 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
       funext i j
       exact hdiagQ i j
     rw [hcomponents] at hh
-    rw [Q.scalar_eq_metricTrace]
+    rw [Q.scalar_apply]
     exact hh.trans (by simp [ricciScal3, ricciDiag3, Fin.sum_univ_three])
   have hRlower : 1 ≤ Q.scalar t x :=
     S.one_le_scalar (t + a) htOriginal x
@@ -146,8 +146,8 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
       horth h21 h32 hdiagQ hleft' hright'
   let ψ : ℝ → StandardShiftedSupport.E3 → ℝ := fun s y => ell +
     (sec s y (vec y (V y) (V y)) -
-      ell * (Q.base.metric s).inner y (V y) (V y)) /
-        (Q.base.metric s).inner y (V y) (V y)
+      ell * (Q.metric s).inner y (V y) (V y)) /
+        (Q.metric s).inner y (V y) (V y)
   have hvalue : ψ t x = ell := hψvalue
   have hVcont : Continuous (fun y : StandardShiftedSupport.E3 => (V y : StandardShiftedSupport.E3)) :=
     (contMDiff_vectorSpace_iff_contDiff.mp V.contMDiff).continuous
@@ -162,16 +162,16 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
       continuous_snd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     filter_upwards
       [hsnd.eventually (hVcont.continuousAt.eventually_ne hVne)] with p hpV
-    change leastUpperRicciAt (Q.base.metric p.1) p.2 ≤
+    change leastUpperRicciAt (Q.metric p.1) p.2 ≤
       ell +
         (sec p.1 p.2 (vec p.2 (V p.2) (V p.2)) -
-          ell * (Q.base.metric p.1).inner p.2 (V p.2) (V p.2)) /
-            (Q.base.metric p.1).inner p.2 (V p.2) (V p.2)
+          ell * (Q.metric p.1).inner p.2 (V p.2) (V p.2)) /
+            (Q.metric p.1).inner p.2 (V p.2) (V p.2)
     rw [← hsec p.1 p.2,
       shifted_upperRicciRayleighAt_eq
-        (Q.base.metric p.1) p.2 (V p.2) hpV ell]
+        (Q.metric p.1) p.2 (V p.2) hpV ell]
     exact leastUpperRicciAt_le_rayleigh
-      (Q.base.metric p.1) p.2 (V p.2) hpV
+      (Q.metric p.1) p.2 (V p.2) hpV
   have hPnonneg :
       0 ≤ parabolicOperatorWithDrift G τ (fun _ _ => 0) ψ t x := by
     have hprod : 0 ≤ 2 * r1 * ell :=

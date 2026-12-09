@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] {D : RealTimeInterval}
 
 private theorem action_minimum_le_join_of_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b c : ℝ} (ha : 0 < a) (hab : a < b) (x : M)
     (hclock : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (hmin : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = x →
@@ -36,7 +36,7 @@ private theorem action_minimum_le_join_of_carrier
   exact (hmin γ hγ (hγ0.trans hstart)).trans hact.le
 
 private theorem action_minimum_time_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {a b b₁ K : ℝ} (ha : 0 < a) (hab : a < b) (hbb : b ≤ b₁) (hK : 0 ≤ K)
     (hclock : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (Q : Set M) (hscalar : ∀ s ∈ Icc a b, ∀ y ∈ Q, |S.scalar (T - s ^ 2) y| ≤ K)
@@ -101,7 +101,7 @@ private theorem action_minimum_time_bound
   constructor <;> dsimp only [P] at * <;> linarith
 
 theorem exists_lipschitzOnWith_action_of_compact_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hclock : ∀ s ∈ Icc 0 b₁, T - s ^ 2 ∈ D.carrier)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)
@@ -164,7 +164,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem antitoneOn_scaled_action_sub_dim_mul_sq_of_compact_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hreg : Icc (T - b₁ ^ 2) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)
@@ -225,7 +225,7 @@ theorem antitoneOn_scaled_action_sub_dim_mul_sq_of_compact_free_endpoint_minimiz
     hanti hasq hbsq (pow_le_pow_left₀ ha0 hab 2)
 
 theorem antitoneOn_scaled_action_sub_dim_mul_sq_on_Ioc_of_compact_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {b₀ b₁ : ℝ} (hb₀ : 0 ≤ b₀)
     (hreg : Icc (T - b₁ ^ 2) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M) (Q : Set M) (hQ : IsCompact Q)

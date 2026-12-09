@@ -28,11 +28,11 @@ variable {E H M : Type*}
   [ConnectedSpace M] {D : RealTimeInterval}
 
 theorem isHeatPotOn_redDensity_of_redVolume_eq_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (S.metric T)) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau a b : ℝ} (ha : 0 < a) (hab : a < b) (hbtau : b < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hvol : redVolume S T x tau = 1) :
@@ -80,16 +80,16 @@ theorem isHeatPotOn_redDensity_of_redVolume_eq_one
   · intro r hr y
     have hcoverage := lExp_inj_image_eq_univ_of_redVolume_eq_one S hS T hg x hRm
       (ha.trans hr.1) (hr.2.trans hbtau) hslab hvol
-    have hy : y ∈ (fun Z : E => lExp S T x Z r) '' lInjDomain S T x r := by
+    have hy : y ∈ (fun Z : E => lExp S D T x Z r) '' lInjDomain S D T x r := by
       rw [hcoverage]
       exact mem_univ y
     obtain ⟨W, hW, hend⟩ := hy
-    change lExp S T x W r = y at hend
+    change lExp S D T x W r = y at hend
     have hd := redDensity_hasDerivAt_of_redVolume_eq_one S hS T hg x hRm
       (ha.trans hr.1) (hr.2.trans hbtau) hslab hvol hW
     rw [hend] at hd
     change HasDerivAt (fun q => redDensity S T x y q)
-      (laplacian (leviCivitaConnection (S.base.metric (T - r))) (S.base.metric (T - r))
+      (laplacian (leviCivitaConnection (S.metric (T - r))) (S.metric (T - r))
           (fun z => redDensity S T x z r) y +
         (-S.scalar (T - r) y) * redDensity S T x y r) r
     convert hd using 1

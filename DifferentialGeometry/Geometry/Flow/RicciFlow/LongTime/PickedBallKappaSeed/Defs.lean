@@ -37,25 +37,25 @@ def KappaSeedWindowFwd (nr : ℝ → ℝ) (A κ T : ℝ) (H : ObservedHistory.{u
 
 def PickedBallFootprint (β Rad : ℝ) (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     (v : ℝ) (w O : (K.stage j.castSucc).Carrier) (D : ℝ≥0∞) : Prop :=
-  ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ τ : ℝ, v - β / (K.toHistory.event j).incoming.flow.scalar v w ≤ τ → τ ≤ v →
       K.time j.castSucc < τ →
-      riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric τ) O z < D
+      riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric τ) O z < D
 
 def PickedBallTwoPointRicciLowerBound (ℓ β Rad : ℝ) (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (v : ℝ) (w O : (K.stage j.castSucc).Carrier) : Prop :=
-  ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+  ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
       (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
     ∀ t : ℝ, v - β / (K.toHistory.event j).incoming.flow.scalar v w < t → t < v →
       K.time j.castSucc < t →
     ∀ (y : (K.stage j.castSucc).Carrier) (ξ : TangentSpace ThreeModel y),
-      (riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) O y <
+      (riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) O y <
           ENNReal.ofReal ℓ ∨
-        riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) z y <
+        riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) z y <
           ENNReal.ofReal ℓ) →
-      ricciTensor ((K.toHistory.event j).incoming.flow.base.metric t) y ξ ξ ≤
-        (3 / ℓ ^ 2) * ((K.toHistory.event j).incoming.flow.base.metric t).inner y ξ ξ
+      ricciTensor ((K.toHistory.event j).incoming.flow.metric t) y ξ ξ ≤
+        (3 / ℓ ^ 2) * ((K.toHistory.event j).incoming.flow.metric t).inner y ξ ξ
 
 end Defs
 

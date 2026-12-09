@@ -271,9 +271,9 @@ theorem exists_stage_flow (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
     (J : Set ℝ) (s₀ : ℝ) (hs₀ : s₀ ∈ J)
     (hJ : ∀ s ∈ J, H.time j < s ∧ (∀ i : Fin H.eventCount, j = i.castSucc → s < H.time i.succ) ∧
       (j = Fin.last H.eventCount → s < H.horizon)) :
-    ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D),
-      IsSolutionOn S ∧ (H.stage j).MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.regular ∧
-        ∀ s ∈ J, S.base.metric s = H.stageMetric j s := by
+    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier)),
+      IsSolutionOn S D ∧ (H.stage j).MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
+        ∀ s ∈ J, S.metric s = H.stageMetric j s := by
   cases j using Fin.lastCases with
   | last =>
     have h : H.time (Fin.last H.eventCount) < H.horizon :=
@@ -295,21 +295,21 @@ theorem exists_stage_flow (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
 
 theorem exists_flow_transfer {Q Q' : OrientedThreeStage.{u}} (e : Q = Q') (J : Set ℝ)
     (m : ℝ → Q.Metric) (m' : ℝ → Q'.Metric) (hm : ∀ s ∈ J, HEq (m s) (m' s)) :
-    (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q'.Carrier) D),
-      IsSolutionOn S ∧ Q'.MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.regular ∧
-        ∀ s ∈ J, S.base.metric s = m' s) →
-    (∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := Q.Carrier) D),
-      IsSolutionOn S ∧ Q.MetricSmoothUpTo S.base.metric D.carrier ∧ J ⊆ D.regular ∧
-        ∀ s ∈ J, S.base.metric s = m s) := by
+    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q'.Carrier)),
+      IsSolutionOn S D ∧ Q'.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
+        ∀ s ∈ J, S.metric s = m' s) →
+    (∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := Q.Carrier)),
+      IsSolutionOn S D ∧ Q.MetricSmoothUpTo S.metric D.carrier ∧ J ⊆ D.regular ∧
+        ∀ s ∈ J, S.metric s = m s) := by
   subst e
   rintro ⟨D, S, hS, hsm, hreg, hmeq⟩
   exact ⟨D, S, hS, hsm, hreg, fun s hs => (hmeq s hs).trans (eq_of_heq (hm s hs)).symm⟩
 
 theorem exists_stageFlow_of_no_event (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
-    ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O t₀).Carrier) D),
-      IsSolutionOn S ∧ (postStage O t₀).MetricSmoothUpTo S.base.metric D.carrier ∧
-        Ioo a b ⊆ D.regular ∧ ∀ s ∈ Ioo a b, S.base.metric s = postMetricAt O t₀ s := by
+    ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (postStage O t₀).Carrier)),
+      IsSolutionOn S D ∧ (postStage O t₀).MetricSmoothUpTo S.metric D.carrier ∧
+        Ioo a b ⊆ D.regular ∧ ∀ s ∈ Ioo a b, S.metric s = postMetricAt O t₀ s := by
   refine exists_flow_transfer (postStage_eq_static O ha hno ht₀ ht₀) (Ioo a b)
     (postMetricAt O t₀) (fun s => (O.history ⌈b⌉₊).stageMetric
       (staticIdx O b (ha.trans ht₀.1.le) ht₀.2.le) s) ?_ ?_
@@ -519,7 +519,7 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
   have : Nonempty ((F.observation.history N).backwardSurvivorDomain Fs Ls hFL) :=
     ⟨z i₀ (t₀, (cores.model i₀).basepoint)⟩
   have hsmX := contMDiff_isotopyExtend (hemb t₀ hτJ).1 hι₀ld hsmd hCc hsupp
-  refine ⟨Ioo a b, Dt, S.base.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t,
+  refine ⟨Ioo a b, Dt, S.metric, fun t => isotopyDiffeo hι₀inj hself hcoc hsmX t₀ t,
     isOpen_Ioo, hτab, hS.smoothMetric,
     Filter.mem_of_superset (isOpen_Ioo.mem_nhds ⟨ha0t, htb0⟩) hDreg,
     (hmeq t₀ ⟨ha0t, htb0⟩).trans (postMetricAt_self _ _), ?_, ?_, ?_, ?_⟩
@@ -527,7 +527,7 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
     have hts : t ∈ Ioo a0 b0 := hIno t (Ioo_subset_Icc_self ht)
     have hd := (hS.equation ⟨t, hDreg hts⟩ x A B).hasDerivAt (Dt.regular_mem_nhds (hDreg hts))
     have hric : RicciAtFamily.toTensorField (I := ThreeModel) S.ricciAt t x A B =
-        ricciTensor (I := ThreeModel) (S.base.metric t) x A B :=
+        ricciTensor (I := ThreeModel) (S.metric t) x A B :=
       DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) _ x A B
     rw [hric] at hd
     exact hd

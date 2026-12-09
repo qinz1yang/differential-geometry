@@ -41,7 +41,7 @@ theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
     (haτ : (aSeed : ℝ) ≤ τ) (hτσ : τ ≤ σ) (hLτ : (σ : ℝ) - L ^ 2 / R ≤ τ)
     (h1 : H.activeStage aSeed ≤ j.castSucc) (h2 : j.castSucc ≤ H.activeStage Tn)
     (x : (H.stage j.castSucc).Carrier)
-    (hd : riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
+    (hd : riemannianEDistOf ((H.event j).incoming.flow.metric τ)
         (seedTrace.point j.castSucc h1 h2) x ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)

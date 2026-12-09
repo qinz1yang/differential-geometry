@@ -84,7 +84,7 @@ theorem exists_enhancedSurgeryProfileFull_of_prepared_chain (P : OrientedThreeSt
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g := by
@@ -231,7 +231,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_full_neck (P : OrientedTh
             ∃ (s' : ℝ)
               (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
               (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+                G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
               s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G Γ.epsilon x
                 s.time) :
     enhancedSurgeryFullExistence P g :=

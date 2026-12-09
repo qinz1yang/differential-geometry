@@ -179,7 +179,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
       ∀ (h1 : H.activeStage aSeed ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ H.activeStage Tn) (w : (H.stage j'.castSucc).Carrier),
       R ≤ (H.event j').incoming.flow.scalar v w →
-      riemannianEDistOf ((H.event j').incoming.flow.base.metric v)
+      riemannianEDistOf ((H.event j').incoming.flow.metric v)
           (seedTrace.point j'.castSucc h1 h2) w ≤
         riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -192,7 +192,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
       ∀ (i : Fin H.eventCount) (first : Fin (H.eventCount + 1))
         (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc)
         (z : (H.stage j'.castSucc).Carrier),
-      z ∈ riemannianBallOf ((H.event j').incoming.flow.base.metric v) w
+      z ∈ riemannianBallOf ((H.event j').incoming.flow.metric v) w
         (Rad / Real.sqrt ((H.event j').incoming.flow.scalar v w)) →
       ∀ (Btr : BackwardPointTrace H first j'.castSucc (hf.trans hij.le) z) (v' : ℝ),
       v' ∈ Ioo (H.time i.castSucc) (H.time i.succ) →
@@ -486,21 +486,21 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.metric v)
               eps C1' C2' x, W.capTubeHasNeckChart eps) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -511,11 +511,11 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 (C2'.toNNReal : ℝ) * ((Kh n).event j').incoming.flow.scalar v' x *
                   Real.sqrt (((Kh n).event j').incoming.flow.scalar v' x) *
-                  Real.sqrt ((((Kh n).event j').incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt ((((Kh n).event j').incoming.flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (Kh n).horizon),
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v z) ≤
               1 / (2 * max (Ctime' : ℝ) 1) →
@@ -525,7 +525,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
                 riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -536,7 +536,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
               Ctime' * ((Kh n).event j').incoming.flow.scalar v' x ^ 2) ∧
           (∀ (i : Fin (Kh n).eventCount) (first : Fin ((Kh n).eventCount + 1))
               (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ Btr : BackwardPointTrace (Kh n) first j'.castSucc (hf.trans hij.le) z,
             ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),
@@ -642,7 +642,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
   have hbudP := shrunk_budget (Ct := Ctime') hCg0
-  have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+  have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
       ((seedTrace n).point j'.castSucc h1 h2) w ≤
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
           ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -673,11 +673,11 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
       (le_max_right B 0)
     have hX1 : 1 ≤ max B 0 - σ₁ + 1 := hX1
     exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
-  have hcl' : ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+  have hcl' : ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
       (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)), ∀ τ : ℝ,
       (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) ≤
         1 / (2 * max (Ctime' : ℝ) 1) → τ ≤ v → (Kh n).time j'.castSucc < τ →
-      riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric τ)
+      riemannianEDistOf (((Kh n).event j').incoming.flow.metric τ)
           ((seedTrace n).point j'.castSucc h1 h2) x ≤
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
             ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
@@ -688,7 +688,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     have hlate : 1 ≤ R n * (v - 1 / (2 * max (Ctime' : ℝ) 1) / Cg /
         (max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) / Cg)) :=
       (hRa n).trans (mul_le_mul_of_nonneg_left hav hRn.le)
-    have hwx : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v) w x ≤
+    have hwx : riemannianEDistOf (((Kh n).event j').incoming.flow.metric v) w x ≤
         ENNReal.ofReal (max Rad 0 / Real.sqrt (R n)) :=
       (le_of_lt hx).trans (ENNReal.ofReal_le_ofReal hrrx)
     have e1 := le_max_right Rad 0
@@ -716,7 +716,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
   · intro τ _ hτv hτ1 hτ2 z hz hg
     obtain ⟨-, hσL, hwτ⟩ := hwlow z τ hg
     exact regionalKappa_of_closure (Kh n) (haT n) (hsT n) (has n) (seedTrace n) (y n) hRn hL0
-      hκn hdσ j' {x | x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+      hκn hdσ j' {x | x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
           (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)) ∧
         (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) ≤
           1 / (2 * max (Ctime' : ℝ) 1)} τ v ((hroom n).trans (hσL.trans hwτ))
@@ -821,21 +821,21 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.metric v)
               ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - Bw / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -846,11 +846,11 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((Kh n).event j').incoming.flow.scalar v' x *
                   Real.sqrt (((Kh n).event j').incoming.flow.scalar v' x) *
-                  Real.sqrt ((((Kh n).event j').incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt ((((Kh n).event j').incoming.flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (Kh n).horizon),
             v - Bw / ((Kh n).event j').incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v z) ≤
               1 / (2 * max (Ctime : ℝ) 1) →
@@ -860,7 +860,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
                 riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - Bw / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -871,7 +871,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
               Ctime * ((Kh n).event j').incoming.flow.scalar v' x ^ 2) ∧
           (∀ (i : Fin (Kh n).eventCount) (first : Fin ((Kh n).eventCount + 1))
               (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ Btr : BackwardPointTrace (Kh n) first j'.castSucc (hf.trans hij.le) z,
             ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),
@@ -1134,21 +1134,21 @@ theorem ObservedHistory.terminalSlabEstimates_of_localHamiltonIveySlices
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.metric v)
               ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -1159,11 +1159,11 @@ theorem ObservedHistory.terminalSlabEstimates_of_localHamiltonIveySlices
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((Kh n).event j').incoming.flow.scalar v' x *
                   Real.sqrt (((Kh n).event j').incoming.flow.scalar v' x) *
-                  Real.sqrt ((((Kh n).event j').incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt ((((Kh n).event j').incoming.flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (Kh n).horizon),
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v z) ≤
               1 / (2 * max (Ctime : ℝ) 1) →
@@ -1173,7 +1173,7 @@ theorem ObservedHistory.terminalSlabEstimates_of_localHamiltonIveySlices
                 riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -1184,7 +1184,7 @@ theorem ObservedHistory.terminalSlabEstimates_of_localHamiltonIveySlices
               Ctime * ((Kh n).event j').incoming.flow.scalar v' x ^ 2) ∧
           (∀ (i : Fin (Kh n).eventCount) (first : Fin ((Kh n).eventCount + 1))
               (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ Btr : BackwardPointTrace (Kh n) first j'.castSucc (hf.trans hij.le) z,
             ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),
@@ -1322,21 +1322,21 @@ theorem ObservedHistory.backwardScalarBound_of_localHamiltonIveySlices
         (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
       ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             ((seedTrace n).point j'.castSucc h1 h2) w ≤
           riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) →
-        riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((Kh n).event j').incoming.flow.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             Cg * R n < ((Kh n).event j').incoming.flow.scalar v x →
-            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.base.metric v)
+            ∃ W : SpatialCanonicalWitness (((Kh n).event j').incoming.flow.metric v)
               ε C1 C2 x, W.capTubeHasNeckChart ε) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -1347,11 +1347,11 @@ theorem ObservedHistory.backwardScalarBound_of_localHamiltonIveySlices
               |scalarDifferential ((Kh n).event j').incoming.flow v' x ξ| ≤
                 Cgrad * ((Kh n).event j').incoming.flow.scalar v' x *
                   Real.sqrt (((Kh n).event j').incoming.flow.scalar v' x) *
-                  Real.sqrt ((((Kh n).event j').incoming.flow.base.metric v').inner x ξ ξ)) ∧
+                  Real.sqrt ((((Kh n).event j').incoming.flow.metric v').inner x ξ ξ)) ∧
           (∀ (τ : Icc (0 : ℝ) (Kh n).horizon),
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
             (Kh n).time j'.castSucc < τ → (τ : ℝ) < (Kh n).time j'.succ →
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                   (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v z) ≤
               1 / (2 * max (Ctime : ℝ) 1) →
@@ -1361,7 +1361,7 @@ theorem ObservedHistory.backwardScalarBound_of_localHamiltonIveySlices
                 riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
                   ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
                   (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
-          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+          (∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ v' ∈ Ioo ((Kh n).time j'.castSucc) v,
             v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ v' →
@@ -1372,7 +1372,7 @@ theorem ObservedHistory.backwardScalarBound_of_localHamiltonIveySlices
               Ctime * ((Kh n).event j').incoming.flow.scalar v' x ^ 2) ∧
           (∀ (i : Fin (Kh n).eventCount) (first : Fin ((Kh n).eventCount + 1))
               (hf : first ≤ i.castSucc) (hij : i.castSucc < j'.castSucc),
-            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
+            ∀ z ∈ riemannianBallOf (((Kh n).event j').incoming.flow.metric v) w
                 (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
             ∀ Btr : BackwardPointTrace (Kh n) first j'.castSucc (hf.trans hij.le) z,
             ∀ v' ∈ Ioo ((Kh n).time i.castSucc) ((Kh n).time i.succ),

@@ -79,15 +79,15 @@ private theorem hamilton_ball_rm
       hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t htShi x
     change r ^ 4 *
         Tensor0SBundle.normSq0S (I := I)
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x) ≤ 1
+          ((hamiltonRescaledSolution (I := I) P Q hsel j).metric t) x 4
+          ((hamiltonRescaledSolution (I := I) P Q hsel j).rm04 t x) ≤ 1
     have hmul :=
       mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)
     calc
       r ^ 4 *
             Tensor0SBundle.normSq0S (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x)
+              ((hamiltonRescaledSolution (I := I) P Q hsel j).metric t) x 4
+              ((hamiltonRescaledSolution (I := I) P Q hsel j).rm04 t x)
           ≤ r ^ 4 * (100 : Real) ^ 2 := hmul
       _ ≤ hamiltonReferenceRadius ^ 4 * (100 : Real) ^ 2 := by
         gcongr
@@ -166,15 +166,15 @@ private theorem hamilton_source_rm
       hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t htShi x
     change r ^ 4 *
         Tensor0SBundle.normSq0S (I := I)
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x) ≤ 1
+          ((hamiltonRescaledSolution (I := I) P Q hsel j).metric t) x 4
+          ((hamiltonRescaledSolution (I := I) P Q hsel j).rm04 t x) ≤ 1
     have hmul :=
       mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)
     calc
       r ^ 4 *
             Tensor0SBundle.normSq0S (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x)
+              ((hamiltonRescaledSolution (I := I) P Q hsel j).metric t) x 4
+              ((hamiltonRescaledSolution (I := I) P Q hsel j).rm04 t x)
           ≤ r ^ 4 * (100 : Real) ^ 2 := hmul
       _ ≤ hamiltonReferenceRadius ^ 4 * (100 : Real) ^ 2 := by
         gcongr
@@ -204,18 +204,18 @@ theorem exists_hamilton_vol
   let : NeZero (Module.finrank Real E) := ⟨by
     rw [hM.2.2.2]
     norm_num⟩
-  have hsol : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) P.S :=
+  have hsol : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) P.S P.D :=
     P.isSmooth.isSolution
   have hnlc :
-      DifferentialGeometry.RicciFlow.Perelman.NoLocalCollapsing P.S hamiltonReferenceRadius := by
+      DifferentialGeometry.RicciFlow.Perelman.NoLocalCollapsing P.S P.D hamiltonReferenceRadius := by
     have htransport :
         ∀ (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
           (hD' : D =
             DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
               0 omega h0omega)
-          (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D),
-          DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S →
-            DifferentialGeometry.RicciFlow.Perelman.NoLocalCollapsing S hamiltonReferenceRadius := by
+          (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)),
+          DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D →
+            DifferentialGeometry.RicciFlow.Perelman.NoLocalCollapsing S D hamiltonReferenceRadius := by
       intro D hD' S hS
       subst D
       exact DifferentialGeometry.RicciFlow.Perelman.no_local_open

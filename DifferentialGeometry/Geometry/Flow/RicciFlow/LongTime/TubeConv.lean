@@ -66,11 +66,11 @@ private theorem sm_aux_S146 (Ht : ObservedHistory.{u}) (m : Fin (Ht.eventCount +
     (hm : m = i'.castSucc) (t R Bd : ℝ) (u : (Ht.stage m).Carrier)
     (h : ∀ x ∈ riemannianBallOf (Ht.stageMetric m t) u R,
       Real.sqrt (normSq0S (Ht.stageMetric m t) x 4 (metricRm04At (Ht.stageMetric m t) x)) ≤ Bd) :
-    ∀ x ∈ riemannianBallOf ((Ht.event i').incoming.flow.base.metric t) (hm ▸ u) R,
-      Real.sqrt (normSq0S ((Ht.event i').incoming.flow.base.metric t) x 4
-        ((Ht.event i').incoming.flow.base.rm04 t x)) ≤ Bd := by
+    ∀ x ∈ riemannianBallOf ((Ht.event i').incoming.flow.metric t) (hm ▸ u) R,
+      Real.sqrt (normSq0S ((Ht.event i').incoming.flow.metric t) x 4
+        ((Ht.event i').incoming.flow.rm04 t x)) ≤ Bd := by
   subst hm
-  have e : Ht.stageMetric i'.castSucc t = (Ht.event i').incoming.flow.base.metric t := by
+  have e : Ht.stageMetric i'.castSucc t = (Ht.event i').incoming.flow.metric t := by
     simp [ObservedHistory.stageMetric]
   rw [e] at h
   intro x hx
@@ -95,10 +95,10 @@ theorem tube_slab (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).e
           ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ Bd) :
     ∀ (i : Fin (sliceHistory F s).eventCount) (hi : j.succ ≤ i.castSucc),
       ∀ t ∈ Ico ((sliceHistory F s).time i.castSucc) ((sliceHistory F s).time i.succ),
-      ∀ x ∈ riemannianBallOf (((sliceHistory F s).toHistory.event i).incoming.flow.base.metric t)
+      ∀ x ∈ riemannianBallOf (((sliceHistory F s).toHistory.event i).incoming.flow.metric t)
         (B.point i.castSucc hi (i.castSucc_lt_succ.le.trans (Fin.le_last _))) R,
-        Real.sqrt (normSq0S (((sliceHistory F s).toHistory.event i).incoming.flow.base.metric t) x 4
-          (((sliceHistory F s).toHistory.event i).incoming.flow.base.rm04 t x)) ≤ Bd := by
+        Real.sqrt (normSq0S (((sliceHistory F s).toHistory.event i).incoming.flow.metric t) x 4
+          (((sliceHistory F s).toHistory.event i).incoming.flow.rm04 t x)) ≤ Bd := by
   intro i hi t ht
   have hts : (sliceHistory F s).time i.succ ≤ s.time :=
     ((sliceHistory F s).time_strictMono.monotone (Fin.le_last _)).trans
@@ -172,9 +172,9 @@ theorem tube (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).eventC
         (metricRm04At
           ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q)) ≤ Bd) :
     ∀ t ∈ Icc ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) s.time,
-      ∀ x ∈ riemannianBallOf ((sliceSlab F s).flow.base.metric t) q R,
-        Real.sqrt (normSq0S ((sliceSlab F s).flow.base.metric t) x 4
-          ((sliceSlab F s).flow.base.rm04 t x)) ≤ Bd := by
+      ∀ x ∈ riemannianBallOf ((sliceSlab F s).flow.metric t) q R,
+        Real.sqrt (normSq0S ((sliceSlab F s).flow.metric t) x 4
+          ((sliceSlab F s).flow.rm04 t x)) ≤ Bd := by
   intro t ht
   have hs1 : towerIdx s (Fin.last (sliceHistory F s).eventCount) = sliceStage F s :=
     Fin.ext rfl
@@ -190,7 +190,7 @@ theorem tube (s : RegularSlice F.observation) {j : Fin (sliceHistory F s).eventC
     B.endpoint_eq
   rw [hq] at key
   have hm : (sliceTowerHistory s).stageMetric (towerIdx s (Fin.last (sliceHistory F s).eventCount)) t =
-      (sliceSlab F s).flow.base.metric t := (sliceSlab_metric F s t).symm
+      (sliceSlab F s).flow.metric t := (sliceSlab_metric F s t).symm
   rw [hm] at key
   intro x hx
   have h' := key x hx

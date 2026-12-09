@@ -32,7 +32,7 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
       ∀ x : L.M, 0 < metricScalarAt L.metric x → ∀ R : ℝ, 0 < R →
         IsCompact (riemannianClosedBallOf L.metric x R) →
         D < Real.sqrt (metricScalarAt L.metric x) * R →
-        (∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S
+        (∀ᶠ n in atTop, Nonempty (StrongNeck (X.term (f n)).S (X.interval (f n))
           (Geometry.Neck.neckModelTolerance alpha) (maps.partialDiffeomorph n x) 0)) →
         Nonempty (Geometry.Neck.SpatialNeck L.metric (2 * alpha) x) := by
   have htol : Geometry.Neck.neckModelTolerance alpha < alpha :=
@@ -67,15 +67,15 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
     ((eventually_ge_atTop N).and (hnecks.and
       ((hbuflim.eventually (eventually_lt_nhds hbuf)).and hcmp))).exists
   have hquad (z : L.M) (hz : z ∈ K) (v : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
-      L.metric.inner z v v ≤ 2 ^ 2 * ((X.term (f n)).S.base.metric 0).inner
+      L.metric.inner z v v ≤ 2 ^ 2 * ((X.term (f n)).S.metric 0).inner
         (maps.partialDiffeomorph n z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) z v)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) z v) := by
     have hh := (abs_le.mp ((hN n hn).2 z hz v)).1
     change -((1 / 2 : ℝ) * L.metric.inner z v v) ≤
-      ((X.term (f n)).S.base.metric 0).inner (maps.partialDiffeomorph n z)
+      ((X.term (f n)).S.metric 0).inner (maps.partialDiffeomorph n z)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) z v)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) z v) - L.metric.inner z v v at hh
-    have hnonneg := HasCurvDerivBound.inner_self_nonneg ((X.term (f n)).S.base.metric 0)
+    have hnonneg := HasCurvDerivBound.inner_self_nonneg ((X.term (f n)).S.metric 0)
       (maps.partialDiffeomorph n z) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (maps.partialDiffeomorph n) z v)
     linarith only [hh, hnonneg]
   have houter (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :
@@ -84,7 +84,7 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
       (maps.partialDiffeomorph n x) 0 nk y hy
     have hsqrt : 0 < Real.sqrt (q n) := Real.sqrt_pos.mpr hqn
     have hscale : ENNReal.ofReal (Real.sqrt (q n)) *
-        riemannianEDistOf ((X.term (f n)).S.base.metric 0)
+        riemannianEDistOf ((X.term (f n)).S.metric 0)
           (maps.partialDiffeomorph n x) (nk.map y) ≤ ENNReal.ofReal D := by
       simp only [rescaledMetric, parabolicTime_zero] at hd
       erw [edistOf_scale] at hd
@@ -94,12 +94,12 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
       rw [← ENNReal.ofReal_mul hsqrt.le]
       congr 1
       field_simp
-    have hball : nk.map y ∈ riemannianClosedBallOf ((X.term (f n)).S.base.metric 0)
+    have hball : nk.map y ∈ riemannianClosedBallOf ((X.term (f n)).S.metric 0)
         (maps.partialDiffeomorph n x) (D / Real.sqrt (q n)) :=
       (ENNReal.mul_le_mul_iff_right (ne_of_gt (ENNReal.ofReal_pos.mpr hsqrt))
         ENNReal.ofReal_ne_top).mp (hscale.trans_eq hcoef.symm)
     obtain ⟨htarget, hinK⟩ := Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower
-      L.metric ((X.term (f n)).S.base.metric 0) (maps.partialDiffeomorph n) x
+      L.metric ((X.term (f n)).S.metric 0) (maps.partialDiffeomorph n) x
       hR (by norm_num : (0 : ℝ) < 2) hbufn hcompact hKn hquad (nk.map y) hball
     exact ⟨(maps.partialDiffeomorph n).symm (nk.map y), hinK,
       (maps.partialDiffeomorph n).right_inv' htarget⟩

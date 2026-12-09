@@ -49,7 +49,7 @@ theorem backwardSliceLimit_curvatureOperator_nonnegative
   refine Eventually.of_forall fun i y _hy _hsource => ?_
   change metricAlgebraicCurvatureTensorAt
     (scaleMetric (tau (phi i))⁻¹ (inv_pos.mpr (htau (phi i)))
-      (F.S.base.metric (-tau (phi i)))) (Phi.map i y) ∈ _
+      (F.S.metric (-tau (phi i)))) (Phi.map i y) ∈ _
   rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
   apply algebraicCurvatureOperatorNonnegativeCone.smul_mem _ (inv_pos.mpr (htau (phi i))).le
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr

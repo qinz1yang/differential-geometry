@@ -22,15 +22,15 @@ variable {E F H JH M N : Type*}
   {D : Geometry.Curvature.RealTimeInterval}
 
 theorem PhiAlmostNonnegative.localPullback
-    {S : SolutionOn (I := J) (M := N) D} {W : Set ℝ} {Phi : ℝ → ℝ}
+    {S : SolutionFamily (I := J) (M := N)} {W : Set ℝ} {Phi : ℝ → ℝ}
     (hS : PhiAlmostNonnegative S W Phi)
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) :
     PhiAlmostNonnegative (S.localPullback f hf) W Phi := by
   intro t ht x
   change curvatureOperatorLowerBoundAt
-    (localPullMetric (S.base.metric t) f hf) x
-    (metricAlgebraicCurvatureTensorAt (localPullMetric (S.base.metric t) f hf) x)
-    (Phi (metricScalarAt (localPullMetric (S.base.metric t) f hf) x))
+    (localPullMetric (S.metric t) f hf) x
+    (metricAlgebraicCurvatureTensorAt (localPullMetric (S.metric t) f hf) x)
+    (Phi (metricScalarAt (localPullMetric (S.metric t) f hf) x))
   rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
   exact hS t ht (f x)
 

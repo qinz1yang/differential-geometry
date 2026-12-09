@@ -86,7 +86,7 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {t : ℝ} (ht : H.time (Fin.last H.eventCount) < t) (hts : t < s)
     {p : CutoffParameters} (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -118,27 +118,27 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     {Nc : ℕ} (pc : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δc : ℕ → ℝ) (hpc0 : pc 0 = y)
     (hδc : ∀ k < Nc, 0 < δc k)
     (hchainc : ∀ k < Nc, pc (k + 1) ∈
-      riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t) (pc k) (δc k))
-    (hchainUc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+      riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t) (pc k) (δc k))
+    (hchainUc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
       (pc k) (δc k), z ∈ U)
     {Mc lamc : ℝ}
-    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+    (hMc : ∀ k < Nc, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
       (pc k) (δc k), (G.closedPrefix t ht hts).flow.scalar t z ≤ Mc)
     (hlamc : ∑ k ∈ Finset.range Nc, δc k ≤ lamc) :
     ∀ (N : ℕ) (pp : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ) (M τ : ℝ),
       pp 0 = pc Nc → (∀ k ≤ N, 0 < δ k) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k), z ∈ U) →
       (∀ k < N, pp (k + 1) ∈
-        riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t) (pp k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+        riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t) (pp k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k), (G.closedPrefix t ht hts).flow.scalar t z ≤ M) →
       Mc ≤ M → qcan ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ t →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
       2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) *
           (lamc + ∑ k ∈ Finset.range (N + 1), δ k) < Dcap →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.base.metric t)
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G.closedPrefix t ht hts).flow.metric t)
         (pp k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ t - τ ∧
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
@@ -160,7 +160,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     H.activeStage_extendHorizon_eq_last hHt S hG t' ht.le
   obtain ⟨h, hfp⟩ := RetainedCoreHistory.extendHorizon_finalSlab_phiAlmostNonnegative
     (H := H) (G := G) (hG := hG) (T := t) (hHT := hHt) (hT := ht) (hTs := hts) hpinchG
-  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.base.metric t :=
+  have hmet : H'.toHistory.stageMetric (Fin.last H.eventCount) t = S.flow.metric t :=
     H.stageMetric_extendHorizon_last hHt S hG ht t
   let records' : ∀ i : Fin H'.eventCount, GeometricCutoffRecord H'.toHistory i p :=
     fun i => (records i).extendHorizon t hHt S hG
@@ -188,7 +188,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     rw [hmet]
     by_cases hjc : j < Nc
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_left hjc, ite_eq_left hjc]
       by_cases hjc' : j + 1 < Nc
@@ -197,7 +197,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
       · rw [ite_eq_right hjc', show j + 1 - Nc = 0 by omega, h0, show Nc = j + 1 by omega]
         exact hchainc j (by omega)
     · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
+        riemannianBallOf (S.flow.metric t)
         (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
       rw [ite_eq_right hjc, ite_eq_right hjc, ite_eq_right (show ¬ (j + 1 < Nc) by omega),
         show j + 1 - Nc = j - Nc + 1 by omega]
@@ -208,11 +208,11 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     intro j hj w hw
     rw [hmet] at hw ⊢
     by_cases hjc : j < Nc
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_left hjc, ite_eq_left hjc] at hw
       exact (hMc j hjc w hw).trans hMcM
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
@@ -221,11 +221,11 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     intro j hj w hw
     rw [hmet] at hw
     by_cases hjc : j < Nc
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_left hjc, ite_eq_left hjc] at hw
       exact hchainUc j hjc w hw
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
+    · change w ∈ riemannianBallOf (S.flow.metric t) (if j < Nc then pc j else pp (j - Nc))
         (if j < Nc then δc j else δ (j - Nc)) at hw
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hUpp _ (by omega) w hw
@@ -260,7 +260,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
       linarith)
     hnot' (Nc + k) (by omega) z (by
       rw [hmet]
-      change z ∈ riemannianBallOf (S.flow.base.metric t)
+      change z ∈ riemannianBallOf (S.flow.metric t)
         (if Nc + k < Nc then pc (Nc + k) else pp (Nc + k - Nc))
         (if Nc + k < Nc then δc (Nc + k) else δ (Nc + k - Nc))
       rw [ite_eq_right (show ¬ (Nc + k < Nc) by omega),

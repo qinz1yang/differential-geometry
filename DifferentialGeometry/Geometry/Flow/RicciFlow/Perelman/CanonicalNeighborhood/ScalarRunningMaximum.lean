@@ -22,8 +22,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :
     ∃ (x : ℕ → M) (t : ℕ → ℝ),
@@ -38,8 +38,8 @@ theorem exists_scalar_running_maximum_sequence [CompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :
     ∃ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -50,12 +50,12 @@ theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpac
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop ∧
       ∀ n : ℕ, ∀ᶠ i in Filter.atTop,
         (windowInterval n).carrier ⊆
-          (highCurvatureInterval hT S x t htpos hpos i).carrier := by
+          (highCurvatureInterval S x t htpos hpos i).carrier := by
   obtain ⟨x, t, ht, hpos, hmax, hscalar⟩ :=
     exists_scalar_running_maximum_sequence hT hθ hθT S hS hunbdd
   have htpos : ∀ i, 0 < t i := fun i => hθ.trans (ht i).1
   exact ⟨x, t, htpos, hpos, ht, hmax, hscalar,
     eventually_windowInterval_carrier_subset_highCurvatureInterval
-      hT hθ S x t htpos hpos (fun i => (ht i).1.le) hscalar⟩
+      hθ S x t htpos hpos (fun i => (ht i).1.le) hscalar⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

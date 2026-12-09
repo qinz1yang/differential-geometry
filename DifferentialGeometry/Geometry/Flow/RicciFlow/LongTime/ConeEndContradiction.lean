@@ -105,7 +105,7 @@ theorem hC2 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
         ∃ first : Fin ((sliceHistory Fs (sl (f n))).eventCount + 1),
           (sliceHistory Fs (sl (f n))).time first ≤ (sl (f n)).time - θ₂ /
             (sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time (F.map n (xW m)).val ∧
-          ∀ w ∈ riemannianBallOf ((sliceSlab Fs (sl (f n))).flow.base.metric (sl (f n)).time)
+          ∀ w ∈ riemannianBallOf ((sliceSlab Fs (sl (f n))).flow.metric (sl (f n)).time)
             (F.map n (xW m)).val
             (Real.sqrt ((sliceSlab Fs (sl (f n))).flow.scalar (sl (f n)).time
               (F.map n (xW m)).val))⁻¹,

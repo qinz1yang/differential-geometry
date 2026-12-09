@@ -40,7 +40,7 @@ structure CheegerGromovLimit (X : FlowSequence.{u}) where
   convergence : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
     ∀ᶠ i in Filter.atTop, K ⊆ (maps i).source ∧
       Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
-        (fun _ => (X.term (subseq i)).S.base.metric 0) (maps i) K {0} m eta)
+        (fun _ => (X.term (subseq i)).S.metric 0) (maps i) K {0} m eta)
 
 attribute [local instance] CheegerGromovLimit.metricSpace CheegerGromovLimit.charted
   CheegerGromovLimit.smooth CheegerGromovLimit.sigmaCompact
@@ -149,7 +149,7 @@ theorem nonempty_cheegerGromovLimit_of_diffeomorphFamily {X : FlowSequence.{u}}
     (phi : ∀ i, Diffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞)
     (hconv : ∀ K : Set space, IsCompact K → ∀ m : ℕ, ∀ eta : ℝ, 0 < eta →
       ∀ᶠ i in Filter.atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
-        (fun _ => (X.term (subseq i)).S.base.metric 0)
+        (fun _ => (X.term (subseq i)).S.metric 0)
         ((phi i).toPartialDiffeomorph :
           PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel space ((X.term (subseq i)).M) ∞) K {0} m eta)) :
     Nonempty (CheegerGromovLimit X) := by
@@ -205,8 +205,7 @@ def euclideanFlowSequence : FlowSequence.{0} where
   term _ :=
     { M := ThreeSpace
       basepoint := 0
-      S := SolutionOn.const (euclideanMetric (E := ThreeSpace))
-        (RealTimeInterval.closed (-1) 0 (by norm_num))
+      S := SolutionFamily.const (euclideanMetric (E := ThreeSpace))
       isSolution := isSolutionOn_const_of_ricciTensor_eq_zero
         (euclideanMetric (E := ThreeSpace))
         (fun x v w => _root_.DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
@@ -223,7 +222,7 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
     intro K _hK m eta heta
     filter_upwards with i
     refine ⟨Set.subset_univ K, ?_⟩
-    simpa only [euclideanFlowSequence, SolutionOn.const_metric] using
+    simpa only [euclideanFlowSequence, SolutionFamily.const_metric] using
       (⟨Geometry.Metric.Comparison.metricComparisonOnRefl (fun _ => euclideanMetric (E := ThreeSpace)) K {0} m heta⟩ :
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => euclideanMetric (E := ThreeSpace))
           (fun _ => euclideanMetric (E := ThreeSpace))

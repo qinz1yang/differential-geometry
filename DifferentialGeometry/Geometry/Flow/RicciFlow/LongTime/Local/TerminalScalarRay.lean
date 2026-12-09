@@ -26,12 +26,12 @@ private theorem localGradientBound
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     {rho : ℝ}
     (gamma : ∀ n, Ico 0 rho → (G n).terminalRegularOpen)
     (t : Ico 0 rho) (n : ℕ) (hqn : q n ≤ qbar * Q n)
     (hUn : ∀ᶠ τ in 𝓝[<] s n,
-      riemannianBallOf ((G n).flow.base.metric τ) (gamma n t).val
+      riemannianBallOf ((G n).flow.metric τ) (gamma n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     DifferentialGeometry.Geometry.Comparison.LocalGradientBound
       (fun x y => riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) x y)
@@ -64,7 +64,7 @@ private theorem localGradientBound
       (Real.sqrt_pos.mpr (by linarith [hQ n])) hsq
     linarith
   have hUn' : ∀ᶠ τ in 𝓝[<] s n,
-      riemannianBallOf ((G n).flow.base.metric τ) (gamma n t).val
+      riemannianBallOf ((G n).flow.metric τ) (gamma n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n)))) ⊆ U n :=
     hUn.mono fun τ hτ =>
       (DifferentialGeometry.riemannianBallOf_mono _ _ hradle).trans hτ
@@ -84,7 +84,7 @@ theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (p : ∀ n, (G n).terminalRegularOpen)
     (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
@@ -96,7 +96,7 @@ theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup
     (hscalar : ∀ t, Tendsto (fun n => metricScalarAt (L n).metric (γ n t) / Q n)
       atTop (𝓝 (f t)))
     (hU : ∀ t : Ico 0 rho, ∀ᶠ n in atTop, ∀ᶠ τ in 𝓝[<] s n,
-      riemannianBallOf ((G n).flow.base.metric τ) (γ n t).val
+      riemannianBallOf ((G n).flow.metric τ) (γ n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     Tendsto f (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
   apply DifferentialGeometry.Geometry.Comparison.tendsto_of_endpoint_blowup_along_minimizing_rays
@@ -130,7 +130,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_normalized_scalar_blowup
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint p : ∀ n, (G n).terminalRegularOpen)
     (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
@@ -159,7 +159,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_normalized_scalar_blowup
     (hconv : ∀ t : Ico 0 rho, Tendsto (fun n => (maps.partialDiffeomorph n).symm (γ n t))
       atTop (𝓝 (curve t)))
     (hU : ∀ t : Ico 0 rho, ∀ᶠ n in atTop, ∀ᶠ τ in 𝓝[<] s n,
-      riemannianBallOf ((G n).flow.base.metric τ) (γ n t).val
+      riemannianBallOf ((G n).flow.metric τ) (γ n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     Tendsto (fun t => metricScalarAt limit.metric (curve t))
       (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
@@ -186,7 +186,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_loc
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
     (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
@@ -221,7 +221,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_loc
     (hhigh : Tendsto (fun n => metricScalarAt (L (σ n)).metric (γ n (ell n)) / Q (σ n))
       atTop atTop)
     (hU : ∀ᶠ n in atTop, ∀ t ∈ Icc 0 (ell n), ∀ᶠ τ in 𝓝[<] s (σ n),
-      riemannianBallOf ((G (σ n)).flow.base.metric τ) (γ n t).val
+      riemannianBallOf ((G (σ n)).flow.metric τ) (γ n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q (σ n)))) ⊆ U (σ n)) :
     let _ : EMetricSpace limit.M := limit.emetricSpace
     ∃ (φ : ℕ → ℕ) (g : C(Ico 0 rho, limit.M)), StrictMono φ ∧ Isometry g ∧
@@ -296,7 +296,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_loc
     simpa only [abs_of_nonpos (sub_nonpos.mpr hn.le), neg_sub] using hd.le
   refine ⟨φ, g, hφ, hg, hbase, hconv, hstay, hlimit, hescape, hmissing, ?_⟩
   have hUφ : ∀ t : Ico 0 rho, ∀ᶠ k in atTop, ∀ᶠ τ in 𝓝[<] s (σ (φ k)),
-      riemannianBallOf ((G (σ (φ k))).flow.base.metric τ) (γ (φ k) t).val
+      riemannianBallOf ((G (σ (φ k))).flow.metric τ) (γ (φ k) t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q (σ (φ k))))) ⊆ U (σ (φ k)) := by
     intro t
     filter_upwards [hφ.tendsto_atTop.eventually hU,
@@ -323,7 +323,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_local
     (hgradient : ∀ n, ∀ x ∈ U n, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
     (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
@@ -365,7 +365,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_local
     (hU : ∀ n, ∀ y : (G n).terminalRegularOpen,
       riemannianEDistOf (scaleMetric (Q n) (hQ n) (L n).metric) (basepoint n) y <
         ENNReal.ofReal Rad → ∀ᶠ τ in 𝓝[<] s n,
-        riemannianBallOf ((G n).flow.base.metric τ) y.val
+        riemannianBallOf ((G n).flow.metric τ) y.val
           (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     let _ : EMetricSpace limit.M := limit.emetricSpace
     ∃ κ : ℕ → ℕ, StrictMono κ ∧
@@ -419,7 +419,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_local
       atTop atTop := by
     simpa only [(hends _).2, hy] using hAlim
   have hU' : ∀ᶠ n in atTop, ∀ t ∈ Icc 0 (ell n), ∀ᶠ τ in 𝓝[<] s (σ (κ n)),
-      riemannianBallOf ((G (σ (κ n))).flow.base.metric τ) (γ n t).val
+      riemannianBallOf ((G (σ (κ n))).flow.metric τ) (γ n t).val
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q (σ (κ n))))) ⊆ U (σ (κ n)) := by
     filter_upwards [helllim.eventually_lt_const hRad] with n hn t ht
     apply hU (σ (κ n)) (γ n t)

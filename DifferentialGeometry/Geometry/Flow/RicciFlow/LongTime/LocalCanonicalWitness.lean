@@ -33,24 +33,24 @@ variable {P : OrientedThreeStage.{u}} {u σ : ℝ}
 
 theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ : ℝ}
     (hδ : 0 < δ) :
-    ∀ᶠ t in 𝓝[<] σ, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => S.flow.base.metric t)
-      (fun _ => S.flow.base.metric σ) (DifferentialGeometry.PartialDiffeomorph.refl
+    ∀ᶠ t in 𝓝[<] σ, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => S.flow.metric t)
+      (fun _ => S.flow.metric σ) (DifferentialGeometry.PartialDiffeomorph.refl
         (I := ThreeModel) P.Carrier) univ {0} k δ) := by
   classical
   have : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   have hmain : ∀ᶠ t in 𝓝[<] σ, Nonempty (MapMetricApproximationOn (I := ThreeModel)
       univ (min δ (1 / 2)) k (id : P.Carrier → P.Carrier)
-      (S.flow.base.metric t) (S.flow.base.metric σ)) := by
+      (S.flow.metric t) (S.flow.metric σ)) := by
     exact DifferentialGeometry.Geometry.Comparison.eventually_mapMetricApproximationOn_of_tendsto_metricDerivNorm
       (I := ThreeModel) (M := P.Carrier) (l := 𝓝[<] σ)
-      (g := fun t => S.flow.base.metric t) (ginf := S.flow.base.metric σ)
+      (g := fun t => S.flow.metric t) (ginf := S.flow.metric σ)
       (k := k) (δ := δ) hδ (by
         intro j hj
         refine Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
         obtain ⟨d, hd, hb⟩ := S.smoothUpTo.terminal_convergence P S.lt isCompact_univ j hε
         filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht x
-        have hnn : 0 ≤ metricDerivNorm j (S.flow.base.metric t) (S.flow.base.metric σ)
-            (S.flow.base.metric σ) x := by
+        have hnn : 0 ≤ metricDerivNorm j (S.flow.metric t) (S.flow.metric σ)
+            (S.flow.metric σ) x := by
           rw [metricDerivNorm]
           positivity
         simpa only [Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg hnn] using
@@ -67,46 +67,46 @@ theorem mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
   trivial
 
 theorem tendsto_scalar (S : P.ClosedSlab u σ) (y : P.Carrier) :
-    Tendsto (fun t => metricScalarAt (S.flow.base.metric t) y) (𝓝[<] σ)
-      (𝓝 (metricScalarAt (S.flow.base.metric σ) y)) := by
+    Tendsto (fun t => metricScalarAt (S.flow.metric t) y) (𝓝[<] σ)
+      (𝓝 (metricScalarAt (S.flow.metric σ) y)) := by
   have h := (S.endpointTerminalLimitMetric P).tendsto_metricScalarAt
     ⟨y, S.mem_terminalRegularOpen y⟩
   have he : metricScalarAt (S.endpointTerminalLimitMetric P).metric
-      ⟨y, S.mem_terminalRegularOpen y⟩ = metricScalarAt (S.flow.base.metric σ) y :=
+      ⟨y, S.mem_terminalRegularOpen y⟩ = metricScalarAt (S.flow.metric σ) y :=
     metricScalarAt_restrictOpen _ _ _
   rw [he] at h
   exact h
 
 theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2 C2' : ℝ}
-    (hC : C2 ≤ C2') (hQ : 0 ≤ metricScalarAt (S.flow.base.metric σ) y)
+    (hC : C2 ≤ C2') (hQ : 0 ≤ metricScalarAt (S.flow.metric σ) y)
     (hev : ∀ u' : TangentSpace ThreeModel y, ∀ᶠ t in 𝓝[<] σ,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric t)) y u')| ≤
-        C2 * metricScalarAt (S.flow.base.metric t) y *
-          Real.sqrt (metricScalarAt (S.flow.base.metric t) y) *
-          Real.sqrt ((S.flow.base.metric t).inner y u' u'))
+      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric t)) y u')| ≤
+        C2 * metricScalarAt (S.flow.metric t) y *
+          Real.sqrt (metricScalarAt (S.flow.metric t) y) *
+          Real.sqrt ((S.flow.metric t).inner y u' u'))
     (w : TangentSpace ThreeModel y) :
-    |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w)| ≤
-      C2' * metricScalarAt (S.flow.base.metric σ) y *
-        Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
-        Real.sqrt ((S.flow.base.metric σ).inner y w w) := by
+    |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+      C2' * metricScalarAt (S.flow.metric σ) y *
+        Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
+        Real.sqrt ((S.flow.metric σ).inner y w w) := by
   set G := S.restrictIncoming le_rfl S.lt le_rfl
   set y' : G.terminalRegularOpen := ⟨y, S.mem_terminalRegularOpen y⟩
   have h1 := (S.endpointTerminalLimitMetric P).tendsto_scalar_differential y' w
   have h1' : Tendsto (fun t => (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-      (metricScalarAt (S.flow.base.metric t)) y w)) (𝓝[<] σ)
-      (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w)) := by
+      (metricScalarAt (S.flow.metric t)) y w)) (𝓝[<] σ)
+      (𝓝 (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)) := by
     have hl := OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G
-      (S.flow.base.metric σ) y' w
+      (S.flow.metric σ) y' w
     have hlim : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
         (metricScalarAt (S.endpointTerminalLimitMetric P).metric) y' w) =
-        (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w) :=
+        (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w) :=
       hl
     rw [hlim] at h1
     refine h1.congr fun t => ?_
     exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen G _ y' w
   have h2 := (S.endpointTerminalLimitMetric P).tendsto_inner y' w w
-  have h2' : Tendsto (fun t => (S.flow.base.metric t).inner y w w) (𝓝[<] σ)
-      (𝓝 ((S.flow.base.metric σ).inner y w w)) := h2
+  have h2' : Tendsto (fun t => (S.flow.metric t).inner y w w) (𝓝[<] σ)
+      (𝓝 ((S.flow.metric σ).inner y w w)) := h2
   have hsc := S.tendsto_scalar y
   have hR := ((tendsto_const_nhds (x := C2)).mul hsc).mul hsc.sqrt
   have hlim := le_of_tendsto_of_tendsto h1'.abs (hR.mul h2'.sqrt) (hev w)
@@ -116,11 +116,11 @@ theorem gradient_bound_of_eventually (S : P.ClosedSlab u σ) (y : P.Carrier) {C2
 theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
-    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
+    (hfine : ∀ᶠ t in 𝓝[<] σ, ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
     {C1out C2out : ℝ} (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out) :
-    ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
+    ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout := by
   obtain ⟨t₀, W₀, -, -⟩ := hfine.exists
   have hf0 : 0 < ηfine := W₀.eps_pos
@@ -130,8 +130,8 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
   obtain ⟨δ, hδ, hT⟩ :=
     Geometry.Neck.SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance (P := P.Carrier) hα
       hsmall hm0 hm1 hC1 hC2 (half_pos hQ)
-  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.base.metric σ) y / 2 ≤
-      metricScalarAt (S.flow.base.metric t) y :=
+  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.metric σ) y / 2 ≤
+      metricScalarAt (S.flow.metric t) y :=
     (S.tendsto_scalar y).eventually (eventually_ge_nhds (half_lt_self hQ))
   have hC2o : C2 ≤ C2out := by linarith
   have hgrad := S.gradient_bound_of_eventually y hC2o hQ.le fun u' => by
@@ -146,11 +146,11 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
   have hW'c := hWc.mono_eps hle hnt hle hnt
   have hW'm := hasMargins_monoEps hWm hle hnt
   have hcpt := (Geometry.Metric.isClosed_riemannianClosedBallOf
-    (S.flow.base.metric t) y
+    (S.flow.metric t) y
     ((8 * C1 + 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2) /
-      Real.sqrt (metricScalarAt (S.flow.base.metric t) y))).isCompact
-  obtain ⟨Wo, hWo, -⟩ := hT (S.flow.base.metric t) y (W.monoEps hle hnt) hW'c hW'm hQt ⊤ hcpt
-    (subset_univ _) P.Carrier (S.flow.base.metric σ)
+      Real.sqrt (metricScalarAt (S.flow.metric t) y))).isCompact
+  obtain ⟨Wo, hWo, -⟩ := hT (S.flow.metric t) y (W.monoEps hle hnt) hW'c hW'm hQt ⊤ hcpt
+    (subset_univ _) P.Carrier (S.flow.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (subset_univ _)
     Cmp C2out h2 hgrad
   have h2α : 2 * (ηout / 2) = ηout := by ring
@@ -159,13 +159,13 @@ theorem spatialWitness_of_closedSlab (S : P.ClosedSlab u σ) {y : P.Carrier}
 
 theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier) {η : ℝ}
     (hη : 0 < η) :
-    ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o y ≤
-      riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y + ENNReal.ofReal η := by
-  by_cases htop : riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y = ⊤
+    ∀ᶠ t in 𝓝[<] σ, riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o y ≤
+      riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y + ENNReal.ofReal η := by
+  by_cases htop : riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y = ⊤
   · exact Eventually.of_forall fun t => by rw [htop, top_add]; exact le_top
-  set d := (riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y).toReal with hddef
+  set d := (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y).toReal with hddef
   have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
-  have hd : riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y = ENNReal.ofReal d :=
+  have hd : riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y = ENNReal.ofReal d :=
     (ENNReal.ofReal_toReal htop).symm
   set ε := min (1 / 2) (η / (2 * (d + 1))) with hεdef
   have hε0 : 0 < ε := lt_min (by norm_num) (by positivity)
@@ -177,9 +177,9 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
     DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη hε0 hε1 (min_le_right _ _)
   filter_upwards [S.closedSlab_eventually_comparison 0 hε0] with t ⟨C⟩
   have hR : 0 < d + η := by positivity
-  have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel) (S.flow.base.metric t) o (d + η),
-      ∀ v : TangentSpace ThreeModel z, (S.flow.base.metric t).inner z v v ≤
-        L ^ 2 * (S.flow.base.metric σ).inner
+  have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel) (S.flow.metric t) o (d + η),
+      ∀ v : TangentSpace ThreeModel z, (S.flow.metric t).inner z v v ≤
+        L ^ 2 * (S.flow.metric σ).inner
           ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) z)
           (mfderiv ThreeModel ThreeModel
             (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) z v)
@@ -192,20 +192,20 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
     rw [hL2, ← div_eq_inv_mul, le_div_iff₀ (by linarith)]
     linarith
   have hcap := DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
-    (S.flow.base.metric t) (S.flow.base.metric σ)
+    (S.flow.metric t) (S.flow.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) o hR hL0
     (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact (fun _ _ => mem_univ _)
     hlower
-  have hy : y ∈ riemannianBallOf (I := ThreeModel) (S.flow.base.metric σ)
+  have hy : y ∈ riemannianBallOf (I := ThreeModel) (S.flow.metric σ)
       ((DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) o)
       ((d + η) / L) := by
-    change riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y <
+    change riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y <
       ENNReal.ofReal ((d + η) / L)
     rw [hd, ENNReal.ofReal_lt_ofReal_iff (by positivity), lt_div_iff₀ hL0]
     linarith
   obtain ⟨z, hz, hzy⟩ := hcap hy
   have hzy' : z = y := hzy
-  have hz' : riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o y ≤
+  have hz' : riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o y ≤
       ENNReal.ofReal (d + η) := hzy' ▸ hz
   refine hz'.trans ?_
   rw [hd, ENNReal.ofReal_add hd0 hη.le]
@@ -213,34 +213,34 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
 theorem closedSlab_localizedBad (S : P.ClosedSlab u σ) {y o : P.Carrier}
     {ηfine ηout C1 C2 m : ℝ} (hle : ηfine ≤ Geometry.Neck.neckModelTolerance (ηout / 2))
     (hηout : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y) {C1out C2out : ℝ}
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y) {C1out C2out : ℝ}
     (h1 : 2 * C1 ≤ C1out) (h2 : 1000 * C2 ≤ C2out)
-    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric σ) ηout C1out C2out y,
+    (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric σ) ηout C1out C2out y,
       W.capTubeHasNeckChart ηout) (L : ℝ) (hL : 0 < L) :
     LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
-      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 z,
+      (fun t z => ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 z,
         W.capTubeHasNeckChart ηfine ∧ W.HasMargins m)
-      (fun t z => metricScalarAt (S.flow.base.metric t) z)
-      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o z)
-      σ (metricScalarAt (S.flow.base.metric σ) y) L
-      (riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y) := by
+      (fun t z => metricScalarAt (S.flow.metric t) z)
+      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o z)
+      σ (metricScalarAt (S.flow.metric σ) y) L
+      (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y) := by
   intro δ hδ ε hε
-  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.base.metric t) ηfine C1 C2 y,
+  have hbad : ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.flow.metric t) ηfine C1 C2 y,
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m := by
     intro h
     exact hnot (S.spatialWitness_of_closedSlab hle hηout hC1 hC2 hm0 hm1 hQ
       (h.mono fun _ hn => not_not.mp hn) h1 h2)
   have hwin : ∀ᶠ t in 𝓝[<] σ, t ∈ Ioo (σ - δ) σ := Ioo_mem_nhdsLT (by linarith)
   have hratio : ∀ᶠ t in 𝓝[<] σ,
-      |metricScalarAt (S.flow.base.metric t) y / metricScalarAt (S.flow.base.metric σ) y - 1| <
+      |metricScalarAt (S.flow.metric t) y / metricScalarAt (S.flow.metric σ) y - 1| <
         ε := by
-    have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.base.metric σ) y)
+    have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.metric σ) y)
     rw [div_self hQ.ne'] at h
     exact (Metric.tendsto_nhds.mp h ε hε).mono fun t ht => by
       rw [Real.dist_eq] at ht
       exact ht
   have hdist := S.closedSlab_eventually_edist_le o y
-    (by positivity : 0 < L / (4 * Real.sqrt (metricScalarAt (S.flow.base.metric σ) y)))
+    (by positivity : 0 < L / (4 * Real.sqrt (metricScalarAt (S.flow.metric σ) y)))
   obtain ⟨t, hb, ⟨hw, hr⟩, hdi⟩ := (hbad.and_eventually ((hwin.and hratio).and hdist)).exists
   exact ⟨t, y, hw.1, hw.2, hb, hr, hdi⟩
 
@@ -297,25 +297,25 @@ variable {P : OrientedThreeStage.{u}} {a σ : ℝ}
 theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
     (hgrad : ∀ w : TangentSpace ThreeModel y,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w)| ≤
-        C2 * metricScalarAt (S.flow.base.metric σ) y *
-          Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
-          Real.sqrt ((S.flow.base.metric σ).inner y w w))
-    (hpos : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+        C2 * metricScalarAt (S.flow.metric σ) y *
+          Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
+          Real.sqrt ((S.flow.metric σ).inner y w w))
+    (hpos : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) :
-    ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
+    ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδsec⟩ := exists_positiveDelta hC2₁ (half_pos hQ)
-  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.base.metric σ) y / 2 ≤
-      metricScalarAt (S.flow.base.metric t) y :=
+  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.metric σ) y / 2 ≤
+      metricScalarAt (S.flow.metric t) y :=
     (S.tendsto_scalar y).eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨t, ⟨W, hW⟩, ⟨C⟩, hlo⟩ :=
     (hpos.and_eventually ((S.closedSlab_eventually_comparison 2 hδ).and hlow)).exists
   obtain ⟨W', hW', -, -⟩ := exists_positive_wholeComponent_transport hC1₁ hC2₁
-    (half_pos hQ) hδ.le hδ1 hδθ hδK hδsec (S.flow.base.metric t) y W hW hlo
-    (S.flow.base.metric σ)
+    (half_pos hQ) hδ.le hδ1 hδθ hδK hδsec (S.flow.metric t) y W hW hlo
+    (S.flow.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier)
     le_rfl (fun _ _ => mem_univ _)
     (C.mono (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
@@ -325,15 +325,15 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hη0 : 0 < η₁) (hηlt : η₁ < ε) (hεhalf : ε ≤ 1 / 2)
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
     (hgrad : ∀ w : TangentSpace ThreeModel y,
-      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.base.metric σ)) y w)| ≤
-        C2 * metricScalarAt (S.flow.base.metric σ) y *
-          Real.sqrt (metricScalarAt (S.flow.base.metric σ) y) *
-          Real.sqrt ((S.flow.base.metric σ).inner y w w))
-    (hround : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+      |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (metricScalarAt (S.flow.metric σ)) y w)| ≤
+        C2 * metricScalarAt (S.flow.metric σ) y *
+          Real.sqrt (metricScalarAt (S.flow.metric σ) y) *
+          Real.sqrt ((S.flow.metric σ).inner y w w))
+    (hround : ∃ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R) :
-    ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
+    ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   set order := ⌈ε⁻¹⌉₊ with horderdef
   set K := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
@@ -344,14 +344,14 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     rw [hepscdef, mul_div_cancel₀ _ hK.ne']
   obtain ⟨δ, hδ, hδ1, hδθ, hδK, hδc⟩ :=
     exists_roundDelta (max 2 order) hC2₁ (half_pos hQ) hepsc
-  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.base.metric σ) y / 2 ≤
-      metricScalarAt (S.flow.base.metric t) y :=
+  have hlow : ∀ᶠ t in 𝓝[<] σ, metricScalarAt (S.flow.metric σ) y / 2 ≤
+      metricScalarAt (S.flow.metric t) y :=
     (S.tendsto_scalar y).eventually (eventually_ge_nhds (half_lt_self hQ))
   obtain ⟨t, ⟨W, hW⟩, ⟨C⟩, hlo⟩ := (hround.and_eventually
     ((S.closedSlab_eventually_comparison (max 2 order) hδ).and hlow)).exists
   have horderR : order ≤ ⌈η₁⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
   obtain ⟨W', hW', -, -⟩ := Geometry.Metric.Comparison.exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
-    hδ.le hδ1 hδθ hδK hδc (S.flow.base.metric t) y W hW hlo (S.flow.base.metric σ)
+    hδ.le hδ1 hδθ hδK hδc (S.flow.metric t) y W hW hlo (S.flow.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (le_max_left _ _)
     (fun _ _ => mem_univ _)
     (C.mono (subset_univ _) le_rfl le_rfl) order horderR
@@ -363,13 +363,13 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
+    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε) :
-    ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+    ∃ᶠ t in 𝓝[<] σ, ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       W.capTubeHasNeckChart η₁ := by
   intro hev
-  have hgood : ∀ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+  have hgood : ∀ᶠ t in 𝓝[<] σ, ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
       W.capTubeHasNeckChart η₁ := hev.mono fun _ hn => not_not.mp hn
   obtain ⟨t₀, W₀, -⟩ := hgood.exists
   have hη0 : 0 < η₁ := W₀.eps_pos
@@ -384,7 +384,7 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     filter_upwards [hgood] with t ht
     obtain ⟨W, -⟩ := ht
     exact W.gradient u'
-  by_cases hMG : ∀ᶠ t in 𝓝[<] σ, ∃ W' : SpatialCanonicalWitness (S.flow.base.metric t)
+  by_cases hMG : ∀ᶠ t in 𝓝[<] σ, ∃ W' : SpatialCanonicalWitness (S.flow.metric t)
       (neckModelTolerance (ε / 2)) (max C1₁ 9 + Real.sqrt C2₁) (1200 * C2₁) y,
       W'.capTubeHasNeckChart (neckModelTolerance (ε / 2)) ∧
         W'.HasMargins (min (1 / 20) (1 / (10 * C1₁ * Real.sqrt C2₁)))
@@ -396,9 +396,9 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
       hQ hMG h1 (by linarith))
   · rw [not_eventually] at hMG
     have hwhole : ∃ᶠ t in 𝓝[<] σ,
-        (∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+        (∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
           ∃ wh d sc, W.alternative = SpatialCanonicalAlternative.positive wh d sc) ∨
-        ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ y,
+        ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ y,
           ∃ wh R, W.alternative = SpatialCanonicalAlternative.round wh R := by
       have hN : neckModelTolerance (ε / 2) < 1 / 11 := hNle.trans_lt (by linarith)
       refine (hMG.and_eventually hgood).mono fun t ht => ?_
@@ -418,29 +418,29 @@ theorem closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrie
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
     (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
-    (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
-    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
+    (hQ : 0 < metricScalarAt (S.flow.metric σ) y)
+    (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε) (L : ℝ) (hL : 0 < L) :
     LeftLocalizedBadAt (X := fun _ : ℝ => P.Carrier) (fun t : ℝ => t)
-      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric t) η₁ C1₁ C2₁ z,
+      (fun t z => ¬ ∃ W : SpatialCanonicalWitness (S.flow.metric t) η₁ C1₁ C2₁ z,
         W.capTubeHasNeckChart η₁)
-      (fun t z => metricScalarAt (S.flow.base.metric t) z)
-      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.base.metric t) o z)
-      σ (metricScalarAt (S.flow.base.metric σ) y) L
-      (riemannianEDistOf (I := ThreeModel) (S.flow.base.metric σ) o y) := by
+      (fun t z => metricScalarAt (S.flow.metric t) z)
+      (fun t z => riemannianEDistOf (I := ThreeModel) (S.flow.metric t) o z)
+      σ (metricScalarAt (S.flow.metric σ) y) L
+      (riemannianEDistOf (I := ThreeModel) (S.flow.metric σ) o y) := by
   intro δ hδ ε' hε'
   have hbad := S.closedSlab_frequently_bad hε0 hε hη hsmall h1 h2 hQ hnot
   have hwin : ∀ᶠ t in 𝓝[<] σ, t ∈ Ioo (σ - δ) σ := Ioo_mem_nhdsLT (by linarith)
   have hratio : ∀ᶠ t in 𝓝[<] σ,
-      |metricScalarAt (S.flow.base.metric t) y / metricScalarAt (S.flow.base.metric σ) y - 1| <
+      |metricScalarAt (S.flow.metric t) y / metricScalarAt (S.flow.metric σ) y - 1| <
         ε' := by
-    have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.base.metric σ) y)
+    have h := (S.tendsto_scalar y).div_const (metricScalarAt (S.flow.metric σ) y)
     rw [div_self hQ.ne'] at h
     exact (Metric.tendsto_nhds.mp h ε' hε').mono fun t ht => by
       rw [Real.dist_eq] at ht
       exact ht
   have hdist := S.closedSlab_eventually_edist_le o y
-    (by positivity : 0 < L / (4 * Real.sqrt (metricScalarAt (S.flow.base.metric σ) y)))
+    (by positivity : 0 < L / (4 * Real.sqrt (metricScalarAt (S.flow.metric σ) y)))
   obtain ⟨t, hb, ⟨hw, hr⟩, hdi⟩ := (hbad.and_eventually ((hwin.and hratio).and hdist)).exists
   exact ⟨t, y, hw.1, hw.2, hb, hr, hdi⟩
 
@@ -455,7 +455,7 @@ theorem exists_spatialCanonicalWitness_finalSlab_iff (h : H.time (Fin.last H.eve
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier} (hz : HEq z z₀)
     {η C1 C2 : ℝ} :
     (∃ W : SpatialCanonicalWitness (H.stageMetric k τ) η C1 C2 z, W.capTubeHasNeckChart η) ↔
-      ∃ W : SpatialCanonicalWitness ((H.finalSlab h).flow.base.metric τ) η C1 C2 z₀,
+      ∃ W : SpatialCanonicalWitness ((H.finalSlab h).flow.metric τ) η C1 C2 z₀,
         W.capTubeHasNeckChart η := by
   subst e
   obtain rfl := eq_of_heq hz
@@ -466,7 +466,7 @@ theorem scalar_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
     (hz : HEq z z₀) :
     metricScalarAt (H.stageMetric k τ) z =
-      metricScalarAt ((H.finalSlab h).flow.base.metric τ) z₀ := by
+      metricScalarAt ((H.finalSlab h).flow.metric τ) z₀ := by
   subst e
   obtain rfl := eq_of_heq hz
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)]
@@ -476,7 +476,7 @@ theorem edist_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
     {o z : (H.stage k).Carrier} {o₀ z₀ : (H.stage (Fin.last H.eventCount)).Carrier}
     (ho : HEq o o₀) (hz : HEq z z₀) :
     riemannianEDistOf (H.stageMetric k τ) o z =
-      riemannianEDistOf (I := ThreeModel) ((H.finalSlab h).flow.base.metric τ) o₀ z₀ := by
+      riemannianEDistOf (I := ThreeModel) ((H.finalSlab h).flow.metric τ) o₀ z₀ := by
   subst e
   obtain rfl := eq_of_heq ho
   obtain rfl := eq_of_heq hz
@@ -522,28 +522,28 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
     ⟨_, (cast_heq (congrArg (fun k => (H.stage k).Carrier) hσj) _).symm⟩
   have hReq := scalar_eq hlast hσj (σ : ℝ) hy
   have hDeq := edist_eq hlast hσj (σ : ℝ) ho hy
-  have hQ : 0 < metricScalarAt ((H.finalSlab hlast).flow.base.metric σ) y₀ := by
+  have hQ : 0 < metricScalarAt ((H.finalSlab hlast).flow.metric σ) y₀ := by
     rw [← hReq]
     exact hR
-  have hnot : ¬ ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.base.metric σ) ε C1 C2 y₀,
+  have hnot : ¬ ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric σ) ε C1 C2 y₀,
       W.capTubeHasNeckChart ε := by
     intro hW
     refine hbad ⟨(exists_spatialCanonicalWitness_finalSlab_iff (τ := (σ : ℝ)) hlast hσj hy).mpr hW, fun _ hlt => ?_⟩
     rw [hσ] at hlt
     exact absurd hlt (lt_irrefl _)
-  have eR : metricScalarAt ((H.finalSlab hlast).flow.base.metric (σ : ℝ)) y₀ =
-      metricScalarAt ((H.finalSlab hlast).flow.base.metric H.horizon) y₀ := by
+  have eR : metricScalarAt ((H.finalSlab hlast).flow.metric (σ : ℝ)) y₀ =
+      metricScalarAt ((H.finalSlab hlast).flow.metric H.horizon) y₀ := by
     rw [hσ]
-  have eD : riemannianEDistOf (I := ThreeModel) ((H.finalSlab hlast).flow.base.metric (σ : ℝ))
+  have eD : riemannianEDistOf (I := ThreeModel) ((H.finalSlab hlast).flow.metric (σ : ℝ))
       o₀ y₀ = riemannianEDistOf (I := ThreeModel)
-        ((H.finalSlab hlast).flow.base.metric H.horizon) o₀ y₀ := by
+        ((H.finalSlab hlast).flow.metric H.horizon) o₀ y₀ := by
     rw [hσ]
-  have eW : (∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.base.metric (σ : ℝ))
+  have eW : (∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric (σ : ℝ))
       ε C1 C2 y₀, W.capTubeHasNeckChart ε) ↔
-      ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.base.metric H.horizon)
+      ∃ W : SpatialCanonicalWitness ((H.finalSlab hlast).flow.metric H.horizon)
         ε C1 C2 y₀, W.capTubeHasNeckChart ε := by
     rw [hσ]
-  have hQ' : 0 < metricScalarAt ((H.finalSlab hlast).flow.base.metric H.horizon) y₀ := by
+  have hQ' : 0 < metricScalarAt ((H.finalSlab hlast).flow.metric H.horizon) y₀ := by
     rw [← eR]
     exact hQ
   have hK := (H.finalSlab hlast).closedSlab_localizedBad_noMargin (o := o₀) hε0 hε hη

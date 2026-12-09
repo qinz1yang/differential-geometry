@@ -49,9 +49,9 @@ private theorem convergesOn_subsequenceMaps_of_eq {X : FlowSequence.{u}}
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f) {k₁ k₂ : ℕ → ℕ}
     (hk₁ : StrictMono k₁) (hk₂ : StrictMono k₂) (h : k₁ = k₂)
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D} :
-    ConvergesOn (subsequenceMaps F k₁ hk₁) S →
-      ConvergesOn (subsequenceMaps F k₂ hk₂) S := by
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)} :
+    ConvergesOn (subsequenceMaps F k₁ hk₁) S D →
+      ConvergesOn (subsequenceMaps F k₂ hk₂) S D := by
   cases h
   intro hc
   rwa [subsequenceMaps_strictMono_congr F hk₁ hk₂]
@@ -62,7 +62,7 @@ theorem ancientExtension_nonempty_iff_halfLineAncientLimitFrontier {eps kappa si
     Nonempty (AncientExtension B) ↔ HalfLineAncientLimitFrontier B := by
   constructor
   · rintro ⟨E⟩
-    refine ⟨fun s => E.extension.solution.base.metric s,
+    refine ⟨fun s => E.extension.solution.metric s,
       ⟨?_, ?_, E.diagonal, E.strictMono, ?_⟩, E.extension.isSolution, E.ancient⟩
     · exact E.extension.terminal
     · exact E.agrees
@@ -91,7 +91,7 @@ theorem ancient_extension_iff_halfLineAncientExtensionFrontier {kappa sigma : �
 theorem halfLineAncientLimitFrontier_of_windowedTerminalComparison {eps kappa sigma : ℝ}
     {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
-    (hconv : WindowedTerminalComparison B ancientTimeInterval B.solution.base.metric)
+    (hconv : WindowedTerminalComparison B ancientTimeInterval B.solution.metric)
     (hancient : HalfLineExtensionAncient B) :
     HalfLineAncientLimitFrontier B :=
   halfLineAncientLimitFrontier_of_exists_ancient

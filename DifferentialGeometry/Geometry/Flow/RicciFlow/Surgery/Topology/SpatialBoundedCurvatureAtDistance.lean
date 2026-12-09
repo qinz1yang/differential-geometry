@@ -127,7 +127,7 @@ theorem scalar_bounds_of_riemannianEDistOf_lt_of_spatiallyCanonicalBefore
     {ε C1 C2 q t₀ t : ℝ} (ht : t ∈ Ioo a t₀) (hq : 0 ≤ q) (hC2 : 1 ≤ C2)
     (hG : G.SpatiallyCanonicalBefore ε C1 C2 q t₀) (n : ℕ) {y z : P.Carrier}
     (hy : C2 ^ n * q < G.flow.scalar t y)
-    (hz : riemannianEDistOf (I := ThreeSpaceModel) (G.flow.base.metric t) y z < ENNReal.ofReal
+    (hz : riemannianEDistOf (I := ThreeSpaceModel) (G.flow.metric t) y z < ENNReal.ofReal
       ((∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹) / Real.sqrt (G.flow.scalar t y))) :
     (C2 ^ n)⁻¹ * G.flow.scalar t y ≤ G.flow.scalar t z ∧
       G.flow.scalar t z ≤ C2 ^ n * G.flow.scalar t y :=

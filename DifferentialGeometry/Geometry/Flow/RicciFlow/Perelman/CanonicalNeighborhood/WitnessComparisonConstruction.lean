@@ -133,7 +133,7 @@ theorem eventually_pointed_metric_comparison_on_strict_closedWindow
     {X : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
     {P : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)} {phi : ℕ → ℕ}
     (Phi : PointedCGHMaps (I := Topology.Manifold.ThreeSpaceModel) X P phi)
-    {D₀ : RealTimeInterval} (L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D₀) (hL : IsSolutionOn L)
+    {D₀ : RealTimeInterval} (L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (hL : IsSolutionOn L D₀)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ X.D.carrier) (hregular : Ioo a b ⊆ X.D.regular)
     (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
@@ -141,12 +141,12 @@ theorem eventually_pointed_metric_comparison_on_strict_closedWindow
     (hG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
       ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-        (G i t).inner x v w = ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        (G i t).inner x v w = ((X.term (phi i)).S.metric t).inner (Phi.map i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Phi.map i) x w))
     (B : ℕ → ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (n := ∞) 2)
     (C : ℕ → ℝ → Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) (n := ∞) 2)
     (hBzero : ∀ n s, B n 0 s = metricTensorField (G n s))
-    (hCzero : ∀ s, C 0 s = metricTensorField (L.base.metric s))
+    (hCzero : ∀ s, C 0 s = metricTensorField (L.metric s))
     (hB : ∀ n q s, s ∈ Icc c b → ∀ x : P.M,
       HasDerivWithinAt (fun t => B n q t x) (B n (q + 1) s x) (Icc c b) s)
     (hC : ∀ q s, s ∈ Icc c b → ∀ x : P.M,
@@ -156,14 +156,14 @@ theorem eventually_pointed_metric_comparison_on_strict_closedWindow
       IsCompact Q → Q ⊆ (extChartAt Topology.Manifold.ThreeSpaceModel p).target → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc u v, ∀ y ∈ Q,
         ‖iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (G n t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (L.base.metric t) p i j) y‖ ≤ ε)
+          iteratedFDeriv ℝ r (chartGramOnE (I := Topology.Manifold.ThreeSpaceModel) (L.metric t) p i j) y‖ ≤ ε)
     (K : Set P.M) (hK : IsCompact K) (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn L.base.metric
-      (fun t => (X.term (phi i)).S.base.metric t) (Phi.map i) K (Icc u v) order ε) := by
+    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn L.metric
+      (fun t => (X.term (phi i)).S.metric t) (Phi.map i) K (Icc u v) order ε) := by
   classical
   have hclose : ∀ᶠ i in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc u v, ∀ x ∈ K,
       tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) (p : ℕ) (B i (q : ℕ) t - C (q : ℕ) t)
-        (L.base.metric t) (L.base.metric t) x ≤ ε := by
+        (L.metric t) (L.metric t) x ≤ ε := by
     rw [Filter.eventually_all]
     intro p
     rw [Filter.eventually_all]
@@ -173,8 +173,8 @@ theorem eventually_pointed_metric_comparison_on_strict_closedWindow
       isCompact_Icc hJb hgram K hK p q ε hε)
   filter_upwards [hclose, hG K hK] with i hi hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
-  refine ⟨metricComparisonOnOfGenuineTimeTowers L.base.metric
-    (fun t => (X.term (phi i)).S.base.metric t) (Phi.map i) K (Icc u v)
+  refine ⟨metricComparisonOnOfGenuineTimeTowers L.metric
+    (fun t => (X.term (phi i)).S.metric t) (Phi.map i) K (Icc u v)
     (uniqueDiffOn_Icc huv) order ε (B i) C ?_ ?_ ?_ ?_ ?_⟩
   · intro s y hy w
     rw [hBzero i s, metricTensorField_apply]

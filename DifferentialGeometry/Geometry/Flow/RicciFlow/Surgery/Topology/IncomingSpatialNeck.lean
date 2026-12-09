@@ -45,18 +45,18 @@ private theorem IncomingBackwardNeck.exists_normalizedNeck_at_time_of_scalar_nor
     (B : IncomingBackwardNeck H i N r) {t : ℝ}
     (ht : t ∈ Ico (H.time i.castSucc) (H.time i.succ))
     (hwindow : H.time i.succ - r ^ 2 ≤ t)
-    (hQ : 0 < metricScalarAt ((H.event i).incoming.flow.base.metric t) N.center.val)
+    (hQ : 0 < metricScalarAt ((H.event i).incoming.flow.metric t) N.center.val)
     (hclose : metricDerivNormSupOn (neckClosedTest δ) k
-      (scaleMetric (r ^ 2 * metricScalarAt ((H.event i).incoming.flow.base.metric t) N.center.val)
+      (scaleMetric (r ^ 2 * metricScalarAt ((H.event i).incoming.flow.metric t) N.center.val)
         (mul_pos (sq_pos_of_pos B.radius_pos) hQ)
         (B.metric ((t - H.time i.succ) / r ^ 2)))
       (roundCylinderMetric.restrictOpen (neckBuffer δ))
       (roundCylinderMetric.restrictOpen (neckBuffer δ)) < δ) :
-    ∃ A : NormalizedNeck ((H.event i).incoming.flow.base.metric t) δ k,
+    ∃ A : NormalizedNeck ((H.event i).incoming.flow.metric t) δ k,
       A.center = N.center.val ∧ A.sphereMark = N.sphereMark ∧
       (∀ z : neckBuffer δ, A.chart z = (N.chart z).val) ∧
       A.normalizedMetric = scaleMetric
-        (r ^ 2 * metricScalarAt ((H.event i).incoming.flow.base.metric t) N.center.val)
+        (r ^ 2 * metricScalarAt ((H.event i).incoming.flow.metric t) N.center.val)
         (mul_pos (sq_pos_of_pos B.radius_pos) hQ)
         (B.metric ((t - H.time i.succ) / r ^ 2)) := by
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos B.radius_pos
@@ -70,7 +70,7 @@ private theorem IncomingBackwardNeck.exists_normalizedNeck_at_time_of_scalar_nor
   let chart := B.stageChart i le_rfl ha
   have hchart : ∀ z : neckBuffer δ, chart z = (N.chart z).val :=
     B.terminal_chart ha
-  let Q := metricScalarAt ((H.event i).incoming.flow.base.metric t) N.center.val
+  let Q := metricScalarAt ((H.event i).incoming.flow.metric t) N.center.val
   let gN := scaleMetric (r ^ 2 * Q) (mul_pos hr2 hQ)
     (B.metric ((t - H.time i.succ) / r ^ 2))
   refine ⟨{
@@ -100,11 +100,11 @@ private theorem IncomingBackwardNeck.exists_normalizedNeck_at_time_of_scalar_nor
 theorem IncomingBackwardNeck.eventually_exists_normalizedNeck
     (B : IncomingBackwardNeck H i N r) (hscale : N.scale = (r ^ 2)⁻¹) :
     ∀ᶠ t in 𝓝[<] H.time i.succ,
-      ∃ A : NormalizedNeck ((H.event i).incoming.flow.base.metric t) δ k,
+      ∃ A : NormalizedNeck ((H.event i).incoming.flow.metric t) δ k,
         A.center = N.center.val ∧ A.sphereMark = N.sphereMark ∧
         ∀ z : neckBuffer δ, A.chart z = (N.chart z).val := by
   let s := H.time i.succ
-  let Q := fun t => metricScalarAt ((H.event i).incoming.flow.base.metric t) N.center.val
+  let Q := fun t => metricScalarAt ((H.event i).incoming.flow.metric t) N.center.val
   let v := fun t => (t - s) / r ^ 2
   let gRef := roundCylinderMetric.restrictOpen (neckBuffer δ)
   let err := fun v => metricDerivNormSupOn (neckClosedTest δ) k (B.metric v) gRef gRef
@@ -161,13 +161,13 @@ theorem IncomingBackwardNeck.eventually_exists_spatialNeck
     (B : IncomingBackwardNeck H i N r) (hscale : N.scale = (r ^ 2)⁻¹)
     {eps : ℝ} (heps : δ ≤ eps) (hsmall : eps < 1 / 11) (hk : ⌈eps⁻¹⌉₊ ≤ k) :
     ∀ᶠ t in 𝓝[<] H.time i.succ,
-      ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps N.center.val,
+      ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps N.center.val,
         nk.center = N.sphereMark ∧
         ∀ z : neckBuffer δ, nk.map z.val = (N.chart z).val := by
   filter_upwards [B.eventually_exists_normalizedNeck hscale] with t ht
   obtain ⟨A, hcenter, hmark, hchart⟩ := ht
   obtain ⟨nk, hnmark, hnchart⟩ := A.exists_spatialNeck heps hsmall hk
-  have hout : ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps A.center,
+  have hout : ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps A.center,
       nk.center = N.sphereMark ∧
       ∀ z : neckBuffer δ, nk.map z.val = (N.chart z).val :=
     ⟨nk, hnmark.trans hmark, fun z => (hnchart z).trans (hchart z)⟩
@@ -180,7 +180,7 @@ theorem GeometricCutoffRecord.eventually_exists_spatialNeck
     (heps : ∀ j, R.delta j ≤ eps) :
     ∀ᶠ t in 𝓝[<] H.time i.succ,
       ∀ j : (H.event i).transition.trace.tubes.Index,
-        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
+        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps (R.neck j).center.val,
           nk.center = (R.neck j).sphereMark ∧
           ∀ q : TubeDomain, nk.map (q.1, q.2.val) =
             (H.event i).transition.trace.tubes.tube j q := by
@@ -207,7 +207,7 @@ theorem GeometricCutoffRecord.exists_late_spatialNecks
     (heps : ∀ j, R.delta j ≤ eps) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ t ∈ Ioo d (H.time i.succ),
       ∀ j : (H.event i).transition.trace.tubes.Index,
-        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps (R.neck j).center.val,
+        ∃ nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps (R.neck j).center.val,
           nk.center = (R.neck j).sphereMark ∧
           ∀ q : TubeDomain, nk.map (q.1, q.2.val) =
             (H.event i).transition.trace.tubes.tube j q := by

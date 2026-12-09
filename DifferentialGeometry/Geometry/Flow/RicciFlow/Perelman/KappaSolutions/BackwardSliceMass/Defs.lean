@@ -43,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance defsMeasurableSpace : MeasurableSpace M := borel M
 private local instance defsBorelSpace : BorelSpace M := ⟨rfl⟩
 
-def asymptoticReducedVolume {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) : ℝ≥0∞ :=
+def asymptoticReducedVolume
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) : ℝ≥0∞ :=
   ⨅ tau : Ioi (0 : ℝ), intrinsicReducedVolume S T p tau
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

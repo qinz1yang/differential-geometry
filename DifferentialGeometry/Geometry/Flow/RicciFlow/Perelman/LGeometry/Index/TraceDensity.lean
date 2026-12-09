@@ -253,16 +253,16 @@ private theorem sum_nablaRicci_div
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lRegularizedIndexIntegrand_trace
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ r, TangentSpace I (alpha r))
     (s : Real)
     (hDP : ∀ i,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (alpha s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0) :
     ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndexIntegrand S T alpha (P i) (P i) s =
@@ -270,15 +270,15 @@ theorem lRegularizedIndexIntegrand_trace
         (1 / 2 : Real) * S.ricciAt (T - s ^ 2) (alpha s)
           (vec2 (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) +
         s ^ 2 * laplacian (I := I)
-          (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
-          (S.base.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s) := by
+          (leviCivitaConnection (I := I) (S.metric (T - s ^ 2)))
+          (S.metric (T - s ^ 2)) (S.scalar (T - s ^ 2)) (alpha s) := by
   classical
   let t := T - s ^ 2
-  let g := S.base.metric t
+  let g := S.metric t
   let x := alpha s
   let A := lVelocity (I := I) alpha s
   let dRic := totalNabla0SFun (𝕜 := Real) (I := I) 2
-    (S.base.connection t) (S.ricci t) x
+    (S.connection t) (S.ricci t) x
   have hD :
       ∑ i, g.inner x
           (covDerivAlong (I := I) g alpha (P i) s)
@@ -288,17 +288,16 @@ theorem lRegularizedIndexIntegrand_trace
     simp only [map_smul, smul_apply, smul_eq_mul]
     rw [← Finset.mul_sum, ← Finset.mul_sum]
     have hsharp :
-        ∑ i, (S.base.metric (T - s ^ 2)).inner (alpha s)
-            (ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (P i s))
-            (ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (P i s)) =
+        ∑ i, (S.metric (T - s ^ 2)).inner (alpha s)
+            (ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P i s))
+            (ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P i s)) =
           ricciNorm (I := I) S (T - s ^ 2) (alpha s) := by
-      simpa only [g, t, x, ricciNorm, SolutionOn.family, SolutionOn.ricci,
-        SolutionFamily.ricci] using
+      simpa only [g, t, x, ricciNorm, SolutionFamily.family, SolutionFamily.ricci] using
         (sum_ricciSharp_sq (I := I) g x (fun i ↦ P i s) hON)
     rw [hsharp]
     ring
   have hRm :
-      ∑ i, S.base.rm04 t x (vec4 (P i s) A A (P i s)) =
+      ∑ i, S.rm04 t x (vec4 (P i s) A A (P i s)) =
         S.ricciAt t x (vec2 A A) := by
     change ∑ i, metricRm04 (I := I) (M := M) g x
         (vec4 (P i s) A A (P i s)) =
@@ -306,7 +305,7 @@ theorem lRegularizedIndexIntegrand_trace
     simpa only [metricRicci_apply] using
       (sum_rm04_diag (I := I) g x A (fun i ↦ P i s) hON)
   have hHess :
-      ∑ i, hessianSec (I := I) (S.base.connection t)
+      ∑ i, hessianSec (I := I) (S.connection t)
           (metricCov_smooth (I := I) g) (S.scalar t)
           (scalarSmoothOfSolution (I := I) S t) x (vec2 (P i s) (P i s)) =
         laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x := by
@@ -359,8 +358,8 @@ theorem lRegularizedIndexIntegrand_trace
     ∑ i, ((1 / 2 : Real) *
           (g.inner x (covDerivAlong (I := I) g alpha (P i) s)
               (covDerivAlong (I := I) g alpha (P i) s) -
-            S.base.rm04 t x (vec4 (P i s) A A (P i s))) +
-        s ^ 2 * hessianSec (I := I) (S.base.connection t)
+            S.rm04 t x (vec4 (P i s) A A (P i s))) +
+        s ^ 2 * hessianSec (I := I) (S.connection t)
           (metricCov_smooth (I := I) g) (S.scalar t)
           (scalarSmoothOfSolution (I := I) S t) x (vec2 (P i s) (P i s)) +
         s * (dRic (vec3 A (P i s) (P i s)) -

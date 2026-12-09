@@ -22,9 +22,9 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem intrinsicReducedVolume_eq_normalizedShrinkerMass
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) :
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) :
     intrinsicReducedVolume S T p tau =
-      normalizedShrinkerMass (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (T - tau)))
+      normalizedShrinkerMass (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (T - tau)))
         (fun q => redLength S T p q tau) := by
   rw [normalizedShrinkerMass_scaleMetric_inv_eq_lintegral_perelmanDensity _ htau]
   apply lintegral_congr
@@ -38,16 +38,16 @@ theorem intrinsicReducedVolume_eq_normalizedShrinkerMass
   ring
 
 theorem intrinsicReducedVolume_eq_lintegral_perelmanDensity_scaled
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     {c tau : ℝ} (hc : 0 < c) (htau : 0 < tau) :
     intrinsicReducedVolume S T p (c * tau) =
       ∫⁻ x, ENNReal.ofReal (perelmanDensity (Module.finrank ℝ E) tau
         (fun y => redLength S T p y (c * tau)) x)
         ∂riemannianVolumeMeasure (I := I) (M := M)
-          (scaleMetric c⁻¹ (inv_pos.mpr hc) (S.base.metric (T - c * tau))) := by
+          (scaleMetric c⁻¹ (inv_pos.mpr hc) (S.metric (T - c * tau))) := by
   let g := scaleMetric (c * tau)⁻¹ (inv_pos.mpr (mul_pos hc htau))
-    (S.base.metric (T - c * tau))
-  have hg : scaleMetric c⁻¹ (inv_pos.mpr hc) (S.base.metric (T - c * tau)) =
+    (S.metric (T - c * tau))
+  have hg : scaleMetric c⁻¹ (inv_pos.mpr hc) (S.metric (T - c * tau)) =
       scaleMetric tau htau g := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w

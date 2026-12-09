@@ -63,13 +63,13 @@ theorem good_point_derivatives_of_harnackCollapseBound {kappa : ℝ}
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D),
-        IsSolutionOn S → interior D.carrier ⊆ D.regular →
+        (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → interior D.carrier ⊆ D.regular →
           ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-          ∀ x t, Nonempty (WindowedModelWitness eps kappa S x t) →
+          ∀ x t, Nonempty (WindowedModelWitness eps kappa S D x t) →
             (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x, |scalarDifferential S t x v| ≤
               2 * C * S.scalar t x * Real.sqrt (S.scalar t x) *
-                Real.sqrt ((S.base.metric t).inner x v v)) ∧
+                Real.sqrt ((S.metric t).inner x v v)) ∧
             |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C * S.scalar t x ^ 2 :=
   good_point_derivatives_of_modelCurvatureBound
     (modelCurvatureBoundNearBase_of_harnackCollapseBound (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) h)
@@ -108,7 +108,7 @@ theorem recentered_source_bound_of_harnackCollapseBound {kappa sigma : ℝ} {Phi
             ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
               ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
                 (X.term i).S.scalar s z ≤ A →
-                Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+                Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
                   (X.term i).S.scalar s y ≤ C) := by
   obtain ⟨c, hc, hlocal⟩ := exists_terminalLocalPropagationBound_of_harnackCollapseBound h
   exact ⟨c, hc, hlocal, fun hfar =>

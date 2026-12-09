@@ -21,9 +21,9 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.exists_compact_relative_quad_bound (L : G.TerminalLimitMetric)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
-      |((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner x v v -
+      |((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v -
         L.metric.inner x v v| ≤ ε *
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
   let : SecondCountableTopology P.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
@@ -32,7 +32,7 @@ theorem TerminalLimitMetric.exists_compact_relative_quad_bound (L : G.TerminalLi
   obtain ⟨d, hd, hbound⟩ := L.converges K hK 0 (ε / (1 + ε)) (div_pos hε he)
   refine ⟨d, hd, ?_⟩
   intro t ht x hx v
-  let gt := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let gt := (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have herr := DifferentialGeometry.CheegerGromovCompactness.metricDifference_abs_le
     gt L.metric L.metric x v v
   rw [mul_assoc, Real.mul_self_sqrt (DifferentialGeometry.metric_inner_self_nonneg
@@ -55,7 +55,7 @@ theorem TerminalLimitMetric.exists_compact_quad_bound (L : G.TerminalLimitMetric
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K, ∀ v : TangentSpace ThreeModel x,
       L.metric.inner x v v ≤ (1 + ε) *
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v v := by
   obtain ⟨d, hd, hbound⟩ := L.exists_compact_relative_quad_bound hK hε
   refine ⟨d, hd, ?_⟩
   intro t ht x hx v

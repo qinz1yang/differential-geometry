@@ -32,11 +32,11 @@ universe u
 theorem exists_uniform_short_time_curvature_bound
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ η K : ℝ, 0 < η ∧ 0 ≤ K ∧
-      ∀ {finish : ℝ} (G : P.IncomingSlab 0 finish), G.flow.base.metric 0 = g →
+      ∀ {finish : ℝ} (G : P.IncomingSlab 0 finish), G.flow.metric 0 = g →
         ∀ t ∈ Icc 0 η, t < finish → ∀ x : P.Carrier,
-          Real.sqrt (normSq0S (G.flow.base.metric t) x 4
-            (metricRm04 (G.flow.base.metric t) x)) ≤ K ∧
-          metricScalarAt (G.flow.base.metric t) x ≤ K := by
+          Real.sqrt (normSq0S (G.flow.metric t) x 4
+            (metricRm04 (G.flow.metric t) x)) ≤ K ∧
+          metricScalarAt (G.flow.metric t) x ≤ K := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by omega⟩
   obtain ⟨K₂, _, hcurv₂⟩ := exists_normSq_metricRm04_bound g
@@ -53,17 +53,17 @@ theorem exists_uniform_short_time_curvature_bound
   have hreg : Ioo (0 : ℝ) t ⊆ (RealTimeInterval.closedOpen 0 finish G.lt).regular :=
     fun u hu => ⟨hu.1, hu.2.trans htfinish⟩
   have hRm := curvature_bound_from_initial_compact t ht0.1 K₀ ht0.2 _ G.flow G.equation hslab hreg
-    (fun x₀ i j => (chartGramMatrix_joint_contMDiffOn G.flow.base.metric (Ico 0 finish)
+    (fun x₀ i j => (chartGramMatrix_joint_contMDiffOn G.flow.metric (Ico 0 finish)
       G.smoothUpTo.jointContMDiffOn x₀ i j).mono (prod_mono hslab subset_rfl))
     (fun y => by rw [hG]; exact Real.sqrt_le_sqrt (hcurv₂ y))
-  have hN : Real.sqrt (normSq0S (G.flow.base.metric t) x 4
-      (metricRm04 (G.flow.base.metric t) x)) ≤ B := by
+  have hN : Real.sqrt (normSq0S (G.flow.metric t) x 4
+      (metricRm04 (G.flow.metric t) x)) ≤ B := by
     rw [metricRm04_apply]
     exact hRm t ⟨ht0.1, le_rfl⟩ x
-  have hscal : |metricScalarAt (G.flow.base.metric t) x| ≤ c * B :=
-    (scalar_abs_le_rm (G.flow.base.metric t) x).trans
+  have hscal : |metricScalarAt (G.flow.metric t) x| ≤ c * B :=
+    (scalar_abs_le_rm (G.flow.metric t) x).trans
       (mul_le_mul_of_nonneg_left hN hc)
-  have hS : metricScalarAt (G.flow.base.metric t) x ≤ c * B := (le_abs_self _).trans hscal
+  have hS : metricScalarAt (G.flow.metric t) x ≤ c * B := (le_abs_self _).trans hscal
   have hK : 0 ≤ c * B + B := by positivity
   exact ⟨hN.trans (le_add_of_nonneg_left (mul_nonneg hc hB)), hS.trans (le_add_of_nonneg_right hB)⟩
 
@@ -93,9 +93,9 @@ variable {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
 theorem scalar_evolution_rhs_continuousOn :
     ContinuousOn (fun p : ℝ × P.Carrier =>
       laplacianAt (flowG G.flow) p.1 (G.flow.scalar p.1) p.2 +
-        2 * normSq0S (G.flow.base.metric p.1) p.2 2 (G.flow.ricci p.1 p.2))
+        2 * normSq0S (G.flow.metric p.1) p.2 2 (G.flow.ricci p.1 p.2))
       (Icc a b ×ˢ univ) := by
-  have hlap := scalar_laplacian_continuousOn_of_joint_metric G.flow.base.metric
+  have hlap := scalar_laplacian_continuousOn_of_joint_metric G.flow.metric
     G.smoothUpTo.jointContMDiffOn
   have hric := P.tensorFamily_normSq_continuousOn
     G.equation.smoothMetric.metricTensor_cont G.equation.ricciCont
@@ -114,19 +114,19 @@ theorem scalar_hasDerivWithinAt_Ici
     {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
     HasDerivWithinAt (fun r => G.flow.scalar r x)
       (laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
-        2 * normSq0S (G.flow.base.metric t) x 2 (G.flow.ricci t x)) (Ici t) t := by
+        2 * normSq0S (G.flow.metric t) x 2 (G.flow.ricci t x)) (Ici t) t := by
   have hf : ContinuousOn (fun r => G.flow.scalar r x) (Icc a b) := by
     have hc : ContinuousOn (fun p : ℝ × P.Carrier => G.flow.scalar p.1 p.2)
         (Icc a b ×ˢ (univ : Set P.Carrier)) := G.equation.scalarCont
     exact hc.comp (f := fun r : ℝ => (r,x))
       (continuousOn_id.prodMk continuousOn_const) (fun r hr => ⟨hr,mem_univ x⟩)
   have hj : ContinuousOn (fun r => laplacianAt (flowG G.flow) r (G.flow.scalar r) x +
-      2 * normSq0S (G.flow.base.metric r) x 2 (G.flow.ricci r x)) (Icc a b) :=
+      2 * normSq0S (G.flow.metric r) x 2 (G.flow.ricci r x)) (Icc a b) :=
     G.scalar_evolution_rhs_continuousOn.comp (f := fun r : ℝ => (r,x))
       (continuousOn_id.prodMk continuousOn_const) (fun r hr => ⟨hr,mem_univ x⟩)
   have hd (r : ℝ) (hr : r ∈ Ioo a b) : HasDerivAt (fun v => G.flow.scalar v x)
       (laplacianAt (flowG G.flow) r (G.flow.scalar r) x +
-        2 * normSq0S (G.flow.base.metric r) x 2 (G.flow.ricci r x)) r := by
+        2 * normSq0S (G.flow.metric r) x 2 (G.flow.ricci r x)) r := by
     exact (scalarEvolution_of_isSolution G.flow G.equation (flowG G.flow)
       (fun _ => rfl) (fun _ => rfl) ⟨r,hr⟩ x).hasDerivAt (Icc_mem_nhds hr.1 hr.2)
   exact (DifferentialGeometry.Analysis.Calculus.SmoothExtension.hasDerivWithinAt_Icc_of_hasDerivAt_Ioo

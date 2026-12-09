@@ -160,69 +160,69 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [SigmaCompactSpace M] in
 private theorem ordinary_metric_time_jets_of_mixed_fields
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 4)
     (hA : ∀ q t, t ∈ J → ∀ x : M,
-      A q t x = mixedCurvatureTensor S 0 q t x ∧
+      A q t x = mixedCurvatureTensor S D 0 q t x ∧
       HasDerivWithinAt (fun s => A q s x)
         (A (q + 1) t x - covariantEndomorphismAction0S (A q t x)
-          (ricciSharp (S.base.metric t) x)) J t)
+          (ricciSharp (S.metric t) x)) J t)
     (hmetric : ∀ t ∈ J, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s => (S.base.metric s).inner x v w)
+      HasDerivWithinAt (fun s => (S.metric s).inner x v w)
         (-2 * S.ricciAt t x (vec2 v w)) J t) :
     (∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
-      (∀ t, B 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, B 0 t = metricTensorField (S.metric t)) ∧
       ∀ q t, t ∈ J → ∀ x,
-        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) J t ∧
+        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) J t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) J t) ∧
     ∀ q t, t ∈ J → ∀ (x : M) {n : ℕ},
       ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x), ∀ slots : Fin 2 → Fin n,
         component0S (I := I) basis
-          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t) slots =
-        MvPolynomial.eval (curvatureTimePolynomialValues S.base.metric
-          (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
+          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t) slots =
+        MvPolynomial.eval (curvatureTimePolynomialValues S.metric
+          (fun r s => mixedCurvatureTensor S D 0 r s x) basis t)
           (ordinaryMetricJetPolynomial q slots) := by
   classical
-  have hzero (t : ℝ) (ht : t ∈ J) (x : M) : A 0 t x = metricRm04At (S.base.metric t) x := by
+  have hzero (t : ℝ) (ht : t ∈ J) (x : M) : A 0 t x = metricRm04At (S.metric t) x := by
     calc
-      A 0 t x = mixedCurvatureTensor S 0 0 t x := (hA 0 t ht x).1
-      _ = metricRm04 (S.base.metric t) x := rfl
-      _ = metricRm04At (S.base.metric t) x := metricRm04_apply (S.base.metric t) x
+      A 0 t x = mixedCurvatureTensor S D 0 0 t x := (hA 0 t ht x).1
+      _ = metricRm04 (S.metric t) x := rfl
+      _ = metricRm04At (S.metric t) x := metricRm04_apply (S.metric t) x
   have hdata (x : M) {n : ℕ} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) :
       ∀ q, ∀ t, t ∈ J →
         (∀ slots, component0S (I := I) basis
-          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t) slots =
-          MvPolynomial.eval (curvatureTimePolynomialValues S.base.metric (fun q s => A q s x) basis t)
+          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t) slots =
+          MvPolynomial.eval (curvatureTimePolynomialValues S.metric (fun q s => A q s x) basis t)
             (ordinaryMetricJetPolynomial q slots)) ∧
-        HasDerivWithinAt (iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) J)
-          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t)
+        HasDerivWithinAt (iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) J)
+          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t)
           J t := by
     apply tensor_time_jets_of_polynomial_evolution basis (curvatureTimeEvolution n)
-      (curvatureTimePolynomialValues S.base.metric (fun q s => A q s x) basis)
-      (fun s => metricTensorField (S.base.metric s) x)
+      (curvatureTimePolynomialValues S.metric (fun q s => A q s x) basis)
+      (fun s => metricTensorField (S.metric s) x)
       (fun slots => -2 * curvatureTimeRicciPolynomial (slots 0) (slots 1)) hJ
     · intro t ht v
-      exact curvatureTimePolynomialValues_hasDerivWithinAt S.base.metric (fun q s => A q s x) basis
+      exact curvatureTimePolynomialValues_hasDerivWithinAt S.metric (fun q s => A q s x) basis
         (hzero t ht x) (fun i j => hmetric t ht x
           (basis i) (basis j)) (fun q => (hA q t ht x).2) v
     · intro t ht slots
       simpa only [component0S_apply, metricTensorField_apply, map_mul, map_neg, map_ofNat,
-        SolutionOn.ricciAt, SolutionFamily.ricciAt,
-        eval_curvatureTimeRicciPolynomial S.base.metric (fun q s => A q s x) basis (hzero t ht x)]
+        SolutionFamily.ricciAt, SolutionFamily.ricciAt,
+        eval_curvatureTimeRicciPolynomial S.metric (fun q s => A q s x) basis (hzero t ht x)]
         using hmetric t ht x (basis (slots 0)) (basis (slots 1))
   have hformula : ∀ q t, t ∈ J → ∀ (x : M) {n : ℕ},
       ∀ basis : Module.Basis (Fin n) ℝ (TangentSpace I x), ∀ slots : Fin 2 → Fin n,
         component0S (I := I) basis
-          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t) slots =
-        MvPolynomial.eval (curvatureTimePolynomialValues S.base.metric
-          (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
+          (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t) slots =
+        MvPolynomial.eval (curvatureTimePolynomialValues S.metric
+          (fun r s => mixedCurvatureTensor S D 0 r s x) basis t)
           (ordinaryMetricJetPolynomial q slots) := by
     intro q t ht x n basis slots
     have hh := (hdata x basis q t ht).1 slots
-    have heq : curvatureTimePolynomialValues S.base.metric (fun r s => A r s x) basis t =
-        curvatureTimePolynomialValues S.base.metric
-          (fun r s => mixedCurvatureTensor S 0 r s x) basis t := by
+    have heq : curvatureTimePolynomialValues S.metric (fun r s => A r s x) basis t =
+        curvatureTimePolynomialValues S.metric
+          (fun r s => mixedCurvatureTensor S D 0 r s x) basis t := by
       funext v
       cases v with
       | inl ij => rfl
@@ -234,17 +234,17 @@ private theorem ordinary_metric_time_jets_of_mixed_fields
   refine ⟨?_, hformula⟩
   have hfields (q : ℕ) (t : {s : ℝ // s ∈ J}) :
       ∃ C : Tensor0SField (I := I) (M := M) (n := ∞) 2,
-        ∀ x, C x = iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t.val :=
-    exists_time_polynomial_field S.base.metric A t.val 2 (ordinaryMetricJetPolynomial q)
-      (fun x => iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) J t.val)
+        ∀ x, C x = iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t.val :=
+    exists_time_polynomial_field S.metric A t.val 2 (ordinaryMetricJetPolynomial q)
+      (fun x => iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) J t.val)
       (fun x basis slots => (hdata x basis q t.val t.property).1 slots)
   choose C hC using hfields
   let B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
     match q with
-    | 0 => metricTensorField (S.base.metric t)
+    | 0 => metricTensorField (S.metric t)
     | q + 1 => if ht : t ∈ J then C q ⟨t, ht⟩ else 0
   have hB (q : ℕ) (t : ℝ) (ht : t ∈ J) (x : M) :
-      B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) J t := by
+      B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) J t := by
     cases q with
     | zero => rfl
     | succ q =>
@@ -257,12 +257,12 @@ private theorem ordinary_metric_time_jets_of_mixed_fields
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => hB q s hs x) (hB q t ht x)
 
 theorem exists_ancient_ordinary_metric_time_jets
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
-      (∀ t, B 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, B 0 t = metricTensorField (S.metric t)) ∧
       ∀ q, ∀ t, t ≤ b → ∀ x,
-        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Iic b) t ∧
+        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) (Iic b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Iic b) t := by
   classical
   obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular 0
@@ -270,15 +270,15 @@ theorem exists_ancient_ordinary_metric_time_jets
     (fun t ht x v w => ancient_metric_hasDerivWithinAt S hS hcarrier hregular ht x v w)).1
 
 theorem ordinary_metric_time_jet_component_eq_polynomial
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (x : M) {n : ℕ}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (q : ℕ) (slots : Fin 2 → Fin n) :
     component0S (I := I) basis
-      (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) (Iic b) t) slots =
+      (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) (Iic b) t) slots =
     MvPolynomial.eval
-      (curvatureTimePolynomialValues S.base.metric
-        (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
+      (curvatureTimePolynomialValues S.metric
+        (fun r s => mixedCurvatureTensor S D 0 r s x) basis t)
       (ordinaryMetricJetPolynomial q slots) := by
   obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular 0
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Iic b) A hA
@@ -286,13 +286,13 @@ theorem ordinary_metric_time_jet_component_eq_polynomial
       q t ht x basis slots
 
 private theorem exists_ordinary_metric_time_jets_on_closed_interval_of_inner_product_space
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
-      (∀ t, B 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, B 0 t = metricTensorField (S.metric t)) ∧
       ∀ q t, t ∈ Icc c b → ∀ x,
-        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t ∧
+        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) (Icc c b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t := by
   obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular 0
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Icc hcb) A hA
@@ -301,16 +301,16 @@ private theorem exists_ordinary_metric_time_jets_on_closed_interval_of_inner_pro
       ((Ioo_subset_Ioo_left hac.le).trans hregular) ht x v w)).1
 
 theorem ordinary_metric_time_jet_component_eq_polynomial_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b t : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     (ht : t ∈ Icc c b) (x : M) {n : ℕ}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x)) (q : ℕ) (slots : Fin 2 → Fin n) :
     component0S (I := I) basis
-      (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t) slots =
+      (iteratedDerivWithin (q + 1) (fun s => metricTensorField (S.metric s) x) (Icc c b) t) slots =
     MvPolynomial.eval
-      (curvatureTimePolynomialValues S.base.metric
-        (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
+      (curvatureTimePolynomialValues S.metric
+        (fun r s => mixedCurvatureTensor S D 0 r s x) basis t)
       (ordinaryMetricJetPolynomial q slots) := by
   obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular 0
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Icc hcb) A hA
@@ -329,13 +329,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_ordinary_metric_time_jets_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
-      (∀ t, B 0 t = metricTensorField (S.base.metric t)) ∧
+      (∀ t, B 0 t = metricTensorField (S.metric t)) ∧
       ∀ q t, t ∈ Icc c b → ∀ x,
-        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t ∧
+        B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.metric s) x) (Icc c b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
@@ -343,21 +343,21 @@ theorem exists_ordinary_metric_time_jets_on_closed_interval
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
   let J := I.transContinuousLinearEquiv e
   let Φ := ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e
-  let U : SolutionOn (I := J) (M := M) D := S.pullback Φ.symm
-  have hU : IsSolutionOn U := hS.pullback S Φ.symm
+  let U : SolutionFamily (I := J) (M := M) := S.pullback Φ.symm
+  have hU : IsSolutionOn U D := hS.pullback S Φ.symm
   obtain ⟨A, hAzero, hA⟩ :=
     exists_ordinary_metric_time_jets_on_closed_interval_of_inner_product_space
       U hU hac hcb hcarrier hregular
-  have hmetric (t : ℝ) : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
-      metricTensorField (S.base.metric t) := by
-    have hp : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
-        metricTensorField (Diffeomorph.pullbackMetricCross (U.base.metric t) Φ) := by
+  have hmetric (t : ℝ) : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.metric t)) =
+      metricTensorField (S.metric t) := by
+    have hp : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.metric t)) =
+        metricTensorField (Diffeomorph.pullbackMetricCross (U.metric t) Φ) := by
       ext x v
       rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply,
         Diffeomorph.pullbackMetricCross_inner]
     rw [hp]
     congr 1
-    exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv (S.base.metric t) e
+    exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv (S.metric t) e
   refine ⟨fun q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A q t), ?_, ?_⟩
   · intro t
     change Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A 0 t) = _
@@ -366,7 +366,7 @@ theorem exists_ordinary_metric_time_jets_on_closed_interval
     refine ⟨?_, Geometry.Metric.Convergence.hasDerivWithinAt_pullbackTensor02FieldCross Φ (A q) (A (q + 1) t) x
       (hA q t ht (Φ x)).2⟩
     have hjet := pullbackTensor02FieldCross_eq_iteratedDerivWithin Φ
-      (fun s => metricTensorField (U.base.metric s)) (A q t) q (uniqueDiffOn_Icc hcb) ht
+      (fun s => metricTensorField (U.metric s)) (A q t) q (uniqueDiffOn_Icc hcb) ht
       (fun y => (hA q t ht y).1) x
     simpa only [hmetric] using hjet
 

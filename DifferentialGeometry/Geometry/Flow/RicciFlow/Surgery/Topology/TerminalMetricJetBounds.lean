@@ -79,19 +79,19 @@ theorem IncomingSlab.metric_inner_bounds_on_tail
     (U : Set P.Carrier)
     (hcurv : ∀ y ∈ U, ∀ t ∈ Ico c s, G.riemannNorm t y ≤ K) :
     ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace ThreeModel y,
-      Real.exp (-(18 * K * (s - c))) * (G.flow.base.metric c).inner y v v ≤
-          (G.flow.base.metric t).inner y v v ∧
-        (G.flow.base.metric t).inner y v v ≤
-          Real.exp (18 * K * (s - c)) * (G.flow.base.metric c).inner y v v := by
+      Real.exp (-(18 * K * (s - c))) * (G.flow.metric c).inner y v v ≤
+          (G.flow.metric t).inner y v v ∧
+        (G.flow.metric t).inner y v v ≤
+          Real.exp (18 * K * (s - c)) * (G.flow.metric c).inner y v v := by
   intro t ht y hy v
   have hsq : ∀ r ∈ Icc c t,
-      normSq0S (G.flow.base.metric r) y 4 (G.flow.base.rm04 r y) ≤ K ^ 2 := by
+      normSq0S (G.flow.metric r) y 4 (G.flow.rm04 r y) ≤ K ^ 2 := by
     intro r hr
     have hb := hcurv y hy r ⟨hr.1, hr.2.trans_lt ht.2⟩
-    have hn := normSq0S_nonneg (G.flow.base.metric r) y 4 (G.flow.base.rm04 r y)
+    have hn := normSq0S_nonneg (G.flow.metric r) y 4 (G.flow.rm04 r y)
     have he := Real.sq_sqrt hn
-    change Real.sqrt (normSq0S (G.flow.base.metric r) y 4 (G.flow.base.rm04 r y)) ≤ K at hb
-    nlinarith [Real.sqrt_nonneg (normSq0S (G.flow.base.metric r) y 4 (G.flow.base.rm04 r y))]
+    change Real.sqrt (normSq0S (G.flow.metric r) y 4 (G.flow.rm04 r y)) ≤ K at hb
+    nlinarith [Real.sqrt_nonneg (normSq0S (G.flow.metric r) y 4 (G.flow.rm04 r y))]
   have hcmp := metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
     (a := c) (b := t) (C := K ^ 2)
     (fun r hr => ⟨hc.1.trans hr.1, hr.2.trans_lt ht.2⟩)
@@ -104,7 +104,7 @@ theorem IncomingSlab.metric_inner_bounds_on_tail
   rw [heq] at hcmp
   have htime : 18 * K * (t - c) ≤ 18 * K * (s - c) :=
     mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le c) (by positivity)
-  have hnn := metric_inner_self_nonneg (G.flow.base.metric c) y v
+  have hnn := metric_inner_self_nonneg (G.flow.metric c) y v
   constructor
   · exact (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.mpr (neg_le_neg htime)) hnn).trans hcmp.1
@@ -114,10 +114,10 @@ theorem IncomingSlab.exists_terminalRegular_metric_bounds
     (G : P.IncomingSlab a s) {x : P.Carrier} (hx : x ∈ G.terminalRegularRegion) :
     ∃ (U : Set P.Carrier) (c K : ℝ), IsOpen U ∧ x ∈ U ∧ c ∈ Ico a s ∧ 0 ≤ K ∧
       ∀ t ∈ Ico c s, ∀ y ∈ U, ∀ v : TangentSpace ThreeModel y,
-        Real.exp (-(18 * K * (s - c))) * (G.flow.base.metric c).inner y v v ≤
-            (G.flow.base.metric t).inner y v v ∧
-          (G.flow.base.metric t).inner y v v ≤
-            Real.exp (18 * K * (s - c)) * (G.flow.base.metric c).inner y v v := by
+        Real.exp (-(18 * K * (s - c))) * (G.flow.metric c).inner y v v ≤
+            (G.flow.metric t).inner y v v ∧
+          (G.flow.metric t).inner y v v ≤
+            Real.exp (18 * K * (s - c)) * (G.flow.metric c).inner y v v := by
   obtain ⟨U, hU, hxU, c, hc, K, hK, hcurv⟩ := hx
   exact ⟨U, c, K, hU, hxU, hc, hK, G.metric_inner_bounds_on_tail hc hK U hcurv⟩
 
@@ -172,14 +172,14 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
       IsOpen U ∧ x ∈ U ∧ IsCompact (closure U) ∧ closure U ⊆ G.terminalRegularRegion ∧
       c ∈ Ico a s ∧ (∀ m, 0 ≤ C m) ∧
       ∀ m : ℕ, ∀ t ∈ Ico c s, ∀ y ∈ U,
-        curvDerivNorm m (G.flow.base.metric t) y ≤ C m := by
+        curvDerivNorm m (G.flow.metric t) y ≤ C m := by
   obtain ⟨O, hO, hxO, t₀, ht₀, K, hK, hcurv⟩ := hx
   obtain ⟨t₁, ht₀₁, ht₁s⟩ := exists_between ht₀.2
   obtain ⟨c, ht₁c, hcs⟩ := exists_between ht₁s
   have hat₁ : a < t₁ := ht₀.1.trans_lt ht₀₁
   have htc : 0 < c - t₁ := sub_pos.mpr ht₁c
   obtain ⟨r, hr, hballO⟩ :=
-    exists_riemannianClosedBall_subset_open (G.flow.base.metric t₁) hO hxO
+    exists_riemannianClosedBall_subset_open (G.flow.metric t₁) hO hxO
   let K₁ : ℝ := K + 1
   have hK₁ : 0 < K₁ := by dsimp [K₁]; linarith
   let R : ℝ := r * Real.sqrt K₁
@@ -189,19 +189,19 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
   have hhalf : R / (2 * Real.sqrt K₁) = r / 2 := by
     dsimp [R]
     field_simp [(Real.sqrt_pos.mpr hK₁).ne']
-  let U : Set P.Carrier := riemannianBallOf (G.flow.base.metric t₁) x (r / 2)
+  let U : Set P.Carrier := riemannianBallOf (G.flow.metric t₁) x (r / 2)
   have hU : IsOpen U :=
-    isOpen_lt (continuous_riemannianEDist (G.flow.base.metric t₁) x) continuous_const
+    isOpen_lt (continuous_riemannianEDist (G.flow.metric t₁) x) continuous_const
   have hxU : x ∈ U := by
-    change riemannianEDistOf (G.flow.base.metric t₁) x x < ENNReal.ofReal (r / 2)
+    change riemannianEDistOf (G.flow.metric t₁) x x < ENNReal.ofReal (r / 2)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (half_pos hr)
   have hclosureball : closure U ⊆
-      riemannianClosedBallOf (G.flow.base.metric t₁) x r := by
+      riemannianClosedBallOf (G.flow.metric t₁) x r := by
     apply closure_minimal
     · intro y hy
       exact hy.le.trans (ENNReal.ofReal_le_ofReal (by linarith))
-    · exact isClosed_le (continuous_riemannianEDist (G.flow.base.metric t₁) x) continuous_const
+    · exact isClosed_le (continuous_riemannianEDist (G.flow.metric t₁) x) continuous_const
   have hclosureO : closure U ⊆ O := hclosureball.trans hballO
   let C : ℕ → ℝ := fun m =>
     shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (s - t₁)) R * K₁ /
@@ -223,27 +223,27 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
       intro u hu
       exact ⟨hat₁.trans_le hu.1, hu.2.trans ht.2⟩
     have hball : IsCompact {z : P.Carrier |
-        riemannianEDistOf (G.flow.base.metric t₁) x z ≤
+        riemannianEDistOf (G.flow.metric t₁) x z ≤
           ENNReal.ofReal (R / Real.sqrt K₁)} :=
-      (isClosed_le (continuous_riemannianEDist (G.flow.base.metric t₁) x)
+      (isClosed_le (continuous_riemannianEDist (G.flow.metric t₁) x)
         continuous_const).isCompact
     have hcurvSq : ∀ u ∈ Icc t₁ t, ∀ z : P.Carrier,
-        riemannianEDistOf (G.flow.base.metric t₁) x z ≤
+        riemannianEDistOf (G.flow.metric t₁) x z ≤
           ENNReal.ofReal (R / Real.sqrt K₁) →
-        curvDerivNormSq 0 (G.flow.base.metric u) z ≤ K₁ ^ 2 := by
+        curvDerivNormSq 0 (G.flow.metric u) z ≤ K₁ ^ 2 := by
       intro u hu z hz
       rw [hrad] at hz
       have hzO : z ∈ O := hballO hz
       have hu' : u ∈ Ico t₀ s := ⟨ht₀₁.le.trans hu.1, hu.2.trans_lt ht.2⟩
-      have hroot : Real.sqrt (curvDerivNormSq 0 (G.flow.base.metric u) z) ≤ K₁ := by
+      have hroot : Real.sqrt (curvDerivNormSq 0 (G.flow.metric u) z) ≤ K₁ := by
         change G.riemannNorm u z ≤ K₁
         exact (hcurv z hzO u hu').trans (by dsimp [K₁]; linarith)
       exact (Real.sqrt_le_iff.mp hroot).2
-    have hyhalf : riemannianEDistOf (G.flow.base.metric t₁) x y ≤
+    have hyhalf : riemannianEDistOf (G.flow.metric t₁) x y ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K₁)) := by
       rw [hhalf]
       exact hy.le
-    have hshi : curvDerivNorm m (G.flow.base.metric t) y ≤
+    have hshi : curvDerivNorm m (G.flow.metric t) y ≤
         shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (t - t₁)) R * K₁ /
           Real.sqrt (t - t₁) ^ m :=
       shi_local_curvDerivNorm_terminal_of_solution_jets G.flow G.equation
@@ -287,18 +287,18 @@ theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
     (G : P.IncomingSlab a s) {c : ℝ} (hac : a < c)
     {K U : Set P.Carrier} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     (gRef : P.Metric) {B : ℝ} (hB : 1 ≤ B)
-    (hequiv : ∀ t ∈ Ico c s, MetricUniformEquivalentOn U gRef (G.flow.base.metric t) B)
+    (hequiv : ∀ t ∈ Ico c s, MetricUniformEquivalentOn U gRef (G.flow.metric t) B)
     (N : ℕ) (A : ℕ → ℝ)
     (hcurv : ∀ m ≤ N, ∀ t ∈ Ico c s, ∀ x ∈ U,
-      curvDerivNorm m (G.flow.base.metric t) x ≤ A m) :
+      curvDerivNorm m (G.flow.metric t) x ≤ A m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r ≤ N, ∀ t ∈ Ico c s, ∀ x ∈ K,
-      metricCovDerivNorm r (G.flow.base.metric t) gRef x ≤ C := by
+      metricCovDerivNorm r (G.flow.metric t) gRef x ≤ C := by
   classical
-  let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.base.metric t
+  let gSeq : ℕ → ℝ → P.Metric := fun _ t => G.flow.metric t
   obtain ⟨KShi, hKShi, hShiOf⟩ :=
     exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
       (I := ThreeModel) (M := P.Carrier) N A
-  obtain ⟨initialC, hinitC, hinit⟩ := exists_metricCovDerivNorm_bound (G.flow.base.metric c) gRef
+  obtain ⟨initialC, hinitC, hinit⟩ := exists_metricCovDerivNorm_bound (G.flow.metric c) gRef
   have heqW : ∀ ψ ∈ Ico c s,
       MetricUniformEquivalentOnWindow U c ψ gRef gSeq (fun _ => B) := by
     intro ψ hψ i t ht
@@ -327,14 +327,14 @@ theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
       exact sub_le_sub_right ht.2.le c)
   have hlevels : ∀ r : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       (r ≤ N → ∀ t ∈ Ico c s, ∀ x ∈ K,
-        metricCovDerivNorm r (G.flow.base.metric t) gRef x ≤ C) := by
+        metricCovDerivNorm r (G.flow.metric t) gRef x ≤ C) := by
     intro r
     by_cases hr : r ≤ N
     · by_cases hr0 : r = 0
       · subst r
         refine ⟨B * Real.sqrt (Module.finrank ℝ ThreeSpace), by positivity, ?_⟩
         intro _ t ht x hx
-        exact covOrder_zero_le (G.flow.base.metric t) gRef (hequiv t ht) x (hKU hx)
+        exact covOrder_zero_le (G.flow.metric t) gRef (hequiv t ht) x (hKU hx)
       · obtain ⟨C, hC⟩ := hp r (Nat.one_le_iff_ne_zero.mpr hr0) hr
         exact ⟨max C 0, le_max_right _ _, fun _ t ht x hx =>
           (hC 0 t ht x hx).trans (le_max_left _ _)⟩
@@ -351,18 +351,18 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
       IsOpen V ∧ x ∈ V ∧ IsCompact (closure V) ∧ closure V ⊆ G.terminalRegularRegion ∧
       c ∈ Ioo a s ∧ 1 ≤ B ∧ (∀ q, 0 ≤ A q) ∧ (∀ q, 0 ≤ C q) ∧
       (∀ t ∈ Ico c s,
-        MetricUniformEquivalentOn (closure V) (G.flow.base.metric a) (G.flow.base.metric t) B) ∧
+        MetricUniformEquivalentOn (closure V) (G.flow.metric a) (G.flow.metric t) B) ∧
       (∀ q t, t ∈ Ico c s → ∀ y ∈ closure V,
-        curvDerivNorm q (G.flow.base.metric t) y ≤ A q) ∧
+        curvDerivNorm q (G.flow.metric t) y ≤ A q) ∧
       (∀ N r, r ≤ N → ∀ t ∈ Ico c s, ∀ y ∈ closure V,
-        metricCovDerivNorm r (G.flow.base.metric t) (G.flow.base.metric a) y ≤ C N) := by
+        metricCovDerivNorm r (G.flow.metric t) (G.flow.metric a) y ≤ C N) := by
   classical
   obtain ⟨U, c₀, A, hU, hxU, hclU, hUreg, hc₀, hA, hcurv⟩ :=
     G.exists_curvature_derivative_bounds_of_mem_terminalRegularRegion hx
   obtain ⟨c, hc₀c, hcs⟩ := exists_between hc₀.2
   have hac : a < c := hc₀.1.trans_lt hc₀c
   have hcurv' : ∀ q t, t ∈ Ico c s → ∀ y ∈ U,
-      curvDerivNorm q (G.flow.base.metric t) y ≤ A q :=
+      curvDerivNorm q (G.flow.metric t) y ≤ A q :=
     fun q t ht y hy => hcurv q t ⟨hc₀c.le.trans ht.1, ht.2⟩ y hy
   have heq := G.metric_inner_bounds_on_tail ⟨hac.le, hcs⟩ (hA 0) U
     (fun y hy t ht => hcurv' 0 t ht y hy)
@@ -370,15 +370,15 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
   have hB₁ : 1 ≤ B₁ := Real.one_le_exp (by
     exact mul_nonneg (mul_nonneg (by norm_num) (hA 0)) (sub_pos.mpr hcs).le)
   have heq₁ : ∀ t ∈ Ico c s,
-      MetricUniformEquivalentOn U (G.flow.base.metric c) (G.flow.base.metric t) B₁ := by
+      MetricUniformEquivalentOn U (G.flow.metric c) (G.flow.metric t) B₁ := by
     intro t ht
     refine ⟨hB₁, fun y hy v => ?_⟩
     have h := heq t ht y hy v
     simpa only [B₁, Real.exp_neg] using h
   obtain ⟨B₀, hB₀, heq₀⟩ := equivOn_compact (I := ThreeModel) isCompact_univ
-    (G.flow.base.metric a) (G.flow.base.metric c)
+    (G.flow.metric a) (G.flow.metric c)
   have heqAll : ∀ t ∈ Ico c s,
-      MetricUniformEquivalentOn U (G.flow.base.metric a) (G.flow.base.metric t) (B₀ * B₁) := by
+      MetricUniformEquivalentOn U (G.flow.metric a) (G.flow.metric t) (B₀ * B₁) := by
     intro t ht
     exact MetricUniformEquivalentOn.trans ⟨hB₀, fun y _ v => heq₀ y (mem_univ y) v⟩ (heq₁ t ht)
   have hB : 1 ≤ B₀ * B₁ := by nlinarith
@@ -387,10 +387,10 @@ theorem IncomingSlab.exists_terminalRegular_fixed_reference_metric_jets
   have hclK : closure (interior K) ⊆ K := closure_minimal interior_subset hK.isClosed
   have hclU' : closure (interior K) ⊆ U := hclK.trans hKU
   have hjets : ∀ N : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ r ≤ N, ∀ t ∈ Ico c s, ∀ y ∈ K,
-      metricCovDerivNorm r (G.flow.base.metric t) (G.flow.base.metric a) y ≤ C := by
+      metricCovDerivNorm r (G.flow.metric t) (G.flow.metric a) y ≤ C := by
     intro N
     exact G.metric_jet_bounds_of_curvature_derivative_tail hac hK hU hKU
-      (G.flow.base.metric a) hB heqAll N A (fun q _ t ht y hy => hcurv' q t ht y hy)
+      (G.flow.metric a) hB heqAll N A (fun q _ t ht y hy => hcurv' q t ht y hy)
   choose C hC hCb using hjets
   refine ⟨interior K, c, B₀ * B₁, A, C, isOpen_interior, hxK (mem_singleton x),
     hK.of_isClosed_subset isClosed_closure hclK, hclU'.trans (subset_closure.trans hUreg),
@@ -406,12 +406,12 @@ theorem IncomingSlab.eventually_metric_jets_on_compact_regularRegion
     (G : P.IncomingSlab a s) {K : Set P.Carrier} (hK : IsCompact K)
     (hKreg : K ⊆ G.terminalRegularRegion) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ t in 𝓝[<] s, ∀ r ≤ N, ∀ y ∈ K,
-      metricCovDerivNorm r (G.flow.base.metric t) (G.flow.base.metric a) y ≤ C := by
+      metricCovDerivNorm r (G.flow.metric t) (G.flow.metric a) y ≤ C := by
   classical
   have hlocal : ∀ x : K, ∃ (V : Set P.Carrier) (c : ℝ) (C : ℝ),
       IsOpen V ∧ (x : P.Carrier) ∈ V ∧ c < s ∧ 0 ≤ C ∧
       ∀ t ∈ Ico c s, ∀ r ≤ N, ∀ y ∈ V,
-        metricCovDerivNorm r (G.flow.base.metric t) (G.flow.base.metric a) y ≤ C := by
+        metricCovDerivNorm r (G.flow.metric t) (G.flow.metric a) y ≤ C := by
     intro x
     obtain ⟨V, c, B, A, C, hV, hxV, _, _, hc, _, _, hC, _, _, hjets⟩ :=
       G.exists_terminalRegular_fixed_reference_metric_jets (hKreg x.2)

@@ -78,7 +78,7 @@ private theorem curvatureActionSummand_mvfderiv
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {q : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -88,40 +88,40 @@ private theorem curvatureActionSummand_mvfderiv
       (TangentSpace I : M -> Type _))
     (V : Fin q -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (hY : (S.family.connection (t : Real) (fun y : M => Y y) x) (X x) = 0)
-    (hZ : (S.family.connection (t : Real) (fun y : M => Z y) x) (X x) = 0)
+    (hY : (S.connection (t : Real) (fun y : M => Y y) x) (X x) = 0)
+    (hZ : (S.connection (t : Real) (fun y : M => Z y) x) (X x) = 0)
     (hV : forall i,
-      (S.family.connection (t : Real) (fun y : M => V i y) x) (X x) = 0) :
+      (S.connection (t : Real) (fun y : M => V i y) x) (X x) = 0) :
     mvfderiv (I := I)
         (fun y : M =>
-          S.base.rm04 (t : Real) y
+          S.rm04 (t : Real) y
             (vec4 (I := I) (Y y) (Z y) (V r y)
-              (frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r V y)))
+              (frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r V y)))
         x (X x) =
       nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (X x) (Y x) (Z x) (V r x)
-            (frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r V x)) +
-        S.base.rm04 (t : Real) x
+            (frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r V x)) +
+        S.rm04 (t : Real) x
           (vec4 (I := I) (Y x) (Z x) (V r x)
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+            (cotangentSharp (I := I) (S.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                 ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                  1 (S.family.connection (t : Real))
+                  1 (S.connection (t : Real))
                   (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V)
                   (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real)) (by
+                    1 (S.connection (t : Real)) (by
                       simpa [SolutionFamily.connection, metricCov] using
-                        metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
+                        metricCov_smooth (I := I) (M := M) (S.metric (t : Real)))
                     (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V))) x) (X x)))) := by
   classical
-  let cov := S.family.connection (t : Real)
+  let cov := S.connection (t : Real)
   let B := Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V
   let DB := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 cov B
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       1 cov (by
         simpa [cov, SolutionFamily.connection, metricCov] using
-          metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real))) B)
+          metricCov_smooth (I := I) (M := M) (S.metric (t : Real))) B)
   have hDB : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1 cov B DB :=
     totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -129,16 +129,16 @@ private theorem curvatureActionSummand_mvfderiv
   let W : Fin 4 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
     ![Y, Z, V r,
-      frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r V]
+      frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r V]
   have heval :=
     (nablaRm04Field_realizes (I := I) S (t : Real)).eval_smooth_slots X W x
   have hscalar :
-      (fun y : M => S.base.rm04 (t : Real) y (fun i : Fin 4 => W i y)) =
+      (fun y : M => S.rm04 (t : Real) y (fun i : Fin 4 => W i y)) =
         fun y : M =>
-          S.base.rm04 (t : Real) y
+          S.rm04 (t : Real) y
             (vec4 (I := I) (Y y) (Z y) (V r y)
               (frozenSlotSharpSection (I := I)
-                (S.base.metric (t : Real)) A r V y)) := by
+                (S.metric (t : Real)) A r V y)) := by
     funext y
     congr 1
     funext i
@@ -146,30 +146,30 @@ private theorem curvatureActionSummand_mvfderiv
   have hcons :
       Fin.cons (X x) (fun i : Fin 4 => W i x) =
         vec5 (I := I) (X x) (Y x) (Z x) (V r x)
-          (frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r V x) := by
+          (frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r V x) := by
     funext i
     fin_cases i <;> rfl
   have hsharp :
       (cov
           (fun y : M =>
-            cotangentSharp (I := I) (S.base.metric (t : Real)) y (B y)) x)
+            cotangentSharp (I := I) (S.metric (t : Real)) y (B y)) x)
           (X x) =
-        cotangentSharp (I := I) (S.base.metric (t : Real)) x
+        cotangentSharp (I := I) (S.metric (t : Real)) x
           (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x (DB x) (X x)) := by
     exact cotangentSharp_cov_eq_sharp_curry_of_mdiffAt (I := I)
-      cov (S.base.metric (t : Real))
+      cov (S.metric (t : Real))
       (solution_isMetricCompatible (I := I) S (t : Real)) B DB hDB X x
-      (cotangentSharp_gen_mdiffAt (I := I) (S.base.metric (t : Real))
+      (cotangentSharp_gen_mdiffAt (I := I) (S.metric (t : Real))
         (fun a j => DifferentialGeometry.Geometry.Metric.freezeAllBut0SField_chartBasis_contMDiffOn
           (I := I) A r V a j) x)
   have hcorr :
       (∑ i : Fin 4,
-          S.base.rm04 (t : Real) x
+          S.rm04 (t : Real) x
             (Function.update (fun j : Fin 4 => W j x) i
               ((cov (fun y : M => W i y) x) (X x)))) =
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (Y x) (Z x) (V r x)
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+            (cotangentSharp (I := I) (S.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x (DB x) (X x)))) := by
     rw [Fin.sum_univ_four]
     have h0 : (cov (fun y : M => W 0 y) x) (X x) = 0 := hY
@@ -177,19 +177,19 @@ private theorem curvatureActionSummand_mvfderiv
     have h2 : (cov (fun y : M => W 2 y) x) (X x) = 0 := hV r
     have h3 :
         (cov (fun y : M => W 3 y) x) (X x) =
-          cotangentSharp (I := I) (S.base.metric (t : Real)) x
+          cotangentSharp (I := I) (S.metric (t : Real)) x
             (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x (DB x) (X x)) := by
       simpa [W, B, frozenSlotSharpSection_apply] using hsharp
     rw [h0, h1, h2, h3]
-    rw [show S.base.rm04 (t : Real) x
+    rw [show S.rm04 (t : Real) x
         (Function.update (fun j : Fin 4 => W j x) 0 (0 : TangentSpace I x)) = 0 from
-      (S.base.rm04 (t : Real) x).map_update_zero _ 0]
-    rw [show S.base.rm04 (t : Real) x
+      (S.rm04 (t : Real) x).map_update_zero _ 0]
+    rw [show S.rm04 (t : Real) x
         (Function.update (fun j : Fin 4 => W j x) 1 (0 : TangentSpace I x)) = 0 from
-      (S.base.rm04 (t : Real) x).map_update_zero _ 1]
-    rw [show S.base.rm04 (t : Real) x
+      (S.rm04 (t : Real) x).map_update_zero _ 1]
+    rw [show S.rm04 (t : Real) x
         (Function.update (fun j : Fin 4 => W j x) 2 (0 : TangentSpace I x)) = 0 from
-      (S.base.rm04 (t : Real) x).map_update_zero _ 2]
+      (S.rm04 (t : Real) x).map_update_zero _ 2]
     simp only [zero_add, add_zero]
     congr 1
     funext i
@@ -202,12 +202,12 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n q : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) q)
@@ -218,15 +218,15 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     (D3A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (q + 3))
     (hDA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) q (S.family.connection (t : Real)) A DA)
+      (I := I) (M := M) q (S.connection (t : Real)) A DA)
     (hD3A : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) (q + 2) (S.family.connection (t : Real)) D2A D3A)
+      (I := I) (M := M) (q + 2) (S.connection (t : Real)) D2A D3A)
     (hId : forall y,
-      Tensor0SRicciIdentityAt (I := I) (S.base.rm13 (t : Real)) (A y) (D2A y))
+      Tensor0SRicciIdentityAt (I := I) (S.rm13 (t : Real)) (A y) (D2A y))
     (hSkewLast : forall a b c d,
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) =
-        -S.base.rm04 (t : Real) x
+        -S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis d) (basis c)))
     (hNablaSkewLast : forall e a b c d,
       nablaRm04Field (I := I) S (t : Real) x
@@ -235,7 +235,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
           (vec5 (I := I) (basis e) (basis a) (basis b) (basis d) (basis c))) :
     differentiatedTensorRicciIdentityComponents
       (fun a b c d =>
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
       (fun e a b c d =>
         nablaRm04Field (I := I) S (t : Real) x
@@ -246,7 +246,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         D3A x (Fin.cons (basis e)
           (Fin.cons (basis a) (Fin.cons (basis b) (fun r => basis (slots r)))))) := by
   classical
-  let cov := S.family.connection (t : Real)
+  let cov := S.connection (t : Real)
   let V : Fin n -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := fun i =>
     (TensorLieDeriv.exists_cov_zero_at_apply (I := I) cov x (basis i)).choose
@@ -259,12 +259,12 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       (TangentSpace I : M -> Type _) := fun r => V (slots r)
   let frozenNabla (r : Fin q) :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection (t : Real))
+      1 (S.connection (t : Real))
       (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail)
       (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-        1 (S.family.connection (t : Real)) (by
+        1 (S.connection (t : Real)) (by
           simpa [SolutionFamily.connection, metricCov] using
-            metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
+            metricCov_smooth (I := I) (M := M) (S.metric (t : Real)))
         (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail))
   let leftSlots : Fin (q + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := Fin.cons (V e) (Fin.cons (V a) tail)
@@ -351,7 +351,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
           D2A y (fun i : Fin (q + 2) => leftSlots i y) -
             D2A y (fun i : Fin (q + 2) => rightSlots i y)) =
         fun y : M =>
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (A y)
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (A y)
             (V e y) (V a y) (fun r => tail r y) := by
     funext y
     have hl : (fun i : Fin (q + 2) => leftSlots i y) =
@@ -375,35 +375,35 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
             (Fin.cons (basis a) (Fin.cons (basis e) (fun r => basis (slots r))))) =
         mvfderiv (I := I)
           (fun y : M =>
-            curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (A y)
+            curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (A y)
               (V e y) (V a y) (fun r => tail r y)) x (basis e) := by
     rw [hleft, hright, ← hVx e]
     rw [← mvfderiv_sub_at (I := I) (V e x) hleftDiff hrightDiff]
     rw [hfield]
   rw [hderivAction]
   let F : Fin q -> M -> Real := fun r y =>
-    S.base.rm04 (t : Real) y
+    S.rm04 (t : Real) y
       (vec4 (I := I) (V e y) (V a y) (tail r y)
-        (frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r tail y))
+        (frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r tail y))
   have haction :
       (fun y : M =>
-          curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (A y)
+          curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (A y)
             (V e y) (V a y) (fun r => tail r y)) =
         fun y : M => -∑ r : Fin q, F r y := by
     funext y
     rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I)
-      (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
-      (S.base.rm04 (t : Real) y)
-      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) y)]
+      (S.metric (t : Real)) (S.rm13 (t : Real))
+      (S.rm04 (t : Real) y)
+      (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) y)]
     simp only [F, frozenSlotSharpSection_apply, Geometry.Metric.freezeAllBut0SField_apply]
   have hFdiff (r : Fin q) : MDifferentiableAt I 𝓘(Real, Real) (F r) x := by
     let W : Fin 4 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _) :=
       ![V e, V a, tail r,
-        frozenSlotSharpSection (I := I) (S.base.metric (t : Real)) A r tail]
+        frozenSlotSharpSection (I := I) (S.metric (t : Real)) A r tail]
     have h := (tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (S.base.rm04 (t : Real)) W x).mdifferentiableAt (by simp)
+      (S.rm04 (t : Real)) W x).mdifferentiableAt (by simp)
     refine h.congr_of_eventuallyEq ?_
     filter_upwards with y
     simp only [F]
@@ -427,10 +427,10 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         nablaRm04Field (I := I) S (t : Real) x
             (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
               (frozenSlotSharpSection (I := I)
-                (S.base.metric (t : Real)) A r tail x)) +
-          S.base.rm04 (t : Real) x
+                (S.metric (t : Real)) A r tail x)) +
+          S.rm04 (t : Real) x
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+              (cotangentSharp (I := I) (S.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                   (frozenNabla r x)
                   (basis e)))) := by
@@ -441,16 +441,16 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
   have hactionDeriv :
       mvfderiv (I := I)
           (fun y : M =>
-            curvatureAction0SAt (I := I) (S.base.rm13 (t : Real)) (A y)
+            curvatureAction0SAt (I := I) (S.rm13 (t : Real)) (A y)
               (V e y) (V a y) (fun r => tail r y)) x (basis e) =
         -∑ r : Fin q,
           (nablaRm04Field (I := I) S (t : Real) x
               (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
                 (frozenSlotSharpSection (I := I)
-                  (S.base.metric (t : Real)) A r tail x)) +
-            S.base.rm04 (t : Real) x
+                  (S.metric (t : Real)) A r tail x)) +
+            S.rm04 (t : Real) x
               (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-                (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+                (cotangentSharp (I := I) (S.metric (t : Real)) x
                   (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                     (frozenNabla r x)
                     (basis e))))) := by
@@ -462,7 +462,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
             (frozenSlotSharpSection (I := I)
-              (S.base.metric (t : Real)) A r tail x)) =
+              (S.metric (t : Real)) A r tail x)) =
         ∑ d : Fin n,
           A x (fun p => basis (Function.update slots r d p)) *
             nablaRm04Field (I := I) S (t : Real) x
@@ -470,7 +470,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
                 (basis (slots r)) (basis d)) := by
     rw [frozenSlotSharpSection_apply]
     rw [cotangentSharp_orthoBasis_expand (I := I)
-      (S.base.metric (t : Real)) basis horth]
+      (S.metric (t : Real)) basis horth]
     rw [tensor0S_vec5_sum_last]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [Geometry.Metric.freezeAllBut0SField_apply_vec]
@@ -488,21 +488,21 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
           (fun p => basis (Function.update slots r d p))) := by
     let B := Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail
     let DB := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection (t : Real)) B
+      1 (S.connection (t : Real)) B
       (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-        1 (S.family.connection (t : Real)) (by
+        1 (S.connection (t : Real)) (by
           simpa [SolutionFamily.connection, metricCov] using
-            metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real))) B)
+            metricCov_smooth (I := I) (M := M) (S.metric (t : Real))) B)
     change (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
       (DB x) (basis e)) (fun _ : Fin 1 => basis d) = _
     rw [tensor0S_curry_apply_cons]
     have hfreeze := Geometry.Metric.allBut0SFreezeNabla (I := I)
-      (S.family.connection (t : Real)) A r (V e) tail
+      (S.connection (t : Real)) A r (V e) tail
       (fun i _ => hVcov (slots i) e) (basis d)
     have hDBval :
         DB x (vec2 (I := I) (V e x) (basis d)) =
           totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            1 (S.family.connection (t : Real)) B x
+            1 (S.connection (t : Real)) B x
               (vec2 (I := I) (V e x) (basis d)) := by
       rfl
     rw [show Fin.cons (basis e) (fun _ : Fin 1 => basis d) =
@@ -511,12 +511,12 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       fin_cases i <;> rfl]
     rw [← hVx e, hDBval]
     change totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 1 (S.family.connection (t : Real))
+      (I := I) (M := M) 1 (S.connection (t : Real))
         (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail) x
         (vec2 (I := I) (V e x) (basis d)) = _ at hfreeze
     rw [hfreeze]
     rw [totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) q (S.family.connection (t : Real)) (V e) A x
+      (I := I) (M := M) q (S.connection (t : Real)) (V e) A x
       (Function.update (fun i : Fin q => tail i x) r (basis d))]
     rw [← hDA (V e) x
       (Function.update (fun i : Fin q => tail i x) r (basis d))]
@@ -529,19 +529,19 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         simp
       · simp [tail, hVx, hi]
   have hSecond (r : Fin q) :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+            (cotangentSharp (I := I) (S.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                 (frozenNabla r x)
                 (basis e)))) =
         ∑ d : Fin n,
           DA x (Fin.cons (basis e)
               (fun p => basis (Function.update slots r d p))) *
-            S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x
               (vec4 (I := I) (basis e) (basis a) (basis (slots r)) (basis d)) := by
     rw [cotangentSharp_orthoBasis_expand (I := I)
-      (S.base.metric (t : Real)) basis horth]
+      (S.metric (t : Real)) basis horth]
     rw [tensor0S_vec4_sum_last]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hDBcomponent r d]
@@ -549,7 +549,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       -(nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
             (frozenSlotSharpSection (I := I)
-              (S.base.metric (t : Real)) A r tail x))) =
+              (S.metric (t : Real)) A r tail x))) =
         ∑ d : Fin n,
           nablaRm04Field (I := I) S (t : Real) x
               (vec5 (I := I) (basis e) (basis e) (basis a)
@@ -560,14 +560,14 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [hNablaSkewLast e e a (slots r) d]
     rw [mul_neg, neg_neg, mul_comm]
   have hSecondSkew (r : Fin q) :
-      -(S.base.rm04 (t : Real) x
+      -(S.rm04 (t : Real) x
           (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-            (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+            (cotangentSharp (I := I) (S.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                 (frozenNabla r x)
                 (basis e))))) =
         ∑ d : Fin n,
-          S.base.rm04 (t : Real) x
+          S.rm04 (t : Real) x
               (vec4 (I := I) (basis e) (basis a) (basis d) (basis (slots r))) *
             DA x (Fin.cons (basis e)
               (fun p => basis (Function.update slots r d p))) := by
@@ -583,7 +583,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     (hNablaSkewLast e) e a slots
   have hHalfSecond := half_curvature_skew_action_eq_slots
     (fun i j k l =>
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
         (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
     (fun indices => DA x (Fin.cons (basis e) (fun r => basis (indices r))))
     hSkewLast e a slots
@@ -594,10 +594,10 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         -(nablaRm04Field (I := I) S (t : Real) x
             (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
               (frozenSlotSharpSection (I := I)
-                (S.base.metric (t : Real)) A r tail x)) +
-          S.base.rm04 (t : Real) x
+                (S.metric (t : Real)) A r tail x)) +
+          S.rm04 (t : Real) x
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+              (cotangentSharp (I := I) (S.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                   (frozenNabla r x)
                   (basis e)))))) =
@@ -605,10 +605,10 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
         (-(nablaRm04Field (I := I) S (t : Real) x
             (vec5 (I := I) (basis e) (basis e) (basis a) (basis (slots r))
               (frozenSlotSharpSection (I := I)
-                (S.base.metric (t : Real)) A r tail x))) +
-          -(S.base.rm04 (t : Real) x
+                (S.metric (t : Real)) A r tail x))) +
+          -(S.rm04 (t : Real) x
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
-              (cotangentSharp (I := I) (S.base.metric (t : Real)) x
+              (cotangentSharp (I := I) (S.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                   (frozenNabla r x)
                   (basis e)))))) := by
@@ -620,7 +620,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
                   (basis d) (basis (slots r))) *
               A x (fun p => basis (Function.update slots r d p))) +
           ∑ d : Fin n,
-            S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x
                 (vec4 (I := I) (basis e) (basis a) (basis d) (basis (slots r))) *
               DA x (Fin.cons (basis e)
                 (fun p => basis (Function.update slots r d p)))) := by
@@ -633,7 +633,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
                 (basis d) (basis (slots r))) *
             A x (fun p => basis (Function.update slots r d p))) +
           ∑ r : Fin q, ∑ d : Fin n,
-            S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x
                 (vec4 (I := I) (basis e) (basis a) (basis d) (basis (slots r))) *
               DA x (Fin.cons (basis e)
                 (fun p => basis (Function.update slots r d p))) := by
@@ -3438,59 +3438,57 @@ private theorem hamiltonCurvatureRicciField_eq_at_basis
 
 private theorem ricciNabla2WMP_eq_metricNabla2Ric
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     ricciNabla2WeakMaximumPrinciple (I := I) S t =
-      metricNabla2Ric (I := I) (M := M) (S.base.metric t) := by
+      metricNabla2Ric (I := I) (M := M) (S.metric t) := by
   have hW1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 2 (S.family.connection t) (S.ricci t)
+      (I := I) (M := M) 2 (S.connection t) (S.ricci t)
       (ricciNablaWeakMaximumPrinciple (I := I) S t) :=
     (ricciSpatialWeakMaximumPrinciple (I := I) S).1 t
   have hM1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 2 (S.family.connection t) (S.ricci t)
-      (metricNablaRic (I := I) (M := M) (S.base.metric t)) := by
-    simpa [SolutionOn.ricci, SolutionFamily.ricci, SolutionOn.family,
+      (I := I) (M := M) 2 (S.connection t) (S.ricci t)
+      (metricNablaRic (I := I) (M := M) (S.metric t)) := by
+    simpa [SolutionFamily.ricci, SolutionFamily.family,
       SolutionFamily.connection, metricCov, metricNablaRic] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2
-        (metricCov (I := I) (M := M) (S.base.metric t))
-        (metricRicci (I := I) (M := M) (S.base.metric t))
+        (metricCov (I := I) (M := M) (S.metric t))
+        (metricRicci (I := I) (M := M) (S.metric t))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          2 (metricCov (I := I) (M := M) (S.base.metric t))
-          (metricCov_smooth (I := I) (M := M) (S.base.metric t))
-          (metricRicci (I := I) (M := M) (S.base.metric t))))
+          2 (metricCov (I := I) (M := M) (S.metric t))
+          (metricCov_smooth (I := I) (M := M) (S.metric t))
+          (metricRicci (I := I) (M := M) (S.metric t))))
   have hFirst : ricciNablaWeakMaximumPrinciple (I := I) S t =
-      metricNablaRic (I := I) (M := M) (S.base.metric t) :=
+      metricNablaRic (I := I) (M := M) (S.metric t) :=
     totalNabla0SRealizes_unique hW1 hM1
   have hW2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 3 (S.family.connection t)
+      (I := I) (M := M) 3 (S.connection t)
       (ricciNablaWeakMaximumPrinciple (I := I) S t) (ricciNabla2WeakMaximumPrinciple (I := I) S t) :=
     (ricciSpatialWeakMaximumPrinciple (I := I) S).2 t
   have hM2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 3 (S.family.connection t)
-      (metricNablaRic (I := I) (M := M) (S.base.metric t))
-      (metricNabla2Ric (I := I) (M := M) (S.base.metric t)) := by
+      (I := I) (M := M) 3 (S.connection t)
+      (metricNablaRic (I := I) (M := M) (S.metric t))
+      (metricNabla2Ric (I := I) (M := M) (S.metric t)) := by
     simpa [SolutionFamily.connection, metricCov, metricNabla2Ric] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 3
-        (metricCov (I := I) (M := M) (S.base.metric t))
-        (metricNablaRic (I := I) (M := M) (S.base.metric t))
+        (metricCov (I := I) (M := M) (S.metric t))
+        (metricNablaRic (I := I) (M := M) (S.metric t))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          3 (metricCov (I := I) (M := M) (S.base.metric t))
-          (metricCov_smooth (I := I) (M := M) (S.base.metric t))
-          (metricNablaRic (I := I) (M := M) (S.base.metric t))))
+          3 (metricCov (I := I) (M := M) (S.metric t))
+          (metricCov_smooth (I := I) (M := M) (S.metric t))
+          (metricNablaRic (I := I) (M := M) (S.metric t))))
   rw [hFirst] at hW2
   exact totalNabla0SRealizes_unique hW2 hM2
 
 private theorem hamiltonReactionField_eq_actual
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    ((2 : Real) • hamiltonCurvatureRicciField (I := I) (S.base.metric t) +
-        (-2 : Real) • hamiltonRicciSquareField (I := I) (S.base.metric t)) x =
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
+    ((2 : Real) • hamiltonCurvatureRicciField (I := I) (S.metric t) +
+        (-2 : Real) • hamiltonRicciSquareField (I := I) (S.metric t)) x =
       ricciReactAt (I := I) S t x := by
   classical
-  let g := S.base.metric t
+  let g := S.metric t
   let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
     (I := I) x
   let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
@@ -3573,7 +3571,7 @@ private theorem hamiltonReactionField_eq_actual
               (metricRicci (I := I) (M := M) g x) a b -
           2 * DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt
             (I := I) basis gInv (metricRicci (I := I) (M := M) g x) a b := by
-    simpa [g, SolutionOn.ricci, SolutionFamily.ricci, SolutionOn.family,
+    simpa [g, SolutionFamily.ricci, SolutionFamily.family,
       SolutionFamily.rm04] using hActual
   rw [hActual']
   ring
@@ -3581,13 +3579,13 @@ private theorem hamiltonReactionField_eq_actual
 private theorem metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
     [CompleteSpace E] [T2Space M] [I.Boundaryless]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => S.ricci s x (vec2 (I := I) v w))
-      (metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) x
+      (metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) x
         (vec2 (I := I) v w)) D.carrier (t : Real) := by
   have hpair := ricciPairDeriv (I := I) S hS t x v w
   refine hpair.congr_deriv ?_
@@ -3605,14 +3603,14 @@ private theorem metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     ← hNabla2]
   change
-    metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+    metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
           (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x) (vec2 (I := I) v w) +
         ricciReactAt (I := I) S (t : Real) x (vec2 (I := I) v w) =
-      metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+      metricTraceFirstTwo0SAt (I := I) (S.metric (t : Real))
           (ricciNabla2WeakMaximumPrinciple (I := I) S (t : Real) x) (vec2 (I := I) v w) +
-        2 * hamiltonCurvatureRicciField (I := I) (S.base.metric (t : Real)) x
+        2 * hamiltonCurvatureRicciField (I := I) (S.metric (t : Real)) x
           (vec2 (I := I) v w) +
-        (-2 : Real) * hamiltonRicciSquareField (I := I) (S.base.metric (t : Real)) x
+        (-2 : Real) * hamiltonRicciSquareField (I := I) (S.metric (t : Real)) x
           (vec2 (I := I) v w)
   linear_combination -hReactionEval
 
@@ -3620,8 +3618,8 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem ricciCompInCoordinateFrame_contMDiffAt
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x0 : M) (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ coordinateFrameSet (I := I) x0)
     (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
@@ -3911,8 +3909,8 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem metricRicciTimeDerivativeField_fixedBase
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x0 : M)
     (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     FixedBaseExtDerivTimeDerivativeOnRegular
@@ -3921,7 +3919,7 @@ private theorem metricRicciTimeDerivativeField_fixedBase
         ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x0)
           s x i j)
       (fun t x =>
-        metricRicciTimeDerivativeField (I := I) (S.base.metric t) x
+        metricRicciTimeDerivativeField (I := I) (S.metric t) x
           (vec2 (I := I)
             (coordinateFrameAt (I := I) x0 i x)
             (coordinateFrameAt (I := I) x0 j x))) := by
@@ -3941,7 +3939,7 @@ private theorem metricRicciTimeDerivativeField_fixedBase
         DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E :=
       fun r => if r = 0 then i else j
     have h := tensor0SField_coordinateFrame_mdiffAt
-      (I := I) (metricRicciTimeDerivativeField (I := I) (S.base.metric t))
+      (I := I) (metricRicciTimeDerivativeField (I := I) (S.metric t))
       x0 x hx slots
     convert h using 1
     funext y
@@ -3957,11 +3955,10 @@ private theorem metricRicciTimeDerivativeField_fixedBase
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPField_apply_coordinateFrame
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) :
-    hamiltonPField (I := I) (S.base.metric s) x0
+    hamiltonPField (I := I) (S.metric s) x0
         (vec3 (I := I)
           (coordinateFrameAt (I := I) x0 a x0)
           (coordinateFrameAt (I := I) x0 b x0)
@@ -3976,14 +3973,14 @@ private theorem hamiltonPField_apply_coordinateFrame
           x0 (coordinateFrameAt (I := I) x0 b x0) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           christoffelSymbolInFrame
-              (S.family.connection s) (coordinateFrameAt (I := I) x0)
+              (S.connection s) (coordinateFrameAt (I := I) x0)
               (coordinateFrameAt_isLocalFrame_one (I := I) x0)
               x0 a c p *
             ricciCompInFrame (I := I) S
               (coordinateFrameAt (I := I) x0) s x0 b p +
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           christoffelSymbolInFrame
-              (S.family.connection s) (coordinateFrameAt (I := I) x0)
+              (S.connection s) (coordinateFrameAt (I := I) x0)
               (coordinateFrameAt_isLocalFrame_one (I := I) x0)
               x0 b c p *
             ricciCompInFrame (I := I) S
@@ -3994,27 +3991,27 @@ private theorem hamiltonPField_apply_coordinateFrame
   have hx0 : x0 ∈ coordinateFrameSet (I := I) x0 :=
     coordinateFrameAt_mem (I := I) x0
   have hnabla (d i j : CoordinateIdx (𝕜 := Real) E) :
-      metricNablaRic (I := I) (M := M) (S.base.metric s) x0
+      metricNablaRic (I := I) (M := M) (S.metric s) x0
           (vec3 (I := I) (frame d x0) (frame i x0) (frame j x0)) =
         nablaRicComp (I := I) S frame s x0 d i j := by
     simp [frame, metricNablaRic, nablaRicComp,
-      SolutionFamily.connection, SolutionFamily.ricci, SolutionOn.ricci,
-      SolutionOn.family, metricCov, metricRicci]
+      SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
+      metricCov, metricRicci]
   have hcov (d i : CoordinateIdx (𝕜 := Real) E) :
-      (S.family.connection s) (frame i) x0 (frame d x0) =
+      (S.connection s) (frame i) x0 (frame d x0) =
         ∑ p : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection s) frame hframe
+          christoffelSymbolInFrame (S.connection s) frame hframe
               x0 d i p • frame p x0 := by
     exact covariantDerivative_eq_sum_christoffel
-      (I := I) (S.family.connection s) frame hframe hx0 d i
+      (I := I) (S.connection s) frame hframe hx0 d i
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree
-      (I := I) (S.family.connection s) := by
-    simpa [SolutionFamily.connection, SolutionOn.family, metricCov] using
+      (I := I) (S.connection s) := by
+    simpa [SolutionFamily.connection, SolutionFamily.family, metricCov] using
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
-        (I := I) (S.base.metric s)
+        (I := I) (S.metric s)
   have hgamma (p : CoordinateIdx (𝕜 := Real) E) :
-      christoffelSymbolInFrame (S.family.connection s) frame hframe x0 a b p =
-        christoffelSymbolInFrame (S.family.connection s) frame hframe x0 b a p := by
+      christoffelSymbolInFrame (S.connection s) frame hframe x0 a b p =
+        christoffelSymbolInFrame (S.connection s) frame hframe x0 b a p := by
     simpa [frame, hframe] using
       DifferentialGeometry.Geometry.Connection.coordinate_christoffel_symm_of_torsionFree
         (I := I) htf x0 a b p
@@ -4022,10 +4019,10 @@ private theorem hamiltonPField_apply_coordinateFrame
       S.ricciAt s x0
           (vec2 (I := I) (frame i x0)
             (∑ p : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection s) frame hframe
+              christoffelSymbolInFrame (S.connection s) frame hframe
                   x0 d j p • frame p x0)) =
         ∑ p : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection s) frame hframe
+          christoffelSymbolInFrame (S.connection s) frame hframe
               x0 d j p *
             ricciCompInFrame (I := I) S frame s x0 i p := by
     let base : Fin 2 -> TangentSpace I x0 :=
@@ -4033,11 +4030,11 @@ private theorem hamiltonPField_apply_coordinateFrame
     have hleft :
         Function.update base (1 : Fin 2)
             (∑ p : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection s) frame hframe
+              christoffelSymbolInFrame (S.connection s) frame hframe
                   x0 d j p • frame p x0) =
           vec2 (I := I) (frame i x0)
             (∑ p : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection s) frame hframe
+              christoffelSymbolInFrame (S.connection s) frame hframe
                   x0 d j p • frame p x0) := by
       funext q
       fin_cases q <;> simp [base, vec2, Function.update]
@@ -4045,12 +4042,12 @@ private theorem hamiltonPField_apply_coordinateFrame
     change (S.ricciAt s x0).toMultilinearMap
         (Function.update base (1 : Fin 2)
           (∑ p : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame (S.family.connection s) frame hframe
+            christoffelSymbolInFrame (S.connection s) frame hframe
                 x0 d j p • frame p x0)) = _
     rw [MultilinearMap.map_update_sum]
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [MultilinearMap.map_update_smul]
-    change christoffelSymbolInFrame (S.family.connection s) frame hframe
+    change christoffelSymbolInFrame (S.connection s) frame hframe
           x0 d j p *
         S.ricciAt s x0 (Function.update base (1 : Fin 2) (frame p x0)) = _
     have hslot :
@@ -4074,8 +4071,8 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem nablaRicCompInCoordinateFrame_contMDiffAt
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x0 : M) (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ coordinateFrameSet (I := I) x0)
     (d a b : CoordinateIdx (𝕜 := Real) E) :
@@ -4125,7 +4122,7 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
       ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
         (modelWithCornersSelf Real Real) 2
         (fun p : Real × M =>
-          christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+          christoffelSymbolInFrame (S.connection p.1) frame hframe
             p.2 i j k)
         ((t : Real), x) := by
     exact (by
@@ -4137,7 +4134,7 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
         (modelWithCornersSelf Real Real) 2
         (fun p : Real × M =>
           ∑ k : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+            christoffelSymbolInFrame (S.connection p.1) frame hframe
                 p.2 d a k *
               ricciCompInFrame (I := I) S frame p.1 p.2 k b)
         ((t : Real), x) := by
@@ -4148,7 +4145,7 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
         (modelWithCornersSelf Real Real) 2
         (fun p : Real × M =>
           ∑ k : CoordinateIdx (𝕜 := Real) E,
-            christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+            christoffelSymbolInFrame (S.connection p.1) frame hframe
                 p.2 d b k *
               ricciCompInFrame (I := I) S frame p.1 p.2 a k)
         ((t : Real), x) := by
@@ -4163,39 +4160,39 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
       ((coordinateFrameSet_open (I := I) x0).mem_nhds hx)
   filter_upwards [hbase] with p hp
   have hcovA :
-      (S.family.connection p.1) (frame a) p.2 (frame d p.2) =
+      (S.connection p.1) (frame a) p.2 (frame d p.2) =
         ∑ k : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+          christoffelSymbolInFrame (S.connection p.1) frame hframe
               p.2 d a k • frame k p.2 := by
     exact covariantDerivative_eq_sum_christoffel
-      (I := I) (S.family.connection p.1) frame hframe hp d a
+      (I := I) (S.connection p.1) frame hframe hp d a
   have hcovB :
-      (S.family.connection p.1) (frame b) p.2 (frame d p.2) =
+      (S.connection p.1) (frame b) p.2 (frame d p.2) =
         ∑ k : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+          christoffelSymbolInFrame (S.connection p.1) frame hframe
               p.2 d b k • frame k p.2 := by
     exact covariantDerivative_eq_sum_christoffel
-      (I := I) (S.family.connection p.1) frame hframe hp d b
+      (I := I) (S.connection p.1) frame hframe hp d b
   have hsumFirst :
       S.ricciAt p.1 p.2
           (vec2 (I := I)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d a k • frame k p.2)
             (frame b p.2)) =
         ∑ k : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+          christoffelSymbolInFrame (S.connection p.1) frame hframe
               p.2 d a k *
             ricciCompInFrame (I := I) S frame p.1 p.2 k b := by
     let base : Fin 2 → TangentSpace I p.2 := vec2 (I := I) 0 (frame b p.2)
     have hleft :
         Function.update base (0 : Fin 2)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d a k • frame k p.2) =
           vec2 (I := I)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d a k • frame k p.2)
             (frame b p.2) := by
       funext q
@@ -4206,7 +4203,7 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
     rw [MultilinearMap.map_update_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [MultilinearMap.map_update_smul]
-    change christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+    change christoffelSymbolInFrame (S.connection p.1) frame hframe
           p.2 d a k *
         S.ricciAt p.1 p.2
           (Function.update base (0 : Fin 2) (frame k p.2)) = _
@@ -4221,21 +4218,21 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
       S.ricciAt p.1 p.2
           (vec2 (I := I) (frame a p.2)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d b k • frame k p.2)) =
         ∑ k : CoordinateIdx (𝕜 := Real) E,
-          christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+          christoffelSymbolInFrame (S.connection p.1) frame hframe
               p.2 d b k *
             ricciCompInFrame (I := I) S frame p.1 p.2 a k := by
     let base : Fin 2 → TangentSpace I p.2 := vec2 (I := I) (frame a p.2) 0
     have hleft :
         Function.update base (1 : Fin 2)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d b k • frame k p.2) =
           vec2 (I := I) (frame a p.2)
             (∑ k : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+              christoffelSymbolInFrame (S.connection p.1) frame hframe
                   p.2 d b k • frame k p.2) := by
       funext q
       fin_cases q <;> simp [base, vec2, Function.update]
@@ -4245,7 +4242,7 @@ private theorem nablaRicCompInCoordinateFrame_contMDiffAt
     rw [MultilinearMap.map_update_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [MultilinearMap.map_update_smul]
-    change christoffelSymbolInFrame (S.family.connection p.1) frame hframe
+    change christoffelSymbolInFrame (S.connection p.1) frame hframe
           p.2 d b k *
         S.ricciAt p.1 p.2
           (Function.update base (1 : Fin 2) (frame k p.2)) = _
@@ -4264,15 +4261,15 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPCompInCoordinateFrame_contMDiffAt
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x0 : M) (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ coordinateFrameSet (I := I) x0)
     (a b c : CoordinateIdx (𝕜 := Real) E) :
     ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) 2
       (fun p : Real × M =>
-        hamiltonPField (I := I) (S.base.metric p.1) p.2
+        hamiltonPField (I := I) (S.metric p.1) p.2
           (vec3 (I := I)
             (coordinateFrameAt (I := I) x0 a p.2)
             (coordinateFrameAt (I := I) x0 b p.2)
@@ -4285,24 +4282,24 @@ private theorem hamiltonPCompInCoordinateFrame_contMDiffAt
         (I := I) S hS x0 t x hx b a c)
   simpa [hamiltonPField_apply, hamiltonPAt_apply, metricNablaRic,
     nablaRicComp, SolutionFamily.connection, SolutionFamily.ricci,
-    SolutionOn.ricci, SolutionOn.family, metricCov, metricRicci] using hsmooth
+    SolutionFamily.ricci, SolutionFamily.family, metricCov, metricRicci] using hsmooth
 
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame_raw
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (a b c : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
     let ricciDt := fun i j =>
-      metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0
+      metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) x0
         (vec2 (I := I) (frame i x0) (frame j x0))
     let partialRicciDt := fun d i j =>
       mvfderiv (I := I)
         (fun y : M =>
-          metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) y
+          metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) y
             (vec2 (I := I) (frame i y) (frame j y)))
         x0 (frame d x0)
     let gammaDt := christoffelEvolutionRHSInFrame
@@ -4310,21 +4307,21 @@ private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame_raw
       (nablaRicComp (I := I) S frame) (t : Real) x0
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonPField (I := I) (S.base.metric s) x0
+        hamiltonPField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame a x0) (frame b x0) (frame c x0)))
       (partialRicciDt a b c - partialRicciDt b a c -
           ∑ p : CoordinateIdx (𝕜 := Real) E,
             (gammaDt a c p *
                 ricciCompInFrame (I := I) S frame (t : Real) x0 b p +
               christoffelSymbolInFrame
-                  (S.family.connection (t : Real)) frame
+                  (S.connection (t : Real)) frame
                   (coordinateFrameAt_isLocalFrame_one (I := I) x0)
                   x0 a c p * ricciDt b p) +
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           (gammaDt b c p *
               ricciCompInFrame (I := I) S frame (t : Real) x0 a p +
             christoffelSymbolInFrame
-                (S.family.connection (t : Real)) frame
+                (S.connection (t : Real)) frame
                 (coordinateFrameAt_isLocalFrame_one (I := I) x0)
                 x0 b c p * ricciDt a p))
       D.carrier (t : Real) := by
@@ -4342,7 +4339,7 @@ private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame_raw
             x0 (frame d x0))
         (mvfderiv (I := I)
           (fun y : M =>
-            metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) y
+            metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) y
               (vec2 (I := I) (frame i y) (frame j y)))
           x0 (frame d x0))
         D.carrier (t : Real) := by
@@ -4354,7 +4351,7 @@ private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame_raw
       HasDerivWithinAt
         (fun s : Real =>
           ricciCompInFrame (I := I) S frame s x0 i j)
-        (metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0
+        (metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) x0
           (vec2 (I := I) (frame i x0) (frame j x0)))
         D.carrier (t : Real) := by
     simpa [frame, ricciCompInFrame] using
@@ -4365,7 +4362,7 @@ private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame_raw
   have hgamma (i j p : CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
         (fun s : Real =>
-          christoffelSymbolInFrame (S.family.connection s) frame hframe
+          christoffelSymbolInFrame (S.connection s) frame hframe
             x0 i j p)
         (christoffelEvolutionRHSInFrame
           (M := M) (coordInv (I := I) S x0)
@@ -4559,8 +4556,7 @@ private theorem connectionVariationRicciSecondField_apply_basis
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem christoffelEvolutionRHSInFrame_eq_connectionVariationField
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (i j p : CoordinateIdx (𝕜 := Real) E) :
     christoffelEvolutionRHSInFrame
@@ -4569,7 +4565,7 @@ private theorem christoffelEvolutionRHSInFrame_eq_connectionVariationField
         s x0 i j p =
       ∑ q : CoordinateIdx (𝕜 := Real) E,
         coordInv (I := I) S x0 s x0 p q *
-          ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+          ricciFlowConnectionVariationField (I := I) (S.metric s) x0
             (vec3 (I := I)
               (coordinateFrameAt (I := I) x0 i x0)
               (coordinateFrameAt (I := I) x0 j x0)
@@ -4578,11 +4574,11 @@ private theorem christoffelEvolutionRHSInFrame_eq_connectionVariationField
   let frame := coordinateFrameAt (I := I) x0
   have hnabla (d a b : CoordinateIdx (𝕜 := Real) E) :
       nablaRicComp (I := I) S frame s x0 d a b =
-        metricNablaRic (I := I) (M := M) (S.base.metric s) x0
+        metricNablaRic (I := I) (M := M) (S.metric s) x0
           (vec3 (I := I) (frame d x0) (frame a x0) (frame b x0)) := by
     simp [frame, metricNablaRic, nablaRicComp,
-      SolutionFamily.connection, SolutionFamily.ricci, SolutionOn.ricci,
-      SolutionOn.family, metricCov, metricRicci]
+      SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
+      metricCov, metricRicci]
   unfold christoffelEvolutionRHSInFrame christoffelVariationLoweredRHSInFrame
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [ricciFlowConnectionVariationField_apply]
@@ -4591,8 +4587,7 @@ private theorem christoffelEvolutionRHSInFrame_eq_connectionVariationField
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem christoffelEvolutionRHSInFrame_ricci_contraction
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
@@ -4606,9 +4601,9 @@ private theorem christoffelEvolutionRHSInFrame_ricci_contraction
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
                 (vec3 (I := I) (basis i) (basis j) (basis p)) *
-              metricRicci (I := I) (M := M) (S.base.metric s) x0
+              metricRicci (I := I) (M := M) (S.metric s) x0
                 (vec2 (I := I) (basis q) (basis k))) := by
   classical
   dsimp only
@@ -4619,27 +4614,27 @@ private theorem christoffelEvolutionRHSInFrame_ricci_contraction
       basis p = frame p x0 := by
     exact coordinateFrameAt_toBasis_apply (I := I) x0 p
   have hinv : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x0 basis gInv := by
-    simpa [basis, gInv, SolutionOn.family] using coordInvReal (I := I) S x0 s
+      (I := I) (M := M) (S.metric s) x0 basis gInv := by
+    simpa [basis, gInv, SolutionFamily.family] using coordInvReal (I := I) S x0 s
   have hInv (p q : CoordinateIdx (𝕜 := Real) E) :
       gInv p q = gInv q p :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) (S.base.metric s) x0 basis gInv hinv p q
+    MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric s) x0 basis gInv hinv p q
   have hRicciComp (p q : CoordinateIdx (𝕜 := Real) E) :
       ricciCompInFrame (I := I) S frame s x0 p q =
-        metricRicci (I := I) (M := M) (S.base.metric s) x0
+        metricRicci (I := I) (M := M) (S.metric s) x0
           (vec2 (I := I) (basis p) (basis q)) := by
     change S.ricciAt s x0
         (vec2 (I := I) (frame p x0) (frame q x0)) =
-      metricRicci (I := I) (M := M) (S.base.metric s) x0
+      metricRicci (I := I) (M := M) (S.metric s) x0
         (vec2 (I := I) (basis p) (basis q))
-    rw [hbasis p, hbasis q, SolutionOn.ricciAt_eq]
+    rw [hbasis p, hbasis q]
     rfl
   have hRic (p q : CoordinateIdx (𝕜 := Real) E) :
-      metricRicci (I := I) (M := M) (S.base.metric s) x0
+      metricRicci (I := I) (M := M) (S.metric s) x0
           (vec2 (I := I) (basis p) (basis q)) =
-        metricRicci (I := I) (M := M) (S.base.metric s) x0
+        metricRicci (I := I) (M := M) (S.metric s) x0
           (vec2 (I := I) (basis q) (basis p)) :=
-    metricRicciAt_symm (I := I) (M := M) (S.base.metric s) x0
+    metricRicciAt_symm (I := I) (M := M) (S.metric s) x0
       (basis p) (basis q)
   simp_rw [christoffelEvolutionRHSInFrame_eq_connectionVariationField
     (I := I) S s x0]
@@ -4647,15 +4642,15 @@ private theorem christoffelEvolutionRHSInFrame_ricci_contraction
     (∑ p : CoordinateIdx (𝕜 := Real) E,
         (∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame q x0))) *
           ricciCompInFrame (I := I) S frame s x0 k p) =
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (basis i) (basis j) (basis q)) *
-            metricRicci (I := I) (M := M) (S.base.metric s) x0
+            metricRicci (I := I) (M := M) (S.metric s) x0
               (vec2 (I := I) (basis k) (basis p)) := by
         refine Finset.sum_congr rfl fun p _ => ?_
         rw [Finset.sum_mul]
@@ -4665,17 +4660,17 @@ private theorem christoffelEvolutionRHSInFrame_ricci_contraction
     _ = ∑ q : CoordinateIdx (𝕜 := Real) E,
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (basis i) (basis j) (basis q)) *
-            metricRicci (I := I) (M := M) (S.base.metric s) x0
+            metricRicci (I := I) (M := M) (S.metric s) x0
               (vec2 (I := I) (basis k) (basis p)) := by
         rw [Finset.sum_comm]
     _ = ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
                 (vec3 (I := I) (basis i) (basis j) (basis p)) *
-              metricRicci (I := I) (M := M) (S.base.metric s) x0
+              metricRicci (I := I) (M := M) (S.metric s) x0
                 (vec2 (I := I) (basis q) (basis k))) := by
         refine Finset.sum_congr rfl fun p _ => ?_
         refine Finset.sum_congr rfl fun q _ => ?_
@@ -4685,38 +4680,37 @@ private theorem christoffelEvolutionRHSInFrame_ricci_contraction
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
     let ricciDt := fun i j =>
-      metricRicciTimeDerivativeField (I := I) (S.base.metric s) x0
+      metricRicciTimeDerivativeField (I := I) (S.metric s) x0
         (vec2 (I := I) (frame i x0) (frame j x0))
     let partialRicciDt := fun d i j =>
       mvfderiv (I := I)
         (fun y : M =>
-          metricRicciTimeDerivativeField (I := I) (S.base.metric s) y
+          metricRicciTimeDerivativeField (I := I) (S.metric s) y
             (vec2 (I := I) (frame i y) (frame j y)))
         x0 (frame d x0)
     let gammaDt := christoffelEvolutionRHSInFrame
       (M := M) (coordInv (I := I) S x0)
       (nablaRicComp (I := I) S frame) s x0
-    hamiltonPTimeDerivativeField (I := I) (S.base.metric s) x0
+    hamiltonPTimeDerivativeField (I := I) (S.metric s) x0
         (vec3 (I := I) (frame a x0) (frame b x0) (frame c x0)) =
       partialRicciDt a b c - partialRicciDt b a c -
           ∑ p : CoordinateIdx (𝕜 := Real) E,
             (gammaDt a c p *
                 ricciCompInFrame (I := I) S frame s x0 b p +
               christoffelSymbolInFrame
-                  (S.family.connection s) frame
+                  (S.connection s) frame
                   (coordinateFrameAt_isLocalFrame_one (I := I) x0)
                   x0 a c p * ricciDt b p) +
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           (gammaDt b c p *
               ricciCompInFrame (I := I) S frame s x0 a p +
             christoffelSymbolInFrame
-                (S.family.connection s) frame
+                (S.connection s) frame
                 (coordinateFrameAt_isLocalFrame_one (I := I) x0)
                 x0 b c p * ricciDt a p) := by
   classical
@@ -4725,20 +4719,20 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
   let basis := coordinateFrameAtToBasis (I := I) x0
   let gInv := fun p q => coordInv (I := I) S x0 s x0 p q
   have hinv : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x0 basis gInv := by
-    simpa [basis, gInv, SolutionOn.family] using coordInvReal (I := I) S x0 s
+      (I := I) (M := M) (S.metric s) x0 basis gInv := by
+    simpa [basis, gInv, SolutionFamily.family] using coordInvReal (I := I) S x0 s
   have hfirst :
       (∑ p : CoordinateIdx (𝕜 := Real) E,
           christoffelEvolutionRHSInFrame
                 (M := M) (coordInv (I := I) S x0)
                 (nablaRicComp (I := I) S frame) s x0 a c p *
             ricciCompInFrame (I := I) S frame s x0 b p) =
-        connectionVariationRicciFirstField (I := I) (S.base.metric s) x0
+        connectionVariationRicciFirstField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame a x0) (frame b x0) (frame c x0)) := by
     rw [christoffelEvolutionRHSInFrame_ricci_contraction
       (I := I) S s x0 a c b]
     rw [connectionVariationRicciFirstField_apply_basis
-      (I := I) (S.base.metric s) basis gInv hinv]
+      (I := I) (S.metric s) basis gInv hinv]
     simp only [frame, basis, gInv, coordinateFrameAt_toBasis_apply]
   have hsecond :
       (∑ p : CoordinateIdx (𝕜 := Real) E,
@@ -4746,24 +4740,24 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
                 (M := M) (coordInv (I := I) S x0)
                 (nablaRicComp (I := I) S frame) s x0 b c p *
             ricciCompInFrame (I := I) S frame s x0 a p) =
-        connectionVariationRicciSecondField (I := I) (S.base.metric s) x0
+        connectionVariationRicciSecondField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame a x0) (frame b x0) (frame c x0)) := by
     rw [christoffelEvolutionRHSInFrame_ricci_contraction
       (I := I) S s x0 b c a]
     rw [connectionVariationRicciSecondField_apply_basis
-      (I := I) (S.base.metric s) basis gInv hinv]
+      (I := I) (S.metric s) basis gInv hinv]
     simp only [frame, basis, gInv, coordinateFrameAt_toBasis_apply]
   have htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree
-      (I := I) (metricCov (I := I) (M := M) (S.base.metric s)) := by
+      (I := I) (metricCov (I := I) (M := M) (S.metric s)) := by
     exact
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
-        (I := I) (S.base.metric s)
+        (I := I) (S.metric s)
   have hgamma (p : CoordinateIdx (𝕜 := Real) E) :
       christoffelSymbolInFrame
-          (metricCov (I := I) (M := M) (S.base.metric s)) frame
+          (metricCov (I := I) (M := M) (S.metric s)) frame
           (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 a b p =
         christoffelSymbolInFrame
-          (metricCov (I := I) (M := M) (S.base.metric s)) frame
+          (metricCov (I := I) (M := M) (S.metric s)) frame
           (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 b a p := by
     simpa [frame] using
       DifferentialGeometry.Geometry.Connection.coordinate_christoffel_symm_of_torsionFree
@@ -4771,15 +4765,15 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
   have hgammaSum :
       (∑ p : CoordinateIdx (𝕜 := Real) E,
           christoffelSymbolInFrame
-              (metricCov (I := I) (M := M) (S.base.metric s)) frame
+              (metricCov (I := I) (M := M) (S.metric s)) frame
               (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 a b p *
-            metricRicciTimeDerivativeField (I := I) (S.base.metric s) x0
+            metricRicciTimeDerivativeField (I := I) (S.metric s) x0
               (vec2 (I := I) (frame p x0) (frame c x0))) =
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           christoffelSymbolInFrame
-              (metricCov (I := I) (M := M) (S.base.metric s)) frame
+              (metricCov (I := I) (M := M) (S.metric s)) frame
               (coordinateFrameAt_isLocalFrame_one (I := I) x0) x0 b a p *
-            metricRicciTimeDerivativeField (I := I) (S.base.metric s) x0
+            metricRicciTimeDerivativeField (I := I) (S.metric s) x0
               (vec2 (I := I) (frame p x0) (frame c x0)) := by
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [hgamma p]
@@ -4795,11 +4789,11 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
     fin_cases q <;> rfl
   rw [hswap,
     metricNablaRicciTimeDerivativeField_apply_coordinateFrame
-      (I := I) (S.base.metric s) x0 a b c,
+      (I := I) (S.metric s) x0 a b c,
     metricNablaRicciTimeDerivativeField_apply_coordinateFrame
-      (I := I) (S.base.metric s) x0 b a c,
+      (I := I) (S.metric s) x0 b a c,
     ← hfirst, ← hsecond]
-  simp only [SolutionFamily.connection, SolutionOn.family]
+  simp only [SolutionFamily.connection]
   simp only [frame, metricCov] at hgammaSum ⊢
   rw [hgammaSum]
   simp only [Finset.sum_add_distrib]
@@ -4809,18 +4803,18 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPField_hasDerivWithinAt_coordinateFrame
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (a b c : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonPField (I := I) (S.base.metric s) x0
+        hamiltonPField (I := I) (S.metric s) x0
           (vec3 (I := I)
             (coordinateFrameAt (I := I) x0 a x0)
             (coordinateFrameAt (I := I) x0 b x0)
             (coordinateFrameAt (I := I) x0 c x0)))
-      (hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0
+      (hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x0
         (vec3 (I := I)
           (coordinateFrameAt (I := I) x0 a x0)
           (coordinateFrameAt (I := I) x0 b x0)
@@ -4836,34 +4830,34 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPField_deriv_of_coord
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (V : (Fin 3 -> CoordinateIdx (𝕜 := Real) E) -> Real)
     (hD : forall m, HasDerivWithinAt
-      (fun s : Real => hamiltonPField (I := I) (S.base.metric s) x0
+      (fun s : Real => hamiltonPField (I := I) (S.metric s) x0
         (fun q => coordinateFrameAt (I := I) x0 (m q) x0))
       (V m) D.carrier (t : Real))
     (v : Fin 3 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonPField (I := I) (S.base.metric s) x0 v)
+      (fun s : Real => hamiltonPField (I := I) (S.metric s) x0 v)
       (∑ m : Fin 3 -> CoordinateIdx (𝕜 := Real) E,
         V m * ∏ q : Fin 3,
           (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q))
       D.carrier (t : Real) := by
   classical
   have hexp :
-      (fun s : Real => hamiltonPField (I := I) (S.base.metric s) x0 v) =
+      (fun s : Real => hamiltonPField (I := I) (S.metric s) x0 v) =
         fun s : Real =>
           ∑ m : Fin 3 -> CoordinateIdx (𝕜 := Real) E,
-            hamiltonPField (I := I) (S.base.metric s) x0
+            hamiltonPField (I := I) (S.metric s) x0
                 (fun q => coordinateFrameAt (I := I) x0 (m q) x0) *
               ∏ q : Fin 3,
                 (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q) := by
     funext s
     rw [tensor0S_apply_eq_sum
       (I := I) (coordinateFrameAtToBasis (I := I) x0)
-        (hamiltonPField (I := I) (S.base.metric s) x0) v]
+        (hamiltonPField (I := I) (S.metric s) x0) v]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [component0S_apply]
     congr 2
@@ -4878,22 +4872,22 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPField_hasDerivWithinAt_of_solution
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (v : Fin 3 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonPField (I := I) (S.base.metric s) x0 v)
-      (hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0 v)
+      (fun s : Real => hamiltonPField (I := I) (S.metric s) x0 v)
+      (hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x0 v)
       D.carrier (t : Real) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let V : (Fin 3 -> CoordinateIdx (𝕜 := Real) E) -> Real := fun m =>
-    hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0
+    hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x0
       (fun q => frame (m q) x0)
   have hD (m : Fin 3 -> CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
-        (fun s : Real => hamiltonPField (I := I) (S.base.metric s) x0
+        (fun s : Real => hamiltonPField (I := I) (S.metric s) x0
           (fun q => frame (m q) x0))
         (V m) D.carrier (t : Real) := by
     have hvec :
@@ -4902,7 +4896,7 @@ private theorem hamiltonPField_hasDerivWithinAt_of_solution
       funext q
       fin_cases q <;> rfl
     change HasDerivWithinAt _
-      (hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0
+      (hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x0
         (fun q => frame (m q) x0)) _ _
     rw [hvec]
     simpa only [frame] using
@@ -4913,20 +4907,20 @@ private theorem hamiltonPField_hasDerivWithinAt_of_solution
   refine htransport.congr_deriv ?_
   have hexp := tensor0S_apply_eq_sum
     (I := I) (coordinateFrameAtToBasis (I := I) x0)
-      (hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x0) v
+      (hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x0) v
   simpa only [V, frame, component0S_apply, coordinateFrameAt_toBasis_apply] using
     hexp.symm
 
 theorem hamiltonPAt_hasDerivWithinAt_of_ricci_flow
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (v : Fin 3 -> TangentSpace I x) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonPAt (I := I) (S.base.metric s) x v)
-      (hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x v)
+      (fun s : Real => hamiltonPAt (I := I) (S.metric s) x v)
+      (hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x v)
       D.carrier (t : Real) := by
   simpa only [hamiltonPField_apply] using
     hamiltonPField_hasDerivWithinAt_of_solution (I := I) S hS t x v
@@ -4935,19 +4929,19 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonPTimeDerivativeField_fixedBase
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x0 : M) (a b c : CoordinateIdx (𝕜 := Real) E) :
     FixedBaseExtDerivTimeDerivativeOnRegular
       (I := I) D.carrier D.regular (coordinateFrameSet (I := I) x0)
       (fun s x =>
-        hamiltonPField (I := I) (S.base.metric s) x
+        hamiltonPField (I := I) (S.metric s) x
           (vec3 (I := I)
             (coordinateFrameAt (I := I) x0 a x)
             (coordinateFrameAt (I := I) x0 b x)
             (coordinateFrameAt (I := I) x0 c x)))
       (fun t x =>
-        hamiltonPTimeDerivativeField (I := I) (S.base.metric t) x
+        hamiltonPTimeDerivativeField (I := I) (S.metric t) x
           (vec3 (I := I)
             (coordinateFrameAt (I := I) x0 a x)
             (coordinateFrameAt (I := I) x0 b x)
@@ -4964,7 +4958,7 @@ private theorem hamiltonPTimeDerivativeField_fixedBase
       (I := I) S hS x0 ⟨t, ht⟩ x hx a b c
   · intro s _hs x hx
     have h := tensor0SField_coordinateFrame_mdiffAt
-      (I := I) (hamiltonPField (I := I) (S.base.metric s))
+      (I := I) (hamiltonPField (I := I) (S.metric s))
       x0 x hx slots
     convert h using 1
     funext y
@@ -4973,7 +4967,7 @@ private theorem hamiltonPTimeDerivativeField_fixedBase
     fin_cases r <;> simp [slots, vec3]
   · intro t _ht x hx
     have h := tensor0SField_coordinateFrame_mdiffAt
-      (I := I) (hamiltonPTimeDerivativeField (I := I) (S.base.metric t))
+      (I := I) (hamiltonPTimeDerivativeField (I := I) (S.metric t))
       x0 x hx slots
     convert h using 1
     funext y
@@ -4992,8 +4986,8 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (d a b c : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
@@ -5002,24 +4996,24 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
       (nablaRicComp (I := I) S frame) (t : Real) x0
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonNablaPField (I := I) (S.base.metric s) x0
+        hamiltonNablaPField (I := I) (S.metric s) x0
           (vec4 (I := I)
             (frame d x0) (frame a x0) (frame b x0) (frame c x0)))
       (hamiltonNablaPTimeDerivativeField
-            (I := I) (S.base.metric (t : Real)) x0
+            (I := I) (S.metric (t : Real)) x0
             (vec4 (I := I)
               (frame d x0) (frame a x0) (frame b x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d a p *
-            hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+            hamiltonPField (I := I) (S.metric (t : Real)) x0
               (vec3 (I := I) (frame p x0) (frame b x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d b p *
-            hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+            hamiltonPField (I := I) (S.metric (t : Real)) x0
               (vec3 (I := I) (frame a x0) (frame p x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d c p *
-            hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+            hamiltonPField (I := I) (S.metric (t : Real)) x0
               (vec3 (I := I) (frame a x0) (frame b x0) (frame p x0)))
       D.carrier (t : Real) := by
   classical
@@ -5035,13 +5029,13 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
       HasDerivWithinAt
         (fun s : Real =>
           mvfderiv (I := I)
-            (fun y : M => hamiltonPField (I := I) (S.base.metric s) y
+            (fun y : M => hamiltonPField (I := I) (S.metric s) y
               (vec3 (I := I) (frame a y) (frame b y) (frame c y)))
             x0 (frame d x0))
         (mvfderiv (I := I)
           (fun y : M =>
             hamiltonPTimeDerivativeField
-              (I := I) (S.base.metric (t : Real)) y
+              (I := I) (S.metric (t : Real)) y
               (vec3 (I := I) (frame a y) (frame b y) (frame c y)))
           x0 (frame d x0))
         D.carrier (t : Real) := by
@@ -5052,10 +5046,10 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
   have hP (i j k : CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
         (fun s : Real =>
-          hamiltonPField (I := I) (S.base.metric s) x0
+          hamiltonPField (I := I) (S.metric s) x0
             (vec3 (I := I) (frame i x0) (frame j x0) (frame k x0)))
         (hamiltonPTimeDerivativeField
-          (I := I) (S.base.metric (t : Real)) x0
+          (I := I) (S.metric (t : Real)) x0
           (vec3 (I := I) (frame i x0) (frame j x0) (frame k x0)))
         D.carrier (t : Real) := by
     exact hamiltonPField_hasDerivWithinAt_of_solution
@@ -5066,7 +5060,7 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
   have hgamma (i j p : CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
         (fun s : Real =>
-          christoffelSymbolInFrame (S.family.connection s) frame hframe
+          christoffelSymbolInFrame (S.connection s) frame hframe
             x0 i j p)
         (gammaDt i j p) D.carrier (t : Real) := by
     simpa [frame, hframe, gammaDt] using
@@ -5080,16 +5074,16 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
   have hraw := ((hpartial.sub hfirst).sub hsecond).sub hthird
   refine (hraw.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun s => ?_) ?_).congr_deriv ?_
-  · simpa [frame, hframe, SolutionFamily.connection, SolutionOn.family, metricCov] using
+  · simpa [frame, hframe, SolutionFamily.connection, SolutionFamily.family, metricCov] using
       hamiltonNablaPField_apply_coordinateFrame
-        (I := I) (S.base.metric s) x0 d a b c
-  · simpa [frame, hframe, SolutionFamily.connection, SolutionOn.family, metricCov] using
+        (I := I) (S.metric s) x0 d a b c
+  · simpa [frame, hframe, SolutionFamily.connection, SolutionFamily.family, metricCov] using
       hamiltonNablaPField_apply_coordinateFrame
-        (I := I) (S.base.metric (t : Real)) x0 d a b c
+        (I := I) (S.metric (t : Real)) x0 d a b c
   · have htime := hamiltonNablaPTimeDerivativeField_apply_coordinateFrame
-      (I := I) (S.base.metric (t : Real)) x0 d a b c
+      (I := I) (S.metric (t : Real)) x0 d a b c
     dsimp only at htime
-    simp only [SolutionFamily.connection, SolutionOn.family, metricCov] at htime ⊢
+    simp only [SolutionFamily.connection, metricCov] at htime ⊢
     rw [htime]
     simp_rw [Finset.sum_add_distrib]
     ring
@@ -5245,8 +5239,7 @@ private theorem connectionVariationPThirdField_apply_basis
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem christoffelEvolutionRHSInFrame_tensor_contraction
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (i j : CoordinateIdx (𝕜 := Real) E)
     (A : CoordinateIdx (𝕜 := Real) E -> Real) :
@@ -5259,7 +5252,7 @@ private theorem christoffelEvolutionRHSInFrame_tensor_contraction
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame p x0)) *
               A q) := by
   classical
@@ -5268,12 +5261,12 @@ private theorem christoffelEvolutionRHSInFrame_tensor_contraction
   let basis := coordinateFrameAtToBasis (I := I) x0
   let gInv := fun p q => coordInv (I := I) S x0 s x0 p q
   have hinv : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x0 basis gInv := by
-    simpa [basis, gInv, SolutionOn.family] using
+      (I := I) (M := M) (S.metric s) x0 basis gInv := by
+    simpa [basis, gInv, SolutionFamily.family] using
       coordInvReal (I := I) S x0 s
   have hInv (p q : CoordinateIdx (𝕜 := Real) E) :
       gInv p q = gInv q p :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) (S.base.metric s) x0
+    MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric s) x0
       basis gInv hinv p q
   simp_rw [christoffelEvolutionRHSInFrame_eq_connectionVariationField
     (I := I) S s x0]
@@ -5281,12 +5274,12 @@ private theorem christoffelEvolutionRHSInFrame_tensor_contraction
     (∑ p : CoordinateIdx (𝕜 := Real) E,
         (∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame q x0))) * A p) =
       ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame q x0)) *
               A p) := by
         refine Finset.sum_congr rfl fun p _ => ?_
@@ -5296,14 +5289,14 @@ private theorem christoffelEvolutionRHSInFrame_tensor_contraction
     _ = ∑ q : CoordinateIdx (𝕜 := Real) E,
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame q x0)) *
               A p) := by
         rw [Finset.sum_comm]
     _ = ∑ p : CoordinateIdx (𝕜 := Real) E,
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           gInv p q *
-            (ricciFlowConnectionVariationField (I := I) (S.base.metric s) x0
+            (ricciFlowConnectionVariationField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame i x0) (frame j x0) (frame p x0)) *
               A q) := by
         refine Finset.sum_congr rfl fun p _ => ?_
@@ -5313,8 +5306,7 @@ private theorem christoffelEvolutionRHSInFrame_tensor_contraction
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonNablaPTimeVariationField_apply_coordinateFrame
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (s : Real) (x0 : M)
     (d a b c : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
@@ -5322,24 +5314,24 @@ private theorem hamiltonNablaPTimeVariationField_apply_coordinateFrame
       (M := M) (coordInv (I := I) S x0)
       (nablaRicComp (I := I) S frame) s x0
     hamiltonNablaPTimeVariationField
-          (I := I) (S.base.metric s) x0
+          (I := I) (S.metric s) x0
           (vec4 (I := I)
             (frame d x0) (frame a x0) (frame b x0) (frame c x0)) =
       hamiltonNablaPTimeDerivativeField
-            (I := I) (S.base.metric s) x0
+            (I := I) (S.metric s) x0
             (vec4 (I := I)
               (frame d x0) (frame a x0) (frame b x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d a p *
-            hamiltonPField (I := I) (S.base.metric s) x0
+            hamiltonPField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame p x0) (frame b x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d b p *
-            hamiltonPField (I := I) (S.base.metric s) x0
+            hamiltonPField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame a x0) (frame p x0) (frame c x0)) -
         ∑ p : CoordinateIdx (𝕜 := Real) E,
           gammaDt d c p *
-            hamiltonPField (I := I) (S.base.metric s) x0
+            hamiltonPField (I := I) (S.metric s) x0
               (vec3 (I := I) (frame a x0) (frame b x0) (frame p x0)) := by
   classical
   dsimp only
@@ -5347,50 +5339,50 @@ private theorem hamiltonNablaPTimeVariationField_apply_coordinateFrame
   let basis := coordinateFrameAtToBasis (I := I) x0
   let gInv := fun p q => coordInv (I := I) S x0 s x0 p q
   have hinv : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x0 basis gInv := by
-    simpa [basis, gInv, SolutionOn.family] using
+      (I := I) (M := M) (S.metric s) x0 basis gInv := by
+    simpa [basis, gInv, SolutionFamily.family] using
       coordInvReal (I := I) S x0 s
   rw [hamiltonNablaPTimeVariationField]
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply,
     Tensor0SSpace.sub_apply]
   rw [connectionVariationPFirstField_apply_basis
-      (I := I) (S.base.metric s) basis gInv hinv,
+      (I := I) (S.metric s) basis gInv hinv,
     connectionVariationPSecondField_apply_basis
-      (I := I) (S.base.metric s) basis gInv hinv,
+      (I := I) (S.metric s) basis gInv hinv,
     connectionVariationPThirdField_apply_basis
-      (I := I) (S.base.metric s) basis gInv hinv]
+      (I := I) (S.metric s) basis gInv hinv]
   simp only [basis, gInv, coordinateFrameAt_toBasis_apply]
   rw [← christoffelEvolutionRHSInFrame_tensor_contraction
       (I := I) S s x0 d a
-        (fun p => hamiltonPField (I := I) (S.base.metric s) x0
+        (fun p => hamiltonPField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame p x0) (frame b x0) (frame c x0))),
     ← christoffelEvolutionRHSInFrame_tensor_contraction
       (I := I) S s x0 d b
-        (fun p => hamiltonPField (I := I) (S.base.metric s) x0
+        (fun p => hamiltonPField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame a x0) (frame p x0) (frame c x0))),
     ← christoffelEvolutionRHSInFrame_tensor_contraction
       (I := I) S s x0 d c
-        (fun p => hamiltonPField (I := I) (S.base.metric s) x0
+        (fun p => hamiltonPField (I := I) (S.metric s) x0
           (vec3 (I := I) (frame a x0) (frame b x0) (frame p x0)))]
 
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame_actual
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (d a b c : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonNablaPField (I := I) (S.base.metric s) x0
+        hamiltonNablaPField (I := I) (S.metric s) x0
           (vec4 (I := I)
             (coordinateFrameAt (I := I) x0 d x0)
             (coordinateFrameAt (I := I) x0 a x0)
             (coordinateFrameAt (I := I) x0 b x0)
             (coordinateFrameAt (I := I) x0 c x0)))
       (hamiltonNablaPTimeVariationField
-        (I := I) (S.base.metric (t : Real)) x0
+        (I := I) (S.metric (t : Real)) x0
           (vec4 (I := I)
             (coordinateFrameAt (I := I) x0 d x0)
             (coordinateFrameAt (I := I) x0 a x0)
@@ -5407,34 +5399,34 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonNablaPField_deriv_of_coord
     [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (V : (Fin 4 -> CoordinateIdx (𝕜 := Real) E) -> Real)
     (hD : forall m, HasDerivWithinAt
-      (fun s : Real => hamiltonNablaPField (I := I) (S.base.metric s) x0
+      (fun s : Real => hamiltonNablaPField (I := I) (S.metric s) x0
         (fun q => coordinateFrameAt (I := I) x0 (m q) x0))
       (V m) D.carrier (t : Real))
     (v : Fin 4 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonNablaPField (I := I) (S.base.metric s) x0 v)
+      (fun s : Real => hamiltonNablaPField (I := I) (S.metric s) x0 v)
       (∑ m : Fin 4 -> CoordinateIdx (𝕜 := Real) E,
         V m * ∏ q : Fin 4,
           (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q))
       D.carrier (t : Real) := by
   classical
   have hexp :
-      (fun s : Real => hamiltonNablaPField (I := I) (S.base.metric s) x0 v) =
+      (fun s : Real => hamiltonNablaPField (I := I) (S.metric s) x0 v) =
         fun s : Real =>
           ∑ m : Fin 4 -> CoordinateIdx (𝕜 := Real) E,
-            hamiltonNablaPField (I := I) (S.base.metric s) x0
+            hamiltonNablaPField (I := I) (S.metric s) x0
                 (fun q => coordinateFrameAt (I := I) x0 (m q) x0) *
               ∏ q : Fin 4,
                 (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q) := by
     funext s
     rw [tensor0S_apply_eq_sum
       (I := I) (coordinateFrameAtToBasis (I := I) x0)
-        (hamiltonNablaPField (I := I) (S.base.metric s) x0) v]
+        (hamiltonNablaPField (I := I) (S.metric s) x0) v]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [component0S_apply]
     congr 2
@@ -5449,24 +5441,24 @@ open DifferentialGeometry.Tensor.Coordinates in
 theorem hamiltonNablaPField_hasDerivWithinAt_of_ricci_flow
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (v : Fin 4 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonNablaPField (I := I) (S.base.metric s) x0 v)
+      (fun s : Real => hamiltonNablaPField (I := I) (S.metric s) x0 v)
       (hamiltonNablaPTimeVariationField
-        (I := I) (S.base.metric (t : Real)) x0 v)
+        (I := I) (S.metric (t : Real)) x0 v)
       D.carrier (t : Real) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let V : (Fin 4 -> CoordinateIdx (𝕜 := Real) E) -> Real := fun m =>
     hamiltonNablaPTimeVariationField
-      (I := I) (S.base.metric (t : Real)) x0
+      (I := I) (S.metric (t : Real)) x0
         (fun q => frame (m q) x0)
   have hD (m : Fin 4 -> CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
-        (fun s : Real => hamiltonNablaPField (I := I) (S.base.metric s) x0
+        (fun s : Real => hamiltonNablaPField (I := I) (S.metric s) x0
           (fun q => frame (m q) x0))
         (V m) D.carrier (t : Real) := by
     have hvec :
@@ -5477,7 +5469,7 @@ theorem hamiltonNablaPField_hasDerivWithinAt_of_ricci_flow
       fin_cases q <;> rfl
     change HasDerivWithinAt _
       (hamiltonNablaPTimeVariationField
-        (I := I) (S.base.metric (t : Real)) x0
+        (I := I) (S.metric (t : Real)) x0
           (fun q => frame (m q) x0)) _ _
     rw [hvec]
     simpa only [frame] using
@@ -5489,7 +5481,7 @@ theorem hamiltonNablaPField_hasDerivWithinAt_of_ricci_flow
   have hexp := tensor0S_apply_eq_sum
     (I := I) (coordinateFrameAtToBasis (I := I) x0)
       (hamiltonNablaPTimeVariationField
-        (I := I) (S.base.metric (t : Real)) x0) v
+        (I := I) (S.metric (t : Real)) x0) v
   simpa only [V, frame, component0S_apply, coordinateFrameAt_toBasis_apply] using
     hexp.symm
 
@@ -5664,23 +5656,22 @@ private theorem inverse_metric_derivative_trace_contraction
 open DifferentialGeometry.Tensor.Coordinates in
 private theorem inverseMetricEvolution_hamiltonNablaP_contraction
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x0 : M) (A B : TangentSpace I x0) :
     let frame := coordinateFrameAt (I := I) x0
     (∑ i : CoordinateIdx (𝕜 := Real) E,
       ∑ j : CoordinateIdx (𝕜 := Real) E,
         inverseMetricEvolutionRHSInFrame
             (I := I) S (coordInv (I := I) S x0) frame t x0 i j *
-          hamiltonNablaPField (I := I) (S.base.metric t) x0
+          hamiltonNablaPField (I := I) (S.metric t) x0
             (vec4 (I := I) (frame i x0) (frame j x0) A B)) =
-      2 * ricciNablaPTraceField (I := I) (S.base.metric t) x0
+      2 * ricciNablaPTraceField (I := I) (S.metric t) x0
         (vec2 (I := I) A B) := by
   classical
   dsimp only
   let frame := coordinateFrameAt (I := I) x0
   let basis := coordinateFrameAtToBasis (I := I) x0
-  let g := S.base.metric t
+  let g := S.metric t
   let gInv := fun i j => coordInv (I := I) S x0 t x0 i j
   let Ric := fun i j => metricRicci (I := I) (M := M) g x0
     (vec2 (I := I) (basis i) (basis j))
@@ -5688,7 +5679,7 @@ private theorem inverseMetricEvolution_hamiltonNablaP_contraction
     (vec4 (I := I) (basis i) (basis j) A B)
   have hinv : MetricInverseInBasis
       (I := I) (M := M) g x0 basis gInv := by
-    simpa [g, basis, gInv, SolutionOn.family] using
+    simpa [g, basis, gInv, SolutionFamily.family] using
       coordInvReal (I := I) S x0 t
   have hInv (i j : CoordinateIdx (𝕜 := Real) E) :
       gInv i j = gInv j i :=
@@ -5702,8 +5693,7 @@ private theorem inverseMetricEvolution_hamiltonNablaP_contraction
     rw [show basis i = frame i x0 from
         coordinateFrameAt_toBasis_apply (I := I) x0 i,
       show basis j = frame j x0 from
-        coordinateFrameAt_toBasis_apply (I := I) x0 j,
-      SolutionOn.ricciAt_eq]
+        coordinateFrameAt_toBasis_apply (I := I) x0 j]
     rfl
   have hRaised (i j : CoordinateIdx (𝕜 := Real) E) :
       raisedRicciCompInFrame
@@ -5817,8 +5807,8 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonDivPAt_hasDerivWithinAt_coordinateFrame
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (a b : CoordinateIdx (𝕜 := Real) E) :
     let frame := coordinateFrameAt (I := I) x0
@@ -5831,30 +5821,30 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_coordinateFrame
       (nablaRicComp (I := I) S frame) (t : Real) x0
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonDivPAt (I := I) (S.base.metric s) x0
+        hamiltonDivPAt (I := I) (S.metric s) x0
           (vec2 (I := I) (frame a x0) (frame b x0)))
       (∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
           (gInvDt i j *
-              hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x0
+              hamiltonNablaPField (I := I) (S.metric (t : Real)) x0
                 (vec4 (I := I)
                   (frame i x0) (frame j x0) (frame a x0) (frame b x0)) +
             gInv (t : Real) i j *
               (hamiltonNablaPTimeDerivativeField
-                    (I := I) (S.base.metric (t : Real)) x0
+                    (I := I) (S.metric (t : Real)) x0
                     (vec4 (I := I)
                       (frame i x0) (frame j x0) (frame a x0) (frame b x0)) -
                 ∑ p : CoordinateIdx (𝕜 := Real) E,
                   gammaDt i j p *
-                    hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+                    hamiltonPField (I := I) (S.metric (t : Real)) x0
                       (vec3 (I := I) (frame p x0) (frame a x0) (frame b x0)) -
                 ∑ p : CoordinateIdx (𝕜 := Real) E,
                   gammaDt i a p *
-                    hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+                    hamiltonPField (I := I) (S.metric (t : Real)) x0
                       (vec3 (I := I) (frame j x0) (frame p x0) (frame b x0)) -
                 ∑ p : CoordinateIdx (𝕜 := Real) E,
                   gammaDt i b p *
-                    hamiltonPField (I := I) (S.base.metric (t : Real)) x0
+                    hamiltonPField (I := I) (S.metric (t : Real)) x0
                       (vec3 (I := I) (frame j x0) (frame a x0) (frame p x0)))))
       D.carrier (t : Real) := by
   classical
@@ -5871,21 +5861,21 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_coordinateFrame
   have hx0 : x0 ∈ coordinateFrameSet (I := I) x0 :=
     coordinateFrameAt_mem (I := I) x0
   have hinv (s : Real) : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x0 basis (gInv s) := by
-    simpa [basis, gInv, SolutionOn.family] using
+      (I := I) (M := M) (S.metric s) x0 basis (gInv s) := by
+    simpa [basis, gInv, SolutionFamily.family] using
       coordInvReal (I := I) S x0 s
   have happ (s : Real) :
-      hamiltonDivPAt (I := I) (S.base.metric s) x0
+      hamiltonDivPAt (I := I) (S.metric s) x0
           (vec2 (I := I) (frame a x0) (frame b x0)) =
         ∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
             gInv s i j *
-              hamiltonNablaPField (I := I) (S.base.metric s) x0
+              hamiltonNablaPField (I := I) (S.metric s) x0
                 (vec4 (I := I)
                   (frame i x0) (frame j x0) (frame a x0) (frame b x0)) := by
     simpa only [basis, gInv, coordinateFrameAt_toBasis_apply] using
       hamiltonDivPAt_apply_eq_trace_hamiltonNablaP
-        (I := I) (S.base.metric s) basis (gInv s) (hinv s)
+        (I := I) (S.metric s) basis (gInv s) (hinv s)
           (frame a x0) (frame b x0)
   have hInv (i j : CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt (fun s : Real => gInv s i j) (gInvDt i j)
@@ -5909,18 +5899,18 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonDivPAt_hasDerivWithinAt_coordinateFrame_actual
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (a b : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonDivPAt (I := I) (S.base.metric s) x0
+        hamiltonDivPAt (I := I) (S.metric s) x0
           (vec2 (I := I)
             (coordinateFrameAt (I := I) x0 a x0)
             (coordinateFrameAt (I := I) x0 b x0)))
       (hamiltonDivPTimeDerivativeField
-        (I := I) (S.base.metric (t : Real)) x0
+        (I := I) (S.metric (t : Real)) x0
           (vec2 (I := I)
             (coordinateFrameAt (I := I) x0 a x0)
             (coordinateFrameAt (I := I) x0 b x0)))
@@ -5928,14 +5918,14 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_coordinateFrame_actual
   classical
   let frame := coordinateFrameAt (I := I) x0
   let basis := coordinateFrameAtToBasis (I := I) x0
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let gInv := fun i j => coordInv (I := I) S x0 (t : Real) x0 i j
   let gInvDt := fun i j =>
     inverseMetricEvolutionRHSInFrame
       (I := I) S (coordInv (I := I) S x0) frame (t : Real) x0 i j
   have hinv : MetricInverseInBasis
       (I := I) (M := M) g x0 basis gInv := by
-    simpa [g, basis, gInv, SolutionOn.family] using
+    simpa [g, basis, gInv, SolutionFamily.family] using
       coordInvReal (I := I) S x0 (t : Real)
   have hraw := hamiltonDivPAt_hasDerivWithinAt_coordinateFrame
     (I := I) S hS t x0 a b
@@ -6025,34 +6015,34 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonDivPAt_deriv_of_coord
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (V : (Fin 2 -> CoordinateIdx (𝕜 := Real) E) -> Real)
     (hD : forall m, HasDerivWithinAt
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x0
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x0
         (fun q => coordinateFrameAt (I := I) x0 (m q) x0))
       (V m) D.carrier (t : Real))
     (v : Fin 2 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x0 v)
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x0 v)
       (∑ m : Fin 2 -> CoordinateIdx (𝕜 := Real) E,
         V m * ∏ q : Fin 2,
           (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q))
       D.carrier (t : Real) := by
   classical
   have hexp :
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x0 v) =
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x0 v) =
         fun s : Real =>
           ∑ m : Fin 2 -> CoordinateIdx (𝕜 := Real) E,
-            hamiltonDivPAt (I := I) (S.base.metric s) x0
+            hamiltonDivPAt (I := I) (S.metric s) x0
                 (fun q => coordinateFrameAt (I := I) x0 (m q) x0) *
               ∏ q : Fin 2,
                 (coordinateFrameAtToBasis (I := I) x0).coord (m q) (v q) := by
     funext s
     rw [tensor0S_apply_eq_sum
       (I := I) (coordinateFrameAtToBasis (I := I) x0)
-        (hamiltonDivPAt (I := I) (S.base.metric s) x0) v]
+        (hamiltonDivPAt (I := I) (S.metric s) x0) v]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [component0S_apply]
     congr 2
@@ -6067,24 +6057,24 @@ open DifferentialGeometry.Tensor.Coordinates in
 private theorem hamiltonDivPAt_hasDerivWithinAt_of_solution
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x0 : M) (v : Fin 2 -> TangentSpace I x0) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x0 v)
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x0 v)
       (hamiltonDivPTimeDerivativeField
-        (I := I) (S.base.metric (t : Real)) x0 v)
+        (I := I) (S.metric (t : Real)) x0 v)
       D.carrier (t : Real) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let V : (Fin 2 -> CoordinateIdx (𝕜 := Real) E) -> Real := fun m =>
     hamiltonDivPTimeDerivativeField
-      (I := I) (S.base.metric (t : Real)) x0
+      (I := I) (S.metric (t : Real)) x0
         (fun q => frame (m q) x0)
   have hD (m : Fin 2 -> CoordinateIdx (𝕜 := Real) E) :
       HasDerivWithinAt
-        (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x0
+        (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x0
           (fun q => frame (m q) x0))
         (V m) D.carrier (t : Real) := by
     have hvec :
@@ -6094,7 +6084,7 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_of_solution
       fin_cases q <;> rfl
     change HasDerivWithinAt _
       (hamiltonDivPTimeDerivativeField
-        (I := I) (S.base.metric (t : Real)) x0
+        (I := I) (S.metric (t : Real)) x0
           (fun q => frame (m q) x0)) _ _
     rw [hvec]
     simpa only [frame] using
@@ -6106,7 +6096,7 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_of_solution
   have hexp := tensor0S_apply_eq_sum
     (I := I) (coordinateFrameAtToBasis (I := I) x0)
       (hamiltonDivPTimeDerivativeField
-        (I := I) (S.base.metric (t : Real)) x0) v
+        (I := I) (S.metric (t : Real)) x0) v
   simpa only [V, frame, component0S_apply, coordinateFrameAt_toBasis_apply] using
     hexp.symm
 
@@ -6114,28 +6104,28 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis Idx Real (TangentSpace I x))
     (i j : Idx) :
     HasDerivWithinAt
-      (fun s : Real => basisInvMetric (I := I) (S.base.metric s) x basis i j)
+      (fun s : Real => basisInvMetric (I := I) (S.metric s) x basis i j)
       (2 *
         (∑ a : Idx, ∑ b : Idx,
-          basisInvMetric (I := I) (S.base.metric (t : Real)) x basis i a *
-            basisInvMetric (I := I) (S.base.metric (t : Real)) x basis j b *
-              metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+          basisInvMetric (I := I) (S.metric (t : Real)) x basis i a *
+            basisInvMetric (I := I) (S.metric (t : Real)) x basis j b *
+              metricRicci (I := I) (M := M) (S.metric (t : Real)) x
                 (vec2 (I := I) (basis a) (basis b))))
       D.carrier (t : Real) := by
   classical
   let metric : Real -> Idx -> Idx -> Real := fun s a b =>
-    (S.base.metric s).inner x (basis a) (basis b)
+    (S.metric s).inner x (basis a) (basis b)
   let ric : Idx -> Idx -> Real := fun a b =>
-    metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+    metricRicci (I := I) (M := M) (S.metric (t : Real)) x
       (vec2 (I := I) (basis a) (basis b))
   let gInv : Real -> Idx -> Idx -> Real := fun s =>
-    basisInvMetric (I := I) (S.base.metric s) x basis
+    basisInvMetric (I := I) (S.metric s) x basis
   let G : Real -> (Idx -> Real) →L[Real] (Idx -> Real) := fun s =>
     matrixCLM (Idx := Idx) (metric s)
   let Gdot : (Idx -> Real) →L[Real] (Idx -> Real) :=
@@ -6145,9 +6135,9 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
   let dInv : (Idx -> Real) →L[Real] (Idx -> Real) :=
     -(InvG * Gdot * InvG)
   have hinv (s : Real) :
-      MetricInverseInBasis (I := I) (M := M) (S.base.metric s) x basis (gInv s) := by
+      MetricInverseInBasis (I := I) (M := M) (S.metric s) x basis (gInv s) := by
     simpa only [gInv] using
-      basisInvMetric_isInverse (I := I) (S.base.metric s) x basis
+      basisInvMetric_isInverse (I := I) (S.metric s) x basis
   have hGInv (s : Real) :
       G s * matrixCLM (Idx := Idx) (gInv s) =
         ContinuousLinearMap.id Real (Idx -> Real) := by
@@ -6208,7 +6198,7 @@ private theorem basisInvMetric_hasDerivWithinAt_of_solution
       (x := (t : Real)) (s := D.carrier)
       (c := (ContinuousLinearMap.proj i : (Idx -> Real) →L[Real] Real))).clm_apply hApp
   have hsymm : forall a b : Idx, gInv (t : Real) a b = gInv (t : Real) b a := by
-    exact basisInvMetric_symm (I := I) (S.base.metric (t : Real)) x basis
+    exact basisInvMetric_symm (I := I) (S.metric (t : Real)) x basis
   have hentry := matrixInvDerivEntry
     (Idx := Idx) (gInv := gInv (t : Real)) (ric := ric) hsymm i j
   refine (hProj.congr_deriv ?_).congr ?_ ?_
@@ -6474,26 +6464,26 @@ private theorem rm04Base_differentiableWithinAt_of_solution
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (v : Fin 4 -> TangentSpace I x) :
     DifferentiableWithinAt Real
-      (fun s : Real => S.base.rm04 s x v) D.carrier (t : Real) := by
+      (fun s : Real => S.rm04 s x v) D.carrier (t : Real) := by
   classical
   have hexp :
-      (fun s : Real => S.base.rm04 s x v) =
+      (fun s : Real => S.rm04 s x v) =
         fun s : Real =>
           ∑ m : Fin 4 -> Fin n,
-            S.base.rm04 s x (fun q => basis (m q)) *
+            S.rm04 s x (fun q => basis (m q)) *
               ∏ q : Fin 4, basis.coord (m q) (v q) := by
     funext s
-    rw [tensor0S_apply_eq_sum (I := I) basis (S.base.rm04 s x) v]
+    rw [tensor0S_apply_eq_sum (I := I) basis (S.rm04 s x) v]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [component0S_apply]
   rw [hexp]
@@ -6713,21 +6703,19 @@ private theorem tensor04At_apply_ricciEnd_slot_orthonormal
 
 private noncomputable def hamiltonRmRoughLaplacianField
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
-  metricTraceFirstTwoField (I := I) (M := M) (S.base.metric t)
+  metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
     (nablaKRm04Field (I := I) S t 2)
 
 private theorem hamiltonRmRoughLaplacianField_apply_orthonormal
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c d : Fin n) :
     hamiltonRmRoughLaplacianField (I := I) S t x
@@ -6737,7 +6725,7 @@ private theorem hamiltonRmRoughLaplacianField_apply_orthonormal
           (basis a) (basis b) (basis c) (basis d)) := by
   rw [hamiltonRmRoughLaplacianField,
     DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
-      (I := I) (S.base.metric t) basis horth]
+      (I := I) (S.metric t) basis horth]
   refine Finset.sum_congr rfl fun e _ => ?_
   congr 1
   funext q
@@ -6745,12 +6733,11 @@ private theorem hamiltonRmRoughLaplacianField_apply_orthonormal
 
 private theorem hamiltonRmRoughLaplacianField_eq_component_orthonormal
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (m : Fin 4 -> Fin n) :
     tensor0SComponent (I := I)
@@ -6763,7 +6750,7 @@ private theorem hamiltonRmRoughLaplacianField_eq_component_orthonormal
   rw [tensor0SComponent_apply, metricTrace0S2TensorInBasis_apply,
     hamiltonRmRoughLaplacianField,
     DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
-      (I := I) (S.base.metric t) basis horth]
+      (I := I) (S.metric t) basis horth]
   unfold metricTrace0S2InBasis identityInvMetric diagonalInvMetric
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true]
@@ -7184,44 +7171,44 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_oneTimeUhlenbeckVector
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x
         (vec2 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       (∑ c : Fin n,
         uhlenbeckTimeDerivativeOfCovariantDerivative
           (fun i j => metricRicci (I := I) (M := M)
-            (S.base.metric (t : Real)) x
+            (S.metric (t : Real)) x
               (vec2 (I := I) (basis i) (basis j)))
           (fun i j k => metricNablaRic (I := I) (M := M)
-            (S.base.metric (t : Real)) x
+            (S.metric (t : Real)) x
               (vec3 (I := I) (basis i) (basis j) (basis k)))
           (fun slots : Fin 3 -> Fin n => hamiltonPField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec3 (I := I)
                 (basis (slots 0)) (basis (slots 1)) (basis (slots 2))))
           (fun d slots => hamiltonNablaPField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec4 (I := I)
                 (basis d) (basis (slots 0)) (basis (slots 1)) (basis (slots 2))))
           (fun d slots => hamiltonNablaPTimeDerivativeField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec4 (I := I)
                 (basis d) (basis (slots 0)) (basis (slots 1)) (basis (slots 2))))
           c (fun r : Fin 3 => if r = 0 then c else if r = 1 then a else b))
       D.carrier (t : Real) := by
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let Ric := metricRicci (I := I) (M := M) g x
   let RA := ricciEndAt (I := I) g Ric (basis a)
   let RB := ricciEndAt (I := I) g Ric (basis b)
@@ -7230,7 +7217,7 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_oneTimeUhlenbeckVector
       (I := I) S hS t x (vec2 (I := I) X Y)
   have hchain := tensor02At_hasDerivWithinAt_affine_slots
     (I := I)
-    (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x)
+    (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x)
     (hamiltonDivPTimeDerivativeField (I := I) g x)
     hfixed (basis a) (basis b) RA RB
   have htrace :=
@@ -7293,48 +7280,48 @@ private theorem hamiltonDivPAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     HasDerivWithinAt
-      (fun s : Real => hamiltonDivPAt (I := I) (S.base.metric s) x
+      (fun s : Real => hamiltonDivPAt (I := I) (S.metric s) x
         (vec2 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       (hamiltonDivPHeatComponent
           (fun i j => metricRicci (I := I) (M := M)
-            (S.base.metric (t : Real)) x
+            (S.metric (t : Real)) x
               (vec2 (I := I) (basis i) (basis j)))
           (fun i j k => metricNablaRic (I := I) (M := M)
-            (S.base.metric (t : Real)) x
+            (S.metric (t : Real)) x
               (vec3 (I := I) (basis i) (basis j) (basis k)))
           (fun i j k l => hamiltonNablaPField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j k l => hamiltonNablaPTimeDerivativeField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j k l m r => hamiltonNabla3PField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (Fin.cons (basis i)
                 (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis r))))
           a b +
         hamiltonDivPRoughLaplacianField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
             (vec2 (I := I) (basis a) (basis b)))
       D.carrier (t : Real) := by
   have h := hamiltonDivPAt_hasDerivWithinAt_oneTimeUhlenbeckVector
     (I := I) S hS t x basis horth a b
   exact h.congr_deriv
     (hamiltonDivPHeatComponent_add_roughLaplacian_eq_timeDerivative_of_orthonormal
-      (I := I) (S.base.metric (t : Real)) basis horth a b).symm
+      (I := I) (S.metric (t : Real)) basis horth a b).symm
 
 private theorem metricRicciTimeDerivativeField_add_ricciEnd_eq_heat_of_orthonormal
     [T2Space M]
@@ -7428,48 +7415,48 @@ private theorem metricRicci_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     HasDerivWithinAt
-      (fun s : Real => metricRicci (I := I) (M := M) (S.base.metric s) x
+      (fun s : Real => metricRicci (I := I) (M := M) (S.metric s) x
         (vec2 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
-      (metricTraceFirstTwoField (I := I) (M := M) (S.base.metric (t : Real))
-          (metricNabla2Ric (I := I) (M := M) (S.base.metric (t : Real))) x
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
+      (metricTraceFirstTwoField (I := I) (M := M) (S.metric (t : Real))
+          (metricNabla2Ric (I := I) (M := M) (S.metric (t : Real))) x
             (vec2 (I := I) (basis a) (basis b)) +
         hamiltonRicciReactionComponent
-          (fun i j k l => S.base.rm04 (t : Real) x
+          (fun i j k l => S.rm04 (t : Real) x
             (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j => metricRicci (I := I) (M := M)
-            (S.base.metric (t : Real)) x
+            (S.metric (t : Real)) x
               (vec2 (I := I) (basis i) (basis j))) a b)
       D.carrier (t : Real) := by
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let Ric := metricRicci (I := I) (M := M) g x
   let RA := ricciEndAt (I := I) g Ric (basis a)
   let RB := ricciEndAt (I := I) g Ric (basis b)
   have hfixed (X Y : TangentSpace I x) :
       HasDerivWithinAt
-        (fun s : Real => metricRicci (I := I) (M := M) (S.base.metric s) x
+        (fun s : Real => metricRicci (I := I) (M := M) (S.metric s) x
           (vec2 (I := I) X Y))
         (metricRicciTimeDerivativeField (I := I) g x
           (vec2 (I := I) X Y)) D.carrier (t : Real) := by
-    simpa [SolutionOn.ricci, SolutionOn.family, SolutionFamily.ricci,
+    simpa [SolutionFamily.family, SolutionFamily.ricci,
       SolutionFamily.metric, g] using
         metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
           (I := I) S hS t x X Y
   have hchain := tensor02At_hasDerivWithinAt_affine_slots
     (I := I)
-    (fun s : Real => metricRicci (I := I) (M := M) (S.base.metric s) x)
+    (fun s : Real => metricRicci (I := I) (M := M) (S.metric s) x)
     (metricRicciTimeDerivativeField (I := I) g x) hfixed
     (basis a) (basis b) RA RB
   have hheat := metricRicciTimeDerivativeField_add_ricciEnd_eq_heat_of_orthonormal
@@ -7484,32 +7471,32 @@ private theorem hamiltonShiftedRicci_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     HasDerivWithinAt
       (fun s : Real =>
         (1 / (2 * (s - clock.origin))) *
-          metricRicci (I := I) (M := M) (S.base.metric s) x
+          metricRicci (I := I) (M := M) (S.metric s) x
             (vec2 (I := I)
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                (I := I) (S.metric clock.time) clock.time s (basis a))
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis b))))
+                (I := I) (S.metric clock.time) clock.time s (basis b))))
       ((1 / (2 * clock.elapsed)) *
-          metricTraceFirstTwoField (I := I) (M := M) (S.base.metric clock.time)
-            (metricNabla2Ric (I := I) (M := M) (S.base.metric clock.time)) x
+          metricTraceFirstTwoField (I := I) (M := M) (S.metric clock.time)
+            (metricNabla2Ric (I := I) (M := M) (S.metric clock.time)) x
               (vec2 (I := I) (basis a) (basis b)) +
         hamiltonShiftedRicciHeatComponent clock
-          (fun i j k l => S.base.rm04 clock.time x
+          (fun i j k l => S.rm04 clock.time x
             (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j => metricRicci (I := I) (M := M)
-            (S.base.metric clock.time) x
+            (S.metric clock.time) x
               (vec2 (I := I) (basis i) (basis j))) a b)
       D.carrier clock.time := by
   let t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
@@ -7914,9 +7901,8 @@ private theorem hamiltonNablaCurvatureRicciField_apply_orthonormal
 
 private theorem metricNablaRm04Field_eq_nablaRm04Field
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    metricNablaRm04Field (I := I) (S.base.metric t) =
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    metricNablaRm04Field (I := I) (S.metric t) =
       nablaRm04Field (I := I) S t := by
   exact totalNabla0SRealizes_unique
     (by
@@ -7924,71 +7910,70 @@ private theorem metricNablaRm04Field_eq_nablaRm04Field
         metricNablaRm04Field] using
         (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 4
-          (metricCov (I := I) (M := M) (S.base.metric t))
-          (metricRm04 (I := I) (M := M) (S.base.metric t))
+          (metricCov (I := I) (M := M) (S.metric t))
+          (metricRm04 (I := I) (M := M) (S.metric t))
           (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-            4 (metricCov (I := I) (M := M) (S.base.metric t))
-            (metricCov_smooth (I := I) (M := M) (S.base.metric t))
-            (metricRm04 (I := I) (M := M) (S.base.metric t)))))
+            4 (metricCov (I := I) (M := M) (S.metric t))
+            (metricCov_smooth (I := I) (M := M) (S.metric t))
+            (metricRm04 (I := I) (M := M) (S.metric t)))))
     (by
       simpa [SolutionFamily.connection, SolutionFamily.rm04, metricCov] using
         (nablaRm04Field_realizes (I := I) S t))
 
 private theorem hamiltonNablaRawRicciReactionComponent_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) :
-    metricNablaRicciTimeDerivativeField (I := I) (S.base.metric t) x
+    metricNablaRicciTimeDerivativeField (I := I) (S.metric t) x
           (vec3 (I := I) (basis a) (basis b) (basis c)) -
         covariantDerivativeRoughLaplacianComponents
           (fun e f d (slots : Fin 2 -> Fin n) =>
-            metricNabla3RicField (I := I) (S.base.metric t) x
+            metricNabla3RicField (I := I) (S.metric t) x
               (Fin.cons (basis e)
                 (Fin.cons (basis f)
                   (Fin.cons (basis d) (fun r => basis (slots r))))))
           a (fun q : Fin 2 => if q = 0 then b else c) =
       hamiltonNablaRawRicciReactionComponent
-        (fun i j k l => S.base.rm04 t x
+        (fun i j k l => S.rm04 t x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l m => nablaRm04Field (I := I) S t x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric t) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 (I := I) (basis i) (basis j)))
-        (fun i j k => metricNablaRic (I := I) (M := M) (S.base.metric t) x
+        (fun i j k => metricNablaRic (I := I) (M := M) (S.metric t) x
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b c := by
   have hExpanded := congrArg
     (fun A : Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 3 =>
       A x (vec3 (I := I) (basis a) (basis b) (basis c)))
     (metricNablaRicciTimeDerivativeExpandedField_eq
-      (I := I) (S.base.metric t))
+      (I := I) (S.metric t))
   simp only [metricNablaRicciTimeDerivativeExpandedField,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
     Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul] at hExpanded
   have hRough := metricNablaRoughRicciField_apply_orthonormal
-    (I := I) (S.base.metric t) basis horth a b c
+    (I := I) (S.metric t) basis horth a b c
   have hSquare := hamiltonNablaRicciSquareField_apply_orthonormal
-    (I := I) (S.base.metric t) basis horth a b c
+    (I := I) (S.metric t) basis horth a b c
   have hCurvature := hamiltonNablaCurvatureRicciField_apply_orthonormal
-    (I := I) (S.base.metric t) basis horth a b c
+    (I := I) (S.metric t) basis horth a b c
   rw [metricNablaRm04Field_eq_nablaRm04Field (I := I) S t] at hCurvature
   rw [hRough, hSquare, hCurvature] at hExpanded
   have hTrace :
       covariantDerivativeRoughLaplacianComponents
           (fun e f d (slots : Fin 2 -> Fin n) =>
-            metricNabla3RicField (I := I) (S.base.metric t) x
+            metricNabla3RicField (I := I) (S.metric t) x
               (Fin.cons (basis e)
                 (Fin.cons (basis f)
                   (Fin.cons (basis d) (fun r => basis (slots r))))))
           a (fun q : Fin 2 => if q = 0 then b else c) =
-        ∑ e : Fin n, metricNabla3RicField (I := I) (S.base.metric t) x
+        ∑ e : Fin n, metricNabla3RicField (I := I) (S.metric t) x
           (vec5 (I := I) (basis a) (basis e) (basis e) (basis b) (basis c)) := by
     rw [covariantDerivativeRoughLaplacianComponents]
     refine Finset.sum_congr rfl fun e _ => ?_
@@ -8131,116 +8116,116 @@ private theorem hamiltonNablaPField_nabla20SRealizesAt
 private theorem hamiltonPField_ricciIdentityAt_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) :
-    Tensor0SRicciIdentityAt (I := I) (S.base.rm13 (t : Real))
-      (hamiltonPField (I := I) (S.base.metric (t : Real)) x)
-      (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)) x) := by
-  let g := S.base.metric (t : Real)
-  let cov := S.family.connection (t : Real)
+    Tensor0SRicciIdentityAt (I := I) (S.rm13 (t : Real))
+      (hamiltonPField (I := I) (S.metric (t : Real)) x)
+      (hamiltonNabla2PField (I := I) (S.metric (t : Real)) x) := by
+  let g := S.metric (t : Real)
+  let cov := S.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
+        (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
-    (I := I) cov hcov (S.base.rm13 (t : Real))
+    (I := I) cov hcov (S.rm13 (t : Real))
     (hamiltonPField (I := I) g)
     (hamiltonNablaPField (I := I) g)
     (hamiltonPField (I := I) g x)
     (hamiltonNablaPField (I := I) g x)
     (hamiltonNabla2PField (I := I) g x)
-    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
+    (SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       hamiltonPField_nabla20SRealizesAt (I := I) g x) htor
 
 private theorem hamiltonNablaPField_ricciIdentityAt_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) :
-    Tensor0SRicciIdentityAt (I := I) (S.base.rm13 (t : Real))
-      (hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x)
-      (hamiltonNabla3PField (I := I) (S.base.metric (t : Real)) x) := by
-  let g := S.base.metric (t : Real)
-  let cov := S.family.connection (t : Real)
+    Tensor0SRicciIdentityAt (I := I) (S.rm13 (t : Real))
+      (hamiltonNablaPField (I := I) (S.metric (t : Real)) x)
+      (hamiltonNabla3PField (I := I) (S.metric (t : Real)) x) := by
+  let g := S.metric (t : Real)
+  let cov := S.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
+        (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
-    (I := I) cov hcov (S.base.rm13 (t : Real))
+    (I := I) cov hcov (S.rm13 (t : Real))
     (hamiltonNablaPField (I := I) g)
     (hamiltonNabla2PField (I := I) g)
     (hamiltonNablaPField (I := I) g x)
     (hamiltonNabla2PField (I := I) g x)
     (hamiltonNabla3PField (I := I) g x)
-    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
+    (SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       hamiltonNablaPField_nabla20SRealizesAt (I := I) g x) htor
 
 private theorem metricRicci_ricciIdentityAt_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) :
-    Tensor0SRicciIdentityAt (I := I) (S.base.rm13 (t : Real))
-      (metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x)
-      (metricNabla2Ric (I := I) (M := M) (S.base.metric (t : Real)) x) := by
-  let g := S.base.metric (t : Real)
-  let cov := S.family.connection (t : Real)
+    Tensor0SRicciIdentityAt (I := I) (S.rm13 (t : Real))
+      (metricRicci (I := I) (M := M) (S.metric (t : Real)) x)
+      (metricNabla2Ric (I := I) (M := M) (S.metric (t : Real)) x) := by
+  let g := S.metric (t : Real)
+  let cov := S.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
+        (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
-    (I := I) cov hcov (S.base.rm13 (t : Real))
+    (I := I) cov hcov (S.rm13 (t : Real))
     (metricRicci (I := I) (M := M) g)
     (metricNablaRic (I := I) (M := M) g)
     (metricRicci (I := I) (M := M) g x)
     (metricNablaRic (I := I) (M := M) g x)
     (metricNabla2Ric (I := I) (M := M) g x)
-    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
+    (SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       metricRicci_nabla20SRealizesAt (I := I) g x) htor
 
 private theorem metricNablaRic_ricciIdentityAt_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) :
-    Tensor0SRicciIdentityAt (I := I) (S.base.rm13 (t : Real))
-      (metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x)
-      (metricNabla3RicField (I := I) (S.base.metric (t : Real)) x) := by
-  let g := S.base.metric (t : Real)
-  let cov := S.family.connection (t : Real)
+    Tensor0SRicciIdentityAt (I := I) (S.rm13 (t : Real))
+      (metricNablaRic (I := I) (M := M) (S.metric (t : Real)) x)
+      (metricNabla3RicField (I := I) (S.metric (t : Real)) x) := by
+  let g := S.metric (t : Real)
+  let cov := S.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionFamily.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
+        (I := I) (SolutionFamily.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
-    (I := I) cov hcov (S.base.rm13 (t : Real))
+    (I := I) cov hcov (S.rm13 (t : Real))
     (metricNablaRic (I := I) (M := M) g)
     (metricNabla2Ric (I := I) (M := M) g)
     (metricNablaRic (I := I) (M := M) g x)
     (metricNabla2Ric (I := I) (M := M) g x)
     (metricNabla3RicField (I := I) g x)
-    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
+    (SolutionFamily.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       metricNablaRic_nabla20SRealizesAt (I := I) g x) htor
 
@@ -8248,31 +8233,31 @@ theorem differentiatedRicciIdentityComponents_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     differentiatedTensorRicciIdentityComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
+      (fun a b c d => S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
       (fun e a b c d => nablaRm04Field (I := I) S (t : Real) x
         (vec5 (I := I) (basis e) (basis a) (basis b) (basis c) (basis d)))
       (fun slots => metricRicci (I := I) (M := M)
-        (S.base.metric (t : Real)) x (fun r => basis (slots r)))
+        (S.metric (t : Real)) x (fun r => basis (slots r)))
       (fun e slots => metricNablaRic (I := I) (M := M)
-        (S.base.metric (t : Real)) x
+        (S.metric (t : Real)) x
           (Fin.cons (basis e) (fun r => basis (slots r))))
       (fun e a b slots => metricNabla3RicField (I := I)
-        (S.base.metric (t : Real)) x
+        (S.metric (t : Real)) x
           (Fin.cons (basis e)
             (Fin.cons (basis a) (Fin.cons (basis b)
               (fun r => basis (slots r)))))) := by
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   have hDA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 2 (S.family.connection (t : Real))
+      (I := I) (M := M) 2 (S.connection (t : Real))
       (metricRicci (I := I) (M := M) g)
       (metricNablaRic (I := I) (M := M) g) := by
     simpa [g, SolutionFamily.connection, metricCov, metricNablaRic] using
@@ -8284,7 +8269,7 @@ theorem differentiatedRicciIdentityComponents_of_solution
           (metricCov_smooth (I := I) (M := M) g)
           (metricRicci (I := I) (M := M) g)))
   have hD3 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 4 (S.family.connection (t : Real))
+      (I := I) (M := M) 4 (S.connection (t : Real))
       (metricNabla2Ric (I := I) (M := M) g)
       (metricNabla3RicField (I := I) g) := by
     simpa [g, SolutionFamily.connection, metricCov, metricNabla3RicField] using
@@ -8295,13 +8280,13 @@ theorem differentiatedRicciIdentityComponents_of_solution
           4 (metricCov (I := I) (M := M) g)
           (metricCov_smooth (I := I) (M := M) g)
           (metricNabla2Ric (I := I) (M := M) g)))
-  have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
-      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
+  have hOutput : Rm04OutputSkewAt (I := I) (S.rm04 (t : Real) x) :=
+    SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
+      (fun tau => SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
       (nablaRm04Field (I := I) S (t : Real) x) := by
-    simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
+    simpa [nablaRm04Field, SolutionFamily.family, SolutionFamily.connection,
       SolutionFamily.rm04, metricCov, metricRm04,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Curvature.metricRm04] using
@@ -8322,35 +8307,35 @@ theorem gradientRicciIdentityComponents_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     tensorGradientRicciIdentityComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
+      (fun a b c d => S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
       (fun e slots => metricNablaRic (I := I) (M := M)
-        (S.base.metric (t : Real)) x
+        (S.metric (t : Real)) x
           (Fin.cons (basis e) (fun r => basis (slots r))))
       (fun e f d slots => metricNabla3RicField (I := I)
-        (S.base.metric (t : Real)) x
+        (S.metric (t : Real)) x
           (Fin.cons (basis e)
             (Fin.cons (basis f) (Fin.cons (basis d)
               (fun r => basis (slots r)))))) := by
-  have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
-      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
+  have hOutput : Rm04OutputSkewAt (I := I) (S.rm04 (t : Real) x) :=
+    SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
+      (fun tau => SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
-    (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
-    (S.base.rm04 (t : Real) x)
-    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
+    (I := I) (S.metric (t : Real)) (S.rm13 (t : Real))
+    (S.rm04 (t : Real) x)
+    (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x)
     basis horth
-    (metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x)
-    (metricNabla3RicField (I := I) (S.base.metric (t : Real)) x)
+    (metricNablaRic (I := I) (M := M) (S.metric (t : Real)) x)
+    (metricNabla3RicField (I := I) (S.metric (t : Real)) x)
     (metricNablaRic_ricciIdentityAt_of_solution (I := I) S t x)
     (fun a b c d => hOutput (basis a) (basis b) (basis c) (basis d))
 
@@ -8358,71 +8343,71 @@ private theorem differentiatedHamiltonPIdentityComponents_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     differentiatedTensorRicciIdentityComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
+      (fun a b c d => S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
       (fun e a b c d => nablaRm04Field (I := I) S (t : Real) x
         (vec5 (I := I) (basis e) (basis a) (basis b) (basis c) (basis d)))
-      (fun slots => hamiltonPField (I := I) (S.base.metric (t : Real)) x
+      (fun slots => hamiltonPField (I := I) (S.metric (t : Real)) x
         (fun r => basis (slots r)))
-      (fun e slots => hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+      (fun e slots => hamiltonNablaPField (I := I) (S.metric (t : Real)) x
         (Fin.cons (basis e) (fun r => basis (slots r))))
       (fun e a b slots => hamiltonNabla3PField
-        (I := I) (S.base.metric (t : Real)) x
+        (I := I) (S.metric (t : Real)) x
           (Fin.cons (basis e)
             (Fin.cons (basis a) (Fin.cons (basis b)
               (fun r => basis (slots r)))))) := by
   have hDA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 3 (S.family.connection (t : Real))
-      (hamiltonPField (I := I) (S.base.metric (t : Real)))
-      (hamiltonNablaPField (I := I) (S.base.metric (t : Real))) := by
+      (I := I) (M := M) 3 (S.connection (t : Real))
+      (hamiltonPField (I := I) (S.metric (t : Real)))
+      (hamiltonNablaPField (I := I) (S.metric (t : Real))) := by
     simpa [SolutionFamily.connection, metricCov, hamiltonNablaPField] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 3
-        (metricCov (I := I) (M := M) (S.base.metric (t : Real)))
-        (hamiltonPField (I := I) (S.base.metric (t : Real)))
+        (metricCov (I := I) (M := M) (S.metric (t : Real)))
+        (hamiltonPField (I := I) (S.metric (t : Real)))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          3 (metricCov (I := I) (M := M) (S.base.metric (t : Real)))
-          (metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-          (hamiltonPField (I := I) (S.base.metric (t : Real)))))
+          3 (metricCov (I := I) (M := M) (S.metric (t : Real)))
+          (metricCov_smooth (I := I) (M := M) (S.metric (t : Real)))
+          (hamiltonPField (I := I) (S.metric (t : Real)))))
   have hD3 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) 5 (S.family.connection (t : Real))
-      (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))
-      (hamiltonNabla3PField (I := I) (S.base.metric (t : Real))) := by
+      (I := I) (M := M) 5 (S.connection (t : Real))
+      (hamiltonNabla2PField (I := I) (S.metric (t : Real)))
+      (hamiltonNabla3PField (I := I) (S.metric (t : Real))) := by
     simpa [SolutionFamily.connection, metricCov, hamiltonNabla3PField] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 5
-        (metricCov (I := I) (M := M) (S.base.metric (t : Real)))
-        (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))
+        (metricCov (I := I) (M := M) (S.metric (t : Real)))
+        (hamiltonNabla2PField (I := I) (S.metric (t : Real)))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          5 (metricCov (I := I) (M := M) (S.base.metric (t : Real)))
-          (metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-          (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))))
-  have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
-      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
+          5 (metricCov (I := I) (M := M) (S.metric (t : Real)))
+          (metricCov_smooth (I := I) (M := M) (S.metric (t : Real)))
+          (hamiltonNabla2PField (I := I) (S.metric (t : Real)))))
+  have hOutput : Rm04OutputSkewAt (I := I) (S.rm04 (t : Real) x) :=
+    SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
+      (fun tau => SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
       (nablaRm04Field (I := I) S (t : Real) x) := by
-    simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
+    simpa [nablaRm04Field, SolutionFamily.family, SolutionFamily.connection,
       SolutionFamily.rm04, metricCov, metricRm04,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Curvature.metricRm04] using
       (DifferentialGeometry.Geometry.Connection.levi_civita_covariant_riemann_symmetries
-        (I := I) (M := M) (S.base.metric (t : Real)) (x := x))
+        (I := I) (M := M) (S.metric (t : Real)) (x := x))
   exact differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     (I := I) S t x basis horth
-    (hamiltonPField (I := I) (S.base.metric (t : Real)))
-    (hamiltonNablaPField (I := I) (S.base.metric (t : Real)))
-    (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))
-    (hamiltonNabla3PField (I := I) (S.base.metric (t : Real))) hDA hD3
+    (hamiltonPField (I := I) (S.metric (t : Real)))
+    (hamiltonNablaPField (I := I) (S.metric (t : Real)))
+    (hamiltonNabla2PField (I := I) (S.metric (t : Real)))
+    (hamiltonNabla3PField (I := I) (S.metric (t : Real))) hDA hD3
     (fun y => hamiltonPField_ricciIdentityAt_of_solution (I := I) S t y)
     (fun a b c d => hOutput (basis a) (basis b) (basis c) (basis d))
     (fun e a b c d => hNablaSymm.1
@@ -8432,34 +8417,34 @@ private theorem gradientHamiltonPIdentityComponents_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     tensorGradientRicciIdentityComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
+      (fun a b c d => S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
-      (fun e slots => hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+      (fun e slots => hamiltonNablaPField (I := I) (S.metric (t : Real)) x
         (Fin.cons (basis e) (fun r => basis (slots r))))
       (fun e f d slots => hamiltonNabla3PField
-        (I := I) (S.base.metric (t : Real)) x
+        (I := I) (S.metric (t : Real)) x
           (Fin.cons (basis e)
             (Fin.cons (basis f) (Fin.cons (basis d)
               (fun r => basis (slots r)))))) := by
-  have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
-      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
+  have hOutput : Rm04OutputSkewAt (I := I) (S.rm04 (t : Real) x) :=
+    SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
+      (fun tau => SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
-    (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
-    (S.base.rm04 (t : Real) x)
-    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
+    (I := I) (S.metric (t : Real)) (S.rm13 (t : Real))
+    (S.rm04 (t : Real) x)
+    (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x)
     basis horth
-    (hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x)
-    (hamiltonNabla3PField (I := I) (S.base.metric (t : Real)) x)
+    (hamiltonNablaPField (I := I) (S.metric (t : Real)) x)
+    (hamiltonNabla3PField (I := I) (S.metric (t : Real)) x)
     (hamiltonNablaPField_ricciIdentityAt_of_solution (I := I) S t x)
     (fun a b c d => hOutput (basis a) (basis b) (basis c) (basis d))
 
@@ -8467,58 +8452,55 @@ private theorem curvatureSecondDerivativeCommutatorComponents_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     covariantTensorSecondDerivativeCommutatorComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
+      (fun a b c d => S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
-      (fun slots => S.base.rm04 (t : Real) x (fun r => basis (slots r)))
+      (fun slots => S.rm04 (t : Real) x (fun r => basis (slots r)))
       (fun a b slots => nablaKRm04Field (I := I) S (t : Real) 2 x
         (Fin.cons (basis a) (Fin.cons (basis b)
           (fun r => basis (slots r))))) := by
-  have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
-      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
+  have hOutput : Rm04OutputSkewAt (I := I) (S.rm04 (t : Real) x) :=
+    SolutionFamily.rm04_output_skew_regular (I := I) S S.rm13 S.rm04
+      (fun tau => SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact covariantTensorSecondDerivativeCommutatorComponents_of_orthonormalBasis
-    (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
-    (S.base.rm04 (t : Real) x)
-    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
-    basis horth (S.base.rm04 (t : Real) x)
+    (I := I) (S.metric (t : Real)) (S.rm13 (t : Real))
+    (S.rm04 (t : Real) x)
+    (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x)
+    basis horth (S.rm04 (t : Real) x)
     (nablaKRm04Field (I := I) S (t : Real) 2 x)
     (nablaKRm04_ricciIdentityAt (I := I) S t 0 x)
     (fun a b c d => hOutput (basis a) (basis b) (basis c) (basis d))
 
 private def hamiltonRmComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k l => S.base.rm04 t x
+  fun i j k l => S.rm04 t x
     (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
 
 private noncomputable def hamiltonRicciComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Real :=
-  fun i j => metricRicci (I := I) (M := M) (S.base.metric t) x
+  fun i j => metricRicci (I := I) (M := M) (S.metric t) x
     (vec2 (I := I) (basis i) (basis j))
 
 private noncomputable def hamiltonNablaRmComponentOfSolution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Real :=
   fun i j k l m => nablaRm04Field (I := I) S t x
@@ -8526,49 +8508,44 @@ private noncomputable def hamiltonNablaRmComponentOfSolution
 
 private noncomputable def hamiltonNablaRicciComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k => metricNablaRic (I := I) (M := M) (S.base.metric t) x
+  fun i j k => metricNablaRic (I := I) (M := M) (S.metric t) x
     (vec3 (I := I) (basis i) (basis j) (basis k))
 
 private noncomputable def hamiltonNablaRicciTimeComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k => metricNablaRicciTimeDerivativeField (I := I) (S.base.metric t) x
+  fun i j k => metricNablaRicciTimeDerivativeField (I := I) (S.metric t) x
     (vec3 (I := I) (basis i) (basis j) (basis k))
 
 private noncomputable def hamiltonNablaPTimeComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Real :=
   fun i j k l => hamiltonNablaPTimeDerivativeField (I := I)
-    (S.base.metric t) x (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
+    (S.metric t) x (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
 
 private noncomputable def hamiltonNabla3RicciComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k l m => metricNabla3RicField (I := I) (S.base.metric t) x
+  fun i j k l m => metricNabla3RicField (I := I) (S.metric t) x
     (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m))
 
 private noncomputable def hamiltonNabla2RmComponentOfSolution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Real :=
   fun i j k l m p => nablaKRm04Field (I := I) S t 2 x
@@ -8577,30 +8554,27 @@ private noncomputable def hamiltonNabla2RmComponentOfSolution
 
 private noncomputable def hamiltonNablaPComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k l => hamiltonNablaPField (I := I) (S.base.metric t) x
+  fun i j k l => hamiltonNablaPField (I := I) (S.metric t) x
     (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
 
 private noncomputable def hamiltonNabla3PComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Real :=
-  fun i j k l m p => hamiltonNabla3PField (I := I) (S.base.metric t) x
+  fun i j k l m p => hamiltonNabla3PField (I := I) (S.metric t) x
     (Fin.cons (basis i)
       (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis p)))
 
 private noncomputable def hamiltonDivPComponentOfSolution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Fin n -> Fin n -> Real :=
   fun i j => ∑ k : Fin n,
@@ -8608,20 +8582,19 @@ private noncomputable def hamiltonDivPComponentOfSolution
 
 private theorem hamiltonDivPComponentOfSolution_eq_hamiltonDivPAt_orthonormal
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonDivPComponentOfSolution (I := I) S t x basis a b =
-      hamiltonDivPAt (I := I) (S.base.metric t) x
+      hamiltonDivPAt (I := I) (S.metric t) x
         (vec2 (I := I) (basis a) (basis b)) := by
   have hinv := metricInverseInBasis_of_orthonormal
-    (I := I) (S.base.metric t) basis horth
-  rw [hamiltonDivPAt_apply (I := I) (S.base.metric t) basis
+    (I := I) (S.metric t) basis horth
+  rw [hamiltonDivPAt_apply (I := I) (S.metric t) basis
       (fun i j => if i = j then (1 : Real) else 0) hinv
       (basis a) (basis b)]
   unfold hamiltonDivPComponentOfSolution hamiltonNablaPComponentOfSolution
@@ -8635,9 +8608,8 @@ private theorem hamiltonDivPComponentOfSolution_eq_hamiltonDivPAt_orthonormal
 
 private theorem hamilton_nabla_P_components_skew_of_solution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     forall d a b c,
       hamiltonNablaPComponentOfSolution (I := I) S t x basis d a b c =
@@ -8651,11 +8623,11 @@ private theorem hamilton_differentiated_P_identity_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     differentiatedTensorRicciIdentityComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -8669,7 +8641,7 @@ private theorem hamilton_differentiated_P_identity_components_of_solution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1) (slots 2)) := by
   have hR :
       hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis =
-        (fun a b c d => S.base.rm04 (t : Real) x
+        (fun a b c d => S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := rfl
   have hNablaR :
       hamiltonNablaRmComponentOfSolution (I := I) S (t : Real) x basis =
@@ -8680,7 +8652,7 @@ private theorem hamilton_differentiated_P_identity_components_of_solution
         (hamiltonNablaRicciComponentOfSolution
           (I := I) S (t : Real) x basis) (slots 0) (slots 1) (slots 2)) =
         (fun slots : Fin 3 -> Fin n =>
-          hamiltonPField (I := I) (S.base.metric (t : Real)) x
+          hamiltonPField (I := I) (S.metric (t : Real)) x
             (fun r => basis (slots r))) := by
     funext slots
     have hslots : (fun r : Fin 3 => basis (slots r)) =
@@ -8693,7 +8665,7 @@ private theorem hamilton_differentiated_P_identity_components_of_solution
       (fun e (slots : Fin 3 -> Fin n) => hamiltonNablaPComponentOfSolution
         (I := I) S (t : Real) x basis e (slots 0) (slots 1) (slots 2)) =
         (fun e (slots : Fin 3 -> Fin n) =>
-          hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+          hamiltonNablaPField (I := I) (S.metric (t : Real)) x
             (Fin.cons (basis e) (fun r => basis (slots r)))) := by
     funext e slots
     simp only [hamiltonNablaPComponentOfSolution]
@@ -8704,7 +8676,7 @@ private theorem hamilton_differentiated_P_identity_components_of_solution
       (fun e f d (slots : Fin 3 -> Fin n) => hamiltonNabla3PComponentOfSolution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1) (slots 2)) =
         (fun e f d (slots : Fin 3 -> Fin n) =>
-          hamiltonNabla3PField (I := I) (S.base.metric (t : Real)) x
+          hamiltonNabla3PField (I := I) (S.metric (t : Real)) x
             (Fin.cons (basis e)
               (Fin.cons (basis f) (Fin.cons (basis d)
                 (fun r => basis (slots r)))))) := by
@@ -8721,11 +8693,11 @@ private theorem hamilton_gradient_P_identity_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     tensorGradientRicciIdentityComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -8735,13 +8707,13 @@ private theorem hamilton_gradient_P_identity_components_of_solution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1) (slots 2)) := by
   have hR :
       hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis =
-        (fun a b c d => S.base.rm04 (t : Real) x
+        (fun a b c d => S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := rfl
   have hNablaP :
       (fun e (slots : Fin 3 -> Fin n) => hamiltonNablaPComponentOfSolution
         (I := I) S (t : Real) x basis e (slots 0) (slots 1) (slots 2)) =
         (fun e (slots : Fin 3 -> Fin n) =>
-          hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+          hamiltonNablaPField (I := I) (S.metric (t : Real)) x
             (Fin.cons (basis e) (fun r => basis (slots r)))) := by
     funext e slots
     simp only [hamiltonNablaPComponentOfSolution]
@@ -8752,7 +8724,7 @@ private theorem hamilton_gradient_P_identity_components_of_solution
       (fun e f d (slots : Fin 3 -> Fin n) => hamiltonNabla3PComponentOfSolution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1) (slots 2)) =
         (fun e f d (slots : Fin 3 -> Fin n) =>
-          hamiltonNabla3PField (I := I) (S.base.metric (t : Real)) x
+          hamiltonNabla3PField (I := I) (S.metric (t : Real)) x
             (Fin.cons (basis e)
               (Fin.cons (basis f) (Fin.cons (basis d)
                 (fun r => basis (slots r)))))) := by
@@ -8769,11 +8741,11 @@ private theorem hamilton_curvature_second_derivative_commutator_components_of_so
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     covariantTensorSecondDerivativeCommutatorComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -8785,14 +8757,14 @@ private theorem hamilton_curvature_second_derivative_commutator_components_of_so
           a b (slots 0) (slots 1) (slots 2) (slots 3)) := by
   have hR :
       hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis =
-        (fun a b c d => S.base.rm04 (t : Real) x
+        (fun a b c d => S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := rfl
   have hA :
       (fun slots : Fin 4 -> Fin n =>
         hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
           (slots 0) (slots 1) (slots 2) (slots 3)) =
         (fun slots : Fin 4 -> Fin n =>
-          S.base.rm04 (t : Real) x (fun r => basis (slots r))) := by
+          S.rm04 (t : Real) x (fun r => basis (slots r))) := by
     funext slots
     simp only [hamiltonRmComponentOfSolution]
     congr 1
@@ -8819,11 +8791,11 @@ private theorem hamilton_differentiated_ricci_identity_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     differentiatedTensorRicciIdentityComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -8836,7 +8808,7 @@ private theorem hamilton_differentiated_ricci_identity_components_of_solution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1)) := by
   have hR :
       hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis =
-        (fun a b c d => S.base.rm04 (t : Real) x
+        (fun a b c d => S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := rfl
   have hNablaR :
       hamiltonNablaRmComponentOfSolution (I := I) S (t : Real) x basis =
@@ -8846,7 +8818,7 @@ private theorem hamilton_differentiated_ricci_identity_components_of_solution
       (fun slots : Fin 2 -> Fin n => hamiltonRicciComponentOfSolution
         (I := I) S (t : Real) x basis (slots 0) (slots 1)) =
         (fun slots : Fin 2 -> Fin n => metricRicci (I := I) (M := M)
-          (S.base.metric (t : Real)) x (fun r => basis (slots r))) := by
+          (S.metric (t : Real)) x (fun r => basis (slots r))) := by
     funext slots
     simp only [hamiltonRicciComponentOfSolution]
     congr 1
@@ -8856,7 +8828,7 @@ private theorem hamilton_differentiated_ricci_identity_components_of_solution
       (fun e (slots : Fin 2 -> Fin n) => hamiltonNablaRicciComponentOfSolution
         (I := I) S (t : Real) x basis e (slots 0) (slots 1)) =
         (fun e (slots : Fin 2 -> Fin n) => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
             (Fin.cons (basis e) (fun r => basis (slots r)))) := by
     funext e slots
     simp only [hamiltonNablaRicciComponentOfSolution]
@@ -8867,7 +8839,7 @@ private theorem hamilton_differentiated_ricci_identity_components_of_solution
       (fun e f d (slots : Fin 2 -> Fin n) => hamiltonNabla3RicciComponentOfSolution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1)) =
         (fun e f d (slots : Fin 2 -> Fin n) => metricNabla3RicField (I := I)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
             (Fin.cons (basis e)
               (Fin.cons (basis f) (Fin.cons (basis d)
                 (fun r => basis (slots r)))))) := by
@@ -8883,11 +8855,11 @@ private theorem hamilton_gradient_ricci_identity_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     tensorGradientRicciIdentityComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -8897,13 +8869,13 @@ private theorem hamilton_gradient_ricci_identity_components_of_solution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1)) := by
   have hR :
       hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis =
-        (fun a b c d => S.base.rm04 (t : Real) x
+        (fun a b c d => S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := rfl
   have hNablaRic :
       (fun e (slots : Fin 2 -> Fin n) => hamiltonNablaRicciComponentOfSolution
         (I := I) S (t : Real) x basis e (slots 0) (slots 1)) =
         (fun e (slots : Fin 2 -> Fin n) => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
             (Fin.cons (basis e) (fun r => basis (slots r)))) := by
     funext e slots
     simp only [hamiltonNablaRicciComponentOfSolution]
@@ -8914,7 +8886,7 @@ private theorem hamilton_gradient_ricci_identity_components_of_solution
       (fun e f d (slots : Fin 2 -> Fin n) => hamiltonNabla3RicciComponentOfSolution
         (I := I) S (t : Real) x basis e f d (slots 0) (slots 1)) =
         (fun e f d (slots : Fin 2 -> Fin n) => metricNabla3RicField (I := I)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
             (Fin.cons (basis e)
               (Fin.cons (basis f) (Fin.cons (basis d)
                 (fun r => basis (slots r)))))) := by
@@ -8928,38 +8900,36 @@ private theorem hamilton_gradient_ricci_identity_components_of_solution
 
 private theorem hamilton_bianchi_trace_components_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     SecondBianchiAt (I := I) (nablaRm04Field (I := I) S t x) ∧
       NablaRmSymmAt (I := I) (nablaRm04Field (I := I) S t x) ∧
         NablaRicTraceAt (I := I) basis
           (fun i j => if i = j then (1 : Real) else 0)
           (nablaRm04Field (I := I) S t x)
-          (metricNablaRic (I := I) (M := M) (S.base.metric t) x) := by
+          (metricNablaRic (I := I) (M := M) (S.metric t) x) := by
   have hinv := metricInverseInBasis_of_orthonormal
-    (I := I) (S.base.metric t) basis horth
-  simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
+    (I := I) (S.metric t) basis horth
+  simpa [nablaRm04Field, SolutionFamily.family, SolutionFamily.connection,
     SolutionFamily.rm04, metricNablaRic, metricCov, metricRm04, metricRicci,
     DifferentialGeometry.Geometry.Curvature.metricCov,
     DifferentialGeometry.Geometry.Curvature.metricRm04,
     DifferentialGeometry.Geometry.Curvature.metricRicci] using
     (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_trace_identities
-      (I := I) (M := M) (S.base.metric t) basis
+      (I := I) (M := M) (S.metric t) basis
         (fun i j => if i = j then (1 : Real) else 0) hinv)
 
 private theorem hamilton_contracted_curvature_derivative_components_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     contractedCurvatureDerivativeComponents
       (hamiltonNablaRmComponentOfSolution (I := I) S t x basis)
@@ -8970,25 +8940,24 @@ private theorem hamilton_contracted_curvature_derivative_components_of_solution
   have hDiv := curvature_divergence_eq_hamiltonP (I := I) basis
     (fun i j => if i = j then (1 : Real) else 0)
     (nablaRm04Field (I := I) S t x)
-    (metricNablaRic (I := I) (M := M) (S.base.metric t) x)
+    (metricNablaRic (I := I) (M := M) (S.metric t) x)
     hcore.1 hcore.2.1 hcore.2.2 (basis r) (basis q) (basis p)
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true, hamiltonP_apply] at hDiv
-  rw [metricNablaRic_last_two_symm (I := I) (M := M) (S.base.metric t) x
+  rw [metricNablaRic_last_two_symm (I := I) (M := M) (S.metric t) x
     (basis q) (basis r) (basis p),
-    metricNablaRic_last_two_symm (I := I) (M := M) (S.base.metric t) x
+    metricNablaRic_last_two_symm (I := I) (M := M) (S.metric t) x
       (basis r) (basis q) (basis p)] at hDiv
   simpa [hamiltonNablaRmComponentOfSolution,
     hamiltonNablaRicciComponentOfSolution] using hDiv
 
 private theorem hamilton_differentiated_curvature_divergence_components_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     differentiatedCurvatureDivergenceComponents
       (hamiltonNabla2RmComponentOfSolution (I := I) S t x basis)
@@ -9002,25 +8971,25 @@ private theorem hamilton_differentiated_curvature_divergence_components_of_solut
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x :=
     DifferentialGeometry.Tensor0SBundle.tensor0SCurry
       (I := I) (M := M) 3 x
-        (metricNabla2Ric (I := I) (M := M) (S.base.metric t) x) (basis d)
+        (metricNabla2Ric (I := I) (M := M) (S.metric t) x) (basis d)
   have hSecond : SecondBianchiAt (I := I) fixedNabla2Rm := by
     intro A X Y Z W
     have h := DifferentialGeometry.Geometry.Connection.canRmSecond_nabla
-      (I := I) (M := M) (S.base.metric t) (basis d) A X Y Z W
+      (I := I) (M := M) (S.metric t) (basis d) A X Y Z W
     simpa [fixedNabla2Rm, Tensor0SBundle.tensor0S_curry_apply_cons,
-      nablaKRm04Field, SolutionOn.family, SolutionFamily.connection,
+      nablaKRm04Field, SolutionFamily.family, SolutionFamily.connection,
       SolutionFamily.rm04, metricCov, metricRm04,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Curvature.metricRm04] using h
   have hRmSymm : NablaRmSymmAt (I := I) fixedNabla2Rm := by
     have h :=
       DifferentialGeometry.Geometry.Connection.levi_civita_second_covariant_riemann_symmetries
-        (I := I) (M := M) (S.base.metric t) (x := x)
+        (I := I) (M := M) (S.metric t) (x := x)
     refine ⟨?_, ?_, ?_⟩
     · intro A X Y Z W
       simpa [fixedNabla2Rm,
         Tensor0SBundle.tensor0S_curry_apply_cons,
-        nablaKRm04Field, SolutionOn.family, SolutionFamily.connection,
+        nablaKRm04Field, SolutionFamily.family, SolutionFamily.connection,
         SolutionFamily.rm04, metricCov, metricRm04,
         DifferentialGeometry.Geometry.Curvature.metricCov,
         DifferentialGeometry.Geometry.Curvature.metricRm04] using
@@ -9028,7 +8997,7 @@ private theorem hamilton_differentiated_curvature_divergence_components_of_solut
     · intro A X Y Z W
       simpa [fixedNabla2Rm,
         Tensor0SBundle.tensor0S_curry_apply_cons,
-        nablaKRm04Field, SolutionOn.family, SolutionFamily.connection,
+        nablaKRm04Field, SolutionFamily.family, SolutionFamily.connection,
         SolutionFamily.rm04, metricCov, metricRm04,
         DifferentialGeometry.Geometry.Curvature.metricCov,
         DifferentialGeometry.Geometry.Curvature.metricRm04] using
@@ -9036,26 +9005,26 @@ private theorem hamilton_differentiated_curvature_divergence_components_of_solut
     · intro A X Y Z W
       simpa [fixedNabla2Rm,
         Tensor0SBundle.tensor0S_curry_apply_cons,
-        nablaKRm04Field, SolutionOn.family, SolutionFamily.connection,
+        nablaKRm04Field, SolutionFamily.family, SolutionFamily.connection,
         SolutionFamily.rm04, metricCov, metricRm04,
         DifferentialGeometry.Geometry.Curvature.metricCov,
         DifferentialGeometry.Geometry.Curvature.metricRm04] using
         h.2.2 (basis d) A X Y Z W
   have hinv := metricInverseInBasis_of_orthonormal
-    (I := I) (S.base.metric t) basis horth
+    (I := I) (S.metric t) basis horth
   have hRicTrace : NablaRicTraceAt (I := I) basis
       (fun i j => if i = j then (1 : Real) else 0)
       fixedNabla2Rm fixedNabla2Ric := by
     intro A B C
     have h :=
       DifferentialGeometry.Geometry.Connection.levi_civita_second_covariant_ricci_eq_riemann_trace
-        (I := I) (M := M) (S.base.metric t) basis
+        (I := I) (M := M) (S.metric t) basis
         (fun i j => if i = j then (1 : Real) else 0) hinv
         (basis d) A B C
     simpa [fixedNabla2Rm, fixedNabla2Ric,
       Tensor0SBundle.tensor0S_curry_apply_cons,
       DifferentialGeometry.Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4,
-      nablaKRm04Field, SolutionOn.family, SolutionFamily.connection,
+      nablaKRm04Field, SolutionFamily.family, SolutionFamily.connection,
       SolutionFamily.rm04, metricNabla2Ric, metricNablaRic, metricRicci,
       metricCov, metricRm04,
       DifferentialGeometry.Geometry.Curvature.metricCov,
@@ -9076,24 +9045,24 @@ private theorem hamilton_rm_components_symm_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     Rm04Symm (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis) := by
   have hRm13 := fun tau :
       DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D =>
-    SolutionOn.rm13RealizesConnection (I := I) S (tau : Real)
+    SolutionFamily.rm13RealizesConnection (I := I) S (tau : Real)
   have hLower := fun
       (tau : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (y : M) =>
-    SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := SolutionOn.rm04_input_skew_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hOutput := SolutionOn.rm04_output_skew_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hPair := SolutionOn.rm04_pair_symm_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hFirst := SolutionOn.rm04_first_bianchi_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
+    SolutionFamily.rm04LowersRm13At (I := I) S (tau : Real) y
+  have hInput := SolutionFamily.rm04_input_skew_regular
+    (I := I) S S.rm13 S.rm04 hRm13 hLower t x
+  have hOutput := SolutionFamily.rm04_output_skew_regular
+    (I := I) S S.rm13 S.rm04 hRm13 hLower t x
+  have hPair := SolutionFamily.rm04_pair_symm_regular
+    (I := I) S S.rm13 S.rm04 hRm13 hLower t x
+  have hFirst := SolutionFamily.rm04_first_bianchi_regular
+    (I := I) S S.rm13 S.rm04 hRm13 hLower t x
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i j k l
     simpa [hamiltonRmComponentOfSolution] using
@@ -9110,12 +9079,11 @@ private theorem hamilton_rm_components_symm_of_solution
 
 private theorem hamilton_nabla_rm_components_pair_symm_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     forall e,
       Rm04PairSymm
@@ -9138,11 +9106,11 @@ private theorem hamilton_curvature_ricci_trace_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     curvatureRicciTraceComponents
       (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -9150,36 +9118,36 @@ private theorem hamilton_curvature_ricci_trace_components_of_solution
   intro i j
   symm
   simpa [hamiltonRmComponentOfSolution, hamiltonRicciComponentOfSolution,
-    SolutionOn.ricci, SolutionFamily.ricci] using
+    SolutionFamily.ricci, SolutionFamily.ricci] using
     (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
-      (I := I) (S.base.metric (t : Real)) basis
-      (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-      (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
-      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
+      (I := I) (S.metric (t : Real)) basis
+      (S.ricci (t : Real)) (S.rm13 (t : Real)) (S.rm04 (t : Real))
+      (SolutionFamily.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
+      (SolutionFamily.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
 
 private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c d : Fin n) :
     HasDerivWithinAt
-      (fun s : Real => S.base.rm04 s x
+      (fun s : Real => S.rm04 s x
         (vec4 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis b))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis c))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis c))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis d))))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis d))))
       (hamiltonRmRoughLaplacianField (I := I) S (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) +
         hamiltonRmReactionComponent
@@ -9187,7 +9155,7 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
           a b c d)
       D.carrier (t : Real) := by
   classical
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let RicT := metricRicci (I := I) (M := M) g x
   let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
   let Ric := hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis
@@ -9208,7 +9176,7 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     rm04Base_differentiableWithinAt_of_solution
       (I := I) S hS t x basis horth (vec4 (I := I) A B C D)
   have hmove := tensor04At_hasDerivWithinAt_affine_slots
-    (I := I) (fun s : Real => S.base.rm04 s x)
+    (I := I) (fun s : Real => S.rm04 s x)
     (tensor0SComponent (I := I)
         (metricTrace0S2TensorInBasis (I := I) basis
           (identityInvMetric (Idx := Fin n))
@@ -9216,17 +9184,17 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
         (fun i => basis i) slots +
       DifferentialGeometry.Geometry.Connection.hamiltonRmReact
         (fun q : Fin 4 -> Fin n =>
-          S.base.rm04 (t : Real) x (fun p => basis (q p))) slots)
+          S.rm04 (t : Real) x (fun p => basis (q p))) slots)
     (basis a) (basis b) (basis c) (basis d) RA RB RC RD hbase hdiff
   have hrough := hamiltonRmRoughLaplacianField_eq_component_orthonormal
     (I := I) S (t : Real) basis horth slots
   rw [hslots] at hrough
   have hRfun :
       (fun q : Fin 4 -> Fin n =>
-        S.base.rm04 (t : Real) x (fun p => basis (q p))) =
+        S.rm04 (t : Real) x (fun p => basis (q p))) =
         fun q => R (q 0) (q 1) (q 2) (q 3) := by
     funext q
-    apply congrArg (S.base.rm04 (t : Real) x)
+    apply congrArg (S.rm04 (t : Real) x)
     funext p
     fin_cases p <;> rfl
   have hslotsMatrix : slots = ![a, b, c, d] := by
@@ -9244,11 +9212,11 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     funext q
     fin_cases q <;> simp [slots, Function.update, vec4]
   have h0core := tensor04At_apply_ricciEnd_slot_orthonormal
-    (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (0 : Fin 4)
+    (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (0 : Fin 4)
   rw [h0left] at h0core
   simp_rw [h0right] at h0core
   have h0 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) RA (basis b) (basis c) (basis d)) =
         ∑ p : Fin n, Ric a p * R p b c d := by
     simpa only [slots, ↓reduceIte, Ric, RicT, R,
@@ -9265,13 +9233,13 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     funext q
     fin_cases q <;> simp [slots, Function.update, vec4]
   have h1core := tensor04At_apply_ricciEnd_slot_orthonormal
-    (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (1 : Fin 4)
+    (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (1 : Fin 4)
   rw [h1left] at h1core
   simp_rw [h1right] at h1core
   have hslots1 : slots (1 : Fin 4) = b := by simp [slots]
   rw [hslots1] at h1core
   have h1 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) RB (basis c) (basis d)) =
         ∑ p : Fin n, Ric b p * R a p c d := by
     simpa only [Ric, RicT, R,
@@ -9288,13 +9256,13 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     funext q
     fin_cases q <;> simp [slots, Function.update, vec4]
   have h2core := tensor04At_apply_ricciEnd_slot_orthonormal
-    (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (2 : Fin 4)
+    (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (2 : Fin 4)
   rw [h2left] at h2core
   simp_rw [h2right] at h2core
   have hslots2 : slots (2 : Fin 4) = c := by simp [slots]
   rw [hslots2] at h2core
   have h2 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) RC (basis d)) =
         ∑ p : Fin n, Ric c p * R a b p d := by
     simpa only [Ric, RicT, R,
@@ -9311,13 +9279,13 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     funext q
     fin_cases q <;> simp [slots, Function.update, vec4]
   have h3core := tensor04At_apply_ricciEnd_slot_orthonormal
-    (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (3 : Fin 4)
+    (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (3 : Fin 4)
   rw [h3left] at h3core
   simp_rw [h3right] at h3core
   have hslots3 : slots (3 : Fin 4) = d := by simp [slots]
   rw [hslots3] at h3core
   have h3 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) RD) =
         ∑ p : Fin n, Ric d p * R a b c p := by
     simpa only [Ric, RicT, R,
@@ -9336,14 +9304,14 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
           (fun i => basis i) slots +
         DifferentialGeometry.Geometry.Connection.hamiltonRmReact
           (fun q : Fin 4 -> Fin n =>
-            S.base.rm04 (t : Real) x (fun p => basis (q p))) slots +
-        S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x (fun p => basis (q p))) slots +
+        S.rm04 (t : Real) x
           (vec4 (I := I) RA (basis b) (basis c) (basis d)) +
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) RB (basis c) (basis d)) +
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) RC (basis d)) +
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) RD)) =
         hamiltonRmRoughLaplacianField (I := I) S (t : Real) x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) +
@@ -9359,41 +9327,41 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a c d b : Fin n) :
     HasDerivWithinAt
-      (fun s : Real => S.base.rm04 s x
+      (fun s : Real => S.rm04 s x
         (vec4 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
           (basis c) (basis d)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+            (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       (hamiltonRmRoughLaplacianField (I := I) S (t : Real) x
           (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) +
         DifferentialGeometry.Geometry.Connection.hamiltonRmReact
           (fun q : Fin 4 -> Fin n =>
-            S.base.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
-        S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
+        S.rm04 (t : Real) x
           (vec4 (I := I)
-            (ricciEndAt (I := I) (S.base.metric (t : Real))
-              (metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x)
+            (ricciEndAt (I := I) (S.metric (t : Real))
+              (metricRicci (I := I) (M := M) (S.metric (t : Real)) x)
               (basis a))
             (basis c) (basis d) (basis b)) +
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis c) (basis d)
-            (ricciEndAt (I := I) (S.base.metric (t : Real))
-              (metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x)
+            (ricciEndAt (I := I) (S.metric (t : Real))
+              (metricRicci (I := I) (M := M) (S.metric (t : Real)) x)
               (basis b))))
       D.carrier (t : Real) := by
   classical
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let RicT := metricRicci (I := I) (M := M) g x
   let slots : Fin 4 -> Fin n := ![a, c, d, b]
   let RA := ricciEndAt (I := I) g RicT (basis a)
@@ -9409,7 +9377,7 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
     rm04Base_differentiableWithinAt_of_solution
       (I := I) S hS t x basis horth (vec4 (I := I) A B C D)
   have hmove := tensor04At_hasDerivWithinAt_affine_slots
-    (I := I) (fun s : Real => S.base.rm04 s x)
+    (I := I) (fun s : Real => S.rm04 s x)
     (tensor0SComponent (I := I)
         (metricTrace0S2TensorInBasis (I := I) basis
           (identityInvMetric (Idx := Fin n))
@@ -9417,13 +9385,13 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
         (fun i => basis i) slots +
       DifferentialGeometry.Geometry.Connection.hamiltonRmReact
         (fun q : Fin 4 -> Fin n =>
-          S.base.rm04 (t : Real) x (fun p => basis (q p))) slots)
+          S.rm04 (t : Real) x (fun p => basis (q p))) slots)
     (basis a) (basis c) (basis d) (basis b) RA 0 0 RB hbase hdiff
   have hrough := hamiltonRmRoughLaplacianField_eq_component_orthonormal
     (I := I) S (t : Real) basis horth slots
   rw [hslots] at hrough
   have hzero1 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) 0 (basis d) (basis b)) = 0 := by
     have hvec :
         vec4 (I := I) (basis a) 0 (basis d) (basis b) =
@@ -9433,9 +9401,9 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
       funext q
       fin_cases q <;> rfl
     rw [hvec]
-    exact (S.base.rm04 (t : Real) x).map_update_zero _ (1 : Fin 4)
+    exact (S.rm04 (t : Real) x).map_update_zero _ (1 : Fin 4)
   have hzero2 :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis c) 0 (basis b)) = 0 := by
     have hvec :
         vec4 (I := I) (basis a) (basis c) 0 (basis b) =
@@ -9445,7 +9413,7 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
       funext q
       fin_cases q <;> rfl
     rw [hvec]
-    exact (S.base.rm04 (t : Real) x).map_update_zero _ (2 : Fin 4)
+    exact (S.rm04 (t : Real) x).map_update_zero _ (2 : Fin 4)
   refine (hmove.congr_deriv ?_).congr ?_ ?_
   · rw [hrough]
     rw [hzero1, hzero2]
@@ -9456,39 +9424,38 @@ private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_external
 
 private noncomputable def oneTimeUhlenbeckCurvatureRicciComponent
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (a b : Fin n) (s : Real) : Real :=
   ∑ c : Fin n, ∑ d : Fin n,
-    S.base.rm04 s x
+    S.rm04 s x
         (vec4 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis a))
+            (I := I) (S.metric t) t s (basis a))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis c))
+            (I := I) (S.metric t) t s (basis c))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis d))
+            (I := I) (S.metric t) t s (basis d))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis b))) *
-      metricRicci (I := I) (M := M) (S.base.metric s) x
+            (I := I) (S.metric t) t s (basis b))) *
+      metricRicci (I := I) (M := M) (S.metric s) x
         (vec2 (I := I)
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis c))
+            (I := I) (S.metric t) t s (basis c))
           (oneTimeUhlenbeckVector
-            (I := I) (S.base.metric t) t s (basis d)))
+            (I := I) (S.metric t) t s (basis d)))
 
 private theorem oneTimeUhlenbeckCurvatureRicciComponent_hasDerivWithinAt
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     HasDerivWithinAt
@@ -9503,9 +9470,9 @@ private theorem oneTimeUhlenbeckCurvatureRicciComponent_hasDerivWithinAt
           hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis c d +
         hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis a c d b *
           (metricTraceFirstTwoField (I := I) (M := M)
-                (S.base.metric (t : Real))
+                (S.metric (t : Real))
                 (metricNabla2Ric (I := I) (M := M)
-                  (S.base.metric (t : Real))) x
+                  (S.metric (t : Real))) x
               (vec2 (I := I) (basis c) (basis d)) +
             hamiltonRicciReactionComponent
               (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -9530,12 +9497,12 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
@@ -9545,29 +9512,29 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
           (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) +
         DifferentialGeometry.Geometry.Connection.hamiltonRmReact
           (fun q : Fin 4 -> Fin n =>
-            S.base.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
-        S.base.rm04 (t : Real) x
+            S.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
+        S.rm04 (t : Real) x
           (vec4 (I := I)
-            (ricciEndAt (I := I) (S.base.metric (t : Real))
-              (metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x)
+            (ricciEndAt (I := I) (S.metric (t : Real))
+              (metricRicci (I := I) (M := M) (S.metric (t : Real)) x)
               (basis a))
             (basis c) (basis d) (basis b)) +
-        S.base.rm04 (t : Real) x
+        S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis c) (basis d)
-            (ricciEndAt (I := I) (S.base.metric (t : Real))
-              (metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x)
+            (ricciEndAt (I := I) (S.metric (t : Real))
+              (metricRicci (I := I) (M := M) (S.metric (t : Real)) x)
               (basis b)))
     let ricDt := fun c d =>
-      metricRicciTimeDerivativeField (I := I) (S.base.metric (t : Real)) x
+      metricRicciTimeDerivativeField (I := I) (S.metric (t : Real)) x
         (vec2 (I := I) (basis c) (basis d))
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonCurvatureRicciAt (I := I) (S.base.metric s) x
+        hamiltonCurvatureRicciAt (I := I) (S.metric s) x
           (vec2 (I := I)
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       ((∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
           2 * Ric i j * R a k i b * Ric k j) +
         (∑ i : Fin n, ∑ k : Fin n, ∑ l : Fin n,
@@ -9577,7 +9544,7 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
       D.carrier (t : Real) := by
   classical
   dsimp only
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
   let Ric := hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis
   let rawRmDt := fun c d =>
@@ -9585,13 +9552,13 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
         (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) +
       DifferentialGeometry.Geometry.Connection.hamiltonRmReact
         (fun q : Fin 4 -> Fin n =>
-          S.base.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
-      S.base.rm04 (t : Real) x
+          S.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
+      S.rm04 (t : Real) x
         (vec4 (I := I)
           (ricciEndAt (I := I) g
             (metricRicci (I := I) (M := M) g x) (basis a))
           (basis c) (basis d) (basis b)) +
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis c) (basis d)
           (ricciEndAt (I := I) g
             (metricRicci (I := I) (M := M) g x) (basis b)))
@@ -9599,25 +9566,25 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
     metricRicciTimeDerivativeField (I := I) g x
       (vec2 (I := I) (basis c) (basis d))
   let gInv := fun s : Real =>
-    basisInvMetric (I := I) (S.base.metric s) x basis
+    basisInvMetric (I := I) (S.metric s) x basis
   let A := fun s : Real =>
     oneTimeUhlenbeckVector (I := I) g (t : Real) s (basis a)
   let B := fun s : Real =>
     oneTimeUhlenbeckVector (I := I) g (t : Real) s (basis b)
   let Rm := fun s c d =>
-    S.base.rm04 s x (vec4 (I := I) (A s) (basis c) (basis d) (B s))
+    S.rm04 s x (vec4 (I := I) (A s) (basis c) (basis d) (B s))
   let Ricci := fun s c d =>
-    metricRicci (I := I) (M := M) (S.base.metric s) x
+    metricRicci (I := I) (M := M) (S.metric s) x
       (vec2 (I := I) (basis c) (basis d))
   have hinv (s : Real) : MetricInverseInBasis
-      (I := I) (M := M) (S.base.metric s) x basis (gInv s) := by
+      (I := I) (M := M) (S.metric s) x basis (gInv s) := by
     simpa only [gInv] using
-      basisInvMetric_isInverse (I := I) (S.base.metric s) x basis
+      basisInvMetric_isInverse (I := I) (S.metric s) x basis
   have hdeltaFun : gInv (t : Real) = identityInvMetric (Idx := Fin n) := by
-    exact MetricInverseInBasis.unique (I := I) (S.base.metric (t : Real)) x basis _ _
+    exact MetricInverseInBasis.unique (I := I) (S.metric (t : Real)) x basis _ _
       (hinv (t : Real))
       (metricInverseInBasis_identity_of_orthonormal
-        (I := I) (S.base.metric (t : Real)) basis horth)
+        (I := I) (S.metric (t : Real)) basis horth)
   have hdelta (i j : Fin n) :
       gInv (t : Real) i j = if i = j then (1 : Real) else 0 := by
     rw [hdeltaFun]
@@ -9643,7 +9610,7 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
   have hRic (c d : Fin n) :
       HasDerivWithinAt (fun s : Real => Ricci s c d) (ricDt c d)
         D.carrier (t : Real) := by
-    simpa [Ricci, ricDt, SolutionOn.ricci, SolutionOn.family,
+    simpa [Ricci, ricDt, SolutionFamily.family,
       SolutionFamily.ricci, SolutionFamily.metric, g] using
       metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
         (I := I) S hS t x (basis c) (basis d)
@@ -9689,50 +9656,50 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_raw
     simpa only [gInv, Rm, Ricci, A, B, g, SolutionFamily.rm04,
       Pi.mul_apply] using
       (hamiltonCurvatureRicciAt_apply
-        (I := I) (S.base.metric s) basis (gInv s) (hinv s) (A s) (B s))
+        (I := I) (S.metric s) basis (gInv s) (hinv s) (A s) (B s))
   · simpa only [gInv, Rm, Ricci, A, B, g, SolutionFamily.rm04,
       Pi.mul_apply] using
       (hamiltonCurvatureRicciAt_apply
-        (I := I) (S.base.metric (t : Real)) basis (gInv (t : Real))
+        (I := I) (S.metric (t : Real)) basis (gInv (t : Real))
           (hinv (t : Real)) (A (t : Real)) (B (t : Real)))
 
 private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
     let Ric := hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonCurvatureRicciAt (I := I) (S.base.metric s) x
+        hamiltonCurvatureRicciAt (I := I) (S.metric s) x
           (vec2 (I := I)
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       (∑ c : Fin n, ∑ d : Fin n,
         ((hamiltonRmRoughLaplacianField (I := I) S (t : Real) x
               (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) +
             hamiltonRmReactionComponent R a c d b) * Ric c d +
           R a c d b *
             (metricTraceFirstTwoField (I := I) (M := M)
-                  (S.base.metric (t : Real))
+                  (S.metric (t : Real))
                   (metricNabla2Ric (I := I) (M := M)
-                    (S.base.metric (t : Real))) x
+                    (S.metric (t : Real))) x
                 (vec2 (I := I) (basis c) (basis d)) +
               hamiltonRicciReactionComponent R Ric c d)))
       D.carrier (t : Real) := by
   classical
   dsimp only
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let RicT := metricRicci (I := I) (M := M) g x
   let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
   let Ric := hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis
@@ -9747,12 +9714,12 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     lapRm c d +
       DifferentialGeometry.Geometry.Connection.hamiltonRmReact
         (fun q : Fin 4 -> Fin n =>
-          S.base.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
-      S.base.rm04 (t : Real) x
+          S.rm04 (t : Real) x (fun p => basis (q p))) ![a, c, d, b] +
+      S.rm04 (t : Real) x
         (vec4 (I := I)
           (ricciEndAt (I := I) g RicT (basis a))
           (basis c) (basis d) (basis b)) +
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
         (vec4 (I := I) (basis a) (basis c) (basis d)
           (ricciEndAt (I := I) g RicT (basis b)))
   let ricDt := fun c d =>
@@ -9774,20 +9741,20 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     (I := I) S t x basis horth
   have hRfun :
       (fun q : Fin 4 -> Fin n =>
-        S.base.rm04 (t : Real) x (fun p => basis (q p))) =
+        S.rm04 (t : Real) x (fun p => basis (q p))) =
         fun q => R (q 0) (q 1) (q 2) (q 3) := by
     funext q
-    apply congrArg (S.base.rm04 (t : Real) x)
+    apply congrArg (S.rm04 (t : Real) x)
     funext p
     fin_cases p <;> rfl
   have hExtFirst (c d : Fin n) :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (ricciEndAt (I := I) g RicT (basis a))
             (basis c) (basis d) (basis b)) =
         ∑ p : Fin n, Ric a p * R p c d b := by
     let slots : Fin 4 -> Fin n := ![a, c, d, b]
     have hcore := tensor04At_apply_ricciEnd_slot_orthonormal
-      (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (0 : Fin 4)
+      (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (0 : Fin 4)
     have hleft :
         Function.update (fun i => basis (slots i)) (0 : Fin 4)
             (ricciEndAt (I := I) g RicT (basis (slots 0))) =
@@ -9807,13 +9774,13 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     simpa only [slots, ↓reduceIte, Ric, RicT, R,
       hamiltonRicciComponentOfSolution, hamiltonRmComponentOfSolution, g] using hcore
   have hExtFourth (c d : Fin n) :
-      S.base.rm04 (t : Real) x
+      S.rm04 (t : Real) x
           (vec4 (I := I) (basis a) (basis c) (basis d)
             (ricciEndAt (I := I) g RicT (basis b))) =
         ∑ p : Fin n, Ric b p * R a c d p := by
     let slots : Fin 4 -> Fin n := ![a, c, d, b]
     have hcore := tensor04At_apply_ricciEnd_slot_orthonormal
-      (I := I) g basis horth RicT (S.base.rm04 (t : Real) x) slots (3 : Fin 4)
+      (I := I) g basis horth RicT (S.rm04 (t : Real) x) slots (3 : Fin 4)
     have hleft :
         Function.update (fun i => basis (slots i)) (3 : Fin 4)
             (ricciEndAt (I := I) g RicT (basis (slots 3))) =
@@ -9889,45 +9856,42 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
 
 private theorem hamilton_ricci_components_symm_of_solution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     forall i j,
       hamiltonRicciComponentOfSolution (I := I) S t x basis i j =
         hamiltonRicciComponentOfSolution (I := I) S t x basis j i := by
   intro i j
   have hinv := metricInverseInBasis_of_orthonormal
-    (I := I) (S.base.metric t) basis horth
+    (I := I) (S.metric t) basis horth
   simpa [hamiltonRicciComponentOfSolution] using
-    (metricRicciSymm (I := I) (M := M) (S.base.metric t) basis
+    (metricRicciSymm (I := I) (M := M) (S.metric t) basis
       (fun p q => if p = q then (1 : Real) else 0) hinv i j)
 
 private theorem hamilton_nabla_ricci_components_symm_of_solution
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
     forall i j k,
       hamiltonNablaRicciComponentOfSolution (I := I) S t x basis i j k =
         hamiltonNablaRicciComponentOfSolution (I := I) S t x basis i k j := by
   intro i j k
   simpa [hamiltonNablaRicciComponentOfSolution] using
-    (metricNablaRic_last_two_symm (I := I) (M := M) (S.base.metric t) x
+    (metricNablaRic_last_two_symm (I := I) (M := M) (S.metric t) x
       (basis i) (basis j) (basis k))
 
 private theorem hamilton_raw_ricci_reaction_derivative_components_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0) :
     forall i j k,
       hamiltonNablaRicciTimeComponentOfSolution (I := I) S t x basis i j k -
@@ -9947,7 +9911,7 @@ private theorem hamilton_raw_ricci_reaction_derivative_components_of_solution
           hamiltonNabla3RicciComponentOfSolution
             (I := I) S t x basis e f d (slots 0) (slots 1)) =
         (fun e f d (slots : Fin 2 -> Fin n) =>
-          metricNabla3RicField (I := I) (S.base.metric t) x
+          metricNabla3RicField (I := I) (S.metric t) x
             (Fin.cons (basis e)
               (Fin.cons (basis f)
                 (Fin.cons (basis d) (fun r => basis (slots r)))))) := by
@@ -9958,23 +9922,23 @@ private theorem hamilton_raw_ricci_reaction_derivative_components_of_solution
     fin_cases q <;> rfl
   rw [hD3]
   change
-    metricNablaRicciTimeDerivativeField (I := I) (S.base.metric t) x
+    metricNablaRicciTimeDerivativeField (I := I) (S.metric t) x
           (vec3 (I := I) (basis i) (basis j) (basis k)) -
         covariantDerivativeRoughLaplacianComponents
           (fun e f d (slots : Fin 2 -> Fin n) =>
-            metricNabla3RicField (I := I) (S.base.metric t) x
+            metricNabla3RicField (I := I) (S.metric t) x
               (Fin.cons (basis e)
                 (Fin.cons (basis f)
                   (Fin.cons (basis d) (fun r => basis (slots r))))))
           i (fun q : Fin 2 => if q = 0 then j else k) =
       hamiltonNablaRawRicciReactionComponent
-        (fun p q r s => S.base.rm04 t x
+        (fun p q r s => S.rm04 t x
           (vec4 (I := I) (basis p) (basis q) (basis r) (basis s)))
         (fun p q r s u => nablaRm04Field (I := I) S t x
           (vec5 (I := I) (basis p) (basis q) (basis r) (basis s) (basis u)))
-        (fun p q => metricRicci (I := I) (M := M) (S.base.metric t) x
+        (fun p q => metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 (I := I) (basis p) (basis q)))
-        (fun p q r => metricNablaRic (I := I) (M := M) (S.base.metric t) x
+        (fun p q r => metricNablaRic (I := I) (M := M) (S.metric t) x
           (vec3 (I := I) (basis p) (basis q) (basis r))) i j k
   exact hamiltonNablaRawRicciReactionComponent_of_solution
     (I := I) S t x basis horth i j k
@@ -9983,11 +9947,11 @@ private theorem hamiltonP_evolution_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) :
     hamiltonPHeatComponent
@@ -10037,33 +10001,33 @@ theorem hamiltonP_evolution_of_ricci_flow
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) :
     hamiltonPHeatComponent
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
-        (fun i j k => metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j k => metricNablaRic (I := I) (M := M) (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k => metricNablaRicciTimeDerivativeField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l m => metricNabla3RicField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         a b c =
       hamiltonPEvolutionReactionComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
-        (fun i j k => metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j k => metricNablaRic (I := I) (M := M) (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         a b c := by
   change hamiltonPHeatComponent
@@ -10085,25 +10049,25 @@ theorem hamiltonP_time_derivative_component_eq_field
     [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) :
     hamiltonPTimeDerivativeComponent
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
-        (fun i j k => metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j k => metricNablaRic (I := I) (M := M) (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k => metricNablaRicciTimeDerivativeField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b c =
-      hamiltonPTimeDerivativeField (I := I) (S.base.metric (t : Real)) x
+      hamiltonPTimeDerivativeField (I := I) (S.metric (t : Real)) x
         (vec3 (I := I) (basis a) (basis b) (basis c)) := by
   rw [hamiltonPTimeDerivativeField_apply_orthonormal
-    (I := I) (S.base.metric (t : Real)) basis horth a b c]
+    (I := I) (S.metric (t : Real)) basis horth a b c]
   unfold hamiltonPTimeDerivativeComponent
   simp only [ricciFlowConnectionVariationOrthonormal]
   simp_rw [ricciFlowConnectionVariationField_apply]
@@ -10639,7 +10603,7 @@ private theorem hamiltonPHeatField_eq_reaction_of_orthonormal
       hamiltonPEvolutionReactionField (I := I) g x
         (vec3 (I := I) (basis a) (basis b) (basis c)) := by
   let D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0
-  let S : SolutionOn (I := I) (M := M) D := ⟨⟨fun _ => g⟩⟩
+  let S : SolutionFamily (I := I) (M := M) := ⟨fun _ => g⟩
   let t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
     ⟨0, Set.mem_univ 0⟩
   rw [← hamiltonPHeatComponent_eq_hamiltonPHeatField_of_orthonormal
@@ -10714,15 +10678,15 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b c : Fin n) :
-    let g := S.base.metric (t : Real)
+    let g := S.metric (t : Real)
     let derivs := CanonicalSpatialDerivs0S.ofSmoothConnection
       (metricCov (I := I) (M := M) g)
       (metricCov_smooth (I := I) (M := M) g)
@@ -10730,7 +10694,7 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
     let Ric := metricRicci (I := I) (M := M) g x
     let RicEnd := (ricciEndAt (I := I) g Ric).toContinuousLinearMap
     deriv (fun r : Real => hamiltonPField (I := I)
-        (S.base.metric r) x
+        (S.metric r) x
         (vec3 (I := I) (basis a) (basis b) (basis c))) (t : Real) -
         metricTrace0S2TensorInBasis (I := I) basis
           (identityInvMetric (Idx := Fin n)) (derivs.nabla2A x)
@@ -10739,7 +10703,7 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
           (hamiltonPField (I := I) g x) RicEnd
           (vec3 (I := I) (basis a) (basis b) (basis c)) =
       hamiltonPEvolutionReactionComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M) g x
           (vec2 (I := I) (basis i) (basis j)))
@@ -10749,7 +10713,7 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b c := by
   classical
   dsimp only
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   let Ric := metricRicci (I := I) (M := M) g x
   let RicEnd := (ricciEndAt (I := I) g Ric).toContinuousLinearMap
   let slots : Fin 3 -> Fin n := ![a, b, c]
@@ -10762,14 +10726,14 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
   have htimeAt := htimeWithin.hasDerivAt (D.regular_mem_nhds t.2)
   have htime :
       deriv (fun r : Real => hamiltonPField (I := I)
-          (S.base.metric r) x
+          (S.metric r) x
           (vec3 (I := I) (basis a) (basis b) (basis c))) (t : Real) =
         hamiltonPTimeDerivativeField (I := I) g x
           (vec3 (I := I) (basis a) (basis b) (basis c)) := by
     rw [show (fun r : Real => hamiltonPField (I := I)
-        (S.base.metric r) x
+        (S.metric r) x
         (vec3 (I := I) (basis a) (basis b) (basis c))) =
-      fun r : Real => hamiltonPAt (I := I) (S.base.metric r) x
+      fun r : Real => hamiltonPAt (I := I) (S.metric r) x
         (vec3 (I := I) (basis a) (basis b) (basis c)) by
           funext r
           rw [hamiltonPField_apply]]
@@ -10824,7 +10788,7 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
     rw [metricTrace0S2TensorInBasis_apply]
   calc
     deriv (fun r : Real => hamiltonPField (I := I)
-        (S.base.metric r) x
+        (S.metric r) x
         (vec3 (I := I) (basis a) (basis b) (basis c))) (t : Real) -
         metricTrace0S2TensorInBasis (I := I) basis
           (identityInvMetric (Idx := Fin n))
@@ -11850,69 +11814,67 @@ private theorem hamiltonPEvolutionReactionField_nabla_eq
 
 private theorem metricNabla2Rm04Field_eq_nablaKRm04Field_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    metricNabla2Rm04Field (I := I) (S.base.metric t) =
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    metricNabla2Rm04Field (I := I) (S.metric t) =
       nablaKRm04Field (I := I) S t 2 := by
   apply totalNabla0SRealizes_unique
   · simpa [metricNabla2Rm04Field, metricNablaRm04Field,
       SolutionFamily.connection, metricCov] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 5
-        (metricCov (I := I) (M := M) (S.base.metric t))
-        (metricNablaRm04Field (I := I) (S.base.metric t))
+        (metricCov (I := I) (M := M) (S.metric t))
+        (metricNablaRm04Field (I := I) (S.metric t))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          5 (metricCov (I := I) (M := M) (S.base.metric t))
-          (metricCov_smooth (I := I) (M := M) (S.base.metric t))
-          (metricNablaRm04Field (I := I) (S.base.metric t))))
+          5 (metricCov (I := I) (M := M) (S.metric t))
+          (metricCov_smooth (I := I) (M := M) (S.metric t))
+          (metricNablaRm04Field (I := I) (S.metric t))))
   · simpa [nablaKRm04Field, nabla2Rm04Field, nablaRm04Field,
-      SolutionOn.family, SolutionFamily.connection, SolutionFamily.rm04,
+      SolutionFamily.family, SolutionFamily.connection, SolutionFamily.rm04,
       metricCov] using (nablaKRm04Field_realizes (I := I) S t 1)
 
 private theorem hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal_of_solution
     [CompleteSpace E] [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonCurvatureRicciRoughLaplacianField
-        (I := I) (S.base.metric t) x
+        (I := I) (S.metric t) x
         (vec2 (I := I) (basis a) (basis b)) =
       ∑ c : Fin n, ∑ d : Fin n,
         (hamiltonRmRoughLaplacianField (I := I) S t x
               (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) *
-            metricRicci (I := I) (M := M) (S.base.metric t) x
+            metricRicci (I := I) (M := M) (S.metric t) x
               (vec2 (I := I) (basis c) (basis d)) +
-          S.base.rm04 t x
+          S.rm04 t x
               (vec4 (I := I) (basis a) (basis c) (basis d) (basis b)) *
-            metricTraceFirstTwoField (I := I) (M := M) (S.base.metric t)
-              (metricNabla2Ric (I := I) (M := M) (S.base.metric t)) x
+            metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
+              (metricNabla2Ric (I := I) (M := M) (S.metric t)) x
                 (vec2 (I := I) (basis c) (basis d)) +
           2 * ∑ e : Fin n,
             nablaRm04Field (I := I) S t x
                 (vec5 (I := I) (basis e)
                   (basis a) (basis c) (basis d) (basis b)) *
-              metricNablaRic (I := I) (M := M) (S.base.metric t) x
+              metricNablaRic (I := I) (M := M) (S.metric t) x
                 (vec3 (I := I) (basis e) (basis c) (basis d))) := by
   have hRicLap (c d : Fin n) :
-      metricTraceFirstTwoField (I := I) (M := M) (S.base.metric t)
-          (metricNabla2Ric (I := I) (M := M) (S.base.metric t)) x
+      metricTraceFirstTwoField (I := I) (M := M) (S.metric t)
+          (metricNabla2Ric (I := I) (M := M) (S.metric t)) x
             (vec2 (I := I) (basis c) (basis d)) =
         ∑ e : Fin n,
-          metricNabla2Ric (I := I) (M := M) (S.base.metric t) x
+          metricNabla2Ric (I := I) (M := M) (S.metric t) x
             (vec4 (I := I) (basis e) (basis e) (basis c) (basis d)) := by
     rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
-      (I := I) (S.base.metric t) basis horth]
+      (I := I) (S.metric t) basis horth]
     refine Finset.sum_congr rfl fun e _ => ?_
     congr 1
     funext q
     fin_cases q <;> rfl
   rw [hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal
-      (I := I) (S.base.metric t) basis horth a b,
+      (I := I) (S.metric t) basis horth a b,
     metricNabla2Rm04Field_eq_nablaKRm04Field_of_solution (I := I) S t]
   simp_rw [← hamiltonRmRoughLaplacianField_apply_orthonormal
     (I := I) S t basis horth, ← hRicLap]
@@ -11923,26 +11885,26 @@ private theorem hamiltonCurvatureRicciAt_hasDerivWithinAt_oneTimeUhlenbeck
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     let R := hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis
     let Ric := hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonCurvatureRicciAt (I := I) (S.base.metric s) x
+        hamiltonCurvatureRicciAt (I := I) (S.metric s) x
           (vec2 (I := I)
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis a))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis a))
             (oneTimeUhlenbeckVector
-              (I := I) (S.base.metric (t : Real)) (t : Real) s (basis b))))
+              (I := I) (S.metric (t : Real)) (t : Real) s (basis b))))
       (hamiltonCurvatureRicciRoughLaplacianField
-            (I := I) (S.base.metric (t : Real)) x
+            (I := I) (S.metric (t : Real)) x
               (vec2 (I := I) (basis a) (basis b)) +
         hamiltonCurvatureRicciHeatComponent R Ric
           (hamiltonNablaRmComponentOfSolution
@@ -11970,50 +11932,50 @@ private theorem hamiltonMAt_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
-    let R := fun i j k l => S.base.rm04 clock.time x
+    let R := fun i j k l => S.rm04 clock.time x
       (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
     let Ric := fun i j => metricRicci (I := I) (M := M)
-      (S.base.metric clock.time) x (vec2 (I := I) (basis i) (basis j))
+      (S.metric clock.time) x (vec2 (I := I) (basis i) (basis j))
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonDivPAt (I := I) (S.base.metric s) x
+        hamiltonDivPAt (I := I) (S.metric s) x
             (vec2 (I := I)
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                (I := I) (S.metric clock.time) clock.time s (basis a))
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis b))) +
-          hamiltonCurvatureRicciAt (I := I) (S.base.metric s) x
+                (I := I) (S.metric clock.time) clock.time s (basis b))) +
+          hamiltonCurvatureRicciAt (I := I) (S.metric s) x
             (vec2 (I := I)
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                (I := I) (S.metric clock.time) clock.time s (basis a))
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis b))) +
+                (I := I) (S.metric clock.time) clock.time s (basis b))) +
           (1 / (2 * (s - clock.origin))) *
-            metricRicci (I := I) (M := M) (S.base.metric s) x
+            metricRicci (I := I) (M := M) (S.metric s) x
               (vec2 (I := I)
                 (oneTimeUhlenbeckVector
-                  (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                  (I := I) (S.metric clock.time) clock.time s (basis a))
                 (oneTimeUhlenbeckVector
-                  (I := I) (S.base.metric clock.time) clock.time s (basis b))))
+                  (I := I) (S.metric clock.time) clock.time s (basis b))))
       (hamiltonDivPRoughLaplacianField
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec2 (I := I) (basis a) (basis b)) +
           hamiltonCurvatureRicciRoughLaplacianField
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec2 (I := I) (basis a) (basis b)) +
           (1 / (2 * clock.elapsed)) *
             metricTraceFirstTwoField (I := I) (M := M)
-              (S.base.metric clock.time)
+              (S.metric clock.time)
               (metricNabla2Ric (I := I) (M := M)
-                (S.base.metric clock.time)) x
+                (S.metric clock.time)) x
                 (vec2 (I := I) (basis a) (basis b)) +
         hamiltonMHeatComponent clock R Ric
           (hamiltonNablaRmComponentOfSolution
@@ -12051,11 +12013,11 @@ private theorem hamiltonNablaP_nablaHeat_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (q a b c : Fin n) :
     uhlenbeckNablaHeatPComponent
@@ -12073,7 +12035,7 @@ private theorem hamiltonNablaP_nablaHeat_components_of_solution
         (hamiltonNablaRicciComponentOfSolution (I := I) S (t : Real) x basis)
         (hamiltonNabla2RmComponentOfSolution (I := I) S (t : Real) x basis)
         (hamiltonNablaPComponentOfSolution (I := I) S (t : Real) x basis) q a b c := by
-  let g := S.base.metric (t : Real)
+  let g := S.metric (t : Real)
   calc
     _ = totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           3 (metricCov (I := I) (M := M) g) (hamiltonPHeatField (I := I) g) x
@@ -12124,11 +12086,11 @@ private theorem hamiltonDivP_evolution_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonDivPHeatComponent
@@ -12143,7 +12105,7 @@ private theorem hamiltonDivP_evolution_components_of_solution
         (hamiltonNablaRmComponentOfSolution (I := I) S (t : Real) x basis)
         (hamiltonNablaRicciComponentOfSolution (I := I) S (t : Real) x basis)
         (hamiltonNablaPComponentOfSolution (I := I) S (t : Real) x basis)
-        (fun i j => hamiltonDivPAt (I := I) (S.base.metric (t : Real)) x
+        (fun i j => hamiltonDivPAt (I := I) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j))) a b := by
   have hcore := hamilton_bianchi_trace_components_of_solution
     (I := I) S (t : Real) x basis horth
@@ -12154,7 +12116,7 @@ private theorem hamiltonDivP_evolution_components_of_solution
     (hamiltonNablaRicciComponentOfSolution (I := I) S (t : Real) x basis)
     (hamiltonNabla2RmComponentOfSolution (I := I) S (t : Real) x basis)
     (hamiltonNablaPComponentOfSolution (I := I) S (t : Real) x basis)
-    (fun i j => hamiltonDivPAt (I := I) (S.base.metric (t : Real)) x
+    (fun i j => hamiltonDivPAt (I := I) (S.metric (t : Real)) x
       (vec2 (I := I) (basis i) (basis j)))
     (hamiltonNablaPTimeComponentOfSolution (I := I) S (t : Real) x basis)
     (hamiltonNabla3PComponentOfSolution (I := I) S (t : Real) x basis)
@@ -12188,46 +12150,46 @@ theorem hamiltonDivP_evolution_of_ricci_flow
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonDivPHeatComponent
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l => hamiltonNablaPField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l => hamiltonNablaPTimeDerivativeField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l m r => hamiltonNabla3PField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (Fin.cons (basis i)
             (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis r))))
         a b =
       hamiltonDivPEvolutionComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l => hamiltonNablaPField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
-        (fun i j => hamiltonDivPAt (I := I) (S.base.metric (t : Real)) x
+        (fun i j => hamiltonDivPAt (I := I) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j))) a b := by
   change hamiltonDivPHeatComponent
       (hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis)
@@ -12241,7 +12203,7 @@ theorem hamiltonDivP_evolution_of_ricci_flow
       (hamiltonNablaRmComponentOfSolution (I := I) S (t : Real) x basis)
       (hamiltonNablaRicciComponentOfSolution (I := I) S (t : Real) x basis)
       (hamiltonNablaPComponentOfSolution (I := I) S (t : Real) x basis)
-      (fun i j => hamiltonDivPAt (I := I) (S.base.metric (t : Real)) x
+      (fun i j => hamiltonDivPAt (I := I) (S.metric (t : Real)) x
         (vec2 (I := I) (basis i) (basis j))) a b
   exact hamiltonDivP_evolution_components_of_solution
     (I := I) S t x basis horth a b
@@ -12250,31 +12212,31 @@ theorem hamiltonCurvatureRicci_evolution_of_ricci_flow
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (a b : Fin n) :
     hamiltonCurvatureRicciHeatComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b =
       hamiltonCurvatureRicciEvolutionComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b := by
   exact hamiltonCurvatureRicci_evolution
     (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis)
@@ -12284,73 +12246,72 @@ theorem hamiltonCurvatureRicci_evolution_of_ricci_flow
 
 theorem hamiltonShiftedRicci_evolution_of_ricci_flow
     [T2Space M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (a b : Fin n) :
     hamiltonShiftedRicciHeatComponent clock
-        (fun i j k l => S.base.rm04 clock.time x
+        (fun i j k l => S.rm04 clock.time x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j))) a b =
       hamiltonShiftedRicciEvolutionComponent clock
-        (fun i j k l => S.base.rm04 clock.time x
+        (fun i j k l => S.rm04 clock.time x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j)))
-        (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+        (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j))) a b := by
   exact hamiltonShiftedRicci_evolution clock
     (hamiltonRmComponentOfSolution (I := I) S clock.time x basis)
     (hamiltonRicciComponentOfSolution (I := I) S clock.time x basis)
-    (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+    (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
       (vec2 (I := I) (basis i) (basis j))) a b
 
 theorem hamiltonP_evolution_covariantDerivative_of_ricci_flow
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
+      (S.metric (t : Real)).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (q a b c : Fin n) :
     uhlenbeckNablaHeatPComponent
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
-        (fun i j k l => hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+        (fun i j k l => hamiltonNablaPField (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l => hamiltonNablaPTimeDerivativeField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l m r => hamiltonNabla3PField
-          (I := I) (S.base.metric (t : Real)) x
+          (I := I) (S.metric (t : Real)) x
           (Fin.cons (basis i)
             (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis r))))
         q a b c =
       hamiltonNablaPEvolutionReactionComponent
-        (fun i j k l => S.base.rm04 (t : Real) x
+        (fun i j k l => S.rm04 (t : Real) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
-        (fun i j => metricRicci (I := I) (M := M) (S.base.metric (t : Real)) x
+        (fun i j => metricRicci (I := I) (M := M) (S.metric (t : Real)) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S (t : Real) x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric (t : Real)) x
+          (S.metric (t : Real)) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l m r => nablaKRm04Field (I := I) S (t : Real) 2 x
           (Fin.cons (basis i)
             (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis r))))
-        (fun i j k l => hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x
+        (fun i j k l => hamiltonNablaPField (I := I) (S.metric (t : Real)) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) q a b c := by
   change uhlenbeckNablaHeatPComponent
       (hamiltonRicciComponentOfSolution (I := I) S (t : Real) x basis)
@@ -12372,11 +12333,11 @@ private theorem hamiltonM_evolution_components_of_solution
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonMHeatComponent clock
@@ -12392,7 +12353,7 @@ private theorem hamiltonM_evolution_components_of_solution
         (hamiltonRicciComponentOfSolution (I := I) S clock.time x basis)
         (hamiltonNablaRicciComponentOfSolution (I := I) S clock.time x basis)
         (hamiltonNablaPComponentOfSolution (I := I) S clock.time x basis)
-        (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+        (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j))) a b := by
   have hcore := hamilton_bianchi_trace_components_of_solution
     (I := I) S clock.time x basis horth
@@ -12403,7 +12364,7 @@ private theorem hamiltonM_evolution_components_of_solution
     (hamiltonNablaRicciComponentOfSolution (I := I) S clock.time x basis)
     (hamiltonNabla2RmComponentOfSolution (I := I) S clock.time x basis)
     (hamiltonNablaPComponentOfSolution (I := I) S clock.time x basis)
-    (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+    (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
       (vec2 (I := I) (basis i) (basis j)))
     (hamiltonNablaPTimeComponentOfSolution (I := I) S clock.time x basis)
     (hamiltonNabla3PComponentOfSolution (I := I) S clock.time x basis)
@@ -12438,48 +12399,48 @@ theorem hamiltonM_evolution_of_ricci_flow
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
     hamiltonMHeatComponent clock
-        (fun i j k l => S.base.rm04 clock.time x
+        (fun i j k l => S.rm04 clock.time x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k l m => nablaRm04Field (I := I) S clock.time x
           (vec5 (I := I) (basis i) (basis j) (basis k) (basis l) (basis m)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l => hamiltonNablaPField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l => hamiltonNablaPTimeDerivativeField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j k l m r => hamiltonNabla3PField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
           (Fin.cons (basis i)
             (vec5 (I := I) (basis j) (basis k) (basis l) (basis m) (basis r))))
         a b =
       hamiltonMEvolutionReactionComponent clock
-        (fun i j k l => S.base.rm04 clock.time x
+        (fun i j k l => S.rm04 clock.time x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec3 (I := I) (basis i) (basis j) (basis k)))
         (fun i j k l => hamiltonNablaPField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
-        (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+        (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j))) a b := by
   change hamiltonMHeatComponent clock
       (hamiltonRmComponentOfSolution (I := I) S clock.time x basis)
@@ -12494,7 +12455,7 @@ theorem hamiltonM_evolution_of_ricci_flow
       (hamiltonRicciComponentOfSolution (I := I) S clock.time x basis)
       (hamiltonNablaRicciComponentOfSolution (I := I) S clock.time x basis)
       (hamiltonNablaPComponentOfSolution (I := I) S clock.time x basis)
-      (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+      (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (I := I) (basis i) (basis j))) a b
   exact hamiltonM_evolution_components_of_solution
     (I := I) S clock ht x basis horth a b
@@ -12503,60 +12464,60 @@ theorem hamiltonMAt_hasDerivWithinAt_of_ricci_flow
     [I.Boundaryless] [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular)
     (x : M) (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Fin n) :
-    let R := fun i j k l => S.base.rm04 clock.time x
+    let R := fun i j k l => S.rm04 clock.time x
       (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))
     let Ric := fun i j => metricRicci (I := I) (M := M)
-      (S.base.metric clock.time) x (vec2 (I := I) (basis i) (basis j))
+      (S.metric clock.time) x (vec2 (I := I) (basis i) (basis j))
     HasDerivWithinAt
       (fun s : Real =>
-        hamiltonDivPAt (I := I) (S.base.metric s) x
+        hamiltonDivPAt (I := I) (S.metric s) x
             (vec2 (I := I)
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                (I := I) (S.metric clock.time) clock.time s (basis a))
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis b))) +
-          hamiltonCurvatureRicciAt (I := I) (S.base.metric s) x
+                (I := I) (S.metric clock.time) clock.time s (basis b))) +
+          hamiltonCurvatureRicciAt (I := I) (S.metric s) x
             (vec2 (I := I)
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                (I := I) (S.metric clock.time) clock.time s (basis a))
               (oneTimeUhlenbeckVector
-                (I := I) (S.base.metric clock.time) clock.time s (basis b))) +
+                (I := I) (S.metric clock.time) clock.time s (basis b))) +
           (1 / (2 * (s - clock.origin))) *
-            metricRicci (I := I) (M := M) (S.base.metric s) x
+            metricRicci (I := I) (M := M) (S.metric s) x
               (vec2 (I := I)
                 (oneTimeUhlenbeckVector
-                  (I := I) (S.base.metric clock.time) clock.time s (basis a))
+                  (I := I) (S.metric clock.time) clock.time s (basis a))
                 (oneTimeUhlenbeckVector
-                  (I := I) (S.base.metric clock.time) clock.time s (basis b))))
+                  (I := I) (S.metric clock.time) clock.time s (basis b))))
       (hamiltonDivPRoughLaplacianField
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec2 (I := I) (basis a) (basis b)) +
           hamiltonCurvatureRicciRoughLaplacianField
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec2 (I := I) (basis a) (basis b)) +
           (1 / (2 * clock.elapsed)) *
             metricTraceFirstTwoField (I := I) (M := M)
-              (S.base.metric clock.time)
+              (S.metric clock.time)
               (metricNabla2Ric (I := I) (M := M)
-                (S.base.metric clock.time)) x
+                (S.metric clock.time)) x
                 (vec2 (I := I) (basis a) (basis b)) +
         hamiltonMEvolutionReactionComponent clock R Ric
           (fun i j k => metricNablaRic (I := I) (M := M)
-            (S.base.metric clock.time) x
+            (S.metric clock.time) x
               (vec3 (I := I) (basis i) (basis j) (basis k)))
           (fun i j k l => hamiltonNablaPField
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j => hamiltonDivPAt
-            (I := I) (S.base.metric clock.time) x
+            (I := I) (S.metric clock.time) x
               (vec2 (I := I) (basis i) (basis j))) a b)
       D.carrier clock.time := by
   dsimp only
@@ -12578,7 +12539,7 @@ theorem hamiltonMAt_hasDerivWithinAt_of_ricci_flow
       (hamiltonRicciComponentOfSolution (I := I) S clock.time x basis)
       (hamiltonNablaRicciComponentOfSolution (I := I) S clock.time x basis)
       (hamiltonNablaPComponentOfSolution (I := I) S clock.time x basis)
-      (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+      (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (I := I) (basis i) (basis j))) a b at hEvolution
   unfold hamiltonRmComponentOfSolution hamiltonRicciComponentOfSolution
     hamiltonNablaRicciComponentOfSolution hamiltonNablaPComponentOfSolution
@@ -12587,16 +12548,16 @@ theorem hamiltonMAt_hasDerivWithinAt_of_ricci_flow
   refine h.congr_deriv ?_
   exact congrArg (fun z : Real =>
     hamiltonDivPRoughLaplacianField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
             (vec2 (I := I) (basis a) (basis b)) +
         hamiltonCurvatureRicciRoughLaplacianField
-          (I := I) (S.base.metric clock.time) x
+          (I := I) (S.metric clock.time) x
             (vec2 (I := I) (basis a) (basis b)) +
         (1 / (2 * clock.elapsed)) *
           metricTraceFirstTwoField (I := I) (M := M)
-            (S.base.metric clock.time)
+            (S.metric clock.time)
             (metricNabla2Ric (I := I) (M := M)
-              (S.base.metric clock.time)) x
+              (S.metric clock.time)) x
               (vec2 (I := I) (basis a) (basis b)) + z) hEvolution
 
 theorem hamiltonMOriginField_rough_laplacian_component
@@ -12796,40 +12757,40 @@ theorem hamiltonMComponent_eq_hamiltonMAt_orthonormal
     [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : forall i j,
-      (S.family.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (a b : Idx) :
     hamiltonMComponent clock
       (fun i j k l => metricRm04 (I := I) (M := M)
-        (S.family.metric clock.time) x
+        (S.metric clock.time) x
         (vec4 (basis i) (basis j) (basis k) (basis l)))
       (fun i j => metricRicci (I := I) (M := M)
-        (S.family.metric clock.time) x (vec2 (basis i) (basis j)))
-      (fun i j => hamiltonDivPAt (I := I) (S.family.metric clock.time) x
+        (S.metric clock.time) x (vec2 (basis i) (basis j)))
+      (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (basis i) (basis j))) a b =
-      hamiltonMAt (I := I) clock (S.family.metric clock.time) x
+      hamiltonMAt (I := I) clock (S.metric clock.time) x
         (vec2 (basis a) (basis b)) := by
   have hinv := metricInverseInBasis_of_orthonormal
-    (I := I) (S.family.metric clock.time) basis horth
+    (I := I) (S.metric clock.time) basis horth
   rw [hamiltonMAt_apply (I := I) S hS clock ht x
       (basis a) (basis b)]
   unfold hamiltonMComponent hamiltonCurvatureRicciComponent
   dsimp
   have hcurv :
       (∑ c : Idx, ∑ d : Idx,
-          metricRm04 (I := I) (M := M) (S.family.metric clock.time) x
+          metricRm04 (I := I) (M := M) (S.metric clock.time) x
               (vec4 (basis a) (basis c) (basis d) (basis b)) *
-            metricRicci (I := I) (M := M) (S.family.metric clock.time) x
+            metricRicci (I := I) (M := M) (S.metric clock.time) x
               (vec2 (basis c) (basis d))) =
-        hamiltonCurvatureRicciAt (I := I) (S.family.metric clock.time) x
+        hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x
           (vec2 (basis a) (basis b)) := by
     rw [hamiltonCurvatureRicciAt_apply (I := I)
-      (S.family.metric clock.time) basis
+      (S.metric clock.time) basis
       (fun i j => if i = j then (1 : Real) else 0) hinv]
     simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
       Finset.mem_univ, ite_true]
@@ -12840,11 +12801,11 @@ theorem hamiltonBlock_coefficients_bound_of_curvature_derivative_bound
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (K S0 : Real) (hS0 : 0 <= S0)
     (helapsed : clock.elapsed <= S0)
@@ -12856,26 +12817,26 @@ theorem hamiltonBlock_coefficients_bound_of_curvature_derivative_bound
       S0 * (N ^ 2 * A + N ^ 3 * A ^ 2) + N * A / 2
     0 <= B ∧
       (forall a b c d,
-        |S.base.rm04 clock.time x
+        |S.rm04 clock.time x
           (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))| <= B) ∧
       (forall a b c,
         |hamiltonPComponent
           (fun i j k => metricNablaRic (I := I) (M := M)
-            (S.base.metric clock.time) x
+            (S.metric clock.time) x
             (vec3 (I := I) (basis i) (basis j) (basis k))) a b c| <= B) ∧
       (forall a b,
         |hamiltonMComponent clock
-          (fun i j k l => S.base.rm04 clock.time x
+          (fun i j k l => S.rm04 clock.time x
             (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
           (fun i j => metricRicci (I := I) (M := M)
-            (S.base.metric clock.time) x
+            (S.metric clock.time) x
             (vec2 (I := I) (basis i) (basis j)))
           (fun i j => hamiltonDivPAt (I := I)
-            (S.base.metric clock.time) x
+            (S.metric clock.time) x
             (vec2 (I := I) (basis i) (basis j))) a b| <=
           B / clock.elapsed) ∧
       (forall a b,
-        |metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+        |metricRicci (I := I) (M := M) (S.metric clock.time) x
           (vec2 (I := I) (basis a) (basis b))| <= B) := by
   let A := Real.sqrt K
   let N : Real := n
@@ -12883,41 +12844,41 @@ theorem hamiltonBlock_coefficients_bound_of_curvature_derivative_bound
     S0 * (N ^ 2 * A + N ^ 3 * A ^ 2) + N * A / 2
   change 0 <= B ∧
     (forall a b c d,
-      |S.base.rm04 clock.time x
+      |S.rm04 clock.time x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))| <= B) ∧
     (forall a b c,
       |hamiltonPComponent
         (fun i j k => metricNablaRic (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b c| <= B) ∧
     (forall a b,
       |hamiltonMComponent clock
-        (fun i j k l => S.base.rm04 clock.time x
+        (fun i j k l => S.rm04 clock.time x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)))
         (fun i j => metricRicci (I := I) (M := M)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j)))
         (fun i j => hamiltonDivPAt (I := I)
-          (S.base.metric clock.time) x
+          (S.metric clock.time) x
           (vec2 (I := I) (basis i) (basis j))) a b| <=
         B / clock.elapsed) ∧
     (forall a b,
-      |metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      |metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 (I := I) (basis a) (basis b))| <= B)
   have hA : 0 <= A := by
     dsimp [A]
     exact Real.sqrt_nonneg K
   have hComponent : forall (k : Nat), k <= 2 ->
       forall v : Fin (4 + k) -> TangentSpace I x,
-        (forall q, (S.base.metric clock.time).inner x (v q) (v q) = 1) ->
+        (forall q, (S.metric clock.time).inner x (v q) (v q) = 1) ->
         |nablaKRm04Field (I := I) S clock.time k x v| <= A := by
     intro k hk v hv
     have hcomp := DifferentialGeometry.Tensor0SBundle.abs_apply_le_sqrt_normSq0S
-      (I := I) (S.base.metric clock.time) x (4 + k) basis horth
+      (I := I) (S.metric clock.time) x (4 + k) basis horth
       (nablaKRm04Field (I := I) S clock.time k x) v
     have hprod :
         (∏ q : Fin (4 + k),
-          Real.sqrt ((S.base.metric clock.time).inner x (v q) (v q))) = 1 := by
+          Real.sqrt ((S.metric clock.time).inner x (v q) (v q))) = 1 := by
       apply Finset.prod_eq_one
       intro q _
       rw [hv q]
@@ -13002,12 +12963,12 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
     [CompleteSpace E] [T2Space M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : forall i j,
-      (S.base.metric clock.time).inner x (basis i) (basis j) =
+      (S.metric clock.time).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (K S0 B C phi Lphi psi psi' : Real)
     (hS0 : 0 <= S0) (helapsed : clock.elapsed <= S0)
@@ -13031,22 +12992,22 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
     (hU : forall a b, U a b = -U b a)
     (hphi : 0 <= phi) (hpsi : 0 <= psi) (hpsi1 : psi <= 1) :
     let R : Fin n -> Fin n -> Fin n -> Fin n -> Real :=
-      fun a b c d => S.base.rm04 clock.time x
+      fun a b c d => S.rm04 clock.time x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))
     let Ric : Fin n -> Fin n -> Real := fun a b =>
-      metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 (I := I) (basis a) (basis b))
     let nablaR : Fin n -> Fin n -> Fin n -> Fin n -> Fin n -> Real :=
       fun e a b c d => nablaRm04Field (I := I) S clock.time x
         (vec5 (I := I) (basis e) (basis a) (basis b) (basis c) (basis d))
     let nablaRic : Fin n -> Fin n -> Fin n -> Real := fun a b c =>
-      metricNablaRic (I := I) (M := M) (S.base.metric clock.time) x
+      metricNablaRic (I := I) (M := M) (S.metric clock.time) x
         (vec3 (I := I) (basis a) (basis b) (basis c))
     let nablaP : Fin n -> Fin n -> Fin n -> Fin n -> Real :=
       fun e a b c =>
-        metricNabla2Ric (I := I) (M := M) (S.base.metric clock.time) x
+        metricNabla2Ric (I := I) (M := M) (S.metric clock.time) x
             (vec4 (I := I) (basis e) (basis a) (basis b) (basis c)) -
-          metricNabla2Ric (I := I) (M := M) (S.base.metric clock.time) x
+          metricNabla2Ric (I := I) (M := M) (S.metric clock.time) x
             (vec4 (I := I) (basis e) (basis b) (basis a) (basis c))
     hamiltonBlockHeatProduct
         (hamiltonPerturbedCurvatureBlock
@@ -13092,9 +13053,9 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
     hamiltonNablaRicciComponentOfSolution (I := I) S clock.time x basis
   let nablaP : Fin n -> Fin n -> Fin n -> Fin n -> Real :=
     fun e a b c =>
-      metricNabla2Ric (I := I) (M := M) (S.base.metric clock.time) x
+      metricNabla2Ric (I := I) (M := M) (S.metric clock.time) x
           (vec4 (I := I) (basis e) (basis a) (basis b) (basis c)) -
-        metricNabla2Ric (I := I) (M := M) (S.base.metric clock.time) x
+        metricNabla2Ric (I := I) (M := M) (S.metric clock.time) x
           (vec4 (I := I) (basis e) (basis b) (basis a) (basis c))
   change hamiltonBlockHeatProduct
       (hamiltonPerturbedCurvatureBlock (fun a b c d => R a b d c) psi)
@@ -13119,7 +13080,7 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
   dsimp only at hcoeff
   rw [← hB] at hcoeff
   have hdiv : forall a b, (∑ e, nablaP e e a b) =
-      hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+      hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (I := I) (basis a) (basis b)) := by
     intro a b
     simpa only [nablaP, hamiltonDivPComponentOfSolution,
@@ -13127,17 +13088,17 @@ theorem hamiltonPerturbedBlock_reaction_ge_of_curvature_derivative_bound
       hamiltonDivPComponentOfSolution_eq_hamiltonDivPAt_orthonormal
         (I := I) S clock.time x basis horth a b
   have hRmetric : R = fun a b c d =>
-      metricRm04 (I := I) (M := M) (S.family.metric clock.time) x
+      metricRm04 (I := I) (M := M) (S.metric clock.time) x
         (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)) := by
     rfl
   have hRicmetric : Ric = fun a b =>
-      metricRicci (I := I) (M := M) (S.family.metric clock.time) x
+      metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 (I := I) (basis a) (basis b)) := by
     rfl
   have hDivmetric :
-      (fun i j => hamiltonDivPAt (I := I) (S.base.metric clock.time) x
+      (fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (I := I) (basis i) (basis j))) =
-      fun i j => hamiltonDivPAt (I := I) (S.family.metric clock.time) x
+      fun i j => hamiltonDivPAt (I := I) (S.metric clock.time) x
         (vec2 (I := I) (basis i) (basis j)) := by
     rfl
   have hM : forall a b,

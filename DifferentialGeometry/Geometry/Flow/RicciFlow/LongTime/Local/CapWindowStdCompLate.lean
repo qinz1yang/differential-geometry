@@ -53,7 +53,7 @@ theorem exists_standard_comparison_of_cap_window_trace_late
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ (t : ℝ) (hkt : H.time k < t), t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
@@ -66,9 +66,9 @@ theorem exists_standard_comparison_of_cap_window_trace_late
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     ∃ (G : (H.stage k).IncomingSlab (H.time k) t) (L : G.TerminalLimitMetric),
-      (∀ v, G.flow.base.metric v = Gk.flow.base.metric v) ∧
+      (∀ v, G.flow.metric v = Gk.flow.metric v) ∧
       G.terminalRegularRegion = univ ∧
-      L.metric = (Gk.flow.base.metric t).restrictOpen G.terminalRegularOpen ∧
+      L.metric = (Gk.flow.metric t).restrictOpen G.terminalRegularOpen ∧
     ∃ (x₀ : (H.toHistory.event j).incoming.terminalRegularOpen) (δ : ℝ) (kd : ℕ)
       (d : normalizedDatum (H.toHistory.event j).terminal.metric x₀ δ kd)
       (w : StandardCap.CanonicalStaticInsertionWitness d p.fixed.collarLength p.fixed.collar_pos
@@ -93,41 +93,40 @@ theorem exists_standard_comparison_of_cap_window_trace_late
       ∃ (hΞ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ξ)
         (gflow : ℝ → SmoothRiemannianMetric ThreeModel
           (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G))
-        (S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed 0
-            (((records j hj).static b).neck.scale * (t - H.time j.succ))
-            (mul_nonneg ((records j hj).static b).neck.scale_pos.le
-              (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans hkt.le))))),
+        (S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D)),
         (∀ (i : Fin H.eventCount) (hf : j.succ ≤ i.castSucc) (hi : i.succ ≤ k),
           ∀ τ ∈ Icc (H.time i.castSucc) (H.time i.succ),
             gflow τ = (H.toHistory.backwardSurvivorSlabMetric j.succ k hl i hf hi τ).restrictOpen
               (H.toHistory.backwardSurvivorIncomingDomain j.succ k hl G)) ∧
         (∀ τ ∈ Icc (H.time k) t,
           gflow τ = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L τ) ∧
-        IsSolutionOn S ∧ S.base.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
-        (∀ τ, S.base.metric τ =
+        IsSolutionOn S (RealTimeInterval.closed 0
+            (((records j hj).static b).neck.scale * (t - H.time j.succ))
+            (mul_nonneg ((records j hj).static b).neck.scale_pos.le
+              (sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans hkt.le)))) ∧ S.metric 0 = (w.restrictWindow hD hDD).windowMetric ∧
+        (∀ τ, S.metric τ =
           localPullMetric (scaleMetric ((records j hj).static b).neck.scale
             ((records j hj).static b).neck.scale_pos
             (gflow (H.time j.succ + τ / ((records j hj).static b).neck.scale))) Ξ hΞ) ∧
         (∀ (v : standardCapWindow D) (i l : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ) ∞
-            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.base.metric z.1) v z.2 i l)
+            (fun z : ℝ × standardCapWindow D => chartGramMatrix (S.metric z.1) v z.2 i l)
             (Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) v).baseSet)) ∧
         (∀ τ ∈ Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)),
           ∀ v : standardCapWindow D,
-            normSq0S (S.base.metric τ) v 4 (S.base.rm04 τ v) ≤ P ^ 2 ∧
+            normSq0S (S.metric τ) v 4 (S.rm04 τ v) ≤ P ^ 2 ∧
               |S.scalar τ v| ≤ Creset) ∧
         ∃ Q : StandardSolution,
           ENNReal.ofReal (((records j hj).static b).neck.scale * (t - H.time j.succ)) <
             Q.val.lifetime ∧
           ∀ τ ∈ Icc 0 (((records j hj).static b).neck.scale * (t - H.time j.succ)),
             (∀ i ≤ N, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.base.metric τ)
+              metricDerivNorm i (S.metric τ)
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < ε) ∧
             ∀ i ≤ 2, ∀ v : standardCapWindow D,
-              metricDerivNorm i (S.base.metric τ)
+              metricDerivNorm i (S.metric τ)
                 ((Q.val.metric τ).restrictOpen (standardCapWindow D))
                 (StandardCap.metric.restrictOpen (standardCapWindow D)) v < η := by
   obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
@@ -208,7 +207,7 @@ theorem exists_capWindow_embedding_standard_close_late (C : ℝ≥0) :
       (∀ i hi b, qcan ≤ Cbirth * ((records i hi).static b).neck.scale ∧
         1 ≤ a₀ * ((records i hi).static b).neck.scale) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ w : (H.stage k).Carrier,
@@ -226,7 +225,7 @@ theorem exists_capWindow_embedding_standard_close_late (C : ℝ≥0) :
         ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
           metricDerivNorm m
             (localPullMetric (scaleMetric ((records i hi).static b).neck.scale
-              ((records i hi).static b).neck.scale_pos (Gk.flow.base.metric t)) Ξ hΞ)
+              ((records i hi).static b).neck.scale_pos (Gk.flow.metric t)) Ξ hΞ)
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
             (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
   obtain ⟨Pb, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=

@@ -22,23 +22,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 variable [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 open scoped Classical in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_scalar_lt
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
     (heps : eps ≤ 1 / 8646) (i : ι) (hi : i ∈ alive) (q : Sphere 2)
     (hy : (neck i).map (q, level i) = y)
-    (witness : CanonicalWitness S epsc C1 C2 y t)
-    (cap : LocalCap S epsc y t witness.domain.carrier)
+    (witness : CanonicalWitness S D epsc C1 C2 y t)
+    (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
     (hanchor : ∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,

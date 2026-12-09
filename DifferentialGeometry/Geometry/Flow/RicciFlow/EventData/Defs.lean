@@ -33,22 +33,23 @@ namespace OrientedThreeStage
 
 structure IncomingSlab (P : OrientedThreeStage.{u}) (a s : ℝ) where
   lt : a < s
-  flow : SolutionOn (I := ThreeModel) (M := P.Carrier) (RealTimeInterval.closedOpen a s lt)
-  equation : DifferentialGeometry.RicciFlow.IsSolutionOn flow
-  smoothUpTo : P.MetricSmoothUpTo flow.base.metric (Ico a s)
+  flow : SolutionFamily (I := ThreeModel) (M := P.Carrier)
+  equation : DifferentialGeometry.RicciFlow.IsSolutionOn flow (RealTimeInterval.closedOpen a s lt)
+  smoothUpTo : P.MetricSmoothUpTo flow.metric (Ico a s)
 
 structure ClosedSlab (P : OrientedThreeStage.{u}) (a b : ℝ) where
   lt : a < b
-  flow : SolutionOn (I := ThreeModel) (M := P.Carrier) (RealTimeInterval.closed a b lt.le)
-  equation : DifferentialGeometry.RicciFlow.IsSolutionOn flow
-  smoothUpTo : P.MetricSmoothUpTo flow.base.metric (Icc a b)
+  flow : SolutionFamily (I := ThreeModel) (M := P.Carrier)
+  equation : DifferentialGeometry.RicciFlow.IsSolutionOn flow (RealTimeInterval.closed a b lt.le)
+  smoothUpTo : P.MetricSmoothUpTo flow.metric (Icc a b)
+
 
 namespace IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
 @[expose] def riemannNorm (t : ℝ) (x : P.Carrier) : ℝ :=
-  Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+  Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x))
 
 @[expose] def terminalRegularRegion : Set P.Carrier :=
   {x | ∃ U : Set P.Carrier, IsOpen U ∧ x ∈ U ∧
@@ -74,7 +75,7 @@ theorem terminalRegularRegion_isOpen : IsOpen G.terminalRegularRegion := by
   ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x ∈ K,
       DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) gbar gbar x < ε
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) gbar gbar x < ε
 
 structure TerminalLimitMetric where
   metric : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen
@@ -142,12 +143,12 @@ structure ObservedHistory where
   event : (i : Fin eventCount) →
     MetricCutCapEvent (stage i.castSucc) (stage i.succ) (time i.castSucc) (time i.succ)
   event_initial : ∀ i : Fin eventCount,
-    (event i).incoming.flow.base.metric (time i.castSucc) = initialMetric i.castSucc
+    (event i).incoming.flow.metric (time i.castSucc) = initialMetric i.castSucc
   event_output : ∀ i : Fin eventCount, (event i).outputMetric = initialMetric i.succ
   finalSlab : time (Fin.last eventCount) < horizon →
     (stage (Fin.last eventCount)).ClosedSlab (time (Fin.last eventCount)) horizon
   final_initial : ∀ h : time (Fin.last eventCount) < horizon,
-    (finalSlab h).flow.base.metric (time (Fin.last eventCount)) =
+    (finalSlab h).flow.metric (time (Fin.last eventCount)) =
       initialMetric (Fin.last eventCount)
 
 namespace MetricCutCapEvent

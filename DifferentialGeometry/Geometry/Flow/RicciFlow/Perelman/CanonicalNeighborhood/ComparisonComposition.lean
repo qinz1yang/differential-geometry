@@ -149,10 +149,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {x : M} {t : ℝ}
+def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {p : P} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {x : M} {t : ℝ}
     {alpha eps K : ℝ} {V : Set P} {times' : Set ℝ} {order' : ℕ}
-    (nk : StrongNeck Sm alpha p 0) (hQ : 0 < S.scalar t x)
+    (nk : StrongNeck Sm Dm alpha p 0) (hQ : 0 < S.scalar t x)
     (Fmap : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V times' order' eps)
@@ -169,7 +169,7 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology
         ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
           DifferentiableWithinAt ℝ (fun a => nk.comparison.jet b a y v)
             (Set.Icc (-1 : ℝ) 0) s) :
-    StrongNeck S (2 * alpha) x t where
+    StrongNeck S D (2 * alpha) x t where
   eps_pos := by have := nk.eps_pos; linarith
   eps_small := hsmall
   Q_pos := hQ

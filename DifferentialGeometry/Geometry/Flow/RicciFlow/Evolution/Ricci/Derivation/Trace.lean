@@ -38,8 +38,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 variable {u : Set M}
 
 def RicciTensorRealizesRm04TraceInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
@@ -48,8 +47,7 @@ def RicciTensorRealizesRm04TraceInFrameOn
       (I := I) (S.ricci t) (Rm04 t) (gInv t) frame
 
 def RicciTensorRealizesRm04FirstTraceInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
@@ -58,8 +56,7 @@ def RicciTensorRealizesRm04FirstTraceInFrameOn
       (I := I) (S.ricci t) (Rm04 t) (gInv t) frame
 
 def RicciTensorRealizesRm04FirstTraceInFrameOnRegular
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
@@ -70,8 +67,7 @@ def RicciTensorRealizesRm04FirstTraceInFrameOnRegular
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem ricciCompInFrame_eq_metricRm04_trace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -83,23 +79,20 @@ theorem ricciCompInFrame_eq_metricRm04_trace
         gInv t x k l *
           DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x k i j l := by
   unfold ricciCompInFrame
-  change (S.base.ricciAt t x)
-    (DifferentialGeometry.Geometry.Curvature.vec2 (frame i x) (frame j x)) = _
-  rw [← S.base.ricci_apply t x]
+  rw [← S.ricci_apply t x]
   exact DifferentialGeometry.Geometry.Curvature.ricciComp_eq_trace (I := I)
     (S.ricci t) (Rm04 t) (gInv t) frame (htrace t) x i j
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem metricInverseInBasis_of_local
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (t : Real) {x : M} (hx : x ∈ u) :
     Tensor0SBundle.MetricInverseInBasis
-      (I := I) (M := M) (S.family.metric t) x
+      (I := I) (M := M) (S.metric t) x
       (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) := by
   intro i j
   constructor
@@ -112,7 +105,7 @@ omit [SigmaCompactSpace M] in
 theorem ricciTensorRealizesRm04FirstTraceInFrameOnRegular_of_rm13Trace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -127,23 +120,23 @@ theorem ricciTensorRealizesRm04FirstTraceInFrameOnRegular_of_rm13Trace
     (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
-        (S.family.metric (t : Real)) x
+        (S.metric (t : Real)) x
         (Rm13 (t : Real) x) (Rm04 (t : Real) x))
     :
     RicciTensorRealizesRm04FirstTraceInFrameOnRegular
-      (I := I) S Rm04 gInv frame := by
+      (I := I) S D Rm04 gInv frame := by
   intro t x i j
   have hx : x ∈ u := hcover x
   have hinvAt :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric (t : Real)) x
+        (I := I) (M := M) (S.metric (t : Real)) x
         (hframe.toBasisAt hx)
         (fun a b : Idx => gInv (t : Real) x a b) :=
     metricInverseInBasis_of_local
       (I := I) S gInv frame hframe hinv (t : Real) hx
   have hAt :=
     DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
-      (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx)
+      (I := I) (S.metric (t : Real)) (hframe.toBasisAt hx)
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (S.ricci (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))
       (hRicTrace13 t) (hLower t x)
@@ -151,15 +144,13 @@ theorem ricciTensorRealizesRm04FirstTraceInFrameOnRegular_of_rm13Trace
     IsLocalFrameOn.toBasisAt_coe] using hAt i j
 
 def ConnectionLocallySmoothOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop :=
   forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (S.family.connection (t : Real)) (1 : WithTop ℕ∞)
+      (S.connection (t : Real)) (1 : WithTop ℕ∞)
 
 def RicciSymmetricInFrameOnRegular
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (frame : Idx -> (x : M) -> TangentSpace I x) : Prop :=
   forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x i j,
     ricciCompInFrame (I := I) S frame (t : Real) x i j =
@@ -169,7 +160,7 @@ omit [SigmaCompactSpace M] in
 theorem ricciSymm_regular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -195,12 +186,12 @@ theorem ricciSymm_regular
       forall X Y Z W : TangentSpace I x,
         Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y X Z W) =
           -Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 X Y Z W)) :
-    RicciSymmetricInFrameOnRegular (I := I) S frame := by
+    RicciSymmetricInFrameOnRegular (I := I) S D frame := by
   intro t x i j
   let basis := hframe.toBasisAt (hcover x)
   have hinvAt :
       Tensor0SBundle.MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric (t : Real)) x
+        (I := I) (M := M) (S.metric (t : Real)) x
         basis (fun a b : Idx => gInv (t : Real) x a b) :=
     metricInverseInBasis_of_local
       (I := I) S gInv frame hframe hinv (t : Real)
@@ -211,7 +202,7 @@ theorem ricciSymm_regular
       (S.ricci (t : Real) x) (Rm04 (t : Real) x)
       (hTrace t x) (hPair t x) (hOutput t x) (hInput t x)
       (Tensor0SBundle.MetricInverseInBasis.symmetric
-        (I := I) (M := M) (S.family.metric (t : Real)) x basis
+        (I := I) (M := M) (S.metric (t : Real)) x basis
         (fun a b : Idx => gInv (t : Real) x a b) hinvAt)
       i j
   simpa [basis, ricciCompInFrame, DifferentialGeometry.Geometry.Curvature.ricciComp,

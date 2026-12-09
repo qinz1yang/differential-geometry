@@ -39,10 +39,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (ha0 : 0 < a) (hab : a < b)
     {gamma : Real → M} {x : M} {Z : TangentSpace I x}
-    (hgeo : IsLRegularizedCurveOn S T gamma (uIcc (0 : Real) b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T gamma (uIcc (0 : Real) b) x Z)
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
       delta 0 = gamma 0 → delta b = gamma b →
@@ -57,7 +57,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
         (modelWithCornersSelf Real Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ K,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
@@ -79,14 +79,14 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
           (alpha (A0, s)) (((s - a) / (b - a)) • P i s) :
             TangentBundle I M)) Omega)
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (P i b) (P j b) = if i = j then 1 else 0) :
     let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let beta : Real → M := fun s ↦ alpha (A0, s)
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         branch (alpha (A0, b)) ≤
       2 * ∑ i : Fin (Module.finrank Real E),
         lRegularizedIndex S T beta (fun s ↦ ((s - a) / (b - a)) • P i s)
@@ -95,7 +95,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
   dsimp only
   let beta : Real → M := fun s ↦ alpha (A0, s)
   let y : M := beta b
-  let g : SmoothRiemannianMetric I M := S.base.metric (T - b ^ 2)
+  let g : SmoothRiemannianMetric I M := S.metric (T - b ^ 2)
   let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let branch : M → Real := fun q ↦
     lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse q, s)) a b
@@ -143,7 +143,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
         hKconn h0K hbK hstart halpha hreg hEuler hcenter hinj
         (P i b) (W i) hOmega hOmegaSegment (by
           simpa only [W, beta] using hW i) hWa hWb
-  rw [show S.base.metric (T - b ^ 2) = g from rfl,
+  rw [show S.metric (T - b ^ 2) = g from rfl,
     show alpha (A0, b) = y from rfl, hlap]
   calc
     (∑ i : Fin (Module.finrank Real E),
@@ -189,66 +189,66 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem redLength_lap_le
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
-    (htau : 0 < tau) (hZ : Z ∈ lInjDomain S T x tau)
+    (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     {Ω : Set Real} (hΩ : IsOpen Ω)
     (hΩsegment : Set.Icc (0 : Real) (Real.sqrt tau) ⊆ Ω)
     (hW : ∀ i, ContMDiffOn (modelWithCornersSelf Real Real) I.tangent
       (8 : Nat)
       (fun s : Real ↦ (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _))
-        (lRegularizedCurve S T x Z s) ((s / Real.sqrt tau) • P i s) :
+        (lRegularizedCurve S D T x Z s) ((s / Real.sqrt tau) • P i s) :
           TangentBundle I M)) Ω)
     (hP : ∀ i s, s ∈ Set.Icc (0 : Real) (Real.sqrt tau) →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc (0 : Real) (Real.sqrt tau) →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - tau)).inner (lExp S T x Z tau)
+      (S.metric (T - tau)).inner (lExp S D T x Z tau)
           (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) =
         if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / Real.sqrt tau) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 (Real.sqrt tau))
     (hRint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (2 * s ^ 2 / (Real.sqrt tau) ^ 2) *
-        S.ricciAt (T - s ^ 2) (lRegularizedCurve S T x Z s)
+        S.ricciAt (T - s ^ 2) (lRegularizedCurve S D T x Z s)
           (vec2 (P i s) (P i s)))
       MeasureTheory.volume 0 (Real.sqrt tau)) :
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
-        (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
+        (S.metric (T - tau))) (S.metric (T - tau))
+        (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) +
         (1 / Real.sqrt tau) *
           ∫ s in (0 : Real)..Real.sqrt tau,
             ((s / Real.sqrt tau) ^ 2 *
                 ∑ i : Fin (Module.finrank Real E),
-                  lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s) -
+                  lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s) -
               (2 * s ^ 2 / (Real.sqrt tau) ^ 2) *
-                S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s) := by
+                S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s) := by
   classical
   let b : Real := Real.sqrt tau
-  let alpha : Real → M := lRegularizedCurve S T x Z
-  let y : M := lExp S T x Z tau
-  let g : SmoothRiemannianMetric I M := S.base.metric (T - tau)
+  let alpha : Real → M := lRegularizedCurve S D T x Z
+  let y : M := lExp S D T x Z tau
+  let g : SmoothRiemannianMetric I M := S.metric (T - tau)
   rcases hZ with ⟨sigma, hsigma, hmin⟩
-  have hZinj : Z ∈ lInjDomain S T x tau := ⟨sigma, hsigma, hmin⟩
-  have hminTau : (Z, tau) ∈ lMinDomain S T x :=
+  have hZinj : Z ∈ lInjDomain S D T x tau := ⟨sigma, hsigma, hmin⟩
+  have hminTau : (Z, tau) ∈ lMinDomain S D T x :=
     lMinDomain_down S hS T x Z hmin htau hsigma.le
-  have hdom : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdom : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hb : 0 < b := by
     simpa only [b] using Real.sqrt_pos.2 htau
-  have hbdom : b ∈ lRegularizedDomain S T x Z := by
+  have hbdom : b ∈ lRegularizedDomain S D T x Z := by
     simpa only [b] using
       ((mem_lExpPosDom S T x Z tau).1 hdom).2.2
   have hgeo := lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb hbdom
@@ -264,14 +264,14 @@ theorem redLength_lap_le
   have hb_sq : b ^ 2 = tau := by
     simpa only [b] using Real.sq_sqrt htau.le
   have hONb : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
+      (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
         if i = j then 1 else 0 := by
     intro i j
     rw [hb_sq]
-    change (S.base.metric (T - tau)).inner (lExp S T x Z tau)
+    change (S.metric (T - tau)).inner (lExp S D T x Z tau)
       (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) = _
     exact hON i j
-  have hgb : g = S.base.metric (T - b ^ 2) := by
+  have hgb : g = S.metric (T - b ^ 2) := by
     dsimp only [g]
     rw [hb_sq]
   have hyb : y = alpha b := by
@@ -340,8 +340,8 @@ theorem redLength_lap_le
     (by simpa only [alpha, b, IsLAdapted, IsLAdaptedAt] using hDP) hONb
     (by simpa only [alpha, b] using hIint)
     (by simpa only [alpha, b] using hRint)
-  rw [show S.base.metric (T - tau) = g from rfl,
-    show lExp S T x Z tau = y from rfl, hlap]
+  rw [show S.metric (T - tau) = g from rfl,
+    show lExp S D T x Z tau = y from rfl, hlap]
   calc
     (∑ i : Fin (Module.finrank Real E),
         hessFun (I := I) g (fun q : M ↦ redLength S T x q tau) y
@@ -359,9 +359,9 @@ theorem redLength_lap_le
           ∫ s in (0 : Real)..Real.sqrt tau,
             ((s / Real.sqrt tau) ^ 2 *
                 ∑ i : Fin (Module.finrank Real E),
-                  lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s) -
+                  lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s) -
               (2 * s ^ 2 / (Real.sqrt tau) ^ 2) *
-                S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s) := by
+                S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s) := by
       rw [htrace]
       let A : Real :=
         ∫ s in (0 : Real)..b,
@@ -404,72 +404,72 @@ variable {D : RealTimeInterval}
 
 variable [CompactSpace M] in
 theorem redLength_lap_K
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {tau : Real}
-    (htau : 0 < tau) (hZ : Z ∈ lInjDomain S T x tau)
+    (htau : 0 < tau) (hZ : Z ∈ lInjDomain S D T x tau)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     {Ω : Set Real} (hΩ : IsOpen Ω)
     (hΩsegment : Set.Icc (0 : Real) (Real.sqrt tau) ⊆ Ω)
     (hW : ∀ i, ContMDiffOn (modelWithCornersSelf Real Real) I.tangent
       (8 : Nat)
       (fun s : Real ↦ (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _))
-        (lRegularizedCurve S T x Z s) ((s / Real.sqrt tau) • P i s) :
+        (lRegularizedCurve S D T x Z s) ((s / Real.sqrt tau) • P i s) :
           TangentBundle I M)) Ω)
     (hP : ∀ i s, s ∈ Set.Icc (0 : Real) (Real.sqrt tau) →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc (0 : Real) (Real.sqrt tau) →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - tau)).inner (lExp S T x Z tau)
+      (S.metric (T - tau)).inner (lExp S D T x Z tau)
           (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) =
         if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / Real.sqrt tau) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 (Real.sqrt tau))
     (hRint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (2 * s ^ 2 / (Real.sqrt tau) ^ 2) *
-        S.ricciAt (T - s ^ 2) (lRegularizedCurve S T x Z s)
+        S.ricciAt (T - s ^ 2) (lRegularizedCurve S D T x Z s)
           (vec2 (P i s) (P i s)))
       MeasureTheory.volume 0 (Real.sqrt tau)) :
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
-        (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
+        (S.metric (T - tau))) (S.metric (T - tau))
+        (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) -
-        S.scalar (T - tau) (lExp S T x Z tau) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
+        S.scalar (T - tau) (lExp S D T x Z tau) -
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) /
           (2 * tau * Real.sqrt tau) := by
   let b : Real := Real.sqrt tau
   have hb : 0 < b := by
     simpa only [b] using Real.sqrt_pos.2 htau
   have hb_sq : b ^ 2 = tau := by
     simpa only [b] using Real.sq_sqrt htau.le
-  have hZinj : Z ∈ lInjDomain S T x tau := hZ
+  have hZinj : Z ∈ lInjDomain S D T x tau := hZ
   rcases hZ with ⟨sigma, hsigma, hmin⟩
-  have hminTau : (Z, tau) ∈ lMinDomain S T x :=
+  have hminTau : (Z, tau) ∈ lMinDomain S D T x :=
     lMinDomain_down S hS T x Z hmin htau hsigma.le
-  have hdom : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdom : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
-  have hbdom : b ∈ lRegularizedDomain S T x Z := by
+  have hbdom : b ∈ lRegularizedDomain S D T x Z := by
     simpa only [b] using ((mem_lExpPosDom S T x Z tau).1 hdom).2.2
   have hONb : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0 := by
     intro i j
     rw [hb_sq]
-    change (S.base.metric (T - tau)).inner (lExp S T x Z tau)
+    change (S.metric (T - tau)).inner (lExp S D T x Z tau)
       (P i (Real.sqrt tau)) (P j (Real.sqrt tau)) = _
     exact hON i j
   have hIintb : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / b) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 b := by
     simpa only [b] using hIint
   have htrace := lTraceInt_eq (I := I) S hS T x Z hb hbdom P
@@ -479,19 +479,19 @@ theorem redLength_lap_K
     hΩ hΩsegment hW hP hDP hON hIint hRint
   calc
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
-        (fun y : M ↦ redLength S T x y tau) (lExp S T x Z tau) ≤
+        (S.metric (T - tau))) (S.metric (T - tau))
+        (fun y : M ↦ redLength S T x y tau) (lExp S D T x Z tau) ≤
       (Module.finrank Real E : Real) / (2 * tau) +
         (1 / b) *
           ∫ s in (0 : Real)..b,
             ((s / b) ^ 2 * ∑ i : Fin (Module.finrank Real E),
-                lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s) -
+                lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s) -
               (2 * s ^ 2 / b ^ 2) *
-                S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s) := by
+                S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s) := by
         simpa only [b] using hlap
     _ = (Module.finrank Real E : Real) / (2 * tau) -
-        S.scalar (T - tau) (lExp S T x Z tau) -
-        lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
+        S.scalar (T - tau) (lExp S D T x Z tau) -
+        lK S T (lRegularizedCurve S D T x Z) (Real.sqrt tau) /
           (2 * tau * Real.sqrt tau) := by
       rw [htrace]
       simp only [b, hb_sq, lExp]
@@ -509,15 +509,15 @@ omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (ha0 : 0 < a) (hab : a < b)
     (x : M) (Z : TangentSpace I x)
-    (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
-      delta 0 = lRegularizedCurve S T x Z 0 →
-      delta b = lRegularizedCurve S T x Z b →
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b ≤
+      delta 0 = lRegularizedCurve S D T x Z 0 →
+      delta b = lRegularizedCurve S D T x Z b →
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b ≤
         lRegularizedAction S T delta 0 b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -529,14 +529,14 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
         I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ K,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
             lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
           (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hcenter : ∀ s ∈ Icc (0 : Real) b,
-      (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] lRegularizedCurve S T x Z)
+      (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] lRegularizedCurve S D T x Z)
     (hinj : Function.Injective fun B : E ↦
       mfderiv (modelWithCornersSelf Real E) I
         (fun A : E ↦ alpha (A, b)) A0 B)
@@ -550,18 +550,18 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (alpha (A0, s)) (P i s) : TangentBundle I M)) Omega)
     (hDP : ∀ i s, s ∈ Icc a b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A0, r)) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (alpha (A0, s)) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (P i b) (P j b) = if i = j then 1 else 0) :
     let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         branch (alpha (A0, b)) ≤
       (Module.finrank Real E : Real) / (b - a) -
         2 * b * S.scalar (T - b ^ 2) (alpha (A0, b)) -
@@ -569,7 +569,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
   classical
   dsimp only
   let beta : Real → M := fun s ↦ alpha (A0, s)
-  let gamma : Real → M := lRegularizedCurve S T x Z
+  let gamma : Real → M := lRegularizedCurve S D T x Z
   let c : Real → Real := fun s ↦ (s - a) / (b - a)
   let Pc : Fin (Module.finrank Real E) →
       ∀ s, TangentSpace I (gamma s) := fun i ↦
@@ -605,30 +605,30 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
       (hcurve s hs) (hPcGerm i s hs)).differentiableAt_iff.mp (hPdiff i s hs)
   have hDPcan (i : Fin (Module.finrank Real E)) (s : Real)
       (hs : s ∈ Icc a b) :
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma (Pc i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma (Pc i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (gamma s) (Pc i s) := by
     have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
       (I := I)
-      (S.base.metric (T - s ^ 2)) (P i) (Pc i)
+      (S.metric (T - s ^ 2)) (P i) (Pc i)
       (hcurve s hs) (hPcGerm i s hs)
     have hbase := (hcurve s hs).self_of_nhds
     have hfield := (hPcGerm i s hs).self_of_nhds
     have hfield' : P i s = Pc i s := hfield
-    change (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+    change (covDerivAlong (I := I) (S.metric (T - s ^ 2))
         gamma (Pc i) s : E) =
-      ((-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+      ((-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
         (gamma s) (Pc i s) : E)
     rw [← hc]
     calc
-      (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - s ^ 2))
           beta (P i) s : E) =
         ((-2 * s) • ricciSharp (I := I)
-          (S.base.metric (T - s ^ 2)) (beta s) (P i s) : E) :=
+          (S.metric (T - s ^ 2)) (beta s) (P i s) : E) :=
         congrArg (fun v : TangentSpace I (beta s) ↦ (v : E)) (hDP i s hs)
       _ = _ := by rw [hbase, hfield']
   have hONcan : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (gamma b)
+      (S.metric (T - b ^ 2)).inner (gamma b)
           (Pc i b) (Pc j b) = if i = j then 1 else 0 := by
     intro i j
     have hsb : b ∈ Icc a b := ⟨hab.le, le_rfl⟩
@@ -708,8 +708,8 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
         funext u
         rfl
       rw [heq]
-      simpa only [L, SolutionOn.ricci, SolutionFamily.ricci_apply,
-        SolutionOn.ricciAt, SolutionFamily.ricciAt] using heval
+      simpa only [L, SolutionFamily.ricci_apply,
+        SolutionFamily.ricciAt, SolutionFamily.ricciAt] using heval
     have hc : Continuous
         (fun s : Real ↦ 2 * s * (s - a) / (b - a) ^ 2) :=
       ((continuous_const.mul continuous_id).mul
@@ -775,7 +775,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     filter_upwards [he] with r hr
     change (e ⟨beta r, c r • P i r⟩).2 = c r • (e ⟨beta r, P i r⟩).2
     exact (e.linear Real hr).map_smul (c r) (P i r)
-  have hgeo : IsLRegularizedCurveOn S T gamma (uIcc (0 : Real) b) x Z := by
+  have hgeo : IsLRegularizedCurveOn S D T gamma (uIcc (0 : Real) b) x Z := by
     simpa only [gamma] using lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb0 hbdom
   have hlap := laplacian_lRegularizedAction_endpointBranch_le_index_sum
     (I := I) S hS T a b ha0 hab hgeo
@@ -829,14 +829,14 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     dsimp only
     rw [hpt] at hvel ⊢
     rw [hvel]
-  have hbaseB' : alpha (A0, b) = lRegularizedCurve S T x Z b := by
+  have hbaseB' : alpha (A0, b) = lRegularizedCurve S D T x Z b := by
     simpa only [beta, gamma] using hbaseB
   have hK' : lKTail S T beta a b =
-      lKTail S T (lRegularizedCurve S T x Z) a b := by
+      lKTail S T (lRegularizedCurve S D T x Z) a b := by
     simpa only [gamma] using hK
   calc
     laplacian (I := I) (leviCivitaConnection (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         (fun y ↦ lRegularizedAction S T
           (fun s ↦ alpha
             ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y, s))

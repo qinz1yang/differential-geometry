@@ -70,16 +70,16 @@ variable [I.Boundaryless] [Nonempty M] {T : ℝ} (hT : 0 < T)
 
 include hT in
 theorem surfaceFlow_totalScalarCurvature_eq_initial
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    totalScalarCurvature (S.family.metric t) = totalScalarCurvature (S.family.metric 0) := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    totalScalarCurvature (S.metric t) = totalScalarCurvature (S.metric 0) := by
   rcases ht.1.eq_or_lt with h0 | hpos
   · rw [← h0]
-  have hcont : ContinuousOn (fun s => totalScalarCurvature (S.family.metric s)) (Icc 0 t) :=
+  have hcont : ContinuousOn (fun s => totalScalarCurvature (S.metric s)) (Icc 0 t) :=
     (surfaceFlow_integrals_continuousOn_compact S hS isCompact_Icc
       (RealTimeInterval.icc_subset_carrier_closedOpen hT ht.2)).2.1
   have hconst : ∀ s ∈ Ioc 0 t,
-      totalScalarCurvature (S.family.metric s) = totalScalarCurvature (S.family.metric t) := by
+      totalScalarCurvature (S.metric s) = totalScalarCurvature (S.metric t) := by
     intro s hs
     have h := constant_of_has_deriv_right_zero (hcont.mono (Icc_subset_Icc hs.1.le le_rfl))
       (fun r hr => (totalScalarCurvature_hasDerivAt_zero S hS hdim
@@ -89,13 +89,13 @@ theorem surfaceFlow_totalScalarCurvature_eq_initial
 
 include hT in
 theorem surfaceFlow_area_eq_initial_sub
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    surfaceArea (S.family.metric t) =
-      surfaceArea (S.family.metric 0) - totalScalarCurvature (S.family.metric 0) * t := by
-  let C := totalScalarCurvature (S.family.metric 0)
-  let F := fun s : ℝ => surfaceArea (S.family.metric s) + C * s
-  change surfaceArea (S.family.metric t) = surfaceArea (S.family.metric 0) - C * t
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    surfaceArea (S.metric t) =
+      surfaceArea (S.metric 0) - totalScalarCurvature (S.metric 0) * t := by
+  let C := totalScalarCurvature (S.metric 0)
+  let F := fun s : ℝ => surfaceArea (S.metric s) + C * s
+  change surfaceArea (S.metric t) = surfaceArea (S.metric 0) - C * t
   rcases ht.1.eq_or_lt with h0 | hpos
   · rw [← h0]
     ring
@@ -115,32 +115,32 @@ theorem surfaceFlow_area_eq_initial_sub
           (by rw [hC]; ring)).hasDerivWithinAt)
     exact (h t ⟨hs.2, le_rfl⟩).symm
   have h0 := DifferentialGeometry.Analysis.eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst
-  change surfaceArea (S.family.metric 0) + C * 0 = surfaceArea (S.family.metric t) + C * t at h0
+  change surfaceArea (S.metric 0) + C * 0 = surfaceArea (S.metric t) + C * t at h0
   linarith
 
 include hT in
 theorem surfaceFlow_lt_extinctionTime
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2)
-    (hscal : ∀ x, 0 < metricScalarAt (S.family.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    t < surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) := by
-  have hC := totalScalarCurvature_pos (S.family.metric 0) hscal
-  have hA := surfaceArea_pos (I := I) (M := M) (S.family.metric t)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2)
+    (hscal : ∀ x, 0 < metricScalarAt (S.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    t < surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) := by
+  have hC := totalScalarCurvature_pos (S.metric 0) hscal
+  have hA := surfaceArea_pos (I := I) (M := M) (S.metric t)
   rw [surfaceFlow_area_eq_initial_sub hT S hS hdim ht] at hA
   rw [lt_div_iff₀ hC]
   linarith
 
 include hT in
 theorem surfaceFlow_le_extinctionTime
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2)
-    (hscal : ∀ x, 0 < metricScalarAt (S.family.metric 0) x) :
-    T ≤ surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) := by
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2)
+    (hscal : ∀ x, 0 < metricScalarAt (S.metric 0) x) :
+    T ≤ surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) := by
   by_contra hlt
   rw [not_le] at hlt
-  have hstar : 0 ≤ surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) :=
+  have hstar : 0 ≤ surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) :=
     div_nonneg (surfaceArea_pos (I := I) (M := M) _).le
-      (totalScalarCurvature_pos (S.family.metric 0) hscal).le
+      (totalScalarCurvature_pos (S.metric 0) hscal).le
   exact lt_irrefl _ (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ⟨hstar, hlt⟩)
 
 def normalizedSurfaceMetric (g : SmoothRiemannianMetric I M) {Tstar t : ℝ} (ht : t < Tstar) :
@@ -149,18 +149,18 @@ def normalizedSurfaceMetric (g : SmoothRiemannianMetric I M) {Tstar t : ℝ} (ht
 
 include hT in
 theorem surfaceFlow_normalized_area
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2)
-    (hscal : ∀ x, 0 < metricScalarAt (S.family.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    surfaceArea (normalizedSurfaceMetric (S.family.metric t)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2)
+    (hscal : ∀ x, 0 < metricScalarAt (S.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    surfaceArea (normalizedSurfaceMetric (S.metric t)
       (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ht)) =
-      totalScalarCurvature (S.family.metric 0) / 2 := by
-  have hC := totalScalarCurvature_pos (S.family.metric 0) hscal
+      totalScalarCurvature (S.metric 0) / 2 := by
+  have hC := totalScalarCurvature_pos (S.metric 0) hscal
   have hlt := surfaceFlow_lt_extinctionTime hT S hS hdim hscal ht
   unfold normalizedSurfaceMetric
   rw [surfaceArea_scaleMetric _ hdim, surfaceFlow_area_eq_initial_sub hT S hS hdim ht]
-  set A₀ := surfaceArea (S.family.metric 0)
-  set C := totalScalarCurvature (S.family.metric 0)
+  set A₀ := surfaceArea (S.metric 0)
+  set C := totalScalarCurvature (S.metric 0)
   have hden : 0 < A₀ / C - t := sub_pos.mpr hlt
   have hA : A₀ - C * t = C * (A₀ / C - t) := by
     field_simp
@@ -170,12 +170,12 @@ theorem surfaceFlow_normalized_area
 
 include hT in
 theorem surfaceFlow_normalized_meanScalarCurvature
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 2)
-    (hscal : ∀ x, 0 < metricScalarAt (S.family.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    meanScalarCurvature (normalizedSurfaceMetric (S.family.metric t)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hdim : Module.finrank ℝ E = 2)
+    (hscal : ∀ x, 0 < metricScalarAt (S.metric 0) x) {t : ℝ} (ht : t ∈ Ico 0 T) :
+    meanScalarCurvature (normalizedSurfaceMetric (S.metric t)
       (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ht)) = 2 := by
-  have hC := totalScalarCurvature_pos (S.family.metric 0) hscal
+  have hC := totalScalarCurvature_pos (S.metric 0) hscal
   unfold meanScalarCurvature
   rw [surfaceFlow_normalized_area hT S hS hdim hscal ht]
   unfold normalizedSurfaceMetric

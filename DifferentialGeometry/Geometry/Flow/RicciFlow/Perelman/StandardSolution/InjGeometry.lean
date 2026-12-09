@@ -28,18 +28,18 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem exists_rm_bound_on_slab_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     {Z : TangentSpace I x} {sigma : ℝ}
-    (hmin : (Z, sigma) ∈ lMinDomain S T x) :
+    (hmin : (Z, sigma) ∈ lMinDomain S D T x) :
     ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4
-        (S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (S.metric t) z 4
+        (S.rm04 t z) ≤ K := by
   have hsigma : 0 < sigma := lMinDomain_pos S T x Z sigma hmin
-  have hdom : (Z, sigma) ∈ lExpPosDom S T x :=
+  have hdom : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z sigma).mp hmin).1
   apply hRm sigma hsigma
   intro t ht
@@ -54,44 +54,44 @@ theorem exists_rm_bound_on_slab_of_mem_lMinDomain
   simpa only [heq] using hclock
 
 theorem lInj_local_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x tau) :
+    (hZ : Z ∈ lInjDomain S D T x tau) :
     IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞
-      (fun W : E ↦ lExp S T x W tau) Z := by
+      (fun W : E ↦ lExp S D T x W tau) Z := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   obtain ⟨K, hK⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hmin
-  have hminTau : (Z, tau) ∈ lMinDomain S T x :=
+  have hminTau : (Z, tau) ∈ lMinDomain S D T x :=
     lMinDomain_down_of_rm S hS K T x Z hmin htau hsigma.le hK
-  have hdom : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdom : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).mp hminTau).1
-  have hconj : ¬ IsLConjugate S T x Z tau :=
+  have hconj : ¬ IsLConjugate S D T x Z tau :=
     lMinVec_nconj_lt_of_rm S hS K T x hmin hsigma hK
   exact lExp_localDiffeo S hS T x Z tau hdom hconj
 
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem lInj_inj_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau) :
-    Set.InjOn (fun Z : E ↦ lExp S T x Z tau)
-      (lInjDomain S T x tau) := by
+    Set.InjOn (fun Z : E ↦ lExp S D T x Z tau)
+      (lInjDomain S D T x tau) := by
   intro Z hZ W hW hend
   obtain ⟨sigmaZ, hsigmaZ, hZmin⟩ := hZ
   obtain ⟨sigmaW, hsigmaW, hWmin⟩ := hW
   obtain ⟨KZ, hKZ⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hZmin
   obtain ⟨KW, hKW⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hWmin
-  have hWtau : (W, tau) ∈ lMinDomain S T x :=
+  have hWtau : (W, tau) ∈ lMinDomain S D T x :=
     lMinDomain_down_of_rm S hS KW T x W hWmin htau hsigmaW.le hKW
   exact (lMinVec_unique_lt_of_rm S hS KZ T x
     hZmin htau hsigmaZ hWtau hend.symm hKZ).symm
@@ -99,23 +99,23 @@ theorem lInj_inj_of_rm
 variable [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
 theorem exists_lExpPartial_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞,
-      Φ.source = lInjDomain S T x tau ∧
+      Φ.source = lInjDomain S D T x tau ∧
       Φ.target =
-        (fun Z : E ↦ lExp S T x Z tau) '' lInjDomain S T x tau ∧
-      Set.EqOn Φ (fun Z : E ↦ lExp S T x Z tau)
-        (lInjDomain S T x tau) := by
+        (fun Z : E ↦ lExp S D T x Z tau) '' lInjDomain S D T x tau ∧
+      Set.EqOn Φ (fun Z : E ↦ lExp S D T x Z tau)
+        (lInjDomain S D T x tau) := by
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞
-      (fun Z : E ↦ lExp S T x Z tau) (lInjDomain S T x tau) := by
+      (fun Z : E ↦ lExp S D T x Z tau) (lInjDomain S D T x tau) := by
     intro Z
     exact lInj_local_of_rm S hS T x hRm tau htau Z.property
   exact exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on

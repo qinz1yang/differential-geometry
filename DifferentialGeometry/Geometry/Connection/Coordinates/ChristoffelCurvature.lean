@@ -489,31 +489,29 @@ theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem coord_gamma_form
     [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (s : Real) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     christoffelSymbolInFrame
-        (S.family.connection s) (coordinateFrameAt (I := I) x₀)
+        (S.connection s) (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k =
       DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS
-        (I := I) (S.family.metric s) x₀ i j k (extChartAt I x₀ x) := by
-  simpa [SolutionOn.family, SolutionFamily.connection] using
+        (I := I) (S.metric s) x₀ i j k (extChartAt I x₀ x) := by
+  simpa [SolutionFamily.family, SolutionFamily.connection] using
     (DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
-      (I := I) (g := S.family.metric s) x₀ hx i j k).symm
+      (I := I) (g := S.metric s) x₀ hx i j k).symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem coord_gamma_mdiff
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (s : Real) (x : M)
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M =>
         christoffelSymbolInFrame
-          (S.family.connection s) (coordinateFrameAt (I := I) x₀)
+          (S.connection s) (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k) x := by
   let e := coordinateTrivializationAt (I := I) x₀
   let b := Module.finBasis Real E
@@ -522,24 +520,24 @@ theorem coord_gamma_mdiff
         (fun y : M =>
           e.localFrameCoeff I b k y
             ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-                (I := I) (S.family.metric s) (e.localFrame b j) y)
+                (I := I) (S.metric s) (e.localFrame b j) y)
               (e.localFrame b i y))) x := by
     simpa [e, b] using
       DifferentialGeometry.Geometry.Connection.lc_christoffel_contMDiffAt
         (I := I) (e := coordinateTrivializationAt (I := I) x₀)
-        (b := Module.finBasis Real E) (g := S.family.metric s)
+        (b := Module.finBasis Real E) (g := S.metric s)
         (x := x) hx i j k
   have hmdiff := hcont.mdifferentiableAt (by simp)
   have heq :
       (fun y : M =>
         christoffelSymbolInFrame
-          (S.family.connection s) (coordinateFrameAt (I := I) x₀)
+          (S.connection s) (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k)
         =ᶠ[nhds x]
       fun y : M =>
         e.localFrameCoeff I b k y
           ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-              (I := I) (S.family.metric s) (e.localFrame b j) y)
+              (I := I) (S.metric s) (e.localFrame b j) y)
             (e.localFrame b i y)) := by
     filter_upwards [(coordinateFrameSet_open (I := I) x₀).mem_nhds hx] with y hy
     have hye : y ∈ e.baseSet := by
@@ -556,11 +554,11 @@ theorem coord_gamma_mdiff
         (Bundle.Trivialization.localFrame_apply_of_mem_baseSet e b
           (i := r) hye)
     simp only [christoffelSymbolInFrame, coordinateFrameAt,
-      SolutionOn.family, SolutionFamily.connection, e, b]
+      SolutionFamily.connection, e, b]
     let V : (z : M) -> TangentSpace I z :=
       fun z =>
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-            (I := I) (S.family.metric s) (e.localFrame b j) z)
+            (I := I) (S.metric s) (e.localFrame b j) z)
           (e.localFrame b i z)
     change
       hframe.coeff k y (V y) =

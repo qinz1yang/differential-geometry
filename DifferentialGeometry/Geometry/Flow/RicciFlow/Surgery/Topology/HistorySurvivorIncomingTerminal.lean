@@ -28,10 +28,10 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
       (L : J.TerminalLimitMetric)
       (Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen)
       (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ),
-      (∀ t, J.flow.base.metric t = (H.event j).incoming.flow.base.metric t) ∧
-      J.flow.base.metric (H.time j.castSucc) = H.initialMetric j.castSucc ∧
+      (∀ t, J.flow.metric t = (H.event j).incoming.flow.metric t) ∧
+      J.flow.metric (H.time j.castSucc) = H.initialMetric j.castSucc ∧
       J.terminalRegularRegion = univ ∧
-      L.metric = ((H.event j).incoming.flow.base.metric τ).restrictOpen J.terminalRegularOpen ∧
+      L.metric = ((H.event j).incoming.flow.metric τ).restrictOpen J.terminalRegularOpen ∧
       Function.Injective Ψ ∧
       (∀ z, (Ψ z).val = H.backwardSurvivorIncomingFootprintStageMap
         first last hle G K j.castSucc hf (j.castSucc_lt_succ.le.trans hl) z) ∧
@@ -66,11 +66,11 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
         (j.castSucc_lt_succ.le.trans hl) (congrArg Subtype.val hzw)
     exact Subtype.ext (Subtype.ext hz)
   · have hpull : localPullMetric L.metric Ψ hΨ =
-        localPullMetric ((H.event j).incoming.flow.base.metric τ) f hfLocal := by
+        localPullMetric ((H.event j).incoming.flow.metric τ) f hfLocal := by
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
       rw [localPullMetric_inner, localPullMetric_inner]
-      change ((H.event j).incoming.flow.base.metric τ).inner (f z)
+      change ((H.event j).incoming.flow.metric τ).inner (f z)
         (mfderiv ThreeModel ThreeModel Ψ z v) (mfderiv ThreeModel ThreeModel Ψ z w) = _
       have hd : mfderiv ThreeModel ThreeModel Ψ z = mfderiv ThreeModel ThreeModel f z :=
         (DifferentialGeometry.mfderiv_subtypeVal_comp Ψ z).symm
@@ -89,9 +89,9 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint_at_last_stage
       (L : J.TerminalLimitMetric)
       (Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen)
       (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ),
-      (∀ t, J.flow.base.metric t = G.flow.base.metric t) ∧
+      (∀ t, J.flow.metric t = G.flow.metric t) ∧
       J.terminalRegularRegion = univ ∧
-      L.metric = (G.flow.base.metric τ).restrictOpen J.terminalRegularOpen ∧
+      L.metric = (G.flow.metric τ).restrictOpen J.terminalRegularOpen ∧
       Function.Injective Ψ ∧
       (∀ z, (Ψ z).val = (H.backwardSurvivorIncomingFootprintMap first last hle G K z).val) ∧
       ∀ L₀ : G.TerminalLimitMetric, localPullMetric L.metric Ψ hΨ =
@@ -124,11 +124,11 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint_at_last_stage
     exact (hmap z).symm.trans ((congrArg Subtype.val hzw).trans (hmap w))
   · intro L₀
     have hpull : localPullMetric L.metric Ψ hΨ =
-        localPullMetric (G.flow.base.metric τ) f hfLocal := by
+        localPullMetric (G.flow.metric τ) f hfLocal := by
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
       rw [localPullMetric_inner, localPullMetric_inner]
-      change (G.flow.base.metric τ).inner (f z)
+      change (G.flow.metric τ).inner (f z)
         (mfderiv ThreeModel ThreeModel Ψ z v) (mfderiv ThreeModel ThreeModel Ψ z w) = _
       have hd : mfderiv ThreeModel ThreeModel Ψ z = mfderiv ThreeModel ThreeModel f z :=
         (DifferentialGeometry.mfderiv_subtypeVal_comp Ψ z).symm
@@ -143,7 +143,7 @@ theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCo
       (G : (H.stage last).IncomingSlab (H.time last) s.val),
       Nonempty G.TerminalLimitMetric ∧
       s.val ≤ H.stageEndTime last ∧
-      (∀ t : ℝ, G.flow.base.metric t = H.stageMetric last t) ∧
+      (∀ t : ℝ, G.flow.metric t = H.stageMetric last t) ∧
       ∀ (x : (H.stage (H.activeStage s)).Carrier)
         (A : BackwardPointTrace H first (H.activeStage s) (hfl.trans hla) x),
         A.point last hfl hla ∈ G.terminalRegularRegion := by

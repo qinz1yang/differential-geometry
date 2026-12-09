@@ -59,7 +59,7 @@ theorem StaticTerminalLimit.eventually_metric_time_lipschitz_of_local_pullbacks
       ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
         U ⊆ (L.maps.partialDiffeomorph i).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-          (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
+          (G i t).inner x v w = ((X.term (L.subseq i)).S.metric t).inner
             (L.maps.partialDiffeomorph i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x w)) :
@@ -90,7 +90,7 @@ theorem StaticTerminalLimit.eventually_metric_time_lipschitz_of_local_pullbacks
     filter_upwards [hsourceJets, hG Kbig hKbig] with i hi hj
     obtain ⟨V, hV, hKV, hVs, hmet⟩ := hj
     intro q _hq t ht x hx
-    rw [curvDerivNorm_eq_of_local_pullback (G i t) ((X.term (L.subseq i)).S.base.metric t)
+    rw [curvDerivNorm_eq_of_local_pullback (G i t) ((X.term (L.subseq i)).S.metric t)
       (L.maps.partialDiffeomorph i) ⟨V, hV⟩ hVs (hmet t) q ⟨x, hKV hx⟩]
     dsimp only [curvDerivNorm]
     rw [curvNormSq_eq]
@@ -106,14 +106,14 @@ theorem StaticTerminalLimit.eventually_metric_time_lipschitz_of_local_pullbacks
     interior_subset.trans ((hgate i).1.choose_spec.2.1.trans (hgate i).1.choose_spec.2.2.1)
   have hpair (i : ℕ) (t : ℝ) (x : L.space.M) (hx : x ∈ U)
       (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-      (gSeq i t).inner x v w = ((X.term (L.subseq (i + N))).S.base.metric t).inner
+      (gSeq i t).inner x v w = ((X.term (L.subseq (i + N))).S.metric t).inner
         (L.maps.partialDiffeomorph (i + N) x)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (i + N)) x v)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (i + N)) x w) :=
     (hgate i).1.choose_spec.2.2.2 t x
       ((hgate i).1.choose_spec.2.1 (interior_subset hx)) v w
-  have hflow (i : ℕ) : ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U) (X.interval (L.subseq (i + N))),
-      IsSolutionOn S ∧ ∀ t : ℝ, S.family.metric t = (gSeq i t).restrictOpen U :=
+  have hflow (i : ℕ) : ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U),
+      IsSolutionOn S (X.interval (L.subseq (i + N))) ∧ ∀ t : ℝ, S.metric t = (gSeq i t).restrictOpen U :=
     KappaSolutions.exists_local_solution_of_pullback
       (X.term (L.subseq (i + N))).S (X.term (L.subseq (i + N))).isSolution
       (L.maps.partialDiffeomorph (i + N)) U (hUmap i) (gSeq i) (hpair i)

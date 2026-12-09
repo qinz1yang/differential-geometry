@@ -24,8 +24,8 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 universe u
 
 private theorem ricciAt_congr_point {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (t : ℝ) {p q : X} (h : p = q)
+    [IsManifold ThreeModel ∞ X]
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (t : ℝ) {p q : X} (h : p = q)
     (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
     (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
     S.ricciAt t p (vec2 a b) = S.ricciAt t q (vec2 a' b') := by
@@ -39,19 +39,19 @@ private theorem inner_smul_left_real {N : Type*} [TopologicalSpace N] [ChartedSp
   rfl
 
 private theorem lGramDeriv_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (T : ℝ) {ι : Type*} (γ : ℝ → X)
+    [IsManifold ThreeModel ∞ X]
+    (S : SolutionFamily (I := ThreeModel) (M := X)) (T : ℝ) {ι : Type*} (γ : ℝ → X)
     (Y : ι → ∀ q, TangentSpace ThreeModel (γ q)) (τ c : ℝ)
     (C : ι → TangentSpace ThreeModel (γ τ))
-    (hC : ∀ i, covDerivAlong (I := ThreeModel) (S.base.metric (T - τ)) γ (Y i) τ = c • C i) :
-    lGramDeriv S T γ Y τ = c • ((Matrix.of fun i j => (S.base.metric (T - τ)).inner (γ τ) (C i)
-        (Y j τ)) + (Matrix.of fun i j => (S.base.metric (T - τ)).inner (γ τ) (C i)
+    (hC : ∀ i, covDerivAlong (I := ThreeModel) (S.metric (T - τ)) γ (Y i) τ = c • C i) :
+    lGramDeriv S T γ Y τ = c • ((Matrix.of fun i j => (S.metric (T - τ)).inner (γ τ) (C i)
+        (Y j τ)) + (Matrix.of fun i j => (S.metric (T - τ)).inner (γ τ) (C i)
         (Y j τ)).transpose) +
       (2 : ℝ) • Matrix.of fun i j => S.ricciAt (T - τ) (γ τ) (vec2 (Y i τ) (Y j τ)) := by
   ext i j
   simp only [lGramDeriv, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply,
     Matrix.transpose_apply, smul_eq_mul]
-  rw [hC i, hC j, inner_smul_left_real, (S.base.metric (T - τ)).symm (γ τ) (Y i τ) (c • C j),
+  rw [hC i, hC j, inner_smul_left_real, (S.metric (T - τ)).symm (γ τ) (Y i τ) (c • C j),
     inner_smul_left_real]
   ring
 
@@ -104,7 +104,7 @@ private theorem trace_inv_gram_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv
       (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t) (V k t) :
         TangentBundle ThreeModel (ch.W k).X))) → ch.toLWindowChain.IsGlued V → V 0 0 = 0 →
       V (ch.n - 1) v = 0 → 0 ≤ ch.toLWindowChain.historyLIndex V V) :
-    trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+    trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (ch.jacobiField i (ch.n - 1) v) (ch.jacobiField i' (ch.n - 1) v))⁻¹ *
       Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i) (ch.n - 1) v
         (ch.jacobiField i' (ch.n - 1) v)) ≤
@@ -168,7 +168,7 @@ theorem lGram_last (hn : 0 < ch.n) (hv : 0 < v) :
     lGram (ch.W (ch.n - 1)).S T (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
       (fun i q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
         Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2) =
-      Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+      Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (ch.jacobiField i (ch.n - 1) v) (ch.jacobiField i' (ch.n - 1) v) := by
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.le
   have hpt : ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)) = ch.γ (ch.n - 1) v := by
@@ -187,7 +187,7 @@ theorem lGram_last (hn : 0 < ch.n) (hv : 0 < v) :
 
 private theorem covDerivAlong_last (hn : 0 < ch.n) (hv : 0 < v)
     (i : Fin (Module.finrank ℝ ThreeSpace)) :
-    (covDerivAlong (I := ThreeModel) ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2))
+    (covDerivAlong (I := ThreeModel) ((ch.W (ch.n - 1)).S.metric (T - v ^ 2))
       (fun q => ch.β (ch.n - 1) (Z₀.1, Real.sqrt q))
       (fun q => mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt q))
         Z₀.1 (chartModelBasis ThreeSpace i)) (v ^ 2) : ThreeSpace) =
@@ -197,7 +197,7 @@ private theorem covDerivAlong_last (hn : 0 < ch.n) (hv : 0 < v)
   have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.le
   have hvK := ch.mem_K_last hn
   have hone := ch.bump_last hn
-  set g := (ch.W k₀).S.base.metric (T - v ^ 2) with hg
+  set g := (ch.W k₀).S.metric (T - v ^ 2) with hg
   have hJ := isLRegularizedJacobi_mfderiv_of_contMDiffOn (ch.W k₀).S T (ch.isOpen_V k₀)
     (ch.isOpen_K k₀) (ch.smooth k₀) (ch.family k₀) (ch.mem_V k₀)
     (chartModelBasis ThreeSpace i) v hvK
@@ -248,7 +248,7 @@ private theorem lGramDeriv_last (hn : 0 < ch.n) (hv : 0 < v) :
   rw [lGramDeriv_eq_of_eq _ T _ _ (v ^ 2) (1 / (2 * v))
     (fun i => (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : ThreeSpace))
     (fun i => ch.covDerivAlong_last hn hv i)]
-  have hN : (Matrix.of fun i j => ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+  have hN : (Matrix.of fun i j => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
       (ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)))
       (ch.toLWindowChain.covDerivField (ch.jacobiField i) (ch.n - 1) v : ThreeSpace)
       (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β (ch.n - 1) (Z, Real.sqrt (v ^ 2)))
@@ -312,7 +312,7 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
           lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1))) / (4 * v ^ 3) +
         3 / (2 * v ^ 2) := by
   let k₀ := ch.n - 1
-  let g := (ch.W k₀).S.base.metric (T - v ^ 2)
+  let g := (ch.W k₀).S.metric (T - v ^ 2)
   let x := ch.γ k₀ v
   let G : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
     Matrix.of fun i i' => g.inner x (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v)

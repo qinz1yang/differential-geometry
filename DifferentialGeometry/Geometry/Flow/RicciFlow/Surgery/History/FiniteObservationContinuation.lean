@@ -27,19 +27,19 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
       ∃ (Q : OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.incoming.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        (hinit : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S) :
     ∃ J ∈ S, J.horizon = B ∨
       ∃ (hB : J.horizon ≤ B)
         (G : (J.stage (Fin.last J.eventCount)).ClosedSlab
           (J.time (Fin.last J.eventCount)) B)
-        (hG : G.flow.base.metric (J.time (Fin.last J.eventCount)) =
+        (hG : G.flow.metric (J.time (Fin.last J.eventCount)) =
           J.initialMetric (Fin.last J.eventCount)),
         H.toHistory.IsPrefixOf (J.extendHorizon B hB G hG).toHistory := by
   classical

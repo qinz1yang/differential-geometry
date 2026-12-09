@@ -33,7 +33,7 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_le
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b A C : Real) (hab : a ≤ b)
     (hpot : ∀ s ∈ Set.Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
@@ -67,8 +67,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_bound
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b A : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier) :
     ∃ C : Real, ∀ alpha : Real → M,

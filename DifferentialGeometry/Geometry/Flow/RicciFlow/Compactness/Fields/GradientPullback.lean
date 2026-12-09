@@ -34,10 +34,10 @@ theorem normGradSqFun_gSeqExt_of_chi_eq_one
     {f : (X.term (phi k)).M → ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Phi.map k x)) :
     normGradSqFun (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) x =
-      normGradSqFun ((X.term (phi k)).S.base.metric t) f (Phi.map k x) := by
+      normGradSqFun ((X.term (phi k)).S.metric t) f (Phi.map k x) := by
   have hPhi := (Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ hx
   apply normGradSqFun_comp_of_pullback_inner
-    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.base.metric t)
+    (gSeqExt Phi R bf hsrc k t) ((X.term (phi k)).S.metric t)
     (hPhi.mdifferentiableAt (by simp)) _
     (hPhi.mfderivToContinuousLinearEquiv (by simp)).surjective hf
   intro v w
@@ -54,7 +54,7 @@ theorem eventually_normGradSqFun_gSeqExt_eq_on_compact
     ∀ᶠ k in atTop, ∀ t : ℝ, ∀ x ∈ K, ∀ f : (X.term (phi k)).M → ℝ,
       MDifferentiableAt I 𝓘(ℝ, ℝ) f (Phi.map k x) →
       normGradSqFun (gSeqExt Phi R bf hsrc k t) (f ∘ Phi.map k) x =
-        normGradSqFun ((X.term (phi k)).S.base.metric t) f (Phi.map k x) := by
+        normGradSqFun ((X.term (phi k)).S.metric t) f (Phi.map k x) := by
   obtain ⟨N, hN⟩ := bf.grow_cover K hK
   filter_upwards [eventually_ge_atTop N] with k hk
   intro t x hx f hf

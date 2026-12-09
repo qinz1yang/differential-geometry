@@ -22,28 +22,28 @@ variable {H : Type} [TopologicalSpace H]
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.family.metric t))
+    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ u v, a < u → u < v → v < b →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
-        normSq0S (S.family.metric t) x 4 (metricRm04At (S.family.metric t) x) ≤ C)
+        normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ C)
     :
     ∃ r ∈ ({0, 1, 3} : Set ℕ), ∀ t ∈ Ioo a b, ∀ x : M,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = r := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = r := by
   classical
   have hdim : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
-  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-    ⟨metricRm04At (S.family.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+    ⟨metricRm04At (S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   have hspatial (t : ℝ) (ht : t ∈ Ioo a b) (x y : M) : q t x = q t y := by
     obtain ⟨u, hau, hut⟩ := exists_between ht.1
     have hsub : Icc u t ⊆ Ioo a b := fun z hz =>
@@ -78,17 +78,17 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_existence_and_uniqueness
     [SimplyConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.family.metric t))
+    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ u v, a < u → u < v → v < b →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
-        normSq0S (S.family.metric t) x 4 (metricRm04At (S.family.metric t) x) ≤ C)
+        normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ C)
     (hexists : ∀ s ∈ Ioo a b, ∀ (N : Type) [TopologicalSpace N]
         [ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N]
         [IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N]
@@ -100,37 +100,37 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_exist
         ∃ Q : CompleteBoundedCurvatureSolutionOn
           (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
           (D := RealTimeInterval.closedOpen s d hsd),
-          Q.solution.base.metric s = h₀ ∧
+          Q.solution.metric s = h₀ ∧
           ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ y : N,
-            normSq0S (Q.solution.base.metric t) y 4
-              (metricRm04At (Q.solution.base.metric t) y) ≤ C)
+            normSq0S (Q.solution.metric t) y 4
+              (metricRm04At (Q.solution.metric t) y) ≤ C)
     (hclosedUnique : ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closed u v huv.le),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
-        normSq0S (S₁.solution.base.metric t) x 4
-          (metricRm04At (S₁.solution.base.metric t) x) ≤ C) →
+        normSq0S (S₁.solution.metric t) x 4
+          (metricRm04At (S₁.solution.metric t) x) ≤ C) →
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
-        normSq0S (S₂.solution.base.metric t) x 4
-          (metricRm04At (S₂.solution.base.metric t) x) ≤ C) →
-      S₁.solution.base.metric u = S₂.solution.base.metric u →
-      ∀ t ∈ Icc u v, S₁.solution.base.metric t = S₂.solution.base.metric t) :
+        normSq0S (S₂.solution.metric t) x 4
+          (metricRm04At (S₂.solution.metric t) x) ≤ C) →
+      S₁.solution.metric u = S₂.solution.metric u →
+      ∀ t ∈ Icc u v, S₁.solution.metric t = S₂.solution.metric t) :
     ∃ r ∈ ({0, 1, 3} : Set ℕ), ∀ t ∈ Ioo a b, ∀ x : M,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = r := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = r := by
   classical
   have hunique : ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen u v huv),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico u v, ∀ x : M,
-        normSq0S (S₁.solution.base.metric t) x 4
-          (metricRm04At (S₁.solution.base.metric t) x) ≤ C) →
+        normSq0S (S₁.solution.metric t) x 4
+          (metricRm04At (S₁.solution.metric t) x) ≤ C) →
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico u v, ∀ x : M,
-        normSq0S (S₂.solution.base.metric t) x 4
-          (metricRm04At (S₂.solution.base.metric t) x) ≤ C) →
-      S₁.solution.base.metric u = S₂.solution.base.metric u →
-      ∀ t ∈ Ico u v, S₁.solution.base.metric t = S₂.solution.base.metric t := by
+        normSq0S (S₂.solution.metric t) x 4
+          (metricRm04At (S₂.solution.metric t) x) ≤ C) →
+      S₁.solution.metric u = S₂.solution.metric u →
+      ∀ t ∈ Ico u v, S₁.solution.metric t = S₂.solution.metric t := by
     intro u v hau huv hvb S₁ S₂ hB₁ hB₂ hi
     obtain ⟨C₁, hC₁, hB₁⟩ := hB₁
     obtain ⟨C₂, hC₂, hB₂⟩ := hB₂
@@ -140,9 +140,9 @@ theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_exist
       (fun c huc hcv => hclosedUnique u c hau huc (hcv.trans hvb)) hi
   have hdim : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
-  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-    ⟨metricRm04At (S.family.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+    ⟨metricRm04At (S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   have hspatial (t : ℝ) (ht : t ∈ Ioo a b) (x y : M) : q t x = q t y := by
     obtain ⟨u, hau, hut⟩ := exists_between ht.1
     have hsub : Icc u t ⊆ Ioo a b := fun z hz =>
@@ -186,24 +186,24 @@ variable {H : Type} [TopologicalSpace H]
 
 theorem exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_compact
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     :
     ∃ r ∈ ({0, 1, 3} : Set ℕ), ∀ t ∈ Ioo a b, ∀ x : M,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = r := by
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = r := by
   have hdim : Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
   classical
-  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-    ⟨metricRm04At (S.family.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+  let q (t : ℝ) (x : M) : ℕ := Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+    ⟨metricRm04At (S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   have hspatial (t : ℝ) (ht : t ∈ Ioo a b) (x y : M) : q t x = q t y := by
     obtain ⟨u, hau, hut⟩ := exists_between ht.1
     have hsub : Icc u t ⊆ Ioo a b := fun z hz =>

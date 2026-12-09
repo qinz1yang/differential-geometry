@@ -30,12 +30,12 @@ theorem stageMetric_activeStage_extendHorizon_eq (H : RetainedCoreHistory.{u}) {
     (hT₁ : H.horizon ≤ T₁) (hT₂ : H.horizon ≤ T₂)
     (S₁ : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T₁)
     (S₂ : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T₂)
-    (hS₁ : S₁.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS₁ : S₁.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    (hS₂ : S₂.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS₂ : S₂.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) (min T₁ T₂),
-      S₁.flow.base.metric τ = S₂.flow.base.metric τ)
+      S₁.flow.metric τ = S₂.flow.metric τ)
     (v : Icc (0 : ℝ) (H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.horizon) (hv : (v : ℝ) ≤ T₂) :
     (H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.stageMetric
         ((H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.activeStage v) v =
@@ -61,12 +61,12 @@ theorem isParabolicallyRmControlledBall_extendHorizon_of_agree (H : RetainedCore
     {T₁ T₂ : ℝ} (hT₁ : H.horizon ≤ T₁) (hT₂ : H.horizon ≤ T₂)
     (S₁ : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T₁)
     (S₂ : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T₂)
-    (hS₁ : S₁.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS₁ : S₁.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    (hS₂ : S₂.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS₂ : S₂.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) (min T₁ T₂),
-      S₁.flow.base.metric τ = S₂.flow.base.metric τ)
+      S₁.flow.metric τ = S₂.flow.metric τ)
     (v : Icc (0 : ℝ) (H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.horizon) (hv : (v : ℝ) ≤ T₂)
     (p : ((H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.stageAt v).Carrier) (r : ℝ)
     (hball : (H.extendHorizon T₁ hT₁ S₁ hS₁).toHistory.isParabolicallyRmControlledBall v p r) :
@@ -103,10 +103,10 @@ theorem isParabolicallyRmControlledBall_extendHorizon_of_agree (H : RetainedCore
 theorem isParabolicallyRmControlledBall_of_extendHorizon (H : RetainedCoreHistory.{u})
     {T' : ℝ} (hT' : H.horizon ≤ T')
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      S.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      S.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hball : (H.extendHorizon T' hT' S hS).toHistory.isParabolicallyRmControlledBall
       ⟨t.1, t.2.1, t.2.2.trans hT'⟩ p r) :
@@ -135,7 +135,7 @@ theorem isParabolicallyRmControlledBall_of_extendHorizon (H : RetainedCoreHistor
 theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {κ ρ t₀ : ℝ}
     (hH : H.NoncollapsedBefore κ ρ (H.time (Fin.last H.eventCount)))
@@ -154,7 +154,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
   have hT : H.horizon ≤ t := hend.ge.trans hat.le
   by_cases hva : (v : ℝ) ≤ H.horizon
   · have hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-        (G.closedPrefix t hat hts).flow.base.metric τ =
+        (G.closedPrefix t hat hts).flow.metric τ =
           H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
       intro τ hτ
       simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
@@ -176,8 +176,8 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
     have hV : H.horizon ≤ (v : ℝ) := hend.ge.trans hva'.le
     have hvs : (v : ℝ) < s := v.2.2.trans_lt hts
     have hagree : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) (min t v),
-        (G.closedPrefix t hat hts).flow.base.metric τ =
-          (G.closedPrefix v hva' hvs).flow.base.metric τ := fun _ _ => rfl
+        (G.closedPrefix t hat hts).flow.metric τ =
+          (G.closedPrefix v hva' hvs).flow.metric τ := fun _ _ => rfl
     have hball' := H.isParabolicallyRmControlledBall_extendHorizon_of_agree hT
       hV (G.closedPrefix t hat hts) (G.closedPrefix v hva' hvs) hG hG hagree v
       le_rfl p r hball
@@ -192,7 +192,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
 theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {ε C1 C2 q t₀ : ℝ}
     (hslab : H.EventSlabsSpatiallyCanonical ε C1 C2 q (Fin.last H.eventCount))
@@ -216,7 +216,7 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric
         (Fin.last (H.extendAt hend G hG hat hts).toHistory.eventCount) v =
-          G.flow.base.metric v :=
+          G.flow.metric v :=
       H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
         hmem
     rw [hmet] at hq ⊢
@@ -229,7 +229,7 @@ theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHisto
 theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {phi : ℝ → ℝ}
     (hpinch : H.EventSlabsPinched phi)
@@ -252,7 +252,7 @@ theorem curvatureOperatorLowerBoundAt_extendAt_of_pinched (H : RetainedCoreHisto
     simp only [ObservedHistory.stageDomain, Fin.lastCases_last] at hmem
     have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric
         (Fin.last (H.extendAt hend G hG hat hts).toHistory.eventCount) v =
-          G.flow.base.metric v :=
+          G.flow.metric v :=
       H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
         hmem
     rw [hmet]
@@ -480,7 +480,7 @@ def restrict (H : RetainedCoreHistory.{u})
     have hinit : HEq (K.initialMetric i.castSucc) (H.initialMetric j.castSucc) :=
       HEq.rfl
     exact eq_of_heq (hE.trans ((heq_of_eq (congrArg
-      (fun s : ℝ => (H.coreEvent j).toMetricCutCapEvent.incoming.flow.base.metric s)
+      (fun s : ℝ => (H.coreEvent j).toMetricCutCapEvent.incoming.flow.metric s)
       htime)).trans ((heq_of_eq (H.event_initial j)).trans hinit.symm)))
   · intro i
     let j : Fin H.eventCount := Fin.castLE (Nat.le_of_lt_succ k.isLt) i

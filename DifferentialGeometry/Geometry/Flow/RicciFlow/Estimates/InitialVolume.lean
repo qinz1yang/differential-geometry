@@ -24,19 +24,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_uniform_initial_ball_volume_lower_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ τ ρ κ : ℝ, 0 < τ ∧ 0 < ρ ∧ 0 < κ ∧
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
-        S.base.metric 0 = g → ∀ {T : ℝ},
+      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
+        S.metric 0 = g → ∀ {T : ℝ},
         Icc 0 T ⊆ D.carrier → Ioo 0 T ⊆ D.regular →
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-              (S.base.metric p.1) x₀ p.2 i j)
+              (S.metric p.1) x₀ p.2 i j)
             (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
         ∀ t ∈ Icc (0 : ℝ) T, t ≤ τ → ∀ x : M,
           ∀ r : ℝ, 0 < r → r ≤ ρ →
             ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-              riemannianVolumeMeasure (I := I) (M := M) (S.base.metric t)
-                (riemannianBallOf (S.base.metric t) x r) := by
+              riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
+                (riemannianBallOf (S.metric t) x r) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨ρ, κ₀, hρ, hκ₀, hvolume⟩ :=
     Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound g
@@ -50,7 +50,7 @@ theorem exists_uniform_initial_ball_volume_lower_bound
       simp only [hv, map_zero, zero_apply]
     refine ⟨1, ρ, κ₀, zero_lt_one, hρ, hκ₀, ?_⟩
     intro D S _ _ T _ _ _ t _ _ x r hr hrρ
-    rw [heq (S.base.metric t)]
+    rw [heq (S.metric t)]
     exact hvolume x r hr hrρ
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   obtain ⟨K₂, _, hcurv₂⟩ := exists_normSq_metricRm04_bound g

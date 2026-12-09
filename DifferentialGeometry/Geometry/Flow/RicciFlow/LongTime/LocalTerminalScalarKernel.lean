@@ -45,10 +45,10 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
       Λ ≤ (K.toHistory.event j).incoming.flow.scalar v w * v →
       Λ ≤ ρ * Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w) →
     ∀ U : Set (K.stage j.castSucc).Carrier,
-      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      (∀ x ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
         (Rad / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)), x ∈ U) →
       (∀ x ∈ U, q < (K.toHistory.event j).incoming.flow.scalar v x →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric v)
+        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric v)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       (∀ (first : Fin (K.eventCount + 1)) (hfl : first ≤ j.castSucc),
         ∀ z ∈ U, ∀ (B : BackwardPointTrace K.toHistory first j.castSucc hfl z)
@@ -72,7 +72,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
           |scalarDifferential (K.toHistory.event j).incoming.flow v' x ξ| ≤
             Cgrad * (K.toHistory.event j).incoming.flow.scalar v' x *
               Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' x) *
-              Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner x ξ ξ)) →
+              Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner x ξ ξ)) →
       (∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         v - Bw / (K.toHistory.event j).incoming.flow.scalar v w ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
@@ -87,7 +87,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_localDeriv
         (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
-      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) w
+      ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) w
           (A / Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v w)),
         (K.toHistory.event j).incoming.flow.scalar v z ≤
           Q * (K.toHistory.event j).incoming.flow.scalar v w := by
@@ -139,7 +139,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
       T₀ ≤ K.time j.succ - 3 * Bw / Rk →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
         ∀ (first : Fin (K.eventCount + 1)) (hfl : first ≤ j.castSucc),
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ (B : BackwardPointTrace K.toHistory first j.castSucc hfl z)
           (i : Fin K.eventCount) (hf : first ≤ i.castSucc) (hij : i.castSucc < j.castSucc),
@@ -150,14 +150,14 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
             Cder * (K.toHistory.event i).incoming.flow.scalar v'
               (B.point i.castSucc hf hij.le) ^ 2) →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ v' ∈ Ioo (K.time j.castSucc) t, t - 3 * Bw / Rk ≤ v' →
           q < (K.toHistory.event j).incoming.flow.scalar v' z →
           |derivWithin (fun w' => (K.toHistory.event j).incoming.flow.scalar w' z) (Iic v') v'| ≤
             Cder * (K.toHistory.event j).incoming.flow.scalar v' z ^ 2) →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ v' ∈ Ioo (K.time j.castSucc) t, t - 3 * Bw / Rk ≤ v' →
           q < (K.toHistory.event j).incoming.flow.scalar v' z →
@@ -165,11 +165,11 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
             |scalarDifferential (K.toHistory.event j).incoming.flow v' z ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' z *
                 Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' z) *
-                Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner z ξ ξ)) →
+                Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner z ξ ξ)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         t - 3 * Bw / Rk ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -178,10 +178,10 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
               (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
               (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ x' : (K.stage j.castSucc).Carrier,
-        riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 x' <
+        riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
         (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)
@@ -252,9 +252,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
   have hΛρ' : Λ ≤ ρ * Real.sqrt Rt := by
     have : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) := mul_le_mul_of_nonneg_left hkt hρ0.le
     nlinarith only [hΛρ, this]
-  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
-        ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
+        ((K.toHistory.event j).incoming.flow.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
     intro w hw
     rcases le_or_gt 0 Rad with hRad | hRad
     · refine lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal ?_)
@@ -262,18 +262,18 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
       nlinarith only [mul_le_mul_of_nonneg_left hkt hRad]
     · have h0 : ENNReal.ofReal (Rad / Real.sqrt Rt) = 0 :=
         ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hRad.le hsRt.le)
-      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 w <
+      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 w <
           ENNReal.ofReal (Rad / Real.sqrt Rt) := hw
       rw [h0] at hw'
       exact absurd hw' (not_lt_zero)
-  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * A / Real.sqrt Rt) := by
     refine lt_of_lt_of_le hdt (ENNReal.ofReal_le_ofReal ?_)
     rw [div_le_div_iff₀ hsRk hsRt]
     nlinarith only [mul_le_mul_of_nonneg_left htk hA.le]
   have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
     (by linarith only [hΛR, hRt'.1]) hΛt' hΛρ'
-    (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+    (riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * Rad / Real.sqrt Rk)) hU
     (fun w hw hqw => hWt w hw hqw)
     (fun first hfl z' hz' B i hf hij v' hv' hwin hqv =>

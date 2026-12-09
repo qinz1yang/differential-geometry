@@ -41,7 +41,7 @@ theorem one_le_stepConst (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ) :
   unfold stepConst
   nlinarith
 
-theorem defectJet_step_bound {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+theorem defectJet_step_bound (S : SolutionFamily (I := I) (M := M))
     (h : SmoothRiemannianMetric I M) (K : ℕ → Set M) (Nord : ℕ) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hgeo : ∀ j < Nord, ∀ x ∈ K (j + 1), ∀ e : Fin (Module.finrank ℝ E) → TangentSpace I x,
       (∀ i k, h.inner x (e i) (e k) = if i = k then 1 else 0) →
@@ -62,11 +62,11 @@ theorem defectJet_step_bound {D : RealTimeInterval} (S : SolutionOn (I := I) (M 
           stepConst E Nord ℓ * (Real.sqrt (α * β) + α) := by
   intro j hj r α β hα0 hβ0 hα hβ x hx
   have hstep := norm_nabla_sq_le_of_norm_le_and_norm_nabla_sq_le (I := I) (s := j + 2) h
-    (defectJetField (S.base.metric r) h j r)
-    (defectJetField (S.base.metric r) h (j + 1) r)
-    (defectJetField (S.base.metric r) h (j + 2) r)
-    (fun y => defectJetField_succ_apply (S.base.metric r) h j r y)
-    (fun y => defectJetField_succ_apply (S.base.metric r) h (j + 1) r y)
+    (defectJetField (S.metric r) h j r)
+    (defectJetField (S.metric r) h (j + 1) r)
+    (defectJetField (S.metric r) h (j + 2) r)
+    (fun y => defectJetField_succ_apply (S.metric r) h j r y)
+    (fun y => defectJetField_succ_apply (S.metric r) h (j + 1) r y)
     (K (j + 1)) (K j) hℓ (hgeo j hj)
     (fun y hy => by rw [← defectJet_eq_field]; exact hα y hy)
     (fun y hy => by rw [← defectJet_eq_field]; exact hβ y hy) x hx
@@ -126,14 +126,14 @@ theorem wbCore (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSp
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     (k : ℕ) (K : ℕ → Set U) (hKm : ∀ j, K (j + 1) ⊆ K j) {ℓ B ε t : ℝ} (hℓ : 0 < ℓ) (hB : 1 ≤ B)
     (hε : 0 < ε) (ht : 0 < t)
-    {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := U) D) (hS : IsSolutionOn S')
+    {D : RealTimeInterval} (S' : SolutionFamily (I := 𝓡 3) (M := U)) (hS : IsSolutionOn S' D)
     (hreg : Icc t (2 * t) ⊆ D.regular)
     (hgram : ∀ (x₀ : U) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S'.base.metric p.1) x₀ p.2 i j)
+          (S'.metric p.1) x₀ p.2 i j)
         (Icc t (2 * t) ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hmet : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict H (g r) f U hF hinj)
+    (hmet : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj)
     (hRef : ∀ j ≤ k + 1, ∀ r ∈ Ioo t (2 * t), ∀ x ∈ K 0,
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (j + 2)
         (defectJet S' (H.metric.restrictOpen U) j r x)) ≤ B * r)

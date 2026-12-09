@@ -30,16 +30,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 private theorem pullback_curvature_section_evolution_at
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : IsOpen J) (hJD : J ⊆ D.regular)
     {t : ℝ} (ht : t ∈ J)
     (hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap))
-    (hmetric : ∀ x v w, (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
+    (hmetric : ∀ x v w, (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
     (hdim : Module.finrank ℝ F = 3)
     (hode : ∀ x v, HasDerivWithinAt (fun s => ι s x v)
-      (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
+      (ricciSharp (I := I) (S.metric t) x (ι t x v)) J t) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
@@ -47,21 +47,21 @@ private theorem pullback_curvature_section_evolution_at
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
-      ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
+      ((S.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
       (by
         have hT := mem_algebraicCurvatureTensorSubmodule.mp
-          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric s) y)
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric s) y)
         exact hT.compContinuousLinearMap (ι s y).toContinuousLinearMap)
     let hι₁ := hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric t))
+      (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.metric t))
     ContMDiffCovariantDerivative (cov.exteriorPower 2) ∞ ∧
       (cov.exteriorPower 2).IsMetricCompatible ∧
       ∀ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun y : M => (⋀[ℝ]^2 (V y)) →L[ℝ] ⋀[ℝ]^2 (V y))⟯,
         (∀ s ∈ J, ∀ y, A s y = R s y) →
         ∀ x, HasDerivAt (fun s => A s x)
-          (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2)
+          (rawBundleEndomorphismConnLap (S.metric t) (cov.exteriorPower 2)
             (fun y => A t y) x +
             (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap) t := by
   dsimp only
@@ -72,7 +72,7 @@ private theorem pullback_curvature_section_evolution_at
   exact (hp.2.2 A hA x).hasDerivAt (hJ.mem_nhds ht)
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     {J : Set ℝ} (hJ : IsOpen J) (hreg : J ⊆ D.regular)
@@ -82,18 +82,18 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
         (E := fun y => V y →L[ℝ] TangentSpace I y)
         (ι p.1 p.2).toContinuousLinearMap) (J ×ˢ (univ : Set M)))
     (hmetric : ∀ t ∈ J, ∀ x v w,
-      (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
+      (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
     (hode : ∀ t ∈ J, ∀ x v, HasDerivWithinAt (fun s => ι s x v)
-      (ricciSharp (S.family.metric t) x (ι t x v)) J t)
+      (ricciSharp (S.metric t) x (ι t x v)) J t)
     (hR : ∀ t ∈ Ioc a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (q : ℕ) (hrank : ∀ t ∈ Ioc a b, ∀ x,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = q) :
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = q) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
@@ -105,11 +105,11 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι b y).toLinearEquiv)
       (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-      (leviCivitaConnection (S.family.metric b))
+      (leviCivitaConnection (S.metric b))
     let R := fun r y => exteriorPower.traceNormalizedCurvatureEndomorphism
-      ((S.base.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
+      ((S.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
       ((mem_algebraicCurvatureTensorSubmodule.mp
-        (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric r) y)).compContinuousLinearMap
+        (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) y)).compContinuousLinearMap
           (ι r y).toContinuousLinearMap)
     ∃ K : ContMDiffVectorSubbundle (I := I) (F := ⋀[ℝ]^2 F)
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞),
@@ -136,7 +136,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
   let pull (r : ℝ) (hr : r ∈ J) := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι r y).toLinearEquiv)
     ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (leviCivitaConnection (S.family.metric r))
+    (leviCivitaConnection (S.metric r))
   have hp (r : ℝ) (hr : r ∈ J) :=
     pullback_curvature_section_evolution_at
       (F := F) S hS ι hJ hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)
@@ -155,7 +155,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     · exact (hp r hr).2.1
     · exact (hp b hb).2.1
   have hevol0 : ∀ r ∈ Ioc a b, ∀ y, HasDerivAt (fun u => A u y)
-      (rawBundleEndomorphismConnLap (S.family.metric r) (cov r) (fun z => A r z) y +
+      (rawBundleEndomorphismConnLap (S.metric r) (cov r) (fun z => A r z) y +
         (curvatureOperatorReactionEndomorphism3 (A r y).toLinearMap).toContinuousLinearMap) r := by
     intro r hr y
     simp only [cov, dite_eq_left (hsub hr)]
@@ -164,20 +164,20 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     intro r hr y
     rw [hA r (hsub hr) y]
     exact (traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-      ((VectorBundle.finrank_eq ℝ F V y).trans hdim) (S.family.metric r) y
-      ⟨metricRm04At (S.family.metric r) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) y⟩
+      ((VectorBundle.finrank_eq ℝ F V y).trans hdim) (S.metric r) y
+      ⟨metricRm04At (S.metric r) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) y⟩
       (ι r y) (hmetric r (hsub hr) y)).trans (hrank r hr y)
   have hApos : ∀ r ∈ Ioc a b, ∀ y, (A r y).IsPositive := by
     intro r hr y
     rw [hA r (hsub hr) y]
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
-      ⟨metricRm04At (S.family.metric r) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) y⟩
+      ⟨metricRm04At (S.metric r) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) y⟩
       (hR r hr y) (ι r y).toContinuousLinearMap
   obtain ⟨K, hK, hparallel, hQ⟩ :=
     DifferentialGeometry.Analysis.Parabolic.curvatureOperator_smooth_parallel_kernel_at_right_endpoint
-      S.family.metric cov hcovmetric A hab
+      S.metric cov hcovmetric A hab
       q hArank hApos (fun _ _ => 0) (by
         intro r hr y
         simpa only [map_zero, add_zero] using (hevol0 r hr y).hasDerivWithinAt (s := Ioc a b))
@@ -191,7 +191,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     exact h
 
 theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {J : Set ℝ} {t₀ : ℝ} (hJ : IsOpen J) (hJconn : J.OrdConnected)
     (ht₀ : t₀ ∈ J) (hreg : J ⊆ D.regular)
@@ -199,16 +199,16 @@ theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric t₀).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫)
+    (h₀ : ∀ x v w, (S.metric t₀).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫)
     (hR : ∀ t ∈ Ioc a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (q : ℕ) (hrank : ∀ t ∈ Ioc a b, ∀ x,
-      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = q) :
+      Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) = q) :
     ∃ ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι t₀ x = ι₀ x) ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -220,9 +220,9 @@ theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_
           (E := fun y => TangentSpace I y →L[ℝ] V y)
           (ι p.1 p.2).symm.toContinuousLinearMap) (J ×ˢ (univ : Set M)) ∧
       (∀ t ∈ J, ∀ x v, HasDerivWithinAt (fun s => ι s x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
+        (ricciSharp (S.metric t) x (ι t x v)) J t) ∧
       (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫) ∧
+        (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫) ∧
       letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
       letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
       letI := Bundle.ExteriorPower.fiberBundle F V 2
@@ -233,11 +233,11 @@ theorem exists_uhlenbeck_isometry_with_smooth_parallel_curvatureOperator_kernel_
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun y => (ι b y).toLinearEquiv)
         (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-        (leviCivitaConnection (S.family.metric b))
+        (leviCivitaConnection (S.metric b))
       let R := fun r y => exteriorPower.traceNormalizedCurvatureEndomorphism
-        ((S.base.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
+        ((S.rm04 r y).compContinuousLinearMap (fun _ => (ι r y).toContinuousLinearMap))
         ((mem_algebraicCurvatureTensorSubmodule.mp
-          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric r) y)).compContinuousLinearMap
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) y)).compContinuousLinearMap
             (ι r y).toContinuousLinearMap)
       ∃ K : ContMDiffVectorSubbundle (I := I) (F := ⋀[ℝ]^2 F)
         (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞),

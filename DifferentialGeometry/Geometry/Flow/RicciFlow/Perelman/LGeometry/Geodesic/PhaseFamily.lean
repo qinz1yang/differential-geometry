@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
  {D : RealTimeInterval}
 
 private theorem exists_lRegularizedGeodesicFamily_of_phase_coordinates
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T s0 : ℝ) (x : M) (z0 : E × E)
     (hT : T - s0 ^ 2 ∈ D.regular)
     (hz0pos : z0.1 ∈ interior (extChartAt I x).target) :
@@ -32,7 +32,7 @@ private theorem exists_lRegularizedGeodesicFamily_of_phase_coordinates
             alpha (A, s0) = (extChartAt I x).symm A.1 ∧
             lVelocity (I := I) (fun s ↦ alpha (A, s)) s0 =
               trivFromE (I := I) x ((extChartAt I x).symm A.1) A.2 ∧
-            IsLRegularizedGeodesicOn S T (fun s ↦ alpha (A, s))
+            IsLRegularizedGeodesicOn S D T (fun s ↦ alpha (A, s))
               (Ioo (s0 - epsilon) (s0 + epsilon)) := by
   obtain ⟨epsilon, hepsilon, V, hVopen, hz0V, Phi,
       hPhi0, hPhiSmooth, hPhiDeriv, hPhiMap⟩ :=
@@ -128,11 +128,11 @@ private theorem exists_lRegularizedGeodesicFamily_of_phase_coordinates
       (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) gamma hfield)
   refine ⟨hsdata.1, hgamma, hveldiff, ?_⟩
   calc
-    covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+    covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
         (fun r : Real ↦ lVelocity (I := I) gamma r) s =
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma W s :=
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma W s :=
         covDerivAlong_congr_of_eventuallyEq
-          (I := I) (S.base.metric (T - s ^ 2)) gamma hfield
+          (I := I) (S.metric (T - s ^ 2)) gamma hfield
     _ = lRegularizedAccel S T s (gamma s) (W s) := by
       simpa only [gamma, W] using
         lPhase_accel S T x z s hzs hsdata.2
@@ -158,7 +158,7 @@ variable {A E H M : Type*}
  {D : RealTimeInterval}
 
 theorem exists_lRegularizedGeodesicFamily_of_smooth_phase
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T s0 : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T s0 : ℝ)
     {V : Set A} (hV : IsOpen V) {a0 : A} (ha0 : a0 ∈ V)
     (ζ : A → TangentBundle I M) (hζ : ContMDiffOn 𝓘(ℝ, A) I.tangent ∞ ζ V)
     (hT : T - s0 ^ 2 ∈ D.regular) :
@@ -167,7 +167,7 @@ theorem exists_lRegularizedGeodesicFamily_of_smooth_phase
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (U ×ˢ Ioo (s0 - ε) (s0 + ε)) ∧
         ∀ a ∈ U, α (a, s0) = (ζ a).proj ∧
           lVelocity (I := I) (fun r => α (a, r)) s0 = (ζ a).2 ∧
-          IsLRegularizedGeodesicOn S T (fun r => α (a, r)) (Ioo (s0 - ε) (s0 + ε)) := by
+          IsLRegularizedGeodesicOn S D T (fun r => α (a, r)) (Ioo (s0 - ε) (s0 + ε)) := by
   let x0 := (ζ a0).proj
   let e := trivializationAt E (TangentSpace I) x0
   let V₀ := (V ∩ ζ ⁻¹' e.source) ∩ (V ∩ (fun a => (ζ a).proj) ⁻¹' (extChartAt I x0).source)
@@ -319,8 +319,8 @@ private theorem contDiffAt_lRegularizedGeodesicFamily_seed
   simpa only [f] using hpos.prodMk hvel
 
 private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : F × Real → M} {V : Set F} {J : Set Real}
     {A0 : F} {t : Real} (x0 : M)
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -329,7 +329,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
     (halpha : ContMDiffOn
       (𝓘(Real, F).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ J))
     (hcurves : ∀ A ∈ V,
-      IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) J)
+      IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) J)
     (hsrc : alpha (A0, t) ∈ (chartAt H x0).source)
     (epsilon : Real) (hepsilon : 0 < epsilon)
     {U : Set (E × E)} (hUopen : IsOpen U)
@@ -356,7 +356,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
               (W ×ˢ (J ∪ Ioo (t - epsilon) (t + epsilon))) ∧
             Set.EqOn beta alpha (W ×ˢ J) ∧
             ∀ A ∈ W,
-              IsLRegularizedGeodesicOn S T (fun r ↦ beta (A, r))
+              IsLRegularizedGeodesicOn S D T (fun r ↦ beta (A, r))
                   (J ∪ Ioo (t - epsilon) (t + epsilon)) := by
   classical
   let pos : F → M := fun A ↦ alpha (A, t)
@@ -430,7 +430,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
         DifferentiableAt Real
           (chartRepAt (I := I) (fun q ↦ eta (A, q))
             (fun q : Real ↦ lVelocity (I := I) (fun z ↦ eta (A, z)) q) r) r ∧
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2))
+        covDerivAlong (I := I) (S.metric (T - r ^ 2))
             (fun q ↦ eta (A, q))
             (fun q : Real ↦ lVelocity (I := I) (fun z ↦ eta (A, z)) q) r =
           lRegularizedAccel S T r (eta (A, r))
@@ -484,15 +484,15 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow_eqOn
           (fun w : Real ↦ lVelocity (I := I) gamma w) r) r :=
       hBdiff.congr_of_eventuallyEq
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) gamma hfield)
-    have hacc : covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma
+    have hacc : covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
           (fun w : Real ↦ lVelocity (I := I) gamma w) r =
         lRegularizedAccel S T r (gamma r) (lVelocity (I := I) gamma r) := by
       calc
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
             (fun w : Real ↦ lVelocity (I := I) gamma w) r =
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma B r :=
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma B r :=
             covDerivAlong_congr_of_eventuallyEq
-              (I := I) (S.base.metric (T - r ^ 2)) gamma hfield
+              (I := I) (S.metric (T - r ^ 2)) gamma hfield
         _ = lRegularizedAccel S T r (gamma r) (B r) := by
           simpa only [gamma, B] using lPhase_accel S T x0 z r hzr hrdata.2
         _ = lRegularizedAccel S T r (gamma r)
@@ -621,20 +621,20 @@ variable {A E H M : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
  {D : RealTimeInterval}
 
 theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {V : Set A} (hV : IsOpen V) {a0 : A} (ha0 : a0 ∈ V)
     (ζ : A → TangentBundle I M) (hζ : ContMDiffOn 𝓘(ℝ, A) I.tangent ∞ ζ V)
     {γ : ℝ → M} {J : Set ℝ} {s0 b : ℝ}
     (hJ : IsOpen J) (hconn : IsPreconnected J) (hs0 : s0 ∈ J) (hb : b ∈ J)
     (hstart : γ s0 = (ζ a0).proj) (hvel : lVelocity (I := I) γ s0 = (ζ a0).2)
-    (hγ : IsLRegularizedGeodesicOn S T γ J) :
+    (hγ : IsLRegularizedGeodesicOn S D T γ J) :
     ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsPreconnected K ∧ s0 ∈ K ∧ b ∈ K ∧
         ∃ α : A × ℝ → M,
           ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (U ×ˢ K) ∧
           (∀ a ∈ U, α (a, s0) = (ζ a).proj ∧
             lVelocity (I := I) (fun s => α (a, s)) s0 = (ζ a).2 ∧
-            IsLRegularizedGeodesicOn S T (fun s => α (a, s)) K) ∧
+            IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) K) ∧
           EqOn (fun s => α (a0, s)) γ (K ∩ J) := by
   classical
   let Good : Set ℝ := {r | ∃ U : Set A, IsOpen U ∧ a0 ∈ U ∧ U ⊆ V ∧
@@ -643,7 +643,7 @@ theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
         ContMDiffOn (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I ∞ α (U ×ˢ K) ∧
         ∀ a ∈ U, α (a, s0) = (ζ a).proj ∧
           lVelocity (I := I) (fun s => α (a, s)) s0 = (ζ a).2 ∧
-          IsLRegularizedGeodesicOn S T (fun s => α (a, s)) K}
+          IsLRegularizedGeodesicOn S D T (fun s => α (a, s)) K}
   have hGood0 : s0 ∈ Good := by
     obtain ⟨ε, hε, U, hU, haU, hUV, α, hα, hcurves⟩ :=
       exists_lRegularizedGeodesicFamily_of_smooth_phase S hS T s0 hV ha0 ζ hζ (hγ s0 hs0).1
@@ -766,7 +766,7 @@ theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
     have hcurves' : ∀ a ∈ W,
         beta (a, s0) = (ζ a).proj ∧
           lVelocity (I := I) (fun r => beta (a, r)) s0 = (ζ a).2 ∧
-          IsLRegularizedGeodesicOn S T (fun r => beta (a, r))
+          IsLRegularizedGeodesicOn S D T (fun r => beta (a, r))
             (K ∪ Ioo (t - epsilon) (t + epsilon)) := by
       intro a ha
       have hgerm : (fun r => beta (a, r)) =ᶠ[𝓝 s0] (fun r => alpha (a, r)) := by
@@ -790,18 +790,18 @@ theorem exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase
     ((hcurves a0 haU).2.1.trans hvel.symm)
 
 theorem exists_lRegularizedGeodesicFamily_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) (T : ℝ)
     {γ : ℝ → M} {b : ℝ} (hb : 0 < b)
     (hc1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 b))
     (hclock : ∀ r ∈ Icc 0 b, T - r ^ 2 ∈ D.regular)
-    (hgeo : IsLRegularizedGeodesicOn S T γ (Ioo 0 b)) :
+    (hgeo : IsLRegularizedGeodesicOn S D T γ (Ioo 0 b)) :
     ∃ Z : E, ∃ V : Set E, IsOpen V ∧ Z ∈ V ∧
       ∃ K : Set ℝ, IsOpen K ∧ IsConnected K ∧ (0 : ℝ) ∈ K ∧ K ⊆ Iio b ∧
         ∃ α : E × ℝ → M,
           ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ α (V ×ˢ K) ∧
           (∀ z ∈ V, α (z, 0) = γ 0 ∧
             lVelocity (I := I) (fun r => α (z, r)) 0 = (2 : ℝ) • z ∧
-            IsLRegularizedGeodesicOn S T (fun r => α (z, r)) K) ∧
+            IsLRegularizedGeodesicOn S D T (fun r => α (z, r)) K) ∧
           EqOn (fun r => α (Z, r)) γ (K ∩ Ici 0) := by
   obtain ⟨η, hηeq, e, he, hηgeo⟩ :=
     exists_lRegularizedExtOn S hS T 0 b hb γ hc1 hclock (fun r hr => (hgeo r hr).2)

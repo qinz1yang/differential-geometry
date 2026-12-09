@@ -29,16 +29,16 @@ section Flow
 variable [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
 theorem curvature_derivative_bound_on_fixed_inner_ball
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b tau K R L : ℝ} (hab : a < b) (htau : 0 < tau) (hK : 0 < K)
     (hR : 0 < R) (hL : 0 < L)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     (h : SmoothRiemannianMetric I M) (p : M)
     (hcpt : IsCompact (riemannianClosedBallOf (I := I) h p R))
     (hlower : ∀ s ∈ Set.Icc a b, ∀ y ∈ riemannianClosedBallOf (I := I) h p R,
-      ∀ v : TangentSpace I y, h.inner y v v ≤ L ^ 2 * (S.base.metric s).inner y v v)
+      ∀ v : TangentSpace I y, h.inner y v v ≤ L ^ 2 * (S.metric s).inner y v v)
     (hupper : ∀ s ∈ Set.Icc a b, ∀ y ∈ riemannianClosedBallOf (I := I) h p R,
-      ∀ v : TangentSpace I y, (S.base.metric s).inner y v v ≤ L ^ 2 * h.inner y v v)
+      ∀ v : TangentSpace I y, (S.metric s).inner y v v ≤ L ^ 2 * h.inner y v v)
     (hcurv : ∀ s ∈ Set.Icc a b, ∀ y ∈ riemannianClosedBallOf (I := I) h p R,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K ^ 2) :
     ∀ m : ℕ, ∀ t ∈ Set.Ioo (a + tau) b,
@@ -51,7 +51,7 @@ theorem curvature_derivative_bound_on_fixed_inner_ball
     constructor <;> linarith [ht.1, ht.2]
   obtain ⟨hball, hcapture, hinner⟩ :=
     DifferentialGeometry.Geometry.Metric.fixed_inner_ball_subset_of_local_metric_bounds
-    h (S.base.metric (t - tau)) p hR hL hcpt (hlower _ hstart) (hupper _ hstart)
+    h (S.metric (t - tau)) p hR hL hcpt (hlower _ hstart) (hupper _ hstart)
   have hsk : Real.sqrt K ≠ 0 := (Real.sqrt_pos.mpr hK).ne'
   have hfull : (R * Real.sqrt K / (2 * L)) / Real.sqrt K = R / (2 * L) := by
     field_simp [hsk, hL.ne']
@@ -67,7 +67,7 @@ theorem curvature_derivative_bound_on_fixed_inner_ball
   exact hcapture (by simpa only [hfull, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy)
 
 theorem exists_local_curvature_derivative_bounds_before_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p : M) :
     ∃ (U : Set M) (c : ℝ) (C : ℕ → ℝ), IsOpen U ∧ p ∈ U ∧
@@ -76,7 +76,7 @@ theorem exists_local_curvature_derivative_bounds_before_terminal
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ C m := by
   obtain ⟨h, _V, hcomplete, _hV, _hpV, _heq, _hdom⟩ :=
     exists_riemannianMetricComplete_eqOn_of_isCompact (I := I)
-      (S.base.metric b) (K := {p}) isCompact_singleton
+      (S.metric b) (K := {p}) isCompact_singleton
   have hcpt : IsCompact (riemannianClosedBallOf (I := I) h p 1) :=
     hcomplete.closedEBall_isCompact p 1
   obtain ⟨L, K, hL, hK, hmetric, hcurv⟩ :=

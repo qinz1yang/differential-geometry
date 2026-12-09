@@ -45,29 +45,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a v0 v1 C : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
     (hv01 : v0 ≤ v1) (hreg : Ioc v0 v1 ⊆ D.regular)
-    (hcomplete : ∀ v ∈ Ioc v0 v1, RiemannianMetricComplete (I := I) (S.base.metric v))
+    (hcomplete : ∀ v ∈ Ioc v0 v1, RiemannianMetricComplete (I := I) (S.metric v))
     (x y : M)
     (hcont : ContinuousOn
-      (fun v => (riemannianEDistOf (I := I) (S.base.metric v) x y).toReal) (Icc v0 v1))
+      (fun v => (riemannianEDistOf (I := I) (S.metric v) x y).toReal) (Icc v0 v1))
     (hRic : ∀ v ∈ Ioc v0 v1, ∀ z : M, ∀ w : TangentSpace I z,
-      (riemannianEDistOf (I := I) (S.base.metric v) x z <
+      (riemannianEDistOf (I := I) (S.metric v) x z <
           ENNReal.ofReal (Real.sqrt (3 * (v - a) / C)) ∨
-        riemannianEDistOf (I := I) (S.base.metric v) y z <
+        riemannianEDistOf (I := I) (S.metric v) y z <
           ENNReal.ofReal (Real.sqrt (3 * (v - a) / C))) →
-      ricciTensor (S.base.metric v) z w w ≤ C / (v - a) * (S.base.metric v).inner z w w) :
-    (riemannianEDistOf (I := I) (S.base.metric v0) x y).toReal +
+      ricciTensor (S.metric v) z w w ≤ C / (v - a) * (S.metric v).inner z w w) :
+    (riemannianEDistOf (I := I) (S.metric v0) x y).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v0 - a) ≤
-      (riemannianEDistOf (I := I) (S.base.metric v1) x y).toReal +
+      (riemannianEDistOf (I := I) (S.metric v1) x y).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v1 - a) := by
   set c := Real.sqrt (C / 3) with hcdef
   have hC3 : 0 < C / 3 := by positivity
   have hc : 0 < c := Real.sqrt_pos.2 hC3
   have hcsq : c ^ 2 = C / 3 := Real.sq_sqrt hC3.le
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = v1 + 1 := ⟨_, rfl⟩
-  let d : ℝ → ℝ := fun v => (riemannianEDistOf (I := I) (S.base.metric v) x y).toReal
+  let d : ℝ → ℝ := fun v => (riemannianEDistOf (I := I) (S.metric v) x y).toReal
   let F : ℝ → ℝ := fun s => d (T - s) + 16 * c * Real.sqrt (T - s - a)
   have hFc : ContinuousOn F (Icc 1 (T - v0)) := by
     have h1 : ContinuousOn (fun s : ℝ => d (T - s)) (Icc 1 (T - v0)) := by
@@ -84,7 +84,7 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
     set t' := T - s - a with ht'
     have hTt : (T - s + t') - t' = T - s := by ring
     have hreg' : (T - s + t') - t' ∈ D.regular := by rw [hTt]; exact hreg hv
-    have hcomp' : RiemannianMetricComplete (I := I) (S.base.metric ((T - s + t') - t')) := by
+    have hcomp' : RiemannianMetricComplete (I := I) (S.metric ((T - s + t') - t')) := by
       rw [hTt]; exact hcomplete _ hv
     have hrad : Real.sqrt t' / c = Real.sqrt (3 * (T - s - a) / C) := by
       rw [hcdef, ← Real.sqrt_div' _ hC3.le]
@@ -95,18 +95,18 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
       rw [hcsq, ht']
       field_simp
     have hRic' : ∀ z : M, ∀ w : TangentSpace I z,
-        (riemannianEDistOf (I := I) (S.base.metric ((T - s + t') - t'))
+        (riemannianEDistOf (I := I) (S.metric ((T - s + t') - t'))
             ((fun _ : ℝ => x) t') z < ENNReal.ofReal (Real.sqrt t' / c) ∨
-          riemannianEDistOf (I := I) (S.base.metric ((T - s + t') - t'))
+          riemannianEDistOf (I := I) (S.metric ((T - s + t') - t'))
             ((fun _ : ℝ => y) t') z < ENNReal.ofReal (Real.sqrt t' / c)) →
-        ricciTensor (S.base.metric ((T - s + t') - t')) z w w ≤
-          3 * c ^ 2 / t' * (S.base.metric ((T - s + t') - t')).inner z w w := by
+        ricciTensor (S.metric ((T - s + t') - t')) z w w ≤
+          3 * c ^ 2 / t' * (S.metric ((T - s + t') - t')).inner z w w := by
       intro z w hz
       rw [hTt] at hz ⊢
       rw [hrad] at hz
       rw [hbd]
       exact hRic _ hv z w hz
-    have hspeed : ∀ p : M, Real.sqrt ((S.base.metric ((T - s + t') - t')).inner
+    have hspeed : ∀ p : M, Real.sqrt ((S.metric ((T - s + t') - t')).inner
         ((fun _ : ℝ => p) t') (mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => p) t' 1)
         (mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => p) t' 1)) ≤ 0 := by
       intro p
@@ -116,13 +116,13 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
       (hspeed x) (hspeed y) hRic'
     have hshift : UpperRightDiniLE (fun s'' => d (T - s'')) s (8 * c / Real.sqrt t' + 0 + 0) := by
       have h := upperRightDiniLE_comp_add (c := t' - s)
-        (g := fun s' => (riemannianEDistOf (I := I) (S.base.metric ((T - s + t') - s'))
+        (g := fun s' => (riemannianEDistOf (I := I) (S.metric ((T - s + t') - s'))
           ((fun _ : ℝ => x) s') ((fun _ : ℝ => y) s')).toReal)
         (x := s) (d := 8 * c / Real.sqrt t' + 0 + 0) (by
           rw [show s + (t' - s) = t' by ring]
           exact hD)
       have hfun : (fun s'' => d (T - s'')) = fun y' =>
-          (fun s' => (riemannianEDistOf (I := I) (S.base.metric ((T - s + t') - s'))
+          (fun s' => (riemannianEDistOf (I := I) (S.metric ((T - s + t') - s'))
             ((fun _ : ℝ => x) s') ((fun _ : ℝ => y) s')).toReal) (y' + (t' - s)) := by
         funext y'
         simp only [d]

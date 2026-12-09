@@ -29,33 +29,33 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lMinDomain_down_of_bdd
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     {sigma tau : ℝ}
-    (hmin : (Z, sigma) ∈ lMinDomain S T x)
+    (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (htau : 0 < tau) (hle : tau ≤ sigma)
     (hbddTau : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha 0 = x ∧
-        alpha (Real.sqrt tau) = lExp S T x Z tau ∧
+        alpha (Real.sqrt tau) = lExp S D T x Z tau ∧
         lRegularizedAction S T alpha 0 (Real.sqrt tau) = r})
     (hbddSigma : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha 0 = x ∧
-        alpha (Real.sqrt sigma) = lExp S T x Z sigma ∧
+        alpha (Real.sqrt sigma) = lExp S D T x Z sigma ∧
         lRegularizedAction S T alpha 0 (Real.sqrt sigma) = r}) :
-    (Z, tau) ∈ lMinDomain S T x := by
+    (Z, tau) ∈ lMinDomain S D T x := by
   classical
   rcases lt_or_eq_of_le hle with hlt | rfl
   · have hvec := (mem_lMinDomain S T x Z sigma).1 hmin
-    have hdomTau : (Z, tau) ∈ lExpPosDom S T x :=
+    have hdomTau : (Z, tau) ∈ lExpPosDom S D T x :=
       lExpPosDom_down S T x Z hvec.1 htau hle
     obtain ⟨hsigma, _hsigma0, hbSigma⟩ :=
       (mem_lExpPosDom S T x Z sigma).1 hvec.1
     obtain ⟨_htau, _htau0, hbTau⟩ :=
       (mem_lExpPosDom S T x Z tau).1 hdomTau
-    let gamma : ℝ → M := lRegularizedCurve S T x Z
+    let gamma : ℝ → M := lRegularizedCurve S D T x Z
     have hsqrtTau : 0 < Real.sqrt tau := Real.sqrt_pos.2 htau
     have hsqrtLt : Real.sqrt tau < Real.sqrt sigma :=
       Real.sqrt_lt_sqrt htau.le hlt
@@ -77,12 +77,12 @@ theorem lMinDomain_down_of_bdd
         lRegularizedAction S T gamma 0 (Real.sqrt sigma) =
             lLength S T (squareRootReparametrization gamma) 0 sigma :=
           (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gamma sigma hsigma.le).symm
-        _ = lLength S T (fun r : ℝ ↦ lExp S T x Z r) 0 sigma := rfl
-        _ = lCost S T x (lExp S T x Z sigma) sigma := hvec.2
+        _ = lLength S T (fun r : ℝ ↦ lExp S D T x Z r) 0 sigma := rfl
+        _ = lCost S T x (lExp S D T x Z sigma) sigma := hvec.2
         _ = lRegularizedCostC1 S T 0 (Real.sqrt sigma) x
-            (lExp S T x Z sigma) :=
+            (lExp S D T x Z sigma) :=
           lCost_eq_regularity (I := I) S T x
-            (lExp S T x Z sigma) sigma hsigma.le
+            (lExp S D T x Z sigma) sigma hsigma.le
         _ = lRegularizedCostC1 S T 0 (Real.sqrt sigma) x
             (gamma (Real.sqrt sigma)) := rfl
     have hminSigma :
@@ -112,7 +112,7 @@ theorem lMinDomain_down_of_bdd
         exists_lRegularizedDomain_smoothClamp S T x Z hsqrtTau hbTau
       let z : E := Z
       let alpha : ℝ → M :=
-        fun s ↦ lRegularizedCurve S T x Z (rho s)
+        fun s ↦ lRegularizedCurve S D T x Z (rho s)
       have hrhoM :
           ContMDiff (modelWithCornersSelf ℝ ℝ)
             (modelWithCornersSelf ℝ ℝ) ∞ rho :=
@@ -127,11 +127,11 @@ theorem lMinDomain_down_of_bdd
           ContMDiff (modelWithCornersSelf ℝ ℝ) I ∞ alpha := by
         rw [← contMDiffOn_univ]
         change ContMDiffOn (modelWithCornersSelf ℝ ℝ) I ∞
-          ((fun p : E × ℝ ↦ lRegularizedCurve S T x p.1 p.2) ∘
+          ((fun p : E × ℝ ↦ lRegularizedCurve S D T x p.1 p.2) ∘
             fun s : ℝ ↦ (z, rho s)) univ
         exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
           (fun s _hs ↦ by
-            change rho s ∈ lRegularizedDomain S T x Z
+            change rho s ∈ lRegularizedDomain S D T x Z
             exact hrhoRange s)
       have halpha :
           ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha :=
@@ -145,8 +145,8 @@ theorem lMinDomain_down_of_bdd
       refine ⟨lRegularizedAction S T alpha 0 (Real.sqrt tau),
         alpha, halpha, ?_, ?_, rfl⟩
       · simp only [alpha, hrho0, lRegularizedCurve_zero]
-      · change lRegularizedCurve S T x Z (rho (Real.sqrt tau)) =
-          lRegularizedCurve S T x Z (Real.sqrt tau)
+      · change lRegularizedCurve S D T x Z (rho (Real.sqrt tau)) =
+          lRegularizedCurve S D T x Z (Real.sqrt tau)
         rw [hrhob]
     have hcostGe :
         lRegularizedAction S T gamma 0 (Real.sqrt tau) ≤
@@ -174,26 +174,26 @@ theorem lMinDomain_down_of_bdd
     apply (mem_lMinDomain S T x Z tau).2
     refine ⟨hdomTau, ?_⟩
     calc
-      lLength S T (fun r : ℝ ↦ lExp S T x Z r) 0 tau =
+      lLength S T (fun r : ℝ ↦ lExp S D T x Z r) 0 tau =
           lRegularizedAction S T gamma 0 (Real.sqrt tau) := by
         change lLength S T (squareRootReparametrization gamma) 0 tau =
           lRegularizedAction S T gamma 0 (Real.sqrt tau)
         exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gamma tau htau.le
-      _ = lCost S T x (lExp S T x Z tau) tau := hcostEq
+      _ = lCost S T x (lExp S D T x Z tau) tau := hcostEq
   · exact hmin
 
 theorem lMinDomain_down_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M) (Z : TangentSpace I x)
     {sigma tau : ℝ}
-    (hmin : (Z, sigma) ∈ lMinDomain S T x)
+    (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (htau : 0 < tau) (hle : tau ≤ sigma)
     (hRmSigma : ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4
-        (S.base.rm04 t z) ≤ K) :
-    (Z, tau) ∈ lMinDomain S T x := by
-  have hdomSigma : (Z, sigma) ∈ lExpPosDom S T x :=
+      normSq0S (I := I) (S.metric t) z 4
+        (S.rm04 t z) ≤ K) :
+    (Z, tau) ∈ lMinDomain S D T x := by
+  have hdomSigma : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z sigma).1 hmin).1
   have hsigma : 0 < sigma := htau.trans_le hle
   have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
@@ -216,8 +216,8 @@ theorem lMinDomain_down_of_rm
     intro t ht
     exact hregSigma (hsub ht)
   have hRmTau : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4
-        (S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (S.metric t) z 4
+        (S.rm04 t z) ≤ K := by
     intro t ht z
     exact hRmSigma t (hsub ht) z
   apply lMinDomain_down_of_bdd (I := I) S hS T x Z hmin htau hle
@@ -225,35 +225,35 @@ theorem lMinDomain_down_of_rm
       le_rfl (Real.sqrt_nonneg tau)
       (by simpa only [Real.sq_sqrt htau.le] using hregTau)
       (by simpa only [Real.sq_sqrt htau.le] using hRmTau)
-      x (lExp S T x Z tau)
+      x (lExp S D T x Z tau)
   · exact lRegularizedCosts_bdd_rm (I := I) S hS K T 0 (Real.sqrt sigma)
       le_rfl (Real.sqrt_nonneg sigma)
       (by simpa only [Real.sq_sqrt hsigma.le] using hregSigma)
       (by simpa only [Real.sq_sqrt hsigma.le] using hRmSigma)
-      x (lExp S T x Z sigma)
+      x (lExp S D T x Z sigma)
 
 theorem lRegularizedCosts_prefix_bdd_of_min
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x)
     {sigma tau : ℝ}
-    (hmin : (Z, sigma) ∈ lMinDomain S T x)
+    (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (htau : 0 < tau) (hle : tau ≤ sigma)
     (hbddSigma : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha 0 = x ∧
-        alpha (Real.sqrt sigma) = lExp S T x Z sigma ∧
+        alpha (Real.sqrt sigma) = lExp S D T x Z sigma ∧
         lRegularizedAction S T alpha 0 (Real.sqrt sigma) = r}) :
     BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧ alpha 0 = x ∧
-        alpha (Real.sqrt tau) = lExp S T x Z tau ∧
+        alpha (Real.sqrt tau) = lExp S D T x Z tau ∧
         lRegularizedAction S T alpha 0 (Real.sqrt tau) = r} := by
   classical
   rcases lt_or_eq_of_le hle with hlt | rfl
   · have hvec := (mem_lMinDomain S T x Z sigma).1 hmin
     obtain ⟨hsigma, _hsigma0, hbSigma⟩ :=
       (mem_lExpPosDom S T x Z sigma).1 hvec.1
-    let gamma : ℝ → M := lRegularizedCurve S T x Z
+    let gamma : ℝ → M := lRegularizedCurve S D T x Z
     have hsqrtTau : 0 < Real.sqrt tau := Real.sqrt_pos.2 htau
     have hsqrtLt : Real.sqrt tau < Real.sqrt sigma :=
       Real.sqrt_lt_sqrt htau.le hlt
@@ -275,12 +275,12 @@ theorem lRegularizedCosts_prefix_bdd_of_min
         lRegularizedAction S T gamma 0 (Real.sqrt sigma) =
             lLength S T (squareRootReparametrization gamma) 0 sigma :=
           (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gamma sigma hsigma.le).symm
-        _ = lLength S T (fun r : ℝ ↦ lExp S T x Z r) 0 sigma := rfl
-        _ = lCost S T x (lExp S T x Z sigma) sigma := hvec.2
+        _ = lLength S T (fun r : ℝ ↦ lExp S D T x Z r) 0 sigma := rfl
+        _ = lCost S T x (lExp S D T x Z sigma) sigma := hvec.2
         _ = lRegularizedCostC1 S T 0 (Real.sqrt sigma) x
-            (lExp S T x Z sigma) :=
+            (lExp S D T x Z sigma) :=
           lCost_eq_regularity (I := I) S T x
-            (lExp S T x Z sigma) sigma hsigma.le
+            (lExp S D T x Z sigma) sigma hsigma.le
         _ = lRegularizedCostC1 S T 0 (Real.sqrt sigma) x
             (gamma (Real.sqrt sigma)) := rfl
     have hminSigma :

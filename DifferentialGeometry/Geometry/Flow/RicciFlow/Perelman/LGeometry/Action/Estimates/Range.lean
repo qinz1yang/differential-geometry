@@ -22,7 +22,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 private theorem lagrangian_integrable
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedLagrangian S T α) volume a b := by
@@ -38,7 +38,7 @@ private theorem lagrangian_integrable
   exact hLag
 
 private theorem potential_integrable
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (fun s => 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s)) volume a b := by
@@ -52,7 +52,7 @@ private theorem potential_integrable
     (((continuous_const.mul (continuous_id.pow 2)).continuousOn).mul hc)
 
 private theorem regularized_integrability
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a ≤ b) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier) :
     IntervalIntegrable (lRegularizedSpeedSq S T α) volume a b ∧
@@ -71,12 +71,12 @@ private theorem regularized_integrability
   ring
 
 theorem riemannianEDistOf_le_of_lRegularizedAction_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) (T a b A C Q : ℝ)
     (hab : a ≤ b) (hQ : 0 ≤ Q) (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc a b, ∀ v : TangentSpace I (α s),
-      g.inner (α s) v v ≤ Q * (S.base.metric (T - s ^ 2)).inner (α s) v v)
+      g.inner (α s) v v ≤ Q * (S.metric (T - s ^ 2)).inner (α s) v v)
     (hpot : ∀ s ∈ Icc a b, C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s))
     (hact : lRegularizedAction S T α a b ≤ A) :
     ∀ s ∈ Icc a b, riemannianEDistOf g (α a) (α s) ≤
@@ -94,14 +94,14 @@ theorem riemannianEDistOf_le_of_lRegularizedAction_le
     (Real.sqrt_le_sqrt (sub_le_sub_right hs.2 a)) (Real.sqrt_nonneg _)
 
 theorem riemannianEDistOf_lt_of_lRegularizedAction_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric I M) (T b A C Q r : ℝ)
     (hb : 0 ≤ b) (hQ : 0 ≤ Q)
     (α : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α)
     (htime : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.carrier)
     (hmetric : ∀ s ∈ Icc 0 b, ∀ z : M,
       riemannianEDistOf g (α 0) z ≤ ENNReal.ofReal r → ∀ v : TangentSpace I z,
-      g.inner z v v ≤ Q * (S.base.metric (T - s ^ 2)).inner z v v)
+      g.inner z v v ≤ Q * (S.metric (T - s ^ 2)).inner z v v)
     (hpot : ∀ s ∈ Icc 0 b, C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (α s))
     (hact : lRegularizedAction S T α 0 b ≤ A)
     (hreach : Real.sqrt b * Real.sqrt (Q * (2 * (A - C * b))) < r) :

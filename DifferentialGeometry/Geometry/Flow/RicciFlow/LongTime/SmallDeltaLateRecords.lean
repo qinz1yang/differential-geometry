@@ -33,7 +33,7 @@ theorem cutTubeDisjoint_of_wholeComponent (Rc : GeometricCutoffRecord H i pp)
     {p' : (H.stage i.castSucc).Carrier} {v : ℕ → ℝ}
     (hvt : Tendsto v atTop (𝓝[<] H.time i.succ))
     (hW : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      ((H.event i).incoming.flow.base.metric (v n)) η C1w C2w p',
+      ((H.event i).incoming.flow.metric (v n)) η C1w C2w p',
       (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R) :
     ∀ j, Disjoint (connectedComponent p')
       (Set.range ((H.event i).transition.trace.tubes.tube j)) := by
@@ -69,7 +69,7 @@ theorem htrans_event_record (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
     (hnot : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2 q,
       W.capTubeHasNeckChart ε) :
     ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ := by
+      ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ := by
   have hlt : Geometry.Neck.neckModelTolerance (ε / 2) < 1 / 11 := by
     have := Geometry.Neck.neckModelTolerance_le (ε / 2)
     linarith [D.ηout_lt]
@@ -77,14 +77,14 @@ theorem htrans_event_record (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
     (le_refl (Geometry.Neck.neckModelTolerance (ε / 2))) h1 h2 hnot
   intro hev
   have hev' : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ :=
+      ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ :=
     hev.mono fun n hn => not_not.mp hn
   have hposround : ∃ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
+      ((H.event i).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p,
       (∃ wh d sc, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.positive wh d sc) ∨ ∃ wh R, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
     exact Geometry.Neck.alt_posOrRound_of_not_fineMarginGood
-      (g := (H.event i).incoming.flow.base.metric (D.v n)) hη (by linarith) hC1f hC2f hm hm'
+      (g := (H.event i).incoming.flow.metric (D.v n)) hη (by linarith) hC1f hC2f hm hm'
       hbad W hW
   have hvt : Tendsto D.v atTop (𝓝[<] H.time i.succ) :=
     tendsto_nhdsWithin_iff.mpr ⟨D.v_tendsto, Eventually.of_forall fun n => (D.v_mem n).2⟩
@@ -195,7 +195,7 @@ theorem htransE_of_smallDelta {P : OrientedThreeStage.{u}} {g : P.Metric}
           (¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2 q,
             W.capTubeHasNeckChart ε) →
           ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-            (((Kh k).event (i k)).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p',
+            (((Kh k).event (i k)).incoming.flow.metric (D.v n)) η₁ C1₁ C2₁ p',
             W.capTubeHasNeckChart η₁ := by
   intro ind c hc Kh Tn _ hTc aSeed _ hclock h1' _ _ σ _ _ _ has _ _ _ _ _ _ _ _ _ _ _ i hi
   have hlate : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by

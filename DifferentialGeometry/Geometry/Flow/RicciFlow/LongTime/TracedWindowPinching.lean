@@ -40,16 +40,15 @@ theorem exists_prepared_traced_window_pinching
         ∃ U : TopologicalSpace.Opens (H.stageAt t).Carrier,
           (U : Set (H.stageAt t).Carrier) =
             riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ ∧
-        ∃ B : SolutionOn (I := ThreeModel) (M := U)
-            (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)),
-          IsSolutionOn B ∧
-          B.base.metric 0 =
+        ∃ B : SolutionFamily (I := ThreeModel) (M := U),
+          IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) ∧
+          B.metric 0 =
             (scaleMetric R hR (H.stageMetric (H.activeStage t) t)).restrictOpen U ∧
           ∀ s ∈ Icc (-θ) 0, ∀ x : U,
-            curvDerivNormSq 0 (B.base.metric s) x ≤ K ^ 2 ∧
-            curvatureOperatorLowerBoundAt (B.base.metric s) x
-              (metricAlgebraicCurvatureTensorAt (B.base.metric s) x)
-              (DifferentialGeometry.Analysis.rescalePinchingFunction Lambda Phi (metricScalarAt (B.base.metric s) x)) := by
+            curvDerivNormSq 0 (B.metric s) x ≤ K ^ 2 ∧
+            curvatureOperatorLowerBoundAt (B.metric s) x
+              (metricAlgebraicCurvatureTensorAt (B.metric s) x)
+              (DifferentialGeometry.Analysis.rescalePinchingFunction Lambda Phi (metricScalarAt (B.metric s) x)) := by
   obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
   obtain ⟨Phi, hPhi, hpin⟩ := exists_age_normalized_pinching.{u}
   refine ⟨a₀, Phi, ha₀, hPhi, ?_⟩
@@ -73,13 +72,13 @@ theorem exists_prepared_traced_window_pinching
     have hhi := div_le_div_of_nonneg_right hs.2 hR.le
     simp only [neg_div, zero_div] at hlo hhi
     constructor <;> linarith
-  let B := S.parabolicClosedWindow t R θ hR hθ.le
-  have hB : IsSolutionOn B :=
+  let B := parabolicSolution S t R hR
+  have hB : IsSolutionOn B (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
     isSolutionOn_parabolicClosedWindow S hS (T := (t : ℝ)) hR hθ.le
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
   refine ⟨hMin, mul_pos hMin hR, U, hU, B, hB, ?_, ?_⟩
-  · change scaleMetric R hR (S.base.metric ((t : ℝ) + 0 / R)) = _
+  · change scaleMetric R hR (S.metric ((t : ℝ) + 0 / R)) = _
     rw [zero_div, add_zero, hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t)]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -88,9 +87,9 @@ theorem exists_prepared_traced_window_pinching
     have hv := hwindow s hs
     refine ⟨?_, ?_⟩
     · change curvDerivNormSq 0
-        (scaleMetric R hR (S.base.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
+        (scaleMetric R hR (S.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
       rw [curvDerivNormSq_scaleMetric]
-      have hb : curvDerivNormSq 0 (S.base.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
+      have hb : curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
         hRm _ hv x
       calc
         _ ≤ R⁻¹ ^ (0 + 2) * (K * R) ^ 2 :=
@@ -102,9 +101,9 @@ theorem exists_prepared_traced_window_pinching
       have hvt : v ≤ t := hv.2
       let j : H.StageInterval (H.activeStage a) (H.activeStage t) :=
         ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩
-      have hscaled : B.base.metric s =
+      have hscaled : B.metric s =
           localPullMetric (scaleMetric R hR (H.stageMetric j.val v)) (f j) (hf j) := by
-        change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
+        change scaleMetric R hR (S.metric ((t : ℝ) + s / R)) = _
         rw [hmetric j _ hv (H.activeStage_mem v), localPullMetric_scaleMetric]
       have hage : aMin ≤ a₀ + (v : ℝ) := by
         rw [haMin]

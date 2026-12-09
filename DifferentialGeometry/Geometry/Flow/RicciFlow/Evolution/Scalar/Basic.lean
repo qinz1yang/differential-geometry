@@ -79,18 +79,18 @@ theorem scalarEvolutionEquationOn_of_contractedBianchi
 omit [SigmaCompactSpace M] in
 theorem scalar_evolution_of_smooth_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (hmetric : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.metric (t : Real) = S.family.metric (t : Real))
+      G.metric (t : Real) = S.metric (t : Real))
     (hconnection : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.connection (t : Real) = S.family.connection (t : Real)) :
+      G.connection (t : Real) = S.connection (t : Real)) :
     ScalarEvolutionEquationOn (D := D)
       S.scalar
       (fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (S.scalar t) x)
       (fun t x =>
-        normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)) := by
+        normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)) := by
   intro t x
   exact hS.scalarEvolution G hmetric hconnection t x
 

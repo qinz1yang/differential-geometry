@@ -36,8 +36,8 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 private theorem scalar_hasDerivAt_of_regular
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t : Real} (ht : t ∈ D.regular) (x : M) :
     HasDerivAt (fun s : Real => S.scalar s x)
       (deriv (fun s : Real => S.scalar s x) t) t := by
@@ -47,15 +47,15 @@ private theorem scalar_hasDerivAt_of_regular
 omit [SigmaCompactSpace M] in
 private theorem path_speedSq_continuousOn
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : a < b)
     (hregular : Set.Icc a b ⊆ D.regular)
     (gamma : Real → M)
     (hgamma : ContMDiffOn 𝓘(Real, Real) I 1 gamma (Set.Icc a b)) :
     ContinuousOn
       (fun t : Real =>
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real))
           (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real)))
       (Set.Icc a b) := by
@@ -96,16 +96,16 @@ private theorem path_speedSq_continuousOn
 private theorem scalar_path_differential_inequality
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin a b t : Real} (horigin : origin < a)
     (hregular : Set.Icc origin b ⊆ D.regular)
@@ -113,13 +113,13 @@ private theorem scalar_path_differential_inequality
     (ht : t ∈ Set.Ioo a b) :
     0 ≤
       (deriv (fun s : Real => S.scalar s (gamma t)) t +
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (gradientAt (I := I) (flowG (I := I) S) t
             (S.scalar t) (gamma t))
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) +
       S.scalar t (gamma t) / (t - origin) +
       (1 / 4 : Real) *
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real))
           (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real)) *
         S.scalar t (gamma t) := by
@@ -134,23 +134,23 @@ private theorem scalar_path_differential_inequality
   have htrace := hamilton_trace_harnack (I := I) S hS hcomplete hcurv hR
     clock hclock (gamma t) ((1 / 2 : Real) • w)
   have hinner :
-      (S.base.metric t).inner (gamma t)
+      (S.metric t).inner (gamma t)
         (gradientAt (I := I) (flowG (I := I) S) t
           (S.scalar t) (gamma t)) ((1 / 2 : Real) • w) =
       (1 / 2 : Real) *
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (gradientAt (I := I) (flowG (I := I) S) t
             (S.scalar t) (gamma t)) w := by
     rw [map_smul]
     simp [smul_eq_mul]
   have hricScale :
-      metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
+      metricRicci (I := I) (M := M) (S.metric t) (gamma t)
           (vec2 ((1 / 2 : Real) • w) ((1 / 2 : Real) • w)) =
         (1 / 4 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
+          metricRicci (I := I) (M := M) (S.metric t) (gamma t)
             (vec2 w w) := by
     have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
-      (metricRicci (I := I) (M := M) (S.base.metric t) (gamma t))
+      (metricRicci (I := I) (M := M) (S.metric t) (gamma t))
       (1 / 2 : Real) w w
     norm_num [pow_two] at hscale ⊢
     exact hscale
@@ -158,34 +158,34 @@ private theorem scalar_path_differential_inequality
   have htraceRaw :
       0 ≤ deriv (fun s : Real => S.scalar s (gamma t)) t +
           S.scalar t (gamma t) / (t - origin) +
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (gradientAt (I := I) (flowG (I := I) S) t
             (S.scalar t) (gamma t)) w +
         2 * ((1 / 4 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
+          metricRicci (I := I) (M := M) (S.metric t) (gamma t)
             (vec2 w w)) := by
     simpa [clock, HarnackClock.elapsed] using htrace
   have htrace' :
       0 ≤ deriv (fun s : Real => S.scalar s (gamma t)) t +
-          (S.base.metric t).inner (gamma t)
+          (S.metric t).inner (gamma t)
             (gradientAt (I := I) (flowG (I := I) S) t
               (S.scalar t) (gamma t)) w +
         S.scalar t (gamma t) / (t - origin) +
         (1 / 2 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
+          metricRicci (I := I) (M := M) (S.metric t) (gamma t)
             (vec2 w w) := by
     nlinarith [htraceRaw]
   have hupper0 :=
     metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
-      (I := I) (M := M) (S.base.metric t) (gamma t)
+      (I := I) (M := M) (S.metric t) (gamma t)
       (hR t htreg (gamma t)) w
   have hupper :
-      metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
+      metricRicci (I := I) (M := M) (S.metric t) (gamma t)
           (vec2 w w) ≤
         (S.scalar t (gamma t) / 2) *
-          (S.base.metric t).inner (gamma t) w w := by
-    simpa [metricScalarAt, SolutionOn.scalar_eq_metricTrace,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt] using hupper0
+          (S.metric t).inner (gamma t) w w := by
+    simpa [metricScalarAt, SolutionFamily.scalar_apply,
+      SolutionFamily.ricciAt, SolutionFamily.ricciAt] using hupper0
   have hupperHalf := mul_le_mul_of_nonneg_left hupper
     (show 0 ≤ (1 / 2 : Real) by norm_num)
   have hwWithin :
@@ -233,16 +233,16 @@ private theorem tensor02_apply_basis_left_eq_sum
 theorem hamilton_scalar_clock_deriv_nonneg
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (clock : HarnackClock)
     (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
@@ -264,9 +264,9 @@ theorem hamilton_scalar_clock_deriv_nonneg
     (dR := fun s : Real => deriv (fun r : Real => S.scalar r x) s)
     clock.origin_lt_time
   have hRicZero :
-      metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 (0 : TangentSpace I x) 0) = 0 := by
-    exact (metricRicci (I := I) (M := M) (S.base.metric clock.time) x).map_coord_zero
+    exact (metricRicci (I := I) (M := M) (S.metric clock.time) x).map_coord_zero
       (i := 0) (by simp [vec2])
   rw [hRicZero] at htrace
   simpa [HarnackClock.elapsed] using htrace
@@ -274,16 +274,16 @@ theorem hamilton_scalar_clock_deriv_nonneg
 theorem hamilton_scalar_clock_monotoneOn
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁)
     (hregular : Set.Icc origin t₂ ⊆ D.regular) (x : M) :
@@ -310,9 +310,9 @@ theorem hamilton_scalar_clock_monotoneOn
     have htrace := hamilton_trace_harnack (I := I) S hS hcomplete hcurv hR
       clock hclock x (0 : TangentSpace I x)
     have hRicZero :
-        metricRicci (I := I) (M := M) (S.base.metric s) x
+        metricRicci (I := I) (M := M) (S.metric s) x
           (vec2 (0 : TangentSpace I x) 0) = 0 := by
-      exact (metricRicci (I := I) (M := M) (S.base.metric s) x).map_coord_zero
+      exact (metricRicci (I := I) (M := M) (S.metric s) x).map_coord_zero
         (i := 0) (by simp [vec2])
     rw [hRicZero] at htrace
     simpa [clock, HarnackClock.elapsed] using htrace
@@ -320,16 +320,16 @@ theorem hamilton_scalar_clock_monotoneOn
 theorem hamilton_scalar_two_time
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁) (htimes : t₁ ≤ t₂)
     (hregular : Set.Icc origin t₂ ⊆ D.regular) (x : M) :
@@ -348,18 +348,17 @@ theorem hamilton_scalar_two_time
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
 private theorem trace_path_energy_integral_within_eq
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {a b : Real} (hab : a < b) (gamma : Real → M) :
     intervalIntegral
         (fun t : Real =>
-          (S.base.metric t).inner (gamma t)
+          (S.metric t).inner (gamma t)
             (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real))
             (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real)))
         a b MeasureTheory.volume =
       intervalIntegral
         (fun t : Real =>
-          (S.base.metric t).inner (gamma t)
+          (S.metric t).inner (gamma t)
             (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
             (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
         a b MeasureTheory.volume := by
@@ -374,16 +373,16 @@ private theorem trace_path_energy_integral_within_eq
 private theorem trace_harnack_path_within_of_contMDiffOn
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁) (htimes : t₁ < t₂)
     (hregular : Set.Icc origin t₂ ⊆ D.regular)
@@ -393,20 +392,20 @@ private theorem trace_harnack_path_within_of_contMDiffOn
         Real.exp (-(1 / 4 : Real) *
           intervalIntegral
             (fun t : Real =>
-              (S.base.metric t).inner (gamma t)
+              (S.metric t).inner (gamma t)
                 (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc t₁ t₂) t (1 : Real))
                 (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc t₁ t₂) t (1 : Real)))
             t₁ t₂ MeasureTheory.volume) *
       S.scalar t₁ (gamma t₁) ≤ S.scalar t₂ (gamma t₂) := by
   let speedSq : Real → Real := fun t =>
-    (S.base.metric t).inner (gamma t)
+    (S.metric t).inner (gamma t)
       (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc t₁ t₂) t (1 : Real))
       (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc t₁ t₂) t (1 : Real))
   let R : Real → Real := fun t => S.scalar t (gamma t)
   let dR : Real → Real := fun t =>
     deriv (fun s : Real => S.scalar s (gamma t)) t +
-      (S.base.metric t).inner (gamma t)
-        (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+      (S.metric t).inner (gamma t)
+        (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
         (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
   let q : Real → Real := (fun t : Real => t - origin) * R
   let q' : Real → Real := fun t => R t + (t - origin) * dR t
@@ -443,7 +442,7 @@ private theorem trace_harnack_path_within_of_contMDiffOn
     have htime := scalar_hasDerivAt_of_regular (I := I) S hS htreg (gamma t)
     have halong :=
       DifferentialGeometry.Analysis.Calculus.hasDerivAt_along_curve
-        (I := I) (g := S.base.metric t) hscalarJoint hgammaAt htime
+        (I := I) (g := S.metric t) hscalarJoint hgammaAt htime
     have halong' : HasDerivAt R (dR t) t := by
       simpa only [R, dR] using halong
     change HasDerivAt (fun s : Real => (s - origin) * R s)
@@ -498,16 +497,16 @@ private theorem trace_harnack_path_within_of_contMDiffOn
 theorem hamilton_trace_harnack_path_of_contMDiffOn
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁) (htimes : t₁ < t₂)
     (hregular : Set.Icc origin t₂ ⊆ D.regular)
@@ -517,7 +516,7 @@ theorem hamilton_trace_harnack_path_of_contMDiffOn
         Real.exp (-(1 / 4 : Real) *
           intervalIntegral
             (fun t : Real =>
-              (S.base.metric t).inner (gamma t)
+              (S.metric t).inner (gamma t)
                 (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
                 (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
             t₁ t₂ MeasureTheory.volume) *
@@ -530,15 +529,15 @@ theorem hamilton_trace_harnack_path_of_contMDiffOn
 omit [SigmaCompactSpace M] in
 private theorem trace_path_energy_intervalIntegrable_of_piecewiseContMDiffOn
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b : Real} (hab : a < b)
     (hregular : Set.Icc a b ⊆ D.regular)
     (gamma : Real → M)
     (hgamma : PiecewiseContMDiffOn I 1 gamma a b) :
     IntervalIntegrable
       (fun t : Real =>
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
       MeasureTheory.volume a b := by
@@ -550,7 +549,7 @@ private theorem trace_path_energy_intervalIntegrable_of_piecewiseContMDiffOn
         S hS hab hregular gamma hgamma
       have hwithinInt : IntervalIntegrable
           (fun t : Real =>
-            (S.base.metric t).inner (gamma t)
+            (S.metric t).inner (gamma t)
               (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real))
               (mfderivWithin 𝓘(Real, Real) I gamma (Set.Icc a b) t (1 : Real)))
           MeasureTheory.volume a b :=
@@ -578,16 +577,16 @@ private theorem trace_path_energy_intervalIntegrable_of_piecewiseContMDiffOn
 theorem hamilton_trace_harnack_path
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁) (htimes : t₁ < t₂)
     (hregular : Set.Icc origin t₂ ⊆ D.regular)
@@ -597,7 +596,7 @@ theorem hamilton_trace_harnack_path
         Real.exp (-(1 / 4 : Real) *
           intervalIntegral
             (fun t : Real =>
-              (S.base.metric t).inner (gamma t)
+              (S.metric t).inner (gamma t)
                 (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
                 (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
             t₁ t₂ MeasureTheory.volume) *
@@ -619,7 +618,7 @@ theorem hamilton_trace_harnack_path
       have hright := ihbc (origin := origin)
         (horigin.trans hab) hbc hregularBC
       let energy : Real → Real := fun t =>
-        (S.base.metric t).inner (gamma t)
+        (S.metric t).inner (gamma t)
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
       change (a - origin) / (b - origin) *
@@ -682,27 +681,27 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem hamilton_trace_harnack_distance
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {origin t₁ t₂ : Real} (horigin : origin < t₁) (htimes : t₁ < t₂)
     (hregular : Set.Icc origin t₂ ⊆ D.regular)
     (x y : M) (hy : y ∈ connectedComponent x) :
     (t₁ - origin) / (t₂ - origin) *
         Real.exp
-          (-((riemannianEDistOf (I := I) (S.base.metric t₁) x y).toReal ^ 2 /
+          (-((riemannianEDistOf (I := I) (S.metric t₁) x y).toReal ^ 2 /
             (4 * (t₂ - t₁)))) *
       S.scalar t₁ x ≤ S.scalar t₂ y := by
   classical
-  let g := S.base.metric t₁
+  let g := S.metric t₁
   have ht₁reg : t₁ ∈ D.regular :=
     hregular ⟨horigin.le, htimes.le⟩
   have hfin : riemannianEDistOf (I := I) g x y ≠ (⊤ : ENNReal) := by
@@ -868,11 +867,11 @@ theorem hamilton_trace_harnack_distance
     exact hregular ⟨horigin.le.trans ht.1, ht.2⟩
   have hRic : ∀ t ∈ Set.Icc t₁ t₂, ∀ z : M,
       ∀ w : TangentSpace I z,
-        0 ≤ ricciTensor (I := I) (S.base.metric t) z w w := by
+        0 ≤ ricciTensor (I := I) (S.metric t) z w w := by
     intro t ht z w
     simpa only [← metricRicciAt_apply_eq_ricciTensor] using
       metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
-        (I := I) (M := M) (S.base.metric t) z (hR t (hpathRegular ht) z) w
+        (I := I) (M := M) (S.metric t) z (hR t (hpathRegular ht) z) w
   have hcarrier : Set.Icc t₁ t₂ ⊆ D.carrier := by
     intro t ht
     exact D.regular_subset (hpathRegular ht)
@@ -880,7 +879,7 @@ theorem hamilton_trace_harnack_distance
     (I := I) S hS hcarrier
       (fun t ht => hpathRegular ⟨ht.1.le, ht.2⟩) hRic
   let energy : Real → Real := fun t =>
-    (S.base.metric t).inner (gamma t)
+    (S.metric t).inner (gamma t)
       (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
       (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
   have henergyPoint : ∀ t ∈ Set.Icc t₁ t₂,
@@ -934,7 +933,7 @@ theorem hamilton_trace_harnack_distance
     rw [hON i₀ i₀, ite_eq_left rfl, mul_one] at hRicUpper
     nlinarith
   have hscalar : 0 ≤ S.scalar t₁ x := by
-    change 0 ≤ metricScalarAt (I := I) (M := M) (S.base.metric t₁) x
+    change 0 ≤ metricScalarAt (I := I) (M := M) (S.metric t₁) x
     simpa only [g] using hscalarMetric
   have hexp :
       Real.exp (-(d ^ 2 / (4 * delta))) ≤
@@ -953,7 +952,7 @@ theorem hamilton_trace_harnack_distance
   calc
     (t₁ - origin) / (t₂ - origin) *
           Real.exp
-            (-((riemannianEDistOf (I := I) (S.base.metric t₁) x y).toReal ^ 2 /
+            (-((riemannianEDistOf (I := I) (S.metric t₁) x y).toReal ^ 2 /
               (4 * (t₂ - t₁)))) *
         S.scalar t₁ x =
         (t₁ - origin) / (t₂ - origin) *
@@ -970,29 +969,29 @@ theorem hamilton_trace_harnack_distance
 private theorem exists_ricci_preimage
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (clock : HarnackClock)
     (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
     (x : M) :
     ∃ Y : TangentSpace I x,
       ∀ Z : TangentSpace I x,
-        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+        metricRicci (I := I) (M := M) (S.metric clock.time) x
             (vec2 Y Z) =
-          (S.base.metric clock.time).inner x
+          (S.metric clock.time).inner x
             (gradientAt (I := I) (flowG (I := I) S) clock.time
               (S.scalar clock.time) x) Z := by
   classical
-  let g := S.base.metric clock.time
+  let g := S.metric clock.time
   let gradR := gradientAt (I := I) (flowG (I := I) S) clock.time
     (S.scalar clock.time) x
   let RicT := metricRicci (I := I) (M := M) g x
@@ -1096,81 +1095,81 @@ private theorem exists_ricci_preimage
 theorem hamilton_trace_ricci_kernel_annihilation_at
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (clock : HarnackClock)
     (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
     (x : M) (Z : TangentSpace I x)
     (hZ : ∀ W : TangentSpace I x,
-      metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 Z W) = 0) :
-    (S.base.metric clock.time).inner x
+    (S.metric clock.time).inner x
       (gradientAt (I := I) (flowG (I := I) S) clock.time
         (S.scalar clock.time) x) Z = 0 := by
   obtain ⟨Y, hY⟩ := exists_ricci_preimage (I := I)
     S hS hcomplete hcurv hR clock hclock x
-  have hZY : metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+  have hZY : metricRicci (I := I) (M := M) (S.metric clock.time) x
       (vec2 Z Y) = 0 := hZ Y
   have hYZ := hY Z
-  have hsym : metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+  have hsym : metricRicci (I := I) (M := M) (S.metric clock.time) x
       (vec2 Y Z) =
-      metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      metricRicci (I := I) (M := M) (S.metric clock.time) x
         (vec2 Z Y) :=
-    metricRicciAt_symm (I := I) (S.base.metric clock.time) x Y Z
+    metricRicciAt_symm (I := I) (S.metric clock.time) x Y Z
   rw [hsym, hZY] at hYZ
   exact hYZ.symm
 
 theorem hamilton_trace_harnack_optimized
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (clock : HarnackClock)
     (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
     (x : M) :
     ∃ Y : TangentSpace I x,
       (∀ Z : TangentSpace I x,
-        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+        metricRicci (I := I) (M := M) (S.metric clock.time) x
             (vec2 Y Z) =
-          (S.base.metric clock.time).inner x
+          (S.metric clock.time).inner x
             (gradientAt (I := I) (flowG (I := I) S) clock.time
               (S.scalar clock.time) x) Z) ∧
       (∀ Z : TangentSpace I x,
         (∀ W : TangentSpace I x,
-          metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+          metricRicci (I := I) (M := M) (S.metric clock.time) x
               (vec2 Z W) =
-            (S.base.metric clock.time).inner x
+            (S.metric clock.time).inner x
               (gradientAt (I := I) (flowG (I := I) S) clock.time
                 (S.scalar clock.time) x) W) →
-        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+        metricRicci (I := I) (M := M) (S.metric clock.time) x
             (vec2 Z Z) =
-          metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+          metricRicci (I := I) (M := M) (S.metric clock.time) x
             (vec2 Y Y)) ∧
       0 ≤ deriv (fun s : Real => S.scalar s x) clock.time +
           S.scalar clock.time x / clock.elapsed -
         (1 / 2 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+          metricRicci (I := I) (M := M) (S.metric clock.time) x
             (vec2 Y Y) := by
   classical
-  let g := S.base.metric clock.time
+  let g := S.metric clock.time
   let gradR := gradientAt (I := I) (flowG (I := I) S) clock.time
     (S.scalar clock.time) x
   let RicT := metricRicci (I := I) (M := M) g x
@@ -1307,39 +1306,39 @@ theorem hamilton_trace_harnack_optimized
 theorem hamilton_ancient_trace_harnack
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t : Real} (hregular : Set.Iic t ⊆ D.regular)
     (x : M) (V : TangentSpace I x) :
     0 ≤ deriv (fun s : Real => S.scalar s x) t +
-      2 * (S.base.metric t).inner x
+      2 * (S.metric t).inner x
         (gradientAt (I := I) (flowG (I := I) S) t
           (S.scalar t) x) V +
-      2 * metricRicci (I := I) (M := M) (S.base.metric t) x
+      2 * metricRicci (I := I) (M := M) (S.metric t) x
         (vec2 V V) := by
   have hscalarMetric :=
     metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
-      (I := I) (M := M) (S.base.metric t) x
+      (I := I) (M := M) (S.metric t) x
       (hR t (hregular (Set.mem_Iic.mpr le_rfl)) x)
   have hscalar : 0 ≤ S.scalar t x := by
-    change 0 ≤ metricScalarAt (I := I) (M := M) (S.base.metric t) x
+    change 0 ≤ metricScalarAt (I := I) (M := M) (S.metric t) x
     exact hscalarMetric
   have hlimit := hamilton_ancient_trace_expression_nonneg
     (dR := deriv (fun s : Real => S.scalar s x) t)
     (R := S.scalar t x)
-    (b := 2 * (S.base.metric t).inner x
+    (b := 2 * (S.metric t).inner x
       (gradientAt (I := I) (flowG (I := I) S) t
         (S.scalar t) x) V +
-      2 * metricRicci (I := I) (M := M) (S.base.metric t) x
+      2 * metricRicci (I := I) (M := M) (S.metric t) x
         (vec2 V V))
     (t := t)
     (hshift := by
@@ -1357,25 +1356,25 @@ theorem hamilton_ancient_trace_harnack
 theorem hamilton_ancient_scalar_deriv_nonneg
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t : Real} (hregular : Set.Iic t ⊆ D.regular) (x : M) :
     0 ≤ deriv (fun s : Real => S.scalar s x) t := by
   have htrace := hamilton_ancient_trace_harnack (I := I)
     S hS hcomplete hcurv hR hregular x (0 : TangentSpace I x)
   have hRicZero :
-      metricRicci (I := I) (M := M) (S.base.metric t) x
+      metricRicci (I := I) (M := M) (S.metric t) x
         (vec2 (0 : TangentSpace I x) 0) = 0 := by
-    exact (metricRicci (I := I) (M := M) (S.base.metric t) x).map_coord_zero
+    exact (metricRicci (I := I) (M := M) (S.metric t) x).map_coord_zero
       (i := 0) (by simp [vec2])
   rw [hRicZero] at htrace
   simpa using htrace
@@ -1383,16 +1382,16 @@ theorem hamilton_ancient_scalar_deriv_nonneg
 theorem hamilton_ancient_scalar_monotoneOn
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {a b : Real} (hregular : Set.Iic b ⊆ D.regular) (x : M) :
     MonotoneOn (fun s : Real => S.scalar s x) (Set.Icc a b) := by
@@ -1420,16 +1419,16 @@ theorem hamilton_ancient_scalar_monotoneOn
 theorem hamilton_ancient_scalar_two_time
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : Real} (htimes : t₁ ≤ t₂)
     (hregular : Set.Iic t₂ ⊆ D.regular) (x : M) :
@@ -1441,39 +1440,39 @@ theorem hamilton_ancient_scalar_two_time
 theorem hamilton_ancient_trace_harnack_optimized
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t : Real} (hregular : Set.Iic t ⊆ D.regular) (x : M) :
     ∃ Y : TangentSpace I x,
       (∀ Z : TangentSpace I x,
-        metricRicci (I := I) (M := M) (S.base.metric t) x
+        metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Y Z) =
-          (S.base.metric t).inner x
+          (S.metric t).inner x
             (gradientAt (I := I) (flowG (I := I) S) t
               (S.scalar t) x) Z) ∧
       (∀ Z : TangentSpace I x,
         (∀ W : TangentSpace I x,
-          metricRicci (I := I) (M := M) (S.base.metric t) x
+          metricRicci (I := I) (M := M) (S.metric t) x
               (vec2 Z W) =
-            (S.base.metric t).inner x
+            (S.metric t).inner x
               (gradientAt (I := I) (flowG (I := I) S) t
                 (S.scalar t) x) W) →
-        metricRicci (I := I) (M := M) (S.base.metric t) x
+        metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Z Z) =
-          metricRicci (I := I) (M := M) (S.base.metric t) x
+          metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Y Y)) ∧
       0 ≤ deriv (fun s : Real => S.scalar s x) t -
         (1 / 2 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) x
+          metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Y Y) := by
   let clock : HarnackClock := ⟨t - 1, t, by linarith⟩
   have hclock : Set.Icc clock.origin clock.time ⊆ D.regular := by
@@ -1482,45 +1481,45 @@ theorem hamilton_ancient_trace_harnack_optimized
   obtain ⟨Y, hY, hchoice, _⟩ := hamilton_trace_harnack_optimized (I := I)
     S hS hcomplete hcurv hR clock hclock x
   have hproducer : ∀ Z : TangentSpace I x,
-      metricRicci (I := I) (M := M) (S.base.metric t) x
+      metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 Y Z) =
-        (S.base.metric t).inner x
+        (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t
             (S.scalar t) x) Z := by
     simpa only [clock] using hY
   have hminimal : ∀ Z : TangentSpace I x,
       (∀ W : TangentSpace I x,
-        metricRicci (I := I) (M := M) (S.base.metric t) x
+        metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Z W) =
-          (S.base.metric t).inner x
+          (S.metric t).inner x
             (gradientAt (I := I) (flowG (I := I) S) t
               (S.scalar t) x) W) →
-      metricRicci (I := I) (M := M) (S.base.metric t) x
+      metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 Z Z) =
-        metricRicci (I := I) (M := M) (S.base.metric t) x
+        metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 Y Y) := by
     simpa only [clock] using hchoice
   refine ⟨Y, hproducer, hminimal, ?_⟩
   have htrace := hamilton_ancient_trace_harnack (I := I)
     S hS hcomplete hcurv hR hregular x ((-1 / 2 : Real) • Y)
   have hinner :
-      (S.base.metric t).inner x
+      (S.metric t).inner x
           (gradientAt (I := I) (flowG (I := I) S) t
             (S.scalar t) x) ((-1 / 2 : Real) • Y) =
         (-1 / 2 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) x
+          metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Y Y) := by
     rw [map_smul]
     simp only [smul_eq_mul]
     rw [← hproducer Y]
   have hRicScale :
-      metricRicci (I := I) (M := M) (S.base.metric t) x
+      metricRicci (I := I) (M := M) (S.metric t) x
           (vec2 ((-1 / 2 : Real) • Y) ((-1 / 2 : Real) • Y)) =
         (1 / 4 : Real) *
-          metricRicci (I := I) (M := M) (S.base.metric t) x
+          metricRicci (I := I) (M := M) (S.metric t) x
             (vec2 Y Y) := by
     have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
-      (metricRicci (I := I) (M := M) (S.base.metric t) x)
+      (metricRicci (I := I) (M := M) (S.metric t) x)
       (-1 / 2 : Real) Y Y
     norm_num [pow_two] at hscale ⊢
     exact hscale
@@ -1530,16 +1529,16 @@ theorem hamilton_ancient_trace_harnack_optimized
 theorem hamilton_ancient_trace_harnack_path
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : Real} (htimes : t₁ < t₂)
     (hregular : Set.Iic t₂ ⊆ D.regular)
@@ -1548,7 +1547,7 @@ theorem hamilton_ancient_trace_harnack_path
     Real.exp (-(1 / 4 : Real) *
         intervalIntegral
           (fun t : Real =>
-            (S.base.metric t).inner (gamma t)
+            (S.metric t).inner (gamma t)
               (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
               (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
           t₁ t₂ MeasureTheory.volume) *
@@ -1563,16 +1562,16 @@ theorem hamilton_ancient_trace_harnack_path
 theorem hamilton_ancient_trace_harnack_path_of_contMDiffOn
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : Real} (htimes : t₁ < t₂)
     (hregular : Set.Iic t₂ ⊆ D.regular)
@@ -1581,7 +1580,7 @@ theorem hamilton_ancient_trace_harnack_path_of_contMDiffOn
     Real.exp (-(1 / 4 : Real) *
         intervalIntegral
           (fun t : Real =>
-            (S.base.metric t).inner (gamma t)
+            (S.metric t).inner (gamma t)
               (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
               (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)))
           t₁ t₂ MeasureTheory.volume) *
@@ -1592,22 +1591,22 @@ theorem hamilton_ancient_trace_harnack_path_of_contMDiffOn
 theorem hamilton_ancient_trace_harnack_distance
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     {t₁ t₂ : Real} (htimes : t₁ < t₂)
     (hregular : Set.Iic t₂ ⊆ D.regular)
     (x y : M) (hy : y ∈ connectedComponent x) :
     Real.exp
-          (-((riemannianEDistOf (I := I) (S.base.metric t₁) x y).toReal ^ 2 /
+          (-((riemannianEDistOf (I := I) (S.metric t₁) x y).toReal ^ 2 /
             (4 * (t₂ - t₁)))) *
         S.scalar t₁ x ≤
       S.scalar t₂ y := by
@@ -1621,47 +1620,47 @@ theorem hamilton_ancient_trace_harnack_distance
 theorem hamilton_ancient_backward_time_trace
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hcomplete : ∀ t ∈ D.regular,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
       ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.regular, ∀ x : M,
       metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (T : Real) (tau : Set.Ioi (0 : Real))
     (hregular : Set.Iic (T - (tau : Real)) ⊆ D.regular)
     (x : M) (V : TangentSpace I x) :
     0 ≤ -deriv (fun s : Real => S.scalar (T - s) x) (tau : Real) -
-      2 * (S.base.metric (T - (tau : Real))).inner x
+      2 * (S.metric (T - (tau : Real))).inner x
         (gradientAt (I := I) (flowG (I := I) S) (T - (tau : Real))
           (S.scalar (T - (tau : Real))) x) V +
       2 * metricRicci (I := I) (M := M)
-        (S.base.metric (T - (tau : Real))) x (vec2 V V) := by
+        (S.metric (T - (tau : Real))) x (vec2 V V) := by
   have hforward := hamilton_ancient_trace_harnack (I := I)
     S hS hcomplete hcurv hR hregular x (-V)
   have htime : deriv (fun s : Real => S.scalar (T - s) x) (tau : Real) =
       -deriv (fun s : Real => S.scalar s x) (T - (tau : Real)) := by
     exact deriv_comp_const_sub (fun s : Real => S.scalar s x) T (tau : Real)
   have hinner :
-      (S.base.metric (T - (tau : Real))).inner x
+      (S.metric (T - (tau : Real))).inner x
           (gradientAt (I := I) (flowG (I := I) S) (T - (tau : Real))
             (S.scalar (T - (tau : Real))) x) (-V) =
-        -(S.base.metric (T - (tau : Real))).inner x
+        -(S.metric (T - (tau : Real))).inner x
           (gradientAt (I := I) (flowG (I := I) S) (T - (tau : Real))
             (S.scalar (T - (tau : Real))) x) V := by
     rw [map_neg]
   have hRic :
       metricRicci (I := I) (M := M)
-          (S.base.metric (T - (tau : Real))) x (vec2 (-V) (-V)) =
+          (S.metric (T - (tau : Real))) x (vec2 (-V) (-V)) =
         metricRicci (I := I) (M := M)
-          (S.base.metric (T - (tau : Real))) x (vec2 V V) := by
+          (S.metric (T - (tau : Real))) x (vec2 V V) := by
     have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
       (metricRicci (I := I) (M := M)
-        (S.base.metric (T - (tau : Real))) x) (-1 : Real) V V
+        (S.metric (T - (tau : Real))) x) (-1 : Real) V V
     simpa [pow_two] using hscale
   rw [hinner, hRic] at hforward
   rw [htime]

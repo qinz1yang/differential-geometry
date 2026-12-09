@@ -43,7 +43,7 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     (hcUpper : ∀ i, c i < 1 / 3)
     (hpositive : ∀ i, ∀ x : F.M, 0 < F.S.scalar (a i) x)
     (hpinch : ∀ i, ∀ x : F.M, ∀ v : TangentSpace I x,
-      c i * F.S.scalar (a i) x * (F.S.family.metric (a i)).inner x v v ≤
+      c i * F.S.scalar (a i) x * (F.S.metric (a i)).inner x v v ≤
         F.S.ricciAt (a i) x (vec2 v v)) : IsShrinkingSphericalSpaceFormFlow F := by
   let _ : CompactSpace F.M := hcompact
   let _ : ConnectedSpace F.M := hconn
@@ -61,14 +61,14 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
   let k := 1 / (4 * T)
   have hk : 0 < k := one_div_pos.mpr (mul_pos (by norm_num) hT)
   have hsec : ∀ x : F.M, ∀ X Y : TangentSpace I x,
-      metricRm04StandardAt (F.S.family.metric 0) x X Y Y X = k *
-        ((F.S.family.metric 0).inner x X X * (F.S.family.metric 0).inner x Y Y -
-          (F.S.family.metric 0).inner x X Y * (F.S.family.metric 0).inner x X Y) := by
+      metricRm04StandardAt (F.S.metric 0) x X Y Y X = k *
+        ((F.S.metric 0).inner x X X * (F.S.metric 0).inner x Y Y -
+          (F.S.metric 0).inner x X Y * (F.S.metric 0).inner x X Y) := by
     intro x X Y
-    let g := F.S.family.metric 0
+    let g := F.S.metric 0
     obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-      ricciEigen3 g (F.S.ricciAt 0 x) hdim (SolutionOn.ricciAt_symm F.S 0 x)
-    have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := 0) (x := x) (basis := basis) horth
+      ricciEigen3 g (F.S.ricciAt 0 x) hdim (SolutionFamily.ricciAt_symm F.S 0 x)
+    have htrace := SolutionFamily.riemannFromRicci3DTraceDataAt F.S (t := 0) (x := x) (basis := basis) horth
     have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt 0 x)) i j =
         ((-F.S.scalar 0 x) / 3) * delta3 i j := by
       rw [ricciCompAt_apply]
@@ -81,17 +81,17 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     rw [hprofile 0 le_rfl x] at hRm
     dsimp only [k, T]
     refine hRm.trans ?_
-    simp only [SolutionOn.family, sub_zero, div_mul_eq_div_div]
+    simp only [sub_zero, div_mul_eq_div_div]
     ring
   obtain ⟨D, e, hQ⟩ := Metric.exists_roundSphereQuotient_metric hcompact hconn
-    (inferInstance : I.Boundaryless) hdim (F.S.family.metric 0) k hk hsec
+    (inferInstance : I.Boundaryless) hdim (F.S.metric 0) k hk hsec
   refine ⟨T, hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [hmetric t ht, scaleMetric_inner, scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
   rw [hQ x v w]
-  change ((T - t) / T) * (F.S.family.metric 0).inner x v w =
-    (4 * (T - t)) * (k * (F.S.family.metric 0).inner x v w)
+  change ((T - t) / T) * (F.S.metric 0).inner x v w =
+    (4 * (T - t)) * (k * (F.S.metric 0).inner x v w)
   dsimp only [k]
   simp only [div_mul_eq_div_div]
   ring
@@ -131,11 +131,11 @@ local instance pastHomothetySigma : SigmaCompactSpace F.M := F.sigmaCompact
 omit [I.Boundaryless] in
 private theorem backward_homothetic_ricci
     (g : SmoothRiemannianMetric I F.M) {a T : ℝ} (ha : a ≤ 0) (haT : a < T)
-    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.family.metric t =
+    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.metric t =
       scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (sub_pos.mpr (ht.trans_lt haT))) g)
     {s : ℝ} (hs : s < a) (x : F.M) (v w : TangentSpace I x) :
     F.S.ricciAt s x (vec2 v w) = 2 * g.inner x v w := by
-  have hevent : (fun t : ℝ => (F.S.family.metric t).inner x v w) =ᶠ[𝓝 s]
+  have hevent : (fun t : ℝ => (F.S.metric t).inner x v w) =ᶠ[𝓝 s]
       (fun t : ℝ => 4 * (T - t) * g.inner x v w) := by
     filter_upwards [Iio_mem_nhds hs] with t ht
     rw [hmetric t ht.le, scaleMetric_inner]
@@ -153,28 +153,28 @@ omit [I.Boundaryless] in
 private theorem backward_homothetic_einstein3
     (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric I F.M)
     {a T : ℝ} (ha : a ≤ 0) (haT : a < T)
-    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.family.metric t =
+    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.metric t =
       scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (sub_pos.mpr (ht.trans_lt haT))) g)
     {s : ℝ} (hs : s < a) (x : F.M) :
     F.S.scalar s x = 3 / (2 * (T - s)) ∧
       ∀ v w : TangentSpace I x, F.S.ricciAt s x (vec2 v w) =
-        (F.S.scalar s x / 3) * (F.S.family.metric s).inner x v w := by
+        (F.S.scalar s x / 3) * (F.S.metric s).inner x v w := by
   have hTs : 0 < T - s := sub_pos.mpr (hs.trans haT)
   have hcoef (v w : TangentSpace I x) : F.S.ricciAt s x (vec2 v w) =
-      (1 / (2 * (T - s))) * (F.S.family.metric s).inner x v w := by
+      (1 / (2 * (T - s))) * (F.S.metric s).inner x v w := by
     rw [backward_homothetic_ricci F g ha haT hmetric hs x v w,
       hmetric s hs.le, scaleMetric_inner]
     field_simp [hTs.ne']
     ring
   have hRic : F.S.ricciAt s x =
-      (1 / (2 * (T - s))) • metricTensor0S (F.S.family.metric s) x := by
+      (1 / (2 * (T - s))) • metricTensor0S (F.S.metric s) x := by
     ext v
     have hv : v = vec2 (v 0) (v 1) := by
       funext i
       fin_cases i <;> rfl
     rw [hv, Tensor0SSpace.smul_apply, metricTensor0S_apply]
     exact hcoef _ _
-  have htrace := SolutionOn.scalar_eq_metricTrace F.S s x
+  have htrace := SolutionFamily.scalar_apply F.S s x
   rw [hRic, metricTracePair0SAt_smul, metricTracePair0SAt_metric, hdim] at htrace
   have hscalar : F.S.scalar s x = 3 / (2 * (T - s)) := by
     calc
@@ -190,7 +190,7 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_homothety
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
     (hcompact : CompactSpace F.M) (g : SmoothRiemannianMetric I F.M)
     {a T : ℝ} (ha : a ≤ 0) (haT : a < T)
-    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.family.metric t =
+    (hmetric : ∀ (t : ℝ) (ht : t ≤ a), F.S.metric t =
       scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (sub_pos.mpr (ht.trans_lt haT))) g) :
     IsShrinkingSphericalSpaceFormFlow F := by
   let times : ℕ → ℝ := fun i => a - ((i : ℝ) + 1)
@@ -221,16 +221,16 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_homothety
     rw [(backward_homothetic_einstein3 F hdim g ha haT hmetric (hbefore i) x).1]
     exact div_pos (by norm_num) (mul_pos (by norm_num) (sub_pos.mpr ((hbefore i).trans haT)))
   have hpinch (i : ℕ) (x : F.M) (v : TangentSpace I x) :
-      c i * F.S.scalar (times i) x * (F.S.family.metric (times i)).inner x v v ≤
+      c i * F.S.scalar (times i) x * (F.S.metric (times i)).inner x v v ≤
         F.S.ricciAt (times i) x (vec2 v v) := by
     rw [(backward_homothetic_einstein3 F hdim g ha haT hmetric (hbefore i) x).2 v v]
     calc
       _ ≤ ((1 / 3 : ℝ) * F.S.scalar (times i) x) *
-          (F.S.family.metric (times i)).inner x v v :=
+          (F.S.metric (times i)).inner x v v :=
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right (hcUpper i).le (hpositive i x).le)
           (DifferentialGeometry.metric_inner_self_nonneg
-            (F.S.family.metric (times i)) x v)
+            (F.S.metric (times i)) x v)
       _ = _ := by ring
   exact ancient_sphericalSpaceFormFlow_of_backward_pinching F hdim hconn hcompact
     htimes hc hcUpper hpositive hpinch
@@ -286,7 +286,7 @@ theorem round_of_curvatureNormalizedFlow_round
     have hpos := div_pos hT hQ
     dsimp only [Tpast]
     linarith
-  have hpast (t : ℝ) (ht : t ≤ t0) : F.S.family.metric t =
+  have hpast (t : ℝ) (ht : t ≤ t0) : F.S.metric t =
       scaleMetric (4 * (Tpast - t))
         (mul_pos (by norm_num) (sub_pos.mpr (ht.trans_lt hTpast))) g := by
     have hs : Q * (t - t0) ≤ 0 :=
@@ -296,7 +296,7 @@ theorem round_of_curvatureNormalizedFlow_round
       field_simp [hQ.ne']
       ring
     have h := hmetric (Q * (t - t0)) hs
-    change scaleMetric Q hQ (F.S.family.metric (parabolicTime t0 Q (Q * (t - t0)))) =
+    change scaleMetric Q hQ (F.S.metric (parabolicTime t0 Q (Q * (t - t0)))) =
       scaleMetric (4 * (T - Q * (t - t0)))
         (mul_pos (by norm_num) (sub_pos.mpr (hs.trans_lt hT))) g at h
     rw [htime] at h

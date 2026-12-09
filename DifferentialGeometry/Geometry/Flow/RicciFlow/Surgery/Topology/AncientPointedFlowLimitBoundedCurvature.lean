@@ -29,7 +29,7 @@ universe u
 theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bounds
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    (hS : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval))
+    (hS : IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) ancientTimeInterval)
     (hcomplete : ∀ t ≤ 0, RiemannianMetricComplete (G t))
     (hcone : ∀ t ≤ 0, ∀ x : M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone)
@@ -40,7 +40,7 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
     ∃ C : ℝ, ∀ t ≤ 0, ∀ x : M, metricScalarAt (G t) x ≤ C := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  let S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval := { base.metric := G }
+  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M) := { metric := G }
   have hdiff : ∀ t < 0, ∀ x : M,
       DifferentiableAt ℝ (fun v => metricScalarAt (G v) x) t := by
     intro t ht x
@@ -99,14 +99,14 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_slice_bo
         hB hK (fun v hv => hdiff v (lt_of_le_of_lt hv.2 ht0) x)
         (fun v hv hBv => hderB v (lt_of_le_of_lt hv.2 ht0) hBv) hsB
         (hKδ _ (by linarith) (by linarith [htδ.2])) t ⟨hst, le_rfl⟩
-  have hcompleteR : ∀ t ∈ ancientTimeInterval.regular, RiemannianMetricComplete (S.base.metric t) :=
+  have hcompleteR : ∀ t ∈ ancientTimeInterval.regular, RiemannianMetricComplete (S.metric t) :=
     fun t ht => hcomplete t (le_of_lt ht)
   have hRR : ∀ t ∈ ancientTimeInterval.regular, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := fun t ht => hcone t (le_of_lt ht)
   have hcurv : ∀ c d : ℝ, Icc c d ⊆ ancientTimeInterval.regular →
       ∃ C : ℝ, ∀ t ∈ Icc c d, ∀ x : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C := by
+        Tensor0SBundle.normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C := by
     intro c d hcd
     obtain ⟨C, hC⟩ := hwin c d hcd
     refine ⟨100 ^ 2 * C ^ 2, fun t ht x => ?_⟩
@@ -129,7 +129,7 @@ theorem exists_scalar_bound_of_ancient_curvatureOperator_nonnegative_of_spatialC
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
       {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M},
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval) →
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) ancientTimeInterval →
       (∀ t ≤ 0, RiemannianMetricComplete (G t)) →
       (∀ t ≤ 0, ∀ x : M,
         metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone) →
@@ -164,8 +164,7 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit :
       ∀ {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
         {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (φ k j hj)}
         {G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M}, G 0 = P.metric →
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-        ancientTimeInterval) →
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval →
       ∀ {ψ : ℕ → ℕ}, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,

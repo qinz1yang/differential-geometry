@@ -29,9 +29,9 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem exists_contMDiff_one_lRegularizedAction_approximation_of_compatible_chartH1_pair
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T : Real) (t : Fin 3 → Real) (htmono : Monotone t)
     (p : Fin 2 → M)
     (v : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))

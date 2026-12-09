@@ -31,8 +31,8 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     {s decay A : ℝ} (hs : s ≤ 0) (hdecay : 0 < decay) (hA : 0 ≤ A) :
     (∫⁻ q, ENNReal.ofReal (A * Real.exp
-      (-decay * (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal ^ 2))
-      ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric s)) ≠ (⊤ : ENNReal) := by
+      (-decay * (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal ^ 2))
+      ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric s)) ≠ (⊤ : ENNReal) := by
   let : ConnectedSpace F.M := hF.connected
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
@@ -43,9 +43,9 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
-      simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
+      simpa only [PointedFlowData.rmNormSq, SolutionFamily.family] using
         DifferentialGeometry.Tensor0SBundle.normSq0S_nonneg
-          (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x)
+          (I := I) (F.S.metric t) x 4 (F.S.rm04 t x)
     have hz : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=
       le_antisymm hb (Real.sqrt_nonneg _)
     exact hx ((Real.sqrt_eq_zero hn).mp hz)
@@ -53,42 +53,42 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
   obtain ⟨K, hK, hvol⟩ := exists_ancientKappa_volumeMeasure_le_exp F hF
   have hmeasure := hvol s 0 hs le_rfl
   let f : F.M → ENNReal := fun q => ENNReal.ofReal (A * Real.exp
-    (-decay * (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal ^ 2))
+    (-decay * (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal ^ 2))
   have hmono := MeasureTheory.lintegral_mono' hmeasure (le_refl f)
   rw [MeasureTheory.lintegral_smul_measure] at hmono
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hF.complete 0 (by simp [ancientTimeInterval_carrier])⟩
-  have hRic : RicciBoundedBelow (I := I) (F.S.base.metric 0) 0 := by
+  have hRic : RicciBoundedBelow (I := I) (F.S.metric 0) 0 := by
     intro x v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric 0) x).mpr
+      (F.S.metric 0) x).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator 0 (by simp [ancientTimeInterval_carrier]) x n c a b
   have hgauss := lintegral_gaussian_riemannianEDistOf_le
-    (F.S.base.metric 0) hcomplete p hdecay hRic 0
+    (F.S.metric 0) hcomplete p hdecay hRic 0
   have hgauss' : (∫⁻ q, ENNReal.ofReal (Real.exp
-      (-decay * (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal ^ 2))
-      ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)) ≤
+      (-decay * (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal ^ 2))
+      ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)) ≤
       (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
         ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) * gaussianTail
           (Module.finrank ℝ E) decay 0) := by
     have htailset : {q : F.M | (0 : ℝ) ≤
-        (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal} = Set.univ := by
+        (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal} = Set.univ := by
       ext q
       simp only [mem_ofPred_eq, mem_univ, iff_true]
       exact ENNReal.toReal_nonneg
     rw [← MeasureTheory.setLIntegral_univ, ← htailset]
     simpa only [Nat.cast_zero] using hgauss
   have hAint : (∫⁻ q, f q ∂riemannianVolumeMeasure (I := I) (M := F.M)
-      (F.S.base.metric 0)) ≤ ENNReal.ofReal A *
+      (F.S.metric 0)) ≤ ENNReal.ofReal A *
       ((((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
         ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) * gaussianTail
           (Module.finrank ℝ E) decay 0)) := by
     have hf : (fun q => f q) = (fun q => ENNReal.ofReal A * ENNReal.ofReal
-        (Real.exp (-decay * (riemannianEDistOf (I := I) (F.S.base.metric 0) p q).toReal ^ 2))) := by
+        (Real.exp (-decay * (riemannianEDistOf (I := I) (F.S.metric 0) p q).toReal ^ 2))) := by
       funext q
       dsimp only [f]
       rw [ENNReal.ofReal_mul hA]
@@ -110,7 +110,7 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
   apply ne_top_of_le_ne_top hfinite'
   calc
     _ ≤ ENNReal.ofReal (Real.sqrt (Real.exp (2 * K * (0 - s)) ^ Module.finrank ℝ E)) •
-        (∫⁻ q, f q ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)) := hmono
+        (∫⁻ q, f q ∂riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)) := hmono
     _ ≤ ENNReal.ofReal (Real.sqrt (Real.exp (2 * K * (0 - s)) ^ Module.finrank ℝ E)) •
         (ENNReal.ofReal A *
           (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *

@@ -58,16 +58,16 @@ theorem IncomingSlab.exists_metric_limit_on_terminalRegularOpen
     ∃ gInf : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen,
       ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ p : ℕ,
         ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[<] s, ∀ q ≤ p, ∀ x ∈ K,
-          metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-            gInf ((G.flow.base.metric a).restrictOpen G.terminalRegularOpen) x < ε := by
+          metricDerivNorm q ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
+            gInf ((G.flow.metric a).restrictOpen G.terminalRegularOpen) x < ε := by
   classical
   obtain ⟨τ, hτmono, hτmem, hτlim⟩ := exists_seq_strictMono_tendsto' G.lt
   have hτ : Tendsto τ atTop (𝓝[<] s) :=
     tendsto_nhdsWithin_iff.mpr ⟨hτlim, Eventually.of_forall (fun n => (hτmem n).2)⟩
   let g : ℝ → SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+    fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen
   let gRef : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-    (G.flow.base.metric a).restrictOpen G.terminalRegularOpen
+    (G.flow.metric a).restrictOpen G.terminalRegularOpen
   obtain ⟨hbdd, hlow⟩ := G.terminal_metric_sequence_bounds hτ
   have hbdd' : ∀ q : ℕ, ∀ K : Set G.terminalRegularOpen, IsCompact K → ∃ C : ℝ,
       ∀ n : ℕ, ∀ x ∈ K, metricCovDerivNorm q (g (τ n)) gRef x ≤ C := by
@@ -97,23 +97,23 @@ theorem IncomingSlab.nonempty_terminalLimitMetric (G : P.IncomingSlab a s) :
   obtain ⟨gInf, hconv⟩ := G.exists_metric_limit_on_terminalRegularOpen
   refine ⟨⟨gInf, ?_⟩⟩
   intro K hK p ε hε
-  let gRef := (G.flow.base.metric a).restrictOpen G.terminalRegularOpen
+  let gRef := (G.flow.metric a).restrictOpen G.terminalRegularOpen
   obtain ⟨D, hD, hcompare⟩ := exists_metric_deriv_norm_reference_bound hK gRef gInf p
   let δ : ℝ := ε / (2 * (D + 1) * ((p : ℝ) + 1))
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hevent : ∀ᶠ t in 𝓝[<] s, ∀ x ∈ K,
-      metricDerivNorm p ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      metricDerivNorm p ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
         gInf gInf x < ε := by
     filter_upwards [hconv K hK p δ hδ] with t ht
     intro x hx
     have hsum : (∑ j ∈ Finset.range (p + 1), metricDerivNorm j
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) gInf gRef x) ≤
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) gInf gRef x) ≤
         ((p : ℝ) + 1) * δ := by
       calc
         _ ≤ ∑ _j ∈ Finset.range (p + 1), δ := Finset.sum_le_sum (fun j hj =>
           (ht j (Nat.le_of_lt_succ (Finset.mem_range.mp hj)) x hx).le)
         _ = _ := by simp
-    have hbound := hcompare ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+    have hbound := hcompare ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
       gInf p le_rfl x hx
     have hsmall : D * (((p : ℝ) + 1) * δ) ≤ ε / 2 := by
       dsimp [δ]
@@ -179,7 +179,7 @@ theorem terminalLimitMetric_unique (g h : G.TerminalLimitMetric) : g.metric = h.
   obtain ⟨dg, hdg, hbg⟩ := g.converges {x} (isCompact_singleton) 0 εg heg
   obtain ⟨dh, hdh, hbh⟩ := h.converges {x} (isCompact_singleton) 0 εh heh
   obtain ⟨t, hleft, hright⟩ := exists_between (max_lt hdg.2 hdh.2)
-  let gt := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let gt := (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have htg := hbg t ⟨(le_max_left dg dh).trans_lt hleft, hright⟩ x (mem_singleton x)
   have hth := hbh t ⟨(le_max_right dg dh).trans_lt hleft, hright⟩ x (mem_singleton x)
   have hg : |gt.inner x v w - g.metric.inner x v w| < δ / 2 := by

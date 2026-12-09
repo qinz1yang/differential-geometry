@@ -105,9 +105,9 @@ private theorem galerkin_crit_nf
   exact hcrit
 
 private def GalerkinCriticalBound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (tau : Real) (Cmid : Nat → Real) : Prop :=
-  let q := S.family.metric (T : Real)
+  let q := S.metric (T : Real)
   ∀ (n : Nat) s, s ∈ Set.Icc (0 : Real) tau →
     ∀ (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
       (v : TensorHs (I := I) (M := M) q 0 0 0)
@@ -121,7 +121,7 @@ private def GalerkinCriticalBound
                     (I := I) (M := M) q 0 0)
                   (SmoothCcTensor.toL2
                     (scalarLapDiffCc (I := I) q
-                        (S.family.metric ((T : Real) - s))
+                        (S.metric ((T : Real) - s))
                         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
                           (I := I) (M := M) v hv) +
                       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
@@ -139,35 +139,35 @@ private def GalerkinCriticalBound
                   (v.coeff i) ^ 2)
 
 private def GalerkinCoreCompatibility
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (tau : Real) : Prop :=
-  let q := S.family.metric (T : Real)
+  let q := S.metric (T : Real)
   ∀ s ∈ Set.Icc (0 : Real) tau,
     ∀ v : ScalarH2Core (I := I) (M := M) q,
       tensorHsZeroEquivL2 (I := I) (M := M)
           (tensorResolventL2_isCompactOperator
             (I := I) (M := M) q 0 0)
-          (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
+          (lapDiff (I := I) (M := M) S.metric T s v.1) =
         lapDiffCore (I := I) (M := M) q
-          (S.family.metric ((T : Real) - s)) v
+          (S.metric ((T : Real) - s)) v
 
 open scoped Classical in
 private theorem galerkin_closure
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) {tau : Real}
     (Cmid : Nat → Real) (hcrit : GalerkinCriticalBound (I := I) (M := M) S T tau Cmid)
     (hcore : GalerkinCoreCompatibility (I := I) (M := M) S T tau)
     (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0))
+      (S.metric (T : Real)) 0 0))
     (V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real) :
+      (S.metric (T : Real)) 0 0 → Real) :
     ∀ (N k : Nat), ∀ t ∈ Set.Ico (0 : Real) tau,
       2 * ∑ i ∈ Fs N,
           tensorSobolevWeight (I := I) (M := M) i (k : Real) *
             (V N t i *
               (scalarGalerkinPert (I := I) (M := M) S T t
                 (scalarGalerkinVec (I := I) (M := M)
-                  (S.family.metric (T : Real)) (Fs N) (V N t) 2)).coeff i) ≤
+                  (S.metric (T : Real)) (Fs N) (V N t) 2)).coeff i) ≤
         ((23 : Real) / 12) *
             galerkinEnergy (I := I) (M := M) (Fs N) (V N)
               ((k : Real) + 1) t +
@@ -175,7 +175,7 @@ private theorem galerkin_closure
             (k : Real) t := by
   classical
   intro N k t ht
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let v : TensorHs (I := I) (M := M) q 0 0 0 :=
     scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 0
   let hv : (Function.support v.coeff).Finite :=
@@ -189,7 +189,7 @@ private theorem galerkin_closure
     tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
       (SmoothCcTensor.toL2
-        (scalarLapDiffCc (I := I) q (S.family.metric ((T : Real) - t))
+        (scalarLapDiffCc (I := I) q (S.metric ((T : Real) - t))
             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
               (I := I) (M := M) v hv) +
           DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
@@ -252,10 +252,10 @@ private theorem galerkin_initial_energy_bound
 
 open scoped Classical in
 theorem galerkin_bound_on
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) {tau : Real}
     (hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨tau⟩) :
-    let q := S.family.metric (T : Real)
+    let q := S.metric (T : Real)
     ∀ (Cmid : Nat → Real), (∀ n, 0 ≤ Cmid n) →
       (∀ (n : Nat) s, s ∈ Set.Icc (0 : Real) tau →
         ∀ (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0))
@@ -270,7 +270,7 @@ theorem galerkin_bound_on
                         (I := I) (M := M) q 0 0)
                       (SmoothCcTensor.toL2
                         (scalarLapDiffCc (I := I) q
-                            (S.family.metric ((T : Real) - s))
+                            (S.metric ((T : Real) - s))
                             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
                               (I := I) (M := M) v hv) +
                           DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
@@ -292,9 +292,9 @@ theorem galerkin_bound_on
           tensorHsZeroEquivL2 (I := I) (M := M)
               (tensorResolventL2_isCompactOperator
                 (I := I) (M := M) q 0 0)
-              (lapDiff (I := I) (M := M) S.family.metric T s v.1) =
+              (lapDiff (I := I) (M := M) S.metric T s v.1) =
             lapDiffCore (I := I) (M := M) q
-              (S.family.metric ((T : Real) - s)) v) →
+              (S.metric ((T : Real) - s)) v) →
       ∀ (u0 : SmoothCcTensor q 0 0)
         (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)),
         ∃ V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
@@ -367,9 +367,9 @@ theorem galerkin_bound_on
 
 open scoped Classical in
 theorem scalar_galerkin_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
-    let q := S.family.metric (T : Real)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
+    let q := S.metric (T : Real)
     ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
       ∀ (u0 : SmoothCcTensor q 0 0)
         (Fs : Nat → Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) q 0 0)),
@@ -400,7 +400,7 @@ theorem scalar_galerkin_bound
   have htauG : 0 < tauG := by simpa only [tauG] using hG.pos
   obtain ⟨tauC, htauC, _htauC_one, Cmid, hCmid, hcrit⟩ :=
     scalar_crit_tame (I := I) (M := M) S hS T
-  have hcore := eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) S.family.metric hS.smoothMetric T
+  have hcore := eventually_lapDiff_apply_scalarH2Core (I := I) (M := M) S.metric hS.smoothMetric T
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hcore
   let tau : Real := min (min tauG tauC) (delta / 2)
   have htau : 0 < tau := by

@@ -261,16 +261,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] {M : Type (max u v)} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {DN DM : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) DN}
-  {S' : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) DM} {eps kappa : ℝ} {x : N} {t : ℝ}
+  {DN DM : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N)}
+  {S' : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps kappa : ℝ} {x : N} {t : ℝ}
 
-def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
+def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S DN x t)
     (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-      (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
-    WindowedModelWitness eps kappa S' (Φ x) t := by
+      (S.metric τ).inner y v w =
+        (S'.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
+    WindowedModelWitness eps kappa S' DM (Φ x) t := by
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let P := W.model
@@ -284,10 +284,10 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
   have hR : 0 ≤ (eps * S.scalar t x)⁻¹ := inv_nonneg.mpr (mul_pos W.eps_pos W.scalar_pos).le
   have htwin : t ∈ Icc (t - (eps * S.scalar t x)⁻¹) t := ⟨by linarith, le_rfl⟩
   have hsc : S'.scalar t (Φ x) = S.scalar t x := by
-    have hmet : S.base.metric t = localPullMetric (S'.base.metric t) Φ hΦl :=
+    have hmet : S.metric t = localPullMetric (S'.metric t) Φ hΦl :=
       SmoothRiemannianMetric.ext_inner fun y v w =>
         (hmetric t htwin y v w).trans (localPullMetric_inner _ _ _ y v w).symm
-    change metricScalarAt (S'.base.metric t) (Φ x) = metricScalarAt (S.base.metric t) x
+    change metricScalarAt (S'.metric t) (Φ x) = metricScalarAt (S.metric t) x
     rw [hmet, metricScalarAt_localPull]
   have hQ : 0 < S'.scalar t (Φ x) := hsc ▸ W.scalar_pos
   have hpara : ∀ s ∈ Icc (-modelDepth eps) 0,
@@ -300,32 +300,32 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     have h3 : -modelDepth eps / S.scalar t x = -(eps * S.scalar t x)⁻¹ := by
       rw [modelDepth, mul_inv, neg_div, div_eq_mul_inv]
     refine ⟨?_, ?_⟩ <;> dsimp only [parabolicTime] <;> linarith
-  have hballs : ∀ r, riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint r =
-      Ψ ⁻¹' riemannianClosedBallOf (P.S.base.metric 0) P.basepoint r := fun r =>
-    DifferentialGeometry.Geometry.Metric.riemannianClosedBallOf_pullbackMetricCross_symm (P.S.base.metric 0) Ψ P.basepoint r
+  have hballs : ∀ r, riemannianClosedBallOf (P'.S.metric 0) P'.basepoint r =
+      Ψ ⁻¹' riemannianClosedBallOf (P.S.metric 0) P.basepoint r := fun r =>
+    DifferentialGeometry.Geometry.Metric.riemannianClosedBallOf_pullbackMetricCross_symm (P.S.metric 0) Ψ P.basepoint r
   have hGsrc : ∀ y, y ∈ G.source ↔ Ψ y ∈ W.embedding.source := by
     exact (by
       intro y
       change (y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source) ↔ _
       rw [hΦ]
       simp only [mem_univ, and_true, true_and])
-  have hsmall : riemannianClosedBallOf (P.S.base.metric 0) P.basepoint (modelRadius eps) ⊆
+  have hsmall : riemannianClosedBallOf (P.S.metric 0) P.basepoint (modelRadius eps) ⊆
       W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
   have hanc : IsAncientKappaSolution kappa P' :=
     P.pullback_isAncientKappaSolution Ψ W.model_ancient
-  have hcpt : IsCompact (riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint
+  have hcpt : IsCompact (riemannianClosedBallOf (P'.S.metric 0) P'.basepoint
       (modelRadius eps)) :=
     DifferentialGeometry.RiemannianMetricComplete.closedEBall_isCompact
-      (⟨hanc.complete 0 (by simp)⟩ : RiemannianMetricComplete (P'.S.base.metric 0)) _ _
-  have hGsub : riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (modelRadius eps) ⊆
+      (⟨hanc.complete 0 (by simp)⟩ : RiemannianMetricComplete (P'.S.metric 0)) _ _
+  have hGsub : riemannianClosedBallOf (P'.S.metric 0) P'.basepoint (modelRadius eps) ⊆
       G.source := by
     intro y hy
     rw [hballs] at hy
     exact (hGsrc y).2 (hsmall hy)
   let g' := rescaledMetric S' t (S'.scalar t (Φ x)) hQ
-  have hcomp : MetricComparisonOn (fun s => P'.S.base.metric s) g' G
-      (riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (modelRadius eps))
+  have hcomp : MetricComparisonOn (fun s => P'.S.metric s) g' G
+      (riemannianClosedBallOf (P'.S.metric 0) P'.basepoint (modelRadius eps))
       (Icc (-modelDepth eps) 0) (modelOrder eps) eps := by
     have hK := hcpt
     have hKG := hGsub
@@ -361,7 +361,7 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
       model_ancient := hanc
       model_scalar_base := by
         change (P.S.pullback Ψ).scalar 0 (Ψ.symm P.basepoint) = 1
-        rw [SolutionOn.pullback_scalar, Diffeomorph.apply_symm_apply]
+        rw [SolutionFamily.pullback_scalar, Diffeomorph.apply_symm_apply]
         exact W.model_scalar_base
       embedding := G
       buffered_ball := by
@@ -372,7 +372,7 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
       comparison := hcomp
       source_capture := by
         obtain ⟨eta, heta, hcapture⟩ := MetricComparisonOn.exists_source_capture_reserve
-          (fun s => P'.S.base.metric s) g' G P'.basepoint
+          (fun s => P'.S.metric s) g' G P'.basepoint
           (⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩ :
             (0 : ℝ) ∈ Icc (-modelDepth eps) 0)
           W.eps_pos W.eps_lt_one hcomp hcpt hGsub
@@ -385,37 +385,37 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
         obtain ⟨w, hw, rfl⟩ := hcapture hz'
         exact ⟨w, hGsub hw, rfl⟩ }
 
-theorem WindowedModelWitness.ofLocalPull_model (W : WindowedModelWitness eps kappa S x t)
+theorem WindowedModelWitness.ofLocalPull_model (W : WindowedModelWitness eps kappa S DN x t)
     (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-      (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
+      (S.metric τ).inner y v w =
+        (S'.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     (W.ofLocalPull Φ hΦ ht hwin hmetric).model =
       W.model.pullback (DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} Topology.Manifold.ThreeSpaceModel W.model.M).symm :=
   rfl
 
-theorem WindowedModelWitness.ofLocalPull_embedding (W : WindowedModelWitness eps kappa S x t)
+theorem WindowedModelWitness.ofLocalPull_embedding (W : WindowedModelWitness eps kappa S DN x t)
     (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ) (ht : t ∈ DM.carrier)
     (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-      (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
+      (S.metric τ).inner y v w =
+        (S'.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
     (W.ofLocalPull Φ hΦ ht hwin hmetric).embedding =
       ((DifferentialGeometry.Topology.uliftDiffeomorph.{v, u} Topology.Manifold.ThreeSpaceModel
         W.model.M).symm.toPartialDiffeomorph).trans (W.embedding.trans Φ) :=
   rfl
 
 theorem OrientedWitness.ofLocalPull {oN : TangentOrientationSection N}
-    {o : TangentOrientationSection M} (h : OrientedWitness S oN eps kappa x t)
+    {o : TangentOrientationSection M} (h : OrientedWitness S DN oN eps kappa x t)
     (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
     (hor : ∀ y, ∃ hb : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y),
       PreservesTangentOrientationAt oN o Φ y hb)
     (ht : t ∈ DM.carrier) (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t, ∀ y (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
-      (S.base.metric τ).inner y v w =
-        (S'.base.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
-    OrientedWitness S' o eps kappa (Φ x) t := by
+      (S.metric τ).inner y v w =
+        (S'.metric τ).inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w)) :
+    OrientedWitness S' DM o eps kappa (Φ x) t := by
   obtain ⟨W, oP, hoP⟩ := h
   let Ψ : ULift.{u} W.model.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ W.model.M :=
     (DifferentialGeometry.Topology.uliftDiffeomorph Topology.Manifold.ThreeSpaceModel W.model.M).symm
@@ -446,11 +446,11 @@ theorem OrientedWitness.ofLocalPull {oN : TangentOrientationSection N}
 
 theorem OrientedWitness.ofLocalPull_of_pullback {o : TangentOrientationSection M}
     (Φ : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞) (hΦ : Φ.source = univ)
-    (hΦl : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Φ) (h : OrientedWitness S (o.pullback hΦl) eps kappa x t)
+    (hΦl : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ Φ) (h : OrientedWitness S DN (o.pullback hΦl) eps kappa x t)
     (ht : t ∈ DM.carrier) (hwin : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ DM.carrier)
     (hmetric : ∀ τ ∈ Icc (t - (eps * S.scalar t x)⁻¹) t,
-      S.base.metric τ = localPullMetric (S'.base.metric τ) Φ hΦl) :
-    OrientedWitness S' o eps kappa (Φ x) t :=
+      S.metric τ = localPullMetric (S'.metric τ) Φ hΦl) :
+    OrientedWitness S' DM o eps kappa (Φ x) t :=
   h.ofLocalPull Φ hΦ (o.preservesTangentOrientationAt_pullback hΦl) ht hwin
     fun τ hτ y v w => by rw [hmetric τ hτ, localPullMetric_inner]
 

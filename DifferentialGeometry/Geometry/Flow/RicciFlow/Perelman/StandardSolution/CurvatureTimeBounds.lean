@@ -69,23 +69,23 @@ variable [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [BoundarylessManifold I M]
 
 theorem curvature_time_derivative_bound {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ j ≤ k + 2, Real.sqrt (nablaKRm04NormSqIntrinsic S j (t : ℝ) x) ≤ C) :
-    Real.sqrt (normSq0S (S.base.metric (t : ℝ)) x (4 + k)
-      (covariantTimeDerivWithin S.base.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ))) ≤
+    Real.sqrt (normSq0S (S.metric (t : ℝ)) x (4 + k)
+      (covariantTimeDerivWithin S.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ))) ≤
         curvatureTimeBound (Module.finrank ℝ E) k C := by
   classical
   let d := Module.finrank ℝ E
   let Idx := Fin d
-  let g := S.base.metric (t : ℝ)
+  let g := S.metric (t : ℝ)
   let T := fun r => nablaKRm04Field S r k x
   obtain ⟨R, hRcost, hpoint⟩ := rmResidual_cost S hS k t
   obtain ⟨basis, horth, hdt⟩ := hpoint x
   have hinv := metricInverseInBasis_identity_of_orthonormal g basis horth
   let L := metricTrace0S2TensorInBasis basis (identityInvMetric (Idx := Idx))
     (nablaKRm04Field S (t : ℝ) (k + 2) x)
-  let U := covariantTimeDerivWithin S.base.metric T D.carrier (t : ℝ)
+  let U := covariantTimeDerivWithin S.metric T D.carrier (t : ℝ)
   have hderiv : HasDerivWithinAt T (L + R x) D.carrier (t : ℝ) := by
     let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) (4 + k) x
     have hc : HasDerivWithinAt (fun r => c (T r)) (c (L + R x))
@@ -121,7 +121,7 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
   have hRc := rmResidualCost_nonneg d k
   have hR (m : Fin (4 + k) → Idx) : |component0S basis (R x) m| ≤
       rmResidualCost d k * ((k + 1 : ℕ) : ℝ) * C ^ 2 := by
-    have hh := hRcost.bound x basis (by simpa only [SolutionOn.family_metric] using horth) m
+    have hh := hRcost.bound x basis (by simpa only [SolutionFamily.family_metric] using horth) m
     simp only [hst] at hh
     apply hh.trans
     calc rmResidualCost d k * (∑ j ∈ Finset.range (k + 1),

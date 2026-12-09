@@ -29,7 +29,7 @@ variable [IsManifold I 1 M] [T2Space M]
 variable {D : RealTimeInterval}
 
 theorem scalar_le_of_left_derivative_bounds
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {CStar Q Hd L t0 s v : Real} {z y : M}
     (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (hL1 : 1 ≤ L)
     (hHd : 2 * localPropagationRadius CStar ≤ Hd)
@@ -39,12 +39,12 @@ theorem scalar_le_of_left_derivative_bounds
       2 * Q ≤ S.scalar t w →
       (∀ a : TangentSpace I w, |scalarDifferential (I := I) S t w a| ≤
         2 * CStar * (S.scalar t w * Real.sqrt (S.scalar t w)) *
-          Real.sqrt ((S.base.metric t).inner w a a)) ∧
+          Real.sqrt ((S.metric t).inner w a a)) ∧
       |derivWithin (fun rho : Real => S.scalar rho w) (Set.Iic t) t| ≤
         CStar * S.scalar t w ^ 2)
     (hs : s ∈ Set.Icc (t0 - Hd / (2 * Q)) t0)
     (hz : S.scalar s z ≤ Q * (L - 1))
-    (hy : y ∈ riemannianClosedBallOf (I := I) (S.base.metric s) z
+    (hy : y ∈ riemannianClosedBallOf (I := I) (S.metric s) z
       (localPropagationRadius CStar / Real.sqrt (Q * L)))
     (hv : v ∈ Set.Icc (s - localPropagationRadius CStar / (Q * L)) s) :
     S.scalar v y ≤ 4 * (Q * L) := by
@@ -83,7 +83,7 @@ theorem scalar_le_of_left_derivative_bounds
   have hsqP : (0 : Real) < Real.sqrt (Q * L) := Real.sqrt_pos.2 hP
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
     DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
-      (I := I) (S.base.metric s) hradpos.le hradpos hy
+      (I := I) (S.metric s) hradpos.le hradpos hy
   have hspeed2 := hspeed.le
   rw [show localPropagationRadius CStar / Real.sqrt (Q * L) +
         localPropagationRadius CStar / Real.sqrt (Q * L) =
@@ -114,19 +114,19 @@ theorem scalar_le_of_left_derivative_bounds
               scalarDifferential (I := I) S s (gam w)
                 (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) /
               Real.sqrt (S.scalar s (gam w)) ^ 2| ≤
-            CStar * Real.sqrt ((S.base.metric s).inner (gam w)
+            CStar * Real.sqrt ((S.metric s).inner (gam w)
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) := by
         intro w hw
         refine abs_deriv_inv_sqrt_le_two_mul_bound (hpos w hw) ?_
         have hgd := (hbound (gam w) s hsJ (hge w hw)).1
           (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
-        have hring : 2 * (CStar * Real.sqrt ((S.base.metric s).inner (gam w)
+        have hring : 2 * (CStar * Real.sqrt ((S.metric s).inner (gam w)
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w)))) *
             (S.scalar s (gam w) * Real.sqrt (S.scalar s (gam w))) =
           2 * CStar * (S.scalar s (gam w) * Real.sqrt (S.scalar s (gam w))) *
-            Real.sqrt ((S.base.metric s).inner (gam w)
+            Real.sqrt ((S.metric s).inner (gam w)
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) := by
           ring
@@ -138,7 +138,7 @@ theorem scalar_le_of_left_derivative_bounds
         Analysis.abs_sub_le_of_abs_deriv_le_mul_of_lintegral_le
           (f := fun sig : Real => (Real.sqrt (S.scalar s (gam sig)))⁻¹)
           (a := uu) (b := vv)
-          (v := fun w : Real => Real.sqrt ((S.base.metric s).inner (gam w)
+          (v := fun w : Real => Real.sqrt ((S.metric s).inner (gam w)
             (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
             (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))))
           huv hsub hCStar hbudnn hderiv hbdd hspeed2

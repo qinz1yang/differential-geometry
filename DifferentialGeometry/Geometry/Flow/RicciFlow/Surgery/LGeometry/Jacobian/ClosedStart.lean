@@ -110,7 +110,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   obtain ⟨G, -, hGm⟩ := exists_incomingSlab_stageMetric first htf
   have hmetric := G.smoothUpTo.jointContMDiffOn
   have hSm : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
-      G.flow.base.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
+      G.flow.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
   have hSreg : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
       t ∈ (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).regular :=
     fun t ht => ht
@@ -219,7 +219,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hJ₁in : ∀ r ∈ J₁, r ∈ Ioo s₁ v := fun r hr =>
     ⟨(le_max_left _ _).trans_lt (hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
   have hJ₁L : J₁ ⊆ Ioo (max s₁ (v - ε)) v := fun r hr => ⟨(hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
-  have hF₁geo : ∀ Z ∈ V₁, IsLRegularizedGeodesicOn G.flow T (fun r => F₁ (Z, r)) J₁ :=
+  have hF₁geo : ∀ Z ∈ V₁, IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (fun r => F₁ (Z, r)) J₁ :=
     fun Z hZ => LWindow.isLRegularizedGeodesicOn_comp W₂ ⟨first, hj₁⟩ G.flow isOpen_Ioo
       (fun r hr => (hJ₁ hr).1.2) (fun r hr => hSm _ (hin r (hJ₁in r hr)))
       (fun r hr => hSreg _ (hin r (hJ₁in r hr))) (fun r hr => hgeo₁ Z hZ r (hJ₁ hr).1.1)
@@ -283,13 +283,13 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
       (And.intro (hSreg _ (hin r (hLsub r hr).2))
         (hΨd _ hZ.2 r (hLsub r hr).1).2.2)
   have hβtgeo : ∀ Z ∈ V₂,
-      IsLRegularizedGeodesicOn G.flow T (βt Z) (Ioo (max s₁ (v - ε)) v) :=
+      IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T (βt Z) (Ioo (max s₁ (v - ε)) v) :=
     fun Z hZ => isLRegularizedGeodesicOn_lPhaseCurve G.flow T x0 isOpen_Ioo (hzd Z hZ)
   have hagreeJ : ∀ Z ∈ V₂, ∀ r ∈ J₁, F₁ (Z, r) = βt Z r := fun Z hZ r hr =>
     eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn G.flow G.equation T x0 isOpen_Ioo
       isPreconnected_Ioo (hF₁geo Z hZ.1.1) isOpen_Ioo isPreconnected_Ioo (hzd Z hZ) hc₀J₁
       (hJ₁L hc₀J₁) hZ.1.2 ((hΨ0 _ hZ.2).trans (hσv Z hZ.1)) ⟨hr, hJ₁L hr⟩
-  have hαcgeo : ∀ Z (hZ : Z ∈ V₁), IsLRegularizedGeodesicOn G.flow T
+  have hαcgeo : ∀ Z (hZ : Z ∈ V₁), IsLRegularizedGeodesicOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) T
       (H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ⟩ fZ) (Ioo s₁ c) := fun Z hZ =>
     isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn (isHistoryLGeodesicOn_historyLCurve _)
       G.flow hSm hSreg hs₁pos le_rfl fun s hs => hin s ⟨hs.1, hs.2.trans hcv⟩
@@ -534,7 +534,7 @@ theorem continuousWithinAt_historyReducedJacobianAlong_of_closedStart (hw : 0 < 
     · rw [← h]
       exact hstart ▸ hlower
     · exact H.mem_stageDomain_of_mem_Ioo ⟨h, h2⟩
-  have hmet : ∀ v ∈ S, H.stageMetric first (T - v ^ 2) = G.flow.base.metric (T - v ^ 2) :=
+  have hmet : ∀ v ∈ S, H.stageMetric first (T - v ^ 2) = G.flow.metric (T - v ^ 2) :=
     fun v hv => by
       obtain ⟨h0, hvw, h1, h2⟩ := hSmem v hv
       rcases h1.eq_or_lt with h | h
@@ -542,7 +542,7 @@ theorem continuousWithinAt_historyReducedJacobianAlong_of_closedStart (hw : 0 < 
       · exact hGm _ ⟨h, h2⟩
   let src := H.historyLSourceDensity T p
   let Fc : ℝ → ℝ := fun v =>
-    paramDensity (G.flow.base.metric (T - v ^ 2)) (fun Z => β (Z, v)) Z₀.1 / src *
+    paramDensity (G.flow.metric (T - v ^ 2)) (fun Z => β (Z, v)) Z₀.1 / src *
       Real.exp (-(∑ j : H.StageInterval first last,
           ∫ r in H.regularizedStageStart T 0 j.val..H.regularizedStageEnd T v j.val,
             H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T w p Z₀ j) r) / (2 * v) -
@@ -566,7 +566,7 @@ theorem continuousWithinAt_historyReducedJacobianAlong_of_closedStart (hw : 0 < 
     rw [← paramDensity_eq_historyLJacobianDensity_of_eventuallyEq ⟨first, le_rfl, hle⟩ v hf,
       hmet v hv, historyLAction_truncate_eq Z₀ h0 hvw hd]
   have hdens : ContinuousWithinAt (fun v =>
-      paramDensity (G.flow.base.metric (T - v ^ 2)) (fun Z => β (Z, v)) Z₀.1) S w :=
+      paramDensity (G.flow.metric (T - v ^ 2)) (fun Z => β (Z, v)) Z₀.1) S w :=
     continuousWithinAt_paramDensity_of_metricSmoothUpTo G.smoothUpTo hV isOpen_Ioo hβ hZV
       (by fun_prop) ⟨hs₀w, by linarith⟩ (fun v hv => (hSmem v hv).2.2)
       (by rw [hstart]; exact ⟨le_rfl, htf⟩)

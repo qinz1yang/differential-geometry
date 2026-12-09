@@ -566,7 +566,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
       H.time (Fin.last H.eventCount) = H.horizon →
       ∀ (D : OneStepIncoming.{u}), H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∀ {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ εcoarse →
       ∀ {εc Qc : ℝ}, 0 < εc → εc ≤ ε → εc ≤ ε₀ → P.FineCutNecks εc Qc →
       ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q →
@@ -600,7 +600,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -663,7 +663,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
         ∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial := by
@@ -671,7 +671,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
     | mk stage startTime endTime hnonneg hlt slab terminal singular params =>
       cases hstage
       cases hstart
-      have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      have hinitE : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) := by
         rw [hG]
         exact eq_of_heq hinit

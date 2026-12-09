@@ -32,7 +32,7 @@ structure PathState (H : ObservedHistory.{u}) (a t : Icc (0 : ℝ) H.horizon) (h
   slab : (H.stage j).IncomingSlab (H.time j) top
   terminal : slab.TerminalLimitMetric
   active : ∀ v : Icc (0 : ℝ) H.horizon, H.time j ≤ v.val → v.val < top → H.activeStage v = j
-  metric : ∀ v ∈ Ico (H.time j) top, H.stageMetric j v = slab.flow.base.metric v
+  metric : ∀ v ∈ Ico (H.time j) top, H.stageMetric j v = slab.flow.metric v
   trace : BackwardPointTrace H j (H.activeStage t) upper x
   curve : ℝ → slab.terminalRegularOpen
   smooth : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 curve
@@ -82,8 +82,8 @@ theorem pathState_finish (hr : 0 < r) (hB : 0 ≤ B)
         ⟨max_le hav hvj, hvtop⟩
       have hcurv := (he v hv).2 1 ⟨zero_le_one, le_rfl⟩
       have hi : H.activeStage v = H.activeStage a := S.active v hvj hvtop
-      change Real.sqrt (normSq0S (S.slab.flow.base.metric v) (S.curve 1).val 4
-        (metricRm04At (S.slab.flow.base.metric v) (S.curve 1).val)) ≤ B at hcurv
+      change Real.sqrt (normSq0S (S.slab.flow.metric v) (S.curve 1).val 4
+        (metricRm04At (S.slab.flow.metric v) (S.curve 1).val)) ≤ B at hcurv
       rw [← S.metric v ⟨hvj, hvtop⟩, S.endpoint] at hcurv
       have heq := BackwardPointTrace.rmNormSq_eq_of_stage_eq S.trace hi
         (H.activeStage_mono hav) (H.activeStage_mono hvt) le_rfl S.upper v

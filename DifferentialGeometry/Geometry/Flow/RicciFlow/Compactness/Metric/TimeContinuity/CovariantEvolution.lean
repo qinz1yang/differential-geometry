@@ -31,9 +31,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem metricCovDeriv_hasDerivAt_of_local_solution
     (g : ℝ → SmoothRiemannianMetric I M) (gRef : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := U) D)
-    (hS : IsSolutionOn (I := I) S)
-    (hmet : ∀ t : ℝ, S.family.metric t = (g t).restrictOpen (I := I) U)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := U))
+    (hS : IsSolutionOn (I := I) S D)
+    (hmet : ∀ t : ℝ, S.metric t = (g t).restrictOpen (I := I) U)
     (p : ℕ) {t : ℝ} (ht : t ∈ D.regular) (x : U)
     (slots : Fin (p + 2) → TangentSpace I x) :
     HasDerivAt

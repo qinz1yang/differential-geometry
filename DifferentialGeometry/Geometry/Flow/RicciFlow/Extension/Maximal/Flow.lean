@@ -27,17 +27,17 @@ variable [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
 
 structure FlowTo (g0 : SmoothRiemannianMetric I M) (T : Real) where
   time_pos : 0 < T
-  S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T time_pos)
-  isSolution : IsSolutionOn (I := I) S
-  start : S.family.metric 0 = g0
+  S : SolutionFamily (I := I) (M := M)
+  isSolution : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T time_pos)
+  start : S.metric 0 = g0
   joint : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
       (fun p : Real × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.family.metric p.1) x0 p.2 i j)
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x0 p.2 i j)
       (Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x0).baseSet)
   pde : ∀ t ∈ Ico 0 T, ∀ x : M, ∀ v w : TangentSpace I x,
-    HasDerivWithinAt (fun s : Real => (S.family.metric s).inner x v w)
-      ((-2 : Real) * ricciTensor (I := I) (S.family.metric t) x v w) (Ici 0) t
+    HasDerivWithinAt (fun s : Real => (S.metric s).inner x v w)
+      ((-2 : Real) * ricciTensor (I := I) (S.metric t) x v w) (Ici 0) t
 
 private structure FlowCover
     (g0 : SmoothRiemannianMetric I M) (t : Real) where
@@ -50,9 +50,9 @@ theorem flow_to_seed (g0 : SmoothRiemannianMetric I M) :
     ∃ T : Real, Nonempty (FlowTo (I := I) (M := M) g0 T) := by
   rcases ricci_flow_short_time_existence (I := I) (M := M) g0 with
     ⟨T, hT, g, hstart, hjoint, hpde⟩
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT) :=
-    { base := { metric := g } }
-  have hS : IsSolutionOn (I := I) S :=
+  let S : SolutionFamily (I := I) (M := M) :=
+    { metric := g }
+  have hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 T hT) :=
     solutionOn_of_joint (I := I) (M := M) hT g hjoint hpde
   refine ⟨T, ⟨⟨hT, S, hS, ?_, ?_, ?_⟩⟩⟩
   · simpa [S] using hstart
@@ -64,10 +64,10 @@ theorem flow_to_agree
     {g0 : SmoothRiemannianMetric I M} {T U : Real}
     (P : FlowTo (I := I) (M := M) g0 T)
     (Q : FlowTo (I := I) (M := M) g0 U) :
-    ∀ t ∈ Ico 0 (min T U), P.S.family.metric t = Q.S.family.metric t := by
+    ∀ t ∈ Ico 0 (min T U), P.S.metric t = Q.S.metric t := by
   have hTU : 0 < min T U := lt_min P.time_pos Q.time_pos
   apply ricci_flow_forward_unique (I := I) (M := M)
-    P.S.family.metric Q.S.family.metric hTU
+    P.S.metric Q.S.metric hTU
   · intro x0 i j
     exact (P.joint x0 i j).mono fun p hp =>
       ⟨⟨hp.1.1, lt_of_lt_of_le hp.1.2 (min_le_left T U)⟩, hp.2⟩
@@ -86,28 +86,28 @@ theorem flow_to_eq
     (P : FlowTo (I := I) (M := M) g0 T)
     (Q : FlowTo (I := I) (M := M) g0 U)
     (h0 : 0 ≤ t) (hT : t < T) (hU : t < U) :
-    P.S.family.metric t = Q.S.family.metric t :=
+    P.S.metric t = Q.S.metric t :=
   flow_to_agree (I := I) (M := M) P Q t ⟨h0, lt_min hT hU⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless] in
 theorem flow_to_extend
     {g0 : SmoothRiemannianMetric I M} {T : Real}
     (P : FlowTo (I := I) (M := M) g0 T)
-    (hext : extendsPastTerminalTime (I := I) P.time_pos P.S) :
+    (hext : extendsPastTerminalTime (I := I) P.S 0 T) :
     ∃ eps : Real, 0 < eps ∧
       Nonempty (FlowTo (I := I) (M := M) g0 (T + eps)) := by
   rcases hext with ⟨eps, heps, hwide, Shat, hShat, hagree⟩
   have hmetric : ∀ t ∈ Ico 0 T,
-      P.S.family.metric t = Shat.family.metric t := by
+      P.S.metric t = Shat.metric t := by
     intro t ht
     exact (hagree t ht).1
-  have hstart : Shat.family.metric 0 = g0 := by
+  have hstart : Shat.metric 0 = g0 := by
     exact (hmetric 0 ⟨le_rfl, P.time_pos⟩).symm.trans P.start
   have hjoint : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (Shat.family.metric p.1) x0 p.2 i j)
+            (Shat.metric p.1) x0 p.2 i j)
         (Ico 0 (T + eps) ×ˢ
           (trivializationAt E (TangentSpace I) x0).baseSet) := by
     intro x0 i j
@@ -132,21 +132,21 @@ theorem flow_to_extend
           Set.inter_subset_right)
   have hpde : ∀ t ∈ Ico 0 (T + eps), ∀ x : M,
       ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : Real => (Shat.family.metric s).inner x v w)
-        ((-2 : Real) * ricciTensor (I := I) (Shat.family.metric t) x v w)
+      HasDerivWithinAt (fun s : Real => (Shat.metric s).inner x v w)
+        ((-2 : Real) * ricciTensor (I := I) (Shat.metric t) x v w)
         (Ici 0) t := by
     intro t ht x v w
     by_cases htT : t < T
     · have ht_old : t ∈ Ico 0 T := ⟨ht.1, htT⟩
       have heq :
-          (fun s : Real => (Shat.family.metric s).inner x v w) =ᶠ[nhdsWithin t (Ici 0)]
-            (fun s : Real => (P.S.family.metric s).inner x v w) := by
+          (fun s : Real => (Shat.metric s).inner x v w) =ᶠ[nhdsWithin t (Ici 0)]
+            (fun s : Real => (P.S.metric s).inner x v w) := by
         filter_upwards [self_mem_nhdsWithin,
           mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds htT)] with s hs0 hsT
         exact congrArg (fun g : SmoothRiemannianMetric I M => g.inner x v w)
           (hmetric s ⟨hs0, hsT⟩).symm
-      have heq_t : (Shat.family.metric t).inner x v w =
-          (P.S.family.metric t).inner x v w :=
+      have heq_t : (Shat.metric t).inner x v w =
+          (P.S.metric t).inner x v w :=
         congrArg (fun g : SmoothRiemannianMetric I M => g.inner x v w)
           (hmetric t ht_old).symm
       have htransport :=
@@ -164,7 +164,7 @@ theorem exists_maximal_flowTo_of_bddAbove
     (g0 : SmoothRiemannianMetric I M)
     (hbounded : BddAbove {T : ℝ | Nonempty (FlowTo (I := I) (M := M) g0 T)}) :
     ∃ omega : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 omega,
-      isMaximalAtTerminalTime (I := I) P.time_pos P.S := by
+      isMaximalAtTerminalTime (I := I) P.S 0 omega := by
   classical
   let ends : Set Real :=
     {T : Real | Nonempty (FlowTo (I := I) (M := M) g0 T)}
@@ -193,11 +193,11 @@ theorem exists_maximal_flowTo_of_bddAbove
     Classical.choice (hcover t ht)
   let gmax : Real → SmoothRiemannianMetric I M := fun t =>
     if ht : t ∈ Ico 0 omega then
-      (cover t ht).flow.S.family.metric t
+      (cover t ht).flow.S.metric t
     else g0
   have hmax_eq : ∀ (t : Real) (ht : t ∈ Ico 0 omega),
       ∀ {U : Real} (Q : FlowTo (I := I) (M := M) g0 U), t < U →
-        gmax t = Q.S.family.metric t := by
+        gmax t = Q.S.metric t := by
     intro t ht U Q htU
     simp only [gmax, dite_eq_left ht]
     exact flow_to_eq (I := I) (M := M) (cover t ht).flow Q ht.1
@@ -233,7 +233,7 @@ theorem exists_maximal_flowTo_of_bddAbove
     let C : FlowCover (I := I) (M := M) g0 t := cover t ht
     have ht_bound : t < min omega C.T := lt_min ht.2 C.lt_end
     have heq : (fun s : Real => (gmax s).inner x v w) =ᶠ[nhdsWithin t (Ici 0)]
-        (fun s : Real => (C.flow.S.family.metric s).inner x v w) := by
+        (fun s : Real => (C.flow.S.metric s).inner x v w) := by
       filter_upwards [self_mem_nhdsWithin,
         mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht_bound)] with s hs0 hs_bound
       have hs_omega : s < omega :=
@@ -243,39 +243,38 @@ theorem exists_maximal_flowTo_of_bddAbove
       exact congrArg (fun g : SmoothRiemannianMetric I M => g.inner x v w)
         (hmax_eq s ⟨hs0, hs_omega⟩ C.flow hs_C)
     have heq_t : (gmax t).inner x v w =
-        (C.flow.S.family.metric t).inner x v w :=
+        (C.flow.S.metric t).inner x v w :=
       congrArg (fun g : SmoothRiemannianMetric I M => g.inner x v w)
         (hmax_eq t ht C.flow C.lt_end)
     have htransport :=
       (C.flow.pde t ⟨ht.1, C.lt_end⟩ x v w).congr_of_eventuallyEq heq heq_t
     rw [← hmax_eq t ht C.flow C.lt_end] at htransport
     exact htransport
-  let Smax : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega) :=
-    { base := { metric := gmax } }
-  have hSmax : IsSolutionOn (I := I) Smax := by
+  let Smax : SolutionFamily (I := I) (M := M) :=
+    { metric := gmax }
+  have hSmax : IsSolutionOn (I := I) Smax (RealTimeInterval.closedOpen 0 omega h0omega) := by
     simpa [Smax] using
       solutionOn_of_joint (I := I) (M := M) h0omega gmax hjoint hpde
-  have hstart_max : Smax.family.metric 0 = g0 := by
+  have hstart_max : Smax.metric 0 = g0 := by
     simpa [Smax] using hstart
   have hjoint_max : ∀ (x0 : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          (Smax.family.metric p.1) x0 p.2 i j)
+          (Smax.metric p.1) x0 p.2 i j)
         (Ico 0 omega ×ˢ
           (trivializationAt E (TangentSpace I) x0).baseSet) := by
     simpa [Smax] using hjoint
   have hpde_max : ∀ t ∈ Ico 0 omega, ∀ x : M,
       ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : Real => (Smax.family.metric s).inner x v w)
-        ((-2 : Real) * ricciTensor (I := I) (Smax.family.metric t) x v w)
+      HasDerivWithinAt (fun s : Real => (Smax.metric s).inner x v w)
+        ((-2 : Real) * ricciTensor (I := I) (Smax.metric t) x v w)
         (Ici 0) t := by
     simpa [Smax] using hpde
   let Pmax : FlowTo (I := I) (M := M) g0 omega :=
     ⟨h0omega, Smax, hSmax, hstart_max, hjoint_max, hpde_max⟩
-  have hmaximal : isMaximalAtTerminalTime (I := I) h0omega Smax := by
+  have hmaximal : isMaximalAtTerminalTime (I := I) Smax 0 omega := by
     intro hext
-    have hext_P : extendsPastTerminalTime (I := I) Pmax.time_pos Pmax.S := by
+    have hext_P : extendsPastTerminalTime (I := I) Pmax.S 0 omega := by
       simpa [Pmax] using hext
     rcases flow_to_extend (I := I) (M := M) Pmax hext_P with
       ⟨eps, heps, hlong⟩
@@ -292,7 +291,7 @@ theorem exists_flowTo_beyond_or_maximal_before
     (g0 : SmoothRiemannianMetric I M) (B : ℝ) :
     (∃ T : ℝ, B < T ∧ Nonempty (FlowTo (I := I) (M := M) g0 T)) ∨
       ∃ omega : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 omega,
-        omega ≤ B ∧ isMaximalAtTerminalTime (I := I) P.time_pos P.S := by
+        omega ≤ B ∧ isMaximalAtTerminalTime (I := I) P.S 0 omega := by
   classical
   by_cases h : ∃ T : ℝ, B < T ∧ Nonempty (FlowTo (I := I) (M := M) g0 T)
   · exact Or.inl h
@@ -310,11 +309,10 @@ theorem exists_max_flow
     (hscalar_pos : ∀ x : M,
       0 < metricScalarAt (I := I) (M := M) g0 x) :
     ∃ omega : Real, ∃ h0omega : 0 < omega,
-      ∃ Smax : SolutionOn (I := I) (M := M)
-          (RealTimeInterval.closedOpen 0 omega h0omega),
-        IsSolutionOn (I := I) Smax ∧
-          Smax.family.metric 0 = g0 ∧
-          isMaximalAtTerminalTime (I := I) h0omega Smax := by
+      ∃ Smax : SolutionFamily (I := I) (M := M),
+        IsSolutionOn (I := I) Smax (RealTimeInterval.closedOpen 0 omega h0omega) ∧
+          Smax.metric 0 = g0 ∧
+          isMaximalAtTerminalTime (I := I) Smax 0 omega := by
   classical
   have hscalar_cont : Continuous (fun x : M =>
       metricScalarAt (I := I) (M := M) g0 x) := by

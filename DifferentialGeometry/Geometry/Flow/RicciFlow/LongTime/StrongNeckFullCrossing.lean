@@ -63,7 +63,7 @@ theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier)
     (hR : 0 < R) (hscal : metricScalarAt (H.stageMetric (H.activeStage t) t) y = R) {s : ℝ}
     (G : (H.stage (H.activeStage t)).IncomingSlab (H.time (H.activeStage t)) s) (hts : (t : ℝ) < s)
     (hG : ∀ τ ∈ Icc (H.time (H.activeStage t)) (t : ℝ),
-      G.flow.base.metric τ = H.stageMetric (H.activeStage t) τ)
+      G.flow.metric τ = H.stageMetric (H.activeStage t) τ)
     (k : ℕ) (W : Opens (H.stageAt t).Carrier) (hy : y ∈ W)
     (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t)
     (hWU : ∀ x : W, x.val ∈ H.backwardSurvivorDomain first (H.activeStage t) hle)
@@ -76,26 +76,23 @@ theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier)
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first (H.activeStage t) hle j hf hl τ)
     (hcur : ∀ τ ∈ Ico (H.time (H.activeStage t)) s,
-      gflow τ = (G.flow.base.metric τ).restrictOpen
+      gflow τ = (G.flow.metric τ).restrictOpen
         (H.backwardSurvivorDomain first (H.activeStage t) hle))
-    (hsol : IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first (H.activeStage t) hle)
-        (RealTimeInterval.closedOpen (H.time first) s
-          ((H.time_strictMono.monotone hle).trans_lt ((H.activeStage_time_le t).trans_lt hts)))))
+    (hsol : IsSolutionOn ({ metric := gflow } :
+      SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorDomain first (H.activeStage t) hle)) (RealTimeInterval.closedOpen (H.time first) s
+          ((H.time_strictMono.monotone hle).trans_lt ((H.activeStage_time_le t).trans_lt hts))))
     {ε : ℝ} (hfam : ℝ → SmoothRiemannianMetric ThreeModel W)
     (hfam_def : ∀ σ, hfam σ = scaleMetric R hR (localPullMetric (gflow ((t : ℝ) + σ / R))
       (fun x : W => (⟨x.val, hWU x⟩ : H.backwardSurvivorDomain first (H.activeStage t) hle)) hι))
-    (nk : StrongNeck ({ base := { metric := hfam } } : SolutionOn (I := ThreeModel) (M := W)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+    (nk : StrongNeck ({ metric := hfam } : SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
       ε ⟨y, hy⟩ 0) :
     H.HistoryStrongNeckFull (H.activeStage t) G ε y t := by
   have hts' : H.time first < s :=
     (H.time_strictMono.monotone hle).trans_lt ((H.activeStage_time_le t).trans_lt hts)
   let U := H.backwardSurvivorDomain first (H.activeStage t) hle
   let ι : W → U := fun x => ⟨x.val, hWU x⟩
-  let SU : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closedOpen (H.time first) s hts') :=
-    { base := { metric := gflow } }
+  let SU : SolutionFamily (I := ThreeModel) (M := U) :=
+    { metric := gflow }
   have hk2 : (1 : ℝ) ≤ 2 * ((k + 2 : ℕ) : ℝ) := by
     have : (2 : ℝ) ≤ ((k + 2 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left 2 k
     linarith
@@ -106,7 +103,7 @@ theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier)
       exact le_mul_of_one_le_left hRinv.le hk2
     linarith
   have hGt : G.flow.scalar t y = R := by
-    change metricScalarAt (G.flow.base.metric t) y = R
+    change metricScalarAt (G.flow.metric t) y = R
     rw [hG t ⟨H.activeStage_time_le t, le_rfl⟩]
     exact hscal
   have hQ : SU.scalar t (ι ⟨y, hy⟩) = R := by
@@ -115,16 +112,12 @@ theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier)
     exact hGt
   have htD : (t : ℝ) ∈ (RealTimeInterval.closedOpen (H.time first) s hts').carrier :=
     ⟨hwin1.trans (sub_le_self _ hRinv.le), hts⟩
-  have hnk0 : ({ base := { metric := hfam } } : SolutionOn (I := ThreeModel) (M := W)
-      (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-        (neg_nonpos.mpr (Nat.cast_nonneg _)))).scalar 0 ⟨y, hy⟩ = 1 := by
+  have hnk0 : ({ metric := hfam } : SolutionFamily (I := ThreeModel) (M := W)).scalar 0 ⟨y, hy⟩ = 1 := by
     change metricScalarAt (hfam 0) ⟨y, hy⟩ = 1
     rw [hfam_def, metricScalarAt_scaleMetric, metricScalarAt_localPull, zero_div, add_zero]
     change R⁻¹ * SU.scalar t (ι ⟨y, hy⟩) = 1
     rw [hQ, inv_mul_cancel₀ hR.ne']
-  have hD : Icc ((0 : ℝ) - (({ base := { metric := hfam } } : SolutionOn (I := ThreeModel) (M := W)
-      (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-        (neg_nonpos.mpr (Nat.cast_nonneg _)))).scalar 0 ⟨y, hy⟩)⁻¹) 0 ⊆
+  have hD : Icc ((0 : ℝ) - (({ metric := hfam } : SolutionFamily (I := ThreeModel) (M := W)).scalar 0 ⟨y, hy⟩)⁻¹) 0 ⊆
       (parabolicInterval (RealTimeInterval.closedOpen (H.time first) s hts') t R htD).carrier := by
     rw [hnk0, inv_one, zero_sub]
     intro σ hσ
@@ -133,12 +126,12 @@ theorem historyStrongNeckFull_of_survivor_strongNeck (y : (H.stageAt t).Carrier)
     have h2 : σ / R ≤ 0 := div_nonpos_of_nonpos_of_nonneg hσ.2 hR.le
     rw [neg_div, one_div] at h1
     constructor <;> linarith
-  let nk₁ : StrongNeck (parabolicSolution (SU.localPullback ι hι) t R hR htD) ε ⟨y, hy⟩ 0 :=
+  let nk₁ : StrongNeck (parabolicSolution (SU.localPullback ι hι) t R hR) (DifferentialGeometry.RicciFlow.parabolicInterval (RealTimeInterval.closedOpen (H.time first) s hts') t R htD) ε ⟨y, hy⟩ 0 :=
     nk.ofMetricEq (fun τ => (hfam_def τ).symm) hD
   let nk₂ := (nk₁.ofParabolic t R hR htD 0).castTime (parabolicTime_zero t R)
   have hinj : Function.Injective ι := fun x₁ x₂ hx =>
     Subtype.ext (congrArg Subtype.val hx : (ι x₁).val = (ι x₂).val)
-  let nk₄ : StrongNeck SU ε (ι ⟨y, hy⟩) t := nk₂.ofLocalPullback hι hinj
+  let nk₄ : StrongNeck SU (RealTimeInterval.closedOpen (H.time first) s hts') ε (ι ⟨y, hy⟩) t := nk₂.ofLocalPullback hι hinj
   refine ⟨first, hle, hts', gflow, H.activeStage_time_le t, ?_, hslabs, hcur, hsol,
     ι ⟨y, hy⟩, rfl, ⟨nk₄⟩⟩
   rw [hGt]
@@ -188,7 +181,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
         ((H n).time ((H n).activeStage (t n))) (s n)),
         (∀ n, (t n : ℝ) < s n) →
         (∀ n, ∀ τ ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ),
-          (Gs n).flow.base.metric τ = (H n).stageMetric ((H n).activeStage (t n)) τ) →
+          (Gs n).flow.metric τ = (H n).stageMetric ((H n).activeStage (t n)) τ) →
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
         ∃ Wt : SpatialCanonicalWitness
             ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) ε C C (y (ψ i)),
@@ -220,12 +213,12 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
       ((H n).le_stageEndTime_of_mem_stageDomain ((H n).activeStage_mem (t n)))⟩
   have hSR : ∀ n, ((H n).closedPrefixAt (t n) (hlt n)).flow.scalar (t n) (y n) = R n := by
     intro n
-    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) (y n) =
+    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) (y n) =
       R n
     rw [(H n).closedPrefixAt_metric]
     exact hscal n
   have hX : ∀ n, scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =
-      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) :=
+      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) :=
     fun n => by rw [(H n).closedPrefixAt_metric]
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
@@ -296,13 +289,12 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
           gflow τ =
             (H n).backwardSurvivorSlabMetric first ((H n).activeStage (t n)) hle j hf hl τ) ∧
       (∀ τ ∈ Ico ((H n).time ((H n).activeStage (t n))) (s n),
-        gflow τ = ((Gs n).flow.base.metric τ).restrictOpen
+        gflow τ = ((Gs n).flow.metric τ).restrictOpen
           ((H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) ∧
-      IsSolutionOn ({ base := { metric := gflow } } : SolutionOn (I := ThreeModel)
-        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)
-        (RealTimeInterval.closedOpen ((H n).time first) (s n)
+      IsSolutionOn ({ metric := gflow } : SolutionFamily (I := ThreeModel)
+        (M := (H n).backwardSurvivorDomain first ((H n).activeStage (t n)) hle)) (RealTimeInterval.closedOpen ((H n).time first) (s n)
           (((H n).time_strictMono.monotone hle).trans_lt
-            (((H n).activeStage_time_le (t n)).trans_lt (hts n))))) ∧
+            (((H n).activeStage_time_le (t n)).trans_lt (hts n)))) ∧
       ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
         h k n σ = scaleMetric (R n) (hR n) (localPullMetric (gflow ((t n : ℝ) + σ / R n))
           (fun x : W k n =>
@@ -328,9 +320,8 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
   have hh'eq : ∀ k n (hn : Nb k ≤ n), ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, h' k n σ = h k n σ := by
     intro k n hn σ hσ
     rw [hh' k n hn, hid' k n hn σ hσ]
-  have hsolh' : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h' k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsolh' : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h' k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hblock k, eventually_ge_atTop (Nb k)] with n hn hNn
     exact hn.2.1.congr_metric fun σ hσ => (hh'eq k n hNn σ hσ).symm
@@ -341,7 +332,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
       ∀ σ ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       (t n : ℝ) + σ / R n ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ) →
       h' k n σ = scaleMetric (R n) (hR n)
-        ((((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric ((t n : ℝ) + σ / R n)).restrictOpen
+        ((((H n).closedPrefixAt (t n) (hlt n)).flow.metric ((t n : ℝ) + σ / R n)).restrictOpen
           (W k n)) := by
     intro k
     filter_upwards [hblock k, eventually_ge_atTop (Nb k)] with n hn hNn

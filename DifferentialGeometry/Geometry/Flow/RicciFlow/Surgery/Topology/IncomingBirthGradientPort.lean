@@ -30,11 +30,11 @@ universe u
 variable {P : OrientedThreeStage.{u}} {a b : ℝ} (G : P.ClosedSlab a b)
 
 theorem scalar_gradient_norm_sq_continuousOn :
-    ContinuousOn (fun p : ℝ × P.Carrier => (G.flow.base.metric p.1).inner p.2
-      (gradientFun (G.flow.base.metric p.1) (G.flow.scalar p.1) p.2)
-      (gradientFun (G.flow.base.metric p.1) (G.flow.scalar p.1) p.2))
+    ContinuousOn (fun p : ℝ × P.Carrier => (G.flow.metric p.1).inner p.2
+      (gradientFun (G.flow.metric p.1) (G.flow.scalar p.1) p.2)
+      (gradientFun (G.flow.metric p.1) (G.flow.scalar p.1) p.2))
       (Icc a b ×ˢ univ) :=
-  scalar_gradient_norm_sq_continuousOn_of_joint_metric G.flow.base.metric
+  scalar_gradient_norm_sq_continuousOn_of_joint_metric G.flow.metric
     G.smoothUpTo.jointContMDiffOn
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
@@ -48,7 +48,7 @@ theorem ClosedSlab.scalar_derivWithin_Ici_eq
     (G : P.ClosedSlab a b) {t : ℝ} (ht : t ∈ Ico a b) (x : P.Carrier) :
     derivWithin (fun r => G.flow.scalar r x) (Ici t) t =
       laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
-        2 * normSq0S (G.flow.base.metric t) x 2 (G.flow.ricci t x) :=
+        2 * normSq0S (G.flow.metric t) x 2 (G.flow.ricci t x) :=
   (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici G ht x).derivWithin
     (uniqueDiffWithinAt_Ici t)
 
@@ -72,17 +72,17 @@ variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 theorem eventually_birth_scalar_derivative_bounds
     (G : P.ClosedSlab a b) (x : P.Carrier) {C : ℝ}
     (hQ : 0 < G.flow.scalar a x)
-    (hgrad : (G.flow.base.metric a).inner x
-      (gradientFun (G.flow.base.metric a) (G.flow.scalar a) x)
-      (gradientFun (G.flow.base.metric a) (G.flow.scalar a) x) < C ^ 2 * G.flow.scalar a x ^ 3)
+    (hgrad : (G.flow.metric a).inner x
+      (gradientFun (G.flow.metric a) (G.flow.scalar a) x)
+      (gradientFun (G.flow.metric a) (G.flow.scalar a) x) < C ^ 2 * G.flow.scalar a x ^ 3)
     (hJ : |laplacianAt (flowG G.flow) a (G.flow.scalar a) x +
-        2 * normSq0S (G.flow.base.metric a) x 2 (G.flow.ricci a x)| < C * G.flow.scalar a x ^ 2) :
+        2 * normSq0S (G.flow.metric a) x 2 (G.flow.ricci a x)| < C * G.flow.scalar a x ^ 2) :
     ∃ (c : ℝ) (hac : a < c), c < b ∧
       ∀ᶠ p : Icc a c × P.Carrier in 𝓝 (⟨a,le_rfl,hac.le⟩,x),
       0 < G.flow.scalar p.1.val p.2 ∧
-      (G.flow.base.metric p.1.val).inner p.2
-        (gradientFun (G.flow.base.metric p.1.val) (G.flow.scalar p.1.val) p.2)
-        (gradientFun (G.flow.base.metric p.1.val) (G.flow.scalar p.1.val) p.2) <
+      (G.flow.metric p.1.val).inner p.2
+        (gradientFun (G.flow.metric p.1.val) (G.flow.scalar p.1.val) p.2)
+        (gradientFun (G.flow.metric p.1.val) (G.flow.scalar p.1.val) p.2) <
           C ^ 2 * G.flow.scalar p.1.val p.2 ^ 3 ∧
       |derivWithin (fun t => G.flow.scalar t p.2) (Ici p.1.val) p.1.val| <
         C * G.flow.scalar p.1.val p.2 ^ 2 := by
@@ -100,9 +100,9 @@ theorem eventually_birth_scalar_derivative_bounds
     hscont.comp_continuous (f := fun p : Icc a c × P.Carrier => (p.1.val,p.2)) hmap
       (fun p => hmaps (mem_univ p))
   have hgr : Continuous (fun p : Icc a c × P.Carrier =>
-      (G.flow.base.metric p.1.val).inner p.2
-        (gradientFun (G.flow.base.metric p.1.val) (G.flow.scalar p.1.val) p.2)
-        (gradientFun (G.flow.base.metric p.1.val) (G.flow.scalar p.1.val) p.2)) :=
+      (G.flow.metric p.1.val).inner p.2
+        (gradientFun (G.flow.metric p.1.val) (G.flow.scalar p.1.val) p.2)
+        (gradientFun (G.flow.metric p.1.val) (G.flow.scalar p.1.val) p.2)) :=
     G.scalar_gradient_norm_sq_continuousOn.comp_continuous
       (f := fun p : Icc a c × P.Carrier => (p.1.val,p.2)) hmap (fun p => hmaps (mem_univ p))
   have hder : Continuous (fun p : Icc a c × P.Carrier =>
@@ -133,12 +133,12 @@ theorem abs_scalarDifferential_le_at_birth_of_gradientBoundBefore
     (y : P.Carrier) (hRy : q < G.flow.scalar a y) (v : TangentSpace ThreeModel y) :
     |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
       Cgrad * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-        Real.sqrt ((G.flow.base.metric a).inner y v v) := by
+        Real.sqrt ((G.flow.metric a).inner y v v) := by
   obtain ⟨c, hac, hcs⟩ := exists_between G.lt
   let S := G.closedPrefix c hac hcs
-  let N : ℝ → ℝ := fun u => (G.flow.base.metric u).inner y
-    (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
-    (gradientFun (G.flow.base.metric u) (G.flow.scalar u) y)
+  let N : ℝ → ℝ := fun u => (G.flow.metric u).inner y
+    (gradientFun (G.flow.metric u) (G.flow.scalar u) y)
+    (gradientFun (G.flow.metric u) (G.flow.scalar u) y)
   let R : ℝ → ℝ := fun u => G.flow.scalar u y
   have hRcont : ContinuousOn R (Icc a c) :=
     S.equation.scalarCont.comp (f := fun u : ℝ => (u, y))

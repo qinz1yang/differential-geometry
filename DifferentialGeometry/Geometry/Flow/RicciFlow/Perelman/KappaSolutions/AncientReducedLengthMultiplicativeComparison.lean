@@ -82,10 +82,10 @@ private theorem exists_ancientKappa_riemannianEDist_sub_le
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ s t : ℝ, s ≤ t → t ≤ 0 → ∀ x y : F.M,
-      0 ≤ (riemannianEDistOf (F.S.base.metric s) x y).toReal -
-        (riemannianEDistOf (F.S.base.metric t) x y).toReal ∧
-      (riemannianEDistOf (F.S.base.metric s) x y).toReal -
-        (riemannianEDistOf (F.S.base.metric t) x y).toReal ≤ C * (t - s) := by
+      0 ≤ (riemannianEDistOf (F.S.metric s) x y).toReal -
+        (riemannianEDistOf (F.S.metric t) x y).toReal ∧
+      (riemannianEDistOf (F.S.metric s) x y).toReal -
+        (riemannianEDistOf (F.S.metric t) x y).toReal ≤ C * (t - s) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hRnonneg : 0 ≤ R :=
@@ -99,7 +99,7 @@ private theorem exists_ancientKappa_riemannianEDist_sub_le
     (fun r hr => ⟨hF.complete r (hr.2.trans ht)⟩)
   · intro r hr z
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (F.S.base.metric r) z).mpr
+      (I := I) (F.S.metric r) z).mpr
     intro n c v w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator r (hr.2.trans ht) z n c v w
@@ -136,16 +136,16 @@ private theorem ancient_lCost_le_earlier_distance_sq_div_add
     (hR : PointedFlowScalarBounded F R)
     {T r : ℝ} (hT : T ≤ 0) (hr : 0 < r) (p q : F.M) :
     lCost F.S T p q (r ^ 2) ≤
-      (riemannianEDistOf (I := I) (F.S.base.metric (T - r ^ 2)) p q).toReal ^ 2 /
+      (riemannianEDistOf (I := I) (F.S.metric (T - r ^ 2)) p q).toReal ^ 2 /
         (2 * r) + 2 * R * r ^ 3 := by
   let : ConnectedSpace F.M := hF.connected
   have htime (u : ℝ) : T - u ^ 2 ∈ ancientTimeInterval.carrier := by
     change T - u ^ 2 ≤ 0
     nlinarith [sq_nonneg u]
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric (T - r ^ 2)) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric (T - r ^ 2)) :=
     ⟨hF.complete (T - r ^ 2) (htime r)⟩
   apply lCost_le_riemannianEDistOf_sq_div_add_of_metric_le F.S F.isSolution
-    (F.S.base.metric (T - r ^ 2)) hcomplete hr (fun u _ => htime u)
+    (F.S.metric (T - r ^ 2)) hcomplete hr (fun u _ => htime u)
   · intro u hu z v
     have hu2 : u ^ 2 ≤ r ^ 2 := (sq_le_sq₀ hu.1 hr.le).mpr hu.2
     exact hF.metric_inner_le (by linarith) (htime u) z v
@@ -157,7 +157,7 @@ private theorem exists_ancient_lCost_upper_bound
     ∃ R : ℝ, 0 ≤ R ∧ PointedFlowScalarBounded F R ∧
       ∀ T ≤ 0, ∀ r > 0, ∀ p q : F.M,
       lCost F.S T p q (r ^ 2) ≤
-        (riemannianEDistOf (I := I) (F.S.base.metric (T - r ^ 2)) p q).toReal ^ 2 /
+        (riemannianEDistOf (I := I) (F.S.metric (T - r ^ 2)) p q).toReal ^ 2 /
           (2 * r) + 2 * R * r ^ 3 := by
   obtain ⟨R, hR⟩ := hF.globalScalarBound
   have hRnonneg : 0 ≤ R := (hR 0 (by change (0 : ℝ) ≤ 0; rfl) F.basepoint).1.trans
@@ -171,7 +171,7 @@ private theorem ancient_lCost_shifted_le_distance_sq_div_add
     {d s : ℝ} (hd : 0 < d) (hs : Real.sqrt d < s) (p q : F.M) :
     let r := Real.sqrt (s ^ 2 - d)
     lCost F.S (-d) p q (r ^ 2) ≤
-      (riemannianEDistOf (I := I) (F.S.base.metric (-(s ^ 2))) p q).toReal ^ 2 /
+      (riemannianEDistOf (I := I) (F.S.metric (-(s ^ 2))) p q).toReal ^ 2 /
         (2 * r) + 2 * R * r ^ 3 := by
   let r := Real.sqrt (s ^ 2 - d)
   have hspos : 0 < s := (Real.sqrt_nonneg d).trans_lt hs
@@ -240,8 +240,8 @@ private theorem lCost_le_mul_action_add_of_distance_bound
     {kappa C R : ℝ} (hF : IsAncientKappaSolution kappa F)
     (hC : 0 ≤ C) (hR : PointedFlowScalarBounded F R)
     (hdistance : ∀ s : ℝ, 0 ≤ s → ∀ x y : F.M,
-      (riemannianEDistOf (F.S.base.metric (-(s ^ 2))) x y).toReal ≤
-        (riemannianEDistOf (F.S.base.metric 0) x y).toReal + C * s ^ 2)
+      (riemannianEDistOf (F.S.metric (-(s ^ 2))) x y).toReal ≤
+        (riemannianEDistOf (F.S.metric 0) x y).toReal + C * s ^ 2)
     {d L c : ℝ} (hd : 0 < d) (hL : 0 < L) (hdL : 4 * d ≤ L ^ 2)
     (n : ℕ) (hc : L * (4 : ℝ) ^ n < c)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
@@ -259,17 +259,17 @@ private theorem lCost_le_mul_action_add_of_distance_bound
   have hcnonneg : 0 < c := (mul_pos hL (pow_pos (by norm_num) n)).trans hc
   have hsmall_exists :
       ∃ j ≤ n,
-        (riemannianEDistOf (F.S.base.metric 0) (alpha 0)
+        (riemannianEDistOf (F.S.metric 0) (alpha 0)
           (alpha (L * (4 : ℝ) ^ j))).toReal ^ 2 / (L * (4 : ℝ) ^ j) ≤
           8 * lRegularizedAction F.S 0 alpha 0 c / (n + 1 : ℝ) := by
     obtain ⟨j, hj, hsmall⟩ := exists_riemannianEDistOf_sq_div_le_curveEnergy
-      (F.S.base.metric 0) alpha halpha hL n
+      (F.S.metric 0) alpha halpha hL n
     have hlast : 0 ≤ L * (4 : ℝ) ^ n := mul_nonneg hL.le (pow_nonneg (by norm_num) n)
-    have henergy : curveEnergy (F.S.base.metric 0) alpha 0 (L * (4 : ℝ) ^ n) ≤
+    have henergy : curveEnergy (F.S.metric 0) alpha 0 (L * (4 : ℝ) ^ n) ≤
         2 * lRegularizedAction F.S 0 alpha 0 c := by
       have hInt := integrableOn_inner_mfderiv_self_of_contMDiffOn
-        (F.S.base.metric 0) (a := 0) (b := c) halpha.contMDiffOn
-      exact (curveEnergy_mono (F.S.base.metric 0) le_rfl hlast hc.le hInt).trans
+        (F.S.metric 0) (a := 0) (b := c) halpha.contMDiffOn
+      exact (curveEnergy_mono (F.S.metric 0) le_rfl hlast hc.le hInt).trans
         (curveEnergy_terminal_le_two_mul_action_of_ancient F hF alpha halpha
           (hlast.trans hc.le))
     refine ⟨j, hj, hsmall.trans ?_⟩
@@ -324,7 +324,7 @@ private theorem lCost_le_mul_action_add_of_distance_bound
   have hnumeric := distance_prefix_bound hd.le hs hr hrsq hds
     ENNReal.toReal_nonneg ENNReal.toReal_nonneg hC hR0 hdist
   have hprefix' : lCost F.S (-d) (alpha 0) (alpha s) (r ^ 2) ≤
-      2 * ((riemannianEDistOf (F.S.base.metric 0) (alpha 0) (alpha s)).toReal ^ 2 / s) +
+      2 * ((riemannianEDistOf (F.S.metric 0) (alpha 0) (alpha s)).toReal ^ 2 / s) +
         2 * (C ^ 2 + R) * s ^ 3 := hprefix.trans hnumeric
   have htailBound := lRegularizedAction_sqrt_add_sq_le F.S F.isSolution hd hr hrb.le
     (by
@@ -357,7 +357,7 @@ private theorem lCost_le_mul_action_add_of_distance_bound
       16 * lRegularizedAction F.S 0 alpha 0 c / (n + 1 : ℝ) +
         2 * (C ^ 2 + R) * (L * (4 : ℝ) ^ n) ^ 3 := by
     apply hprefix'.trans
-    change 2 * ((riemannianEDistOf (F.S.base.metric 0) (alpha 0) (alpha s)).toReal ^ 2 / s) ≤
+    change 2 * ((riemannianEDistOf (F.S.metric 0) (alpha 0) (alpha s)).toReal ^ 2 / s) ≤
       2 * (8 * lRegularizedAction F.S 0 alpha 0 c / (n + 1 : ℝ)) at hscaled
     exact (add_le_add hscaled hcube).trans_eq (by ring)
   exact hjoin.trans ((add_le_add hpreFinal (htailBound.trans htailLe)).trans_eq (by ring))

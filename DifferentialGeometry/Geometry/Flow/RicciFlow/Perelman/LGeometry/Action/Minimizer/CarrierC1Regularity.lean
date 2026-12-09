@@ -31,7 +31,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_c1_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -46,7 +46,7 @@ theorem lMinCurve_c1_of_spatial_derivatives
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ U)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : Real × E => fderiv Real
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
@@ -95,7 +95,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a < b) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -103,7 +103,7 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval_of_spatial_derivatives
     (htime : ∀ r ∈ Icc a b, T - r ^ 2 ∈ U)
     (hreg : ∀ r ∈ Ioo a b, T - r ^ 2 ∈ D.regular)
     (hGramFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp (I := I) S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (I := I) (S.family D) p (z.1, y)) z.2)
       (U ×ˢ interior (extChartAt I p).target))
     (hScalFd : ∀ p : M, ContinuousOn (fun z : ℝ × E => fderiv ℝ
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)

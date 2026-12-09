@@ -27,7 +27,7 @@ theorem exists_trivial_shrinkingCylinderCover_of_line
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (γ : ℝ → P.M)
-    (hγ : ∀ a b, Geometry.Metric.metricDistance (P.S.base.metric 0) (γ a) (γ b) = |a - b|)
+    (hγ : ∀ a b, Geometry.Metric.metricDistance (P.S.metric 0) (γ a) (γ b) = |a - b|)
     (hγ0 : γ 0 = P.basepoint) :
     ∃ C : ShrinkingCylinderCover P, C.TrivialModel := by
   refine exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower P hP hbase o
@@ -45,9 +45,9 @@ theorem exists_strongNeck_of_line
     (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (γ : ℝ → P.M)
-    (hγ : ∀ a b, Geometry.Metric.metricDistance (P.S.base.metric 0) (γ a) (γ b) = |a - b|)
+    (hγ : ∀ a b, Geometry.Metric.metricDistance (P.S.metric 0) (γ a) (γ b) = |a - b|)
     (hγ0 : γ 0 = P.basepoint) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
-    Nonempty (StrongNeck P.S eps P.basepoint 0) := by
+    Nonempty (StrongNeck P.S ancientTimeInterval eps P.basepoint 0) := by
   obtain ⟨C, hC⟩ := exists_trivial_shrinkingCylinderCover_of_line P hP hbase o γ hγ hγ0
   obtain ⟨_p, _e, _, _, hnecks⟩ :=
     exists_strongNeck_of_shrinkingCylinderCover_trivialModel P C hC hbase

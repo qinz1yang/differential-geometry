@@ -28,16 +28,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem curvatureNormalizedSolution_ascr
-    (S : SolutionOn (I := I) (M := M) D)
-    (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) (s : ℝ) (p : M) :
+    (S : SolutionFamily (I := I) (M := M))
+    (t0 Q : ℝ) (hQ : 0 < Q) (s : ℝ) (p : M) :
     asymptoticScalarCurvatureRatio (I := I) (M := M)
-        ((curvatureNormalizedSolution S t0 Q hQ ht0).family.metric s) p =
-      asymptoticScalarCurvatureRatio (S.family.metric (parabolicTime t0 Q s)) p := by
+        ((curvatureNormalizedSolution S t0 Q hQ).metric s) p =
+      asymptoticScalarCurvatureRatio (S.metric (parabolicTime t0 Q s)) p := by
   change asymptoticScalarCurvatureRatio
-    (scaleMetric Q hQ (S.base.metric (parabolicTime t0 Q s))) p =
-      asymptoticScalarCurvatureRatio (S.base.metric (parabolicTime t0 Q s)) p
+    (scaleMetric Q hQ (S.metric (parabolicTime t0 Q s))) p =
+      asymptoticScalarCurvatureRatio (S.metric (parabolicTime t0 Q s)) p
   exact asymptoticScalarCurvatureRatio_scaleMetric
-    (S.base.metric (parabolicTime t0 Q s)) Q hQ p
+    (S.metric (parabolicTime t0 Q s)) Q hQ p
 
 end Solution
 
@@ -57,16 +57,16 @@ theorem curvatureNormalizedFlow_ascr
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
     (x0 : F.M) (s : ℝ) (p : F.M) :
     @asymptoticScalarCurvatureRatio E _ _ _ _ H _ I F.M F.topology F.charted F.smooth
-        ((curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0).S.family.metric s) p =
-      asymptoticScalarCurvatureRatio (F.S.family.metric (parabolicTime t0 Q s)) p :=
-  curvatureNormalizedSolution_ascr F.S t0 Q hQ ht0 s p
+        ((curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0).S.metric s) p =
+      asymptoticScalarCurvatureRatio (F.S.metric (parabolicTime t0 Q s)) p :=
+  curvatureNormalizedSolution_ascr F.S t0 Q hQ s p
 
 theorem curvatureNormalizedFlow_ascr_zero
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) (x0 p : F.M) :
     @asymptoticScalarCurvatureRatio E _ _ _ _ H _ I F.M F.topology F.charted F.smooth
-        ((curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0).S.family.metric 0) p =
-      asymptoticScalarCurvatureRatio (F.S.family.metric t0) p := by
+        ((curvatureNormalizedFlow F hcar hreg t0 Q hQ ht0 x0).S.metric 0) p =
+      asymptoticScalarCurvatureRatio (F.S.metric t0) p := by
   rw [curvatureNormalizedFlow_ascr, parabolicTime_zero]
 
 end Pointed
@@ -92,8 +92,8 @@ theorem ancientKappa_exists_curvatureNormalization_ascr {kappa : ℝ}
         PointedFlowScalarAtBase (I := I) G 1 ∧
         ∀ p : F.M,
           @asymptoticScalarCurvatureRatio E _ _ _ _ H _ I F.M F.topology F.charted F.smooth
-            (G.S.family.metric 0) p =
-          asymptoticScalarCurvatureRatio (F.S.family.metric t0) p := by
+            (G.S.metric 0) p =
+          asymptoticScalarCurvatureRatio (F.S.metric t0) p := by
   have hQ : 0 < F.S.scalar t0 x0 := ancientKappa_scalar_pos F hF ht0 x0
   refine ⟨hQ, ?_⟩
   dsimp only

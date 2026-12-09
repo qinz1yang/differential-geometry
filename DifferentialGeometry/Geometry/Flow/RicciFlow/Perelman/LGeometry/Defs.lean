@@ -24,19 +24,19 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable {D : RealTimeInterval}
 
 noncomputable def lSpeedSq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (tau : Real) : Real :=
-  (S.base.metric (T - tau)).inner (gamma tau)
+  (S.metric (T - tau)).inner (gamma tau)
     (lVelocity (I := I) gamma tau) (lVelocity (I := I) gamma tau)
 
 theorem lSpeedSq_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (tau : Real) :
     0 <= lSpeedSq S T gamma tau := by
   unfold lSpeedSq
   by_cases hv : lVelocity (I := I) gamma tau = 0
   · simp [hv]
-  · exact ((S.base.metric (T - tau)).pos (gamma tau)
+  · exact ((S.metric (T - tau)).pos (gamma tau)
       (lVelocity (I := I) gamma tau) hv).le
 
 variable [FiniteDimensional Real E]
@@ -44,25 +44,25 @@ variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def lDensity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (tau : Real) : Real :=
   Real.sqrt tau * (S.scalar (T - tau) (gamma tau) + lSpeedSq S T gamma tau)
 
 noncomputable def lLength
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (a b : Real) : Real :=
   ∫ tau in a..b, lDensity S T gamma tau
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem lLength_self
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (a : Real) :
     lLength S T gamma a a = 0 := by
   simp [lLength]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lLength_add_adj
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (a b c : Real)
     (hab : IntervalIntegrable (lDensity S T gamma) volume a b)
     (hbc : IntervalIntegrable (lDensity S T gamma) volume b c) :
@@ -72,7 +72,7 @@ theorem lLength_add_adj
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_congr
-    (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T tau : Real)
     {gamma delta : Real -> M} (h : gamma =ᶠ[nhds tau] delta) :
     lDensity S T gamma tau = lDensity S T delta tau := by
   have hval : gamma tau = delta tau := h.self_of_nhds
@@ -84,7 +84,7 @@ theorem lDensity_congr
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lLength_congr
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : Real)
     {gamma delta : Real -> M}
     (h : ∀ tau ∈ uIcc a b, gamma =ᶠ[nhds tau] delta) :
     lLength S T gamma a b = lLength S T delta a b := by
@@ -95,25 +95,25 @@ theorem lLength_congr
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lSpeedSq_contOn
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : Real) (gamma : Real -> M)
     (hG : MetricFamilySmoothOn
-      (I := I) (M := M) D S.family.metric)
+      (I := I) (M := M) D (S.family D).metric)
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma)
     (hback : MapsTo (fun tau : Real => T - tau) (uIcc a b) D.carrier) :
     ContinuousOn (lSpeedSq S T gamma) (uIcc a b) := by
   change ContinuousOn (fun s : Real =>
-    (S.family.metric (T - s)).inner (gamma s)
+    (S.metric (T - s)).inner (gamma s)
       ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)
       ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1))
     (uIcc a b)
   exact DifferentialGeometry.Analysis.CurveEnergy.continuousOn_curveSpeedSq
-    (D := D) (g := S.family.metric) hG hgamma hback
+    (D := D) (g := S.metric) hG hgamma hback
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_contOn
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : Real) (gamma : Real -> M)
     (hG : MetricFamilySmoothOn
-      (I := I) (M := M) D S.family.metric)
+      (I := I) (M := M) D (S.family D).metric)
     (hR : ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
       (D.carrier ×ˢ (univ : Set M)))
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma)
@@ -121,19 +121,19 @@ theorem lDensity_contOn
     ContinuousOn (lDensity S T gamma) (uIcc a b) := by
   change ContinuousOn (fun s : Real => Real.sqrt s *
     (S.scalar (T - s) (gamma s) +
-      (S.family.metric (T - s)).inner (gamma s)
+      (S.metric (T - s)).inner (gamma s)
         ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)
         ((mfderiv 𝓘(Real, Real) I gamma s : Real →L[Real] TangentSpace I (gamma s)) 1)))
     (uIcc a b)
   exact DifferentialGeometry.Analysis.CurveEnergy.continuousOn_sqrt_mul_scalar_add_curveSpeedSq
-    (D := D) (g := S.family.metric) (R := fun t y => S.scalar t y)
+    (D := D) (g := S.metric) (R := fun t y => S.scalar t y)
     hG hR hgamma hback
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_integrable
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : Real) (gamma : Real -> M)
     (hG : MetricFamilySmoothOn
-      (I := I) (M := M) D S.family.metric)
+      (I := I) (M := M) D (S.family D).metric)
     (hR : ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
       (D.carrier ×ˢ (univ : Set M)))
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma)

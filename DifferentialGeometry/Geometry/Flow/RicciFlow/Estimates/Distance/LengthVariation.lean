@@ -28,8 +28,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem pathLength_timeDeriv_of_ricciFlow
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b t : Real}
     (hab : a ≤ b)
     (ht : t ∈ D.regular)
@@ -39,12 +39,12 @@ theorem pathLength_timeDeriv_of_ricciFlow
       mfderiv 𝓘(Real, Real) I γ u (1 : Real) ≠ 0) :
     HasDerivAt
       (fun s =>
-        Variation.arcLength (I := I) (S.base.metric s) γ a b)
+        Variation.arcLength (I := I) (S.metric s) γ a b)
       (∫ u in a..b,
-        -ricciTensor (I := I) (S.base.metric t) (γ u)
+        -ricciTensor (I := I) (S.metric t) (γ u)
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real)) /
-          Real.sqrt ((S.base.metric t).inner (γ u)
+          Real.sqrt ((S.metric t).inner (γ u)
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real))))
       t := by
@@ -52,9 +52,9 @@ theorem pathLength_timeDeriv_of_ricciFlow
   let v : (u : Real) → TangentSpace I (γ u) :=
     fun u => mfderiv 𝓘(Real, Real) I γ u (1 : Real)
   let G : Real → Real → Real :=
-    fun s u => (S.base.metric s).inner (γ u) (v u) (v u)
+    fun s u => (S.metric s).inner (γ u) (v u) (v u)
   let Ric : Real → Real → Real :=
-    fun s u => ricciTensor (I := I) (S.base.metric s) (γ u) (v u) (v u)
+    fun s u => ricciTensor (I := I) (S.metric s) (γ u) (v u) (v u)
   let F : Real → Real → Real := fun s u => Real.sqrt (G s u)
   let F' : Real → Real → Real :=
     fun s u => ((-2 : Real) * Ric s u) / (2 * Real.sqrt (G s u))
@@ -121,13 +121,13 @@ theorem pathLength_timeDeriv_of_ricciFlow
         (v := fun _i q => v ((q : Real × Real).2))
         hvec
     refine heval.congr (fun q => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply,
+    simp only [SolutionFamily.ricci_apply,
       SolutionFamily.ricciAt]
     change
-      metricRicciAt (I := I) (S.base.metric ((q : Real × Real).1))
+      metricRicciAt (I := I) (S.metric ((q : Real × Real).1))
           (γ ((q : Real × Real).2))
           (fun _i : Fin 2 => v ((q : Real × Real).2)) =
-        metricRicciAt (I := I) (S.base.metric ((q : Real × Real).1))
+        metricRicciAt (I := I) (S.metric ((q : Real × Real).1))
           (γ ((q : Real × Real).2))
           (vec2 (I := I) (v ((q : Real × Real).2))
             (v ((q : Real × Real).2)))
@@ -137,9 +137,9 @@ theorem pathLength_timeDeriv_of_ricciFlow
   have hRicContOn :
       ContinuousOn (fun p : Real × Real => Ric p.1 p.2) Kset := by
     refine hRicAtContOn.congr (fun p hp => ?_)
-    simpa only [Ric, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
+    simpa only [Ric, SolutionFamily.ricciAt] using
       (metricRicciAt_apply_eq_ricciTensor
-        (I := I) (S.base.metric p.1) (γ p.2) (v p.2) (v p.2)).symm
+        (I := I) (S.metric p.1) (γ p.2) (v p.2) (v p.2)).symm
   have hFcontOn :
       ContinuousOn (fun p : Real × Real => F p.1 p.2) Kset :=
     Real.continuous_sqrt.comp_continuousOn hGcontOn
@@ -152,7 +152,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
     intro p hp
     have hvne : v p.2 ≠ 0 := hvel p.2 hp.2
     have hpos : 0 < G p.1 p.2 :=
-      (S.base.metric p.1).pos (γ p.2) (v p.2) hvne
+      (S.metric p.1).pos (γ p.2) (v p.2) hvne
     exact ne_of_gt (mul_pos two_pos (Real.sqrt_pos.2 hpos))
   have hFslice : ∀ s ∈ Set.Icc α β,
       ContinuousOn (F s) (Set.Icc a b) := by
@@ -178,10 +178,10 @@ theorem pathLength_timeDeriv_of_ricciFlow
     have hbridge :
         S.ricciAt s (γ u) (vec2 (I := I) (v u) (v u)) = Ric s u := by
       exact metricRicciAt_apply_eq_ricciTensor
-        (I := I) (S.base.metric s) (γ u) (v u) (v u)
+        (I := I) (S.metric s) (γ u) (v u) (v u)
     rw [hbridge] at hmetric
     have hGne : G s u ≠ 0 := ne_of_gt
-      ((S.base.metric s).pos (γ u) (v u) (hvel u hu))
+      ((S.metric s).pos (γ u) (v u) (hvel u hu))
     with_unfolding_all exact hmetric.sqrt hGne
   have hKcompact : IsCompact Kset := isCompact_Icc.prod isCompact_Icc
   obtain ⟨C, hC⟩ :=
@@ -231,7 +231,7 @@ theorem pathLength_timeDeriv_of_ricciFlow
     rw [Set.uIcc_of_le hab] at hu
     have hden : Real.sqrt (G t u) ≠ 0 := ne_of_gt
       (Real.sqrt_pos.2
-        ((S.base.metric t).pos (γ u) (v u) (hvel u hu)))
+        ((S.metric t).pos (γ u) (v u) (hvel u hu)))
     dsimp only [F']
     field_simp
   rw [← hderiv]
@@ -239,8 +239,8 @@ theorem pathLength_timeDeriv_of_ricciFlow
 
 theorem pathLength_deriv_ge_of_ricci_le
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b t A : Real}
     (hab : a ≤ b)
     (ht : t ∈ D.regular)
@@ -249,23 +249,23 @@ theorem pathLength_deriv_ge_of_ricci_le
     (hvel : ∀ u ∈ Set.Icc a b,
       mfderiv 𝓘(Real, Real) I γ u (1 : Real) ≠ 0)
     (hRic : ∀ u ∈ Set.Icc a b,
-      ricciTensor (I := I) (S.base.metric t) (γ u)
+      ricciTensor (I := I) (S.metric t) (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real)) ≤
-        A * (S.base.metric t).inner (γ u)
+        A * (S.metric t).inner (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))) :
-    -A * Variation.arcLength (I := I) (S.base.metric t) γ a b ≤
+    -A * Variation.arcLength (I := I) (S.metric t) γ a b ≤
       deriv
-        (fun s => Variation.arcLength (I := I) (S.base.metric s) γ a b)
+        (fun s => Variation.arcLength (I := I) (S.metric s) γ a b)
         t := by
   classical
   let v : (u : Real) → TangentSpace I (γ u) :=
     fun u => mfderiv 𝓘(Real, Real) I γ u (1 : Real)
   let G : Real → Real :=
-    fun u => (S.base.metric t).inner (γ u) (v u) (v u)
+    fun u => (S.metric t).inner (γ u) (v u) (v u)
   let Ric : Real → Real :=
-    fun u => ricciTensor (I := I) (S.base.metric t) (γ u) (v u) (v u)
+    fun u => ricciTensor (I := I) (S.metric t) (γ u) (v u) (v u)
   let Q : Real → Real := fun u => -Ric u / Real.sqrt (G u)
   have hvLift : Continuous (fun u : Real =>
       TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (γ u) (v u)) := by
@@ -317,21 +317,21 @@ theorem pathLength_deriv_ge_of_ricci_le
         (v := fun _i u => v (u : Real))
         hvec
     refine heval.congr (fun u => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply,
+    simp only [SolutionFamily.ricci_apply,
       SolutionFamily.ricciAt]
     change
-      metricRicciAt (I := I) (S.base.metric t) (γ (u : Real))
+      metricRicciAt (I := I) (S.metric t) (γ (u : Real))
           (fun _i : Fin 2 => v (u : Real)) =
-        metricRicciAt (I := I) (S.base.metric t) (γ (u : Real))
+        metricRicciAt (I := I) (S.metric t) (γ (u : Real))
           (vec2 (I := I) (v (u : Real)) (v (u : Real)))
     congr 1
     funext i
     fin_cases i <;> rfl
   have hRicCont : ContinuousOn Ric (Set.Icc a b) := by
     refine hRicAtCont.congr (fun u hu => ?_)
-    simpa only [Ric, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
+    simpa only [Ric, SolutionFamily.ricciAt] using
       (metricRicciAt_apply_eq_ricciTensor
-        (I := I) (S.base.metric t) (γ u) (v u) (v u)).symm
+        (I := I) (S.metric t) (γ u) (v u) (v u)).symm
   have hspeedCont : ContinuousOn (fun u => Real.sqrt (G u)) (Set.Icc a b) :=
     Real.continuous_sqrt.comp_continuousOn hGcont
   have hQcont : ContinuousOn Q (Set.Icc a b) := by
@@ -339,7 +339,7 @@ theorem pathLength_deriv_ge_of_ricci_le
     apply ContinuousOn.div hRicCont.neg hspeedCont
     intro u hu
     exact ne_of_gt (Real.sqrt_pos.2
-      ((S.base.metric t).pos (γ u) (v u) (hvel u hu)))
+      ((S.metric t).pos (γ u) (v u) (hvel u hu)))
   have hleftInt :
       IntervalIntegrable (fun u => -A * Real.sqrt (G u))
         MeasureTheory.volume a b :=
@@ -351,7 +351,7 @@ theorem pathLength_deriv_ge_of_ricci_le
       -A * Real.sqrt (G u) ≤ Q u := by
     intro u hu
     have hGpos : 0 < G u :=
-      (S.base.metric t).pos (γ u) (v u) (hvel u hu)
+      (S.metric t).pos (γ u) (v u) (hvel u hu)
     have hRicLe : Ric u ≤ A * G u :=
       by simpa only [Ric, G, v] using hRic u hu
     dsimp only [Q]
@@ -371,8 +371,8 @@ theorem pathLength_deriv_ge_of_ricci_le
 
 theorem pathLength_deriv_ge
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b t A : Real}
     (hab : a ≤ b)
     (ht : t ∈ D.regular)
@@ -381,15 +381,15 @@ theorem pathLength_deriv_ge
     (hvel : ∀ u ∈ Set.Icc a b,
       mfderiv 𝓘(Real, Real) I γ u (1 : Real) ≠ 0)
     (hRic : ∀ u ∈ Set.Icc a b,
-      |ricciTensor (I := I) (S.base.metric t) (γ u)
+      |ricciTensor (I := I) (S.metric t) (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))| ≤
-        A * (S.base.metric t).inner (γ u)
+        A * (S.metric t).inner (γ u)
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))
           (mfderiv 𝓘(Real, Real) I γ u (1 : Real))) :
-    -A * Variation.arcLength (I := I) (S.base.metric t) γ a b ≤
+    -A * Variation.arcLength (I := I) (S.metric t) γ a b ≤
       deriv
-        (fun s => Variation.arcLength (I := I) (S.base.metric s) γ a b)
+        (fun s => Variation.arcLength (I := I) (S.metric s) γ a b)
         t := by
   exact pathLength_deriv_ge_of_ricci_le S hS hab ht γ hγ hvel
     (fun u hu => (le_abs_self _).trans (hRic u hu))

@@ -59,7 +59,7 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds
     (hgradient : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (G n).flow t y v| ≤ C * (G n).flow.scalar t y *
-          Real.sqrt ((G n).flow.scalar t y) * Real.sqrt (((G n).flow.base.metric t).inner y v v))
+          Real.sqrt ((G n).flow.scalar t y) * Real.sqrt (((G n).flow.metric t).inner y v v))
     (D : ℕ → ℝ≥0)
     (htime : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y →
@@ -142,7 +142,7 @@ theorem exists_terminal_scalar_escape_radius
     {eps C1 : ℝ} (C : ℝ≥0) (q : ℕ → ℝ) (hqQ : ∀ n, q n ≤ Q n)
     (hcanonical : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y →
-      Nonempty (CanonicalWitness (G n).flow eps C1 C y t))
+      Nonempty (CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t))
     (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
     (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
       ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,
@@ -363,7 +363,7 @@ theorem exists_terminal_scalar_escape_spatial_necks
     (q : ℕ → ℝ) (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n)
     (hcanonical : ∀ n, ∀ y : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t y →
-      ∃ W : CanonicalWitness (G n).flow eps C1 C y t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C y t, W.capTubeHasNeckChart eps)
     (hx : ∀ n, metricScalarAt (L n).metric (x n) ≤ Q n)
     (hfail : ∃ r : ℝ, 0 < r ∧ ¬ ∃ A : ℝ,
       ∀ᶠ n in atTop, ∀ y : (G n).terminalRegularOpen,

@@ -34,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
-    (S : SolutionOn (I := J) (M := N) D) (Phi : M ≃ₘ⟮I, J⟯ N)
+    (S : SolutionFamily (I := J) (M := N)) (Phi : M ≃ₘ⟮I, J⟯ N)
     {kappa : ℝ} {time : D.FlowTime}
     (hNC : ∀ B : FlowMetricBall S time, B.IsSpatiallyKappaNoncollapsed kappa)
     (B : FlowMetricBall (S.pullback Phi) time) :
@@ -43,17 +43,17 @@ theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
   let B' : FlowMetricBall S time := ⟨Phi B.center, B.radius, B.radius_pos⟩
   have hB' : B'.IsSpatiallyRmControlled := by
     intro y hy
-    change y ∈ riemannianBallOf (I := J) (S.base.metric (time : ℝ))
+    change y ∈ riemannianBallOf (I := J) (S.metric (time : ℝ))
       (Phi B.center) B.radius at hy
     rw [← DifferentialGeometry.Geometry.Metric.image_riemannianBallOf_pullbackMetricCross
-      (S.base.metric (time : ℝ)) Phi B.center B.radius] at hy
+      (S.metric (time : ℝ)) Phi B.center B.radius] at hy
     obtain ⟨z, hz, rfl⟩ := hy
     have hzB : z ∈ B.set := hz
     have h := hB z hzB
     change B.radius ^ 4 * normSq0S (I := I)
-      (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi) z 4
+      (Diffeomorph.pullbackMetricCross (S.metric (time : ℝ)) Phi) z 4
       (metricRm04At (I := I)
-        (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi) z) ≤ 1 at h
+        (Diffeomorph.pullbackMetricCross (S.metric (time : ℝ)) Phi) z) ≤ 1 at h
     rw [DifferentialGeometry.CheegerGromovCompactness.riemannNormSq_cross] at h
     exact h
   have hNC' := hNC B' hB'
@@ -62,9 +62,9 @@ theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
     (Diffeomorph.mfderivToContinuousLinearEquiv Phi (by decide) B.center).toLinearEquiv.finrank_eq
   change ENNReal.ofReal kappa * ENNReal.ofReal B.radius ^ Module.finrank ℝ E ≤
     riemannianVolumeMeasure (I := I) (M := M)
-      (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi)
+      (Diffeomorph.pullbackMetricCross (S.metric (time : ℝ)) Phi)
       (riemannianBallOf (I := I)
-        (Diffeomorph.pullbackMetricCross (S.base.metric (time : ℝ)) Phi) B.center B.radius)
+        (Diffeomorph.pullbackMetricCross (S.metric (time : ℝ)) Phi) B.center B.radius)
   rw [hdim, DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_pullbackMetricCross]
   exact hNC'.2
 
@@ -104,19 +104,19 @@ theorem pullback_nonnegativeCurvatureOperator (Phi : M ≃ₘ⟮I, J⟯ F.M) (t 
   change ∀ (x : M) (n : ℕ) (c : Fin n → ℝ)
     (v w : Fin n → TangentSpace I x),
     0 ≤ ∑ i, ∑ j, c i * c j *
-      metricRm04At (Diffeomorph.pullbackMetricCross (F.S.base.metric t) Phi) x
+      metricRm04At (Diffeomorph.pullbackMetricCross (F.S.metric t) Phi) x
         (vec4 (v i) (w i) (w j) (v j))
   intro x n c v w
   have hh := hF (Phi x) n c
     (fun i => mfderiv I J (Phi : M → F.M) x (v i))
     (fun i => mfderiv I J (Phi : M → F.M) x (w i))
   have hcurv (a b c d : TangentSpace I x) :
-      metricRm04At (Diffeomorph.pullbackMetricCross (F.S.base.metric t) Phi) x
-        (vec4 a b c d) = metricRm04At (F.S.base.metric t) (Phi x)
+      metricRm04At (Diffeomorph.pullbackMetricCross (F.S.metric t) Phi) x
+        (vec4 a b c d) = metricRm04At (F.S.metric t) (Phi x)
           (vec4 (mfderiv I J Phi x a) (mfderiv I J Phi x b)
             (mfderiv I J Phi x c) (mfderiv I J Phi x d)) := by
     simpa only [metricRm04StandardAt_apply] using
-      metricRm04Standard_pullbackCross (F.S.base.metric t) Phi x a b c d
+      metricRm04Standard_pullbackCross (F.S.metric t) Phi x a b c d
   simpa only [hcurv, SolutionFamily.rm04, metricRm04_apply] using hh
 
 theorem pullback_scalarBounded (Phi : M ≃ₘ⟮I, J⟯ F.M) (C : ℝ)
@@ -125,7 +125,7 @@ theorem pullback_scalarBounded (Phi : M ≃ₘ⟮I, J⟯ F.M) (C : ℝ)
   change ∀ t ∈ D.carrier, ∀ x : M, _
   intro t ht x
   change 0 ≤ (F.S.pullback Phi).scalar t x ∧ (F.S.pullback Phi).scalar t x ≤ C
-  rw [SolutionOn.pullback_scalar]
+  rw [SolutionFamily.pullback_scalar]
   exact hF t ht (Phi x)
 
 theorem pullback_notFlat (Phi : M ≃ₘ⟮I, J⟯ F.M)

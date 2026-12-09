@@ -89,12 +89,12 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
           ∃ (Q : OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+            (hinit : E.toMetricCutCapEvent.incoming.flow.metric
               (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
             (q : CutoffParameters),
             E.incoming = G ∧ Inv (H.appendEvent E.incoming.lt E hinit) ∧
@@ -159,12 +159,12 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
   have hclosed : ∀ H ∈ S, H.horizon < B →
       ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
         (H.time (Fin.last H.eventCount)) s), s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
         ∃ (Q : OrientedThreeStage.{u})
           (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)),
           E.incoming = G ∧ H.appendEvent E.incoming.lt E hinit ∈ S := by
     intro H hH hHB s G hs hinit hsing
@@ -235,12 +235,12 @@ theorem exists_poincare_controlled_extinction_of_singular_events
                 (H.coreEvent i).terminal.metric F) →
         ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
           (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
           ∃ (Q : OrientedThreeStage.{u})
             (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
               (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+            (hinit : E.toMetricCutCapEvent.incoming.flow.metric
               (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
             (q : CutoffParameters),
             E.incoming = G ∧

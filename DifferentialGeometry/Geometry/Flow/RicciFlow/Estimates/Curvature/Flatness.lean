@@ -82,12 +82,12 @@ private theorem normSq0S_eq_zero_of_finrank_eq_zero
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem chartGram_continuousOn_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : {t : ℝ // t ∈ D.carrier} × M =>
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (I := I) (S.base.metric q.1.1) x₀ q.2 i j)
+            (I := I) (S.metric q.1.1) x₀ q.2 i j)
         {q : {t : ℝ // t ∈ D.carrier} × M |
           q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} := by
   intro x₀ i j
@@ -110,22 +110,22 @@ private theorem chartGram_continuousOn_carrier
     (fun p => p.1.1.2) (continuous_snd.comp continuous_subtype_val) hslot
   refine hev.congr ?_
   intro p
-  change metricTensorField (S.base.metric p.1.1.1) p.1.2
+  change metricTensorField (S.metric p.1.1.1) p.1.2
     (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀
       (if k = 0 then i else j) p.1.2) =
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-      (I := I) (S.base.metric p.1.1.1) x₀ p.1.2 i j
+      (I := I) (S.metric p.1.1.1) x₀ p.1.2 i j
   rw [metricTensorField_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem rmNormSq_continuousOn_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     ContinuousOn (fun p : ℝ × M =>
-      normSq0S (I := I) (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2))
+      normSq0S (I := I) (S.metric p.1) p.2 4 (S.rm04 p.1 p.2))
       (D.carrier ×ˢ (univ : Set M)) := by
   have hnorm := DifferentialGeometry.Analysis.Spectral.normSq0S_family_continuousOn
-    (I := I) S.base.metric (fun t x => S.base.rm04 t x)
+    (I := I) S.metric (fun t x => S.rm04 t x)
       (chartGram_continuousOn_carrier (I := I) S hS) hS.rm04Cont
   rw [continuousOn_iff_continuous_domRestrict]
   have hmap : Continuous (fun p : D.carrier ×ˢ (univ : Set M) =>
@@ -138,10 +138,10 @@ private theorem rmNormSq_continuousOn_carrier
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem rmNormSq_time_continuous
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (a b : ℝ) (hslab : Icc a b ⊆ D.carrier) (x : M) :
     ContinuousOn (fun r : ℝ =>
-      normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x)) (Icc a b) := by
+      normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x)) (Icc a b) := by
   exact (rmNormSq_continuousOn_carrier (I := I) S hS).comp
     (f := fun r : ℝ => (r, x))
     (continuous_id.prodMk continuous_const).continuousOn
@@ -149,17 +149,17 @@ private theorem rmNormSq_time_continuous
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem nablaKRm04NormSqIntrinsic_timeShift'
-    (S : SolutionOn (I := I) (M := M) D) (a s : ℝ) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (a s : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (S.timeShift a) 0 s x =
-      normSq0S (I := I) (S.base.metric (s + a)) x 4 (S.base.rm04 (s + a) x) := by
+      normSq0S (I := I) (S.metric (s + a)) x 4 (S.rm04 (s + a) x) := by
   simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero,
-    SolutionOn.timeShift_base_metric, SolutionFamily.rm04]
+    SolutionFamily.timeShift_metric, SolutionFamily.rm04]
 
 private theorem curvature_normSq_eq_zero_on_Icc_at_zero
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T K : ℝ} (hT : 0 < T) (hK : 0 ≤ K)
     (hcarrier : Icc 0 T ⊆ D.carrier) (hregular : Ioc 0 T ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ K)
     (hflat : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 0 x ≤ 0) :
@@ -167,8 +167,8 @@ private theorem curvature_normSq_eq_zero_on_Icc_at_zero
   by_cases hdim : Module.finrank ℝ E = 0
   · intro t _ x
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using
-      normSq0S_eq_zero_of_finrank_eq_zero (I := I) (S.base.metric t) x
-        (by norm_num) (S.base.rm04 t x) hdim
+      normSq0S_eq_zero_of_finrank_eq_zero (I := I) (S.metric t) x
+        (by norm_num) (S.rm04 t x) hdim
   · have : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
     let u := nablaKRm04NormSqIntrinsic (I := I) S 0
     let c : ℝ := rmTowerCost (Module.finrank ℝ E) 0
@@ -194,8 +194,8 @@ private theorem curvature_normSq_eq_zero_on_Icc_at_zero
         0 ≤ nablaKRm04NormSqIntrinsic (I := I) S 1 t x :=
       fun t _ x => nablaKRm04NormSqIntrinsic_nonneg (I := I) S 1 t x
     have hgrad : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : M, 0 < u t x →
-        (S.base.metric t).inner x (gradientFun (I := I) (S.base.metric t) (u t) x)
-          (gradientFun (I := I) (S.base.metric t) (u t) x) ≤
+        (S.metric t).inner x (gradientFun (I := I) (S.metric t) (u t) x)
+          (gradientFun (I := I) (S.metric t) (u t) x) ≤
         4 * K * nablaKRm04NormSqIntrinsic (I := I) S 1 t x := by
       intro t ht _ x _
       have h := towerNorm_grad_le (I := I) S 0 t x
@@ -243,15 +243,15 @@ private theorem curvature_normSq_eq_zero_on_Icc_at_zero
       (nablaKRm04NormSqIntrinsic_nonneg (I := I) S 0 t x)
 
 theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ico a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
-    (hflat : ∀ x : M, normSq0S (I := I) (S.base.metric a) x 4 (S.base.rm04 a x) = 0) :
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
+    (hflat : ∀ x : M, normSq0S (I := I) (S.metric a) x 4 (S.rm04 a x) = 0) :
     ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) = 0 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) = 0 := by
   obtain ⟨K, hK, hcurvK⟩ := hcurv
   have hcurv' : ∀ t ∈ Icc a b, ∀ x : M,
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ K := by
@@ -263,12 +263,12 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using
       le_of_eq (hflat x)
   have hstep : ∀ b' : ℝ, a < b' → b' < b → ∀ t ∈ Icc a b', ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) = 0 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) = 0 := by
     intro b' hab' hb'b
     have hT : 0 < b' - a := sub_pos.mpr hab'
     let D' := D.timeShift a
     let S' := S.timeShift a
-    have hS' : IsSolutionOn (I := I) S' := by
+    have hS' : IsSolutionOn (I := I) S' (D.timeShift a) := by
       simpa only [S'] using isSolutionOn_timeShift (I := I) hS a
     have hcarrier' : Icc 0 (b' - a) ⊆ D'.carrier := by
       intro s hs
@@ -280,8 +280,8 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
       have hs' : s + a ∈ D.regular :=
         hregular ⟨by linarith [hs.1], by linarith [hs.2, hb'b]⟩
       simpa only [D', RealTimeInterval.timeShift_regular, Set.mem_ofPred_eq] using hs'
-    have hcomplete' : RiemannianMetricComplete (I := I) (S'.base.metric 0) := by
-      simpa only [S', SolutionOn.timeShift_base_metric, zero_add] using hcomplete
+    have hcomplete' : RiemannianMetricComplete (I := I) (S'.metric 0) := by
+      simpa only [S', SolutionFamily.timeShift_metric, zero_add] using hcomplete
     have hcurv'' : ∀ s ∈ Icc 0 (b' - a), ∀ y : M,
         nablaKRm04NormSqIntrinsic (I := I) S' 0 s y ≤ K := by
       intro s hs y
@@ -298,7 +298,7 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
     have hz := hzero (t - a) htmem x
     rwa [nablaKRm04NormSqIntrinsic_timeShift' (I := I) S a (t - a) x, sub_add_cancel] at hz
   have hclosed : ∀ t ∈ Ico a b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) = 0 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) = 0 := by
     intro t ht x
     have ht_lt_b' : t < (t + b) / 2 := by linarith [ht.2]
     have hb'_lt_b : (t + b) / 2 < b := by linarith [ht.2]
@@ -307,14 +307,14 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
   intro t ht x
   have hclosure : closure (Ico a b) = Icc a b := closure_Ico hab.ne
   have hcont := rmNormSq_time_continuous (I := I) S hS a b hcarrier x
-  have hle : normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 0 :=
+  have hle : normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 0 :=
     le_on_closure
-      (f := fun r : ℝ => normSq0S (I := I) (S.base.metric r) x 4 (S.base.rm04 r x))
+      (f := fun r : ℝ => normSq0S (I := I) (S.metric r) x 4 (S.rm04 r x))
       (g := fun _ : ℝ => (0 : ℝ))
       (fun r hr => le_of_eq (hclosed r hr x))
       (by rw [hclosure]; exact hcont)
       (by rw [hclosure]; exact continuousOn_const)
       (by rw [hclosure]; exact ht)
-  exact le_antisymm hle (normSq0S_nonneg (I := I) (S.base.metric t) x 4 (S.base.rm04 t x))
+  exact le_antisymm hle (normSq0S_nonneg (I := I) (S.metric t) x 4 (S.rm04 t x))
 
 end DifferentialGeometry.RicciFlow

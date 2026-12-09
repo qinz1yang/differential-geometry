@@ -155,7 +155,7 @@ theorem local_scalar_comparison_at_fresh_slice
             ((Kh n).activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤ ENNReal.ofReal (Aκ * r)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
@@ -245,7 +245,7 @@ theorem mem_ball_incoming_rev (K : RetainedCoreHistory.{u}) (j : Fin K.eventCoun
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
     (hy : HEq y yG)
     (h : x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r) :
-    z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) yG r := by
+    z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric v) yG r := by
   subst hm
   obtain rfl := eq_of_heq hx
   obtain rfl := eq_of_heq hy
@@ -264,7 +264,7 @@ theorem hanchor0_obs_of_kernel {K : ℕ → RetainedCoreHistory.{u}}
     (R : ℕ → ℝ)
     (hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
     (hK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (t n))
           (yG n)
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤

@@ -891,27 +891,26 @@ variable (H : ObservedHistory.{u})
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
 theorem stageRegularizedLagrangian_comp_eq_of_localPullMetric
-    (j : Fin (H.eventCount + 1)) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (j : Fin (H.eventCount + 1))
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (T : ℝ) {α : ℝ → X} {r : ℝ} (hα : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel α r)
-    (hmetric : S.base.metric (T - r ^ 2) = localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
+    (hmetric : S.metric (T - r ^ 2) = localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
     H.stageRegularizedLagrangian j T (f ∘ α) r = lRegularizedLagrangian S T α r := by
   have hvel : lVelocity (f ∘ α) r = mfderiv ThreeModel ThreeModel f (α r) (lVelocity α r) := by
     unfold lVelocity
     rw [mfderiv_comp r ((hf (α r)).mdifferentiableAt (by simp)) hα]
     rfl
   have hscalar := metricScalarAt_localPull (H.stageMetric j (T - r ^ 2)) f hf (α r)
-  simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar,
-    SolutionFamily.scalar, hmetric, localPullMetric_inner, hvel, Function.comp_apply, hscalar]
+  simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionFamily.scalar, hmetric, localPullMetric_inner, hvel, Function.comp_apply, hscalar]
 
 theorem stageRegularizedAction_comp_eq_of_localPullMetric
-    (j : Fin (H.eventCount + 1)) {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (j : Fin (H.eventCount + 1))
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
     (T a b : ℝ) (α : ℝ → X) (hα : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α)
     (hmetric : ∀ r ∈ uIoo a b,
-      S.base.metric (T - r ^ 2) = localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
+      S.metric (T - r ^ 2) = localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
     H.stageRegularizedAction j T (f ∘ α) a b = lRegularizedAction S T α a b := by
   apply intervalIntegral.integral_congr_uIoo
   intro r hr
@@ -941,14 +940,14 @@ theorem intervalIntegrable_and_sum_stageRegularizedAction_of_common_curve
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
     (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (γ : ℝ → X) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
     (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (f j ∘ γ)) volume
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
@@ -997,14 +996,14 @@ theorem action_mem_regularizedC1ActionValues_of_common_curve
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (γ : ℝ → X) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
     lRegularizedAction S T γ u v ∈ H.regularizedC1ActionValues first last hle T u v
       (f ⟨last, hle, le_rfl⟩ (γ u)) (f ⟨first, le_rfl, hle⟩ (γ v)) := by
@@ -1126,7 +1125,7 @@ theorem regularizedC1ActionValues_eq_eventRegularizedC1ActionValues
     {T d v : ℝ} (hd : 0 ≤ d) (hdv : d ≤ v) (hclock : T - d ^ 2 = H.time i.succ)
     (hT : T ∈ H.stageDomain i.succ) (hpast : T - v ^ 2 ∈ H.stageDomain i.castSucc)
     (htimePlus : ∀ t ∈ Icc 0 d, T - t ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.succ) b G.lt).carrier)
-    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.base.metric (T - t ^ 2))
+    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.metric (T - t ^ 2))
     (p : (H.stage i.succ).Carrier) (q : (H.stage i.castSucc).Carrier) :
     H.regularizedC1ActionValues i.castSucc i.succ i.castSucc_le_succ T 0 v p q =
       (H.event i).eventRegularizedC1ActionValues G T d v p q := by
@@ -1148,7 +1147,7 @@ theorem regularizedC1ActionValues_eq_eventRegularizedC1ActionValues
       EqOn (H.stageRegularizedLagrangian i.succ T α) (lRegularizedLagrangian G.flow T α) (uIoo 0 d) := by
     intro t ht
     rw [uIoo_of_le hd] at ht
-    simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
+    simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionFamily.scalar,
       hmetric t ht]
   have hact (α : ℝ → (H.stage i.succ).Carrier) :
       H.stageRegularizedAction i.succ T α 0 d = lRegularizedAction G.flow T α 0 d :=
@@ -1186,7 +1185,7 @@ theorem regularizedC1Cost_eq_eventRegularizedC1Cost
     {T d v : ℝ} (hd : 0 ≤ d) (hdv : d ≤ v) (hclock : T - d ^ 2 = H.time i.succ)
     (hT : T ∈ H.stageDomain i.succ) (hpast : T - v ^ 2 ∈ H.stageDomain i.castSucc)
     (htimePlus : ∀ t ∈ Icc 0 d, T - t ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.succ) b G.lt).carrier)
-    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.base.metric (T - t ^ 2))
+    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.metric (T - t ^ 2))
     (p : (H.stage i.succ).Carrier) (q : (H.stage i.castSucc).Carrier) :
     H.regularizedC1Cost i.castSucc i.succ i.castSucc_le_succ T 0 v p q =
       (H.event i).eventRegularizedC1Cost G T d v p q := by
@@ -1312,7 +1311,7 @@ theorem sum_stageRegularizedAction_eq_of_localPullMetric
     (first last : Fin (H.eventCount + 1))
     (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
     (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (T u v : ℝ)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (β : H.StageInterval first last → ℝ → X)
@@ -1321,7 +1320,7 @@ theorem sum_stageRegularizedAction_eq_of_localPullMetric
       (uIoo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)))
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ uIoo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j)) :
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j)) :
     (∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (α j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) =
       ∑ j : H.StageInterval first last, lRegularizedAction S T (β j)
@@ -1350,9 +1349,9 @@ variable (H : ObservedHistory.{u})
   {D : RealTimeInterval}
 
 theorem exists_lRegularizedAction_lt_sum_stage_on_carrier
-    (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hMet : MetricFamilySmoothOn (I := ThreeModel) (M := X) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := ThreeModel) (M := X) S)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hMet : MetricFamilySmoothOn (I := ThreeModel) (M := X) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := ThreeModel) (M := X) S D)
     (T : ℝ) (v : ℝ) (last : Fin (H.eventCount + 1)) :
     ∀ (first : Fin (H.eventCount + 1)) (hle : first ≤ last) (u : ℝ), 0 ≤ u → u ≤ v →
       T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) → T - v ^ 2 ∈ H.stageDomain first →
@@ -1460,14 +1459,14 @@ theorem exists_lRegularizedAction_lt_of_confined_history_curves
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (hα : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j))
     (hstay : ∀ j, MapsTo (α j)
@@ -1526,16 +1525,15 @@ theorem sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x))
     (T w C r : ℝ) (hw : 0 < w) (hr : 0 ≤ r)
-    (S : SolutionOn (I := ThreeModel) (M := X)
-      (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w))))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w))))
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - w ^ 2 ∈ H.stageDomain first)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T w j.val),
-        S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+        S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hRm : ∀ t ∈ Icc (T - w ^ 2) T, ∀ x : X,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (alpha : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (halpha : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha j))
     (hstay : ∀ j, MapsTo (alpha j)
@@ -1549,7 +1547,7 @@ theorem sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
     (xRecent xPast : X)
     (hrecent : alpha ⟨last, hle, le_rfl⟩ 0 = f ⟨last, hle, le_rfl⟩ xRecent)
     (hpast : alpha ⟨first, le_rfl, hle⟩ w = f ⟨first, le_rfl, hle⟩ xPast)
-    (hseparation : ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) xRecent xPast) :
+    (hseparation : ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) xRecent xPast) :
     Real.exp (-(18 * Real.sqrt C * w ^ 2)) * r ^ 2 / (2 * w) -
       18 * Real.sqrt C * w ^ 3 ≤
         ∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (alpha j)
@@ -1568,7 +1566,7 @@ theorem sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
   have hend' : gamma w = xPast := hinj ⟨first, le_rfl, hle⟩ (hend.trans hpast)
   have hbound := lRegularizedAction_ge_of_endpoint_separation S hS T gamma
     (a := 0) (b := w) le_rfl hw (Real.exp_pos (-(18 * Real.sqrt C * w ^ 2))).le
-    (show 0 ≤ 9 * Real.sqrt C by positivity) hr (S.base.metric T) hgamma htime ?_ ?_
+    (show 0 ≤ 9 * Real.sqrt C by positivity) hr (S.metric T) hgamma htime ?_ ?_
     (by simpa only [hzero', hend'] using hseparation)
   · simp only [sub_zero] at hbound
     nlinarith
@@ -1581,8 +1579,8 @@ theorem sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
       rw [sub_right_comm, sub_self, zero_sub, abs_neg, abs_of_nonneg (sq_nonneg s)]
     rw [habs] at hh
     have hh' : Real.exp (-(18 * Real.sqrt C * s ^ 2)) *
-        (S.base.metric T).inner (gamma s) (lVelocity gamma s) (lVelocity gamma s) ≤
-          (S.base.metric (T - s ^ 2)).inner (gamma s) (lVelocity gamma s) (lVelocity gamma s) := by
+        (S.metric T).inner (gamma s) (lVelocity gamma s) (lVelocity gamma s) ≤
+          (S.metric (T - s ^ 2)).inner (gamma s) (lVelocity gamma s) (lVelocity gamma s) := by
       simpa [ThreeSpace, show (2 : ℝ) * 3 ^ 2 = 18 by norm_num] using hh
     apply le_trans ?_ hh'
     apply mul_le_mul_of_nonneg_right ?_ (metric_inner_self_nonneg _ _ _)
@@ -1590,7 +1588,7 @@ theorem sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
     exact neg_le_neg (mul_le_mul_of_nonneg_left ((sq_le_sq₀ hs.1 hw.le).mpr hs.2)
       (by positivity : 0 ≤ 18 * Real.sqrt C))
   · intro s hs
-    have hb := scalar_abs_le_rm (S.base.metric (T - s ^ 2)) (gamma s)
+    have hb := scalar_abs_le_rm (S.metric (T - s ^ 2)) (gamma s)
     have hd : Module.finrank ℝ (TangentSpace ThreeModel (gamma s)) = 3 := by
       change Module.finrank ℝ ThreeSpace = 3
       simp [ThreeSpace]
@@ -1610,14 +1608,14 @@ theorem action_le_of_minimal_and_confined_history_curves
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (hα : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j))
     (hstay : ∀ j, MapsTo (α j)
@@ -1651,14 +1649,14 @@ theorem regularizedC1Cost_eq_of_minimal_of_lower_action_confined
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
     (hmin : ∀ γ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ → γ u = η u → γ v = η v →
       lRegularizedAction S T η u v ≤ lRegularizedAction S T γ u v)
@@ -2990,7 +2988,7 @@ variable (H : ObservedHistory.{u}) {X : Type*}
   [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
 
 theorem sum_lRegularizedAction_ge_of_stage_curve_separation
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (g : SmoothRiemannianMetric ThreeModel X) {first last : Fin (H.eventCount + 1)}
     (hle : first ≤ last) {T u v μ B r : ℝ} (hu : 0 ≤ u) (huv : u < v)
     (hμ : 0 ≤ μ) (hr : 0 ≤ r)
@@ -3004,7 +3002,7 @@ theorem sum_lRegularizedAction_ge_of_stage_curve_separation
       β ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩ (Real.sqrt (T - H.time i.succ)))
     (hmetric : ∀ j, ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       μ * g.inner (β j t) (lVelocity (β j) t) (lVelocity (β j) t) ≤
-        (S.base.metric (T - t ^ 2)).inner (β j t) (lVelocity (β j) t) (lVelocity (β j) t))
+        (S.metric (T - t ^ 2)).inner (β j t) (lVelocity (β j) t) (lVelocity (β j) t))
     (hscalar : ∀ j, ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       -B ≤ S.scalar (T - t ^ 2) (β j t))
     (hint : ∀ j, IntervalIntegrable (lRegularizedLagrangian S T (β j)) volume
@@ -3067,13 +3065,13 @@ theorem sum_stageRegularizedAction_ge_of_leaves_common_compact_set
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo u v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (hα : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j))
     (hint : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (α j)) volume
@@ -3111,7 +3109,7 @@ theorem sum_stageRegularizedAction_ge_of_leaves_common_compact_set
     fun _ ht => ⟨ht.1, ht.2.trans_le (hend j)⟩
   have hmet (j : H.StageInterval k.val last) (t : ℝ)
       (ht : t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T w j.val)) :
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f (inc j)) (hf (inc j)) :=
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f (inc j)) (hf (inc j)) :=
     hmetric (inc j) t (hsub j ht)
   have hfinite : riemannianEDistOf g (β ⟨last, k.property.2, le_rfl⟩ u) (β ⟨k.val, le_rfl, k.property.2⟩ w) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
@@ -3161,7 +3159,7 @@ theorem sum_stageRegularizedAction_ge_of_leaves_common_compact_set
       -B ≤ S.scalar (T - t ^ 2) (β j t) := by
     have hh := hscalar (inc j) t (hsub j ht)
     have hpj : f (inc j) (β j t) = α (inc j) t := heq j (Ioo_subset_Icc_self ht)
-    unfold SolutionOn.scalar SolutionFamily.scalar
+    unfold SolutionFamily.scalar
     rw [hmet j t ht, metricScalarAt_localPull]
     rwa [hpj]
   have hbar := H.sum_lRegularizedAction_ge_of_stage_curve_separation S g k.property.2 hu huw hμ hr.le hupper hkw β
@@ -3206,13 +3204,13 @@ theorem mapsTo_common_compact_set_of_sum_stageRegularizedAction_lt
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo u v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (hα : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j))
     (hint : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (α j)) volume
@@ -3337,14 +3335,14 @@ theorem mapsTo_of_lRegularizedAction_lt_history_escape_barrier
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (htime : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.carrier)
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo u v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : X, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) (f j z))
@@ -3380,14 +3378,14 @@ theorem exists_lRegularizedMinC1_of_action_lt_history_escape_barrier
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u < v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hreg : ∀ t ∈ Icc u v, T - t ^ 2 ∈ D.regular)
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo u v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : X, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) (f j z))
@@ -3450,20 +3448,19 @@ theorem sum_stageRegularizedAction_ge_of_leaves_closed_set_on_terminal_prefix_of
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x))
     (T v w C r B : ℝ) (hw : 0 < w) (hwv : w ≤ v) (hr : 0 ≤ r) (hB : 0 ≤ B)
-    (S : SolutionOn (I := ThreeModel) (M := X)
-      (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w))))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w))))
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hcontrolled : T - w ^ 2 ∈ H.stageDomain control)
     (hmetric : ∀ j : H.StageInterval control last, ∀ t ∈ Ico (T - w ^ 2) T,
       t ∈ H.stageDomain j.val →
-        S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j))
+        S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j))
     (hRm : ∀ t ∈ Icc (T - w ^ 2) T, ∀ x : X,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (K : Set X) (hK : IsCompact K) (xRecent : X) (hxRecent : xRecent ∈ interior K)
     (hseparation : ∀ x ∈ frontier K,
-      ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) xRecent x)
+      ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) xRecent x)
     (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (hα : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j))
     (hint : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (α j)) volume
@@ -3509,9 +3506,10 @@ theorem sum_stageRegularizedAction_ge_of_leaves_closed_set_on_terminal_prefix_of
   let α' (j : H.StageInterval first' last) :=
     α ⟨j.val, (hfirst.trans hcfirst).trans j.property.1, j.property.2⟩
   have hsq : τ ^ 2 ≤ w ^ 2 := pow_le_pow_left₀ hτ.1.le hτ.2.le 2
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (T - τ ^ 2) T (sub_le_self _ (sq_nonneg τ)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S'
+      (RealTimeInterval.closed (T - τ ^ 2) T (sub_le_self _ (sq_nonneg τ))) :=
+    isSolutionOn_timeRestrict hS
     (Icc_subset_Icc (sub_le_sub_left hsq T) le_rfl)
     (Ioo_subset_Ioo (sub_le_sub_left hsq T) le_rfl)
   have hbound := H.sum_stageRegularizedAction_ge_of_confined_curves_of_curvature_bound
@@ -3567,20 +3565,19 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_leaves_closed_set_o
           (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (T v w : ℝ), 0 < w → w ≤ w₀ → w ≤ v → v ≤ E →
-      ∀ (S : SolutionOn (I := ThreeModel) (M := X)
-        (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w)))),
-      IsSolutionOn S →
+      ∀ (S : SolutionFamily (I := ThreeModel) (M := X)),
+      IsSolutionOn S (RealTimeInterval.closed (T - w ^ 2) T (sub_le_self _ (sq_nonneg w))) →
       T ∈ Icc (H.time last) (H.stageEndTime last) →
       T - v ^ 2 ∈ H.stageDomain first →
       T - w ^ 2 ∈ H.stageDomain control →
       (∀ j : H.StageInterval control last, ∀ t ∈ Ico (T - w ^ 2) T,
         t ∈ H.stageDomain j.val →
-          S.base.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
+          S.metric t = localPullMetric (H.stageMetric j.val t) (f j) (hf j)) →
       (∀ t ∈ Icc (T - w ^ 2) T, ∀ x : X,
-        normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) →
+        normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) →
       ∀ (K : Set X), IsCompact K → ∀ (xRecent : X), xRecent ∈ interior K →
       (∀ x ∈ frontier K,
-        ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) xRecent x) →
+        ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) xRecent x) →
       ∀ (α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier),
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (α j)) volume
@@ -3657,18 +3654,17 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_point_outside_contr
           (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) →
       ∀ (T R v τ : ℝ), 0 < τ → τ ≤ w₀ → τ ≤ R → τ ≤ v → v ≤ E →
       ∀ (j : H.StageInterval control last) (hfirst : first ≤ j.val)
-        (S : SolutionOn (I := ThreeModel) (M := X)
-          (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R)))),
-      IsSolutionOn S → T ∈ Icc (H.time last) (H.stageEndTime last) →
+        (S : SolutionFamily (I := ThreeModel) (M := X)),
+      IsSolutionOn S (RealTimeInterval.closed (T - R ^ 2) T (sub_le_self _ (sq_nonneg R))) → T ∈ Icc (H.time last) (H.stageEndTime last) →
       T - v ^ 2 ∈ H.stageDomain first → T - τ ^ 2 ∈ H.stageDomain j.val →
       (∀ k : H.StageInterval control last, ∀ t ∈ Ico (T - R ^ 2) T,
         t ∈ H.stageDomain k.val →
-          S.base.metric t = localPullMetric (H.stageMetric k.val t) (f k) (hf k)) →
+          S.metric t = localPullMetric (H.stageMetric k.val t) (f k) (hf k)) →
       (∀ t ∈ Icc (T - R ^ 2) T, ∀ x : X,
-        normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) →
+        normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ C) →
       ∀ (K : Set X), IsCompact K → ∀ (xRecent : X), xRecent ∈ interior K →
       (∀ x ∈ frontier K,
-        ENNReal.ofReal r ≤ riemannianEDistOf (S.base.metric T) xRecent x) →
+        ENNReal.ofReal r ≤ riemannianEDistOf (S.metric T) xRecent x) →
       ∀ alpha : (k : H.StageInterval first last) → ℝ → (H.stage k.val).Carrier,
       (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (alpha k)) →
       (∀ k, IntervalIntegrable (H.stageRegularizedLagrangian k.val T (alpha k)) volume
@@ -3695,9 +3691,10 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_point_outside_contr
     j hfirst S hS hupper hlower hphysical hmetric hRm K hK xRecent hxRecent hseparation
     alpha halpha hint hscalar hrecent hnode hout
   have hsq : τ ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hτ.le hτR 2
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (T - τ ^ 2) T (sub_le_self _ (sq_nonneg τ)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S'
+      (RealTimeInterval.closed (T - τ ^ 2) T (sub_le_self _ (sq_nonneg τ))) :=
+    isSolutionOn_timeRestrict hS
     (Icc_subset_Icc (sub_le_sub_left hsq T) le_rfl)
     (Ioo_subset_Ioo (sub_le_sub_left hsq T) le_rfl)
   let f' (k : H.StageInterval j.val last) :=

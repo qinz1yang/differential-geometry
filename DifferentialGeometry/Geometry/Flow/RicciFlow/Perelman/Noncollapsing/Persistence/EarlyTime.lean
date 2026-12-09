@@ -44,8 +44,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem noncollapse_after
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 omega h0omega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega))
     (hDim : Module.finrank Real E = 3)
     {a0 a rho : Real} (h0a0 : 0 < a0) (ha0a : a0 < a)
     (hrho : 0 < rho) :
@@ -97,8 +97,8 @@ theorem noncollapse_after
   have hwsq_mass :
       (∫ x, w x * w x
         ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric (t : Real)))) = 1 := by
-    simpa only [pow_two, SolutionOn.family_metric] using hwmass
+          (S.metric (t : Real)))) = 1 := by
+    simpa only [pow_two, SolutionFamily.family_metric] using hwmass
   have hwlower :
       L ≤ flowW (I := I) (M := M) S (t : Real) (B'.radius ^ 2)
         (fun x => w x * w x) :=
@@ -109,11 +109,11 @@ theorem noncollapse_after
         collapseWConst (Module.finrank Real E) +
           Real.log (B.volume.toReal /
             B.radius ^ Module.finrank Real E) + 1 := by
-    have hscalar : S.base.scalar (t : Real) =
-        fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
+    have hscalar : S.scalar (t : Real) =
+        fun x => metricScalarAt (I := I) (M := M) (S.metric (t : Real)) x := by
       funext x
       rfl
-    let g := S.family.metric (t : Real)
+    let g := S.metric (t : Real)
     let f := perelmanPotential (Module.finrank Real E) (B'.radius ^ 2)
       (fun x => w x * w x)
     have hwupper_flow :
@@ -124,8 +124,7 @@ theorem noncollapse_after
             (DifferentialGeometry.Geometry.Operator.gradientFun (I := I) g f x)) f ≤
           collapseWConst (Module.finrank Real E) +
             Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) + 1 := by
-      simpa only [g, f, SolutionOn.family_metric, SolutionOn.scalar_eq,
-        hscalar] using hwupper
+      simpa only [g, f, SolutionFamily.family_metric, hscalar] using hwupper
     simpa only [flowW, g, f] using hwupper_flow
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
@@ -133,9 +132,9 @@ theorem noncollapse_after
     linarith [hwlower.trans hwupper']
   have hBvol : 0 < B.volume.toReal := by
     simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionOn.family_metric] using
+      volumeMeasureOn_eq_metric, SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M)
-          (S.base.metric t) B.center B.radius_pos
+          (S.metric t) B.center B.radius_pos
   have hratio :
       0 < B.volume.toReal / B.radius ^ Module.finrank Real E :=
     div_pos hBvol (pow_pos B.radius_pos _)
@@ -199,8 +198,8 @@ omit [ConnectedSpace M] [BoundarylessManifold I M] in
 theorem early_vol_low
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 omega h0omega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega))
     {rho : Real} :
     ∃ tau kappa : Real, 0 < tau ∧ tau < omega ∧ 0 < kappa ∧
       ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
@@ -208,19 +207,19 @@ theorem early_vol_low
         ∀ (p : M) {r : Real}, 0 < r → r ≤ rho → r ^ 2 ≤ (t : Real) →
           ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank Real E ≤
             DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-              (I := I) (M := M) (S.base.metric t)
+              (I := I) (M := M) (S.metric t)
               {x : M | DifferentialGeometry.riemannianEDistOf
-                (I := I) (S.base.metric t) p x < ENNReal.ofReal r} := by
-  simpa only [SolutionOn.family_metric] using
-    family_vol_low (I := I) (M := M) (rho := rho) h0omega S.family.metric hS.smoothMetric
+                (I := I) (S.metric t) p x < ENNReal.ofReal r} := by
+  simpa only [SolutionFamily.family_metric] using
+    family_vol_low (I := I) (M := M) (rho := rho) h0omega S.metric hS.smoothMetric
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [ConnectedSpace M] [BoundarylessManifold I M] in
 theorem early_ball_low
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 omega h0omega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega))
     {rho : Real} :
     ∃ tau kappa : Real, 0 < tau ∧ tau < omega ∧ 0 < kappa ∧
       ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
@@ -235,13 +234,13 @@ theorem early_ball_low
   refine ⟨hkappa, ?_⟩
   simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
     DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
-    SolutionOn.family_metric] using
+    SolutionFamily.family_metric] using
       hvol t ht B.center B.radius_pos hBrho hsq
 
 omit [NeZero (Module.finrank Real E)] [ConnectedSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem kappa_mono
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
     {t : RealTimeInterval.FlowTime D} {B : FlowMetricBall S t}
     {kappa kappa' : Real} (hkappa : 0 < kappa) (hle : kappa ≤ kappa')
     (hB : B.IsKappaNoncollapsed kappa') :
@@ -253,11 +252,11 @@ private theorem kappa_mono
 theorem no_local_open
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 omega h0omega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega))
     (hDim : Module.finrank Real E = 3)
     {rho : Real} (hrho : 0 < rho) :
-    NoLocalCollapsing S rho := by
+    NoLocalCollapsing S (RealTimeInterval.closedOpen 0 omega h0omega) rho := by
   classical
   obtain ⟨tau, kappa0, htau0, htauomega, hkappa0, hearly⟩ :=
     early_ball_low (I := I) (M := M) (rho := rho) h0omega S hS

@@ -54,16 +54,16 @@ variable {Idx : Type*} [Fintype Idx]
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormTimeDerivativeComponentsOn_of_ricciEvolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (roughLapInner reaction : Real -> M -> Real)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (h_simplify : RicciNormDerivativeSimplifiesInFrame
-      (I := I) S Rm04 gInv frame roughLapRic roughLapInner reaction) :
+      (I := I) S D Rm04 gInv frame roughLapRic roughLapInner reaction) :
     RicciNormTimeDerivativeComponentsOn
       (D := D) (ricciNormSqInFrame (I := I) S gInv frame)
       roughLapInner reaction := by
@@ -76,13 +76,13 @@ theorem ricciNormTimeDerivativeComponentsOn_of_ricciEvolution
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormTimeDerivativeComponentsOn_of_ricciEvolution_canonical
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -108,9 +108,8 @@ def RicciNormLaplacianComponentsOn
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormLaplacianComponentsOn_of_normSq_laplacian_expansion
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
@@ -131,31 +130,28 @@ theorem ricciNormLaplacianComponentsOn_of_normSq_laplacian_expansion
   simpa [roughLapRicciInnerInFrame, nablaRicciNormSqInFrame] using hrealized t x
 
 noncomputable def coordInv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M) :
     Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M
       (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :=
   fun t x i j =>
     DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-      (I := I) (S.family.metric t) x0 i j (extChartAt I x0 x)
+      (I := I) (S.metric t) x0 i j (extChartAt I x0 x)
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem coordInvReal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M) (t : Real) :
     Tensor0SBundle.MetricInverseInBasis
-      (I := I) (M := M) (S.family.metric t) x0
+      (I := I) (M := M) (S.metric t) x0
       (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x0)
       (fun i j => coordInv (I := I) S x0 t x0 i j) := by
   simpa [coordInv] using
     Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-      (I := I) (S.family.metric t) x0
+      (I := I) (S.metric t) x0
 
 noncomputable def coordRoughRic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M)
     (nabla2Ric : Real -> M ->
       DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
@@ -171,8 +167,7 @@ noncomputable def coordRoughRic
         coordInv (I := I) S x0 t x a b * nabla2Ric t x a b i j
 
 noncomputable def coordNab2Ric
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x0 : M) :
     Real -> M ->
       DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
@@ -189,7 +184,7 @@ noncomputable def coordNab2Ric
         (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 d x) -
       (∑ p : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
         DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t)
+            (S.connection t)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x0)
             x d a p *
@@ -198,7 +193,7 @@ noncomputable def coordNab2Ric
             t x p i j) -
       (∑ p : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
         DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t)
+            (S.connection t)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x0)
             x d i p *
@@ -207,7 +202,7 @@ noncomputable def coordNab2Ric
             t x a p j) -
       (∑ p : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
         DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t)
+            (S.connection t)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x0)
             x d j p *
@@ -247,31 +242,30 @@ theorem ricciNormHeatEquationOn_of_components
   exact h_dt t x
 
 structure IsSmoothSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Prop where
-  isSolution : IsSolutionOn (I := I) S
-  scalarContinuousOn : ScalarContinuousOn (I := I) (M := M) S
-  scalarRegular : CanonicalScalarRegularOn (I := I) (M := M) S
-  ricciRegular : CanonicalRicciRegularOn (I := I) (M := M) S
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) : Prop where
+  isSolution : IsSolutionOn (I := I) S D
+  scalarContinuousOn : ScalarContinuousOn (I := I) (M := M) S D
+  scalarRegular : CanonicalScalarRegularOn (I := I) (M := M) S D
+  ricciRegular : CanonicalRicciRegularOn (I := I) (M := M) S D
   scalarEvolution : ∀
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real),
       (∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-        G.metric (t : Real) = S.family.metric (t : Real)) ->
+        G.metric (t : Real) = S.metric (t : Real)) ->
       (∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-        G.connection (t : Real) = S.family.connection (t : Real)) ->
+        G.connection (t : Real) = S.connection (t : Real)) ->
       ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
         HasDerivWithinAt
           (fun s : Real => S.scalar s x)
           (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G (t : Real)
               (S.scalar (t : Real)) x +
-            2 * normSq0S (I := I) (S.family.metric (t : Real)) x 2
+            2 * normSq0S (I := I) (S.metric (t : Real)) x 2
               (S.ricci (t : Real) x))
           D.carrier
           (t : Real)
   invEvolution :
     ∀ x0 : M,
       InverseMetricEvolutionEquationInFrame
-        (I := I) S (coordInv (I := I) S x0)
+        (I := I) S D (coordInv (I := I) S x0)
         (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
         (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0)
   ricciEvolution :
@@ -282,7 +276,7 @@ structure IsSmoothSolutionOn
           ricciCompInFrame (I := I) S
             (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) s x0 i j)
         (ricciEvolutionRHSInFrame
-          (I := I) S S.base.rm04 (coordInv (I := I) S x0)
+          (I := I) S S.rm04 (coordInv (I := I) S x0)
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
           (coordRoughRic (I := I) S x0 (coordNab2Ric (I := I) S x0))
           (t : Real) x0 i j)
@@ -315,14 +309,14 @@ variable {Idx : Type*} [Fintype Idx]
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormHeatEquationOn_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (ricciNormLap nablaRicNormSq : Real -> M -> Real)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -351,15 +345,15 @@ theorem ricciNormHeatEquationOn_of_solution
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormHeatEquationOn_of_solution_canonical_laplacian
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (ricciNormLap : Real -> M -> Real)
     (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -383,7 +377,7 @@ omit [SigmaCompactSpace M] in
 theorem ricci_heat_mc
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -404,15 +398,15 @@ theorem ricci_heat_mc
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : Real -> (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hInvSym : forall t x i j, gInv t x i j = gInv t x j i)
     (hRicSym : forall t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i)
     (hframe : forall x i, basis x i = frame i x)
     (hinv : forall t x,
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (S.base.metric t) x
+      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (S.metric t) x
         (basis x) (gInv t x))
     (hfields : forall x, DifferentialGeometry.Geometry.Operator.SmoothBasisFieldsAt (I := I)
       (basis x) (X x))
@@ -422,18 +416,18 @@ theorem ricci_heat_mc
           (normSecond t x) Fin.elim0)
     (hA : forall t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) 2 (S.base.connection t) (A t) (nablaA t))
+        (M := M) 2 (S.connection t) (A t) (nablaA t))
     (h2 : forall t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) 3 (S.base.connection t) (nablaA t) (nabla2A t))
+        (M := M) 3 (S.connection t) (nablaA t) (nabla2A t))
     (hdu : forall t,
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.base.metric t) y
+        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.metric t) y
           (A t y))
         (du t))
     (hHess : forall t x,
       DifferentialGeometry.Geometry.Operator.HessianRealizesNablaDuAt (I := I)
-        (S.base.connection t) (du t)
+        (S.connection t) (du t)
         (normSecond t) x)
     (hrough : forall t x,
       DifferentialGeometry.Geometry.Operator.RoughLap0SRealizesMetricTraceInBasis (I := I)
@@ -453,13 +447,13 @@ theorem ricci_heat_mc
       ricciNormLap (nablaRicciNormSqInFrame (M := M) nablaRic gInv)
       (ricciNormCurvatureReactionInFrame (I := I) S Rm04 gInv frame) := by
   let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real :=
-    { metric := S.base.metric
-      connection := S.base.connection
+    { metric := S.metric
+      connection := S.connection
       metricCompatible := by
         intro t
         simpa [SolutionFamily.connection] using
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
-            (I := I) (S.base.metric t)) }
+            (I := I) (S.metric t)) }
   exact
     ricciNormHeatEquationOn_of_solution_canonical_laplacian
       (I := I) S Rm04 gInv frame roughLapRic ricciNormLap nablaRic

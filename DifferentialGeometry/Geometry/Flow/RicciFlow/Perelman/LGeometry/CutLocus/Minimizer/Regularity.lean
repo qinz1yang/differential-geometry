@@ -28,15 +28,15 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lMinimizingVector_regularity_min
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain S T x)
+    (hmin : (Z, tau) ∈ lMinDomain S D T x)
     (delta : Real → M)
     (hdelta : ContMDiff (modelWithCornersSelf Real Real) I 1 delta)
-    (hd0 : delta 0 = lRegularizedCurve S T x Z 0)
+    (hd0 : delta 0 = lRegularizedCurve S D T x Z 0)
     (hdt : delta (Real.sqrt tau) =
-      lRegularizedCurve S T x Z (Real.sqrt tau)) :
-    lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) ≤
+      lRegularizedCurve S D T x Z (Real.sqrt tau)) :
+    lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) ≤
       lRegularizedAction S T delta 0 (Real.sqrt tau) := by
   have hvec := (mem_lMinDomain S T x Z tau).1 hmin
   have htau : 0 < tau := lMinDomain_pos S T x Z tau hmin
@@ -65,28 +65,28 @@ theorem lMinimizingVector_regularity_min
       rw [Real.sq_sqrt hnonneg]
       ring
     exact D.regular_subset (by simpa only [heq] using hregR)
-  have hcost : lRegularizedAction S T (lRegularizedCurve S T x Z) 0
+  have hcost : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0
       (Real.sqrt tau) = lRegularizedCostC1 S T 0 (Real.sqrt tau) x
-        (lRegularizedCurve S T x Z (Real.sqrt tau)) := by
+        (lRegularizedCurve S D T x Z (Real.sqrt tau)) := by
     calc
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) =
-          lLength S T (fun r : Real ↦ lExp S T x Z r) 0 tau := by
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) =
+          lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 tau := by
         change _ = lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 tau
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
-          squareRootReparametrization (lRegularizedCurve S T x Z) by rfl]
-        exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 tau
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
+          squareRootReparametrization (lRegularizedCurve S D T x Z) by rfl]
+        exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau
           htau.le).symm
-      _ = lCost S T x (lExp S T x Z tau) tau := hvec.2
+      _ = lCost S T x (lExp S D T x Z tau) tau := hvec.2
       _ = lRegularizedCostC1 S T 0 (Real.sqrt tau) x
-          (lExp S T x Z tau) :=
-        lCost_eq_regularity (I := I) S T x (lExp S T x Z tau) tau htau.le
+          (lExp S D T x Z tau) :=
+        lCost_eq_regularity (I := I) S T x (lExp S D T x Z tau) tau htau.le
       _ = lRegularizedCostC1 S T 0 (Real.sqrt tau) x
-          (lRegularizedCurve S T x Z (Real.sqrt tau)) := by rfl
+          (lRegularizedCurve S D T x Z (Real.sqrt tau)) := by rfl
   rw [hcost]
   exact lRegularizedCostC1_le (I := I) S hS T (T - tau) T 0
     (Real.sqrt tau) (Real.sqrt_pos.2 htau).le htime hback x
-    (lRegularizedCurve S T x Z (Real.sqrt tau)) delta hdelta
+    (lRegularizedCurve S D T x Z (Real.sqrt tau)) delta hdelta
     (hd0.trans (by simp only [lRegularizedCurve_zero])) hdt hreg
 
 end DifferentialGeometry.RicciFlow.Perelman

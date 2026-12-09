@@ -20,7 +20,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -83,8 +83,8 @@ theorem isSolution
     letI : IsManifold I ∞ P.M := P.smooth
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     IsSolutionOn (I := I)
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := P.M) X.D) := by
+      ({ metric := co.gInf } :
+        SolutionFamily (I := I) (M := P.M)) (X.D) := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -98,8 +98,8 @@ theorem isSolution
     infer_instance
   have hgram := OpenMetricConvergenceData.gramSmooth (htgt := htgt) (I := I) (Φ := Φ) ht₀ hD co
   have hsmooth : MetricFamilySmoothOn (I := I) (M := P.M) X.D
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := P.M) X.D).family.metric := by
+      ({ metric := co.gInf } :
+        SolutionFamily (I := I) (M := P.M)).metric := by
     exact hD.symm ▸
       OpenMetricConvergenceData.smoothMetric_of_convergence (htgt := htgt) (I := I) (Φ := Φ) ht₀ hD co
   have hpde : ∀ t ∈ X.D.regular, ∀ (x : P.M) (v w : TangentSpace I x),
@@ -161,7 +161,7 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       ∀ t : Real, t ∈ X.D.carrier →
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))
@@ -184,7 +184,7 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
   letI : SigmaCompactSpace (L.atTime 0).M := L.sigmaCompact
   have hLm : ∀ t : Real, t ∈ X.D.carrier →
-      L.S.family.metric t = co.gInf t :=
+      L.S.metric t = co.gInf t :=
     fun t ht => eq_of_heq (hLmetric t ht)
   have hmetricRaw : MetricInnerPullbackTendsto (I := I)
       (Φ.compSubseq co.φ co.strictMono) co.gInf :=
@@ -236,9 +236,9 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
     have hLmN : ∀ t : Real,
         t ∈ Set.Icc (RealTimeInterval.openWindowLeft a t₀ n)
           (RealTimeInterval.openWindowRight b t₀ n) →
-        L.S.family.metric t = coN.gInf t := by
+        L.S.metric t = coN.gInf t := by
       intro t ht
-      change L.S.family.metric t = co.gInf t
+      change L.S.metric t = co.gInf t
       apply hLm t
       have htOpen := RealTimeInterval.openWindow_subset ht₀ n ht
       simpa only [hD, RealTimeInterval.openInterval] using htOpen
@@ -253,7 +253,7 @@ noncomputable def smoothFlowLimitSubsequenceOfOpenMetricConvergence
           infer_instance
         letI : SigmaCompactSpace L.M := L.sigmaCompact;
         letI : T2Space L.M := L.t2;
-        L.S.family.metric) hLmN K hK p ε hε
+        L.S.metric) hLmN K hK p ε hε
     obtain ⟨k₀, hk₀⟩ := hbridge
     refine ⟨k₀, fun k hk t ht => ?_⟩
     exact hk₀ k hk t (hn ht)
@@ -284,7 +284,7 @@ theorem smoothFlowLimitSubsequenceOfOpenMetricConvergence_limit
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       ∀ t : Real, t ∈ X.D.carrier →
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))
@@ -324,7 +324,7 @@ theorem flowLimit_of_open
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       ∀ t : Real, t ∈ X.D.carrier →
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))

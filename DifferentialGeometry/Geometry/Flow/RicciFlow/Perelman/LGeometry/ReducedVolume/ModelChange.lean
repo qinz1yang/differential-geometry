@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem lCost_pullback_cross
-    (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T : ℝ) (x y : M) (tau : ℝ) :
     lCost (S.pullback Φ) T x y tau = lCost S T (Φ x) (Φ y) tau := by
   unfold lCost
@@ -85,7 +85,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] {D : RealTimeInterval}
 
 theorem redDensity_transContinuousLinearEquiv
-    (S : SolutionOn (I := I) (M := M) D) (e : E ≃L[ℝ] F)
+    (S : SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
     (T : ℝ) (x y : M) (tau : ℝ) :
     redDensity (S.pullback (ContinuousLinearEquiv.toTransContinuousLinearEquiv
       (n := ∞) I M e).symm) T x y tau = redDensity S T x y tau := by
@@ -100,7 +100,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_transContinuousLinearEquiv [SigmaCompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (e : E ≃L[ℝ] F)
+    (S : SolutionFamily (I := I) (M := M)) (e : E ≃L[ℝ] F)
     (T : ℝ) (x : M) (tau : ℝ) :
     redVolume (S.pullback (ContinuousLinearEquiv.toTransContinuousLinearEquiv
       (n := ∞) I M e).symm) T x tau = redVolume S T x tau := by
@@ -108,7 +108,7 @@ theorem redVolume_transContinuousLinearEquiv [SigmaCompactSpace M]
   simp_rw [redDensity_transContinuousLinearEquiv]
   change (∫⁻ y, ENNReal.ofReal (redDensity S T x y tau)
     ∂riemannianVolumeMeasure (I := I.transContinuousLinearEquiv e)
-      (M := M) ((S.base.metric (T - tau)).transContinuousLinearEquiv e)) = _
+      (M := M) ((S.metric (T - tau)).transContinuousLinearEquiv e)) = _
   rw [riemannianVolumeMeasure_transContinuousLinearEquiv]
 
 end DifferentialGeometry.RicciFlow.Perelman

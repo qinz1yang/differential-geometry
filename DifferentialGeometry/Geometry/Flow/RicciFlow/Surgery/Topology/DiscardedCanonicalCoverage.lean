@@ -68,7 +68,7 @@ theorem TerminalLimitMetric.eventually_scalar_gt_on_closed_set
 theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (g : G.TerminalLimitMetric) {eps C1 C2 Q : ℝ} (hQ : 0 < Q) (hC2 : 0 ≤ C2)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ico a s, Q ≤ G.flow.scalar t x →
-      Nonempty (CanonicalWitness G.flow eps C1 C2 x t))
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t))
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {ι : Type*} [Finite ι] {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i)
@@ -78,7 +78,7 @@ theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (L : ℝ) (hQL : Q < L) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
       ∀ z : cutCore f, z ∈ discardedCore f (scalarSublevelComponents G.terminalRegularOpen g.metric f L) →
-        Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow eps C1 C2 z.val t) := by
+        Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 z.val t) := by
   let : LocallyPathConnectedSpace P.Carrier :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
   let R := scalarSublevelComponents G.terminalRegularOpen g.metric f L
@@ -116,7 +116,7 @@ theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
           (L : ℝ), Q < L →
           ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
             ∀ z : cutCore f, z ∈ discardedCore f (scalarSublevelComponents G.terminalRegularOpen g.metric f L) →
-              Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow eps C1 C2 z.val t) := by
+              Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 z.val t) := by
   obtain ⟨epsCan,hepsCan,hall⟩ := G.exists_all_point_canonical_neighborhoods
   refine ⟨epsCan,hepsCan,?_⟩
   intro eps heps hsmall
@@ -193,7 +193,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonica
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
     (hcanonical : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), Q < (H.event i).incoming.flow.scalar t x →
-        ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+        ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           W.capTubeHasNeckChart eps)
     (hbound : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -209,7 +209,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonica
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 z.val t,
+              ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 z.val t,
                 W.capTubeHasNeckChart eps := by
   obtain ⟨d, hd, hhigh⟩ :=
     G.exists_late_scalar_gt_on_discarded_core_of_pinching hQ hbound hPhi hpinch hprotected
@@ -223,7 +223,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
     (hcanonical : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), Q ≤ (H.event i).incoming.flow.scalar t x →
-        ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+        ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           W.capTubeHasNeckChart eps)
     (hbound : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -239,7 +239,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 z.val t,
+              ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 z.val t,
                 W.capTubeHasNeckChart eps := by
   exact exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonical_neighborhoods G
     hQ (fun x t ht hscalar => hcanonical x t ⟨ht.1.le, ht.2⟩ hscalar.le) hbound

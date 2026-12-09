@@ -91,8 +91,8 @@ private theorem chartKin_param
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] in
 private theorem lScalar_param
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a b : Real} (hab : a ≤ b)
     (hRn : Tendsto Rn atTop (nhds R))
     {J : Set Real} (hJc : IsCompact J) (hJcar : J ⊆ D.carrier)
@@ -268,9 +268,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 private theorem lAction_head_param
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a c : Real} (hac : a ≤ c)
     (hRn : Tendsto Rn atTop (nhds R)) (p : M)
     (alpha : Nat → Real → M) (gamma : Real → M)
@@ -348,7 +348,7 @@ private theorem lAction_head_param
     · exact le_rfl
   have hact (n : Nat) : lRegularizedAction S (Rn n) (alpha n) a c =
       (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (Rn n - (a + r) ^ 2, (v n).toFun r) ((v n).deriv r))
         ((v n).deriv r)) +
       ∫ s in a..c, 2 * s ^ 2 * S.scalar (Rn n - s ^ 2) (alpha n s) := by
@@ -378,7 +378,7 @@ private theorem lAction_head_param
     exact hraw
   have hactLim : lRegularizedAction S R gamma a c =
       (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family p
+        (chartGramOp (I := I) (S.family D) p
           (R - (a + r) ^ 2, vLim.toFun r) (vLim.deriv r))
         (vLim.deriv r)) +
       ∫ s in a..c, 2 * s ^ 2 * S.scalar (R - s ^ 2) (gamma s) := by
@@ -410,7 +410,7 @@ private theorem lAction_head_param
   rw [show (fun n ↦ lRegularizedAction S (Rn n) (alpha n) a c) =
       (fun n ↦
         (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family p
+          (chartGramOp (I := I) (S.family D) p
             (Rn n - (a + r) ^ 2, (v n).toFun r) ((v n).deriv r))
           ((v n).deriv r)) +
         ∫ s in a..c, 2 * s ^ 2 * S.scalar (Rn n - s ^ 2) (alpha n s)) by
@@ -438,9 +438,9 @@ private theorem rampDown_lim_param {L : Real} (hL : 0 < L)
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 theorem chart_head_T_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     {Rn : Nat → Real} {R a c : Real} (hRn : Tendsto Rn atTop (nhds R))
     (hac : a < c) (p : M) (gamma : Real → M)
     (u₀ : timeH1 E (c - a))
@@ -566,7 +566,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_lt_of_head_tail_param
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {R tau c : Real} (htau : 0 < tau) (hc : 0 < c)
     (hcb : c < Real.sqrt tau) (x y : M) (alpha beta : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
@@ -698,7 +698,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_param
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {Rn : Nat → Real} {R tau : Real} (hRn : Tendsto Rn atTop (nhds R))
     (htau : 0 < tau) (x y : M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)

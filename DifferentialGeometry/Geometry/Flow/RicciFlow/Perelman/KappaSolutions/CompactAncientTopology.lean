@@ -152,7 +152,7 @@ theorem exists_complete_halfLineMetricConvergenceData_of_poleEndpoint_redLength_
     F hF.carrier_eq hF.regular_eq b hbmem tau q hsigma hF hancient p hbase
   have hlocal : ∀ A : ℝ, 0 < A → ∀ T : ℝ, 0 < T → ∃ K : ℝ, 0 ≤ K ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (Y.term i).M,
-        riemannianEDistOf ((Y.term i).S.base.metric 0) (Y.term i).basepoint x ≤
+        riemannianEDistOf ((Y.term i).S.metric 0) (Y.term i).basepoint x ≤
           ENNReal.ofReal A → (Y.term i).rmNormSq (I := I) t x ≤ K := by
     intro A hA T _
     obtain ⟨K, hK, hcurv⟩ := exists_poleEndpointRescaledFlowSeq_local_curvature_bound
@@ -164,8 +164,8 @@ theorem exists_complete_halfLineMetricConvergenceData_of_poleEndpoint_redLength_
   have hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-T) 0, ∀ x : (Y.term i).M,
         ∀ v : TangentSpace I x,
-          c * ((Y.term i).S.base.metric 0).inner x v v ≤
-            ((Y.term i).S.base.metric t).inner x v v := by
+          c * ((Y.term i).S.metric 0).inner x v v ≤
+            ((Y.term i).S.metric t).inner x v v := by
     intro T _
     refine ⟨1, zero_lt_one, Eventually.of_forall ?_⟩
     intro i t ht x v
@@ -174,7 +174,7 @@ theorem exists_complete_halfLineMetricConvergenceData_of_poleEndpoint_redLength_
       intro s hs y w
       apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) ((Y.term i).S.base.metric s) y).mpr
+        (I := I) ((Y.term i).S.metric s) y).mpr
       intro n c a d
       simpa [SolutionFamily.rm04, metricRm04StandardAt_apply, vec4] using
         poleEndpointRescaledFlowSeq_nonnegativeCurvatureOperator
@@ -223,10 +223,10 @@ theorem poleEndpointRescaledFlowSeq_parabolicRescale_metric
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (hsigma : ∀ i, 0 < tau i + b) (i : ℕ) (s : ℝ) :
     scaleMetric ((tau i + b) / tau i) (div_pos (hsigma i) (htau i))
-      (((poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma).term i).S.base.metric
+      (((poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma).term i).S.metric
         (s / ((tau i + b) / tau i))) =
       scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i))
-        (F.S.base.metric (-tau i + tau i * s)) := by
+        (F.S.metric (-tau i + tau i * s)) := by
   erw [poleEndpointRescaledFlowSeq_metric]
   have htime : -tau i + (tau i + b) * (s / ((tau i + b) / tau i)) =
       -tau i + tau i * s := by field_simp [(htau i).ne', (hsigma i).ne']
@@ -234,8 +234,8 @@ theorem poleEndpointRescaledFlowSeq_parabolicRescale_metric
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   change ((tau i + b) / tau i) * ((tau i + b)⁻¹ *
-    (F.S.base.metric (-tau i + tau i * s)).inner x v w) =
-      (tau i)⁻¹ * (F.S.base.metric (-tau i + tau i * s)).inner x v w
+    (F.S.metric (-tau i + tau i * s)).inner x v w) =
+      (tau i)⁻¹ * (F.S.metric (-tau i + tau i * s)).inner x v w
   field_simp [(htau i).ne', (hsigma i).ne']
 
 theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConvergenceData.eventually_backwardSlice_parabolic_comparison
@@ -255,7 +255,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
       co.gInf
       (fun s => scaleMetric (tau (phi (co.φ i)))⁻¹ (inv_pos.mpr (htau (phi (co.φ i))))
-        (F.S.base.metric (-tau (phi (co.φ i)) + tau (phi (co.φ i)) * s)))
+        (F.S.metric (-tau (phi (co.φ i)) + tau (phi (co.φ i)) * s)))
       (Phi.map (co.φ i)) K (Icc (-T) 0) order eps) := by
   let c : ℕ → ℝ := fun i => (tau (phi (co.φ i)) + b) / tau (phi (co.φ i))
   have hc (i : ℕ) : 0 < c i := div_pos (hsigma (phi (co.φ i))) (htau (phi (co.φ i)))
@@ -273,9 +273,9 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
   obtain ⟨C⟩ := hi
   have hsource : (fun s => scaleMetric (c i) (hc i)
       (((poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma).term
-        (phi (co.φ i))).S.base.metric (s / c i))) =
+        (phi (co.φ i))).S.metric (s / c i))) =
       (fun s => scaleMetric (tau (phi (co.φ i)))⁻¹ (inv_pos.mpr (htau (phi (co.φ i))))
-        (F.S.base.metric (-tau (phi (co.φ i)) + tau (phi (co.φ i)) * s))) := by
+        (F.S.metric (-tau (phi (co.φ i)) + tau (phi (co.φ i)) * s))) := by
     funext s
     exact poleEndpointRescaledFlowSeq_parabolicRescale_metric F b hbmem tau htau q hsigma
       (phi (co.φ i)) s
@@ -299,26 +299,26 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
       (backwardScaledMetric F.S (tau (phi (co.φ i))) (htau (phi (co.φ i))))
       (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval := { base := { metric := co.gInf } }
-  have hL : IsSolutionOn L := co.isSolutionOn (htgt := htgt) Phi rfl Subset.rfl
+  let L : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := co.gInf }
+  have hL : IsSolutionOn L ancientTimeInterval := co.isSolutionOn (htgt := htgt) Phi rfl Subset.rfl
   filter_upwards [co.eventually_backwardSlice_parabolic_comparison (htgt := htgt) F b hbmem tau htau hescape
     q hsigma hphi Phi 2 (by norm_num) K hK order eps heps] with i hi
   obtain ⟨C⟩ := hi
   let v := phi (co.φ i)
   have htime : -tau v ∈ ancientTimeInterval.carrier := neg_nonpos.mpr (htau v).le
-  let S := curvatureNormalizedSolution F.S (-tau v) (tau v)⁻¹ (inv_pos.mpr (htau v)) htime
-  have hS : IsSolutionOn S := isSolutionOn_curvatureNormalizedSolution F.S F.isSolution rfl rfl
+  let S := curvatureNormalizedSolution F.S (-tau v) (tau v)⁻¹ (inv_pos.mpr (htau v))
+  have hS : IsSolutionOn S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) := isSolutionOn_curvatureNormalizedSolution F.S F.isSolution rfl rfl
     (-tau v) (tau v)⁻¹ (inv_pos.mpr (htau v)) htime
-  have hsource : S.base.metric = fun s => scaleMetric (tau v)⁻¹ (inv_pos.mpr (htau v))
-      (F.S.base.metric (-tau v + tau v * s)) := by
+  have hsource : S.metric = fun s => scaleMetric (tau v)⁻¹ (inv_pos.mpr (htau v))
+      (F.S.metric (-tau v + tau v * s)) := by
     funext s
     change scaleMetric (tau v)⁻¹ (inv_pos.mpr (htau v))
-      (F.S.base.metric (parabolicTime (-tau v) (tau v)⁻¹ s)) = _
+      (F.S.metric (parabolicTime (-tau v) (tau v)⁻¹ s)) = _
     rw [parabolicTime, div_inv_eq_mul, mul_comm s]
   have hmap : MapsTo (fun s : ℝ => 1 - s) (Icc (1 : ℝ) 3) (Icc (-2 : ℝ) 0) := by
     intro s hs
     constructor <;> linarith [hs.1, hs.2]
-  let C0 : Geometry.Metric.Comparison.MetricComparisonOn L.base.metric S.base.metric (Phi.map (co.φ i)) K
+  let C0 : Geometry.Metric.Comparison.MetricComparisonOn L.metric S.metric (Phi.map (co.φ i)) K
       (Icc (-2 : ℝ) 0) order eps := by rw [hsource]; exact C
   have hdiff : ∀ n s, s ∈ Icc (1 : ℝ) 3 → ∀ y ∈ K,
       ∀ w : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
@@ -328,13 +328,13 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.HalfLineMetricConve
       le_rfl n _ (hmap hs) y hy w).differentiableWithinAt
   let C' := C0.reflectTime 1 (Icc (1 : ℝ) 3) (uniqueDiffOn_Icc (by norm_num)) hmap hdiff
   have heq : (fun s => scaleMetric (tau v)⁻¹ (inv_pos.mpr (htau v))
-      (F.S.base.metric (-tau v + tau v * (1 - s)))) = backwardScaledMetric F.S (tau v) (htau v) := by
+      (F.S.metric (-tau v + tau v * (1 - s)))) = backwardScaledMetric F.S (tau v) (htau v) := by
     funext s
     dsimp only [backwardScaledMetric]
     congr 2
     ring
   change Geometry.Metric.Comparison.MetricComparisonOn (fun s => co.gInf (1 - s))
-    (fun s => S.base.metric (1 - s)) (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps at C'
+    (fun s => S.metric (1 - s)) (Phi.map (co.φ i)) K (Icc (1 : ℝ) 3) order eps at C'
   rw [hsource, heq] at C'
   exact ⟨C'⟩
 
@@ -388,8 +388,8 @@ theorem exists_poleEndpoint_shrinker_limit
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -400,7 +400,7 @@ theorem exists_poleEndpoint_shrinker_limit
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -425,11 +425,11 @@ theorem exists_poleEndpoint_shrinker_limit
       (Module.finrank ℝ ThreeSpace : ℝ) / 2 := by
     intro i
     have hscale := redLength_parabolic F.S b (tauN i + b)⁻¹ b (tauN i + b)
-      (inv_pos.mpr (hsigma i)) hbmem (hsigma i).le p (qN i)
+      (inv_pos.mpr (hsigma i)) (hsigma i).le p (qN i)
     have heq : redLength (U.term i).S 0 p (qN i) 1 =
         redLength F.S b p (qN i) (tauN i + b) := by
       change redLength (parabolicSolution F.S b (tauN i + b)⁻¹
-        (inv_pos.mpr (hsigma i)) hbmem) 0 p (qN i) 1 = _
+        (inv_pos.mpr (hsigma i))) 0 p (qN i) 1 = _
       simpa only [parabolicBackward, sub_self, mul_zero,
         inv_mul_cancel₀ (show tauN i + b ≠ 0 from (hsigma i).ne')] using hscale
     rw [heq]
@@ -487,10 +487,10 @@ theorem exists_poleEndpoint_shrinker_limit
   have hh := co.eventually_metric_comparison (htgt := htgt) Phi rfl Subset.rfl hac hc K hK order eps heps
   filter_upwards [hh] with i hi
   have heq : (fun s => ((poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq
-      b hbmem tauN qN hsigma).term (phi (co.φ i))).S.base.metric s) =
+      b hbmem tauN qN hsigma).term (phi (co.φ i))).S.metric s) =
       (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
         (inv_pos.mpr (hsigma (phi (co.φ i))))
-        (F.S.base.metric (-tau (phi (co.φ i) + N) +
+        (F.S.metric (-tau (phi (co.φ i) + N) +
           (tau (phi (co.φ i) + N) + b) * s))) := by
     funext s
     exact poleEndpointRescaledFlowSeq_metric F hF.carrier_eq hF.regular_eq
@@ -540,24 +540,24 @@ namespace ShrinkingCylinderCover
 theorem metric_inner_eq_sub_two_mul_ricci
     (C : ShrinkingCylinderCover F) (t : ℝ) (ht : t ≤ 0)
     (x : F.M) (v w : TangentSpace I x) :
-    (F.S.base.metric t).inner x v w =
-      (F.S.base.metric 0).inner x v w -
-        2 * t * ricciTensor (F.S.base.metric 0) x v w := by
+    (F.S.metric t).inner x v w =
+      (F.S.metric 0).inner x v w -
+        2 * t * ricciTensor (F.S.metric 0) x v w := by
   let g0 : SmoothRiemannianMetric CI Cyl :=
     (scaleMetric (2 * C.extinctionTime)
       (mul_pos (by norm_num) C.extinctionTime_pos) gS).prod (euclideanMetric (E := ℝ))
-  have hpull : localPullMetric (F.S.base.metric 0) C.projection C.projection_local = g0 := by
+  have hpull : localPullMetric (F.S.metric 0) C.projection C.projection_local = g0 := by
     apply SmoothRiemannianMetric.ext_inner
     rintro ⟨y, s⟩ ⟨a, b⟩ ⟨c, d⟩
     calc
-      _ = (F.S.base.metric 0).inner (C.projection (y, s))
+      _ = (F.S.metric 0).inner (C.projection (y, s))
           (mfderiv CI I C.projection (y, s) (a, b))
           (mfderiv CI I C.projection (y, s) (c, d)) :=
-        localPullMetric_inner (F.S.base.metric 0) C.projection
+        localPullMetric_inner (F.S.metric 0) C.projection
           C.projection_local (y, s) (a, b) (c, d)
       _ = (2 * C.extinctionTime) * (gS).inner y a c + b * d := by
         have hh := C.projection_metric 0 le_rfl y s a c b d
-        change (F.S.base.metric 0).inner (C.projection (y, s))
+        change (F.S.metric 0).inner (C.projection (y, s))
           (mfderiv CI I C.projection (y, s) (a, b))
           (mfderiv CI I C.projection (y, s) (c, d)) = _ at hh
         simpa only [sub_zero] using hh
@@ -568,13 +568,13 @@ theorem metric_inner_eq_sub_two_mul_ricci
           (2 * C.extinctionTime) * (gS).inner y a c + inner ℝ b d
         rw [Real.inner_apply]
   have hricci (z : Cyl) (a b : TangentSpace CI z) :
-      ricciTensor (F.S.base.metric 0) (C.projection z)
+      ricciTensor (F.S.metric 0) (C.projection z)
           (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
         (gS).inner z.1 a.1 b.1 := by
     calc
-      _ = ricciTensor (localPullMetric (F.S.base.metric 0) C.projection
+      _ = ricciTensor (localPullMetric (F.S.metric 0) C.projection
           C.projection_local) z a b :=
-        (ricciTensor_localPull (F.S.base.metric 0) C.projection
+        (ricciTensor_localPull (F.S.metric 0) C.projection
           C.projection_local z a b).symm
       _ = ricciTensor g0 z a b :=
         congrArg (fun g => ricciTensor g z a b) hpull
@@ -596,25 +596,25 @@ theorem metric_inner_eq_sub_two_mul_ricci
     exact (congrArg (fun f => f a) hcoe).symm.trans ha
   have hdb : mfderiv CI I C.projection z b = w := by
     exact (congrArg (fun f => f b) hcoe).symm.trans hb
-  have htensor : (F.S.base.metric t).inner (C.projection z)
+  have htensor : (F.S.metric t).inner (C.projection z)
       (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
       (2 * (C.extinctionTime - t)) * (gS).inner z.1 a.1 b.1 + a.2 * b.2 :=
     C.projection_metric t ht z.1 z.2 a.1 b.1 a.2 b.2
-  have hzero : (F.S.base.metric 0).inner (C.projection z)
+  have hzero : (F.S.metric 0).inner (C.projection z)
       (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
       (2 * (C.extinctionTime - 0)) * (gS).inner z.1 a.1 b.1 + a.2 * b.2 :=
     C.projection_metric 0 le_rfl z.1 z.2 a.1 b.1 a.2 b.2
-  have hevol : (F.S.base.metric t).inner (C.projection z)
+  have hevol : (F.S.metric t).inner (C.projection z)
       (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
-      (F.S.base.metric 0).inner (C.projection z)
+      (F.S.metric 0).inner (C.projection z)
         (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) -
-        2 * t * ricciTensor (F.S.base.metric 0) (C.projection z)
+        2 * t * ricciTensor (F.S.metric 0) (C.projection z)
           (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) := by
     rw [htensor, hzero, hricci]
     ring
-  change (F.S.base.metric t).inner (C.projection z) v w =
-    (F.S.base.metric 0).inner (C.projection z) v w -
-      2 * t * ricciTensor (F.S.base.metric 0) (C.projection z) v w
+  change (F.S.metric t).inner (C.projection z) v w =
+    (F.S.metric 0).inner (C.projection z) v w -
+      2 * t * ricciTensor (F.S.metric 0) (C.projection z) v w
   simpa only [hda, hdb] using hevol
 
 end ShrinkingCylinderCover
@@ -661,13 +661,13 @@ theorem poleEndpointRescaledFlowSeq_isAncientKappaSolution
     IsAncientKappaSolution kappa
       ((poleEndpointRescaledFlowSeq F rfl rfl b hbmem tau q hsigma).term i) := by
   have htime : -tau i ∈ ancientTimeInterval.carrier := neg_nonpos.mpr (htau i).le
-  have hcurv : normSq0S (F.S.base.metric (-tau i)) (q i) 4 (F.S.base.rm04 (-tau i) (q i)) ≠ 0 := by
+  have hcurv : normSq0S (F.S.metric (-tau i)) (q i) 4 (F.S.rm04 (-tau i) (q i)) ≠ 0 := by
     intro hzero
     have hscalar := ancientKappa_scalar_pos F hF
       (neg_nonpos.mpr (htau i).le) (q i)
-    have hbound := scalar_abs_le_rm (F.S.base.metric (-tau i)) (q i)
+    have hbound := scalar_abs_le_rm (F.S.metric (-tau i)) (q i)
     change |F.S.scalar (-tau i) (q i)| ≤ _ * Real.sqrt
-      (normSq0S (F.S.base.metric (-tau i)) (q i) 4 (F.S.base.rm04 (-tau i) (q i))) at hbound
+      (normSq0S (F.S.metric (-tau i)) (q i) 4 (F.S.rm04 (-tau i) (q i))) at hbound
     rw [hzero, Real.sqrt_zero, mul_zero] at hbound
     exact hscalar.not_ge ((le_abs_self _).trans hbound)
   exact isAncientKappaSolution_curvatureNormalizedFlow_of_rmNormSq_ne_zero F hF
@@ -819,8 +819,8 @@ theorem exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -834,7 +834,7 @@ theorem exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -926,8 +926,8 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -963,7 +963,7 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -1048,8 +1048,8 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -1067,7 +1067,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
         (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
         (∀ y : SpatialNeckCylinder, f (e y) = 1 + (y.2 + z.2) ^ 2 / 4) ∧
         ∀ eps : ℝ, 0 < eps → eps < 1 / 11 → ∀ᶠ i in atTop,
-          ∃ nk : StrongNeck F.S eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
+          ∃ nk : StrongNeck F.S ancientTimeInterval eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
             nk.map.source = spatialNeckBuffer eps ∧
             nk.map.target = (Phi.map (co.φ i) ∘ e) '' (spatialNeckBuffer eps : Set SpatialNeckCylinder) ∧
             nk.center = z.1 ∧
@@ -1098,7 +1098,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -1227,8 +1227,8 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -1246,7 +1246,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
         (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
         (∀ y : SpatialNeckCylinder, f (e y) = 1 + (y.2 + z.2) ^ 2 / 4) ∧
         ∀ eps : ℝ, 0 < eps → eps < 1 / 11 → ∀ᶠ i in atTop,
-          ∃ nk : StrongNeck F.S eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
+          ∃ nk : StrongNeck F.S ancientTimeInterval eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
             nk.map.source = spatialNeckBuffer eps ∧
             nk.map.target = (Phi.map (co.φ i) ∘ e) '' (spatialNeckBuffer eps : Set SpatialNeckCylinder) ∧
             nk.center = z.1 ∧
@@ -1269,15 +1269,17 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
         f (d x) = cylinderDiagonalQuotientPotential x) ∧
       ∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ y : Surgery.Topology.Sphere 2,
         ∀ L R : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L → L < R → R - L < (2 * alpha)⁻¹ →
-        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
+        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S
+            (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
+            (fun i => tau (i + N)) (fun i => q (i + N)) hsigma).D (Neck.neckModelTolerance alpha)
             (d (cylinderDiagonalQuotientMap (y, L))) 0,
           nk.map.source = univ ×ˢ Ioi (-L) ∧
           (∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
-          ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S (2 * alpha)
+          ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S ancientTimeInterval (2 * alpha)
               (Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (y, L)))) (-tau (phi (co.φ i) + N)),
             ns.map = nk.map.trans (Phi.partialDiffeomorph (co.φ i)) ∧
             univ ×ˢ Icc (0 : ℝ) (R - L) ⊆ ns.map.source ∧
-            ∃ chain : OrderedNeckChain F.S (2 * alpha) (-tau (phi (co.φ i) + N))
+            ∃ chain : OrderedNeckChain F.S ancientTimeInterval (2 * alpha) (-tau (phi (co.φ i) + N))
                 (Phi.map (co.φ i) '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)))),
               chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (y, L))) ∧
                 (chain.necks j).map = ns.map ∧
@@ -1292,7 +1294,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -1332,7 +1334,7 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
+              (F.S.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
             (Psi.map i) K (Icc (-A) 0) order delta) := by
       intro K hK A hA order delta hdelta
       simpa only [hmapeq] using
@@ -1403,8 +1405,8 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
       StrictMono phi ∧ R = P.metric ∧ RiemannianMetricComplete R ∧ ConnectedSpace P.M ∧
       (∀ s : ℝ, s ≤ 0 →
         MetricComplete ({ P with metric := co.gInf s } : PointedRiemannianManifold Topology.Manifold.ThreeSpaceModel)) ∧
-      IsSolutionOn ({ base := { metric := co.gInf } } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval) ∧
+      IsSolutionOn ({ metric := co.gInf } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval ∧
       (∃ f : C^∞⟮Topology.Manifold.ThreeSpaceModel, P.M; ℝ⟯, gradientRicciSoliton (co.gInf 0) f 1 ∧
         IsHamiltonNormalizedPotential (co.gInf 0) f ∧
         normalizedShrinkerMass (co.gInf 0) f = asymptoticReducedVolume F.S b p ∧
@@ -1422,7 +1424,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
         (∀ y : SpatialNeckCylinder, f (e y) = 1 + (y.2 + z.2) ^ 2 / 4) ∧
         ∀ eps : ℝ, 0 < eps → eps < 1 / 11 → ∀ᶠ i in atTop,
-          ∃ nk : StrongNeck F.S eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
+          ∃ nk : StrongNeck F.S ancientTimeInterval eps (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
             nk.map.source = spatialNeckBuffer eps ∧
             nk.map.target = (Phi.map (co.φ i) ∘ e) '' (spatialNeckBuffer eps : Set SpatialNeckCylinder) ∧
             nk.center = z.1 ∧
@@ -1445,15 +1447,17 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         f (d x) = cylinderDiagonalQuotientPotential x) ∧
       (∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ y : Surgery.Topology.Sphere 2,
         ∀ L R : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L → L < R → R - L < (2 * alpha)⁻¹ →
-        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha)
+        ∃ nk : StrongNeck (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S
+            (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
+            (fun i => tau (i + N)) (fun i => q (i + N)) hsigma).D (Neck.neckModelTolerance alpha)
             (d (cylinderDiagonalQuotientMap (y, L))) 0,
           nk.map.source = univ ×ˢ Ioi (-L) ∧
           (∀ z : Neck.Cylinder, nk.map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
-          ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S (2 * alpha)
+          ∀ᶠ i in atTop, ∃ ns : StrongNeck F.S ancientTimeInterval (2 * alpha)
               (Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (y, L)))) (-tau (phi (co.φ i) + N)),
             ns.map = nk.map.trans (Phi.partialDiffeomorph (co.φ i)) ∧
             univ ×ˢ Icc (0 : ℝ) (R - L) ⊆ ns.map.source ∧
-            ∃ chain : OrderedNeckChain F.S (2 * alpha) (-tau (phi (co.φ i) + N))
+            ∃ chain : OrderedNeckChain F.S ancientTimeInterval (2 * alpha) (-tau (phi (co.φ i) + N))
                 (Phi.map (co.φ i) '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)))),
               chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (y, L))) ∧
                 (chain.necks j).map = ns.map ∧
@@ -1462,7 +1466,9 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         ∃ p : Neck.Cylinder, d (cylinderDiagonalQuotientMap p) = P.basepoint ∧
       ∃ L r C rsource Csource : ℝ, (Neck.neckModelTolerance alpha)⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧ 1 < rsource ∧ rsource ≤ max r 2 ∧ 1 ≤ Csource ∧
         let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-        ∃ cap : LocalCap (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
+        ∃ cap : LocalCap (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S
+            (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
+            (fun i => tau (i + N)) (fun i => q (i + N)) hsigma).D (Neck.neckModelTolerance alpha) (d (cylinderDiagonalQuotientMap p)) 0 U,
           cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
           cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
           (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
@@ -1470,14 +1476,16 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           (∀ j, cap.chain.centers j = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
             (∀ z : Neck.Cylinder, (cap.chain.necks j).map z = d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
             cap.chain.lo j = 0 ∧ cap.chain.hi j = 1) ∧
-          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance ((co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.base.metric 0) P.basepoint y) ∧
-          (∃ K : CanonicalWitness (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
+          (∀ y ∈ cap.tube, 40000 < Metric.metricDistance ((co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.metric 0) P.basepoint y) ∧
+          (∃ K : CanonicalWitness (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S
+            (poleEndpointRescaledFlowSeq F hF.carrier_eq hF.regular_eq b hbmem
+            (fun i => tau (i + N)) (fun i => q (i + N)) hsigma).D (Neck.neckModelTolerance alpha) r C (d (cylinderDiagonalQuotientMap p)) 0,
             K.domain.carrier = U ∧ K.radius = r ∧
             ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap) ∧
           Tendsto (fun i => (tau (phi (co.φ i) + N) + b) * F.S.scalar (-tau (phi (co.φ i) + N)) (q (phi (co.φ i) + N))) atTop (𝓝 1) ∧
           ∃ B : Set P.M, IsCompact B ∧ U ⊆ interior B ∧
             ∀ᶠ i in atTop, B ⊆ Phi.source (co.φ i) ∧
-              ∃ cap' : LocalCap F.S (2 * alpha) (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)) (Phi.map (co.φ i) '' U),
+              ∃ cap' : LocalCap F.S ancientTimeInterval (2 * alpha) (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)) (Phi.map (co.φ i) '' U),
                 cap'.core.carrier = Phi.map (co.φ i) '' cap.core.carrier ∧
                 cap'.tube = Phi.map (co.φ i) '' cap.tube ∧
                 cap'.tubeMap = cap.tubeMap.trans (Phi.partialDiffeomorph (co.φ i)) ∧
@@ -1486,8 +1494,8 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
                   (∀ z : Neck.Cylinder, (cap'.chain.necks j).map z = Phi.map (co.φ i) (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
                   cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
                 (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (phi (co.φ i) + N)) (q (phi (co.φ i) + N))) ≤
-                  Metric.metricDistance (F.S.base.metric (-tau (phi (co.φ i) + N))) (q (phi (co.φ i) + N)) y) ∧
-                ∃ Ks : CanonicalWitness F.S (2 * alpha) (2 * max r 2) Csource
+                  Metric.metricDistance (F.S.metric (-tau (phi (co.φ i) + N))) (q (phi (co.φ i) + N)) y) ∧
+                ∃ Ks : CanonicalWitness F.S ancientTimeInterval (2 * alpha) (2 * max r 2) Csource
                     (q (phi (co.φ i) + N)) (-tau (phi (co.φ i) + N)),
                   Ks.domain.carrier = Phi.map (co.φ i) '' U ∧
                   Ks.radius = Real.sqrt (tau (phi (co.φ i) + N) + b) * rsource ∧
@@ -1526,7 +1534,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           Nonempty (Metric.Comparison.MetricComparisonOn co.gInf
             (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
               (inv_pos.mpr (hsigma (phi (co.φ i))))
-              (F.S.base.metric (-tau (phi (co.φ i) + N) +
+              (F.S.metric (-tau (phi (co.φ i) + N) +
                 (tau (phi (co.φ i) + N) + b) * s)))
             (Phi.map (co.φ i)) K (Icc a c) order eps)) ∧
       (∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
@@ -1555,10 +1563,10 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
     basepoint_map i := Phi.basepoint_map (co.φ i) }
   have hcompDirect : ∀ K : Set Q.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (Metric.Comparison.MetricComparisonOn (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.base.metric
+        Nonempty (Metric.Comparison.MetricComparisonOn (co.pointedFlow (htgt := htgt) Phi rfl Subset.rfl).S.metric
           (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
             (inv_pos.mpr (hsigma (phi (co.φ i))))
-            (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
+            (F.S.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
           (PsiDirect.map i) K (Icc (-A) 0) order delta) := by
     intro K hK A hA order delta hdelta
     exact hcomparison (-A) 0 (neg_nonpos.mpr hA.le) le_rfl K hK order delta hdelta

@@ -23,30 +23,30 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 theorem CanonicalWitness.exists_radial_reserve
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : CanonicalWitness S eps C1 C2 x t) :
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) :
     ∃ a b margin : ℝ, 0 < a ∧ a < W.radius ∧ 0 < margin ∧
       b < (2 - margin) * a ∧
-      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ W.domain.carrier ∧
-      W.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b := by
+      riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ W.domain.carrier ∧
+      W.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
   have hne : W.domain.carrier.Nonempty := ⟨x, interior_subset W.center_inside⟩
   obtain ⟨z, hz, hmax⟩ := W.domain.compact.exists_isMaxOn hne
-    (continuous_riemannianEDist (S.base.metric t) x).continuousOn
-  have hzball : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal (2 * W.radius) :=
+    (continuous_riemannianEDist (S.metric t) x).continuousOn
+  have hzball : riemannianEDistOf (S.metric t) x z < ENNReal.ofReal (2 * W.radius) :=
     W.inside_ball hz
-  have hzfinite : riemannianEDistOf (S.base.metric t) x z ≠ ⊤ :=
+  have hzfinite : riemannianEDistOf (S.metric t) x z ≠ ⊤ :=
     ne_of_lt (hzball.trans ENNReal.ofReal_lt_top)
-  have hzlt : (riemannianEDistOf (S.base.metric t) x z).toReal < 2 * W.radius := by
+  have hzlt : (riemannianEDistOf (S.metric t) x z).toReal < 2 * W.radius := by
     have hh := (ENNReal.toReal_lt_toReal hzfinite ENNReal.ofReal_ne_top).mpr hzball
     simpa only [ENNReal.toReal_ofReal (by linarith : 0 ≤ 2 * W.radius)] using hh
   obtain ⟨b, hzb, hbr⟩ := exists_between hzlt
   have hb : 0 < b := (ENNReal.toReal_nonneg).trans_lt hzb
-  have houter : W.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b := by
+  have houter : W.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b := by
     intro y hy
-    have hzb' : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal b := by
+    have hzb' : riemannianEDistOf (S.metric t) x z < ENNReal.ofReal b := by
       rw [← ENNReal.ofReal_toReal hzfinite]
       exact (ENNReal.ofReal_lt_ofReal_iff hb).mpr hzb
     exact (hmax hy).trans_lt hzb'
@@ -59,7 +59,7 @@ theorem CanonicalWitness.exists_radial_reserve
     field_simp [ha.ne']
     nlinarith
   exact ⟨a, b, margin, ha, har, hm, hmargin,
-    (riemannianBallOf_mono (S.base.metric t) x har.le).trans W.ball_inside, houter⟩
+    (riemannianBallOf_mono (S.metric t) x har.le).trans W.ball_inside, houter⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -80,12 +80,12 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem CanonicalWitness.domain_subset_closedBall_of_one_le_scalar
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : CanonicalWitness S eps C1 C2 x t) (hQ : 1 ≤ S.scalar t x) :
-    W.domain.carrier ⊆ riemannianClosedBallOf (S.base.metric t) x (2 * C1) := by
+    (W : CanonicalWitness S D eps C1 C2 x t) (hQ : 1 ≤ S.scalar t x) :
+    W.domain.carrier ⊆ riemannianClosedBallOf (S.metric t) x (2 * C1) := by
   have hsqrt : 1 ≤ Real.sqrt (S.scalar t x) := by
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hQ
   have hsqrtpos : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr W.Q_pos

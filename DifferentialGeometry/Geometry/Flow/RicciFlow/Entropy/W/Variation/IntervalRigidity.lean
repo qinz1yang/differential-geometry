@@ -46,8 +46,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
     [I.Boundaryless] [CompactSpace M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
@@ -107,8 +107,8 @@ theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
 theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
     [I.Boundaryless] [CompactSpace M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
@@ -163,8 +163,8 @@ theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
 theorem wFunctionalAlong_eq_iff_soliton_equation_on_Ioo
     [I.Boundaryless] [CompactSpace M]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)

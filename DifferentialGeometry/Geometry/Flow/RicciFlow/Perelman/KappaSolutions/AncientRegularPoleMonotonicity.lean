@@ -51,10 +51,10 @@ theorem reducedVolume_antitone_of_regular_base
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
     exact ⟨finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
   have hTneg : T < 0 := by simpa only [hF.regular_eq, mem_Iio] using hT
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric T) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric T) :=
     ⟨hF.complete T (D.regular_subset hT)⟩
   obtain ⟨K, hK⟩ := hF.exists_rmNormSq_le
   intro tau₁ h₁ tau₂ _ h₁₂

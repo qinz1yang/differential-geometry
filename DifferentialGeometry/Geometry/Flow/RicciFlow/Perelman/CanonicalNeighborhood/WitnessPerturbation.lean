@@ -29,21 +29,21 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
-    {S₀ : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)
-    {S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} (hS : ∀ n, IsSolutionOn (S n))
-    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ x t)
+    {S₀ : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS₀ : IsSolutionOn S₀ D)
+    {S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : ∀ n, IsSolutionOn (S n) D)
+    {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S₀ D x t)
     {t₀ : ℝ} (ha : t₀ < t - (eps * S₀.scalar t x)⁻¹) (hslab : Icc t₀ t ⊆ D.carrier)
     (hreg : Ioo t₀ t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
-          (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps)
+          (W.model.S.metric s) (W.model.S.metric s) y < eps)
     (R : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop,
-      ∀ τ ∈ Icc t₀ t, metricDerivNormSupOn K p ((S n).base.metric τ) (S₀.base.metric τ) R < e)
+      ∀ τ ∈ Icc t₀ t, metricDerivNormSupOn K p ((S n).metric τ) (S₀.metric τ) R < e)
     {x' : ℕ → M} (hx' : Tendsto x' atTop (𝓝 x))
     (hscalar : Tendsto (fun n => (S n).scalar t (x' n)) atTop (𝓝 (S₀.scalar t x))) :
-    ∀ᶠ n in atTop, ∃ W' : WindowedModelWitness eps kappa (S n) (x' n) t,
+    ∀ᶠ n in atTop, ∃ W' : WindowedModelWitness eps kappa (S n) D (x' n) t,
       (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
         (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf) →
@@ -51,10 +51,10 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
           ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint
             (modelRadius eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
-            (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
+            (W'.model.S.metric s) (W'.model.S.metric s) y < eps := by
   classical
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -65,9 +65,9 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
   have hR : 0 < modelRadius eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   let L := Icc (-2 * modelDepth eps - 1) 0
-  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  let K := riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
     (modelRadius eps + 1)
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.base.metric 0) := by
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (W.model.S.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
@@ -88,11 +88,11 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
   choose A' hA'₀' _hA'out hA' using fun n => exists_closedWindow_pullback_metric_time_tower
     (S n) (hS n) hac hcb hslab hreg W.embedding chi hchi hsupp
   have hA₀ (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      A 0 s y v = (S₀.base.metric s).inner (W.embedding y)
+      A 0 s y v = (S₀.metric s).inner (W.embedding y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)) := by
     simpa only [hOne y hy, one_mul] using hA₀' s y (hU hy) v
   have hA'₀ (n : ℕ) (s : ℝ) (y : W.model.M) (hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      A' n 0 s y v = ((S n).base.metric s).inner (W.embedding y)
+      A' n 0 s y v = ((S n).metric s).inner (W.embedding y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y (v 1)) := by
     simpa only [hOne y hy, one_mul] using hA'₀' n s y (hU hy) v
   have hmodelSlab : Icc (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.carrier :=
@@ -110,7 +110,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) L s := (hBd q s hs y).2
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint W.model.basepoint ≤ _
     rw [riemannianEDistOf_self]
     exact zero_le
   have hx : x ∈ W.embedding.target := by
@@ -130,7 +130,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     have hu : parabolicTime t (S₀.scalar t x) s ≤ t :=
       add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hs.2 hQ₀.le)
     exact ⟨hclo.le.trans hl, hu⟩
-  have hsmallU : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  have hsmallU : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps) ⊆ U :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU
@@ -140,9 +140,9 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     W.embedding U hU A (fun s y hy v => hA₀ s y hy v) (fun q s hs y _hy => hA q s hs y)
   let F := PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) W.model.M
   have hBzero (s : ℝ) (y : W.model.M) (_hy : y ∈ U) (v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y) :
-      B 0 s y v = (W.model.S.base.metric s).inner (F y)
+      B 0 s y v = (W.model.S.metric s).inner (F y)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 0)) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel F y (v 1)) := by
-    change B 0 s y v = (W.model.S.base.metric s).inner y
+    change B 0 s y v = (W.model.S.metric s).inner y
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 0))
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (id : W.model.M → W.model.M) y (v 1))
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
@@ -162,7 +162,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     rw [hinv] at hh
     exact hh
   have hscalarModel : ContinuousAt (fun z => W.model.S.scalar 0 z) W.model.basepoint :=
-    (metricScalar_smooth (W.model.S.base.metric 0)).continuous.continuousAt
+    (metricScalar_smooth (W.model.S.metric 0)).continuous.continuousAt
   have hClim : Tendsto C atTop (𝓝 (1 : ℝ)) := by
     have hh := hscalarModel.tendsto.comp hcenterLim
     rw [hcone] at hh
@@ -171,24 +171,24 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
       (𝓝 (t - (eps * S₀.scalar t x)⁻¹)) :=
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
-  have hBuff := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
+  have hBuff := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.metric 0) hcomplete
     W.model.basepoint (add_nonneg hR.le zero_le_one) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
-  have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  have hOldSmall : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps) ⊆
-      riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1) := by
+      riemannianBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps + 1) := by
     intro y hy
-    have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
+    have hyR : riemannianEDistOf (W.model.S.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (add_pos hR zero_lt_one)).mpr (lt_add_one _))
-  have hCmp := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
-    W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
+  have hCmp := Geometry.Metric.eventually_scaled_closedBall_subset (W.model.S.metric 0) hcomplete
+    W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z)
       hscalarModel hcone
   let Valid (n : ℕ) : Prop := x' n ∈ W.embedding.target ∧ ∃ hc : 0 < C n, 0 < Q n ∧
-    riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.base.metric 0)) (center n)
+    riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.metric 0)) (center n)
       (modelRadius eps + 1) ⊆ W.embedding.source ∧
-    riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.base.metric 0)) (center n)
+    riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.metric 0)) (center n)
       (modelRadius eps) ⊆ K ∧
     Icc (t - (eps * Q n)⁻¹) t ⊆ D.carrier ∧
     MapsTo (parabolicTime t (Q n)) (Icc (-modelDepth eps) 0) (Icc c t) ∧
@@ -202,7 +202,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     obtain ⟨_hc', hcmp⟩ := hcb'
     refine ⟨hxt, hc, hQpos, hbuff, ?_, ?_, ?_, ?_⟩
     · intro y hy
-      change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
+      change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps + 1)
       exact (hcmp hy).le
     · intro r hr
@@ -222,7 +222,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
           (add_nonneg (mul_nonneg zero_le_two hdepth.le) zero_le_one)
         nlinarith only [hs.1, hm]
       · exact div_nonpos_of_nonpos_of_nonneg hs.2 hc.le
-  let Good (n : ℕ) : Prop := ∃ W' : WindowedModelWitness eps kappa (S n) (x' n) t,
+  let Good (n : ℕ) : Prop := ∃ W' : WindowedModelWitness eps kappa (S n) D (x' n) t,
       (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
         (∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf) →
@@ -230,10 +230,10 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
           ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W'.embedding y),
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.metric 0) W'.model.basepoint
             (modelRadius eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
-            (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps
+            (W'.model.S.metric s) (W'.model.S.metric s) y < eps
   change ∀ᶠ n in atTop, Good n
   by_contra hnot
   have hfreq : ∃ᶠ n in atTop, ¬ Good n := by
@@ -243,7 +243,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
   choose hxt hc hQ hbuff hcmp hwin hsrc hmod using fun k => (hbad k).2
   have hconvφ : ∀ K' : Set M, IsCompact K' → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N₀ : ℕ, ∀ k ≥ N₀, ∀ τ ∈ Icc c t,
-        metricDerivNormSupOn K' r ((S (φ k)).base.metric τ) (S₀.base.metric τ) R < e := by
+        metricDerivNormSupOn K' r ((S (φ k)).metric τ) (S₀.metric τ) R < e := by
     intro K' hK' r e he
     obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hconv K' hK' r e he)
     exact ⟨N₀, fun k hk τ hτ =>
@@ -252,7 +252,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
   have hCφ : Tendsto (fun k => C (φ k)) atTop (𝓝 1) := hClim.comp hφtop
   have hpair (i j : ℕ) (hij : i + 2 * j ≤ modelOrder eps) :
       ∀ᶠ k in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C (φ k)) (hc k) (W.model.S.base.metric 0))
+        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C (φ k)) (hc k) (W.model.S.metric 0))
             (center (φ k)) (modelRadius eps),
           tensor02CovDerivNormWith i
             (Geometry.Neck.rescaledTensorTimeTower (A' (φ k)) t (Q (φ k)) j s -
@@ -265,7 +265,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     have hBeta : Tendsto (fun k => C (φ k) * (C (φ k))⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hCφ.mul ((hCφ.inv₀ one_ne_zero).pow j)
     have hh := DifferentialGeometry.Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
-      (fun s => W.model.S.base.metric s) (A j) (B j) (fun k => A' (φ k) j)
+      (fun s => W.model.S.metric s) (A j) (B j) (fun k => A' (φ k) j)
       W.model.basepoint (modelRadius eps) hK
       (fun y hy => by
         obtain ⟨V₁, hV₁, hp₁, ht₁, hAc⟩ := hAreg (⟨y, hKU hy⟩ : U)
@@ -296,7 +296,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
       (fun s hs => hsourceMap₀ hs)
       (fun s hs => by simpa only [div_one] using hmodelSub hs)
       (fun s hs y hy => by
-        have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+        have hy' : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
             (modelRadius eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')

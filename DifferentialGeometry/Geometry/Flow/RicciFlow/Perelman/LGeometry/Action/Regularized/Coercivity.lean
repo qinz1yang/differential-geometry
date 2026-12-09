@@ -20,13 +20,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (gRef : SmoothRiemannianMetric I M)
     (a b c C : Real) (hab : a ≤ b)
     (hg : ∀ s ∈ Set.Ioo a b,
       c * gRef.inner (alpha s) (lVelocity (I := I) alpha s)
           (lVelocity (I := I) alpha s) ≤
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
     (hpot : ∀ s ∈ Set.Ioo a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
@@ -40,13 +40,13 @@ theorem lRegularizedAction_ge_reference_energy_add_constant_of_interior_bounds
       C * (b - a) ≤ lRegularizedAction S T alpha a b := by
   have hLag' : IntervalIntegrable
       (fun s : ℝ => (1 / 2 : ℝ) *
-          (S.base.metric (T - s ^ 2)).inner (alpha s)
+          (S.metric (T - s ^ 2)).inner (alpha s)
             (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
         2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) volume a b := by
     change IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b
     exact hLag
   have h := action_ge_reference_energy_add_constant
-    (g := fun s : ℝ => S.base.metric (T - s ^ 2)) (gRef := gRef)
+    (g := fun s : ℝ => S.metric (T - s ^ 2)) (gRef := gRef)
     (V := fun s : ℝ => S.scalar (T - s ^ 2))
     (γ := alpha) (v := fun s : ℝ => lVelocity (I := I) alpha s)
     (a := a) (b := b) (c := c) (C := C) hab hg hpot href hLag'
@@ -83,8 +83,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_lower_bound_lRegularizedPotential
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier) :
     ∃ C : Real, ∀ s ∈ Set.uIcc a b, ∀ x : M,
@@ -115,13 +115,13 @@ theorem exists_uniform_lower_bound_lRegularizedPotential
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_ge_reference_energy_add_constant
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (gRef : SmoothRiemannianMetric I M)
     (a b c C : Real) (hab : a ≤ b)
     (hg : ∀ s ∈ Set.Icc a b,
       c * gRef.inner (alpha s) (lVelocity (I := I) alpha s)
           (lVelocity (I := I) alpha s) ≤
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
     (hpot : ∀ s ∈ Set.Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
@@ -141,8 +141,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_lRegularizedAction_coercivity_constants
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)
@@ -160,13 +160,13 @@ theorem exists_lRegularizedAction_coercivity_constants
   have hquad :
       Continuous
         (DifferentialGeometry.metricTimeBundleQuad
-          (I := I) (M := M) S.family.metric (Set.Icc t0 t1)) :=
+          (I := I) (M := M) S.metric (Set.Icc t0 t1)) :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hS.smoothMetric htime
+      (I := I) (M := M) S.metric hS.smoothMetric htime
   obtain ⟨c, hc, hmetric⟩ :=
     DifferentialGeometry.metric_lower_icc
-      (I := I) (M := M) S.family.metric t0 t1 gRef hquad
-  have hST : ScalarContinuousOn (I := I) (M := M) S :=
+      (I := I) (M := M) S.metric t0 t1 gRef hquad
+  have hST : ScalarContinuousOn (I := I) (M := M) S D :=
     ⟨hS.scalarCont⟩
   obtain ⟨C, hscalar⟩ :=
     exists_uniform_lower_bound_lRegularizedPotential (I := I) S hST T a b (by
@@ -189,8 +189,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_lRegularizedAction_coercivity_bound
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (alpha : Real → M) (a b : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)
@@ -212,8 +212,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_curveEnergy_le_of_lRegularizedAction_le
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (a b A : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)
@@ -270,8 +270,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_riemannianEDistOf_le_of_lRegularizedAction_le
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real) (gRef : SmoothRiemannianMetric I M)
     (alpha : Real → M) (a b A : Real) (hab : a ≤ b)
     (htime : Set.Icc t0 t1 ⊆ D.carrier)

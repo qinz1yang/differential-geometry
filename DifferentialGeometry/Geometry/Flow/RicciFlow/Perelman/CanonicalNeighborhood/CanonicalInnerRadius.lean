@@ -18,17 +18,17 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem CanonicalWitness.closedBall_nine_subset_of_scalar_one
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x 9 ⊆ K.domain.carrier := by
-  have hcomponent : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x 9 ⊆
+    (K : CanonicalWitness S D eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
+    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x 9 ⊆ K.domain.carrier := by
+  have hcomponent : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x 9 ⊆
       connectedComponent x := by
     intro y hy
     apply DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen
-      (S.base.metric t) x 10
+      (S.metric t) x 10
     exact hy.trans_lt (by norm_num : ENNReal.ofReal (9 : ℝ) < ENNReal.ofReal (10 : ℝ))
   cases K.alternative with
   | neck L =>
@@ -47,17 +47,17 @@ theorem CanonicalWitness.closedBall_nine_subset_of_scalar_one
       rw [← cap.tube_eq]
       exact ⟨(p, 0), ⟨mem_univ _, by norm_num⟩, rfl⟩
     have hvK : v ∈ K.domain.carrier := cap.union_eq.symm ▸ Or.inr hv
-    have hdeep : 10000 ≤ Geometry.Metric.metricDistance (S.base.metric t) x v := by
+    have hdeep : 10000 ≤ Geometry.Metric.metricDistance (S.metric t) x v := by
       simpa only [hscalar, Real.sqrt_one, div_one] using deep v hv
     have hr : 1 ≤ K.radius := by
       simpa only [hscalar, Real.sqrt_one, inv_one] using K.radius_lower
     have hball := K.inside_ball hvK
-    have hfinite : riemannianEDistOf (S.base.metric t) x v ≠ ⊤ := ne_top_of_lt hball
-    have hreal : (riemannianEDistOf (S.base.metric t) x v).toReal < 2 * K.radius := by
+    have hfinite : riemannianEDistOf (S.metric t) x v ≠ ⊤ := ne_top_of_lt hball
+    have hreal : (riemannianEDistOf (S.metric t) x v).toReal < 2 * K.radius := by
       rw [← ENNReal.toReal_ofReal (by linarith : (0 : ℝ) ≤ 2 * K.radius)]
       exact (ENNReal.toReal_lt_toReal hfinite ENNReal.ofReal_ne_top).mpr hball
     have hnine : (9 : ℝ) < K.radius := by
-      change 10000 ≤ (riemannianEDistOf (S.base.metric t) x v).toReal at hdeep
+      change 10000 ≤ (riemannianEDistOf (S.metric t) x v).toReal at hdeep
       linarith
     intro y hy
     apply K.ball_inside
@@ -71,8 +71,8 @@ theorem CanonicalWitness.closedBall_nine_subset_of_scalar_one
 
 theorem CanonicalWitness.closedBall_two_subset_of_scalar_one
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x 2 ⊆ K.domain.carrier :=
+    (K : CanonicalWitness S D eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
+    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x 2 ⊆ K.domain.carrier :=
   (riemannianClosedBallOf_mono _ _ (by norm_num : (2 : ℝ) ≤ 9)).trans
     (K.closedBall_nine_subset_of_scalar_one hscalar)
 
@@ -99,11 +99,11 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_radial_rese
 
 theorem CanonicalWitness.exists_normalized_radial_reserve
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
+    (K : CanonicalWitness S D eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
     ∃ a b margin : ℝ, 5 / 4 < a ∧ a < max C1 2 ∧ 0 < margin ∧
       b < (2 - margin) * a ∧
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ K.domain.carrier ∧
-      K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b := by
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ K.domain.carrier ∧
+      K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b := by
   let r := max K.radius (3 / 2)
   have hr : 0 < r := (by norm_num : (0 : ℝ) < 3 / 2).trans_le (le_max_right _ _)
   have hradius : K.radius ≤ C1 := by
@@ -111,27 +111,27 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
   have hrC : r ≤ max C1 2 := max_le_max hradius (by norm_num)
   have hne : K.domain.carrier.Nonempty := ⟨x, interior_subset K.center_inside⟩
   obtain ⟨z, hz, hmax⟩ := K.domain.compact.exists_isMaxOn hne
-    (continuous_riemannianEDist (S.base.metric t) x).continuousOn
-  have hzball : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal (2 * r) :=
+    (continuous_riemannianEDist (S.metric t) x).continuousOn
+  have hzball : riemannianEDistOf (S.metric t) x z < ENNReal.ofReal (2 * r) :=
     (K.inside_ball hz).trans_le (ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)))
-  have hzfinite : riemannianEDistOf (S.base.metric t) x z ≠ ⊤ := ne_top_of_lt hzball
-  have hzlt : (riemannianEDistOf (S.base.metric t) x z).toReal < 2 * r := by
+  have hzfinite : riemannianEDistOf (S.metric t) x z ≠ ⊤ := ne_top_of_lt hzball
+  have hzlt : (riemannianEDistOf (S.metric t) x z).toReal < 2 * r := by
     have hh := (ENNReal.toReal_lt_toReal hzfinite ENNReal.ofReal_ne_top).mpr hzball
     have hnonneg : 0 ≤ 2 * r := mul_nonneg (by norm_num) hr.le
     simpa only [ENNReal.toReal_ofReal hnonneg] using hh
   obtain ⟨b, hzb, hbr⟩ := exists_between hzlt
   have hb : 0 < b := ENNReal.toReal_nonneg.trans_lt hzb
-  have houter : K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x b := by
+  have houter : K.domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x b := by
     intro y hy
-    have hzbound : riemannianEDistOf (S.base.metric t) x z < ENNReal.ofReal b := by
+    have hzbound : riemannianEDistOf (S.metric t) x z < ENNReal.ofReal b := by
       rw [← ENNReal.ofReal_toReal hzfinite]
       exact (ENNReal.ofReal_lt_ofReal_iff hb).mpr hzb
     exact (hmax hy).trans_lt hzbound
   obtain ⟨a, margin, haquarter, har, hm, hmargin⟩ :=
     normalized_radial_reserve_parameters r b (le_max_right _ _) hbr
   have ha : 0 < a := (by norm_num : (0 : ℝ) < 5 / 4).trans haquarter
-  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x a ⊆ K.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x a ⊆ K.domain.carrier := by
     by_cases hrr : (3 / 2 : ℝ) ≤ K.radius
     · have haradius : a < K.radius := by simpa only [r, max_eq_left hrr] using har
       intro y hy
@@ -141,7 +141,7 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
         have hh : a < 3 / 2 := by
           simpa only [r, max_eq_right (not_le.mp hrr).le] using har
         exact hh.le.trans (by norm_num : (3 / 2 : ℝ) ≤ 2)
-      exact (riemannianClosedBallOf_mono (S.base.metric t) x hatwo).trans
+      exact (riemannianClosedBallOf_mono (S.metric t) x hatwo).trans
         (K.closedBall_two_subset_of_scalar_one hscalar)
   exact ⟨a, b, margin, haquarter, har.trans_le hrC, hm, hmargin, hinner, houter⟩
 

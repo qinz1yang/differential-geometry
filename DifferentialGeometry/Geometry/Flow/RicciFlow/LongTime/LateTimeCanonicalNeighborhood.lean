@@ -256,11 +256,11 @@ theorem canonical_late_time_core_of_slot_residuals (P : OrientedThreeStage.{u}) 
               (h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k)),
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : ℝ,
               t - T / R k ≤ τ → τ ≤ t → (Kh k).time (i k).castSucc < τ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
-                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric τ)
+                riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric τ)
                     ((seedTrace k).point (i k).castSucc h1 h2) z ≤
-                  riemannianEDistOf (((Kh k).event (i k)).incoming.flow.base.metric t)
+                  riemannianEDistOf (((Kh k).event (i k)).incoming.flow.metric t)
                     ((seedTrace k).point (i k).castSucc h1 h2) z + ENNReal.ofReal 1) :
   ∃ εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ,
     (∀ Γ Γf, 0 < εP6 Γ Γf) ∧

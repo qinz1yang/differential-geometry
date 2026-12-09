@@ -90,20 +90,20 @@ variable {kappa : ℝ}
 theorem KLim.terminal_smallBall_volume_three (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3)
     (hquarter : ∀ z : F.M,
-      riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint z <
+      riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint z <
         ENNReal.ofReal (1 / 4) → F.S.scalar 0 z ≤ 2)
     (s : ℝ) (hs : 0 < s) (hsQuarter : s ≤ 1 / 4) :
     ENNReal.ofReal kappa * ENNReal.ofReal s ^ 3 ≤
-      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-        (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint s) := by
+      riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+        (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint s) := by
   have hzero : (0 : ℝ) ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   let B := PointedFlowData.baseFlowBall (I := I) F hzero s hs
   have hcontrol : B.IsSpatiallyRmControlled := by
     intro z hz
-    change riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint z <
+    change riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint z <
       ENNReal.ofReal s at hz
-    have hzQuarter : riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint z <
+    have hzQuarter : riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint z <
         ENNReal.ofReal (1 / 4) :=
       hz.trans_le (ENNReal.ofReal_le_ofReal hsQuarter)
     have hRm : F.rmNormSq (I := I) 0 z ≤ 12 := by
@@ -117,8 +117,8 @@ theorem KLim.terminal_smallBall_volume_three (hK : KLim kappa F)
     nlinarith
   have hvolume := (hK.noncollapsed ⟨0, hzero⟩ B hcontrol).2
   change ENNReal.ofReal kappa * ENNReal.ofReal s ^ Module.finrank ℝ E ≤
-    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-      (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint s) at hvolume
+    riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+      (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint s) at hvolume
   simpa only [hdim] using hvolume
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -128,7 +128,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3)
     (hquarter : ∀ z : F.M,
-      riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint z <
+      riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint z <
         ENNReal.ofReal (1 / 4) → F.S.scalar 0 z ≤ 2)
     (R : ℝ) (hR : 0 < R) (hRQuarter : R ≤ 1 / 4)
     (hRpi : R ≤ Real.pi / Real.sqrt 7)
@@ -163,7 +163,7 @@ theorem klim_terminal_hasInjRadiusAt (hK : KLim kappa F)
     with_unfolding_all
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) Y.metric y v
   let g : @SmoothRiemannianMetric E _ _ H _ I F.M F.topology F.charted F.smooth :=
-    F.S.base.metric 0
+    F.S.metric 0
   have hRm : ∀ y : Y.M,
       riemannianEDist I Y.basepoint y < ENNReal.ofReal (1 / 4) →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) Y.metric y 4
@@ -246,7 +246,7 @@ def klimThreeBaseInjBound [NeZero (Module.finrank ℝ E)]
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z <
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z <
           ENNReal.ofReal (1 / 4) → (X.term i).S.scalar 0 z ≤ 2) :
     FlowScaleInjectivityBound (I := I) X := by
   classical
@@ -277,7 +277,7 @@ theorem eventually_klim_three_rmNormSq_bound
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z <
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z <
           ENNReal.ofReal (r i) → (X.term i).S.scalar 0 z ≤ 2)
     (hexpand : Tendsto r atTop atTop) {A : ℝ} (hA : 0 ≤ A) :
     ∀ᶠ i in atTop,
@@ -285,7 +285,7 @@ theorem eventually_klim_three_rmNormSq_bound
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ t ≤ (0 : ℝ), ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z ≤
           ENNReal.ofReal A → (X.term i).rmNormSq (I := I) t z ≤ 12 := by
   filter_upwards [hexpand.eventually_gt_atTop A] with i hi
   let _ : TopologicalSpace (X.term i).M := (X.term i).topology
@@ -307,7 +307,7 @@ theorem exists_klim_three_ancient_limit
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z <
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z <
           ENNReal.ofReal (r i) → (X.term i).S.scalar 0 z ≤ 2)
     (hexpand : Tendsto r atTop atTop) :
     ∃ (L : PointedFlowData.{u, uE, uH} (I := I) X.D) (phi : ℕ → ℕ),
@@ -339,7 +339,7 @@ theorem exists_klim_three_ancient_limit
       let _ : ChartedSpace H (X.term i).M := (X.term i).charted
       let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
       ∀ z : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z <
+        riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z <
           ENNReal.ofReal (1 / 4) → (X.term i).S.scalar 0 z ≤ 2 := by
     intro i
     dsimp only
@@ -352,7 +352,7 @@ theorem exists_klim_three_ancient_limit
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) (X.term i).basepoint z ≤
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0) (X.term i).basepoint z ≤
             ENNReal.ofReal A → (X.term i).rmNormSq (I := I) t z ≤ K := by
     intro A hA T _hT
     refine ⟨12, by norm_num, ?_⟩
@@ -366,8 +366,8 @@ theorem exists_klim_three_ancient_limit
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ z : (X.term i).M, ∀ v : TangentSpace I z,
-          c * ((X.term i).S.base.metric 0).inner z v v ≤
-            ((X.term i).S.base.metric t).inner z v v := by
+          c * ((X.term i).S.metric 0).inner z v v ≤
+            ((X.term i).S.metric t).inner z v v := by
     intro T _hT
     refine ⟨1, zero_lt_one, Filter.Eventually.of_forall ?_⟩
     intro i

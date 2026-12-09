@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -75,16 +75,16 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 open DifferentialGeometry.Geometry.Neck
 
 theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_of_curvature_bounds
     {delta kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hK : 1 ≤ K)
+    (W : WindowedModelWitness delta kappa S D x t) (hK : 1 ≤ K)
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
     {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta))
     (hq : K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K)
     (hrm : W.model.rmNormSq 0 y ≤ K ^ 2)
@@ -95,9 +95,9 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
       (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
       S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
       Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.base.metric 0))
-        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
-        (riemannianClosedBallOf (W.model.S.base.metric 0)
+        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.metric 0))
+        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t)) W.embedding
+        (riemannianClosedBallOf (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta)) {0} n
         ((2 * K * K ^ (n + 2) +
           243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)) := by
@@ -114,7 +114,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
   have hnorm : metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
       (W.embedding y) = c := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, metricScalarAt_scaleMetric,
-      SolutionOn.scalar, SolutionFamily.scalar]
+      SolutionFamily.scalar, SolutionFamily.scalar]
     change (S.scalar t x)⁻¹ * S.scalar t (W.embedding y) = c
     dsimp only [c]
     rw [div_eq_mul_inv, mul_comm]
@@ -172,7 +172,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
         Nat.cast_ofNat] using static_rescaling_weight_bound hK
           hq.1 hc.le hcupper W.eps_pos.le hnear ha)
   have heq : scaleMetric c hc (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) =
-      scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t) := by
+      scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     simp only [scaleMetric_inner, rescaledMetric, parabolicTime, zero_div, add_zero]
@@ -185,17 +185,17 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
 
 theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     {y : W.model.M} (hy : y ∈ K.domain.carrier)
     (n : ℕ) (hn : n ≤ modelOrder delta) :
     ∃ hq : 0 < W.model.S.scalar 0 y, ∃ hR : 0 < S.scalar t (W.embedding y),
       Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.base.metric 0))
-        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
-        (riemannianClosedBallOf (W.model.S.base.metric 0)
+        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.metric 0))
+        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t)) W.embedding
+        (riemannianClosedBallOf (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta)) {0} n
         ((2 * C2 * C2 ^ (n + 2) +
           243 * (1 + 3 * C2) * C2 * Real.sqrt 3) * delta)) := by
@@ -237,20 +237,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.scalar_le_of_bounded_model
     {delta kappa K rho : ℝ} {x z : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hK : 1 ≤ K)
+    (W : WindowedModelWitness delta kappa S D x t) (hK : 1 ≤ K)
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
     (hradius : rho ≤ modelRadius delta)
     (hmodel : ∀ y : W.model.M,
-      y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho ∧
+      y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho ∧
       K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K ∧
       W.model.rmNormSq 0 y ≤ K ^ 2) :
     S.scalar t x ≤ (2 * K) * S.scalar t z := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (W.model.S.metric 0) :=
     ⟨W.model_ancient.complete 0 (by simp)⟩
   have hballcompact := hcomplete.closedEBall_isCompact W.model.basepoint rho
   have hcompact : IsCompact (univ : Set W.model.M) :=

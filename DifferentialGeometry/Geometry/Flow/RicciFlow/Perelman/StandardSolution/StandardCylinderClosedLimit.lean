@@ -59,8 +59,8 @@ private theorem interior_solution_of_closed_gram
         (-2 * ricciTensor (g t) q v w) t)
     (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b ≤ τ) :
     IsSolutionOn
-      ({ base := { metric := g } } :
-        SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closedOpen a b hab)) := by
+      ({ metric := g } :
+        SolutionFamily (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q)) (RealTimeInterval.closedOpen a b hab) := by
   apply solutionOn_of_joint hab g
   · intro q i j
     exact (hgram q i j).mono (Set.prod_mono_left (by
@@ -109,8 +109,8 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
                 (-2 * ricciTensor (co.gInf t) q v w) t) ∧
             (∀ (a b : ℝ) (_ha : 0 < a) (hab : a < b), b ≤ τ →
               IsSolutionOn
-                ({ base := { metric := co.gInf } } :
-                  SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closedOpen a b hab))) ∧
+                ({ metric := co.gInf } :
+                  SolutionFamily (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q)) (RealTimeInterval.closedOpen a b hab)) ∧
             (∀ K : Set CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
               ∃ k₀ : ℕ, ∀ k ≥ k₀,
                 K ⊆ Φ.source (co.φ k) ∧

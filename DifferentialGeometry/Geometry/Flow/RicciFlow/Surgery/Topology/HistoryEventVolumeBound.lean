@@ -33,10 +33,10 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem volume_le_exp_mul_initial {K : ℝ}
     (hscalar : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      -K ≤ metricScalarAt (G.flow.base.metric t) x) {t : ℝ} (ht : t ∈ Ico a s) :
-    riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t) univ ≤
+      -K ≤ metricScalarAt (G.flow.metric t) x) {t : ℝ} (ht : t ∈ Ico a s) :
+    riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric t) univ ≤
       ENNReal.ofReal (Real.exp (K * (t - a))) *
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ := by
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a) univ := by
   let D := RealTimeInterval.closed a t ht.1
   have hcar : D.carrier ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier := by
     intro r hr
@@ -45,31 +45,31 @@ theorem volume_le_exp_mul_initial {K : ℝ}
     intro r hr
     exact ⟨hr.1, lt_trans hr.2 ht.2⟩
   have hflow : IsSolutionOn
-      ({ base := { metric := G.flow.base.metric } } :
-        SolutionOn (I := ThreeModel) (M := P.Carrier) D) := by
+      ({ metric := G.flow.metric } :
+        SolutionFamily (I := ThreeModel) (M := P.Carrier)) D := by
     have h := isSolutionOn_timeRestrict (I := ThreeModel) (M := P.Carrier) G.equation hcar hreg
     change IsSolutionOn
-      ({ base := { metric := G.flow.base.metric } } :
-        SolutionOn (I := ThreeModel) (M := P.Carrier) D) at h
+      ({ metric := G.flow.metric } :
+        SolutionFamily (I := ThreeModel) (M := P.Carrier)) D at h
     exact h
   exact DifferentialGeometry.RicciFlow.volume_le_exp_mul_volume_of_scalar_lower_bound
-    (I := ThreeModel) (M := P.Carrier) (g := G.flow.base.metric) (a := a) (t := t) (K := K)
+    (I := ThreeModel) (M := P.Carrier) (g := G.flow.metric) (a := a) (t := t) (K := K)
     ht.1 (fun r hr x => hscalar r ⟨hr.1, lt_of_le_of_lt hr.2 ht.2⟩ x) hflow
 
 theorem TerminalLimitMetric.volume_compact_le_exp_mul_initial
     (L : G.TerminalLimitMetric) {K : ℝ}
     (hscalar : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      -K ≤ metricScalarAt (G.flow.base.metric t) x)
+      -K ≤ metricScalarAt (G.flow.metric t) x)
     {F : Set G.terminalRegularOpen} (hF : IsCompact F) :
     riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric F ≤
       ENNReal.ofReal (Real.exp (K * (s - a))) *
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ := by
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a) univ := by
   have hconv : Tendsto (fun t : ℝ =>
       ENNReal.ofReal (Real.exp (K * (t - a))) *
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ)
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a) univ)
       (𝓝[<] s) (𝓝 (ENNReal.ofReal (Real.exp (K * (s - a))) *
-        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric a) univ)) := by
-    let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (G.flow.base.metric a)
+        riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.metric a) univ)) := by
+    let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (G.flow.metric a)
     apply ENNReal.Tendsto.mul_const _ (Or.inr (measure_ne_top _ _))
     apply Filter.Tendsto.mono_left _ nhdsWithin_le_nhds
     apply ContinuousAt.tendsto
@@ -77,7 +77,7 @@ theorem TerminalLimitMetric.volume_compact_le_exp_mul_initial
   apply le_of_tendsto_of_tendsto (L.tendsto_riemannianVolumeMeasure_compact hF) hconv
   filter_upwards [Ioo_mem_nhdsLT G.lt] with t ht
   have hmap := congrArg (fun μ : Measure P.Carrier => μ univ)
-    (map_riemannianVolumeMeasure_restrictOpen (G.flow.base.metric t) G.terminalRegularOpen)
+    (map_riemannianVolumeMeasure_restrictOpen (G.flow.metric t) G.terminalRegularOpen)
   rw [Measure.map_apply continuous_subtype_val.measurable MeasurableSet.univ,
     preimage_univ, Measure.restrict_apply_univ] at hmap
   exact ((measure_mono (subset_univ F)).trans hmap.le).trans
@@ -113,7 +113,7 @@ theorem MetricCutCapEvent.volume_add_debit_le_exp_mul_initial
     {P Q : OrientedThreeStage.{u}} {a s K d : ℝ} (E : MetricCutCapEvent P Q a s)
     (hd : 0 ≤ d)
     (hscalar : ∀ t ∈ Ico a s, ∀ x : P.Carrier,
-      -K ≤ metricScalarAt (E.incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt (E.incoming.flow.metric t) x)
     {F : Set E.incoming.terminalRegularOpen} (hF : IsCompact F)
     (hdebit : riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
       ENNReal.ofReal d ≤
@@ -121,11 +121,11 @@ theorem MetricCutCapEvent.volume_add_debit_le_exp_mul_initial
     (riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ).toReal + d ≤
       Real.exp (K * (s - a)) *
         (riemannianVolumeMeasure ThreeModel P.Carrier
-          (E.incoming.flow.base.metric a) univ).toReal := by
+          (E.incoming.flow.metric a) univ).toReal := by
   have hbound := hdebit.trans (E.terminal.volume_compact_le_exp_mul_initial E.incoming
     hscalar hF)
   let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace E.outputMetric
-  let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (E.incoming.flow.base.metric a)
+  let _ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (E.incoming.flow.metric a)
   have hreal := (ENNReal.toReal_le_toReal
     (ENNReal.add_ne_top.mpr ⟨measure_ne_top _ _, ENNReal.ofReal_ne_top⟩)
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _))).mpr hbound
@@ -138,7 +138,7 @@ theorem ObservedHistory.exp_mul_volume_add_sum_debit_le_initial_volume
     (hdebit : ∀ i, 0 ≤ debit i)
     (hscalar : ∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-      -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
       IsCompact F ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -166,7 +166,7 @@ theorem ObservedHistory.sum_debit_le_exp_mul_initial_volume
     (hK : 0 ≤ K) (hT : H.horizon ≤ T) (hdebit : ∀ i, 0 ≤ debit i)
     (hscalar : ∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-      -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
       IsCompact F ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -192,7 +192,7 @@ theorem ObservedHistory.sum_cut_count_mul_le_exp_mul_initial_volume
     (hK : 0 ≤ K) (hT : H.horizon ≤ T)
     (hscalar : ∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-      -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
       IsCompact F ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -246,7 +246,7 @@ theorem exists_pos_volume_debit_of_finite_scales
       0 ≤ K → H.horizon ≤ T →
       (∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
         ∀ x : (H.stage i.castSucc).Carrier,
-        -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x) →
+        -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x) →
       (∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
         IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -309,7 +309,7 @@ theorem ObservedHistory.eventCount_le_card_initial_add_volume_bound
     (hK : 0 ≤ K) (hT : H.horizon ≤ T)
     (hscalar : ∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-      -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
       IsCompact F ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -359,7 +359,7 @@ theorem exists_pos_volume_debit_and_eventCount_bound_of_finite_scales
       0 ≤ K → H.horizon ≤ T →
       (∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
         ∀ x : (H.stage i.castSucc).Carrier,
-        -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x) →
+        -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x) →
       (∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
         IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +
@@ -387,7 +387,7 @@ theorem ObservedHistory.eventCount_le_card_initial_add_volume_bound_of_scale_le
     (hK : 0 ≤ K) (hT : H.horizon ≤ T)
     (hscalar : ∀ i : Fin H.eventCount, ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ x : (H.stage i.castSucc).Carrier,
-      -K ≤ metricScalarAt ((H.event i).incoming.flow.base.metric t) x)
+      -K ≤ metricScalarAt ((H.event i).incoming.flow.metric t) x)
     (hcap : ∀ i : Fin H.eventCount, ∃ F : Set (H.event i).incoming.terminalRegularOpen,
       IsCompact F ∧
       riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier (H.event i).outputMetric univ +

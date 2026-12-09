@@ -39,7 +39,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
         metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
           (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
-    IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M) X.D) := by
+    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (X.D) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 P.M := IsManifold.of_le (n := ∞) (by decide)
@@ -102,8 +102,7 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed_interval
       ∃ L : ℝ, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ q ≤ p, ∀ x ∈ K,
         metricDerivNorm q (gSeqExt Φ R bf hsrc k s)
           (gSeqExt Φ R bf hsrc k t) R x ≤ L * |s - t|) :
-    IsSolutionOn ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := P.M)
-      (RealTimeInterval.closed a b hab.le)) := by
+    IsSolutionOn ({ metric := co.gInf } : SolutionFamily (I := I) (M := P.M)) (RealTimeInterval.closed a b hab.le) := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let D := RealTimeInterval.closed a b hab.le
   let Y : PointedFlowSeq (I := I) := {

@@ -31,11 +31,11 @@ variable {Mm : Type u} [TopologicalSpace Mm] [ChartedSpace ThreeSpace Mm] [IsMan
 
 omit [T2Space P] [SigmaCompactSpace P] [T2Space Mm] [SigmaCompactSpace Mm] in
 theorem StrongNeck.axial_fderiv_eq_of_right_trans
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {ym₀ ym₁ : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {ym₀ ym₁ : P} {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {x₀ x₁ : Mm}
-    {nk₀ : StrongNeck Sm eps ym₀ t₀} {nk₁ : StrongNeck Sm eps ym₁ t₀}
-    {nk₀' : StrongNeck S eps x₀ t} {nk₁' : StrongNeck S eps x₁ t}
+    {nk₀ : StrongNeck Sm Dm eps ym₀ t₀} {nk₁ : StrongNeck Sm Dm eps ym₁ t₀}
+    {nk₀' : StrongNeck S D eps x₀ t} {nk₁' : StrongNeck S D eps x₁ t}
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞)
     (h₁ : nk₁'.map = nk₁.map.trans e) (h₀ : nk₀'.map = nk₀.map.trans e)
     {z : Cylinder} (hz : z ∈ nk₀'.map.source) (hzs : nk₀.map z ∈ e.source) :
@@ -61,14 +61,14 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
   exact congrArg (fun A : ℝ →L[ℝ] ℝ => A 1) hev.fderiv_eq
 
 def orderedNeckChainTransport
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {V : Set P}
-    (c : OrderedNeckChain Sm eps t₀ V)
+    (c : OrderedNeckChain Sm Dm eps t₀ V)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hV : V ⊆ e.source)
-    (necks : ∀ i, StrongNeck S eps (e (c.centers i)) t)
+    (necks : ∀ i, StrongNeck S D eps (e (c.centers i)) t)
     (hmap : ∀ i, (necks i).map = (c.necks i).map.trans e) :
-    OrderedNeckChain S eps t (e '' V) where
+    OrderedNeckChain S D eps t (e '' V) where
   count := c.count
   count_pos := c.count_pos
   centers := fun i => e (c.centers i)
@@ -110,13 +110,13 @@ def orderedNeckChainTransport
     exact hsrc
 
 def LocalCap.map
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t₀ t : ℝ} {ym : P} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym t₀ Um)
+    (L : LocalCap (M := P) Sm Dm eps ym t₀ Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (chain : OrderedNeckChain S eps t (e '' L.tube)) :
-    LocalCap (M := Mm) S eps (e ym) t (e '' Um) := by
+    (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
+    LocalCap (M := Mm) S D eps (e ym) t (e '' Um) := by
   have hcoreU : L.core.carrier ⊆ Um := Set.subset_union_left.trans L.union_eq.ge
   have htubeU : L.tube ⊆ Um := Set.subset_union_right.trans L.union_eq.ge
   have hcore : L.core.carrier ⊆ e.source := hcoreU.trans hU
@@ -194,72 +194,72 @@ def LocalCap.map
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_tube
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym 0 Um)
+    (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (chain : OrderedNeckChain S eps t (e '' L.tube)) :
+    (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).tube = e '' L.tube := rfl
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_core_carrier
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym 0 Um)
+    (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (chain : OrderedNeckChain S eps t (e '' L.tube)) :
+    (chain : OrderedNeckChain S D eps t (e '' L.tube)) :
     (LocalCap.map L e hU chain).core.carrier =
       e '' L.core.carrier := rfl
 
 omit [T2Space Mm] [SigmaCompactSpace Mm] in
 theorem nonempty_orderedNeckChain_of_swept_eq {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D} {eps t : ℝ} {x : Mm} {V : Set Mm}
-    (nt : StrongNeck S eps x t) (hV : V = nt.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) :
-    Nonempty (OrderedNeckChain S eps t V) :=
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)} {eps t : ℝ} {x : Mm} {V : Set Mm}
+    (nt : StrongNeck S D eps x t) (hV : V = nt.map '' (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) :
+    Nonempty (OrderedNeckChain S D eps t V) :=
   ⟨hV.symm ▸ OrderedNeckChain.single nt⟩
 
 def LocalCap.mapOfNeckFamily
-    {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Dm : RealTimeInterval} {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps t : ℝ} {ym : P} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym 0 Um)
+    (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (necks : ∀ i, StrongNeck S eps (e (L.chain.centers i)) t)
+    (necks : ∀ i, StrongNeck S D eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) :
-    LocalCap (M := Mm) S eps (e ym) t (e '' Um) :=
+    LocalCap (M := Mm) S D eps (e ym) t (e '' Um) :=
   LocalCap.map L e hU
     (orderedNeckChainTransport L.chain e
       (Set.subset_union_right.trans L.union_eq.ge |>.trans hU) necks hmap)
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 theorem canonicalAlternative_transport_cap {Dm : RealTimeInterval}
-    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym 0 Um)
+    (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (chain : OrderedNeckChain S eps t (e '' L.tube)) (hbase : e ym = x)
+    (chain : OrderedNeckChain S D eps t (e '' L.tube)) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) :
-    Nonempty (CanonicalAlternative S eps C x t (e '' Um)) := by
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
+    Nonempty (CanonicalAlternative S D eps C x t (e '' Um)) := by
   subst hbase
   exact ⟨CanonicalAlternative.cap
     (LocalCap.map L e hU chain) deep⟩
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 theorem canonicalAlternative_transport_cap_of_necks {Dm : RealTimeInterval}
-    {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := Mm) D}
+    {Sm : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P)}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := Mm)}
     {eps C t : ℝ} {ym : P} {x : Mm} {Um : Set P}
-    (L : LocalCap (M := P) Sm eps ym 0 Um)
+    (L : LocalCap (M := P) Sm Dm eps ym 0 Um)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P Mm ∞) (hU : Um ⊆ e.source)
-    (necks : ∀ i, StrongNeck S eps (e (L.chain.centers i)) t)
+    (necks : ∀ i, StrongNeck S D eps (e (L.chain.centers i)) t)
     (hmap : ∀ i, (necks i).map = (L.chain.necks i).map.trans e) (hbase : e ym = x)
     (deep : ∀ y ∈ e '' L.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) :
-    Nonempty (CanonicalAlternative S eps C x t (e '' Um)) :=
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
+    Nonempty (CanonicalAlternative S D eps C x t (e '' Um)) :=
   canonicalAlternative_transport_cap L e hU
     (orderedNeckChainTransport L.chain e
       (Set.subset_union_right.trans L.union_eq.ge |>.trans hU) necks hmap) hbase deep

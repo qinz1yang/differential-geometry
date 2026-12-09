@@ -29,7 +29,7 @@ variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedAction_stationary_of_isLocalMin
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (ht : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular)
     (hmin : IsLocalMin (fun z : Real ↦ lRegularizedAction S T (f z) a b) 0)

@@ -39,31 +39,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals_of_terminal_convergence
     (U : ℕ → TopologicalSpace.Opens M) (D : ℕ → RealTimeInterval)
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) (D n))
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) (D n))
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     (a b : ℕ → ℝ) (hab : ∀ n, a n < b n)
     (hslab : ∀ n, Icc (a n) (b n) ⊆ (D n).carrier)
     (hreg : ∀ n, Ico (a n) (b n) ⊆ (D n).regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric (b n)) (R n) (R n))
+      (fun i => (S n i).metric (b n)) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc (a n) (b n), ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc (a n) (b n) → t ∈ Icc (a m) (b m) →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : U n ⊓ U m ≤ U n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : U n ⊓ U m ≤ U m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n (b n) = R n) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := U n)
-          (RealTimeInterval.closed (a n) (b n) (hab n).le))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (a n) (b n) (hab n).le)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (a n) (b n),
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g n t) (R n) < η) ∧
         ∀ n m t, t ∈ Icc (a n) (b n) → t ∈ Icc (a m) (b m) →
           (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
@@ -78,12 +77,12 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
   refine ⟨rho, hrho, g, hg, hflow, hconv, ?_⟩
   intro n m t htn htm
   have hn : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (rho i - N n)).base.metric t) (g n t) (R n) := by
+      (fun i => (S n (rho i - N n)).metric t) (g n t) (R n) := by
     intro K hK p η hη
     obtain ⟨j, hj⟩ := hconv n K hK p η hη
     exact ⟨j, fun i hi => hj i hi t htn⟩
   have hm : MetricCInfConvergenceOnCompacts
-      (fun i => (S m (rho i - N m)).base.metric t) (g m t) (R m) := by
+      (fun i => (S m (rho i - N m)).metric t) (g m t) (R m) := by
     intro K hK p η hη
     obtain ⟨j, hj⟩ := hconv m K hK p η hη
     exact ⟨j, fun i hi => hj i hi t htm⟩
@@ -92,30 +91,29 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_and_intervals
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_convergence
     (U : ℕ → TopologicalSpace.Opens M) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric b) (R n) (R n))
+      (fun i => (S n i).metric b) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : U n ⊓ U m ≤ U n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : U n ⊓ U m ≤ U m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n b = R n) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := U n)
-          (RealTimeInterval.closed a b hab.le))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed a b hab.le)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g n t) (R n) < η) ∧
         ∀ n m t, t ∈ Icc a b →
           (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
@@ -129,29 +127,28 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_c
 
 theorem exists_global_solution_subsequence_of_terminal_convergence_on_open_cover
     (U : ℕ → TopologicalSpace.Opens M) (hcover : ∀ x : M, ∃ n, x ∈ U n)
-    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) D)
-    (hS : ∀ n i, IsSolutionOn (S n i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ico a b ⊆ D.regular)
     (hterminal : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric b) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
+      (fun i => (S n i).metric b) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : U n ⊓ U m ≤ U n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : U n ⊓ U m ≤ U m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric I M,
         G b = R ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-          (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) ∧
         ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               ((G t).restrictOpen (U n)) (R.restrictOpen (U n)) < η := by
   obtain ⟨rho, hrho, g, hgb, hgsol, hconv, hoverlap⟩ :=
     exists_common_compatible_solution_subsequence_on_open_sets_of_terminal_convergence
@@ -174,32 +171,31 @@ omit [NeZero (Module.finrank ℝ E)]
 
 theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_convergence
     (U : ℕ → TopologicalSpace.Opens M) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) D)
-    (hS : ∀ n i, IsSolutionOn (S n i))
+    (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) D)
     (R : ∀ n : ℕ, SmoothRiemannianMetric I (U n))
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hgram : ∀ n k (x : U n) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          ((S n k).base.metric p.1) x p.2 i j)
+          ((S n k).metric p.1) x p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric a) (R n) (R n))
+      (fun i => (S n i).metric a) (R n) (R n))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : U n ⊓ U m ≤ U n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : U n ⊓ U m ≤ U m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ g : ∀ n, ℝ → SmoothRiemannianMetric I (U n),
         (∀ n, g n a = R n) ∧
-        (∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := U n)
-          (RealTimeInterval.closed a b hab.le))) ∧
+        (∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed a b hab.le)) ∧
         (∀ n (x : U n) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
@@ -207,7 +203,7 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
             (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
         (∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               (g n t) (R n) < η) ∧
         ∀ n m t, t ∈ Icc a b →
           (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
@@ -223,12 +219,12 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
   refine ⟨rho, hrho, g, hg, hflow, hggram, hconv, ?_⟩
   intro n m t ht
   have hn : MetricCInfConvergenceOnCompacts
-      (fun i => (S n (rho i - N n)).base.metric t) (g n t) (R n) := by
+      (fun i => (S n (rho i - N n)).metric t) (g n t) (R n) := by
     intro K hK p η hη
     obtain ⟨j, hj⟩ := hconv n K hK p η hη
     exact ⟨j, fun i hi => hj i hi t ht⟩
   have hm : MetricCInfConvergenceOnCompacts
-      (fun i => (S m (rho i - N m)).base.metric t) (g m t) (R m) := by
+      (fun i => (S m (rho i - N m)).metric t) (g m t) (R m) := by
     intro K hK p η hη
     obtain ⟨j, hj⟩ := hconv m K hK p η hη
     exact ⟨j, fun i hi => hj i hi t ht⟩
@@ -237,31 +233,30 @@ theorem exists_common_compatible_solution_subsequence_on_open_sets_of_initial_co
 
 theorem exists_global_solution_subsequence_of_initial_convergence_on_open_cover
     (U : ℕ → TopologicalSpace.Opens M) (hcover : ∀ x : M, ∃ n, x ∈ U n)
-    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionOn (I := I) (M := U n) D)
-    (hS : ∀ n i, IsSolutionOn (S n i)) (R : SmoothRiemannianMetric I M)
+    {D : RealTimeInterval} (S : ∀ n : ℕ, ℕ → SolutionFamily (I := I) (M := U n))
+    (hS : ∀ n i, IsSolutionOn (S n i) D) (R : SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hgram : ∀ n k (x : U n) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × U n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          ((S n k).base.metric p.1) x p.2 i j)
+          ((S n k).metric p.1) x p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts
-      (fun i => (S n i).base.metric a) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
+      (fun i => (S n i).metric a) (R.restrictOpen (U n)) (R.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ C)
+        ∀ t ∈ Icc a b, ∀ x ∈ K, curvDerivNorm q ((S n i).metric t) x ≤ C)
     (N : ℕ → ℕ)
     (hcompat : ∀ n m t, t ∈ Icc a b →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : U n ⊓ U m ≤ U n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : U n ⊓ U m ≤ U m))) :
     ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∃ G : ℝ → SmoothRiemannianMetric I M,
         G a = R ∧
-        IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-          (RealTimeInterval.closed a b hab.le)) ∧
+        IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a b hab.le) ∧
         (∀ (x : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
             (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
@@ -269,7 +264,7 @@ theorem exists_global_solution_subsequence_of_initial_convergence_on_open_cover
             (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) ∧
         ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
           ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a b,
-            metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
+            metricDerivNormSupOn K p ((S n (rho i - N n)).metric t)
               ((G t).restrictOpen (U n)) (R.restrictOpen (U n)) < η := by
   obtain ⟨rho, hrho, g, hga, hgsol, hggram, hconv, hoverlap⟩ :=
     exists_common_compatible_solution_subsequence_on_open_sets_of_initial_convergence

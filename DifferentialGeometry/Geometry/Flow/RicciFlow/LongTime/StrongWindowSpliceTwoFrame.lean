@@ -24,8 +24,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 
 theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) {ε δ uc lam : ℝ} {hlam : lam ≠ 0}
     {W : TopologicalSpace.Opens (neckBuffer δ)}
     {hW : ∀ z : spatialNeckBuffer ε, ∃ h : cylinderAxialAffine uc lam hlam z.val ∈ neckBuffer δ,
       (⟨cylinderAxialAffine uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W}
@@ -37,7 +37,7 @@ theorem strongNeckNormalizedMetric_eq_affine {M : Type u} [TopologicalSpace M]
     (hR : S.scalar t x₀ = κ * Q₀) (htime : t + s / S.scalar t x₀ = T') :
     strongNeckNormalizedMetric S x₀ t hQ hf s =
       localPullMetric (scaleMetric κ hκ (localPullMetric (scaleMetric Q₀ hQ₀
-        (S.base.metric T')) Ψ hΨ)) (cylinderAxialAffineInto ε δ uc lam hlam W hW)
+        (S.metric T')) Ψ hΨ)) (cylinderAxialAffineInto ε δ uc lam hlam W hW)
         cylinderAxialAffineInto_isLocalDiffeomorph := by
   apply SmoothRiemannianMetric.ext_inner
   intro z a b
@@ -97,7 +97,7 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
     (hμ : 0 < μ) (hΘ : Θ < 1) :
     ∃ η : ℝ, 0 < η ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
       ∀ {δ : ℝ} (W : TopologicalSpace.Opens (neckBuffer δ)) (Ψ : W → M)
         (hΨ : IsLocalDiffeomorph NeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ Ψ), Function.Injective Ψ →
       ∀ (t₀ r q τt θ : ℝ) (hr : 0 < r) (hq : 0 < q) (u : W), τt ∈ Icc 0 Θ →
@@ -108,13 +108,13 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
         |((w : neckBuffer δ) : NeckCylinder).2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤
           2 * (ε⁻¹ + 1) →
         metricDerivNorm m (localPullMetric (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos hr 2))
-          (S.base.metric (t₀ + r ^ 2 * v))) Ψ hΨ)
+          (S.metric (t₀ + r ^ 2 * v))) Ψ hΨ)
           (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W)
           (((cylFam v).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
       (∀ τ ∈ Icc 0 τt, ∀ m ≤ p, ∀ w : W,
         |((w : neckBuffer δ) : NeckCylinder).2 - ((u : neckBuffer δ) : NeckCylinder).2| ≤
           2 * (ε⁻¹ + 1) →
-        metricDerivNorm m (localPullMetric (scaleMetric q hq (S.base.metric (t₀ + τ / q))) Ψ hΨ)
+        metricDerivNorm m (localPullMetric (scaleMetric q hq (S.metric (t₀ + τ / q))) Ψ hΨ)
           (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W)
           (((cylFam τ).restrictOpen (neckBuffer δ)).restrictOpen W) w ≤ η) →
       0 < S.scalar (t₀ + τt / q) (Ψ u) →
@@ -124,7 +124,7 @@ theorem exists_strongNeck_of_two_frames {ε μ Θ : ℝ} (hε : 0 < ε) (hε11 :
       Ioo (t₀ + τt / q - (1 + μ) * (S.scalar (t₀ + τt / q) (Ψ u))⁻¹) (t₀ + τt / q) ⊆
           D.regular →
       t₀ - θ * r ^ 2 ≤ t₀ + τt / q - (S.scalar (t₀ + τt / q) (Ψ u))⁻¹ →
-      Nonempty (StrongNeck S ε (Ψ u) (t₀ + τt / q)) := by
+      Nonempty (StrongNeck S D ε (Ψ u) (t₀ + τt / q)) := by
   obtain ⟨δ₂, hδ₂, p₂, hG⟩ := exists_strongNeck_of_cyl2_close.{u} hε hε11 hμ
   have h1Θ : 0 < 1 - Θ := by linarith only [hΘ]
   set K : ℝ := (1 - Θ)⁻¹ with hKdef

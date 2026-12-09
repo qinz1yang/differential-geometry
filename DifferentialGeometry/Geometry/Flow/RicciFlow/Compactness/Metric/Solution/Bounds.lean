@@ -34,7 +34,7 @@ variable [ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I]
 def SolutionTimeDerivativeCommutation
     (gRef : SmoothRiemannianMetric I M)
     (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i)) : Prop :=
+    (S : (i : Nat) -> SolutionFamily (I := I) (M := M)) : Prop :=
   forall i : Nat, forall N p' : Nat, p' < N ->
     forall V : Fin (p' + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _), forall x0 : M,
@@ -124,9 +124,9 @@ inductive SolutionWindowCompactness : Type _ where
       (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
       (gRef : SmoothRiemannianMetric I M)
       (D : Nat -> RealTimeInterval)
-      (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i))
-      (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
-      (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+      (S : (i : Nat) -> SolutionFamily (I := I) (M := M))
+      (hS : forall i : Nat, IsSolutionOn (I := I) (S i) (D i))
+      (hmet : forall (i : Nat) (r : Real), (S i).metric r = gSeq i r)
       (hreg : forall i : Nat, Set.Icc beta psiT ⊆ (D i).regular)
       (H0 : SolutionZeroOrderMetricBounds (I := I) K beta psiT gSeq gRef)
       (hswap : SolutionTimeDerivativeCommutation (I := I) gRef D S)
@@ -150,9 +150,9 @@ theorem exists_uniform_metric_covariant_derivative_bound_for_solution_subsequenc
     {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
     {gRef : SmoothRiemannianMetric I M}
     {D : Nat -> RealTimeInterval}
-    {S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i)}
-    (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
-    (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+    {S : (i : Nat) -> SolutionFamily (I := I) (M := M)}
+    (hS : forall i : Nat, IsSolutionOn (I := I) (S i) (D i))
+    (hmet : forall (i : Nat) (r : Real), (S i).metric r = gSeq i r)
     (hreg : forall i : Nat, Set.Icc β ψ ⊆ (D i).regular)
     (H : SolutionCovariantDerivativeBounds (I := I) β ψ t0 gSeq gRef D) :
     forall rho : Nat -> Nat, forall t, t ∈ Set.Icc β ψ ->
@@ -196,9 +196,9 @@ theorem hgLip0Solution
         (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x 2
           (ricCovTower (I := I) (gSeq i t) (gSeq i t) 0 x)) <= KShi)
     (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i))
-    (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
-    (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+    (S : (i : Nat) -> SolutionFamily (I := I) (M := M))
+    (hS : forall i : Nat, IsSolutionOn (I := I) (S i) (D i))
+    (hmet : forall (i : Nat) (r : Real), (S i).metric r = gSeq i r)
     (hreg : forall i : Nat, Set.Icc β ψ ⊆ (D i).regular) :
     exists L : Real, 0 <= L /\
       forall i : Nat, forall s, s ∈ Set.Icc β ψ -> forall t, t ∈ Set.Icc β ψ ->
@@ -257,10 +257,10 @@ theorem hgLipFinSolution
     {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
     {gRef : SmoothRiemannianMetric I M}
     {D : Nat -> RealTimeInterval}
-    {S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i)}
+    {S : (i : Nat) -> SolutionFamily (I := I) (M := M)}
     (hK : IsCompact K)
-    (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
-    (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+    (hS : forall i : Nat, IsSolutionOn (I := I) (S i) (D i))
+    (hmet : forall (i : Nat) (r : Real), (S i).metric r = gSeq i r)
     (hreg : forall i : Nat, Set.Icc β ψ ⊆ (D i).regular)
     (hswap : SolutionTimeDerivativeCommutation (I := I) gRef D S)
     (h0 : exists L0 : Real, 0 <= L0 /\
@@ -324,9 +324,9 @@ theorem metricWindowSubsequence_of_solution
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M)
     (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i))
-    (hS : forall i : Nat, IsSolutionOn (I := I) (S i))
-    (hmet : forall (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+    (S : (i : Nat) -> SolutionFamily (I := I) (M := M))
+    (hS : forall i : Nat, IsSolutionOn (I := I) (S i) (D i))
+    (hmet : forall (i : Nat) (r : Real), (S i).metric r = gSeq i r)
     (hreg : forall i : Nat, Set.Icc beta psiT ⊆ (D i).regular)
     (H0 : SolutionZeroOrderMetricBounds (I := I) K beta psiT gSeq gRef)
     (hswap : SolutionTimeDerivativeCommutation (I := I) gRef D S)

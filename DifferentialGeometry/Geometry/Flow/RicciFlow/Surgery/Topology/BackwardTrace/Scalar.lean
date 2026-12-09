@@ -68,19 +68,19 @@ theorem curvature_bound_of_initial_scalar_bound
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
     (hinit : ∀ x ∈ K, G.flow.scalar a x ≤ A)
     (hpinch : ∀ t ∈ Ico a s, ∀ x ∈ K,
-      InFixedHamiltonIveyRegion (G.flow.base.metric t) a₀ x)
+      InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x)
     {b : ℝ} (hbs : b < s)
     (htime : 2 * C * A * (b - a) ≤ 1) :
     ∀ t ∈ Icc a b, ∀ x ∈ K,
-      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (G.flow.base.metric t) x 4
-        (metricRm04 (G.flow.base.metric t) x)) ≤
+      Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S (G.flow.metric t) x 4
+        (metricRm04 (G.flow.metric t) x)) ≤
         2 * Real.sqrt 3 * (A + max (2 * A) (Real.exp 4 / a₀)) := by
   intro t ht x hx
   have htc : t ∈ Ico a s := ⟨ht.1, ht.2.trans_lt hbs⟩
   have hscalar : G.flow.scalar t x ≤ 2 * A :=
     G.scalar_le_two_mul_initial_of_time_sub_le hA hqA x (hbound x hx) (hinit x hx) htc
       ((mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) (by positivity)).trans htime)
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric t) x ha₀ le_rfl
+  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀ le_rfl
     (hpinch t htc x hx) hscalar
   have hA2 : max (2 * A) 0 = 2 * A := max_eq_left (by positivity)
   have heq : (2 * A) / 2 = A := by ring
@@ -112,13 +112,13 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
           |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2) →
         (∀ x ∈ Ω, G.flow.scalar a x ≤ B * Q) →
         (∀ t ∈ Ico a s, ∀ x ∈ Ω,
-          InFixedHamiltonIveyRegion (G.flow.base.metric t) (h t) x) →
+          InFixedHamiltonIveyRegion (G.flow.metric t) (h t) x) →
         (∀ t ∈ Ico a s, P ≤ h t * Q) →
         2 * C * B * τ ≤ 1 →
         ∀ b : ℝ, b < s → b - a ≤ τ / Q →
           ∀ t ∈ Icc a b, ∀ x ∈ Ω,
-            Real.sqrt (normSq0S (G.flow.base.metric t) x 4
-              (metricRm04 (G.flow.base.metric t) x)) ≤ K * Q := by
+            Real.sqrt (normSq0S (G.flow.metric t) x 4
+              (metricRm04 (G.flow.metric t) x)) ≤ K * Q := by
   let K := 2 * Real.sqrt 3 * (B + max (2 * B) (Real.exp 4 / P))
   have hK : 0 < K := by
     have hm : 0 < max (2 * B) (Real.exp 4 / P) :=
@@ -137,7 +137,7 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
     exact (hmul.trans_eq he).trans hbudget
   have hscalar := G.scalar_le_two_mul_initial_of_time_sub_le (mul_pos hB hQ) hq x
     (hbound x hx) (hinit x hx) htc htime'
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric t) x
+  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x
     (div_pos hP hQ) ((div_le_iff₀ hQ).mpr (hparameter t htc))
     (hpinch t htc x hx) hscalar
   have hm : max (2 * (B * Q)) 0 = 2 * (B * Q) := max_eq_left (by positivity)
@@ -238,7 +238,7 @@ theorem curvature_bound_of_initial_scalar_bound_of_initial_fixedHamiltonIveyRegi
     (hbound : ∀ x ∈ K, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
     (hinit : ∀ x ∈ K, G.flow.scalar a x ≤ A)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.base.metric a) a₀ x)
+    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.metric a) a₀ x)
     (hlower : ∀ x, -3 / a₀ ≤ G.flow.scalar a x)
     (htime : 2 * C * A * (s - a) ≤ 1) :
     ∀ t ∈ Ico a s, ∀ x ∈ K, G.riemannNorm t x ≤
@@ -248,7 +248,7 @@ theorem curvature_bound_of_initial_scalar_bound_of_initial_fixedHamiltonIveyRegi
   have hscalar := G.scalar_le_two_mul_initial_of_time_sub_le hA hqA x
     (hbound x hx) (hinit x hx) ht
     ((mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le a) (by positivity)).trans htime)
-  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric t) x ha₀
+  have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x ha₀
     (by linarith [ht.1] : a₀ ≤ a₀ + t - a) (hpinch t ht x).1 hscalar
   have hA2 : max (2 * A) 0 = 2 * A := max_eq_left (by positivity)
   have heq : (2 * A) / 2 = A := by ring
@@ -278,7 +278,7 @@ theorem exists_curvature_bound_of_scalar_bound_at_time
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x ∈ K, ∀ t ∈ Ico τ s, G.riemannNorm t x ≤ B := by
   let J : P.IncomingSlab τ s :=
     { lt := hτ.2
-      flow := G.flow.timeRestrict _
+      flow := G.flow
       equation := isSolutionOn_timeRestrict G.equation
         (fun _ ht => ⟨hτ.1.trans ht.1, ht.2⟩)
         (fun _ ht => ⟨hτ.1.trans_lt ht.1, ht.2⟩)
@@ -324,7 +324,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
         C * G.flow.scalar t x.val ^ 2)
     (hscalar : G.flow.scalar τ x.val ≤ Q)
     (hpinch : ∀ t ∈ Ico τ s,
-      InFixedHamiltonIveyRegion (G.flow.base.metric t) a₀ x.val)
+      InFixedHamiltonIveyRegion (G.flow.metric t) a₀ x.val)
     (htime : 2 * C * (s - τ) * Q ≤ 1) :
     ∀ t ∈ Icc τ s,
       Real.sqrt (normSq0S (L.extendedMetric t) x 4
@@ -332,7 +332,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
         2 * Real.sqrt 3 * (Q + max (2 * Q) (Real.exp 4 / a₀)) := by
   let J : P.IncomingSlab τ s :=
     { lt := hτ.2
-      flow := G.flow.timeRestrict _
+      flow := G.flow
       equation := isSolutionOn_timeRestrict G.equation
         (fun _ ht => ⟨hτ.1.trans ht.1, ht.2⟩)
         (fun _ ht => ⟨hτ.1.trans_lt ht.1, ht.2⟩)
@@ -352,7 +352,7 @@ theorem TerminalLimitMetric.riemannNorm_extendedMetric_le_of_scalar_bound_at_tim
       nlinarith [hb]
     have hs : G.flow.scalar t x.val ≤ 2 * Q :=
       J.scalar_le_two_mul_initial_of_time_sub_le hQ hqQ x.val hbound hscalar ht htime'
-    have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric t) x.val
+    have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric t) x.val
       ha₀ le_rfl (hpinch t ht) hs
     rw [max_eq_left (by positivity : 0 ≤ 2 * Q), show 2 * Q / 2 = Q by ring] at hr
     exact hr
@@ -565,7 +565,7 @@ theorem inv_max_scalar_sub_endpoint_le
         (H.event i).incoming hq p (hbound i le_rfl hl)
       have hscalar := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i)
         (p := p) hcross
-      change |(max q (metricScalarAt ((H.event i).incoming.flow.base.metric
+      change |(max q (metricScalarAt ((H.event i).incoming.flow.metric
         (H.time i.castSucc)) p.val))⁻¹ -
         (max q (metricScalarAt (H.event i).terminal.metric p))⁻¹| ≤ _ at hstep
       rw [H.event_initial i] at hstep
@@ -624,7 +624,7 @@ variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {s : ℝ}
 
 theorem inv_max_scalar_initial_sub_incoming_terminal_le
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -642,7 +642,7 @@ theorem inv_max_scalar_initial_sub_incoming_terminal_le
       (max q (metricScalarAt L.metric x))⁻¹| ≤ C * (s - H.time first) := by
   have hpast := A.inv_max_scalar_sub_endpoint_le last first hle x.val hq hderiv
   have htail := L.inv_max_scalar_initial_sub_terminal_le G hq x hfinal
-  change |(max q (metricScalarAt (G.flow.base.metric (H.time last)) x.val))⁻¹ - _| ≤ _ at htail
+  change |(max q (metricScalarAt (G.flow.metric (H.time last)) x.val))⁻¹ - _| ≤ _ at htail
   rw [hinit] at htail
   have htri := abs_sub_le
     ((max q (metricScalarAt (H.initialMetric first) (A.point first le_rfl hle)))⁻¹)
@@ -652,7 +652,7 @@ theorem inv_max_scalar_initial_sub_incoming_terminal_le
 
 theorem scalar_incoming_terminal_le_two_mul_initial_of_time_sub_le
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -675,7 +675,7 @@ theorem scalar_incoming_terminal_le_two_mul_initial_of_time_sub_le
 
 theorem scalar_incoming_le_two_mul_initial_of_time_sub_le
     (G : (H.stage last).IncomingSlab (H.time last) s)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : (H.stage last).Carrier) (A : BackwardPointTrace H first last hle x)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -697,7 +697,7 @@ theorem scalar_incoming_le_two_mul_initial_of_time_sub_le
     (H.time last) ⟨le_rfl, G.lt⟩ t ht
   rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (H.time last) t,
     abs_of_nonneg (sub_nonneg.mpr ht.1)] at htail
-  change |(max q (metricScalarAt (G.flow.base.metric (H.time last)) x))⁻¹ -
+  change |(max q (metricScalarAt (G.flow.metric (H.time last)) x))⁻¹ -
     (max q (G.flow.scalar t x))⁻¹| ≤ _ at htail
   rw [hinit] at htail
   have htri := abs_sub_le
@@ -709,7 +709,7 @@ theorem scalar_incoming_le_two_mul_initial_of_time_sub_le
 
 theorem mem_incoming_terminalRegularRegion_of_initial_scalar_bound
     (G : (H.stage last).IncomingSlab (H.time last) s)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : (H.stage last).Carrier) (A : BackwardPointTrace H first last hle x)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -737,7 +737,7 @@ theorem mem_incoming_terminalRegularRegion_of_initial_scalar_bound
   have hstart := A.scalar_le_two_mul_initial_of_time_sub_le last first hle x hq hqQ
     hderiv hscalar hstep
   have hstartG : G.flow.scalar (H.time last) x ≤ 2 * Q := by
-    change metricScalarAt (G.flow.base.metric (H.time last)) x ≤ 2 * Q
+    change metricScalarAt (G.flow.metric (H.time last)) x ≤ 2 * Q
     rw [hinit]
     exact hstart
   apply G.mem_terminalRegularRegion_of_initial_scalar_bound
@@ -751,7 +751,7 @@ end
 theorem inv_max_scalar_sub_incoming_terminal_le_on_time_window
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
@@ -862,7 +862,7 @@ theorem inv_max_scalar_sub_terminal_le_at_time
     (fun k hk hkl => hbound k hk (k.castSucc_lt_succ.le.trans hkl)) j hf hjnext ht
   have htail := (H.event i).terminal.inv_max_scalar_initial_sub_terminal_le
     (H.event i).incoming hq x hlast
-  change |(max q (metricScalarAt ((H.event i).incoming.flow.base.metric
+  change |(max q (metricScalarAt ((H.event i).incoming.flow.metric
     (H.time i.castSucc)) x.val))⁻¹ -
     (max q (metricScalarAt (H.event i).terminal.metric x))⁻¹| ≤ _ at htail
   rw [H.event_initial i] at htail
@@ -941,7 +941,7 @@ theorem inv_max_scalar_sub_le_at_times
   have htail := hlip.dist_le_mul (H.time k.castSucc) ⟨le_rfl, (H.event k).incoming.lt⟩ b hb
   rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (H.time k.castSucc) b,
     abs_of_nonneg (sub_nonneg.mpr hb.1)] at htail
-  change |(max q (metricScalarAt ((H.event k).incoming.flow.base.metric
+  change |(max q (metricScalarAt ((H.event k).incoming.flow.metric
     (H.time k.castSucc)) (A.point k.castSucc hfk hk)))⁻¹ - _| ≤ _ at htail
   rw [H.event_initial k] at htail
   have htri := abs_sub_le
@@ -1024,7 +1024,7 @@ theorem inv_max_scalar_terminal_sub_le_at_time
   have htail := hlip.dist_le_mul (H.time k.castSucc) ⟨le_rfl, (H.event k).incoming.lt⟩ b hb
   rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (H.time k.castSucc) b,
     abs_of_nonneg (sub_nonneg.mpr hb.1)] at htail
-  change |(max q (metricScalarAt ((H.event k).incoming.flow.base.metric
+  change |(max q (metricScalarAt ((H.event k).incoming.flow.metric
     (H.time k.castSucc)) (A.point k.castSucc hfk hk)))⁻¹ - _| ≤ _ at htail
   rw [H.event_initial k] at htail
   have hcross := A.crossing j hj (hjk.trans hk)
@@ -1243,7 +1243,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
     (y : (H.event k).incoming.terminalRegularOpen)
     (hy : y.val = A.point k.castSucc (hj.trans (Fin.castSucc_le_castSucc_iff.mpr hjk)) hk)
     (hpinch : ∀ t ∈ Ico (H.time k.castSucc) (H.time k.succ), τ ≤ t →
-      InFixedHamiltonIveyRegion ((H.event k).incoming.flow.base.metric t) a₀ y.val)
+      InFixedHamiltonIveyRegion ((H.event k).incoming.flow.metric t) a₀ y.val)
     (htime : 2 * C * (H.time k.succ - τ) * Q ≤ 1) :
     ∀ t ∈ Icc (H.time k.castSucc) (H.time k.succ), τ ≤ t →
       Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
@@ -1260,7 +1260,7 @@ theorem extended_riemannNorm_le_of_earlier_scalar_bound_at_time
         (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le _) (by positivity)) hQ.le).trans htime)
     rw [← hy] at hs
     have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion
-      ((H.event k).incoming.flow.base.metric t) y.val ha₀ le_rfl (hpinch t ht hτt) hs
+      ((H.event k).incoming.flow.metric t) y.val ha₀ le_rfl (hpinch t ht hτt) hs
     rw [max_eq_left (by positivity : 0 ≤ 2 * Q), show 2 * Q / 2 = Q by ring] at hr
     exact hr
   intro t ht hτt
@@ -1291,7 +1291,7 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
     (y : (H.event j).incoming.terminalRegularOpen)
     (hy : y.val = A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))
     (hpinch : ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ),
-      InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) a₀ y.val)
+      InFixedHamiltonIveyRegion ((H.event j).incoming.flow.metric t) a₀ y.val)
     (htime : 2 * C * (H.time j.succ - H.time first) * Q ≤ 1) :
     ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
       Real.sqrt (DifferentialGeometry.Tensor0SBundle.normSq0S
@@ -1307,7 +1307,7 @@ theorem extended_riemannNorm_le_of_initial_scalar_bound
         (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le _) (by positivity)) hQ.le).trans htime)
     rw [← hy] at hs
     have hr := sqrt_normSq0S_le_of_fixedHamiltonIveyRegion
-      ((H.event j).incoming.flow.base.metric t) y.val ha₀ le_rfl (hpinch t ht) hs
+      ((H.event j).incoming.flow.metric t) y.val ha₀ le_rfl (hpinch t ht) hs
     rw [max_eq_left (by positivity : 0 ≤ 2 * Q), show 2 * Q / 2 = Q by ring] at hr
     exact hr
   intro t ht
@@ -1326,7 +1326,7 @@ section
 
 variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {s : ℝ}
 variable (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-  (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+  (hinit : G.flow.metric (H.time last) = H.initialMetric last)
   (x : G.terminalRegularOpen) (A : BackwardPointTrace H first last hle x.val)
   {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
   (hderiv : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
@@ -1369,7 +1369,7 @@ end
 theorem scalar_incoming_le_two_mul_of_scalar_bound_at_time
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {s : ℝ}
     (G : (H.stage last).IncomingSlab (H.time last) s)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : (H.stage last).Carrier) (A : BackwardPointTrace H first last hle x)
     (j₀ : Fin H.eventCount) (hfirst : first ≤ j₀.castSucc) (hj₀ : j₀.succ ≤ last)
     {q Q τ : ℝ} {C : ℝ≥0} (hQ : 0 < Q) (hqQ : q ≤ Q)
@@ -1395,7 +1395,7 @@ theorem scalar_incoming_le_two_mul_of_scalar_bound_at_time
     (H.time last) ⟨le_rfl,G.lt⟩ t ht
   rw [Real.dist_eq,Real.dist_eq,abs_sub_comm (H.time last) t,
     abs_of_nonneg (sub_nonneg.mpr ht.1)] at htail
-  change |(max Q (metricScalarAt (G.flow.base.metric (H.time last)) x))⁻¹-
+  change |(max Q (metricScalarAt (G.flow.metric (H.time last)) x))⁻¹-
     (max Q (G.flow.scalar t x))⁻¹| ≤ _ at htail
   rw [hinit] at htail
   have htri := abs_sub_le

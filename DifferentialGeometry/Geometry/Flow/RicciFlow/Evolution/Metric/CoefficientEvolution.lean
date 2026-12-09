@@ -25,13 +25,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem ancient_metric_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt (fun s => (S.base.metric s).inner x v w)
+    HasDerivWithinAt (fun s => (S.metric s).inner x v w)
       (-2 * S.ricciAt t x (vec2 v w)) (Iic b) t := by
   have hint (s : ℝ) (hs : s < b) :
-      HasDerivAt (fun r => (S.base.metric r).inner x v w)
+      HasDerivAt (fun r => (S.metric r).inner x v w)
         (-2 * S.ricciAt s x (vec2 v w)) s :=
     metricDerivAt S hS ⟨s, by rwa [hregular]⟩ x v w
   rcases ht.lt_or_eq with htb | htb

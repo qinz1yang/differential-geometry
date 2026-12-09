@@ -55,7 +55,7 @@ theorem CanonicalMetricCompactness.metric_uniformly_equivalent_on_closed_interva
     letI : T2Space (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).t2
     letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
     letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
-    (X.term (mc.subseq k)).S.family.metric 0
+    (X.term (mc.subseq k)).S.metric 0
   obtain ⟨Crel, hCrel, hrelZero⟩ := canon.metric_uniformly_equivalent
   obtain ⟨B, hB, hEqTarget⟩ := hcurv.metric_equiv_on_closed_interval X hab hcarrier hregular hzero
   have hrel : ∀ k : ℕ,
@@ -72,7 +72,7 @@ theorem CanonicalMetricCompactness.metric_uniformly_equivalent_on_closed_interva
       letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (Φ.target k) a b (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) (fun _ => B) := by
+        (fun _ t => (X.term (mc.subseq k)).S.metric t) (fun _ => B) := by
     intro k
     let : TopologicalSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).topology
     let : ChartedSpace H (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).charted

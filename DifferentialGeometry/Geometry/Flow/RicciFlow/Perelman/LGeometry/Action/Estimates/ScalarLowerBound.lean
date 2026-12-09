@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {D : RealTimeInterval}
 
 theorem lRegularizedAction_ge_of_scalar_lower_bound
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T a b B : ℝ) (hab : a ≤ b)
     (gamma : ℝ → M)
     (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (gamma s))
@@ -38,15 +38,15 @@ theorem lRegularizedAction_ge_of_scalar_lower_bound
       mul_le_mul_of_nonneg_left (hscalar s hs)
         (mul_nonneg (by norm_num) hs2)
     have hkin : 0 ≤ (1 / 2 : ℝ) *
-        (S.base.metric (T - s ^ 2)).inner (gamma s)
+        (S.metric (T - s ^ 2)).inner (gamma s)
           (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s) := by
       by_cases hv : lVelocity (I := I) gamma s = 0
       · rw [hv]
         simp
       · exact mul_nonneg (by norm_num)
-          ((S.base.metric (T - s ^ 2)).pos (gamma s) _ hv).le
+          ((S.metric (T - s ^ 2)).pos (gamma s) _ hv).le
     change -2 * B * s ^ 2 ≤
-      (1 / 2 : ℝ) * (S.base.metric (T - s ^ 2)).inner (gamma s)
+      (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (gamma s)
           (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s) +
         2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)
     nlinarith only [hkin, hpot]
@@ -59,7 +59,7 @@ theorem lRegularizedAction_ge_of_scalar_lower_bound
   exact hmono
 
 theorem lLength_ge_of_scalar_lower_bound
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T a b K : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (gamma : ℝ → M)
     (hR : ∀ s ∈ Icc a b, -K ≤ S.scalar (T - s) (gamma s))

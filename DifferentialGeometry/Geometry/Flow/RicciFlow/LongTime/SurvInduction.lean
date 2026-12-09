@@ -26,17 +26,17 @@ theorem surv_induction {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
     (hslab : ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
       (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ}, 0 ≤ Kb → 0 ≤ ℓ →
       Real.exp (9 * Kb * (s - a)) * ℓ < R →
-      (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.base.metric t) u R,
-        Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x)) ≤ Kb) →
-      riemannianEDistOf (G.flow.base.metric a) u w < ENNReal.ofReal ℓ →
+      (∀ t ∈ Ico a s, ∀ x ∈ riemannianBallOf (G.flow.metric t) u R,
+        Real.sqrt (normSq0S (G.flow.metric t) x 4 (G.flow.rm04 t x)) ≤ Kb) →
+      riemannianEDistOf (G.flow.metric a) u w < ENNReal.ofReal ℓ →
       ∃ u' w' : G.terminalRegularOpen, u'.val = u ∧ w'.val = w ∧
         riemannianEDistOf L.metric u' w' ≤ ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ))
     (htube : ∀ (i : Fin H.eventCount) (hi : j0 ≤ i.castSucc),
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ),
-      ∀ x ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t)
+      ∀ x ∈ riemannianBallOf ((H.event i).incoming.flow.metric t)
         (B.point i.castSucc hi (i.castSucc_lt_succ.le.trans (Fin.le_last _))) Abar,
-        Real.sqrt (normSq0S ((H.event i).incoming.flow.base.metric t) x 4
-          ((H.event i).incoming.flow.base.rm04 t x)) ≤ Kb)
+        Real.sqrt (normSq0S ((H.event i).incoming.flow.metric t) x 4
+          ((H.event i).incoming.flow.rm04 t x)) ≤ Kb)
     (hlast : ∀ a : ℝ, 0 < a → a * Real.exp (9 * Kb * (T - H.time (Fin.last H.eventCount))) < Abar →
       ∀ y : (H.stage (Fin.last H.eventCount)).Carrier,
         riemannianEDistOf (H.initialMetric (Fin.last H.eventCount)) q y < ENNReal.ofReal a → Tgt y)
@@ -78,12 +78,12 @@ theorem surv_induction {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
     have hEsplit : Real.exp (9 * Kb * (T - H.time i.castSucc)) =
         c₁ * Real.exp (9 * Kb * (T - H.time i.succ)) := by
       rw [hc₁, ← Real.exp_add]; congr 1; rw [hΔ]; ring
-    have hy' : riemannianEDistOf ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+    have hy' : riemannianEDistOf ((H.event i).incoming.flow.metric (H.time i.castSucc))
         (B.point i.castSucc hm (i.castSucc_lt_succ.le.trans (Fin.le_last _))) y <
         ENNReal.ofReal a := by rw [H.event_initial i]; exact hy
-    have hne : riemannianEDistOf ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+    have hne : riemannianEDistOf ((H.event i).incoming.flow.metric (H.time i.castSucc))
         (B.point i.castSucc hm (i.castSucc_lt_succ.le.trans (Fin.le_last _))) y ≠ ⊤ := hy'.ne_top
-    set d : ℝ := (riemannianEDistOf ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+    set d : ℝ := (riemannianEDistOf ((H.event i).incoming.flow.metric (H.time i.castSucc))
         (B.point i.castSucc hm (i.castSucc_lt_succ.le.trans (Fin.le_last _))) y).toReal with hd
     have hdlt : d < a := by
       rw [hd]; exact (ENNReal.toReal_lt_of_lt_ofReal hy')
@@ -91,7 +91,7 @@ theorem surv_induction {H : ObservedHistory.{u}} {j0 : Fin (H.eventCount + 1)}
     set ℓ : ℝ := (d + a) / 2 with hℓ
     have hℓ0 : 0 ≤ ℓ := by rw [hℓ]; linarith
     have hℓa : ℓ < a := by rw [hℓ]; linarith
-    have hdℓ : riemannianEDistOf ((H.event i).incoming.flow.base.metric (H.time i.castSucc))
+    have hdℓ : riemannianEDistOf ((H.event i).incoming.flow.metric (H.time i.castSucc))
         (B.point i.castSucc hm (i.castSucc_lt_succ.le.trans (Fin.le_last _))) y <
         ENNReal.ofReal ℓ := by
       rw [← ENNReal.ofReal_toReal hne]

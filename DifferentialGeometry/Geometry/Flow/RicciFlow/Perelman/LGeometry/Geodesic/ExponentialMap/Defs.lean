@@ -36,7 +36,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def IsLRegularizedGeodesicOn
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (alpha : Real → M) (J : Set Real) : Prop :=
   ∀ s ∈ J,
       T - s ^ 2 ∈ D.regular ∧
@@ -44,71 +44,71 @@ def IsLRegularizedGeodesicOn
         DifferentiableAt Real
           (chartRepAt (I := I) alpha
             (fun r : Real => lVelocity (I := I) alpha r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
             (fun r : Real => lVelocity (I := I) alpha r) s =
           lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s)
 
 def IsLRegularizedCurveOn
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (alpha : Real → M) (J : Set Real) (x : M) (Z : TangentSpace I x) : Prop :=
   alpha 0 = x ∧
     lVelocity (I := I) alpha 0 = 2 • Z ∧
-    IsLRegularizedGeodesicOn S T alpha J
+    IsLRegularizedGeodesicOn S D T alpha J
 
 def HasLRegularizedCurveAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (x : M) (Z : TangentSpace I x) (s : Real) : Prop :=
   ∃ alpha : Real → M, ∃ J : Set Real,
     IsOpen J ∧ IsPreconnected J ∧ (0 : Real) ∈ J ∧ s ∈ J ∧
-      IsLRegularizedCurveOn S T alpha J x Z
+      IsLRegularizedCurveOn S D T alpha J x Z
 
 def lRegularizedDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (x : M) (Z : TangentSpace I x) : Set Real :=
-  {s | HasLRegularizedCurveAt S T x Z s}
+  {s | HasLRegularizedCurveAt S D T x Z s}
 
 noncomputable def lRegularizedChosen
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {s : Real}
-    (h : HasLRegularizedCurveAt S T x Z s) : Real → M :=
+    (h : HasLRegularizedCurveAt S D T x Z s) : Real → M :=
   Classical.choose h
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedChosen_spec
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {s : Real}
-    (h : HasLRegularizedCurveAt S T x Z s) :
+    (h : HasLRegularizedCurveAt S D T x Z s) :
     ∃ J : Set Real, IsOpen J ∧ IsPreconnected J ∧
       (0 : Real) ∈ J ∧ s ∈ J ∧
-      IsLRegularizedCurveOn S T (lRegularizedChosen S T x Z h) J x Z :=
+      IsLRegularizedCurveOn S D T (lRegularizedChosen S T x Z h) J x Z :=
   Classical.choose_spec h
 
 noncomputable def lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (x : M) (Z : TangentSpace I x) (s : Real) : M :=
-  letI : Decidable (HasLRegularizedCurveAt S T x Z s) := Classical.dec _
-  if h : HasLRegularizedCurveAt S T x Z s then lRegularizedChosen S T x Z h s else x
+  letI : Decidable (HasLRegularizedCurveAt S D T x Z s) := Classical.dec _
+  if h : HasLRegularizedCurveAt S D T x Z s then lRegularizedChosen S T x Z h s else x
 
 def lRegularizedJointDom
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M) :
     Set (E × Real) :=
-  {p | p.2 ∈ lRegularizedDomain S T x p.1}
+  {p | p.2 ∈ lRegularizedDomain S D T x p.1}
 
 def lExpDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (x : M) (Z : TangentSpace I x) : Set Real :=
-  {tau | 0 ≤ tau ∧ Real.sqrt tau ∈ lRegularizedDomain S T x Z}
+  {tau | 0 ≤ tau ∧ Real.sqrt tau ∈ lRegularizedDomain S D T x Z}
 
 noncomputable def lExp
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real)
     (x : M) (Z : TangentSpace I x) (tau : Real) : M :=
-  lRegularizedCurve S T x Z (Real.sqrt tau)
+  lRegularizedCurve S D T x Z (Real.sqrt tau)
 
 def lExpPosDom
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M) :
     Set (E × Real) :=
-  {p | 0 < p.2 ∧ (p.1, Real.sqrt p.2) ∈ lRegularizedJointDom S T x}
+  {p | 0 < p.2 ∧ (p.1, Real.sqrt p.2) ∈ lRegularizedJointDom S D T x}
 
 end normedSpaceCompatibility
 

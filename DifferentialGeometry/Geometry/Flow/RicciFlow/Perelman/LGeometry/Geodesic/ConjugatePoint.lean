@@ -75,25 +75,25 @@ private theorem lConjugate_hasFDerivAt_chart
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 def IsLConjugate
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) : Prop :=
-  (Z, tau) ∈ lExpPosDom S T x ∧
+  (Z, tau) ∈ lExpPosDom S D T x ∧
     ¬ Function.Injective fun V : E =>
-      mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) Z V
+      mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) Z V
 
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLConjugate_iff
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) :
-    IsLConjugate S T x Z tau ↔
-      (Z, tau) ∈ lExpPosDom S T x ∧
+    IsLConjugate S D T x Z tau ↔
+      (Z, tau) ∈ lExpPosDom S D T x ∧
         ∃ V : E, V ≠ 0 ∧
           mfderiv 𝓘(Real, E) I
-            (fun W : E => lExp S T x W tau) Z V = 0 := by
+            (fun W : E => lExp S D T x W tau) Z V = 0 := by
   unfold IsLConjugate
   let f : E →L[Real] E := mfderiv 𝓘(Real, E) I
-    (fun W : E => lExp S T x W tau) Z
+    (fun W : E => lExp S D T x W tau) Z
   refine and_congr_right fun _ => ?_
   have hker : Function.Injective (fun V : E => f V) ↔
       ∀ V : E, f V = 0 → V = 0 := by
@@ -120,16 +120,16 @@ theorem isLConjugate_iff
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem isLConjugate_iff_jacobian
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real) :
-    IsLConjugate S T x Z tau ↔
-      (Z, tau) ∈ lExpPosDom S T x ∧
+    IsLConjugate S D T x Z tau ↔
+      (Z, tau) ∈ lExpPosDom S D T x ∧
         ∃ V : E, V ≠ 0 ∧
-          lRegularizedJacobiField S T x Z V (Real.sqrt tau) = 0 := by
+          lRegularizedJacobiField S D T x Z V (Real.sqrt tau) = 0 := by
   rw [isLConjugate_iff]
   refine and_congr_right fun _ => ?_
   refine exists_congr fun V => and_congr_right fun _ => ?_
-  have heq := lExpJacobi_eq (I := I) S T x Z V tau
+  have heq := lExpJacobi_eq (I := I) (D := D) S T x Z V tau
   constructor
   · intro h
     exact heq.symm.trans h
@@ -139,28 +139,28 @@ theorem isLConjugate_iff_jacobian
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpDeriv_inj
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     Function.Injective fun V : E =>
-      mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) Z V := by
+      mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) Z V := by
   by_contra hinj
   exact hconj ⟨hdom, hinj⟩
 
 omit [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lExpDeriv_surj
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     Function.Surjective fun V : E =>
-      mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) Z V := by
+      mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) Z V := by
   let Q := tangentSpaceModelContinuousLinearEquiv
-    (I := I) (lExp S T x Z tau)
+    (I := I) (lExp S D T x Z tau)
   let L : E →L[Real] E := Q.toContinuousLinearMap.comp
-    (mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) Z)
+    (mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) Z)
   have hinj : Function.Injective L := by
     intro V W hVW
     apply lExpDeriv_inj S T x Z tau hdom hconj
@@ -174,15 +174,15 @@ theorem lExpDeriv_surj
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_localDiffeo
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     IsLocalDiffeomorphAt 𝓘(Real, E) I ∞
-      (fun W : E => lExp S T x W tau) Z := by
-  let f : E → M := fun W => lExp S T x W tau
+      (fun W : E => lExp S D T x W tau) Z := by
+  let f : E → M := fun W => lExp S D T x W tau
   let z : E := Z
-  let U : Set E := (fun W : E => (W, tau)) ⁻¹' lExpPosDom S T x
+  let U : Set E := (fun W : E => (W, tau)) ⁻¹' lExpPosDom S D T x
   have hpair : ContMDiff 𝓘(Real, E)
       (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       (fun W : E => (W, tau)) :=
@@ -190,7 +190,7 @@ theorem lExp_localDiffeo
   have hUopen : IsOpen U :=
     (lExpPosDom_open S hS T x).preimage hpair.continuous
   have hZU : z ∈ U := by
-    change (Z, tau) ∈ lExpPosDom S T x
+    change (Z, tau) ∈ lExpPosDom S D T x
     exact hdom
   have hfU : ContMDiffOn 𝓘(Real, E) I ∞ f U := by
     apply (lExp_smoothOn S hS T x).comp hpair.contMDiffOn

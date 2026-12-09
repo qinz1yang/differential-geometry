@@ -32,15 +32,15 @@ theorem exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two [ConnectedSp
     linarith
   obtain ⟨τ, ⟨F⟩⟩ := flow_to_seed (I := I) g
   have hτ : 0 < τ := F.time_pos
-  have hstart : F.S.base.metric 0 = g := by
-    simpa only [SolutionOn.family_metric] using F.start
-  refine ⟨F.S.base.metric (τ / 2), fun y => ?_⟩
+  have hstart : F.S.metric 0 = g := by
+    simpa only [SolutionFamily.family_metric] using F.start
+  refine ⟨F.S.metric (τ / 2), fun y => ?_⟩
   have hinit : ∀ x : M, 0 ≤ F.S.scalar 0 x := fun x => by
-    change 0 ≤ metricScalarAt (I := I) (F.S.base.metric 0) x
+    change 0 ≤ metricScalarAt (I := I) (F.S.metric 0) x
     rw [hstart]
     exact hR x
   have hpos0 : 0 < F.S.scalar 0 x₀ := by
-    change 0 < metricScalarAt (I := I) (F.S.base.metric 0) x₀
+    change 0 < metricScalarAt (I := I) (F.S.metric 0) x₀
     rw [hstart]
     exact hx₀
   exact scalar_curvature_positive_of_nonnegative_initial F.S F.isSmoothSolutionOn

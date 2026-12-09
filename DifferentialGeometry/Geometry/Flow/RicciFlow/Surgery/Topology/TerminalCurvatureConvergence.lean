@@ -20,7 +20,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 theorem TerminalLimitMetric.tendsto_inner (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) (v w : TangentSpace ThreeModel x) :
-    Tendsto (fun t => ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner x v w)
+    Tendsto (fun t => ((G.flow.metric t).restrictOpen G.terminalRegularOpen).inner x v w)
       (𝓝[<] s) (𝓝 (L.metric.inner x v w)) := by
   let A := Real.sqrt (L.metric.inner x v v) * Real.sqrt (L.metric.inner x w w)
   have hA : 0 ≤ A := by dsimp [A]; positivity
@@ -30,7 +30,7 @@ theorem TerminalLimitMetric.tendsto_inner (L : G.TerminalLimitMetric)
     (div_pos hε (by linarith))
   filter_upwards [Ioo_mem_nhdsLT hd.2] with t ht
   have hdiff := metricDifference_abs_le
-    ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x v w
+    ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x v w
   have hb := (hbound t ht x (mem_singleton x)).le
   have hmul := mul_le_mul_of_nonneg_right hb hA
   have hh : ε / (A + 1) * A < ε := by
@@ -54,7 +54,7 @@ private theorem terminalCurvature_delta_bounds {A ε : ℝ} (hA : 0 ≤ A) (hε 
 theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) (v w u z : TangentSpace ThreeModel x) :
     Tendsto (fun t => metricRm04StandardAt
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x v w u z)
+      ((G.flow.metric t).restrictOpen G.terminalRegularOpen) x v w u z)
       (𝓝[<] s) (𝓝 (metricRm04StandardAt L.metric x v w u z)) := by
   have : CovariantDerivative.ContMDiffCovariantDerivative
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := ThreeModel) (L.metric)) ∞ := by
@@ -79,7 +79,7 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
   obtain ⟨d2, hd2, hb2⟩ := L.converges {x} isCompact_singleton 2 δ hδ
   filter_upwards [Ioo_mem_nhdsLT (max_lt hd0.2 (max_lt hd1.2 hd2.2))] with t ht
   have hjet : ∀ k ≤ 2, metricDerivNorm k
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x ≤ δ := by
+      ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x ≤ δ := by
     intro k hk
     cases k with
     | zero =>
@@ -97,7 +97,7 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
     simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat]
     linarith only [hδ6]
   have hb := metricRm04_difference_le_of_metricDerivNorm_le L.metric
-    ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x hδ.le
+    ((G.flow.metric t).restrictOpen G.terminalRegularOpen) x hδ.le
     (by linarith only [hδ6]) hn hjet v w u z
   rw [Real.dist_eq]
   exact hb.trans_lt hδA
@@ -113,15 +113,15 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 theorem TerminalLimitMetric.tendsto_leastCurvatureOperatorEigenvalueAt
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen) :
-    Tendsto (fun t => leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.1
-      (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.1)) (𝓝[<] s)
+    Tendsto (fun t => leastCurvatureOperatorEigenvalueAt (G.flow.metric t) x.1
+      (metricAlgebraicCurvatureTensorAt (G.flow.metric t) x.1)) (𝓝[<] s)
       (𝓝 (leastCurvatureOperatorEigenvalueAt L.metric x (metricAlgebraicCurvatureTensorAt L.metric x))) := by
   let : SecondCountableTopology P.Carrier :=
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
   let : LocallyCompactSpace G.terminalRegularOpen :=
     ChartedSpace.locallyCompactSpace ThreeSpace G.terminalRegularOpen
   let : SigmaCompactSpace G.terminalRegularOpen := inferInstance
-  let g (t : ℝ) := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  let g (t : ℝ) := (G.flow.metric t).restrictOpen G.terminalRegularOpen
   have hg : ∀ v w : TangentSpace ThreeModel x,
       Tendsto (fun t => (g t).inner x v w) (𝓝[<] s) (𝓝 (L.metric.inner x v w)) :=
     L.tendsto_inner x

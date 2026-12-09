@@ -38,8 +38,8 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_cost_any {Idx : Type*} [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    StarSum2Cost (I := I) Idx S t 0 (e0Field (I := I) S t)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) :
+    StarSum2Cost (I := I) Idx S D t 0 (e0Field (I := I) S t)
       (12 * (Fintype.card Idx : Real) ^ 2) := by
   unfold e0Field
   convert StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add
@@ -61,10 +61,10 @@ def rmBaseReact {Idx : Type*} [Fintype Idx]
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (m : Fin 4 -> Idx) :
     e0Field (I := I) S t x (fun p => basis (m p)) =

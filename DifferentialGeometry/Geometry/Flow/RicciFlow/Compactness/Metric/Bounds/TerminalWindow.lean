@@ -37,9 +37,9 @@ theorem StaticTerminalLimit.eventually_metric_uniformly_equivalent_on_compact
       K ⊆ (L.maps.partialDiffeomorph i).source ∧
       ∀ t ∈ Set.Icc (-width) 0, ∀ x ∈ K, ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
         B⁻¹ * L.space.metric.inner x v v ≤
-          ((X.term (L.subseq i)).S.base.metric t).inner (L.maps.map i x)
+          ((X.term (L.subseq i)).S.metric t).inner (L.maps.map i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) ∧
-        ((X.term (L.subseq i)).S.base.metric t).inner (L.maps.map i x)
+        ((X.term (L.subseq i)).S.metric t).inner (L.maps.map i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) ≤
           B * L.space.metric.inner x v v := by
   obtain ⟨C, hC⟩ := L.slab_bounds K hK width hw hwd
@@ -88,12 +88,12 @@ theorem StaticTerminalLimit.eventually_metric_uniformly_equivalent_on_compact
       _ = Bt⁻¹ * ((1 - (1 / 2 : ℝ)) * L.space.metric.inner x v v) := by
         rw [mul_inv_rev]
         ring
-      _ ≤ Bt⁻¹ * (((X.term (L.subseq i)).S.base.metric 0).inner (L.maps.map i x)
+      _ ≤ Bt⁻¹ * (((X.term (L.subseq i)).S.metric 0).inner (L.maps.map i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v)) :=
         mul_le_mul_of_nonneg_left hstart.1 (inv_nonneg.mpr hBt0)
       _ ≤ _ := htime.1
   · calc
-      _ ≤ Bt * (((X.term (L.subseq i)).S.base.metric 0).inner (L.maps.map i x)
+      _ ≤ Bt * (((X.term (L.subseq i)).S.metric 0).inner (L.maps.map i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) x v)) := htime.2
       _ ≤ Bt * ((1 + (1 / 2 : ℝ)) * L.space.metric.inner x v v) :=
         mul_le_mul_of_nonneg_left hstart.2 hBt0
@@ -132,7 +132,7 @@ theorem StaticTerminalLimit.eventually_metric_lower_bound_on_compact
     {K : Set L.space.M} (hK : IsCompact K)
     (hG : ∀ᶠ i in atTop, ∀ t ∈ Icc (-width) 0, ∀ x ∈ K,
       ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-        (G i t).inner x v v = ((X.term (L.subseq i)).S.base.metric t).inner
+        (G i t).inner x v v = ((X.term (L.subseq i)).S.metric t).inner
           (L.maps.partialDiffeomorph i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)) :
@@ -154,7 +154,7 @@ theorem StaticTerminalLimit.eventually_metric_lower_bound_of_local_pullbacks
       ∃ U : Set L.space.M, IsOpen U ∧ K ⊆ U ∧
         U ⊆ (L.maps.partialDiffeomorph i).source ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-          (G i t).inner x v w = ((X.term (L.subseq i)).S.base.metric t).inner
+          (G i t).inner x v w = ((X.term (L.subseq i)).S.metric t).inner
             (L.maps.partialDiffeomorph i x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph i) x w)) :

@@ -41,10 +41,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -54,15 +54,15 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (hround : ∃ whole R, K.alternative = CanonicalAlternative.round whole R)
     (ha : 0 < alpha) (hahalf : alpha ≤ 1 / 2)
     (heps : eps < alpha)
     (hsmall : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈alpha⁻¹⌉₊) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) alpha (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) alpha (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -138,7 +138,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     with i hcomparison hball hscal hrm hderiv
   obtain ⟨hsrc, ⟨cmp⟩⟩ := hcomparison
   have hsrc' : K.domain.carrier ⊆ (Psi i).source := hsrc
-  have cmp₀ : Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric
+  have cmp₀ : Geometry.Metric.Comparison.MetricComparisonOn L.S.metric
       (rescaledMetric (S (phi i)) (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i)))
         (W (phi i)).scalar_pos) (Psi i) K.domain.carrier (Icc (-1) 0) order eta := cmp
   obtain ⟨r, hrlo, hrhi, hrin, hrout⟩ := hball
@@ -153,15 +153,15 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
       (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
-  have hm : scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.base.metric 0) =
-      L.S.base.metric 0 := by
+  have hm : scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.metric 0) =
+      L.S.metric 0 := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, hscalar, one_mul]
   have cmp' : Geometry.Metric.Comparison.MetricComparisonOn
-      (fun _ => scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.base.metric 0))
+      (fun _ => scaleMetric (L.S.scalar 0 L.basepoint) R.Q_pos (L.S.metric 0))
       (fun _ => scaleMetric ((S (phi i)).scalar (t (phi i)) (x (phi i)))
-        (W (phi i)).scalar_pos ((S (phi i)).base.metric (t (phi i))))
+        (W (phi i)).scalar_pos ((S (phi i)).metric (t (phi i))))
       (Psi i) K.domain.carrier {0} order eta := by
     simpa only [hm, rescaledMetric, parabolicTime_zero] using
       cmp₀.freezeTime (by norm_num : (0 : ℝ) ∈ Icc (-1) 0) heta.le ({0} : Set ℝ)
@@ -172,7 +172,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  let K' : CanonicalWitness (S (phi i)) alpha (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) alpha (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := ha
@@ -231,10 +231,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -244,14 +244,14 @@ theorem CanonicalWitness.eventually_image_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < min (Geometry.Neck.neckModelTolerance (Geometry.Neck.neckModelTolerance alpha / 4))
       (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),

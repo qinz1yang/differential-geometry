@@ -36,7 +36,7 @@ theorem curvatureBoundedWithin_of_terminalParabolicScalarBallBoundAtSameTime
   refine hb i 0 ⟨hstart, le_rfl⟩ y ?_
   have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
   refine (ENNReal.le_ofReal_iff_toReal_le
-    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0)
+    (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric 0)
       (X.term i).basepoint y) hρ).mpr ?_
   simpa only [Geometry.Metric.metricDistance] using hy.le
 
@@ -92,7 +92,7 @@ theorem distanceCurvatureEscape_of_finiteControlledRadius {eps kappa sigma : ℝ
   refine ⟨h.radius, h.radius_pos.le, fun r hr hlt => h.inner_bound r hr hlt, ?_⟩
   intro r hr C
   have hclose : ∀ᶠ i in Filter.atTop,
-      Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) < r :=
+      Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) < r :=
     h.distance_limit.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ i in Filter.atTop, C < (X.term i).S.scalar 0 (h.points i) :=
     h.curvature_limit.eventually_gt_atTop C

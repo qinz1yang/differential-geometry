@@ -22,23 +22,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-namespace SolutionOn
-
+namespace SolutionFamily
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionCurvatureCoordAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (x₀ : M) (s : Real) :
     DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
-      (S.family.connection s) x₀ := by
+      (S.connection s) x₀ := by
   have htop :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (I := I) (E := E) (M := M) (S.family.connection s) ∞ := by
-    simpa [SolutionFamily.connection, SolutionOn.family_connection, DifferentialGeometry.Geometry.Curvature.metricCov] using
-      DifferentialGeometry.Geometry.Curvature.metricCov_smooth (I := I) (M := M) (S.base.metric s)
+        (I := I) (E := E) (M := M) (S.connection s) ∞ := by
+    simpa [SolutionFamily.connection, SolutionFamily.family_connection, DifferentialGeometry.Geometry.Curvature.metricCov] using
+      DifferentialGeometry.Geometry.Curvature.metricCov_smooth (I := I) (M := M) (S.metric s)
   exact DifferentialGeometry.Geometry.Curvature.connection_curvature_coord_of_christoffel
-    (I := I) (S.family.connection s) htop x₀
+    (I := I) (S.connection s) htop x₀
 
-end SolutionOn
-
+end SolutionFamily
 end DifferentialGeometry.RicciFlow

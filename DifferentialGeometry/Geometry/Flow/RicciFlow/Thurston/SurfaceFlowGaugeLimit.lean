@@ -131,20 +131,20 @@ private local instance a5LimBorel : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem normalizedFlowMetric_eq
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionFamily (I := I) (M := M))
     {t : ℝ} (ht : t < flowExtinctionTime S) :
     normalizedFlowMetric S t = scaleMetric (1 / (2 * (flowExtinctionTime S - t)))
-      ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.family.metric t) := by
+      ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.metric t) := by
   unfold normalizedFlowMetric
   simp only [ht, ↓reduceDIte]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_potential_poisson
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionFamily (I := I) (M := M))
     (f : C^∞⟮I, M; ℝ⟯) (ψ : M ≃ₘ⟮I, I⟯ M) {t : ℝ} (ht : t < flowExtinctionTime S)
-    (hfeq : (∫ x, f x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-      ∀ x, ΔG (S.family.metric t) f x = S.scalar t x - 1 / (flowExtinctionTime S - t)) :
+    (hfeq : (∫ x, f x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+      ∀ x, ΔG (S.metric t) f x = S.scalar t x - 1 / (flowExtinctionTime S - t)) :
     (∫ x, f.comp ψ.toContMDiffMap x ∂riemannianVolumeMeasure I M
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)) = 0 ∧
       ∀ x, ΔG (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
@@ -171,13 +171,13 @@ theorem gauge_potential_poisson
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_tracelessHess_normSq_le
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionFamily (I := I) (M := M))
     (f : C^∞⟮I, M; ℝ⟯)
     (Mf : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    {t : ℝ} (hM : ∀ x, Mf x = tracelessHessAt (S.family.metric t) f x)
+    {t : ℝ} (hM : ∀ x, Mf x = tracelessHessAt (S.metric t) f x)
     (ψ : M ≃ₘ⟮I, I⟯ M) (ht : t < flowExtinctionTime S) {C γ : ℝ}
     (hdec : ∀ x, (flowExtinctionTime S - t) ^ (2 + 0) *
-        normSq0S (S.family.metric t) x (2 + 0) (iterCov (S.family.metric t) 2 Mf 0 x) ≤
+        normSq0S (S.metric t) x (2 + 0) (iterCov (S.metric t) 2 Mf 0 x) ≤
         C * (flowExtinctionTime S - t) ^ γ) (x : M) :
     normSq0S (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ) x 2
         (tracelessHessAt (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
@@ -192,7 +192,7 @@ theorem gauge_tracelessHess_normSq_le
     rw [Metric.Convergence.pullbackTensor02FieldCross_apply, hM, normalizedFlowMetric_eq S ht,
       tracelessHessAt_pullback_scale]
   rw [hten]
-  have hnorm := tensor02CovDerivNormWith_pullback_scale (S.family.metric t)
+  have hnorm := tensor02CovDerivNormWith_pullback_scale (S.metric t)
     (1 / (2 * τ)) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) ψ Mf 0 x
   rw [← normalizedFlowMetric_eq S ht] at hnorm
   have hdef : tensor02CovDerivNormWith 0 (Metric.Convergence.pullbackTensor02FieldCross ψ Mf)
@@ -203,8 +203,8 @@ theorem gauge_tracelessHess_normSq_le
   rw [hdef] at hnorm
   have hN0 := normSq0S_nonneg (I := I) (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
     x 2 (Metric.Convergence.pullbackTensor02FieldCross ψ Mf x)
-  set Nsq := normSq0S (S.family.metric t) (ψ x) (2 + 0)
-    (iterCov (S.family.metric t) 2 Mf 0 (ψ x)) with hNsq
+  set Nsq := normSq0S (S.metric t) (ψ x) (2 + 0)
+    (iterCov (S.metric t) 2 Mf 0 (ψ x)) with hNsq
   have hNsq0 : 0 ≤ Nsq := normSq0S_nonneg (I := I) _ _ _ _
   have hsq : (Real.sqrt (1 / (2 * τ)))⁻¹ = Real.sqrt (2 * τ) := by
     rw [← Real.sqrt_inv, one_div, inv_inv]
@@ -241,37 +241,37 @@ private theorem tendsto_iSup_metricDerivNorm_of_le [Nonempty M] (k : ℕ → Smo
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim hlo0 hsup
 
 theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (hTeq : T = flowExtinctionTime S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
-    (hfeq : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-      ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+    (hfeq : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+      ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) {C₀ γ₀ : ℝ} (hγ₀ : 0 < γ₀)
     (hdec0 : ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + 0) *
-          normSq0S (S.family.metric t) x (2 + 0) (iterCov (S.family.metric t) 2 (Mf t) 0 x) ≤
+          normSq0S (S.metric t) x (2 + 0) (iterCov (S.metric t) 2 (Mf t) 0 x) ≤
         C₀ * (flowExtinctionTime S - t) ^ γ₀)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M)) {c : ℝ} (hc : 0 < c)
     (hlow : ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t)))
     {lam : ℝ} (hlam : 0 < lam) (kInf : SmoothRiemannianMetric I M)
-    (hlo : ∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
+    (hlo : ∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
       (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v)
-    (hbd : ∀ q : ℕ, ∃ B : ℝ, (∀ x, metricCovDerivNorm q kInf (S.family.metric 0) x ≤ B) ∧
+    (hbd : ∀ q : ℕ, ∃ B : ℝ, (∀ x, metricCovDerivNorm q kInf (S.metric 0) x ≤ B) ∧
       ∀ t ∈ Ico t₀ T, ∀ x, metricCovDerivNorm q
-        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.family.metric 0) x ≤ B)
+        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤ B)
     (hrate : ∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ t ∈ Ico t₀ T, ∀ q ≤ N, ∀ x,
       metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
-        (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) :
+        (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) :
     ∀ x, metricScalarAt kInf x = 2 := by
   classical
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   rcases isEmpty_or_nonempty M with hM0 | hM0
   · intro x; exact isEmptyElim x
-  set h := S.family.metric 0 with hh
+  set h := S.metric 0 with hh
   set Tst := flowExtinctionTime S with hTst
   set tj : ℕ → ℝ := fun j => T - (T - t₀) / ((j : ℝ) + 2) with htj
   have hd : 0 < T - t₀ := sub_pos.2 ht₀.2

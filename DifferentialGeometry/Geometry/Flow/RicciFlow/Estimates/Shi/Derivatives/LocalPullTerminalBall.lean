@@ -50,20 +50,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
 theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (g : SmoothRiemannianMetric I N)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (g : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f)
     {T Q θ K r : ℝ} (hQ : 0 < Q) (hθ : 0 < θ) (hK : 0 < K) (hr : 0 < r)
     (hcarrier : Icc (T - θ / Q) T ⊆ D.carrier)
     (hregular : Ioo (T - θ / Q) T ⊆ D.regular)
-    (hterminal : S.base.metric T = localPullMetric g f hf)
+    (hterminal : S.metric T = localPullMetric g f hf)
     (p : M) (hcompact : IsCompact (riemannianClosedBallOf g (f p) (r / Real.sqrt Q)))
     (hball : riemannianBallOf g (f p) (r / Real.sqrt Q) ⊆ range f)
     (hcurv : ∀ t ∈ Icc (T - θ / Q) T,
       ∀ y : M, f y ∈ riemannianClosedBallOf g (f p) (r / Real.sqrt Q) →
-        curvDerivNormSq 0 (S.base.metric t) y ≤ (K * Q) ^ 2) :
+        curvDerivNormSq 0 (S.metric t) y ≤ (K * Q) ^ 2) :
     ∀ m : ℕ, ∀ u ∈ Icc (-(θ / 2)) 0,
-      curvDerivNorm m (scaleMetric Q hQ (S.base.metric (T + u / Q))) p ≤
+      curvDerivNorm m (scaleMetric Q hQ (S.metric (T + u / Q))) p ≤
       shiLocalUniformBound (Module.finrank ℝ E) m (K * (θ / 4))
         (((r / 2) / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * θ))) *
           Real.sqrt K / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * (θ / 4)))) *
@@ -75,13 +75,13 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
   subst p'
   have hhalf : (r / 2) / Real.sqrt Q < r / Real.sqrt Q :=
     div_lt_div_of_pos_right (by linarith) (Real.sqrt_pos.mpr hQ)
-  have hcompact' : IsCompact (riemannianClosedBallOf (S.base.metric T) p
+  have hcompact' : IsCompact (riemannianClosedBallOf (S.metric T) p
       ((r / 2) / Real.sqrt Q)) := by
     rw [hterminal]
     exact hcpt _ hhalf
   have hcurv' : ∀ t ∈ Icc (T - θ / Q) T,
-      ∀ y ∈ riemannianClosedBallOf (S.base.metric T) p ((r / 2) / Real.sqrt Q),
-        curvDerivNormSq 0 (S.base.metric t) y ≤ (K * Q) ^ 2 := by
+      ∀ y ∈ riemannianClosedBallOf (S.metric T) p ((r / 2) / Real.sqrt Q),
+        curvDerivNormSq 0 (S.metric t) y ≤ (K * Q) ^ 2 := by
     intro t ht y hy
     apply hcurv t ht y
     rw [hterminal] at hy
@@ -94,25 +94,25 @@ theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window
     (half_pos hr) hcarrier hregular p hcompact' hcurv'
   intro m u hu
   have hpball : p ∈ riemannianClosedBallOf
-      ((S.parabolicClosedWindow T Q θ hQ hθ.le).base.metric 0) p ((r / 2) / 4) := by
+      ((parabolicSolution S T Q hQ).metric 0) p ((r / 2) / 4) := by
     change riemannianEDistOf _ p p ≤ _
     rw [riemannianEDistOf_self]
     exact bot_le
   exact hshi.2.2.2 m u hu p hpball
 
 theorem shi_curvDerivNorm_scaleMetric_of_localPullMetric_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (g : SmoothRiemannianMetric I N)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (g : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f)
     {T Q θ K r : ℝ} (hQ : 0 < Q) (hθ : 0 < θ) (hK : 0 < K) (hr : 0 < r)
     (hcarrier : Icc (T - θ / Q) T ⊆ D.carrier)
     (hregular : Ioo (T - θ / Q) T ⊆ D.regular)
-    (hterminal : S.base.metric T = localPullMetric g f hf)
+    (hterminal : S.metric T = localPullMetric g f hf)
     (x : N) (hcompact : IsCompact (riemannianClosedBallOf g x (r / Real.sqrt Q)))
     (hball : riemannianBallOf g x (r / Real.sqrt Q) ⊆ range f)
     (hcurv : ∀ t ∈ Icc (T - θ / Q) T,
       ∀ y : M, f y ∈ riemannianClosedBallOf g x (r / Real.sqrt Q) →
-        curvDerivNormSq 0 (S.base.metric t) y ≤ (K * Q) ^ 2) :
+        curvDerivNormSq 0 (S.metric t) y ≤ (K * Q) ^ 2) :
     ∀ m : ℕ, curvDerivNorm m (scaleMetric Q hQ g) x ≤
       shiLocalUniformBound (Module.finrank ℝ E) m (K * (θ / 4))
         (((r / 2) / (4 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * θ))) *

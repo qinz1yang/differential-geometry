@@ -44,8 +44,8 @@ theorem exists_eventually_curvature_bound_of_scalar_le {kappa : ℝ}
               (X.term i).S.scalar s z ≤ A →
               Icc (s - delta) s ⊆ (X.interval i).carrier ∧
               ∀ t ∈ Icc (s - delta) s,
-                ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) z radius,
-                  curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ C := by
+                ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) z radius,
+                  curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ C := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ := local_propagation_of_modelBound hmod
   refine ⟨epsStar, hepsStar, fun eps heps hle sigma hsigma Phi hPhi A => ?_⟩
   let B : ℝ := 1 + max A (6 * Phi 0)
@@ -119,10 +119,10 @@ theorem exists_source_curvature_bound_before_time_of_scalar_le
               Ioo (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).regular ∧
               ∀ t ∈ Icc (s - delta) s, ∀ x ∈ K,
                 ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-                  ((X.term (L.subseq (B.subseq i))).S.base.metric s)
+                  ((X.term (L.subseq (B.subseq i))).S.metric s)
                   (L.maps.partialDiffeomorph (B.subseq i) x) radius,
                   curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0
-                    ((X.term (L.subseq (B.subseq i))).S.base.metric t) y ≤ C := by
+                    ((X.term (L.subseq (B.subseq i))).S.metric t) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := exists_eventually_curvature_bound_of_scalar_le hmod
   obtain ⟨epsTransfer, hepsTransfer, htransfer⟩ :=
     terminal_slice_scalar_transfer (kappa := kappa) (sigma := sigma) (Phi := Phi)
@@ -175,10 +175,10 @@ theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
               Ioo (s - delta) s ⊆ (X.interval (L.subseq (B.subseq i))).regular ∧
               ∀ t ∈ Icc (s - delta) s, ∀ x ∈ K,
                 ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-                  ((X.term (L.subseq (B.subseq i))).S.base.metric s)
+                  ((X.term (L.subseq (B.subseq i))).S.metric s)
                   (L.maps.partialDiffeomorph (B.subseq i) x) radius,
                   curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0
-                    ((X.term (L.subseq (B.subseq i))).S.base.metric t) y ≤ C := by
+                    ((X.term (L.subseq (B.subseq i))).S.metric t) y ≤ C := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_source_curvature_bound_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -188,7 +188,7 @@ theorem exists_source_curvature_bound_before_time_of_model_curvature_bound
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C
   have hscalar : ∀ x : L.space.M, B.solution.scalar s x ≤ A := by
     intro x
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.base.metric s) x).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.metric s) x).trans
       (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (hC s ⟨le_rfl, le_rfl⟩ x)) (by positivity)))
   obtain ⟨radius, depth, C₀, hradius, hdepth, hC₀, hbound⟩ := hflow eps heps hle A
@@ -226,24 +226,23 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
           ∀ p : L.space.M, ∀ radius : ℝ, 0 ≤ radius →
             ∀ U : TopologicalSpace.Opens L.space.M,
               (U : Set L.space.M) ⊆
-                riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) p radius →
-              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U)
-                (RealTimeInterval.closed (-delta) 0 (by linarith)),
-                (∀ i, IsSolutionOn (S i)) ∧
+                riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) p radius →
+              ∃ N : ℕ, ∃ S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U),
+                (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (-delta) 0 (by linarith))) ∧
                 (∀ i, (U : Set L.space.M) ⊆
                   (L.maps.partialDiffeomorph (B.subseq (i + N))).source) ∧
                 (∀ i t (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-                  ((S i).base.metric t).inner x v w =
-                    ((X.term (L.subseq (B.subseq (i + N)))).S.base.metric (t + s)).inner
+                  ((S i).metric t).inner x v w =
+                    ((X.term (L.subseq (B.subseq (i + N)))).S.metric (t + s)).inner
                       (L.maps.partialDiffeomorph (B.subseq (i + N)) x)
                       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
                       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
-                MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
-                  ((B.solution.base.metric s).restrictOpen U)
-                  ((B.solution.base.metric s).restrictOpen U) ∧
+                MetricCInfConvergenceOnCompacts (fun i => (S i).metric 0)
+                  ((B.solution.metric s).restrictOpen U)
+                  ((B.solution.metric s).restrictOpen U) ∧
                 ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
                   ∀ i m t, t ∈ Icc (-delta) 0 → ∀ x : U,
-                    curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
+                    curvDerivNorm m ((S i).metric t) x ≤ C m := by
   obtain ⟨epsStar, hepsStar, hcurv⟩ :=
     exists_source_curvature_bound_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -258,14 +257,14 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
   let P : MetricCompactLimit ((X.toFlowSequence.timeShift s).atTime 0) := {
     subseq := L.subseq ∘ B.subseq
     strictMono := L.strictMono.comp B.strictMono
-    limit := { L.space with metric := B.solution.base.metric (0 + s) }
+    limit := { L.space with metric := B.solution.metric (0 + s) }
     limit_complete := by simpa only [zero_add] using B.complete s hs
     maps := X.toFlowSequence.sliceMaps
-      (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.base.metric (0 + s)
+      (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.metric (0 + s)
     convergence := { metrics := C } }
   intro p radius hradius U hU
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) :=
-    ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) :=
+    ⟨MetricComplete.complete { L.space with metric := B.solution.metric s }
       (B.complete s hs)⟩
   have hslab : ∀ᶠ i in atTop,
       Icc (-depth) 0 ⊆ ((X.toFlowSequence.timeShift s).interval (P.subseq i)).carrier ∧
@@ -282,7 +281,7 @@ theorem exists_local_pullback_solutions_before_time_of_scalar_le
       exact hi.2.2.1 ⟨by linarith [ht.1], by linarith [ht.2]⟩
     · intro t ht x hx
       have hx' : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-          (B.solution.base.metric s) p (radius + 1) := by
+          (B.solution.metric s) p (radius + 1) := by
         simpa only [P, zero_add] using hx
       have hc := hi.2.2.2 (t + s) ⟨by linarith [ht.1], by linarith [ht.2]⟩ x hx'
         (L.maps.partialDiffeomorph (B.subseq i) x) (by
@@ -311,24 +310,23 @@ theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
           ∀ p : L.space.M, ∀ radius : ℝ, 0 ≤ radius →
             ∀ U : TopologicalSpace.Opens L.space.M,
               (U : Set L.space.M) ⊆
-                riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) p radius →
-              ∃ N : ℕ, ∃ S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U)
-                (RealTimeInterval.closed (-delta) 0 (by linarith)),
-                (∀ i, IsSolutionOn (S i)) ∧
+                riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) p radius →
+              ∃ N : ℕ, ∃ S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U),
+                (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (-delta) 0 (by linarith))) ∧
                 (∀ i, (U : Set L.space.M) ⊆
                   (L.maps.partialDiffeomorph (B.subseq (i + N))).source) ∧
                 (∀ i t (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-                  ((S i).base.metric t).inner x v w =
-                    ((X.term (L.subseq (B.subseq (i + N)))).S.base.metric (t + s)).inner
+                  ((S i).metric t).inner x v w =
+                    ((X.term (L.subseq (B.subseq (i + N)))).S.metric (t + s)).inner
                       (L.maps.partialDiffeomorph (B.subseq (i + N)) x)
                       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x v)
                       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N))) x w)) ∧
-                MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
-                  ((B.solution.base.metric s).restrictOpen U)
-                  ((B.solution.base.metric s).restrictOpen U) ∧
+                MetricCInfConvergenceOnCompacts (fun i => (S i).metric 0)
+                  ((B.solution.metric s).restrictOpen U)
+                  ((B.solution.metric s).restrictOpen U) ∧
                 ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
                   ∀ i m t, t ∈ Icc (-delta) 0 → ∀ x : U,
-                    curvDerivNorm m ((S i).base.metric t) x ≤ C m := by
+                    curvDerivNorm m ((S i).metric t) x ≤ C m := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_local_pullback_solutions_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -338,7 +336,7 @@ theorem exists_local_pullback_solutions_before_time_of_model_curvature_bound
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C
   have hscalar : ∀ x : L.space.M, B.solution.scalar s x ≤ A := by
     intro x
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.base.metric s) x).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.metric s) x).trans
       (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (hC s ⟨le_rfl, le_rfl⟩ x)) (by positivity)))
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
@@ -378,20 +376,20 @@ theorem NormalizedSequence.secLower_zero_of_slice_convergence
     rw [X.carrier_eq]
     exact ⟨by linarith [X.depth_pos (f i)], ht⟩
   have hpinching : ∀ᶠ i in atTop, ∀ y : (X.term (f i)).M,
-      curvatureOperatorLowerBoundAt ((X.term (f i)).S.base.metric t) y
-        (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.base.metric t) y)
+      curvatureOperatorLowerBoundAt ((X.term (f i)).S.metric t) y
+        (metricAlgebraicCurvatureTensorAt ((X.term (f i)).S.metric t) y)
         (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale (f i)) Phi
-          (metricScalarAt ((X.term (f i)).S.base.metric t) y)) := by
+          (metricScalarAt ((X.term (f i)).S.metric t) y)) := by
     filter_upwards [htime] with i hi
     intro y
     have h := X.pinching (f i) t hi y
-    have hval : ((X.term (f i)).S.base.rm04 t) y =
-        metricRm04At ((X.term (f i)).S.base.metric t) y := by
+    have hval : ((X.term (f i)).S.rm04 t) y =
+        metricRm04At ((X.term (f i)).S.metric t) y := by
       simp only [SolutionFamily.rm04]
       exact metricRm04_apply _ _
     have hK : (X.term (f i)).S.scalar t y =
-        metricScalarAt ((X.term (f i)).S.base.metric t) y := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar]
+        metricScalarAt ((X.term (f i)).S.metric t) y := by
+      simp only [SolutionFamily.scalar]
     intro n c v w
     have hh := h n c v w
     simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
@@ -437,34 +435,32 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
           (∀ x : L.space.M, B.solution.scalar s x ≤ A) →
           ∃ U : ℕ → TopologicalSpace.Opens L.space.M,
             (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
-              (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
+              (B.solution.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
             ExhaustsByOpen (fun n => (U n : Set L.space.M)) ∧
-            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
-              (RealTimeInterval.closed (-delta) 0 (by linarith)),
-              (∀ n i, IsSolutionOn (S n i)) ∧
+            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n),
+              (∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-delta) 0 (by linarith))) ∧
               (∀ n i, (U n : Set L.space.M) ⊆
                 (L.maps.partialDiffeomorph (B.subseq (i + N n))).source) ∧
               (∀ n i t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-                ((S n i).base.metric t).inner x v w =
-                  ((X.term (L.subseq (B.subseq (i + N n)))).S.base.metric (t + s)).inner
+                ((S n i).metric t).inner x v w =
+                  ((X.term (L.subseq (B.subseq (i + N n)))).S.metric (t + s)).inner
                     (L.maps.partialDiffeomorph (B.subseq (i + N n)) x)
                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                 ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
-                  G 0 = B.solution.base.metric s ∧
-                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-                    (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) ∧
+                  G 0 = B.solution.metric s ∧
+                  IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) (RealTimeInterval.closed (-delta / 2) 0 (by linarith)) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, SecLower (G t) 0 univ) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t)) ∧
                   (∀ n, ∀ K : Set (U n), IsCompact K → ∀ order : ℕ,
                     ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ,
                       ∀ i ≥ j, ∀ t ∈ Icc (-delta / 2) 0,
-                        metricDerivNormSupOn K order ((S n (rho i - N n)).base.metric t)
+                        metricDerivNormSupOn K order ((S n (rho i - N n)).metric t)
                           ((G t).restrictOpen (U n))
-                          ((B.solution.base.metric s).restrictOpen (U n)) < epsilon) ∧
+                          ((B.solution.metric s).restrictOpen (U n)) < epsilon) ∧
                   ∀ t ∈ Icc (-delta / 2) 0, t + s ∈ J.carrier →
-                    G t = B.solution.base.metric (t + s) := by
+                    G t = B.solution.metric (t + s) := by
   obtain ⟨epsStar, hepsStar, hlocal⟩ :=
     exists_local_pullback_solutions_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -476,18 +472,18 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let U : ℕ → TopologicalSpace.Opens L.space.M := fun n =>
-    ⟨riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1),
-      Geometry.Metric.isOpen_riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint _⟩
+    ⟨riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) L.space.basepoint ((n : ℝ) + 1),
+      Geometry.Metric.isOpen_riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s) L.space.basepoint _⟩
   have hbase (n : ℕ) : L.space.basepoint ∈ U n := by
-    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s)
+    change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s)
       L.space.basepoint L.space.basepoint < ENNReal.ofReal ((n : ℝ) + 1)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   have hbounded (n : ℕ) : (U n : Set L.space.M) ⊆
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s)
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s)
         L.space.basepoint ((n : ℝ) + 1) := by
     intro x hx
-    exact (show riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.base.metric s)
+    exact (show riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (B.solution.metric s)
       L.space.basepoint x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
   have hmono : Monotone (fun n => (U n : Set L.space.M)) := by
     intro n m hnm
@@ -496,10 +492,10 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     apply eq_univ_of_forall
     intro x
     obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel)
-      (B.solution.base.metric s) L.space.basepoint x).toReal
+      (B.solution.metric s) L.space.basepoint x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
-      (riemannianEDistOf_ne_top (B.solution.base.metric s) _ _)).mpr (by linarith only [hn])
+      (riemannianEDistOf_ne_top (B.solution.metric s) _ _)).mpr (by linarith only [hn])
   have hexhausts : ExhaustsByOpen (fun n => (U n : Set L.space.M)) := by
     refine ⟨fun n => (U n).isOpen, fun n => hmono (Nat.le_succ n), ?_⟩
     intro K hK
@@ -521,10 +517,10 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   let P : MetricCompactLimit ((X.toFlowSequence.timeShift s).atTime 0) := {
     subseq := L.subseq ∘ B.subseq
     strictMono := L.strictMono.comp B.strictMono
-    limit := { L.space with metric := B.solution.base.metric (0 + s) }
+    limit := { L.space with metric := B.solution.metric (0 + s) }
     limit_complete := by simpa only [zero_add] using B.complete s hs
     maps := X.toFlowSequence.sliceMaps
-      (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.base.metric (0 + s)
+      (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.metric (0 + s)
     convergence := { metrics := conv } }
   have hslab : Icc (-delta / 2) 0 ⊆
       (RealTimeInterval.closed (-delta) 0 (by linarith only [hd])).carrier := by
@@ -538,7 +534,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     exists_common_solution_subsequence_on_terminal_maps_of_terminal_convergence
       (X.toFlowSequence.timeShift s) P U hbase
       (fun _ => RealTimeInterval.closed (-delta) 0 (by linarith only [hd]))
-      S hS (fun n => (B.solution.base.metric s).restrictOpen (U n))
+      S hS (fun n => (B.solution.metric s).restrictOpen (U n))
       (fun _ => -delta / 2) (fun _ => 0) (fun _ => by linarith only [hd])
       (fun _ => hslab) (fun _ => hreg) hterminal (by
         intro n K _hK q
@@ -547,7 +543,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       N hsource (fun n i t x v w _ht _hx => hmetric n i t x v w)
   obtain ⟨G, hGsol, hG⟩ := exists_solution_of_compatible_open_cover U hUcover g hgsol
     (fun n m t ht => hoverlap n m (U n ⊓ U m) inf_le_left inf_le_right t ht ht)
-  have hG0 : G 0 = B.solution.base.metric s := by
+  have hG0 : G 0 = B.solution.metric s := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     obtain ⟨n, hxn⟩ := hUcover x
@@ -566,8 +562,8 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
         (X.toFlowSequence.atTime (t + s)) L.space f F (U n) (hbase n)
         (fun i => hsource n (rho i - N n))
         (fun i => L.maps.basepoint_map (B.subseq (rho i - N n + N n)))
-        (fun i => (S n (rho i - N n)).base.metric t)
-        ((G t).restrictOpen (U n)) ((B.solution.base.metric s).restrictOpen (U n))
+        (fun i => (S n (rho i - N n)).metric t)
+        ((G t).restrictOpen (U n)) ((B.solution.metric s).restrictOpen (U n))
         (fun i => hmetric n (rho i - N n) t) (by
           intro K hK order epsilon hepsilon
           obtain ⟨j, hj⟩ := hconv n K hK order epsilon hepsilon
@@ -603,8 +599,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   have hcomplete : ∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t) := by
     intro t ht
     apply complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-        (RealTimeInterval.closed (-delta / 2) 0 (by linarith only [hd]))) hGsol
+      ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) hGsol
       (a := -delta / 2) (b := 0) (fun _ h => h) (fun _ h => h)
     · intro r hr y v
       change 0 ≤ metricRicciAt (G r) y (vec2 v v)
@@ -622,7 +617,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hh
     · change RiemannianMetricComplete (G 0)
       rw [hG0]
-      exact ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
+      exact ⟨MetricComplete.complete { L.space with metric := B.solution.metric s }
         (B.complete s hs)⟩
     · exact ht
   refine ⟨U, fun _ => rfl, hexhausts, N, S, hS, hsource, hmetric,
@@ -637,13 +632,13 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     intro x v w
     obtain ⟨n, hxn⟩ := hUcover x
     have hconvT : MetricCInfConvergenceOnCompacts
-        (fun i => (S n (rho i - N n)).base.metric t) (g n t)
-        ((B.solution.base.metric s).restrictOpen (U n)) := by
+        (fun i => (S n (rho i - N n)).metric t) (g n t)
+        ((B.solution.metric s).restrictOpen (U n)) := by
       intro K hK order epsilon hepsilon
       obtain ⟨j, hj⟩ := hconv n K hK order epsilon hepsilon
       exact ⟨j, fun i hi => hj i hi t ht⟩
-    have hnew := metricCInf_inner (fun i => (S n (rho i - N n)).base.metric t) (g n t)
-      ((B.solution.base.metric s).restrictOpen (U n)) hconvT (⟨x, hxn⟩ : U n) v w
+    have hnew := metricCInf_inner (fun i => (S n (rho i - N n)).metric t) (g n t)
+      ((B.solution.metric s).restrictOpen (U n)) hconvT (⟨x, hxn⟩ : U n) v w
     have hold := (B.convergence.tendsto_metric_inner hts x v w).comp hrho.tendsto_atTop
     have heq := (eventually_ge_atTop (N n)).mono (fun i hi => by
       have hh := hmetric n (rho i - N n) t (⟨x, hxn⟩ : U n) v w
@@ -665,34 +660,32 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_model_c
         ∃ delta : ℝ, ∃ hd : 0 < delta,
           ∃ U : ℕ → TopologicalSpace.Opens L.space.M,
             (∀ n, (U n : Set L.space.M) = riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
-              (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
+              (B.solution.metric s) L.space.basepoint ((n : ℝ) + 1)) ∧
             ExhaustsByOpen (fun n => (U n : Set L.space.M)) ∧
-            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := U n)
-              (RealTimeInterval.closed (-delta) 0 (by linarith)),
-              (∀ n i, IsSolutionOn (S n i)) ∧
+            ∃ N : ℕ → ℕ, ∃ S : ∀ n, ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := U n),
+              (∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-delta) 0 (by linarith))) ∧
               (∀ n i, (U n : Set L.space.M) ⊆
                 (L.maps.partialDiffeomorph (B.subseq (i + N n))).source) ∧
               (∀ n i t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-                ((S n i).base.metric t).inner x v w =
-                  ((X.term (L.subseq (B.subseq (i + N n)))).S.base.metric (t + s)).inner
+                ((S n i).metric t).inner x v w =
+                  ((X.term (L.subseq (B.subseq (i + N n)))).S.metric (t + s)).inner
                     (L.maps.partialDiffeomorph (B.subseq (i + N n)) x)
                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x v)
                     (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph (B.subseq (i + N n))) x w)) ∧
               ∃ rho : ℕ → ℕ, StrictMono rho ∧
                 ∃ G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
-                  G 0 = B.solution.base.metric s ∧
-                  IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-                    (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) ∧
+                  G 0 = B.solution.metric s ∧
+                  IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)) (RealTimeInterval.closed (-delta / 2) 0 (by linarith)) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, SecLower (G t) 0 univ) ∧
                   (∀ t ∈ Icc (-delta / 2) 0, RiemannianMetricComplete (G t)) ∧
                   (∀ n, ∀ K : Set (U n), IsCompact K → ∀ order : ℕ,
                     ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ,
                       ∀ i ≥ j, ∀ t ∈ Icc (-delta / 2) 0,
-                        metricDerivNormSupOn K order ((S n (rho i - N n)).base.metric t)
+                        metricDerivNormSupOn K order ((S n (rho i - N n)).metric t)
                           ((G t).restrictOpen (U n))
-                          ((B.solution.base.metric s).restrictOpen (U n)) < epsilon) ∧
+                          ((B.solution.metric s).restrictOpen (U n)) < epsilon) ∧
                   ∀ t ∈ Icc (-delta / 2) 0, t + s ∈ J.carrier →
-                    G t = B.solution.base.metric (t + s) := by
+                    G t = B.solution.metric (t + s) := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -702,7 +695,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_model_c
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C
   have hscalar : ∀ x : L.space.M, B.solution.scalar s x ≤ A := by
     intro x
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.base.metric s) x).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.metric s) x).trans
       (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (hC s ⟨le_rfl, le_rfl⟩ x)) (by positivity)))
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
@@ -741,17 +734,16 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
           (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
           (∀ x : L.space.M, B.solution.scalar s x ≤ A) →
           ∃ rho : ℕ → ℕ, ∃ hrho : StrictMono rho,
-          ∃ T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-            (RealTimeInterval.closed (s - width) s (by linarith)),
-            IsSolutionOn T ∧ T.base.metric s = B.solution.base.metric s ∧
-            (∀ t ∈ Icc (s - width) s, SecLower (T.base.metric t) 0 univ) ∧
-            (∀ t ∈ Icc (s - width) s, RiemannianMetricComplete (T.base.metric t)) ∧
+          ∃ T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M),
+            IsSolutionOn T (RealTimeInterval.closed (s - width) s (by linarith)) ∧ T.metric s = B.solution.metric s ∧
+            (∀ t ∈ Icc (s - width) s, SecLower (T.metric t) 0 univ) ∧
+            (∀ t ∈ Icc (s - width) s, RiemannianMetricComplete (T.metric t)) ∧
             ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ rho)
-              (B.strictMono.comp hrho)) T ∧
+              (B.strictMono.comp hrho)) T (RealTimeInterval.closed (s - width) s (by linarith)) ∧
             (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc (s - width) s, ∀ x : L.space.M,
               FlowMetricBall.rmNormSq T t x ≤ C) ∧
             ∀ t ∈ Icc (s - width) s, t ∈ J.carrier →
-              T.base.metric t = B.solution.base.metric t := by
+              T.metric t = B.solution.metric t := by
   obtain ⟨epsFlow, hepsFlow, hflow⟩ :=
     exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_le
       hmod hsigma hPhi
@@ -776,9 +768,9 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   have hsourceBound := hsourceBoundA X L J B s hs hscalarA
   let D := RealTimeInterval.closed (s - delta / 2) s
     (by linarith only [hd] : s - delta / 2 ≤ s)
-  let V : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) D :=
-    { base.metric := fun t => G (t - s) }
-  have hV : IsSolutionOn V := by
+  let V : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) :=
+    { metric := fun t => G (t - s) }
+  have hV : IsSolutionOn V D := by
     have ht := isSolutionOn_timeShift hG (-s)
     apply isSolutionOn_timeRestrict ht
     · intro t ht
@@ -787,25 +779,25 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
     · intro t ht
       change t + -s ∈ Ioo (-delta / 2) 0
       exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
-  let T := V.timeRestrict (RealTimeInterval.closed (s - width) s (sub_le_self s hw.le))
+  let T := V
   have htimes : Icc (s - width) s ⊆ Icc (s - delta / 2) s := by
     intro t ht
     exact ⟨by linarith only [ht.1, hwidthHalf], ht.2⟩
-  have hT : IsSolutionOn T := isSolutionOn_timeRestrict hV htimes
+  have hT : IsSolutionOn T (RealTimeInterval.closed (s - width) s (sub_le_self s hw.le)) := isSolutionOn_timeRestrict hV htimes
     (Ioo_subset_Ioo (sub_lt_sub_left hwidthHalf s).le le_rfl)
   have hshift (t : ℝ) (ht : t ∈ Icc (s - width) s) : t - s ∈ Icc (-delta / 2) 0 := by
     exact ⟨by linarith only [ht.1, hwidthHalf], sub_nonpos.mpr ht.2⟩
   have hcompare : ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
       Icc a b ⊆ Icc (s - width) s → ∀ order : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∀ᶠ i in atTop, K ⊆ (L.maps.partialDiffeomorph (B.subseq (rho i))).source ∧
-          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn T.base.metric
-            ((X.term (L.subseq (B.subseq (rho i)))).S.base.metric)
+          Nonempty (Geometry.Metric.Comparison.MetricComparisonOn T.metric
+            ((X.term (L.subseq (B.subseq (rho i)))).S.metric)
             (L.maps.partialDiffeomorph (B.subseq (rho i))) K (Icc a b) order epsilon) := by
     intro K hK a b hab hsub order epsilon hepsilon
     obtain ⟨n, hn⟩ := hexhausts.subset K hK
     have hKn : K ⊆ U n := hn n le_rfl
-    let S' (i : ℕ) := ((S n (rho i - N n)).timeShift (-s)).timeRestrict D
-    have hS' (i : ℕ) : IsSolutionOn (S' i) := by
+    let S' (i : ℕ) := (S n (rho i - N n)).timeShift (-s)
+    have hS' (i : ℕ) : IsSolutionOn (S' i) D := by
       apply isSolutionOn_timeRestrict (isSolutionOn_timeShift (hS n (rho i - N n)) (-s))
       · intro t ht
         change t + -s ∈ Icc (-delta) 0
@@ -815,36 +807,36 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
         exact ⟨by linarith only [ht.1, hd], by linarith only [ht.2]⟩
     have hconv' : ∀ K : Set (U n), IsCompact K → ∀ p : ℕ,
         ∀ eta : ℝ, 0 < eta → ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (s - width) s,
-          metricDerivNormSupOn K p ((S' i).base.metric t)
-            ((V.base.metric t).restrictOpen (U n))
-            ((B.solution.base.metric s).restrictOpen (U n)) < eta := by
+          metricDerivNormSupOn K p ((S' i).metric t)
+            ((V.metric t).restrictOpen (U n))
+            ((B.solution.metric s).restrictOpen (U n)) < eta := by
       intro K hK p eta heta
       obtain ⟨j, hj⟩ := hconv n K hK p eta heta
       refine ⟨j, fun i hi t ht => ?_⟩
       exact hj i hi (t - s) (hshift t ht)
     have hpair : ∀ i t (x : U n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-        ((S' i).base.metric t).inner x v w =
-          ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric t).inner
+        ((S' i).metric t).inner x v w =
+          ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.metric t).inner
             (L.maps.partialDiffeomorph (B.subseq (rho i - N n + N n)) x)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph
               (B.subseq (rho i - N n + N n))) x v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.partialDiffeomorph
               (B.subseq (rho i - N n + N n))) x w) := by
       intro i t x v w
-      change (((S n (rho i - N n)).base.metric (t + -s)).inner x v) w = _
+      change (((S n (rho i - N n)).metric (t + -s)).inner x v) w = _
       simpa only [neg_add_cancel_right] using
         hmetric n (rho i - N n) (t + -s) x v w
     have hcomp (Q : Set ℝ) (hQ : UniqueDiffOn ℝ Q) (hQsub : Q ⊆ Icc (s - width) s) :=
       eventually_metricComparisonOn_of_local_flow_convergence (U n) S' hS' V hV
         (sub_lt_sub_left hwidthHalf s)
         (sub_lt_self s hw) rfl Subset.rfl
-        ((B.solution.base.metric s).restrictOpen (U n)) hconv'
-        (fun i => (X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric)
+        ((B.solution.metric s).restrictOpen (U n)) hconv'
+        (fun i => (X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.metric)
         (fun i => L.maps.partialDiffeomorph (B.subseq (rho i - N n + N n)))
         hpair hQ hQsub hK hKn order hepsilon
     have hcomp' : ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn V.base.metric
-          ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn V.metric
+          ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.metric)
           (L.maps.partialDiffeomorph (B.subseq (rho i - N n + N n)))
           K (Icc a b) order epsilon) := by
       rcases lt_or_eq_of_le hab with hab' | rfl
@@ -860,7 +852,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
     rw [heq] at hi hsrc
     exact ⟨hKn.trans hsrc, hi⟩
   have hconvergence : ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ rho)
-      (B.strictMono.comp hrho)) T := by
+      (B.strictMono.comp hrho)) T (RealTimeInterval.closed (s - width) s (sub_le_self s hw.le)) := by
     intro K hK a b hab hsub order epsilon hepsilon
     have hf := L.strictMono.comp (B.strictMono.comp hrho)
     have hdepth := (X.depth_tendsto.comp hf.tendsto_atTop).eventually_ge_atTop (width - s)
@@ -880,7 +872,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   let C : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C₀
   have hC : 0 ≤ C := by positivity
   have hscalar : ∀ t ∈ Icc (s - width) s, ∀ x : L.space.M,
-      |metricScalarAt (T.base.metric t) x| ≤ C := by
+      |metricScalarAt (T.metric t) x| ≤ C := by
     intro t ht x
     obtain ⟨Ct, hcanonical⟩ := hconvergence.exists_canonical_metric_convergence ht
     have hlimit := (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
@@ -897,16 +889,16 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
         (L.maps.partialDiffeomorph (B.subseq (rho i)) x) ≤ C₀ :=
       (rmNormSq_eq_curvDerivNormSq X (L.subseq (B.subseq (rho i))) t
         (L.maps.partialDiffeomorph (B.subseq (rho i)) x)).le.trans hrm
-    exact (scalar_abs_le_rm ((X.term (L.subseq (B.subseq (rho i)))).S.base.metric t)
+    exact (scalar_abs_le_rm ((X.term (L.subseq (B.subseq (rho i)))).S.metric t)
       (L.maps.partialDiffeomorph (B.subseq (rho i)) x)).trans
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm') (by positivity))
   have hrm : ∀ t ∈ Icc (s - width) s, ∀ x : L.space.M,
       FlowMetricBall.rmNormSq T t x ≤ 100 ^ 2 * C ^ 2 := by
     intro t ht x
-    have hnonneg : metricAlgebraicCurvatureTensorAt (T.base.metric t) x ∈
+    have hnonneg : metricAlgebraicCurvatureTensorAt (T.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-        (T.base.metric t) x (by simp [ThreeSpace])).mpr
+        (T.metric t) x (by simp [ThreeSpace])).mpr
       intro v w
       have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
         funext i
@@ -915,8 +907,8 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
         hsec (t - s) (hshift t ht) x (mem_univ x) v w
     have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
-      (T.base.metric t) x (by simp [ThreeSpace]) hnonneg
-    have hsquare : (metricScalarAt (T.base.metric t) x) ^ 2 ≤ C ^ 2 := by
+      (T.metric t) x (by simp [ThreeSpace]) hnonneg
+    have hsquare : (metricScalarAt (T.metric t) x) ^ 2 ≤ C ^ 2 := by
       simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg _) hC).mpr (hscalar t ht x)
     exact hnorm.trans (mul_le_mul_of_nonneg_left hsquare (by positivity))
   refine ⟨rho, hrho, T, hT, ?_, ?_, ?_, hconvergence,
@@ -930,7 +922,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   · intro t ht htJ
     have h := hoverlap (t - s) (hshift t ht)
       (by simpa only [sub_add_cancel] using htJ)
-    change G (t - s) = B.solution.base.metric t
+    change G (t - s) = B.solution.metric t
     simpa only [sub_add_cancel] using h
 
 theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
@@ -941,17 +933,16 @@ theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
       ∀ (X : NormalizedSequence.{u} eps kappa sigma Phi) (L : TerminalLimit X)
         (J : RealTimeInterval) (B : BackwardExtension L J) (s : ℝ), s ∈ J.carrier →
         ∃ width : ℝ, ∃ hw : 0 < width, ∃ rho : ℕ → ℕ, ∃ hrho : StrictMono rho,
-          ∃ T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-            (RealTimeInterval.closed (s - width) s (by linarith)),
-            IsSolutionOn T ∧ T.base.metric s = B.solution.base.metric s ∧
-            (∀ t ∈ Icc (s - width) s, SecLower (T.base.metric t) 0 univ) ∧
-            (∀ t ∈ Icc (s - width) s, RiemannianMetricComplete (T.base.metric t)) ∧
+          ∃ T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M),
+            IsSolutionOn T (RealTimeInterval.closed (s - width) s (by linarith)) ∧ T.metric s = B.solution.metric s ∧
+            (∀ t ∈ Icc (s - width) s, SecLower (T.metric t) 0 univ) ∧
+            (∀ t ∈ Icc (s - width) s, RiemannianMetricComplete (T.metric t)) ∧
             ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ rho)
-              (B.strictMono.comp hrho)) T ∧
+              (B.strictMono.comp hrho)) T (RealTimeInterval.closed (s - width) s (by linarith)) ∧
             (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc (s - width) s, ∀ x : L.space.M,
               FlowMetricBall.rmNormSq T t x ≤ C) ∧
             ∀ t ∈ Icc (s - width) s, t ∈ J.carrier →
-              T.base.metric t = B.solution.base.metric t := by
+              T.metric t = B.solution.metric t := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_convergent_backward_flow_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -961,7 +952,7 @@ theorem exists_convergent_backward_flow_before_time_of_model_curvature_bound
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C
   have hscalar : ∀ x : L.space.M, B.solution.scalar s x ≤ A := by
     intro x
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.base.metric s) x).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.metric s) x).trans
       (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (hC s ⟨le_rfl, le_rfl⟩ x)) (by positivity)))
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
@@ -1017,47 +1008,44 @@ private theorem backwardExtension_of_overlapping_flow
     {l a s : ℝ} (hla : l < a) (has : a < s) (hs : s < 0)
     (B : BackwardExtension L (RealTimeInterval.closed a 0 (has.trans hs).le))
     (rho : ℕ → ℕ) (hrho : StrictMono rho)
-    (T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
-      (RealTimeInterval.closed l s (hla.trans has).le))
-    (hT : IsSolutionOn T)
-    (hTnonneg : ∀ t ∈ Icc l s, SecLower (T.base.metric t) 0 univ)
-    (hTcomplete : ∀ t ∈ Icc l s, RiemannianMetricComplete (T.base.metric t))
+    (T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M))
+    (hT : IsSolutionOn T (RealTimeInterval.closed l s (hla.trans has).le))
+    (hTnonneg : ∀ t ∈ Icc l s, SecLower (T.metric t) 0 univ)
+    (hTcomplete : ∀ t ∈ Icc l s, RiemannianMetricComplete (T.metric t))
     (hTconv : ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ rho)
-      (B.strictMono.comp hrho)) T)
+      (B.strictMono.comp hrho)) T (RealTimeInterval.closed l s (hla.trans has).le))
     (hTbound : ∃ C : ℝ, ∀ t ∈ Icc l s, ∀ x : L.space.M,
       FlowMetricBall.rmNormSq T t x ≤ C)
-    (heq : EqOn T.base.metric B.solution.base.metric (Icc a s)) :
+    (heq : EqOn T.metric B.solution.metric (Icc a s)) :
     ∃ E : BackwardExtension L (RealTimeInterval.closed l 0 (hla.trans (has.trans hs)).le),
       E.subseq = B.subseq ∘ rho ∧
-      EqOn E.solution.base.metric B.solution.base.metric (Icc a 0) ∧
-      EqOn E.solution.base.metric T.base.metric (Icc l s) := by
+      EqOn E.solution.metric B.solution.metric (Icc a 0) ∧
+      EqOn E.solution.metric T.metric (Icc l s) := by
   classical
   let c := (a + s) / 2
   have hac : a < c := by dsimp [c]; linarith
   have hcs : c < s := by dsimp [c]; linarith
   let g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M :=
-    fun t => if t ≤ c then T.base.metric t else B.solution.base.metric t
-  have hgT : EqOn g T.base.metric (Icc l s) := by
+    fun t => if t ≤ c then T.metric t else B.solution.metric t
+  have hgT : EqOn g T.metric (Icc l s) := by
     intro t ht
     dsimp [g]
     split_ifs with htc
     · rfl
     · exact (heq ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩).symm
-  have hgB : EqOn g B.solution.base.metric (Icc a 0) := by
+  have hgB : EqOn g B.solution.metric (Icc a 0) := by
     intro t ht
     dsimp [g]
     split_ifs with htc
     · exact heq ⟨ht.1, htc.trans hcs.le⟩
     · rfl
   let D := RealTimeInterval.closed l 0 (hla.trans (has.trans hs)).le
-  let V : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) D := { base.metric := g }
-  have hVT : IsSolutionOn (V.timeRestrict
-      (RealTimeInterval.closed l s (hla.trans has).le)) := by
+  let V : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) := { metric := g }
+  have hVT : IsSolutionOn (V) (RealTimeInterval.closed l s (hla.trans has).le) := by
     exact hT.congr_metric (fun t ht => (hgT ht).symm)
-  have hVB : IsSolutionOn (V.timeRestrict
-      (RealTimeInterval.closed a 0 (has.trans hs).le)) := by
+  have hVB : IsSolutionOn (V) (RealTimeInterval.closed a 0 (has.trans hs).le) := by
     exact B.isSolution.congr_metric (fun t ht => (hgB ht).symm)
-  have hV : IsSolutionOn V := by
+  have hV : IsSolutionOn V D := by
     apply isSolutionOn_of_local_time_restrictions V
     intro t ht
     by_cases htc : t ≤ c
@@ -1074,7 +1062,7 @@ private theorem backwardExtension_of_overlapping_flow
       · intro r hr
         exact ⟨hr.2, hr.1.2⟩
   have hconv : ConvergesOn (subsequenceMaps L.maps (B.subseq ∘ rho)
-      (B.strictMono.comp hrho)) V := by
+      (B.strictMono.comp hrho)) V D := by
     intro K hK u v huv hsub order eta heta
     by_cases hvs : v ≤ c
     · have hsubT : Icc u v ⊆ Icc l s := fun t ht =>
@@ -1122,7 +1110,7 @@ private theorem backwardExtension_of_overlapping_flow
       FlowMetricBall.rmNormSq V t x ≤ max CT CB := by
     intro t ht x
     by_cases htc : t ≤ c
-    · change FlowMetricBall.rmNormSq (flowOn D g) t x ≤ _
+    · change FlowMetricBall.rmNormSq (flowOn g) t x ≤ _
       change DifferentialGeometry.Tensor0SBundle.normSq0S (g t) x 4
         (metricRm04At (g t) x) ≤ _
       rw [hgT ⟨ht.1, htc.trans hcs.le⟩]
@@ -1168,7 +1156,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
         ∃ b : ℝ, ∃ hb : b < a, ∃ rho : ℕ → ℕ, StrictMono rho ∧
           ∃ E : BackwardExtension L (RealTimeInterval.closed b 0 (hb.trans ha).le),
             E.subseq = B.subseq ∘ rho ∧
-            ∀ t ∈ Icc a 0, E.solution.base.metric t = B.solution.base.metric t := by
+            ∀ t ∈ Icc a 0, E.solution.metric t = B.solution.metric t := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_convergent_backward_flow_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -1177,7 +1165,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
   let A : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C
   have hscalar : ∀ t ∈ Icc a 0, ∀ x : L.space.M, B.solution.scalar t x ≤ A := by
     intro t ht x
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.base.metric t) x).trans
+    exact (le_abs_self _).trans ((scalar_abs_le_rm (B.solution.metric t) x).trans
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hC t ht x)) (by positivity)))
   obtain ⟨width, hw, hwidth⟩ := hflow eps heps hle A
   let s := a + min (width / 2) (-a / 2)
@@ -1218,7 +1206,7 @@ theorem exists_backwardExtension_before_limit_of_scalar_le
                   (hb.trans ((hleft n).trans (ha n))).le),
                   E.subseq = (B n).subseq ∘ rho ∧
                   ∀ t ∈ Icc (a n) 0,
-                    E.solution.base.metric t = (B n).solution.base.metric t := by
+                    E.solution.metric t = (B n).solution.metric t := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_convergent_backward_flow_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -1258,7 +1246,7 @@ theorem exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound
                     (RealTimeInterval.closed b 0 (hb.trans ha).le),
                   E.subseq = B.subseq ∘ rho ∧
                   ∀ t ∈ Icc a 0,
-                    E.solution.base.metric t = B.solution.base.metric t := by
+                    E.solution.metric t = B.solution.metric t := by
   obtain ⟨epsStar, hepsStar, hflow⟩ :=
     exists_convergent_backward_flow_before_time_of_scalar_le hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -1303,14 +1291,14 @@ theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
             (B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le)),
             T ≤ a → a ≤ a₀ →
             (∃ q : ℕ → ℕ, StrictMono q ∧ B.subseq = B₀.subseq ∘ q) →
-            (∀ t ∈ Icc a₀ 0, B.solution.base.metric t = B₀.solution.base.metric t) →
+            (∀ t ∈ Icc a₀ 0, B.solution.metric t = B₀.solution.metric t) →
             ∀ t ∈ Icc a 0, ∀ x : L.space.M, B.solution.scalar t x ≤ A) →
           ∃ b : ℝ, ∃ hb : b < 0, b < T ∧ b ≤ a₀ ∧
             ∃ q : ℕ → ℕ, StrictMono q ∧
               ∃ E : BackwardExtension L (RealTimeInterval.closed b 0 hb.le),
                 E.subseq = B₀.subseq ∘ q ∧
                 ∀ t ∈ Icc a₀ 0,
-                  E.solution.base.metric t = B₀.solution.base.metric t := by
+                  E.solution.metric t = B₀.solution.metric t := by
   obtain ⟨epsStar, hepsStar, hstep⟩ :=
     exists_backwardExtension_before_left_endpoint_of_uniform_scalar_bound hmod hsigma hPhi
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -1321,7 +1309,7 @@ theorem exists_backwardExtension_before_time_of_uniform_scalar_bound
     BackwardExtension L (RealTimeInterval.closed a.1 0 a.2.le)
   let Good : State → Prop := fun d => d.1.1 ≤ a₀ ∧
     ∃ q : ℕ → ℕ, StrictMono q ∧ d.2.subseq = B₀.subseq ∘ q ∧
-      ∀ t ∈ Icc a₀ 0, d.2.solution.base.metric t = B₀.solution.base.metric t
+      ∀ t ∈ Icc a₀ 0, d.2.solution.metric t = B₀.solution.metric t
   by_contra hnot
   have hlower (d : State) (hd : Good d) : T ≤ d.1.1 := by
     by_contra hn
@@ -1395,20 +1383,20 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
               (B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le)),
               T ≤ a → a ≤ a₀ →
               (∃ q : ℕ → ℕ, StrictMono q ∧ B.subseq = B₀.subseq ∘ q) →
-              (∀ t ∈ Icc a₀ 0, B.solution.base.metric t = B₀.solution.base.metric t) →
+              (∀ t ∈ Icc a₀ 0, B.solution.metric t = B₀.solution.metric t) →
               ∀ t ∈ Icc a 0, ∀ x : L.space.M, B.solution.scalar t x ≤ A) →
           ∃ a : ℕ → ℝ, ∃ ha : ∀ n, a n < 0,
             ∃ B : ∀ n, BackwardExtension L (RealTimeInterval.closed (a n) 0 (ha n).le),
               a 0 = a₀ ∧ StrictAnti a ∧ Tendsto a atTop atBot ∧
               (B 0).subseq = B₀.subseq ∧
               (∀ n t, t ∈ Icc a₀ 0 →
-                (B n).solution.base.metric t = B₀.solution.base.metric t) ∧
+                (B n).solution.metric t = B₀.solution.metric t) ∧
               ∃ rho : ℕ → ℕ → ℕ, (∀ n, StrictMono (rho n)) ∧
                 (∀ n, (B (n + 1)).subseq = (B n).subseq ∘ rho n) ∧
                 (∀ n t, t ∈ Icc (a n) 0 →
-                  (B (n + 1)).solution.base.metric t = (B n).solution.base.metric t) ∧
+                  (B (n + 1)).solution.metric t = (B n).solution.metric t) ∧
                 (∀ n m t, t ∈ Icc (a n) 0 → t ∈ Icc (a m) 0 →
-                  (B n).solution.base.metric t = (B m).solution.base.metric t) ∧
+                  (B n).solution.metric t = (B m).solution.metric t) ∧
                 ∃ q : ℕ → ℕ → ℕ, (∀ n, StrictMono (q n)) ∧
                   (∀ n, (B n).subseq = B₀.subseq ∘ q n) ∧
                   ∀ n, range (q (n + 1)) ⊆ range (q n) := by
@@ -1421,13 +1409,13 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
     BackwardExtension L (RealTimeInterval.closed a.1 0 a.2.le)
   let Good : State → Prop := fun d => d.1.1 ≤ a₀ ∧
     ∃ q : ℕ → ℕ, StrictMono q ∧ d.2.subseq = B₀.subseq ∘ q ∧
-      ∀ t ∈ Icc a₀ 0, d.2.solution.base.metric t = B₀.solution.base.metric t
+      ∀ t ∈ Icc a₀ 0, d.2.solution.metric t = B₀.solution.metric t
   let d₀ : {d : State // Good d} :=
     ⟨⟨⟨a₀, ha₀⟩, B₀⟩, le_rfl, id, strictMono_id, rfl, fun _ _ => rfl⟩
   have hnext : ∀ n : ℕ, ∀ d : {d : State // Good d},
       ∃ e : {d : State // Good d}, e.1.1.1 < min d.1.1.1 (-((n + 1 : ℕ) : ℝ)) ∧
         ∃ rho : ℕ → ℕ, StrictMono rho ∧ e.1.2.subseq = d.1.2.subseq ∘ rho ∧
-          ∀ t ∈ Icc d.1.1.1 0, e.1.2.solution.base.metric t = d.1.2.solution.base.metric t := by
+          ∀ t ∈ Icc d.1.1.1 0, e.1.2.solution.metric t = d.1.2.solution.metric t := by
     intro n d
     let T := min d.1.1.1 (-((n + 1 : ℕ) : ℝ))
     obtain ⟨A, hA⟩ := hscalar T
@@ -1436,7 +1424,7 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
         (B : BackwardExtension L (RealTimeInterval.closed a 0 ha.le)),
         T ≤ a → a ≤ d.1.1.1 →
         (∃ r : ℕ → ℕ, StrictMono r ∧ B.subseq = d.1.2.subseq ∘ r) →
-        (∀ t ∈ Icc d.1.1.1 0, B.solution.base.metric t = d.1.2.solution.base.metric t) →
+        (∀ t ∈ Icc d.1.1.1 0, B.solution.metric t = d.1.2.solution.metric t) →
         ∀ t ∈ Icc a 0, ∀ x : L.space.M, B.solution.scalar t x ≤ A := by
       intro a ha B hTa had ⟨r, hr, hBr⟩ hBg
       apply hA a ha B hTa (had.trans hda)
@@ -1466,7 +1454,7 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
   have hmaps : ∀ n, ∃ rho : ℕ → ℕ, StrictMono rho ∧
       (B (n + 1)).subseq = (B n).subseq ∘ rho ∧
         ∀ t ∈ Icc (a n) 0,
-          (B (n + 1)).solution.base.metric t = (B n).solution.base.metric t :=
+          (B (n + 1)).solution.metric t = (B n).solution.metric t :=
     fun n => (hnext n (seq n)).2
   choose rho hrho hsubseq hagree using hmaps
   have hanti : StrictAnti a := strictAnti_nat_of_succ_lt (fun n =>
@@ -1482,7 +1470,7 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
     have hNk : (N : ℝ) ≤ (k + 1 : ℕ) := by exact_mod_cast (by omega : N ≤ k + 1)
     linarith
   have hagree_le : ∀ n m, n ≤ m → ∀ t, t ∈ Icc (a n) 0 →
-      (B m).solution.base.metric t = (B n).solution.base.metric t := by
+      (B m).solution.metric t = (B n).solution.metric t := by
     intro n m hnm
     induction m, hnm using Nat.le_induction with
     | base => exact fun _ _ => rfl
@@ -1490,7 +1478,7 @@ theorem exists_cofinal_backwardExtensions_of_scalar_bounds
         intro t ht
         exact (hagree m t ⟨(hanti.antitone hnm).trans ht.1, ht.2⟩).trans (ih t ht)
   have hcompatible : ∀ n m t, t ∈ Icc (a n) 0 → t ∈ Icc (a m) 0 →
-      (B n).solution.base.metric t = (B m).solution.base.metric t := by
+      (B n).solution.metric t = (B m).solution.metric t := by
     intro n m t hn hm
     rcases le_total n m with hnm | hmn
     · exact (hagree_le n m hnm t hn).symm

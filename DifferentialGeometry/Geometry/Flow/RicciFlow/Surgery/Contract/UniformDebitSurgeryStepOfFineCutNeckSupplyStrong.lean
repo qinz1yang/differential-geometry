@@ -128,7 +128,7 @@ private def incomingBackwardNeck_retained_append_of_observed_append
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {i : Fin (H.eventCount + 1)} {δ r : ℝ} {k : ℕ}
     {N : NormalizedNeck ((H.toHistory.appendEvent hs E.toMetricCutCapEvent hinit).event i).terminal.metric δ k}
@@ -149,7 +149,7 @@ private theorem nonempty_selected_restriction_retained_append
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s) (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {η δ : ℝ} {m k : ℕ}
     (O : NormalizedNeck
@@ -201,7 +201,7 @@ private theorem exists_uniform_selected_neck_retained_append_backward
       (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qstage
         (H.time (Fin.last H.eventCount)) s)
       (hOld : E.old = E.transition.trace.retainedCore)
-      (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
     ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount,
@@ -285,7 +285,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history :
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters)
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)),
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
@@ -367,7 +367,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history :
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -507,7 +507,7 @@ theorem exists_horn_cutoff_record_at_scale_of_initialIdentification
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -557,7 +557,7 @@ theorem exists_horn_cutoff_record_at_scale_of_initialIdentification
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -685,7 +685,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_above_scale_of_core_radi
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -734,7 +734,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_above_scale_of_core_radi
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -840,7 +840,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_core_radius_lower_bou
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -889,7 +889,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_core_radius_lower_bou
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -983,7 +983,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_canonical_neighborhoo
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -1004,7 +1004,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_canonical_neighborhoo
     originalCoreFloor ≤ D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime →
     protectedFloor ≤ D.parameters.protectedRadius D.endTime →
     (∀ x t, t ∈ Ioo D.startTime D.endTime → qcan < D.slab.flow.scalar t x →
-      ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t, W.capTubeHasNeckChart εcan) →
+      ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t, W.capTubeHasNeckChart εcan) →
     ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
       (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
       (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -1055,7 +1055,7 @@ theorem exists_horn_cutoff_with_uniform_volume_decrease_of_canonical_neighborhoo
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D'.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -1204,7 +1204,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_poincareStandardDis
       H.time (Fin.last H.eventCount) = H.horizon →
       H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -1245,7 +1245,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_poincareStandardDis
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -1359,7 +1359,7 @@ private theorem RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hK : K = H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit)
     (i : Fin K.eventCount) (hi : i.val = H.eventCount)
@@ -1390,7 +1390,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_canonical_windows_a
       H.time (Fin.last H.eventCount) = H.horizon →
       H.stage (Fin.last H.eventCount) = D.stage →
       H.time (Fin.last H.eventCount) = D.startTime →
-      HEq (D.slab.flow.base.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
+      HEq (D.slab.flow.metric D.startTime) (H.initialMetric (Fin.last H.eventCount)) →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -1431,7 +1431,7 @@ theorem exists_neckRadius_horn_cutoff_history_extension_with_canonical_windows_a
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -1559,8 +1559,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 private theorem cap_neck_chart_mono_tolerances
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-    {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
-    {W : CanonicalWitness S eps C1 C2 x t} (hW : W.capTubeHasNeckChart eps)
+    {S : SolutionFamily (I := ThreeSpaceModel) (M := M)} {eps eps' C1 C2 : ℝ} {x : M} {t : ℝ}
+    {W : CanonicalWitness S D eps C1 C2 x t} (hW : W.capTubeHasNeckChart eps)
     (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) :
     (W.monoEps heps hsmall).capTubeHasNeckChart eps' := by
   intro cap depth htag
@@ -1573,9 +1573,9 @@ private theorem canonical_neighborhoods_of_incoming_heq
     (hP : P = Q) (ha : a = b) (hs : s = t) (hG : HEq G F)
     {eps C1 C2 q : ℝ}
     (hcanonical : ∀ x : Q.Carrier, ∀ v ∈ Ioo b t, q < F.flow.scalar v x →
-      ∃ W : CanonicalWitness F.flow eps C1 C2 x v, W.capTubeHasNeckChart eps) :
+      ∃ W : CanonicalWitness F.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ F.lt) eps C1 C2 x v, W.capTubeHasNeckChart eps) :
     ∀ x : P.Carrier, ∀ v ∈ Ioo a s, q < G.flow.scalar v x →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 x v, W.capTubeHasNeckChart eps := by
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x v, W.capTubeHasNeckChart eps := by
   cases hP
   cases ha
   cases hs
@@ -1612,29 +1612,29 @@ theorem MetricCutCapEvent.exists_poincareStandardDiscarded_tolerance_of_spatial_
           |derivWithin (fun v => E.incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * E.incoming.flow.scalar t x ^ 2) →
         (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < E.incoming.flow.scalar t x →
-          ¬ Nonempty (SpatialNeck (E.incoming.flow.base.metric t) eps x) →
+          ¬ Nonempty (SpatialNeck (E.incoming.flow.metric t) eps x) →
           ∃ U : Set P.Carrier,
             (∀ y ∈ U, ∀ z ∈ U, E.incoming.flow.scalar t y ≤ C * E.incoming.flow.scalar t z) ∧
             (U = connectedComponent x ∨
               ∃ V : Set P.Carrier, Nonempty (CapCore V) ∧ V ⊆ U ∧
-                riemannianBallOf (E.incoming.flow.base.metric t) x
-                  (1000 / Real.sqrt (metricScalarAt (E.incoming.flow.base.metric t) x)) ⊆ interior V)) →
+                riemannianBallOf (E.incoming.flow.metric t) x
+                  (1000 / Real.sqrt (metricScalarAt (E.incoming.flow.metric t) x)) ⊆ interior V)) →
         (∀ (c : ConnectedComponents P.Carrier) (t : ℝ), t ∈ Ioo a s →
           ∀ x : (P.toClosedOrientedManifold.component c).Carrier, q < E.incoming.flow.scalar t x.val →
-          ¬ Nonempty (SpatialNeck ((E.incoming.flow.base.metric t).restrictOpen (P.componentOpen c)) eps x) →
+          ¬ Nonempty (SpatialNeck ((E.incoming.flow.metric t).restrictOpen (P.componentOpen c)) eps x) →
           Nonempty (PositiveComponent (M := (P.toClosedOrientedManifold.component c).Carrier) univ) ∨
           admitsConstantPositiveSectionalCurvature (I := ThreeModel)
             (M := (P.toClosedOrientedManifold.component c).Carrier) ∨
           ∃ (K : CompactDomain (P.toClosedOrientedManifold.component c).Carrier)
             (v : (P.toClosedOrientedManifold.component c).Carrier)
-            (nk : SpatialNeck ((E.incoming.flow.base.metric t).restrictOpen (P.componentOpen c)) eps v)
+            (nk : SpatialNeck ((E.incoming.flow.metric t).restrictOpen (P.componentOpen c)) eps v)
             (level : ℝ),
-            0 < metricScalarAt ((E.incoming.flow.base.metric t).restrictOpen (P.componentOpen c)) x ∧
+            0 < metricScalarAt ((E.incoming.flow.metric t).restrictOpen (P.componentOpen c)) x ∧
             Nonempty (CapCore K.carrier) ∧ |level| ≤ 4 ∧
             frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
-            riemannianBallOf ((E.incoming.flow.base.metric t).restrictOpen (P.componentOpen c)) x
+            riemannianBallOf ((E.incoming.flow.metric t).restrictOpen (P.componentOpen c)) x
               (1000 / Real.sqrt (metricScalarAt
-                ((E.incoming.flow.base.metric t).restrictOpen (P.componentOpen c)) x)) ⊆ interior K.carrier) →
+                ((E.incoming.flow.metric t).restrictOpen (P.componentOpen c)) x)) ⊆ interior K.carrier) →
         E.poincareStandardDiscarded ∧ (H.toHistory.event i).poincareStandardDiscarded := by
   obtain ⟨eta, heta, hclass⟩ :=
     GeometricCutoffRecord.exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods.{u}
@@ -1669,7 +1669,7 @@ private theorem exists_poincareStandardDiscarded_of_retainedEvent_heq_tolerance 
         ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ = A →
         (∀ j, Record.delta j ≤ eps) → (∀ j, (Record.neck j).scale = Qscale) →
         (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < E.incoming.flow.scalar t x →
-          ∃ W : CanonicalWitness E.incoming.flow eps C1 C2 x t, W.capTubeHasNeckChart eps) →
+          ∃ W : CanonicalWitness E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) eps C1 C2 x t, W.capTubeHasNeckChart eps) →
         ∀ Ctime : ℝ≥0, (∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < E.incoming.flow.scalar t x →
           |derivWithin (fun v => E.incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * E.incoming.flow.scalar t x ^ 2) →
@@ -1711,7 +1711,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -1735,7 +1735,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
       |derivWithin (fun v => D.slab.flow.scalar v y) (Iic t) t| ≤
         Ctime * D.slab.flow.scalar t y ^ 2) →
     (∀ x t, t ∈ Ioo D.startTime D.endTime → qcan < D.slab.flow.scalar t x →
-      ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t, W.capTubeHasNeckChart εcan) →
+      ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t, W.capTubeHasNeckChart εcan) →
     ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
       (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
       (Antitone D.parameters.neckRadius → Antitone ρ) ∧
@@ -1786,7 +1786,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D'.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -1863,14 +1863,14 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
   intro p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing stepParameters hinit D
     hderiv hfinal hcore hprotected hderivCan hcanonical
   have hgeo : ∀ x t, t ∈ Ioo D.startTime D.endTime → C * qcan < D.slab.flow.scalar t x →
-      ∃ W : CanonicalWitness D.slab.flow epsGeometry C1 C2 x t, W.capTubeHasNeckChart epsGeometry := by
+      ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) epsGeometry C1 C2 x t, W.capTubeHasNeckChart epsGeometry := by
     intro x t ht hx
     have hqle : qcan ≤ C * qcan := le_mul_of_one_le_left hqcan.le hC
     obtain ⟨W, hW⟩ := hcanonical x t ht (hqle.trans_lt hx)
     exact ⟨W.monoEps (min_le_left _ _) hGeomSmall,
       cap_neck_chart_mono_tolerances hW (min_le_left _ _) hGeomSmall⟩
   have htop : ∀ x t, t ∈ Ioo D.startTime D.endTime → qcan < D.slab.flow.scalar t x →
-      ∃ W : CanonicalWitness D.slab.flow epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop := by
+      ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ D.slab.lt) epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop := by
     intro x t ht hx
     obtain ⟨W, hW⟩ := hcanonical x t ht hx
     exact ⟨W.monoEps (min_le_right _ _) hTopSmall,
@@ -1895,7 +1895,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
       (stepParameters.withNeckRadius ρ hρ) hinit hderiv hfinal P le_rfl le_rfl hfloor
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩ := hrecord
   have htopE : ∀ x t, t ∈ Ioo D.startTime D.endTime → qcan < E.incoming.flow.scalar t x →
-      ∃ W : CanonicalWitness E.incoming.flow epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop :=
+      ∃ W : CanonicalWitness E.incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ E.incoming.lt) epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop :=
     canonical_neighborhoods_of_incoming_heq rfl rfl rfl (heq_of_eq hG) htop
   have hderivE : ∀ x, ∀ t ∈ Ioo D.startTime D.endTime, qcan < E.incoming.flow.scalar t x →
       |derivWithin (fun v => E.incoming.flow.scalar v x) (Iic t) t| ≤
@@ -1948,7 +1948,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_
     ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
+    G.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
       startTime := H.time (Fin.last H.eventCount)
@@ -1970,29 +1970,29 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_
       Λ ≤ Λmax → coreFloor ≤ P.coreRadius →
       ∀ qcan : ℝ, qcan < (P.coreRadius ^ 2)⁻¹ →
         (∀ x : (H.stage (Fin.last H.eventCount)).Carrier, ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) s, qcan < G.flow.scalar t x →
-          ¬ Nonempty (SpatialNeck (G.flow.base.metric t) epsSpatial x) →
+          ¬ Nonempty (SpatialNeck (G.flow.metric t) epsSpatial x) →
           ∃ U : Set (H.stage (Fin.last H.eventCount)).Carrier,
             (∀ y ∈ U, ∀ z ∈ U, G.flow.scalar t y ≤ Cscalar * G.flow.scalar t z) ∧
             (U = connectedComponent x ∨
               ∃ V : Set (H.stage (Fin.last H.eventCount)).Carrier, Nonempty (CapCore V) ∧ V ⊆ U ∧
-                riemannianBallOf (G.flow.base.metric t) x
-                  (1000 / Real.sqrt (metricScalarAt (G.flow.base.metric t) x)) ⊆ interior V)) →
+                riemannianBallOf (G.flow.metric t) x
+                  (1000 / Real.sqrt (metricScalarAt (G.flow.metric t) x)) ⊆ interior V)) →
         (∀ (c : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ), t ∈ Ioo (H.time (Fin.last H.eventCount)) s →
           ∀ x : ((H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.component c).Carrier, qcan < G.flow.scalar t x.val →
-          ¬ Nonempty (SpatialNeck ((G.flow.base.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) epsSpatial x) →
+          ¬ Nonempty (SpatialNeck ((G.flow.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) epsSpatial x) →
           Nonempty (PositiveComponent (M := ((H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.component c).Carrier) univ) ∨
           admitsConstantPositiveSectionalCurvature (I := ThreeModel)
             (M := ((H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.component c).Carrier) ∨
           ∃ (K : CompactDomain ((H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.component c).Carrier)
             (v : ((H.stage (Fin.last H.eventCount)).toClosedOrientedManifold.component c).Carrier)
-            (nk : SpatialNeck ((G.flow.base.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) epsSpatial v)
+            (nk : SpatialNeck ((G.flow.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) epsSpatial v)
             (level : ℝ),
-            0 < metricScalarAt ((G.flow.base.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x ∧
+            0 < metricScalarAt ((G.flow.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x ∧
             Nonempty (CapCore K.carrier) ∧ |level| ≤ 4 ∧
             frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
-            riemannianBallOf ((G.flow.base.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x
+            riemannianBallOf ((G.flow.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x
               (1000 / Real.sqrt (metricScalarAt
-                ((G.flow.base.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x)) ⊆ interior K.carrier) →
+                ((G.flow.metric t).restrictOpen ((H.stage (Fin.last H.eventCount)).componentOpen c)) x)) ⊆ interior K.carrier) →
       ∃ (Qout : OrientedThreeStage.{u}) (E : MetricCutCapEvent D.stage Qout D.startTime D.endTime)
         (hOld : E.old = E.transition.trace.retainedCore)
         (K : RetainedCoreHistory.{u}) (initialK : InitialIdentification P₀ g₀ K.toHistory)
@@ -2022,7 +2022,7 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2160,7 +2160,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters)
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
     let D : OneStepIncoming := {
@@ -2246,7 +2246,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2436,7 +2436,7 @@ private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNe
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
@@ -2487,7 +2487,7 @@ private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNe
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -2719,7 +2719,7 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
@@ -2795,7 +2795,7 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D'.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3017,7 +3017,7 @@ private theorem exists_horn_cutoff_record_of_fineCutNecks_of_le
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters),
-    G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount) →
     let D : OneStepIncoming := {
       stage := H.stage (Fin.last H.eventCount)
@@ -3093,7 +3093,7 @@ private theorem exists_horn_cutoff_record_of_fineCutNecks_of_le
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D'.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧
@@ -3268,7 +3268,7 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
       ∀ H : RetainedCoreHistory.{u}, InitialIdentification P₀ g₀ H.toHistory → H.horizon < B →
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
-        s ≤ B → G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        s ≤ B → G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
         ∀ Qc : ℝ, Qθ ≤ Qc → 2 * θ ≤ Qc * (s - H.time (Fin.last H.eventCount))) :
     UniformDebitSurgeryStepStrong P₀ g₀ := by

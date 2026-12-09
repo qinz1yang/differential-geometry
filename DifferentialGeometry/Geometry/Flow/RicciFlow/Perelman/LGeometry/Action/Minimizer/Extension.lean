@@ -35,7 +35,7 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem phase_of_germ
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (x : M)
     {r : Real} {alpha beta : Real → M} {v : Real → E}
     (hcurve : alpha =ᶠ[𝓝 r] beta)
     (hv : v =ᶠ[𝓝 r]
@@ -47,7 +47,7 @@ private theorem phase_of_germ
         DifferentiableAt Real
           (chartRepAt (I := I) beta
             (fun s ↦ lVelocity (I := I) beta s) r) r ∧
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) beta
+        covDerivAlong (I := I) (S.metric (T - r ^ 2)) beta
             (fun s ↦ lVelocity (I := I) beta s) r =
           lRegularizedAccel S T r (beta r) (lVelocity (I := I) beta r)) :
     HasDerivAt
@@ -77,8 +77,8 @@ private theorem phase_of_germ
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem regularityAt_of_punct
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T c : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T c : Real)
     (alpha : Real → M) (v : Real → E)
     (hreg : T - c ^ 2 ∈ D.regular)
     (hqcont : ContinuousAt (chartCurve (I := I) (alpha c) alpha) c)
@@ -95,7 +95,7 @@ private theorem regularityAt_of_punct
       DifferentiableAt Real
         (chartRepAt (I := I) alpha
           (fun s ↦ lVelocity (I := I) alpha s) c) c ∧
-      covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) alpha
+      covDerivAlong (I := I) (S.metric (T - c ^ 2)) alpha
           (fun s ↦ lVelocity (I := I) alpha s) c =
         lRegularizedAccel S T c (alpha c) (lVelocity (I := I) alpha c) := by
   let x : M := alpha c
@@ -194,15 +194,15 @@ private theorem regularityAt_of_punct
       ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-      (I := I) (S.base.metric (T - c ^ 2))
+      (I := I) (S.metric (T - c ^ 2))
       (lPhaseVelocity (I := I) x z) X hcurve hvelEq
   refine ⟨hmdiff, hveldiff, ?_⟩
   change
-    (covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) alpha X c : E) =
+    (covDerivAlong (I := I) (S.metric (T - c ^ 2)) alpha X c : E) =
       (lRegularizedAccel S T c (alpha c) (X c) : E)
   rw [← hcov]
   have hphaseE :
-      (covDerivAlong (I := I) (S.base.metric (T - c ^ 2))
+      (covDerivAlong (I := I) (S.metric (T - c ^ 2))
         (lPhaseCurve (I := I) x z) (lPhaseVelocity (I := I) x z) c : E) =
         (lRegularizedAccel S T c (lPhaseCurve (I := I) x z c)
           (lPhaseVelocity (I := I) x z c) : E) :=
@@ -215,8 +215,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedExtOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) (gamma : Real → M)
     (hc1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -225,7 +225,7 @@ theorem exists_lRegularizedExtOn
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s =
           lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s)) :
     ∃ alpha : Real → M,
@@ -237,7 +237,7 @@ theorem exists_lRegularizedExtOn
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
                 (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
-            covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+            covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
                 (fun r ↦ lVelocity (I := I) alpha r) s =
               lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
   classical
@@ -595,7 +595,7 @@ theorem exists_lRegularizedExtOn
         DifferentiableAt Real
           (chartRepAt (I := I) alpha
             (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
             (fun r ↦ lVelocity (I := I) alpha r) s =
           lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
     intro s hs
@@ -672,8 +672,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedExt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) (gamma : Real → M)
     (hc1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gamma (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
@@ -682,7 +682,7 @@ theorem exists_lRegularizedExt
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
             (fun r ↦ lVelocity (I := I) gamma r) s =
           lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s)) :
     ∃ alpha : Real → M,
@@ -693,7 +693,7 @@ theorem exists_lRegularizedExt
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
                 (fun r ↦ lVelocity (I := I) alpha r) s) s ∧
-            covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+            covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
                 (fun r ↦ lVelocity (I := I) alpha r) s =
               lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
   obtain ⟨alpha, halpha, e, he, hsolOpen⟩ :=

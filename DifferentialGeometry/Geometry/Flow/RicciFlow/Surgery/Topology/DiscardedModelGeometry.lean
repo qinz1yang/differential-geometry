@@ -75,8 +75,7 @@ universe u v
 theorem componentwisePositiveCurvatureOrSphereProduct_of_componentwiseRoundOrSphereProduct
     (D : ClosedOrientedManifold.{u} 3)
     (h : ∀ C : ConnectedComponents D.Carrier,
-      (∃ (D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-          (S : SolutionOn (I := ThreeModel) (M := (D.component C).Carrier) D')
+      (∃ (S : SolutionFamily (I := ThreeModel) (M := (D.component C).Carrier))
           (eps : ℝ) (x : (D.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S eps x t Set.univ)) ∨
       isSphereTwoTimesCircleFactor (D.component C)) :
@@ -86,7 +85,7 @@ theorem componentwisePositiveCurvatureOrSphereProduct_of_componentwiseRoundOrSph
   intro F hF
   rw [List.mem_singleton] at hF
   subst hF
-  rcases h C with ⟨D', S, eps, x, t, ⟨R⟩⟩ | hs
+  rcases h C with ⟨S, eps, x, t, ⟨R⟩⟩ | hs
   · exact Or.inl (admitsConstantPositiveSectionalCurvature_of_roundComponent (D.component C) R)
   · exact Or.inr hs
 
@@ -108,9 +107,8 @@ theorem
 theorem MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseRoundOrSphereProduct
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     (h : ∀ C : ConnectedComponents E.discarded.Carrier,
-      (∃ (D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-          (S : SolutionOn (I := ThreeModel)
-            (M := (E.discarded.toClosedOrientedManifold.component C).Carrier) D')
+      (∃ (S : SolutionFamily (I := ThreeModel)
+            (M := (E.discarded.toClosedOrientedManifold.component C).Carrier))
           (eps : ℝ) (x : (E.discarded.toClosedOrientedManifold.component C).Carrier) (t : ℝ),
         Nonempty (RoundComponent S eps x t Set.univ)) ∨
       isSphereTwoTimesCircleFactor (E.discarded.toClosedOrientedManifold.component C)) :
@@ -196,13 +194,13 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
             |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
               Ctime * (H.event i).incoming.flow.scalar t x ^ 2) →
           (∀ x : (H.stage i.castSucc).Carrier, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), q < (H.event i).incoming.flow.scalar t x →
-            ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps x) →
+            ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps x) →
             ∃ U : Set (H.stage i.castSucc).Carrier,
               (∀ y ∈ U, ∀ z ∈ U, (H.event i).incoming.flow.scalar t y ≤ C * (H.event i).incoming.flow.scalar t z) ∧
               (U = connectedComponent x ∨
                 ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
-                  riemannianBallOf ((H.event i).incoming.flow.base.metric t) x
-                    (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.base.metric t) x)) ⊆ interior V)) →
+                  riemannianBallOf ((H.event i).incoming.flow.metric t) x
+                    (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t) x)) ⊆ interior V)) →
           ∀ _ : SmoothCutCapCompletion (H.event i).transition,
               ∀ (b : (H.event i).transition.trace.tubes.Boundary) (z : Sphere 2)
                 (d : (H.event i).discarded.Carrier),
@@ -242,7 +240,7 @@ private theorem exists_isPoincareStandard_discarded_boundary_tolerance :
     exact Sum.inr_ne_inl (hd.symm.trans hz)
   have hb : ¬ (H.event i).RetainedBoundary b := fun h => hbq (h sphereMark)
   rcases hpath eps hepspath (H.stage i.castSucc).toClosedOrientedManifold X.capped
-      X.tubes X.capping ((H.event i).incoming.flow.base.metric t)
+      X.tubes X.capping ((H.event i).incoming.flow.metric t)
       (fun j => (G.neck j).center.val) neck (fun j z => (hmap j z).symm) b with hstd | hstop
   · obtain ⟨e⟩ := X.cappedDiscardedPresentationRealization (X.tubes.coreBoundarySphere b sphereMark) d hdx
     exact isPoincareStandard_of_diffeomorph e.val.symm (hstd sphereMark)
@@ -282,26 +280,26 @@ theorem exists_poincareStandardDiscarded_tolerance_of_spatial_neighborhoods :
             |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
               Ctime * (H.event i).incoming.flow.scalar t x ^ 2) →
           (∀ x : (H.stage i.castSucc).Carrier, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), q < (H.event i).incoming.flow.scalar t x →
-            ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps x) →
+            ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps x) →
             ∃ U : Set (H.stage i.castSucc).Carrier,
               (∀ y ∈ U, ∀ z ∈ U, (H.event i).incoming.flow.scalar t y ≤ C * (H.event i).incoming.flow.scalar t z) ∧
               (U = connectedComponent x ∨
                 ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
-                  riemannianBallOf ((H.event i).incoming.flow.base.metric t) x
-                    (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.base.metric t) x)) ⊆ interior V)) →
+                  riemannianBallOf ((H.event i).incoming.flow.metric t) x
+                    (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t) x)) ⊆ interior V)) →
           (∀ (c : ConnectedComponents (H.stage i.castSucc).Carrier) (t : ℝ), t ∈ Ioo (H.time i.castSucc) (H.time i.succ) →
             ∀ x : ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier, q < (H.event i).incoming.flow.scalar t x.val →
-            ¬ Nonempty (Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.base.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps x) →
+            ¬ Nonempty (Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps x) →
             Nonempty (Geometry.Neck.PositiveComponent (M := ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) univ) ∨
             admitsConstantPositiveSectionalCurvature (I := ThreeModel)
               (M := ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) ∨
             ∃ (K : Geometry.Neck.CompactDomain ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier) (v : ((H.stage i.castSucc).toClosedOrientedManifold.component c).Carrier)
-              (nk : Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.base.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps v) (level : ℝ),
-              0 < metricScalarAt (((H.event i).incoming.flow.base.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x ∧
+              (nk : Geometry.Neck.SpatialNeck (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) eps v) (level : ℝ),
+              0 < metricScalarAt (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x ∧
               Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |level| ≤ 4 ∧
               frontier K.carrier = range (fun z : Sphere 2 => nk.map (z, level)) ∧
-              riemannianBallOf (((H.event i).incoming.flow.base.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x
-                (1000 / Real.sqrt (metricScalarAt (((H.event i).incoming.flow.base.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x)) ⊆ interior K.carrier) →
+              riemannianBallOf (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x
+                (1000 / Real.sqrt (metricScalarAt (((H.event i).incoming.flow.metric t).restrictOpen ((H.stage i.castSucc).componentOpen c)) x)) ⊆ interior K.carrier) →
           SmoothCutCapCompletion (H.event i).transition → (H.event i).poincareStandardDiscarded := by
   obtain ⟨eta₀, heta₀, hboundary⟩ := exists_isPoincareStandard_discarded_boundary_tolerance.{u}
   obtain ⟨eta₁, heta₁, hcomponent⟩ :=
@@ -388,7 +386,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
           (∀ x : (H.stage i.castSucc).Carrier,
             ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
               q < (H.event i).incoming.flow.scalar t x →
-                ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+                ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
                   W.capTubeHasNeckChart eps) →
           ∀ Ctime : ℝ≥0, (∀ x : (H.stage i.castSucc).Carrier,
             ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -411,7 +409,7 @@ theorem exists_poincareStandardDiscarded_tolerance_of_canonical_neighborhoods :
     | cap data depth =>
       refine Or.inr ⟨data.core.carrier, ⟨data.coreModel⟩, data.core_inside.trans interior_subset, ?_⟩
       have hball := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-        ((H.event i).incoming.flow.base.metric t) data.center_inside
+        ((H.event i).incoming.flow.metric t) data.center_inside
         (r := ENNReal.ofReal (10000 / Real.sqrt ((H.event i).incoming.flow.scalar t x))) (by
           intro z hz
           have hztube : z ∈ data.tube := (data.overlap_eq.symm ▸ hz).2

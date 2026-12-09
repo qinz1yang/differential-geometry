@@ -93,20 +93,20 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem solution_chartChristoffel_jets_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (i j k : Fin (Module.finrank ℝ E)) (r : ℕ) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
-      (chartChristoffel (I := I) (S.base.metric q.1) p i j k) q.2)
+      (chartChristoffel (I := I) (S.metric q.1) p i j k) q.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
   have hW := isOpen_extChartAt_target (I := I) p
   have hs (t : ℝ) : ContDiffOn ℝ ∞
-      (chartChristoffel (I := I) (S.base.metric t) p i j k) (extChartAt I p).target := by
+      (chartChristoffel (I := I) (S.metric t) p i j k) (extChartAt I p).target := by
     simpa only [hW.interior_eq] using
-      chartChristoffel_contDiffOn_interior (I := I) (S.base.metric t) p i j k
+      chartChristoffel_contDiffOn_interior (I := I) (S.metric t) p i j k
   apply Topology.continuousOn_prod_of_uniform_time_sequence_convergence hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
-      (chartChristoffel (I := I) (S.base.metric t) p i j k) y)
+      (chartChristoffel (I := I) (S.metric t) p i j k) y)
   · intro t _ y hy
     exact ((hs t).contDiffAt (hW.mem_nhds hy)).continuousAt_iteratedFDeriv
       (by exact_mod_cast le_top) |>.continuousWithinAt
@@ -114,20 +114,20 @@ theorem solution_chartChristoffel_jets_continuousOn_carrier
     have hgram := solution_chartGram_mapCInf_of_carrier_time_sequence S hS
       hcarrier hregular ht p τ hτ hτt
     have hchr := mapCInfConvergence_chartChristoffel_of_gram
-      (fun n => S.base.metric (τ n)) (S.base.metric t) p hW (fun _ hx => hx) hgram i j k
+      (fun n => S.metric (τ n)) (S.metric t) p hW (fun _ hx => hx) hgram i j k
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hchr
       (fun n => hs (τ n)) (hs t) r
 
 theorem exists_uniform_chartChristoffel_jet_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (K : Set E) (hK : IsCompact K) (hKW : K ⊆ (extChartAt I p).target)
     (r : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ y ∈ K,
       ∀ i j k : Fin (Module.finrank ℝ E),
-        ‖iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.base.metric t) p i j k) y‖ ≤ C := by
+        ‖iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.metric t) p i j k) y‖ ≤ C := by
   let F := fun q : ℝ × E => fun i j k : Fin (Module.finrank ℝ E) =>
-    iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.base.metric q.1) p i j k) q.2
+    iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.metric q.1) p i j k) q.2
   have hF : ContinuousOn F (Icc a b ×ˢ K) := by
     apply continuousOn_pi.mpr
     intro i
@@ -148,20 +148,20 @@ theorem exists_uniform_chartChristoffel_jet_bound
     _ ≤ max C 0 := le_max_left _ _
 
 theorem solution_chartInvGram_jets_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (i j : Fin (Module.finrank ℝ E)) (r : ℕ) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ r
-      (chartInvGramOnE (I := I) (S.base.metric q.1) p i j) q.2)
+      (chartInvGramOnE (I := I) (S.metric q.1) p i j) q.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
   have hW := isOpen_extChartAt_target (I := I) p
   have hs (t : ℝ) : ContDiffOn ℝ ∞
-      (chartInvGramOnE (I := I) (S.base.metric t) p i j) (extChartAt I p).target :=
+      (chartInvGramOnE (I := I) (S.metric t) p i j) (extChartAt I p).target :=
     DifferentialGeometry.Geometry.Operator.chartInvGramOnE_contDiffOn
-      (I := I) (S.base.metric t) p i j
+      (I := I) (S.metric t) p i j
   apply Topology.continuousOn_prod_of_uniform_time_sequence_convergence hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
-      (chartInvGramOnE (I := I) (S.base.metric t) p i j) y)
+      (chartInvGramOnE (I := I) (S.metric t) p i j) y)
   · intro t _ y hy
     exact ((hs t).contDiffAt (hW.mem_nhds hy)).continuousAt_iteratedFDeriv
       (by exact_mod_cast le_top) |>.continuousWithinAt
@@ -169,27 +169,27 @@ theorem solution_chartInvGram_jets_continuousOn_carrier
     have hgram := solution_chartGram_mapCInf_of_carrier_time_sequence S hS
       hcarrier hregular ht p τ hτ hτt
     have hop := mapCInfConvergence_chartJetOperator
-      (fun n => S.base.metric (τ n)) (S.base.metric t) p hW (fun _ hx => hx) hgram
+      (fun n => S.metric (τ n)) (S.metric t) p hW (fun _ hx => hx) hgram
       (fun J => (Matrix.of J.1)⁻¹ i j) (fun _ hJ => contDiffAt_jetInvGram hJ i j)
     have hconv : MapCInfConvergenceOnCompacts (extChartAt I p).target
-        (fun n => chartInvGramOnE (I := I) (S.base.metric (τ n)) p i j)
-        (chartInvGramOnE (I := I) (S.base.metric t) p i j) := by
+        (fun n => chartInvGramOnE (I := I) (S.metric (τ n)) p i j)
+        (chartInvGramOnE (I := I) (S.metric t) p i j) := by
       exact hop.congr hW
-        (fun n y _ => (jet2_chartGram_invGram (S.base.metric (τ n)) p y i j).symm)
-        (fun y _ => (jet2_chartGram_invGram (S.base.metric t) p y i j).symm)
+        (fun n y _ => (jet2_chartGram_invGram (S.metric (τ n)) p y i j).symm)
+        (fun y _ => (jet2_chartGram_invGram (S.metric t) p y i j).symm)
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hconv
       (fun n => hs (τ n)) (hs t) r
 
 theorem exists_uniform_chartInvGram_jet_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (K : Set E) (hK : IsCompact K) (hKW : K ⊆ (extChartAt I p).target)
     (r : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ y ∈ K,
       ∀ i j : Fin (Module.finrank ℝ E),
-        ‖iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.base.metric t) p i j) y‖ ≤ C := by
+        ‖iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.metric t) p i j) y‖ ≤ C := by
   let F := fun q : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-    iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.base.metric q.1) p i j) q.2
+    iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.metric q.1) p i j) q.2
   have hF : ContinuousOn F (Icc a b ×ˢ K) := by
     apply continuousOn_pi.mpr
     intro i
@@ -270,19 +270,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 theorem exists_uniform_ancient_chart_ellipticity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (K : Set E) (hK : IsCompact K) (hKW : K ⊆ (extChartAt I p).target) :
     ∃ ℓ : ℝ, 0 < ℓ ∧ ∀ t ∈ Icc a b, ∀ y ∈ K,
       ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
         ℓ * (∑ i, ξ i ^ 2) ≤ ∑ i, ∑ j,
-          chartInvGramOnE (I := I) (S.base.metric t) p i j y * ξ i * ξ j := by
+          chartInvGramOnE (I := I) (S.metric t) p i j y * ξ i * ξ j := by
   classical
   let N := Fin (Module.finrank ℝ E)
   let Q := fun q : ℝ × E => fun ξ : EuclideanSpace ℝ N =>
-    ∑ i : N, ∑ j : N, chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2 * ξ i * ξ j
+    ∑ i : N, ∑ j : N, chartInvGramOnE (I := I) (S.metric q.1) p i j q.2 * ξ i * ξ j
   have hentry (i j : N) : ContinuousOn
-      (fun q : ℝ × E => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+      (fun q : ℝ × E => chartInvGramOnE (I := I) (S.metric q.1) p i j q.2)
       (Icc a b ×ˢ K) := by
     have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
       (solution_chartInvGram_jets_continuousOn_carrier S hS hcarrier hregular p i j 0)
@@ -304,10 +304,10 @@ theorem exists_uniform_ancient_chart_ellipticity
       apply hξ
       ext i
       exact congrFun heq i
-    have hpd := chartInvGramOnE_posDef (I := I) (S.base.metric q.1) p (hKW hq.2)
+    have hpd := chartInvGramOnE_posDef (I := I) (S.metric q.1) p (hKW hq.2)
     have hdot := hpd.dotProduct_mulVec_pos hξfun
     have heq : star (fun i : N => ξ i) ⬝ᵥ
-        (Matrix.of fun i j : N => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+        (Matrix.of fun i j : N => chartInvGramOnE (I := I) (S.metric q.1) p i j q.2)
           *ᵥ (fun i : N => ξ i) = Q q ξ := by
       simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, Matrix.of_apply, Q]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -355,35 +355,35 @@ private theorem partialDeriv_smoothOn
   exact (hf.fderiv_of_isOpen hU (m := ∞) (by simp)).clm_apply contDiffOn_const
 
 private theorem inverse_coeff_continuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun q : ℝ × E => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+    ContinuousOn (fun q : ℝ × E => chartInvGramOnE (I := I) (S.metric q.1) p i j q.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
   have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
     (solution_chartInvGram_jets_continuousOn_carrier S hS hcarrier hregular p i j 0)
   simpa only [Function.comp_def, iteratedFDeriv_zero_apply] using h
 
 private theorem connection_coeff_continuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) (i j k : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun q : ℝ × E => chartChristoffel (I := I) (S.base.metric q.1) p i j k q.2)
+    ContinuousOn (fun q : ℝ × E => chartChristoffel (I := I) (S.metric q.1) p i j k q.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
   have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
     (solution_chartChristoffel_jets_continuousOn_carrier S hS hcarrier hregular p i j k 0)
   simpa only [Function.comp_def, iteratedFDeriv_zero_apply] using h
 
 private theorem chart_laplacian_continuous
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (p : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     ContinuousOn (fun q : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2 *
+        chartInvGramOnE (I := I) (S.metric q.1) p i j q.2 *
           (partialDeriv (E := E) i (partialDeriv (E := E) j (scalarOnE (I := I) p f)) q.2 -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (S.base.metric q.1) p i j k q.2 *
+              chartChristoffel (I := I) (S.metric q.1) p i j k q.2 *
                 partialDeriv (E := E) k (scalarOnE (I := I) p f) q.2))
       (Iic b ×ˢ (extChartAt I p).target) := by
   have hW := isOpen_extChartAt_target (I := I) p
@@ -398,7 +398,7 @@ private theorem chart_laplacian_continuous
     ((hfirst k).continuousOn.comp continuousOn_snd (fun q hq => hq.2))
 
 theorem solution_laplacian_continuousOn_carrier
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     ContinuousOn (fun q : ℝ × M => laplacianAt (flowG S) q.1 f q.2)
@@ -422,8 +422,8 @@ theorem solution_laplacian_continuousOn_carrier
   refine (hlocal.congr ?_).mono ?_
   · intro z hz
     simp only [Function.comp_apply]
-    change laplacian (leviCivitaConnection (I := I) (S.base.metric z.1)) (S.base.metric z.1) f z.2 = _
-    rw [laplacian_eq_chart_hessian_trace (I := I) (S.base.metric z.1) p hf
+    change laplacian (leviCivitaConnection (I := I) (S.metric z.1)) (S.metric z.1) f z.2 = _
+    rw [laplacian_eq_chart_hessian_trace (I := I) (S.metric z.1) p hf
       (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hz.2)]
     simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def, chartInvGramOnE_def]
     rw [(extChartAt I p).left_inv
@@ -432,7 +432,7 @@ theorem solution_laplacian_continuousOn_carrier
     exact ⟨hz.1.1, hz.2.2⟩
 
 theorem exists_uniform_solution_laplacian_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (K : Set M) (hK : IsCompact K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ x ∈ K,
@@ -489,7 +489,7 @@ private theorem radial_gradient_formula
     (by simpa only [chartRadiusSq] using hfeq)
 
 theorem exists_ancient_local_cubic_cutoff
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (c : M) {U : Set M} (hU : U ∈ 𝓝 c) :
     ∃ K : Set M, IsCompact K ∧ K ⊆ U ∧ c ∈ K ∧
@@ -497,7 +497,7 @@ theorem exists_ancient_local_cubic_cutoff
         (∀ x ∉ K, f x ≤ 0) ∧ ∃ C ℓ ρ : ℝ, 0 ≤ C ∧ 0 < ℓ ∧ 0 < ρ ∧
           ∀ t ∈ Icc a b, ∀ x, 0 < f x →
             -C ≤ heatOperatorWithDrift (flowG S) t (fun _ => 0) f x ∧
-              4 * ℓ * (ρ ^ 2 - f x) ≤ (S.base.metric t).inner x
+              4 * ℓ * (ρ ^ 2 - f x) ≤ (S.metric t).inner x
                 (gradientAt (flowG S) t f x) (gradientAt (flowG S) t f x) := by
   classical
   obtain ⟨β, _, hβU⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) c).mem_iff.mp hU
@@ -561,15 +561,15 @@ theorem exists_ancient_local_cubic_cutoff
     constructor
     · simpa only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt] using
         (abs_le.mp (hbound t ht x hxK)).1
-    · have hgrad := radial_gradient_formula (S.base.metric t) hf c x hxsource ρ heq
+    · have hgrad := radial_gradient_formula (S.metric t) hf c x hxsource ρ heq
       have he := hell t ht (extChartAt I c x) ⟨x, hxK, rfl⟩
         (fun i => (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i)
       have hsum : ρ ^ 2 - f x =
           ∑ i, (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i ^ 2 := by
         rw [heq.self_of_nhds, sub_sub_cancel]
         exact EuclideanSpace.real_norm_sq_eq _
-      change 4 * ℓ * (ρ ^ 2 - f x) ≤ (S.base.metric t).inner x
-        (gradientFun (I := I) (S.base.metric t) f x) (gradientFun (I := I) (S.base.metric t) f x)
+      change 4 * ℓ * (ρ ^ 2 - f x) ≤ (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t) f x) (gradientFun (I := I) (S.metric t) f x)
       rw [hgrad, hsum]
       nlinarith
 
@@ -593,7 +593,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem positive_at_terminal_of_upperSupport
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T : ℝ} (hT : 0 < T)
     (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
     {u : ℝ → M → ℝ}
@@ -611,7 +611,7 @@ private theorem positive_at_terminal_of_upperSupport
         -D ≤ heatOperatorWithDrift (flowG S) t (fun _ => 0) f y) ∧
       (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
         4 * ℓ * (ρ ^ 2 - f y) ≤
-          (S.base.metric t).inner y (gradientAt (flowG S) t f y)
+          (S.metric t).inner y (gradientAt (flowG S) t f y)
             (gradientAt (flowG S) t f y)) := by
     have hu0 : Continuous (u 0) := by
       apply continuousOn_univ.mp
@@ -631,44 +631,44 @@ private theorem positive_at_terminal_of_upperSupport
     (flowG S) hT hu hunonneg hsupport x hux hcut
 
 private theorem least_eigenvalue_pos_at_terminal_inner
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ} (hT : 0 < T)
     (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
     (hR : ∀ t ∈ Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.base.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M)
-    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
-      ⟨S.base.rm04 0 x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric 0) x⟩) :
-    0 < leastCurvatureOperatorEigenvalueAt (S.base.metric T) x
-      ⟨S.base.rm04 T x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric T) x⟩ := by
+    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.metric 0) x
+      ⟨S.rm04 0 x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric 0) x⟩) :
+    0 < leastCurvatureOperatorEigenvalueAt (S.metric T) x
+      ⟨S.rm04 T x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric T) x⟩ := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   let u : ℝ → M → ℝ := fun t y =>
-    2 * leastCurvatureOperatorEigenvalueAt (S.base.metric t) y
-      ⟨S.base.rm04 t y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) y⟩
+    2 * leastCurvatureOperatorEigenvalueAt (S.metric t) y
+      ⟨S.rm04 t y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) y⟩
   have hslab : Icc 0 T ⊆ D.carrier := by
     rw [hcarrier]
     exact fun _ ht => ht.2
   have hreg : Ioo 0 T ⊆ D.regular := by
     rw [hregular]
     exact fun _ ht => ht.2
-  have hclosed : IsSolutionOn (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) :=
+  have hclosed : IsSolutionOn (S) (RealTimeInterval.closed 0 T hT.le) :=
     isSolutionOn_timeRestrict hS hslab hreg
   have hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2)
       (Icc 0 T ×ˢ (univ : Set M)) :=
     (continuousOn_leastCurvatureOperatorEigenvalueAt_rm04 hT
-      (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) hclosed
+      (S) hclosed
       (fun y => (VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).const_mul 2
   have hunonneg : ∀ t ∈ Icc 0 T, ∀ y, 0 ≤ u t y := by
     intro t ht y
     apply mul_nonneg (by norm_num)
     exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
-      (S.base.metric t) ((VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).mpr
+      (S.metric t) ((VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).mpr
       (hR t ht y)
   have hsupport : ∀ B ∈ Ioo 0 T, ∀ t ∈ Ioc 0 B, ∀ y,
       Nonempty (DifferentialGeometry.Analysis.Parabolic.ParabolicUpperSupportAt
@@ -691,19 +691,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {T : ℝ} (hT : 0 < T)
     (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
     (hR : ∀ t ∈ Icc 0 T, ∀ x,
-      (⟨metricRm04At (S.base.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M)
-    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric 0) x)) :
-    0 < leastCurvatureOperatorEigenvalueAt (S.base.metric T) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric T) x) := by
+    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.metric 0) x
+      (metricAlgebraicCurvatureTensorAt (S.metric 0) x)) :
+    0 < leastCurvatureOperatorEigenvalueAt (S.metric T) x
+      (metricAlgebraicCurvatureTensorAt (S.metric T) x) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by
     simpa only [finrank_euclideanSpace, Fintype.card_fin] using hdim)
@@ -712,35 +712,35 @@ theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
   let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
   let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let U := S.pullback e
-  have hU : IsSolutionOn U := hS.pullback S e
+  have hU : IsSolutionOn U D := hS.pullback S e
   have hdimP : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
   have heigen (t : ℝ) (y : P) :
-      leastCurvatureOperatorEigenvalueAt (U.base.metric t) y
-        (metricAlgebraicCurvatureTensorAt (U.base.metric t) y) =
-      leastCurvatureOperatorEigenvalueAt (S.base.metric t) (e y)
-        (metricAlgebraicCurvatureTensorAt (S.base.metric t) (e y)) :=
-    leastCurvatureOperatorEigenvalueAt_pullbackMetricCross (S.base.metric t) e y
+      leastCurvatureOperatorEigenvalueAt (U.metric t) y
+        (metricAlgebraicCurvatureTensorAt (U.metric t) y) =
+      leastCurvatureOperatorEigenvalueAt (S.metric t) (e y)
+        (metricAlgebraicCurvatureTensorAt (S.metric t) (e y)) :=
+    leastCurvatureOperatorEigenvalueAt_pullbackMetricCross (S.metric t) e y
   have hRU : ∀ t ∈ Icc 0 T, ∀ y : P,
-      (⟨metricRm04At (U.base.metric t) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.base.metric t) y⟩ :
+      (⟨metricRm04At (U.metric t) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.metric t) y⟩ :
           algebraicCurvatureTensorSubmodule (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
             (M := P) y) ∈ algebraicCurvatureOperatorNonnegativeCone := by
     intro t ht y
-    change metricAlgebraicCurvatureTensorAt (U.base.metric t) y ∈
+    change metricAlgebraicCurvatureTensorAt (U.metric t) y ∈
       algebraicCurvatureOperatorNonnegativeCone
     apply (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
-      (U.base.metric t) hdimP).mp
+      (U.metric t) hdimP).mp
     rw [heigen]
     exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
-      (S.base.metric t) hdim).mpr (hR t ht (e y))
-  have hposU : 0 < leastCurvatureOperatorEigenvalueAt (U.base.metric 0) (e.symm x)
-      (metricAlgebraicCurvatureTensorAt (U.base.metric 0) (e.symm x)) := by
+      (S.metric t) hdim).mpr (hR t ht (e y))
+  have hposU : 0 < leastCurvatureOperatorEigenvalueAt (U.metric 0) (e.symm x)
+      (metricAlgebraicCurvatureTensorAt (U.metric 0) (e.symm x)) := by
     rw [heigen, e.apply_symm_apply]
     exact hpos
   have hp := least_eigenvalue_pos_at_terminal_inner U hU hdimP hT hcarrier hregular
     hRU (e.symm x) hposU
-  change 0 < leastCurvatureOperatorEigenvalueAt (U.base.metric T) (e.symm x)
-    (metricAlgebraicCurvatureTensorAt (U.base.metric T) (e.symm x)) at hp
+  change 0 < leastCurvatureOperatorEigenvalueAt (U.metric T) (e.symm x)
+    (metricAlgebraicCurvatureTensorAt (U.metric T) (e.symm x)) at hp
   rw [heigen, e.apply_symm_apply] at hp
   exact hp
 
@@ -760,26 +760,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem leastCurvatureOperatorEigenvalueAt_eq_zero_of_terminal_eq_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (hcarrier : D.carrier = Iic 0) (hregular : D.regular = Iio 0)
-    (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.base.metric t) x ∈
+    (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M)
-    (hzero : leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric 0) x) = 0)
+    (hzero : leastCurvatureOperatorEigenvalueAt (S.metric 0) x
+      (metricAlgebraicCurvatureTensorAt (S.metric 0) x) = 0)
     {s : ℝ} (hs : s < 0) :
-    leastCurvatureOperatorEigenvalueAt (S.base.metric s) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric s) x) = 0 := by
+    leastCurvatureOperatorEigenvalueAt (S.metric s) x
+      (metricAlgebraicCurvatureTensorAt (S.metric s) x) = 0 := by
   have hnonneg :=
     (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
-    (S.base.metric s) hdim).mpr (hR s hs.le x)
+    (S.metric s) hdim).mpr (hR s hs.le x)
   apply le_antisymm _ hnonneg
   by_contra hnot
-  have hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.base.metric s) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric s) x) := lt_of_not_ge hnot
+  have hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.metric s) x
+      (metricAlgebraicCurvatureTensorAt (S.metric s) x) := lt_of_not_ge hnot
   let U := S.timeShift s
-  have hU : IsSolutionOn U := isSolutionOn_timeShift hS s
+  have hU : IsSolutionOn U (D.timeShift s) := isSolutionOn_timeShift hS s
   have hTU : 0 < -s := neg_pos.mpr hs
   have hcarrierU : (D.timeShift s).carrier = Iic (-s) := by
     ext t
@@ -790,36 +790,36 @@ theorem leastCurvatureOperatorEigenvalueAt_eq_zero_of_terminal_eq_zero
     simp only [RealTimeInterval.timeShift_regular, mem_ofPred_eq, hregular, mem_Iio]
     constructor <;> intro h <;> linarith
   have hRU : ∀ t ∈ Icc 0 (-s), ∀ y : M,
-      (⟨metricRm04At (U.base.metric t) y,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.base.metric t) y⟩ :
+      (⟨metricRm04At (U.metric t) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.metric t) y⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) y) ∈
             algebraicCurvatureOperatorNonnegativeCone := by
     intro t ht y
     exact hR (t + s) (by linarith [ht.2]) y
-  have hposU : 0 < leastCurvatureOperatorEigenvalueAt (U.base.metric 0) x
-      (metricAlgebraicCurvatureTensorAt (U.base.metric 0) x) := by
-    simpa only [U, SolutionOn.timeShift_base_metric, zero_add] using hpos
+  have hposU : 0 < leastCurvatureOperatorEigenvalueAt (U.metric 0) x
+      (metricAlgebraicCurvatureTensorAt (U.metric 0) x) := by
+    simpa only [U, SolutionFamily.timeShift_metric, zero_add] using hpos
   have hp := leastCurvatureOperatorEigenvalueAt_pos_at_terminal
     U hU hdim hTU hcarrierU hregularU hRU x hposU
-  simp only [U, SolutionOn.timeShift_base_metric, neg_add_cancel, hzero,
+  simp only [U, SolutionFamily.timeShift_metric, neg_add_cancel, hzero,
     lt_self_iff_false] at hp
 
 theorem exists_negative_time_null_plane_of_terminal_least_eigenvalue_eq_zero
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     (hcarrier : D.carrier = Iic 0) (hregular : D.regular = Iio 0)
-    (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.base.metric t) x ∈
+    (hR : ∀ t ≤ 0, ∀ x, metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M)
-    (hzero : leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
-      (metricAlgebraicCurvatureTensorAt (S.base.metric 0) x) = 0)
+    (hzero : leastCurvatureOperatorEigenvalueAt (S.metric 0) x
+      (metricAlgebraicCurvatureTensorAt (S.metric 0) x) = 0)
     {s : ℝ} (hs : s < 0) :
     ∃ v w : TangentSpace I x,
-      0 < (S.base.metric s).inner x v v * (S.base.metric s).inner x w w -
-        ((S.base.metric s).inner x v w) ^ 2 ∧
-      S.base.rm04 s x (vec4 v w w v) = 0 := by
+      0 < (S.metric s).inner x v v * (S.metric s).inner x w w -
+        ((S.metric s).inner x v w) ^ 2 ∧
+      S.rm04 s x (vec4 v w w v) = 0 := by
   exact exists_null_plane_of_leastCurvatureOperatorEigenvalueAt_eq_zero
-    (S.base.metric s) x hdim
+    (S.metric s) x hdim
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_terminal_eq_zero
       S hS hdim hcarrier hregular hR x hzero hs)
 

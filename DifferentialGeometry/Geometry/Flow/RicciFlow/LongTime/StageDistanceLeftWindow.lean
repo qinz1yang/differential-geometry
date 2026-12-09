@@ -38,11 +38,11 @@ theorem ObservedHistory.exists_stage_left_window
   let p' : G.terminalRegularOpen := ⟨p, hmem p⟩
   let q' : G.terminalRegularOpen := ⟨q, hmem q⟩
   have hclosedMetric (u : ℝ) :
-      A.flow.base.metric u = H.stageMetric (H.activeStage v) u :=
+      A.flow.metric u = H.stageMetric (H.activeStage v) u :=
     H.closedPrefixAt_metric v hage u
   have hmetric (u : ℝ) :
-      G.flow.base.metric u = H.stageMetric (H.activeStage v) u := by
-    change A.flow.base.metric u = _
+      G.flow.metric u = H.stageMetric (H.activeStage v) u := by
+    change A.flow.metric u = _
     exact hclosedMetric u
   have hdist : riemannianEDistOf L.metric p' q' =
       riemannianEDistOf (H.stageMetric (H.activeStage v) v) p q := by

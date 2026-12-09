@@ -41,18 +41,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
 
 @[simp] theorem highCurvatureArcSeq_atTime [SigmaCompactSpace M] {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) (s : ℝ) :
     ((highCurvatureArcSeq hT S hS x t htmem htpos hpos).term i).atTime s =
       ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).atTime s := by
-  exact atTime_cast (highCurvatureInterval_eq_arcInterval hT S x t htpos hpos i) _ s
+  exact atTime_cast (highCurvatureInterval_eq_arcInterval S x t htpos hpos i) _ s
 
 theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -68,13 +68,13 @@ theorem exists_highCurvatureArcSeq_window_estimates [CompactSpace M] [ConnectedS
             A hA hcov).term k).M,
           curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
             (((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
-              A hA hcov).term k).S.base.metric s) y ≤
+              A hA hcov).term k).S.metric s) y ≤
             shiLocalUniformBound 3 m 16 4 * 16 := by
   let X := highCurvatureArcSeq hT S hS x t htmem htpos hpos
   obtain ⟨rho, hrho, hinj⟩ := highCurvatureFlowSequence_hasInjRadiusAt_eventually
     hT S hS x t htmem htpos hpos hmax hscalar
   have hwindow := high_curvature_interval_eventually_contains_closed_window
-    hT S x t htpos hpos htheta htlower hscalar A
+    S x t htpos hpos htheta htlower hscalar A
   have hrm := highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
     hT S hS x t htmem htpos hpos hmax hscalar
   have hspatial := highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
@@ -136,8 +136,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [ConnectedSpace M]
     [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] {T theta A : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
@@ -153,12 +153,12 @@ theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [Con
             A hA hcov).term k).M,
           curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m
             (((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
-              A hA hcov).term k).S.base.metric s) y ≤
+              A hA hcov).term k).S.metric s) y ≤
             shiLocalUniformBound 3 m 16 4 * 16) ∧
       ∀ n : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ k : ℕ,
         MovingShiBoundOn univ (-A) 0
           (fun _ s => ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
-            A hA hcov).term k).S.base.metric s) n K := by
+            A hA hcov).term k).S.metric s) n K := by
   have hmain := exists_highCurvatureArcSeq_window_estimates
     hT S hS x t htmem htpos hpos hmax htheta htlower hscalar hA
   obtain ⟨N, hcov, hest, hspatial⟩ := hmain

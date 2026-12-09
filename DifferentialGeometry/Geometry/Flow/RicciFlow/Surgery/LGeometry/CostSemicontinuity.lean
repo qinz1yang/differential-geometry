@@ -59,12 +59,12 @@ private theorem continuous_stage_clock_edist
   obtain ⟨G, hG⟩ := H.exists_stage_incomingSlab_metric first (hapos.1.trans hapos.2)
   let D := RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
   have hcont := metricTensor_cont_restrict_of_metricFamilySmoothOn
-    G.flow.base.metric G.equation.smoothMetric (Subset.refl D.carrier)
+    G.flow.metric G.equation.smoothMetric (Subset.refl D.carrier)
   have hJ : D.carrier.OrdConnected := by
     change (Set.Ico (H.time first) (H.stageEndTime first)).OrdConnected
     exact ordConnected_Ico
   have hd := Geometry.Riemannian.continuousOn_riemannianEDistOf
-    G.flow.base.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
+    G.flow.metric hJ hcont (fun _ _ => RiemannianMetricComplete.of_compact _) O
   have hm : Continuous (fun z : Icc a b × (H.stage first).Carrier =>
       (T - z.1.val ^ 2, z.2)) :=
     (continuous_const.sub ((continuous_subtype_val.comp continuous_fst).pow 2)).prodMk

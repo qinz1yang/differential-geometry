@@ -40,18 +40,18 @@ private theorem volume_ge_of_stage_window {κ r : ℝ} (t : Icc (0 : ℝ) H.hori
   have ht : H.time (H.activeStage t) < (t : ℝ) := by
     have : 0 < r ^ 2 := by positivity
     linarith
-  let B : Perelman.FlowMetricBall (H.closedPrefixAt t ht).flow
+  let B : Perelman.FlowMetricBall (D := (RealTimeInterval.closed _ _ (H.closedPrefixAt t ht).lt.le)) (H.closedPrefixAt t ht).flow
       ⟨t, H.activeStage_time_le t, le_rfl⟩ := ⟨p, r, hr⟩
   have hB : B.IsParabolicallyRmControlled := by
     refine ⟨fun v hv => ?_, fun v hv x hx => ?_⟩
     · change H.time (H.activeStage t) ≤ v ∧ v ≤ (t : ℝ)
       exact ⟨hwin.trans hv.1, hv.2⟩
     · have hx' : x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
-        change x ∈ riemannianBallOf ((H.closedPrefixAt t ht).flow.base.metric t) p r at hx
+        change x ∈ riemannianBallOf ((H.closedPrefixAt t ht).flow.metric t) p r at hx
         rwa [H.closedPrefixAt_metric] at hx
       have hb := hbound v hv x hx'
-      change r ^ 4 * Tensor0SBundle.normSq0S ((H.closedPrefixAt t ht).flow.base.metric v) x 4
-        (metricRm04At ((H.closedPrefixAt t ht).flow.base.metric v) x) ≤ 1
+      change r ^ 4 * Tensor0SBundle.normSq0S ((H.closedPrefixAt t ht).flow.metric v) x 4
+        (metricRm04At ((H.closedPrefixAt t ht).flow.metric v) x) ≤ 1
       rw [H.closedPrefixAt_metric]
       exact hb
   exact hvol p (H.isParabolicallyRmControlledBall_of_closedPrefixAt t ht B hB)
@@ -81,7 +81,7 @@ theorem isKappaNoncollapsed_of_noncollapsedBefore (H : RetainedCoreHistory.{u}) 
     have := (H.time_strictMono.monotone hsucc).trans (H.toHistory.activeStage_time_le t)
     exact absurd (this.trans_lt hτs) (lt_irrefl _)
   have hmet : ∀ v, H.toHistory.stageMetric j.castSucc v =
-      (H.toHistory.event j).incoming.flow.base.metric v :=
+      (H.toHistory.event j).incoming.flow.metric v :=
     fun v => ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory) j v
   have hvol := H.toHistory.volume_ge_of_stage_window (κ := κ) t j.castSucc hk B.center hr
     hwin (by
@@ -98,7 +98,7 @@ theorem isKappaNoncollapsed_of_noncollapsedBefore (H : RetainedCoreHistory.{u}) 
 theorem isKappaNoncollapsed_of_terminalNoncollapsedBefore (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {κ ρ t₀ : ℝ} (hκ : 0 < κ) (hnc : H.TerminalNoncollapsedBefore hend G hG κ ρ t₀)
     (τ : (RealTimeInterval.closedOpen _ s G.lt).FlowTime) (B : Perelman.FlowMetricBall G.flow τ) :
@@ -118,7 +118,7 @@ theorem isKappaNoncollapsed_of_terminalNoncollapsedBefore (H : RetainedCoreHisto
   have hk : H'.toHistory.activeStage t = Fin.last H'.toHistory.eventCount :=
     le_antisymm (Fin.le_last _) (H'.toHistory.le_activeStage t _ hT.le)
   have hmet : ∀ v, H'.toHistory.stageMetric (Fin.last H'.toHistory.eventCount) v =
-      G.flow.base.metric v :=
+      G.flow.metric v :=
     fun v => ObservedHistory.stageMetric_last_of_lt (H := H'.toHistory) (h := hT) v
   have hvol := H'.toHistory.volume_ge_of_stage_window (κ := κ) t _ hk B.center hr
     hwin (by

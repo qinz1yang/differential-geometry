@@ -41,9 +41,9 @@ theorem exists_metric_covariant_derivative_bounds_from_terminal_values_of_local_
     (A : ℕ → ℝ) (hA : ∀ q, 0 ≤ A q) :
     ∃ C : ℕ → ℝ, (∀ q, 0 ≤ C q) ∧
       ∀ (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
-        (D : RealTimeInterval) (S : ℕ → SolutionOn (I := I) (M := U) D),
-      (∀ i, IsSolutionOn (S i)) →
-      (∀ i t, (S i).family.metric t = (gSeq i t).restrictOpen U) →
+        (D : RealTimeInterval) (S : ℕ → SolutionFamily (I := I) (M := U)),
+      (∀ i, IsSolutionOn (S i) D) →
+      (∀ i t, (S i).metric t = (gSeq i t).restrictOpen U) →
       (Icc c b ⊆ D.carrier) → (Ico c b ⊆ D.regular) →
       (∀ i, ∀ t ∈ Icc c b, MetricUniformEquivalentOn U gRef (gSeq i t) B) →
       MovingShiBoundOn U c b gSeq N K →
@@ -61,12 +61,10 @@ theorem exists_metric_covariant_derivative_bounds_from_terminal_values_of_local_
   · intro q _ _ i x hx
     have hc := solution_metricCovDerivNorm_continuousOn_closed_interval
       (S i) (hS i) hcb hslab hreg (gRef.restrictOpen U) q ⟨x, hx⟩
-    have heq : (fun t => metricCovDerivNorm q ((S i).base.metric t)
+    have heq : (fun t => metricCovDerivNorm q ((S i).metric t)
         (gRef.restrictOpen U) ⟨x, hx⟩) =
         (fun t => metricCovDerivNorm q (gSeq i t) gRef x) := by
       funext t
-      change metricCovDerivNorm q ((S i).family.metric t)
-        (gRef.restrictOpen U) ⟨x, hx⟩ = _
       rw [hmet i t, covNorm_restrictOpen]
     rwa [heq] at hc
   · intro q _ _ i x hx t ht v

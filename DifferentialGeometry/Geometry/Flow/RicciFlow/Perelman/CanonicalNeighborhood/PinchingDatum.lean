@@ -63,66 +63,66 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 namespace Perelman
 
-def PhiAlmostNonnegative {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+def PhiAlmostNonnegative (S : SolutionFamily (I := I) (M := M))
     (W : Set Real) (Phi : Real → Real) : Prop :=
   ∀ t ∈ W, ∀ x : M,
-    curvatureOperatorLowerBoundAt (I := I) (S.base.metric t) x
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ (Phi (S.scalar t x))
+    curvatureOperatorLowerBoundAt (I := I) (S.metric t) x
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩ (Phi (S.scalar t x))
 
 omit [SigmaCompactSpace M] in
 theorem phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (W : Set Real)
+    (S : SolutionFamily (I := I) (M := M)) (W : Set Real)
     (Phi : Real → Real) (hdim : Module.finrank Real E = 3) :
     PhiAlmostNonnegative (I := I) (M := M) S W Phi ↔
       ∀ t ∈ W, ∀ x : M,
-        -Phi (S.scalar t x) ≤ leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ := by
+        -Phi (S.scalar t x) ≤ leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩ := by
   have hdimT : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3 := by
     intro x
     calc Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
       _ = 3 := hdim
   constructor
   · intro h t ht x
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t) x (hdimT x)
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x (hdimT x)
     have hiff := curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I)
-      (S.base.metric t) basis horth
-      (A := ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩) (K := Phi (S.scalar t x))
+      (S.metric t) basis horth
+      (A := ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩) (K := Phi (S.scalar t x))
     have hle := hiff.mp (h t ht x)
-    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.base.metric t) x
+    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.metric t) x
       basis horth]
     linarith
   · intro h t ht x
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t) x (hdimT x)
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric t) x (hdimT x)
     have hle := h t ht x
-    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.base.metric t) x
+    rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.metric t) x
       basis horth] at hle
     refine (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I)
-      (S.base.metric t) basis horth
-      (A := ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩) (K := Phi (S.scalar t x))).mpr ?_
+      (S.metric t) basis horth
+      (A := ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩) (K := Phi (S.scalar t x))).mpr ?_
     linarith
 
 omit [SigmaCompactSpace M] in
 theorem neg_le_orderedSectionalCurvaturesAt_of_phiAlmostNonnegative
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {W : Set Real}
+    {S : SolutionFamily (I := I) (M := M)} {W : Set Real}
     {Phi : Real → Real} (h : PhiAlmostNonnegative (I := I) (M := M) S W Phi)
     {t : Real} (ht : t ∈ W) {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) (i : Fin 3) :
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) (i : Fin 3) :
     -Phi (S.scalar t x) ≤ orderedSectionalCurvaturesAt (I := I) x basis
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ i := by
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩ i := by
   have hmin := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I)
-    (S.base.metric t) basis horth
-    (A := ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩) (K := Phi (S.scalar t x))).mp (h t ht x)
+    (S.metric t) basis horth
+    (A := ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩) (K := Phi (S.scalar t x))).mp (h t ht x)
   have hi : i ≤ (2 : Fin 3) := by
     fin_cases i <;> decide
   have hle := orderedSectionalCurvaturesAt_antitone (I := I) x basis
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩ hi
+    ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩ hi
   linarith
 
 private theorem bddBelow_hamiltonIveyPinchingSet {K : Real} (hK : 0 ≤ K) (s : Real) :
@@ -142,24 +142,24 @@ private theorem nonempty_hamiltonIveyPinchingSet (K s : Real) :
 
 omit [SigmaCompactSpace M] in
 private theorem neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {t0 T K : Real} (hK : 0 < K)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T)
     {t : Real} (ht : t ∈ Set.Icc t0 (t0 + T)) (x : M) :
-    -leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t) x⟩ ≤
+    -leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t) x⟩ ≤
       hamiltonIveyPinchingBound K (S.scalar t x) := by
   refine le_csInf (nonempty_hamiltonIveyPinchingSet K (S.scalar t x)) ?_
   rintro y ⟨d, hd, rfl⟩
   have hmain := hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
     (I := I) (M := M) S hK hd hprop t ht x
-  have hpinch : -leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ ≤
-      pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t) x⟩) := le_max_left _ _
+  have hpinch : -leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩ ≤
+      pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+        ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t) x⟩) := le_max_left _ _
   have hden : (1 : Real) ≤ 1 + 2 * K * (t - t0) := by
     have h := ht.1
     nlinarith
@@ -173,7 +173,7 @@ private theorem neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBo
 
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorRegionPropagationOn
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {t0 T K : Real} (hK : 0 < K)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     ∃ Phi : Real → Real, AdmissiblePinchingFunction Phi ∧
@@ -190,39 +190,39 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOpera
   obtain ⟨basis, horth, _⟩ := hprop t ht x
   have hbound := neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
     (I := I) (M := M) S hK hprop ht x
-  have hkey : -leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-      ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩ ≤ Phi0 (S.scalar t x) + K * Real.exp 3 := by
+  have hkey : -leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+      ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t) x⟩ ≤ Phi0 (S.scalar t x) + K * Real.exp 3 := by
     rcases le_total 0 (S.scalar t x) with hR | hR
     · have h1 := hge (S.scalar t x) hR
       linarith
     · have h1 := hamiltonIveyPinchingBound_le_of_nonpos (le_of_lt hK) hR
       have h2 := hPhi0.pos (S.scalar t x)
       linarith
-  have heq := leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.base.metric t) x
+  have heq := leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) (S.metric t) x
     basis horth
-    ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩
+    ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩
   dsimp only
-  rw [curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I) (S.base.metric t)
+  rw [curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le (I := I) (S.metric t)
     basis horth
-    (A := ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩)
+    (A := ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t) x⟩)
     (K := Phi0 (S.scalar t x) + K * Real.exp 3), ← heq]
   exact hkey
 
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorLowerBoundAt
     [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 ≤ T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
-    (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-      ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t0) x⟩ K) :
+    (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+      ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t0) x⟩ K) :
     ∃ Phi : Real → Real, AdmissiblePinchingFunction Phi ∧
       PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc t0 (t0 + T)) Phi :=
   exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorRegionPropagationOn
@@ -236,16 +236,16 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [CompactSpace M]
     {a b : ℝ} (hab : a < b)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab))
-    (hS : IsSolutionOn S) (hdim : Module.finrank ℝ E = 3) :
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen a b hab)) (hdim : Module.finrank ℝ E = 3) :
     ∃ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi ∧
       PhiAlmostNonnegative S (Ico a b) Phi := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K, hK, hKbound⟩ :=
-    exists_curvatureOperatorLowerBoundAt_metricRm04 (S.base.metric a) hdim
-  have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (S.base.metric a) x
-      ⟨S.base.rm04 a x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (S.base.metric a) x⟩ K := by
+    exists_curvatureOperatorLowerBoundAt_metricRm04 (S.metric a) hdim
+  have hinit : ∀ x : M, curvatureOperatorLowerBoundAt (S.metric a) x
+      ⟨S.rm04 a x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (S.metric a) x⟩ K := by
     simpa only [SolutionFamily.rm04, metricRm04_apply] using hKbound
   obtain ⟨Phi0, hPhi0, hge⟩ := DifferentialGeometry.Analysis.exists_admissiblePinchingFunction_ge
     (psi := hamiltonIveyPinchingBound K)
@@ -284,18 +284,18 @@ variable [IsManifold I 1 M]
 
 omit [SigmaCompactSpace M] in
 theorem phiAlmostNonnegative_paraSolution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {tau Q : Real} (hQ : 0 < Q) (htau : tau ∈ D.carrier) {W : Set Real} {Phi : Real → Real}
+    (S : SolutionFamily (I := I) (M := M))
+    {tau Q : Real} (hQ : 0 < Q) {W : Set Real} {Phi : Real → Real}
     (h : PhiAlmostNonnegative (I := I) (M := M) S W Phi) :
-    PhiAlmostNonnegative (I := I) (M := M) (parabolicSolution (I := I) S tau Q hQ htau)
+    PhiAlmostNonnegative (I := I) (M := M) (parabolicSolution (I := I) S tau Q hQ)
       {s : Real | parabolicTime tau Q s ∈ W} (rescalePinchingFunction Q Phi) := by
   intro s hs x
   have hbase := h (parabolicTime tau Q s) hs x
-  have hscalar : (parabolicSolution (I := I) S tau Q hQ htau).scalar s x =
+  have hscalar : (parabolicSolution (I := I) S tau Q hQ).scalar s x =
       Q⁻¹ * S.scalar (parabolicTime tau Q s) x := by
     rw [parabolicSolution_scalar]
   have hrescale : rescalePinchingFunction Q Phi
-      ((parabolicSolution (I := I) S tau Q hQ htau).scalar s x) =
+      ((parabolicSolution (I := I) S tau Q hQ).scalar s x) =
       Q⁻¹ * Phi (S.scalar (parabolicTime tau Q s) x) := by
     rw [hscalar]
     unfold rescalePinchingFunction
@@ -303,24 +303,24 @@ theorem phiAlmostNonnegative_paraSolution
     field_simp
   rw [hrescale]
   refine (curvatureOperatorLowerBoundAt_scaleMetric_smul_iff (I := I) (M := M) hQ
-    (S.base.metric (parabolicTime tau Q s)) _ x
-    ⟨S.base.rm04 (parabolicTime tau Q s) x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric (parabolicTime tau Q s)) x⟩ _
+    (S.metric (parabolicTime tau Q s)) _ x
+    ⟨S.rm04 (parabolicTime tau Q s) x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric (parabolicTime tau Q s)) x⟩ _
     (Phi (S.scalar (parabolicTime tau Q s) x)) rfl ?_).mpr hbase
-  exact parabolicSolution_rm04 (I := I) S tau Q hQ htau s x
+  exact parabolicSolution_rm04 (I := I) S tau Q hQ s x
 
 omit [SigmaCompactSpace M] in
 theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_paraSolution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t0 T K Q : Real} (hK : 0 < K) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier)
+    (S : SolutionFamily (I := I) (M := M))
+    {t0 T K Q : Real} (hK : 0 < K) (hQ : 0 < Q)
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
     ∃ Phi : Real → Real, AdmissiblePinchingFunction (rescalePinchingFunction Q Phi) ∧
-      PhiAlmostNonnegative (I := I) (M := M) (parabolicSolution (I := I) S t0 Q hQ ht0)
+      PhiAlmostNonnegative (I := I) (M := M) (parabolicSolution (I := I) S t0 Q hQ)
         {s : Real | parabolicTime t0 Q s ∈ Set.Icc t0 (t0 + T)} (rescalePinchingFunction Q Phi) := by
   obtain ⟨Phi, hPhi, hanc⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOperatorRegionPropagationOn
       (I := I) (M := M) S hK hprop
-  exact ⟨Phi, hPhi.rescale hQ, phiAlmostNonnegative_paraSolution (I := I) (M := M) S hQ ht0 hanc⟩
+  exact ⟨Phi, hPhi.rescale hQ, phiAlmostNonnegative_paraSolution (I := I) (M := M) S hQ hanc⟩
 
 end Rescaling
 

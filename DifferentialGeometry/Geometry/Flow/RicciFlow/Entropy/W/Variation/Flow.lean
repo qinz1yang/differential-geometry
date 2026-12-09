@@ -43,8 +43,8 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem revGram_smooth
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T : Real) {U : Set Real}
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T : Real) {U : Set Real}
     (hU : Set.MapsTo (fun r : Real => T - r) U D.regular)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -71,7 +71,7 @@ theorem revGram_smooth
     exact ⟨hU hp.1, hp.2⟩
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       ((fun q : Real × M =>
-        (S.family.metric q.1).inner q.2
+        (S.metric q.1).inner q.2
           (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i q.2)
           (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j q.2)) ∘
         fun p : Real × M => (T - p.1, p.2)) (U ×ˢ e.baseSet) :=
@@ -90,7 +90,7 @@ theorem revGram_smooth
     exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
   rw [hbasis i, hbasis j]
   have hmetric : (flowG (I := I) S).metric (T - p.1) =
-      S.family.metric (T - p.1) := by
+      S.metric (T - p.1) := by
     rfl
   rw [hmetric]
 
@@ -106,8 +106,8 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem revTrace_eq
     {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T s : Real)
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T s : Real)
     (hs : T - s ∈ D.regular) (x : M) :
     traceTimeDerivMetricAt (I := I)
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) s x =
@@ -127,7 +127,7 @@ theorem revTrace_eq
   have hEq : MetricVariationEquationDerivAt (I := I) G Ric s := by
     intro y X Y
     have hcomp := (metricDerivAt (I := I) S hS ⟨T - s, hs⟩ y X Y).comp s hsub
-    have hfun : ((fun r : Real => (S.family.metric r).inner y X Y) ∘
+    have hfun : ((fun r : Real => (S.metric r).inner y X Y) ∘
         fun r : Real => T - r) = fun r : Real => (G.metric r).inner y X Y := by
       funext r
       rfl
@@ -155,7 +155,7 @@ theorem revTrace_eq
             (-S.ricciAt (T - s) y
               (vec2 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y i y)
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y j y)))
-    rw [S.scalar_eq_metricTrace]
+    rw [S.scalar_apply]
     change -metricTracePair0SAt (I := I) (G.metric s)
       (S.ricciAt (T - s) y) = _
     rw [htrace]
@@ -191,8 +191,8 @@ omit [SigmaCompactSpace M] in
 theorem revScalar_time
     [I.Boundaryless]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T s : Real) (hs : T - s ∈ D.regular) (x : M) :
     HasDerivAt
       (fun r : Real => S.scalar (T - r) x)
@@ -218,7 +218,7 @@ theorem revScalar_time
   have hcomp := hbase.comp s hsub
   have hderiv :
       (laplacianAt (I := I) G (T - s) (S.scalar (T - s)) x +
-          2 * normSq0S (I := I) (S.family.metric (T - s)) x 2
+          2 * normSq0S (I := I) (S.metric (T - s)) x 2
             (S.ricci (T - s) x)) * (-1) =
         -(laplacianAt (I := I)
               (reverseFamily (I := I) (M := M) G T) s
@@ -226,7 +226,7 @@ theorem revScalar_time
             2 * normSq0S (I := I)
               ((reverseFamily (I := I) (M := M) G T).metric s)
               x 2 (S.ricci (T - s) x)) := by
-    simp only [laplacianAt, reverseFamily, G, flowG, SolutionOn.family]
+    simp only [laplacianAt, reverseFamily, G, flowG]
     ring
   have h := hcomp.congr_deriv hderiv
   have hfun : ((fun r : Real => S.scalar r x) ∘ fun r : Real => T - r) =
@@ -240,8 +240,8 @@ omit [SigmaCompactSpace M] in
 theorem revGradSq_time
     [I.Boundaryless]
     {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (V u : Real -> M -> Real) (n : Nat)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
       (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) V u)
@@ -326,7 +326,7 @@ theorem revGradSq_time
       rw [neg_apply]
       ring
     have h := hcomp.congr_deriv hderiv
-    have hfun : ((fun r : Real => (S.family.metric r).inner x X Y) ∘
+    have hfun : ((fun r : Real => (S.metric r).inner x X Y) ∘
         fun r : Real => T - r) = fun r : Real => (G.metric r).inner x X Y := by
       funext r
       rfl

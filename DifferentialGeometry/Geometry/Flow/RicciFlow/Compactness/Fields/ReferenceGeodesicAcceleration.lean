@@ -56,7 +56,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
         (X.term (subseq (co.φ k))).smooth
       ∀ t ∈ Icc a b, ∀ (beta : ℝ → P.M) (r : ℝ),
         beta r ∈ K → IsGeodesicAt R beta r →
-        let g := (X.term (subseq (co.φ k))).S.base.metric t
+        let g := (X.term (subseq (co.φ k))).S.metric t
         let betaMap := fun s ↦ Φ.map (co.φ k) (beta s)
         Real.sqrt (g.inner (betaMap r)
           (covDerivAlong g betaMap (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I betaMap s 1) r)
@@ -93,7 +93,7 @@ theorem FlowMetricConvergenceData.exists_eventually_mapped_reference_geodesic_ac
     exact (Φ.partialDiffeomorph (co.φ k)).isLocalDiffeomorphAt I I ∞ (hUs x.2)
   have hnorm := covDerivAlong_velocity_norm_map_of_local_isometry_on
     (gSeqExt Φ R bf hsrc (co.φ k) t)
-    ((X.term (subseq (co.φ k))).S.base.metric t) hU hf (hmetric t)
+    ((X.term (subseq (co.φ k))).S.metric t) hU hf (hmetric t)
     beta (hKU hbetaK) (DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hbeta)
   exact hnorm.le.trans (hN₁ k ((le_max_left _ _).trans hk) t ht beta r hbetaK hbeta)
 

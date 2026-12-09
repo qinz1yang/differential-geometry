@@ -40,7 +40,7 @@ theorem exists_regularCrossing_of_protected
 theorem terminal_scalar_le_of_eventually
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (T : G.TerminalLimitMetric) (x : G.terminalRegularOpen) {L : ℝ}
-    (h : ∀ᶠ t in 𝓝[<] s, metricScalarAt (G.flow.base.metric t) x.val ≤ L) :
+    (h : ∀ᶠ t in 𝓝[<] s, metricScalarAt (G.flow.metric t) x.val ≤ L) :
     metricScalarAt T.metric x ≤ L := by
   refine le_of_forall_pos_lt_add fun ε hε => ?_
   have hclose := T.eventually_scalar_close_on_compact (K := {x}) isCompact_singleton hε
@@ -55,7 +55,7 @@ theorem exists_regularCrossing_of_flow_nonpos
     (hOld : (H.event i).old = (H.event i).transition.trace.retainedCore)
     (x : (H.event i).incoming.terminalRegularOpen)
     (hflow : ∀ᶠ t in 𝓝[<] (H.time i.succ),
-      metricScalarAt ((H.event i).incoming.flow.base.metric t) x.val ≤ 0) :
+      metricScalarAt ((H.event i).incoming.flow.metric t) x.val ≤ 0) :
     ∃ q : (H.stage i.succ).Carrier, (H.event i).RegularCrossing x.val q :=
   exists_regularCrossing_of_protected R hOld x
     ((terminal_scalar_le_of_eventually (H.event i).terminal x hflow).trans
@@ -93,10 +93,10 @@ theorem survivor_chart_of_flow_scalar
     (hnom : ∀ h, Λ * R.nominalRadius h ≤ r)
     {U : Set (H.event i).incoming.terminalRegularOpen} (hU : IsPreconnected U)
     (hflowU : ∀ y ∈ U, ∀ᶠ t in 𝓝[<] (H.time i.succ),
-      metricScalarAt ((H.event i).incoming.flow.base.metric t) y.val ≤ K / r ^ 2)
+      metricScalarAt ((H.event i).incoming.flow.metric t) y.val ≤ K / r ^ 2)
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ U)
     (hflowx : ∀ᶠ t in 𝓝[<] (H.time i.succ),
-      metricScalarAt ((H.event i).incoming.flow.base.metric t) x.val ≤ 0) :
+      metricScalarAt ((H.event i).incoming.flow.metric t) x.val ≤ 0) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       U ⊆ E.source ∧
@@ -137,8 +137,8 @@ theorem mem_terminalRegularRegion_of_bound {P : OrientedThreeStage.{u}} {a s : �
 theorem flow_scalar_le_of_riemannNorm {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) (t : ℝ) (y : P.Carrier) {K r : ℝ}
     (h : G.riemannNorm t y ≤ K / r ^ 2) :
-    metricScalarAt (G.flow.base.metric t) y ≤ (9 * K) / r ^ 2 :=
-  scalar_le_nine_rm_bound P (G.flow.base.metric t) y h
+    metricScalarAt (G.flow.metric t) y ≤ (9 * K) / r ^ 2 :=
+  scalar_le_nine_rm_bound P (G.flow.metric t) y h
 
 theorem isPreconnected_preimage_terminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) {Y : Set P.Carrier} (hY : IsPreconnected Y)
@@ -169,7 +169,7 @@ theorem survivor_chart_of_rm_bound
       (H.event i).incoming.riemannNorm t y ≤ K / r ^ 2)
     {x : (H.stage i.castSucc).Carrier} (hx : x ∈ Y)
     (hflowx : ∀ᶠ t in 𝓝[<] (H.time i.succ),
-      metricScalarAt ((H.event i).incoming.flow.base.metric t) x ≤ 0) :
+      metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ 0) :
     ∃ E : PartialDiffeomorph ThreeModel ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       (∀ y ∈ Y, ∃ h : y ∈ (H.event i).incoming.terminalRegularRegion,

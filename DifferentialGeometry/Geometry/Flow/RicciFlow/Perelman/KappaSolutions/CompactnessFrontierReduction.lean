@@ -127,7 +127,7 @@ theorem exists_local_ancient_flow_compactness_of_localStaircaseFrontier_and_exte
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -136,8 +136,8 @@ theorem exists_local_ancient_flow_compactness_of_localStaircaseFrontier_and_exte
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v)
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v)
     (hseed : LocalStaircaseCompactnessFrontier (I := I) (X.atZero (I := I)))
     (hext : ∀ P : MetricCompactLimit.{u, uE, uH} (I := I) (X.atZero (I := I)),
       (∀ k : ℕ, P.convergence.metrics.domain k =
@@ -213,10 +213,10 @@ def NullPlaneUniversalCoverSplittingAt (t₀ : ℝ) : Prop :=
     PointedFlowNotFlat (I := I) F →
     ∀ (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀),
       0 <
-        (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-          (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-            ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2 →
-      F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0 →
+        (F.S.metric t₀).inner x₀ v₀ v₀ *
+          (F.S.metric t₀).inner x₀ w₀ w₀ -
+            ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2 →
+      F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0 →
       ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
         let _ : TopologicalSpace G.M := G.topology
         let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
@@ -230,10 +230,10 @@ def NullPlaneUniversalCoverSplittingAt (t₀ : ℝ) : Prop :=
           (∀ y : G.M, 0 < G.S.scalar 0 y) ∧
           ∀ (t : ℝ), t < 0 → ∀ (y : G.M) (s : ℝ)
             (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-            (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+            (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
                 (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-              (G.S.family.metric t).inner y v w + a * c
+              (G.S.metric t).inner y v w + a * c
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nullPlaneUniversalCoverSplittingAt_of_global
@@ -262,10 +262,10 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplittin
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0)
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0)
     (hsplit : NullPlaneUniversalCoverSplittingAt (I := I) F t₀) :
     let _ : ConnectedSpace F.M := hconnected
     ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
@@ -282,10 +282,10 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplittin
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
           (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c := by
+            (G.S.metric t).inner y v w + a * c := by
   obtain ⟨G, hG⟩ :=
     hsplit ht₀ hdim hcomplete hcurvature hbounded hnotFlat x₀ v₀ w₀ hplane hnull
   let _ : TopologicalSpace G.M := G.topology

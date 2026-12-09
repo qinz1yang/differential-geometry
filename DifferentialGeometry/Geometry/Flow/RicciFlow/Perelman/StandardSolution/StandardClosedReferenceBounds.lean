@@ -21,8 +21,7 @@ abbrev StandardClosedReferenceBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_closed_isSolutionOn (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime) (S : StandardSolution) :
-    IsSolutionOn
-      (S.val.toSolutionOn.timeRestrict (RealTimeInterval.closed 0 τ hτ.le)) := by
+    IsSolutionOn S.val.toSolutionOn (RealTimeInterval.closed 0 τ hτ.le) := by
   have hlife : ENNReal.ofReal τ < S.val.lifetime :=
     hlt.trans_le (uniformStandardLifetime_le_lifetime S)
   apply isSolutionOn_timeRestrict S.val.isSolutionOn
@@ -39,13 +38,13 @@ abbrev standardClosedPointedFlowSequence (τ : ℝ) (hτ : 0 < τ)
   term i := {
     M := StandardClosedReferenceBounds.E3
     basepoint := x i
-    S := (S i).val.toSolutionOn.timeRestrict (RealTimeInterval.closed 0 τ hτ.le)
+    S := (S i).val.toSolutionOn
     isSolution := standard_closed_isSolutionOn τ hτ hlt (S i) }
 
 @[simp] theorem standardClosedPointedFlowSequence_metric (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
     (S : ℕ → StandardSolution) (x : ℕ → StandardClosedReferenceBounds.E3) (i : ℕ) (t : ℝ) :
-    ((standardClosedPointedFlowSequence τ hτ hlt S x).term i).S.base.metric t =
+    ((standardClosedPointedFlowSequence τ hτ hlt S x).term i).S.metric t =
       (S i).val.metric t := rfl
 
 @[simp] theorem standardClosedPointedFlowSequence_basepoint (τ : ℝ) (hτ : 0 < τ)

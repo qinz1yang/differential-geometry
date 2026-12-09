@@ -43,7 +43,7 @@ private theorem derivWithin_Ici_eq_fderivWithin {F : ℝ × ThreeSpace → ℝ} 
   exact (hcomp.mono_of_mem_nhdsWithin hT).derivWithin (uniqueDiffWithinAt_Ici t)
 
 theorem chartGramFamilySmoothWithinOn_Ico (p : P.Carrier) :
-    chartGramFamilySmoothWithinOn (I := ThreeModel) G.flow.base.metric p (Ico a s) :=
+    chartGramFamilySmoothWithinOn (I := ThreeModel) G.flow.metric p (Ico a s) :=
   G.flow.chartGramFamilySmoothWithinOn_of_jointContMDiffOn G.smoothUpTo.jointContMDiffOn p
 
 theorem continuousWithinAt_derivWithin_Ici_scalar_at_start (y : P.Carrier) :
@@ -53,7 +53,7 @@ theorem continuousWithinAt_derivWithin_Ici_scalar_at_start (y : P.Carrier) :
   set W := interior φ.target with hWdef
   let F : ℝ × ThreeSpace → ℝ := fun z =>
     DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-      (metricScalarAt (G.flow.base.metric z.1)) z.2
+      (metricScalarAt (G.flow.metric z.1)) z.2
   have hF : ContDiffOn ℝ ∞ F (Ico a s ×ˢ W) :=
     scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
       (G.chartGramFamilySmoothWithinOn_Ico y)
@@ -92,16 +92,16 @@ theorem continuousWithinAt_derivWithin_Ici_scalar_at_start (y : P.Carrier) :
   · exact heq (a, y) ⟨⟨le_rfl, G.lt⟩, mem_extChartAt_source y⟩
 
 theorem curvDerivNormSq_continuousOn (k : ℕ) :
-    ContinuousOn (fun z : ℝ × P.Carrier => curvDerivNormSq k (G.flow.base.metric z.1) z.2)
+    ContinuousOn (fun z : ℝ × P.Carrier => curvDerivNormSq k (G.flow.metric z.1) z.2)
       (Ico a s ×ˢ univ) := by
-  have hgram := chartGramMatrix_joint_contMDiffOn G.flow.base.metric (Ico a s)
+  have hgram := chartGramMatrix_joint_contMDiffOn G.flow.metric (Ico a s)
     G.smoothUpTo.jointContMDiffOn
-  have h := normSq0S_jointContMDiffOn G.flow.base.metric
+  have h := normSq0S_jointContMDiffOn G.flow.metric
     (fun t x => nablaKRm04Field
-      (solutionOfMetric (D := RealTimeInterval.univ 0) G.flow.base.metric) t k x)
-    hgram (fun x₀ K _ ht => nablaKRmChartJoint G.flow.base.metric x₀ (hgram x₀) k K ht)
+      (solutionOfMetric G.flow.metric) t k x)
+    hgram (fun x₀ K _ ht => nablaKRmChartJoint G.flow.metric x₀ (hgram x₀) k K ht)
   refine h.continuousOn.congr fun z _ => ?_
-  exact curvNormSq_eq (solutionOfMetric (D := RealTimeInterval.univ 0) G.flow.base.metric) k
+  exact curvNormSq_eq (solutionOfMetric G.flow.metric) k
     z.1 z.2
 
 private theorem tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier → ℝ}
@@ -116,9 +116,9 @@ private theorem tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier
 theorem abs_derivWithin_Ici_scalar_le_curvature_jets_at_start (y : P.Carrier) :
     |derivWithin (fun v => G.flow.scalar v y) (Ici a) a| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
-          Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
+          Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) +
         2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
-          curvDerivNormSq 0 (G.flow.base.metric a) y := by
+          curvDerivNormSq 0 (G.flow.metric a) y := by
   let c : ℝ := (a + s) / 2
   have hac : a < c := by dsimp only [c]; linarith [G.lt]
   have hcs : c < s := by dsimp only [c]; linarith [G.lt]
@@ -129,50 +129,50 @@ theorem abs_derivWithin_Ici_scalar_le_curvature_jets_at_start (y : P.Carrier) :
     ⟨le_rfl, hac⟩ y).derivWithin (uniqueDiffWithinAt_Ici a)
   change derivWithin (fun v => G.flow.scalar v y) (Ici a) a =
       laplacianAt (flowG G.flow) a (G.flow.scalar a) y +
-        2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) at hEq
+        2 * normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y) at hEq
   rw [hEq]
   have hlap := abs_laplacian_scalar_le_second_curvature G.flow a y
   have hric := ricTower_normSq_le G.flow a 0 y
-  have hric0 : 0 ≤ normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) :=
+  have hric0 : 0 ≤ normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y) :=
     normSq0S_nonneg _ _ _ _
   have h2 : Real.sqrt (nablaKRm04NormSqIntrinsic G.flow 2 a y) =
-      Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) := by
+      Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) := by
     rw [curvNormSq_eq G.flow 2 a y]
   have hlap' : |laplacianAt (flowG G.flow) a (G.flow.scalar a) y| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
-        Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) := by
+        Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) := by
     simpa only [h2] using hlap
-  have hric' : normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) ≤
+  have hric' : normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
-        curvDerivNormSq 0 (G.flow.base.metric a) y := by
-    change normSq0S (G.flow.base.metric a) y 2
-      ((ricCovTower (G.flow.base.metric a) (G.flow.base.metric a) 0) y) ≤ _
+        curvDerivNormSq 0 (G.flow.metric a) y := by
+    change normSq0S (G.flow.metric a) y 2
+      ((ricCovTower (G.flow.metric a) (G.flow.metric a) 0) y) ≤ _
     rw [curvNormSq_eq G.flow 0 a y]
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero] using hric
   calc
     |laplacianAt (flowG G.flow) a (G.flow.scalar a) y +
-        2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y)|
+        2 * normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y)|
         ≤ |laplacianAt (flowG G.flow) a (G.flow.scalar a) y| +
-            2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y) := by
+            2 * normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y) := by
           have h := abs_add_le (laplacianAt (flowG G.flow) a (G.flow.scalar a) y)
-            (2 * normSq0S (G.flow.base.metric a) y 2 (G.flow.ricci a y))
+            (2 * normSq0S (G.flow.metric a) y 2 (G.flow.ricci a y))
           simpa only [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_of_nonneg hric0]
             using h
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
-          Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
+          Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) +
         2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
-          curvDerivNormSq 0 (G.flow.base.metric a) y) :=
+          curvDerivNormSq 0 (G.flow.metric a) y) :=
       add_le_add hlap' (mul_le_mul_of_nonneg_left hric' (by norm_num))
     _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 6 *
-          Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) +
+          Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) +
         2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
-          curvDerivNormSq 0 (G.flow.base.metric a) y := by ring
+          curvDerivNormSq 0 (G.flow.metric a) y := by ring
 
 
 theorem abs_derivWithin_Ici_scalar_le_at_start_of_curvature_jets {K : ℝ} (hK : 0 ≤ K)
     {y : P.Carrier}
-    (h0 : curvDerivNormSq 0 (G.flow.base.metric a) y ≤ K * G.flow.scalar a y ^ 2)
-    (h2 : curvDerivNormSq 2 (G.flow.base.metric a) y ≤ K * G.flow.scalar a y ^ 4) :
+    (h0 : curvDerivNormSq 0 (G.flow.metric a) y ≤ K * G.flow.scalar a y ^ 2)
+    (h2 : curvDerivNormSq 2 (G.flow.metric a) y ≤ K * G.flow.scalar a y ^ 4) :
     |derivWithin (fun v => G.flow.scalar v y) (Ici a) a| ≤
       ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt K +
         2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * K) * G.flow.scalar a y ^ 2 := by
@@ -180,7 +180,7 @@ theorem abs_derivWithin_Ici_scalar_le_at_start_of_curvature_jets {K : ℝ} (hK :
   have hsq : Real.sqrt (K * G.flow.scalar a y ^ 4) = Real.sqrt K * G.flow.scalar a y ^ 2 := by
     rw [Real.sqrt_mul hK, show G.flow.scalar a y ^ 4 = (G.flow.scalar a y ^ 2) ^ 2 by ring,
       Real.sqrt_sq (sq_nonneg _)]
-  have hs : Real.sqrt (curvDerivNormSq 2 (G.flow.base.metric a) y) ≤
+  have hs : Real.sqrt (curvDerivNormSq 2 (G.flow.metric a) y) ≤
       Real.sqrt K * G.flow.scalar a y ^ 2 := hsq ▸ Real.sqrt_le_sqrt h2
   have hn : (0 : ℝ) ≤ (Module.finrank ℝ ThreeSpace : ℝ) := Nat.cast_nonneg _
   have h6 := mul_le_mul_of_nonneg_left hs (pow_nonneg hn 6)
@@ -190,11 +190,11 @@ theorem abs_derivWithin_Ici_scalar_le_at_start_of_curvature_jets {K : ℝ} (hK :
 
 theorem abs_scalarDifferential_le_at_start_of_curvature_jet {K : ℝ} (hK : 0 ≤ K)
     {y : P.Carrier} (hR : 0 ≤ G.flow.scalar a y)
-    (h1 : curvDerivNormSq 1 (G.flow.base.metric a) y ≤ K * G.flow.scalar a y ^ 3)
+    (h1 : curvDerivNormSq 1 (G.flow.metric a) y ≤ K * G.flow.scalar a y ^ 3)
     (v : TangentSpace ThreeModel y) :
     |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt K * G.flow.scalar a y *
-        Real.sqrt (G.flow.scalar a y) * Real.sqrt ((G.flow.base.metric a).inner y v v) := by
+        Real.sqrt (G.flow.scalar a y) * Real.sqrt ((G.flow.metric a).inner y v v) := by
   have hsq : Real.sqrt (K * G.flow.scalar a y ^ 3) =
       Real.sqrt K * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) := by
     rw [Real.sqrt_mul hK, show G.flow.scalar a y ^ 3 = G.flow.scalar a y ^ 2 *
@@ -205,9 +205,9 @@ theorem abs_scalarDifferential_le_at_start_of_curvature_jet {K : ℝ} (hK : 0 �
     _ = _ := by ring
 
 theorem continuousWithinAt_gradient_normSq_at_start (y : P.Carrier) :
-    ContinuousWithinAt (fun z : ℝ × P.Carrier => (G.flow.base.metric z.1).inner z.2
-      (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-      (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)) (Ici a ×ˢ univ) (a, y) := by
+    ContinuousWithinAt (fun z : ℝ × P.Carrier => (G.flow.metric z.1).inner z.2
+      (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+      (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)) (Ici a ×ˢ univ) (a, y) := by
   set φ := extChartAt ThreeModel y with hφ
   set W := interior φ.target with hWdef
   set U := (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet with hU
@@ -219,23 +219,23 @@ theorem continuousWithinAt_gradient_normSq_at_start (y : P.Carrier) :
   have hG := G.chartGramFamilySmoothWithinOn_Ico y
   have hF : ContDiffOn ℝ ∞ (fun z : ℝ × ThreeSpace =>
       DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-        (metricScalarAt (G.flow.base.metric z.1)) z.2) (Ico a s ×ˢ W) :=
+        (metricScalarAt (G.flow.metric z.1)) z.2) (Ico a s ×ˢ W) :=
     scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y hG
   have hya : ((a, y).1, φ (a, y).2) ∈ Ico a s ×ˢ W :=
     ⟨⟨le_rfl, G.lt⟩, by rw [hW]; exact mem_extChartAt_target y⟩
   have hΦ : ContinuousWithinAt (fun z : ℝ × ThreeSpace =>
       ∑ k : Fin (Module.finrank ℝ ThreeSpace), ∑ i : Fin (Module.finrank ℝ ThreeSpace),
-        chartInvGramOnE (I := ThreeModel) (G.flow.base.metric z.1) y k i z.2 *
+        chartInvGramOnE (I := ThreeModel) (G.flow.metric z.1) y k i z.2 *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := ThreeSpace) i
             (fun e => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-              (metricScalarAt (G.flow.base.metric z.1)) e) z.2 *
+              (metricScalarAt (G.flow.metric z.1)) e) z.2 *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := ThreeSpace) k
             (fun e => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-              (metricScalarAt (G.flow.base.metric z.1)) e) z.2)
+              (metricScalarAt (G.flow.metric z.1)) e) z.2)
       (Ico a s ×ˢ W) ((a, y).1, φ (a, y).2) := by
     have hd (i : Fin (Module.finrank ℝ ThreeSpace)) := partialDeriv_joint_contDiffWithinAt
       (fun t e => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-        (metricScalarAt (G.flow.base.metric t)) e) i isOpen_interior hya.1 hya.2
+        (metricScalarAt (G.flow.metric t)) e) i isOpen_interior hya.1 hya.2
       (hF _ hya)
     refine (ContDiffWithinAt.sum fun k _ => ContDiffWithinAt.sum fun i _ =>
       ((chartInvGramOnE_contDiffWithinAt _ y hG k i hya.1 hya.2).mul (hd i)).mul
@@ -254,21 +254,21 @@ theorem continuousWithinAt_gradient_normSq_at_start (y : P.Carrier) :
       (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).open_baseSet,
       ⟨G.lt, hyU⟩, fun z hz => ⟨⟨hz.2.1, hz.1.1⟩, hz.1.2⟩⟩
   have heq : ∀ z ∈ Ico a s ×ˢ U,
-      (G.flow.base.metric z.1).inner z.2
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2) =
+      (G.flow.metric z.1).inner z.2
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2) =
       ∑ k : Fin (Module.finrank ℝ ThreeSpace), ∑ i : Fin (Module.finrank ℝ ThreeSpace),
-        chartInvGramOnE (I := ThreeModel) (G.flow.base.metric z.1) y k i (φ z.2) *
+        chartInvGramOnE (I := ThreeModel) (G.flow.metric z.1) y k i (φ z.2) *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := ThreeSpace) i
             (fun e => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-              (metricScalarAt (G.flow.base.metric z.1)) e) (φ z.2) *
+              (metricScalarAt (G.flow.metric z.1)) e) (φ z.2) *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := ThreeSpace) k
             (fun e => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-              (metricScalarAt (G.flow.base.metric z.1)) e) (φ z.2) := by
+              (metricScalarAt (G.flow.metric z.1)) e) (φ z.2) := by
     intro z hz
     have hxint : φ z.2 ∈ interior φ.target := by
       rw [← hWdef, hW]; exact φ.map_source (hUsrc _ hz.2)
-    have h := normGradSqFun_eq_chartInvGram_sum (G.flow.base.metric z.1) y
+    have h := normGradSqFun_eq_chartInvGram_sum (G.flow.metric z.1) y
       (f := G.flow.scalar z.1) hz.2 hxint
     simp only [chartInvGramOnE]
     rw [show (extChartAt ThreeModel y).symm (φ z.2) = z.2 from φ.left_inv (hUsrc _ hz.2)]
@@ -281,20 +281,20 @@ theorem continuousWithinAt_gradient_normSq_at_start (y : P.Carrier) :
 theorem exists_slice_bounds_at_slab_start (K : ℝ) (hK : 0 ≤ K) :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s q : ℝ} (G : P.IncomingSlab a s),
       0 ≤ q → (∀ y : P.Carrier, q < G.flow.scalar a y → ∀ k ≤ 2,
-        curvDerivNormSq k (G.flow.base.metric a) y ≤ K * G.flow.scalar a y ^ (k + 2)) →
+        curvDerivNormSq k (G.flow.metric a) y ≤ K * G.flow.scalar a y ^ (k + 2)) →
       (∀ y : P.Carrier, ContinuousWithinAt (fun z : ℝ × P.Carrier =>
         derivWithin (fun v => G.flow.scalar v z.2) (Ici z.1) z.1) (Ici a ×ˢ univ) (a, y)) ∧
       (∀ y : P.Carrier, q < G.flow.scalar a y →
         |derivWithin (fun v => G.flow.scalar v y) (Ici a) a| ≤ C * G.flow.scalar a y ^ 2) ∧
       (∀ y : P.Carrier, ContinuousWithinAt (fun z : ℝ × P.Carrier =>
-        (G.flow.base.metric z.1).inner z.2
-          (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-          (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2))
+        (G.flow.metric z.1).inner z.2
+          (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+          (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2))
         (Ici a ×ˢ univ) (a, y)) ∧
       (∀ y : P.Carrier, q < G.flow.scalar a y → ∀ v : TangentSpace ThreeModel y,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
           C * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-            Real.sqrt ((G.flow.base.metric a).inner y v v)) := by
+            Real.sqrt ((G.flow.metric a).inner y v v)) := by
   set n : ℝ := (Module.finrank ℝ ThreeSpace : ℝ)
   set D : ℝ := n ^ 6 * Real.sqrt K + 2 * n ^ 4 * K
   set E : ℝ := n ^ 2 * Real.sqrt K
@@ -316,20 +316,20 @@ theorem exists_slice_bounds_at_slab_start (K : ℝ) (hK : 0 ≤ K) :
       (hjets y hy 1 (by norm_num)) v
     change _ ≤ (D + E + 1) * _ * _ * _
     have hm : 0 ≤ G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-        Real.sqrt ((G.flow.base.metric a).inner y v v) := by positivity
+        Real.sqrt ((G.flow.metric a).inner y v v) := by positivity
     calc _ ≤ E * (G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-          Real.sqrt ((G.flow.base.metric a).inner y v v)) := by
+          Real.sqrt ((G.flow.metric a).inner y v v)) := by
           refine h.trans_eq ?_
           ring
       _ ≤ (D + E + 1) * (G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-          Real.sqrt ((G.flow.base.metric a).inner y v v)) :=
+          Real.sqrt ((G.flow.metric a).inner y v v)) :=
           mul_le_mul_of_nonneg_right (by linarith) hm
       _ = _ := by ring
 
 theorem exists_derivativeBoundBefore_extend_at_start (K : ℝ) (hK : 0 ≤ K) :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ {P : OrientedThreeStage.{u}} {a s q : ℝ} (G : P.IncomingSlab a s),
       0 < q → (∀ y : P.Carrier, q < G.flow.scalar a y → ∀ k ≤ 2,
-        curvDerivNormSq k (G.flow.base.metric a) y ≤ K * G.flow.scalar a y ^ (k + 2)) →
+        curvDerivNormSq k (G.flow.metric a) y ≤ K * G.flow.scalar a y ^ (k + 2)) →
       ∃ η : ℝ, 0 < η ∧ a + η < s ∧ G.DerivativeBoundBefore (2 * C) (2 * q) (a + η) ∧
         G.GradientBoundBefore (2 * C) (2 * q) (a + η) := by
   obtain ⟨C, hC, hslice⟩ := exists_slice_bounds_at_slab_start.{u} K hK

@@ -73,12 +73,12 @@ theorem rescale_stage_metric (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r
 
 theorem rescale_incoming_initial (H : RetainedCoreHistory.{u}) (r : ℝ) (hr : 0 < r) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
-    (G.rescale r hr).flow.base.metric ((H.rescale r hr).time
+    (G.rescale r hr).flow.metric ((H.rescale r hr).time
         (Fin.last (H.rescale r hr).eventCount)) =
       (H.rescale r hr).initialMetric (Fin.last (H.rescale r hr).eventCount) := by
-  change (G.rescale r hr).flow.base.metric (H.time (Fin.last H.eventCount) / r) =
+  change (G.rescale r hr).flow.metric (H.time (Fin.last H.eventCount) / r) =
     scaleMetric r⁻¹ (inv_pos.mpr hr) (H.initialMetric (Fin.last H.eventCount))
   rw [OrientedThreeStage.IncomingSlab.rescale_metric, mul_div_cancel₀ _ hr.ne', hG]
 
@@ -93,7 +93,7 @@ theorem rescale_scalar {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     (r : ℝ) (hr : 0 < r) (t : ℝ) (x : P.Carrier) :
     (G.rescale r hr).flow.scalar t x = r * G.flow.scalar (r * t) x := by
   change DifferentialGeometry.Geometry.Curvature.metricScalarAt
-      ((G.rescale r hr).flow.base.metric t) x = _
+      ((G.rescale r hr).flow.metric t) x = _
   rw [OrientedThreeStage.IncomingSlab.rescale_metric,
     DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv]
   rfl

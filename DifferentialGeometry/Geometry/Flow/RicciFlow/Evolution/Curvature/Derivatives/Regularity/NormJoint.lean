@@ -27,9 +27,8 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 theorem towerNorm_joint
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S) (k : Nat) :
+    {S : SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega)) (k : Nat) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
       (modelWithCornersSelf Real Real) ∞
       (fun p : Real × M => nablaKRm04NormSqIntrinsic (I := I) S k p.1 p.2)
@@ -98,13 +97,13 @@ theorem towerNorm_joint
   filter_upwards [hdomain] with q hq
   let basis := coordinateFrameAtBasis (I := I) x0 hq.2
   have hinvBasis : MetricInverseInBasis
-      (I := I) (S.base.metric q.1) q.2 basis
+      (I := I) (S.metric q.1) q.2 basis
       (fun i j => coordInv (I := I) S x0 q.1 q.2 i j) := by
-    simpa only [basis, coordInv, SolutionOn.family] using
-      (gInvBasisAt (I := I) (S.base.metric q.1) x0 hq.2)
-  change normSq0S (I := I) (S.base.metric q.1) q.2 (4 + k)
+    simpa only [basis, coordInv, SolutionFamily.family] using
+      (gInvBasisAt (I := I) (S.metric q.1) x0 hq.2)
+  change normSq0S (I := I) (S.metric q.1) q.2 (4 + k)
       (nablaKRm04Field (I := I) S q.1 k q.2) = _
-  rw [normSq0S_eq_coord (I := I) (S.base.metric q.1) q.2 (4 + k)
+  rw [normSq0S_eq_coord (I := I) (S.metric q.1) q.2 (4 + k)
     basis (fun i j => coordInv (I := I) S x0 q.1 q.2 i j) hinvBasis]
   simp only [coordInner0S, basis, coordinateFrameAt_basis_apply, frame]
 

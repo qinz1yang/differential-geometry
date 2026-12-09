@@ -32,8 +32,8 @@ variable {g₀ : SmoothRiemannianMetric I M} {τ : ℝ} (P : FlowTo (I := I) (M 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
 private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
-        (metricRm04 (P.S.base.metric t) x)) ≤ B) :
+      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+        (metricRm04 (P.S.metric t) x)) ≤ B) :
     ∀ u ∈ Icc 0 T, ∀ y : M,
       (Real.sqrt B)⁻¹ ^ 4 * Perelman.FlowMetricBall.rmNormSq P.S u y ≤ 1 := by
   intro u hu y
@@ -47,12 +47,12 @@ private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
 theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
-        (metricRm04 (P.S.base.metric t) x)) ≤ B)
+      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+        (metricRm04 (P.S.metric t) x)) ≤ B)
     {s₁ s₂ : ℝ} (hs₁ : s₁ ∈ Icc 0 T) (hs₂ : s₂ ∈ Icc 0 T) (y : M) (v : TangentSpace I y) :
-    (P.S.base.metric s₁).inner y v v ≤
+    (P.S.metric s₁).inner y v v ≤
       Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * B * |s₁ - s₂|)) *
-        (P.S.base.metric s₂).inner y v v := by
+        (P.S.metric s₂).inner y v v := by
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
   have h := Perelman.inner_le_exp_mul_inner_of_rmNormSq_le (I := I) P.isSolution hρ
     (show Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
@@ -69,21 +69,21 @@ theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] in
 theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
-        (metricRm04 (P.S.base.metric t) x)) ≤ B)
+      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+        (metricRm04 (P.S.metric t) x)) ≤ B)
     {d : ℝ} (hdiam : ∀ x y : M, riemannianEDistOf g₀ x y ≤ ENNReal.ofReal d)
     {t : ℝ} (ht : t ∈ Icc 0 T) (x y : M) :
-    riemannianEDistOf (P.S.base.metric t) x y ≤
+    riemannianEDistOf (P.S.metric t) x y ≤
       ENNReal.ofReal (Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * B * t) * (max d 0 + 1)) := by
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, ht.1.trans ht.2⟩
-  have hstart : P.S.base.metric 0 = g₀ := P.start
+  have hstart : P.S.metric 0 = g₀ := P.start
   let Q : ℝ := Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * B * |t - 0|))
   have hQ : 0 < Q := Real.exp_pos _
-  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (P.S.base.metric 0)
-    (P.S.base.metric t) x (r := max d 0 + 1) hQ
+  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (P.S.metric 0)
+    (P.S.metric t) x (r := max d 0 + 1) hQ
     (fun q _ w => inner_le_exp_mul_inner_of_flowTo P hTτ hB hcurv ht h0 q w)
-  have hy : y ∈ riemannianBallOf (P.S.base.metric 0) x (max d 0 + 1) := by
-    change riemannianEDistOf (P.S.base.metric 0) x y < ENNReal.ofReal (max d 0 + 1)
+  have hy : y ∈ riemannianBallOf (P.S.metric 0) x (max d 0 + 1) := by
+    change riemannianEDistOf (P.S.metric 0) x y < ENNReal.ofReal (max d 0 + 1)
     rw [hstart]
     refine (hdiam x y).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_)
     linarith [le_max_left d 0]
@@ -93,7 +93,7 @@ theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
       (Module.finrank ℝ E : ℝ) ^ 2 * B * t + (Module.finrank ℝ E : ℝ) ^ 2 * B * t by ring,
       Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
   have hmem := hsub hy
-  change riemannianEDistOf (P.S.base.metric t) x y <
+  change riemannianEDistOf (P.S.metric t) x y <
     ENNReal.ofReal (Real.sqrt Q * (max d 0 + 1)) at hmem
   rw [hQroot] at hmem
   exact hmem.le
@@ -101,12 +101,12 @@ theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
-        (metricRm04 (P.S.base.metric t) x)) ≤ B)
+      Real.sqrt (Tensor0SBundle.normSq0S (P.S.metric t) x 4
+        (metricRm04 (P.S.metric t) x)) ≤ B)
     {v : ℝ} (hvol : ENNReal.ofReal v ≤ riemannianVolumeMeasure I M g₀ Set.univ)
     {t : ℝ} (ht : t ∈ Icc 0 T) :
     ENNReal.ofReal (v * Real.exp (-((Module.finrank ℝ E : ℝ) ^ 3 * B * t))) ≤
-      riemannianVolumeMeasure I M (P.S.base.metric t) Set.univ := by
+      riemannianVolumeMeasure I M (P.S.metric t) Set.univ := by
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, ht.1.trans ht.2⟩
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
   have hdist := Perelman.riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le (I := I) P.isSolution
@@ -119,7 +119,7 @@ theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
       (Module.finrank ℝ E : ℝ) ^ 3 * B * t := by
     rw [inv_pow, Real.sq_sqrt hB.le, div_inv_eq_mul, zero_sub, abs_neg, abs_of_nonneg ht.1]
   rw [hρ2] at hdist
-  have hstart : P.S.base.metric 0 = g₀ := P.start
+  have hstart : P.S.metric 0 = g₀ := P.start
   rw [hstart] at hdist
   set c : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * B * t
   have hec : 0 < Real.exp c := Real.exp_pos c

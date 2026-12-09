@@ -83,13 +83,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem gauge_velocity_bound
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (S : SolutionFamily (I := I) (M := M))
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M)) {A : Set ℝ} (q : ℕ) {C γ : ℝ}
     (hdec : ∀ t ∈ A, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + q) *
-          normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+          normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
         C * (flowExtinctionTime S - t) ^ γ)
     {t : ℝ} (htA : t ∈ A) (ht : t < flowExtinctionTime S) (x : M) :
     tensor02CovDerivNormWith q
@@ -103,8 +103,8 @@ theorem gauge_velocity_bound
   rw [tensor02CovDerivNormWith_smul, normalizedFlowMetric_eq S ht,
     tensor02CovDerivNormWith_pullback_scale, abs_of_pos (by positivity : (0 : ℝ) < 1 / τ)]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  set Nsq := normSq0S (S.family.metric t) (ψ t x) (2 + q)
-    (iterCov (S.family.metric t) 2 (Mf t) q (ψ t x)) with hNsq
+  set Nsq := normSq0S (S.metric t) (ψ t x) (2 + q)
+    (iterCov (S.metric t) 2 (Mf t) q (ψ t x)) with hNsq
   have hN0 : 0 ≤ Nsq := normSq0S_nonneg (I := I) _ _ _ _
   have hd := hdec t htA (ψ t x)
   have hsq : (Real.sqrt (1 / (2 * τ)))⁻¹ = Real.sqrt (2 * τ) := by
@@ -122,26 +122,26 @@ theorem gauge_velocity_bound
     _ = 2 ^ (q + 2) * max C 0 * τ ^ γ := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem gauge_inner_eq (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+theorem gauge_inner_eq (S : SolutionFamily (I := I) (M := M))
     (ψ : M ≃ₘ⟮I, I⟯ M) {t : ℝ} (ht : t < flowExtinctionTime S) (x : M) (v w : TangentSpace I x) :
     (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ).inner x v w =
       1 / (2 * (flowExtinctionTime S - t)) *
-        (Diffeomorph.pullbackMetric (S.family.metric t) ψ).inner x v w := by
+        (Diffeomorph.pullbackMetric (S.metric t) ψ).inner x v w := by
   rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner,
     normalizedFlowMetric_eq S ht, scaleMetric_inner]
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
-theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+theorem gauge_hasDerivAt (S : SolutionFamily (I := I) (M := M))
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψd : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
     {t : ℝ} (ht : t ∈ Ioo t₀ T) (x : M) (v : Fin 2 → TangentSpace I x) :
     HasDerivAt (fun r => (Diffeomorph.pullbackMetric (normalizedFlowMetric S r) (ψ r)).inner x
@@ -150,7 +150,7 @@ theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.clo
   have h1 := hψd t ht x (v 0) (v 1)
   have hev : (fun r => (Diffeomorph.pullbackMetric (normalizedFlowMetric S r) (ψ r)).inner x
       (v 0) (v 1)) =ᶠ[𝓝 t] fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-        (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x (v 0) (v 1) := by
+        (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x (v 0) (v 1) := by
     have hlt : t < flowExtinctionTime S := hTeq ▸ ht.2
     filter_upwards [Iio_mem_nhds hlt] with r hr
     exact gauge_inner_eq S (ψ r) hr x (v 0) (v 1)
@@ -164,8 +164,8 @@ theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.clo
   rw [hM t ⟨ht₀.1.trans ht.1, ht.2⟩, hv]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem gauge_joint (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (hTeq : T = flowExtinctionTime S) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
+theorem gauge_joint (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (hTeq : T = flowExtinctionTime S) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
     {t : ℝ} (ht : t ∈ Ioo t₀ T) (x : M)
@@ -176,7 +176,7 @@ theorem gauge_joint (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOp
   have hreg : Ioo t₀ T ⊆ (RealTimeInterval.closedOpen 0 T hT).regular :=
     fun r hr => (⟨ht₀.1.trans hr.1, hr.2⟩ : r ∈ Ioo 0 T)
   have hg := MetricFamilySmoothOn.metricCLMSection_contMDiffOn hS.smoothMetric hreg
-  have hP := pullbackFamily_inner_contMDiffAt (I := I) (fun r => S.family.metric r) isOpen_Ioo hg
+  have hP := pullbackFamily_inner_contMDiffAt (I := I) (fun r => S.metric r) isOpen_Ioo hg
     ψ hψ W0 W1 ht x
   have hlt : t < flowExtinctionTime S := hTeq ▸ ht.2
   have hc : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -196,23 +196,23 @@ theorem gauge_joint (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOp
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     (hdecay : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + q) *
-          normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+          normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
         C * (flowExtinctionTime S - t) ^ γ)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
     (hψd : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
     {t₁ : ℝ} (ht₁ : t₁ ∈ Ioo t₀ T) :
     ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
@@ -303,23 +303,23 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     (hdecay : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + q) *
-          normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+          normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
         C * (flowExtinctionTime S - t) ^ γ)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
     (hψd : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
     {t₁ : ℝ} (ht₁ : t₁ ∈ Ioo t₀ T) :
     ∃ lam : ℝ, 0 < lam ∧
@@ -403,39 +403,39 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_limit_bounds
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hTeq : T = flowExtinctionTime S) (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     (hdecay : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + q) *
-          normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+          normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
         C * (flowExtinctionTime S - t) ^ γ)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
     (hψd : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
  :
     ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
-      (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
+      (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v) ∧
-      (∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤ kInf.inner x v v) ∧
-      (∀ q : ℕ, ∃ B : ℝ, (∀ x, metricCovDerivNorm q kInf (S.family.metric 0) x ≤ B) ∧
+      (∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤ kInf.inner x v v) ∧
+      (∀ q : ℕ, ∃ B : ℝ, (∀ x, metricCovDerivNorm q kInf (S.metric 0) x ≤ B) ∧
         ∀ t ∈ Ico t₀ T, ∀ x, metricCovDerivNorm q
-        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.family.metric 0) x ≤ B) ∧
+        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤ B) ∧
       (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ t ∈ Ico t₀ T, ∀ q ≤ N, ∀ x,
         metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
-          (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) := by
+          (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) := by
   classical
   have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
-  set h := S.family.metric 0 with hh
+  set h := S.metric 0 with hh
   set Tst := flowExtinctionTime S with hTst
   have hTpos : 0 < Tst := hTeq ▸ hT
   set t₁ := (t₀ + T) / 2 with ht₁def
@@ -582,39 +582,39 @@ theorem gauge_limit_bounds
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
 
 theorem surfaceFlow_gauge_limit_round (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) (hTeq : T = flowExtinctionTime S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))
-    (hfeq : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.family.metric t)) = 0 ∧
-      ∀ x, ΔG (S.family.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
+    (hfeq : ∀ t ∈ Ico 0 T, (∫ x, f t x ∂riemannianVolumeMeasure I M (S.metric t)) = 0 ∧
+      ∀ x, ΔG (S.metric t) (f t) x = S.scalar t x - 1 / (flowExtinctionTime S - t))
     (Mf : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
-    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.family.metric t) (f t) x)
+    (hM : ∀ t ∈ Ioo 0 T, ∀ x, Mf t x = tracelessHessAt (S.metric t) (f t) x)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T)
     (hdecay : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ t ∈ Ico t₀ T, ∀ x,
       (flowExtinctionTime S - t) ^ (2 + q) *
-          normSq0S (S.family.metric t) x (2 + q) (iterCov (S.family.metric t) 2 (Mf t) q x) ≤
+          normSq0S (S.metric t) x (2 + q) (iterCov (S.metric t) 2 (Mf t) q x) ≤
         C * (flowExtinctionTime S - t) ^ γ)
     (ψ : ℝ → (M ≃ₘ⟮I, I⟯ M)) (hψ0 : ∀ x, ψ t₀ x = x)
     (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => ψ q.1 q.2) (Ioo t₀ T ×ˢ univ))
     (hψc : ∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀)
     (hψd : ∀ t ∈ Ioo t₀ T, ∀ x (v w : TangentSpace I x),
         HasDerivAt (fun s => 1 / (2 * (flowExtinctionTime S - s)) *
-            (Diffeomorph.pullbackMetric (S.family.metric s) (ψ s)).inner x v w)
+            (Diffeomorph.pullbackMetric (S.metric s) (ψ s)).inner x v w)
           (1 / (flowExtinctionTime S - t) *
-            tracelessHessAt (S.family.metric t) (f t) (ψ t x)
+            tracelessHessAt (S.metric t) (f t) (ψ t x)
               (vec2 (mfderiv I I (ψ t) x v) (mfderiv I I (ψ t) x w))) t)
     {c : ℝ} (hc : 0 < c)
     (hlow : ∀ t ∈ Ico 0 T, ∀ x, c ≤ S.scalar t x * (2 * (flowExtinctionTime S - t))) :
     ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
-      (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.family.metric 0).inner x v v ≤
+      (∀ t ∈ Ico t₀ T, ∀ x (v : TangentSpace I x), lam * (S.metric 0).inner x v v ≤
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)).inner x v v) ∧
       (∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x, metricCovDerivNorm q
-        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.family.metric 0) x ≤ B) ∧
+        (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) (S.metric 0) x ≤ B) ∧
       (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ t ∈ Ico t₀ T, ∀ q ≤ N, ∀ x,
         metricDerivNorm q (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) kInf
-          (S.family.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
+          (S.metric 0) x ≤ B * (flowExtinctionTime S - t) ^ β) ∧
       ∀ x, metricScalarAt kInf x = 2 := by
   refine (fun (_ : ∀ x, ψ t₀ x = x) (_ : ∀ x, ContinuousWithinAt (fun s => ψ s x) (Ici t₀) t₀)
     (_ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)

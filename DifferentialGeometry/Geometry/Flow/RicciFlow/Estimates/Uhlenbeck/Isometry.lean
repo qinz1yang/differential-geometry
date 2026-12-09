@@ -242,16 +242,15 @@ section FlowFrame
 variable {Idx : Type*} [Fintype Idx]
 
 noncomputable def uhlenbeckRupOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x) : MatrixComp M Idx :=
   fun t x i k => ricciOneUpCompInFrame (I := I) S gInv frame t x i k
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckRup_entry_continuousOn
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
       (fun t : ℝ => gInv t x i j) (Set.Icc 0 T))
@@ -277,7 +276,7 @@ theorem uhlenbeckRup_entry_continuousOn
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckIotaOfSolution
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [Nonempty Idx]
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
@@ -298,7 +297,7 @@ theorem uhlenbeckIotaOfSolution
       ContinuousOn (fun t : ℝ => uhlenbeckRupOfSolution (I := I) S gInv frame t x i k)
         (Set.Icc 0 T) := by
     intro x i k
-    exact uhlenbeckRup_entry_continuousOn (I := I) (M := M) hT S
+    exact uhlenbeckRup_entry_continuousOn (I := I) (M := M) S
       gInv hginv_cont hricci_cont frame i k
   have hEx : ∀ x : M, ∃ iota : ℝ → Idx → Idx → ℝ,
       (∀ a k : Idx, iota 0 a k = A₀ a k) ∧
@@ -355,40 +354,37 @@ theorem uhlenbeckIotaOfSolution
   · intro t ht x a k
     exact (Classical.choose_spec (hEx x)).2.2 t ht a k
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem metricCompInFrame_symm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx → (x : M) → TangentSpace I x)
     (t : Real) (x : M) (i j : Idx) :
     metricCompInFrame (I := I) S frame t x i j =
       metricCompInFrame (I := I) S frame t x j i := by
-  simpa [metricCompInFrame] using (S.family.metric t).symm x (frame i x) (frame j x)
+  simpa [metricCompInFrame] using (S.metric t).symm x (frame i x) (frame j x)
 
 omit [SigmaCompactSpace M] in
 theorem ricciCompInFrame_symm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*}
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx → (x : M) → TangentSpace I x)
     (t : Real) (x : M) (i j : Idx) :
     ricciCompInFrame (I := I) S frame t x i j =
       ricciCompInFrame (I := I) S frame t x j i := by
   unfold ricciCompInFrame
-  change metricRicciAt (I := I) (S.family.metric t) x (vec2 (frame i x) (frame j x)) =
-    metricRicciAt (I := I) (S.family.metric t) x (vec2 (frame j x) (frame i x))
+  change metricRicciAt (I := I) (S.metric t) x (vec2 (frame i x) (frame j x)) =
+    metricRicciAt (I := I) (S.metric t) x (vec2 (frame j x) (frame i x))
   simpa [metricRicciAt_apply_eq_ricciTensor] using
-    (metricRicciAt_apply_eq_ricciTensor (I := I) (M := M) (S.family.metric t) x
+    (metricRicciAt_apply_eq_ricciTensor (I := I) (M := M) (S.metric t) x
       (frame i x) (frame j x)).trans
-      (ricciTensor_symm (I := I) (S.family.metric t) x (frame i x) (frame j x))
+      (ricciTensor_symm (I := I) (S.metric t) x (frame i x) (frame j x))
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckRup_mul_metricComp_eq_ricci
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)
     (hgInv : ∀ t x i j,
@@ -438,10 +434,9 @@ theorem uhlenbeckRup_mul_metricComp_eq_ricci
 
 omit [SigmaCompactSpace M] in
 theorem ricciOneUpCompatible_of_inverseMetric
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [I.Boundaryless]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx → (x : M) → TangentSpace I x)
     (hgInv : ∀ t x i j,
@@ -559,8 +554,8 @@ theorem ricciOneUpCompatible_of_inverseMetric
 omit [SigmaCompactSpace M] in
 theorem movingFrameGram_continuousOn_of_metricFamily
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx]
     (frameComp : MatrixComp M Idx)
     (hframe_cont : ∀ x : M, ContinuousOn (fun t : ℝ => frameComp t x) (Set.Icc 0 T))
@@ -600,8 +595,8 @@ omit [SigmaCompactSpace M] in
 theorem uhlenbeckIota_isometry
     {T : ℝ} (hT : 0 < T)
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     (gInv : Real → DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (hginv_cont : ∀ x : M, ∀ i j : Idx, ContinuousOn
@@ -735,8 +730,7 @@ theorem uhlenbeckEndomorphism_continuousOn
 omit [SigmaCompactSpace M] in
 private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
     [I.Boundaryless]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -749,9 +743,9 @@ private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
     (∑ k : Idx,
       uhlenbeckRupOfSolution (I := I) S gInv (fun a x => basisAt x a) t x l k •
         basisAt x k) =
-      ricciSharp (I := I) (S.family.metric t) x (basisAt x l) := by
+      ricciSharp (I := I) (S.metric t) x (basisAt x l) := by
   apply Tensor0SBundle.eq_of_inner_basis_eq
-    (I := I) (S.family.metric t) x (basisAt x)
+    (I := I) (S.metric t) x (basisAt x)
   intro j
   rw [map_sum]
   simp only [map_smul, FunLike.coe_sum, FunLike.coe_smul,
@@ -760,20 +754,18 @@ private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
       uhlenbeckRupOfSolution (I := I) S gInv
         (fun a x => basisAt x a) t x l k *
           metricCompInFrame (I := I) S (fun a x => basisAt x a) t x k j) =
-    (S.family.metric t).inner x
-      (ricciSharp (I := I) (S.family.metric t) x (basisAt x l)) (basisAt x j)
+    (S.metric t).inner x
+      (ricciSharp (I := I) (S.metric t) x (basisAt x l)) (basisAt x j)
   rw [uhlenbeckRup_mul_metricComp_eq_ricci
     (I := I) S gInv (fun a x => basisAt x a) hgInv hginv_symm t x l j]
   rw [inner_ricciSharp]
-  simp only [ricciCompInFrame, SolutionOn.ricciAt_eq, SolutionFamily.ricciAt,
+  simp only [ricciCompInFrame, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor]
-  rfl
 
 omit [SigmaCompactSpace M] in
 private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
     [I.Boundaryless]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -792,13 +784,13 @@ private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
         K t) :
     HasDerivWithinAt
       (fun s : Real => uhlenbeckEndomorphismAt (basisAt x) iota s v)
-      (ricciSharp (I := I) (S.family.metric t) x
+      (ricciSharp (I := I) (S.metric t) x
         (uhlenbeckEndomorphismAt (basisAt x) iota t v))
       K t := by
   have hbasis (a : Idx) :
       HasDerivWithinAt
         (fun s : Real => uhlenbeckEndomorphismAt (basisAt x) iota s (basisAt x a))
-        (ricciSharp (I := I) (S.family.metric t) x
+        (ricciSharp (I := I) (S.metric t) x
           (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a)))
         K t := by
     have hsum := HasDerivWithinAt.fun_sum
@@ -839,7 +831,7 @@ private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
         congr 1
         ring
       _ = ∑ l : Idx, iota t x a l •
-          ricciSharp (I := I) (S.family.metric t) x (basisAt x l) := by
+          ricciSharp (I := I) (S.metric t) x (basisAt x l) := by
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [uhlenbeckRup_sum_smul_basis_eq_ricciSharp
           S gInv basisAt hgInv hginv_symm t x l]
@@ -854,10 +846,10 @@ private theorem uhlenbeckEndomorphism_hasDerivWithinAt_of_components
     rw [map_sum]
     simp only [map_smul]
   have hderiv :
-      ricciSharp (I := I) (S.family.metric t) x
+      ricciSharp (I := I) (S.metric t) x
           (uhlenbeckEndomorphismAt (basisAt x) iota t v) =
         ∑ a : Idx, (basisAt x).repr v a •
-          ricciSharp (I := I) (S.family.metric t) x
+          ricciSharp (I := I) (S.metric t) x
             (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a)) := by
     rw [hfun t, map_sum]
     simp only [map_smul]
@@ -868,7 +860,7 @@ omit [SigmaCompactSpace M] in
 theorem uhlenbeckEndomorphism_hasDerivWithinAt
     [I.Boundaryless]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -883,7 +875,7 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt
     (t : RealTimeInterval.RegularTime D) (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => uhlenbeckEndomorphismAt (basisAt x) iota s v)
-      (ricciSharp (I := I) (S.family.metric t) x
+      (ricciSharp (I := I) (S.metric t) x
         (uhlenbeckEndomorphismAt (basisAt x) iota t v))
       D.carrier t :=
   uhlenbeckEndomorphism_hasDerivWithinAt_of_components
@@ -892,8 +884,8 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckEndomorphism_hasDerivWithinAt_right
     [I.Boundaryless]
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : Real}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -912,20 +904,19 @@ theorem uhlenbeckEndomorphism_hasDerivWithinAt_right
     {t : Real} (ht : t ∈ Set.Ico 0 T) (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real => uhlenbeckEndomorphismAt (basisAt x) iota s v)
-      (ricciSharp (I := I) (S.family.metric t) x
+      (ricciSharp (I := I) (S.metric t) x
         (uhlenbeckEndomorphismAt (basisAt x) iota t v))
       (Set.Ici 0) t :=
   uhlenbeckEndomorphism_hasDerivWithinAt_of_components
     S gInv basisAt iota hgInv hginv_symm t x v (hframe t ht x)
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 lemma uhlenbeckEndomorphism_gram_pair
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : Real) (x : M) (a b : Idx) :
-    (S.family.metric t).inner x
+    (S.metric t).inner x
       (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a))
       (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x b)) =
     movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b :=
@@ -934,30 +925,30 @@ lemma uhlenbeckEndomorphism_gram_pair
   rw [uhlenbeckEndomorphism_apply_basis, uhlenbeckEndomorphism_apply_basis]
   unfold movingFrameGramInFrame
   calc
-    (S.family.metric t).inner x
+    (S.metric t).inner x
         (∑ k : Idx, iota t x a k • basisAt x k)
         (∑ l : Idx, iota t x b l • basisAt x l) =
       ∑ l : Idx, ∑ k : Idx,
         iota t x a k * (iota t x b l *
-          (S.family.metric t).inner x (basisAt x k) (basisAt x l)) := by
+          (S.metric t).inner x (basisAt x k) (basisAt x l)) := by
         simp only [map_sum, map_smul, FunLike.coe_sum,
           FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
           Finset.mul_sum, mul_left_comm]
     _ = ∑ i : Idx, ∑ j : Idx,
         iota t x a i * (iota t x b j *
-          (S.family.metric t).inner x (basisAt x i) (basisAt x j)) := by
+          (S.metric t).inner x (basisAt x i) (basisAt x j)) := by
         exact Finset.sum_comm (s := (Finset.univ : Finset Idx)) (t := (Finset.univ : Finset Idx))
           (f := fun l k : Idx => iota t x a k * (iota t x b l *
-            (S.family.metric t).inner x (basisAt x k) (basisAt x l)))
+            (S.metric t).inner x (basisAt x k) (basisAt x l)))
     _ = ∑ i : Idx, ∑ j : Idx,
         iota t x a i * iota t x b j *
           metricCompInFrame (I := I) S (fun a x => basisAt x a) t x i j := by
         simp only [mul_assoc, metricCompInFrame_apply]
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem uhlenbeckEndomorphism_isometry
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -966,10 +957,10 @@ theorem uhlenbeckEndomorphism_isometry
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) (v w : TangentSpace I x) :
-    (S.family.metric t).inner x
+    (S.metric t).inner x
       (uhlenbeckEndomorphismAt (basisAt x) iota t v)
       (uhlenbeckEndomorphismAt (basisAt x) iota t w) =
-    (S.family.metric 0).inner x v w := by
+    (S.metric 0).inner x v w := by
   classical
   have hU0 : ∀ a : Idx,
       uhlenbeckEndomorphismAt (basisAt x) iota 0 (basisAt x a) = basisAt x a := by
@@ -978,7 +969,7 @@ theorem uhlenbeckEndomorphism_isometry
     simp [hiota0 x]
   let Bt : TangentSpace I x →ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
     { toFun := fun v =>
-        { toFun := fun z => (S.family.metric t).inner x
+        { toFun := fun z => (S.metric t).inner x
             (uhlenbeckEndomorphismAt (basisAt x) iota t v)
             (uhlenbeckEndomorphismAt (basisAt x) iota t z)
           map_add' := by intro z w; simp
@@ -987,7 +978,7 @@ theorem uhlenbeckEndomorphism_isometry
       map_smul' := by intro c v; ext z; simp }
   let B0 : TangentSpace I x →ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
     { toFun := fun v =>
-        { toFun := fun z => (S.family.metric 0).inner x
+        { toFun := fun z => (S.metric 0).inner x
             (uhlenbeckEndomorphismAt (basisAt x) iota 0 v)
             (uhlenbeckEndomorphismAt (basisAt x) iota 0 z)
           map_add' := by intro z w; simp
@@ -996,7 +987,7 @@ theorem uhlenbeckEndomorphism_isometry
       map_smul' := by intro c v; ext z; simp }
   let J0 : TangentSpace I x →ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
     { toFun := fun v =>
-        { toFun := fun z => (S.family.metric 0).inner x v z
+        { toFun := fun z => (S.metric 0).inner x v z
           map_add' := by intro z w; simp
           map_smul' := by intro c z; simp }
       map_add' := by intro v w; ext z; simp
@@ -1006,10 +997,10 @@ theorem uhlenbeckEndomorphism_isometry
     intro a
     apply (basisAt x).ext
     intro b
-    change (S.family.metric t).inner x
+    change (S.metric t).inner x
         (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a))
         (uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x b)) =
-      (S.family.metric 0).inner x
+      (S.metric 0).inner x
         (uhlenbeckEndomorphismAt (basisAt x) iota 0 (basisAt x a))
         (uhlenbeckEndomorphismAt (basisAt x) iota 0 (basisAt x b))
     rw [uhlenbeckEndomorphism_gram_pair]
@@ -1021,12 +1012,12 @@ theorem uhlenbeckEndomorphism_isometry
     intro a
     apply (basisAt x).ext
     intro b
-    change (S.family.metric 0).inner x
+    change (S.metric 0).inner x
         (uhlenbeckEndomorphismAt (basisAt x) iota 0 (basisAt x a))
         (uhlenbeckEndomorphismAt (basisAt x) iota 0 (basisAt x b)) =
-      (S.family.metric 0).inner x (basisAt x a) (basisAt x b)
+      (S.metric 0).inner x (basisAt x a) (basisAt x b)
     rw [hU0 a, hU0 b]
-  change Bt v w = (S.family.metric 0).inner x v w
+  change Bt v w = (S.metric 0).inner x v w
   rw [hB, hB0]
   rfl
 
@@ -1051,33 +1042,31 @@ private lemma continuousMultilinearMap_update_sum
       simp [L]
 
 noncomputable def uhlenbeckPulledRm04At
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) :
     Tensor04At (I := I) (M := M) x :=
-  (S.base.rm04 t x).compContinuousLinearMap
+  (S.rm04 t x).compContinuousLinearMap
     (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) (X Y Z W : TangentSpace I x) :
     tensor04StandardAt (uhlenbeckPulledRm04At S basisAt iota t x) X Y Z W =
-      tensor04StandardAt (S.base.rm04 t x)
+      tensor04StandardAt (S.rm04 t x)
         (uhlenbeckEndomorphismAt (basisAt x) iota t X)
         (uhlenbeckEndomorphismAt (basisAt x) iota t Y)
         (uhlenbeckEndomorphismAt (basisAt x) iota t Z)
         (uhlenbeckEndomorphismAt (basisAt x) iota t W) := by
-  change (S.base.rm04 t x :
+  change (S.rm04 t x :
       ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
       (fun i : Fin 4 =>
         uhlenbeckEndomorphismAt (basisAt x) iota t (vec4 X Y Z W i)) =
-    (S.base.rm04 t x) (vec4 (uhlenbeckEndomorphismAt (basisAt x) iota t X)
+    (S.rm04 t x) (vec4 (uhlenbeckEndomorphismAt (basisAt x) iota t X)
       (uhlenbeckEndomorphismAt (basisAt x) iota t Y)
       (uhlenbeckEndomorphismAt (basisAt x) iota t Z)
       (uhlenbeckEndomorphismAt (basisAt x) iota t W))
@@ -1088,18 +1077,17 @@ theorem uhlenbeckPulledRm04At_apply
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) :
     uhlenbeckPulledRm04At S basisAt iota t x ∈
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
   rw [mem_algebraicCurvatureTensorSubmodule]
-  let Rm : Tensor04At (I := I) (M := M) x := S.base.rm04 t x
+  let Rm : Tensor04At (I := I) (M := M) x := S.rm04 t x
   have hform : IsAlgCurvForm (tensor04StandardAt (I := I) (M := M) Rm) :=
     mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) x)
+      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) x)
   change IsAlgCurvForm (fun X Y Z W =>
     tensor04StandardAt (uhlenbeckPulledRm04At S basisAt iota t x) X Y Z W)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -1128,25 +1116,24 @@ theorem uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_apply_basis
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx) (t : ℝ) (x : M) (a b c d : Idx) :
     tensor04StandardAt (uhlenbeckPulledRm04At S basisAt iota t x) (basisAt x a) (basisAt x b)
       (basisAt x c) (basisAt x d) =
       uhlenbeckPullbackRmInFrame iota
-        (fun s x a b c d => tensor04StandardAt (S.base.rm04 s x) (basisAt x a) (basisAt x b)
+        (fun s x a b c d => tensor04StandardAt (S.rm04 s x) (basisAt x a) (basisAt x b)
           (basisAt x c) (basisAt x d))
         t x a b c d := by
   classical
-  change (S.base.rm04 t x :
+  change (S.rm04 t x :
       ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
       (fun i : Fin 4 =>
         uhlenbeckEndomorphismAt (basisAt x) iota t
           (vec4 (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) i)) =
     uhlenbeckPullbackRmInFrame iota
-      (fun s x a b c d => tensor04StandardAt (S.base.rm04 s x) (basisAt x a) (basisAt x b) (basisAt
+      (fun s x a b c d => tensor04StandardAt (S.rm04 s x) (basisAt x a) (basisAt x b) (basisAt
         x c) (basisAt x d))
       t x a b c d
   simp only [uhlenbeckPullbackRmInFrame, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
@@ -1164,66 +1151,66 @@ theorem uhlenbeckPulledRm04At_apply_basis
     Function.update (Function.update (Function.update g 3
       (∑ l : Idx, iota t x d l • basisAt x l)) 2 (∑ k : Idx, iota t x c k • basisAt x k))
       1 (∑ j : Idx, iota t x b j • basisAt x j)
-  have h0 : (S.base.rm04 t x) (Function.update m0 0 (∑ p : Idx, iota t x a p • basisAt x p)) =
-      ∑ p : Idx, iota t x a p • (S.base.rm04 t x) (Function.update m0 0 (basisAt x p)) := by
-    exact continuousMultilinearMap_update_sum (f := (S.base.rm04 t x)) (m := m0)
+  have h0 : (S.rm04 t x) (Function.update m0 0 (∑ p : Idx, iota t x a p • basisAt x p)) =
+      ∑ p : Idx, iota t x a p • (S.rm04 t x) (Function.update m0 0 (basisAt x p)) := by
+    exact continuousMultilinearMap_update_sum (f := (S.rm04 t x)) (m := m0)
       (i := (0 : Fin 4)) (c := fun p : Idx => iota t x a p) (v := fun p : Idx => basisAt x p)
   rw [h0]
   have h1 : ∀ p : Idx,
-      (S.base.rm04 t x) (Function.update m0 0 (basisAt x p)) =
-      ∑ j : Idx, iota t x b j • (S.base.rm04 t x)
+      (S.rm04 t x) (Function.update m0 0 (basisAt x p)) =
+      ∑ j : Idx, iota t x b j • (S.rm04 t x)
         (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x j)) := by
     intro p
     calc
-      (S.base.rm04 t x) (Function.update m0 0 (basisAt x p))
-          = (S.base.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1
+      (S.rm04 t x) (Function.update m0 0 (basisAt x p))
+          = (S.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1
               ((Function.update m0 0 (basisAt x p)) (1 : Fin 4))) := by
             rw [Function.update_eq_self (a := (1 : Fin 4))
               (f := Function.update m0 0 (basisAt x p))]
-      _ = ∑ j : Idx, iota t x b j • (S.base.rm04 t x)
+      _ = ∑ j : Idx, iota t x b j • (S.rm04 t x)
             (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x j)) := by
             rw [show (Function.update m0 0 (basisAt x p)) (1 : Fin 4) =
                 ∑ j : Idx, iota t x b j • basisAt x j from rfl]
-            exact continuousMultilinearMap_update_sum (f := (S.base.rm04 t x))
+            exact continuousMultilinearMap_update_sum (f := (S.rm04 t x))
               (m := Function.update m0 0 (basisAt x p)) (i := (1 : Fin 4))
               (c := fun j : Idx => iota t x b j) (v := fun j : Idx => basisAt x j)
   have h2 : ∀ p q : Idx,
-      (S.base.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q)) =
-      ∑ k : Idx, iota t x c k • (S.base.rm04 t x)
+      (S.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q)) =
+      ∑ k : Idx, iota t x c k • (S.rm04 t x)
         (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q)) 2
           (basisAt x k)) := by
     intro p q
     calc
-      (S.base.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q))
-          = (S.base.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x
+      (S.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q))
+          = (S.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x
             p)) 1
               (basisAt x q)) 2 ((Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x
                 q))
                 (2 : Fin 4))) := by
             rw [Function.update_eq_self (a := (2 : Fin 4))
               (f := Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q))]
-      _ = ∑ k : Idx, iota t x c k • (S.base.rm04 t x)
+      _ = ∑ k : Idx, iota t x c k • (S.rm04 t x)
             (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q))
               2
               (basisAt x k)) := by
             rw [show (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q)) (2 :
               Fin 4) =
                 ∑ k : Idx, iota t x c k • basisAt x k from rfl]
-            exact continuousMultilinearMap_update_sum (f := (S.base.rm04 t x))
+            exact continuousMultilinearMap_update_sum (f := (S.rm04 t x))
               (m := Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x q))
               (i := (2 : Fin 4)) (c := fun k : Idx => iota t x c k) (v := fun k : Idx => basisAt x
                 k)
   have h3 : ∀ p q r : Idx,
-      (S.base.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
+      (S.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
         (basisAt x q)) 2 (basisAt x r)) =
-      ∑ l : Idx, iota t x d l • (S.base.rm04 t x)
+      ∑ l : Idx, iota t x d l • (S.rm04 t x)
         (Function.update (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
           (basisAt x q)) 2 (basisAt x r)) 3 (basisAt x l)) := by
     intro p q r
     calc
-      (S.base.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
+      (S.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
           (basisAt x q)) 2 (basisAt x r))
-          = (S.base.rm04 t x) (Function.update (Function.update (Function.update (Function.update
+          = (S.rm04 t x) (Function.update (Function.update (Function.update (Function.update
             m0 0
               (basisAt x p)) 1 (basisAt x q)) 2 (basisAt x r)) 3
               ((Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x
@@ -1232,35 +1219,35 @@ theorem uhlenbeckPulledRm04At_apply_basis
             rw [Function.update_eq_self (a := (3 : Fin 4))
               (f := Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
                 (basisAt x q)) 2 (basisAt x r))]
-      _ = ∑ l : Idx, iota t x d l • (S.base.rm04 t x)
+      _ = ∑ l : Idx, iota t x d l • (S.rm04 t x)
             (Function.update (Function.update (Function.update (Function.update m0 0 (basisAt x p))
               1
               (basisAt x q)) 2 (basisAt x r)) 3 (basisAt x l)) := by
             rw [show (Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
                 (basisAt x q)) 2 (basisAt x r)) (3 : Fin 4) =
                 ∑ l : Idx, iota t x d l • basisAt x l from rfl]
-            exact continuousMultilinearMap_update_sum (f := (S.base.rm04 t x))
+            exact continuousMultilinearMap_update_sum (f := (S.rm04 t x))
               (m := Function.update (Function.update (Function.update m0 0 (basisAt x p)) 1
                 (basisAt x q)) 2 (basisAt x r)) (i := (3 : Fin 4))
               (c := fun l : Idx => iota t x d l) (v := fun l : Idx => basisAt x l)
   have hbase : ∀ p q r l : Idx,
-      (S.base.rm04 t x) (Function.update (Function.update (Function.update (Function.update m0 0
+      (S.rm04 t x) (Function.update (Function.update (Function.update (Function.update m0 0
         (basisAt x p)) 1 (basisAt x q)) 2 (basisAt x r)) 3 (basisAt x l)) =
-      (S.base.rm04 t x) (vec4 (basisAt x p) (basisAt x q) (basisAt x r) (basisAt x l)) := by
+      (S.rm04 t x) (vec4 (basisAt x p) (basisAt x q) (basisAt x r) (basisAt x l)) := by
     intro p q r l
     congr 1
     funext n
     fin_cases n <;> simp [m0, vec4]
   calc
-    ∑ p : Idx, iota t x a p • (S.base.rm04 t x) (Function.update m0 0 (basisAt x p))
+    ∑ p : Idx, iota t x a p • (S.rm04 t x) (Function.update m0 0 (basisAt x p))
         = ∑ p : Idx, iota t x a p • (∑ j : Idx, iota t x b j •
-            (S.base.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x
+            (S.rm04 t x) (Function.update (Function.update m0 0 (basisAt x p)) 1 (basisAt x
               j))) := by
           refine Finset.sum_congr rfl ?_
           intro p hp
           rw [h1 p]
     _ = ∑ p : Idx, iota t x a p • (∑ j : Idx, iota t x b j • (∑ k : Idx, iota t x c k •
-            (S.base.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x
+            (S.rm04 t x) (Function.update (Function.update (Function.update m0 0 (basisAt x
               p)) 1
               (basisAt x j)) 2 (basisAt x k)))) := by
           refine Finset.sum_congr rfl ?_
@@ -1270,7 +1257,7 @@ theorem uhlenbeckPulledRm04At_apply_basis
           intro j hj
           rw [h2 p j]
     _ = ∑ p : Idx, iota t x a p • (∑ j : Idx, iota t x b j • (∑ k : Idx, iota t x c k • (∑ l : Idx,
-            iota t x d l • (S.base.rm04 t x) (Function.update (Function.update (Function.update
+            iota t x d l • (S.rm04 t x) (Function.update (Function.update (Function.update
               (Function.update m0 0 (basisAt x p)) 1 (basisAt x j)) 2 (basisAt x k)) 3 (basisAt x
                 l))))) := by
           refine Finset.sum_congr rfl ?_
@@ -1283,7 +1270,7 @@ theorem uhlenbeckPulledRm04At_apply_basis
           intro k hk
           rw [h3 p j k]
     _ = ∑ p : Idx, iota t x a p • (∑ j : Idx, iota t x b j • (∑ k : Idx, iota t x c k • (∑ l : Idx,
-            iota t x d l • (S.base.rm04 t x) (vec4 (basisAt x p) (basisAt x j) (basisAt x k)
+            iota t x d l • (S.rm04 t x) (vec4 (basisAt x p) (basisAt x j) (basisAt x k)
               (basisAt x l))))) := by
           refine Finset.sum_congr rfl ?_
           intro p hp
@@ -1299,13 +1286,13 @@ theorem uhlenbeckPulledRm04At_apply_basis
           rw [hbase p j k l]
     _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         iota t x a i * iota t x b j * iota t x c k * iota t x d l *
-          (S.base.rm04 t x) (vec4 (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l)) := by
+          (S.rm04 t x) (vec4 (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l)) := by
           simp [smul_eq_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckEndomorphism_invertible
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1318,14 +1305,14 @@ theorem uhlenbeckEndomorphism_invertible
   have hinj : Function.Injective (uhlenbeckEndomorphismAt (basisAt x) iota t) := by
     intro v w hvw
     by_contra hne
-    have hpos : 0 < (S.family.metric 0).inner x (v - w) (v - w) :=
-      (S.family.metric 0).pos x (v - w) (sub_ne_zero.mpr hne)
-    have hiso := uhlenbeckEndomorphism_isometry (I := I) (M := M) hT S basisAt iota hiota0 hgram ht
+    have hpos : 0 < (S.metric 0).inner x (v - w) (v - w) :=
+      (S.metric 0).pos x (v - w) (sub_ne_zero.mpr hne)
+    have hiso := uhlenbeckEndomorphism_isometry (I := I) (M := M) S basisAt iota hiota0 hgram ht
       x (v - w) (v - w)
     have hU : uhlenbeckEndomorphismAt (basisAt x) iota t (v - w) = 0 := by
       simp [hvw]
-    have hz : (S.family.metric t).inner x 0 0 = 0 := by simp
-    have hvv : (S.family.metric 0).inner x (v - w) (v - w) = 0 := by
+    have hz : (S.metric t).inner x 0 0 = 0 := by simp
+    have hvv : (S.metric 0).inner x (v - w) (v - w) = 0 := by
       rw [← hiso]
       simp [hU]
     linarith
@@ -1334,8 +1321,8 @@ theorem uhlenbeckEndomorphism_invertible
       (f := (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap)).mp hinj⟩
 
 noncomputable def uhlenbeckMovingBasis
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1347,12 +1334,12 @@ noncomputable def uhlenbeckMovingBasis
     Module.Basis Idx Real (TangentSpace I x) :=
   (basisAt x).map (LinearMap.linearEquivOfInjective
     (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap
-    (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x).1 rfl)
+    (uhlenbeckEndomorphism_invertible S basisAt iota hiota0 hgram ht x).1 rfl)
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] lemma uhlenbeckMovingBasis_apply
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
     (iota : MatrixComp M Idx)
@@ -1361,35 +1348,35 @@ omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) (x : M) (a : Idx) :
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x a =
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x a =
       uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a) := by
   unfold uhlenbeckMovingBasis
   simp
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem uhlenbeckMovingBasis_orthonormalBasisAt
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (x : M) (horth0 : OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (x : M) (horth0 : OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
-    OrthonormalBasisAt (I := I) (S.base.metric t) x
-      (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x) := by
+    OrthonormalBasisAt (I := I) (S.metric t) x
+      (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x) := by
   intro i j
   rw [uhlenbeckMovingBasis_apply, uhlenbeckMovingBasis_apply]
-  exact (uhlenbeckEndomorphism_isometry (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x
+  exact (uhlenbeckEndomorphism_isometry (I := I) (M := M) S basisAt iota hiota0 hgram ht x
     (basisAt x i) (basisAt x j)).trans (horth0 i j)
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorMatrixAt_pulledTensor_eq_original_moving
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -1400,9 +1387,9 @@ theorem curvatureOperatorMatrixAt_pulledTensor_eq_original_moving
     curvatureOperatorMatrixAt x (basisAt x)
         ⟨uhlenbeckPulledRm04At S basisAt iota t x,
           uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule S basisAt iota t x⟩ =
-      curvatureOperatorMatrixAt x (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x)
-        ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I)
-          (S.base.metric t) x⟩ := by
+      curvatureOperatorMatrixAt x (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x)
+        ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I)
+          (S.metric t) x⟩ := by
   ext i j
   unfold curvatureOperatorMatrixAt
   rw [uhlenbeckPulledRm04At_apply]
@@ -1412,7 +1399,7 @@ omit [SigmaCompactSpace M] in
 open _root_.Bundle in
 theorem uhlenbeckEndomorphism_contMDiffOn
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv : Real → InverseMetricComponents M Idx)
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
@@ -1425,7 +1412,7 @@ theorem uhlenbeckEndomorphism_contMDiffOn
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
     (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : ℝ × M =>
-        (⟨p.2, ricciSharp (I := I) (S.family.metric p.1) p.2⟩ :
+        (⟨p.2, ricciSharp (I := I) (S.metric p.1) p.2⟩ :
           TotalSpace (E →L[ℝ] E)
             (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
       (J ×ˢ (univ : Set M)))
@@ -1461,7 +1448,7 @@ theorem uhlenbeckEndomorphism_contMDiffOn
       uhlenbeckEndomorphism_eq_id_of_identity_components (basisAt x)
         (fun s => iota (s + t₀)) (by simpa only [zero_add] using hiota₀ x)
   exact DifferentialGeometry.Analysis.ODE.Flow.fiberwise_linear_ode_solution_contMDiffOn_interval
-    hJ ht₀ (fun t x => ricciSharp (I := I) (S.family.metric t) x)
+    hJ ht₀ (fun t x => ricciSharp (I := I) (S.metric t) x)
     (fun t x => uhlenbeckEndomorphismAt (basisAt x) iota t) hA
     (fun x => ContinuousLinearMap.id ℝ (TangentSpace I x)) hidentity hinit
     (fun x v t ht => uhlenbeckEndomorphism_hasDerivWithinAt_of_components

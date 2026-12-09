@@ -106,28 +106,27 @@ private theorem inner_sum2_left {Idx : Type} [Fintype Idx] {x : M}
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem hasDerivWithinAt_initialMetric_pairing
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {K : Set Real} {s : Real} {x : M}
     (V : Real → TangentSpace I x) (hV0 : V s = 0)
     (Z : TangentSpace I x)
     (hF : ∀ P : TangentSpace I x,
-      HasDerivWithinAt (fun r : Real => (S.base.metric r).inner x (V r) P)
-        ((S.base.metric s).inner x Z P) K s)
+      HasDerivWithinAt (fun r : Real => (S.metric r).inner x (V r) P)
+        ((S.metric s).inner x Z P) K s)
     (hgram : ∀ P Q : TangentSpace I x,
       DifferentiableWithinAt Real
-        (fun r : Real => (S.base.metric r).inner x P Q) K s)
+        (fun r : Real => (S.metric r).inner x P Q) K s)
     (v : TangentSpace I x) :
-    HasDerivWithinAt (fun r : Real => (S.base.metric 0).inner x (V r) v)
-      ((S.base.metric 0).inner x Z v) K s := by
+    HasDerivWithinAt (fun r : Real => (S.metric 0).inner x (V r) v)
+      ((S.metric 0).inner x Z v) K s := by
   classical
   let g : ℝ → InnerProductSpace.Core ℝ (TangentSpace I x) :=
-    fun r => (tangentMetricData (I := I) (S.base.metric r) x).metric.toCore
+    fun r => (tangentMetricData (I := I) (S.metric r) x).metric.toCore
   have hcore : ∀ (r : ℝ) (P Q : TangentSpace I x),
-      (g r).inner P Q = (S.base.metric r).inner x P Q := by
+      (g r).inner P Q = (S.metric r).inner x P Q := by
     intro r P Q
     exact TangentMetricData.realizes_inner
-      (tangentMetricData (I := I) (S.base.metric r) x) P Q
+      (tangentMetricData (I := I) (S.metric r) x) P Q
   have hFg : ∀ P : TangentSpace I x,
       HasDerivWithinAt (fun r : ℝ => (g r).inner (V r) P) ((g s).inner Z P) K s := by
     intro P
@@ -217,15 +216,15 @@ private theorem tensor3_expand_slot2 {Idx : Type} [Fintype Idx] {x : M}
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_connectionDifference_pairing
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {K : Set Real} (hK : K ⊆ D.carrier) {s : Real} (hs : s ∈ D.regular)
     (x : M) (u w v : TangentSpace I x) :
     HasDerivWithinAt
-      (fun r : Real => (S.base.metric 0).inner x
+      (fun r : Real => (S.metric 0).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (I := I) (S.base.metric r))
-          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-      ((S.base.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
+          (leviCivitaConnection (I := I) (S.metric r))
+          (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+      ((S.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
       K s := by
   classical
   set ee := trivializationAt E (TangentSpace I : M → Type _) x with hee
@@ -247,7 +246,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
       ∀ y : M, y ∈ ee.baseSet →
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
         (fun p : Real × M =>
-          (S.family.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) (t, y) := by
+          (S.metric p.1).inner p.2 (frame a p.2) (frame b p.2)) (t, y) := by
     intro a b t ht y hy
     have hcomp := hS.smoothMetric.frameCompSmooth
       (Idx := Fin (Module.finrank Real E)) frame hframeTop a b
@@ -257,10 +256,10 @@ theorem hasDerivWithinAt_connectionDifference_pairing
   have hFdiff : ∀ a b : Fin (Module.finrank Real E), ∀ r, r ∈ D.carrier →
       ∀ y : M, y ∈ ee.baseSet →
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun z : M => (S.family.metric r).inner z (frame a z) (frame b z)) y := by
+        (fun z : M => (S.metric r).inner z (frame a z) (frame b z)) y := by
     intro a b r _hr y hy
     obtain ⟨sec, hsec⟩ := hframeTop.exists_contMDiffSection_eqOn_nhd hUopen hy
-    refine (Geometry.Metric.metricInner_mdiffAt (I := I) (S.family.metric r)
+    refine (Geometry.Metric.metricInner_mdiffAt (I := I) (S.metric r)
       (sec a).contMDiff (sec b).contMDiff y).congr_of_eventuallyEq ?_
     filter_upwards [hsec] with z hz
     rw [hz a, hz b]
@@ -271,15 +270,15 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     intro a b t _ht y hy
     obtain ⟨sec, hsec⟩ := hframeTop.exists_contMDiffSection_eqOn_nhd hUopen hy
     have hscalar : ContMDiff I 𝓘(Real, Real) ∞
-        (fun z : M => ricciTensor (I := I) (S.base.metric t) z (sec a z) (sec b z)) :=
-      ricciTensor_pairing_contMDiff (I := I) (S.base.metric t)
+        (fun z : M => ricciTensor (I := I) (S.metric t) z (sec a z) (sec b z)) :=
+      ricciTensor_pairing_contMDiff (I := I) (S.metric t)
         (sec a).contMDiff (sec b).contMDiff
     refine ((hscalar y).congr_of_eventuallyEq ?_).mdifferentiableAt (by simp)
     filter_upwards [hsec] with z hz
     rw [hz a, hz b]
-    simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
+    simpa [ricciCompInFrame, SolutionFamily.ricciAt] using
       DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := I)
-        (S.base.metric t) z (frame a z) (frame b z)
+        (S.metric t) z (frame a z) (frame b z)
   have hmcd := metricCovDerivDeriv_of_solution (I := I) S hS frame hSmooth hFdiff hFtdiff
   have hvar := variableMetricConnectionDiffDerivative_of_metricCovDeriv (I := I) S frame
     hframe hUopen
@@ -297,8 +296,8 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     rfl
   set Diff : Real →
       (TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x) :=
-    fun r => CovariantDerivative.difference (leviCivitaConnection (I := I) (S.base.metric r))
-      (leviCivitaConnection (I := I) (S.base.metric 0)) x with hDiff
+    fun r => CovariantDerivative.difference (leviCivitaConnection (I := I) (S.metric r))
+      (leviCivitaConnection (I := I) (S.metric 0)) x with hDiff
   set V : Real → TangentSpace I x := fun r => Diff r u w - Diff s u w with hV
   have hV0 : V s = 0 := by simp [hV]
   have hbridge : ∀ (r : Real) (i j : Fin (Module.finrank Real E)),
@@ -308,13 +307,13 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     have hfj : MDiffAt (T% (frame j)) x :=
       (hframe.contMDiffAt hUopen hxe j).mdifferentiableAt one_ne_zero
     have h1 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
-      (S.base.metric r) (S.base.metric 0) hfj (frame i x)
+      (S.metric r) (S.metric 0) hfj (frame i x)
     have h2 := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply (I := I)
-      (S.base.metric s) (S.base.metric 0) hfj (frame i x)
+      (S.metric s) (S.metric 0) hfj (frame i x)
     simp only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference] at h1 h2
     simp only [hDiff, hbasval]
     rw [h1, h2]
-    simp only [connectionDiffVectorInFrame, SolutionOn.family_connection]
+    simp only [connectionDiffVectorInFrame]
     abel
   have hVsum : ∀ r : Real, V r = ∑ j, ∑ i,
       (bas.repr u j * bas.repr w i) •
@@ -333,24 +332,24 @@ theorem hasDerivWithinAt_connectionDifference_pairing
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [← smul_sub, ← hbridge r i j]
   have hFall : ∀ P : TangentSpace I x,
-      HasDerivWithinAt (fun r : Real => (S.base.metric r).inner x (V r) P)
-        ((S.base.metric s).inner x (connectionVariationSpeed (I := I) S s x u w) P)
+      HasDerivWithinAt (fun r : Real => (S.metric r).inner x (V r) P)
+        ((S.metric s).inner x (connectionVariationSpeed (I := I) S s x u w) P)
         D.carrier s := by
     intro P
-    have hfunval : ∀ r : Real, (S.base.metric r).inner x (V r) P
+    have hfunval : ∀ r : Real, (S.metric r).inner x (V r) P
         = ∑ j, ∑ i, ∑ l,
             (bas.repr u j * bas.repr w i * bas.repr P l) *
               connectionDiffLoweredInFrame (I := I) S frame r s r x i j l := by
       intro r
-      rw [hVsum r, inner_sum2_left (I := I) (S.base.metric r)
+      rw [hVsum r, inner_sum2_left (I := I) (S.metric r)
         (fun j i => bas.repr u j * bas.repr w i)
         (fun j i => connectionDiffVectorInFrame (I := I) S frame s r x i j) P]
       refine Finset.sum_congr rfl fun j _ => ?_
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [inner_eq_sum_repr_right (I := I) (S.base.metric r) bas
+      rw [inner_eq_sum_repr_right (I := I) (S.metric r) bas
         (connectionDiffVectorInFrame (I := I) S frame s r x i j) P, Finset.mul_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
-      have hl : (S.base.metric r).inner x
+      have hl : (S.metric r).inner x
             (connectionDiffVectorInFrame (I := I) S frame s r x i j) (bas l)
           = connectionDiffLoweredInFrame (I := I) S frame r s r x i j l := by
         rw [hbasval l]
@@ -370,12 +369,12 @@ theorem hasDerivWithinAt_connectionDifference_pairing
         hasDerivWithinAt_finsum _ _ (fun l =>
           (hvar ⟨s, hs⟩ x hxe i j l).const_mul
             (bas.repr u j * bas.repr w i * bas.repr P l))))
-    have hkoszul : (S.base.metric s).inner x
+    have hkoszul : (S.metric s).inner x
           (connectionVariationSpeed (I := I) S s x u w) P
         = -(nablaRicci (I := I) S s x (vec3 (I := I) u w P))
             - nablaRicci (I := I) S s x (vec3 (I := I) w u P)
             + nablaRicci (I := I) S s x (vec3 (I := I) P u w) :=
-      inner_metricSharp (I := I) (S.base.metric s) x
+      inner_metricSharp (I := I) (S.metric s) x
         (koszulRicciCovector (I := I) (nablaRicci (I := I) S s x) u w) P
     have hT1 : (∑ j, ∑ i, ∑ l,
           (bas.repr u j * bas.repr w i * bas.repr P l) *
@@ -407,7 +406,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
         = nablaRicci (I := I) S s x (vec3 (I := I) P u w) := by
       have hsymm : nablaRicci (I := I) S s x (vec3 (I := I) P w u)
           = nablaRicci (I := I) S s x (vec3 (I := I) P u w) :=
-        metricNablaRic_last_two_symm (I := I) (S.base.metric s) x P w u
+        metricNablaRic_last_two_symm (I := I) (S.metric s) x P w u
       rw [← hsymm, tensor3_expand_slot2 (I := I) (nablaRicci (I := I) S s x) bas P w u]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [tensor3_expand_slot1 (I := I) (nablaRicci (I := I) S s x) bas P w (bas j),
@@ -421,7 +420,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
             christoffelVariationLoweredRHSInFrame
               (fun t y d a b => ricciCovDerivCompInFrame (I := I) S frame t y d a b)
               s x i j l)
-        = (S.base.metric s).inner x
+        = (S.metric s).inner x
             (connectionVariationSpeed (I := I) S s x u w) P := by
       have hterm : ∀ j i l : Fin (Module.finrank Real E),
           christoffelVariationLoweredRHSInFrame
@@ -460,7 +459,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
             by
               simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib,
                 Finset.sum_neg_distrib]
-        _ = (S.base.metric s).inner x
+        _ = (S.metric s).inner x
               (connectionVariationSpeed (I := I) S s x u w) P := by
             rw [hT1, hT2, hT3, hkoszul]
             ring
@@ -468,15 +467,15 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     exact hd.congr (fun r _ => hfunval r) (hfunval s)
   have hgram : ∀ P Q : TangentSpace I x,
       DifferentiableWithinAt Real
-        (fun r : Real => (S.base.metric r).inner x P Q) D.carrier s :=
+        (fun r : Real => (S.metric r).inner x P Q) D.carrier s :=
     fun P Q => (metric_derivWithin_eq_neg_two_ricci (I := I) S hS ⟨s, hs⟩ x P
       Q).differentiableWithinAt
   have hmain := hasDerivWithinAt_initialMetric_pairing (I := I) S V hV0
     (connectionVariationSpeed (I := I) S s x u w) hFall hgram v
-  have hshift := hmain.add_const ((S.base.metric 0).inner x (Diff s u w) v)
+  have hshift := hmain.add_const ((S.metric 0).inner x (Diff s u w) v)
   have hfinal : HasDerivWithinAt
-      (fun r : Real => (S.base.metric 0).inner x (Diff r u w) v)
-      ((S.base.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
+      (fun r : Real => (S.metric 0).inner x (Diff r u w) v)
+      ((S.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
       D.carrier s := by
     refine hshift.congr (fun r _ => ?_) ?_
     · simp [hV]
@@ -486,7 +485,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem connectionDifferenceTimeDerivativeOn_connectionVariationSpeed
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hregular : Set.Icc (0 : Real) T ⊆ D.regular) :
     ConnectionDifferenceTimeDerivativeOn (I := I) S T
       (connectionVariationSpeed (I := I) S) := by
@@ -497,34 +496,33 @@ theorem connectionDifferenceTimeDerivativeOn_connectionVariationSpeed
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_connectionDifference_pairing_of_mem_Ioc
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hcarrier : Set.Icc (0 : Real) T ⊆ D.carrier)
     (hregular : Set.Ioc (0 : Real) T ⊆ D.regular)
     {s : Real} (hs : s ∈ Set.Ioc (0 : Real) T)
     (x : M) (u w v : TangentSpace I x) :
     HasDerivWithinAt
-      (fun r : Real => (S.base.metric 0).inner x
+      (fun r : Real => (S.metric 0).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (I := I) (S.base.metric r))
-          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-      ((S.base.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
+          (leviCivitaConnection (I := I) (S.metric r))
+          (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+      ((S.metric 0).inner x (connectionVariationSpeed (I := I) S s x u w) v)
       (Set.Icc (0 : Real) T) s :=
   hasDerivWithinAt_connectionDifference_pairing (I := I) S hS hcarrier
     (hregular hs) x u w v
 
 def ConnectionVariationSpeedTimeContinuousOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (Z : Real → (y : M) → TangentSpace I y → TangentSpace I y → TangentSpace I y) :
     Prop :=
   ∀ x : M, ∀ u w v : TangentSpace I x,
-    ContinuousOn (fun s : Real => (S.base.metric 0).inner x (Z s x u w) v)
+    ContinuousOn (fun s : Real => (S.metric 0).inner x (Z s x u w) v)
       (Set.Icc (0 : Real) T)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem connectionDifferenceTimeIntegralOn_connectionVariationSpeed
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hregular : Set.Icc (0 : Real) T ⊆ D.regular)
     (hcont : ConnectionVariationSpeedTimeContinuousOn (I := I) S T
       (connectionVariationSpeed (I := I) S)) :
@@ -553,20 +551,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {T : ℝ}
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {T : ℝ}
     (hcarrier : Set.Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Set.Ioc (0 : ℝ) T ⊆ D.regular)
     (hinitial : ∀ (x : M) (u w v : TangentSpace I x),
       ContinuousWithinAt
-        (fun r : ℝ => (S.base.metric 0).inner x
+        (fun r : ℝ => (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric r))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
+            (leviCivitaConnection (I := I) (S.metric r))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
         (Set.Icc (0 : ℝ) T) 0)
     (hintegrable : ∀ (x : M) (u w v : TangentSpace I x),
       IntervalIntegrable
-        (fun s : ℝ => (S.base.metric 0).inner x
+        (fun s : ℝ => (S.metric 0).inner x
           (connectionVariationSpeed (I := I) S s x u w) v)
         MeasureTheory.volume 0 T) :
     ConnectionDifferenceTimeIntegralOn (I := I) S T
@@ -581,10 +579,10 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
   have hderiv := fun s hs => hasDerivWithinAt_connectionDifference_pairing_of_mem_Ioc
     (I := I) S hS hcarrier hregular (s := s) hs x u w v
   have hcont : ContinuousOn
-      (fun r : ℝ => (S.base.metric 0).inner x
+      (fun r : ℝ => (S.metric 0).inner x
         (CovariantDerivative.difference
-          (leviCivitaConnection (I := I) (S.base.metric r))
-          (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
+          (leviCivitaConnection (I := I) (S.metric r))
+          (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
       (Set.Icc (0 : ℝ) t) := by
     intro s hs
     rcases hs.1.eq_or_lt with hzero | hpos
@@ -593,22 +591,22 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
     · exact (hderiv s ⟨hpos, hs.2.trans ht.2⟩).continuousWithinAt.mono hsubset
   have hright : ∀ s ∈ Set.Ioo (0 : ℝ) t,
       HasDerivWithinAt
-        (fun r : ℝ => (S.base.metric 0).inner x
+        (fun r : ℝ => (S.metric 0).inner x
           (CovariantDerivative.difference
-            (leviCivitaConnection (I := I) (S.base.metric r))
-            (leviCivitaConnection (I := I) (S.base.metric 0)) x u w) v)
-        ((S.base.metric 0).inner x
+            (leviCivitaConnection (I := I) (S.metric r))
+            (leviCivitaConnection (I := I) (S.metric 0)) x u w) v)
+        ((S.metric 0).inner x
           (connectionVariationSpeed (I := I) S s x u w) v)
         (Set.Ioi s) s := by
     intro s hs
     exact ((hderiv s ⟨hs.1, hs.2.le.trans ht.2⟩).hasDerivAt
       (Icc_mem_nhds hs.1 (hs.2.trans_le ht.2))).hasDerivWithinAt
   have hzero : CovariantDerivative.difference
-      (leviCivitaConnection (I := I) (S.base.metric 0))
-      (leviCivitaConnection (I := I) (S.base.metric 0)) x u w = 0 := by
+      (leviCivitaConnection (I := I) (S.metric 0))
+      (leviCivitaConnection (I := I) (S.metric 0)) x u w = 0 := by
     have h := congrFun
       (DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_self
-        (I := I) (S.base.metric 0)) x
+        (I := I) (S.metric 0)) x
     exact congrArg (fun A : TangentSpace I x →L[ℝ]
       TangentSpace I x →L[ℝ] TangentSpace I x => A u w) h
   have hftc := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le

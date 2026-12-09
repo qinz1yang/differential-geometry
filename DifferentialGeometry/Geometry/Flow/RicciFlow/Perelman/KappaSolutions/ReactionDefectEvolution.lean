@@ -86,41 +86,41 @@ local instance terminalDefectT2 : T2Space F.M := F.t2
 local instance terminalDefectSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 private def TerminalReactionDefectVanishing (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
-  ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0
+  ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0
 
 private theorem terminalReactionDefectVanishing_iff :
     TerminalReactionDefectVanishing (I := I) F ↔
-      ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0 :=
+      ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0 :=
   Iff.rfl
 
 omit [I.Boundaryless] in
 private theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
     terminalCurvatureImageAt (I := I) F x =
-      curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩ :=
+      curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩ :=
   congrArg (fun A : algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x =>
-      curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x A)
-    (Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.base.metric 0) x))
+      curvatureOperatorImageAt (I := I) (F.S.metric 0) x A)
+    (Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.metric 0) x))
 
 omit [I.Boundaryless] in
 private theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
     terminalCurvatureRankAt (I := I) F x =
-      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) := by
+      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) := by
   refine congrArg
     (fun s : Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) => Module.finrank ℝ s) ?_
   exact terminalCurvatureImageAt_eq_metricRm04_form (I := I) F x
 
 omit [I.Boundaryless] in
 private theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)
-    (h : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) = 0 ∨
-      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x
-        ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩) = 1) :
+    (h : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 0 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 1) :
     terminalCurvatureRankAt (I := I) F x = 0 ∨ terminalCurvatureRankAt (I := I) F x = 1 := by
   rw [terminalCurvatureRankAt_eq_finrank_metricRm04_form (I := I) F x]
   exact h
@@ -164,10 +164,10 @@ local instance reactionDefectVanishingSigma : SigmaCompactSpace F.M := F.sigmaCo
 
 private noncomputable abbrev terminalSliceCurvatureKernelAt (t : ℝ) (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  curvatureOperatorKernelAt (I := I) (F.S.family.metric t) x
-    ⟨metricRm04At (I := I) (F.S.family.metric t) x,
+  curvatureOperatorKernelAt (I := I) (F.S.metric t) x
+    ⟨metricRm04At (I := I) (F.S.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.family.metric t) x⟩
+        (I := I) (F.S.metric t) x⟩
 
 omit [I.Boundaryless] in
 private theorem terminalSliceCurvatureKernelAt_zero (x : F.M) :
@@ -188,12 +188,12 @@ private theorem terminalSliceCurvatureKernelAt_parallel_of_sliceConstantRank_of_
     {a b t : ℝ} (hb : b ≤ 0) (hreg : Set.Ioo a b ⊆ D.regular) (ht : t ∈ Set.Ioo a b)
     (q : ℕ)
     (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M, terminalSliceCurvatureRankAt (I := I) F r x = q) :
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.family.metric t)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric t)
       (fun x => terminalSliceCurvatureKernelAt (I := I) F t x) := by
   have hR : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
-      (⟨metricRm04At (I := I) (F.S.base.metric r) x,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric r) x⟩ :
+          (I := I) (F.S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
@@ -205,13 +205,12 @@ private theorem terminalSliceCurvatureKernelAt_parallel_of_sliceConstantRank_of_
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   have hR' : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
-      (⟨metricRm04At (I := I) (F.S.family.metric r) x,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.family.metric r) x⟩ :
+          (I := I) (F.S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro r hr x
-    rw [SolutionOn.family_metric F.S]
     exact hR r hr x
   exact DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
     (I := I) (M := F.M) F.S F.isSolution hdim (t := t) ht hreg hR' q
@@ -221,21 +220,21 @@ private theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank_of_mem
     (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (hreg : Set.Ioo a b ⊆ D.regular) (h0 : (0 : ℝ) ∈ Set.Ioo a b) (q : ℕ)
     (hR : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
-      (⟨metricRm04At (I := I) (F.S.family.metric r) x,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.family.metric r) x⟩ :
+          (I := I) (F.S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
     (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
       terminalSliceCurvatureRankAt (I := I) F r x = q) :
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
       (fun x => terminalCurvatureKernelAt (I := I) F x) := by
-  have h : IsParallelContinuousAlternatingSubmoduleFamily (F.S.family.metric 0)
+  have h : IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
       (fun x => terminalSliceCurvatureKernelAt (I := I) F 0 x) :=
     DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
       (I := I) (M := F.M) F.S F.isSolution hdim (t := 0) h0 hreg hR q
       (fun r hr x => hrank r hr x)
-  simpa only [terminalSliceCurvatureKernelAt_zero, SolutionOn.family_metric] using h
+  simpa only [terminalSliceCurvatureKernelAt_zero, SolutionFamily.family_metric] using h
 
 end SliceKernel
 
@@ -271,10 +270,10 @@ local instance reactionDefectCompressionSemilocallySimplyConnected :
 
 private def NullPlaneReactionDefectVanishing (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D) : Prop :=
   ∀ x : F.M, ∀ a b : TangentSpace I x,
-    0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 →
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 →
-        ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0
+    0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 →
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 →
+        ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0
 
 private theorem nullPlaneReactionDefectVanishing_of_terminalReactionDefectVanishing
     (h : TerminalReactionDefectVanishing (I := I) F) :
@@ -284,26 +283,26 @@ private theorem nullPlaneReactionDefectVanishing_of_terminalReactionDefectVanish
 private theorem terminalCurvatureRankAt_ne_two_of_null_plane_of_ricciReactionDefectAt_eq_zero
     (hdim : Module.finrank ℝ E = 3)
     {x : F.M} {a b : TangentSpace I x}
-    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
-    (hdefect : ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0)
-    (hgram : 0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2)
-    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0) :
+    (hdefect : ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0)
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
     terminalCurvatureRankAt (I := I) F x ≠ 2 := by
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
     (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
-  have hsub : (⟨metricRm04At (I := I) (F.S.base.metric 0) x,
+  have hsub : (⟨metricRm04At (I := I) (F.S.metric 0) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric 0) x⟩ :
+        (I := I) (F.S.metric 0) x⟩ :
       algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) =
-      ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
+      ⟨metricRm04 (I := I) (F.S.metric 0) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric 0) x⟩ :=
-    Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.base.metric 0) x).symm
+          (I := I) (F.S.metric 0) x⟩ :=
+    Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.metric 0) x).symm
   have hne :=
     finrank_curvatureOperatorImageAt_ne_two_of_null_sectional_of_ricciReactionDefect_eq_zero
-      (I := I) (M := F.M) (F.S.base.metric 0) x hdimx hcone hdefect hgram hsec
+      (I := I) (M := F.M) (F.S.metric 0) x hdimx hcone hdefect hgram hsec
   intro htwo
   refine hne ?_
   rw [← hsub]
@@ -312,13 +311,13 @@ private theorem terminalCurvatureRankAt_ne_two_of_null_plane_of_ricciReactionDef
 private theorem terminalCurvatureRankAt_ne_two_of_nullPlaneReactionDefectVanishing
     (hdim : Module.finrank ℝ E = 3)
     (hcone : ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
     (hvan : NullPlaneReactionDefectVanishing (I := I) F)
     {x : F.M} {a b : TangentSpace I x}
-    (hgram : 0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2)
-    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0) :
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
     terminalCurvatureRankAt (I := I) F x ≠ 2 :=
   terminalCurvatureRankAt_ne_two_of_null_plane_of_ricciReactionDefectAt_eq_zero
     (I := I) F hdim (hcone x) (hvan x a b hgram hsec) hgram hsec
@@ -326,19 +325,19 @@ private theorem terminalCurvatureRankAt_ne_two_of_nullPlaneReactionDefectVanishi
 private theorem terminalCurvatureRankAt_eq_zero_or_one_of_null_plane_of_ricciReactionDefectAt_eq_zero
     (hdim : Module.finrank ℝ E = 3)
     {x : F.M} {a b : TangentSpace I x}
-    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric 0) x ∈
+    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
-    (hdefect : ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0)
-    (hgram : 0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2)
-    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0) :
+    (hdefect : ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0)
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
     terminalCurvatureRankAt (I := I) F x = 0 ∨ terminalCurvatureRankAt (I := I) F x = 1 := by
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
     (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
   have h := metricCurvatureOperatorRankAt_eq_zero_or_one_of_null_sectional
-    (I := I) (M := F.M) (F.S.base.metric 0) x hdimx hcone hdefect hgram hsec
+    (I := I) (M := F.M) (F.S.metric 0) x hdimx hcone hdefect hgram hsec
   rw [metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
-    (I := I) (M := F.M) (F.S.base.metric 0) x hdimx] at h
+    (I := I) (M := F.M) (F.S.metric 0) x hdimx] at h
   simpa only [terminalCurvatureRankAt, terminalCurvatureImageAt] using h
 
 private theorem terminalNullPlaneSplitting_of_constantRank_of_nullPlaneReactionDefectVanishing
@@ -346,7 +345,7 @@ private theorem terminalNullPlaneSplitting_of_constantRank_of_nullPlaneReactionD
     (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
     (hvan : NullPlaneReactionDefectVanishing (I := I) F)
     (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
     TerminalNullPlaneSplitting (I := I) F := by
   intro x a b hgram hnull
   obtain ⟨q, hq⟩ := hG3
@@ -364,10 +363,10 @@ private theorem klim_terminal_curvature_trichotomy_of_constantRank_of_nullPlaneR
     (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
     (hvan : NullPlaneReactionDefectVanishing (I := I) F)
     (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
-    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.base.metric 0) ∨
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
+    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.metric 0) ∨
       (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     (terminalNullPlaneSplitting_of_constantRank_of_nullPlaneReactionDefectVanishing
       (I := I) F hK hdim hG3 hvan hsplit) hK hdim
@@ -598,7 +597,7 @@ local instance reactionDefectEvolutionT2 : T2Space F.M := F.t2
 local instance reactionDefectEvolutionSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 private noncomputable def reactionDefectAtTime (t : ℝ) (x : F.M) : ℝ :=
-  ricciReactionDefectAt (I := I) (F.S.base.metric t) x
+  ricciReactionDefectAt (I := I) (F.S.metric t) x
 
 private def FarPastReactionDefectComparison (c B : ℝ) : Prop :=
   ∀ ⦃a b : ℝ⦄, a ≤ b → b ≤ 0 → a ∈ D.regular → ∀ x : F.M,

@@ -36,15 +36,15 @@ theorem HalfLineMetricConvergenceData.isSolutionOn_of_carrier_subset
     letI : ChartedSpace H P.M := P.charted
     letI : T2Space P.M := P.t2
     letI : IsManifold I ∞ P.M := P.smooth
-    IsSolutionOn ({ base := { metric := co.gInf } } :
-      SolutionOn (I := I) (M := P.M) D) := by
+    IsSolutionOn ({ metric := co.gInf } :
+      SolutionFamily (I := I) (M := P.M)) D := by
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let D₀ : RealTimeInterval := RealTimeInterval.infiniteOpen 0 (-1) (by norm_num)
-  have hS : IsSolutionOn ({ base := { metric := co.gInf } } :
-      SolutionOn (I := I) (M := P.M) D₀) := by
+  have hS : IsSolutionOn ({ metric := co.gInf } :
+      SolutionFamily (I := I) (M := P.M)) D₀ := by
     apply isSolutionOn_of_joint_metric D₀ (uniqueDiffOn_Iio 0) co.gInf
       (co.metricCLMSection_smooth (htgt := htgt) (Φ := Φ) hreg)
     intro t ht x v w

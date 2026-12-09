@@ -29,13 +29,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.curvature_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     Real.sqrt (FlowMetricBall.rmNormSq S t (W.embedding y)) ≤
@@ -54,13 +54,13 @@ theorem WindowedModelWitness.curvature_bound_on_canonical_domain
     (W.canonical_domain_subset_comparison_ball K hbuffer hy) hrm
   have hbound := (Real.sqrt_le_iff).mpr ⟨(sourceCurvatureBound_pos 3 hC2.le).le, hnorm⟩
   have hscale := DifferentialGeometry.Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
-    (S.base.metric t) (Real.sqrt (S.scalar t x)) (Real.sqrt_pos.mpr W.scalar_pos) 0 (W.embedding y)
+    (S.metric t) (Real.sqrt (S.scalar t x)) (Real.sqrt_pos.mpr W.scalar_pos) 0 (W.embedding y)
   change Real.sqrt (normSq0S
       (scaleMetric (Real.sqrt (S.scalar t x) ^ 2) (sq_pos_of_pos (Real.sqrt_pos.mpr W.scalar_pos))
-        (S.base.metric t)) (W.embedding y) 4
+        (S.metric t)) (W.embedding y) 4
       (metricRm04At
         (scaleMetric (Real.sqrt (S.scalar t x) ^ 2) (sq_pos_of_pos (Real.sqrt_pos.mpr W.scalar_pos))
-          (S.base.metric t)) (W.embedding y))) =
+          (S.metric t)) (W.embedding y))) =
     (Real.sqrt (S.scalar t x))⁻¹ ^ 2 * Real.sqrt (FlowMetricBall.rmNormSq S t (W.embedding y)) at hscale
   simp only [inv_pow, Real.sq_sqrt W.scalar_pos.le] at hscale
   simp only [rescaledMetric, parabolicTime_zero] at hbound
@@ -92,13 +92,13 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.canonicalBounds_volume
 
 theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hbuffer : 2 * C1 ≤ modelRadius delta) (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * C2⁻¹ /
         (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
-  let gm := W.model.S.base.metric 0
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) := by
+  let gm := W.model.S.metric 0
   let V := riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) gm W.model.basepoint (modelRadius delta)
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
@@ -123,19 +123,19 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
   simp only [rescaledMetric, parabolicTime_zero] at hge
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hscale := volume_scale_apply (I := Topology.Manifold.ThreeSpaceModel) (S.scalar t x) W.scalar_pos
-    (S.base.metric t) (W.embedding '' K.domain.carrier)
+    (S.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
   exact Geometry.Neck.canonicalBounds_volume_lower_bound_of_scale
     (Real.sqrt_nonneg _) W.scalar_pos hmodel hge hscale
 
 theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 2) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal ((4 * C2)⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) (W.embedding '' K.domain.carrier) := by
   apply le_trans (ENNReal.ofReal_le_ofReal ?_) (W.volume_lower_bound_on_canonical_domain K hbuffer hv)
   apply div_le_div_of_nonneg_right _ (mul_nonneg W.scalar_pos.le (Real.sqrt_nonneg _))
   have hhalf : (1 / 2 : ℝ) ≤ 1 - delta := by linarith

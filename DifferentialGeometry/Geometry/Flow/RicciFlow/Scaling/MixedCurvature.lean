@@ -53,13 +53,13 @@ private local instance mixedParabolicC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem mixedCurvatureTensor_parabolicSolution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (t₀ Q : ℝ) (hQ : 0 < Q) (ht₀ : t₀ ∈ D.carrier)
     (p q : ℕ) {s : ℝ} (hs : parabolicTime t₀ Q s ∈ D.regular) (x : M) :
-    mixedCurvatureTensor (parabolicSolution S t₀ Q hQ ht₀) p q s x =
-      (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S p q (parabolicTime t₀ Q s) x := by
+    mixedCurvatureTensor (parabolicSolution S t₀ Q hQ) (DifferentialGeometry.RicciFlow.parabolicInterval D t₀ Q ht₀) p q s x =
+      (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S D p q (parabolicTime t₀ Q s) x := by
   have hdiff (j : ℕ) (v : ℝ) (hv : v ∈ D.regular) :
-      DifferentiableAt ℝ (fun u => mixedCurvatureTensor S p j u x) v := by
+      DifferentiableAt ℝ (fun u => mixedCurvatureTensor S D p j u x) v := by
     obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials (Module.finrank ℝ E) p j
     exact (hP S hS v hv x (Module.finBasis ℝ (TangentSpace I x))).1
   induction q generalizing s with
@@ -68,25 +68,25 @@ theorem mixedCurvatureTensor_parabolicSolution
       rw [parabolicNablaKRm04Field]
       rfl
   | succ q ih =>
-      let T := parabolicSolution S t₀ Q hQ ht₀
+      let T := parabolicSolution S t₀ Q hQ
       let D' := parabolicInterval D t₀ Q ht₀
       have hs' : s ∈ D'.regular := hs
-      have heq : (fun u => mixedCurvatureTensor T p q u x) =ᶠ[𝓝 s]
-          (fun u => (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S p q (parabolicTime t₀ Q u) x) := by
+      have heq : (fun u => mixedCurvatureTensor T (DifferentialGeometry.RicciFlow.parabolicInterval D t₀ Q ht₀) p q u x) =ᶠ[𝓝 s]
+          (fun u => (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S D p q (parabolicTime t₀ Q u) x) := by
         filter_upwards [D'.regular_isOpen.mem_nhds hs'] with u hu
         exact ih hu
       have hpoint := ih hs
       have hderiv := (heq.filter_mono (nhdsWithin_le_nhds (s := D'.carrier))).derivWithin_eq hpoint
-      change metricTimeDerivWithin T.base.metric D'.carrier
-          (fun u => mixedCurvatureTensor T p q u x) s = _
+      change metricTimeDerivWithin T.metric D'.carrier
+          (fun u => mixedCurvatureTensor T (DifferentialGeometry.RicciFlow.parabolicInterval D t₀ Q ht₀) p q u x) s = _
       rw [metricTimeDerivWithin]
       erw [hderiv]
       rw [hpoint]
       change metricTimeDerivWithin
-          (fun u => scaleMetric Q hQ (S.base.metric (t₀ + u / Q))) D'.carrier
-          (fun u => (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S p q (t₀ + u / Q) x) s = _
-      rw [metricTimeDerivWithin_parabolic_of_mapsTo S.base.metric
-        (fun u => mixedCurvatureTensor S p q u x) hQ (Q * Q⁻¹ ^ q)
+          (fun u => scaleMetric Q hQ (S.metric (t₀ + u / Q))) D'.carrier
+          (fun u => (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S D p q (t₀ + u / Q) x) s = _
+      rw [metricTimeDerivWithin_parabolic_of_mapsTo S.metric
+        (fun u => mixedCurvatureTensor S D p q u x) hQ (Q * Q⁻¹ ^ q)
         (show MapsTo (fun u : ℝ => t₀ + u / Q) D'.carrier D.carrier from fun _ hu => hu)
         (uniqueDiffWithinAt_of_mem_nhds (D'.regular_mem_nhds hs'))
         (hdiff q (parabolicTime t₀ Q s) hs).differentiableWithinAt]
@@ -96,16 +96,16 @@ theorem mixedCurvatureTensor_parabolicSolution
       rfl
 
 theorem mixedCurvatureNormSq_parabolicSolution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (t₀ Q : ℝ) (hQ : 0 < Q) (ht₀ : t₀ ∈ D.carrier)
     (p q : ℕ) {s : ℝ} (hs : parabolicTime t₀ Q s ∈ D.regular) (x : M) :
-    normSq0S (I := I) ((parabolicSolution S t₀ Q hQ ht₀).base.metric s)
-        x (4 + p) (mixedCurvatureTensor (parabolicSolution S t₀ Q hQ ht₀) p q s x) =
-      Q⁻¹ ^ (2 + p + 2 * q) * normSq0S (I := I) (S.base.metric (parabolicTime t₀ Q s))
-        x (4 + p) (mixedCurvatureTensor S p q (parabolicTime t₀ Q s) x) := by
+    normSq0S (I := I) ((parabolicSolution S t₀ Q hQ).metric s)
+        x (4 + p) (mixedCurvatureTensor (parabolicSolution S t₀ Q hQ) (DifferentialGeometry.RicciFlow.parabolicInterval D t₀ Q ht₀) p q s x) =
+      Q⁻¹ ^ (2 + p + 2 * q) * normSq0S (I := I) (S.metric (parabolicTime t₀ Q s))
+        x (4 + p) (mixedCurvatureTensor S D p q (parabolicTime t₀ Q s) x) := by
   rw [mixedCurvatureTensor_parabolicSolution S hS t₀ Q hQ ht₀ p q hs x]
-  change normSq0S (scaleMetric Q hQ (S.base.metric (parabolicTime t₀ Q s))) x (4 + p)
-    ((Q * Q⁻¹ ^ q) • mixedCurvatureTensor S p q (parabolicTime t₀ Q s) x) = _
+  change normSq0S (scaleMetric Q hQ (S.metric (parabolicTime t₀ Q s))) x (4 + p)
+    ((Q * Q⁻¹ ^ q) • mixedCurvatureTensor S D p q (parabolicTime t₀ Q s) x) = _
   rw [normSq0S_scale, normSq0S_smul, ← mul_assoc]
   congr 1
   have hexp : 4 + p = 2 + (2 + p) := by omega
@@ -120,12 +120,12 @@ theorem mixedCurvatureNormSq_parabolicSolution
       omega
 
 theorem mixedCurvatureNorm_parabolicSolution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (t₀ Q : ℝ) (hQ : 0 < Q) (ht₀ : t₀ ∈ D.carrier)
     (p q : ℕ) {s : ℝ} (hs : parabolicTime t₀ Q s ∈ D.regular) (x : M) :
-    mixedCurvatureNorm (parabolicSolution S t₀ Q hQ ht₀) p q s x =
+    mixedCurvatureNorm (parabolicSolution S t₀ Q hQ) (DifferentialGeometry.RicciFlow.parabolicInterval D t₀ Q ht₀) p q s x =
       Q ^ (-(1 : ℝ) - (p : ℝ) / 2 - (q : ℝ)) *
-        mixedCurvatureNorm S p q (parabolicTime t₀ Q s) x := by
+        mixedCurvatureNorm S D p q (parabolicTime t₀ Q s) x := by
   unfold mixedCurvatureNorm
   rw [mixedCurvatureNormSq_parabolicSolution S hS t₀ Q hQ ht₀ p q hs x,
     Real.sqrt_mul (pow_nonneg (inv_nonneg.mpr hQ.le) _)]

@@ -90,9 +90,9 @@ theorem hgLip_orderN_of_solutions
     (CN : Real) (hCN0 : 0 ≤ CN)
     (hboundN : MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef N CN)
     (D : Nat -> RealTimeInterval)
-    (S : (i : Nat) -> SolutionOn (I := I) (M := M) (D i))
-    (hS : ∀ i : Nat, IsSolutionOn (I := I) (S i))
-    (hmet : ∀ (i : Nat) (r : Real), (S i).family.metric r = gSeq i r)
+    (S : (i : Nat) -> SolutionFamily (I := I) (M := M))
+    (hS : ∀ i : Nat, IsSolutionOn (I := I) (S i) (D i))
+    (hmet : ∀ (i : Nat) (r : Real), (S i).metric r = gSeq i r)
     (hreg : ∀ i : Nat, Set.Icc β ψ ⊆ (D i).regular)
     (hswap : ∀ i : Nat, ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)

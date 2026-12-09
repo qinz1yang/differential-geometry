@@ -44,8 +44,8 @@ def KLimSeedVolumeBound (kappa : ℝ) : Prop :=
     ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
       KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
         ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) x 1)
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) x 1)
 
 def KLimAnchoredScalarBound (kappa : ℝ) : Prop :=
   ∀ v D : ℝ, 0 < v → 0 ≤ D →
@@ -53,9 +53,9 @@ def KLimAnchoredScalarBound (kappa : ℝ) : Prop :=
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
           ENNReal.ofReal v ≤
-            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-              (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-          ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+              (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+          ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
             F.S.scalar 0 q ≤ C
 
 def KLimHarnackCollapseBound (kappa : ℝ) : Prop :=
@@ -69,7 +69,7 @@ theorem exists_normalized_bounded_distance_scalar_constant_of_harnackCollapse
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ x : F.M, F.S.scalar 0 x = 1 →
-          ∀ y : F.M, riemannianEDistOf (I := I) (F.S.base.metric 0) x y ≤
+          ∀ y : F.M, riemannianEDistOf (I := I) (F.S.metric 0) x y ≤
             ENNReal.ofReal D → F.S.scalar 0 y ≤ C := by
   obtain ⟨hseed, hanchored⟩ := h
   obtain ⟨v, hv, hseedVolume⟩ := hseed
@@ -104,7 +104,7 @@ theorem exists_normalized_klim_local_curvature_constants_of_harnackCollapse
       ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
         KLim (I := I) kappa F → F.S.scalar 0 F.basepoint = 1 →
           ∀ A : ℝ, ∀ y : F.M,
-            riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint y ≤
+            riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
               ENNReal.ofReal A → ∀ t : ℝ, t ≤ 0 →
             (0 ≤ F.S.scalar t y ∧ F.S.scalar t y ≤ C A) ∧
               F.rmNormSq (I := I) t y ≤ 3 * (C A) ^ 2 := by
@@ -184,16 +184,16 @@ theorem kLimSeedVolumeBound_of_normalizedSeedVolumeBound {kappa : ℝ}
   have hbase : G.S.scalar 0 G.basepoint = 1 :=
     curvatureNormalizedFlow_scalar_base F hK.carrier_eq hK.regular_eq
       0 1 zero_lt_one ht0 x hx
-  have hmetric : scaleMetric 1 zero_lt_one (F.S.base.metric 0) =
-      F.S.base.metric 0 := by
+  have hmetric : scaleMetric 1 zero_lt_one (F.S.metric 0) =
+      F.S.metric 0 := by
     apply SmoothRiemannianMetric.ext_inner
     intro y u w
     simp only [scaleMetric_inner, one_mul]
   have h := hbound G hG hbase
   change ENNReal.ofReal v ≤ riemannianVolumeMeasure (I := I) (M := F.M)
-    (scaleMetric 1 zero_lt_one (F.S.base.metric (parabolicTime 0 1 0)))
+    (scaleMetric 1 zero_lt_one (F.S.metric (parabolicTime 0 1 0)))
     (riemannianBallOf (I := I)
-      (scaleMetric 1 zero_lt_one (F.S.base.metric (parabolicTime 0 1 0))) x 1) at h
+      (scaleMetric 1 zero_lt_one (F.S.metric (parabolicTime 0 1 0))) x 1) at h
   rw [parabolicTime_zero, hmetric] at h
   exact h
 
@@ -255,7 +255,7 @@ private theorem seedAncientLimit_not_seed_unit_volume
     rw [hD]
     exact (le_rfl : (0 : ℝ) ≤ 0)
   obtain ⟨C0, hc0, _hr0⟩ := hconv 0 ht0
-  have hg : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
+  have hg : RiemannianMetricComplete (I := I) (L.S.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) (hcomplete 0 ht0)⟩
   have hEuclidean : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
     let time0 : X.D.FlowTime := ⟨0, ht0⟩
@@ -268,12 +268,12 @@ private theorem seedAncientLimit_not_seed_unit_volume
     simpa only [hdim, one_pow, _root_.ENNReal.ofReal_one, mul_one] using h
   have hsourceComplete : SeqMetricComplete (I := I) (X.atZero (I := I)) :=
     ⟨fun i => (hK i).complete 0 ht0⟩
-  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((X.term i).S.base.metric 0) 0 := by
+  have hRic : ∀ i : ℕ, RicciBoundedBelow (I := I) ((X.term i).S.metric 0) 0 := by
     intro i z v
     rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) ((X.term i).S.base.metric 0) z).mpr
+      (I := I) ((X.term i).S.metric 0) z).mpr
     intro n c u w
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 ht0 z n c u w
@@ -329,10 +329,10 @@ def KLimThreeCollapseRadius (kappa : ℝ) : Prop :=
     ∃ A : ℝ, 1 ≤ A ∧
       ∀ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
         KLim (I := I) kappa F → PointedFlowScalarAtBase (I := I) F 1 →
-        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint A →
+        (∀ z : F.M, z ∈ riemannianBallOf (I := I) (F.S.metric 0) F.basepoint A →
           F.S.scalar 0 z ≤ 2) →
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint A) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint A) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3)
 
 def KLimAlmostAncientCollapse (kappa : ℝ) : Prop :=
@@ -342,10 +342,10 @@ def KLimAlmostAncientCollapse (kappa : ℝ) : Prop :=
         KLim (I := I) kappa F → ∀ (x : F.M) (Q r : ℝ),
         0 < Q → F.S.scalar 0 x = Q → 0 < r →
         (∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-          z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r →
+          z ∈ riemannianBallOf (I := I) (F.S.metric 0) x r →
             F.S.scalar t z ≤ 2 * Q) → L ≤ r ^ 2 * Q →
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q)) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)
 
 omit [I.Boundaryless] in
@@ -369,8 +369,8 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
   have hbase : PointedFlowScalarAtBase (I := I) G 1 :=
     curvatureNormalizedFlow_scalar_base F hK.carrier_eq hK.regular_eq
       0 Q hQ hzero x hvalue
-  have hg : G.S.base.metric 0 = scaleMetric Q hQ (F.S.base.metric 0) := by
-    change scaleMetric Q hQ (F.S.base.metric (parabolicTime 0 Q 0)) = _
+  have hg : G.S.metric 0 = scaleMetric Q hQ (F.S.metric 0) := by
+    change scaleMetric Q hQ (F.S.metric (parabolicTime 0 Q 0)) = _
     rw [parabolicTime_zero]
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hApos : 0 < A := zero_lt_one.trans_le hA
@@ -379,20 +379,20 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
     rw [mul_pow, Real.sq_sqrt hQ.le]
     simpa only [mul_comm] using hscale
   have hnormalized : ∀ z : G.M,
-      z ∈ riemannianBallOf (I := I) (G.S.base.metric 0) G.basepoint A →
+      z ∈ riemannianBallOf (I := I) (G.S.metric 0) G.basepoint A →
         G.S.scalar 0 z ≤ 2 := by
     intro z hz
     have hzscaled : z ∈ riemannianBallOf (I := I)
-        (scaleMetric Q hQ (F.S.base.metric 0)) x A := by
+        (scaleMetric Q hQ (F.S.metric 0)) x A := by
       rw [hg, hGbase] at hz
       convert hz using 1
       rfl
-    have hzsource : z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) x r := by
-      rw [← DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x r]
-      change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x z <
+    have hzsource : z ∈ riemannianBallOf (I := I) (F.S.metric 0) x r := by
+      rw [← DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.metric 0) x r]
+      change riemannianEDistOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x z <
         ENNReal.ofReal (Real.sqrt Q * r)
       exact hzscaled.trans_le (ENNReal.ofReal_le_ofReal hAr)
-    change (curvatureNormalizedSolution F.S 0 Q hQ hzero).scalar 0 z ≤ 2
+    change (curvatureNormalizedSolution F.S 0 Q hQ).scalar 0 z ≤ 2
     rw [curvatureNormalizedSolution_scalar]
     change Q⁻¹ * F.S.scalar (parabolicTime 0 Q 0) z ≤ 2
     rw [parabolicTime_zero]
@@ -401,19 +401,19 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
         mul_le_mul_of_nonneg_left (hlocal 0 le_rfl z hzsource) (inv_nonneg.mpr hQ.le)
       _ = 2 := by rw [mul_left_comm, inv_mul_cancel₀ hQ.ne', mul_one]
   have hvolume := hcollapse G hG hbase hnormalized
-  have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A =
-      riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q) := by
+  have hball : riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x A =
+      riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q) := by
     simpa only [mul_div_cancel₀ A hsqrt.ne'] using
-      DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.base.metric 0) x (A / Real.sqrt Q)
+      DifferentialGeometry.riemannianBallOf_scaleMetric Q hQ (F.S.metric 0) x (A / Real.sqrt Q)
   change @riemannianVolumeMeasure E _ _ _ H _ I F.M
-    F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.base.metric 0)
+    F.topology F.charted F.smooth F.t2 F.sigmaCompact (G.S.metric 0)
     {z : F.M | @riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
-      (G.S.base.metric 0) x z < ENNReal.ofReal A} ≤
+      (G.S.metric 0) x z < ENNReal.ofReal A} ≤
       ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) at hvolume
   rw [hg] at hvolume
   change riemannianVolumeMeasure (I := I) (M := F.M)
-    (scaleMetric Q hQ (F.S.base.metric 0))
-    (riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.base.metric 0)) x A) ≤
+    (scaleMetric Q hQ (F.S.metric 0))
+    (riemannianBallOf (I := I) (scaleMetric Q hQ (F.S.metric 0)) x A) ≤
       ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3) at hvolume
   rw [hball, volume_scale_apply, hdim] at hvolume
   have hpower : ENNReal.ofReal (A ^ 3) =
@@ -433,8 +433,8 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
   apply (ENNReal.mul_le_mul_iff_right hcoef0 hcoeftop).1
   calc
     ENNReal.ofReal (Real.sqrt Q) ^ 3 *
-        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-          (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
+        riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+          (riemannianBallOf (I := I) (F.S.metric 0) x (A / Real.sqrt Q)) ≤
         ENNReal.ofReal epsilon *
           (ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)) :=
       hvolume
@@ -475,7 +475,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   have hqC : C < F.S.scalar 0 q := lt_of_not_ge hqbound
   have hqpos : 0 < F.S.scalar 0 q := hC.trans hqC
   let _ : ConnectedSpace F.M := hK.connected
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hzero : (0 : ℝ) ∈ T.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have hcomplete : RiemannianMetricComplete (I := I) g := ⟨hK.complete 0 hzero⟩
@@ -513,7 +513,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
     (div_lt_one hsqrt).2 ((Real.lt_sqrt hApos.le).2 hQ_square)
   have hrho_B : rho ≤ B := by dsimp only [B]; linarith only [hrho_one, hD]
   have hpast : ∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-      z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) w s →
+      z ∈ riemannianBallOf (I := I) (F.S.metric 0) w s →
         F.S.scalar t z ≤ 2 * Q := by
     intro t ht z hz
     exact (hK.scalar_le_terminal ht z).trans (hlocal z hz)
@@ -659,9 +659,9 @@ theorem one_le_of_anchoredScalarBound {kappa : ℝ}
       ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
           ENNReal.ofReal v ≤
-            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-              (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-          ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+            riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+              (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+          ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
             F.S.scalar 0 q ≤ C := by
   obtain ⟨C, hC, hbound⟩ := h v D hv hD
   exact ⟨max C 1, lt_max_of_lt_left hC, le_max_right C 1,

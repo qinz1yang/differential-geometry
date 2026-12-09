@@ -102,7 +102,7 @@ private theorem cylinderReference_inner_eq_background
 
 private theorem normalizedNeck_map_mfderiv_eq
     (L : G.TerminalLimitMetric) {t eps δ : ℝ} {k : ℕ}
-    {x : G.terminalRegularOpen} (nk : StrongNeck G.flow eps x.1 t)
+    {x : G.terminalRegularOpen} (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 t)
     (N : NormalizedNeck L.metric δ k) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (z : neckBuffer δ) (v : TangentSpace NeckCylinderModel z) :
@@ -127,7 +127,7 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     (hderiv : ∀ q t, t ∈ Icc a s → ∀ y,
       HasDerivWithinAt (fun u => B q u y) (B (q + 1) t y) (Icc a s) t)
     {t eps δ : ℝ} {k : ℕ} {x : G.terminalRegularOpen}
-    (nk : StrongNeck G.flow eps x.1 t) (N : NormalizedNeck L.metric δ k)
+    (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 t) (N : NormalizedNeck L.metric δ k)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (q : ℕ) {v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) (z : neckBuffer δ)
@@ -238,7 +238,7 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_eq_restrict
     (hderiv : ∀ q t, t ∈ Icc a s → ∀ y,
       HasDerivWithinAt (fun u => B q u y) (B (q + 1) t y) (Icc a s) t)
     {t eps δ : ℝ} {k : ℕ} {x : G.terminalRegularOpen}
-    (nk : StrongNeck G.flow eps x.1 t) (N : NormalizedNeck L.metric δ k)
+    (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 t) (N : NormalizedNeck L.metric δ k)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (q : ℕ) {v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) :
@@ -260,7 +260,7 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_bound
     (hderiv : ∀ q t, t ∈ Icc a s → ∀ y,
       HasDerivWithinAt (fun u => B q u y) (B (q + 1) t y) (Icc a s) t)
     {t eps δ : ℝ} {k : ℕ} {x : G.terminalRegularOpen}
-    (nk : StrongNeck G.flow eps x.1 t) (N : NormalizedNeck L.metric δ k)
+    (nk : StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 t) (N : NormalizedNeck L.metric δ k)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ z : neckBuffer δ, (N.chart z).1 = nk.map z.1)
     (q r : ℕ) (horder : r + 2 * q ≤ ⌈eps⁻¹⌉₊)
@@ -307,7 +307,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : δ < 1 / 4) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (nk : ∀ n, StrongNeck G.flow eps x.1 (τ n))
+    (nk : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
     (N : ℕ → NormalizedNeck L.metric δ k) (hcenter : ∀ n, (N n).center = x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hmap : ∀ n, ∀ z : neckBuffer δ, ((N n).chart z).1 = (nk n).map z.1)

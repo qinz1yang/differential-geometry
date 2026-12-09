@@ -42,8 +42,8 @@ private theorem curveEnergy_le_length_mul_action
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
-    curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
+    (hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 b)) :
+    curveEnergy (F.S.metric (-(a ^ 2))) alpha a b ≤
       (b - a) * (6 * lRegularizedAction F.S 0 alpha 0 b / a) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
@@ -62,30 +62,30 @@ private theorem curveEnergy_le_length_mul_action
     nlinarith [sq_nonneg r]
   have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
     hcont.intervalIntegrable_of_Icc (ha.le.trans hab)
-  have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-(a ^ 2))).inner (alpha r)
+  have hEint : IntervalIntegrable (fun r => (F.S.metric (-(a ^ 2))).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
     simpa only [lVelocity] using
       DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
-        (g := F.S.base.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
+        (g := F.S.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
+      (F.S.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
       2 * lRegularizedLagrangian F.S 0 alpha r := by
     intro r hr
     have hm := ancientModel_metric_inner_antitoneOn F hF (alpha r) (lVelocity alpha r)
       (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
       (neg_le_neg ((sq_le_sq₀ ha.le (ha.le.trans hr.1)).mpr hr.1))
-    change (F.S.base.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
+    change (F.S.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
       2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
         2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r))
-    have hm' : (F.S.base.metric (-(a ^ 2))).inner (alpha r)
+    have hm' : (F.S.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq F.S 0 alpha r := by
       simpa only [lRegularizedSpeedSq, zero_sub] using hm
     nlinarith [mul_nonneg (sq_nonneg r) (hscalar r)]
   have hupper : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
+      (F.S.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
       6 * lRegularizedAction F.S 0 alpha 0 b / a := by
     intro r hr
@@ -118,7 +118,7 @@ theorem sqrt_redLength_le_of_backward_time_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have htau := hs.trans_le hst
   have hnonneg (r : ℝ) (hr : 0 < r) : 0 ≤ redLength F.S 0 p q r :=
     time_length_nonneg F hF p q hr
@@ -146,7 +146,7 @@ theorem sqrt_redLength_le_of_backward_time_le
     change lCost F.S 0 p q tau ≤ A * (2 * b) at hbound
     rw [hcost, hend]
     nlinarith
-  have henergy : curveEnergy (F.S.base.metric (-s)) alpha a b ≤
+  have henergy : curveEnergy (F.S.metric (-s)) alpha a b ≤
       (b - a) * (12 * b * A / a) := by
     have h := curveEnergy_le_length_mul_action F hF alpha halpha ha hab
       (fun r hr => hgeo r ⟨hr.1, hr.2.le⟩)
@@ -158,10 +158,10 @@ theorem sqrt_redLength_le_of_backward_time_le
   have hE := by
     simpa only [lVelocity] using
       DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
-        (g := F.S.base.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (g := F.S.metric (-s)) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
-  have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
-  have hreal : (riemannianEDistOf (F.S.base.metric (-s)) (alpha a) q).toReal ≤
+  have hdist := edistOf_le_budget (F.S.metric (-s)) hab halpha.contMDiffOn hE henergy
+  have hreal : (riemannianEDistOf (F.S.metric (-s)) (alpha a) q).toReal ≤
       (b - a) * Real.sqrt (12 * b * A / a) := by
     have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
     rw [ENNReal.toReal_ofReal (by positivity), hend] at h
@@ -180,7 +180,7 @@ private theorem curveEnergy_le_action
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
-    curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
+    curveEnergy (F.S.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction F.S 0 alpha 0 b := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -190,8 +190,8 @@ private theorem curveEnergy_le_action
       simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
         neg_nonpos.mpr (sq_nonneg r)) x).1
   have hmono : ∀ r ∈ Icc a b, ∀ (x : F.M) (v : TangentSpace I x),
-      (F.S.base.metric (-(a ^ 2))).inner x v v ≤
-        (F.S.base.metric (-(r ^ 2))).inner x v v := by
+      (F.S.metric (-(a ^ 2))).inner x v v ≤
+        (F.S.metric (-(r ^ 2))).inner x v v := by
     intro r hr x v
     exact ancientModel_metric_inner_antitoneOn F hF x v
       (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
@@ -215,7 +215,7 @@ theorem redLength_le_of_backward_time_le
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have htau := hs.trans_le hst
   have hnonneg (r : ℝ) (hr : 0 < r) : 0 ≤ redLength F.S 0 p q r := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -248,16 +248,16 @@ theorem redLength_le_of_backward_time_le
     change lCost F.S 0 p q tau ≤ A * (2 * b) at hbound
     rw [hcost, hend]
     nlinarith
-  have henergy : curveEnergy (F.S.base.metric (-s)) alpha a b ≤ 4 * b * A := by
+  have henergy : curveEnergy (F.S.metric (-s)) alpha a b ≤ 4 * b * A := by
     have h := (curveEnergy_le_action F hF alpha halpha ha.le hab).trans
       (mul_le_mul_of_nonneg_left hfull (by norm_num : (0 : ℝ) ≤ 2))
     simpa only [ha2] using h.trans_eq (by ring)
   have hE := by
     simpa only [lVelocity] using
       DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
-        (g := F.S.base.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (g := F.S.metric (-s)) (gamma := alpha) (a := a) (b := b)
         (hgamma := halpha.contMDiffOn)
-  have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
+  have hdist := edistOf_le_budget (F.S.metric (-s)) hab halpha.contMDiffOn hE henergy
   have hbudget : Real.sqrt (b - a) * Real.sqrt (4 * b * A) ≤ 2 * b * Real.sqrt A := by
     calc
       _ ≤ Real.sqrt b * Real.sqrt (4 * b * A) :=
@@ -268,7 +268,7 @@ theorem redLength_le_of_backward_time_le
           Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
         norm_num
         ring
-  have hreal : (riemannianEDistOf (F.S.base.metric (-s)) (alpha a) q).toReal ≤
+  have hreal : (riemannianEDistOf (F.S.metric (-s)) (alpha a) q).toReal ≤
       2 * b * Real.sqrt A := by
     have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top
       (hdist.trans (ENNReal.ofReal_le_ofReal hbudget))
@@ -367,9 +367,9 @@ private theorem redLength_le_of_backward_time_ge_of_innerProductSpace
         (neg_nonpos.mpr hs.le) (neg_le_neg hrs)).trans hR
     have heq : lRegularizedLagrangian F.S 0 alpha r = 2 * r ^ 2 * F.S.scalar (-(r ^ 2)) q := by
       simp only [lRegularizedLagrangian, lVelocity, alpha, mfderiv_const, zero_sub]
-      have hz : (F.S.base.metric (-(r ^ 2))).inner q
-          (0 : TangentSpace I q) 0 = 0 := ((F.S.base.metric (-(r ^ 2))).inner q 0).map_zero
-      change (1 / 2 : ℝ) * (F.S.base.metric (-(r ^ 2))).inner q 0 0 +
+      have hz : (F.S.metric (-(r ^ 2))).inner q
+          (0 : TangentSpace I q) 0 = 0 := ((F.S.metric (-(r ^ 2))).inner q 0).map_zero
+      change (1 / 2 : ℝ) * (F.S.metric (-(r ^ 2))).inner q 0 0 +
         2 * r ^ 2 * F.S.scalar (-(r ^ 2)) q = _
       rw [hz, mul_zero, zero_add]
     rw [heq]

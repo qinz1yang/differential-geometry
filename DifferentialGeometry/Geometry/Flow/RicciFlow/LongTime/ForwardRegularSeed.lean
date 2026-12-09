@@ -259,7 +259,7 @@ theorem exists_forward_regular_seed_in_history
     ObservedHistory.exists_closedSlab_stageMetric_of_lt_stageEndTime H k s
       ((H.activeStage_time_le t).trans_lt hts) hs
   let G := C.restrictIncoming le_rfl C.lt le_rfl
-  have hG (v : ℝ) : G.flow.base.metric v = H.stageMetric k v := hCm v
+  have hG (v : ℝ) : G.flow.metric v = H.stageMetric k v := hCm v
   let K : ℝ := (3 * r ^ 2)⁻¹
   let R : ℝ := metricScalarAt (H.stageMetric k t) x
   let ζ : ℝ := min 1 (min K (R / 2))
@@ -314,10 +314,10 @@ theorem exists_forward_regular_seed_in_history
         (metricRm04At (H.stageMetric k v) z)) ≤ 2 * K := by
     have h0 := small_seed_norm_le_forward hseed hz
     have hc := (hclose v (hin v hv) t htin z).2.1
-    change |Real.sqrt (normSq0S (G.flow.base.metric v) z 4
-        (metricRm04At (G.flow.base.metric v) z)) -
-      Real.sqrt (normSq0S (G.flow.base.metric t) z 4
-        (metricRm04At (G.flow.base.metric t) z))| ≤ ζ at hc
+    change |Real.sqrt (normSq0S (G.flow.metric v) z 4
+        (metricRm04At (G.flow.metric v) z)) -
+      Real.sqrt (normSq0S (G.flow.metric t) z 4
+        (metricRm04At (G.flow.metric t) z))| ≤ ζ at hc
     simp only [hG] at hc
     have hc' := (abs_sub_le_iff.mp hc).1
     change _ ≤ K at h0
@@ -365,8 +365,8 @@ theorem exists_forward_regular_seed_in_history
       (stage_metric_heq_forward H hτk τ) hp hxx _).mpr
     exact hxτ0.trans_le (ENNReal.ofReal_le_ofReal hAr)
   have hscalar := (hclose τ (hin τ ⟨htt, le_rfl⟩) t htin x).1
-  change |metricScalarAt (G.flow.base.metric τ) x -
-    metricScalarAt (G.flow.base.metric t) x| ≤ ζ at hscalar
+  change |metricScalarAt (G.flow.metric τ) x -
+    metricScalarAt (G.flow.metric t) x| ≤ ζ at hscalar
   simp only [hG] at hscalar
   have hscalar' : R / 2 ≤ metricScalarAt (H.stageMetric k τ) x := by
     have hs' := (abs_sub_le_iff.mp hscalar).2

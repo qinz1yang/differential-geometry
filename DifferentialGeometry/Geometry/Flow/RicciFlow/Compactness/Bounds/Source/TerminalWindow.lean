@@ -87,8 +87,8 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
   have hcpt (s : ℝ) (hs : s ∈ Set.Icc (-width') 0)
       (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius) :
       IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-        ((X.term (L.subseq i)).S.base.metric s) (L.maps.map i x) r) ∧
-      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term (L.subseq i)).S.base.metric s)
+        ((X.term (L.subseq i)).S.metric s) (L.maps.map i x) r) ∧
+      riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term (L.subseq i)).S.metric s)
         (L.maps.map i x) r ⊆ (L.maps.partialDiffeomorph i) '' K := by
     have hball := hcomplete.closedEBall_isCompact x 1
     have hsmall := hsub x hx
@@ -97,15 +97,15 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
       hball.image_of_continuousOn
         ((L.maps.partialDiffeomorph i).contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsource))
     have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower L.space.metric
-      ((X.term (L.subseq i)).S.base.metric s) (L.maps.partialDiffeomorph i) x
+      ((X.term (L.subseq i)).S.metric s) (L.maps.partialDiffeomorph i) x
       zero_lt_one hBp hrB hball (hsmall.trans hsource) (fun y hy v => by
         have hh := (hi.2 s hs y (hsmall hy) v).1
         have hmul := mul_le_mul_of_nonneg_left hh hBp.le
         rw [← mul_assoc, mul_inv_cancel₀ hBp.ne', one_mul] at hmul
-        have hnn : 0 ≤ ((X.term (L.subseq i)).S.base.metric s).inner
+        have hnn : 0 ≤ ((X.term (L.subseq i)).S.metric s).inner
             (L.maps.map i y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v) := by
-          let g := (X.term (L.subseq i)).S.base.metric s
+          let g := (X.term (L.subseq i)).S.metric s
           let z : (X.term (L.subseq i)).M := L.maps.map i y
           let w : TangentSpace Topology.Manifold.ThreeSpaceModel z := mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (L.maps.map i) y v
           change 0 ≤ g.inner z w w
@@ -116,7 +116,7 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
         exact hmul.trans (mul_le_mul_of_nonneg_right (by nlinarith : B ≤ B ^ 2) hnn))
     refine ⟨himage.of_isClosed_subset ?_ hcap, hcap.trans (Set.image_mono hsmall)⟩
     exact isClosed_le
-      (continuous_riemannianEDist ((X.term (L.subseq i)).S.base.metric s) (L.maps.map i x))
+      (continuous_riemannianEDist ((X.term (L.subseq i)).S.metric s) (L.maps.map i x))
       continuous_const
   have hbound (m : ℕ) (t : ℝ) (ht : t ∈ Set.Ico (-width) 0)
       (x : L.space.M) (hx : x ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) L.space.metric p radius) :
@@ -136,12 +136,12 @@ theorem StaticTerminalLimit.source_curvature_jets_uniform_on_closed_window
       (by
         intro s hs y hy
         have hy' : y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel)
-            ((X.term (L.subseq i)).S.base.metric (t - tau)) (L.maps.map i x) r := by
+            ((X.term (L.subseq i)).S.metric (t - tau)) (L.maps.map i x) r := by
           simpa only [hrad, riemannianClosedBallOf, Set.mem_ofPred_eq] using hy
         obtain ⟨y, hyK, rfl⟩ := (hcpt _ hstart x hx).2 hy'
         have hh := (hcurv s ⟨hstart.1.trans hs.1, hs.2.trans ht.2.le⟩ y hyK).trans hCK
         simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
-          PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04] using hh)
+          PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04] using hh)
       m (L.maps.map i x) (by erw [riemannianEDistOf_self]; exact bot_le)
     exact hshi.trans (le_max_right _ _)
   intro m t ht x hx

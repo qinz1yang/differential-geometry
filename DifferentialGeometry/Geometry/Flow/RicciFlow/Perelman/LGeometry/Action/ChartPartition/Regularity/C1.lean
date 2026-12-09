@@ -31,7 +31,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_aux
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last (m + 2)) = b)
     (p : Fin (m + 2) → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -206,7 +206,7 @@ private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : Real → M) (hgamma : Continuous gamma)

@@ -26,16 +26,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem exists_canonicalWitness_diagonal_shrinking_model
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
+      localPullMetric (Diffeomorph.pullbackMetricCross (S.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
           Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Neck.Cylinder) (H : ℝ) :
     ∃ L r C : ℝ, eps⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧ 1 ≤ C ∧
       let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-      ∃ cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U,
+      ∃ cap : LocalCap S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 U,
         cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
         cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
         (∀ z : Neck.Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
@@ -44,9 +44,9 @@ theorem exists_canonicalWitness_diagonal_shrinking_model
           (∀ z : Neck.Cylinder, (cap.chain.necks i).map z =
             d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
           cap.chain.lo i = 0 ∧ cap.chain.hi i = 1) ∧
-        (∀ y ∈ cap.tube, max 10000 H < Metric.metricDistance (S.base.metric 0)
+        (∀ y ∈ cap.tube, max 10000 H < Metric.metricDistance (S.metric 0)
           (d (cylinderDiagonalQuotientMap p)) y) ∧
-        ∃ K : CanonicalWitness S eps r C (d (cylinderDiagonalQuotientMap p)) 0,
+        ∃ K : CanonicalWitness S ancientTimeInterval eps r C (d (cylinderDiagonalQuotientMap p)) 0,
           K.domain.carrier = U ∧ K.radius = r ∧
           ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   obtain ⟨L, r, hL, hpL, hr, cap, hcore, htube, hmap, hcount, hchain,
@@ -66,7 +66,7 @@ theorem exists_canonicalWitness_diagonal_shrinking_model
         rw [hroot, div_one]
         exact ((le_max_left 10000 H).trans_lt (hdepth y hy)).le)
   refine ⟨L, r, C, hL, hpL, hr, hC, cap, hcore, htube, hmap, hcount, hchain, hdepth, ?_⟩
-  let result (C1 : ℝ) : Prop := ∃ K : CanonicalWitness S eps C1 C (d (cylinderDiagonalQuotientMap p)) 0,
+  let result (C1 : ℝ) : Prop := ∃ K : CanonicalWitness S ancientTimeInterval eps C1 C (d (cylinderDiagonalQuotientMap p)) 0,
     K.domain.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))) ∧
       K.radius = r ∧ ∃ cap' depth, K.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap
   have hh : result (r * Real.sqrt (S.scalar 0 (d (cylinderDiagonalQuotientMap p)))) :=

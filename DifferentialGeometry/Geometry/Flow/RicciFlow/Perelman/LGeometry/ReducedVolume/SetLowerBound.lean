@@ -23,16 +23,16 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem measure_mul_exp_le_redVolume
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
     (tau l₀ : ℝ) (A : Set M)
     (hl : ∀ᵐ y ∂(riemannianVolumeMeasure I M
-        (S.base.metric (T - tau))).restrict A, redLength S T x y tau ≤ l₀) :
-    riemannianVolumeMeasure I M (S.base.metric (T - tau)) A *
+        (S.metric (T - tau))).restrict A, redLength S T x y tau ≤ l₀) :
+    riemannianVolumeMeasure I M (S.metric (T - tau)) A *
         ENNReal.ofReal (Real.exp (-l₀ -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) ≤
       redVolume S T x tau := by
-  let μ := riemannianVolumeMeasure I M (S.base.metric (T - tau))
+  let μ := riemannianVolumeMeasure I M (S.metric (T - tau))
   let c := ENNReal.ofReal (Real.exp (-l₀ -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))

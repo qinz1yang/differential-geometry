@@ -20,14 +20,12 @@ theorem exists_openClosed_solution_of_compatible_open_cover {T : ℝ} (hT : 0 < 
     (U : ℕ → Opens M) (hU : Monotone U) (hcover : ∀ x : M, ∃ n, x ∈ U n)
     (c : ℕ → ℝ) (hc : ∀ n, 0 ≤ c n) (hcmono : Monotone c) (hcT : ∀ s < T, ∃ n, s < c n)
     (g : ∀ n, ℝ → SmoothRiemannianMetric I (U n))
-    (hg : ∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := U n)
-      (RealTimeInterval.closed (-c n) 0 (neg_nonpos.mpr (hc n)))))
+    (hg : ∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed (-c n) 0 (neg_nonpos.mpr (hc n))))
     (hcompat : ∀ n m, ∀ t ∈ Icc (-c n) 0, t ∈ Icc (-c m) 0 →
       (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
         (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m)) :
     ∃ G : ℝ → SmoothRiemannianMetric I M,
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) ∧
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) ∧
       ∀ n t, t ∈ Icc (-c n) 0 → (G t).restrictOpen (U n) = g n t := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨G, hG⟩ :=
@@ -61,10 +59,9 @@ theorem exists_openClosed_solution_of_compatible_open_cover {T : ℝ} (hT : 0 < 
 theorem exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule {T : ℝ}
     (hT : 0 < T) (U : ℕ → Opens M) (hU : Monotone U) (hcover : ∀ x : M, ∃ n, x ∈ U n)
     (g : ∀ n, ℝ → SmoothRiemannianMetric I (U n))
-    (hg : ∀ n, IsSolutionOn ({ base.metric := g n } : SolutionOn (I := I) (M := U n)
-      (RealTimeInterval.closed
+    (hg : ∀ n, IsSolutionOn ({ metric := g n } : SolutionFamily (I := I) (M := U n)) (RealTimeInterval.closed
         (-(((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) * (T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ))))
-        0 (neg_nonpos.mpr (by positivity)))))
+        0 (neg_nonpos.mpr (by positivity))))
     (hcompat : ∀ n m,
       ∀ t ∈ Icc (-(((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) *
         (T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)))) 0,
@@ -73,8 +70,7 @@ theorem exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule {T
       (g n t).restrictOpenOfSubset (inf_le_left : U n ⊓ U m ≤ U n) =
         (g m t).restrictOpenOfSubset (inf_le_right : U n ⊓ U m ≤ U m)) :
     ∃ G : ℝ → SmoothRiemannianMetric I M,
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) ∧
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) ∧
       ∀ n t, t ∈ Icc (-(((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) *
         (T * ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)))) 0 → (G t).restrictOpen (U n) = g n t := by
   have hβ (n : ℕ) : ((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ) = 1 - 1 / ((n + 2 : ℕ) : ℝ) := by

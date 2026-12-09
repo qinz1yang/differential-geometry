@@ -20,7 +20,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.inv_scalar_le_time_length_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow eps x.1 (τ n)) :
+    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
     (metricScalarAt L.metric x)⁻¹ ≤ s - a := by
   have hscalar := (L.tendsto_metricScalarAt x).comp hτ
   have ht : Tendsto τ atTop (𝓝 s) := hτ.mono_right nhdsWithin_le_nhds
@@ -37,7 +37,7 @@ theorem TerminalLimitMetric.inv_scalar_le_time_length_of_strongNecks
 theorem TerminalLimitMetric.parabolicTime_mem_incoming_of_strongNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow eps x.1 (τ n))
+    {eps : ℝ} (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k) (hcenter : N.center = x)
     {v : ℝ} (hv : v ∈ Ico (-1 : ℝ) 0) :
     parabolicTime s N.scale v ∈ Ico a s := by

@@ -50,14 +50,10 @@ omit [SigmaCompactSpace M] in
 
 end SolutionFamily
 
-namespace SolutionOn
-
-end SolutionOn
-
-namespace SolutionOn
-
-end SolutionOn
-
+namespace SolutionFamily
+end SolutionFamily
+namespace SolutionFamily
+end SolutionFamily
 namespace ScalarContinuousOn
 
 end ScalarContinuousOn
@@ -70,10 +66,8 @@ namespace CanonicalRicciRegularOn
 
 end CanonicalRicciRegularOn
 
-namespace SolutionOn
-
-end SolutionOn
-
+namespace SolutionFamily
+end SolutionFamily
 namespace CompleteBoundedCurvatureSolutionOn
 
 end CompleteBoundedCurvatureSolutionOn

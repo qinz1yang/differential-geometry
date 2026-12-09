@@ -26,7 +26,7 @@ theorem mem_slice_terminalRegularOpen (s : RegularSlice F.observation) (y : s.st
 
 theorem slice_flow_scalar (s : RegularSlice F.observation) (y : s.stage.Carrier) :
     (sliceSlab F s).flow.scalar s.time y = metricScalarAt s.metric y := by
-  change metricScalarAt ((sliceSlab F s).flow.base.metric s.time) y = _
+  change metricScalarAt ((sliceSlab F s).flow.metric s.time) y = _
   rw [sliceSlab_metric_time F s]
   rfl
 
@@ -35,7 +35,7 @@ theorem endpointTerminalLimitMetric_eq_restrictOpen (s : RegularSlice F.observat
         ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric =
       s.metric.restrictOpen
         ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).terminalRegularOpen := by
-  change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
+  change ((sliceSlab F s).flow.metric s.time).restrictOpen _ = _
   rw [sliceSlab_metric_time F s]
   rfl
 

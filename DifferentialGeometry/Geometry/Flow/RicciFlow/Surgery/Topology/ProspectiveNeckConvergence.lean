@@ -118,7 +118,7 @@ private theorem incoming_footprint_point_smoothEmbedding
 theorem exists_historical_pullback_solution_from_incoming_slab
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     (K : Set G.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val))
@@ -128,11 +128,11 @@ theorem exists_historical_pullback_solution_from_incoming_slab
       (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
       (gflow : ℝ → SmoothRiemannianMetric ThreeModel
         (H.backwardSurvivorIncomingFootprint first last hle G K))
-      (S : SolutionOn (I := NeckCylinderModel)
-        (M := neckBuffer δ) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ))),
+      (S : SolutionFamily (I := NeckCylinderModel)
+        (M := neckBuffer δ)),
       H.backwardSurvivorIncomingFootprintMap first last hle G K ∘ Φ = N.chart ∧
-      IsSolutionOn S ∧ S.base.metric 0 = N.normalizedMetric ∧
-      (∀ t, S.base.metric t = localPullMetric
+      IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)) ∧ S.metric 0 = N.normalizedMetric ∧
+      (∀ t, S.metric t = localPullMetric
         (scaleMetric N.scale N.scale_pos (gflow (s + t / N.scale))) Φ hΦ) ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -158,10 +158,10 @@ theorem exists_historical_pullback_solution_from_incoming_slab
       (hinside (mem_range_self x))
   let D := RealTimeInterval.closed (H.time first) s
     ((H.time_strictMono.monotone hle).trans G.lt.le)
-  let T : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first last hle G K) D := { base.metric := gflow }
-  let U := T.parabolicClosedWindow s N.scale θ N.scale_pos hθ
-  have hU : IsSolutionOn U := isSolutionOn_parabolicClosedWindow T hsol N.scale_pos hθ
+  let T : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) := { metric := gflow }
+  let U := parabolicSolution T s N.scale N.scale_pos
+  have hU : IsSolutionOn U _ := isSolutionOn_parabolicClosedWindow T hsol N.scale_pos hθ
     (fun t ht => ⟨hstart.trans ht.1, ht.2⟩)
     (fun t ht => ⟨hstart.trans_lt ht.1, ht.2⟩)
   let S := U.localPullback Φ hΦ
@@ -197,7 +197,7 @@ universe u
 theorem exists_historical_pullback_solution_from_incoming_slab_with_scalar_bounds
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck L.metric δ k)
     (K : Set G.terminalRegularOpen)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val))
@@ -221,11 +221,11 @@ theorem exists_historical_pullback_solution_from_incoming_slab_with_scalar_bound
       (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
       (gflow : ℝ → SmoothRiemannianMetric ThreeModel
         (H.backwardSurvivorIncomingFootprint first last hle G K))
-      (S : SolutionOn (I := NeckCylinderModel)
-        (M := neckBuffer δ) (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ))),
+      (S : SolutionFamily (I := NeckCylinderModel)
+        (M := neckBuffer δ)),
       H.backwardSurvivorIncomingFootprintMap first last hle G K ∘ Φ = N.chart ∧
-      IsSolutionOn S ∧ S.base.metric 0 = N.normalizedMetric ∧
-      (∀ t, S.base.metric t = localPullMetric
+      IsSolutionOn S (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ)) ∧ S.metric 0 = N.normalizedMetric ∧
+      (∀ t, S.metric t = localPullMetric
         (scaleMetric N.scale N.scale_pos (gflow (s + t / N.scale))) Φ hΦ) ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
         ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
@@ -361,7 +361,7 @@ variable (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount 
   (s : ℕ → ℝ)
   (J : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
   (L : ∀ i, (J i).TerminalLimitMetric)
-  (hinit : ∀ i, (J i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+  (hinit : ∀ i, (J i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
   (δ : ℕ → ℝ) (hδ : ∀ n, 0 < δ n) (hδ1 : ∀ n, δ n < 1)
   (hδlim : Tendsto δ atTop (𝓝 0))
   (eps : ℕ → ℝ) (order : ℕ → ℕ)
@@ -406,13 +406,12 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
       (hPhi : ∀ i, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (Phi i))
       (G : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel
         ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i)))
-      (S : ∀ n, ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ n))
-        (RealTimeInterval.closed (-2) 0 (by norm_num))),
+      (S : ∀ n, ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ n))),
       (∀ i, (H i).backwardSurvivorIncomingFootprintMap (first i) (last i) (hle i) (J i) (K i) ∘ Phi i =
         (N i).chart) ∧
-      (∀ n i, IsSolutionOn (S n i)) ∧
-      (∀ i, (S 0 i).base.metric 0 = (N i).normalizedMetric) ∧
-      (∀ i t, (S 0 i).base.metric t = localPullMetric
+      (∀ n i, IsSolutionOn (S n i) (RealTimeInterval.closed (-2) 0 (by norm_num))) ∧
+      (∀ i, (S 0 i).metric 0 = (N i).normalizedMetric) ∧
+      (∀ i t, (S 0 i).metric t = localPullMetric
         (scaleMetric (N i).scale (N i).scale_pos
           (G i (s i + t / (N i).scale))) (Phi i) (hPhi i)) ∧
       (∀ i (j : Fin (H i).eventCount) (hf : first i ≤ j.castSucc)
@@ -427,13 +426,13 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
           ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i))) ∧
       (∀ i, (H i).time (first i) ≤ s i - (N i).scale⁻¹) ∧
       (∀ n, MetricCInfConvergenceOnCompacts
-        (fun i => (S n i).base.metric 0)
+        (fun i => (S n i).metric 0)
         (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))
         (roundCylinderMetric.restrictOpen (neckBuffer (δ n)))) ∧
       (∀ n m t, t ∈ Icc (-2 : ℝ) 0 →
-        (fun i => ((S n (i - offset n)).base.metric t).restrictOpenOfSubset
+        (fun i => ((S n (i - offset n)).metric t).restrictOpenOfSubset
           (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-        (fun i => ((S m (i - offset m)).base.metric t).restrictOpenOfSubset
+        (fun i => ((S m (i - offset m)).metric t).restrictOpenOfSubset
           (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m)))) ∧
       (∀ n, ∀ A : Set (neckBuffer (δ n)), IsCompact A → ∀ᶠ i in atTop,
         ∀ x ∈ A, ∀ t ∈ Ioo (-2 : ℝ) 0,
@@ -496,7 +495,7 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
     intro p eta heta
     obtain ⟨j0,hj0⟩ := hc p eta heta
     refine ⟨j0,fun j hj => ?_⟩
-    change metricDerivNormSupOn A p ((SS n j).base.metric 0) _ _ < eta
+    change metricDerivNormSupOn A p ((SS n j).metric 0) _ _ < eta
     rw [hzero n j]
     exact hj0 j hj
   · intro n m t ht
@@ -596,15 +595,14 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
       (hPhi : ∀ i, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (Phi i))
       (G : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel
         ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i)))
-      (S : ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer (δ 0))
-        (RealTimeInterval.closed (-2) 0 (by norm_num)))
+      (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer (δ 0)))
       (rho : ℕ → ℕ),
       StrictMono rho ∧
       (∀ i, (H i).backwardSurvivorIncomingFootprintMap
         (first i) (last i) (hle i) (J i) (K i) ∘ Phi i = (N i).chart) ∧
-      (∀ i, IsSolutionOn (S i)) ∧
-      (∀ i, (S i).base.metric 0 = (N i).normalizedMetric) ∧
-      (∀ i t, (S i).base.metric t = localPullMetric
+      (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (-2) 0 (by norm_num))) ∧
+      (∀ i, (S i).metric 0 = (N i).normalizedMetric) ∧
+      (∀ i t, (S i).metric t = localPullMetric
         (scaleMetric (N i).scale (N i).scale_pos (G i (s i + t / (N i).scale)))
         (Phi i) (hPhi i)) ∧
       (∀ i (j : Fin (H i).eventCount) (hf : first i ≤ j.castSucc) (hl : j.succ ≤ last i),
@@ -619,14 +617,14 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
           ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i))) ∧
       (∀ A : Set (neckBuffer (δ 0)), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
-          metricDerivNormSupOn A p ((S (rho i)).base.metric t)
+          metricDerivNormSupOn A p ((S (rho i)).metric t)
             ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ 0))) (roundCylinderMetric.restrictOpen (neckBuffer (δ 0))) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer (δ 0)) ∞ 2,
           (∀ b v x, Z b v x = iteratedDerivWithin b (fun t =>
-            metricTensorField ((S (rho i)).base.metric t) x -
+            metricTensorField ((S (rho i)).metric t) x -
               metricTensorField ((shrinkingCylinderMetric
                 ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
                   (neckBuffer (δ 0))) x) (Icc (-1 : ℝ) 0) v.1) ∧
@@ -651,7 +649,7 @@ private theorem exists_subsequence_prospective_historical_neck_recognition :
       (fun i => (N i).scale_pos) hscaleN hderiv hphi hpinch
   have hc : ∀ A : Set (neckBuffer (δ 0)), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
-        metricDerivNormSupOn A p ((S 0 (rho i)).base.metric t)
+        metricDerivNormSupOn A p ((S 0 (rho i)).metric t)
           ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
             (neckBuffer (δ 0))) (roundCylinderMetric.restrictOpen (neckBuffer (δ 0))) < η := by
     simpa only [hoffset, Nat.sub_zero] using hconv 0
@@ -678,7 +676,7 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
   (s : ℕ → ℝ)
   (J : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
   (L : ∀ i, (J i).TerminalLimitMetric)
-  (hinit : ∀ i, (J i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+  (hinit : ∀ i, (J i).flow.metric ((H i).time (last i)) = (H i).initialMetric (last i))
   {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
   (eps : ℕ → ℝ) (order : ℕ → ℕ)
   (O : ∀ i, NormalizedNeck (L i).metric (eps i) (order i))
@@ -716,15 +714,14 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
       (hPhi : ∀ i, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (Phi i))
       (G : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel
         ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i)))
-      (S : ℕ → SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-        (RealTimeInterval.closed (-2) 0 (by norm_num)))
+      (S : ℕ → SolutionFamily (I := NeckCylinderModel) (M := neckBuffer δ))
       (rho : ℕ → ℕ),
       StrictMono rho ∧
       (∀ i, (H i).backwardSurvivorIncomingFootprintMap
         (first i) (last i) (hle i) (J i) (K i) ∘ Phi i = (N i).chart) ∧
-      (∀ i, IsSolutionOn (S i)) ∧
-      (∀ i, (S i).base.metric 0 = (N i).normalizedMetric) ∧
-      (∀ i t, (S i).base.metric t = localPullMetric
+      (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (-2) 0 (by norm_num))) ∧
+      (∀ i, (S i).metric 0 = (N i).normalizedMetric) ∧
+      (∀ i t, (S i).metric t = localPullMetric
         (scaleMetric (N i).scale (N i).scale_pos (G i (s i + t / (N i).scale)))
         (Phi i) (hPhi i)) ∧
       (∀ i (j : Fin (H i).eventCount) (hf : first i ≤ j.castSucc) (hl : j.succ ≤ last i),
@@ -739,14 +736,14 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
           ((H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i))) ∧
       (∀ A : Set (neckBuffer δ), IsCompact A → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (-(3 / 2 : ℝ)) 0,
-          metricDerivNormSupOn A p ((S (rho i)).base.metric t)
+          metricDerivNormSupOn A p ((S (rho i)).metric t)
             ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer δ)) (roundCylinderMetric.restrictOpen (neckBuffer δ)) < η) ∧
       ∀ᶠ i in atTop,
         ∃ Z : (b : ℕ) → Icc (-1 : ℝ) 0 →
           Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2,
           (∀ b v x, Z b v x = iteratedDerivWithin b (fun t =>
-            metricTensorField ((S (rho i)).base.metric t) x -
+            metricTensorField ((S (rho i)).metric t) x -
               metricTensorField ((shrinkingCylinderMetric
                 ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
                   (neckBuffer δ)) x) (Icc (-1 : ℝ) 0) v.1) ∧

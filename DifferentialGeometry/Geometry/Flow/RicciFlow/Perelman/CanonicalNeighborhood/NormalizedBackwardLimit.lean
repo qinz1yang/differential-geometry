@@ -31,8 +31,8 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
             (∀ i, 0 < r i) ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i)) atTop atTop ∧
             Tendsto (fun i => (X.term (f i)).S.scalar 0 (x i) * r i ^ 2) atTop atTop ∧
-            (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
-              Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint y < D ∧
+            (∀ i y, Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (x i) y ≤ r i →
+              Geometry.Metric.metricDistance ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint y < D ∧
               (X.term (f i)).S.scalar 0 y ≤ 2 * (X.term (f i)).S.scalar 0 (x i)) ∧
             ∃ L : TerminalLimit ((X.reindex f hf).terminalCurvatureRescale x hQ),
               NoncompactSpace L.space.M ∧

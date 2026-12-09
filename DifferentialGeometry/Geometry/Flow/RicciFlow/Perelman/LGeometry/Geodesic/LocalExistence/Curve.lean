@@ -35,8 +35,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedCurve_at
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T s0 : Real) (x : M) (A0 : TangentSpace I x)
     (hT : T - s0 ^ 2 ∈ D.regular) :
     ∃ (epsilon : Real) (_ : 0 < epsilon) (alpha : Real → M),
@@ -47,7 +47,7 @@ theorem exists_lRegularizedCurve_at
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
                 (fun r : Real ↦ lVelocity (I := I) alpha r) s) s ∧
-            covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+            covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
                 (fun r : Real ↦ lVelocity (I := I) alpha r) s =
               lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
   let z0 : E × E :=
@@ -135,11 +135,11 @@ theorem exists_lRegularizedCurve_at
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) alpha hfield)
     refine ⟨halpha, hveldiff, ?_⟩
     calc
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
           (fun r : Real ↦ lVelocity (I := I) alpha r) s =
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha A s :=
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha A s :=
           covDerivAlong_congr_of_eventuallyEq
-            (I := I) (S.base.metric (T - s ^ 2)) alpha hfield
+            (I := I) (S.metric (T - s ^ 2)) alpha hfield
       _ = lRegularizedAccel S T s (alpha s) (A s) := by
         simpa only [alpha, A] using
           lPhase_accel S T x z s hzs hsdata.2

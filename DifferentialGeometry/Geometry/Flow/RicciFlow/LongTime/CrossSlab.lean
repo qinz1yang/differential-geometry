@@ -187,7 +187,7 @@ theorem ObservedHistory.backward_scalar_bound_of_longDepth_and_lastSlab_admissio
           (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) →
         ∀ (h1' : (Kh n).activeStage (aSeed n) ≤ i.castSucc)
           (h2' : i.castSucc ≤ (Kh n).activeStage (Tn n)),
-          riemannianEDistOf (((Kh n).event i).incoming.flow.base.metric v')
+          riemannianEDistOf (((Kh n).event i).incoming.flow.metric v')
               ((seedTrace n).point i.castSucc h1' h2')
               (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) ≤
             riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n))

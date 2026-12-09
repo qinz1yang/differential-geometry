@@ -25,13 +25,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 theorem continuous_ricci_inner_of_smooth_metricFamily
     {D : RealTimeInterval}
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {J : Set ℝ}
+    (S : DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M))
+    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S D) {J : Set ℝ}
     (hJ : J ⊆ D.carrier) :
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle I M =>
-      ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
+      ricciTensor (S.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle I M =>
-      (S.base.metric q.1.1).inner q.2.proj q.2.2 q.2.2) := by
+      (S.metric q.1.1).inner q.2.proj q.2.2 q.2.2) := by
   refine ⟨?_, ?_⟩
   · have hric := tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hS.ricciCont hJ
     have h := tensor0SFamily_quadCont (I := I) (M := M) hric
@@ -45,7 +45,7 @@ theorem continuous_ricci_inner_of_smooth_metricFamily
       rw [hv]
       rfl
     rw [h1]
-    exact metricRicciAt_apply_eq_ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2
+    exact metricRicciAt_apply_eq_ricciTensor (S.metric q.1.1) q.2.proj q.2.2 q.2.2
   · exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
       (D := D) (K := J) _ hS.smoothMetric hJ
 

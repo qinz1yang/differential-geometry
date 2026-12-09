@@ -986,22 +986,19 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 abbrev solutionMetricCompInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
   metricCompInFrame (I := I) S frame
 
 abbrev solutionRicciCompInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
   ricciCompInFrame (I := I) S frame
 
 abbrev solutionRicciOneUpInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MatrixComp M Idx :=
@@ -1019,8 +1016,8 @@ omit [Fintype Idx] in
 omit [SigmaCompactSpace M] in
 theorem metricCompRicciFlowInFrameOn_of_solution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     MetricCompRicciFlowInFrameOn (D := D)
       (solutionMetricCompInFrame (I := I) S frame)
@@ -1029,8 +1026,7 @@ theorem metricCompRicciFlowInFrameOn_of_solution
   exact metricCompInFrame_hasDerivWithinAt (I := I) S hS frame t x i j
 
 abbrev BundleIsomorphismODEInSolutionFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (iota : MatrixComp M Idx) : Prop :=
@@ -1046,8 +1042,7 @@ abbrev UhlenbeckPullbackRmComponentsOfSolution
     (solutionRm04CompInFrame (I := I) Rm04 frame) pulledRm
 
 abbrev Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
@@ -1060,19 +1055,19 @@ omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem uhlenbeckCurvatureEvolution_of_solution_components
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (iota : MatrixComp M Idx)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (pulledRm roughLapRm04 roughLapD Borig Bpull : FourComp M Idx)
-    (hiota : BundleIsomorphismODEInSolutionFrameOn (I := I) S gInv frame iota)
+    (hiota : BundleIsomorphismODEInSolutionFrameOn (I := I) S D gInv frame iota)
     (hpull : UhlenbeckPullbackRmComponentsOfSolution
       (I := I) iota Rm04 frame pulledRm)
     (hlap : UhlenbeckLaplacianPullbackComponents iota roughLapRm04 roughLapD)
     (hB : UhlenbeckPullbackBComponents iota Borig Bpull)
     (hrm : Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
-      (I := I) S gInv frame Rm04 roughLapRm04 Borig) :
+      (I := I) S D gInv frame Rm04 roughLapRm04 Borig) :
     UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD Bpull :=
   uhlenbeckCurvatureEvolutionInFrameOn_of_ricciFlow
     (D := D) iota (solutionRm04CompInFrame (I := I) Rm04 frame) pulledRm

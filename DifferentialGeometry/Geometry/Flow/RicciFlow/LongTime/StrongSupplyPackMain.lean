@@ -57,13 +57,13 @@ variable {s' : ℝ}
 
 private theorem s16c_pullback_at
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
-      G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
     (hs' : H.horizon < s')
     (hslab : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
       (hl : j.succ ≤ Fin.last H.eventCount), ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first (Fin.last H.eventCount) hle j hf hl τ)
     (hcur : ∀ τ ∈ Ico (H.time (Fin.last H.eventCount)) s',
-      gflow τ = (G.flow.base.metric τ).restrictOpen
+      gflow τ = (G.flow.metric τ).restrictOpen
         (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
     (m : Fin (H.eventCount + 1)) (hm : first ≤ m) {v : ℝ} (hmv : H.time m ≤ v)
     (hvh : v ≤ H.horizon) (hnext : ∀ i : Fin H.eventCount, m = i.castSucc → v < H.time i.succ) :
@@ -85,13 +85,13 @@ private theorem s16c_pullback_at
 
 theorem survivorFlow_window
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
-      G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
     (hs' : H.horizon < s')
     (hslab : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
       (hl : j.succ ≤ Fin.last H.eventCount), ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first (Fin.last H.eventCount) hle j hf hl τ)
     (hcur : ∀ τ ∈ Ico (H.time (Fin.last H.eventCount)) s',
-      gflow τ = (G.flow.base.metric τ).restrictOpen
+      gflow τ = (G.flow.metric τ).restrictOpen
         (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle))
     (hff : first ≤ first')
     (E : RegularOpenBackwardTrace H first'
@@ -122,32 +122,33 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
     {G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s'}
     {ε t : ℝ} {y : (H.stage (Fin.last H.eventCount)).Carrier}
     (hG : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) t,
-      G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.stageMetric (Fin.last H.eventCount) τ)
     (ht : H.horizon = t)
     (hpos : 0 < metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)
     (hfull : H.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) :
     ∃ (U : Opens (H.stage (Fin.last H.eventCount)).Carrier) (hyU : y ∈ U)
       (a : Icc (0 : ℝ) H.horizon)
       (E : RegularOpenBackwardTrace H (H.activeStage a) U)
-      (S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed
-          (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
-          (sub_le_self _ (inv_nonneg.mpr hpos.le)))),
+      (S : SolutionFamily (I := ThreeModel) (M := U)),
       (a : ℝ) = t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹ ∧
-      IsSolutionOn S ∧
+      IsSolutionOn S (RealTimeInterval.closed
+          (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
+          (sub_le_self _ (inv_nonneg.mpr hpos.le))) ∧
       (∀ v : Icc (0 : ℝ) H.horizon, ∀ hav : a ≤ v,
-        S.base.metric v =
+        S.metric v =
           localPullMetric (H.stageMetric (H.activeStage v) v)
             (E.atStage (H.activeStage v) (H.activeStage_mono hav) (Fin.le_last _))
             (E.atStage_isLocalDiffeomorph _ _ _)) ∧
-      S.base.metric t = (H.stageMetric (Fin.last H.eventCount) t).restrictOpen U ∧
-      Nonempty (StrongNeck S ε ⟨y, hyU⟩ t) := by
+      S.metric t = (H.stageMetric (Fin.last H.eventCount) t).restrictOpen U ∧
+      Nonempty (StrongNeck S (RealTimeInterval.closed
+          (t - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) t) y)⁻¹) t
+          (sub_le_self _ (inv_nonneg.mpr hpos.le))) ε ⟨y, hyU⟩ t) := by
   subst ht
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, rfl, ⟨nk⟩⟩ := hfull
   have hR0 := inv_nonneg.mpr nk.Q_pos.le
   have hs' : H.horizon < s' := (nk.time_domain ⟨sub_le_self _ hR0, le_rfl⟩).2
   have hGh : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon,
-      G.flow.base.metric τ = H.stageMetric (Fin.last H.eventCount) τ := hG
+      G.flow.metric τ = H.stageMetric (Fin.last H.eventCount) τ := hG
   have hcurh : gflow H.horizon = (H.stageMetric (Fin.last H.eventCount) H.horizon).restrictOpen
       (H.backwardSurvivorDomain first (Fin.last H.eventCount) hle) := by
     rw [hcur _ ⟨htk, hs'⟩, hGh _ ⟨htk, le_rfl⟩]
@@ -158,7 +159,7 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
       H.horizon - (metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) z.val)⁻¹ := by
     have hG' : G.flow.scalar H.horizon z.val =
         metricScalarAt (H.stageMetric (Fin.last H.eventCount) H.horizon) z.val := by
-      change metricScalarAt (G.flow.base.metric H.horizon) z.val = _
+      change metricScalarAt (G.flow.metric H.horizon) z.val = _
       rw [hGh _ ⟨htk, le_rfl⟩]
     rw [← hG']
     exact hfirst
@@ -167,7 +168,7 @@ theorem strongNeckBranch_of_full (H : ObservedHistory.{u}) {s' : ℝ}
   have hfa : first ≤ H.activeStage a := H.le_activeStage a first hfirst'
   obtain ⟨E⟩ := regularOpenBackwardTrace_survivorDomain (hle := hle) hfa
   refine ⟨H.backwardSurvivorDomain first (Fin.last H.eventCount) hle, z.2, a, E,
-    ⟨⟨gflow⟩⟩, rfl, ?_, fun v hav => survivorFlow_window hGh hs' hslab hcur hfa E v
+    ⟨gflow⟩, rfl, ?_, fun v hav => survivorFlow_window hGh hs' hslab hcur hfa E v
       (H.activeStage_mono hav), hcurh, ⟨nk.ofMetricEq (fun _ => rfl) ?_⟩⟩
   · exact isSolutionOn_timeRestrict hsol
       (fun r hr => ⟨hfirst'.trans hr.1, hr.2.trans_lt hs'⟩)
@@ -189,7 +190,7 @@ theorem strongCanonicalSupply_of_pointwise_full {P : OrientedThreeStage.{u}} {g 
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-              G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+              G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
             s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G ε x s.time) :
     strongCanonicalSupply F ρ ε C1 C2 := by
   obtain ⟨T, hT⟩ := hfull
@@ -210,7 +211,7 @@ theorem strongCanonicalSupply_of_towerFull {P : OrientedThreeStage.{u}} {g : P.M
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-              G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+              G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
             s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G ε x s.time) :
     StrongCanonicalSupply F ρ ε C1 C2 :=
   strongCanonicalSupply_of_backwardTrace (strongCanonicalSupply_of_pointwise_full hfull)
@@ -242,7 +243,7 @@ theorem a12Enhanced_of_chain_towerFull {pBase : CutoffParameters}
               ∃ (s' : ℝ)
                 (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
                 (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-                  G.flow.base.metric τ =
+                  G.flow.metric τ =
                     s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
                 s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G ε x
                   s.time) ∧

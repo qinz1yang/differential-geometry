@@ -493,19 +493,19 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   obtain ⟨G, hGmetric⟩ := H.exists_stage_incomingSlab_metric first (hpast.1.trans hpast.2)
   have htG : t0 ∈ (RealTimeInterval.closedOpen (H.time first)
       (H.stageEndTime first) G.lt).regular := hpast
-  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.base.metric t0) :=
+  have hcomplete : RiemannianMetricComplete (I := ThreeModel) (G.flow.metric t0) :=
     RiemannianMetricComplete.of_compact _
   have hmetricCont := DifferentialGeometry.Geometry.Riemannian.continuousAt_riemannianEDistOf
-    G.flow.base.metric
+    G.flow.metric
     G.equation.smoothMetric.metricTensor_cont
     ((RealTimeInterval.closedOpen _ _ G.lt).regular_mem_nhds htG) hcomplete O q
   have hdistCont : ContinuousAt
       (fun w : ℝ => riemannianEDistOf (H.stageMetric first (t.val - w ^ 2)) O q) v := by
     have hcomp : ContinuousAt
-        (fun w : ℝ => riemannianEDistOf (G.flow.base.metric (t.val - w ^ 2)) O q) v :=
+        (fun w : ℝ => riemannianEDistOf (G.flow.metric (t.val - w ^ 2)) O q) v :=
       ContinuousAt.comp
         (g := fun p : ℝ × (H.stage first).Carrier =>
-          riemannianEDistOf (G.flow.base.metric p.1) O p.2)
+          riemannianEDistOf (G.flow.metric p.1) O p.2)
         (f := fun w : ℝ => (t.val - w ^ 2, q)) (x := v) hmetricCont
         (hclockCont.prodMk continuousAt_const)
     simpa only [hGmetric] using hcomp

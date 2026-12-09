@@ -87,7 +87,7 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -96,17 +96,17 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ A : ℝ, 0 < A → ∀ T : ℝ, 0 < T → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.term i).M := (X.term i).topology
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.base.metric t) x ≤ C := by
+            curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
   intro A hA T hT p
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨c, hcpos, hc⟩ := hlower (T + 1) (by linarith)
@@ -140,31 +140,31 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
       simp only [hD, ancientTimeInterval_regular, Set.mem_Iio]
       exact ht.2
     have hcompleteMinus : RiemannianMetricComplete (I := I)
-        ((X.term i).S.base.metric (-(T + 1))) :=
+        ((X.term i).S.metric (-(T + 1))) :=
       ⟨MetricComplete.complete (I := I) ((X.term i).atTime (I := I) (-(T + 1)))
         (hcomplete.complete_on i (-(T + 1)) hmem)⟩
     have hball : IsCompact {y : (X.term i).M |
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric (-(T + 1))) x y ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x y ≤
           ENNReal.ofReal (R / Real.sqrt K)} := by
       rw [hRK]
       exact hcompleteMinus.closedEBall_isCompact x ρ
     have hcurv : ∀ t ∈ Set.Icc (-(T + 1) : ℝ) 0, ∀ y : (X.term i).M,
-        riemannianEDistOf (I := I) ((X.term i).S.base.metric (-(T + 1))) x y ≤
+        riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x y ≤
           ENNReal.ofReal (R / Real.sqrt K) →
-          curvDerivNormSq (I := I) 0 ((X.term i).S.base.metric t) y ≤ K ^ 2 := by
+          curvDerivNormSq (I := I) 0 ((X.term i).S.metric t) y ≤ K ^ 2 := by
       intro t ht y hy
       change (X.term i).rmNormSq (I := I) t y ≤ K ^ 2
       rw [hRK] at hy
       have hquad : ∀ z : (X.term i).M, ∀ v : TangentSpace I z,
-          c * (((X.term i).S.base.metric 0).inner z v v) ≤
-            ((X.term i).S.base.metric (-(T + 1))).inner z v v :=
+          c * (((X.term i).S.metric 0).inner z v v) ≤
+            ((X.term i).S.metric (-(T + 1))).inner z v v :=
         fun z v => hci (-(T + 1)) ⟨le_rfl, by linarith⟩ z v
       have hcmp : ENNReal.ofReal (Real.sqrt c) *
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) x y ≤
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric (-(T + 1))) x y :=
-        le_edistOf_of_quad (I := I) ((X.term i).S.base.metric 0)
-          ((X.term i).S.base.metric (-(T + 1))) hcpos hquad x y
-      have hxy : riemannianEDistOf (I := I) ((X.term i).S.base.metric 0) x y ≤
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0) x y ≤
+          riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x y :=
+        le_edistOf_of_quad (I := I) ((X.term i).S.metric 0)
+          ((X.term i).S.metric (-(T + 1))) hcpos hquad x y
+      have hxy : riemannianEDistOf (I := I) ((X.term i).S.metric 0) x y ≤
           ENNReal.ofReal (2 * A) := by
         have hall := hcmp.trans hy
         have hρ : ENNReal.ofReal ρ =
@@ -177,10 +177,10 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
           ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hcpos))
         have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
         exact (ENNReal.mul_le_mul_iff_right h0 htop).mp hall
-      have hpy : riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+      have hpy : riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint y ≤ ENNReal.ofReal (3 * A) := by
         have htri := riemannianEDistOf_triangle (I := I)
-          ((X.term i).S.base.metric 0) (X.term i).basepoint x y
+          ((X.term i).S.metric 0) (X.term i).basepoint x y
         have hsum : ENNReal.ofReal A + ENNReal.ofReal (2 * A) =
             ENNReal.ofReal (3 * A) := by
           rw [← ENNReal.ofReal_add hA.le (by linarith : (0 : ℝ) ≤ 2 * A)]
@@ -192,9 +192,9 @@ private theorem curvDerivNorm_on_window_of_two_le_finrank
         have h1 : K₀ ≤ K := le_max_left _ _
         nlinarith [hK1, hK₀, h1]
       exact hrm.trans hKle
-    have hcenter : riemannianEDistOf (I := I) ((X.term i).S.base.metric (-(T + 1))) x x ≤
+    have hcenter : riemannianEDistOf (I := I) ((X.term i).S.metric (-(T + 1))) x x ≤
         ENNReal.ofReal (R / (2 * Real.sqrt K)) :=
-      (riemannianEDistOf_self (I := I) ((X.term i).S.base.metric (-(T + 1))) x).le.trans bot_le
+      (riemannianEDistOf_self (I := I) ((X.term i).S.metric (-(T + 1))) x).le.trans bot_le
     have hb := shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
       (X.term i).isSolution hdim (a := -(T + 1)) (b := 0) (K := K) (R := R)
       (by linarith) hKpos hRpos hcarrier hregular x hball hcurv p t
@@ -222,7 +222,7 @@ theorem exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
             (X.term i).rmNormSq (I := I) t x ≤ K)
     (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
@@ -231,23 +231,23 @@ theorem exists_eventually_curvDerivNorm_le_on_window_of_local_curvature_bound
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
+          c * ((X.term i).S.metric 0).inner x v v ≤
+            ((X.term i).S.metric t).inner x v v) :
     ∀ A : ℝ, 0 < A → ∀ T : ℝ, 0 < T → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.term i).M := (X.term i).topology
         let _ : ChartedSpace H (X.term i).M := (X.term i).charted
         let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
         ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M,
-          riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+          riemannianEDistOf (I := I) ((X.term i).S.metric 0)
               (X.term i).basepoint x ≤ ENNReal.ofReal A →
-            curvDerivNorm (I := I) p ((X.term i).S.base.metric t) x ≤ C := by
+            curvDerivNorm (I := I) p ((X.term i).S.metric t) x ≤ C := by
   by_cases hE : Module.finrank ℝ E ≤ 1
   · intro A _hA T _hT p
     refine ⟨0, le_rfl, Filter.Eventually.of_forall fun i => ?_⟩
     intro _ _ _ t _ht x _hx
     rw [curvDerivNorm_eq_zero_of_finrank_le_one (I := I)
-      ((X.term i).S.base.metric t) hE p x]
+      ((X.term i).S.metric t) hE p x]
   · exact curvDerivNorm_on_window_of_two_le_finrank X hD hcomplete (by omega) hlocal hlower
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -46,28 +46,28 @@ theorem ObservedHistory.scalar_ball_le_eight_mul
     metricScalarAt (H.stageMetric (H.activeStage w) w) z ≤ 8 * M := by
   let G := H.closedPrefixAt w hage
   let : IsManifold ThreeModel 1 (H.stageAt w).Carrier := IsManifold.of_le (n := ∞) (by decide)
-  have hg : G.flow.base.metric (w : ℝ) = H.stageMetric (H.activeStage w) w :=
+  have hg : G.flow.metric (w : ℝ) = H.stageMetric (H.activeStage w) w :=
     H.closedPrefixAt_metric w hage w
   have hmax : max (G.flow.scalar w x) (2 * M) = 2 * M := by
     apply max_eq_right
-    change metricScalarAt (G.flow.base.metric w) x ≤ 2 * M
+    change metricScalarAt (G.flow.metric w) x ≤ 2 * M
     rwa [hg]
   have hbound := scalar_le_four_mul_max_of_ball_gradient G.flow
     (qcan := 2 * M) (t := w) (x := x) (y := z)
     (Cgrad := Cgrad) (r := ℓ) (fun y hy hR ξ => by
-      change y ∈ riemannianBallOf (G.flow.base.metric w) x (2 * ℓ) at hy
-      change 2 * M < metricScalarAt (G.flow.base.metric w) y at hR
+      change y ∈ riemannianBallOf (G.flow.metric w) x (2 * ℓ) at hy
+      change 2 * M < metricScalarAt (G.flow.metric w) y at hR
       change |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ)
-        (metricScalarAt (G.flow.base.metric w)) y ξ)| ≤
-        Cgrad * metricScalarAt (G.flow.base.metric w) y *
-          Real.sqrt (metricScalarAt (G.flow.base.metric w) y) *
-          Real.sqrt ((G.flow.base.metric w).inner y ξ ξ)
+        (metricScalarAt (G.flow.metric w)) y ξ)| ≤
+        Cgrad * metricScalarAt (G.flow.metric w) y *
+          Real.sqrt (metricScalarAt (G.flow.metric w) y) *
+          Real.sqrt ((G.flow.metric w).inner y ξ ξ)
       rw [hg] at hy hR ⊢
       exact hgrad y hy (by linarith) ξ)
     hℓ (by rw [hmax]; positivity) (by simpa only [hmax] using hspace)
     (by rwa [hg])
   rw [hmax] at hbound
-  change metricScalarAt (G.flow.base.metric w) z ≤ 4 * (2 * M) at hbound
+  change metricScalarAt (G.flow.metric w) z ≤ 4 * (2 * M) at hbound
   rw [hg] at hbound
   linarith
 

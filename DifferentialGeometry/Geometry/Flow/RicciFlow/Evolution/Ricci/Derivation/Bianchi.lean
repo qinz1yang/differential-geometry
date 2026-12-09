@@ -84,8 +84,7 @@ theorem ricciVariationFromConnectionRHSInFrame_nablaGammaDtFromNabla2Ric
     nablaGammaDtFromNabla2RicInFrame, ricciVariationExpandedRHSInFrame]
 
 def RicciVariationExpandedRHSEqEvolutionRHS
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -301,7 +300,7 @@ omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     {u : Set M}
@@ -326,7 +325,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
         ->
         ∀ d k l : Idx,
           inverseMetricCovDerivCompInFrame (I := I) gInv
-            (S.family.connection (t : Real)) frame hframe
+            (S.connection (t : Real)) frame hframe
             (t : Real) x d k l = 0)
     (hnabla2_at :
       ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
@@ -353,7 +352,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
       gInv (t : Real) y k l * nablaRic (t : Real) y l k j
   let Γj : Idx -> Real := fun a =>
     DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection (t : Real)) frame hframe x i j a
+      (S.connection (t : Real)) frame hframe x i j a
   have hginv_mdiff :
       ∀ a b : Idx,
         MDifferentiableAt I 𝓘(Real, Real)
@@ -369,7 +368,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   have hginv_zero :
       ∀ k l : Idx,
         inverseMetricCovDerivCompInFrame (I := I) gInv
-          (S.family.connection (t : Real)) frame hframe
+          (S.connection (t : Real)) frame hframe
           (t : Real) x i k l = 0 := by
     intro k l
     exact hginv_zero t x hx i k l
@@ -556,8 +555,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   exact ⟨hA, hB⟩
 
 def RicciSecondDerivativeCommutatorsInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -579,8 +577,7 @@ def RicciSecondDerivativeCommutatorsInFrame
         ricciQuadraticCompInFrame (I := I) S gInv frame (t : Real) x i j
 
 def RicciSecCommLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -604,8 +601,7 @@ def RicciSecCommLocal
           ricciQuadraticCompInFrame (I := I) S gInv frame (t : Real) x i j
 
 def RicciCurvatureCommutatorsInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -632,7 +628,7 @@ omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem RicciCurvatureCommutatorsInFrame_of_differentiatedBianchi_and_secondCommutators
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -642,9 +638,9 @@ theorem RicciCurvatureCommutatorsInFrame_of_differentiatedBianchi_and_secondComm
     (hHessSymm : ScalarHessianFromNabla2RicSymmetricInFrame
       (D := D) (M := M) gInv nabla2Ric)
     (hsecond : RicciSecondDerivativeCommutatorsInFrame
-      (I := I) S Rm04 gInv frame nabla2Ric) :
+      (I := I) S D Rm04 gInv frame nabla2Ric) :
     RicciCurvatureCommutatorsInFrame
-      (I := I) S Rm04 gInv frame nabla2Ric := by
+      (I := I) S D Rm04 gInv frame nabla2Ric := by
   intro t x i j
   have hleft := (hsecond t x i j).1
   have hright := (hsecond t x i j).2

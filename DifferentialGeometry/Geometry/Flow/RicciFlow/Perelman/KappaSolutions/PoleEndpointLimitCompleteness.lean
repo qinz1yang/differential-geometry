@@ -28,7 +28,7 @@ private theorem metric_zero_le_of_curvatureOperator_nonnegative
     letI : ChartedSpace H L.M := L.charted
     letI : IsManifold I ∞ L.M := L.smooth
     ∀ (x : L.M) (v : TangentSpace I x),
-      (L.S.base.metric 0).inner x v v ≤ (L.S.base.metric s).inner x v v := by
+      (L.S.metric 0).inner x v v ≤ (L.S.metric s).inner x v v := by
   let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -42,7 +42,7 @@ private theorem metric_zero_le_of_curvatureOperator_nonnegative
     intro t ht y w
     apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (I := I) (L.S.base.metric t) y).mpr
+      (I := I) (L.S.metric t) y).mpr
     intro n c v' w'
     simpa [SolutionFamily.rm04, metricRm04StandardAt_apply, vec4] using
       hcurv t ht.2.le y n c v' w'

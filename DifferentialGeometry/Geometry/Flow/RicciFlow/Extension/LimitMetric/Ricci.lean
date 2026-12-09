@@ -70,31 +70,30 @@ variable [T2Space M] [CompactSpace M]
 
 theorem ricci_tendsto_left
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (S : SolutionFamily (I := I) (M := M))
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hbound : exists K : Real, forall t : Real, forall x : M,
       alpha <= t -> t < omega ->
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) <= K)
+        normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) <= K)
     (hEquiv : exists Lambda : Real, 1 <= Lambda ∧
       exists t1 : Real, t1 ∈ Set.Ico alpha omega ∧
         forall s : Real, s ∈ Set.Ico t1 omega ->
           forall x : M, forall v : TangentSpace I x,
-            Lambda⁻¹ * (S.base.metric alpha).inner x v v <=
-                (S.base.metric s).inner x v v ∧
-              (S.base.metric s).inner x v v <=
-                Lambda * (S.base.metric alpha).inner x v v)
+            Lambda⁻¹ * (S.metric alpha).inner x v v <=
+                (S.metric s).inner x v v ∧
+              (S.metric s).inner x v v <=
+                Lambda * (S.metric alpha).inner x v v)
     (gInf : SmoothRiemannianMetric I M)
     (hleft : forall x0 x : M,
       forall i j : Fin (Module.finrank Real E),
         Tendsto
           (fun s : Real => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (S.base.metric s) x0 x i j)
+            (S.metric s) x0 x i j)
           (nhdsWithin omega (Set.Iio omega))
           (nhds (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gInf x0 x i j)))
     (x : M) (v w : TangentSpace I x) :
-    Tendsto (fun s : Real => ricciTensor (I := I) (S.base.metric s) x v w)
+    Tendsto (fun s : Real => ricciTensor (I := I) (S.metric s) x v w)
       (nhdsWithin omega (Set.Iio omega))
       (nhds (ricciTensor (I := I) gInf x v w)) := by
   classical
@@ -120,9 +119,9 @@ theorem ricci_tendsto_left
     exact Filter.Tendsto.congr'
       (Filter.Eventually.of_forall fun _ => rfl)
       (hqSeq.comp (tendsto_add_atTop_nat n0))
-  let gRef : SmoothRiemannianMetric I M := S.base.metric alpha
+  let gRef : SmoothRiemannianMetric I M := S.metric alpha
   let gSeq : Nat -> SmoothRiemannianMetric I M :=
-    fun n => S.base.metric (qShift n)
+    fun n => S.metric (qShift n)
   have hbdd : forall q : Nat, forall K : Set M, IsCompact K -> exists C : Real,
       forall k : Nat, forall z, z ∈ K ->
         metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C := by

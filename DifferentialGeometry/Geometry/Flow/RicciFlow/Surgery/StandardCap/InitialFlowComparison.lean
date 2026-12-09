@@ -31,18 +31,18 @@ theorem exists_uniform_initial_standard_cap_comparison
       N ≤ m → ζ ≤ ε₀ →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun q : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric q.1) p q.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ j ≤ N, ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < R₁ →
-          curvDerivNorm j (L.base.metric t) x ≤ C j) →
+          curvDerivNorm j (L.metric t) x ≤ C j) →
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 (min η θ),
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ R} N
-            (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
+            (L.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
             (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
   let U : Set (standardCapWindow D) := {x | ‖x.val‖ < R₁}
@@ -95,7 +95,7 @@ theorem exists_uniform_initial_standard_cap_comparison
       dsimp only [gRef]
       rw [standardCapMetric_eq_metric]
       exact metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hNm) (hx.trans_le hR₁D)
-  have hequiv : MetricUniformEquivalentOn U gRef (L.base.metric 0) 2 := by
+  have hequiv : MetricUniformEquivalentOn U gRef (L.metric 0) 2 := by
     rw [hzero]
     refine ⟨by norm_num, ?_⟩
     intro x hx v
@@ -107,14 +107,14 @@ theorem exists_uniform_initial_standard_cap_comparison
     · have hh := hb.2
       linarith only [hh, hn]
   have hjets : ∀ j, 1 ≤ j → j ≤ N → ∀ x ∈ U,
-      metricCovDerivNorm j (L.base.metric 0) gRef x ≤ 1/2 := by
+      metricCovDerivNorm j (L.metric 0) gRef x ≤ 1/2 := by
     intro j hj hjN x hx
     rw [hzero]
     have hh := w.window_metricCovDerivNorm_le (hjN.trans hNm) (hx.trans_le hR₁D)
     have hne : j ≠ 0 := Nat.ne_of_gt hj
     simp only [ite_eq_right hne, zero_add] at hh
     exact hh.trans hζhalf
-  have hRicL := hRic (fun _ s => L.base.metric s) U 0 θ
+  have hRicL := hRic (fun _ s => L.metric s) U 0 θ
     (fun j hj _ s hs x hx => hcurv j hj s hs x hx)
   have htv : t ∈ Icc 0 (min η₁ θ) := ⟨ht.1, le_min
     ((ht.2.trans (min_le_left _ _)).trans hη1) (ht.2.trans (min_le_right _ _))⟩
@@ -130,12 +130,12 @@ theorem exists_uniform_initial_standard_cap_comparison
     · rw [← ht0, mul_zero]
       exact div_pos hε (by norm_num)
     · nlinarith only [hp, htpos]
-  have hbound : metricDerivNormSupOn K N (L.base.metric t)
+  have hbound : metricDerivNormSupOn K N (L.metric t)
       ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef ≤ 3*ε/4 := by
     as_aux_lemma =>
       apply metricDerivNormSupOn_le_of_forall K N _ _ _ _ (by positivity)
       intro j hj x hx
-      have h1 := (derivNorm_le_sup hK hj (L.base.metric t) (L.base.metric 0) gRef hx).trans_lt hvar
+      have h1 := (derivNorm_le_sup hK hj (L.metric t) (L.metric 0) gRef hx).trans_lt hvar
       have h2 := (hpoint j hj x (hKU hx)).trans_le hζtarget
       have h3 := hstdrate j 0 ⟨le_rfl,hη.le⟩ t htη x.val
       rw [S.val.initial, zero_sub, abs_neg, abs_of_nonneg ht.1] at h3
@@ -146,9 +146,9 @@ theorem exists_uniform_initial_standard_cap_comparison
         dsimp only [gRef]
         rw [metricDerivNorm_restrictOpen,standardCapMetric_eq_metric]
         exact (h3.trans (mul_le_mul_of_nonneg_right hLj ht.1)).trans_lt hstdsmall
-      have htri1 := metricDerivNorm_triangle j (L.base.metric t) (L.base.metric 0)
+      have htri1 := metricDerivNorm_triangle j (L.metric t) (L.metric 0)
         ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
-      have htri2 := metricDerivNorm_triangle j (L.base.metric 0) gRef
+      have htri2 := metricDerivNorm_triangle j (L.metric 0) gRef
         ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
       rw [hzero] at htri1 h1 htri2
       linarith only [h1, h2, h3', htri1, htri2]

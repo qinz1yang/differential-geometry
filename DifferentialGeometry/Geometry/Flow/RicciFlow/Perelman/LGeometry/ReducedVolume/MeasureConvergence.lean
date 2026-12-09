@@ -307,7 +307,7 @@ theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
         let : T2Space L.M := L.t2
         let : IsManifold I ∞ L.M := L.smooth
         let : SigmaCompactSpace L.M := L.sigmaCompact
-      ∀ t ∈ Icc beta psi, L.S.family.metric t = co.gInf t)
+      ∀ t ∈ Icc beta psi, L.S.metric t = co.gInf t)
     (hLimPreconnected : let : TopologicalSpace L.M := L.topology
       PreconnectedSpace L.M)
     (T K0 tau : Real) (htau : 0 ≤ tau)
@@ -577,7 +577,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametr
           w ((Phi.chartParametrization (co.φ k) alpha).symm y) *
             ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
             ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-              ((X.term (subseq (co.φ k))).S.base.metric (T - tau)))
+              ((X.term (subseq (co.φ k))).S.metric (T - tau)))
       atTop (nhds (∫⁻ y in (extChartAt I alpha).symm '' B,
         w (extChartAt I alpha y) * ENNReal.ofReal (redDensity L.S T x y tau)
           ∂riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau)))) := by
@@ -848,7 +848,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
           (fun y => ENNReal.ofReal
             (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
           ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-              ((X.term (subseq (co.φ k))).S.base.metric (T - tau))).restrict
+              ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
             ((Phi.partialDiffeomorph (co.φ k)) '' carrier (I := I) (M := L.M) f i))) :
     ∀ᶠ k in atTop,
       let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
@@ -860,7 +860,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
       let : MeasurableSpace (X.term (subseq (co.φ k))).M := borel _
       let e := Phi.partialDiffeomorph (co.φ k)
       let vol := riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-        ((X.term (subseq (co.φ k))).S.base.metric (T - tau))
+        ((X.term (subseq (co.φ k))).S.metric (T - tau))
       let d := fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
       ∫⁻ y, ENNReal.ofReal (g y)
@@ -896,7 +896,7 @@ private theorem source_positive_chart_decomposition [I.Boundaryless]
   have h := OpenPartialHomeomorph.lintegral_map_symm_withDensity_eq_sum_chartAtlasPOU
     (I := I) (Phi.partialDiffeomorph (co.φ k)).toOpenPartialHomeomorph
     (riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-      ((X.term (subseq (co.φ k))).S.base.metric (T - tau)))
+      ((X.term (subseq (co.φ k))).S.metric (T - tau)))
     (fun y => ENNReal.ofReal
       (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
     f.hasCompactSupport (fun y => ENNReal.ofReal (g y))
@@ -928,7 +928,7 @@ private theorem test_lintegral_convergence
       AEMeasurable (fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
         ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric (T - tau))).restrict
+            ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
           ((Phi.partialDiffeomorph (co.φ k)) '' carrier (I := I) (M := L.M) f i)))
     (hLimDens : ∀ i ∈ indices (I := I) (M := L.M) f,
       AEMeasurable (fun y => ENNReal.ofReal (redDensity L.S T x y tau))
@@ -960,7 +960,7 @@ private theorem test_lintegral_convergence
       w i ((Phi.chartParametrization (co.φ k) i).symm y) *
         ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
         ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-          ((X.term (subseq (co.φ k))).S.base.metric (T - tau))
+          ((X.term (subseq (co.φ k))).S.metric (T - tau))
   let q : L.M → ENNReal := fun i =>
     ∫⁻ y in (extChartAt I i).symm '' image (I := I) (M := L.M) f i,
       w i (extChartAt I i y) * ENNReal.ofReal (redDensity L.S T x y tau)
@@ -1007,7 +1007,7 @@ theorem FlowMetricConvergenceData.tendsto_integral_map_redDensityMeasure
       AEMeasurable (fun y => ENNReal.ofReal
         (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau))
         ((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric (T - tau))).restrict
+            ((X.term (subseq (co.φ k))).S.metric (T - tau))).restrict
           ((Phi.partialDiffeomorph (co.φ k)) ''
             (tsupport ((chartAtlasPOU I L.M) i) ∩ tsupport (f : L.M → ℝ)))))
     (hLimDens : ∀ i ∈ (chartAtlasPOU I L.M).toPartitionOfUnity.fintsupportOn

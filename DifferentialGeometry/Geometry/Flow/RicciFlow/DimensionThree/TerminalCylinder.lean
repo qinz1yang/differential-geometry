@@ -52,32 +52,31 @@ open scoped _root_.Manifold ContDiff
 
 theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetric
     {D : RealTimeInterval}
-    (S : SolutionOn (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder) D)
-    (hS : IsSolutionOn S) {a : ℝ} (ha : a < 0)
+    (S : SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
+    (hS : IsSolutionOn S D) {a : ℝ} (ha : a < 0)
     (hcar : Icc a 0 ⊆ D.carrier) (hreg : Ioo a 0 ⊆ D.regular)
     (hR : ∀ t ∈ Icc a 0, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone)
     (hbound : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a 0, ∀ x,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
-    (hzero : S.family.metric 0 = Geometry.Metric.roundCylinderMetric
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K)
+    (hzero : S.metric 0 = Geometry.Metric.roundCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :
-    ∀ t, ∀ ht : t ∈ Icc a 0, S.family.metric t =
+    ∀ t, ∀ ht : t ∈ Icc a 0, S.metric t =
       Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.2.trans_lt zero_lt_one) := by
   let _ : SimplyConnectedSpace SpatialNeckCylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
-  have hcomplete : RiemannianMetricComplete (S.base.metric 0) := by
-    change RiemannianMetricComplete (S.family.metric 0)
+  have hcomplete : RiemannianMetricComplete (S.metric 0) := by
     rw [hzero, ← doubleSphereCylinderMetric_eq_roundCylinderMetric,
       doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric]
     exact roundThreeCylinderShrinkerMetric_complete
   let x₀ : SpatialNeckCylinder := Classical.choice inferInstance
-  have hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric 0) x₀
-      (metricAlgebraicCurvatureTensorAt (S.family.metric 0) x₀)) = 1 := by
+  have hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.metric 0) x₀
+      (metricAlgebraicCurvatureTensorAt (S.metric 0) x₀)) = 1 := by
     rw [hzero]
     exact DimensionThree.curvatureOperatorImageAt_finrank_roundCylinder x₀
   have hscalar (x : SpatialNeckCylinder) : S.scalar 0 x = 1 := by
-    change metricScalarAt (S.family.metric 0) x = 1
+    change metricScalarAt (S.metric 0) x = 1
     rw [hzero, metricScalarAt_roundCylinder]
     norm_num
   have haffine := metric_inner_eq_affine_ricci_of_terminal_rank_one_and_scalar_constant_of_simplyConnected
@@ -93,17 +92,17 @@ theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetr
 
 theorem metric_eq_shrinkingCylinderMetric_of_terminal_roundCylinderMetric
     {D : RealTimeInterval}
-    (S : SolutionOn (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder) D)
-    (hS : IsSolutionOn S) {a : ℝ} (ha : a < 0)
+    (S : SolutionFamily (I := SpatialNeckCylinderModel) (M := SpatialNeckCylinder))
+    (hS : IsSolutionOn S D) {a : ℝ} (ha : a < 0)
     (hcar : Icc a 0 ⊆ D.carrier) (hreg : Ioo a 0 ⊆ D.regular)
     (hR : ∀ t ∈ Icc a 0, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone)
     (hbound : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a 0, ∀ x,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
-    (hzero : S.family.metric 0 = Geometry.Metric.roundCylinderMetric
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K)
+    (hzero : S.metric 0 = Geometry.Metric.roundCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :
-    ∀ t ∈ Icc a 0, S.family.metric t =
+    ∀ t ∈ Icc a 0, S.metric t =
       DifferentialGeometry.RicciFlow.shrinkingCylinderMetric
         (E := EuclideanSpace ℝ (Fin 3)) t := by
   intro t ht

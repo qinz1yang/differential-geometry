@@ -68,14 +68,14 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def TerminalLimitMetric.extendedMetric (L : G.TerminalLimitMetric) (t : ℝ) :
     SmoothRiemannianMetric ThreeModel G.terminalRegularOpen :=
-  if t < s then (G.flow.base.metric t).restrictOpen G.terminalRegularOpen else L.metric
+  if t < s then (G.flow.metric t).restrictOpen G.terminalRegularOpen else L.metric
 
 @[simp] theorem TerminalLimitMetric.extendedMetric_terminal (L : G.TerminalLimitMetric) :
     L.extendedMetric s = L.metric := by simp [extendedMetric]
 
 theorem TerminalLimitMetric.extendedMetric_before (L : G.TerminalLimitMetric)
     {t : ℝ} (ht : t < s) :
-    L.extendedMetric t = (G.flow.base.metric t).restrictOpen G.terminalRegularOpen :=
+    L.extendedMetric t = (G.flow.metric t).restrictOpen G.terminalRegularOpen :=
   ite_eq_left ht
 
 private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
@@ -242,7 +242,7 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
   let δ := ε / (2 * (C + 1) * ((r : ℝ) + 1))
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hpoint (q : Fin (r + 1)) : ∀ᶠ t in 𝓝[<] s, ∀ y ∈ K,
-      metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      metricDerivNorm q ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
         L.metric L.metric y < δ := by
     obtain ⟨d, hd, hb⟩ := L.converges K hK q δ hδ
     have ht : ∀ᶠ t in 𝓝[<] s, t ∈ Ioo d s := Ioo_mem_nhdsLT hd.2
@@ -255,7 +255,7 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
   have hzK : z ∈ K := interior_subset hy.2
   have hzy : extChartAt ThreeModel p z = y := (extChartAt ThreeModel p).right_inv hy.1
   have hsum : (∑ q ∈ Finset.range (r + 1), metricDerivNorm q
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric z) ≤
+      ((G.flow.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric z) ≤
       ((r : ℝ) + 1) * δ := by
     calc
       _ ≤ ∑ _q ∈ Finset.range (r + 1), δ := Finset.sum_le_sum fun q hq =>
@@ -264,7 +264,7 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
         Nat.cast_add, Nat.cast_one]
   have hsmall : C * (((r : ℝ) + 1) * δ) < ε := terminal_chartJet_error_lt hC hε r
   rw [L.extendedMetric_before hts, dist_comm, dist_eq_norm]
-  have h := (hbound ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+  have h := (hbound ((G.flow.metric t).restrictOpen G.terminalRegularOpen)
     L.metric z hzK i j).trans (mul_le_mul_of_nonneg_left hsum hC)
   simpa only [hzy] using h.trans_lt hsmall
 
@@ -302,11 +302,11 @@ theorem TerminalLimitMetric.chartGram_jets_continuousOn_closed
     exact hfull.mono (fun q hq => ⟨hq.1.2, mem_univ _⟩)
   · have htreg : t ∈ Ico a s := ⟨hab.trans ht.1, lt_of_le_of_ne ht.2 hts⟩
     have hsmooth := chartGramOnE_joint_contDiffOn
-      (fun t => (G.flow.base.metric t).restrictOpen G.terminalRegularOpen) (Ico a s)
+      (fun t => (G.flow.metric t).restrictOpen G.terminalRegularOpen) (Ico a s)
       (G.smoothUpTo.restrictOpen_jointContMDiffOn G.terminalRegularOpen) p i j
     have hjet := DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn
       (G := fun t y => chartGramOnE (I := ThreeModel)
-        ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) p i j y)
+        ((G.flow.metric t).restrictOpen G.terminalRegularOpen) p i j y)
       (isOpen_extChartAt_target p) hsmooth r
     have hlocal := hjet.continuousOn (t, y) ⟨htreg, hy⟩
     have hregion : (Ico a s ×ˢ (extChartAt ThreeModel p).target) ∈
@@ -326,13 +326,13 @@ theorem TerminalLimitMetric.extendedMetric_hasDerivAt
     HasDerivAt (fun u => (L.extendedMetric u).inner x v w)
       (-2 * ricciTensor (L.extendedMetric t) x v w) t := by
   have hd := metricDerivAt G.flow G.equation ⟨t, ht⟩ x.1 v w
-  have hric := metricRicciAt_apply_eq_ricciTensor (G.flow.base.metric t) x.1 v w
-  dsimp only [SolutionOn.ricciAt, SolutionFamily.ricciAt] at hd
+  have hric := metricRicciAt_apply_eq_ricciTensor (G.flow.metric t) x.1 v w
+  dsimp only [SolutionFamily.ricciAt] at hd
   erw [hric] at hd
   have hderiv : HasDerivAt
-      (fun u => ((G.flow.base.metric u).restrictOpen G.terminalRegularOpen).inner x v w)
-      (-2 * ricciTensor ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x v w) t := by
-    simpa only [SolutionOn.family_metric, SmoothRiemannianMetric.restrictOpen_inner,
+      (fun u => ((G.flow.metric u).restrictOpen G.terminalRegularOpen).inner x v w)
+      (-2 * ricciTensor ((G.flow.metric t).restrictOpen G.terminalRegularOpen) x v w) t := by
+    simpa only [SolutionFamily.family_metric, SmoothRiemannianMetric.restrictOpen_inner,
       DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen,
       DifferentialGeometry.mfderiv_subtype_val_apply] using hd
   rw [L.extendedMetric_before ht.2]

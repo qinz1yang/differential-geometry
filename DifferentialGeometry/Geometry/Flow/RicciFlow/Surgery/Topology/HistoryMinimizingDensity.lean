@@ -20,25 +20,25 @@ variable (H : ObservedHistory.{u}) {X : Type u}
   [TopologicalSpace X] [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
 
 private theorem exists_contMDiff_minimizer_of_minimizing_vector [PseudoMetrizableSpace X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S) (T : ℝ) (x : X) (Z : TangentSpace ThreeModel x)
-    {v : ℝ} (hv : 0 < v) (hmin : (Z, v ^ 2) ∈ lMinDomain S T x)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) (x : X) (Z : TangentSpace ThreeModel x)
+    {v : ℝ} (hv : 0 < v) (hmin : (Z, v ^ 2) ∈ lMinDomain S D T x)
     (hbdd : BddBelow {r : ℝ | ∃ γ : ℝ → X,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧ γ 0 = x ∧
-        γ v = lExp S T x Z (v ^ 2) ∧ lRegularizedAction S T γ 0 v = r}) :
+        γ v = lExp S D T x Z (v ^ 2) ∧ lRegularizedAction S T γ 0 v = r}) :
     ∃ η : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η ∧ η 0 = x ∧
-      η v = lExp S T x Z (v ^ 2) ∧
-      lRegularizedAction S T η 0 v = lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v ∧
-      lRegularizedAction S T η 0 v = lCost S T x (lExp S T x Z (v ^ 2)) (v ^ 2) ∧
+      η v = lExp S D T x Z (v ^ 2) ∧
+      lRegularizedAction S T η 0 v = lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v ∧
+      lRegularizedAction S T η 0 v = lCost S T x (lExp S D T x Z (v ^ 2)) (v ^ 2) ∧
       ∀ γ : ℝ → X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ → γ 0 = η 0 → γ v = η v →
         lRegularizedAction S T η 0 v ≤ lRegularizedAction S T γ 0 v := by
   let _ : PseudoMetricSpace X := pseudoMetrizableSpacePseudoMetric X
   have hdom := ((mem_lMinDomain S T x Z (v ^ 2)).mp hmin).1
-  have hvdom : v ∈ lRegularizedDomain S T x Z := by
+  have hvdom : v ∈ lRegularizedDomain S D T x Z := by
     have hh := ((mem_lExpPosDom S T x Z (v ^ 2)).mp hdom).2.2
     simpa only [Real.sqrt_sq hv.le] using hh
   obtain ⟨ρ, hρ, hρid, _, hρrange⟩ := exists_lRegularizedDomain_smoothClamp S T x Z hv hvdom
-  let η : ℝ → X := fun t => lRegularizedCurve S T x Z (ρ t)
+  let η : ℝ → X := fun t => lRegularizedCurve S D T x Z (ρ t)
   have hρsmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ρ := contMDiff_iff_contDiff.mpr hρ
   let z : ThreeSpace := Z
   have hpair : ContMDiff 𝓘(ℝ, ℝ) ((𝓘(ℝ, ThreeSpace)).prod 𝓘(ℝ, ℝ)) ∞
@@ -46,35 +46,35 @@ private theorem exists_contMDiff_minimizer_of_minimizing_vector [PseudoMetrizabl
   have hηsmooth : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ η := by
     rw [← contMDiffOn_univ]
     change ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞
-      ((fun q : ThreeSpace × ℝ => lRegularizedCurve S T x q.1 q.2) ∘
+      ((fun q : ThreeSpace × ℝ => lRegularizedCurve S D T x q.1 q.2) ∘
         (fun t : ℝ => (z, ρ t))) univ
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun t _ => by
-        change ρ t ∈ lRegularizedDomain S T x Z
+        change ρ t ∈ lRegularizedDomain S D T x Z
         exact hρrange t)
   have hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η := hηsmooth.of_le (by norm_num)
-  have heq : EqOn η (lRegularizedCurve S T x Z) (Icc 0 v) := by
+  have heq : EqOn η (lRegularizedCurve S D T x Z) (Icc 0 v) := by
     intro t ht
-    change lRegularizedCurve S T x Z (ρ t) = lRegularizedCurve S T x Z t
+    change lRegularizedCurve S D T x Z (ρ t) = lRegularizedCurve S D T x Z t
     rw [hρid ht]
     rfl
   have h0 : η 0 = x := (heq ⟨le_rfl, hv.le⟩).trans (lRegularizedCurve_zero S T x Z)
-  have hvend : η v = lExp S T x Z (v ^ 2) := by
+  have hvend : η v = lExp S D T x Z (v ^ 2) := by
     rw [heq ⟨hv.le, le_rfl⟩]
-    change lRegularizedCurve S T x Z v = lRegularizedCurve S T x Z (Real.sqrt (v ^ 2))
+    change lRegularizedCurve S D T x Z v = lRegularizedCurve S D T x Z (Real.sqrt (v ^ 2))
     rw [Real.sqrt_sq hv.le]
   have haction : lRegularizedAction S T η 0 v =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v := by
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v := by
     apply lRegularizedAction_congr S T η _ 0 v
     rw [uIoo_of_le hv.le]
     exact heq.mono Ioo_subset_Icc_self
   have hcost : lRegularizedAction S T η 0 v =
-      lCost S T x (lExp S T x Z (v ^ 2)) (v ^ 2) := by
+      lCost S T x (lExp S D T x Z (v ^ 2)) (v ^ 2) := by
     rw [haction]
     have hh := ((mem_lMinDomain S T x Z (v ^ 2)).mp hmin).2
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 (v ^ 2) = _ at hh
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 (v ^ 2) = _ at hh
     rw [lLength_squareRootReparametrization_eq_lRegularizedAction S T
-      (lRegularizedCurve S T x Z) (v ^ 2) (sq_nonneg v)] at hh
+      (lRegularizedCurve S D T x Z) (v ^ 2) (sq_nonneg v)] at hh
     simpa only [Real.sqrt_sq hv.le] using hh
   refine ⟨η, hη, h0, hvend, haction, hcost, ?_⟩
   intro γ hγ hγ0 hγv
@@ -90,27 +90,27 @@ theorem regularizedDensity_eq_redDensity_at_lExp_of_compact_barrier
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric ThreeModel X) {T v μ B r : ℝ}
     (hv : 0 < v) (hμ : 0 ≤ μ) (hr : 0 < r)
     (hupper : T ∈ H.stageDomain last) (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ y : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) y)
     (x : X) (Z : TangentSpace ThreeModel x)
-    (hmin : (Z, v ^ 2) ∈ lMinDomain S T x)
+    (hmin : (Z, v ^ 2) ∈ lMinDomain S D T x)
     (hpole : x ∈ interior K)
     (hfront : ∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf g x z)
-    (haction : lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v ≤
+    (haction : lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v ≤
       μ * r ^ 2 / (2 * v) - (2 * B / 3) * v ^ 3) :
     H.regularizedDensity first last hle T B v (f ⟨last, hle, le_rfl⟩ x)
-        (f ⟨first, le_rfl, hle⟩ (lExp S T x Z (v ^ 2))) =
-      ENNReal.ofReal (redDensity S T x (lExp S T x Z (v ^ 2)) (v ^ 2)) := by
+        (f ⟨first, le_rfl, hle⟩ (lExp S D T x Z (v ^ 2))) =
+      ENNReal.ofReal (redDensity S T x (lExp S D T x Z (v ^ 2)) (v ^ 2)) := by
   let i : H.StageInterval first last := ⟨first, le_rfl, hle⟩
   have hopen : _root_.Topology.IsOpenEmbedding (f i) :=
     .of_continuous_injective_isOpenMap (hf i).contMDiff.continuous (hinj i) (hf i).isOpenMap
@@ -124,7 +124,7 @@ theorem regularizedDensity_eq_redDensity_at_lExp_of_compact_barrier
     simpa only [Real.sqrt_sq hv.le] using ht
   have hbdd : BddBelow {r : ℝ | ∃ γ : ℝ → X,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧ γ 0 = x ∧
-        γ v = lExp S T x Z (v ^ 2) ∧ lRegularizedAction S T γ 0 v = r} := by
+        γ v = lExp S D T x Z (v ^ 2) ∧ lRegularizedAction S T γ 0 v = r} := by
     refine ⟨-(2 * B / 3) * v ^ 3, ?_⟩
     rintro _ ⟨γ, hγ, hγ0, hγv, rfl⟩
     have hmem := H.action_mem_regularizedC1ActionValues_of_common_curve first last hle f hf hcross
@@ -165,30 +165,30 @@ theorem lintegral_regularizedDensity_image_lExp_le_one_of_compact_barrier
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric ThreeModel X) {T v σ μ B r : ℝ}
     (hv : 0 < v) (hvσ : v ^ 2 < σ) (hμ : 0 ≤ μ) (hr : 0 < r)
     (hupper : T ∈ H.stageDomain last) (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
-    (hendmetric : S.base.metric (T - v ^ 2) =
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+    (hendmetric : S.metric (T - v ^ 2) =
       localPullMetric (H.stageMetric first (T - v ^ 2)) (f ⟨first, le_rfl, hle⟩) (hf ⟨first, le_rfl, hle⟩))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ y : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) y)
     (x : X) {U A : Set ThreeSpace} (hU : IsOpen U) (hA : MeasurableSet A) (hAU : A ⊆ U)
-    (hmin : ∀ Z ∈ U, (Z, σ) ∈ lMinDomain S T x)
+    (hmin : ∀ Z ∈ U, (Z, σ) ∈ lMinDomain S D T x)
     (hbdd : ∀ Z ∈ U, BddBelow {r : ℝ | ∃ γ : ℝ → X,
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧ γ 0 = x ∧
-        γ (Real.sqrt σ) = lExp S T x Z σ ∧ lRegularizedAction S T γ 0 (Real.sqrt σ) = r})
+        γ (Real.sqrt σ) = lExp S D T x Z σ ∧ lRegularizedAction S T γ 0 (Real.sqrt σ) = r})
     (hpole : x ∈ interior K)
     (hfront : ∀ z ∈ frontier K, ENNReal.ofReal r ≤ riemannianEDistOf g x z)
-    (haction : ∀ Z ∈ A, lRegularizedAction S T (lRegularizedCurve S T x Z) 0 v ≤
+    (haction : ∀ Z ∈ A, lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 v ≤
       μ * r ^ 2 / (2 * v) - (2 * B / 3) * v ^ 3) :
-    (∫⁻ q in (fun Z : ThreeSpace => f ⟨first, le_rfl, hle⟩ (lExp S T x Z (v ^ 2))) '' A,
+    (∫⁻ q in (fun Z : ThreeSpace => f ⟨first, le_rfl, hle⟩ (lExp S D T x Z (v ^ 2))) '' A,
       H.regularizedDensity first last hle T B v (f ⟨last, hle, le_rfl⟩ x) q
       ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier (H.stageMetric first (T - v ^ 2))) ≤ 1 := by
   let i : H.StageInterval first last := ⟨first, le_rfl, hle⟩
@@ -203,7 +203,7 @@ theorem lintegral_regularizedDensity_image_lExp_le_one_of_compact_barrier
   let _ : PseudoMetricSpace X := pseudoMetrizableSpacePseudoMetric X
   have hAborel : @MeasurableSet ThreeSpace (borel ThreeSpace) A := by
     rwa [← BorelSpace.measurable_eq (α := ThreeSpace)]
-  let V : Set X := (fun Z : ThreeSpace => lExp S T x Z (v ^ 2)) '' A
+  let V : Set X := (fun Z : ThreeSpace => lExp S D T x Z (v ^ 2)) '' A
   have hVmeas : MeasurableSet V := by
     obtain ⟨Φ, hsource, _, hEq⟩ := exists_lExpPartial_on_open_minimizing_family_of_bdd
       S hS T x (sq_pos_of_pos hv) hvσ hU hmin hbdd
@@ -218,10 +218,10 @@ theorem lintegral_regularizedDensity_image_lExp_le_one_of_compact_barrier
     exact DifferentialGeometry.Integral.Measure.measurableSet_image_param_global Ψ hAborel
       (by change A ⊆ Φ.source; rwa [hsource])
   have hV : (f i) '' V =
-      (fun Z : ThreeSpace => f ⟨first, le_rfl, hle⟩ (lExp S T x Z (v ^ 2))) '' A := by
+      (fun Z : ThreeSpace => f ⟨first, le_rfl, hle⟩ (lExp S D T x Z (v ^ 2))) '' A := by
     exact image_image _ _ _
   have htransport := Geometry.Measure.setLIntegral_image_of_injective_local_isometry
-    (S.base.metric (T - v ^ 2)) (H.stageMetric first (T - v ^ 2)) (f i) (hf i) (hinj i)
+    (S.metric (T - v ^ 2)) (H.stageMetric first (T - v ^ 2)) (f i) (hf i) (hinj i)
     (fun y v w => by rw [hendmetric, localPullMetric_inner]) V
     (H.regularizedDensity first last hle T B v (f ⟨last, hle, le_rfl⟩ x))
   rw [hV] at htransport
@@ -237,7 +237,7 @@ theorem lintegral_regularizedDensity_image_lExp_le_one_of_compact_barrier
       hcross S hS g hv hμ hr hupper hlower hmetric hcompare hscalar x Z hm hpole hfront (haction Z hZ)
   calc
     _ = ∫⁻ y in V, ENNReal.ofReal (redDensity S T x y (v ^ 2))
-        ∂riemannianVolumeMeasure ThreeModel X (S.base.metric (T - v ^ 2)) := by
+        ∂riemannianVolumeMeasure ThreeModel X (S.metric (T - v ^ 2)) := by
       apply lintegral_congr_ae
       filter_upwards [MeasureTheory.ae_restrict_mem hVmeas] with y hy
       exact heq y hy
@@ -271,14 +271,14 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
     {T v : ℝ} (hv : 0 < v)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hreg : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.regular)
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) z)
@@ -294,10 +294,10 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
       (∀ z ∈ U, H.regularizedCost first last hle T B 0 v
         (f ⟨last, hle, le_rfl⟩ x) (f ⟨first, le_rfl, hle⟩ z) =
           (lCost S T x z (v ^ 2) : WithTop ℝ)) ∧
-      ∀ᵐ z ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel X (S.base.metric (T - v ^ 2))).restrict U,
-        (∃! Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S T x ∧ lExp S T x Z (v ^ 2) = z) ∧
-        ∀ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S T x → lExp S T x Z (v ^ 2) = z →
-          ¬ IsLConjugate S T x Z (v ^ 2) := by
+      ∀ᵐ z ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure ThreeModel X (S.metric (T - v ^ 2))).restrict U,
+        (∃! Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S D T x ∧ lExp S D T x Z (v ^ 2) = z) ∧
+        ∀ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S D T x → lExp S D T x Z (v ^ 2) = z →
+          ¬ IsLConjugate S D T x Z (v ^ 2) := by
   let jfirst : H.StageInterval first last := ⟨first, le_rfl, hle⟩
   have hemb : _root_.Topology.IsOpenEmbedding (f jfirst) :=
     .of_continuous_injective_isOpenMap (hf jfirst).contMDiff.continuous (hinj jfirst) (hf jfirst).isOpenMap
@@ -350,7 +350,7 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
   have hident : ∀ z ∈ U, H.regularizedCost first last hle T B 0 v
       (f ⟨last, hle, le_rfl⟩ x) (f ⟨first, le_rfl, hle⟩ z) =
         (lCost S T x z (v ^ 2) : WithTop ℝ) ∧
-      ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S T x ∧ lExp S T x Z (v ^ 2) = z := by
+      ∃ Z : TangentSpace ThreeModel x, (Z, v ^ 2) ∈ lMinDomain S D T x ∧ lExp S D T x Z (v ^ 2) = z := by
     intro z hz
     obtain ⟨η, hη, hη0, hηv, _, hmin⟩ := exists_lRegularizedMinC1_of_compact_action_sublevel
       S hS T hv hreg x z (α z) (hα z hz) ((hα0 z hz).trans hstart) (hαv z hz) K hK
@@ -381,8 +381,8 @@ theorem exists_open_regularizedCost_eq_lCost_and_ae_unique_minimizer_of_action_l
   refine ⟨U, hU, hy, hLip, (fun z hz => (hident z hz).1), ?_⟩
   have hmulti := DifferentialGeometry.RicciFlow.lMinimizingVector_nonunique_image_null_on_of_locallyLipschitz
     S hS T x (v ^ 2) hU hLip (fun Z _ _ => Filter.Eventually.of_forall (fun z => by
-      simpa only [Real.sqrt_sq hv.le] using hbdd z)) (S.base.metric (T - v ^ 2))
-  have hconj := lConjugateImage_null S hS T x (v ^ 2) (S.base.metric (T - v ^ 2))
+      simpa only [Real.sqrt_sq hv.le] using hbdd z)) (S.metric (T - v ^ 2))
+  have hconj := lConjugateImage_null S hS T x (v ^ 2) (S.metric (T - v ^ 2))
   have hamulti := ae_restrict_of_ae (s := U) (measure_eq_zero_iff_ae_notMem.mp hmulti)
   have haconj := ae_restrict_of_ae (s := U) (measure_eq_zero_iff_ae_notMem.mp hconj)
   filter_upwards [ae_restrict_mem hU.measurableSet, hamulti, haconj] with z hz hzm hzc
@@ -424,16 +424,16 @@ theorem exists_open_regularizedDensity_mass_le_one_of_action_lt_compact_barrier
     {T v : ℝ} (hv : 0 < v)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hreg : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.regular)
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
-    (hendmetric : S.base.metric (T - v ^ 2) =
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+    (hendmetric : S.metric (T - v ^ 2) =
       localPullMetric (H.stageMetric first (T - v ^ 2)) (f ⟨first, le_rfl, hle⟩) (hf ⟨first, le_rfl, hle⟩))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) z)
@@ -483,7 +483,7 @@ theorem exists_open_regularizedDensity_mass_le_one_of_action_lt_compact_barrier
     have hh := H.regularizedC1ActionValues_ge_of_scalar_lower first last hle T 0 v B hscalar _ _ hm
     simpa only [zero_pow (by decide : (3 : ℕ) ≠ 0), sub_zero] using hh
   have hmass : (∫⁻ z in W, ENNReal.ofReal (redDensity S T x z (v ^ 2))
-      ∂riemannianVolumeMeasure ThreeModel X (S.base.metric (T - v ^ 2))) ≤ 1 := by
+      ∂riemannianVolumeMeasure ThreeModel X (S.metric (T - v ^ 2))) ≤ 1 := by
     apply lintegral_redDensity_le_one_of_compact_action_sublevel S hS T x (τ := v ^ 2) (A := A)
       (sq_pos_of_pos hv) ?_ K hK W hW ?_ ?_ ?_
     · intro t ht
@@ -508,7 +508,7 @@ theorem exists_open_regularizedDensity_mass_le_one_of_action_lt_compact_barrier
       riemannianVolumeMeasure_isOpenPosMeasure _
     exact ((hf jfirst).isOpenMap W hW).measure_pos _ ⟨f jfirst y, y, hyW, rfl⟩
   · rw [DifferentialGeometry.Geometry.Measure.setLIntegral_image_of_injective_local_isometry
-      (S.base.metric (T - v ^ 2)) (H.stageMetric first (T - v ^ 2)) (f jfirst) (hf jfirst) (hinj jfirst)
+      (S.metric (T - v ^ 2)) (H.stageMetric first (T - v ^ 2)) (f jfirst) (hf jfirst) (hinj jfirst)
       (fun z V W => by rw [hendmetric, localPullMetric_inner]) W]
     have heq : ∀ z ∈ W, H.regularizedDensity first last hle T B v (f ⟨last, hle, le_rfl⟩ x) (f jfirst z) =
         ENNReal.ofReal (redDensity S T x z (v ^ 2)) := by

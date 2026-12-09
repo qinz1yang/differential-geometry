@@ -30,11 +30,11 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 private theorem lRegAction_lower_of_rm_on_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T b : ℝ) (hb : 0 ≤ b)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ B)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ B)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     (-2 * b ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B)) * b ≤
@@ -50,9 +50,9 @@ private theorem lRegAction_lower_of_rm_on_carrier
     have hs2 : s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb).mpr hs.2
     have ht : T - s ^ 2 ∈ Icc (T - b ^ 2) T :=
       ⟨by linarith [hs2], sub_le_self T (sq_nonneg s)⟩
-    have hscalar := scalar_abs_le_rm (I := I) (S.base.metric (T - s ^ 2)) (alpha s)
+    have hscalar := scalar_abs_le_rm (I := I) (S.metric (T - s ^ 2)) (alpha s)
     have hscalar' : |S.scalar (T - s ^ 2) (alpha s)| ≤ F := by
-      simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04,
+      simpa only [SolutionFamily.scalar, SolutionFamily.rm04,
         metricRm04_apply, F,
         show Module.finrank ℝ (TangentSpace I (alpha s)) = Module.finrank ℝ E by rfl]
         using hscalar.trans
@@ -63,14 +63,14 @@ private theorem lRegAction_lower_of_rm_on_carrier
     have hpot := mul_le_mul_of_nonneg_left hscalarLower
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg s))
     have hsq := mul_le_mul_of_nonneg_right hs2 hF
-    have hkin : 0 ≤ (S.base.metric (T - s ^ 2)).inner (alpha s)
+    have hkin : 0 ≤ (S.metric (T - s ^ 2)).inner (alpha s)
         (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) := by
       by_cases hv : lVelocity (I := I) alpha s = 0
       · rw [hv]
         simp
-      · exact ((S.base.metric (T - s ^ 2)).pos (alpha s) _ hv).le
+      · exact ((S.metric (T - s ^ 2)).pos (alpha s) _ hv).le
     change -2 * b ^ 2 * F ≤
-      (1 / 2 : ℝ) * (S.base.metric (T - s ^ 2)).inner (alpha s)
+      (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (alpha s)
           (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
         2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)
     nlinarith only [hkin, hpot, hsq]
@@ -80,11 +80,11 @@ private theorem lRegAction_lower_of_rm_on_carrier
   simpa only [F, mul_comm b] using hmono
 
 theorem lCost_competitors_bddBelow_of_rm_on_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T b : ℝ) (hb : 0 ≤ b) (x y : M)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B) :
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B) :
     BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha 0 = x ∧ alpha (Real.sqrt (b ^ 2)) = y ∧
@@ -105,7 +105,7 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 theorem lCost_le_join_on_carrier_of_bounded_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T b : ℝ) {c : ℝ} (hc : 0 < c) (hcb : c < b)
     (alpha beta : ℝ → M)
     (halpha : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 alpha (Icc (0 : ℝ) c))
@@ -113,7 +113,7 @@ theorem lCost_le_join_on_carrier_of_bounded_rm
     (hnode : alpha c = beta c)
     (hback : ∀ s ∈ Icc (0 : ℝ) b, T - s ^ 2 ∈ D.carrier)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ B) :
+      normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ B) :
     lCost S T (alpha 0) (beta b) (b ^ 2) ≤
       lRegularizedAction S T alpha 0 c + lRegularizedAction S T beta c b := by
   have hb : 0 < b := hc.trans hcb

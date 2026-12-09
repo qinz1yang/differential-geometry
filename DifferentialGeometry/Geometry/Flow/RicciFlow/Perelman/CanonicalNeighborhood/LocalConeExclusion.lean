@@ -66,22 +66,22 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ico (-tau) 0 ⊆ D.regular)
     (hterminal : ∀ n (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-      ((S n).base.metric 0).inner x v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n x)
+      ((S n).metric 0).inner x v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n x)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) x w))
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
-        curvDerivNorm m ((S n).base.metric t) x ≤ B)
+        curvDerivNorm m ((S n).metric t) x ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
-      curvatureOperatorLowerBoundAt ((S n).base.metric t) x
-        (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) x)
-        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) x)))
+      curvatureOperatorLowerBoundAt ((S n).metric t) x
+        (metricAlgebraicCurvatureTensorAt ((S n).metric t) x)
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) x)))
     (hV : PathConnectedSpace V) :
     let _ : PathConnectedSpace V := hV
     let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
@@ -110,9 +110,8 @@ theorem pointed_local_flow_rescaled_cone_exclusion
   obtain ⟨_, _, g, hzero, hsol, hnonneg, _⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
       S hS (neg_lt_zero.mpr htau) hslab hreg hterminal hcurv hPhi Q hQ hpinching
-  let T : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := {base.metric := g}
-  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (T.base.metric t) 0 univ := by
+  let T : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V) := {metric := g}
+  have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (T.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
       (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
@@ -125,8 +124,7 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     rfl
   have hscalar0 : metricScalarAt (g 0) p ≠ 0 := by rw [hzero]; exact hscalar
   apply solution_not_rescaled_cone_limit (M := V) htau
-    ({base.metric := g} : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
+    ({metric := g} : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V))
     hsol hmetric0 hsec p hscalar0 cone x maps rho hrho hrho0 hbase hR hlower
     hcompact hcenter hcover hdist
 
@@ -143,23 +141,23 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
       (∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) →
       ∀ (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V),
       (∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source) →
-      ∀ (D : RealTimeInterval) (S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) D),
-      (∀ n, IsSolutionOn (S n)) → ∀ tau : ℝ, 0 < tau →
+      ∀ (D : RealTimeInterval) (S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V)),
+      (∀ n, IsSolutionOn (S n) D) → ∀ tau : ℝ, 0 < tau →
       Icc (-tau) 0 ⊆ D.carrier → Ico (-tau) 0 ⊆ D.regular →
       (∀ n (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
-        ((S n).base.metric 0).inner z v w =
+        ((S n).metric 0).inner z v w =
           (scaleMetric (A (f n)) (hA (f n)) gW).inner (F.partialDiffeomorph n z)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z v)
             (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z w)) →
       (∀ K : Set V, IsCompact K → ∀ m : ℕ,
         ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ z ∈ K,
-          curvDerivNorm m ((S n).base.metric t) z ≤ B) →
+          curvDerivNorm m ((S n).metric t) z ≤ B) →
       ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       ∀ Q : ℕ → ℝ, (∀ n, 0 < Q n) → Tendsto Q atTop atTop →
       (∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ z : V,
-        curvatureOperatorLowerBoundAt ((S n).base.metric t) z
-          (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) z)
-          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).base.metric t) z))) →
+        curvatureOperatorLowerBoundAt ((S n).metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S n).metric t) z)
+          (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((S n).metric t) z))) →
       ∀ hV : PathConnectedSpace V,
       let _ : PathConnectedSpace V := hV
       let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
@@ -232,22 +230,22 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     (V : TopologicalSpace.Opens P.M) (hp : P.basepoint ∈ V) [PathConnectedSpace V]
     (hsource : ∀ n, (V : Set P.M) ⊆ (F.partialDiffeomorph n).source)
-    {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    {D : RealTimeInterval} (S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (X.obj (f n)).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {tau : ℝ} (htau : 0 < tau) (hslab : Icc (-tau) 0 ⊆ D.carrier)
     (hreg : Ico (-tau) 0 ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric 0 = (X.obj (f n)).metric)
+    (hterminal : ∀ n, (S n).metric 0 = (X.obj (f n)).metric)
     (hbaseOne : ∀ n, metricScalarAt (X.obj (f n)).metric (X.obj (f n)).basepoint = 1)
     (hcurv : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ x ∈ K,
-        curvDerivNorm m ((S n).base.metric t) (F.partialDiffeomorph n x) ≤ B)
+        curvDerivNorm m ((S n).metric t) (F.partialDiffeomorph n x) ≤ B)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
     (hpinching : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ x : V,
-      curvatureOperatorLowerBoundAt ((S n).base.metric t) (F.partialDiffeomorph n x)
-        (metricAlgebraicCurvatureTensorAt ((S n).base.metric t) (F.partialDiffeomorph n x))
+      curvatureOperatorLowerBoundAt ((S n).metric t) (F.partialDiffeomorph n x)
+        (metricAlgebraicCurvatureTensorAt ((S n).metric t) (F.partialDiffeomorph n x))
         (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi
-          (metricScalarAt ((S n).base.metric t) (F.partialDiffeomorph n x))))
+          (metricScalarAt ((S n).metric t) (F.partialDiffeomorph n x))))
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
     (gW : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (hWmetric : ∀ a b : W, edist a b = riemannianEDistOf gW a b)
@@ -275,33 +273,33 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   choose L hL hmetric using fun n => Perelman.KappaSolutions.exists_local_solution_of_partialDiffeomorph
     (S n) (hS n) (F.partialDiffeomorph n) V (hsource n)
   have hterm (n) (z : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z) :
-      ((L n).base.metric 0).inner z v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n z)
+      ((L n).metric 0).inner z v w = (X.obj (f n)).metric.inner (F.partialDiffeomorph n z)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph n) z w) := by
     rw [hmetric,hterminal]
   have hjets : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc (-tau) 0, ∀ z ∈ K,
-        curvDerivNorm m ((L n).base.metric t) z ≤ B := by
+        curvDerivNorm m ((L n).metric t) z ≤ B := by
     intro K hK m
     obtain ⟨B,hB,hbound⟩ := hcurv K hK m
     refine ⟨B,hB,hbound.mono ?_⟩
     intro n hn t ht z hz
     rw [curvDerivNorm_eq_of_partialDiffeomorph_restriction (F.partialDiffeomorph n) V
-      (hsource n) ((L n).base.metric t) ((S n).base.metric t) (hmetric n t)]
+      (hsource n) ((L n).metric t) ((S n).metric t) (hmetric n t)]
     exact hn t ht z hz
   have hpin : ∀ t ∈ Icc (-tau) 0, ∀ᶠ n in atTop, ∀ z : V,
-      curvatureOperatorLowerBoundAt ((L n).base.metric t) z
-        (metricAlgebraicCurvatureTensorAt ((L n).base.metric t) z)
-        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).base.metric t) z)) := by
+      curvatureOperatorLowerBoundAt ((L n).metric t) z
+        (metricAlgebraicCurvatureTensorAt ((L n).metric t) z)
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt ((L n).metric t) z)) := by
     intro t ht
     filter_upwards [hpinching t ht] with n hn
     intro z
     have hsc := metricScalarAt_eq_of_partialDiffeomorph_restriction
       (F.partialDiffeomorph n) V (hsource n)
-      ((L n).base.metric t) ((S n).base.metric t) (hmetric n t) z
+      ((L n).metric t) ((S n).metric t) (hmetric n t) z
     rw [hsc]
     exact curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
-      (F.partialDiffeomorph n) V (hsource n) ((L n).base.metric t)
-      ((S n).base.metric t) (hmetric n t) z _ (hn z)
+      (F.partialDiffeomorph n) V (hsource n) ((L n).metric t)
+      ((S n).metric t) (hmetric n t) z _ (hn z)
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) V ⟨⟨P.basepoint,hp⟩⟩
   let compare := fun n => (inc.trans (F.partialDiffeomorph n)).trans (Bmap n).symm
   obtain ⟨ψ,hψ,g,hg0,hg,hcone,_,r,hr,hKr,hbase,hcap,hdist⟩ :=
@@ -353,8 +351,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   have hdist0 (a b : V) : Geometry.Metric.metricDistance (g 0) a b = dist a b := by
     rw [Geometry.Metric.metricDistance,← hmetric0,edist_dist,ENNReal.toReal_ofReal dist_nonneg]
   apply solution_not_rescaled_cone_limit htau
-    ({base.metric := g} : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
+    ({metric := g} : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V))
     hg hmetric0 hsec p (by rw [hscalar]; exact one_ne_zero) cone x
     (fun n z => compare n z) rho hrho hrho0 hbase hr hlower (hball ▸ hKr) hcenter
   · filter_upwards [hcap] with n hn

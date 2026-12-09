@@ -26,15 +26,15 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def IsLAdaptedAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (s : Real) : Prop :=
-  covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s =
+  covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha P s =
     (-2 * s) •
-      ricciSharp (I := I) (S.base.metric (T - s ^ 2)) (alpha s) (P s)
+      ricciSharp (I := I) (S.metric (T - s ^ 2)) (alpha s) (P s)
 
 def IsLAdapted
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (P : ∀ s, TangentSpace I (alpha s))
     (J : Set Real) : Prop :=
   ∀ s ∈ J, IsLAdaptedAt S T alpha P s

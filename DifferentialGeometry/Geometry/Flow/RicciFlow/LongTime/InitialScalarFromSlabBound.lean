@@ -29,7 +29,7 @@ theorem initial_scalar_le_of_slab_scalar_bound (Hp : DifferentialGeometry.RicciF
     (y : ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount)).Carrier)
     (A : BackwardPointTrace (sliceHistory F s).toHistory first
       (Fin.last (sliceHistory F s).eventCount) hle y)
-    (hy : metricScalarAt ((sliceSlab F s).flow.base.metric t₁) y ≤ M)
+    (hy : metricScalarAt ((sliceSlab F s).flow.metric t₁) y ≤ M)
     (htime : 4 * Ctime * M * (t₁ - (sliceHistory F s).time first) ≤ 1) :
     metricScalarAt ((sliceHistory F s).initialMetric first) (A.point first le_rfl hle) ≤ 4 * M := by
   have hpast : (sliceHistory F s).time first ≤
@@ -48,7 +48,7 @@ theorem initial_scalar_le_of_slab_scalar_bound (Hp : DifferentialGeometry.RicciF
   have hinit : ((sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl).flow.scalar
       ((sliceHistory F s).time (Fin.last (sliceHistory F s).eventCount)) y =
       metricScalarAt ((sliceHistory F s).initialMetric (Fin.last (sliceHistory F s).eventCount)) y := by
-    change metricScalarAt ((sliceSlab F s).flow.base.metric _) y = _
+    change metricScalarAt ((sliceSlab F s).flow.metric _) y = _
     rw [sliceSlab_initial]
   rw [hinit] at hslab
   have hder := sliceHistory_eventSlabsDerivative Hp s Ctime M hP2 hq

@@ -90,21 +90,21 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.orientedConvergence
   · exact DifferentialGeometry.RicciFlow.Surgery.Topology.preservesTangentOrientationAt_refl o y _
 
 theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem0 : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (L : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval) (phi : ℕ → ℕ)
     (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel)
       ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
       (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) phi)
-    (hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0))
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A →
       ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
         K ⊆ (F.partialDiffeomorph i).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.base.metric s)
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => L.S.metric s)
           (fun s => ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
-            (phi i)).S.base.metric s)
+            (phi i)).S.metric s)
           (F.partialDiffeomorph i) K (Set.Icc (-A) 0) order eta)) :
     ∀ r : ℝ, 0 < r → ∀ᶠ i in Filter.atTop,
       riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
@@ -114,17 +114,17 @@ theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T
   have hmain : MetricSourceCapture F :=
     metricSourceCapture_of_metricComparisonOn
       (X := (highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).atTime 0)
-      (Lp := L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) F hcomplete (fun s => L.S.base.metric s) rfl
+      (Lp := L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) F hcomplete (fun s => L.S.metric s) rfl
       (fun i s => ((highCurvatureFlowSequence hT S hS x t htmem0 htpos hpos).term
-        (phi i)).S.base.metric s) (fun _ => rfl) hcmp
+        (phi i)).S.metric s) (fun _ => rfl) hcmp
   intro r hr
   filter_upwards [hmain r hr] with i hi
   exact hi
 
 theorem maximalPointSlabLimitSelection_of_maximalPointSlabCompactnessAtPastMaximum {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (h : MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o) :
     ∃ kappa : ℝ, 0 < kappa ∧ MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
   obtain ⟨kappa, hkpos, hmain⟩ := h
@@ -135,8 +135,8 @@ theorem maximalPointSlabLimitSelection_of_maximalPointSlabCompactnessAtPastMaxim
 
 theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelection {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ} (hkappa : 0 < kappa)
     (h : MaximalPointSlabLimitSelection.{u} hT S hS o kappa) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o := by
   refine ⟨kappa, hkappa, fun theta htheta x t htpos htmem0 hpos htlower hscalar hmax => ?_⟩
@@ -148,7 +148,7 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelecti
   have hzero_mem : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr le_rfl
-  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) (L.S.metric 0) :=
     ⟨MetricComplete.complete _ (hanc.complete 0 hzero_mem)⟩
   have hcap := slabSourceBallCapture_of_canonicalMetricComparison hT S hS x t htmem0 htpos hpos
     L phi F hcomplete hcmp
@@ -156,8 +156,8 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelecti
 
 theorem maximalPointSlabCompactnessAtPastMaximum_iff_exists_maximalPointSlabLimitSelection
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) :
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o ↔
       ∃ kappa : ℝ, 0 < kappa ∧ MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
   constructor
@@ -167,8 +167,8 @@ theorem maximalPointSlabCompactnessAtPastMaximum_iff_exists_maximalPointSlabLimi
       hkpos h
 
 theorem maximalPointSlabLimitSelection_of_forall_scalar_eq_zero {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : ℝ}
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : ℝ}
     (hscalar : ∀ (t : ℝ) (x : M), S.scalar t x = 0) :
     MaximalPointSlabLimitSelection.{u} hT S hS o kappa := by
   intro theta htheta x t htpos htmem0 hpos
@@ -176,8 +176,8 @@ theorem maximalPointSlabLimitSelection_of_forall_scalar_eq_zero {T : ℝ} (hT : 
 
 theorem maximalPointSlabCompactnessAtPastMaximum_of_forall_scalar_eq_zero {T : ℝ}
     (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M)
     (hscalar : ∀ (t : ℝ) (x : M), S.scalar t x = 0) :
     MaximalPointSlabCompactnessAtPastMaximum.{u} hT S hS o :=
   maximalPointSlabCompactnessAtPastMaximum_of_maximalPointSlabLimitSelection hT S hS o
@@ -186,28 +186,28 @@ theorem maximalPointSlabCompactnessAtPastMaximum_of_forall_scalar_eq_zero {T : �
 theorem maximalPointSlabLimitSelection_euclidean {T : ℝ} (hT : 0 < T)
     (o : TangentOrientationSection ThreeSpace) {kappa : ℝ} :
     MaximalPointSlabLimitSelection (M := ThreeSpace) hT
-      (SolutionOn.const (euclideanMetric (E := ThreeSpace))
-        (RealTimeInterval.closedOpen 0 T hT))
+      (SolutionFamily.const (euclideanMetric (E := ThreeSpace))
+        )
       (isSolutionOn_const_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace))
         (fun x v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
         (RealTimeInterval.closedOpen 0 T hT)) o kappa := by
   refine maximalPointSlabLimitSelection_of_forall_scalar_eq_zero hT _ _ o ?_
   intro t x
-  simp only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.const_metric]
+  simp only [SolutionFamily.scalar, SolutionFamily.const_metric]
   exact metricScalarAt_eq_zero_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace)) x
     (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
 
 theorem maximalPointSlabCompactnessAtPastMaximum_euclidean {T : ℝ} (hT : 0 < T)
     (o : TangentOrientationSection ThreeSpace) :
     MaximalPointSlabCompactnessAtPastMaximum (M := ThreeSpace) hT
-      (SolutionOn.const (euclideanMetric (E := ThreeSpace))
-        (RealTimeInterval.closedOpen 0 T hT))
+      (SolutionFamily.const (euclideanMetric (E := ThreeSpace))
+        )
       (isSolutionOn_const_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace))
         (fun x v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
         (RealTimeInterval.closedOpen 0 T hT)) o := by
   refine maximalPointSlabCompactnessAtPastMaximum_of_forall_scalar_eq_zero hT _ _ o ?_
   intro t x
-  simp only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.const_metric]
+  simp only [SolutionFamily.scalar, SolutionFamily.const_metric]
   exact metricScalarAt_eq_zero_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace)) x
     (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
 

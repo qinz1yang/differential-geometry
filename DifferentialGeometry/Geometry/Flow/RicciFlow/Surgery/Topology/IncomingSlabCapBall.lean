@@ -203,7 +203,7 @@ variable {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem continuousOn_riemannNorm :
     ContinuousOn (fun q : ℝ × P.Carrier =>
-      Real.sqrt (normSq0S (G.flow.base.metric q.1) q.2 4 (G.flow.base.rm04 q.1 q.2)))
+      Real.sqrt (normSq0S (G.flow.metric q.1) q.2 4 (G.flow.rm04 q.1 q.2)))
       (Ico a s ×ˢ univ) :=
   (P.tensorFamily_normSq_continuousOn G.equation.smoothMetric.metricTensor_cont
     G.equation.rm04Cont).sqrt
@@ -248,12 +248,12 @@ namespace IncomingSlab
 variable {a s : ℝ} (G : P.IncomingSlab a s)
 
 theorem hasDerivWithinAt_inner_at_start (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
-    HasDerivWithinAt (fun t => (G.flow.base.metric t).inner x X Y)
+    HasDerivWithinAt (fun t => (G.flow.metric t).inner x X Y)
       (-2 * G.flow.ricciAt a x (vec2 X Y)) (Ici a) a := by
   refine hasDerivWithinAt_of_continuousOn_Ico
-    (f := fun t : ℝ => (G.flow.base.metric t).inner x X Y)
+    (f := fun t : ℝ => (G.flow.metric t).inner x X Y)
     (F := fun t : ℝ => -2 * G.flow.ricciAt t x (vec2 X Y)) G.lt ?_ ?_ ?_
-  · have h : ContinuousOn (fun t : ℝ => (G.flow.base.metric t).inner x X Y) (Ico a s) :=
+  · have h : ContinuousOn (fun t : ℝ => (G.flow.metric t).inner x X Y) (Ico a s) :=
       G.equation.smoothMetric.coeff_cont x X Y
     exact h
   · exact continuousOn_const.mul (G.continuousOn_ricciAt x X Y)
@@ -261,7 +261,7 @@ theorem hasDerivWithinAt_inner_at_start (x : P.Carrier) (X Y : TangentSpace Thre
     exact G.equation.equation ⟨t, ht⟩ x X Y
 
 theorem not_exists_closedSlab_of_singularEndpoint (h : G.SingularEndpoint) :
-    ¬ ∃ H : P.ClosedSlab a s, H.flow.base = G.flow.base := by
+    ¬ ∃ H : P.ClosedSlab a s, H.flow = G.flow := by
   rintro ⟨H, hbase⟩
   obtain ⟨K, hK, hbound⟩ := H.curvature_bound P
   refine G.terminalRegularRegion_ne_univ_of_singularEndpoint h ?_

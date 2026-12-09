@@ -32,7 +32,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 def lCost
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (tau : Real) : Real :=
   sInf {r : Real | ∃ alpha : Real → M,
     ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -52,13 +52,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 def lRegularizedCostC1
-    (S : SolutionOn (I := I) (M := M) D) (T a b : ℝ) (x y : M) : ℝ :=
+    (S : SolutionFamily (I := I) (M := M)) (T a b : ℝ) (x y : M) : ℝ :=
   sInf {r : ℝ | ∃ alpha : ℝ → M,
     ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
       alpha a = x ∧ alpha b = y ∧ lRegularizedAction S T alpha a b = r}
 
 theorem lRegularizedCostC1_le_bdd
-    (S : SolutionOn (I := I) (M := M) D) (T a b : ℝ) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T a b : ℝ) (x y : M)
     (hbdd : BddBelow {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha a = x ∧ alpha b = y ∧ lRegularizedAction S T alpha a b = r})

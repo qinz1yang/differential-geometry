@@ -62,7 +62,7 @@ def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
             ∃ W : Geometry.Neck.SpatialCanonicalWitness
-                ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
+                ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull j.castSucc
@@ -89,7 +89,7 @@ def StrongSpatialCrossingFullAt (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Met
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε ∧
                 ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
                   H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
@@ -149,16 +149,16 @@ theorem exists_uniform_crossingFull :
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan n / 4 ∧
           ∀ v : TangentSpace ThreeModel x,
-            (G.flow.base.metric t').inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-            (G.flow.base.metric t₀).inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t').inner x v v) ∧
+            (G.flow.metric t').inner x v v ≤
+              Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+            (G.flow.metric t₀).inner x v v ≤
+              Real.exp 1 * (G.flow.metric t').inner x v v) ∧
         ∀ i b, ((records i).static b).neck.scale * η ≤ 1 / ((n : ℝ) + 2)) ∧
       (H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ qcan n < G.flow.scalar t y ∧
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
         W.capTubeHasNeckChart ε ∧ ((∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) →
           H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t) := by
     intro n
@@ -182,7 +182,7 @@ theorem exists_uniform_crossingFull :
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
               ε C C y, W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull j.castSucc
                   (H.toHistory.event j).incoming ε y t)
@@ -221,7 +221,7 @@ theorem exists_uniform_crossingFull :
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+            ∀ W : Geometry.Neck.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
               W.capTubeHasNeckChart ε → (∃ n, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck n) ∧
                 ¬ H.toHistory.HistoryStrongNeckFull (Fin.last H.eventCount) G ε y t)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
@@ -378,7 +378,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
       ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        Gk.flow.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k →
         Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
         H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
@@ -469,7 +469,7 @@ theorem strong_necks_full_uniform_of_window (ε : ℝ) (hε : 0 < ε)
   have hG2 : (Cgrad : ℝ) ≤ max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have key : ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (G : (H.stage k).IncomingSlab (H.time k) s),
-      G.flow.base.metric (H.time k) = H.initialMetric k →
+      G.flow.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
       H.StronglyCanonicalWhereFull k G ε ε Cx Cx qh
@@ -577,7 +577,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
       ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
         H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        Gk.flow.metric (H.time k) = H.initialMetric k →
         H.EventSlabsDerivative Ctime qcan k →
         Gk.DerivativeBoundBefore Ctime qcan s → Gk.GradientBoundBefore Cgrad qcan s →
         H.StronglyCanonicalWhereFull k Gk ε ε Cu (max Cu (Cgrad : ℝ)) qcan
@@ -668,7 +668,7 @@ theorem exists_uniform_stronglyCanonicalFull_of_young_window (ε : ℝ) (hε : 0
   have hG2 : (Cgrad : ℝ) ≤ max C2 (max (max (max Cs₀ Cx) Cu) (Cgrad : ℝ)) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have key : ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (G : (H.stage k).IncomingSlab (H.time k) s),
-      G.flow.base.metric (H.time k) = H.initialMetric k →
+      G.flow.metric (H.time k) = H.initialMetric k →
       G.CanonicalBefore ε C1 C2 qh τmin s → G.DerivativeBoundBefore Ctime qh s →
       G.GradientBoundBefore Cgrad qh s →
       H.StronglyCanonicalWhereFull k G ε ε Cx Cx qh

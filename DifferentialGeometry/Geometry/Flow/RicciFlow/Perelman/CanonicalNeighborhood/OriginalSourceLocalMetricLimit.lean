@@ -38,16 +38,15 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
                     ∃ psi : ℕ → ℕ, StrictMono psi ∧ StrictMono (H.subseq ∘ j ∘ psi) ∧
                     let hq := fun n => zero_lt_one.trans_le (hQ n)
                     let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
-                    ∃ S : ∀ n, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M)
-                      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)),
-                    (∀ n, IsSolutionOn (S n)) ∧
-                    (∀ n t, (S n).base.metric t =
+                    ∃ S : ∀ n, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := (Y.obj n).M),
+                    (∀ n, IsSolutionOn (S n) (RealTimeInterval.closed (-(c / 6)) 0 (by linarith))) ∧
+                    (∀ n t, (S n).metric t =
                       scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hq n)
-                        ((X.term (H.subseq (j (psi n)))).S.base.metric
+                        ((X.term (H.subseq (j (psi n)))).S.metric
                           (t / metricScalarAt H.metric (ray.point (d (N + n)))))) ∧
-                    (∀ n, (S n).base.metric 0 = (Y.obj n).metric) ∧
+                    (∀ n, (S n).metric 0 = (Y.obj n).metric) ∧
                     (∀ n, ∀ t ∈ Icc (-(c / 6)) 0,
-                      RiemannianMetricComplete ((S n).base.metric t)) ∧
+                      RiemannianMetricComplete ((S n).metric t)) ∧
                     (∀ n, |(S n).scalar 0 (Y.obj n).basepoint - 1| < 1 / ((n : ℝ) + 2)) ∧
                     (∀ n, ∀ y : (Y.obj n).M, ∀ t ∈ Icc (-(c / 6)) 0,
                       y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
@@ -57,7 +56,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
                     (∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
                       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                         (c / (2 * Real.sqrt 3)),
-                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m) ∧
+                      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).metric t) y ≤ B m) ∧
                     (∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
                       (c / (2 * Real.sqrt 3)), HasInjRadiusAt (Y.obj n) y eta) ∧
                     ∃ phi : ℕ → ℕ, StrictMono phi ∧
@@ -111,7 +110,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
   let Y := H.rescaledSourceSeq ray d N (j ∘ psi) hq
   have hall := fun n => hthreshold n (j (psi n)) (hselect n)
   choose S hS hmetric hcomplete hcenter hcurv hderiv hterminal using hall
-  have hmetric0 (n : ℕ) : (S n).base.metric 0 = (Y.obj n).metric := by
+  have hmetric0 (n : ℕ) : (S n).metric 0 = (Y.obj n).metric := by
     rw [hmetric n 0]
     simp only [zero_div]
     rfl
@@ -125,7 +124,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_metric_limit
   have hderiv' : ∀ n m, ∀ t ∈ Icc (-(c / 24)) 0,
       ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint
         (c / (2 * Real.sqrt 3)),
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).base.metric t) y ≤ B m := by
+      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((S n).metric t) y ≤ B m := by
     intro n m t ht y hy
     exact hderiv n m t ht y ((hmetric0 n).symm ▸ hy)
   have hinj : ∀ n, ∀ y ∈ riemannianClosedBallOf (Y.obj n).metric (Y.obj n).basepoint

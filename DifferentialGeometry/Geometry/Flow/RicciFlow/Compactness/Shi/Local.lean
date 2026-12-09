@@ -84,18 +84,18 @@ private theorem deriv_Ici_start
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem metric_pde_start
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {alpha psi : Real} (halphaPsi : alpha < psi)
     (hslab : Set.Icc alpha psi ⊆ D.carrier)
     (hreg : Set.Ioc alpha psi ⊆ D.regular) :
     ∀ t ∈ Set.Icc alpha psi, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
-        (fun s : Real ↦ (S.base.metric s).inner x v w)
-        ((-2 : Real) * ricciTensor (I := I) (S.base.metric t) x v w)
+        (fun s : Real ↦ (S.metric s).inner x v w)
+        ((-2 : Real) * ricciTensor (I := I) (S.metric t) x v w)
         (Set.Icc alpha psi) t := by
   have hmetricCont : ∀ x : M, ∀ v w : TangentSpace I x,
-      ContinuousOn (fun s : Real ↦ (S.base.metric s).inner x v w)
+      ContinuousOn (fun s : Real ↦ (S.metric s).inner x v w)
         (Set.Icc alpha psi) := by
     intro x v w
     refine (tensor_eval_cont (I := I) hS.smoothMetric.metricTensor_cont x v w).mono ?_
@@ -103,19 +103,19 @@ private theorem metric_pde_start
   have hricCont : ∀ x : M, ∀ v w : TangentSpace I x,
       ContinuousOn
         (fun s : Real ↦
-          (-2 : Real) * ricciTensor (I := I) (S.base.metric s) x v w)
+          (-2 : Real) * ricciTensor (I := I) (S.metric s) x v w)
         (Set.Icc alpha psi) := by
     intro x v w
     have hcont := (tensor_eval_cont (I := I) hS.ricciCont x v w).mono hslab
     refine (hcont.congr fun s _ ↦ ?_).const_mul (-2)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply,
+    simp only [SolutionFamily.ricci_apply,
       SolutionFamily.ricciAt]
-    exact (metricRicciAt_apply_eq_ricciTensor (S.base.metric s) x v w).symm
+    exact (metricRicciAt_apply_eq_ricciTensor (S.metric s) x v w).symm
   intro t ht x v w
   rcases eq_or_lt_of_le ht.1 with rfl | halphaT
   · have hecont : ContinuousWithinAt
         (fun s : Real ↦
-          (-2 : Real) * ricciTensor (I := I) (S.base.metric s) x v w)
+          (-2 : Real) * ricciTensor (I := I) (S.metric s) x v w)
         (Set.Ioi alpha) alpha := by
       have hmem : Set.Icc alpha psi ∈ nhdsWithin alpha (Set.Ioi alpha) :=
         Filter.mem_of_superset (Ioo_mem_nhdsGT halphaPsi)
@@ -124,8 +124,8 @@ private theorem metric_pde_start
         |>.mono_of_mem_nhdsWithin hmem
     have hint : ∀ s ∈ Set.Ioo alpha psi,
         HasDerivWithinAt
-          (fun r : Real ↦ (S.base.metric r).inner x v w)
-          ((-2 : Real) * ricciTensor (I := I) (S.base.metric s) x v w)
+          (fun r : Real ↦ (S.metric r).inner x v w)
+          ((-2 : Real) * ricciTensor (I := I) (S.metric s) x v w)
           (Set.Ici alpha) s := by
       intro s hs
       let tau : RealTimeInterval.RegularTime D :=
@@ -659,8 +659,8 @@ theorem movingRm_of_bound
   have hpsiOmega : psi < omega := hpsiWin.2
   have halphaOmega : alpha < omega := halphaPsi.trans hpsiOmega
   let Dco := RealTimeInterval.closedOpen alpha omega halphaOmega
-  let Sco : SolutionOn (I := I) (M := F.M) Dco := F.S.timeRestrict Dco
-  have hSco : IsSolutionOn (I := I) Sco := by
+  let Sco : SolutionFamily (I := I) (M := F.M) := F.S
+  have hSco : IsSolutionOn (I := I) Sco Dco := by
     apply isSolutionOn_timeRestrict (I := I) F.isSolution
     · intro s hs
       change s ∈ Set.Ico alpha omega at hs
@@ -675,9 +675,9 @@ theorem movingRm_of_bound
   have hT0Omega : t0 < omega := hT0Psi.trans hpsiOmega
   have hShift : alpha - t0 < omega - t0 := sub_lt_sub_right halphaOmega t0
   let DShift := RealTimeInterval.closedOpen (alpha - t0) (omega - t0) hShift
-  let SShift : SolutionOn (I := I) (M := F.M) DShift :=
-    (Sco.timeShift t0).timeRestrict DShift
-  have hSShift : IsSolutionOn (I := I) SShift := by
+  let SShift : SolutionFamily (I := I) (M := F.M) :=
+    (Sco.timeShift t0)
+  have hSShift : IsSolutionOn (I := I) SShift DShift := by
     apply isSolutionOn_timeRestrict (I := I) (isSolutionOn_timeShift (I := I) hSco t0)
     · intro s hs
       change s + t0 ∈ Set.Ico alpha omega
@@ -689,8 +689,8 @@ theorem movingRm_of_bound
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hZeroOmega : 0 < omega - t0 := sub_pos.mpr hT0Omega
   let D0 := RealTimeInterval.closedOpen 0 (omega - t0) hZeroOmega
-  let S0 : SolutionOn (I := I) (M := F.M) D0 := SShift.timeRestrict D0
-  have hS0 : IsSolutionOn (I := I) S0 := by
+  let S0 : SolutionFamily (I := I) (M := F.M) := SShift
+  have hS0 : IsSolutionOn (I := I) S0 D0 := by
     simpa only [S0, D0, DShift] using
       (isSolutionOn_tailRestrict (I := I) hSShift (sub_neg.mpr halphaT0) hZeroOmega)
   let d : Nat := Module.finrank Real E
@@ -734,8 +734,8 @@ theorem movingRm_of_bound
     positivity
   have hquad : ∀ s ∈ Set.Icc alpha psi, ∀ x : F.M,
       ∀ v : TangentSpace I x,
-        |ricciTensor (I := I) (F.S.base.metric s) x v v| ≤
-          A * (F.S.base.metric s).inner x v v := by
+        |ricciTensor (I := I) (F.S.metric s) x v v| ≤
+          A * (F.S.metric s).inner x v v := by
     intro s hs x v
     simpa only [A, d] using
       (ricci_quadratic_form_bound_of_solution_curvature_bound (I := I) F.S x v
@@ -743,15 +743,15 @@ theorem movingRm_of_bound
   have hpde := metric_pde_start (I := I) F.S F.isSolution
     halphaPsi hslab hreg
   have hmetric := metric_equiv_start (I := I)
-    (fun s ↦ F.S.base.metric s) hpde hquad
+    (fun s ↦ F.S.metric s) hpde hquad
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : T3Space F.M := inferInstance
   let : RiemannianBundle (fun x : F.M ↦ TangentSpace I x) :=
-    ⟨(F.S.base.metric alpha).toRiemannianMetric⟩
+    ⟨(F.S.metric alpha).toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E
       (fun x : F.M ↦ TangentSpace I x) :=
-    ⟨⟨(F.S.base.metric alpha).inner,
-      (F.S.base.metric alpha).contMDiff.continuous,
+    ⟨⟨(F.S.metric alpha).inner,
+      (F.S.metric alpha).contMDiff.continuous,
       by intro x v w; rfl⟩⟩
   let : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric I F.M
   let : CompleteSpace F.M :=
@@ -810,10 +810,6 @@ theorem movingRm_of_bound
         (fun p : Real × F.M ↦ nablaKRm04NormSqIntrinsic (I := I) S0 j p.1 p.2) =
           (fun p : Real × F.M ↦
             nablaKRm04NormSqIntrinsic (I := I) SShift j p.1 p.2) := by
-      funext p
-      simp only [nablaKRm04NormSqIntrinsic]
-      rw [nablaKRm_eq_iterCov (I := I) S0 p.1 j,
-        nablaKRm_eq_iterCov (I := I) SShift p.1 j]
       rfl
     rw [hfun]
     exact hJoint.mono hSub
@@ -829,7 +825,7 @@ theorem movingRm_of_bound
     apply Real.exp_le_exp.mpr
     exact mul_nonneg (mul_nonneg (by norm_num) hA) (sub_nonneg.mpr halphaPsi.le)
   have hanchor_inner (x : F.M) (v : TangentSpace I x) :
-      (F.S.base.metric alpha).inner x v v = ‖v‖ ^ 2 := by
+      (F.S.metric alpha).inner x v v = ‖v‖ ^ 2 := by
     change inner Real v v = ‖v‖ ^ 2
     exact real_inner_self_eq_norm_sq v
   have hequiv : ∀ s : Real, s ∈ Set.Icc 0 T → ∀ x : F.M,
@@ -841,11 +837,11 @@ theorem movingRm_of_bound
       dsimp only [T] at hs
       exact ⟨by linarith [halphaT0, hs.1], by linarith [hs.2]⟩
     have hm := hmetric (s + t0) hu x v
-    have hga : 0 ≤ (F.S.base.metric alpha).inner x v v := by
+    have hga : 0 ≤ (F.S.metric alpha).inner x v v := by
       by_cases hv : v = 0
       · subst v
         simp
-      · exact ((F.S.base.metric alpha).pos x v hv).le
+      · exact ((F.S.metric alpha).pos x v hv).le
     have htime : s + t0 - alpha ≤ psi - alpha :=
       sub_le_sub_right hu.2 alpha
     have hscaled :
@@ -863,15 +859,14 @@ theorem movingRm_of_bound
       apply Real.exp_le_exp.mpr
       exact neg_le_neg hscaled
     have hinner :
-        Ceq⁻¹ * (F.S.base.metric alpha).inner x v v ≤
-            (F.S.base.metric (s + t0)).inner x v v ∧
-          (F.S.base.metric (s + t0)).inner x v v ≤
-            Ceq * (F.S.base.metric alpha).inner x v v := by
+        Ceq⁻¹ * (F.S.metric alpha).inner x v v ≤
+            (F.S.metric (s + t0)).inner x v v ∧
+          (F.S.metric (s + t0)).inner x v v ≤
+            Ceq * (F.S.metric alpha).inner x v v := by
       constructor
       · exact (mul_le_mul_of_nonneg_right hexpLower hga).trans hm.1
       · exact hm.2.trans (mul_le_mul_of_nonneg_right hexpUpper hga)
-    simpa [flowG, S0, SShift, Sco, SolutionOn.timeRestrict,
-      SolutionOn.timeShift, SolutionFamily.timeShift, hanchor_inner] using hinner
+    simpa [flowG, S0, SShift, Sco, SolutionFamily.timeShift, SolutionFamily.timeShift, hanchor_inner] using hinner
   have hric : ∀ s : Real, s ∈ Set.Icc 0 T → ∀ x : F.M,
       ∀ v : TangentSpace I x,
         -A * ((flowG (I := I) S0).metric s).inner x v v ≤
@@ -881,24 +876,22 @@ theorem movingRm_of_bound
       dsimp only [T] at hs
       exact ⟨by linarith [halphaT0, hs.1], by linarith [hs.2]⟩
     have hneg := (abs_le.mp (hquad (s + t0) hu x v)).1
-    simpa [flowG, S0, SShift, Sco, SolutionOn.timeRestrict,
-      SolutionOn.timeShift, SolutionFamily.timeShift] using hneg
+    simpa [flowG, S0, SShift, Sco, SolutionFamily.timeShift, SolutionFamily.timeShift] using hneg
   have hRiemannAlpha :
-      RiemannianMetricComplete (I := I) (F.S.base.metric alpha) := by
+      RiemannianMetricComplete (I := I) (F.S.metric alpha) := by
     refine ⟨?complete⟩
     with_unfolding_all exact
       MetricComplete.complete (I := I) (F.atTime (I := I) alpha) hcomplete
   have ht0mem : t0 ∈ Set.Icc alpha psi := ⟨halphaT0.le, hT0Psi.le⟩
   have hRiemannT0 :
-      RiemannianMetricComplete (I := I) (S0.base.metric 0) := by
+      RiemannianMetricComplete (I := I) (S0.metric 0) := by
     have h := complete_of_ricBound (I := I) (S := F.S) (hS := F.isSolution)
       (a := alpha) (b := t0) (K := A)
       (hslab := fun s hs => hslab ⟨hs.1, hs.2.trans ht0mem.2⟩)
       (hreg := fun s hs => hreg ⟨hs.1, hs.2.trans ht0mem.2⟩)
       (hric := fun s hs x v => hquad s ⟨hs.1, hs.2.trans ht0mem.2⟩ x v)
       hRiemannAlpha (s := t0) ⟨halphaT0.le, le_rfl⟩
-    simpa [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,
-      SolutionFamily.timeShift] using h
+    simpa [S0, SShift, Sco, SolutionFamily.timeShift] using h
   have hreg0 : Set.Ioc 0 T ⊆ D0.regular := fun s hs =>
     hRegular s ⟨hs.1.le, hs.2⟩ hs.1
   have hcurv0 : ∀ s ∈ Set.Icc 0 T, ∀ y : F.M,
@@ -939,7 +932,7 @@ theorem movingRm_of_bound
     K aScale T hT hKPos hScale hSlab hRegular
     (fun j s y ↦ nablaKRm04NormSqIntrinsic_nonneg (I := I) S0 j s y)
     hw0 hTK hHeat hLap hwCont hwSpace
-    (fun j s _hs _hsPos y ↦ gradientFun_mdiffAt (I := I) (S0.base.metric s)
+    (fun j s _hs _hsPos y ↦ gradientFun_mdiffAt (I := I) (S0.metric s)
       (nablaKNorm_smooth (I := I) S0 s j) y)
     hcut
     k c hc (fun j hj ↦ hLevel j (hj.trans (Nat.succ_le_succ hk)))
@@ -958,14 +951,12 @@ theorem movingRm_of_bound
     have hTime : t - t0 + t0 = t := by ring
     rw [nablaKRm_eq_iterCov (I := I) S0 (t - t0) k,
       nablaKRm_eq_iterCov (I := I) F.S t k]
-    simp [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,
-      SolutionFamily.timeShift, SolutionFamily.rm04, hTime]
+    simp [S0, SShift, Sco, SolutionFamily.timeShift, SolutionFamily.rm04, hTime]
   have hUniformS : nablaKRm04NormSqIntrinsic (I := I) F.S k t x ≤
       (BernsteinTower.towerConst c aScale k) ^ 2 * K ^ 2 / delta ^ k := by
     unfold nablaKRm04NormSqIntrinsic at hUniform ⊢
     rw [hField] at hUniform
-    simpa [S0, SShift, Sco, SolutionOn.timeRestrict, SolutionOn.timeShift,
-      SolutionFamily.timeShift] using hUniform
+    simpa [S0, SShift, Sco, SolutionFamily.timeShift] using hUniform
   simpa [rmOpenBound, delta, aScale, c, levelC, K, d] using hUniformS
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -996,7 +987,7 @@ theorem movingShi_of_bound
     letI : SigmaCompactSpace F.M := F.sigmaCompact
     letI : T2Space F.M := F.t2
     MovingShiBoundOn (I := I) Set.univ beta psi
-      (fun _ t => F.S.family.metric t) N
+      (fun _ t => F.S.metric t) N
       (shiOpenConst (Module.finrank Real E) C alpha beta psi N) := by
   classical
   let : TopologicalSpace F.M := F.topology
@@ -1023,8 +1014,8 @@ theorem movingShi_of_bound
     movingRm_of_bound (I := I) F halphaBeta hbetaPsi hslab hreg
       hcomplete hC hcurv N k hk t ht x
   have hRicTerm :
-      normSq0S (I := I) (F.S.base.metric t) x (2 + k)
-          (ricCovTower (I := I) (F.S.base.metric t) (F.S.base.metric t) k x) ≤
+      normSq0S (I := I) (F.S.metric t) x (2 + k)
+          (ricCovTower (I := I) (F.S.metric t) (F.S.metric t) k x) ≤
         term k := by
     calc
       _ ≤ (d : Real) ^ ((2 + k) + 2) *
@@ -1072,7 +1063,7 @@ theorem movingShi_complete
       letI : SigmaCompactSpace F.M := F.sigmaCompact
       letI : T2Space F.M := F.t2
       MovingShiBoundOn (I := I) Set.univ beta psi
-        (fun _ t => F.S.family.metric t) N KShi := by
+        (fun _ t => F.S.metric t) N KShi := by
   refine ⟨shiOpenConst (Module.finrank Real E) C alpha beta psi N,
     shiOpenConst_nonneg _ _ _ _ _ _, ?_⟩
   exact movingShi_of_bound (I := I) F halphaBeta hbetaPsi hslab hreg
@@ -1103,7 +1094,7 @@ theorem movingShi_open
         MovingShiBoundOn (I := I) Set.univ
           (RealTimeInterval.openWindowLeft a 0 n)
           (RealTimeInterval.openWindowRight b 0 n)
-          (fun _ t => (X.term k).S.family.metric t) N KShi := by
+          (fun _ t => (X.term k).S.metric t) N KShi := by
   intro n N
   let alpha := RealTimeInterval.openWindowLeft a 0 (n + 1)
   let beta := RealTimeInterval.openWindowLeft a 0 n
@@ -1216,7 +1207,7 @@ noncomputable def atZeroGeomOpen
   change
     Real.sqrt
         (curvDerivNormSq (I := I) (M := (X.term i).M) k
-          ((X.term i).S.base.metric 0) x) ≤
+          ((X.term i).S.metric 0) x) ≤
       Real.sqrt (rmOpenBound (Module.finrank Real E) C alpha beta psi k k)
   let x' : (X.term i).M := by
     with_unfolding_all
@@ -1229,7 +1220,7 @@ noncomputable def atZeroGeomOpen
   have hbound :
       Real.sqrt
           (curvDerivNormSq (I := I) (M := (X.term i).M) k
-            ((X.term i).S.base.metric 0) x') ≤
+            ((X.term i).S.metric 0) x') ≤
         Real.sqrt (rmOpenBound (Module.finrank Real E) C alpha beta psi k k) := by
     rw [curvNormSq_eq (I := I) (S := (X.term i).S)]
     exact Real.sqrt_le_sqrt hsq'

@@ -29,15 +29,15 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) (hlam : 0 ≤ lam) (hθ : 0 < θ)
     (htrace : ∀ (N : ℕ) (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (δ : ℕ → ℝ)
       (M τ : ℝ), p 0 = x.val → (∀ k ≤ N, 0 < δ k) →
-      (∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k)) →
-      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k),
+      (∀ k < N, p (k + 1) ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k)) →
+      (∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
         A.flow.scalar T z ≤ M) →
       Kc * A.flow.scalar T x.val ≤ M → 1 ≤ M → 0 ≤ τ → τ ≤ T →
       (Ctime : ℝ) * M * τ ≤ 1 / 2 → 4 * M * τ ≤ θ →
       2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * τ) *
           (lam / Real.sqrt (A.flow.scalar T x.val) + ∑ k ∈ Finset.range (N + 1), δ k) < D →
-      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p k) (δ k),
+      ∀ k ≤ N, ∀ z ∈ riemannianBallOf (A.flow.metric T) (p k) (δ k),
         ∃ first : Fin (H.eventCount + 1), H.time first ≤ T - τ ∧
           Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
             (Fin.le_last first) z))
@@ -47,18 +47,18 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
       ∀ v : TangentSpace ThreeModel y,
         |scalarDifferential (A.restrictIncoming le_rfl A.lt le_rfl).flow t y v| ≤
           Cgrad * A.flow.scalar t y * Real.sqrt (A.flow.scalar t y) *
-            Real.sqrt ((A.flow.base.metric t).inner y v v))
+            Real.sqrt ((A.flow.metric t).inner y v v))
     {eps C1 C2 : ℝ}
     (hW : ∀ y ∈ U, q < A.flow.scalar T y →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.base.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (A.flow.metric T) eps C1 C2 y, W.capTubeHasNeckChart eps)
     {K L : ℝ} (hK : 1 ≤ K) (hL : 3 ≤ L) {N : ℕ}
     (p : ℕ → (H.stage (Fin.last H.eventCount)).Carrier) (hp0 : p 0 = x.val)
     (hpR : ∀ k < N, A.flow.scalar T (p k) ≤ (K + 1) * L * A.flow.scalar T x.val)
-    (hchainU : ∀ k < N, riemannianBallOf (A.flow.base.metric T) (p k)
+    (hchainU : ∀ k < N, riemannianBallOf (A.flow.metric T) (p k)
       (2 * (2 * (localPropagationRadius Cgrad /
         Real.sqrt (2 * ((K + 1) * L * A.flow.scalar T x.val))))) ⊆ U)
     (hendU : p N ∈ U)
-    (hdist : ∀ k < N, riemannianEDistOf (A.flow.base.metric T) (p k) (p (k + 1)) <
+    (hdist : ∀ k < N, riemannianEDistOf (A.flow.metric T) (p k) (p (k + 1)) <
       ENNReal.ofReal (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * ((K + 1) * L))) /
         Real.sqrt (A.flow.scalar T x.val)))
     (hyl : A.flow.scalar T x.val * (L - 1) < A.flow.scalar T (p N))
@@ -72,7 +72,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
         D) :
     ∃ first : Fin (H.eventCount + 1),
       H.time first ≤ T - secondLevelTraceDepth K C2 Kc θ Ctime / A.flow.scalar T (p N) ∧
-      ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N) (Real.sqrt (A.flow.scalar T (p N)))⁻¹,
+      ∀ z ∈ riemannianBallOf (A.flow.metric T) (p N) (Real.sqrt (A.flow.scalar T (p N)))⁻¹,
         Nonempty (BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
           (Fin.le_last first) z) := by
   set Q := A.flow.scalar T x.val with hQdef
@@ -95,7 +95,7 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
   have hqRn : q < Rn := by linarith
   obtain ⟨Wy, -⟩ := hW (p N) hendU hqRn
   have hC2 : 1 ≤ C2 := Wy.one_le_comparison_constant
-  have hlast : ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N) (Real.sqrt Rn)⁻¹,
+  have hlast : ∀ z ∈ riemannianBallOf (A.flow.metric T) (p N) (Real.sqrt Rn)⁻¹,
       A.flow.scalar T z ≤ C2 * Rn := fun z hz =>
     (Wy.scalar_bounds z (Wy.ball_inside (DifferentialGeometry.riemannianBallOf_mono _ _ Wy.radius_lower hz))).2
   set Mb := (K + 1) * L * Q with hMbdef

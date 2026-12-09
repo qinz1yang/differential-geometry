@@ -46,7 +46,7 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T s : Real)
     (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f) :
     MDifferentiableAt 𝓘(Real, Real) I (fun r : Real ↦ f 0 r) s ∧
       DifferentiableAt Real
@@ -55,7 +55,7 @@ theorem IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVeloc
       DifferentiableAt Real
         (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
           (fun r : Real ↦ covDerivAlong (I := I)
-            (S.base.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
+            (S.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
             (fun w : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u w) 0) r) s) s := by
   have hcentral : MDifferentiableAt 𝓘(Real, Real) I
       (fun r : Real ↦ f 0 r) s := by
@@ -96,10 +96,10 @@ theorem IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVeloc
   have hDYdiff : DifferentiableAt Real
       (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
         (fun r : Real ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
+          (S.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
           (fun w : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u w) 0) r) s) s := by
     simpa only [lVelocity, varFst] using
-      cov_snd_diff_at (I := I) (S.base.metric (T - s ^ 2)) f
+      cov_snd_diff_at (I := I) (S.metric (T - s ^ 2)) f
         (varFst (I := I) f) 0 s hVfst
   exact ⟨hcentral, hYdiff, hDYdiff⟩
 

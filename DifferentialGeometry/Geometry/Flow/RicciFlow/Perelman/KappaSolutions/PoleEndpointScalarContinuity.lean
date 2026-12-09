@@ -73,9 +73,9 @@ theorem PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
     simpa only [Function.comp_def] using hk.comp hpair hmaps
   apply hpull.congr
   intro z _
-  change metricScalarAt (((U).term (phi (η k))).S.base.metric (-z.2))
+  change metricScalarAt (((U).term (phi (η k))).S.metric (-z.2))
       (Φ.map (η k) ((extChartAt I x).symm z.1)) =
-    metricScalarAt (((Y).term (phi (η k))).S.base.metric (1 - z.2))
+    metricScalarAt (((Y).term (phi (η k))).S.metric (1 - z.2))
       (Φ.map (η k) ((extChartAt I x).symm z.1))
   rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
   have htime : 1 - z.2 - 1 = -z.2 := by ring

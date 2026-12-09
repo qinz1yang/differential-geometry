@@ -18,12 +18,12 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {ι : Type*} {δ : ι → ℝ} (f : ∀ i, bufferedCylinder (δ i) → M)
   {eps C1 C2 t B : ℝ} {x : cutCore f}
 
 theorem CanonicalWitness.domain_subset_cutCore_component_of_scalar_gap
-    (W : CanonicalWitness S eps C1 C2 x.val t)
+    (W : CanonicalWitness S D eps C1 C2 x.val t)
     (hband : ∀ i, ∀ y ∈ closedSlab (f i), B ≤ S.scalar t y)
     (hgap : C2 * S.scalar t x.val < B) :
     W.domain.carrier ⊆ (Subtype.val : cutCore f → M) '' connectedComponent x := by
@@ -44,7 +44,7 @@ theorem CanonicalWitness.domain_subset_cutCore_component_of_scalar_gap
 
 theorem CanonicalWitness.domain_subset_discarded_core_of_scalar_gap
     (R : Set (ConnectedComponents (cutCore f))) (hx : x ∈ discardedCore f R)
-    (W : CanonicalWitness S eps C1 C2 x.val t)
+    (W : CanonicalWitness S D eps C1 C2 x.val t)
     (hband : ∀ i, ∀ y ∈ closedSlab (f i), B ≤ S.scalar t y)
     (hgap : C2 * S.scalar t x.val < B) :
     W.domain.carrier ⊆ (Subtype.val : cutCore f → M) '' discardedCore f R := by

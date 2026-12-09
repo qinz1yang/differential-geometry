@@ -69,12 +69,12 @@ theorem curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
     G.flow (Ico a s ∩ Ici c) Phi (by simp [ThreeSpace])).mp hpinch
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs] with t ht hct
   have htP := hp t ⟨⟨ht.1.le, ht.2⟩, hct.1.le⟩ x.val
-  change -Phi (metricScalarAt (G.flow.base.metric t) x.val) ≤
-    leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-      (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) at htP
-  change -leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-    (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) ≤
-      Phi (metricScalarAt (G.flow.base.metric t) x.val)
+  change -Phi (metricScalarAt (G.flow.metric t) x.val) ≤
+    leastCurvatureOperatorEigenvalueAt (G.flow.metric t) x.val
+      (metricAlgebraicCurvatureTensorAt (G.flow.metric t) x.val) at htP
+  change -leastCurvatureOperatorEigenvalueAt (G.flow.metric t) x.val
+    (metricAlgebraicCurvatureTensorAt (G.flow.metric t) x.val) ≤
+      Phi (metricScalarAt (G.flow.metric t) x.val)
   linarith
 
 theorem extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative_window
@@ -162,13 +162,13 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     {Q θ : ℝ} (hQ : 0 < Q) (hstart : c ≤ s - θ / Q)
     (f : M → H.backwardSurvivorIncomingFootprint first last hle G K)
     (hf : IsLocalDiffeomorph I ThreeModel ∞ f)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (hmetric : ∀ v ∈ Icc (-θ) 0,
-      S.base.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
+      S.metric v = localPullMetric (scaleMetric Q hQ (gflow (s + v / Q))) f hf) :
     Perelman.PhiAlmostNonnegative S (Icc (-θ) 0) (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
-  let U : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first last hle G K) D :=
-    { base.metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
+  let U : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K) :=
+    { metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
     intro v hv x
@@ -187,9 +187,9 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     simpa only [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul] using hp
   have hp := hU.localPullback f hf
   intro v hv x
-  change curvatureOperatorLowerBoundAt (S.base.metric v) x
-    (metricAlgebraicCurvatureTensorAt (S.base.metric v) x)
-    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.base.metric v) x))
+  change curvatureOperatorLowerBoundAt (S.metric v) x
+    (metricAlgebraicCurvatureTensorAt (S.metric v) x)
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S.metric v) x))
   rw [hmetric v hv]
   exact hp v hv x
 

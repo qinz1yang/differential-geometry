@@ -99,8 +99,8 @@ private theorem exists_constant_tail_extension_action_le
     simp only [regularizedStageEnd, max_eq_right (hwpast.2.le.trans htime),
       max_eq_right (hvpast.2.le.trans htime)]
   obtain ⟨D, S, hS, hlag, hcarrier⟩ :
-      ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D),
-        IsSolutionOn S ∧
+      ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage first).Carrier)),
+        IsSolutionOn S D ∧
         (∀ eta : ℝ → (H.stage first).Carrier,
           H.stageRegularizedLagrangian first T eta = lRegularizedLagrangian S T eta) ∧
         (∀ r ∈ Icc v w, T - r ^ 2 ∈ D.carrier) := by
@@ -488,8 +488,8 @@ private theorem exists_scalar_ceiling_on_clock_interval
       metricScalarAt (H.stageMetric j (T - r ^ 2)) x ≤ C := by
   have hsq : v ^ 2 ≤ w ^ 2 := (sq_le_sq₀ hv (hv.trans hvw)).mpr hvw
   obtain ⟨D, S, hS, hmetric, hcarrier⟩ :
-      ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D),
-        IsSolutionOn S ∧ (∀ t, S.base.metric t = H.stageMetric j t) ∧
+      ∃ (D : RealTimeInterval) (S : SolutionFamily (I := ThreeModel) (M := (H.stage j).Carrier)),
+        IsSolutionOn S D ∧ (∀ t, S.metric t = H.stageMetric j t) ∧
         Icc (T - w ^ 2) (T - v ^ 2) ⊆ D.carrier := by
     cases j using Fin.lastCases with
     | last =>
@@ -519,7 +519,7 @@ private theorem exists_scalar_ceiling_on_clock_interval
   have hrw : r ^ 2 ≤ w ^ 2 := (sq_le_sq₀ (hv.trans hr.1) (hv.trans hvw)).mpr hr.2
   have hbound := hC ⟨(T - r ^ 2, x),
     ⟨⟨sub_le_sub_left hrw T, sub_le_sub_left hrv T⟩, mem_univ x⟩, rfl⟩
-  change metricScalarAt (S.base.metric (T - r ^ 2)) x ≤ C at hbound
+  change metricScalarAt (S.metric (T - r ^ 2)) x ≤ C at hbound
   rwa [hmetric] at hbound
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -720,8 +720,8 @@ private theorem TerminalLimitMetric.exists_constant_incoming_action_le
   obtain ⟨c, hac, hcs⟩ := exists_between G.lt
   let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
   let y : W := ⟨x, mem_univ x⟩
-  let S := L.closedSolution W hcs.le
-  have hS : IsSolutionOn S := L.closedSolution_isSolutionOn W hac.le hcs
+  let S := L.closedSolution W
+  have hS : IsSolutionOn S _ := L.closedSolution_isSolutionOn W hac.le hcs
   let d := Real.sqrt (T - c)
   have hdc : d ^ 2 = T - c := Real.sq_sqrt (by nlinarith [sq_nonneg k])
   have hd0 : 0 ≤ d := Real.sqrt_nonneg _
@@ -750,11 +750,11 @@ private theorem TerminalLimitMetric.exists_constant_incoming_action_le
       S.scalar (T - r ^ 2) y = metricScalarAt (L.extendedMetric (T - r ^ 2)) x :=
         CheegerGromovCompactness.metricScalarAt_restrictOpen
           (L.extendedMetric (T - r ^ 2)) W y
-      _ = metricScalarAt ((G.flow.base.metric (T - r ^ 2)).restrictOpen G.terminalRegularOpen) x := by
+      _ = metricScalarAt ((G.flow.metric (T - r ^ 2)).restrictOpen G.terminalRegularOpen) x := by
         rw [L.extendedMetric_before (hbefore r hr).2]
       _ = G.flow.scalar (T - r ^ 2) x.val :=
         CheegerGromovCompactness.metricScalarAt_restrictOpen
-          (G.flow.base.metric (T - r ^ 2)) G.terminalRegularOpen x
+          (G.flow.metric (T - r ^ 2)) G.terminalRegularOpen x
   have hcont : ContinuousOn (fun r : ℝ => 2 * r ^ 2 * S.scalar (T - r ^ 2) y) (Icc k d) :=
     (continuousOn_const.mul (continuousOn_id.pow 2)).mul
       (hsc.comp (continuous_const.sub (continuous_id.pow 2)).continuousOn hclock)

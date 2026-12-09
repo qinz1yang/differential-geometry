@@ -30,13 +30,13 @@ variable {Idx : Type*} [Fintype Idx]
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTraceInFrame_hasDerivWithinAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M) :
     HasDerivWithinAt
@@ -86,7 +86,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -102,8 +102,8 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution
     (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (hRicSym : ∀ t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
@@ -116,7 +116,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution
   have htrace :=
     scalarTraceInFrame_hasDerivWithinAt
       (I := I) S Rm04 gInv frame roughLapRic h_inv h_ricci t x
-  have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame :=
+  have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame :=
     scalarRmRicciTraceInFrame_of_metricRm04_first_trace
       (I := I) S Rm04 gInv frame hframe hcover hTrace hOutput hinv hRicSym
   have hInvSym : forall s y i j, gInv s y i j = gInv s y j i := by
@@ -126,7 +126,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution
       scalar_metricInverseInBasis_of_solution_frame
         (I := I) S gInv frame hframe hinv s hy
     simpa using
-      MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric s) y
+      MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric s) y
         (hframe.toBasisAt hy) (fun i j : Idx => gInv s y i j) hinvAt i j
   exact htrace.congr_deriv
     (scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS
@@ -140,7 +140,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_regular
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -156,10 +156,10 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_regular
     (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S frame) :
+    (hRicSym : RicciSymmetricInFrameOnRegular (I := I) S D frame) :
     ScalarEvolutionEquationOn (D := D)
       (scalarTraceInFrame (I := I) S gInv frame)
       (scalarLaplacianTraceInFrame (M := M) gInv roughLapRic)
@@ -168,7 +168,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_regular
   have htrace :=
     scalarTraceInFrame_hasDerivWithinAt
       (I := I) S Rm04 gInv frame roughLapRic h_inv h_ricci t x
-  have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame :=
+  have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S D Rm04 gInv frame :=
     scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
       (I := I) S Rm04 gInv frame hframe hcover hTrace hOutput hinv hRicSym
   have hInvSym : forall (τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
@@ -180,7 +180,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_regular
       scalar_metricInverseInBasis_of_solution_frame
         (I := I) S gInv frame hframe hinv (τ : Real) hy
     simpa using
-      MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric (τ : Real)) y
+      MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric (τ : Real)) y
         (hframe.toBasisAt hy) (fun i j : Idx => gInv (τ : Real) y i j) hinvAt i j
   exact htrace.congr_deriv
     (scalarTraceDerivRHSInFrame_eq_scalarEvolutionRHS_regular
@@ -194,7 +194,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_lc
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -210,26 +210,26 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_lc
         (hframe.toBasisAt (hcover x)))
     (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
       DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (S.family.connection (t : Real)) (Rm13 (t : Real)))
+        (S.connection (t : Real)) (Rm13 (t : Real)))
     (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
-        (S.family.metric (t : Real)) x
+        (S.metric (t : Real)) x
         (Rm13 (t : Real) x) (Rm04 (t : Real) x))
-    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S gInv frame Set.univ)
-    (h_ricci : RicciEvolutionEquationInFrame (I := I) S Rm04 gInv frame roughLapRic)
+    (h_inv : InverseMetricEvolutionEquationInFrame (I := I) S D gInv frame Set.univ)
+    (h_ricci : RicciEvolutionEquationInFrame (I := I) S D Rm04 gInv frame roughLapRic)
     (hinv : InvMetricLocal (I := I) S gInv frame u) :
     ScalarEvolutionEquationOn (D := D)
       (scalarTraceInFrame (I := I) S gInv frame)
       (scalarLaplacianTraceInFrame (M := M) gInv roughLapRic)
       (ricciNormSqInFrame (I := I) S gInv frame) := by
   have hOutput :=
-    SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionFamily.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
-    SolutionOn.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionFamily.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
-    SolutionOn.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
-  have hRicSym : RicciSymmetricInFrameOnRegular (I := I) S frame :=
+    SolutionFamily.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+  have hRicSym : RicciSymmetricInFrameOnRegular (I := I) S D frame :=
     ricciSymm_regular (I := I) S Rm04 gInv frame hframe hcover hinv
       hTrace hPair hOutput hInput
   exact scalarEvolutionEquationOn_of_ricciEvolution_regular

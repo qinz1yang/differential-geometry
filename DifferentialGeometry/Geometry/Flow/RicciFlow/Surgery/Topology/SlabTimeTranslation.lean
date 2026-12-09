@@ -36,23 +36,23 @@ theorem MetricSmoothUpTo.timeTranslate {g : ℝ → P.Metric} {J J' : Set ℝ}
   · intro s hs x hx i j
     exact hEq (s - a) ⟨hs.1, hJ hs.2⟩ x hx i j
 
-def translatedFlow {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (a : ℝ) (D' : RealTimeInterval) :
-    SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
-  (S.timeShift (-a)).timeRestrict D'
+def translatedFlow
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (a : ℝ) :
+    SolutionFamily (I := ThreeModel) (M := P.Carrier) :=
+  (S.timeShift (-a))
 
-private theorem translatedFlow_metric_eq {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
-    (a : ℝ) (D' : RealTimeInterval) :
-    (translatedFlow S a D').base.metric = fun t => S.base.metric (t - a) := rfl
+private theorem translatedFlow_metric_eq
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier))
+    (a : ℝ) :
+    (translatedFlow S a).metric = fun t => S.metric (t - a) := rfl
 
 theorem translatedFlow_equation {D D' : RealTimeInterval}
-    {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : IsSolutionOn S) (a : ℝ)
+    {S : SolutionFamily (I := ThreeModel) (M := P.Carrier)}
+    (hS : IsSolutionOn S D) (a : ℝ)
     (hcarrier : D'.carrier = {t | t - a ∈ D.carrier})
     (hregular : D'.regular = {t | t - a ∈ D.regular}) :
-    IsSolutionOn (translatedFlow S a D') := by
+    IsSolutionOn (translatedFlow S a) D' := by
   apply isSolutionOn_cast (isSolutionOn_timeShift hS (-a))
   · rw [hcarrier]
     ext t
@@ -64,7 +64,7 @@ theorem translatedFlow_equation {D D' : RealTimeInterval}
 def IncomingSlab.timeTranslate {s e : ℝ} (G : P.IncomingSlab s e) (a : ℝ) :
     P.IncomingSlab (s + a) (e + a) where
   lt := add_lt_add_left G.lt a
-  flow := translatedFlow G.flow a _
+  flow := translatedFlow G.flow a
   equation := translatedFlow_equation G.equation a
     (Set.preimage_sub_const_Ico a s e).symm (Set.preimage_sub_const_Ioo a s e).symm
   smoothUpTo := by
@@ -75,7 +75,7 @@ def IncomingSlab.timeTranslate {s e : ℝ} (G : P.IncomingSlab s e) (a : ℝ) :
 def ClosedSlab.timeTranslate {s e : ℝ} (G : P.ClosedSlab s e) (a : ℝ) :
     P.ClosedSlab (s + a) (e + a) where
   lt := add_lt_add_left G.lt a
-  flow := translatedFlow G.flow a _
+  flow := translatedFlow G.flow a
   equation := translatedFlow_equation G.equation a
     (Set.preimage_sub_const_Icc a s e).symm (Set.preimage_sub_const_Ioo a s e).symm
   smoothUpTo := by
@@ -85,30 +85,30 @@ def ClosedSlab.timeTranslate {s e : ℝ} (G : P.ClosedSlab s e) (a : ℝ) :
 
 @[simp] theorem IncomingSlab.timeTranslate_metric {s e : ℝ}
     (G : P.IncomingSlab s e) (a t : ℝ) :
-    (G.timeTranslate a).flow.base.metric t = G.flow.base.metric (t - a) := rfl
+    (G.timeTranslate a).flow.metric t = G.flow.metric (t - a) := rfl
 
 @[simp] theorem ClosedSlab.timeTranslate_metric {s e : ℝ}
     (G : P.ClosedSlab s e) (a t : ℝ) :
-    (G.timeTranslate a).flow.base.metric t = G.flow.base.metric (t - a) := rfl
+    (G.timeTranslate a).flow.metric t = G.flow.metric (t - a) := rfl
 
 theorem IncomingSlab.timeTranslate_metric_add {s e : ℝ}
     (G : P.IncomingSlab s e) (a t : ℝ) :
-    (G.timeTranslate a).flow.base.metric (t + a) = G.flow.base.metric t := by
+    (G.timeTranslate a).flow.metric (t + a) = G.flow.metric t := by
   rw [timeTranslate_metric, add_sub_cancel_right]
 
 theorem ClosedSlab.timeTranslate_metric_add {s e : ℝ}
     (G : P.ClosedSlab s e) (a t : ℝ) :
-    (G.timeTranslate a).flow.base.metric (t + a) = G.flow.base.metric t := by
+    (G.timeTranslate a).flow.metric (t + a) = G.flow.metric t := by
   rw [timeTranslate_metric, add_sub_cancel_right]
 
 theorem IncomingSlab.timeTranslate_initial_metric {s e : ℝ}
     (G : P.IncomingSlab s e) (a : ℝ) :
-    (G.timeTranslate a).flow.base.metric (s + a) = G.flow.base.metric s :=
+    (G.timeTranslate a).flow.metric (s + a) = G.flow.metric s :=
   G.timeTranslate_metric_add a s
 
 theorem ClosedSlab.timeTranslate_initial_metric {s e : ℝ}
     (G : P.ClosedSlab s e) (a : ℝ) :
-    (G.timeTranslate a).flow.base.metric (s + a) = G.flow.base.metric s :=
+    (G.timeTranslate a).flow.metric (s + a) = G.flow.metric s :=
   G.timeTranslate_metric_add a s
 
 @[simp] theorem IncomingSlab.timeTranslate_riemannNorm {s e : ℝ}

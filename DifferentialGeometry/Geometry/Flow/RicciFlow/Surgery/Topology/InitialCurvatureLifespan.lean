@@ -35,7 +35,7 @@ private theorem intrinsic_curvature_heat_subsolution :
       timeDiff := ?_
       equation_le := ?_ }
   · simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero,
-      SolutionOn.family_metric] using
+      SolutionFamily.family_metric] using
       P.tensorFamily_normSq_continuousOn G.equation.smoothMetric.metricTensor_cont
         G.equation.rm04Cont
   · intro t ht x
@@ -50,7 +50,7 @@ private theorem intrinsic_curvature_heat_subsolution :
     simpa using h.equation_le t ⟨ht1t, ht.2⟩ x
 
 private theorem intrinsic_curvature_unbounded (h : G.SingularEndpoint) :
-    Rm04NormSqUnboundedOn G.flow := by
+    Rm04NormSqUnboundedOn G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) := by
   intro K
   obtain ⟨t, ht, x, hx⟩ := h (Real.sqrt (max K 0) + 1)
     (by positivity) a ⟨le_rfl, G.lt⟩
@@ -59,7 +59,7 @@ private theorem intrinsic_curvature_unbounded (h : G.SingularEndpoint) :
   have hnorm : G.riemannNorm t x ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t x := by
     simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
       Nat.add_zero] using Real.sq_sqrt
-      (normSq0S_nonneg (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+      (normSq0S_nonneg (G.flow.metric t) x 4 (G.flow.rm04 t x))
   nlinarith [Real.sqrt_nonneg (max K 0), le_max_left K 0]
 
 theorem one_div_le_endpoint_sub_of_initial_curvature_bound
@@ -71,7 +71,7 @@ theorem one_div_le_endpoint_sub_of_initial_curvature_bound
     have hnorm : G.riemannNorm a x ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 a x := by
       simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
         Nat.add_zero] using Real.sq_sqrt
-        (normSq0S_nonneg (G.flow.base.metric a) x 4 (G.flow.base.rm04 a x))
+        (normSq0S_nonneg (G.flow.metric a) x 4 (G.flow.rm04 a x))
     have hn : 0 ≤ G.riemannNorm a x := Real.sqrt_nonneg _
     nlinarith [hinit x]
   have hcost : rmTowerCost 3 0 = 2592 := by
@@ -114,7 +114,7 @@ theorem exists_pos_le_singular_incoming_time_of_initialIdentification
       (∀ j : Fin H.eventCount, (H.event j).incoming.SingularEndpoint) →
       ∀ (last : Fin (H.eventCount + 1)) (s : ℝ)
         (G : (H.stage last).IncomingSlab (H.time last) s),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       G.SingularEndpoint → a ≤ s := by
   obtain ⟨K, hK, hbound⟩ := exists_normSq_metricRm04_bound g
   let Q := Real.sqrt K + 1
@@ -129,8 +129,8 @@ theorem exists_pos_le_singular_incoming_time_of_initialIdentification
   | zero =>
     have hh := G.one_div_le_endpoint_sub_of_initial_curvature_bound hG hQ
       (fun x => by
-        change Real.sqrt (normSq0S (G.flow.base.metric (H.time 0)) x 4
-          (metricRm04At (G.flow.base.metric (H.time 0)) x)) ≤ Q
+        change Real.sqrt (normSq0S (G.flow.metric (H.time 0)) x 4
+          (metricRm04At (G.flow.metric (H.time 0)) x)) ≤ Q
         rw [hinit]
         exact hzero' x)
     simpa only [H.time_zero, sub_zero] using hh
@@ -139,8 +139,8 @@ theorem exists_pos_le_singular_incoming_time_of_initialIdentification
     have hj : j.castSucc = 0 := Fin.ext rfl
     have hh := (H.event j).incoming.one_div_le_endpoint_sub_of_initial_curvature_bound
       (hsing j) hQ (fun x => by
-        change Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric (H.time j.castSucc)) x 4
-          (metricRm04At ((H.event j).incoming.flow.base.metric (H.time j.castSucc)) x)) ≤ Q
+        change Real.sqrt (normSq0S ((H.event j).incoming.flow.metric (H.time j.castSucc)) x 4
+          (metricRm04At ((H.event j).incoming.flow.metric (H.time j.castSucc)) x)) ≤ Q
         rw [H.event_initial j]
         have hz : ∀ y : (H.stage j.castSucc).Carrier,
             Real.sqrt (normSq0S (H.initialMetric j.castSucc) y 4

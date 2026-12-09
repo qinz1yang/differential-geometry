@@ -35,82 +35,78 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
 theorem scalar_eq_trace_orthonormal_basis
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     {basis : Module.Basis (Fin 3) ℝ (TangentSpace I x)}
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) :
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) :
     S.scalar t x =
       S.ricciAt t x (vec2 (I := I) (basis 0) (basis 0))
         + S.ricciAt t x (vec2 (I := I) (basis 1) (basis 1))
         + S.ricciAt t x (vec2 (I := I) (basis 2) (basis 2)) := by
   classical
-  have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis delta3 :=
-    orthonormal_invBasis3 (I := I) (S.base.metric t) basis horth
-  have h : metricTracePair0SAt (I := I) (S.base.metric t) (S.ricciAt t x) =
+  have hinv : MetricInverseInBasis (I := I) (S.metric t) x basis delta3 :=
+    orthonormal_invBasis3 (I := I) (S.metric t) basis horth
+  have h : metricTracePair0SAt (I := I) (S.metric t) (S.ricciAt t x) =
       ∑ i : Fin 3, ∑ j : Fin 3,
         delta3 i j * S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) :=
-    metricTracePair0SAt_eq_sum_basis (I := I) (S.base.metric t) basis delta3 hinv (S.ricciAt t x)
+    metricTracePair0SAt_eq_sum_basis (I := I) (S.metric t) basis delta3 hinv (S.ricciAt t x)
   rw [show S.scalar t x =
-        metricTracePair0SAt (I := I) (S.base.metric t) (S.ricciAt t x) from
-      SolutionOn.scalar_eq_metricTrace (I := I) S t x, h]
+        metricTracePair0SAt (I := I) (S.metric t) (S.ricciAt t x) from
+      SolutionFamily.scalar_apply (I := I) S t x, h]
   simp [delta3, Fin.sum_univ_three]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_eq_kulkarni_of_orthonormalBasis
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M)
     {basis : Module.Basis (Fin 3) ℝ (TangentSpace I x)}
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis)
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
     (X Y Z W : TangentSpace I x) :
-    S.base.rm04 t x (vec4 (I := I) X Y Z W) =
-      -(S.ricciAt t x (vec2 (I := I) X Z)) * (S.base.metric t).inner x Y W
-        + S.ricciAt t x (vec2 (I := I) Y Z) * (S.base.metric t).inner x X W
-        + S.ricciAt t x (vec2 (I := I) X W) * (S.base.metric t).inner x Y Z
-        - S.ricciAt t x (vec2 (I := I) Y W) * (S.base.metric t).inner x X Z
+    S.rm04 t x (vec4 (I := I) X Y Z W) =
+      -(S.ricciAt t x (vec2 (I := I) X Z)) * (S.metric t).inner x Y W
+        + S.ricciAt t x (vec2 (I := I) Y Z) * (S.metric t).inner x X W
+        + S.ricciAt t x (vec2 (I := I) X W) * (S.metric t).inner x Y Z
+        - S.ricciAt t x (vec2 (I := I) Y W) * (S.metric t).inner x X Z
         + (S.scalar t x / 2)
-          * ((S.base.metric t).inner x X Z * (S.base.metric t).inner x Y W
-              - (S.base.metric t).inner x Y Z * (S.base.metric t).inner x X W) := by
+          * ((S.metric t).inner x X Z * (S.metric t).inner x Y W
+              - (S.metric t).inner x Y Z * (S.metric t).inner x X W) := by
   have h := kn_gform (I := I)
-    (metricRiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) x basis horth) X Y Z W
+    (metricRiemannFromRicci3DTraceDataAt (I := I) (S.metric t) x basis horth) X Y Z W
   simp only [neg_apply] at h
-  change S.base.rm04 t x (vec4 (I := I) X Y Z W) = _
+  change S.rm04 t x (vec4 (I := I) X Y Z W) = _
   rw [SolutionFamily.rm04, metricRm04_apply]
-  change metricRm04At (I := I) (M := M) (S.base.metric t) x (vec4 (I := I) X Y Z W) = _
+  change metricRm04At (I := I) (M := M) (S.metric t) x (vec4 (I := I) X Y Z W) = _
   rw [h]
-  simp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, SolutionOn.scalar, SolutionFamily.scalar]
+  simp only [SolutionFamily.ricciAt, SolutionFamily.scalar]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_eq_kulkarni_of_finrank_three
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (X Y Z W : TangentSpace I x) :
-    S.base.rm04 s x (vec4 (I := I) X Y Z W) =
-      -(S.ricciAt s x (vec2 (I := I) X Z)) * (S.base.metric s).inner x Y W
-        + S.ricciAt s x (vec2 (I := I) Y Z) * (S.base.metric s).inner x X W
-        + S.ricciAt s x (vec2 (I := I) X W) * (S.base.metric s).inner x Y Z
-        - S.ricciAt s x (vec2 (I := I) Y W) * (S.base.metric s).inner x X Z
+    S.rm04 s x (vec4 (I := I) X Y Z W) =
+      -(S.ricciAt s x (vec2 (I := I) X Z)) * (S.metric s).inner x Y W
+        + S.ricciAt s x (vec2 (I := I) Y Z) * (S.metric s).inner x X W
+        + S.ricciAt s x (vec2 (I := I) X W) * (S.metric s).inner x Y Z
+        - S.ricciAt s x (vec2 (I := I) Y W) * (S.metric s).inner x X Z
         + (S.scalar s x / 2)
-          * ((S.base.metric s).inner x X Z * (S.base.metric s).inner x Y W
-              - (S.base.metric s).inner x Y Z * (S.base.metric s).inner x X W) := by
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric s) x hdim
+          * ((S.metric s).inner x X Z * (S.metric s).inner x Y W
+              - (S.metric s).inner x Y Z * (S.metric s).inner x X W) := by
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.metric s) x hdim
   exact rm04_eq_kulkarni_of_orthonormalBasis (I := I) S s x horth X Y Z W
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_apply_eq_kulkarni_of_finrank_three
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : ℝ) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (s : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (v : Fin 4 → TangentSpace I x) :
-    S.base.rm04 s x v =
-      -(S.ricciAt s x (vec2 (I := I) (v 0) (v 2))) * (S.base.metric s).inner x (v 1) (v 3)
-        + S.ricciAt s x (vec2 (I := I) (v 1) (v 2)) * (S.base.metric s).inner x (v 0) (v 3)
-        + S.ricciAt s x (vec2 (I := I) (v 0) (v 3)) * (S.base.metric s).inner x (v 1) (v 2)
-        - S.ricciAt s x (vec2 (I := I) (v 1) (v 3)) * (S.base.metric s).inner x (v 0) (v 2)
+    S.rm04 s x v =
+      -(S.ricciAt s x (vec2 (I := I) (v 0) (v 2))) * (S.metric s).inner x (v 1) (v 3)
+        + S.ricciAt s x (vec2 (I := I) (v 1) (v 2)) * (S.metric s).inner x (v 0) (v 3)
+        + S.ricciAt s x (vec2 (I := I) (v 0) (v 3)) * (S.metric s).inner x (v 1) (v 2)
+        - S.ricciAt s x (vec2 (I := I) (v 1) (v 3)) * (S.metric s).inner x (v 0) (v 2)
         + (S.scalar s x / 2)
-          * ((S.base.metric s).inner x (v 0) (v 2) * (S.base.metric s).inner x (v 1) (v 3)
-              - (S.base.metric s).inner x (v 1) (v 2) * (S.base.metric s).inner x (v 0) (v 3)) := by
+          * ((S.metric s).inner x (v 0) (v 2) * (S.metric s).inner x (v 1) (v 3)
+              - (S.metric s).inner x (v 1) (v 2) * (S.metric s).inner x (v 0) (v 3)) := by
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
     funext q
     fin_cases q <;> rfl
@@ -119,15 +115,14 @@ theorem rm04_apply_eq_kulkarni_of_finrank_three
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_comp_kn_ortho
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (Rm04 : ℝ → Tensor04Section (I := I) (M := M))
     (frame : Fin 3 → (x : M) → TangentSpace I x)
     (t : ℝ) (x : M)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
-    (hsec : ∀ v : Fin 4 → TangentSpace I x, Rm04 t x v = S.base.rm04 t x v)
+    (hsec : ∀ v : Fin 4 → TangentSpace I x, Rm04 t x v = S.rm04 t x v)
     (horthf : ∀ i j : Fin 3,
-      (S.base.metric t).inner x (frame i x) (frame j x) = (if i = j then (1 : ℝ) else 0))
+      (S.metric t).inner x (frame i x) (frame j x) = (if i = j then (1 : ℝ) else 0))
     (R : Fin 3 → Fin 3 → ℝ)
     (hRdef : ∀ i j : Fin 3,
       R i j = S.ricciAt t x (vec2 (I := I) (frame i x) (frame j x)))
@@ -146,35 +141,34 @@ theorem rm04_comp_kn_ortho
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rm04_ortho_basis_eq_dim3_rm
     {x : M}
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ)
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3)
     (f : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.metric t).inner x (f i) (f j) = kd i j)
     (I0 : Fin 4 → Fin 3) :
-    S.base.rm04 t x (fun p : Fin 4 => f (I0 p)) =
+    S.rm04 t x (fun p : Fin 4 => f (I0 p)) =
       rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j)))
         (I0 0) (I0 1) (I0 2) (I0 3) := by
   classical
   let Rf : Fin 3 → Fin 3 → ℝ := fun i j =>
     S.ricciAt t x (vec2 (I := I) (f i) (f j))
-  have horth' : OrthonormalBasisAt (I := I) (S.base.metric t) x f := by
+  have horth' : OrthonormalBasisAt (I := I) (S.metric t) x f := by
     intro i j
     simpa [OrthonormalBasisAt, delta3, kd] using horth i j
-  have hsc : metricScalarAt (I := I) (S.base.metric t) x = sc Rf := by
+  have hsc : metricScalarAt (I := I) (S.metric t) x = sc Rf := by
     have h := scalar_eq_trace_orthonormal_basis (I := I) S t x horth'
-    simpa [Rf, sc, SolutionFamily.scalar, SolutionOn.scalar] using h
+    simpa [Rf, sc, SolutionFamily.scalar] using h
   have hvec : (fun p : Fin 4 => f (I0 p)) =
       vec4 (I := I) (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3)) := by
     funext p
     fin_cases p <;> rfl
   rw [hvec]
-  have h := metricRm04StdAt_eq_ricci3 (I := I) (S.base.metric t) x hdim
+  have h := metricRm04StdAt_eq_ricci3 (I := I) (S.metric t) x hdim
     (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3))
   rw [metricRm04StandardAt_apply] at h
   rw [SolutionFamily.rm04, metricRm04_apply]
   rw [h]
-  simp only [SolutionFamily.ricciAt, SolutionOn.ricciAt, Rf, rm, sc, kd, horth, hsc]
+  simp only [SolutionFamily.ricciAt, Rf, rm, sc, kd, horth, hsc]
 
 end KulkarniAndTrace
 
@@ -190,29 +184,29 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {t : ℝ} {x : M}
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) :
+    (horth : OrthonormalBasisAt (I := I) (S.metric t) x basis) :
     S.scalar t x =
       2 * ∑ i : Fin 3,
         orderedSectionalCurvaturesAt (I := I) x basis
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ i := by
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩ i := by
   let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨metricRm04At (I := I) (M := M) (S.base.metric t) x,
+    ⟨metricRm04At (I := I) (M := M) (S.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩
+        (I := I) (S.metric t) x⟩
   change S.scalar t x =
     2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i
   have htrace := traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
-    (I := I) (M := M) (S.base.metric t) x basis horth
+    (I := I) (M := M) (S.metric t) x basis horth
   calc
-    S.scalar t x = metricScalarAt (I := I) (M := M) (S.base.metric t) x := rfl
+    S.scalar t x = metricScalarAt (I := I) (M := M) (S.metric t) x := rfl
     _ = (traceNormalizedMetricCurvatureOperatorMatrixAt (I := I) (M := M)
-          (S.base.metric t) x basis).trace := htrace.symm
+          (S.metric t) x basis).trace := htrace.symm
     _ = 2 * (curvatureOperatorMatrixAt (I := I) x basis
-          (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x)).trace := by
+          (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.metric t) x)).trace := by
           rw [traceNormalizedMetricCurvatureOperatorMatrixAt,
             traceNormalizedCurvatureOperatorMatrixAt,
             traceNormalizedCurvatureOperatorMatrix3,
@@ -224,20 +218,20 @@ theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
 
 omit [SigmaCompactSpace M] in
 theorem curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {t0 K : ℝ} (hK : 0 < K)
     {x : M} (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t0) x basis)
-    (hinit : curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-      ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t0) x⟩ K) :
+    (horth : OrthonormalBasisAt (I := I) (S.metric t0) x basis)
+    (hinit : curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+      ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (S.metric t0) x⟩ K) :
     curvatureOperatorMatrixAt (I := I) x basis
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ ∈
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ ∈
       hamiltonIveyConvexMatrixRegion K 0 := by
   let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t0) x⟩
+    ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+      (I := I) (S.metric t0) x⟩
   let M : Matrix (Fin 3) (Fin 3) ℝ := curvatureOperatorMatrixAt (I := I) x basis A
   have hM : M.IsHermitian := by
     dsimp [M]
@@ -248,7 +242,7 @@ theorem curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBou
     Subsingleton.elim _ _
   have hmin : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
     have h := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := I) (S.base.metric t0) basis horth).mp hinit
+      (I := I) (S.metric t0) basis horth).mp hinit
     linarith
   have htrace : -3 * K ≤ M.trace := by
     dsimp only [M]

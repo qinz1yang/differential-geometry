@@ -26,9 +26,9 @@ theorem canonicalModelDomainVolume
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {κ ε C1 C2 : ℝ}
     (hF : IsAncientKappaSolution κ F)
     (hbase : F.S.scalar 0 F.basepoint = 1)
-    (K : CanonicalWitness F.S ε C1 C2 F.basepoint 0) :
+    (K : CanonicalWitness F.S ancientTimeInterval ε C1 C2 F.basepoint 0) :
     ENNReal.ofReal (κ * (C2⁻¹)^3) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel F.M (F.S.base.metric 0) K.domain.carrier := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel F.M (F.S.metric 0) K.domain.carrier := by
   have hC : 1 ≤ C2 := K.one_le_comparison_constant
   have hCpos : 0 < C2 := zero_lt_one.trans_le hC
   let ρ : ℝ := C2⁻¹
@@ -38,7 +38,7 @@ theorem canonicalModelDomainVolume
   let B : FlowMetricBall F.S (⟨0, K.time_mem⟩ : ancientTimeInterval.FlowTime) :=
     ⟨F.basepoint,ρ,hρ⟩
   have hBU : B.set ⊆ K.domain.carrier :=
-    (riemannianBallOf_mono (F.S.base.metric 0) F.basepoint (hρ1.trans hrad)).trans K.ball_inside
+    (riemannianBallOf_mono (F.S.metric 0) F.basepoint (hρ1.trans hrad)).trans K.ball_inside
   have hctrl : B.IsSpatiallyRmControlled := by
     intro y hy
     have hroot := K.rm_bound y (hBU hy)

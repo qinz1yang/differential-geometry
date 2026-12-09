@@ -87,9 +87,9 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
     ∀ {epsCan eps C1 C2 : ℝ}, 0 < eps → eps ≤ eta →
       4 * C2 * (Λ * (P.coreRadius ^ 2)⁻¹) < metricScalarAt D.terminal.metric x →
       ∀ᶠ t in 𝓝[<] D.endTime,
-        ∀ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric t) epsCan C1 C2 x.val,
+        ∀ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.metric t) epsCan C1 C2 x.val,
           W.capTubeHasNeckChart eps →
-            ∃ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric t) epsCan x.val W.domain.carrier,
+            ∃ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.metric t) epsCan x.val W.domain.carrier,
               W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
   obtain ⟨eta₁, heta₁, hT1⟩ := false_of_terminal_capSide.{u}
   set α : ℝ := min (eta₁ / 2) (1 / 20) with hαdef
@@ -149,9 +149,9 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
   rw [Filter.not_eventually] at hnot
   obtain ⟨τ, hτ, hfreq⟩ := Filter.frequently_iff_seq_frequently.mp hnot
   obtain ⟨φ, hφ, hφP⟩ := extraction_of_frequently_atTop hfreq
-  have hbad : ∀ n, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n))) epsCan C1 C2
+  have hbad : ∀ n, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.metric (τ (φ n))) epsCan C1 C2
       x.val, W.capTubeHasNeckChart eps ∧
-        ∀ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.base.metric (τ (φ n))) epsCan x.val
+        ∀ neck : Geometry.Neck.SpatialLocalNeck (D.slab.flow.metric (τ (φ n))) epsCan x.val
           W.domain.carrier, W.alternative ≠ Geometry.Neck.SpatialCanonicalAlternative.neck neck := by
     intro n
     have h := hφP n
@@ -167,9 +167,9 @@ theorem eventually_neck_alternative_of_mem_hornHalfRange :
   have hτφ : Tendsto (fun n => τ (φ n)) atTop (𝓝[<] D.endTime) := hτ.comp hφ.tendsto_atTop
   have hnc := hτφ.eventually
     (D.terminal.eventually_spatial_neck_or_cap (eps := epsCan) (C1 := C1) x b hbcomp hbR)
-  have hcapev : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.base.metric (τ (φ n)))
+  have hcapev : ∀ᶠ n in atTop, ∃ W : Geometry.Neck.SpatialCanonicalWitness (D.slab.flow.metric (τ (φ n)))
       epsCan C1 C2 x.val, W.capTubeHasNeckChart eps ∧
-        ∃ cap : Geometry.Neck.SpatialLocalCap (D.slab.flow.base.metric (τ (φ n))) epsCan x.val W.domain.carrier,
+        ∃ cap : Geometry.Neck.SpatialLocalCap (D.slab.flow.metric (τ (φ n))) epsCan x.val W.domain.carrier,
           ∃ depth, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.cap cap depth := by
     filter_upwards [hnc] with n hn
     obtain ⟨W, hW, hne⟩ := hbad n
@@ -491,7 +491,7 @@ theorem TerminalLimitMetric.exists_time_derivative_fields_clipped_convergence_of
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
-      G.flow eps x.1 (τ n)) :
+      G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n)) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) ∞ 2,
       (∀ t, B 0 t = metricTensorField (L.extendedMetric t)) ∧
       (∀ q t, t ∈ Icc a s → ∀ y,
@@ -620,7 +620,7 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
     {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps : ℝ} (neck : ∀ n, Perelman.CanonicalNeighborhood.StrongNeck
-      G.flow eps x.1 (τ n))
+      G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.1 (τ n))
     {δ : ℝ} (hδ : δ < 1 / 4) (k : ℕ)
     (N : ℕ → NormalizedNeck L.metric δ k) (hcenter : ∀ n, (N n).center = x)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -735,7 +735,7 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (hq : 0 < q)
     (x y : G.terminalRegularOpen)
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 x.val t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t, W.capTubeHasNeckChart eps)
     (hx : q < metricScalarAt L.metric x)
     (hy : y.val ∈ connectedComponent x.val)
     (hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x) :
@@ -807,7 +807,7 @@ theorem exists_spatial_neck_centers_of_terminal_scalar_divergence
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (q Q : ℕ → ℝ) (hq : ∀ n, 0 < q n) (hQ : ∀ n, 0 < Q n)
     (hcanonical : ∀ n, ∀ t ∈ Ioo (a n) (s n), q n < (G n).flow.scalar t (x n).val →
-      ∃ W : CanonicalWitness (G n).flow eps C1 C2 (x n).val t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C2 (x n).val t, W.capTubeHasNeckChart eps)
     (hx : ∀ n, q n < metricScalarAt (L n).metric (x n))
     (hy : ∀ n, (y n).val ∈ connectedComponent (x n).val)
     (hgap : ∀ n, C2 * metricScalarAt (L n).metric (y n) < metricScalarAt (L n).metric (x n))
@@ -888,7 +888,7 @@ theorem exists_spatial_neck_centers_at_escape_radius
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (q Q : ℕ → ℝ) (hq : ∀ n, 0 < q n) (hQ : ∀ n, 0 < Q n)
     (hcanonical : ∀ n, ∀ t ∈ Ioo (a n) (s n), q n < (G n).flow.scalar t (x n).val →
-      ∃ W : CanonicalWitness (G n).flow eps C1 C2 (x n).val t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness (G n).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G n).lt) eps C1 C2 (x n).val t, W.capTubeHasNeckChart eps)
     (hx : ∀ n, q n < metricScalarAt (L n).metric (x n))
     (hy : ∀ n, (y n).val ∈ connectedComponent (x n).val)
     (hgap : ∀ n, C2 * metricScalarAt (L n).metric (y n) < metricScalarAt (L n).metric (x n))
@@ -1105,7 +1105,7 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 theorem quarter_scalar_le_on_closedBall_of_gradientBoundBefore {Cgrad : ℝ≥0} {q ρ τ : ℝ}
     (hgrad : G.GradientBoundBefore Cgrad q s) (hτ : τ ∈ Ioo a s) (hq0 : 0 < q) (hρ : 0 ≤ ρ)
     (x : P.Carrier) (hq : q < G.flow.scalar τ x / (4 * (1 + Cgrad * ρ) ^ 2)) :
-    ∀ w ∈ riemannianClosedBallOf (G.flow.base.metric τ) x
+    ∀ w ∈ riemannianClosedBallOf (G.flow.metric τ) x
       (ρ / Real.sqrt (G.flow.scalar τ x)),
       G.flow.scalar τ x / (4 * (1 + Cgrad * ρ) ^ 2) ≤ G.flow.scalar τ w := by
   intro w hw
@@ -1119,7 +1119,7 @@ theorem quarter_scalar_le_on_closedBall_of_gradientBoundBefore {Cgrad : ℝ≥0}
   by_contra hlt
   have hkey :=
     DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
-      (g := G.flow.base.metric τ) (f := G.flow.scalar τ)
+      (g := G.flow.metric τ) (f := G.flow.scalar τ)
       ((scalarSmoothOfSolution G.flow τ).of_le (by simp))
       Cgrad.coe_nonneg hq (fun z hz v => hgrad z τ hτ hz v)
       (div_le_self hR.le (by nlinarith)) (not_le.mp hlt).le (by positivity) hw
@@ -1150,18 +1150,18 @@ theorem TerminalLimitMetric.scalar_le_on_slice_ball_of_image_closedBall
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen) {r Q η τ : ℝ} (hr : 0 < r)
     (hL : ∀ w : G.terminalRegularOpen,
       riemannianEDistOf L.metric x w < ENNReal.ofReal (2 * r) → metricScalarAt L.metric w ≤ Q)
-    (hsub : riemannianBallOf (G.flow.base.metric τ) x.val (16 * r / 17) ⊆
+    (hsub : riemannianBallOf (G.flow.metric τ) x.val (16 * r / 17) ⊆
       Subtype.val '' riemannianClosedBallOf L.metric x r)
     (hclose : ∀ w ∈ riemannianClosedBallOf L.metric x r,
-      |metricScalarAt (G.flow.base.metric τ) w.val - metricScalarAt L.metric w| < η) :
-    ∀ z ∈ riemannianBallOf (G.flow.base.metric τ) x.val (16 * r / 17),
+      |metricScalarAt (G.flow.metric τ) w.val - metricScalarAt L.metric w| < η) :
+    ∀ z ∈ riemannianBallOf (G.flow.metric τ) x.val (16 * r / 17),
       G.flow.scalar τ z ≤ Q + η := by
   intro z hz
   obtain ⟨w, hw, rfl⟩ := hsub hz
   have h1 := abs_lt.mp (hclose w hw)
   have h2 := hL w (lt_of_le_of_lt hw ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
     (by linarith)))
-  change metricScalarAt (G.flow.base.metric τ) w.val ≤ Q + η
+  change metricScalarAt (G.flow.metric τ) w.val ≤ Q + η
   linarith [h1.2]
 
 end OrientedThreeStage.IncomingSlab

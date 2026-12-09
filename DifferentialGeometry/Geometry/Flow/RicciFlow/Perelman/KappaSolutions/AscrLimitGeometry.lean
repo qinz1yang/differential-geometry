@@ -151,7 +151,7 @@ theorem ancientKappaThree_of_selected_pointed_ancient_limit
     (hbase : ∀ i, PointedFlowScalarAtBase (I := I) (X.term i) 1)
     (hphi : StrictMono phi)
     (hlocal : ∀ A : ℝ, ∀ᶠ i in atTop, ∀ t ∈ X.D.carrier, ∀ z : (X.term i).M,
-      (riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint z).toReal ≤ A →
         0 ≤ (X.term i).S.scalar t z ∧ (X.term i).S.scalar t z ≤ 4)
     (hconnected : ConnectedSpace L.M)
@@ -192,14 +192,14 @@ theorem ancientKappaThree_of_selected_pointed_ancient_limit
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
     have hcone : ∀ y : L.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (L.S.base.metric t) y ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Filter.Eventually.of_forall ?_
       intro k y _hy _hs
       change metricAlgebraicCurvatureTensorAt (I := I)
-          ((X.term (phi k)).S.base.metric t) (Phi.map k y) ∈
+          ((X.term (phi k)).S.metric t) (Phi.map k y) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w
@@ -260,7 +260,7 @@ theorem terminalCurvatureNormalizedFlowSeq_ancient_limit_geometry
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F) (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3) (x : ℕ → F.M) (r : ℕ → ℝ)
     (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
-    (hlocal : ∀ i z, (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal <
+    (hlocal : ∀ i z, (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal <
       r i → F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i))
     (hexpand : Tendsto (fun i => r i * Real.sqrt (F.S.scalar 0 (x i))) atTop atTop)
     (L : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)

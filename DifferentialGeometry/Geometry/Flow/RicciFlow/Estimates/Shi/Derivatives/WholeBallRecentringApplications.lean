@@ -33,15 +33,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem exists_shi_whole_ball_bound_of_order_le (N : ℕ) {τ C₀ : ℝ} (hτ : 0 < τ)
     (hC₀ : 0 < C₀) :
     ∃ B : ℝ, 0 ≤ B ∧
-      ∀ {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+      ∀ {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ {t s : ℝ}, 0 < s →
       Icc (t - τ * s ^ 2) t ⊆ D.carrier → Ioo (t - τ * s ^ 2) t ⊆ D.regular →
-      ∀ p : M, IsCompact (riemannianClosedBallOf (S.base.metric t) p (3 * s / 2)) →
+      ∀ p : M, IsCompact (riemannianClosedBallOf (S.metric t) p (3 * s / 2)) →
       (∀ u ∈ Icc (t - τ * s ^ 2) t,
-        ∀ y ∈ riemannianClosedBallOf (S.base.metric t) p (3 * s / 2),
-          curvDerivNormSq (I := I) 0 (S.base.metric u) y ≤ (C₀ / s ^ 2) ^ 2) →
-      ∀ m ≤ N, ∀ q ∈ riemannianBallOf (S.base.metric t) p s,
-        curvDerivNorm (I := I) m (S.base.metric t) q ≤ B / s ^ (m + 2) := by
+        ∀ y ∈ riemannianClosedBallOf (S.metric t) p (3 * s / 2),
+          curvDerivNormSq (I := I) 0 (S.metric u) y ≤ (C₀ / s ^ 2) ^ 2) →
+      ∀ m ≤ N, ∀ q ∈ riemannianBallOf (S.metric t) p s,
+        curvDerivNorm (I := I) m (S.metric t) q ≤ B / s ^ (m + 2) := by
   let c : ℕ → ℝ := fun m =>
     shiLocalUniformBound (Module.finrank ℝ E) m (C₀ * τ / 2)
         (Real.sqrt C₀ / (8 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * (C₀ * τ / 2)))) *

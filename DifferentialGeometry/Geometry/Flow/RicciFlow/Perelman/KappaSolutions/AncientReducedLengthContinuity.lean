@@ -67,18 +67,18 @@ theorem continuousOn_redLength_space_time_of_ancient
 
 omit [I.Boundaryless] in
 private theorem redLength_curvatureNormalizedSolution_one
-    {T : ℝ} (hT : T ∈ ancientTimeInterval.carrier) (p q : F.M) (tau : ℝ) :
-    redLength (curvatureNormalizedSolution F.S T 1 zero_lt_one hT) 0 p q tau =
+    {T : ℝ} (p q : F.M) (tau : ℝ) :
+    redLength (curvatureNormalizedSolution F.S T 1 zero_lt_one) 0 p q tau =
       redLength F.S T p q tau := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hd (gamma : ℝ → F.M) (s : ℝ) :
-      lDensity (curvatureNormalizedSolution F.S T 1 zero_lt_one hT) 0 gamma s =
+      lDensity (curvatureNormalizedSolution F.S T 1 zero_lt_one) 0 gamma s =
         lDensity F.S T gamma s := by
     simp only [lDensity, lSpeedSq, curvatureNormalizedSolution_scalar,
       curvatureNormalizedSolution_metric, rescaledMetric, parabolicTime,
       inv_one, div_one, one_mul, zero_sub, ← sub_eq_add_neg, scaleMetric_inner]
   have hl (gamma : ℝ → F.M) :
-      lLength (curvatureNormalizedSolution F.S T 1 zero_lt_one hT) 0 gamma 0 tau =
+      lLength (curvatureNormalizedSolution F.S T 1 zero_lt_one) 0 gamma 0 tau =
         lLength F.S T gamma 0 tau := by
     exact congrArg (fun f : ℝ → ℝ => ∫ s in (0 : ℝ)..tau, f s) (funext (hd gamma))
   simp only [redLength, lCost, hl]
@@ -93,7 +93,7 @@ private theorem continuousOn_redLength_space_time_of_scalar_ne_zero
     isAncientKappaSolution_curvatureNormalizedFlow_of_scalar_ne_zero
       F hF T 1 zero_lt_one hT x hx
   have hc := continuousOn_redLength_space_time_of_ancient G hG p
-  exact hc.congr (fun z _ => (redLength_curvatureNormalizedSolution_one F hT p z.2 z.1).symm)
+  exact hc.congr (fun z _ => (redLength_curvatureNormalizedSolution_one F p z.2 z.1).symm)
 
 theorem eventually_continuousOn_redLength_space_time_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :

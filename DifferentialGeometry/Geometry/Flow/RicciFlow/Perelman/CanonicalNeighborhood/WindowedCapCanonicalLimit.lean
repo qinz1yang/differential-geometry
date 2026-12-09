@@ -33,10 +33,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_isotopy_image_tube_strip
-    (cap : LocalCap S eps x t U) :
+    (cap : LocalCap S D eps x t U) :
     ∃ d : ℝ, 0 < d ∧ d < 1 ∧ ∃ F : ℝ → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M,
       ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
       ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => (F q.1).symm q.2) ∧
@@ -108,7 +108,7 @@ theorem LocalCap.exists_isotopy_image_tube_strip
         rw [prodMap_image_prod, image_id, hinterval]
 
 theorem LocalCap.exists_isotopy_with_strict_tube_depth [PreconnectedSpace M]
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
+    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y) :
     ∃ F : ℝ → M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M,
       ContMDiff (𝓘(ℝ).prod Topology.Manifold.ThreeSpaceModel) Topology.Manifold.ThreeSpaceModel ∞ (fun q : ℝ × M => F q.1 q.2) ∧
@@ -148,13 +148,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 theorem LocalCap.exists_strict_tube_depth [PreconnectedSpace M]
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
-    {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S eps x 0 U)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
+    {eps alpha : ℝ} {x : M} {U : Set M} (cap : LocalCap S ancientTimeInterval eps x 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
     (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y) :
-    ∃ cap' : LocalCap S (2 * alpha) x 0 U, ∃ r' : ℝ, r < r' ∧
+    ∃ cap' : LocalCap S ancientTimeInterval (2 * alpha) x 0 U, ∃ r' : ℝ, r < r' ∧
       ∀ y ∈ cap'.tube, r' ≤ Geometry.Metric.metricDistance g x y := by
   obtain ⟨F, hF, _hFi, hF0, hFx, hFU, hstrict, _hsupport⟩ :=
     cap.exists_isotopy_with_strict_tube_depth g hdepth
@@ -170,7 +170,7 @@ theorem LocalCap.exists_strict_tube_depth [PreconnectedSpace M]
     · positivity
     · exact (div_le_one (by positivity)).mpr (le_add_of_nonneg_left (Nat.cast_nonneg n))
   obtain ⟨r', hrr', hdist⟩ := hstrict (τ n) hτmem
-  have hout : ∃ cap'' : LocalCap S (2 * alpha) (F (τ n) x) 0 (F (τ n) '' U),
+  have hout : ∃ cap'' : LocalCap S ancientTimeInterval (2 * alpha) (F (τ n) x) 0 (F (τ n) '' U),
       ∃ r' : ℝ, r < r' ∧ ∀ y ∈ cap''.tube, r' ≤ Geometry.Metric.metricDistance g x y := by
     refine ⟨cap', r', hrr', ?_⟩
     intro y hy
@@ -179,31 +179,31 @@ theorem LocalCap.exists_strict_tube_depth [PreconnectedSpace M]
   exact hout
 
 theorem CanonicalWitness.exists_cap_with_strict_depth [PreconnectedSpace M]
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) ancientTimeInterval} (hS : IsSolutionOn S)
-    {eps alpha C1 C2 : ℝ} {x : M} (K : CanonicalWitness S eps C1 C2 x 0)
-    (cap : LocalCap S eps x 0 K.domain.carrier)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} (hS : IsSolutionOn S ancientTimeInterval)
+    {eps alpha C1 C2 : ℝ} {x : M} (K : CanonicalWitness S ancientTimeInterval eps C1 C2 x 0)
+    (cap : LocalCap S ancientTimeInterval eps x 0 K.domain.carrier)
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
-    ∃ K' : CanonicalWitness S (2 * alpha) C1 C2 x 0,
+    ∃ K' : CanonicalWitness S ancientTimeInterval (2 * alpha) C1 C2 x 0,
       K'.domain = K.domain ∧ K'.radius = K.radius ∧
-      ∃ cap' : LocalCap S (2 * alpha) x 0 K'.domain.carrier, ∃ depth,
+      ∃ cap' : LocalCap S ancientTimeInterval (2 * alpha) x 0 K'.domain.carrier, ∃ depth,
         K'.alternative = CanonicalAlternative.cap cap' depth ∧
         ∀ y ∈ cap'.tube,
-          10000 / Real.sqrt (S.scalar 0 x) < Geometry.Metric.metricDistance (S.base.metric 0) x y := by
+          10000 / Real.sqrt (S.scalar 0 x) < Geometry.Metric.metricDistance (S.metric 0) x y := by
   obtain ⟨depth, heq⟩ := hcap
   have hfrontier : ∀ y ∈ frontier cap.core.carrier,
-      10000 / Real.sqrt (S.scalar 0 x) ≤ Geometry.Metric.metricDistance (S.base.metric 0) x y := by
+      10000 / Real.sqrt (S.scalar 0 x) ≤ Geometry.Metric.metricDistance (S.metric 0) x y := by
     intro y hy
     rw [← cap.overlap_eq] at hy
     exact depth y hy.2
   obtain ⟨cap', r', hrr', hdepth⟩ := cap.exists_strict_tube_depth hS ha hsmall heps
-    (S.base.metric 0) hfrontier
+    (S.metric 0) hfrontier
   have hdeep : ∀ y ∈ cap'.tube,
-      10000 / Real.sqrt (S.scalar 0 x) ≤ Geometry.Metric.metricDistance (S.base.metric 0) x y :=
+      10000 / Real.sqrt (S.scalar 0 x) ≤ Geometry.Metric.metricDistance (S.metric 0) x y :=
     fun y hy => hrr'.le.trans (hdepth y hy)
   have hv : K.alternative.requiresVolume := by rw [heq]; trivial
-  let K' : CanonicalWitness S (2 * alpha) C1 C2 x 0 :=
+  let K' : CanonicalWitness S ancientTimeInterval (2 * alpha) C1 C2 x 0 :=
     { K with
       eps_pos := by positivity
       eps_lt_one := by linarith
@@ -240,10 +240,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem LocalCap.eventually_transport_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -253,12 +253,12 @@ theorem LocalCap.eventually_transport_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha : ℝ} {p : L.M} {U : Set L.M} (cap : LocalCap L.S eps p 0 U)
+    {eps alpha : ℝ} {p : L.M} {U : Set L.M} (cap : LocalCap L.S ancientTimeInterval eps p 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
-    ∀ᶠ i in atTop, ∃ cap' : LocalCap (S (phi i)) (2 * alpha)
+    ∀ᶠ i in atTop, ∃ cap' : LocalCap (S (phi i)) (D (phi i)) (2 * alpha)
         ((W (phi i)).embedding (F.map i p)) (t (phi i))
         ((Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' U),
       cap'.tube = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i)
@@ -270,7 +270,7 @@ theorem LocalCap.eventually_transport_of_windowed_models
   classical
   let Psi := fun i => Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   have hnecks : ∀ j : Fin cap.chain.count, ∀ᶠ i in atTop,
-      ∃ nk : StrongNeck (S (phi i)) (2 * alpha) (Psi i (cap.chain.centers j)) (t (phi i)),
+      ∃ nk : StrongNeck (S (phi i)) (D (phi i)) (2 * alpha) (Psi i (cap.chain.centers j)) (t (phi i)),
         nk.map = Geometry.Metric.partialDiffeomorphTransMixed (cap.chain.necks j).map (Psi i) := by
     intro j
     exact (cap.chain.necks j).eventually_transport_of_windowed_models hS W hdelta hreg
@@ -288,10 +288,10 @@ theorem LocalCap.eventually_transport_of_windowed_models
     necks (fun j => hmap j), rfl, rfl, rfl⟩
 
 theorem LocalCap.eventually_transport_with_depth_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -301,17 +301,17 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha : ℝ} {U : Set L.M} (cap : LocalCap L.S eps L.basepoint 0 U)
+    {eps alpha : ℝ} {U : Set L.M} (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
-    (hfar : ∀ y ∈ cap.tube, 10000 < Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y) :
-    ∀ᶠ i in atTop, ∃ cap' : LocalCap (S (phi i)) (2 * alpha) (x (phi i)) (t (phi i))
+    (hfar : ∀ y ∈ cap.tube, 10000 < Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y) :
+    ∀ᶠ i in atTop, ∃ cap' : LocalCap (S (phi i)) (D (phi i)) (2 * alpha) (x (phi i)) (t (phi i))
         ((Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' U),
       (∀ z ∈ cap'.tube,
         10000 / Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) ≤
-          Geometry.Metric.metricDistance ((S (phi i)).base.metric (t (phi i))) (x (phi i)) z) ∧
+          Geometry.Metric.metricDistance ((S (phi i)).metric (t (phi i))) (x (phi i)) z) ∧
       cap'.tube = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i)
         (W (phi i)).embedding) '' cap.tube ∧
       cap'.core.carrier = (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i)
@@ -323,19 +323,19 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel ∞ L.M := L.smooth
   let _ : ∀ j, IsManifold Topology.Manifold.ThreeSpaceModel 1 (M j) := fun j => inferInstance
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 L.M := inferInstance
-  have hcont : Continuous (fun y : L.M => Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y) := by
+  have hcont : Continuous (fun y : L.M => Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
     exact (ENNReal.continuousAt_toReal
-      (riemannianEDistOf_ne_top (L.S.base.metric 0) L.basepoint y)).comp
-        (continuous_riemannianEDist (L.S.base.metric 0) L.basepoint).continuousAt
+      (riemannianEDistOf_ne_top (L.S.metric 0) L.basepoint y)).comp
+        (continuous_riemannianEDist (L.S.metric 0) L.basepoint).continuousAt
   let z : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   have hne : cap.tube.Nonempty := by
     refine ⟨cap.tubeMap (z, 0), ?_⟩
     rw [← cap.tube_eq]
     exact ⟨(z, 0), ⟨mem_univ _, by norm_num⟩, rfl⟩
   obtain ⟨y0, hy0, hmin⟩ := cap.isCompact_tube.exists_isMinOn hne hcont.continuousOn
-  let d := Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y0
+  let d := Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y0
   have hd : 10000 < d := hfar y0 hy0
   have hd0 : 0 < d := lt_trans (by norm_num : (0 : ℝ) < 10000) hd
   let eta := min (1 / 4 : ℝ) ((d - 10000) / (2 * d))
@@ -355,14 +355,14 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
     ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).scalar_pos
   have hcompare (K : Set L.M) (hK : IsCompact K) : ∀ᶠ i in atTop,
       K ⊆ (Psi i).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (g i) (Psi i) K (Icc (-1 : ℝ) 0) 0 eta) :=
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (g i) (Psi i) K (Icc (-1 : ℝ) 0) 0 eta) :=
     WindowedModelWitness.eventually_composed_comparison hS W hdelta
       (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
       hK zero_lt_one 0 heta
-  have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
+  have hc : RiemannianMetricComplete (L.S.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
   have hdist := Geometry.Metric.Comparison.eventually_metricDistance_bounds_on_compact_of_comparisons
-    L.S.base.metric g Psi (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num)
+    L.S.metric g Psi (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num)
     heta.le (lt_of_le_of_lt heta4 (by norm_num : (1 / 4 : ℝ) < 1))
     hc hcompare (cap.isCompact_tube.insert L.basepoint)
   have hcaps := cap.eventually_transport_of_windowed_models hS W hdelta hreg
@@ -375,7 +375,7 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
     rw [hb, (W (phi i)).base_map]
   have hdeep : ∀ z ∈ cap'.tube,
       10000 / Real.sqrt ((S (phi i)).scalar (t (phi i)) (Psi i L.basepoint)) ≤
-        Geometry.Metric.metricDistance ((S (phi i)).base.metric (t (phi i))) (Psi i L.basepoint) z := by
+        Geometry.Metric.metricDistance ((S (phi i)).metric (t (phi i))) (Psi i L.basepoint) z := by
     intro z hz
     rw [htube] at hz
     obtain ⟨y, hy, rfl⟩ := hz
@@ -387,21 +387,21 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
     rw [hbase] at hlower ⊢
     exact (div_le_iff₀ (Real.sqrt_pos.mpr (W (phi i)).scalar_pos)).mpr (by
       simpa only [mul_comm, Geometry.Metric.metricDistance] using hlower)
-  have hout : ∃ cap' : LocalCap (S (phi i)) (2 * alpha) (Psi i L.basepoint)
+  have hout : ∃ cap' : LocalCap (S (phi i)) (D (phi i)) (2 * alpha) (Psi i L.basepoint)
         (t (phi i)) (Psi i '' U),
       (∀ z ∈ cap'.tube,
         10000 / Real.sqrt ((S (phi i)).scalar (t (phi i)) (Psi i L.basepoint)) ≤
-          Geometry.Metric.metricDistance ((S (phi i)).base.metric (t (phi i))) (Psi i L.basepoint) z) ∧
+          Geometry.Metric.metricDistance ((S (phi i)).metric (t (phi i))) (Psi i L.basepoint) z) ∧
       cap'.tube = Psi i '' cap.tube ∧ cap'.core.carrier = Psi i '' cap.core.carrier ∧
       cap'.tubeMap = cap.tubeMap.trans (Psi i) :=
     ⟨cap', hdeep, htube, hcore, hmap⟩
   rwa [hbase] at hout
 
 theorem LocalCap.eventually_canonicalAlternative_of_windowed_models
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -411,13 +411,13 @@ theorem LocalCap.eventually_canonicalAlternative_of_windowed_models
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C : ℝ} {U : Set L.M} (cap : LocalCap L.S eps L.basepoint 0 U)
+    {eps alpha C : ℝ} {U : Set L.M} (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 U)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
-    (hfar : ∀ y ∈ cap.tube, 20000 ≤ Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y) :
-    ∀ᶠ i in atTop, Nonempty (CanonicalAlternative (S (phi i)) (2 * alpha) C
+    (hfar : ∀ y ∈ cap.tube, 20000 ≤ Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y) :
+    ∀ᶠ i in atTop, Nonempty (CanonicalAlternative (S (phi i)) (D (phi i)) (2 * alpha) C
       (x (phi i)) (t (phi i))
       ((Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' U)) := by
   filter_upwards [cap.eventually_transport_with_depth_of_windowed_models hS W hdelta hreg
@@ -457,10 +457,10 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   [∀ i, IsManifold Topology.Manifold.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap_with_strict_depth
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -470,16 +470,16 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap_with_strict_
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
-    (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier)
+    (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier)
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance alpha)
-    (hfar : ∀ y ∈ cap.tube, 10000 < Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
+    (hfar : ∀ y ∈ cap.tube, 10000 < Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y) :
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -548,7 +548,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap_with_strict_
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  let K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
+  let K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2) C (x (phi i)) (t (phi i)) := {
     Q_pos := (W (phi i)).scalar_pos
     time_mem := (W (phi i)).time_mem
     eps_pos := by positivity
@@ -582,10 +582,10 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap_with_strict_
   exact ⟨K', rfl, cap', hdepth, rfl, htube, hcore, hmap⟩
 
 theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap
-    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M i) (D i)}
-    (hS : ∀ i, IsSolutionOn (S i)) {delta : ℕ → ℝ} {kappa : ℝ}
+    {D : ℕ → RealTimeInterval} {S : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M i)}
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) {delta : ℕ → ℝ} {kappa : ℝ}
     {x : ∀ i, M i} {t : ℕ → ℝ}
-    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (x i) (t i))
+    (W : ∀ i, WindowedModelWitness (delta i) kappa (S i) (D i) (x i) (t i))
     (hdelta : Tendsto delta atTop (𝓝 0))
     (hreg : ∀ i, Ioo (t i - (delta i * (S i).scalar (t i) (x i))⁻¹) (t i) ⊆ (D i).regular)
     (L : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
@@ -595,15 +595,15 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap
       (L.atTime 0) phi)
     (hcmp : ∀ K : Set L.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
       ∀ eta : ℝ, 0 < eta → ∀ᶠ i in atTop,
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.base.metric (W (phi i)).model.S.base.metric
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn L.S.metric (W (phi i)).model.S.metric
           (F.map i) K (Icc (-A) 0) order eta))
-    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S eps C1 C2 L.basepoint 0)
+    {eps alpha C1 C2 : ℝ} (K : CanonicalWitness L.S ancientTimeInterval eps C1 C2 L.basepoint 0)
     (hscalar : L.S.scalar 0 L.basepoint = 1)
-    (cap : LocalCap L.S eps L.basepoint 0 K.domain.carrier)
+    (cap : LocalCap L.S ancientTimeInterval eps L.basepoint 0 K.domain.carrier)
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < Geometry.Neck.neckModelTolerance (Geometry.Neck.neckModelTolerance alpha / 4)) :
-    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
+    ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (D (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
@@ -622,7 +622,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_cap
   have htol : 2 * beta < Geometry.Neck.neckModelTolerance alpha := by
     dsimp only [beta]
     linarith [Geometry.Neck.neckModelTolerance_pos ha]
-  have hfar : ∀ y ∈ cap₀.tube, 10000 < Geometry.Metric.metricDistance (L.S.base.metric 0) L.basepoint y := by
+  have hfar : ∀ y ∈ cap₀.tube, 10000 < Geometry.Metric.metricDistance (L.S.metric 0) L.basepoint y := by
     intro y hy
     simpa only [hscalar, Real.sqrt_one, div_one] using hstrict y hy
   have hh := K₀.eventually_image_of_windowed_models_of_cap_with_strict_depth hS W hdelta hreg L hcomplete

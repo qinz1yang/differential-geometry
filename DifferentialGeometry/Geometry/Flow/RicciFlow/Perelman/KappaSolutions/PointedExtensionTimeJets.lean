@@ -35,13 +35,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem exists_bump_metric_time_jets
     (R : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := U) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := U)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hχ01 : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     (hsupp : tsupport χ ⊆ (U : Set M)) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2,
       (∀ t, B 0 t = metricTensorField
-        (R.bumpExtendOpen U (S.base.metric t) χ hχ hχ01 hsupp)) ∧
+        (R.bumpExtendOpen U (S.metric t) χ hχ hχ01 hsupp)) ∧
       ∀ q t, t ≤ b → ∀ x : M,
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Iic b) t := by
   classical
@@ -49,20 +49,20 @@ private theorem exists_bump_metric_time_jets
   obtain ⟨C, hCvalue, hCout, hCderiv⟩ := Geometry.Metric.exists_tensor_bump_time_tower U 2 A χ hχ hsupp (Iic b)
     (fun q t ht x => (hA q t ht x).2)
   let G : ℝ → SmoothRiemannianMetric I M :=
-    fun t => R.bumpExtendOpen U (S.base.metric t) χ hχ hχ01 hsupp
+    fun t => R.bumpExtendOpen U (S.metric t) χ hχ hχ01 hsupp
   have hmetric (t : ℝ) (x : M) : metricTensorField (G t) x =
       C 0 t x + (1 - χ x) • metricTensorField R x := by
     apply tensor0SSpace_ext 2 x
     intro v
     simp only [metricTensorField_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     by_cases hx : x ∈ U
-    · rw [bumpExtendOpen_inner_of_mem R U (S.base.metric t) χ hχ hχ01 hsupp x hx,
+    · rw [bumpExtendOpen_inner_of_mem R U (S.metric t) χ hχ hχ01 hsupp x hx,
         hCvalue 0 t x hx v, hzero t]
-      erw [metricTensorField_apply (I := I) (M := U) (S.base.metric t) ⟨x, hx⟩ v]
+      erw [metricTensorField_apply (I := I) (M := U) (S.metric t) ⟨x, hx⟩ v]
       rfl
     · have hxSupp : x ∉ tsupport χ := fun h => hx (hsupp h)
       have hχzero : χ x = 0 := image_eq_zero_of_notMem_tsupport hxSupp
-      rw [bumpExtendOpen_inner_of_notMem_tsupport R U (S.base.metric t) χ hχ hχ01 hsupp x hxSupp,
+      rw [bumpExtendOpen_inner_of_notMem_tsupport R U (S.metric t) χ hχ hχ01 hsupp x hxSupp,
         hCout 0 t x hx]
       simp only [hχzero, Tensor0SSpace.zero_apply, sub_zero, one_mul, zero_add]
   let B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2 := fun q t =>
@@ -129,7 +129,7 @@ theorem exists_pointed_extension_time_jets
         ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
           ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
             (G i t).inner x v w =
-              ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+              ((X.term (phi i)).S.metric t).inner (Phi.map i x)
                 (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   classical
   have hsrc : SourceIsSigmaCompact Phi := fun i =>
@@ -233,14 +233,14 @@ theorem exists_pointed_metric_error_time_jets
     {c : ℝ} (hcarrier : X.D.carrier = Iic c) (hregular : X.D.regular = Iio c) :
     ∃ G : ℕ → ℝ → SmoothRiemannianMetric I L.M,
     ∃ J : ℕ → ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2,
-      (∀ i t, J i 0 t = metricTensorField (G i t) - metricTensorField (L.S.base.metric t)) ∧
+      (∀ i t, J i 0 t = metricTensorField (G i t) - metricTensorField (L.S.metric t)) ∧
       (∀ i q t, t ≤ c → ∀ x : L.M,
         HasDerivWithinAt (fun s => J i q s x) (J i (q + 1) t x) (Iic c) t) ∧
       ∀ K : Set L.M, IsCompact K → ∀ᶠ i in atTop,
         ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source i ∧
           ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
             (G i t).inner x v w =
-              ((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+              ((X.term (phi i)).S.metric t).inner (Phi.map i x)
                 (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w) := by
   obtain ⟨G, B, hBzero, hBderiv, hG⟩ := exists_pointed_extension_time_jets Phi hcarrier hregular
   obtain ⟨C, hCzero, hCderiv⟩ := exists_ancient_ordinary_metric_time_jets

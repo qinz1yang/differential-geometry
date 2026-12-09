@@ -26,12 +26,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 private theorem WindowedModelWitness.round_component_of_round_model
     {delta kappa epsR eps : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
+    (W : WindowedModelWitness delta kappa S D x t)
     (R : RoundComponent W.model.S epsR W.model.basepoint 0 univ)
     (order : ℕ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR1 : epsR < 1)
@@ -65,7 +65,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
   let _ : ConnectedSpace W.model.M := Phi.surjective.connectedSpace Phi.continuous
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hball : (univ : Set W.model.M) ⊆
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius delta) := by
     intro y _
     obtain ⟨z, rfl⟩ := Phi.surjective y
     have hd := metricDistance_le_of_roundComponent_edistDiameter
@@ -80,16 +80,16 @@ private theorem WindowedModelWitness.round_component_of_round_model
           _ ≤ (2 : ℝ) ^ 2 := by norm_num
     have hDia : 0 ≤ Real.pi / Real.sqrt (1 / 6) :=
       div_nonneg Real.pi_pos.le (Real.sqrt_nonneg _)
-    have hdist : Geometry.Metric.metricDistance (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤
+    have hdist : Geometry.Metric.metricDistance (W.model.S.metric 0) W.model.basepoint (Phi z) ≤
         modelRadius delta := by
       exact (hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)).trans
         ((le_add_of_nonneg_right zero_le_one).trans hbuffer)
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤ _
+    change riemannianEDistOf (W.model.S.metric 0) W.model.basepoint (Phi z) ≤ _
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top
-      (W.model.S.base.metric 0) W.model.basepoint (Phi z))]
+      (W.model.S.metric 0) W.model.basepoint (Phi z))]
     exact ENNReal.ofReal_le_ofReal hdist
   have hsrc : (univ : Set W.model.M) ⊆ W.embedding.source :=
-    hball.trans ((riemannianClosedBallOf_mono (W.model.S.base.metric 0)
+    hball.trans ((riemannianClosedBallOf_mono (W.model.S.metric 0)
       W.model.basepoint (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have hcont : Continuous (W.embedding : W.model.M → M) :=
     continuousOn_univ.mp (W.embedding.contMDiffOn_toFun.continuousOn.mono hsrc)
@@ -103,14 +103,14 @@ private theorem WindowedModelWitness.round_component_of_round_model
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hm : scaleMetric (W.model.S.scalar 0 W.model.basepoint) R.Q_pos
-      (W.model.S.base.metric 0) = W.model.S.base.metric 0 := by
+      (W.model.S.metric 0) = W.model.S.metric 0 := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, hbase, one_mul]
   have cmp : Geometry.Metric.Comparison.MetricComparisonOn
-      (fun _ => scaleMetric (W.model.S.scalar 0 W.model.basepoint) R.Q_pos (W.model.S.base.metric 0))
-      (fun _ => scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t))
-      W.embedding (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+      (fun _ => scaleMetric (W.model.S.scalar 0 W.model.basepoint) R.Q_pos (W.model.S.metric 0))
+      (fun _ => scaleMetric (S.scalar t x) W.scalar_pos (S.metric t))
+      W.embedding (riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
         (modelRadius delta)) {0} (modelOrder delta) delta := by
     simpa only [hm, rescaledMetric, parabolicTime_zero] using
       W.comparison.freezeTime ht0 W.eps_pos.le ({0} : Set ℝ)
@@ -125,9 +125,9 @@ theorem exists_windowedModelWitness_round_component_of_model_round_component {ep
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 ∧ ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ}
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
         RoundComponent W.model.S eta W.model.basepoint 0 univ →
         Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   let order := ⌈eps⁻¹⌉₊
@@ -165,9 +165,9 @@ theorem exists_windowedModelWitness_round_component {eps : ℝ}
     ∃ delta0 : ℝ, 0 < delta0 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+        {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
         {delta kappa : ℝ} {x : M} {t : ℝ}
-        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta0 →
+        (W : WindowedModelWitness delta kappa S D x t), delta ≤ delta0 →
         KappaSolutions.IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) W.model →
         Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   obtain ⟨eta, heta, _, delta0, hdelta0, htransfer⟩ :=

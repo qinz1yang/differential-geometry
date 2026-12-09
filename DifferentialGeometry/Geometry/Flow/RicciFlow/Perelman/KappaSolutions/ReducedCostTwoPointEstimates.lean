@@ -40,11 +40,11 @@ def ReducedCostChangingDistanceBound
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau →
+            ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau →
         ∃ D : ℝ → ℝ,
           D 0 = 0 ∧
           D 1 = (Real.sqrt tau)⁻¹ *
-            (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ∧
+            (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ∧
           ContinuousOn D (Icc 0 1) ∧
           (∀ c ∈ Ioc (0 : ℝ) 1, AbsolutelyContinuousOnInterval D c 1) ∧
           ∀ t ∈ Ioo (0 : ℝ) 1, ∀ eps : ℝ, 0 < eps →
@@ -83,7 +83,7 @@ theorem reducedCostDistanceEikonal_of_changingDistance
   have hstep := ContinuousOn.sub_le_integral_of_dini_le (f := D) (g := G) (a := 0) (b := 1)
     (by norm_num) hcont hac hGint hdini
   have hmain : (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ≤ ∫ s in (0 : ℝ)..1, G s := by
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ≤ ∫ s in (0 : ℝ)..1, G s := by
     have h' : D 1 - D 0 ≤ ∫ s in (0 : ℝ)..1, G s := hstep
     rwa [hD1, hD0, sub_zero] at h'
   simpa only [G] using hmain
@@ -99,7 +99,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_changingDistance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
   ancientKappaThree_reducedCost_two_point_of_distanceBound (I := I) F
@@ -114,7 +114,7 @@ theorem reducedCostChangingDistanceBound_of_slope
   obtain ⟨gamma₁, gamma₂, h0₁, h0₂, h1₁, h1₂, hcont, hac, hdini⟩ :=
     h hF hdim x a b htau hle hfar
   refine ⟨fun s : ℝ => (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal,
+      (riemannianEDistOf (F.S.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal,
     ?_, ?_, hcont, hac, hdini⟩
   · dsimp only
     rw [mul_zero, neg_zero, h0₁, h0₂, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
@@ -130,12 +130,12 @@ theorem reducedCostChangingDistanceBound_of_growth
 theorem ancientKappaThree_reducedCost_two_point_self {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p p).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p p).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p p tau / (2 * Real.sqrt tau) := by
   refine reducedCost_two_point_of_near_regime (I := I) F hF p p htau
     (c := collapsedVolumeChi) ?_
-  have hself : (riemannianEDistOf (F.S.base.metric (-tau)) p p).toReal = 0 := by
+  have hself : (riemannianEDistOf (F.S.metric (-tau)) p p).toReal = 0 := by
     rw [riemannianEDistOf_self, ENNReal.toReal_zero]
   rw [hself]
   have hscalar : ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
@@ -190,7 +190,7 @@ private def ReducedCostPoleBound
     let _ := hdim
     ∀ (x b : F.M) {tau : ℝ}, 0 < tau →
       collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) x b).toReal) ^ 2 / tau - 1 ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) x b).toReal) ^ 2 / tau - 1 ≤
         lCost F.S 0 x x tau / (2 * Real.sqrt tau) +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
@@ -209,7 +209,7 @@ private theorem ancientKappaThree_reducedCost_two_point_of_poleBound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   have hkey := h hF hdim p q htau
@@ -219,10 +219,10 @@ omit [I.Boundaryless] in
 private theorem reducedCost_poleBound_self {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) x x).toReal) ^ 2 / tau - 1 ≤
+        ((riemannianEDistOf (F.S.metric (-tau)) x x).toReal) ^ 2 / tau - 1 ≤
       lCost F.S 0 x x tau / (2 * Real.sqrt tau) +
         lCost F.S 0 x x tau / (2 * Real.sqrt tau) := by
-  have hself : (riemannianEDistOf (F.S.base.metric (-tau)) x x).toReal = 0 := by
+  have hself : (riemannianEDistOf (F.S.metric (-tau)) x x).toReal = 0 := by
     rw [riemannianEDistOf_self, ENNReal.toReal_zero]
   have hscalar : ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -272,9 +272,9 @@ private def ReducedCostPoleFarBound
     ∀ (x b : F.M) {tau : ℝ}, 0 < tau →
       1 + redLength F.S 0 x x tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) x b).toReal) ^ 2 / tau →
+            ((riemannianEDistOf (F.S.metric (-tau)) x b).toReal) ^ 2 / tau →
         collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) x b).toReal) ^ 2 / tau - 1 ≤
+            ((riemannianEDistOf (F.S.metric (-tau)) x b).toReal) ^ 2 / tau - 1 ≤
           lCost F.S 0 x x tau / (2 * Real.sqrt tau) +
             lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
@@ -293,7 +293,7 @@ private theorem reducedCostPoleBound_of_poleFarBound
   dsimp only
   intro x b tau htau
   by_cases hfar : 1 + redLength F.S 0 x x tau <
-      collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) x b).toReal) ^ 2 / tau
+      collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) x b).toReal) ^ 2 / tau
   · exact h hF hdim x b htau hfar
   · have hnear := reducedCost_two_point_of_near_regime (I := I) F hF x b htau
       (c := collapsedVolumeChi) ?_
@@ -312,7 +312,7 @@ private theorem ancientKappaThree_reducedCost_two_point_of_poleFarBound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
   ancientKappaThree_reducedCost_two_point_of_poleBound (I := I) F
@@ -323,9 +323,9 @@ private theorem ancientKappaThree_reducedCost_two_point_of_not_far
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau)
     (hnear : ¬ 1 + redLength F.S 0 p p tau <
-      collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau) :
+      collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   refine reducedCost_two_point_of_near_regime (I := I) F hF p q htau

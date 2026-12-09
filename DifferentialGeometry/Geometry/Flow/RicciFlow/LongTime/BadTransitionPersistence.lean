@@ -58,7 +58,7 @@ theorem htrans_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g :
             (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) q,
           W.capTubeHasNeckChart Γ.epsilon) →
         ∃ᶠ n in atTop, ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness
-          ((H.event i).incoming.flow.base.metric (D.v n)) (p6FineEta Γ.epsilon)
+          ((H.event i).incoming.flow.metric (D.v n)) (p6FineEta Γ.epsilon)
           (p6BadC.{u} Γ) (p6BadC.{u} Γ) p',
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=
   htrans_of_transfers (F := F) (kk := kk) Γ.epsilon_pos

@@ -94,14 +94,14 @@ structure RetainedCoreHistory where
   coreEvent : (i : Fin eventCount) →
     RetainedCoreEvent (stage i.castSucc) (stage i.succ) (time i.castSucc) (time i.succ)
   event_initial : ∀ i : Fin eventCount,
-    (coreEvent i).toMetricCutCapEvent.incoming.flow.base.metric (time i.castSucc) =
+    (coreEvent i).toMetricCutCapEvent.incoming.flow.metric (time i.castSucc) =
       initialMetric i.castSucc
   event_output : ∀ i : Fin eventCount,
     (coreEvent i).toMetricCutCapEvent.outputMetric = initialMetric i.succ
   finalSlab : time (Fin.last eventCount) < horizon →
     (stage (Fin.last eventCount)).ClosedSlab (time (Fin.last eventCount)) horizon
   horizon_slab_initial_metric : ∀ h : time (Fin.last eventCount) < horizon,
-    (finalSlab h).flow.base.metric (time (Fin.last eventCount)) =
+    (finalSlab h).flow.metric (time (Fin.last eventCount)) =
       initialMetric (Fin.last eventCount)
 
 namespace RetainedCoreHistory

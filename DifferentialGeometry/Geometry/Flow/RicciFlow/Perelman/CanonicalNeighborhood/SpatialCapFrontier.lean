@@ -40,16 +40,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
 
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_cap_filling_or_containment
-    (nk : SpatialNeck (S.base.metric t) eps p) (heps : eps ≤ 1 / 8646)
+    (nk : SpatialNeck (S.metric t) eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
-    (cap : LocalCap S epsc y t U)
+    (cap : LocalCap S D epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.metric t) y z)
     {W R : Set M} (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W)) (hR : IsClosed R)
     (hfront : frontier W = range (fun z : Sphere 2 => nk.map (z, level)) ∪ R)
@@ -83,22 +83,22 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 
 theorem exists_cap_move_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
     (heps : eps ≤ 1 / 8646) (i : ι) (hi : i ∈ alive) (q : Sphere 2)
     (hy : (neck i).map (q, level i) = y)
-    (cap : LocalCap S epsc y t U)
+    (cap : LocalCap S D epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :
@@ -153,22 +153,22 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
 
 theorem exists_connected_cap_move_on_finite_spatial_neck_frontier
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hdisjoint : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
     (heps : eps ≤ 1 / 8646) (i : ι) (hi : i ∈ alive) (q : Sphere 2)
     (hy : (neck i).map (q, level i) = y)
-    (cap : LocalCap S epsc y t U)
+    (cap : LocalCap S D epsc y t U)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ Geometry.Metric.metricDistance (S.metric t) y z)
     {W : Set M} (hcompact : IsCompact W) (hW : closure (interior W) = W)
     (hconn : IsPreconnected (interior W))
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j))) :

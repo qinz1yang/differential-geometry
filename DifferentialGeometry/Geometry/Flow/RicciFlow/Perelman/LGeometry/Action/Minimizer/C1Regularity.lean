@@ -33,7 +33,7 @@ variable {D : RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lMinCurve_c1
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (p : Fin m → M)
@@ -89,7 +89,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
 
 theorem lMinCurve_c1_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T a b : ℝ) (hab : a < b) (gamma : ℝ → M)
     (hgamma : Manifold.absolutelyContinuousOnInterval I gamma a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b)
@@ -109,7 +109,7 @@ theorem lMinCurve_c1_of_absolutelyContinuousOnInterval
     have hc := ((ContinuousLinearMap.compL ℝ E (ℝ × E) (E →L[ℝ] E)).flip
       (ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfd
     exact hc.congr fun z hz =>
-      chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p hz.1 hz.2
+      chartGramOp_spatial_fderiv_eq (S.family D) hS.smoothMetric p hz.1 hz.2
   · intro p
     exact (chartScalCov_smooth S hS p).continuousOn.congr fun z hz =>
       (chartScalCov_eq S hS p hz.1 hz.2).symm
@@ -140,7 +140,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 theorem exists_lRegularizedMinC1On
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 : Real)
     (a b : Real) (hab : a < b)
     (htime : Icc t0 t1 ⊆ D.carrier)

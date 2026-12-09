@@ -159,19 +159,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_complete
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (time : RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) (time : ℝ) ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) (time : ℝ) ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hbounded : ∃ Q : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q)
     (hinit : ∀ z : M,
-      Real.sqrt (normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z)) ≤ K)
+      Real.sqrt (normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z)) ≤ K)
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0)
+      intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
         (hcomplete 0 ⟨le_rfl, hT.le⟩) p)
     (B : FlowMetricBall S time)
     (hballSlab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
@@ -184,19 +184,19 @@ theorem fixed_terminal_ball_noncollapsed_complete
     (isClosed_connectedComponent (x := B.center)).sigmaCompactSpace
   let : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := I) B.center
   let : T2Space (TangentBundle I C) := inferInstance
-  let SC : SolutionOn (I := I) (M := C) D := solutionOnRestrictOpen (I := I) S C
+  let SC : SolutionFamily (I := I) (M := C) := solutionOnRestrictOpen (I := I) S C
   let BC : FlowMetricBall SC time := FlowMetricBall.onConnectedComponent B
-  have hSC : IsSolutionOn SC := isSolutionOn_restrict_connCompOpen S hS B.center
+  have hSC : IsSolutionOn SC D := isSolutionOn_restrict_connCompOpen S hS B.center
   have hcompleteC : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := I) (SC.base.metric t) := by
+      RiemannianMetricComplete (I := I) (SC.metric t) := by
     intro t ht
     exact riemannianMetricComplete_restrictOpen_connCompOpen
-      (I := I) (S.base.metric t) B.center (hcomplete t ht)
+      (I := I) (S.metric t) B.center (hcomplete t ht)
   have hnormC (t : ℝ) (x : C) :
       FlowMetricBall.rmNormSq SC t x = FlowMetricBall.rmNormSq S t (x : M) :=
     rmNormSq_restrict_connCompOpen S B.center t x
   have hboundedC : ∃ Q : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : C,
-      normSq0S (I := I) (SC.base.metric t) z 4 (SC.base.rm04 t z) ≤ Q := by
+      normSq0S (I := I) (SC.metric t) z 4 (SC.rm04 t z) ≤ Q := by
     obtain ⟨Q, hQ⟩ := hbounded
     refine ⟨Q, ?_⟩
     intro t ht z
@@ -204,18 +204,18 @@ theorem fixed_terminal_ball_noncollapsed_complete
     rw [hnormC]
     exact hQ t ht (z : M)
   have hinitC : ∀ z : C,
-      Real.sqrt (normSq0S (I := I) (SC.base.metric 0) z 4 (SC.base.rm04 0 z)) ≤ K := by
+      Real.sqrt (normSq0S (I := I) (SC.metric 0) z 4 (SC.rm04 0 z)) ≤ K := by
     intro z
     change Real.sqrt (FlowMetricBall.rmNormSq SC 0 z) ≤ K
     rw [hnormC]
     exact hinit (z : M)
   have hInjC : ∀ p : C, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (SC.base.metric 0)
+      intrinsicInjectivityRadiusOf (I := I) (SC.metric 0)
         (hcompleteC 0 ⟨le_rfl, hT.le⟩) p := by
     intro p
     exact (hInj (p : M)).trans
       (intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen (I := I)
-        (S.base.metric 0) (hcomplete 0 ⟨le_rfl, hT.le⟩) B.center p)
+        (S.metric 0) (hcomplete 0 ⟨le_rfl, hT.le⟩) B.center p)
   obtain ⟨hballSlabC, hRmC⟩ :=
     FlowMetricBall.fixed_terminal_rm_control_onConnectedComponent B hballSlab hRm
   have hBC : BC.IsKappaNoncollapsed
@@ -253,7 +253,7 @@ variable {E F M : Type*}
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
 def FixedTerminalBallNoncollapsedBelowScale
-    (S : SolutionOn (I := I) (M := M) D) (kappa rho : ℝ) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : ℝ) : Prop :=
   0 < rho ∧ ∀ (time : RealTimeInterval.FlowTime D) (B : FlowMetricBall S time),
     B.radius ≤ rho →
     Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier →
@@ -288,19 +288,18 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem complete_bounded_geometry_noncollapsed_belowScale
     (H rho K c : ℝ) (hH : 0 < H) (hrho : 0 < rho) (hK : 0 < K) (hc : 0 < c)
     (T : ℝ) (hT : 0 < T) (hTH : T ≤ H)
-    (S : SolutionOn (I := I) (M := M)
-      (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)))
-    (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)))
     (hcomplete : ∀ t ∈ Ico (0 : ℝ) T,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hbounded : ∀ b ∈ Ico (0 : ℝ) T, ∃ Q : ℝ,
       ∀ t ∈ Icc (0 : ℝ) b, ∀ z : M,
         Real.sqrt (FlowMetricBall.rmNormSq S t z) ≤ Q)
     (hinit : ∀ z : M, Real.sqrt (FlowMetricBall.rmNormSq S 0 z) ≤ K)
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0)
+      intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
         (hcomplete 0 ⟨le_rfl, hT⟩) p) :
-    FixedTerminalBallNoncollapsedBelowScale S
+    FixedTerminalBallNoncollapsedBelowScale S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT))
       (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c) rho := by
   let D := lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)
   have hD : D = RealTimeInterval.closedOpen 0 T hT := lifetimeInterval_ofReal T hT
@@ -325,11 +324,11 @@ theorem complete_bounded_geometry_noncollapsed_belowScale
     rw [hD]
     exact fun _ ht ↦ ⟨ht.1, ht.2.trans_lt htime.2⟩
   have hcompleteTest : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric t) :=
+      RiemannianMetricComplete (I := I) (S.metric t) :=
     fun t ht ↦ hcomplete t ⟨ht.1, ht.2.trans_lt htime.2⟩
   obtain ⟨Q, hQ⟩ := hbounded (time : ℝ) htime
   have hboundedSq : ∃ Q' : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q' :=
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q' :=
     ⟨Q ^ 2, fun t ht z ↦ (Real.sqrt_le_iff.mp (hQ t ht z)).2⟩
   have hRmSq : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
       B.radius ^ 4 * FlowMetricBall.rmNormSq S t z ≤ 1 :=
@@ -357,19 +356,18 @@ theorem complete_bounded_geometry_no_local_collapsing
           (M : Type uM) [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
           [T2Space M] [SigmaCompactSpace M],
           ∀ (T : ℝ) (hT : 0 < T), T ≤ H →
-            ∀ (S : SolutionOn (I := I) (M := M)
-              (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT))),
-              IsSolutionOn S →
+            ∀ (S : SolutionFamily (I := I) (M := M)),
+              IsSolutionOn S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)) →
               ∀ (hcomplete : ∀ t ∈ Ico (0 : ℝ) T,
-                RiemannianMetricComplete (I := I) (S.base.metric t)),
+                RiemannianMetricComplete (I := I) (S.metric t)),
                 (∀ b ∈ Ico (0 : ℝ) T, ∃ Q : ℝ,
                   ∀ t ∈ Icc (0 : ℝ) b, ∀ z : M,
                     Real.sqrt (FlowMetricBall.rmNormSq S t z) ≤ Q) →
                 (∀ z : M, Real.sqrt (FlowMetricBall.rmNormSq S 0 z) ≤ K) →
                 (∀ p : M, ENNReal.ofReal c ≤
-                  intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0)
+                  intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
                     (hcomplete 0 ⟨le_rfl, hT⟩) p) →
-                FixedTerminalBallNoncollapsedBelowScale S kappa rho := by
+                FixedTerminalBallNoncollapsedBelowScale S (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)) kappa rho := by
   refine ⟨boundedGeometryNoncollapseCoeff n H K c, rfl,
     boundedGeometryNoncollapseCoeff_pos n H K c hH hK hc,
     boundedGeometryNoncollapseCoeff_antitoneOn n K c hK hc, ?_⟩
@@ -454,13 +452,13 @@ theorem standard_uniform_parabolic_noncollapse :
     · exact lt_of_le_of_lt htime.1 (lt_min htr' htimeOne)
     · exact (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans_lt hrl
   let D := lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hTpos)
-  let S' := S.toSolutionOn.timeRestrict D
-  have hS' : IsSolutionOn S' :=
+  let S' := S.toSolutionOn
+  have hS' : IsSolutionOn S' D :=
     (isSolutionOn_lifetime_restrict (T := ENNReal.ofReal T) (T' := S.lifetime)
       (ENNReal.ofReal_pos.mpr hTpos) S.lifetime_pos hTlife.le
       S.toSolutionOn S.isSolutionOn).1
   have hcompleteT : ∀ t ∈ Ico (0 : ℝ) T,
-      RiemannianMetricComplete (S'.base.metric t) := by
+      RiemannianMetricComplete (S'.metric t) := by
     intro t ht
     have htlife : ENNReal.ofReal t < S.lifetime :=
       ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.1).mpr ht.2).trans hTlife
@@ -480,10 +478,10 @@ theorem standard_uniform_parabolic_noncollapse :
     exact (Classical.choose_spec
       (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).2 z
   have hInjT : ∀ p : StandardParabolicNoncollapse.E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
-      intrinsicInjectivityRadiusOf (S'.base.metric 0)
+      intrinsicInjectivityRadiusOf (S'.metric 0)
         (hcompleteT 0 ⟨le_rfl, hTpos⟩) p := by
     intro p
-    simpa only [S', D, SolutionOn.timeRestrict_base, parabolicCapInjectivityBound,
+    simpa only [S', D, parabolicCapInjectivityBound,
       intrinsicInjectivityRadiusOf_model_eq,
       PartialStandardSolution.toSolutionOn_metric, S.initial] using
         (Classical.choose_spec

@@ -163,14 +163,14 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
     have hcone : ∀ y : L.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (L.S.base.metric t) y ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Filter.Eventually.of_forall ?_
       intro k y _hy _hs
       change metricAlgebraicCurvatureTensorAt (I := I)
-          ((X.term (phi k)).S.base.metric t) (Phi.map k y) ∈
+          ((X.term (phi k)).S.metric t) (Phi.map k y) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w

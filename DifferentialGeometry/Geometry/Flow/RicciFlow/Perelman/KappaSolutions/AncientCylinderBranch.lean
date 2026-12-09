@@ -133,7 +133,7 @@ theorem ancientKappa_fixed_cylinder_deck_fibres {kappa : ℝ}
     (Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+      (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
           (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
           (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
@@ -214,14 +214,14 @@ theorem ancientKappa_null_plane_fixed_cylinder_deck_fibres {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ T : ℝ, 0 < T ∧ ∃ Psi : (SphereTwo × ℝ) ≃ₘ⟮AncientCylinderDeckClassification.CylinderI, I⟯ UniversalCover F.M,
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-        (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+        (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
             (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (v, a))
             (mfderiv AncientCylinderDeckClassification.CylinderI I Psi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
@@ -277,26 +277,26 @@ local instance ancientPositiveSmooth : IsManifold I ∞ F.M := F.smooth
 local instance ancientPositiveT2 : T2Space F.M := F.t2
 
 def AncientPositiveCurvatureOperator : Prop :=
-  ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, CurvatureOperatorPositiveAt (F.S.family.metric t) x
+  ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, CurvatureOperatorPositiveAt (F.S.metric t) x
 
 omit [I.Boundaryless] in
 private theorem ancientKappa_positive_or_null_plane {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3) :
     AncientPositiveCurvatureOperator F ∨
       ∃ t : ℝ, t ≤ 0 ∧ ∃ x : F.M, ∃ a b : TangentSpace I x,
-        0 < (F.S.family.metric t).inner x a a * (F.S.family.metric t).inner x b b -
-          ((F.S.family.metric t).inner x a b) ^ 2 ∧
-        F.S.base.rm04 t x (vec4 (I := I) a b b a) = 0 := by
+        0 < (F.S.metric t).inner x a a * (F.S.metric t).inner x b b -
+          ((F.S.metric t).inner x a b) ^ 2 ∧
+        F.S.rm04 t x (vec4 (I := I) a b b a) = 0 := by
   classical
   by_cases hpositive : AncientPositiveCurvatureOperator F
   · exact Or.inl hpositive
   · right
     change ¬ ∀ t : ℝ, t ≤ 0 → ∀ x : F.M,
-      CurvatureOperatorPositiveAt (F.S.family.metric t) x at hpositive
+      CurvatureOperatorPositiveAt (F.S.metric t) x at hpositive
     push Not at hpositive
     obtain ⟨t, ht, x, hx⟩ := hpositive
     have hR : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M)
-        (F.S.base.metric t) x ∈
+        (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w
@@ -305,7 +305,7 @@ private theorem ancientKappa_positive_or_null_plane {kappa : ℝ}
         hF.nonnegativeCurvatureOperator t (by simpa using ht) x n c v w
     obtain ⟨a, b, hgram, hzero⟩ :=
       (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_or_exists_nullPlane
-        (I := I) (M := F.M) (F.S.base.metric t) x hdim hR).resolve_left hx
+        (I := I) (M := F.M) (F.S.metric t) x hdim hR).resolve_left hx
     refine ⟨t, ht, x, a, b, hgram, ?_⟩
     simpa only [SolutionFamily.rm04, metricRm04_apply] using hzero
 
@@ -314,11 +314,11 @@ private theorem ancientPositiveCurvatureOperator_not_null_plane
     (hF : AncientPositiveCurvatureOperator F) (hdim : Module.finrank ℝ E = 3)
     (t : ℝ) (ht : t ≤ 0) (x : F.M) (a b : TangentSpace I x)
     (hgram : 0 <
-      (F.S.family.metric t).inner x a a * (F.S.family.metric t).inner x b b -
-        ((F.S.family.metric t).inner x a b) ^ 2)
-    (hnull : F.S.base.rm04 t x (vec4 (I := I) a b b a) = 0) : False := by
+      (F.S.metric t).inner x a a * (F.S.metric t).inner x b b -
+        ((F.S.metric t).inner x a b) ^ 2)
+    (hnull : F.S.rm04 t x (vec4 (I := I) a b b a) = 0) : False := by
   have hpos := (curvatureOperatorPositiveAt_iff_sectional
-    (F.S.family.metric t) x hdim).mp (hF t ht x) a b hgram
+    (F.S.metric t) x hdim).mp (hF t ht x) a b hgram
   exact (ne_of_gt hpos) hnull
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -387,14 +387,14 @@ private theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : �
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (t₀ : ℝ) (ht₀ : t₀ ≤ 0) (x₀ : F.M) (v₀ w₀ : TangentSpace I x₀)
     (hplane : 0 <
-      (F.S.family.metric t₀).inner x₀ v₀ v₀ *
-        (F.S.family.metric t₀).inner x₀ w₀ w₀ -
-          ((F.S.family.metric t₀).inner x₀ v₀ w₀) ^ 2)
-    (hnull : F.S.base.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
+      (F.S.metric t₀).inner x₀ v₀ v₀ *
+        (F.S.metric t₀).inner x₀ w₀ w₀ -
+          ((F.S.metric t₀).inner x₀ v₀ w₀) ^ 2)
+    (hnull : F.S.rm04 t₀ x₀ (vec4 (I := I) v₀ w₀ w₀ v₀) = 0) :
     ∃ T : ℝ, 0 < T ∧ ∃ Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M,
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-        (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
+        (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Psi (x, s))
             (mfderiv CylinderI I Psi (x, s) (v, a))
             (mfderiv CylinderI I Psi (x, s) (w, b)) =
           (2 * (T - t)) * (sphereMetric).inner x v w + a * b) ∧
@@ -458,7 +458,7 @@ private theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : �
       simpa only [fixedCylinder_antipodal] using
         Metric.Cylinder.cylinderDeck_recenter_fibres Psi c hdiagonal
     have hproduct' := Metric.Cylinder.cylinderLineTranslation_trans_pullback
-      F.S.family.metric T Psi hproduct c
+      F.S.metric T Psi hproduct c
     refine ⟨Psi', hproduct', hlocal', hcover', hsurj', Or.inr (Or.inr ⟨?_, hfibres⟩)⟩
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
@@ -523,7 +523,7 @@ structure ShrinkingCylinderCover where
   parametrization : Cylinder ≃ₘ⟮CI, I⟯ UniversalCover F.M
   metric : ∀ t : ℝ, t ≤ 0 → ∀ (y : S) (s : ℝ)
     (v w : TangentSpace (𝓡 2) y) (a b : ℝ),
-    (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner
+    (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner
         (parametrization (y, s))
         (mfderiv CI I parametrization (y, s) (v, a))
         (mfderiv CI I parametrization (y, s) (w, b)) =
@@ -548,11 +548,11 @@ theorem projection_covering : IsCoveringMap C.projection :=
 
 theorem projection_metric (t : ℝ) (ht : t ≤ 0) (y : S) (s : ℝ)
     (v w : TangentSpace (𝓡 2) y) (a b : ℝ) :
-    (F.S.family.metric t).inner (C.projection (y, s))
+    (F.S.metric t).inner (C.projection (y, s))
         (mfderiv CI I C.projection (y, s) (v, a))
         (mfderiv CI I C.projection (y, s) (w, b)) =
       (2 * (C.extinctionTime - t)) * (gS).inner y v w + a * b :=
-  (Metric.cylinderCover_projection_inner (F.S.family.metric t) C.parametrization
+  (Metric.cylinderCover_projection_inner (F.S.metric t) C.parametrization
     (y, s) (v, a) (w, b)).trans (C.metric t ht y s v w a b)
 
 def TrivialModel : Prop :=
@@ -576,7 +576,7 @@ include C in
 private theorem not_positive (hdim : Module.finrank ℝ E = 3) :
     ¬ AncientPositiveCurvatureOperator F := by
   obtain ⟨x, a, b, hgram, hnull⟩ := cylinderCover_exists_null_plane
-    (F.S.family.metric 0) (2 * (C.extinctionTime - 0))
+    (F.S.metric 0) (2 * (C.extinctionTime - 0))
     (mul_pos (by norm_num) (sub_pos.mpr C.extinctionTime_pos))
     C.parametrization (C.metric 0 le_rfl)
   intro hpos
@@ -592,9 +592,9 @@ def AncientCylinderBranch : Prop :=
 theorem ancientKappa_null_plane_cylinder_branch {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (t : ℝ) (ht : t ≤ 0) (x : F.M) (a b : TangentSpace I x)
-    (hgram : 0 < (F.S.family.metric t).inner x a a *
-      (F.S.family.metric t).inner x b b - ((F.S.family.metric t).inner x a b) ^ 2)
-    (hnull : F.S.base.rm04 t x (vec4 (I := I) a b b a) = 0) :
+    (hgram : 0 < (F.S.metric t).inner x a a *
+      (F.S.metric t).inner x b b - ((F.S.metric t).inner x a b) ^ 2)
+    (hnull : F.S.rm04 t x (vec4 (I := I) a b b a) = 0) :
     AncientCylinderBranch F := by
   obtain ⟨T, hT, Psi, hmetric, _, hcover, hsurj, hcases⟩ :=
     ancientKappa_null_plane_fixed_cylinder_smooth_models F hF hdim

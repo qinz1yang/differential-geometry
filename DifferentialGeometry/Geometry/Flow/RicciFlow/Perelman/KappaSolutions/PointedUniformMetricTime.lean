@@ -49,8 +49,8 @@ private theorem KLim.metric_inner_time_difference_le
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa C a s t : ℝ}
     (hK : KLim kappa F) (hs : s ∈ Icc a 0) (ht : t ∈ Icc a 0)
     (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x) :
-    |(F.S.base.metric t).inner x v v - (F.S.base.metric s).inner x v v| ≤
-      ((C * Real.exp (C * (-a))) * (F.S.base.metric 0).inner x v v) * |t - s| := by
+    |(F.S.metric t).inner x v v - (F.S.metric s).inner x v v| ≤
+      ((C * Real.exp (C * (-a))) * (F.S.metric 0).inner x v v) * |t - s| := by
   have hslab : Icc a 0 ⊆ D.carrier := by
     intro q hq
     simpa only [hK.carrier_eq, mem_Iic] using hq.2
@@ -59,7 +59,7 @@ private theorem KLim.metric_inner_time_difference_le
     simpa only [hK.regular_eq, mem_Iio] using hq.2
   have hRic (q : ℝ) (hq : q ∈ Ioo a 0) :
       ‖F.S.ricciAt q x (vec2 v v)‖ ≤
-        ((C / 2) * Real.exp (C * (-a))) * (F.S.base.metric 0).inner x v v :=
+        ((C / 2) * Real.exp (C * (-a))) * (F.S.metric 0).inner x v v :=
     hK.ricci_energy_bound_on_backward_slab ⟨hq.1.le, hq.2.le⟩ x hC v le_rfl
   have h := DifferentialGeometry.RicciFlow.Estimates.abs_metric_inner_time_sub_le_of_ricci_bound
     F.S F.isSolution hslab hreg x v hRic hs ht
@@ -118,11 +118,11 @@ private theorem exists_pointed_metric_time_modulus_on_compact
     (K : Set L.M) (hK : IsCompact K) (a : ℝ) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
       ∀ s ∈ Icc a 0, ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
-        |((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        |((X.term (phi i)).S.metric t).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) -
-          ((X.term (phi i)).S.base.metric s).inner (Phi.map i x)
+          ((X.term (phi i)).S.metric s).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v)| ≤
-          B * (L.S.base.metric 0).inner x v v * |t - s| := by
+          B * (L.S.metric 0).inner x v v * |t - s| := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hdim := (hsource 0).dimension_ge_two
@@ -138,13 +138,13 @@ private theorem exists_pointed_metric_time_modulus_on_compact
   filter_upwards [hscalar, Filter.eventually_ge_atTop k0] with i hi hik
   refine ⟨hi.1, fun s hs t ht x hx v => ?_⟩
   have hquad := (hk0 i hik).2 x hx v
-  have hterminal : ((X.term (phi i)).S.base.metric 0).inner (Phi.map i x)
+  have hterminal : ((X.term (phi i)).S.metric 0).inner (Phi.map i x)
       (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) ≤
-        2 * (L.S.base.metric 0).inner x v v := by
+        2 * (L.S.metric 0).inner x v v := by
     have hupper := (abs_le.mp hquad).2
-    change ((X.term (phi i)).S.base.metric 0).inner (Phi.map i x)
+    change ((X.term (phi i)).S.metric 0).inner (Phi.map i x)
         (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) -
-      (L.S.base.metric 0).inner x v v ≤ (1 : ℝ) * (L.S.base.metric 0).inner x v v at hupper
+      (L.S.metric 0).inner x v v ≤ (1 : ℝ) * (L.S.metric 0).inner x v v at hupper
     linarith
   have hscalarSource : (X.term (phi i)).S.scalar 0 (Phi.map i x) ≤ C0 :=
     (le_abs_self _).trans (hi.2 x hx)
@@ -207,9 +207,9 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
           (I := I) (Phi.atTime (L := L) t) k) :
     ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
       ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
-        |((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+        |((X.term (phi i)).S.metric t).inner (Phi.map i x)
             (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) -
-          (L.S.base.metric t).inner x v v| ≤ ε * (L.S.base.metric 0).inner x v v := by
+          (L.S.metric t).inner x v v| ≤ ε * (L.S.metric 0).inner x v v := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     have hn := (hsource 0).dimension_ge_two
@@ -219,15 +219,15 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
   obtain ⟨B, hB, hmod⟩ :=
     exists_pointed_metric_time_modulus_on_compact Phi hsource C0 hC0 K hK a
   let Z := Σ x : K, TangentSpace I (x : L.M)
-  let w : Z → ℝ := fun z => (L.S.base.metric 0).inner (z.1 : L.M) z.2 z.2
+  let w : Z → ℝ := fun z => (L.S.metric 0).inner (z.1 : L.M) z.2 z.2
   let Q : ℕ → ℝ → Z → ℝ := fun i t z =>
-    ((X.term (phi i)).S.base.metric t).inner (Phi.map i (z.1 : L.M))
+    ((X.term (phi i)).S.metric t).inner (Phi.map i (z.1 : L.M))
       (mfderiv I I (Phi.map i) (z.1 : L.M) z.2) (mfderiv I I (Phi.map i) (z.1 : L.M) z.2)
-  let Q0 : ℝ → Z → ℝ := fun t z => (L.S.base.metric t).inner (z.1 : L.M) z.2 z.2
+  let Q0 : ℝ → Z → ℝ := fun t z => (L.S.metric t).inner (z.1 : L.M) z.2 z.2
   have hw (z : Z) : 0 ≤ w z := by
     by_cases hz : z.2 = 0
     · simp [w, hz]
-    · exact ((L.S.base.metric 0).pos (z.1 : L.M) z.2 hz).le
+    · exact ((L.S.metric 0).pos (z.1 : L.M) z.2 hz).le
   have hLip : ∀ᶠ i in atTop, ∀ s ∈ Icc a 0, ∀ t ∈ Icc a 0, ∀ z : Z,
       |Q i t z - Q i s z| ≤ B * w z * |t - s| :=
     hmod.mono fun i hi s hs t ht z => hi.2 s hs t ht (z.1 : L.M) z.1.property z.2

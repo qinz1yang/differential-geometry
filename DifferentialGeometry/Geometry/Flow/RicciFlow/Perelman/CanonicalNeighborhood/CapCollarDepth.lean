@@ -18,10 +18,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] {D : RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M} {U : Set M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.tube_map_mem_core_iff
-    (cap : LocalCap S eps x t U) {z : Sphere 2} {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) :
+    (cap : LocalCap S D eps x t U) {z : Sphere 2} {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) :
     cap.tubeMap (z, a) ∈ cap.core.carrier ↔ a = 0 := by
   have hsource : (z, a) ∈ cap.tubeMap.source := cap.tube_domain ⟨mem_univ z, ha⟩
   have htube : cap.tubeMap (z, a) ∈ cap.tube :=
@@ -52,7 +52,7 @@ theorem LocalCap.tube_map_mem_core_iff
 variable [T2Space M] [PreconnectedSpace M]
 
 theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
+    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y)
     {z : Sphere 2} {a : ℝ} (ha : a ∈ Ioc (0 : ℝ) 1) :
     r < Geometry.Metric.metricDistance g x (cap.tubeMap (z, a)) := by
@@ -74,7 +74,7 @@ theorem LocalCap.lt_metricDistance_of_pos_tube_coordinate
     (riemannianEDistOf_ne_top g x (cap.tubeMap (z, a))) hr).mpr hle))
 
 theorem LocalCap.exists_uniform_depth_on_tube_strip
-    (cap : LocalCap S eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
+    (cap : LocalCap S D eps x t U) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {r : ℝ}
     (hdepth : ∀ y ∈ frontier cap.core.carrier, r ≤ Geometry.Metric.metricDistance g x y)
     {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) :
     ∃ r' : ℝ, r < r' ∧ ∀ y ∈ cap.tubeMap '' (univ ×ˢ Icc a 1),

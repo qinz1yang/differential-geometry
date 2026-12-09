@@ -27,7 +27,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     (hreg : interior D.carrier ⊆ D.regular) {κ ρ : ℝ} {T : D.FlowTime}
     (hlt : ∀ (t : D.FlowTime) (B : FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
       B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ)
@@ -42,9 +42,9 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
   obtain ⟨hwin, hcurv⟩ := hB
   have hslabreg : Ioo (t₀ - r ^ 2) t₀ ⊆ D.regular := fun u hu =>
     hreg (interior_mono hwin (by rw [interior_Icc]; exact hu))
-  set V : Set M := riemannianBallOf (S.base.metric t₀) x r
+  set V : Set M := riemannianBallOf (S.metric t₀) x r
   have hVmeas : MeasurableSet V :=
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t₀) x)
+    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.metric t₀) x)
       continuous_const).measurableSet
   have htI : t₀ ∈ Icc (t₀ - r ^ 2) t₀ := ⟨sub_le_self _ (sq_nonneg r), le_rfl⟩
   have hkey : ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
@@ -75,11 +75,11 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
     have hr' : 0 < r' := mul_pos hc hR
     have hr'R : r' ≤ R := by
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hc1 hR.le
-    have hsub : riemannianBallOf (S.base.metric s) x r' ⊆ V := by
+    have hsub : riemannianBallOf (S.metric s) x r' ⊆ V := by
       intro y hy
-      have hbound : ∀ z : M, riemannianEDistOf (S.base.metric t₀) x z ≤ ENNReal.ofReal R →
+      have hbound : ∀ z : M, riemannianEDistOf (S.metric t₀) x z ≤ ENNReal.ofReal R →
           ∀ v : TangentSpace I z,
-            c ^ 2 * (S.base.metric t₀).inner z v v ≤ (S.base.metric s).inner z v v := by
+            c ^ 2 * (S.metric t₀).inner z v v ≤ (S.metric s).inner z v v := by
         intro z hz v
         have hzV : z ∈ V := lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hRr)
         have hcmp := inner_le_exp_mul_inner_of_rmNormSq_le hS hr hwin hslabreg
@@ -90,15 +90,15 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
           ring_nf
           exact Real.exp_zero
         calc
-          c ^ 2 * (S.base.metric t₀).inner z v v ≤
-              c ^ 2 * (Real.exp (2 * a) * (S.base.metric s).inner z v v) :=
+          c ^ 2 * (S.metric t₀).inner z v v ≤
+              c ^ 2 * (Real.exp (2 * a) * (S.metric s).inner z v v) :=
             mul_le_mul_of_nonneg_left hcmp (by positivity)
-          _ = (S.base.metric s).inner z v v := by rw [← mul_assoc, hc2, one_mul]
+          _ = (S.metric s).inner z v v := by rw [← mul_assoc, hc2, one_mul]
       have hdist := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball
-        (S.base.metric t₀) (S.base.metric s) x y hc hbound hy
-      have hlt' : (riemannianEDistOf (S.base.metric s) x y).toReal < c * R :=
+        (S.metric t₀) (S.metric s) x y hc hbound hy
+      have hlt' : (riemannianEDistOf (S.metric s) x y).toReal < c * R :=
         ENNReal.toReal_lt_of_lt_ofReal hy
-      have hdiv : (riemannianEDistOf (S.base.metric s) x y).toReal / c < r := by
+      have hdiv : (riemannianEDistOf (S.metric s) x y).toReal / c < r := by
         rw [div_lt_iff₀ hc]
         simpa only [mul_comm] using hlt'.trans (mul_lt_mul_of_pos_left hRr hc)
       exact lt_of_le_of_lt hdist ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdiv)
@@ -126,7 +126,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
     have hvolcmp := riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le hS hr hwin hslabreg hVmeas
       (fun u hu y hy => hcurv u hu y hy) (subset_refl V) hsI htI
     rw [habs2] at hvolcmp
-    have hmono : B'.volume ≤ riemannianVolumeMeasure I M (S.base.metric s) V :=
+    have hmono : B'.volume ≤ riemannianVolumeMeasure I M (S.metric s) V :=
       measure_mono hsub
     have hchain : ENNReal.ofReal κ * ENNReal.ofReal r' ^ n ≤
         ENNReal.ofReal (Real.exp b) * B.volume :=
@@ -165,12 +165,12 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
   rwa [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hr.le] at hle
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_forall_time_lt
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     (hreg : interior D.carrier ⊆ D.regular) {κ ρ T : ℝ} (hρ : 0 < ρ)
     (hT : D.carrier ⊆ Iic T)
     (hlt : ∀ (t : D.FlowTime) (B : FlowMetricBall S t), (t : ℝ) < T → B.radius ≤ ρ →
       B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) :
-    ParabolicallyKappaNoncollapsedBelowScale S κ ρ := by
+    ParabolicallyKappaNoncollapsedBelowScale S D κ ρ := by
   refine ⟨hρ, fun t B hr hB => ?_⟩
   rcases (show (t : ℝ) ≤ T from hT t.2).lt_or_eq with ht | ht
   · exact hlt t B ht hr hB

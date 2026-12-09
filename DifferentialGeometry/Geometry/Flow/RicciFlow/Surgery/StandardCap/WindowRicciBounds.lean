@@ -29,20 +29,20 @@ theorem exists_uniform_window_ricci_lower_bound_of_local_curvature
       32 * ρ < D → 4 ≤ m → ζ ≤ 1 / 2 →
       ∀ (J : RealTimeInterval) (θ : ℝ), 0 < θ → θ ≤ T →
         Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-        ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+        ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn S J → S.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun z : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric z.1) p z.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric z.1) p z.2 i j)
             (Icc 0 θ ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 32 * ρ →
           nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
         ∀ τ ∈ Icc 0 θ, ∀ (x : standardCapWindow D), ‖x.val‖ ≤ ρ →
           (∀ v : TangentSpace ThreeModel x,
-            κ * (S.base.metric τ).inner x v v ≤ ricciTensor (S.base.metric τ) x v v) →
+            κ * (S.metric τ).inner x v v ≤ ricciTensor (S.metric τ) x v v) →
           ∀ t ∈ Icc τ (min (τ + σ) θ), ∀ v : TangentSpace ThreeModel x,
-            c * (S.base.metric t).inner x v v ≤ ricciTensor (S.base.metric t) x v v := by
+            c * (S.metric t).inner x v v ≤ ricciTensor (S.metric t) x v v := by
   obtain ⟨B, hB, hjets⟩ :=
     exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon
       2 (32 * ρ) T K (by positivity)
@@ -65,7 +65,7 @@ theorem exists_uniform_window_ricci_lower_bound_of_local_curvature
   have hτt : Icc τ t ⊆ Icc 0 θ := Icc_subset_Icc hτ.1 htt
   have hτtreg : Ioo τ t ⊆ Ioo 0 θ := Ioo_subset_Ioo hτ.1 htt
   have hjet := hjets w hζ hm hD J θ hθ hθT hcarrier hregular S hS hzero hgram hcurv
-  have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.base.metric r) x 4 (S.base.rm04 r x) ≤ K := by
+  have hsq : ∀ r ∈ Icc 0 θ, normSq0S (S.metric r) x 4 (S.rm04 r x) ≤ K := by
     intro r hr
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using
       hcurv r hr x (by linarith)
@@ -105,22 +105,22 @@ theorem exists_uniform_window_tip_ricci_lower_bound_of_standard_metric_close
       32 < D → 4 ≤ m → ζ ≤ 1 / 2 →
       ∀ (J : RealTimeInterval) (T : ℝ), 0 < T → T ≤ T₀ →
         Icc 0 T ⊆ J.carrier → Ioo 0 T ⊆ J.regular →
-        ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-        IsSolutionOn L → L.base.metric 0 = w.windowMetric →
+        ∀ L : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+        IsSolutionOn L J → L.metric 0 = w.windowMetric →
         (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
             (fun z : ℝ × standardCapWindow D =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric z.1) p z.2 i j)
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.metric z.1) p z.2 i j)
             (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)) →
         (∀ t ∈ Icc 0 T, ∀ x : standardCapWindow D, ‖x.val‖ ≤ 32 →
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ τ ∈ Icc 0 T, ∀ (Q : StandardSolution) (s : ℝ), s ∈ Icc 0 Θ →
         ∀ (x : standardCapWindow D), x.val = 0 →
-          (∀ j : ℕ, j ≤ 2 → metricDerivNorm j (L.base.metric τ)
+          (∀ j : ℕ, j ≤ 2 → metricDerivNorm j (L.metric τ)
             ((Q.val.metric s).restrictOpen (standardCapWindow D))
             (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
           ∀ t ∈ Icc τ (min (τ + σ) T), ∀ v : TangentSpace ThreeModel x,
-            c * (L.base.metric t).inner x v v ≤ ricciTensor (L.base.metric t) x v v := by
+            c * (L.metric t).inner x v v ≤ ricciTensor (L.metric t) x v v := by
   obtain ⟨ε, κ, hε, hκ, htip⟩ :=
     exists_uniform_standard_tip_ricci_lower_bound_of_metric_close Θ hΘ hΘ1
   obtain ⟨σ, c, hσ, hc, hpropagate⟩ :=
@@ -130,6 +130,6 @@ theorem exists_uniform_window_tip_ricci_lower_bound_of_standard_metric_close
     J T hT hTT₀ hcarrier hregular L hL hzero hgram hcurv τ hτ Q s hs x hx hclose t ht v
   apply hpropagate w (by simpa using hD) hm hζ J T hT hTT₀ hcarrier hregular L hL
     hzero hgram (by simpa using hcurv) τ hτ x (by rw [hx]; simp) ?_ t ht v
-  exact htip Q s hs (standardCapWindow D) (L.base.metric τ) x hx hclose
+  exact htip Q s hs (standardCapWindow D) (L.metric τ) x hx hclose
 
 end DifferentialGeometry.RicciFlow.StandardCap

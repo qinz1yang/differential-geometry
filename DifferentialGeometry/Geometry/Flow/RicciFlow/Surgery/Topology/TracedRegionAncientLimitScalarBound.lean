@@ -98,9 +98,8 @@ private def isScaledSurvivorData (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
     (y : (H.stageAt t).Carrier) (R ρ θ K : ℝ) (hR : 0 < R) (W : Opens (H.stageAt t).Carrier)
     (g : ℝ → SmoothRiemannianMetric ThreeModel W) : Prop :=
   (W : Set (H.stageAt t).Carrier) = riemannianBallOf (H.stageMetric (H.activeStage t) t) y ρ ∧
-  (∀ θ' : ℝ, ∀ hθ' : 0 ≤ θ', θ' ≤ θ → IsSolutionOn ({ base.metric := g } :
-    SolutionOn (I := ThreeModel) (M := W)
-      (RealTimeInterval.closed (-θ') 0 (neg_nonpos.mpr hθ')))) ∧
+  (∀ θ' : ℝ, ∀ hθ' : 0 ≤ θ', θ' ≤ θ → IsSolutionOn ({ metric := g } :
+    SolutionFamily (I := ThreeModel) (M := W)) (RealTimeInterval.closed (-θ') 0 (neg_nonpos.mpr hθ'))) ∧
   g 0 = (scaleMetric R hR (H.stageMetric (H.activeStage t) t)).restrictOpen W ∧
   (∀ s ∈ Icc (-θ) 0, ∀ x : W, curvDerivNormSq 0 (g s) x ≤ K ^ 2) ∧
   (∀ s ∈ Icc (-θ) 0, (t : ℝ) + s / R ∈ H.stageDomain (H.activeStage t) →
@@ -123,36 +122,36 @@ private def isScaledSurvivorData (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
 
 private theorem exists_isScaledSurvivorData_of_isTracedRegion (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (y : (H.stageAt t).Carrier) {R ρ θ K : ℝ} (hR : 0 < R)
-    (hθ : 0 < θ) (h : H.isTracedRegion t y ρ (θ / R) (K * R)) :
+    (h : H.isTracedRegion t y ρ (θ / R) (K * R)) :
     ∃ (W : Opens (H.stageAt t).Carrier) (g : ℝ → SmoothRiemannianMetric ThreeModel W),
       H.isScaledSurvivorData t y R ρ θ K hR W g := by
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm, hcurrent, -⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t y h
-  refine ⟨U, (S.parabolicClosedWindow t R θ hR hθ.le).base.metric, hU, ?_, ?_, ?_, ?_,
+  refine ⟨U, (parabolicSolution S t R hR).metric, hU, ?_, ?_, ?_, ?_,
     a, hat, ha, f, hf, hinj, hcross, hlast, ?_⟩
   · intro θ' hθ' hle
     have hsub : θ' / R ≤ θ / R := div_le_div_of_nonneg_right hle hR.le
     exact isSolutionOn_parabolicClosedWindow S hS (T := (t : ℝ)) hR hθ'
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩) (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
-  · change scaleMetric R hR (S.base.metric ((t : ℝ) + 0 / R)) = _
+  · change scaleMetric R hR (S.metric ((t : ℝ) + 0 / R)) = _
     rw [zero_div, add_zero, hcurrent t ⟨hat, le_rfl⟩ (H.activeStage_mem t),
       ObservedHistory.scaleMetric_restrictOpen]
   · intro s hs x
-    change curvDerivNormSq 0 (scaleMetric R hR (S.base.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
+    change curvDerivNormSq 0 (scaleMetric R hR (S.metric ((t : ℝ) + s / R))) x ≤ K ^ 2
     rw [curvDerivNormSq_scaleMetric]
-    have hb : curvDerivNormSq 0 (S.base.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
+    have hb : curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x ≤ (K * R) ^ 2 :=
       hRm _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) x
     have hR2 : R⁻¹ ^ (0 + 2) * (K * R) ^ 2 = K ^ 2 := by
       rw [zero_add]
       field_simp
-    calc R⁻¹ ^ (0 + 2) * curvDerivNormSq 0 (S.base.metric ((t : ℝ) + s / R)) x
+    calc R⁻¹ ^ (0 + 2) * curvDerivNormSq 0 (S.metric ((t : ℝ) + s / R)) x
         ≤ R⁻¹ ^ (0 + 2) * (K * R) ^ 2 := mul_le_mul_of_nonneg_left hb (by positivity)
       _ = K ^ 2 := hR2
   · intro s hs hdom
-    change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
+    change scaleMetric R hR (S.metric ((t : ℝ) + s / R)) = _
     rw [hcurrent _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) hdom]
   · intro s hs j hdom
-    change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
+    change scaleMetric R hR (S.metric ((t : ℝ) + s / R)) = _
     rw [hmetric j _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) hdom]
 
 private theorem pow_four_mul_le_one_of_scaled {r r'' R N : ℝ} (hR : 0 < R) (hr'' : 0 ≤ r'')
@@ -435,8 +434,8 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
   set θ : ℝ := 2 * ((k + 2 : ℕ) : ℝ) with hθdef
   have hθ1 : 1 ≤ θ := by rw [hθdef]; push_cast; linarith
   let D := RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (by linarith))
-  let S : SolutionOn (I := ThreeModel) (M := W) D := { base.metric := g }
-  have hS : IsSolutionOn S := hd.2.1 θ (by linarith) le_rfl
+  let S : SolutionFamily (I := ThreeModel) (M := W) := { metric := g }
+  have hS : IsSolutionOn S D := hd.2.1 θ (by linarith) le_rfl
   have hreg : interior D.carrier ⊆ D.regular := by
     change interior (Icc (-θ) 0) ⊆ Ioo (-θ) 0
     rw [interior_Icc]
@@ -444,7 +443,7 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_zero (H : ObservedHist
     intro s hs w
     have hsq := curvNormSq_eq S 0 s w
     simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] at hsq
-    change normSq0S (S.base.metric s) w 4 (S.base.rm04 s w) ≤ K ^ 2
+    change normSq0S (S.metric s) w 4 (S.rm04 s w) ≤ K ^ 2
     rw [← hsq]
     exact hd.2.2.2.1 s hs w
   have ha4 : ∀ r' : ℝ, 0 < r' → r' ≤ a → ∀ c : ℝ, 0 ≤ c → c ≤ K ^ 2 → r' ^ 4 * c ≤ 1 := by
@@ -592,15 +591,13 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
       (∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0, ∀ x : W k n,
         curvDerivNormSq 0 (h k n s) x ≤ (K k) ^ 2) ∧
       (∀ k : ℕ, ∀ᶠ n in atTop,
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
-            (neg_nonpos.mpr (by positivity))))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
+            (neg_nonpos.mpr (by positivity)))) ∧
       ((∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -654,8 +651,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -678,7 +674,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
         (2 * ((k + 2 : ℕ) : ℝ) / R n) (K k * R n)
     · obtain ⟨Wk, g, hg⟩ :=
         ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion (H n) (t n) (y n) (hR n)
-          (hθ k) htr
+          htr
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
@@ -713,10 +709,9 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     intro k
     filter_upwards [hsurv k] with n hn
     exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith)).trans (hsubW k n hn)
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) := by
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
@@ -842,9 +837,8 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_noncollapsed_tim
     hconv⟩ := exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball
       hsol hzero hjets hcompat
   have hsolLarge : ∀ k : ℕ, ∀ᶠ n in atTop,
-      IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
-          (neg_nonpos.mpr (by positivity)))) :=
+      IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-(2 * ((k + 2 : ℕ) : ℝ))) 0
+          (neg_nonpos.mpr (by positivity))) :=
     fun k => (hsurv k).mono fun n hn =>
       hn.2.1 (2 * ((k + 2 : ℕ) : ℝ)) (by positivity) le_rfl
   refine ⟨W, h, K, hK0, ?_, hsolLarge, ?_, f, hf, P, F, hCd, hPc, hconn, hballF, V, N,
@@ -896,9 +890,8 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -961,8 +954,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -971,8 +963,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   ∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) (κ / 250) ρ'
+                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ'
 := by
   intro X
   obtain ⟨W, h, K, hK0, hcurv, hsolLarge, hblock, f, hf, P, F, hCd, hPc, hconn, hballF, V, N, hV, hVF, φ,
@@ -986,10 +977,9 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
       simpa using (H n).activeStage_mem (t n)
     rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom, zero_div, add_zero]
     rfl
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-          (neg_nonpos.mpr (Nat.cast_nonneg _)))) :=
+  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+          (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
     fun k => (hblock k).mono fun n hn => hn.2.1
   have hlipW : ∀ k p : ℕ, ∃ L : ℝ, ∀ᶠ n in atTop, ∀ σ ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ σ' ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n, (z : (X.obj n).M) ∈
@@ -1071,11 +1061,10 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
       hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * ((k + 1 : ℕ) : ℝ)))
       (by positivity), hpinchW k] with n hn hc hδ hpw s hs x u
     have hsk : -((k + 2 : ℕ) : ℝ) < s := by have := hs.1; push_cast at this ⊢; linarith
-    let S : SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) :=
-      { base.metric := h k n }
-    have hS : IsSolutionOn S := hn.2.1
-    have hRic : ∀ q ∈ Ioo s 0, -(1 / ((k + 1 : ℕ) : ℝ)) * (S.base.metric q).inner x u u ≤
+    let S : SolutionFamily (I := ThreeModel) (M := W k n) :=
+      { metric := h k n }
+    have hS : IsSolutionOn S (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) := hn.2.1
+    have hRic : ∀ q ∈ Ioo s 0, -(1 / ((k + 1 : ℕ) : ℝ)) * (S.metric q).inner x u u ≤
         S.ricciAt q x (vec2 u u) := by
       intro q hq
       have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
@@ -1173,9 +1162,8 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-            (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+            (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
         (∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
           (t n : ℝ) + s / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) →
           h k n s = scaleMetric (R n) (hR n)
@@ -1238,8 +1226,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
                 F.map j z) ∧
               ∃ G : ℝ → SmoothRiemannianMetric ThreeModel P.M,
                 G 0 = P.metric ∧
-                IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                  (RealTimeInterval.infiniteClosed 0 0 le_rfl)) ∧
+                IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) ∧
                 ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                   (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                     ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
@@ -1248,8 +1235,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_
                           (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η) ∧
                   (∀ ρ' : ℝ, 0 < ρ' → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-                    ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-                      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) (κ / 250) ρ') ∧
+                    ({ metric := G } : SolutionFamily (I := ThreeModel) (M := P.M)) (RealTimeInterval.infiniteClosed 0 0 le_rfl) (κ / 250) ρ') ∧
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB11⟩ :=
     exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz.{u}

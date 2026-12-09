@@ -64,16 +64,16 @@ section
 variable [IsManifold Manifold.ThreeSpaceModel ∞ M] [SigmaCompactSpace M] [PreconnectedSpace M]
 
 private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
-    {J : RealTimeInterval} {S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J}
+    {J : RealTimeInterval} {S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M)}
     {eps C1 C2 t : ℝ} {x : M}
-    (W : CanonicalWitness S eps C1 C2 x t)
+    (W : CanonicalWitness S J eps C1 C2 x t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps x)) :
+    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps x)) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
       ∃ K : Set M, Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ W.domain.carrier ∧
-        riemannianBallOf (S.base.metric t) x
-          (1000 / Real.sqrt (metricScalarAt (S.base.metric t) x)) ⊆ interior K := by
+        riemannianBallOf (S.metric t) x
+          (1000 / Real.sqrt (metricScalarAt (S.metric t) x)) ⊆ interior K := by
   cases htag : W.alternative with
   | neck data => exact (hx ⟨data.strong.toSpatialNeck⟩).elim
   | positive whole data sec =>
@@ -90,7 +90,7 @@ private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
     refine Or.inr (Or.inr ⟨K.carrier, hmodel, hKW, ?_⟩)
     have hcore : data.core.carrier ⊆ K.carrier := by rw [hK]; exact subset_union_left
     have hball := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-      (S.base.metric t) data.center_inside
+      (S.metric t) data.center_inside
       (r := ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x))) (by
         intro z hz
         have hztube : z ∈ data.tube := (data.overlap_eq.symm ▸ hz).2
@@ -101,7 +101,7 @@ private theorem spatial_cap_or_whole_with_domain_of_not_spatial_neck
       (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
 theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
-    {J : RealTimeInterval} (S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M) J)
+    {J : RealTimeInterval} (S : SolutionFamily (I := Manifold.ThreeSpaceModel) (M := M))
     {eps C1 C2 t : ℝ} (heps : eps ≤ 1 / 8646)
     (b : T.Boundary) (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
     (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
@@ -109,12 +109,12 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
     (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
       (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
         range (T.boundarySphere b))
-    {p : M} (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (a : ℝ) (ha : |a| ≤ 4)
+    {p : M} (nk : Geometry.Neck.SpatialNeck (S.metric t) eps p) (a : ℝ) (ha : |a| ≤ 4)
     (κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hRone : ∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a))
-    (W : CanonicalWitness S eps C1 C2 (nk.map (nk.center, a)) t)
+    (W : CanonicalWitness S J eps C1 C2 (nk.map (nk.center, a)) t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hstopped : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps (nk.map (nk.center, a)))) :
+    (hstopped : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps (nk.map (nk.center, a)))) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
       (∃ K : Set M, Nonempty (Geometry.Neck.CapCore K) ∧ K ⊆ W.domain.carrier ∧
@@ -249,7 +249,7 @@ theorem exists_late_not_closedBand_subset_canonical_of_discarded_frontier
     {η : ℝ} (hη : 0 < η) :
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ) (x : (H.stage i.castSucc).Carrier),
-        ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+        ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
             (H.event i).incoming.flow.scalar t x →
           ∀ K ⊆ W.domain.carrier,
@@ -298,14 +298,14 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder
                 {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
-              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
+              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
               ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
-                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps
+                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
                     (nk.map (nk.center, a))) →
                   C2 * (((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹ + η) <
                     (H.event i).incoming.flow.scalar t (nk.map (nk.center, a)) →
@@ -378,7 +378,7 @@ theorem exists_late_not_closedBand_subset_of_scalar_comparison
   have hseed (j : (H.event i).transition.trace.tubes.Index) :
       ∀ᶠ t in 𝓝[<] H.time i.succ,
         C * (A + η) < (H.event i).incoming.flow.scalar t (G.neck j).center.val := by
-    have hh : Tendsto (fun t => metricScalarAt ((H.event i).incoming.flow.base.metric t) (G.neck j).center.val)
+    have hh : Tendsto (fun t => metricScalarAt ((H.event i).incoming.flow.metric t) (G.neck j).center.val)
         (𝓝[<] H.time i.succ) (𝓝 (G.neck j).scale) := by
       simpa only [(G.neck j).scale_scalar] using
         (H.event i).terminal.tendsto_metricScalarAt (G.neck j).center
@@ -411,7 +411,7 @@ theorem exists_late_not_closedBand_subset_canonical_of_cutting_scale
     ∃ d ∈ Ico (H.time i.castSucc) (H.time i.succ),
       ∀ t ∈ Ioo d (H.time i.succ), ∀ (eps C1 C2 : ℝ), C2 ≤ C →
         ∀ (x : (H.stage i.castSucc).Carrier)
-          (W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t),
+          (W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t),
           ∀ K ⊆ W.domain.carrier,
             frontier K ⊆ Subtype.val '' (H.event i).transition.trace.retainedCoreᶜ →
             ∀ j : (H.event i).transition.trace.tubes.Index,
@@ -457,14 +457,14 @@ theorem exists_late_capCore_cutting_side_or_whole_of_stopped_cylinder_of_cutting
                 {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
-              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
+              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
               ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
-                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps
+                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
                     (nk.map (nk.center, a))) →
                   Nonempty (Geometry.Neck.PositiveComponent (M := (H.stage i.castSucc).Carrier) univ) ∨
                     (∃ z : (H.stage i.castSucc).Carrier,
@@ -519,7 +519,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
                 {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
-              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
+              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
               ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
@@ -528,8 +528,8 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
                     (H.event i).incoming.flow.scalar t x ≤ C * (H.event i).incoming.flow.scalar t y) →
                   (U = connectedComponent (nk.map (nk.center, a)) ∨
                     ∃ V : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore V) ∧ V ⊆ U ∧
-                      riemannianBallOf ((H.event i).incoming.flow.base.metric t) (nk.map (nk.center, a))
-                        (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.base.metric t)
+                      riemannianBallOf ((H.event i).incoming.flow.metric t) (nk.map (nk.center, a))
+                        (1000 / Real.sqrt (metricScalarAt ((H.event i).incoming.flow.metric t)
                           (nk.map (nk.center, a)))) ⊆ interior V) →
                   ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
@@ -601,14 +601,14 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
                 {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
               range ((H.event i).transition.trace.tubes.boundarySphere b) →
             ∀ (p : (H.stage i.castSucc).Carrier)
-              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps p)
+              (nk : Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps p)
               (a : ℝ), |a| ≤ 4 →
               ∀ κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
                 (∀ q : Sphere 2, R (q, 1) = nk.map (κ q, a)) →
-                ∀ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2
+                ∀ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2
                     (nk.map (nk.center, a)) t,
                   W.capTubeHasNeckChart eps →
-                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.base.metric t) eps
+                  ¬ Nonempty (Geometry.Neck.SpatialNeck ((H.event i).incoming.flow.metric t) eps
                     (nk.map (nk.center, a))) →
                   ∃ K : Set (H.stage i.castSucc).Carrier, Nonempty (Geometry.Neck.CapCore K) ∧
                       frontier K = range ((H.event i).transition.trace.tubes.boundarySphere b) ∧
@@ -638,7 +638,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_cutting_scale
         refine ⟨U.carrier, hU, hUW, ?_⟩
         have hcore : data.core.carrier ⊆ U.carrier := by rw [hUeq]; exact subset_union_left
         have hball := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-          ((H.event i).incoming.flow.base.metric t) data.center_inside
+          ((H.event i).incoming.flow.metric t) data.center_inside
           (r := ENNReal.ofReal (10000 / Real.sqrt ((H.event i).incoming.flow.scalar t (nk.map (nk.center, a))))) (by
             intro z hz
             have hztube : z ∈ data.tube := (data.overlap_eq.symm ▸ hz).2

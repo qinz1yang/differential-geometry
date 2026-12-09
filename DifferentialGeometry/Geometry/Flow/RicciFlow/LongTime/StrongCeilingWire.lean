@@ -44,7 +44,7 @@ theorem hstrong_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConsta
                 ((S.state n).history.time ((S.state n).history.toHistory.activeStage t)) s'),
               (∀ τ ∈ Icc ((S.state n).history.time
                   ((S.state n).history.toHistory.activeStage t)) (t : ℝ),
-                G.flow.base.metric τ = (S.state n).history.toHistory.stageMetric
+                G.flow.metric τ = (S.state n).history.toHistory.stageMetric
                   ((S.state n).history.toHistory.activeStage t) τ) ∧
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t := by
@@ -104,7 +104,7 @@ theorem hfull_of_chain {pBase : CutoffParameters} {C : ClosedBirthConstants}
           ∃ (s' : ℝ)
             (G : s.stage.IncomingSlab (s.history.time (Fin.last s.history.eventCount)) s'),
             (∀ τ ∈ Icc (s.history.time (Fin.last s.history.eventCount)) s.time,
-              G.flow.base.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
+              G.flow.metric τ = s.history.stageMetric (Fin.last s.history.eventCount) τ) ∧
             s.history.HistoryStrongNeckFull (Fin.last s.history.eventCount) G C.epsilon x
               s.time :=
   hfull_of_stateStrong S F hTower q (hpref_of_chainDiagonal S q hdiag) _ _

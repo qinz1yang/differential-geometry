@@ -65,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ico a b ⊆ D.regular)
     {U : Set M} (hU : IsOpen U) (hUc : IsCompact (closure U))
@@ -74,24 +74,24 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
       Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ C m)
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) :
     ∀ r : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Set.Ico a b, ∀ x ∈ K,
-      metricCovDerivNorm (I := I) r (S.base.metric t) gRef x ≤ B := by
+      metricCovDerivNorm (I := I) r (S.metric t) gRef x ≤ B := by
   classical
   obtain ⟨L, hL, hmet⟩ := DifferentialGeometry.Geometry.Metric.metricFamily_uniform_comparison_on_compact_carrier
-    (fun t => S.base.metric t) hS.smoothMetric isCompact_Icc hslab gRef hUc
+    (fun t => S.metric t) hS.smoothMetric isCompact_Icc hslab gRef hUc
   have hL2 : 1 ≤ L ^ 2 := by nlinarith
   have heq (t : ℝ) (ht : t ∈ Set.Ico a b) :
-      MetricUniformEquivalentOn (I := I) U gRef (S.base.metric t) (L ^ 2) := by
+      MetricUniformEquivalentOn (I := I) U gRef (S.metric t) (L ^ 2) := by
     refine ⟨hL2, ?_⟩
     intro x hx v
     have hh := hmet t ⟨ht.1, ht.2.le⟩ x (subset_closure hx) v
     refine ⟨?_, hh.2⟩
     exact (inv_mul_le_iff₀ (zero_lt_one.trans_le hL2)).mpr hh.1
-  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I M := fun _ t => S.base.metric t
+  let gSeq : ℕ → ℝ → SmoothRiemannianMetric I M := fun _ t => S.metric t
   have hequiv (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :
       MetricUniformEquivalentOnWindow (I := I) U a ψ gRef gSeq (fun _ => L ^ 2) :=
     fun _ t ht => heq t ⟨ht.1, ht.2.trans_lt hψ.2⟩
   choose init hinit using fun q => metricCovDerivNorm_bddOn (I := I) hUc q
-    (S.base.metric a) gRef
+    (S.metric a) gRef
   have hev (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) (q : ℕ) :
       ∀ i : ℕ, ∀ x : M, ∀ s ∈ Set.Icc a ψ,
         ∀ v : Fin (q + 2) → TangentSpace I x,
@@ -106,11 +106,11 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) * max (C q) 0
   have hA0 (q : ℕ) : 0 ≤ A q := mul_nonneg (Real.sqrt_nonneg _) (le_max_right _ _)
   have hric (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ico a b) (x : M) (hx : x ∈ U) :
-      Real.sqrt (normSq0S (I := I) (S.base.metric t) x (2 + q)
-        (ricCovTower (I := I) (S.base.metric t) (S.base.metric t) q x)) ≤ A q := by
+      Real.sqrt (normSq0S (I := I) (S.metric t) x (2 + q)
+        (ricCovTower (I := I) (S.metric t) (S.metric t) q x)) ≤ A q := by
     calc
       _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2) *
-          normSq0S (I := I) (S.base.metric t) x (4 + q)
+          normSq0S (I := I) (S.metric t) x (4 + q)
             (nablaKRm04Field (I := I) S t q x)) :=
         Real.sqrt_le_sqrt (ricTower_normSq_le S t q x)
       _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + q) + 2)) *
@@ -124,7 +124,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_
   · subst r
     refine ⟨L ^ 2 * Real.sqrt (Module.finrank ℝ E : ℝ), by positivity, ?_⟩
     intro t ht x hx
-    exact covOrder_zero_le (S.base.metric t) gRef (heq t ht) x (hKU hx)
+    exact covOrder_zero_le (S.metric t) gRef (heq t ht) x (hKU hx)
   let KShi := ∑ q ∈ Finset.range (r + 1), A q
   have hKShi : 0 ≤ KShi := Finset.sum_nonneg fun q _ => hA0 q
   have hShi (ψ : ℝ) (hψ : ψ ∈ Set.Ico a b) :

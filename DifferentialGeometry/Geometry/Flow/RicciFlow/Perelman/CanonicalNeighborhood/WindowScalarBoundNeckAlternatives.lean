@@ -204,8 +204,7 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitness :
     ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
       {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M),
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-        (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩)) →
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
       G 0 = P.metric →
       (∀ τ ∈ Ioc (-Tstar) 0, RiemannianMetricComplete (G τ)) →
       (∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M,
@@ -227,7 +226,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C1 C2 q Ctime heps hW hderiv hRP
   let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith only [hT], le_rfl⟩
-  let S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D := { base.metric := G }
+  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := G }
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨by linarith only [hT], le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ := hslice (G 0) (hcomplete 0 h0mem) (hcone 0 h0mem)
@@ -257,7 +256,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
       exact ⟨le_rfl, le_add_of_nonneg_right hc₀⟩
     · have hsub : Icc s 0 ⊆ Ioc (-Tstar) 0 := fun r hr => ⟨hs.1.trans_le hr.1, hr.2⟩
       have hbound : ∃ C : ℝ, ∀ r ∈ Icc s 0, ∀ z : P.M,
-          Tensor0SBundle.normSq0S (S.base.metric r) z 4 (S.base.rm04 r z) ≤ C := by
+          Tensor0SBundle.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
         refine ⟨100 ^ 2 * (max K 0) ^ 2, fun r hr z => ?_⟩
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
           (G r) z hdim (hcone r (hsub hr) z)
@@ -270,7 +269,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_spatialCanonicalWitn
         (by simp [ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
         (fun r hr => hcomplete r (hsub hr)) hbound (fun r hr => hcone r (hsub hr)) hQ
         hterminal ⟨le_rfl, h.le⟩ x y
-      rw [show S.base.metric 0 = P.metric from hG0] at hd
+      rw [show S.metric 0 = P.metric from hG0] at hd
       have hd' : 0 ≤ Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ∧
           Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ≤
             (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) *
@@ -619,8 +618,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
 theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
     ∃ εfar : ℝ, 0 < εfar ∧ ∀ {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} [ConnectedSpace P.M]
       {Tstar : ℝ} (hT : 0 < Tstar) (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M),
-      IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-        (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩)) →
+      IsSolutionOn ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) (RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩) →
       G 0 = P.metric →
       (∀ τ ∈ Ioc (-Tstar) 0, RiemannianMetricComplete (G τ)) →
       (∀ τ ∈ Ioc (-Tstar) 0, ∀ x : P.M,
@@ -646,7 +644,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C q Ctime heps hW hderiv hRP
   let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
-  let S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) D := { base.metric := G }
+  let S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) := { metric := G }
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨neg_lt_zero.mpr hT, le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀ : ℝ, ∀ x : P.M, metricScalarAt (G 0) x ≤ Q₀ := by
@@ -684,7 +682,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
       exact ⟨le_rfl, le_add_of_nonneg_right hc₀⟩
     · have hsub : Icc s 0 ⊆ Ioc (-Tstar) 0 := fun r hr => ⟨hs.1.trans_le hr.1, hr.2⟩
       have hbound : ∃ C : ℝ, ∀ r ∈ Icc s 0, ∀ z : P.M,
-          Tensor0SBundle.normSq0S (S.base.metric r) z 4 (S.base.rm04 r z) ≤ C := by
+          Tensor0SBundle.normSq0S (S.metric r) z 4 (S.rm04 r z) ≤ C := by
         refine ⟨100 ^ 2 * (max K 0) ^ 2, fun r hr z => ?_⟩
         have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
           (G r) z hdim (hcone r (hsub hr) z)
@@ -697,7 +695,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         (by simp [ThreeSpace]) ‹_› h hsub (fun r hr => ⟨hs.1.trans hr.1, hr.2⟩)
         (fun r hr => hcomplete r (hsub hr)) hbound (fun r hr => hcone r (hsub hr)) hQ
         hterminal ⟨le_rfl, h.le⟩ x y
-      rw [show S.base.metric 0 = P.metric from hG0] at hd
+      rw [show S.metric 0 = P.metric from hG0] at hd
       have hd' : 0 ≤ Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ∧
           Geometry.Metric.metricDistance (G s) x y - Geometry.Metric.metricDistance P.metric x y ≤
             (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) *

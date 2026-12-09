@@ -29,7 +29,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRegularizedLag_time_cont
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha) :
     ContinuousOn
@@ -54,28 +54,28 @@ theorem lRegularizedLag_time_cont
     halpha.continuous.comp (continuous_snd.comp continuous_subtype_val)
   have hquad :=
     metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hS.smoothMetric
+      (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+      (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)
         (lVelocity (I := I) alpha q.1.2)) := by
     have heq : (DifferentialGeometry.metricTimeBundleQuad
-        (I := I) S.family.metric D.carrier ∘ fun q : P ↦
+        (I := I) S.metric D.carrier ∘ fun q : P ↦
           (timeLift q, velocityLift q)) = fun q : P ↦
-        (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+        (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2)
           (lVelocity (I := I) alpha q.1.2) := by
       funext q
       rfl
     rw [heq] at hkin0
     exact hkin0
-  let hSc : ScalarContinuousOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *
-          (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+          (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2)
             (lVelocity (I := I) alpha q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2)) :=
@@ -86,7 +86,7 @@ theorem lRegularizedLag_time_cont
   have heq : U.domRestrict (fun q : Real × Real ↦
       lRegularizedLagrangian S q.1 alpha q.2) = fun q : P ↦
         (1 / 2 : Real) *
-            (S.base.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
+            (S.metric (q.1.1 - q.1.2 ^ 2)).inner (alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2)
               (lVelocity (I := I) alpha q.1.2) +
           2 * q.1.2 ^ 2 * S.scalar (q.1.1 - q.1.2 ^ 2) (alpha q.1.2) := by
@@ -101,7 +101,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRegularizedAction_T_cont
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
     (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
@@ -124,7 +124,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_T_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {Tn : Nat → Real} {T tau : Real} (hTn : Tendsto Tn atTop (nhds T))
     (htau : 0 < tau) (x y : M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)

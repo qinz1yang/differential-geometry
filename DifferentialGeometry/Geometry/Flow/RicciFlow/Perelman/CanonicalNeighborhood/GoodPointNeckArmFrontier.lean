@@ -22,8 +22,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
 theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -39,8 +39,8 @@ theorem exists_transversePath_of_neg_pos [T2Space M] {J : RealTimeInterval}
   exact ⟨path, h1 hlpos⟩
 
 theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -56,9 +56,9 @@ theorem exists_transversePath_of_pos_neg [T2Space M] {J : RealTimeInterval}
   exact ⟨path, h2 hlneg⟩
 
 theorem exists_transversePath_of_far_arms [T2Space M] :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
-      (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) (s v : ℝ),
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
+      (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) (s v : ℝ),
       s ∈ Icc (0 : ℝ) a.length → v ∈ Icc (0 : ℝ) b.length →
       ∀ (p q : Sphere 2) (k l : ℝ),
       a.point s = neck.map (p, k) → b.point v = neck.map (q, l) →
@@ -90,8 +90,8 @@ theorem twoArmNoReturnDepth_pos [T2Space M] : 0 < twoArmNoReturnDepth (M := M) :
   (Classical.choose_spec (exists_transversePath_of_far_arms (M := M))).1
 
 theorem twoArmNoReturnDepth_spec [T2Space M]
-    {J : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    {J : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J eps x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Icc (0 : ℝ) a.length) (hv : v ∈ Icc (0 : ℝ) b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -106,8 +106,8 @@ theorem twoArmNoReturnDepth_spec [T2Space M]
     hs hv p q k l ha hb hkl hk hk' hl hl'
 
 theorem exists_transversePath_of_neck_heights [T2Space M] {J : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {alpha : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S J (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x)
     {s v : ℝ} (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
     {p q : Sphere 2} {k l : ℝ}
     (ha : a.point s = neck.map (p, k)) (hb : b.point v = neck.map (q, l))
@@ -142,8 +142,8 @@ universe u
 
 def ArmNeckHeights {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ} {x : M} {t : ℝ}
-    (neck : StrongNeck S (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x)
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {alpha : ℝ} {x : M} {t : ℝ}
+    (neck : StrongNeck S D (2 * alpha) x t) (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x)
     (s v : ℝ) : Prop :=
   ∃ (p q : Sphere 2) (k l : ℝ),
     a.point s = neck.map (p, k) ∧ b.point v = neck.map (q, l) ∧
@@ -153,9 +153,9 @@ def ArmNeckHeights {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem exists_transversePath_of_armNeckHeights {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {alpha : ℝ}
-    {x : M} {t : ℝ} (neck : StrongNeck S (2 * alpha) x t)
-    (a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x) {s v : ℝ}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {alpha : ℝ}
+    {x : M} {t : ℝ} (neck : StrongNeck S D (2 * alpha) x t)
+    (a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x) {s v : ℝ}
     (hs : s ∈ Set.Ioc 0 a.length) (hv : v ∈ Set.Ioc 0 b.length)
     (h : ArmNeckHeights neck a b s v) :
     ∃ path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
@@ -171,36 +171,36 @@ theorem exists_transversePath_of_armNeckHeights {M : Type u} [TopologicalSpace M
 def GoodPointNeckArmFrontier (kappa alpha theta C epsStar : ℝ) (Lmin Lmax : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+    (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (o : TangentOrientationSection M) (x : M) (t : ℝ),
-    OrientedWitness S o epsStar kappa x t →
-    ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+    OrientedWitness S D o epsStar kappa x t →
+    ∀ a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x, ∀ s v : ℝ,
       s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
       Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
       Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
       theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-        Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-      ∃ neck : StrongNeck S (2 * alpha) x t,
+        Geometry.Metric.metricDistance (S.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+      ∃ neck : StrongNeck S D (2 * alpha) x t,
         ArmNeckHeights neck a b s v ∧
         (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-            Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
+            Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x))
 
 theorem good_point_neck_separation_of_frontier {kappa alpha theta C epsStar : ℝ}
     {Lmin Lmax : ℝ}
     (h : GoodPointNeckArmFrontier.{u} kappa alpha theta C epsStar Lmin Lmax) :
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+      (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
       (o : TangentOrientationSection M) (x : M) (t : ℝ),
-      OrientedWitness S o epsStar kappa x t →
-      ∀ a b : Topology.ThreeManifold.MinimizingArm (S.base.metric t) x, ∀ s v : ℝ,
+      OrientedWitness S D o epsStar kappa x t →
+      ∀ a b : Topology.ThreeManifold.MinimizingArm (S.metric t) x, ∀ s v : ℝ,
         s ∈ Set.Ioc 0 a.length → v ∈ Set.Ioc 0 b.length →
         Real.sqrt (S.scalar t x) * s ∈ Set.Icc Lmin Lmax →
         Real.sqrt (S.scalar t x) * v ∈ Set.Icc Lmin Lmax →
         theta ≤ Real.arccos ((s ^ 2 + v ^ 2 -
-          Geometry.Metric.metricDistance (S.base.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
-        ∃ (neck : StrongNeck S (2 * alpha) x t)
+          Geometry.Metric.metricDistance (S.metric t) (a.point s) (b.point v) ^ 2) / (2 * s * v)) →
+        ∃ (neck : StrongNeck S D (2 * alpha) x t)
           (path : Topology.ThreeManifold.TransversePath (a.point a.length) (b.point b.length)
             (neck.map '' (Set.univ ×ˢ ({0} : Set ℝ)))),
           (path.intersection = 1 ∨ path.intersection = -1) ∧
@@ -210,7 +210,7 @@ theorem good_point_neck_separation_of_frontier {kappa alpha theta C epsStar : �
             b.point w ∉ neck.map '' (Set.univ ×ˢ ({0} : Set ℝ))) ∧
           (∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
             ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10) 10),
-              Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
+              Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x)) := by
   intro M _ _ _ _ _ D S o x t hw a b s v hs hv hsL hvL hang
   obtain ⟨neck, hheights, hdiam⟩ := h M D S o x t hw a b s v hs hv hsL hvL hang
   obtain ⟨path, hsign, hnoA, hnoB⟩ :=
@@ -221,8 +221,8 @@ def NeckCoreDiameterBound : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t),
+      (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t),
       ∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
         ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
           riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) y z ≤
@@ -232,8 +232,8 @@ def NeckAxialBound : Prop :=
   ∃ Ax : ℝ, 0 < Ax ∧
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t)
+      (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+      (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t)
       (p : Sphere 2) (k : ℝ), |k| ≤ 10 →
         riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
           (neck.map (p, k)) (neck.map (p, 0)) ≤ ENNReal.ofReal Ax
@@ -243,26 +243,26 @@ theorem metricDistance_core_le_of_neckCoreDiameterBound
     ∃ C : ℝ, 0 < C ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (J : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) J)
-        (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S eps x t),
+        (J : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+        (eps : ℝ) (x : M) (t : ℝ) (neck : StrongNeck S J eps x t),
         ∀ y ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
           ∀ z ∈ neck.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10),
-            Geometry.Metric.metricDistance (S.base.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
+            Geometry.Metric.metricDistance (S.metric t) y z ≤ C / Real.sqrt (S.scalar t x) := by
   obtain ⟨C, hC, hbound⟩ := h
   refine ⟨C, hC, ?_⟩
   intro M _ _ _ _ _ J S eps x t neck y hy z hz
   have hb := hbound M J S eps x t neck y hy z hz
   have hscale : riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) y z =
       ENNReal.ofReal (Real.sqrt (S.scalar t x)) *
-        riemannianEDistOf (S.base.metric t) y z :=
+        riemannianEDistOf (S.metric t) y z :=
     edistOf_rescaledMetric_zero S t (S.scalar t x) neck.Q_pos y z
   rw [hscale] at hb
   have hQpos : 0 < Real.sqrt (S.scalar t x) := Real.sqrt_pos.mpr neck.Q_pos
   have hreal : Real.sqrt (S.scalar t x) *
-      (riemannianEDistOf (S.base.metric t) y z).toReal ≤ C := by
+      (riemannianEDistOf (S.metric t) y z).toReal ≤ C := by
     have h1 := ENNReal.toReal_mono ENNReal.ofReal_ne_top hb
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hQpos.le, ENNReal.toReal_ofReal hC.le] at h1
-  have hdiv : (riemannianEDistOf (S.base.metric t) y z).toReal ≤
+  have hdiv : (riemannianEDistOf (S.metric t) y z).toReal ≤
       C / Real.sqrt (S.scalar t x) := by
     rw [le_div_iff₀ hQpos]
     simpa only [mul_comm] using hreal

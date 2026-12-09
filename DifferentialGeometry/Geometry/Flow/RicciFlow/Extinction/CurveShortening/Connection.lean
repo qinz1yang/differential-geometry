@@ -256,22 +256,22 @@ private theorem hasDerivWithinAt_spatialConnection {D : RealTimeInterval} {a b :
     (p : M) (A V : TangentSpace I p) :
     HasDerivWithinAt
       (fun r => B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A)
-      (connectionVariationSpeed (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
+      (connectionVariationSpeed (show SolutionFamily (I := I) (M := M) from B.family)
         t p V A) (Icc a b) t := by
-  let S : SolutionOn (I := I) (M := M) D := ⟨B.family⟩
+  let S : SolutionFamily (I := I) (M := M) := B.family
   let delta : ℝ → TangentSpace I p := fun r =>
-    CovariantDerivative.difference (leviCivitaConnection (S.base.metric r))
-      (leviCivitaConnection (S.base.metric 0)) p V A
+    CovariantDerivative.difference (leviCivitaConnection (S.metric r))
+      (leviCivitaConnection (S.metric 0)) p V A
   let Z := connectionVariationSpeed S t p V A
   have hvec : HasDerivWithinAt delta Z (Icc a b) t :=
-    hasDerivWithinAt_of_metric_pairings (S.base.metric 0) p delta Z
+    hasDerivWithinAt_of_metric_pairings (S.metric 0) p delta Z
       (fun w => hasDerivWithinAt_connectionDifference_pairing S B.equation
         (B.regular.trans D.regular_subset) (B.regular ht) p V A w)
   let fixed := B.family.connection 0 (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A
   have hdelta (r : ℝ) : delta r =
       B.family.connection r (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) p ((trivializationAt E (TangentSpace I) p).continuousLinearMapAt Real p V)) p A - fixed := by
     have h := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
-      (S.base.metric r) (S.base.metric 0)
+      (S.metric r) (S.metric 0)
       (DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) p V) A
     simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
       TensorLieDeriv.tangentConstInChart_self_continuousLinearMapAt, delta, fixed, S, SolutionFamily.connection] using h
@@ -288,7 +288,7 @@ private theorem connectionVariation_eq_nativeSpeed {D : RealTimeInterval} {a b :
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
     (p : M) (A V : TangentSpace I p) :
     connectionVariation B.family (Icc a b) t p A V =
-      connectionVariationSpeed (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
+      connectionVariationSpeed (show SolutionFamily (I := I) (M := M) from B.family)
         t p V A :=
   (hasDerivWithinAt_spatialConnection B t ht p A V).derivWithin
     ((uniqueDiffOn_Icc B.lt) t ht)
@@ -321,7 +321,7 @@ theorem rfs_csf_connection
   rw [connectionVariation_eq_nativeSpeed B t ht p A V]
   have hpair :
       (B.family.metric t).inner p
-        (connectionVariationSpeed (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩)
+        (connectionVariationSpeed (show SolutionFamily (I := I) (M := M) from B.family)
           t p V A) Z =
       -nablaRicci B.family t p V A Z - nablaRicci B.family t p A V Z +
         nablaRicci B.family t p Z V A := by
@@ -329,7 +329,7 @@ theorem rfs_csf_connection
     exact inner_metricSharp (B.family.metric t) p
       (koszulRicciCovector
         (DifferentialGeometry.RicciFlow.nablaRicci
-          (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) t p) V A) Z
+          (show SolutionFamily (I := I) (M := M) from B.family) t p) V A) Z
   rw [hpair, nablaRicci_last_two_symm B.family t p Z V A]
   ring
 
@@ -586,7 +586,7 @@ theorem hasDerivWithinAt_moving_inner {D : RealTimeInterval} {a b s u : ℝ}
     have hm : HasDerivWithinAt (fun s : ℝ => (B.family.metric s).inner α (Vx t) (Wx t))
         (-2 * B.family.ricciAt t α (vec2 (Vx t) (Wx t))) D.carrier t :=
       metric_derivWithin_eq_neg_two_ricci (I := I) (D := D)
-        (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) B.equation
+        (show SolutionFamily (I := I) (M := M) from B.family) B.equation
         (⟨t, hreg⟩ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
         α (Vx t) (Wx t)
     refine (hm.mono hsub).congr_of_eventuallyEq ?_ ?_

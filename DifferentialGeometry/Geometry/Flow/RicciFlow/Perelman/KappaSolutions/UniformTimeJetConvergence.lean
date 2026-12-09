@@ -63,50 +63,50 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem solution_chartGram_mapCInf_of_closed_time_sequence {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b t : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (ht : t ∈ Icc c b) (p : M) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Icc c b)
     (hτt : Tendsto τ atTop (𝓝 t)) (i j : Fin (Module.finrank ℝ E)) :
     MapCInfConvergenceOnCompacts (extChartAt I p).target
-      (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p i j)
-      (chartGramOnE (I := I) (S.base.metric t) p i j) := by
+      (fun n => chartGramOnE (I := I) (S.metric (τ n)) p i j)
+      (chartGramOnE (I := I) (S.metric t) p i j) := by
   exact mapCInfConvergenceOnCompacts_of_continuous_spatial_jets
     (isOpen_extChartAt_target (I := I) p)
-    (fun t _ => chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j)
+    (fun t _ => chartGramOnE_contDiffOn (I := I) (S.metric t) p i j)
     (fun r => CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j) τ hτ ht hτt
 
 theorem uniform_ordinary_metric_jets_on_compact_time {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Iic b) (p : M)
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
       ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).base.metric t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.base.metric t) p i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).metric t) p i j) y -
+          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.metric t) p i j) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField ((S n).base.metric s) ((extChartAt I p).symm z)) (Iic b) t)
+            (fun s => metricTensorField ((S n).metric s) ((extChartAt I p).symm z)) (Iic b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y -
         iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField (S₀.base.metric s) ((extChartAt I p).symm z)) (Iic b) t)
+            (fun s => metricTensorField (S₀.metric s) ((extChartAt I p).symm z)) (Iic b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε := by
-  let F (T : SolutionOn (I := I) (M := M) D) (t : ℝ) (y : E) : ℝ :=
+  let F (T : SolutionFamily (I := I) (M := M)) (t : ℝ) (y : E) : ℝ :=
     (iteratedDerivWithin q
-      (fun s => metricTensorField (T.base.metric s) ((extChartAt I p).symm y)) (Iic b) t)
+      (fun s => metricTensorField (T.metric s) ((extChartAt I p).symm y)) (Iic b) t)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
   have hmodelGram (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) (t : ℝ) (ht : t ∈ J)
       (htend : Tendsto τ atTop (𝓝 t)) (i j : Fin (Module.finrank ℝ E)) :
       MapCInfConvergenceOnCompacts U
-        (fun n => chartGramOnE (I := I) (S₀.base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S₀.base.metric t) p i j) := by
+        (fun n => chartGramOnE (I := I) (S₀.metric (τ n)) p i j)
+        (chartGramOnE (I := I) (S₀.metric t) p i j) := by
     intro Q hQ hQU m
     exact solution_chartGram_mapCInf_of_carrier_time_sequence S₀ hS₀ hcarrier hregular
       (hJb ht) p τ (fun n => hJb (hτ n)) htend i j Q hQ (hQU.trans hUt) m
@@ -118,13 +118,13 @@ theorem uniform_ordinary_metric_jets_on_compact_time {D : RealTimeInterval}
       hcarrier hregular (hJb ht) q p hUt slots) (K := K) (r := r)
   · intro θ hθ τ hτ t ht htend
     have hsourceGram (i j : Fin (Module.finrank ℝ E)) : MapCInfConvergenceOnCompacts U
-        (fun n => chartGramOnE (I := I) ((S (θ n)).base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S₀.base.metric t) p i j) :=
+        (fun n => chartGramOnE (I := I) ((S (θ n)).metric (τ n)) p i j)
+        (chartGramOnE (I := I) (S₀.metric t) p i j) :=
       mapCInfConvergenceOnCompacts_of_uniform_spatial_jets hU
-        (fun n t => chartGramOnE (I := I) ((S n).base.metric t) p i j)
-        (fun t => chartGramOnE (I := I) (S₀.base.metric t) p i j)
-        (fun n t _ => (chartGramOnE_contDiffOn (I := I) ((S n).base.metric t) p i j).mono hUt)
-        (fun t _ => (chartGramOnE_contDiffOn (I := I) (S₀.base.metric t) p i j).mono hUt)
+        (fun n t => chartGramOnE (I := I) ((S n).metric t) p i j)
+        (fun t => chartGramOnE (I := I) (S₀.metric t) p i j)
+        (fun n t _ => (chartGramOnE_contDiffOn (I := I) ((S n).metric t) p i j).mono hUt)
+        (fun t _ => (chartGramOnE_contDiffOn (I := I) (S₀.metric t) p i j).mono hUt)
         (hgram i j) θ hθ τ hτ ht (hmodelGram τ hτ t ht htend i j)
     exact ordinary_metric_time_jet_components_mapCInf_of_gram
       (fun n => S (θ n)) (fun n => hS (θ n)) S₀ hS₀
@@ -139,36 +139,36 @@ theorem uniform_ordinary_metric_jets_on_compact_time {D : RealTimeInterval}
   · exact hKU
 
 theorem uniform_ordinary_metric_jets_on_compact_time_of_closed_interval {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b) (p : M)
     {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
       ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).base.metric t) p i j) y -
-          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.base.metric t) p i j) y‖ ≤ ε)
+        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).metric t) p i j) y -
+          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.metric t) p i j) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField ((S n).base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun s => metricTensorField ((S n).metric s) ((extChartAt I p).symm z)) (Icc c b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y -
         iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField (S₀.base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun s => metricTensorField (S₀.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε := by
-  let F (T : SolutionOn (I := I) (M := M) D) (t : ℝ) (y : E) : ℝ :=
+  let F (T : SolutionFamily (I := I) (M := M)) (t : ℝ) (y : E) : ℝ :=
     (iteratedDerivWithin q
-      (fun s => metricTensorField (T.base.metric s) ((extChartAt I p).symm y)) (Icc c b) t)
+      (fun s => metricTensorField (T.metric s) ((extChartAt I p).symm y)) (Icc c b) t)
       (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
   have hmodelGram (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) (t : ℝ) (ht : t ∈ J)
       (htend : Tendsto τ atTop (𝓝 t)) (i j : Fin (Module.finrank ℝ E)) :
       MapCInfConvergenceOnCompacts U
-        (fun n => chartGramOnE (I := I) (S₀.base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S₀.base.metric t) p i j) := by
+        (fun n => chartGramOnE (I := I) (S₀.metric (τ n)) p i j)
+        (chartGramOnE (I := I) (S₀.metric t) p i j) := by
     intro Q hQ hQU m
     exact solution_chartGram_mapCInf_of_closed_time_sequence S₀ hS₀ hac hcb (by rw [hcarrier]) hregular
       (hJb ht) p τ (fun n => hJb (hτ n)) htend i j Q hQ (hQU.trans hUt) m
@@ -180,13 +180,13 @@ theorem uniform_ordinary_metric_jets_on_compact_time_of_closed_interval {D : Rea
       hac hcb hcarrier hregular (hJb ht) q p hUt slots) (K := K) (r := r)
   · intro θ hθ τ hτ t ht htend
     have hsourceGram (i j : Fin (Module.finrank ℝ E)) : MapCInfConvergenceOnCompacts U
-        (fun n => chartGramOnE (I := I) ((S (θ n)).base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S₀.base.metric t) p i j) :=
+        (fun n => chartGramOnE (I := I) ((S (θ n)).metric (τ n)) p i j)
+        (chartGramOnE (I := I) (S₀.metric t) p i j) :=
       mapCInfConvergenceOnCompacts_of_uniform_spatial_jets hU
-        (fun n t => chartGramOnE (I := I) ((S n).base.metric t) p i j)
-        (fun t => chartGramOnE (I := I) (S₀.base.metric t) p i j)
-        (fun n t _ => (chartGramOnE_contDiffOn (I := I) ((S n).base.metric t) p i j).mono hUt)
-        (fun t _ => (chartGramOnE_contDiffOn (I := I) (S₀.base.metric t) p i j).mono hUt)
+        (fun n t => chartGramOnE (I := I) ((S n).metric t) p i j)
+        (fun t => chartGramOnE (I := I) (S₀.metric t) p i j)
+        (fun n t _ => (chartGramOnE_contDiffOn (I := I) ((S n).metric t) p i j).mono hUt)
+        (fun t _ => (chartGramOnE_contDiffOn (I := I) (S₀.metric t) p i j).mono hUt)
         (hgram i j) θ hθ τ hτ ht (hmodelGram τ hτ t ht htend i j)
     exact ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval
       (fun n => S (θ n)) (fun n => hS (θ n)) S₀ hS₀
@@ -201,8 +201,8 @@ theorem uniform_ordinary_metric_jets_on_compact_time_of_closed_interval {D : Rea
   · exact hKU
 
 theorem uniform_ordinary_metric_jets_of_metric_convergence_on_closed_interval {D : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D) (hS₀ : IsSolutionOn S₀)
+    (S : ℕ → SolutionFamily (I := I) (M := M)) (hS : ∀ n, IsSolutionOn (S n) D)
+    (S₀ : SolutionFamily (I := I) (M := M)) (hS₀ : IsSolutionOn S₀ D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b) (p : M)
@@ -210,42 +210,42 @@ theorem uniform_ordinary_metric_jets_of_metric_convergence_on_closed_interval {D
     (R : SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J,
-        metricDerivNormSupOn K r ((S n).base.metric t) (S₀.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r ((S n).metric t) (S₀.metric t) R < epsilon)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
     (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField ((S n).base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun s => metricTensorField ((S n).metric s) ((extChartAt I p).symm z)) (Icc c b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y -
         iteratedFDeriv ℝ r (fun z =>
           (iteratedDerivWithin q
-            (fun s => metricTensorField (S₀.base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun s => metricTensorField (S₀.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
             (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε := by
   apply uniform_ordinary_metric_jets_on_compact_time_of_closed_interval S hS S₀ hS₀
     hac hcb hcarrier hregular hJ hJb p hU hUt _ hK hKU r q slots
   intro i j Q hQ hQU r epsilon hepsilon
-  exact chartGram_jets_uniform_of_metric_convergence (fun n => (S n).base.metric) S₀.base.metric
+  exact chartGram_jets_uniform_of_metric_convergence (fun n => (S n).metric) S₀.metric
     R hconv p i j hQ (hQU.trans hUt) r hepsilon
 
 theorem uniform_chartInvGram_jets_of_metric_convergence_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) (i j : Fin (Module.finrank ℝ E))
     {K : Set E} (hK : IsCompact K) (hKt : K ⊆ (extChartAt I p).target) (r : ℕ) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (g n t) p i j) y -
-        iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.base.metric t) p i j) y‖ ≤ epsilon := by
-  apply uniform_spatial_jets_chartInvGram_of_gram hJ.isSeqCompact g S.base.metric p
+        iteratedFDeriv ℝ r (chartInvGramOnE (I := I) (S.metric t) p i j) y‖ ≤ epsilon := by
+  apply uniform_spatial_jets_chartInvGram_of_gram hJ.isSeqCompact g S.metric p
     (isOpen_extChartAt_target (I := I) p) Subset.rfl _ _ i j hK hKt r
   · intro i j Q hQ hQt r epsilon hepsilon
-    exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
+    exact chartGram_jets_uniform_of_metric_convergence g S.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
     exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
@@ -253,48 +253,48 @@ theorem uniform_chartInvGram_jets_of_metric_convergence_on_closed_interval
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem uniform_chartChristoffel_jets_of_metric_convergence_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) (i j k : Fin (Module.finrank ℝ E))
     {K : Set E} (hK : IsCompact K) (hKt : K ⊆ (extChartAt I p).target) (r : ℕ) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (chartChristoffel (I := I) (g n t) p i j k) y -
-        iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.base.metric t) p i j k) y‖ ≤ epsilon := by
+        iteratedFDeriv ℝ r (chartChristoffel (I := I) (S.metric t) p i j k) y‖ ≤ epsilon := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt (Fin.pos i)⟩
-  apply uniform_spatial_jets_chartChristoffel_of_gram hJ.isSeqCompact g S.base.metric p
+  apply uniform_spatial_jets_chartChristoffel_of_gram hJ.isSeqCompact g S.metric p
     (isOpen_extChartAt_target (I := I) p) Subset.rfl _ _ i j k hK hKt r
   · intro i j Q hQ hQt r epsilon hepsilon
-    exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
+    exact chartGram_jets_uniform_of_metric_convergence g S.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
     exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
       S hS hac hcb hslab hreg p r i j).mono (prod_mono_left hJb)
 
 theorem uniform_metricScalar_jets_of_metric_convergence_on_closed_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M)
     {K : Set E} (hK : IsCompact K) (hKt : K ⊆ (extChartAt I p).target) (r : ℕ) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ r (fun z => metricScalarAt (g n t) ((extChartAt I p).symm z)) y -
         iteratedFDeriv ℝ r
-          (fun z => metricScalarAt (S.base.metric t) ((extChartAt I p).symm z)) y‖ ≤ epsilon := by
-  apply uniform_spatial_jets_metricScalar_of_gram hJ.isSeqCompact g S.base.metric p
+          (fun z => metricScalarAt (S.metric t) ((extChartAt I p).symm z)) y‖ ≤ epsilon := by
+  apply uniform_spatial_jets_metricScalar_of_gram hJ.isSeqCompact g S.metric p
     (isOpen_extChartAt_target (I := I) p) Subset.rfl _ _ hK hKt r
   · intro i j Q hQ hQt r epsilon hepsilon
-    exact chartGram_jets_uniform_of_metric_convergence g S.base.metric R hconv
+    exact chartGram_jets_uniform_of_metric_convergence g S.metric R hconv
       p i j hQ hQt r hepsilon
   · intro i j r
     exact (CanonicalNeighborhood.solution_chartGram_jets_continuousOn_closed
@@ -302,17 +302,17 @@ theorem uniform_metricScalar_jets_of_metric_convergence_on_closed_interval
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartInvGram_locally_uniform_of_metric_convergence
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) (i j : Fin (Module.finrank ℝ E)) :
     TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E) => chartInvGramOnE (I := I) (g n z.1) p i j z.2)
-      (fun z => chartInvGramOnE (I := I) (S.base.metric z.1) p i j z.2) atTop
+      (fun z => chartInvGramOnE (I := I) (S.metric z.1) p i j z.2) atTop
       (Ioo c b ×ˢ (extChartAt I p).target) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt (Fin.pos i)⟩
   apply (tendstoLocallyUniformlyOn_iff_forall_isCompact
@@ -337,17 +337,17 @@ theorem chartInvGram_locally_uniform_of_metric_convergence
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffel_locally_uniform_of_metric_convergence
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (g : ℕ → ℝ → SmoothRiemannianMetric I M) (R : SmoothRiemannianMetric I M)
     (hconv : ∀ K : Set M, IsCompact K → ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc c b,
-        metricDerivNormSupOn K r (g n t) (S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (g n t) (S.metric t) R < epsilon)
     (p : M) (i j k : Fin (Module.finrank ℝ E)) :
     TendstoLocallyUniformlyOn
       (fun n (z : ℝ × E) => chartChristoffel (I := I) (g n z.1) p i j k z.2)
-      (fun z => chartChristoffel (I := I) (S.base.metric z.1) p i j k z.2) atTop
+      (fun z => chartChristoffel (I := I) (S.metric z.1) p i j k z.2) atTop
       (Ioo c b ×ˢ (extChartAt I p).target) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt (Fin.pos i)⟩
   apply (tendstoLocallyUniformlyOn_iff_forall_isCompact
@@ -453,7 +453,7 @@ private theorem uniform_tensor02_covariant_norm_of_time_convergence
   exact (not_lt_of_ge hsmall.le) (hbad (σ n))
 
 theorem uniform_tensor02_covariant_norm_on_compact_time {D : RealTimeInterval}
-    (L : SolutionOn (I := I) (M := M) D) (hL : IsSolutionOn L)
+    (L : SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Iic b)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -465,9 +465,9 @@ theorem uniform_tensor02_covariant_norm_on_compact_time {D : RealTimeInterval}
           (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (a : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-      tensor02CovDerivNormWith (I := I) a (A n t) (L.base.metric t) (L.base.metric t)
+      tensor02CovDerivNormWith (I := I) a (A n t) (L.metric t) (L.metric t)
         ((extChartAt I p).symm y) ≤ ε := by
-  apply uniform_tensor02_covariant_norm_of_time_convergence L.base.metric hJ _
+  apply uniform_tensor02_covariant_norm_of_time_convergence L.metric hJ _
     A p hU hUt hcoord hK hKU a
   intro z τ hτ t ht hτt i j Q hQ hQt m
   exact solution_chartGram_mapCInf_of_carrier_time_sequence L hL hcarrier hregular
@@ -475,7 +475,7 @@ theorem uniform_tensor02_covariant_norm_on_compact_time {D : RealTimeInterval}
 
 omit [BoundarylessManifold I M] in
 theorem uniform_tensor02_covariant_norm_on_compact_time_of_closed_interval {D : RealTimeInterval}
-    (L : SolutionOn (I := I) (M := M) D) (hL : IsSolutionOn L)
+    (L : SolutionFamily (I := I) (M := M)) (hL : IsSolutionOn L D)
     {d c b : ℝ} (hdc : d < c) (hcb : c < b)
     (hslab : Icc d b ⊆ D.carrier) (hregular : Ioo d b ⊆ D.regular)
     {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b)
@@ -488,9 +488,9 @@ theorem uniform_tensor02_covariant_norm_on_compact_time_of_closed_interval {D : 
           (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε)
     {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (a : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
-      tensor02CovDerivNormWith (I := I) a (A n t) (L.base.metric t) (L.base.metric t)
+      tensor02CovDerivNormWith (I := I) a (A n t) (L.metric t) (L.metric t)
         ((extChartAt I p).symm y) ≤ ε := by
-  apply uniform_tensor02_covariant_norm_of_time_convergence L.base.metric hJ _
+  apply uniform_tensor02_covariant_norm_of_time_convergence L.metric hJ _
     A p hU hUt hcoord hK hKU a
   intro z τ hτ t ht hτt i j
   exact solution_chartGram_mapCInf_of_closed_time_sequence L hL hdc hcb hslab hregular

@@ -155,7 +155,7 @@ theorem PartialStandardSolution.exists_traveling_phase_coefficients
   have hcarrier : ∀ s ∈ Icc 0 τ, s + a ∈ S.domain := by
     intro s hs
     exact (lifetimeInterval S.lifetime S.lifetime_pos).regular_subset (hreg hs)
-  have hQ : IsSolutionOn Q := isSolutionOn_timeShift S.isSolutionOn a
+  have hQ : IsSolutionOn Q _ := isSolutionOn_timeShift S.isSolutionOn a
   have hf₀ :
       ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : TravelingPhaseCoefficients.E3 => ‖y‖ ^ 2) :=
     (contDiff_norm_sq ℝ).contMDiff

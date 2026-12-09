@@ -53,9 +53,8 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
     ∃ L : ℝ, 0 ≤ L ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
       (g : ℝ → SmoothRiemannianMetric I M),
-      IsSolutionOn ({ base.metric := g } : SolutionOn (I := I) (M := M)
-        (RealTimeInterval.closed (-(2 * T₂)) 0
-          (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le))))) →
+      IsSolutionOn ({ metric := g } : SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed (-(2 * T₂)) 0
+          (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le)))) →
       (∀ s ∈ Icc (-(2 * T₂)) 0, ∀ x : M, curvDerivNormSq 0 (g s) x ≤ K ^ 2) →
       ∀ U : Opens M, (∀ x ∈ U, IsCompact (riemannianClosedBallOf (g 0) x r)) →
       ∀ σ ∈ Icc (-T) 0, ∀ σ' ∈ Icc (-T) 0, ∀ x ∈ U, ∀ a ≤ p,
@@ -83,12 +82,12 @@ theorem exists_metricDerivNorm_time_lipschitz_of_curvature_bound_on_open
     exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
   let D₂ := RealTimeInterval.closed (-(2 * T₂)) 0
     (neg_nonpos.mpr (mul_nonneg zero_le_two (hT.le.trans hTT.le)))
-  let S₂ : SolutionOn (I := I) (M := M) D₂ := { base.metric := g }
+  let S₂ : SolutionFamily (I := I) (M := M) := { metric := g }
   let D₁ := RealTimeInterval.closed (-T₂) 0 (neg_nonpos.mpr (hT.le.trans hTT.le))
-  have hS₁ : IsSolutionOn (S₂.timeRestrict D₁) :=
+  have hS₁ : IsSolutionOn (S₂) D₁ :=
     isSolutionOn_timeRestrict hS (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
       (fun v hv => ⟨by linarith [hv.1], hv.2⟩)
-  have hSU : IsSolutionOn (solutionOnRestrictOpen (S₂.timeRestrict D₁) U) :=
+  have hSU : IsSolutionOn (solutionOnRestrictOpen (S₂) U) _ :=
     isSolutionOn_restrictOpen _ hS₁ U
   have hjets : ∀ m ≤ p, ∀ s ∈ Icc (-T) 0, ∀ y : U,
       curvDerivNorm m ((g s).restrictOpen U) y ≤ B m := by

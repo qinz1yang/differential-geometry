@@ -87,7 +87,7 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
             ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
               (X.term i).S.scalar s z ≤ A →
-              Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤
+              Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤
                 c / Real.sqrt (1 + max A (6 * Phi 0)) →
                 (X.term i).S.scalar s y ≤ 4 * (1 + max A (6 * Phi 0)) := by
   obtain ⟨epsStar, hepsStar, hprop⟩ := hlocal
@@ -137,8 +137,8 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
     refine ⟨?_, ?_⟩
     · refine le_trans ?_ (ENNReal.ofReal_le_ofReal hrad)
       have : PreconnectedSpace (X.term i).M := (X.connected i).toPreconnectedSpace
-      have hfin : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) z y ≠ ⊤ :=
-        riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) z y
+      have hfin : riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) z y ≠ ⊤ :=
+        riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) z y
       exact (ENNReal.le_ofReal_iff_toReal_le hfin
         (div_pos hc (Real.sqrt_pos.mpr hLam)).le).mpr
         (by simpa only [Geometry.Metric.metricDistance] using hd)
@@ -154,7 +154,7 @@ def RecenteredScalarBoundBeyondRadius (kappa sigma : ℝ) (Phi : ℝ → ℝ) (c
       ∃ C : ℝ, ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
         ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
           (X.term i).S.scalar s z ≤ A →
-          Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+          Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
             (X.term i).S.scalar s y ≤ C
 
 theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -166,7 +166,7 @@ theorem recentered_source_bound_of_beyondRadius {kappa sigma : ℝ} {Phi : ℝ �
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in Filter.atTop,
           ∀ s ∈ Set.Icc (-(X.depth i / 2)) 0, ∀ z y : (X.term i).M,
             (X.term i).S.scalar s z ≤ A →
-            Geometry.Metric.metricDistance ((X.term i).S.base.metric s) z y ≤ D →
+            Geometry.Metric.metricDistance ((X.term i).S.metric s) z y ≤ D →
               (X.term i).S.scalar s y ≤ C := by
   obtain ⟨epsStarL, hepsStarL, hloc⟩ :=
     exists_scalar_le_of_mem_recenteredBall_of_localPropagation hc hlocal

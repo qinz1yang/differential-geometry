@@ -458,7 +458,7 @@ private theorem backward_step (hv : 0 < v) {s : ℝ} (hs : s ∈ Ioo 0 v)
   have hvel : lVelocity (I := ThreeModel) γβ s₀ = lVelocity (I := ThreeModel) γα s₀ := by
     unfold lVelocity
     exact congrArg (fun L => L (1 : ℝ)) (hevq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
-  have hγα' : IsLRegularizedGeodesicOn W.S T γα (Ioo a' b') := fun r hr =>
+  have hγα' : IsLRegularizedGeodesicOn W.S W.D T γα (Ioo a' b') := fun r hr =>
     hγα r ⟨haa.trans_lt hr.1, hr.2.trans_le hbb⟩
   have heq := lRegularizedSolution_eqOn W.S W.solution T isOpen_Ioo isPreconnected_Ioo hs₀'
     isOpen_Ioo isPreconnected_Ioo hs₀' hγβ hγα' (hlift s₀ hs₀) hvel
@@ -535,19 +535,19 @@ private theorem exists_mfderivWithin_eq (hle : first ≤ last) (hT : H.time last
     apply Real.sqrt_pos.2
     have := max_lt (show T - W.b ^ 2 < T by nlinarith) hT
     linarith
-  have hEq : EqOn (W.f ⟨last, W.le, le_rfl⟩ ∘ lRegularizedCurve W.S T x Zx)
+  have hEq : EqOn (W.f ⟨last, W.le, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx)
       (α ⟨last, hle, le_rfl⟩) (Icc 0 (H.regularizedStageEnd T W.b last)) := by
     have := heq ⟨last, W.le, le_rfl⟩
     rw [hstart] at this
     exact this
-  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (lRegularizedCurve W.S T x Zx) 0 := by
+  have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (lRegularizedCurve W.S W.D T x Zx) 0 := by
     have hpair : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ∞
         (fun r : ℝ => ((Zx, r) : ThreeSpace × ℝ)) 0 :=
       (contMDiff_const.prodMk contMDiff_id).contMDiffAt
     exact ((lRegularizedCurve_smoothAt W.S W.solution T x Zx hTreg).comp 0 hpair).mdifferentiableAt
       (by simp)
   have hfd : MDifferentiableAt ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
-      (lRegularizedCurve W.S T x Zx 0) :=
+      (lRegularizedCurve W.S W.D T x Zx 0) :=
     (W.localDiffeomorph _ _).mdifferentiableAt (by simp)
   refine ⟨_, hepos, fun e' he' => ?_⟩
   have hu : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Icc (0 : ℝ) e') 0 :=
@@ -555,12 +555,12 @@ private theorem exists_mfderivWithin_eq (hle : first ≤ last) (hT : H.time last
   have hEq' := hEq.mono (Icc_subset_Icc le_rfl he'.2)
   have key : mfderivWithin 𝓘(ℝ, ℝ) ThreeModel (α ⟨last, hle, le_rfl⟩) (Icc 0 e') 0 =
       mfderivWithin 𝓘(ℝ, ℝ) ThreeModel
-        (W.f ⟨last, W.le, le_rfl⟩ ∘ lRegularizedCurve W.S T x Zx) (Icc 0 e') 0 :=
+        (W.f ⟨last, W.le, le_rfl⟩ ∘ lRegularizedCurve W.S W.D T x Zx) (Icc 0 e') 0 :=
     (mfderivWithin_congr hEq' (hEq' ⟨le_rfl, he'.1.le⟩)).symm
   rw [key, mfderivWithin_eq_mfderiv hu (hfd.comp 0 hcd), mfderiv_comp 0 hfd hcd]
   change mfderiv ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩)
-    (lRegularizedCurve W.S T x Zx 0)
-    (lVelocity (I := ThreeModel) (lRegularizedCurve W.S T x Zx) 0) = _
+    (lRegularizedCurve W.S W.D T x Zx 0)
+    (lVelocity (I := ThreeModel) (lRegularizedCurve W.S W.D T x Zx) 0) = _
   rw [lRegularizedCurve_velocity_zero W.S W.solution T x Zx hTreg]
   have key₂ : ∀ y : W.X, y = x → mfderiv ThreeModel ThreeModel (W.f ⟨last, W.le, le_rfl⟩) y
       ((2 : ℝ) • Zx) = (2 : ℝ) • Z := by

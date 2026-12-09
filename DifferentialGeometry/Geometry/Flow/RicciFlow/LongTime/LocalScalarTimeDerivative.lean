@@ -25,29 +25,29 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (x : P.Carrier) :
     |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤
-      3 ^ 6 * Real.sqrt (curvDerivNormSq 2 (S.base.metric t) x) +
-        2 * 3 ^ 4 * curvDerivNormSq 0 (S.base.metric t) x := by
+      3 ^ 6 * Real.sqrt (curvDerivNormSq 2 (S.metric t) x) +
+        2 * 3 ^ 4 * curvDerivNormSq 0 (S.metric t) x := by
   have hd := (scalar_curvature_evolution S hS ⟨t, ht⟩ x).hasDerivAt (D.regular_mem_nhds ht)
   rw [hd.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic t)]
   have hlap := Perelman.CanonicalNeighborhood.abs_laplacian_scalar_le_second_curvature S t x
-  have hric := ricciSq_le_riemannCurvature04At (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
-  have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.family.metric t) x 2
+  have hric := ricciSq_le_riemannCurvature04At (I := ThreeModel) (S.metric t) (S.metric t) x
+  have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.metric t) x 2
     (S.ricci t x)
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap hric
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq] at hlap
   have h0 : nablaKRm04NormSqIntrinsic (I := ThreeModel) S 0 t x =
-      curvDerivNormSq 0 (S.base.metric t) x :=
+      curvDerivNormSq 0 (S.metric t) x :=
     nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq S 0 t x
-  have hric' : Tensor0SBundle.normSq0S (I := ThreeModel) (S.family.metric t) x 2 (S.ricci t x) ≤
-      3 ^ 4 * curvDerivNormSq 0 (S.base.metric t) x := by
+  have hric' : Tensor0SBundle.normSq0S (I := ThreeModel) (S.metric t) x 2 (S.ricci t x) ≤
+      3 ^ 4 * curvDerivNormSq 0 (S.metric t) x := by
     rw [← h0]
     exact hric
   calc
     _ ≤ |laplacianAt (I := ThreeModel) (flowG S) t (S.scalar t) x| +
-        |2 * Tensor0SBundle.normSq0S (I := ThreeModel) (S.family.metric t) x 2 (S.ricci t x)| :=
+        |2 * Tensor0SBundle.normSq0S (I := ThreeModel) (S.metric t) x 2 (S.ricci t x)| :=
       abs_add_le _ _
     _ ≤ _ := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
@@ -55,15 +55,15 @@ theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTim
 
 theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
+      (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)), IsSolutionOn S D →
       ∀ (K lo hi t : ℝ), 0 < K → lo < t - c / K → t < hi →
       Ico lo hi ⊆ D.carrier → Ioo lo hi ⊆ D.regular → ∀ p : P.Carrier,
       (∀ s ∈ Icc (t - c / K) t, ∀ y : P.Carrier,
-        riemannianEDistOf (S.base.metric (t - c / K)) p y ≤
+        riemannianEDistOf (S.metric (t - c / K)) p y ≤
             ENNReal.ofReal (r / Real.sqrt K) →
-          curvDerivNormSq 0 (S.base.metric s) y ≤ K ^ 2) →
+          curvDerivNormSq 0 (S.metric s) y ≤ K ^ 2) →
       ∀ x : P.Carrier,
-        riemannianEDistOf (S.base.metric (t - c / K)) p x ≤
+        riemannianEDistOf (S.metric (t - c / K)) p x ≤
             ENNReal.ofReal (r / (2 * Real.sqrt K)) →
         |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ C * K ^ 2 := by
   set U := shiLocalUniformBound (Module.finrank ℝ ThreeSpace) 2 c r with hU
@@ -73,10 +73,9 @@ theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
   set t₀ := t - c / K with ht₀
   have hτ : 0 < c / K := div_pos hc hK
   have hlohi : lo - t₀ < hi - t₀ := by linarith
-  let S' : SolutionOn (I := ThreeModel) (M := P.Carrier)
-      (RealTimeInterval.closedOpen (lo - t₀) (hi - t₀) hlohi) :=
-    (S.timeShift t₀).timeRestrict _
-  have hS' : IsSolutionOn S' := by
+  let S' : SolutionFamily (I := ThreeModel) (M := P.Carrier) :=
+    (S.timeShift t₀)
+  have hS' : IsSolutionOn S' (RealTimeInterval.closedOpen (lo - t₀) (hi - t₀) hlohi) := by
     apply isSolutionOn_timeRestrict (isSolutionOn_timeShift hS t₀)
     · intro s hs
       change s ∈ Ico (lo - t₀) (hi - t₀) at hs
@@ -86,23 +85,23 @@ theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
       change s ∈ Ioo (lo - t₀) (hi - t₀) at hs
       change s + t₀ ∈ D.regular
       exact hreg ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  have hm : ∀ s, S'.base.metric s = S.base.metric (s + t₀) := fun s => rfl
-  have hm0 : S'.base.metric 0 = S.base.metric t₀ := by rw [hm, zero_add]
+  have hm : ∀ s, S'.metric s = S.metric (s + t₀) := fun s => rfl
+  have hm0 : S'.metric 0 = S.metric t₀ := by rw [hm, zero_add]
   have h0mem : (0 : ℝ) ∈ (RealTimeInterval.closedOpen (lo - t₀) (hi - t₀) hlohi).carrier := by
     change (0 : ℝ) ∈ Ico (lo - t₀) (hi - t₀)
     exact ⟨by linarith, by linarith⟩
   have hball : IsCompact {y : P.Carrier |
-      riemannianEDistOf (S'.base.metric 0) p y ≤ ENNReal.ofReal (r / Real.sqrt K)} :=
-    (Geometry.Metric.isClosed_riemannianClosedBallOf (S'.base.metric 0) p
+      riemannianEDistOf (S'.metric 0) p y ≤ ENNReal.ofReal (r / Real.sqrt K)} :=
+    (Geometry.Metric.isClosed_riemannianClosedBallOf (S'.metric 0) p
       (r / Real.sqrt K)).isCompact
   have hu' : ∀ s ∈ Icc (0 : ℝ) (c / K), ∀ y : P.Carrier,
-      riemannianEDistOf (S'.base.metric 0) p y ≤ ENNReal.ofReal (r / Real.sqrt K) →
+      riemannianEDistOf (S'.metric 0) p y ≤ ENNReal.ofReal (r / Real.sqrt K) →
         nablaKRm04NormSqIntrinsic (I := ThreeModel) S' 0 s y ≤ K ^ 2 := by
     intro s hs y hy
     rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, hm]
     rw [hm0] at hy
     exact hu (s + t₀) ⟨by linarith [hs.1], by linarith [hs.2]⟩ y hy
-  have hx' : riemannianEDistOf (S'.base.metric 0) p x ≤
+  have hx' : riemannianEDistOf (S'.metric 0) p x ≤
       ENNReal.ofReal (r / (2 * Real.sqrt K)) := by
     rw [hm0]
     exact hx
@@ -113,7 +112,7 @@ theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
   have htt : c / K + t₀ = t := by rw [ht₀]; ring
   rw [hKc, ← hU, nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq, hm, htt,
     Real.sq_sqrt hτ.le] at hshi
-  have h2 : Real.sqrt (curvDerivNormSq 2 (S.base.metric t) x) ≤ U / c * K ^ 2 := by
+  have h2 : Real.sqrt (curvDerivNormSq 2 (S.metric t) x) ≤ U / c * K ^ 2 := by
     have hrw : U * K / (c / K) = U / c * K ^ 2 := by field_simp
     rw [hrw] at hshi
     exact hshi
@@ -121,12 +120,12 @@ theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 hK
     gcongr
     linarith
-  have h0 : curvDerivNormSq 0 (S.base.metric t) x ≤ K ^ 2 :=
+  have h0 : curvDerivNormSq 0 (S.metric t) x ≤ K ^ 2 :=
     hu t ⟨by linarith, le_rfl⟩ x (hx.trans (ENNReal.ofReal_le_ofReal hrK))
   have htreg : t ∈ D.regular := hreg ⟨by linarith, hhi⟩
   calc
-    _ ≤ 3 ^ 6 * Real.sqrt (curvDerivNormSq 2 (S.base.metric t) x) +
-        2 * 3 ^ 4 * curvDerivNormSq 0 (S.base.metric t) x :=
+    _ ≤ 3 ^ 6 * Real.sqrt (curvDerivNormSq 2 (S.metric t) x) +
+        2 * 3 ^ 4 * curvDerivNormSq 0 (S.metric t) x :=
       abs_derivWithin_scalar_le_jets S hS htreg x
     _ ≤ 3 ^ 6 * (U / c * K ^ 2) + 2 * 3 ^ 4 * K ^ 2 :=
       add_le_add (mul_le_mul_of_nonneg_left h2 (by norm_num))
@@ -135,15 +134,15 @@ theorem localDt_of_curvature_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
 
 theorem localDt_of_scalar_window (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D), IsSolutionOn S →
+      (S : SolutionFamily (I := ThreeModel) (M := P.Carrier)), IsSolutionOn S D →
       ∀ (K lo hi t A : ℝ), 0 < K → lo < t - c / K → t < hi →
       Ico lo hi ⊆ D.carrier → Ioo lo hi ⊆ D.regular → ∀ p : P.Carrier,
       (∀ s ∈ Icc (t - c / K) t, ∀ y : P.Carrier,
-        riemannianEDistOf (S.base.metric (t - c / K)) p y ≤
+        riemannianEDistOf (S.metric (t - c / K)) p y ≤
             ENNReal.ofReal (r / Real.sqrt K) →
-          curvDerivNormSq 0 (S.base.metric s) y ≤ K ^ 2) →
+          curvDerivNormSq 0 (S.metric s) y ≤ K ^ 2) →
       ∀ x : P.Carrier,
-        riemannianEDistOf (S.base.metric (t - c / K)) p x ≤
+        riemannianEDistOf (S.metric (t - c / K)) p x ≤
             ENNReal.ofReal (r / (2 * Real.sqrt K)) →
         K ≤ A * S.scalar t x →
         |derivWithin (fun v => S.scalar v x) (Iic t) t| ≤ C * A ^ 2 * S.scalar t x ^ 2 := by
@@ -160,11 +159,11 @@ theorem IncomingSlab.localDt (c r : ℝ) (hc : 0 < c) (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
       (K t : ℝ), 0 < K → a < t - c / K → t < s → ∀ p : P.Carrier,
       (∀ v ∈ Icc (t - c / K) t, ∀ y : P.Carrier,
-        riemannianEDistOf (G.flow.base.metric (t - c / K)) p y ≤
+        riemannianEDistOf (G.flow.metric (t - c / K)) p y ≤
             ENNReal.ofReal (r / Real.sqrt K) →
-          curvDerivNormSq 0 (G.flow.base.metric v) y ≤ K ^ 2) →
+          curvDerivNormSq 0 (G.flow.metric v) y ≤ K ^ 2) →
       ∀ x : P.Carrier,
-        riemannianEDistOf (G.flow.base.metric (t - c / K)) p x ≤
+        riemannianEDistOf (G.flow.metric (t - c / K)) p x ≤
             ENNReal.ofReal (r / (2 * Real.sqrt K)) →
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * K ^ 2 := by
   obtain ⟨C, hC, hb⟩ := localDt_of_curvature_window.{u} c r hc hr

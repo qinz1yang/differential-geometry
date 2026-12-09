@@ -36,9 +36,9 @@ theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
     (hop : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t) :
     PointedFlowRmNormLeScalar (I := I) F (Real.sqrt 3) := by
   intro t ht x
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.base.metric t) x
-      ⟨F.S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric t) x⟩ 0 := by
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.metric t) x
+      ⟨F.S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric t) x⟩ 0 := by
     intro n c v w
     have h := hop t ht x n c v w
     simpa only [curvatureOperatorLowerBoundAt,
@@ -48,7 +48,7 @@ theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
   simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family] using hbound
+    SolutionFamily.family] using hbound
 
 variable {kappa : ℝ}
 
@@ -72,7 +72,7 @@ theorem KLim.rmNormSq_le_of_terminal_scalar_le (hK : KLim kappa F)
 theorem terminalCurvatureNormalizedFlowSeq_scalar_bound_mul (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r B : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ B * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -81,7 +81,7 @@ theorem terminalCurvatureNormalizedFlowSeq_scalar_bound_mul (hK : KLim kappa F)
     0 ≤ ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ∧
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ≤ B := by
   rw [terminalCurvatureNormalizedFlowSeq_dist F hK x hQ i z (x i)] at hz
-  have hz0 : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r :=
+  have hz0 : (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r :=
     (mul_lt_mul_iff_right₀ (Real.sqrt_pos.mpr (hQ i))).mp (by
       simpa only [mul_comm] using hz)
   have hs0 : s / F.S.scalar 0 (x i) ≤ 0 :=
@@ -99,7 +99,7 @@ theorem terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound_mul
     (hK : KLim kappa F) (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r B : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ B * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth

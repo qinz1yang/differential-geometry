@@ -73,9 +73,9 @@ theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     rw [hsv]
     exact H.time_strictMono (Fin.castSucc_lt_succ (i := nx))
   have hslab := B.metric_on_slab nx hnx hn v ⟨by linarith, hv0⟩ hstart hend
-  have hgs : (H.event nx).incoming.flow.base.metric (H.time e₁.succ) =
+  have hgs : (H.event nx).incoming.flow.metric (H.time e₁.succ) =
       (H.event e₁).outputMetric := by
-    change (H.event nx).incoming.flow.base.metric (H.time nx.castSucc) = _
+    change (H.event nx).incoming.flow.metric (H.time nx.castSucc) = _
     rw [H.event_initial nx, H.event_output e₁]
     rfl
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) (H.event e₁).outputMetric

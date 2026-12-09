@@ -73,7 +73,7 @@ theorem incoming_scalar_backward_barrier {P : OrientedThreeStage.{u}} {a s : ℝ
     have hcb : Icc t b ⊆ Ioo a s := fun v hv =>
       ⟨lt_of_le_of_lt hac (lt_of_lt_of_le ht.1 hv.1), lt_of_le_of_lt hv.2 hb2.2⟩
     have hder : ∀ v ∈ Icc t b, HasDerivAt (fun w => G.flow.scalar w y)
-        (scalarEvolutionRate (G.flow.base.metric v) y) v := fun v hv =>
+        (scalarEvolutionRate (G.flow.metric v) y) v := fun v hv =>
       G.hasDerivAt_scalar_scalarEvolutionRate (hcb hv) y
     have hbar := backward_barrier (f := fun w => G.flow.scalar w y) (c := t) (b := b) (M := M)
       (C := C) (β := β) (σ0 := σ0 + ε) hC hβ hβM (by linarith [hε.1])
@@ -124,7 +124,7 @@ theorem scalar_continuousWithinAt_initial {P : OrientedThreeStage.{u}} {a s : �
   set W := interior φ.target with hWdef
   let F : ℝ × ThreeSpace → ℝ := fun z =>
     DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := ThreeModel) y
-      (metricScalarAt (G.flow.base.metric z.1)) z.2
+      (metricScalarAt (G.flow.metric z.1)) z.2
   have hF : ContDiffOn ℝ ∞ F (Ico a s ×ˢ W) :=
     scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn _ y
       (G.chartGramFamilySmoothWithinOn_Ico y)

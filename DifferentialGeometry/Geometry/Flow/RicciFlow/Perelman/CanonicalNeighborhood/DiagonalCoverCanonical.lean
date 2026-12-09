@@ -27,15 +27,15 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem cap_tube_eq_of_heq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
-    {U V : Set M} (hUV : U = V) {a : LocalCap S eps p t U} {b : LocalCap S eps p t V} (h : HEq a b) : a.tube = b.tube := by
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {p : M} {t : ℝ}
+    {U V : Set M} (hUV : U = V) {a : LocalCap S D eps p t U} {b : LocalCap S D eps p t V} (h : HEq a b) : a.tube = b.tube := by
   cases hUV
   rw [eq_of_heq h]
 
 private theorem cap_tube_map_eq_of_heq
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {p : M} {t : ℝ}
-    {U V : Set M} (hUV : U = V) {a : LocalCap S eps p t U} {b : LocalCap S eps p t V}
+    {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {p : M} {t : ℝ}
+    {U V : Set M} (hUV : U = V) {a : LocalCap S D eps p t U} {b : LocalCap S D eps p t V}
     (h : HEq a b) : a.tubeMap = b.tubeMap := by
   cases hUV
   rw [eq_of_heq h]
@@ -45,13 +45,13 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
     (cover : ShrinkingCylinderCover P) (hdiagonal : cover.DiagonalModel)
     (hscalar : PointedFlowScalarAtBase P 1) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (H : ℝ) :
-    ∃ A C : ℝ, ∃ K : CanonicalWitness P.S eps A C P.basepoint 0,
-      ∃ cap : LocalCap P.S eps P.basepoint 0 K.domain.carrier,
+    ∃ A C : ℝ, ∃ K : CanonicalWitness P.S ancientTimeInterval eps A C P.basepoint 0,
+      ∃ cap : LocalCap P.S ancientTimeInterval eps P.basepoint 0 K.domain.carrier,
         (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
-        ∃ (v : P.M) (neck : StrongNeck P.S eps v 0),
+        ∃ (v : P.M) (neck : StrongNeck P.S ancientTimeInterval eps v 0),
           (∀ z : Neck.Cylinder, cap.tubeMap z = neck.map z) ∧ v ∈ cap.tube ∧
           neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ cap.tube ∧
-          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.base.metric 0) P.basepoint y := by
+          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.metric 0) P.basepoint y := by
   obtain ⟨d, _hprojection, hmetric⟩ := cover.exists_diagonal_shrinking_model P hdiagonal hscalar
   obtain ⟨p, hp⟩ := cylinderDiagonalQuotientMap_surjective (d.symm P.basepoint)
   have hpbase : d (cylinderDiagonalQuotientMap p) = P.basepoint := by rw [hp, d.apply_symm_apply]
@@ -77,7 +77,7 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
     rw [hmap, hh]
     simp only [add_zero, zero_add]
   have hdata : v ∈ capK.tube ∧ neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ capK.tube ∧
-      ∀ y ∈ capK.tube, H < Metric.metricDistance (P.S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) y := by
+      ∀ y ∈ capK.tube, H < Metric.metricDistance (P.S.metric 0) (d (cylinderDiagonalQuotientMap p)) y := by
     have htubes : capK.tube = cap.tube := cap_tube_eq_of_heq hKU hcapK
     exact ⟨htubes.symm ▸ hv, htubes.symm ▸ hcentral,
       fun y hy => (le_max_right _ _).trans_lt (hfar y (htubes ▸ hy))⟩
@@ -88,13 +88,13 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
     calc
       capK.tubeMap z = cap.tubeMap z := by rw [cap_tube_map_eq_of_heq hKU hcapK]
       _ = neck.map z := by rw [hmap, hneck, add_comm L z.2]
-  have hresult : ∃ A C : ℝ, ∃ K : CanonicalWitness P.S eps A C (d (cylinderDiagonalQuotientMap p)) 0,
-      ∃ cap : LocalCap P.S eps (d (cylinderDiagonalQuotientMap p)) 0 K.domain.carrier,
+  have hresult : ∃ A C : ℝ, ∃ K : CanonicalWitness P.S ancientTimeInterval eps A C (d (cylinderDiagonalQuotientMap p)) 0,
+      ∃ cap : LocalCap P.S ancientTimeInterval eps (d (cylinderDiagonalQuotientMap p)) 0 K.domain.carrier,
         (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
-        ∃ (v : P.M) (neck : StrongNeck P.S eps v 0),
+        ∃ (v : P.M) (neck : StrongNeck P.S ancientTimeInterval eps v 0),
           (∀ z : Neck.Cylinder, cap.tubeMap z = neck.map z) ∧ v ∈ cap.tube ∧
           neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ cap.tube ∧
-          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) y :=
+          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.metric 0) (d (cylinderDiagonalQuotientMap p)) y :=
     ⟨r, C, K, capK, ⟨depthK, hKalt⟩, v, neck, hmaps, hdata⟩
   exact hpbase ▸ hresult
 
@@ -103,12 +103,12 @@ theorem exists_canonicalWitness_of_diagonal_cylinder_cover
     (cover : ShrinkingCylinderCover P) (hdiagonal : cover.DiagonalModel)
     (hscalar : PointedFlowScalarAtBase P 1) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (H : ℝ) :
-    ∃ A C : ℝ, ∃ K : CanonicalWitness P.S eps A C P.basepoint 0,
-      ∃ cap : LocalCap P.S eps P.basepoint 0 K.domain.carrier,
+    ∃ A C : ℝ, ∃ K : CanonicalWitness P.S ancientTimeInterval eps A C P.basepoint 0,
+      ∃ cap : LocalCap P.S ancientTimeInterval eps P.basepoint 0 K.domain.carrier,
         (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
-        ∃ (v : P.M) (neck : StrongNeck P.S eps v 0), v ∈ cap.tube ∧
+        ∃ (v : P.M) (neck : StrongNeck P.S ancientTimeInterval eps v 0), v ∈ cap.tube ∧
           neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ cap.tube ∧
-          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.base.metric 0) P.basepoint y := by
+          ∀ y ∈ cap.tube, H < Metric.metricDistance (P.S.metric 0) P.basepoint y := by
   obtain ⟨A, C, K, cap, halt, v, neck, _, hv, hcentral, hfar⟩ :=
     exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
       P cover hdiagonal hscalar heps hsmall H

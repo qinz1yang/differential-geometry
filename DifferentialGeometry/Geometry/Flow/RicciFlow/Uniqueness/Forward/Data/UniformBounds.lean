@@ -203,11 +203,11 @@ theorem nablaKRmSlabSup (gN gC : Real → SmoothRiemannianMetric I M)
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (gN t) x (4 + k)
         (nablaKRm04Field (I := I)
-          (solutionOfMetric (I := I) (D := RealTimeInterval.univ 0) gC) t k x) ≤ B :=
+          (solutionOfMetric (I := I) gC) t k x) ≤ B :=
   DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t x =>
       nablaKRm04Field (I := I)
-        (solutionOfMetric (I := I) (D := RealTimeInterval.univ 0) gC) t k x)
+        (solutionOfMetric (I := I) gC) t k x)
     hgramN
     (fun x₀ K _ ht => nablaKRmChartJoint (I := I) gC x₀ (hgramC x₀) k K ht)
 

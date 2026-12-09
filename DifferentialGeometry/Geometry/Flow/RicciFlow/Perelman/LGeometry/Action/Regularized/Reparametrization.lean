@@ -138,10 +138,10 @@ variable [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
 
 noncomputable def lRegularizedDensity
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (s : Real) : Real :=
   (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (squareReparametrization gamma s)
+      (S.metric (T - s ^ 2)).inner (squareReparametrization gamma s)
         (lVelocity (I := I) (squareReparametrization gamma) s)
         (lVelocity (I := I) (squareReparametrization gamma) s) +
     2 * s ^ 2 * S.scalar (T - s ^ 2) (squareReparametrization gamma s)
@@ -150,12 +150,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_squareReparametrization
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (s : Real)
     (hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma (s ^ 2))
     (hs : 0 <= s) :
     lDensity S T gamma (s ^ 2) * (2 * s) = lRegularizedDensity S T gamma s := by
-  let g := S.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
   let p := gamma (s ^ 2)
   let v := lVelocity (I := I) gamma (s ^ 2)
   have hfirst : (g.inner p) ((2 * s) • v) = (2 * s) • (g.inner p) v :=
@@ -172,10 +172,10 @@ theorem lDensity_squareReparametrization
       _ = (2 * s) * ((2 * s) * g.inner p v v) := by
         rw [smul_apply, hsecond, smul_eq_mul, smul_eq_mul]
       _ = (2 * s) ^ 2 * g.inner p v v := by ring
-  have hquad' : (S.base.metric (T - s ^ 2)).inner (gamma (s ^ 2))
+  have hquad' : (S.metric (T - s ^ 2)).inner (gamma (s ^ 2))
       ((2 * s) • lVelocity (I := I) gamma (s ^ 2))
       ((2 * s) • lVelocity (I := I) gamma (s ^ 2)) =
-      (2 * s) ^ 2 * (S.base.metric (T - s ^ 2)).inner (gamma (s ^ 2))
+      (2 * s) ^ 2 * (S.metric (T - s ^ 2)).inner (gamma (s ^ 2))
         (lVelocity (I := I) gamma (s ^ 2))
         (lVelocity (I := I) gamma (s ^ 2)) := by
     simpa only [g, p, v] using hquad
@@ -184,7 +184,7 @@ theorem lDensity_squareReparametrization
   simp only [squareReparametrization]
   calc
     _ = (1 / 2 : Real) * ((2 * s) ^ 2 *
-          (S.base.metric (T - s ^ 2)).inner (gamma (s ^ 2))
+          (S.metric (T - s ^ 2)).inner (gamma (s ^ 2))
             (lVelocity (I := I) gamma (s ^ 2))
             (lVelocity (I := I) gamma (s ^ 2))) +
         2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma (s ^ 2)) := by ring
@@ -197,7 +197,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lDensity_squareReparametrization_of_pos
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (s : Real) (hs : 0 < s) :
     lDensity S T gamma (s ^ 2) * (2 * s) =
       lRegularizedDensity S T gamma s := by
@@ -214,7 +214,7 @@ theorem lDensity_squareReparametrization_of_pos
     have hspeed0 : lSpeedSq S T gamma (s ^ 2) = 0 := by
       simp [lSpeedSq, hvel]
     have hreg0 :
-        (S.base.metric (T - s ^ 2)).inner (squareReparametrization gamma s)
+        (S.metric (T - s ^ 2)).inner (squareReparametrization gamma s)
           (lVelocity (I := I) (squareReparametrization gamma) s)
           (lVelocity (I := I) (squareReparametrization gamma) s) = 0 := by
       simp [hvelsq]
@@ -224,7 +224,7 @@ theorem lDensity_squareReparametrization_of_pos
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lLength_squareReparametrization
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real -> M)
     (tau1 tau2 : Real) (htau1 : 0 <= tau1) (htau2 : 0 <= tau2)
     (hgamma : ∀ s ∈ uIcc (Real.sqrt tau1) (Real.sqrt tau2),
       MDifferentiableAt 𝓘(Real, Real) I gamma (s ^ 2)) :
@@ -265,7 +265,7 @@ theorem lLength_squareReparametrization
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem lLength_squareReparametrization_ae
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real → M)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real) (gamma : Real → M)
     (tau1 tau2 : Real) (htau1 : 0 ≤ tau1) (htau2 : 0 ≤ tau2) :
     lLength S T gamma tau1 tau2 =
       ∫ s in Real.sqrt tau1..Real.sqrt tau2, lRegularizedDensity S T gamma s := by

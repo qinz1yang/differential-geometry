@@ -41,7 +41,7 @@ theorem history_component_initial_width (H : ObservedHistory.{u}) (i : Fin H.eve
     (c : ConnectedComponents (H.stage i.castSucc).Carrier)
     (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier) :
     Width.componentWidth (H.stage i.castSucc)
-        ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) c hSC =
+        ((H.event i).incoming.flow.metric (H.time i.castSucc)) c hSC =
       Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC := by
   rw [H.event_initial]
 
@@ -51,13 +51,13 @@ theorem history_incoming_component_dini (H : ObservedHistory.{u}) (i : Fin H.eve
     ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ epsilon > 0,
       ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h < H.time i.succ →
         (Width.componentWidth (H.stage i.castSucc)
-            ((H.event i).incoming.flow.base.metric (t + h)) c hSC -
+            ((H.event i).incoming.flow.metric (t + h)) c hSC -
           Width.componentWidth (H.stage i.castSucc)
-            ((H.event i).incoming.flow.base.metric t) c hSC) / h ≤
+            ((H.event i).incoming.flow.metric t) c hSC) / h ≤
           -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
-            (H.event i).incoming.flow.base c t *
+            (H.event i).incoming.flow c t *
             Width.componentWidth (H.stage i.castSucc)
-              ((H.event i).incoming.flow.base.metric t) c hSC + epsilon :=
+              ((H.event i).incoming.flow.metric t) c hSC + epsilon :=
   (incoming_component_smooth_width (H.event i).incoming c hSC).2.1
 
 theorem rfs_smooth_width (H : ObservedHistory.{u}) :
@@ -65,45 +65,45 @@ theorem rfs_smooth_width (H : ObservedHistory.{u}) :
       (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier),
       let P := H.stage i.castSucc
       let G := (H.event i).incoming
-      ContinuousOn (fun t => Width.componentWidth P (G.flow.base.metric t) c hSC)
+      ContinuousOn (fun t => Width.componentWidth P (G.flow.metric t) c hSC)
           (Ico (H.time i.castSucc) (H.time i.succ)) ∧
         (∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ epsilon > 0,
           ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h < H.time i.succ →
-            (Width.componentWidth P (G.flow.base.metric (t + h)) c hSC -
-              Width.componentWidth P (G.flow.base.metric t) c hSC) / h ≤
-              -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-                Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon) ∧
+            (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+              Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+              -2 * Real.pi - componentHalfScalar P G.flow c t *
+                Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
         ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ v ∈ Ioo t (H.time i.succ),
-          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow.base c t r) ∧
-            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow.base c t r) ≤
-              Width.componentWidth P (G.flow.base.metric t) c hSC) ∧
+          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ∧
+            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ≤
+              Width.componentWidth P (G.flow.metric t) c hSC) ∧
     (∀ (hfinal : H.time (Fin.last H.eventCount) < H.horizon)
       (c : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage (Fin.last H.eventCount)).component c).Carrier),
       let P := H.stage (Fin.last H.eventCount)
       let G := H.finalSlab hfinal
-      ContinuousOn (fun t => Width.componentWidth P (G.flow.base.metric t) c hSC)
+      ContinuousOn (fun t => Width.componentWidth P (G.flow.metric t) c hSC)
           (Icc (H.time (Fin.last H.eventCount)) H.horizon) ∧
         (∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ epsilon > 0,
           ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h ≤ H.horizon →
-            (Width.componentWidth P (G.flow.base.metric (t + h)) c hSC -
-              Width.componentWidth P (G.flow.base.metric t) c hSC) / h ≤
-              -2 * Real.pi - componentHalfScalar P G.flow.base c t *
-                Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon) ∧
+            (Width.componentWidth P (G.flow.metric (t + h)) c hSC -
+              Width.componentWidth P (G.flow.metric t) c hSC) / h ≤
+              -2 * Real.pi - componentHalfScalar P G.flow c t *
+                Width.componentWidth P (G.flow.metric t) c hSC + epsilon) ∧
         ∀ t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon, ∀ v ∈ Ioc t H.horizon,
-          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow.base c t r) ∧
-            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow.base c t r) ≤
-              Width.componentWidth P (G.flow.base.metric t) c hSC) ∧
+          0 < 2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ∧
+            2 * Real.pi * (∫ r in t..v, componentFactor P G.flow c t r) ≤
+              Width.componentWidth P (G.flow.metric t) c hSC) ∧
     (∀ (i : Fin H.eventCount) (c : ConnectedComponents (H.stage i.castSucc).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage i.castSucc).component c).Carrier),
       Width.componentWidth (H.stage i.castSucc)
-          ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) c hSC =
+          ((H.event i).incoming.flow.metric (H.time i.castSucc)) c hSC =
         Width.componentWidth (H.stage i.castSucc) (H.initialMetric i.castSucc) c hSC) ∧
     ∀ (hfinal : H.time (Fin.last H.eventCount) < H.horizon)
       (c : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
       (hSC : SimplyConnectedSpace ((H.stage (Fin.last H.eventCount)).component c).Carrier),
       Width.componentWidth (H.stage (Fin.last H.eventCount))
-          ((H.finalSlab hfinal).flow.base.metric (H.time (Fin.last H.eventCount))) c hSC =
+          ((H.finalSlab hfinal).flow.metric (H.time (Fin.last H.eventCount))) c hSC =
         Width.componentWidth (H.stage (Fin.last H.eventCount))
           (H.initialMetric (Fin.last H.eventCount)) c hSC := by
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -130,7 +130,7 @@ theorem historyWidth_eq_componentWidth_of_last_event (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (Fin.last H.eventCount) ≤ t.1) :
     historyWidth H h0 terminal t =
       componentWidth (H.stage (Fin.last H.eventCount))
-        ((H.finalSlab hfin).flow.base.metric t.1)
+        ((H.finalSlab hfin).flow.metric t.1)
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount))
         (rfs_simply_connected_history H h0 (Fin.last H.eventCount) _) := by
   change componentWidth (H.stage (historyStageAt H t))
@@ -174,7 +174,7 @@ theorem componentHalfScalar_le_of_scalarLowerBound_incoming {H : ObservedHistory
     (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c) (i : Fin H.eventCount)
     {t : ℝ} (ht : t ∈ Ico (H.time i.castSucc) (H.time i.succ)) (htE : t ∉ H.eventTimes) :
     -3 / (4 * (t + c)) ≤
-      componentHalfScalar (H.stage i.castSucc) (H.event i).incoming.flow.base
+      componentHalfScalar (H.stage i.castSucc) (H.event i).incoming.flow
         ((finiteAncestorChain H terminal).component i.castSucc) t := by
   have htIcc : t ∈ Icc (0 : ℝ) H.horizon :=
     ⟨le_trans (le_of_eq H.time_zero.symm)
@@ -199,7 +199,7 @@ theorem componentHalfScalar_le_of_scalarLowerBound_after_last_event {H : Observe
     {t : ℝ} (ht : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon)
     (htE : t ∉ H.eventTimes) :
     -3 / (4 * (t + c)) ≤
-      componentHalfScalar (H.stage (Fin.last H.eventCount)) (H.finalSlab hfin).flow.base
+      componentHalfScalar (H.stage (Fin.last H.eventCount)) (H.finalSlab hfin).flow
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)) t := by
   have htIcc : t ∈ Icc (0 : ℝ) H.horizon :=
     ⟨le_trans (le_of_eq H.time_zero.symm)
@@ -239,13 +239,13 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
         ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), ∀ ε > 0, ∃ δ > 0,
           ∀ h ∈ Ioo (0 : ℝ) δ, t + h < H.time i.succ →
             (componentWidth (H.stage i.castSucc)
-                ((H.event i).incoming.flow.base.metric (t + h)) p hSC -
+                ((H.event i).incoming.flow.metric (t + h)) p hSC -
               componentWidth (H.stage i.castSucc)
-                ((H.event i).incoming.flow.base.metric t) p hSC) / h ≤
+                ((H.event i).incoming.flow.metric t) p hSC) / h ≤
               -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
-                (H.event i).incoming.flow.base p t *
+                (H.event i).incoming.flow p t *
                 componentWidth (H.stage i.castSucc)
-                  ((H.event i).incoming.flow.base.metric t) p hSC + ε)
+                  ((H.event i).incoming.flow.metric t) p hSC + ε)
     (hclosed : ∀ (hfin : H.time (Fin.last H.eventCount) < H.horizon)
         (p : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
         (hSC : SimplyConnectedSpace
@@ -253,13 +253,13 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
         ∀ t ∈ Ico (H.time (Fin.last H.eventCount)) H.horizon, ∀ ε > 0, ∃ δ > 0,
           ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ H.horizon →
             (componentWidth (H.stage (Fin.last H.eventCount))
-                ((H.finalSlab hfin).flow.base.metric (t + h)) p hSC -
+                ((H.finalSlab hfin).flow.metric (t + h)) p hSC -
               componentWidth (H.stage (Fin.last H.eventCount))
-                ((H.finalSlab hfin).flow.base.metric t) p hSC) / h ≤
+                ((H.finalSlab hfin).flow.metric t) p hSC) / h ≤
               -2 * Real.pi - componentHalfScalar (H.stage (Fin.last H.eventCount))
-                (H.finalSlab hfin).flow.base p t *
+                (H.finalSlab hfin).flow p t *
                 componentWidth (H.stage (Fin.last H.eventCount))
-                  ((H.finalSlab hfin).flow.base.metric t) p hSC + ε) :
+                  ((H.finalSlab hfin).flow.metric t) p hSC + ε) :
     ∀ t ∈ Ico (0 : ℝ) H.horizon, t ∉ H.eventTimes →
       UpperRightDiniLE (observedHistoryWidthValue H h0 terminal) t
         (-2 * Real.pi + 3 * observedHistoryWidthValue H h0 terminal t / (4 * (t + c))) := by
@@ -299,7 +299,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       rw [hi] at hm
       simpa only [historyStageDomain, Fin.lastCases_castSucc] using hm
     let W : ℝ → ℝ := fun s => componentWidth (H.stage i.castSucc)
-      ((H.event i).incoming.flow.base.metric (horizonClamp H.horizon s))
+      ((H.event i).incoming.flow.metric (horizonClamp H.horizon s))
       ((finiteAncestorChain H terminal).component i.castSucc)
       (rfs_simply_connected_history H h0 i.castSucc
         ((finiteAncestorChain H terminal).component i.castSucc))
@@ -346,13 +346,13 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
           hh2.le.trans (le_trans (H.time_strictMono.monotone (Fin.le_last _)) H.time_le_horizon)⟩
       have hstep' : (W (t + h) - W t) / h ≤
           -2 * Real.pi - componentHalfScalar (H.stage i.castSucc)
-            (H.event i).incoming.flow.base
+            (H.event i).incoming.flow
             ((finiteAncestorChain H terminal).component i.castSucc) t * W t + ε := by
         simp only [W, horizonClamp_eq_self hhmem, hclamp_t]
         exact hstep
       refine hstep'.trans ?_
       have hhalf : -3 / (4 * (t + c)) ≤ componentHalfScalar (H.stage i.castSucc)
-          (H.event i).incoming.flow.base
+          (H.event i).incoming.flow
           ((finiteAncestorChain H terminal).component i.castSucc) t :=
         componentHalfScalar_le_of_scalarLowerBound_incoming (terminal := terminal)
           hc hscalar i hdomain htE
@@ -365,7 +365,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       simpa only [historyStageDomain, Fin.lastCases_last] using hm
     have hfin : H.time (Fin.last H.eventCount) < H.horizon := lt_of_le_of_lt hdomain.1 htm.2
     let W : ℝ → ℝ := fun s => componentWidth (H.stage (Fin.last H.eventCount))
-      ((H.finalSlab hfin).flow.base.metric (horizonClamp H.horizon s))
+      ((H.finalSlab hfin).flow.metric (horizonClamp H.horizon s))
       ((finiteAncestorChain H terminal).component (Fin.last H.eventCount))
       (rfs_simply_connected_history H h0 (Fin.last H.eventCount)
         ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)))
@@ -414,14 +414,14 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       have hhmem : t + h ∈ Icc (0 : ℝ) H.horizon := ⟨by linarith [htm.1, hh.1], hh2⟩
       have hstep' : (W (t + h) - W t) / h ≤
           -2 * Real.pi - componentHalfScalar (H.stage (Fin.last H.eventCount))
-            (H.finalSlab hfin).flow.base
+            (H.finalSlab hfin).flow
             ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)) t * W t +
             ε := by
         simp only [W, horizonClamp_eq_self hhmem, hclamp_t]
         exact hstep
       refine hstep'.trans ?_
       have hhalf : -3 / (4 * (t + c)) ≤ componentHalfScalar (H.stage (Fin.last H.eventCount))
-          (H.finalSlab hfin).flow.base
+          (H.finalSlab hfin).flow
           ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)) t :=
         componentHalfScalar_le_of_scalarLowerBound_after_last_event (terminal := terminal)
           hc hscalar hfin hdomain htE

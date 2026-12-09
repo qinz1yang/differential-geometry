@@ -24,7 +24,7 @@ def StrongAtIdx (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (k : Fin (X.eventCoun
     W.capTubeHasNeckChart ε ∧
     ∀ nk, W.alternative = Geometry.Neck.SpatialCanonicalAlternative.neck nk →
       ∃ (s' : ℝ) (G : (X.stage k).IncomingSlab (X.time k) s'),
-        (∀ τ' ∈ Icc (X.time k) τ, G.flow.base.metric τ' = X.stageMetric k τ') ∧
+        (∀ τ' ∈ Icc (X.time k) τ, G.flow.metric τ' = X.stageMetric k τ') ∧
         X.HistoryStrongNeckFull k G ε x τ
 
 def StrongAt (X : ObservedHistory.{u}) (ε C1 C2 : ℝ) (t : Icc (0 : ℝ) X.horizon)
@@ -45,10 +45,10 @@ theorem strongAtIdx_transport {X Y : ObservedHistory.{u}} {kX : Fin (X.eventCoun
     {x : (X.stage kX).Carrier} {y : (Y.stage kY).Carrier} (hxy : HEq x y)
     {ε C1 C2 C1' C2' : ℝ} (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2')
     (hneck : ∀ (s' : ℝ) (G : (X.stage kX).IncomingSlab (X.time kX) s'),
-      (∀ τ ∈ Icc (X.time kX) τX, G.flow.base.metric τ = X.stageMetric kX τ) →
+      (∀ τ ∈ Icc (X.time kX) τX, G.flow.metric τ = X.stageMetric kX τ) →
       X.HistoryStrongNeckFull kX G ε x τX →
       ∃ (s'' : ℝ) (G' : (Y.stage kY).IncomingSlab (Y.time kY) s''),
-        (∀ τ ∈ Icc (Y.time kY) τY, G'.flow.base.metric τ = Y.stageMetric kY τ) ∧
+        (∀ τ ∈ Icc (Y.time kY) τY, G'.flow.metric τ = Y.stageMetric kY τ) ∧
         Y.HistoryStrongNeckFull kY G' ε y τY)
     (h : StrongAtIdx X ε C1 C2 kX τX x) : StrongAtIdx Y ε C1' C2' kY τY y := by
   obtain ⟨W, hW, himp⟩ := h
@@ -88,7 +88,7 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
   | last =>
     have hfinal : X.time (Fin.last X.eventCount) < X.horizon := hreg.trans hτH
     have hGm : ∀ τ' : ℝ,
-        ((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.base.metric τ' =
+        ((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.metric τ' =
           X.toHistory.stageMetric (Fin.last X.eventCount) τ' := by
       intro τ'
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hfinal, ↓reduceDIte]
@@ -96,7 +96,7 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
     have hq : q <
         ((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.scalar τ x := by
       change q < metricScalarAt
-        (((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.base.metric τ) x
+        (((X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl).flow.metric τ) x
       rw [hGm τ]
       exact hx
     have h := hfin hfinal x τ ⟨hreg, hτH⟩ hq
@@ -105,11 +105,11 @@ private theorem strongAt_of_slabs_aux (X : RetainedCoreHistory.{u}) {ε C1 C2 q 
     exact ⟨W, hW, fun nk hnk => ⟨_, (X.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl,
       fun τ' _ => hGm τ', himp ⟨nk, hnk⟩⟩⟩
   | cast i =>
-    have hGm : ∀ τ' : ℝ, (X.toHistory.event i).incoming.flow.base.metric τ' =
+    have hGm : ∀ τ' : ℝ, (X.toHistory.event i).incoming.flow.metric τ' =
         X.toHistory.stageMetric i.castSucc τ' := fun τ' =>
       (ObservedHistory.stageMetric_castSucc_apply (H := X.toHistory) i τ').symm
     have hq : q < (X.toHistory.event i).incoming.flow.scalar τ x := by
-      change q < metricScalarAt ((X.toHistory.event i).incoming.flow.base.metric τ) x
+      change q < metricScalarAt ((X.toHistory.event i).incoming.flow.metric τ) x
       rw [hGm τ]
       exact hx
     have h := hev i (Fin.castSucc_lt_last i) x τ ⟨hreg, hnext i rfl⟩ hq

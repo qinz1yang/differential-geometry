@@ -61,8 +61,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
-        IsSolutionOn ({ base.metric := h k n } : SolutionOn (I := ThreeModel) (M := W k n)
-          (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) ∧
+        IsSolutionOn ({ metric := h k n } : SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) ∧
         h k n 0 = (X.obj n).metric.restrictOpen (W k n) ∧
         (∀ s ∈ Icc (-τ k) 0, ∀ x : W k n, curvDerivNormSq 0 (h k n s) x ≤ K k ^ 2) ∧
         (∀ s ∈ Icc (-τ k) 0,
@@ -116,10 +115,9 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
                 F.map j z) ∧
               ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric ThreeModel (V k),
                 (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-                (∀ k, IsSolutionOn ({ base.metric := Gloc k } :
-                  SolutionOn (I := ThreeModel) (M := V k)
-                    (RealTimeInterval.closed (-(τ k / 2)) 0
-                      (neg_nonpos.mpr (half_pos (hτ k)).le)))) ∧
+                (∀ k, IsSolutionOn ({ metric := Gloc k } :
+                  SolutionFamily (I := ThreeModel) (M := V k)) (RealTimeInterval.closed (-(τ k / 2)) 0
+                      (neg_nonpos.mpr (half_pos (hτ k)).le))) ∧
                 (∀ k l, ∀ s ∈ Icc (-(τ k / 2)) 0, s ∈ Icc (-(τ l / 2)) 0 →
                   (Gloc k s).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
                     (Gloc l s).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧
@@ -142,7 +140,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
         (τ k / lam n) (K k * lam n)
     · exact Exists.imp (fun _ hWk => Exists.imp (fun _ hg _ => hg) hWk)
         (ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion (H n) (t n) (y n)
-          (hlam n) (hτ k) htr)
+          (hlam n) htr)
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
   have hsurv (k : ℕ) : ∀ᶠ n in atTop,
@@ -178,9 +176,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
         W k n := by
     intro k
     exact (hsurv k).mono fun n hn => hsubW k n hn (by push_cast; linarith only [])
-  have hsolτ : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) := by
+  have hsolτ : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      SolutionFamily (I := ThreeModel) (M := W k n)) (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) := by
     intro k
     exact (hsurv k).mono fun n hn => hn.2.1 (τ k) (hτ k).le le_rfl
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
@@ -265,8 +262,7 @@ theorem exists_local_flows_on_limit_balls
         ∀ k : ℕ, ∃ (V : Opens P.M) (G : ℝ → SmoothRiemannianMetric ThreeModel V),
           (V : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2) ∧
           G 0 = P.metric.restrictOpen V ∧
-          IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := V)
-            (RealTimeInterval.closed (-(τ k / 2)) 0 (neg_nonpos.mpr (half_pos (hτ k)).le))) := by
+          IsSolutionOn ({ metric := G } : SolutionFamily (I := ThreeModel) (M := V)) (RealTimeInterval.closed (-(τ k / 2)) 0 (neg_nonpos.mpr (half_pos (hτ k)).le)) := by
   intro X
   obtain ⟨-, -, -, -, -, f, hf, P, F, -, hPc, hconn, -, V, -, hV, -, -, -, -, Gloc, hG0, hG, -⟩ :=
     ObservedHistory.exists_fixed_scale_local_flow_limit_of_traced_region_and_seed_volume H t y lam hlam τ K hτ htraced hr₀ hw hseed
@@ -300,9 +296,8 @@ theorem exists_local_flows_on_limit_balls_with_curvature_derivative_bound
           (∀ k, (V k : Set P.M) =
             riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) ∧
           (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-          (∀ k, IsSolutionOn ({ base.metric := Gloc k } :
-            SolutionOn (I := ThreeModel) (M := V k)
-              (RealTimeInterval.closed (-(τ k / 2)) 0 (neg_nonpos.mpr (half_pos (hτ k)).le)))) ∧
+          (∀ k, IsSolutionOn ({ metric := Gloc k } :
+            SolutionFamily (I := ThreeModel) (M := V k)) (RealTimeInterval.closed (-(τ k / 2)) 0 (neg_nonpos.mpr (half_pos (hτ k)).le))) ∧
           (∀ k l, ∀ s ∈ Icc (-(τ k / 2)) 0, s ∈ Icc (-(τ l / 2)) 0 →
             (Gloc k s).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
               (Gloc l s).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧

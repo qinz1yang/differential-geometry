@@ -66,7 +66,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
       H.NoncollapsedBefore κ ρ (t : ℝ) →
     ∀ (s : ℝ) (G : (H.stage (H.toHistory.activeStage t)).IncomingSlab
         (H.time (H.toHistory.activeStage t)) s),
-      (∀ v : ℝ, G.flow.base.metric v =
+      (∀ v : ℝ, G.flow.metric v =
         H.toHistory.stageMetric (H.toHistory.activeStage t) v) →
       G.DerivativeBoundBefore Ctime Q s → G.GradientBoundBefore Cgrad Q s →
     ∀ y : (H.toHistory.stageAt t).Carrier,
@@ -160,7 +160,7 @@ theorem exists_uniform_spatialCanonicalWitness_at_nonzero_birth :
       fun z v hv hz => hdG z v hv ((hQq n).trans_lt hz)
     have hgGq : G.GradientBoundBefore Cgrad (q n) s :=
       fun z v hv hz => hgG z v hv ((hQq n).trans_lt hz)
-    have hGi : G.flow.base.metric (H.time (H.toHistory.activeStage t)) =
+    have hGi : G.flow.metric (H.time (H.toHistory.activeStage t)) =
         H.initialMetric (H.toHistory.activeStage t) :=
       (hG _).trans (H.toHistory.stageMetric_initial _)
     have hbad : ¬ ∃ W : Geometry.Neck.SpatialCanonicalWitness (H.initialMetric (H.toHistory.activeStage t))

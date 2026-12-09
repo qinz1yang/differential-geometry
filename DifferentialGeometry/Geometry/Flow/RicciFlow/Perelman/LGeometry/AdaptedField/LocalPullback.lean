@@ -26,24 +26,24 @@ variable {E F H G M N : Type*}
   {D D' : RealTimeInterval}
 
 theorem IsLAdaptedAt.comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D)
-    (Q : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M))
+    (Q : SolutionFamily (I := J) (M := N))
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r)) {s : ℝ}
-    (hmetric : S.base.metric (T - s ^ 2) = localPullMetric (Q.base.metric (T - s ^ 2)) f hf)
+    (hmetric : S.metric (T - s ^ 2) = localPullMetric (Q.metric (T - s ^ 2)) f hf)
     (hα : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ α s)
     (hP : DifferentiableAt ℝ (chartRepAt (I := I) α P s) s)
     (h : IsLAdaptedAt S T α P s) :
     IsLAdaptedAt Q T (f ∘ α) (fun r => mfderiv I J f (α r) (P r)) s := by
-  let g := S.base.metric (T - s ^ 2)
-  let g' := Q.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
+  let g' := Q.metric (T - s ^ 2)
   have hm (x : M) (_ : x ∈ (univ : Set M)) (v w : TangentSpace I x) :
       g.inner x v w = g'.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
     rw [show g = localPullMetric g' f hf from hmetric, localPullMetric_inner]
   have hnat := covDerivAlong_map_of_local_isometry_on g g' isOpen_univ
     (fun x => hf x.val) hm α P (mem_univ _) hα hP
-  change mfderiv I J f (α s) (covDerivAlong (S.base.metric (T - s ^ 2)) α P s) =
-    covDerivAlong (Q.base.metric (T - s ^ 2)) (f ∘ α)
+  change mfderiv I J f (α s) (covDerivAlong (S.metric (T - s ^ 2)) α P s) =
+    covDerivAlong (Q.metric (T - s ^ 2)) (f ∘ α)
       (fun r => mfderiv I J f (α r) (P r)) s at hnat
   unfold IsLAdaptedAt at h ⊢
   rw [← hnat, h, map_smul]
@@ -52,11 +52,11 @@ theorem IsLAdaptedAt.comp_of_localPullMetric
   exact ricciSharp_localPull g' f hf (α s) (P s)
 
 theorem IsLAdapted.comp_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D)
-    (Q : SolutionOn (I := J) (M := N) D')
+    (S : SolutionFamily (I := I) (M := M))
+    (Q : SolutionFamily (I := J) (M := N))
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r)) {K : Set ℝ}
-    (hmetric : ∀ s ∈ K, S.base.metric (T - s ^ 2) = localPullMetric (Q.base.metric (T - s ^ 2)) f hf)
+    (hmetric : ∀ s ∈ K, S.metric (T - s ^ 2) = localPullMetric (Q.metric (T - s ^ 2)) f hf)
     (hα : ∀ s ∈ K, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ α s)
     (hP : ∀ s ∈ K, DifferentiableAt ℝ (chartRepAt (I := I) α P s) s)
     (h : IsLAdapted S T α P K) :
@@ -65,8 +65,8 @@ theorem IsLAdapted.comp_of_localPullMetric
   exact (h s hs).comp_of_localPullMetric S Q f hf T α P (hmetric s hs) (hα s hs) (hP s hs)
 
 theorem IsLAdapted.eqOn_map_of_localPullMetric
-    (S : SolutionOn (I := I) (M := M) D)
-    (Q : SolutionOn (I := J) (M := N) D') (hQ : IsSolutionOn Q)
+    (S : SolutionFamily (I := I) (M := M))
+    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (P : ∀ r, TangentSpace I (α r))
     (R : ∀ r, TangentSpace J (f (α r))) {K : Set ℝ}
@@ -76,7 +76,7 @@ theorem IsLAdapted.eqOn_map_of_localPullMetric
       (fun r => (TotalSpace.mk' E (α r) (P r) : TangentBundle I M)) K)
     (hR : ∀ r ∈ K, DifferentiableAt ℝ (chartRepAt (I := J) (f ∘ α) R r) r)
     (hmetric : ∀ r ∈ K,
-      S.base.metric (T - r ^ 2) = localPullMetric (Q.base.metric (T - r ^ 2)) f hf)
+      S.metric (T - r ^ 2) = localPullMetric (Q.metric (T - r ^ 2)) f hf)
     (hDP : IsLAdapted S T α P K) (hDR : IsLAdapted Q T (f ∘ α) R K)
     (heq : mfderiv I J f (α s₀) (P s₀) = R s₀) :
     ∀ r ∈ K, mfderiv I J f (α r) (P r) = R r := by
@@ -103,14 +103,14 @@ theorem IsLAdapted.eqOn_map_of_localPullMetric
     hPfdiff hR hDR heq
 
 theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
-    (S : SolutionOn (I := I) (M := M) D) (Q : SolutionOn (I := J) (M := N) D') (hQ : IsSolutionOn Q)
+    (S : SolutionFamily (I := I) (M := M)) (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) (T : ℝ)
     (α : ℝ → M) (β : ℝ → N) (P : ∀ r, TangentSpace I (α r)) (R : ∀ r, TangentSpace J (β r))
     {K : Set ℝ} (hK : IsOpen K) (hconn : IsPreconnected K) {s₀ : ℝ} (hs₀ : s₀ ∈ K)
     (hreg : ∀ r ∈ K, T - r ^ 2 ∈ D'.regular)
     (hP : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent ∞ (fun r => (TotalSpace.mk' E (α r) (P r) : TangentBundle I M)) K)
     (hR : ∀ r ∈ K, DifferentiableAt ℝ (chartRepAt (I := J) β R r) r)
-    (hmetric : ∀ r ∈ K, S.base.metric (T - r ^ 2) = localPullMetric (Q.base.metric (T - r ^ 2)) f hf)
+    (hmetric : ∀ r ∈ K, S.metric (T - r ^ 2) = localPullMetric (Q.metric (T - r ^ 2)) f hf)
     (hDP : IsLAdapted S T α P K) (hDR : IsLAdapted Q T β R K)
     (heqcurve : EqOn β (f ∘ α) K)
     (heq : (TotalSpace.mk' F (f (α s₀)) (mfderiv I J f (α s₀) (P s₀)) : TangentBundle J N) =
@@ -129,15 +129,15 @@ theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
   have hDRf : IsLAdapted Q T (f ∘ α) Rf K := by
     intro r hr
     have hcov := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-      (I := J) (Q.base.metric (T - r ^ 2)) Rf R (hcurvegerm r hr)
+      (I := J) (Q.metric (T - r ^ 2)) Rf R (hcurvegerm r hr)
       (Filter.Eventually.of_forall fun _ => rfl)
     have h := hDR r hr
-    change (covDerivAlong (I := J) (Q.base.metric (T - r ^ 2)) (f ∘ α) Rf r : F) = _
-    change (covDerivAlong (I := J) (Q.base.metric (T - r ^ 2)) (f ∘ α) Rf r : F) =
-      (covDerivAlong (I := J) (Q.base.metric (T - r ^ 2)) β R r : F) at hcov
+    change (covDerivAlong (I := J) (Q.metric (T - r ^ 2)) (f ∘ α) Rf r : F) = _
+    change (covDerivAlong (I := J) (Q.metric (T - r ^ 2)) (f ∘ α) Rf r : F) =
+      (covDerivAlong (I := J) (Q.metric (T - r ^ 2)) β R r : F) at hcov
     rw [hcov, h]
-    change (-2 * r) • (ricciSharp (I := J) (Q.base.metric (T - r ^ 2)) (β r) (R r) : F) =
-      (-2 * r) • (ricciSharp (I := J) (Q.base.metric (T - r ^ 2)) (f (α r)) (R r) : F)
+    change (-2 * r) • (ricciSharp (I := J) (Q.metric (T - r ^ 2)) (β r) (R r) : F) =
+      (-2 * r) • (ricciSharp (I := J) (Q.metric (T - r ^ 2)) (f (α r)) (R r) : F)
     rw [heqcurve hr]
     rfl
   have heqv : mfderiv I J f (α s₀) (P s₀) = Rf s₀ :=
@@ -152,8 +152,8 @@ theorem IsLAdapted.eqOn_tangentMap_of_curve_eqOn
   exact heq_of_eq hfield
 
 theorem IsLAdapted.eventuallyEq_tangentMap_of_curve_eventuallyEq
-    (S : SolutionOn (I := I) (M := M) D)
-    (Q : SolutionOn (I := J) (M := N) D') (hQ : IsSolutionOn Q)
+    (S : SolutionFamily (I := I) (M := M))
+    (Q : SolutionFamily (I := J) (M := N)) (hQ : IsSolutionOn Q D')
     (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (T : ℝ) (α : ℝ → M) (β : ℝ → N)
     (P : ∀ r, TangentSpace I (α r)) (R : ∀ r, TangentSpace J (β r))
@@ -163,7 +163,7 @@ theorem IsLAdapted.eventuallyEq_tangentMap_of_curve_eventuallyEq
       (fun r => (TotalSpace.mk' E (α r) (P r) : TangentBundle I M)) K)
     (hR : ∀ r ∈ K, DifferentiableAt ℝ (chartRepAt (I := J) β R r) r)
     (hmetric : ∀ r ∈ K,
-      S.base.metric (T - r ^ 2) = localPullMetric (Q.base.metric (T - r ^ 2)) f hf)
+      S.metric (T - r ^ 2) = localPullMetric (Q.metric (T - r ^ 2)) f hf)
     (hDP : IsLAdapted S T α P K) (hDR : IsLAdapted Q T β R K)
     (heqcurve : β =ᶠ[𝓝 s₀] f ∘ α)
     (heq : (TotalSpace.mk' F (f (α s₀)) (mfderiv I J f (α s₀) (P s₀)) : TangentBundle J N) =

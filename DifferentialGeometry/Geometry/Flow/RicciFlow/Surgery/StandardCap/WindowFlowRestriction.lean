@@ -33,39 +33,37 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
           (w : CanonicalStaticInsertionWitness d A hA r m ζ),
         R ≤ r → m₀ ≤ m → ζ ≤ ζ₀ →
         ∀ (T : ℝ) (hT : 0 < T), T ≤ Θ →
-        ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow r)
-            (RealTimeInterval.closed 0 T hT.le),
-          IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+        ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow r),
+          IsSolutionOn S (RealTimeInterval.closed 0 T hT.le) → S.metric 0 = w.windowMetric →
           (∀ (y : standardCapWindow r) (i j : Fin (Module.finrank ℝ ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
               (fun z : ℝ × standardCapWindow r =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric z.1) y z.2 i j)
+                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric z.1) y z.2 i j)
               (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) →
           (∀ t ∈ Icc 0 T, ∀ y : standardCapWindow r,
             nablaKRm04NormSqIntrinsic S 0 t y ≤ K) →
           ∃ hDr : D ≤ r,
-          ∃ F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-              (RealTimeInterval.closed 0 T hT.le),
-            IsSolutionOn F ∧
-            (∀ t : ℝ, F.base.metric t = (S.base.metric t).restrictOpenOfSubset
+          ∃ F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+            IsSolutionOn F (RealTimeInterval.closed 0 T hT.le) ∧
+            (∀ t : ℝ, F.metric t = (S.metric t).restrictOpenOfSubset
               (fun _ hx => hx.trans_le (add_le_add hDr (le_refl 1)) :
                 standardCapWindow D ≤ standardCapWindow r)) ∧
-            F.base.metric 0 = (w.restrictWindow hD hDr).windowMetric ∧
+            F.metric 0 = (w.restrictWindow hD hDr).windowMetric ∧
             (∀ (y : standardCapWindow D) (i j : Fin (Module.finrank ℝ ThreeSpace)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
                 (fun z : ℝ × standardCapWindow D =>
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (F.base.metric z.1) y z.2 i j)
+                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (F.metric z.1) y z.2 i j)
                 (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) ∧
             (∀ t ∈ Icc 0 T, ∀ x : standardCapWindow D,
               nablaKRm04NormSqIntrinsic F 0 t x ≤ P ^ 2 ∧ |F.scalar t x| ≤ C₀) ∧
             ∃ Q : StandardSolution, ENNReal.ofReal T < Q.val.lifetime ∧
               ∀ t ∈ Icc 0 T,
                 (∀ j : ℕ, j ≤ N → ∀ x : standardCapWindow D,
-                  metricDerivNorm j (F.base.metric t)
+                  metricDerivNorm j (F.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) x < ε) ∧
                 (∀ j : ℕ, j ≤ 2 → ∀ x : standardCapWindow D,
-                  metricDerivNorm j (F.base.metric t)
+                  metricDerivNorm j (F.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) x < η) := by
   obtain ⟨εRm, P, hεRm, hP, hRm⟩ :=
@@ -96,16 +94,15 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
     change Function.Injective (mfderiv ThreeModel ThreeModel (Opens.inclusion hsub) y)
     rw [mfderiv_opens_incl]
     exact Function.injective_id
-  let F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-      (RealTimeInterval.closed 0 T hT.le) := S.localPullback inc hi
-  have hFmetric (t : ℝ) : F.base.metric t = (S.base.metric t).restrictOpenOfSubset hsub := by
+  let F : SolutionFamily (I := ThreeModel) (M := standardCapWindow D) := S.localPullback inc hi
+  have hFmetric (t : ℝ) : F.metric t = (S.metric t).restrictOpenOfSubset hsub := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v z
-    change (localPullMetric (S.base.metric t) inc hi).inner y v z = _
+    change (localPullMetric (S.metric t) inc hi).inner y v z = _
     rw [localPullMetric_inner]
     simp only [inc, mfderiv_opens_incl]
     rfl
-  have hFzero : F.base.metric 0 = (w.restrictWindow hD hDr).windowMetric := by
+  have hFzero : F.metric 0 = (w.restrictWindow hD hDr).windowMetric := by
     rw [hFmetric, hzero, CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
   have hFgram := S.localPullback_chartGramMatrix_joint_contMDiffOn inc hi (Icc 0 T) hgram
   have hcompact : IsCompact {y : standardCapWindow r | ‖y.val‖ ≤ D + 1} := by
@@ -123,10 +120,10 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
     have hx : inc x ∈ {y : standardCapWindow r | ‖y.val‖ ≤ D + 1} := by
       change ‖x.val‖ ≤ D + 1
       exact x.property.le
-    have hp := (derivNorm_le_sup hcompact hj (S.base.metric t)
+    have hp := (derivNorm_le_sup hcompact hj (S.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow r))
       (StandardCap.metric.restrictOpen (standardCapWindow r)) hx).trans_lt (hclose t ht)
-    have heq := metricDerivNorm_flat hsub (S.base.metric t)
+    have heq := metricDerivNorm_flat hsub (S.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow r))
       (StandardCap.metric.restrictOpen (standardCapWindow r)) j x
     rw [SmoothRiemannianMetric.restrictOpen_flat,
@@ -134,12 +131,12 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
     exact heq.trans_lt hp
   refine ⟨hDr, F, hS.localPullback inc hi, hFmetric, hFzero, hFgram, ?_, Q, hQlife, ?_⟩
   · intro t ht x
-    have hrm := hRm (standardCapWindow D) (F.base.metric t) Q t
+    have hrm := hRm (standardCapWindow D) (F.metric t) Q t
       ⟨ht.1, ht.2.trans hTΘ⟩ x (fun j hj =>
         (hpoint t ht j (hj.trans (le_max_right _ _)) x).le.trans
           ((min_le_right _ _).trans (min_le_right _ _)))
     have hsq := (Real.sqrt_le_iff).mp hrm |>.2
-    have hscalar := scalar_abs_le_rm (F.base.metric t) x
+    have hscalar := scalar_abs_le_rm (F.metric t) x
     change |F.scalar t x| ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * _ at hscalar
     have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by simp [ThreeSpace]; norm_num
     rw [hdim] at hscalar

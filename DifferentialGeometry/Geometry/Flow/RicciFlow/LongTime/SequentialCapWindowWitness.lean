@@ -58,7 +58,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hj : T₀ ≤ H.time j.succ) (hl : j.succ ≤ k)
@@ -71,7 +71,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
       qcan ≤ Cbirth * ((records j hj).static b).neck.scale →
       1 ≤ a₀ * ((records j hj).static b).neck.scale →
     ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
-      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.base.metric t) ε C1 C2 y,
+      ∃ W : Geometry.Neck.SpatialCanonicalWitness (Gk.flow.metric t) ε C1 C2 y,
         W.capTubeHasNeckChart ε := by
   obtain ⟨Cb, δb, hCb, hδb, -, hbuf⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} hε hε' 1
@@ -187,9 +187,9 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   have hlow' : ∀ y' : standardCapWindow DW,
       (∀ v : TangentSpace (𝓡 3) y',
         (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow DW)).inner y' v v ≤
-          (S.base.metric T).inner y' v v) ∧
+          (S.metric T).inner y' v v) ∧
       (1 / 2) * metricScalarAt ((Q.val.metric T).restrictOpen (standardCapWindow DW)) y' ≤
-        metricScalarAt (S.base.metric T) y' := fun y' =>
+        metricScalarAt (S.metric T) y' := fun y' =>
     hlower Q _ _ T hTΘ y' fun i hi => (hclT.2 i hi y').le
   have hlowz := (hlow' z).2
   rw [metricScalarAt_restrictOpen] at hlowz
@@ -201,7 +201,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     ((le_max_left _ _).trans hτ)
   have hQ1 : 1 ≤ metricScalarAt (Q.val.metric T) z.val :=
     Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘ1 hTΘ) z.val
-  have hRS : 1 / 2 ≤ metricScalarAt (S.base.metric T) z := by
+  have hRS : 1 / 2 ≤ metricScalarAt (S.metric T) z := by
     linarith only [hlowz, hQ1]
   have hRS' : 0 < S.scalar T z := lt_of_lt_of_le (by norm_num) hRS
   have hreg : Ioo (T - (δ * S.scalar T z)⁻¹) T ⊆
@@ -216,10 +216,10 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   have hK : K.capTubeHasNeckChart ε := hB.mono_eps B.tolerance_lt.le hε'
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by
     linarith only [hz, hrD]
-  obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.base.metric T) (fun y' v => (hlow' y').1 v)
+  obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.metric T) (fun y' v => (hlow' y').1 v)
   rw [← hyz]
   have key : ∃ W : Geometry.Neck.SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
-      (Gk.flow.base.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cb Cb z,
+      (Gk.flow.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cb Cb z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
     refine ⟨K.toSpatial, K.capTubeHasNeckChart_toSpatial hK, ?_⟩
@@ -228,8 +228,8 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     exact capWindow_radius_bound hRS hr0 K.toSpatial.radius_upper
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
-  have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =
-      Gk.flow.base.metric t :=
+  have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.metric t)) =
+      Gk.flow.metric t :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
       rw [← mul_assoc, inv_mul_cancel₀ hq.ne', one_mul]
@@ -307,7 +307,7 @@ theorem hcww_of_uniformCapWindow_seq {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
     ((K n).event_initial (j n)) (hder n) (t n) (hjt n) (htj n) (hcur n) i hi hl (yG n) A b x hx
     hage hxn (hbirth n i hi b hl hage) (hbirthA n i hi b hl hage) C1' C2' hC1 hC2
   have hW' : ∃ W : Geometry.Neck.SpatialCanonicalWitness
-      (((K n).toHistory.event (j n)).incoming.flow.base.metric (σ n : ℝ)) ε C1' C2' (yG n),
+      (((K n).toHistory.event (j n)).incoming.flow.metric (σ n : ℝ)) ε C1' C2' (yG n),
       W.capTubeHasNeckChart ε := by
     rw [hσ n]
     exact hW

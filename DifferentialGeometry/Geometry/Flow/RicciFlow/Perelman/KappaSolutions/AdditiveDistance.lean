@@ -24,21 +24,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (hdim : 2 ≤ Module.finrank ℝ E)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (hdim : 2 ≤ Module.finrank ℝ E)
     (hconnected : ConnectedSpace M) {a b K : ℝ} (hab : a ≤ b) (hK : 0 ≤ K)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hcomplete : ∀ s ∈ Icc a b,
-      RiemannianMetricComplete (I := I) (S.base.metric s))
+      RiemannianMetricComplete (I := I) (S.metric s))
     (hRic : ∀ s ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
       0 ≤ S.ricciAt s x (vec2 v v) ∧
         S.ricciAt s x (vec2 v v) ≤
-          ((Module.finrank ℝ E : ℝ) - 1) * K * (S.base.metric s).inner x v v)
+          ((Module.finrank ℝ E : ℝ) - 1) * K * (S.metric s).inner x v v)
     (x y : M) :
-    0 ≤ (riemannianEDistOf (I := I) (S.base.metric a) x y).toReal -
-      (riemannianEDistOf (I := I) (S.base.metric b) x y).toReal ∧
-    (riemannianEDistOf (I := I) (S.base.metric a) x y).toReal -
-        (riemannianEDistOf (I := I) (S.base.metric b) x y).toReal ≤
+    0 ≤ (riemannianEDistOf (I := I) (S.metric a) x y).toReal -
+      (riemannianEDistOf (I := I) (S.metric b) x y).toReal ∧
+    (riemannianEDistOf (I := I) (S.metric a) x y).toReal -
+        (riemannianEDistOf (I := I) (S.metric b) x y).toReal ≤
       (10 / 3 : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * Real.sqrt K * (b - a) := by
   have hpreconnected : PreconnectedSpace M := hconnected.toPreconnectedSpace
   have hnezero : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -49,19 +49,19 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
     have htwo : (2 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by exact_mod_cast hdim
     linarith
   have hinner_nonneg : ∀ (s : ℝ) (z : M) (v : TangentSpace I z),
-      0 ≤ (S.base.metric s).inner z v v := fun s z v =>
-    metric_inner_self_nonneg (S.base.metric s) z v
+      0 ≤ (S.metric s).inner z v v := fun s z v =>
+    metric_inner_self_nonneg (S.metric s) z v
   have hric_eq : ∀ (s : ℝ) (z : M) (v : TangentSpace I z),
-      S.ricciAt s z (vec2 v v) = ricciTensor (I := I) (S.base.metric s) z v v := by
+      S.ricciAt s z (vec2 v v) = ricciTensor (I := I) (S.metric s) z v v := by
     intro s z v
     simp [SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor]
   have hpde := metricPDE_Icc (I := I) S hS hslab hregular
   have hanti : ∀ z : M, ∀ v : TangentSpace I z,
-      AntitoneOn (fun t : ℝ => (S.base.metric t).inner z v v) (Icc a b) := by
+      AntitoneOn (fun t : ℝ => (S.metric t).inner z v v) (Icc a b) := by
     intro z v
     refine antitoneOn_of_hasDerivWithinAt_nonpos (D := Icc a b)
-      (f := fun t : ℝ => (S.base.metric t).inner z v v)
-      (f' := fun t : ℝ => -2 * ricciTensor (I := I) (S.base.metric t) z v v)
+      (f := fun t : ℝ => (S.metric t).inner z v v)
+      (f' := fun t : ℝ => -2 * ricciTensor (I := I) (S.metric t) z v v)
       (convex_Icc a b) ?_ ?_ ?_
     · intro t ht
       exact (hpde t ht z v v).continuousWithinAt
@@ -72,44 +72,44 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
       rw [hric_eq t z v] at h
       nlinarith [h]
   have hb_le_a :
-      (riemannianEDistOf (I := I) (S.base.metric b) x y).toReal ≤
-        (riemannianEDistOf (I := I) (S.base.metric a) x y).toReal :=
-    ENNReal.toReal_mono (riemannianEDistOf_ne_top (S.base.metric a) x y)
-      (edistOf_mono (S.base.metric b) (S.base.metric a)
+      (riemannianEDistOf (I := I) (S.metric b) x y).toReal ≤
+        (riemannianEDistOf (I := I) (S.metric a) x y).toReal :=
+    ENNReal.toReal_mono (riemannianEDistOf_ne_top (S.metric a) x y)
+      (edistOf_mono (S.metric b) (S.metric a)
         (fun z v => hanti z v ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab) x y)
   let F : ℝ → ℝ :=
-    fun u => (riemannianEDistOf (I := I) (S.base.metric (b - u)) x y).toReal
-  have hF_zero : F 0 = (riemannianEDistOf (I := I) (S.base.metric b) x y).toReal := by
+    fun u => (riemannianEDistOf (I := I) (S.metric (b - u)) x y).toReal
+  have hF_zero : F 0 = (riemannianEDistOf (I := I) (S.metric b) x y).toReal := by
     simp [F]
   have hF_delta : F (b - a) =
-      (riemannianEDistOf (I := I) (S.base.metric a) x y).toReal := by
+      (riemannianEDistOf (I := I) (S.metric a) x y).toReal := by
     simp [F]
   have hric_abs : ∀ r ∈ Icc a b, ∀ z : M, ∀ v : TangentSpace I z,
-      |ricciTensor (I := I) (S.base.metric r) z v v| ≤
-        (((Module.finrank ℝ E : ℝ) - 1) * K) * (S.base.metric r).inner z v v := by
+      |ricciTensor (I := I) (S.metric r) z v v| ≤
+        (((Module.finrank ℝ E : ℝ) - 1) * K) * (S.metric r).inner z v v := by
     intro r hr z v
     have h := hRic r hr z v
     rw [← hric_eq r z v, abs_of_nonneg h.1]
     exact h.2
   have hcmp : ∀ s ∈ Icc 0 (b - a), ∀ t ∈ Icc 0 (b - a), ∀ p q : M,
-      riemannianEDistOf (I := I) (S.base.metric (b - s)) p q ≤
+      riemannianEDistOf (I := I) (S.metric (b - s)) p q ≤
         ENNReal.ofReal (Real.exp ((((Module.finrank ℝ E : ℝ) - 1) * K) * |s - t|)) *
-          riemannianEDistOf (I := I) (S.base.metric (b - t)) p q := by
+          riemannianEDistOf (I := I) (S.metric (b - t)) p q := by
     intro s hs t ht p q
     have hsab : b - s ∈ Icc a b :=
       ⟨by linarith [hs.2], by linarith [hs.1]⟩
     have htab : b - t ∈ Icc a b :=
       ⟨by linarith [ht.2], by linarith [ht.1]⟩
     have h := (riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le (I := I)
-      (fun u : ℝ => S.base.metric u) (fun q hq z v => hpde q hq z v v)
+      (fun u : ℝ => S.metric u) (fun q hq z v => hpde q hq z v v)
       hric_abs hsab htab p q).2
     have hsub : (b - s) - (b - t) = t - s := by ring
     rwa [hsub, abs_sub_comm t s] at h
   obtain ⟨L, hL⟩ :=
     exists_lipschitzOnWith_riemannianEDistOf_toReal_of_le_exp_mul_of_contMDiffOn
-      (fun u : ℝ => S.base.metric (b - u)) hcmp (fun _ : ℝ => x) (fun _ : ℝ => y)
+      (fun u : ℝ => S.metric (b - u)) hcmp (fun _ : ℝ => x) (fun _ : ℝ => y)
       contMDiffOn_const contMDiffOn_const
-      (by simpa using riemannianEDistOf_ne_top (S.base.metric b) x y)
+      (by simpa using riemannianEDistOf_ne_top (S.metric b) x y)
   have hF_ac : AbsolutelyContinuousOnInterval F 0 (b - a) := by
     have hLu : LipschitzOnWith L F (uIcc 0 (b - a)) := by
       rw [uIcc_of_le (sub_nonneg.mpr hab)]
@@ -122,7 +122,7 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
     intro δ hδ t ht ε hε
     have ht_ab : b - t ∈ Icc a b := ⟨by linarith [ht.2], by linarith [ht.1]⟩
     have htreg : b - t ∈ D.regular := hregular ⟨by linarith [ht.2], by linarith [ht.1]⟩
-    have hcomp : RiemannianMetricComplete (I := I) (S.base.metric (b - t)) :=
+    have hcomp : RiemannianMetricComplete (I := I) (S.metric (b - t)) :=
       hcomplete (b - t) ht_ab
     have hKd : 0 < K + δ := by linarith
     have hs_pos : 0 < Real.sqrt (K + δ) := Real.sqrt_pos.2 hKd
@@ -131,10 +131,10 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
       dsimp only [r]
       positivity
     have hric_slope : ∀ z : M, ∀ w : TangentSpace I z,
-        ((riemannianEDistOf (I := I) (S.base.metric (b - t)) x z < ENNReal.ofReal r ∨
-          riemannianEDistOf (I := I) (S.base.metric (b - t)) y z < ENNReal.ofReal r) →
-        (ricciTensor (I := I) (S.base.metric (b - t)) z w w ≤
-          ((Module.finrank ℝ E : ℝ) - 1) * (K + δ) * (S.base.metric (b - t)).inner z w w)) :=
+        ((riemannianEDistOf (I := I) (S.metric (b - t)) x z < ENNReal.ofReal r ∨
+          riemannianEDistOf (I := I) (S.metric (b - t)) y z < ENNReal.ofReal r) →
+        (ricciTensor (I := I) (S.metric (b - t)) z w w ≤
+          ((Module.finrank ℝ E : ℝ) - 1) * (K + δ) * (S.metric (b - t)).inner z w w)) :=
       fun z w _ => by
         have h := (hRic (b - t) ht_ab z w).2
         rw [hric_eq (b - t) z w] at h
@@ -156,7 +156,7 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
           x y (by simpa only [F] using hlong) hric_slope with
         ⟨phi, dd, hcontact, hupper, hphi, hd⟩
       have hmove := eventually_slope_riemannianEDistOf_lt (I := I)
-        (fun s : ℝ => S.base.metric (b - s)) (fun _ : ℝ => x) (fun _ : ℝ => y) phi
+        (fun s : ℝ => S.metric (b - s)) (fun _ : ℝ => x) (fun _ : ℝ => y) phi
         hcontact hupper hphi.hasDerivWithinAt (vx := 0) (vy := 0)
         (fun eps heps => by
           filter_upwards with s
@@ -180,7 +180,7 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
           hKd.le hr x y (by simpa only [F] using hshort) hric_slope with
         ⟨phi, dd, hcontact, hupper, hphi, hd⟩
       have hmove := eventually_slope_riemannianEDistOf_lt (I := I)
-        (fun s : ℝ => S.base.metric (b - s)) (fun _ : ℝ => x) (fun _ : ℝ => y) phi
+        (fun s : ℝ => S.metric (b - s)) (fun _ : ℝ => x) (fun _ : ℝ => y) phi
         hcontact hupper hphi.hasDerivWithinAt (vx := 0) (vy := 0)
         (fun eps heps => by
           filter_upwards with s
@@ -246,8 +246,8 @@ theorem ricciFlow_additive_distance_bound_of_ricci_upper [I.Boundaryless]
       _ = (10 / 3 : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * Real.sqrt K * (b - a) + δ := by
           dsimp only [m]; ring
   refine ⟨by linarith, ?_⟩
-  calc (riemannianEDistOf (I := I) (S.base.metric a) x y).toReal -
-        (riemannianEDistOf (I := I) (S.base.metric b) x y).toReal
+  calc (riemannianEDistOf (I := I) (S.metric a) x y).toReal -
+        (riemannianEDistOf (I := I) (S.metric b) x y).toReal
       = F (b - a) - F 0 := by rw [← hF_delta, ← hF_zero]
     _ ≤ (10 / 3 : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * Real.sqrt K * (b - a) := hmain
 

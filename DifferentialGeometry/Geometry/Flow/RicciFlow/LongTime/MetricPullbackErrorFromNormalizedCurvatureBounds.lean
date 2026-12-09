@@ -50,16 +50,16 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
         (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (t : ℝ), 0 < t →
         ∀ (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (ballU H R))
           (hinj : ∀ y ∈ ballU H R, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)),
-        (∃ (D : RealTimeInterval) (S' : SolutionOn (I := 𝓡 3) (M := ballU H R) D),
-          IsSolutionOn S' ∧ Icc t (2 * t) ⊆ D.regular ∧
+        (∃ (D : RealTimeInterval) (S' : SolutionFamily (I := 𝓡 3) (M := ballU H R)),
+          IsSolutionOn S' D ∧ Icc t (2 * t) ⊆ D.regular ∧
           (∀ (x₀ : ballU H R) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
               (fun p : ℝ × ballU H R => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-                (S'.base.metric p.1) x₀ p.2 i j)
+                (S'.metric p.1) x₀ p.2 i j)
               (Icc t (2 * t) ×ˢ
                 (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
           (∀ r ∈ Icc t (2 * t),
-            S'.base.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
+            S'.metric r = pullbackRestrict H (g r) f (ballU H R) hF hinj)) →
         (∀ s ≤ k + 1, ∀ r ∈ Icc t (2 * t), ∀ x : ballU H R,
           normSq0S (pullbackRestrict H (g r) f (ballU H R) hF hinj) x (2 + s)
             (ricCovTower (pullbackRestrict H (g r) f (ballU H R) hF hinj)
@@ -127,7 +127,7 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
     exact wbN_metric_bounds r (H.metric.inner x v v)
       ((g r).inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v))
       η₀ hr0 hv0 hη1 h1
-  have hmet' : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict H (g r) f U hF hinj := hmet
+  have hmet' : ∀ r ∈ Icc t (2 * t), S'.metric r = pullbackRestrict H (g r) f U hF hinj := hmet
   have hr0' : ∀ r ∈ Icc t (2 * t), 0 < r := fun r hr => ht.trans_le hr.1
   have hequiv : ∀ r ∈ Icc t (2 * t), ∀ x ∈ (Set.univ : Set U), ∀ v : TangentSpace (𝓡 3) x,
       (2 : ℝ)⁻¹ * (r * (H.metric.restrictOpen U).inner x v v) ≤
@@ -177,7 +177,7 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
     have hrI : r ∈ Icc t (2 * t) := Ioo_subset_Icc_self hr
     have hr0 := hr0' r hrI
     have hq : ∀ w : TangentSpace (𝓡 3) x,
-        |(S'.base.metric r).inner x w w + 2 * r * ricciTensor (S'.base.metric r) x w w| ≤
+        |(S'.metric r).inner x w w + 2 * r * ricciTensor (S'.metric r) x w w| ≤
           (η₀ * (1 + η₀) * r) * (H.metric.restrictOpen U).inner x w w := by
       intro w
       rw [hmet' r hrI]

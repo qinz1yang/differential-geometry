@@ -48,8 +48,8 @@ private local instance seedFlowBorel {T : RealTimeInterval}
 
 abbrev seedTerminalUnitVolume {T : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ℝ≥0∞ :=
-  riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-    (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint 1)
+  riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+    (riemannianBallOf (I := I) (F.S.metric 0) F.basepoint 1)
 
 theorem exists_seed_local_curvature_constants [I.Boundaryless]
     (hdim : Module.finrank ℝ E = 3) (kappa : ℝ) :
@@ -58,7 +58,7 @@ theorem exists_seed_local_curvature_constants [I.Boundaryless]
         KLim (I := I) kappa F →
         seedTerminalUnitVolume F = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 →
         ∀ (A : ℝ) (x : F.M),
-          riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint x ≤
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint x ≤
             ENNReal.ofReal A →
           ∀ t : ℝ, t ≤ 0 →
             (0 ≤ F.S.scalar t x ∧ F.S.scalar t x ≤ C A) ∧
@@ -77,7 +77,7 @@ theorem exists_seed_local_curvature_constants [I.Boundaryless]
   have hvol : ENNReal.ofReal v ≤ seedTerminalUnitVolume F := by
     change ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2).toReal ≤ _
     rw [hvolume, ENNReal.ofReal_toReal hvtop]
-  have hball : x ∈ riemannianBallOf (I := I) (F.S.base.metric 0)
+  have hball : x ∈ riemannianBallOf (I := I) (F.S.metric 0)
       F.basepoint (max A 0 + 1) := by
     apply lt_of_le_of_lt hx
     exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2
@@ -104,11 +104,11 @@ abbrev seedRescaledFlowSeq (hK : ∀ i, KLim (I := I) kappa (X.term i))
 theorem seedRescaledFlowSeq_metric
     (hK : ∀ i, KLim (I := I) kappa (X.term i))
     (delta : ℕ → ℝ) (hdelta : ∀ i, 0 < delta i) (i : ℕ) (t : ℝ) :
-    ((seedRescaledFlowSeq X hK delta hdelta).term i).S.base.metric t =
+    ((seedRescaledFlowSeq X hK delta hdelta).term i).S.metric t =
       scaleMetric ((delta i) ^ 2)⁻¹ (inv_pos.mpr (pow_pos (hdelta i) 2))
-        ((X.term i).S.base.metric ((delta i) ^ 2 * t)) := by
+        ((X.term i).S.metric ((delta i) ^ 2 * t)) := by
   change scaleMetric ((delta i) ^ 2)⁻¹ (inv_pos.mpr (pow_pos (hdelta i) 2))
-    ((X.term i).S.base.metric (parabolicTime 0 ((delta i) ^ 2)⁻¹ t)) = _
+    ((X.term i).S.metric (parabolicTime 0 ((delta i) ^ 2)⁻¹ t)) = _
   have htime : parabolicTime 0 ((delta i) ^ 2)⁻¹ t = (delta i) ^ 2 * t := by
     simp only [parabolicTime, zero_add, div_inv_eq_mul, mul_comm]
   rw [htime]
@@ -129,7 +129,9 @@ theorem seedRescaledFlowSeq_scalar_base
     ((seedRescaledFlowSeq X hK delta hdelta).term i).S.scalar 0
       ((seedRescaledFlowSeq X hK delta hdelta).term i).basepoint = (delta i) ^ 2 := by
   change (curvatureNormalizedSolution (X.term i).S 0 ((delta i) ^ 2)⁻¹
-    (inv_pos.mpr (pow_pos (hdelta i) 2)) _).scalar 0 (X.term i).basepoint = _
+    (inv_pos.mpr (pow_pos (hdelta i) 2))
+    ).scalar 0
+    (X.term i).basepoint = _
   rw [curvatureNormalizedSolution_scalar]
   change (((delta i) ^ 2)⁻¹)⁻¹ *
     (X.term i).S.scalar (parabolicTime 0 ((delta i) ^ 2)⁻¹ 0) (X.term i).basepoint = _
@@ -140,8 +142,8 @@ theorem seedRescaledFlowSeq_unitVolume
     (hK : ∀ i, KLim (I := I) kappa (X.term i))
     (delta : ℕ → ℝ) (hdelta : ∀ i, 0 < delta i)
     (hhalf : ∀ i,
-      riemannianVolumeMeasure (I := I) (M := (X.term i).M) ((X.term i).S.base.metric 0)
-        (riemannianBallOf (I := I) ((X.term i).S.base.metric 0)
+      riemannianVolumeMeasure (I := I) (M := (X.term i).M) ((X.term i).S.metric 0)
+        (riemannianBallOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint (delta i)) =
         (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) (i : ℕ) :
     seedTerminalUnitVolume ((seedRescaledFlowSeq X hK delta hdelta).term i) =
@@ -153,12 +155,12 @@ theorem seedRescaledFlowSeq_unitVolume
     rw [Real.sqrt_inv, Real.sqrt_sq (hdelta i).le]
     exact inv_mul_cancel₀ (hdelta i).ne'
   have hball := DifferentialGeometry.riemannianBallOf_scaleMetric (I := I)
-    Q hQ ((X.term i).S.base.metric 0) (X.term i).basepoint (delta i)
+    Q hQ ((X.term i).S.metric 0) (X.term i).basepoint (delta i)
   rw [hsqrt] at hball
   change riemannianVolumeMeasure (I := I) (M := (X.term i).M)
-    (scaleMetric Q hQ ((X.term i).S.base.metric (parabolicTime 0 Q 0)))
+    (scaleMetric Q hQ ((X.term i).S.metric (parabolicTime 0 Q 0)))
     (riemannianBallOf (I := I)
-      (scaleMetric Q hQ ((X.term i).S.base.metric (parabolicTime 0 Q 0)))
+      (scaleMetric Q hQ ((X.term i).S.metric (parabolicTime 0 Q 0)))
       (X.term i).basepoint 1) = _
   rw [parabolicTime_zero, hball, volume_scale_apply, hdim, hhalf i]
   have hcancel : ENNReal.ofReal (Real.sqrt Q) ^ 3 *
@@ -179,8 +181,8 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
       (∀ i, delta i < 1) ∧ Tendsto delta atTop (𝓝 0) ∧
       (∀ i,
         riemannianVolumeMeasure (I := I) (M := (X.term (i + N)).M)
-          ((X.term (i + N)).S.base.metric 0)
-          (riemannianBallOf (I := I) ((X.term (i + N)).S.base.metric 0)
+          ((X.term (i + N)).S.metric 0)
+          (riemannianBallOf (I := I) ((X.term (i + N)).S.metric 0)
             (X.term (i + N)).basepoint (delta i)) =
           (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3)) ∧
       let Y := seedRescaledFlowSeq (seedFlowTail X N) (fun i => hK (i + N)) delta hdelta
@@ -209,15 +211,15 @@ theorem exists_seedNormalizedSequence [I.Boundaryless]
     (hcollapse.comp (tendsto_add_atTop_nat N))
   have hdelta : ∀ i, 0 < delta i := fun i => (hd i).1
   have hhalf : ∀ i,
-      riemannianVolumeMeasure (I := I) (M := (Z.term i).M) ((Z.term i).S.base.metric 0)
-        (riemannianBallOf (I := I) ((Z.term i).S.base.metric 0)
+      riemannianVolumeMeasure (I := I) (M := (Z.term i).M) ((Z.term i).S.metric 0)
+        (riemannianBallOf (I := I) ((Z.term i).S.metric 0)
           (Z.term i).basepoint (delta i)) =
         (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) * ENNReal.ofReal ((delta i) ^ 3) := by
     intro i
     have h := (hd i).2.2
     change riemannianVolumeMeasure (I := I) (M := (Z.term i).M)
-      ((Z.term i).S.base.metric 0)
-      (riemannianBallOf (I := I) ((Z.term i).S.base.metric 0)
+      ((Z.term i).S.metric 0)
+      (riemannianBallOf (I := I) ((Z.term i).S.metric 0)
         (Z.term i).basepoint (delta i)) =
       (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) / 2) *
         ENNReal.ofReal ((delta i) ^ Module.finrank ℝ E) at h

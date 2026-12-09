@@ -55,7 +55,7 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨s, _hs, z, hz⟩ := (hancient 0).notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric s) z (by norm_num : 0 < 4) _ hz⟩
+      (((U).term 0).S.metric s) z (by norm_num : 0 < 4) _ hz⟩
   let coW := HalfLineMetricConvergenceData.atWindow Phi co 1
   have hcarrier : Icc (-((1 : ℕ) : ℝ)) 0 ⊆ (Y).D.carrier := by
     intro t ht
@@ -68,14 +68,14 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
   filter_upwards [hbase, eventually_ge_atTop N] with k hk hkN
   intro y hy
   have hdistY : riemannianEDistOf
-      (((Y).term (phi (co.φ k))).S.base.metric 0)
+      (((Y).term (phi (co.φ k))).S.metric 0)
       (q (phi (co.φ k))) (Phi.map (co.φ k) y) ≤ ENNReal.ofReal B :=
     hdist k hkN 0 (by norm_num) y hy
-  have hshift : ((Y).term (phi (co.φ k))).S.base.metric 0 =
-      ((U).term (phi (co.φ k))).S.base.metric (-1) := by
+  have hshift : ((Y).term (phi (co.φ k))).S.metric 0 =
+      ((U).term (phi (co.φ k))).S.metric (-1) := by
     simpa only [zero_sub] using poleEndpointRescaledFlowSeq_metric_eq_shift
       F hcar hreg b hbmem tau q hsigma (phi (co.φ k)) 0
-  have hdistU : riemannianEDistOf (((U).term (phi (co.φ k))).S.base.metric (-1))
+  have hdistU : riemannianEDistOf (((U).term (phi (co.φ k))).S.metric (-1))
       (q (phi (co.φ k))) (Phi.map (co.φ k) y) ≤ ENNReal.ofReal B := by
     rw [hshift] at hdistY
     exact hdistY
@@ -84,7 +84,7 @@ theorem exists_eventually_poleEndpoint_redLength_le_on_compact
     (q (phi (co.φ k))) (Phi.map (co.φ k) y) zero_lt_one hB.le hk
   calc
     _ = ENNReal.ofReal (Real.sqrt ((1 : ℝ)⁻¹)) *
-        riemannianEDistOf (((U).term (phi (co.φ k))).S.base.metric (-1))
+        riemannianEDistOf (((U).term (phi (co.φ k))).S.metric (-1))
           (q (phi (co.φ k))) (Phi.map (co.φ k) y) :=
       edistOf_scale _ _ _ _ _
     _ ≤ ENNReal.ofReal B := by

@@ -57,7 +57,7 @@ abbrev compactCorePointedModel (g : SmoothRiemannianMetric (𝓡 3) CompactCoreM
   metric := g
 
 abbrev compactCorePointedFlowSequence {D : RealTimeInterval} (north : CompactCoreMaps.S3)
-    (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCoreMaps.S3) D) (hS : ∀ j, IsSolutionOn (S j)) :
+    (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCoreMaps.S3)) (hS : ∀ j, IsSolutionOn (S j) D) :
     PointedFlowSeq (𝓡 3) where
   D := D
   term j := {
@@ -68,7 +68,7 @@ abbrev compactCorePointedFlowSequence {D : RealTimeInterval} (north : CompactCor
 
 def compactCorePointedMaps {D : RealTimeInterval}
     (g : SmoothRiemannianMetric (𝓡 3) CompactCoreMaps.E3) (north : CompactCoreMaps.S3)
-    (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCoreMaps.S3) D) (hS : ∀ j, IsSolutionOn (S j)) :
+    (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCoreMaps.S3)) (hS : ∀ j, IsSolutionOn (S j) D) :
     PointedCGHMaps (compactCorePointedFlowSequence north S hS) (compactCorePointedModel g) id where
   partialDiffeomorph j := compactDoubleCorePartialDiffeomorph north (compactCapApproximationRadius (j + 2))
   source_exhausts := core_balls_exhaust
@@ -82,7 +82,7 @@ def compactCorePointedMaps {D : RealTimeInterval}
 
 section Sequence
 variable {D : RealTimeInterval} (g : SmoothRiemannianMetric (𝓡 3) CompactCoreMaps.E3) (north : CompactCoreMaps.S3)
-  (S : ℕ → SolutionOn (I := 𝓡 3) (M := CompactCoreMaps.S3) D) (hS : ∀ j, IsSolutionOn (S j))
+  (S : ℕ → SolutionFamily (I := 𝓡 3) (M := CompactCoreMaps.S3)) (hS : ∀ j, IsSolutionOn (S j) D)
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain (compactCorePointedMaps g north S hS) j) :=
   sourceDomTop (compactCorePointedMaps g north S hS) j
 private local instance (j : ℕ) : ChartedSpace CompactCoreMaps.E3 (SourceDomain (compactCorePointedMaps g north S hS) j) :=
@@ -105,7 +105,7 @@ private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain (compactCoreP
     (compactCorePointedMaps_sourceSigma g north S hS j)
 
 theorem compactCorePointedMaps_initial
-    (hzero : ∀ j, (S j).base.metric 0 =
+    (hzero : ∀ j, (S j).metric 0 =
       compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) g) (j : ℕ) :
     sourceMetric (compactCorePointedMaps g north S hS)
@@ -139,7 +139,7 @@ theorem compactCorePointedMaps_initial
     exact hh.trans (congrArg
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north (compactCapApproximationRadius (j + 2))) x.val) hinc)
   simp only [hd]
-  change ((S j).base.metric 0).inner
+  change ((S j).metric 0).inner
     (compactDoubleCapMap north (compactCapApproximationRadius (j + 2)) x.val)
     (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north (compactCapApproximationRadius (j + 2))) x.val v)
     (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north (compactCapApproximationRadius (j + 2))) x.val w) = _
@@ -166,21 +166,21 @@ private theorem canonical_metric (j : ℕ) (t : ℝ) :
     sourceMetric (compactCorePointedMaps g north S hS)
       j t =
       Diffeomorph.pullbackMetric
-        (((S j).base.metric t).restrictOpen (targetOpen (compactCorePointedMaps g north S hS) j))
+        (((S j).metric t).restrictOpen (targetOpen (compactCorePointedMaps g north S hS) j))
         (sourceTargetDiff (compactCorePointedMaps g north S hS) j) := rfl
 
 theorem compactCorePointedMaps_reference_bounds
-    (hzero : ∀ j, (S j).base.metric 0 =
+    (hzero : ∀ j, (S j).metric 0 =
       compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) g)
     (τ Λ : ℝ) (C L : ℕ → ℝ) (hC : ∀ N, 0 ≤ C N) (hL : ∀ N, 0 ≤ L N)
     (he : ∀ j, ∀ t ∈ Icc 0 τ,
-      MetricUniformEquivalentOn univ ((S j).base.metric 0) ((S j).base.metric t) Λ)
+      MetricUniformEquivalentOn univ ((S j).metric 0) ((S j).metric t) Λ)
     (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ x : CompactCoreMaps.S3,
-      metricCovDerivNorm N ((S j).base.metric t) ((S j).base.metric 0) x ≤ C N)
+      metricCovDerivNorm N ((S j).metric t) ((S j).metric 0) x ≤ C N)
     (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ x : CompactCoreMaps.S3,
-      metricDerivNorm N ((S j).base.metric s) ((S j).base.metric t)
-        ((S j).base.metric 0) x ≤ L N * |s - t|) :
+      metricDerivNorm N ((S j).metric s) ((S j).metric t)
+        ((S j).metric 0) x ≤ L N * |s - t|) :
     (∀ j, ∀ t ∈ Icc 0 τ,
       MetricUniformEquivalentOn univ (sourceMetricRestriction (compactCorePointedMaps g north S hS) g j)
         (sourceMetric (compactCorePointedMaps g north S hS)
@@ -206,7 +206,7 @@ theorem compactCorePointedMaps_reference_bounds
   constructor
   · intro j t ht
     have hr := metricUniformEquivalentOn_restrictOpen univ
-      ((S j).base.metric 0) ((S j).base.metric t) Λ (he j t ht)
+      ((S j).metric 0) ((S j).metric t) Λ (he j t ht)
       (targetOpen Φ j) (V := univ) (fun _ _ => mem_univ _)
     have hp := metricUniformEquivalentOn_pullback univ _ _ Λ hr
       (sourceTargetDiff Φ j) (V := univ) (fun _ _ => mem_univ _)

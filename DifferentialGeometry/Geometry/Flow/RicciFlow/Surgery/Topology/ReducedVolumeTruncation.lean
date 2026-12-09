@@ -149,7 +149,7 @@ theorem stageMetric_scalar_ge_of_stageInitial {c : ℝ} (hc : 0 < c)
       simp only [stageDomain, Fin.lastCases_last] at ht
       by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
       · have hmetric : H.stageMetric (Fin.last H.eventCount) t =
-            (H.finalSlab hfin).flow.base.metric t := by
+            (H.finalSlab hfin).flow.metric t := by
           simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfin]
         rw [hmetric]
         exact closedSlab_scalarLowerBarrier_le hfin (H.time_nonneg _) hc (H.finalSlab hfin)
@@ -163,7 +163,7 @@ theorem stageMetric_scalar_ge_of_stageInitial {c : ℝ} (hc : 0 < c)
         exact hstage _ x
     | cast i =>
       simp only [stageDomain, Fin.lastCases_castSucc] at ht
-      have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
+      have hmetric : H.stageMetric i.castSucc t = (H.event i).incoming.flow.metric t := by
         simp only [stageMetric, Fin.lastCases_castSucc]
       rw [hmetric]
       exact incomingSlab_scalarLowerBarrier_le (H.time_nonneg _) hc (H.event i).incoming

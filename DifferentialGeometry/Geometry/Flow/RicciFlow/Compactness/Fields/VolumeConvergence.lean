@@ -215,7 +215,7 @@ theorem paramDensity_chartParametrization
       (X.term (subseq k)).smooth
     let : SigmaCompactSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).sigmaCompact
-    paramDensity (I := I) ((X.term (subseq k)).S.base.metric t)
+    paramDensity (I := I) ((X.term (subseq k)).S.metric t)
         (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
       chartDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc k t) alpha
         ((extChartAt I alpha).symm w) := by
@@ -297,15 +297,15 @@ theorem paramDensity_chartParametrization
         (fun _ ↦ sourceMetricRestriction (I := I) Φ R k) (fun _ ↦ R) t
   have hSrcInner (v q : TangentSpace I xsrc) :
       (sourceMetric (I := I) Φ k t).inner xsrc v q =
-        ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x)
+        ((X.term (subseq k)).S.metric t).inner (Φ.map k x)
           (mfderiv I I pointMap x v) (mfderiv I I pointMap x q) := by
     rw [hMetric]
     have hpull := D.pullback_inner t xsrc v q
     exact hpull.trans (congrArg₂
-      (fun a b => ((X.term (subseq k)).S.family.metric t).inner (Φ.map k x) a b)
+      (fun a b => ((X.term (subseq k)).S.metric t).inner (Φ.map k x) a b)
       (hRestrict v) (hRestrict q))
   have hGram :
-      paramGramMatrix (I := I) ((X.term (subseq k)).S.base.metric t)
+      paramGramMatrix (I := I) ((X.term (subseq k)).S.metric t)
           (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
         paramGramMatrix (I := I) (gSeqExt (I := I) Φ R bf hsrc k t)
           chart w := by
@@ -314,7 +314,7 @@ theorem paramDensity_chartParametrization
     let v := mfderiv (modelWithCornersSelf ℝ E) I chart w (chartModelBasis E i)
     let q := mfderiv (modelWithCornersSelf ℝ E) I chart w (chartModelBasis E j)
     rw [hMap, hDeriv]
-    change ((X.term (subseq k)).S.base.metric t).inner (Φ.map k x)
+    change ((X.term (subseq k)).S.metric t).inner (Φ.map k x)
         (mfderiv I I pointMap x v) (mfderiv I I pointMap x q) =
       (gSeqExt (I := I) Φ R bf hsrc k t).inner (chart w) v q
     have hExt := gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k t x hxSrc v q
@@ -323,7 +323,7 @@ theorem paramDensity_chartParametrization
     simp only [one_smul, sub_self, zero_smul, add_zero] at hExt
     exact (hSrcInner v q).symm.trans hExt.symm
   have hParam :
-      paramDensity (I := I) ((X.term (subseq k)).S.base.metric t)
+      paramDensity (I := I) ((X.term (subseq k)).S.metric t)
           (PointedCGHMaps.chartParametrization (I := I) Φ k alpha) w =
         paramDensity (I := I) (gSeqExt (I := I) Φ R bf hsrc k t)
           chart w := by

@@ -34,35 +34,35 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.source_curvature_bound_at_of_model
     {eps kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps))
     (hrm : W.model.rmNormSq s y ≤ K ^ 2) :
     normSq0S (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y) 4
       (metricRm04At (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y)) ≤
       sourceCurvatureBound 3 K ^ 2 := by
-  have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (W.model.S.metric 0) :=
     ⟨MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))⟩
-  exact W.comparison.rmNormSq_le_on_closedBall (W.model.S.base.metric 0) hcomplete
+  exact W.comparison.rmNormSq_le_on_closedBall (W.model.S.metric 0) hcomplete
     W.model.basepoint (inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)) W.eps_pos.le heps4
     (by have hh := five_le_modelOrder W.eps_pos heps4; omega) hK hs
-    (W.buffered_ball (riemannianClosedBallOf_mono (W.model.S.base.metric 0)
+    (W.buffered_ball (riemannianClosedBallOf_mono (W.model.S.metric 0)
       W.model.basepoint (le_add_of_nonneg_right zero_le_one) hy)) hy hrm
 
 theorem WindowedModelWitness.source_curvature_bound_of_model
     {eps kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
     (hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2,
         W.model.rmNormSq s y ≤ K ^ 2)
     {s : ℝ} (hs : s ∈ Icc (-(4 : ℝ)) 0) {z : M}
     (hz : z ∈ W.embedding ''
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2) :
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2) :
     normSq0S (rescaledMetric S t (S.scalar t x) W.scalar_pos s) z 4
       (metricRm04At (rescaledMetric S t (S.scalar t x) W.scalar_pos s) z) ≤
       sourceCurvatureBound 3 K ^ 2 := by
@@ -79,17 +79,17 @@ theorem WindowedModelWitness.source_curvature_bound_of_model
 
 theorem WindowedModelWitness.source_closedBall_compact_subset_image
     {eps kappa R r : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (p : W.model.M)
+    (W : WindowedModelWitness eps kappa S D x t) (p : W.model.M)
     (hR : 0 < R)
-    (hBfull : riemannianClosedBallOf (W.model.S.base.metric 0) p R ⊆
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+    (hBfull : riemannianClosedBallOf (W.model.S.metric 0) p R ⊆
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint (modelRadius eps))
     (hr : r < Real.sqrt (1 - eps) * R)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding p) r) ∧
       riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding p) r ⊆
-        W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) p R := by
+        W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) p R := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let B := riemannianClosedBallOf (W.model.S.base.metric 0) p R
+  let B := riemannianClosedBallOf (W.model.S.metric 0) p R
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos
   have hgap : 0 < 1 - eps := sub_pos.mpr W.eps_lt_one
   have hroot : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr hgap
@@ -105,7 +105,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
     hBfull.trans ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have hcapture : riemannianClosedBallOf (ghat s) (W.embedding p) r ⊆
       W.embedding '' B := by
-    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
+    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.metric 0)
       (ghat s) W.embedding p (L := (Real.sqrt (1 - eps))⁻¹)
       hR hL hr' hBcompact hBsource
     intro y hy v
@@ -115,9 +115,9 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
     have hfactor : (Real.sqrt (1 - eps))⁻¹ ^ 2 * (1 - eps) = 1 := by
       rw [inv_pow, Real.sq_sqrt hgap.le, inv_mul_cancel₀ hgap.ne']
     calc
-      _ ≤ (W.model.S.base.metric s).inner y v v := htime
+      _ ≤ (W.model.S.metric s).inner y v v := htime
       _ = (Real.sqrt (1 - eps))⁻¹ ^ 2 *
-          ((1 - eps) * (W.model.S.base.metric s).inner y v v) := by
+          ((1 - eps) * (W.model.S.metric s).inner y v v) := by
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hlower (sq_nonneg _)
   have himageCompact : IsCompact (W.embedding '' B) := hBcompact.image_of_continuousOn
@@ -127,24 +127,24 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
 
 theorem WindowedModelWitness.source_closedBall_compact_subset
     {eps kappa R r : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t)
+    (W : WindowedModelWitness eps kappa S D x t)
     (hR : 0 < R) (hRfull : R ≤ modelRadius eps)
     (hr : r < Real.sqrt (1 - eps) * R)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x r) ∧
       riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x r ⊆
-        W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint R := by
+        W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint R := by
   have h := W.source_closedBall_compact_subset_image W.model.basepoint hR
     (riemannianClosedBallOf_mono _ _ hRfull) hr hs
   simpa only [W.base_map] using h
 
 theorem WindowedModelWitness.source_unitBall_compact_subset
     {eps kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4)
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4)
     {s : ℝ} (hs : s ∈ Icc (-(4 : ℝ)) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x 1) ∧
       riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x 1 ⊆
-        W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2 := by
+        W.embedding '' riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2 := by
   have hRtwo : 2 ≤ modelRadius eps := by
     have hh := modelRadius_anti W.eps_pos heps4
     rwa [modelRadius_quarter] at hh
@@ -160,12 +160,12 @@ theorem WindowedModelWitness.source_unitBall_compact_subset
 
 theorem WindowedModelWitness.closedBall_compact_curvature_bound
     {eps kappa K R r a b tau : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
     (hR : 0 < R) (hRfull : R ≤ modelRadius eps)
     (hr : r < Real.sqrt (1 - eps) * R)
     (hwindow : Icc a b ⊆ Icc (-modelDepth eps) 0)
     (hmodel : ∀ s ∈ Icc a b, ∀ y ∈
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint R,
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint R,
         W.model.rmNormSq s y ≤ K ^ 2)
     (htau : tau ∈ Icc (-modelDepth eps) 0) :
     IsCompact (riemannianClosedBallOf
@@ -185,9 +185,9 @@ theorem WindowedModelWitness.closedBall_compact_curvature_bound
 
 theorem WindowedModelWitness.unitBall_compact_curvature_bound
     {eps kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
+    (W : WindowedModelWitness eps kappa S D x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
     (hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
+      riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint 2,
         W.model.rmNormSq s y ≤ K ^ 2)
     {a : ℝ} (ha : a ∈ Icc (-(4 : ℝ)) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos a) x 1) ∧

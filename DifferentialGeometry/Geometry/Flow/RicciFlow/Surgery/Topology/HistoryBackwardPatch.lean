@@ -33,7 +33,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
       let H := H₀.toHistory;
       ∀ (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → 0 < θ → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       H.time first ≤ s - θ / Q →
@@ -62,9 +62,8 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / Q) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -117,7 +116,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
       let H := H₀.toHistory;
       ∀ (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (x : G.terminalRegularOpen) (q Q θ : ℝ) (C Cgrad : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → 0 < θ → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       H.time first ≤ s - θ / (4 * Q) →
@@ -127,7 +126,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y →
         ∀ v : TangentSpace ThreeModel y,
           |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
-            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.base.metric t).inner y v v)) →
+            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           q < (H.event j).incoming.flow.scalar t y →
@@ -153,9 +152,8 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
         ∀ t ∈ Icc (s - θ / (4 * Q)) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Q + Phi (16 * Q) + Phi 0)) ^ 2 := by
@@ -224,12 +222,12 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
       let H := H₀.toHistory;
       ∀ (last : Fin (H.eventCount + 1))
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last → tau ≤ s →
+      G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y →
         ∀ v : TangentSpace ThreeModel y,
           |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
-            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.base.metric t).inner y v v)) →
+            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           q < (H.event j).incoming.flow.scalar t y →
@@ -255,9 +253,8 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - Δ) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -312,7 +309,7 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
       let H := H₀.toHistory;
       ∀ (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → 0 < θ → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       H.time first ≤ s - θ / Q →
@@ -341,9 +338,8 @@ theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / Q) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -396,7 +392,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
       let H := H₀.toHistory;
       ∀ (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (x : G.terminalRegularOpen) (q Q θ : ℝ) (C Cgrad : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → 0 < θ → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       H.time first ≤ s - θ / (4 * Q) →
@@ -406,7 +402,7 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - θ / (4 * Q) ≤ t → q < G.flow.scalar t y →
         ∀ v : TangentSpace ThreeModel y,
           |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
-            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.base.metric t).inner y v v)) →
+            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           s - θ / (4 * Q) ≤ t → q < (H.event j).incoming.flow.scalar t y →
@@ -432,9 +428,8 @@ theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_wind
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / (4 * Q)) s hcs) ∧
         ∀ t ∈ Icc (s - θ / (4 * Q)) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Q + Phi (16 * Q) + Phi 0)) ^ 2 := by
@@ -486,12 +481,12 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
       let H := H₀.toHistory;
       ∀ (last : Fin (H.eventCount + 1))
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last → tau ≤ s →
+      G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - Δ ≤ t → q < G.flow.scalar t y →
         ∀ v : TangentSpace ThreeModel y,
           |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
-            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.base.metric t).inner y v v)) →
+            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           s - Δ ≤ t → q < (H.event j).incoming.flow.scalar t y →
@@ -519,9 +514,8 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - Δ) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -565,12 +559,12 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
       let H := H₀.toHistory;
       ∀ (last : Fin (H.eventCount + 1))
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last → tau ≤ s →
+      G.flow.metric (H.time last) = H.initialMetric last → tau ≤ s →
       ∀ x : G.terminalRegularOpen, metricScalarAt L.metric x ≤ Qbar →
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, s - Δ ≤ t → q < G.flow.scalar t y →
         ∀ v : TangentSpace ThreeModel y,
           |scalarDifferential G.flow t y v| ≤ Cgrad * G.flow.scalar t y *
-            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.base.metric t).inner y v v)) →
+            Real.sqrt (G.flow.scalar t y) * Real.sqrt ((G.flow.metric t).inner y v v)) →
       (∀ j : Fin H.eventCount, j.succ ≤ last →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           s - Δ ≤ t → q < (H.event j).incoming.flow.scalar t y →
@@ -596,9 +590,8 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar_on_time_win
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - Δ) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - Δ) s hcs) ∧
         ∀ t ∈ Icc (s - Δ) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2 := by
@@ -671,7 +664,7 @@ theorem exists_uniform_ordinary_backward_ball_flow
           |scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
             Cgrad * (H.closedPrefixAt t ht).flow.scalar v y *
               Real.sqrt ((H.closedPrefixAt t ht).flow.scalar v y) *
-                Real.sqrt (((H.closedPrefixAt t ht).flow.base.metric v).inner y w w)) →
+                Real.sqrt (((H.closedPrefixAt t ht).flow.metric v).inner y w w)) →
       (∀ j : Fin H.eventCount, j.succ ≤ H.activeStage t →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           (t : ℝ) - Δ ≤ v → q < (H.event j).incoming.flow.scalar v y →
@@ -704,9 +697,8 @@ theorem exists_uniform_ordinary_backward_ball_flow
         gflow t = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (H.activeStage t) hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
-            (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
         (∀ v ∈ Icc ((t : ℝ) - Δ) t, ∀ z : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
           normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2) ∧
@@ -732,13 +724,13 @@ theorem exists_uniform_ordinary_backward_ball_flow
     rw [hregular]
     exact isClosed_univ
   let xL : G.terminalRegularOpen := ⟨x, by change x ∈ G.terminalRegularRegion; rw [hregular]; trivial⟩
-  have hGmetric (v : ℝ) : G.flow.base.metric v = H.stageMetric (H.activeStage t) v :=
+  have hGmetric (v : ℝ) : G.flow.metric v = H.stageMetric (H.activeStage t) v :=
     H.closedPrefixAt_metric t ht v
   have hGscalar (v : ℝ) (y : (H.stageAt t).Carrier) : G.flow.scalar v y = metricScalarAt (H.stageMetric (H.activeStage t) v) y := by
-    change metricScalarAt (G.flow.base.metric v) y = _
+    change metricScalarAt (G.flow.metric v) y = _
     rw [hGmetric]
   have hLmetric : L.metric = (H.stageMetric (H.activeStage t) t).restrictOpen G.terminalRegularOpen := by
-    change (S.flow.base.metric t).restrictOpen _ = _
+    change (S.flow.metric t).restrictOpen _ = _
     rw [H.closedPrefixAt_metric]
   have hxL : metricScalarAt L.metric xL ≤ Qbar := by
     rw [hLmetric, metricScalarAt_restrictOpen]
@@ -746,7 +738,7 @@ theorem exists_uniform_ordinary_backward_ball_flow
   have hgradG : ∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
       (t : ℝ) - Δ ≤ v → q < G.flow.scalar v y → ∀ w : TangentSpace ThreeModel y,
       |scalarDifferential G.flow v y w| ≤ Cgrad * G.flow.scalar v y * Real.sqrt (G.flow.scalar v y) *
-        Real.sqrt ((G.flow.base.metric v).inner y w w) := hgrad
+        Real.sqrt ((G.flow.metric v).inner y w w) := hgrad
   have hfinalG : ∀ y : (H.stageAt t).Carrier, ∀ v ∈ Ioo (H.time (H.activeStage t)) t,
       (t : ℝ) - Δ ≤ v → q < G.flow.scalar v y →
       |derivWithin (fun w => G.flow.scalar w y) (Iic v) v| ≤ C * G.flow.scalar v y ^ 2 := by
@@ -840,7 +832,7 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
           |scalarDifferential (H.closedPrefixAt t ht).flow v y w| ≤
             Cgrad * (H.closedPrefixAt t ht).flow.scalar v y *
               Real.sqrt ((H.closedPrefixAt t ht).flow.scalar v y) *
-                Real.sqrt (((H.closedPrefixAt t ht).flow.base.metric v).inner y w w)) →
+                Real.sqrt (((H.closedPrefixAt t ht).flow.metric v).inner y w w)) →
       (∀ j : Fin H.eventCount, j.succ ≤ H.activeStage t →
         ∀ y : (H.stage j.castSucc).Carrier, ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ),
           (t : ℝ) - Δ ≤ v → q < (H.event j).incoming.flow.scalar v y →
@@ -877,9 +869,8 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
         gflow t = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (H.activeStage t) hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
-            (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)) (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) ∧
         (∀ v ∈ Icc ((t : ℝ) - Δ) t, ∀ z : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
           normSq0S (gflow v) z 4 (metricRm04At (gflow v) z) ≤
             (4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)) ^ 2) ∧
@@ -892,9 +883,8 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
           H.isParabolicallyRmControlledBall t x rtest ∧
           let _ : SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) :=
             incoming_footprint_sigmaCompact H first (H.activeStage t) hle G K;
-          let Sflow : SolutionOn (I := ThreeModel)
-              (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
-              (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) := { base := { metric := gflow } };
+          let Sflow : SolutionFamily (I := ThreeModel)
+              (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) := { metric := gflow };
           let B := 4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0);
           ∃ p : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K,
             f p = x ∧
@@ -932,9 +922,8 @@ theorem exists_uniform_ordinary_backward_patch_volume_and_action
   let F := H.backwardSurvivorIncomingFootprintMap first (H.activeStage t) hle G K
   let f : H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K → (H.stageAt t).Carrier :=
     fun z => (F z).val
-  let Sflow : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K)
-      (RealTimeInterval.closed ((t : ℝ) - Δ) t hcs) := { base := { metric := gflow } }
+  let Sflow : SolutionFamily (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first (H.activeStage t) hle G K) := { metric := gflow }
   let B := 4 * Real.sqrt 3 * (4 * Qbar + Phi (16 * Qbar) + Phi 0)
   have hB : 0 ≤ B := by
     have := hq.trans_le hqQ

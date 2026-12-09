@@ -156,7 +156,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSup
       (fun k => ∫⁻ y, ENNReal.ofReal (f y)
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
             (fun y => ENNReal.ofReal (density k y))).restrict
               (Phi.partialDiffeomorph (co.φ k)).target))
       atTop (𝓝 (∫⁻ y, ENNReal.ofReal (f y)
@@ -192,7 +192,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSup
     ∫⁻ y in Phi.chartParametrization (co.φ k) i '' chartImage (I := I) f i,
       w i ((Phi.chartParametrization (co.φ k) i).symm y) * ENNReal.ofReal (density k y)
         ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)
+            ((X.term (subseq (co.φ k))).S.metric t)
   let limitTerm : P.M → ENNReal := fun i =>
     ∫⁻ y in (extChartAt I i).symm '' chartImage (I := I) f i,
       w i (extChartAt I i y) * ENNReal.ofReal (densityLim y)
@@ -247,7 +247,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSup
       (∫⁻ y, ENNReal.ofReal (f y)
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
             (fun y => ENNReal.ofReal (density k y))).restrict
               (Phi.partialDiffeomorph (co.φ k)).target)) =
         ∑ i ∈ indices (I := I) f, sourceTerm i k := by
@@ -255,7 +255,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompactSup
     have h := OpenPartialHomeomorph.lintegral_map_symm_withDensity_eq_sum_chartAtlasPOU
       (I := I) (Phi.partialDiffeomorph (co.φ k)).toOpenPartialHomeomorph
       (riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t))
+            ((X.term (subseq (co.φ k))).S.metric t))
       (fun y => ENNReal.ofReal (density k y)) hK (fun y => ENNReal.ofReal (f y))
       f.continuous.measurable.ennreal_ofReal hfSupport (fun _ _ _ hy => hk hy.2)
       (fun _ _ => (hDensity k).ennreal_ofReal.aemeasurable)
@@ -332,7 +332,7 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSup
         ENNReal.ofReal (f ((Phi.partialDiffeomorph (co.φ k)).symm y)) *
           ENNReal.ofReal (density k y)
           ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t))
+            ((X.term (subseq (co.φ k))).S.metric t))
       atTop (𝓝 (∫⁻ y, ENNReal.ofReal (f y) * ENNReal.ofReal (densityLim y)
         ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
   have hTest : Measurable (fun y : P.M => ENNReal.ofReal (f y)) :=
@@ -341,17 +341,17 @@ theorem FlowMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompactSup
       (∫⁻ y, ENNReal.ofReal (f y)
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
               (fun y => ENNReal.ofReal (density k y))).restrict
                 (Phi.partialDiffeomorph (co.φ k)).target)) =
       ∫⁻ y in (Phi.partialDiffeomorph (co.φ k)).target,
         ENNReal.ofReal (f ((Phi.partialDiffeomorph (co.φ k)).symm y)) *
           ENNReal.ofReal (density k y)
           ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t) := by
+            ((X.term (subseq (co.φ k))).S.metric t) := by
     let e := Phi.partialDiffeomorph (co.φ k)
     let μ := riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-      ((X.term (subseq (co.φ k))).S.base.metric t)
+      ((X.term (subseq (co.φ k))).S.metric t)
     have htarget : MeasurableSet e.target := e.toOpenPartialHomeomorph.open_target.measurableSet
     have hinv : AEMeasurable e.symm
         ((μ.withDensity (fun y => ENNReal.ofReal (density k y))).restrict e.target) :=
@@ -435,13 +435,13 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_compl_target_of_ball_tai
     (z : P.M) (density : ∀ k, (X.term (phi (co.φ k))).M → ℝ≥0∞)
     (htail : ∀ ε : ℝ≥0∞, 0 < ε → ∃ s : ℝ, 0 ≤ s ∧ ∀ᶠ k in atTop,
       (∫⁻ y in (riemannianClosedBallOf
-          ((X.term (phi (co.φ k))).S.base.metric t) (Phi.map (co.φ k) z) s)ᶜ,
+          ((X.term (phi (co.φ k))).S.metric t) (Phi.map (co.φ k) z) s)ᶜ,
         density k y ∂riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-          ((X.term (phi (co.φ k))).S.base.metric t)) < ε) :
+          ((X.term (phi (co.φ k))).S.metric t)) < ε) :
     Tendsto (fun k =>
       ∫⁻ y in (Phi.partialDiffeomorph (co.φ k)).targetᶜ,
         density k y ∂riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-          ((X.term (phi (co.φ k))).S.base.metric t)) atTop (𝓝 0) := by
+          ((X.term (phi (co.φ k))).S.metric t)) atTop (𝓝 0) := by
   apply ENNReal.tendsto_nhds_zero.mpr
   intro ε hε
   obtain ⟨s, hs, hstail⟩ := htail ε hε
@@ -502,19 +502,19 @@ theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_b
     (z : P.M) (density : ∀ k : ℕ, (X.term (phi (co.φ k))).M → ℝ≥0∞)
     (htails : ∀ epsilon : ℝ≥0∞, 0 < epsilon → ∃ r : ℝ, 0 ≤ r ∧ ∀ᶠ k in atTop,
       ((riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-        ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k))
-        (riemannianClosedBallOf ((X.term (phi (co.φ k))).S.base.metric t)
+        ((X.term (phi (co.φ k))).S.metric t)).withDensity (density k))
+        (riemannianClosedBallOf ((X.term (phi (co.φ k))).S.metric t)
           (Phi.map (co.φ k) z) r)ᶜ ≤ epsilon) :
     ∀ epsilon : ℝ≥0∞, 0 < epsilon → ∃ K : Set P.M, IsCompact K ∧ ∀ᶠ k in atTop,
       Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
         (((riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-          ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k)).restrict
+          ((X.term (phi (co.φ k))).S.metric t)).withDensity (density k)).restrict
             (Phi.partialDiffeomorph (co.φ k)).target) Kᶜ ≤ epsilon := by
   apply DifferentialGeometry.Analysis.Measure.exists_isCompact_map_restrict_compl_le_of_tails
     (X := P.M) (Y := fun k => (X.term (phi (co.φ k))).M)
     (mu := fun k => (riemannianVolumeMeasure (I := I)
       (M := (X.term (phi (co.φ k))).M)
-      ((X.term (phi (co.φ k))).S.base.metric t)).withDensity (density k))
+      ((X.term (phi (co.φ k))).S.metric t)).withDensity (density k))
     (e := fun k => (Phi.partialDiffeomorph (co.φ k)).symm)
     (T := fun k => (Phi.partialDiffeomorph (co.φ k)).target)
   · filter_upwards with k
@@ -527,7 +527,7 @@ theorem HalfLineMetricConvergenceData.exists_isCompact_inverse_map_compl_le_of_b
         (show (0 : ℝ) < 1 by norm_num)
     refine ⟨tsupport (f : P.M → ℝ), f.hasCompactSupport, ?_⟩
     filter_upwards [hcapture, htail] with k hk hktail
-    refine ⟨riemannianClosedBallOf ((X.term (phi (co.φ k))).S.base.metric t)
+    refine ⟨riemannianClosedBallOf ((X.term (phi (co.φ k))).S.metric t)
       (Phi.map (co.φ k) z) r, ?_, hktail⟩
     intro y hy
     have hone : f ((Phi.partialDiffeomorph (co.φ k)).symm y) = 1 :=
@@ -589,7 +589,7 @@ theorem FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupp
       (fun k => ∫ y, f y
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
             (fun y => ENNReal.ofReal (density k y))).restrict
               (Phi.partialDiffeomorph (co.φ k)).target))
       atTop (𝓝 (∫ y, f y
@@ -600,7 +600,7 @@ theorem FlowMetricConvergenceData.tendsto_integral_map_density_of_hasCompactSupp
   let μs : ℕ → Measure P.M := fun k =>
     Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
       (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-        ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+        ((X.term (subseq (co.φ k))).S.metric t)).withDensity
         (fun y => ENNReal.ofReal (density k y))).restrict
           (Phi.partialDiffeomorph (co.φ k)).target)
   change Tendsto (fun k => ∫ y, f y ∂μs k) atTop (𝓝 (∫ y, f y ∂ν))
@@ -676,7 +676,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_map_density_of_hasCompac
       (fun k => ∫⁻ y, ENNReal.ofReal (f y)
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
             (fun y => ENNReal.ofReal (density k y))).restrict
               (Phi.partialDiffeomorph (co.φ k)).target))
       atTop (𝓝 (∫⁻ y, ENNReal.ofReal (f y)
@@ -704,7 +704,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_mul_density_of_hasCompac
         ENNReal.ofReal (f ((Phi.partialDiffeomorph (co.φ k)).symm y)) *
           ENNReal.ofReal (density k y)
           ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t))
+            ((X.term (subseq (co.φ k))).S.metric t))
       atTop (𝓝 (∫⁻ y, ENNReal.ofReal (f y) * ENNReal.ofReal (densityLim y)
         ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
   obtain ⟨n, hn⟩ := exists_nat_ge (-t)
@@ -728,7 +728,7 @@ theorem HalfLineMetricConvergenceData.tendsto_integral_map_density_of_hasCompact
       (fun k => ∫ y, f y
         ∂Measure.map (Phi.partialDiffeomorph (co.φ k)).symm
           (((riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
-            ((X.term (subseq (co.φ k))).S.base.metric t)).withDensity
+            ((X.term (subseq (co.φ k))).S.metric t)).withDensity
             (fun y => ENNReal.ofReal (density k y))).restrict
               (Phi.partialDiffeomorph (co.φ k)).target))
       atTop (𝓝 (∫ y, f y
@@ -792,18 +792,18 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
     {C : ℝ≥0∞} (hC : C < ⊤)
     (hbound : ∀ k, (∫⁻ y, ENNReal.ofReal (density k y)
       ∂riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-        ((X.term (phi (co.φ k))).S.base.metric t)) ≤ C)
+        ((X.term (phi (co.φ k))).S.metric t)) ≤ C)
     (htail : ∀ ε : ℝ≥0∞, 0 < ε → ∃ r : ℝ, 0 ≤ r ∧ ∀ᶠ k in atTop,
       (∫⁻ y in (riemannianClosedBallOf
-          ((X.term (phi (co.φ k))).S.base.metric t) (Phi.map (co.φ k) z) r)ᶜ,
+          ((X.term (phi (co.φ k))).S.metric t) (Phi.map (co.φ k) z) r)ᶜ,
         ENNReal.ofReal (density k y)
           ∂riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-            ((X.term (phi (co.φ k))).S.base.metric t)) < ε) :
+            ((X.term (phi (co.φ k))).S.metric t)) < ε) :
     (∫⁻ y, ENNReal.ofReal (densityLim y)
       ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t)) ≤ C ∧
       Tendsto (fun k => ∫⁻ y, ENNReal.ofReal (density k y)
         ∂riemannianVolumeMeasure (I := I) (M := (X.term (phi (co.φ k))).M)
-          ((X.term (phi (co.φ k))).S.base.metric t)) atTop
+          ((X.term (phi (co.φ k))).S.metric t)) atTop
         (𝓝 (∫⁻ y, ENNReal.ofReal (densityLim y)
           ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t))) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -812,7 +812,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   let mu (k : ℕ) := (riemannianVolumeMeasure (I := I)
     (M := (X.term (phi (co.φ k))).M)
-    ((X.term (phi (co.φ k))).S.base.metric t)).withDensity
+    ((X.term (phi (co.φ k))).S.metric t)).withDensity
       (fun y => ENNReal.ofReal (density k y))
   let nu := (riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf t)).withDensity
     (fun y => ENNReal.ofReal (densityLim y))
@@ -887,9 +887,9 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
     refine ⟨r, hr, ?_⟩
     filter_upwards [hrtail] with k hk
     have hB : MeasurableSet (riemannianClosedBallOf
-        ((X.term (phi (co.φ k))).S.base.metric t) (Phi.map (co.φ k) z) r) := by
+        ((X.term (phi (co.φ k))).S.metric t) (Phi.map (co.φ k) z) r) := by
       exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist
-        ((X.term (phi (co.φ k))).S.base.metric t) (Phi.map (co.φ k) z))
+        ((X.term (phi (co.φ k))).S.metric t) (Phi.map (co.φ k) z))
         continuous_const).measurableSet
     rw [withDensity_apply _ hB.compl]
     exact hk.le

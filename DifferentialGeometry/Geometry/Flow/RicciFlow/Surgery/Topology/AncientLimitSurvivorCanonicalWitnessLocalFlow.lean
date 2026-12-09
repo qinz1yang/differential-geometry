@@ -43,9 +43,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       (∀ n, metricScalarAt (X.obj n).metric (X.obj n).basepoint = 1) →
     ∀ (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
       (h : ∀ k n, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (W k n)),
-      (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))) →
+      (∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k n)) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) →
       (∀ k : ℕ, ∀ᶠ n in atTop,
         (W k n : Set (X.obj n).M) =
           riemannianBallOf (X.obj n).metric (X.obj n).basepoint ((k + 3 : ℕ) : ℝ) ∧
@@ -62,8 +61,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       (∀ k j (hj : N k ≤ j) (z : V k),
         ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z) →
     ∀ (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.M)
-      (hG : IsSolutionOn ({ base.metric := G } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval)), G 0 = P.metric →
+      (hG : IsSolutionOn ({ metric := G } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)) ancientTimeInterval), G 0 = P.metric →
     ∀ ψ : ℕ → ℕ, StrictMono ψ →
       (∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
         ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
@@ -75,9 +74,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       TangentOrientationSection P.M →
       ∃ k : ℕ, 2 * C + 1 < ((k + 3 : ℕ) : ℝ) ∧ ∀ᶠ i in atTop,
         ∃ hy : (X.obj (f (ψ i))).basepoint ∈ W k (f (ψ i)),
-        ∃ K : CanonicalWitness ({ base.metric := h k (f (ψ i)) } :
-            SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))
-              (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+        ∃ K : CanonicalWitness ({ metric := h k (f (ψ i)) } :
+            SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
             ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
   obtain ⟨C, δ, hC, hδ, hδ1, htr⟩ :=
     exists_uniform_canonicalWitness_with_cap_neck_charts_of_windowedModelWitness.{u} hε hsmall
@@ -117,9 +115,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     hcomplete.closedEBall_isCompact _ _
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
-      IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))) ∧
+      IsSolutionOn ({ metric := h k (f (ψ i)) } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (ψ i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))) ∧
       ((W k (f (ψ i)) : Set (X.obj (f (ψ i))).M) =
           riemannianBallOf (X.obj (f (ψ i))).metric (X.obj (f (ψ i))).basepoint
             ((k + 3 : ℕ) : ℝ) ∧
@@ -158,14 +155,10 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     change (opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm ((F.partialDiffeomorph (m i)) z) = _
     rw [opensInclusion_symm_apply _ _ hmem]
     exact Subtype.ext (hφF k (m i) (hNk i) z).symm
-  let Sw : ∀ i, SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V k)
-      (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) := fun i =>
-    (({ base.metric := h k (f (m i)) } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
-      (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
-        (neg_nonpos.mpr (Nat.cast_nonneg _)))).timeRestrict
-      (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ))).localPullback
+  let Sw : ∀ i, SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V k) := fun i =>
+    (({ metric := h k (f (m i)) } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i))))).localPullback
       (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))
-  have hSw : ∀ i, IsSolutionOn (Sw i) := fun i =>
+  have hSw : ∀ i, IsSolutionOn (Sw i) (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) := fun i =>
     (isSolutionOn_timeRestrict
       (D' := RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) (hi₀ _ (hm i)).2.1
       (fun s (hs : s ∈ Icc (-(T + 1)) 0) =>
@@ -174,14 +167,13 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       (fun s (hs : s ∈ Ioo (-(T + 1)) 0) =>
         (⟨(neg_lt_neg hTk2).trans hs.1, hs.2⟩ :
         s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0))).localPullback _ _
-  let Glim : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M)
-      (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
-    ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) ancientTimeInterval).timeRestrict _
-  have hGlim : IsSolutionOn Glim :=
+  let Glim : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M) :=
+    ({ metric := G } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := P.M))
+  have hGlim : IsSolutionOn Glim (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
     isSolutionOn_timeRestrict hG (fun s hs => (show s ≤ 0 from hs.2))
       (fun s hs => (show s < 0 from hs.2))
   have hpair : ∀ i s, ∀ x : V k, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
-      ((Sw i).base.metric s).inner x v w =
+      ((Sw i).metric s).inner x v w =
         (h k (f (m i)) s).inner (E i x) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) v)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (E i) (x : P.M) w) := by
     intro i s x v w
@@ -193,8 +185,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     rfl
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
-        metricDerivNormSupOn K r ((Sw i).base.metric s)
-          ((Glim.base.metric s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < e := by
+        metricDerivNormSupOn K r ((Sw i).metric s)
+          ((Glim.metric s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < e := by
     intro K hK r e he
     obtain ⟨j₀, hj⟩ := hconv k K hK r e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
@@ -207,20 +199,18 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     (fun i => (E i : P.M → W k (f (m i)))) hpair
     (uniqueDiffOn_Icc (neg_neg_of_pos hT)) subset_rfl hKc (hKsub.trans hKV)
     (modelOrder δ) hδ
-  have hwit : ∀ i, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn Glim.base.metric (h k (f (m i)))
+  have hwit : ∀ i, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn Glim.metric (h k (f (m i)))
       (E i : P.M → W k (f (m i)))
       (riemannianClosedBallOf P.metric P.basepoint rad) (Icc (-T) 0) (modelOrder δ) δ) →
       ∃ hy : (X.obj (f (m i))).basepoint ∈ W k (f (m i)),
-      ∃ K : CanonicalWitness ({ base.metric := h k (f (m i)) } :
-          SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
-            (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _))))
+      ∃ K : CanonicalWitness ({ metric := h k (f (m i)) } :
+          SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))) (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 (neg_nonpos.mpr (Nat.cast_nonneg _)))
           ε C C ⟨_, hy⟩ 0, K.capTubeHasNeckChart ε := by
     rintro i ⟨cmp⟩
     have hL : -(((k + 2 : ℕ) : ℝ)) ≤ 0 := neg_nonpos.mpr (Nat.cast_nonneg _)
     have hh0 : h k (f (m i)) 0 = (X.obj (f (m i))).metric.restrictOpen (W k (f (m i))) :=
       (hi₀ _ (hm i)).2.2.1.2
-    have hQ1 : ({ base.metric := h k (f (m i)) } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL)).scalar 0 ⟨_, hyW i⟩ = 1 := by
+    have hQ1 : ({ metric := h k (f (m i)) } : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))).scalar 0 ⟨_, hyW i⟩ = 1 := by
       change metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1
       rw [hh0, metricScalarAt_restrictOpen]
       exact hbaseX (f (m i))
@@ -253,9 +243,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       (hKV.trans (hsrcE i))
       ((hEφ i ⟨_, hbV⟩).trans
         (Subtype.ext ((hφF k (m i) (hNk i) ⟨_, hbV⟩).trans (F.basepoint_map (m i))))) cmp hcapW
-    have hregh : Ioo (0 - (δ * ({ base.metric := h k (f (m i)) } :
-        SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL)).scalar 0 ⟨_, hyW i⟩)⁻¹) 0 ⊆
+    have hregh : Ioo (0 - (δ * ({ metric := h k (f (m i)) } :
+        SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := W k (f (m i)))).scalar 0 ⟨_, hyW i⟩)⁻¹) 0 ⊆
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL).regular := by
       rw [hQ1, mul_one]
       intro s hs

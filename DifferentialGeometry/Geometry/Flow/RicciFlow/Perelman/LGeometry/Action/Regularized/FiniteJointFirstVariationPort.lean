@@ -28,18 +28,18 @@ variable {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : Fin (n + 1) → RealTimeInterval}
 
 theorem hasDerivAt_finiteJointAction_line
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
     (a b : Fin (n + 1) → ℝ)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T
       (fun r => f i (0, r)) (uIcc (a i) (b i)))
     (Phi : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (Phi i).source →
       ∀ V W : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner x V W =
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (Phi i x)
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner x V W =
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (Phi i x)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x V)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x W))
     (hjoin : ∀ᶠ z in 𝓝 (0 : P), ∀ i : Fin n,
@@ -54,7 +54,7 @@ theorem hasDerivAt_finiteJointAction_line
     (hfirst : (fun z => f 0 (z, a 0)) =ᶠ[𝓝 (0 : P)] fun _ => p)
     (ξ : P) :
     HasDerivAt (fun u : ℝ => finiteJointAction S T f a b (u • ξ, b (Fin.last n)))
-      (((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner
+      (((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (f (Fin.last n) (0, b (Fin.last n)))
         (lVelocity (I := I) (fun u => f (Fin.last n) (u • ξ, b (Fin.last n))) 0)
         (lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))) 0 := by
@@ -62,7 +62,7 @@ theorem hasDerivAt_finiteJointAction_line
   have hbeta (i : Fin (n + 1)) : IsSmoothVariation (I := I) (beta i) :=
     (hf i).comp ((contMDiff_fst.smul contMDiff_const).prodMk contMDiff_snd)
   have hgeoBeta (i : Fin (n + 1)) :
-      IsLRegularizedGeodesicOn (S i) T (beta i 0) (uIcc (a i) (b i)) := by
+      IsLRegularizedGeodesicOn (S i) (D i) T (beta i 0) (uIcc (a i) (b i)) := by
     simpa only [beta, zero_smul] using hgeo i
   have hline : Tendsto (fun u : ℝ => u • ξ) (𝓝 0) (𝓝 (0 : P)) := by
     have hcont : Continuous (fun u : ℝ => u • ξ) := continuous_id.smul continuous_const
@@ -72,7 +72,7 @@ theorem hasDerivAt_finiteJointAction_line
       Phi i (beta i.castSucc u (b i.castSucc)) = beta i.succ u (a i.succ) :=
     hline.eventually hjoin
   let pair (i : Fin (n + 1)) (r : ℝ) :=
-    ((S i).base.metric (T - r ^ 2)).inner (beta i 0 r)
+    ((S i).metric (T - r ^ 2)).inner (beta i 0 r)
       (lVelocity (I := I) (fun u => beta i u r) 0)
       (lVelocity (I := I) (beta i 0) r)
   have hmatch (i : Fin n) : pair i.castSucc (b i.castSucc) = pair i.succ (a i.succ) := by
@@ -99,9 +99,9 @@ theorem hasDerivAt_finiteJointAction_line
       simp only [left, beta]
       rw [zero_smul]
       exact hvelocity i
-    change ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner (left 0)
+    change ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner (left 0)
         (lVelocity (I := I) left 0) (lVelocity (I := I) (beta i.castSucc 0) (b i.castSucc)) =
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (right 0)
+      ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (right 0)
         (lVelocity (I := I) right 0) (lVelocity (I := I) (beta i.succ 0) (a i.succ))
     rw [hmetric i (left 0) hj.self_of_nhds.1, hvel, hpoint, hvar]
     rfl
@@ -149,18 +149,18 @@ theorem hasDerivAt_finiteJointAction_line
   exact h
 
 theorem hasFDerivAt_finiteJointAction
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    (S : (i : Fin (n + 1)) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (f : (i : Fin (n + 1)) → P × ℝ → M i)
     (hf : ∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I (8 : ℕ) (f i))
     (a b : Fin (n + 1) → ℝ)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T
       (fun r => f i (0, r)) (uIcc (a i) (b i)))
     (Phi : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (Phi i).source →
       ∀ V W : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner x V W =
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (Phi i x)
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner x V W =
+        ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (Phi i x)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x V)
           (mfderiv I I (Phi i : M i.castSucc → M i.succ) x W))
     (hjoin : ∀ᶠ z in 𝓝 (0 : P), ∀ i : Fin n,
@@ -178,7 +178,7 @@ theorem hasFDerivAt_finiteJointAction
     (ha : ∀ i, a i ∈ K i) (hb : ∀ i, b i ∈ K i)
     (hreg : ∀ i r, r ∈ K i → T - r ^ 2 ∈ (D i).regular) :
     HasFDerivAt (finiteJointAction S T f a b)
-      (((((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner
+      (((((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (f (Fin.last n) (0, b (Fin.last n)))
         (lVelocity (I := I) (fun r => f (Fin.last n) (0, r)) (b (Fin.last n)))).comp
         (mfderiv 𝓘(ℝ, P) I (fun z => f (Fin.last n) (z, b (Fin.last n))) 0)).comp
@@ -190,7 +190,7 @@ theorem hasFDerivAt_finiteJointAction
   let Act := finiteJointAction S T f a b
   let v := b last
   let endMap : P → M last := fun z => f last (z, v)
-  let g := (S last).base.metric (T - v ^ 2)
+  let g := (S last).metric (T - v ^ 2)
   let velocity := lVelocity (I := I) (fun r => f last (0, r)) v
   let Lsp : P →L[ℝ] ℝ := (g.inner (f last (0, v)) velocity).comp
     (mfderiv 𝓘(ℝ, P) I endMap 0)

@@ -24,10 +24,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval} {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M := M) D)
+theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) {β : P × ℝ → M} {V : Set P} {K : Set ℝ} (hV : IsOpen V) (hK : IsOpen K)
     (hβ : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I ∞ β (V ×ˢ K))
-    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn S T (fun r => β (Z, r)) K) {Z₀ : P}
+    (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn S D T (fun r => β (Z, r)) K) {Z₀ : P}
     (hZ₀ : Z₀ ∈ V) (B : P) :
     IsLRegularizedJacobi S T (fun r => β (Z₀, r))
       (fun r => mfderiv 𝓘(ℝ, P) I (fun Z => β (Z, r)) Z₀ B) K := by
@@ -48,7 +48,7 @@ theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M 
     have hc : Continuous fun u : ℝ => Z₀ + u • B := by fun_prop
     exact hc.continuousAt.preimage_mem_nhds (by simpa using hV.mem_nhds hZ₀)
   have hgeoNear : ∀ᶠ u in 𝓝 (0 : ℝ),
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (f u)
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f u)
           (fun r => lVelocity (I := I) (f u) r) s =
         lRegularizedAccel S T s (f u s) (lVelocity (I := I) (f u) s) := by
     filter_upwards [hnear] with u hu
@@ -239,7 +239,7 @@ variable {first last lo hi : Fin (H.eventCount + 1)} {hle : first ≤ last} {T v
   (hVdom : ∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p)
   (hK : IsOpen K) (hKW : K ⊆ Ioo W.a W.b)
   (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
-  (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K)
+  (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K)
   (hrep : ∀ Z (hZ : Z ∈ V) (j : H.StageInterval lo hi),
     ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val),
       H.historyLCurve hle T v p ⟨Z, hVdom Z hZ⟩
@@ -276,12 +276,12 @@ theorem historyLJacobiField_eq_mfderiv (j : H.StageInterval lo hi)
     (mdifferentiableAt_family hV hK hβ hZ₀V hr.1) _
 
 include hV hZ₀V hK hβ hgeo hrep in
-theorem isLRegularizedJacobi_historyLJacobiField (j : H.StageInterval lo hi) {D' : RealTimeInterval}
-    (S' : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D') {K' : Set ℝ}
+theorem isLRegularizedJacobi_historyLJacobiField (j : H.StageInterval lo hi)
+    (S' : SolutionFamily (I := ThreeModel) (M := (H.stage j.val).Carrier)) {K' : Set ℝ}
     (hK' : IsOpen K')
     (hK'sub : K' ⊆
       K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val))
-    (hS' : ∀ s ∈ K', S'.base.metric (T - s ^ 2) = H.stageMetric j.val (T - s ^ 2))
+    (hS' : ∀ s ∈ K', S'.metric (T - s ^ 2) = H.stageMetric j.val (T - s ^ 2))
     (i : Fin (Module.finrank ℝ ThreeSpace)) :
     IsLRegularizedJacobi S' T (fun r => H.historyLCurveMap hle T v p Z₀
         ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩ r Z₀.1)
@@ -435,7 +435,7 @@ variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {T v : ℝ
   (hVdom : ∀ Z ∈ V, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p)
   (hK : IsOpen K) (hKW : K ⊆ Ioo W.a W.b)
   (hβ : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ β (V ×ˢ K))
-  (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S T (fun r => β (Z, r)) K)
+  (hgeo : ∀ Z ∈ V, IsLRegularizedGeodesicOn W.S W.D T (fun r => β (Z, r)) K)
   (hrep : ∀ Z (hZ : Z ∈ V) (j : H.StageInterval i.castSucc i.succ),
     ∀ r ∈ K ∩ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val),
       H.historyLCurve hle T v p ⟨Z, hVdom Z hZ⟩

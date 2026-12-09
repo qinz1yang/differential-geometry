@@ -32,13 +32,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_isLRegularizedCurveOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
-    IsLRegularizedCurveOn S T (lRegularizedCurve S T x Z)
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
+    IsLRegularizedCurveOn S D T (lRegularizedCurve S D T x Z)
       (Set.uIcc (0 : Real) b) x Z := by
-  have h0dom : (0 : Real) ∈ lRegularizedDomain S T x Z :=
+  have h0dom : (0 : Real) ∈ lRegularizedDomain S D T x Z :=
     lRegularizedDomain_segment S T x Z hb le_rfl hb0.le
   have hT : T ∈ D.regular := by
     simpa using lRegularizedDomain_regularity S T x Z h0dom
@@ -50,14 +50,14 @@ theorem lRegularizedCurve_isLRegularizedCurveOn
   intro s hs
   have hsIcc : s ∈ Set.Icc (0 : Real) b := by
     simpa only [Set.uIcc_of_le hb0.le] using hs
-  have hsdom : s ∈ lRegularizedDomain S T x Z :=
+  have hsdom : s ∈ lRegularizedDomain S D T x Z :=
     lRegularizedDomain_segment S T x Z hb hsIcc.1 hsIcc.2
   obtain ⟨K, hKopen, hKconn, h0K, hsK, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z hsdom
-  have heqOn : Set.EqOn (lRegularizedCurve S T x Z)
+  have heqOn : Set.EqOn (lRegularizedCurve S D T x Z)
       (lRegularizedChosen S T x Z hsdom) K :=
     lRegularizedCurve_eqOn S hS T hKopen hKconn h0K hchosen
-  have heq : lRegularizedCurve S T x Z =ᶠ[nhds s]
+  have heq : lRegularizedCurve S D T x Z =ᶠ[nhds s]
       lRegularizedChosen S T x Z hsdom :=
     Filter.eventuallyEq_of_mem (hKopen.mem_nhds hsK) heqOn
   exact lRegularizedData_congr S T s heq (hchosen.2.2 s hsK)
@@ -65,14 +65,14 @@ theorem lRegularizedCurve_isLRegularizedCurveOn
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothClamp
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc (0 : Real) b) ∧
       (∀ s ∈ Set.Icc (0 : Real) b, HasDerivAt rho 1 s) ∧
-      ∀ s : Real, rho s ∈ lRegularizedDomain S T x Z := by
-  have hseg : Set.Icc (0 : Real) b ⊆ lRegularizedDomain S T x Z := by
+      ∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z := by
+  have hseg : Set.Icc (0 : Real) b ⊆ lRegularizedDomain S D T x Z := by
     intro s hs
     exact lRegularizedDomain_segment S T x Z hb hs.1 hs.2
   obtain ⟨rho, lo, hi, hlo0, hbhi, hrho, hrho_id, hrho_deriv, hrange⟩ :=
@@ -87,18 +87,18 @@ theorem exists_lRegularizedDomain_smoothClamp
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothGerm_in
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z)
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (U : Set Real) (hU : IsOpen U)
     (hsegU : Set.Icc (0 : Real) b ⊆ U) :
     ∃ rho : Real → Real, ∃ a d : Real,
       a < 0 ∧ b < d ∧ ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc a d) ∧
       (∀ s ∈ Set.Icc a d, HasDerivAt rho 1 s) ∧
-      (∀ s : Real, rho s ∈ lRegularizedDomain S T x Z) ∧
+      (∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z) ∧
       ∀ s : Real, rho s ∈ U := by
-  let V : Set Real := lRegularizedDomain S T x Z ∩ U
+  let V : Set Real := lRegularizedDomain S D T x Z ∩ U
   have hVopen : IsOpen V := (lRegularizedDomain_isOpen S T x Z).inter hU
   have hsegV : Set.Icc (0 : Real) b ⊆ V := by
     intro s hs
@@ -112,14 +112,14 @@ theorem exists_lRegularizedDomain_smoothGerm_in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem exists_lRegularizedDomain_smoothGerm
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ∃ a d : Real,
       a < 0 ∧ b < d ∧ ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc a d) ∧
       (∀ s ∈ Set.Icc a d, HasDerivAt rho 1 s) ∧
-      ∀ s : Real, rho s ∈ lRegularizedDomain S T x Z := by
+      ∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z := by
   obtain ⟨rho, a, d, ha0, hbd, hrho, hrho_id, hrho_deriv,
       hrho_dom, _hrho_univ⟩ :=
     exists_lRegularizedDomain_smoothGerm_in S T x Z hb0 hb Set.univ isOpen_univ
@@ -131,28 +131,28 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothClamp
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc (0 : Real) b) ∧
       (∀ s ∈ Set.Icc (0 : Real) b, HasDerivAt rho 1 s) ∧
-      (∀ s : Real, rho s ∈ lRegularizedDomain S T x Z) ∧
+      (∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z) ∧
       ContMDiff (modelWithCornersSelf Real Real) I.tangent ∞
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M)) ∧
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M)) ∧
       Set.EqOn
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M))
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z s)
-            (lRegularizedJacobiField S T x Z V s) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z s)
+            (lRegularizedJacobiField S D T x Z V s) : TangentBundle I M))
         (Set.Icc (0 : Real) b) := by
   obtain ⟨rho, hrho, hrho_id, hrho_deriv, hrho_range⟩ :=
     exists_lRegularizedDomain_smoothClamp S T x Z hb0 hb
@@ -167,20 +167,20 @@ theorem exists_lRegularizedJacobiField_smoothClamp
   have hsmooth : ContMDiff (modelWithCornersSelf Real Real) I.tangent ∞
       (fun s : Real ↦
         (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-          (lRegularizedCurve S T x Z (rho s))
-          (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M)) := by
+          (lRegularizedCurve S D T x Z (rho s))
+          (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M)) := by
     rw [← contMDiffOn_univ]
     exact (lRegularizedJacobi_smooth S hS T x V).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_range s)
   refine ⟨rho, hrho, hrho_id, hrho_deriv, hrho_range, hsmooth, ?_⟩
   intro s hs
   change TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-      (lRegularizedCurve S T x Z (rho s))
-      (lRegularizedJacobiField S T x Z V (rho s)) =
+      (lRegularizedCurve S D T x Z (rho s))
+      (lRegularizedJacobiField S D T x Z V (rho s)) =
     TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-      (lRegularizedCurve S T x Z s) (lRegularizedJacobiField S T x Z V s)
+      (lRegularizedCurve S D T x Z s) (lRegularizedJacobiField S D T x Z V s)
   rw [hrho_id hs]
   rfl
 
@@ -189,32 +189,32 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothGerm_in
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z)
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z)
     (U : Set Real) (hU : IsOpen U)
     (hsegU : Set.Icc (0 : Real) b ⊆ U) :
     ∃ rho : Real → Real, ∃ a d : Real,
       a < 0 ∧ b < d ∧ ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc a d) ∧
       (∀ s ∈ Set.Icc a d, HasDerivAt rho 1 s) ∧
-      (∀ s : Real, rho s ∈ lRegularizedDomain S T x Z) ∧
+      (∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z) ∧
       (∀ s : Real, rho s ∈ U) ∧
       ContMDiff (modelWithCornersSelf Real Real) I.tangent ∞
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M)) ∧
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M)) ∧
       Set.EqOn
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M))
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z s)
-            (lRegularizedJacobiField S T x Z V s) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z s)
+            (lRegularizedJacobiField S D T x Z V s) : TangentBundle I M))
         (Set.Icc a d) := by
   obtain ⟨rho, a, d, ha0, hbd, hrho, hrho_id, hrho_deriv,
       hrho_dom, hrho_U⟩ :=
@@ -230,21 +230,21 @@ theorem exists_lRegularizedJacobiField_smoothGerm_in
   have hsmooth : ContMDiff (modelWithCornersSelf Real Real) I.tangent ∞
       (fun s : Real ↦
         (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-          (lRegularizedCurve S T x Z (rho s))
-          (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M)) := by
+          (lRegularizedCurve S D T x Z (rho s))
+          (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M)) := by
     rw [← contMDiffOn_univ]
     exact (lRegularizedJacobi_smooth S hS T x V).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_dom s)
   refine ⟨rho, a, d, ha0, hbd, hrho, hrho_id, hrho_deriv,
     hrho_dom, hrho_U, hsmooth, ?_⟩
   intro s hs
   change TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-      (lRegularizedCurve S T x Z (rho s))
-      (lRegularizedJacobiField S T x Z V (rho s)) =
+      (lRegularizedCurve S D T x Z (rho s))
+      (lRegularizedJacobiField S D T x Z V (rho s)) =
     TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-      (lRegularizedCurve S T x Z s) (lRegularizedJacobiField S T x Z V s)
+      (lRegularizedCurve S D T x Z s) (lRegularizedJacobiField S D T x Z V s)
   rw [hrho_id hs]
   rfl
 
@@ -253,29 +253,29 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedJacobiField_smoothGerm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z V : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ rho : Real → Real, ∃ a d : Real,
       a < 0 ∧ b < d ∧ ContDiff Real ∞ rho ∧
       Set.EqOn rho id (Set.Icc a d) ∧
       (∀ s ∈ Set.Icc a d, HasDerivAt rho 1 s) ∧
-      (∀ s : Real, rho s ∈ lRegularizedDomain S T x Z) ∧
+      (∀ s : Real, rho s ∈ lRegularizedDomain S D T x Z) ∧
       ContMDiff (modelWithCornersSelf Real Real) I.tangent ∞
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M)) ∧
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M)) ∧
       Set.EqOn
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z (rho s))
-            (lRegularizedJacobiField S T x Z V (rho s)) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z (rho s))
+            (lRegularizedJacobiField S D T x Z V (rho s)) : TangentBundle I M))
         (fun s : Real ↦
           (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-            (lRegularizedCurve S T x Z s)
-            (lRegularizedJacobiField S T x Z V s) : TangentBundle I M))
+            (lRegularizedCurve S D T x Z s)
+            (lRegularizedJacobiField S D T x Z V s) : TangentBundle I M))
         (Set.Icc a d) := by
   obtain ⟨rho, a, d, ha0, hbd, hrho, hrho_id, hrho_deriv,
       hrho_dom, _hrho_univ, hsmooth, heq⟩ :=

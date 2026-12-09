@@ -66,8 +66,8 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 theorem exists_local_flow_limit_of_local_metric_agreement
     (X : PointedRiemannianSeq.{u, uE, uE} 𝓘(ℝ, E)) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, SolutionOn (I := 𝓘(ℝ, E)) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    (S : ∀ n : ℕ, SolutionFamily (I := 𝓘(ℝ, E)) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     (hcomplete : SeqMetricComplete X) (hconn : ∀ n, ConnectedSpace (X.obj n).M)
     {R r η a b : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hab : a < b) (hslab : Icc a b ⊆ D.carrier) (hregular : Ico a b ⊆ D.regular)
@@ -78,15 +78,15 @@ theorem exists_local_flow_limit_of_local_metric_agreement
         HasInjRadiusAt (X.obj n) x η)
     (hmetric : ∀ᶠ n in atTop, ∀ y ∈ riemannianBallOf
       (X.obj n).metric (X.obj n).basepoint R,
-      ((S n).base.metric b).inner y = (X.obj n).metric.inner y)
+      ((S n).metric b).inner y = (X.obj n).metric.inner y)
     (hballs : ∀ n, riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r =
-      riemannianClosedBallOf ((S n).base.metric b) (X.obj n).basepoint r)
+      riemannianClosedBallOf ((S n).metric b) (X.obj n).basepoint r)
     (houter : ∀ n, riemannianBallOf (X.obj n).metric (X.obj n).basepoint R ⊆
-      riemannianClosedBallOf ((S n).base.metric b) (X.obj n).basepoint R)
+      riemannianClosedBallOf ((S n).metric b) (X.obj n).basepoint R)
     (hflowJets : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc a b, ∀ x ∈ riemannianClosedBallOf
-        ((S n).base.metric b) (X.obj n).basepoint R,
-          curvDerivNorm m ((S n).base.metric t) x ≤ C) :
+        ((S n).metric b) (X.obj n).basepoint R,
+          curvDerivNorm m ((S n).metric t) x ≤ C) :
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       ∃ Q : Type uE, ∃ top : TopologicalSpace Q, letI := top
       ∃ charts : ChartedSpace E Q, letI := charts
@@ -100,45 +100,44 @@ theorem exists_local_flow_limit_of_local_metric_agreement
         IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
         (∀ n, closure (V : Set Q) ⊆ (Phi n).source) ∧
         (∀ n, Phi n q = (X.obj (phi n)).basepoint) ∧
-        (∀ n, riemannianClosedBallOf ((S (phi n)).base.metric b)
+        (∀ n, riemannianClosedBallOf ((S (phi n)).metric b)
           (X.obj (phi n)).basepoint r ⊆ (Phi n) '' (V : Set Q)) ∧
         (∀ n, (Phi n) '' closure (V : Set Q) ⊆
-          riemannianClosedBallOf ((S (phi n)).base.metric b) (X.obj (phi n)).basepoint R) ∧
+          riemannianClosedBallOf ((S (phi n)).metric b) (X.obj (phi n)).basepoint R) ∧
         (∀ n (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-          (G n).inner x v w = ((S (phi n)).base.metric b).inner (Phi n x)
+          (G n).inner x v w = ((S (phi n)).metric b).inner (Phi n x)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) w)) ∧
         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-        ∃ L : ℕ → SolutionOn (I := 𝓘(ℝ, E)) (M := V) D,
-          (∀ n, IsSolutionOn (L n)) ∧
+        ∃ L : ℕ → SolutionFamily (I := 𝓘(ℝ, E)) (M := V),
+          (∀ n, IsSolutionOn (L n) D) ∧
           (∀ n t (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-            ((L n).base.metric t).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+            ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x v)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x w)) ∧
-          (∀ n, (L n).base.metric b = G n) ∧
+          (∀ n, (L n).metric b = G n) ∧
           ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) V,
             g b = gQ.restrictOpen V ∧
-            IsSolutionOn ({ base.metric := g } : SolutionOn (I := 𝓘(ℝ, E)) (M := V)
-              (RealTimeInterval.closed a b hab.le)) ∧
+            IsSolutionOn ({ metric := g } : SolutionFamily (I := 𝓘(ℝ, E)) (M := V)) (RealTimeInterval.closed a b hab.le) ∧
             ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
               ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-                metricDerivNormSupOn K m ((L (rho n)).base.metric t) (g t)
+                metricDerivNormSupOn K m ((L (rho n)).metric t) (g t)
                   (gQ.restrictOpen V) < epsilon := by
   obtain ⟨phi, hphi, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Phi, G,
     hV, hq, hsource, hbase, hcapture, himage, hG, hconv⟩ :=
     exists_finite_pointed_metric_convergence_of_local_metric_agreement
-      X (fun n => (S n).base.metric b) hcomplete hconn hr hrR hη hjets hinj hmetric
+      X (fun n => (S n).metric b) hcomplete hconn hr hrR hη hjets hinj hmetric
   let _ := top
   let _ := charts
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace E Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   have hsourceV (n : ℕ) : (V : Set Q) ⊆ (Phi n).source := subset_closure.trans (hsource n)
   have himageS (n : ℕ) : (Phi n) '' closure (V : Set Q) ⊆
-      riemannianClosedBallOf ((S (phi n)).base.metric b) (X.obj (phi n)).basepoint R :=
+      riemannianClosedBallOf ((S (phi n)).metric b) (X.obj (phi n)).basepoint R :=
     (himage n).trans (houter (phi n))
   have hlocalJets : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
-        curvDerivNorm m ((S (phi n)).base.metric t) (Phi n x) ≤ C := by
+        curvDerivNorm m ((S (phi n)).metric t) (Phi n x) ≤ C := by
     intro K _ m
     obtain ⟨C, hC, hb⟩ := hflowJets m
     refine ⟨C, hC, (hphi.tendsto_atTop.eventually hb).mono fun n hn t ht x _ => ?_⟩
@@ -156,13 +155,13 @@ theorem exists_local_flow_limit_of_local_metric_agreement
 
 theorem exists_local_flow_limit_of_compact_terminal_balls
     (X : PointedRiemannianSeq.{u, uE, uE} 𝓘(ℝ, E)) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, SolutionOn (I := 𝓘(ℝ, E)) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    (S : ∀ n : ℕ, SolutionFamily (I := 𝓘(ℝ, E)) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     (hconn : ∀ n, ConnectedSpace (X.obj n).M)
     {R₀ R r a κ C₀ s t : ℝ} (hr : 0 ≤ r) (hRR₀ : R < R₀)
     (ha : 0 < a) (hra : r + a ≤ R) (hκ : 0 < κ) (hac : a ^ 4 * C₀ ^ 2 ≤ 1)
     (hst : s < t) (hslab : Icc s t ⊆ D.carrier) (hregular : Ico s t ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric t = (X.obj n).metric)
+    (hterminal : ∀ n, (S n).metric t = (X.obj n).metric)
     (hcompact : ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint R₀))
     (hcurv : ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R 0 C₀)
@@ -174,7 +173,7 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
     (hflowJets : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ v ∈ Icc s t, ∀ x ∈ riemannianClosedBallOf
         (X.obj n).metric (X.obj n).basepoint R,
-          curvDerivNorm m ((S n).base.metric v) x ≤ C) :
+          curvDerivNorm m ((S n).metric v) x ≤ C) :
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       ∃ Q : Type uE, ∃ top : TopologicalSpace Q, letI := top
       ∃ charts : ChartedSpace E Q, letI := charts
@@ -188,29 +187,28 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
         IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
         (∀ n, closure (V : Set Q) ⊆ (Phi n).source) ∧
         (∀ n, Phi n q = (X.obj (phi n)).basepoint) ∧
-        (∀ n, riemannianClosedBallOf ((S (phi n)).base.metric t)
+        (∀ n, riemannianClosedBallOf ((S (phi n)).metric t)
           (X.obj (phi n)).basepoint r ⊆ (Phi n) '' (V : Set Q)) ∧
         (∀ n, (Phi n) '' closure (V : Set Q) ⊆
-          riemannianClosedBallOf ((S (phi n)).base.metric t) (X.obj (phi n)).basepoint R) ∧
+          riemannianClosedBallOf ((S (phi n)).metric t) (X.obj (phi n)).basepoint R) ∧
         (∀ n (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-          (G n).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+          (G n).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) w)) ∧
         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-        ∃ L : ℕ → SolutionOn (I := 𝓘(ℝ, E)) (M := V) D,
-          (∀ n, IsSolutionOn (L n)) ∧
+        ∃ L : ℕ → SolutionFamily (I := 𝓘(ℝ, E)) (M := V),
+          (∀ n, IsSolutionOn (L n) D) ∧
           (∀ n t (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-            ((L n).base.metric t).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+            ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x v)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x w)) ∧
-          (∀ n, (L n).base.metric t = G n) ∧
+          (∀ n, (L n).metric t = G n) ∧
           ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) V,
             g t = gQ.restrictOpen V ∧
-            IsSolutionOn ({ base.metric := g } : SolutionOn (I := 𝓘(ℝ, E)) (M := V)
-              (RealTimeInterval.closed s t hst.le)) ∧
+            IsSolutionOn ({ metric := g } : SolutionFamily (I := 𝓘(ℝ, E)) (M := V)) (RealTimeInterval.closed s t hst.le) ∧
             ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
               ∃ N : ℕ, ∀ n ≥ N, ∀ v ∈ Icc s t,
-                metricDerivNormSupOn K m ((L (rho n)).base.metric v) (g v)
+                metricDerivNormSupOn K m ((L (rho n)).metric v) (g v)
                   (gQ.restrictOpen V) < epsilon := by
   have hrR : r < R := by linarith
   have hjets : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
@@ -231,20 +229,20 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   have hsourceV (n : ℕ) : (V : Set Q) ⊆ (Phi n).source := subset_closure.trans (hsource n)
   have himageS (n : ℕ) : (Phi n) '' closure (V : Set Q) ⊆
-      riemannianClosedBallOf ((S (phi n)).base.metric t) (X.obj (phi n)).basepoint R := by
+      riemannianClosedBallOf ((S (phi n)).metric t) (X.obj (phi n)).basepoint R := by
     rw [hterminal]
     intro z hz
     exact le_of_lt (show riemannianEDistOf (X.obj (phi n)).metric
       (X.obj (phi n)).basepoint z < ENNReal.ofReal R from himage n hz)
   have hmetric (n : ℕ) (x : V) (v w : TangentSpace 𝓘(ℝ, E) x) :
-      (G n).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+      (G n).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) w) := by
     rw [hterminal]
     exact hG n x v w
   have hlocalJets : ∀ K : Set V, IsCompact K → ∀ m : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop, ∀ v ∈ Icc s t, ∀ x ∈ K,
-        curvDerivNorm m ((S (phi n)).base.metric v) (Phi n x) ≤ C := by
+        curvDerivNorm m ((S (phi n)).metric v) (Phi n x) ≤ C := by
     intro K _ m
     obtain ⟨C, hC, hb⟩ := hflowJets m
     refine ⟨C, hC, (hphi.tendsto_atTop.eventually hb).mono fun n hn v hv x _ => ?_⟩
@@ -265,19 +263,19 @@ theorem exists_local_flow_limit_of_compact_terminal_balls
 
 theorem exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uE} 𝓘(ℝ, E)) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, SolutionOn (I := 𝓘(ℝ, E)) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    (S : ∀ n : ℕ, SolutionFamily (I := 𝓘(ℝ, E)) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     (hconn : ∀ n, ConnectedSpace (X.obj n).M)
     {R r a κ K s t : ℝ} (hr : 0 ≤ r)
     (ha : 0 < a) (hra : r + a ≤ R / 4) (hκ : 0 < κ) (hK : 0 < K)
     (hac : a ^ 4 * K ^ 2 ≤ 1)
     (hst : s < t) (hslab : Icc s t ⊆ D.carrier) (hregular : Ioo s t ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric t = (X.obj n).metric)
+    (hterminal : ∀ n, (S n).metric t = (X.obj n).metric)
     (hcompact : ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint R))
     (hcurv : ∀ᶠ n in atTop, ∀ v ∈ Icc s t, ∀ x ∈ riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint R,
-        curvDerivNormSq 0 ((S n).base.metric v) x ≤ K ^ 2)
+        curvDerivNormSq 0 ((S n).metric v) x ≤ K ^ 2)
     (hvol : ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf
         (X.obj n).metric (X.obj n).basepoint r,
       ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
@@ -296,35 +294,34 @@ theorem exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound
         IsCompact (closure (V : Set Q)) ∧ q ∈ V ∧
         (∀ n, closure (V : Set Q) ⊆ (Phi n).source) ∧
         (∀ n, Phi n q = (X.obj (phi n)).basepoint) ∧
-        (∀ n, riemannianClosedBallOf ((S (phi n)).base.metric t)
+        (∀ n, riemannianClosedBallOf ((S (phi n)).metric t)
           (X.obj (phi n)).basepoint r ⊆ (Phi n) '' (V : Set Q)) ∧
         (∀ n, (Phi n) '' closure (V : Set Q) ⊆
-          riemannianClosedBallOf ((S (phi n)).base.metric t) (X.obj (phi n)).basepoint (R / 4)) ∧
+          riemannianClosedBallOf ((S (phi n)).metric t) (X.obj (phi n)).basepoint (R / 4)) ∧
         (∀ n (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-          (G n).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+          (G n).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) (x : Q) w)) ∧
         MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) ∧
-        ∃ L : ℕ → SolutionOn (I := 𝓘(ℝ, E)) (M := V) D,
-          (∀ n, IsSolutionOn (L n)) ∧
+        ∃ L : ℕ → SolutionFamily (I := 𝓘(ℝ, E)) (M := V),
+          (∀ n, IsSolutionOn (L n) D) ∧
           (∀ n t (x : V) (v w : TangentSpace 𝓘(ℝ, E) x),
-            ((L n).base.metric t).inner x v w = ((S (phi n)).base.metric t).inner (Phi n x)
+            ((L n).metric t).inner x v w = ((S (phi n)).metric t).inner (Phi n x)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x v)
               (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Phi n) x w)) ∧
-          (∀ n, (L n).base.metric t = G n) ∧
+          (∀ n, (L n).metric t = G n) ∧
           ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) V,
             g t = gQ.restrictOpen V ∧
-            IsSolutionOn ({ base.metric := g } : SolutionOn (I := 𝓘(ℝ, E)) (M := V)
-              (RealTimeInterval.closed ((s + t) / 2) t (by linarith))) ∧
+            IsSolutionOn ({ metric := g } : SolutionFamily (I := 𝓘(ℝ, E)) (M := V)) (RealTimeInterval.closed ((s + t) / 2) t (by linarith)) ∧
             ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
               ∃ N : ℕ, ∀ n ≥ N, ∀ v ∈ Icc ((s + t) / 2) t,
-                metricDerivNormSupOn K m ((L (rho n)).base.metric v) (g v)
+                metricDerivNormSupOn K m ((L (rho n)).metric v) (g v)
                   (gQ.restrictOpen V) < epsilon := by
   have hR : 0 < R := by linarith
   have hflowJets : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in atTop,
       ∀ v ∈ Icc ((s + t) / 2) t, ∀ x ∈ riemannianClosedBallOf
         (X.obj n).metric (X.obj n).basepoint (R / 4),
-          curvDerivNorm m ((S n).base.metric v) x ≤ C := by
+          curvDerivNorm m ((S n).metric v) x ≤ C := by
     intro m
     let tau := (t - s) / 4
     let L := Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * K * (t - s))
@@ -334,11 +331,11 @@ theorem exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound
     refine ⟨C, ?_, ?_⟩
     · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le) (by positivity)
     · filter_upwards [hcompact, hcurv] with n hn hncurv
-      have hcompactS : IsCompact (riemannianClosedBallOf ((S n).base.metric t)
+      have hcompactS : IsCompact (riemannianClosedBallOf ((S n).metric t)
           (X.obj n).basepoint R) := by rwa [hterminal]
       have hcurvS : ∀ v ∈ Icc s t, ∀ x ∈ riemannianClosedBallOf
-          ((S n).base.metric t) (X.obj n).basepoint R,
-          curvDerivNormSq 0 ((S n).base.metric v) x ≤ K ^ 2 := by
+          ((S n).metric t) (X.obj n).basepoint R,
+          curvDerivNormSq 0 ((S n).metric v) x ≤ K ^ 2 := by
         simpa only [hterminal] using hncurv
       have hh := shi_curvDerivNorm_on_terminal_ball (S n) (hS n) hst hK hR
         hslab hregular (X.obj n).basepoint hcompactS hcurvS m
@@ -360,16 +357,16 @@ theorem exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound
 
 theorem exists_pointed_terminal_metric_convergence_of_local_curvature_and_volume_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uE} 𝓘(ℝ, E)) {D : RealTimeInterval}
-    (S : ∀ n : ℕ, SolutionOn (I := 𝓘(ℝ, E)) (M := (X.obj n).M) D)
-    (hS : ∀ n, IsSolutionOn (S n))
+    (S : ∀ n : ℕ, SolutionFamily (I := 𝓘(ℝ, E)) (M := (X.obj n).M))
+    (hS : ∀ n, IsSolutionOn (S n) D)
     {R K s t : ℝ} (hR : 0 < R) (hK : 0 < K)
     (hst : s < t) (hslab : Icc s t ⊆ D.carrier) (hregular : Ioo s t ⊆ D.regular)
-    (hterminal : ∀ n, (S n).base.metric t = (X.obj n).metric)
+    (hterminal : ∀ n, (S n).metric t = (X.obj n).metric)
     (hcompact : ∀ᶠ n in atTop, IsCompact (riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint R))
     (hcurv : ∀ᶠ n in atTop, ∀ v ∈ Icc s t, ∀ x ∈ riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint R,
-        curvDerivNormSq 0 ((S n).base.metric v) x ≤ K ^ 2)
+        curvDerivNormSq 0 ((S n).metric v) x ≤ K ^ 2)
     {a₀ κ : ℝ} (ha₀ : 0 < a₀) (hκ : 0 < κ)
     (hvol : ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (R / 4),
@@ -410,14 +407,14 @@ theorem exists_pointed_terminal_metric_convergence_of_local_curvature_and_volume
     refine ⟨C, ?_, ?_⟩
     · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le) (by positivity)
     · filter_upwards [hcompact, hcurv] with n hn hncurv
-      have hcompactS : IsCompact (riemannianClosedBallOf ((S n).base.metric t)
+      have hcompactS : IsCompact (riemannianClosedBallOf ((S n).metric t)
           (X.obj n).basepoint R) := by rwa [hterminal]
       have hcurvS : ∀ v ∈ Icc s t, ∀ x ∈ riemannianClosedBallOf
-          ((S n).base.metric t) (X.obj n).basepoint R,
-          curvDerivNormSq 0 ((S n).base.metric v) x ≤ K ^ 2 := by
+          ((S n).metric t) (X.obj n).basepoint R,
+          curvDerivNormSq 0 ((S n).metric v) x ≤ K ^ 2 := by
         simpa only [hterminal] using hncurv
       intro x hx
-      have hx' : x ∈ riemannianClosedBallOf ((S n).base.metric t)
+      have hx' : x ∈ riemannianClosedBallOf ((S n).metric t)
           (X.obj n).basepoint (R / 4) := by
         rw [hterminal]
         exact riemannianClosedBallOf_mono _ _ hq.le hx

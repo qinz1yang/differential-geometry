@@ -38,7 +38,7 @@ theorem TerminalLimitMetric.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefo
     exact (neg_nonpos.mpr (inv_nonneg.mpr (Real.sqrt_nonneg _))).trans (by positivity)
   have hxpos : 0 < metricScalarAt L.metric x := hm0.trans hx
   have hlim : Tendsto (fun t => (Real.sqrt m)⁻¹ -
-      (Real.sqrt (metricScalarAt (G.flow.base.metric t) x.1))⁻¹) (𝓝[<] s)
+      (Real.sqrt (metricScalarAt (G.flow.metric t) x.1))⁻¹) (𝓝[<] s)
       (𝓝 ((Real.sqrt m)⁻¹ - (Real.sqrt (metricScalarAt L.metric x))⁻¹)) :=
     ((L.tendsto_metricScalarAt x).sqrt.inv₀ (Real.sqrt_pos.mpr hxpos).ne').const_sub _
   refine le_of_tendsto hlim ?_
@@ -46,10 +46,10 @@ theorem TerminalLimitMetric.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefo
     (L.tendsto_metricScalarAt y).eventually (gt_mem_nhds hy),
     L.eventually_riemannianEDistOf_lt x y hxy] with t ht hxt hyt hd
   exact DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
-    (g := G.flow.base.metric t) (f := G.flow.scalar t)
+    (g := G.flow.metric t) (f := G.flow.scalar t)
     ((scalarSmoothOfSolution G.flow t).of_le (by simp))
     Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
-    (show riemannianEDistOf (G.flow.base.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
+    (show riemannianEDistOf (G.flow.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 

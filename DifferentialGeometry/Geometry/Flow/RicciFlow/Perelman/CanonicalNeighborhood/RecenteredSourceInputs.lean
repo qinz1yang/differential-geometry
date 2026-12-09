@@ -38,15 +38,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I 1 M] {D : RealTimeInterval}
 
 theorem isGoodPoint_recentered_of_two_le
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa : ℝ} (hB : 1 ≤ B) (hs : s ≤ 0)
     (hts : s ∈ D.carrier)
     (hgood : ∀ (x : M) (t : ℝ), t ∈ Set.Icc (-Hd) 0 →
-      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t)
+      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
     {x : M} {u : ℝ} (hu : u ∈ Set.Icc (-(B * (Hd + s))) 0)
-    (hR : 2 ≤ (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB) hts).scalar u x) :
+    (hR : 2 ≤ (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB)).scalar u x) :
     IsGoodPoint.{u, uE, uH} (I := I) eps kappa
-      (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB) hts) x u := by
+      (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB)) (parabolicInterval D s B hts) x u := by
   have hBpos : 0 < B := lt_of_lt_of_le zero_lt_one hB
   apply (isGoodPoint_paraSolution_iff S s B hBpos hts u x eps kappa).2
   apply hgood x (parabolicTime s B u) (parabolicTime_mem_recenteredWindow hBpos hs hu)
@@ -56,26 +56,26 @@ theorem isGoodPoint_recentered_of_two_le
   linarith
 
 theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa rho : ℝ} (hB : 2 < B)
     (hs : s ∈ Set.Icc (-Hd) 0)
     (hwindow : Set.Icc (-Hd) 0 ⊆ D.carrier)
     {Phi : ℝ → ℝ}
     (hpinch : PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc (-Hd) 0) Phi)
-    (hnc : SpatiallyKappaNoncollapsedBelowScale (I := I) S kappa rho)
+    (hnc : SpatiallyKappaNoncollapsedBelowScale (I := I) S D kappa rho)
     (hgood : ∀ (x : M) (t : ℝ), t ∈ Set.Icc (-Hd) 0 →
-      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t)
+      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
     {w : M} (hw : S.scalar s w = B) :
     let hBpos : 0 < B := lt_trans (by norm_num : (0 : ℝ) < 2) hB
-    let SR := parabolicSolution S s B hBpos (hwindow hs)
+    let SR := parabolicSolution S s B hBpos
     SR.scalar 0 w = 1 ∧
-      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR w 0 ∧
+      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (parabolicInterval D s B (hwindow hs)) w 0 ∧
       Set.Icc (-(B * (Hd + s))) 0 ⊆ (parabolicInterval D s B (hwindow hs)).carrier ∧
       (∀ (x : M) (u : ℝ), u ∈ Set.Icc (-(B * (Hd + s))) 0 →
-        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
+        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (parabolicInterval D s B (hwindow hs)) x u) ∧
       PhiAlmostNonnegative (I := I) (M := M) SR (Set.Icc (-(B * (Hd + s))) 0)
         (DifferentialGeometry.Analysis.rescalePinchingFunction B Phi) ∧
-      SpatiallyKappaNoncollapsedBelowScale (I := I) SR kappa (Real.sqrt B * rho) := by
+      SpatiallyKappaNoncollapsedBelowScale (I := I) SR (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)) kappa (Real.sqrt B * rho) := by
   dsimp only
   have hBpos : 0 < B := by linarith
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -89,7 +89,7 @@ theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
   · intro x u hu hR
     exact isGoodPoint_recentered_of_two_le S (by linarith) hs.2 (hwindow hs)
       hgood hu hR
-  · have htransport := phiAlmostNonnegative_paraSolution S hBpos (hwindow hs) hpinch
+  · have htransport := phiAlmostNonnegative_paraSolution (tau := s) S hBpos hpinch
     intro u hu x
     exact htransport u (parabolicTime_mem_recenteredWindow hBpos hs.2 hu) x
   · exact parabolic_spatial_noncollapse S s B hBpos (hwindow hs) kappa rho hnc
@@ -119,10 +119,10 @@ theorem NormalizedSequence.curvatureOperatorLowerBoundAt_scaleMetric
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
     {Q : ℝ} (hQ : 0 < Q) (t : ℝ) (ht : t / Q ∈ (X.interval i).carrier)
     (y : (X.term i).M) :
-    let g := scaleMetric Q hQ ((X.term i).S.base.metric (t / Q))
+    let g := scaleMetric Q hQ ((X.term i).S.metric (t / Q))
     curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale i) Phi (metricScalarAt g y)) := by
-  let g := (X.term i).S.base.metric (t / Q)
+  let g := (X.term i).S.metric (t / Q)
   have hbase := X.pinching i (t / Q) ht y
   have hp : curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
       (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y)) := by

@@ -34,23 +34,23 @@ section FlowOn
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-def flowOn (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) :
-    SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D :=
-  { base := { metric := g } }
+def flowOn (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) :
+    SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := N) :=
+  { metric := g }
 
 end FlowOn
 
 structure TerminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (D : RealTimeInterval) where
-  solution : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) D
-  isSolution : IsSolutionOn solution
-  terminal : solution.base.metric 0 = L.space.metric
+  solution : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M)
+  isSolution : IsSolutionOn solution D
+  terminal : solution.metric 0 = L.space.metric
   subseq : ℕ → ℕ
   strictMono : StrictMono subseq
-  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution
+  convergence : ConvergesOn (subsequenceMaps L.maps subseq strictMono) solution D
   complete : ∀ t ∈ D.carrier,
-    MetricComplete { L.space with metric := solution.base.metric t }
-  nonnegative : ∀ t ∈ D.carrier, SecLower (solution.base.metric t) 0 Set.univ
+    MetricComplete { L.space with metric := solution.metric t }
+  nonnegative : ∀ t ∈ D.carrier, SecLower (solution.metric t) 0 Set.univ
   compact_time_bound : ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ D.carrier →
     ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x, FlowMetricBall.rmNormSq solution t x ≤ C
 
@@ -90,7 +90,7 @@ def IsSlabLimit {X : FlowSequence.{u}} {depthBound : ℝ}
   g 0 = L.space.metric ∧ ∃ k : ℕ → ℕ, ∃ hk : StrictMono k,
     ConvergesOn (subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
-        (RealTimeInterval.closed (-delta) 0 (by linarith)) g)
+         g) (RealTimeInterval.closed (-delta) 0 (by linarith))
 
 def SlabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (k : ℕ → ℕ)
@@ -99,7 +99,7 @@ def SlabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps →
       ∀ᶠ i in Filter.atTop,
         Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun s => g s)
-          (fun s => (X.term (L.subseq (k i))).S.base.metric s)
+          (fun s => (X.term (L.subseq (k i))).S.metric s)
           (L.maps.partialDiffeomorph (k i)) K (Set.Icc a b) order eps)
 
 theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
@@ -109,7 +109,7 @@ theorem convergesOn_of_slabComparison {X : FlowSequence.{u}} {depthBound : ℝ}
     (hcomp : SlabComparison L delta k g) :
     ConvergesOn (subsequenceMaps L.maps k hk)
       (flowOn (N := L.space.M)
-        (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
+         g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   intro K hK a b hab hsub order eps heps
   obtain ⟨k0, hk0⟩ := L.maps.source_subset hK
   filter_upwards [hcomp K hK a b hab hsub order eps heps,
@@ -134,7 +134,7 @@ def SlabLimitIsFlow {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
   ∀ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M, IsSlabLimit L delta hd g →
     IsSolutionOn (flowOn (N := L.space.M)
-      (RealTimeInterval.closed (-delta) 0 (by linarith)) g)
+       g) (RealTimeInterval.closed (-delta) 0 (by linarith))
 
 def SlabLimitSliceGeometry {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) (delta : ℝ) (hd : 0 < delta) : Prop :=
@@ -148,7 +148,7 @@ def SlabLimitCurvatureBound {X : FlowSequence.{u}} {depthBound : ℝ}
     ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ Set.Icc (-delta) 0 → ∃ C : ℝ,
       ∀ t ∈ Set.Icc a b, ∀ x : L.space.M,
         FlowMetricBall.rmNormSq (flowOn (N := L.space.M)
-          (RealTimeInterval.closed (-delta) 0 (by linarith)) g) t x ≤ C
+           g) t x ≤ C
 
 theorem exists_terminalBackwardFlow_of_delta {X : FlowSequence.{u}} {depthBound : ℝ}
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} (hd : 0 < delta)
@@ -157,7 +157,7 @@ theorem exists_terminalBackwardFlow_of_delta {X : FlowSequence.{u}} {depthBound 
     ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
       IsSlabLimit L delta hd g ∧
         IsSolutionOn (flowOn (N := L.space.M)
-          (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
+           g) (RealTimeInterval.closed (-delta) 0 (by linarith)) := by
   obtain ⟨g, hg0, k, hk, hcomp⟩ := h1
   have hlim : IsSlabLimit L delta hd g :=
     isSlabLimit_of_slabComparison L hd hle hk hg0 hcomp
@@ -175,7 +175,7 @@ theorem exists_terminalBackwardSlab_of_delta {X : FlowSequence.{u}} {depthBound 
   have hbound := h4 g hlim
   obtain ⟨hg0, k, hk, hconv⟩ := hlim
   refine ⟨{ solution := flowOn (N := L.space.M)
-              (RealTimeInterval.closed (-delta) 0 (by linarith)) g
+               g
             isSolution := hflow
             terminal := hg0
             subseq := k

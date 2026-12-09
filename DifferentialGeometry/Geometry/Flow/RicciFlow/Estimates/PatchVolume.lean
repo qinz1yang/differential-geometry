@@ -29,34 +29,34 @@ local instance instMeasurableSpacePatchVolume : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_preimage_ge_of_curvature_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f)
     {a b K : ℝ} (hK : 0 ≤ K) (hcarrier : Icc a b ⊆ D.carrier)
     (hregular : Ioo a b ⊆ D.regular)
     (hRm : ∀ t ∈ Icc a b, ∀ x : M,
-      normSq0S (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K ^ 2)
+      normSq0S (S.metric t) x 4 (S.rm04 t x) ≤ K ^ 2)
     (hterminal : ∀ x (v w : TangentSpace I x),
-      (S.base.metric b).inner x v w =
+      (S.metric b).inner x v w =
         g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     (U : Set N) (hU : MeasurableSet U) (hinside : U ⊆ range f)
     {t : ℝ} (ht : t ∈ Icc a b) :
     ENNReal.ofReal (Real.exp (-((Module.finrank ℝ E : ℝ) ^ 3 * K * (b - t)))) *
       riemannianVolumeMeasure J N g U ≤
-        riemannianVolumeMeasure I M (S.base.metric t) (f ⁻¹' U) := by
+        riemannianVolumeMeasure I M (S.metric t) (f ⁻¹' U) := by
   have hB : b ∈ Icc a b := ⟨ht.1.trans ht.2, le_rfl⟩
   let A := (Module.finrank ℝ E : ℝ) ^ 3 * K * (b - t)
   let C := Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * K * (b - t))
   have hcm : ContMDiff I J ∞ f := hf.contMDiff
   have hpre : MeasurableSet (f ⁻¹' U) := hcm.continuous.measurable hU
   have hmetric (x : M) (v : TangentSpace I x) :
-      (S.base.metric b).inner x v v ≤ C * (S.base.metric t).inner x v v := by
+      (S.metric b).inner x v v ≤ C * (S.metric t).inner x v v := by
     have hh := (metric_inner_exp_bounds_of_curvature_bound (I := I) (M := M) (E := E) (H := H)
       S hS hcarrier hregular x (fun u hu => hRm u hu x) hB ht v).2
     rw [Real.sqrt_sq hK, abs_of_nonneg (sub_nonneg.mpr ht.2)] at hh
     exact hh
   have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le (I := I) (M := M)
-    (S.base.metric t) (S.base.metric b) (Real.exp_pos _) hpre (fun x _ => hmetric x)
+    (S.metric t) (S.metric b) (Real.exp_pos _) hpre (fun x _ => hmetric x)
   have hconst : Real.sqrt (C ^ Module.finrank ℝ E) = Real.exp A := by
     rw [show C = Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * K * (b - t)) from rfl,
       ← Real.exp_nat_mul, ← Real.exp_half]
@@ -65,7 +65,7 @@ theorem riemannianVolumeMeasure_preimage_ge_of_curvature_bound
     ring
   rw [hconst] at hvol
   have heq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    (I := I) (J := J) (M := M) (N := N) (S.base.metric b) g f hf hinj hterminal hpre
+    (I := I) (J := J) (M := M) (N := N) (S.metric b) g f hf hinj hterminal hpre
   rw [image_preimage_eq_of_subset hinside] at heq
   rw [heq] at hvol
   calc

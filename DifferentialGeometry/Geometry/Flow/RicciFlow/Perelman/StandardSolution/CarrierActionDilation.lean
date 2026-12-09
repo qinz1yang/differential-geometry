@@ -36,16 +36,16 @@ variable {E H M : Type*}
 variable [FiniteDimensional ℝ E] {D : RealTimeInterval}
 
 private def dilatedActionIntegrand
-    (S : SolutionOn (I := I) (M := M) D) (T B : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T B : ℝ)
     (alpha : ℝ → M) (b u : ℝ) : ℝ :=
   b * ((1 / 2 : ℝ) * (B / b) ^ 2 *
-      (S.base.metric (T - (b * u) ^ 2)).inner (alpha (B * u))
+      (S.metric (T - (b * u) ^ 2)).inner (alpha (B * u))
         (lVelocity (I := I) alpha (B * u))
         (lVelocity (I := I) alpha (B * u)) +
     2 * (b * u) ^ 2 * S.scalar (T - (b * u) ^ 2) (alpha (B * u)))
 
 private theorem lRegAction_dilate_eq_unit
-    (S : SolutionOn (I := I) (M := M) D) (T B b : ℝ) (hb : b ≠ 0)
+    (S : SolutionFamily (I := I) (M := M)) (T B b : ℝ) (hb : b ≠ 0)
     (alpha : ℝ → M)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha) :
     lRegularizedAction S T (fun s : ℝ ↦ alpha (B * s / b)) 0 b =
@@ -75,7 +75,7 @@ private theorem lRegAction_dilate_eq_unit
       have hvel := lVelocity_comp_mul_of_mdifferentiableAt
         (I := I) alpha (B / b) (b * u)
         (halpha.contMDiffAt.mdifferentiableAt (by simp))
-      let g := S.base.metric (T - (b * u) ^ 2)
+      let g := S.metric (T - (b * u) ^ 2)
       have hquad : g.inner (alpha ((B / b) * (b * u)))
           (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u))
           (lVelocity (I := I) (fun s : ℝ ↦ alpha ((B / b) * s)) (b * u)) =
@@ -100,9 +100,9 @@ private theorem lRegAction_dilate_eq_unit
       ring
 
 theorem lRegAction_dilation_tendsto_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hMet : MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T B : ℝ) (hB : 0 < B)
     (hslab : Icc (T - B ^ 2) T ⊆ D.carrier)
     (alpha : ℝ → M)
@@ -145,15 +145,15 @@ theorem lRegAction_dilation_tendsto_on_carrier
   have hbase : Continuous (fun q : P ↦ alpha (B * q.1.2)) :=
     halpha.continuous.comp hparam
   have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-    (I := I) (M := M) S.family.metric hMet
+    (I := I) (M := M) S.metric hMet
     (K := D.carrier) (fun _ ht ↦ ht)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
+      (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
         (lVelocity (I := I) alpha (B * q.1.2))
         (lVelocity (I := I) alpha (B * q.1.2))) := by
     have h := hquad.comp (htime.prodMk hvel)
     change Continuous (fun q : P ↦
-      (S.base.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
+      (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
         (lVelocity (I := I) alpha (B * q.1.2))
         (lVelocity (I := I) alpha (B * q.1.2))) at h
     exact h
@@ -164,7 +164,7 @@ theorem lRegAction_dilation_tendsto_on_carrier
       dilatedActionIntegrand S T B alpha q.1.1 q.1.2) := by
     change Continuous (fun q : P ↦ q.1.1 *
       ((1 / 2 : ℝ) * (B / q.1.1) ^ 2 *
-          (S.base.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
+          (S.metric (T - (q.1.1 * q.1.2) ^ 2)).inner (alpha (B * q.1.2))
             (lVelocity (I := I) alpha (B * q.1.2))
             (lVelocity (I := I) alpha (B * q.1.2)) +
         2 * (q.1.1 * q.1.2) ^ 2 *

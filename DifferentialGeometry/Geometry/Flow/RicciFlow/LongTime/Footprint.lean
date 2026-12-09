@@ -31,8 +31,8 @@ theorem eventually_footprint_of_terminalBall (E : MetricCutCapEvent P Q a s)
     {c R : ℝ} (hc : 0 < c) (hQ : 0 < metricScalarAt E.outputMetric q)
     (hR : 17 / 16 * (c / Real.sqrt (metricScalarAt E.outputMetric q)) < R)
     (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R)) :
-    ∀ᶠ t in 𝓝[<] s, riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (E.incoming.flow.base.metric t) p.val
-        (c / Real.sqrt (metricScalarAt (E.incoming.flow.base.metric t) p.val)) ⊆
+    ∀ᶠ t in 𝓝[<] s, riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (E.incoming.flow.metric t) p.val
+        (c / Real.sqrt (metricScalarAt (E.incoming.flow.metric t) p.val)) ⊆
       Subtype.val '' riemannianBallOf E.terminal.metric p R := by
   have : SigmaCompactSpace E.incoming.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -49,14 +49,14 @@ theorem eventually_footprint_of_terminalBall (E : MetricCutCapEvent P Q a s)
       (isClosed_le (continuous_riemannianEDist E.terminal.metric p) continuous_const)
       (riemannianClosedBallOf_mono E.terminal.metric p hrR.le)
   have hball := E.terminal.eventually_riemannianBallOf_subset_image_closedBall p hr0 hcptr
-  have hlim : Tendsto (fun t => c / Real.sqrt (metricScalarAt (E.incoming.flow.base.metric t)
+  have hlim : Tendsto (fun t => c / Real.sqrt (metricScalarAt (E.incoming.flow.metric t)
       p.val)) (𝓝[<] s) (𝓝 ρ) := by
     have h := E.terminal.tendsto_metricScalarAt p
     rw [RegularCrossing.scalar_eq E hcross] at h
     exact tendsto_const_nhds.div h.sqrt (Real.sqrt_pos.mpr hQ).ne'
   filter_upwards [hball, hlim.eventually (gt_mem_nhds hρr)] with t ht hlt
   intro y hy
-  have hy' : y ∈ riemannianBallOf (E.incoming.flow.base.metric t) p.val
+  have hy' : y ∈ riemannianBallOf (E.incoming.flow.metric t) p.val
       (16 * ((17 / 16 * ρ + R) / 2) / 17) :=
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hlt)
   obtain ⟨x, hx, rfl⟩ := ht hy'

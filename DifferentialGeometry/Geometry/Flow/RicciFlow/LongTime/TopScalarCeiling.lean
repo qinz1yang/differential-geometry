@@ -178,21 +178,21 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have h := hceilk e.castSucc hact hka hkσ
       rw [stageMetric_castSucc_apply] at h
       exact h
-    have hdx : riemannianEDistOf ((KH.toHistory.event e).incoming.flow.base.metric t)
+    have hdx : riemannianEDistOf ((KH.toHistory.event e).incoming.flow.metric t)
         (seedTrace.point e.castSucc h1 h2) (A.point e.castSucc hka hkσ) <
         dσ + ENNReal.ofReal (L / 2 / Real.sqrt R) := by
       have h := hdk e.castSucc hact h1 h2 hka hkσ
       rw [stageMetric_castSucc_apply] at h
       exact h
     let U : Set (KH.toHistory.stage e.castSucc).Carrier := {w | riemannianEDistOf
-      ((KH.toHistory.event e).incoming.flow.base.metric t) (seedTrace.point e.castSucc h1 h2) w ≤
+      ((KH.toHistory.event e).incoming.flow.metric t) (seedTrace.point e.castSucc h1 h2) w ≤
         dσ + ENNReal.ofReal (L / Real.sqrt R)}
-    have hU : riemannianBallOf ((KH.toHistory.event e).incoming.flow.base.metric t)
+    have hU : riemannianBallOf ((KH.toHistory.event e).incoming.flow.metric t)
         (A.point e.castSucc hka hkσ)
         (2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))) ⊆ U :=
       fun w hwb => htri _ _ _ w hdx hwb
     have hball : ∀ w : (KH.toHistory.stage e.castSucc).Carrier, w ∈ riemannianClosedBallOf
-        ((KH.toHistory.event e).incoming.flow.base.metric t) (A.point e.castSucc hka hkσ)
+        ((KH.toHistory.event e).incoming.flow.metric t) (A.point e.castSucc hka hkσ)
           (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) →
         (KH.toHistory.event e).incoming.flow.scalar t w ≤ 3 * (2 * (Qb * R)) := fun w0 hw0 =>
       scalar_le_on_ball_of_gradient_bound_on_region (KH.toHistory.event e).incoming.flow hC2 hQ0 U hU
@@ -204,7 +204,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         exact hgradle _ _ _ (by linarith) (metric_inner_self_nonneg _ w v)
           (Real.coe_toNNReal _ hC2) _ hg) hxR hw0
     have hscal : ∀ w : (KH.toHistory.stage e.castSucc).Carrier,
-        riemannianEDistOf ((KH.toHistory.event e).incoming.flow.base.metric t)
+        riemannianEDistOf ((KH.toHistory.event e).incoming.flow.metric t)
           (A.point e.castSucc hka hkσ) w < ENNReal.ofReal ℓ →
         (KH.toHistory.event e).incoming.flow.scalar t w ≤ 6 * Qb * R := by
       intro w hw'
@@ -220,7 +220,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     have hact : KH.toHistory.activeStage tI = Fin.last KH.toHistory.eventCount :=
       KH.toHistory.activeStage_eq_last_of_time_last_le tI hkt.le
     have hmet : ∀ τ : ℝ, KH.toHistory.stageMetric (Fin.last KH.toHistory.eventCount) τ =
-        ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric τ :=
+        ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric τ :=
       fun τ => stageMetric_last_of_lt (h := hfin) τ
     have hxR : ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t
         (A.point (Fin.last KH.toHistory.eventCount) hka hkσ) ≤ 2 * (Qb * R) := by
@@ -228,7 +228,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       rw [hmet] at h
       exact h
     have hdx : riemannianEDistOf
-        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric t)
+        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric t)
         (seedTrace.point (Fin.last KH.toHistory.eventCount) h1 h2)
         (A.point (Fin.last KH.toHistory.eventCount) hka hkσ) <
         dσ + ENNReal.ofReal (L / 2 / Real.sqrt R) := by
@@ -237,17 +237,17 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       exact h
     let U : Set (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier :=
       {w | riemannianEDistOf
-      (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric t)
+      (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric t)
         (seedTrace.point (Fin.last KH.toHistory.eventCount) h1 h2) w ≤
         dσ + ENNReal.ofReal (L / Real.sqrt R)}
     have hU : riemannianBallOf
-        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric t)
+        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric t)
         (A.point (Fin.last KH.toHistory.eventCount) hka hkσ)
         (2 * (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)))) ⊆ U :=
       fun w hwb => htri _ _ _ w hdx hwb
     have hball : ∀ w : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier,
         w ∈ riemannianClosedBallOf
-        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric t)
+        (((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.metric t)
         (A.point (Fin.last KH.toHistory.eventCount) hka hkσ)
           (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) →
         ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w ≤
@@ -434,9 +434,9 @@ theorem hstop_top {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (hUSCtop : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric σ) p q < X' →
+      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
-        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric s') p q < X')
+        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric s') p q < X')
     (haL : (σ : ℝ) - L ^ 2 / R ≤ a) (hdepth : (σ : ℝ) - a ≤ T / R) (hRa : 1 ≤ R * a)
     {z : (KH.toHistory.stageAt σ).Carrier}
     (hz : metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z ≤ Cball * R)
@@ -570,9 +570,9 @@ theorem scalar_le_two_mul_top_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (hUSCtop : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric σ) p q < X' →
+      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
-        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric s') p q < X')
+        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric s') p q < X')
     (haL : (σ : ℝ) - L ^ 2 / R ≤ a) (hdepth : (σ : ℝ) - a ≤ T / R) (hRa : 1 ≤ R * a)
     {z : (KH.toHistory.stageAt σ).Carrier}
     (hz : metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z ≤ Cball * R)
@@ -663,9 +663,9 @@ theorem exists_top_ceiling :
     (_ : (σ : ℝ) = KH.toHistory.horizon →
       ∀ (hfT : KH.toHistory.time (Fin.last KH.toHistory.eventCount) < KH.toHistory.horizon)
       (p q : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric σ) p q < X' →
+      riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
-        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.base.metric s') p q < X')
+        riemannianEDistOf ((KH.toHistory.finalSlab hfT).flow.metric s') p q < X')
     (_ : (σ : ℝ) - L ^ 2 / R ≤ a) (_ : (σ : ℝ) - a ≤ T / R) (_ : 1 ≤ R * a)
     {z : (KH.toHistory.stageAt σ).Carrier}
     (_ : metricScalarAt (KH.toHistory.stageMetric (KH.toHistory.activeStage σ) σ) z ≤ Cball * R)

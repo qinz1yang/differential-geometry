@@ -143,9 +143,8 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
   obtain ⟨ta, hat, hta, U, hU, f, hf, hinj, hcross, hflast, S, hS, hmetric, hRm,
       hterminalPole, pU, K, hpU, himage, hK, hpinterior, hseparation⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_parabolicallyRmControlledBall t p rTest hball
-  let S' := S.timeRestrict
-    (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest)))
-  have hS' : IsSolutionOn S' := isSolutionOn_timeRestrict hS
+  let S' := S
+  have hS' : IsSolutionOn S' (RealTimeInterval.closed (t.val - rTest ^ 2) t.val (sub_le_self _ (sq_nonneg rTest))) := isSolutionOn_timeRestrict hS
     (Icc_subset_Icc hta.le le_rfl) (Ioo_subset_Ioo hta.le le_rfl)
   have hupper : t.val ∈ Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
     ⟨H.activeStage_time_le t, H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)⟩
@@ -153,9 +152,9 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     rw [← hta]
     exact H.activeStage_mem ta
   have hRm' : ∀ u ∈ Icc (t.val - rTest ^ 2) t.val, ∀ x : U,
-      normSq0S (S'.base.metric u) x 4 (S'.base.rm04 u x) ≤ 1 / rTest ^ 4 := by
+      normSq0S (S'.metric u) x 4 (S'.rm04 u x) ≤ 1 / rTest ^ 4 := by
     intro u hu x
-    change normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ 1 / rTest ^ 4
+    change normSq0S (S.metric u) x 4 (S.rm04 u x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm u ⟨hta.le.trans hu.1, hu.2⟩ x
   let xPastD : standardCapWindow D :=

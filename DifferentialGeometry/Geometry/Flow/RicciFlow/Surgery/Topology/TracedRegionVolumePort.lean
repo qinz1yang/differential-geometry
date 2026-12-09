@@ -57,7 +57,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   let jv : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩
   have hflast : f jt = (Subtype.val : U → (H.stageAt t).Carrier) := funext hlast
-  have hterminal : S.base.metric t =
+  have hterminal : S.metric t =
       (H.stageMetric (H.activeStage t) t).restrictOpen U := by
     rw [hmetric jt t ⟨hat, le_rfl⟩ (H.activeStage_mem t)]
     apply SmoothRiemannianMetric.ext_inner
@@ -65,7 +65,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     rw [localPullMetric_inner, hflast]
     simp only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
     rfl
-  have hearlier : S.base.metric v =
+  have hearlier : S.metric v =
       localPullMetric (H.stageMetric (H.activeStage v) v) (f jv) (hf jv) :=
     hmetric jv v ⟨hav, hvt⟩ (H.activeStage_mem v)
   let B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
@@ -88,8 +88,8 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     rw [hU]
     exact DifferentialGeometry.riemannianBallOf_mono _ _ (hαrR.trans hRρ)
   have hterminalVolume : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel U (S.base.metric t)
-        (riemannianBallOf (S.base.metric t) x (α * r)) := by
+      riemannianVolumeMeasure ThreeModel U (S.metric t)
+        (riemannianBallOf (S.metric t) x (α * r)) := by
     rw [hterminal, DifferentialGeometry.Geometry.riemannianVolumeMeasure_ball_restrictOpen_eq_of_subset
       (H.stageMetric (H.activeStage t) t) U x (α * r) hsubset]
     exact hvolume (α * r) hαr hαrR
@@ -113,7 +113,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   have hfactor : Real.exp (27 * K * |(t : ℝ) - v|) ≤ Real.exp (27 * K * τ) :=
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htime (by positivity))
   have hmap := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_injective_local_isometry
-    (S.base.metric v) (H.stageMetric (H.activeStage v) v) (f jv) (hf jv) (hinj jv)
+    (S.metric v) (H.stageMetric (H.activeStage v) v) (f jv) (hf jv) (hinj jv)
     (fun y z w => by rw [hearlier, localPullMetric_inner]) x r
   rw [hcenter] at hmap
   have hupper : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤

@@ -45,15 +45,15 @@ theorem compactCurvatureBoundOnSlab_congr_initial (n N : ℕ) (T K : ℝ) (A B :
 
 theorem curvature_bound_on_slab_of_compact (T : ℝ) (hT : 0 < T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
-    (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (hslab : Icc 0 T ⊆ D.carrier)
+    (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (hslab : Icc 0 T ⊆ D.carrier)
     (hregular : ∀ t ∈ Icc 0 T, 0 < t → t ∈ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
-      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ K)
+      Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
     (hinit : ∀ k ≤ N, ∀ x : M, Real.sqrt (nablaKRm04NormSqIntrinsic S k 0 x) ≤ A k) :
     ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤
@@ -64,7 +64,7 @@ theorem curvature_bound_on_slab_of_compact (T : ℝ) (hT : 0 < T)
     Finset.single_le_sum (fun j _ => rmTowerCost_nonneg _ j) (Finset.mem_range.mpr (by omega))
   have hcont (k : ℕ) (_ : k ≤ N) :
       ContinuousOn (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S k p.1 p.2) (Icc 0 T ×ˢ univ) := by
-    have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+    have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
       (uniqueDiffOn_Icc hT) hgram k).continuousOn
     apply hh.congr
     intro p _

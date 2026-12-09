@@ -39,11 +39,11 @@ theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_
     (he : Nonempty (F.M ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, 𝓡 3⟯ ThreeSpace)) (p : F.M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     ∃ (mark : SpatialNeckSphere) (centers : ℕ → F.M),
-      (∀ i, Nonempty (SpatialNeckWitness (F.S.base.metric 0) mark (centers i) epsilon)) ∧
-      Tendsto (fun i => (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal)
+      (∀ i, Nonempty (SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
+      Tendsto (fun i => (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal)
         atTop atTop ∧
       Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) *
-        (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal) atTop atTop := by
+        (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal) atTop atTop := by
   have hnoncompact : NoncompactSpace F.M := by
     obtain ⟨e⟩ := he
     exact e.symm.toHomeomorph.isClosedEmbedding.noncompactSpace
@@ -54,7 +54,7 @@ theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_diffeomorph_
       hterms, hbase, hcurvature, L, phi, hphi, Phi, hconnected, hcomplete, hconv⟩ :=
     ancientKappaThree_exists_ascr_ancient_limit F hF hdim hnoncompact p
   have hlocal4 (i : ℕ) (z : F.M)
-      (hz : (riemannianEDistOf (F.S.base.metric 0) z (x i)).toReal < r i) :
+      (hz : (riemannianEDistOf (F.S.metric 0) z (x i)).toReal < r i) :
       F.S.scalar 0 z ≤ 4 * F.S.scalar 0 (x i) :=
     (hlocal i z hz).trans
       (mul_le_mul_of_nonneg_right (by linarith [(heps i).2]) (hQ i).le)
@@ -96,18 +96,18 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 theorem ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M)
-    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (F.S.base.metric 0))
+    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (F.S.metric 0))
     (p : F.M) {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     ∃ (mark : SpatialNeckSphere) (centers : ℕ → F.M),
-      (∀ i, Nonempty (SpatialNeckWitness (F.S.base.metric 0) mark (centers i) epsilon)) ∧
-      Tendsto (fun i => (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal)
+      (∀ i, Nonempty (SpatialNeckWitness (F.S.metric 0) mark (centers i) epsilon)) ∧
+      Tendsto (fun i => (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal)
         atTop atTop ∧
       Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) *
-        (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal) atTop atTop := by
+        (riemannianEDistOf (F.S.metric 0) p (centers i)).toReal) atTop atTop := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NoncompactSpace F.M := hnoncompact
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g := ⟨hF.complete 0 (by simp)⟩
   let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel F.M
   let _ : T3Space F.M := inferInstance
@@ -165,14 +165,14 @@ theorem exists_spatial_neck_of_noncompact_ancient_oriented_pointed_limit
     (Phi : PointedRiemannianConvergenceMaps X (F.atTime 0) subseq)
     (orient : ∀ i, TangentOrientationSection (X.obj i).M)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) (hsmall : epsilon < 1 / 11) :
-    ∃ p : F.M, Nonempty (Neck.SpatialNeck (F.S.base.metric 0) epsilon p) := by
+    ∃ p : F.M, Nonempty (Neck.SpatialNeck (F.S.metric 0) epsilon p) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rcases (xor_iff_or_and_not_and _ _).mp
       (ancientKappa_three_dimensional_split_branch F hF hdim) with ⟨hbranch, _⟩
   rcases hbranch with hpositive | ⟨C, hmodel⟩
-  · have hsec : HasPositiveSectionalCurvature (F.S.base.metric 0) :=
+  · have hsec : HasPositiveSectionalCurvature (F.S.metric 0) :=
       (hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
-        (F.S.base.metric 0) hdim).mpr (hpositive 0 le_rfl)
+        (F.S.metric 0) hdim).mpr (hpositive 0 le_rfl)
     obtain ⟨mark, centers, necks, _, _⟩ :=
       ancient_kappa_three_exists_escaping_spatial_neck_centers_of_positive_sectional
         F hF hnoncompact hsec F.basepoint hepsilon
@@ -241,7 +241,7 @@ theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_po
     exact canonicalSourceData_referenceMetric_eq_limitMetric Phi i
   obtain ⟨r, hr, hcapture⟩ := Phi.exists_eventually_image_compact_subset_ball
     C href hcomplete (K := {p}) isCompact_singleton
-  let q := metricScalarAt (F.S.base.metric 0) p
+  let q := metricScalarAt (F.S.metric 0) p
   have hq : 0 < q := nk.Q_pos
   have hscalar := pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
   have hlow : ∀ᶠ i in atTop, q / 2 < metricScalarAt (X.obj (subseq i)).metric (Phi.map i p) :=
@@ -283,20 +283,20 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
         IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
         TangentOrientationSection F.M →
         (CompactSpace F.M ∧ ∀ p : F.M,
-          p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+          p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
         ∃ p : F.M,
-          p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+          p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
-          Nonempty (Neck.SpatialNeck (F.S.base.metric 0) (2 * alpha) p) := by
+          Nonempty (Neck.SpatialNeck (F.S.metric 0) (2 * alpha) p) := by
   let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval) : Prop :=
     (CompactSpace F.M ∧ ∀ p : F.M,
-      p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+      p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
     ∃ p : F.M,
-      p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+      p ∈ riemannianClosedBallOf (F.S.metric 0) F.basepoint r ∧
       C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
-      Nonempty (Neck.SpatialNeck (F.S.base.metric 0) (2 * alpha) p)
+      Nonempty (Neck.SpatialNeck (F.S.metric 0) (2 * alpha) p)
   change ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
     ∀ F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval,
       IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →

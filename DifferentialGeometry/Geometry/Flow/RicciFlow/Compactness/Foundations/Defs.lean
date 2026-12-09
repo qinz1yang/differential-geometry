@@ -43,7 +43,7 @@ structure PointedFlowData
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
+    DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := M)
   isSolution :
     letI : IsManifold I 1 M :=
       IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -51,7 +51,7 @@ structure PointedFlowData
     letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S
+    DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D
 
 namespace PointedFlowData
 
@@ -81,7 +81,7 @@ def atTime (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) :
       infer_instance
     letI : SigmaCompactSpace F.M := F.sigmaCompact
     letI : T2Space F.M := F.t2
-    exact F.S.family.metric t
+    exact F.S.metric t
 
 def rmNormSq (F : PointedFlowData (I := I) D) (t : Real) (x : F.M) : Real :=
   letI : TopologicalSpace F.M := F.topology
@@ -92,8 +92,8 @@ def rmNormSq (F : PointedFlowData (I := I) D) (t : Real) (x : F.M) : Real :=
     infer_instance
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
-  Tensor0SBundle.normSq0S (I := I) (F.S.family.metric t) x 4
-    (F.S.base.rm04 t x)
+  Tensor0SBundle.normSq0S (I := I) (F.S.metric t) x 4
+    (F.S.rm04 t x)
 
 end PointedFlowData
 

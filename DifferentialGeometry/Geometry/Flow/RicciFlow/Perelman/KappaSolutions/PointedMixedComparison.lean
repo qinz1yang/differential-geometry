@@ -50,7 +50,7 @@ theorem eventually_pointed_mixed_comparison
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ i in atTop, Nonempty (Geometry.Metric.Comparison.MetricComparisonOn
-      (fun s => L.S.base.metric s) (fun s => (X.term (phi i)).S.base.metric s)
+      (fun s => L.S.metric s) (fun s => (X.term (phi i)).S.metric s)
       (Phi.map i) K (Icc a b) order ε) := by
   classical
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -62,7 +62,7 @@ theorem eventually_pointed_mixed_comparison
     ⟨(min_le_left _ _).trans ht.1, ht.2.trans hb⟩
   have hclose : ∀ᶠ i in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc c 0, ∀ x ∈ K,
       tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) (p : ℕ) (J i (q : ℕ) t)
-        (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
+        (L.S.metric t) (L.S.metric t) x ≤ ε := by
     rw [Filter.eventually_all]
     intro p
     rw [Filter.eventually_all]
@@ -73,8 +73,8 @@ theorem eventually_pointed_mixed_comparison
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
       (v : TangentSpace Topology.Manifold.ThreeSpaceModel x) :
-      |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
-        ε * (L.S.base.metric t).inner x v v := by
+      |(G i t).inner x v v - (L.S.metric t).inner x v v| ≤
+        ε * (L.S.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hmetric.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hε.le)
@@ -116,8 +116,8 @@ theorem eventually_pointed_mixed_comparison
       exact DifferentialGeometry.Analysis.Calculus.tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
   · intro t ht x hx v
     have h := abs_le.mp (hquadratic t ht x hx v)
-    change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧
-      (G i t).inner x v v ≤ (1 + ε) * (L.S.base.metric t).inner x v v
+    change (1 - ε) * (L.S.metric t).inner x v v ≤ (G i t).inner x v v ∧
+      (G i t).inner x v v ≤ (1 + ε) * (L.S.metric t).inner x v v
     constructor <;> linarith only [h.1, h.2]
   · intro p q hpq t ht x hx
     by_cases htest : a = b ∧ q ≠ 0

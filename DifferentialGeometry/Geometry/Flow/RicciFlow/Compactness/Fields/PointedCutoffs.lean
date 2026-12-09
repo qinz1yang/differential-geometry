@@ -46,7 +46,7 @@ theorem HalfLineMetricConvergenceData.exists_inverse_capture_cutoff_at
       EqOn (⇑f) 1 (A ∪ riemannianClosedBallOf (co.gInf t) z ((1 + epsilon) * s)) ∧
       ∀ᶠ k in atTop,
         tsupport f ⊆ (Phi.partialDiffeomorph (co.φ k)).source ∧
-        ∀ y ∈ riemannianClosedBallOf ((X.term (phi (co.φ k))).S.base.metric t)
+        ∀ y ∈ riemannianClosedBallOf ((X.term (phi (co.φ k))).S.metric t)
             (Phi.map (co.φ k) z) s,
           y ∈ (Phi.partialDiffeomorph (co.φ k)).target ∧
           (Phi.partialDiffeomorph (co.φ k)).symm y ∈

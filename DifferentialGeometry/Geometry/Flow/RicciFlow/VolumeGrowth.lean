@@ -23,19 +23,19 @@ theorem volume_le_exp_mul_volume_of_scalar_lower_bound
     [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
     (g : ℝ → SmoothRiemannianMetric I M) {a t K : ℝ} (ha : a ≤ t)
     (hscalar : ∀ s ∈ Icc a t, ∀ x, -K ≤ metricScalarAt (g s) x)
-    (hflow : IsSolutionOn ({ base := { metric := g } } :
-      SolutionOn (I := I) (M := M) (RealTimeInterval.closed a t ha))) :
+    (hflow : IsSolutionOn ({ metric := g } :
+      SolutionFamily (I := I) (M := M)) (RealTimeInterval.closed a t ha)) :
     riemannianVolumeMeasure I M (g t) univ ≤
       ENNReal.ofReal (Real.exp (K * (t - a))) *
         riemannianVolumeMeasure I M (g a) univ := by
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a t ha) :=
-    { base := { metric := g } }
-  have hS : IsSolutionOn S := hflow
+  let S : SolutionFamily (I := I) (M := M) :=
+    { metric := g }
+  have hS : IsSolutionOn S (RealTimeInterval.closed a t ha) := hflow
   let F : ℝ → ℝ := fun s => Real.exp (-K * s) *
     (riemannianVolumeMeasure I M (g s) univ).toReal
   have hcontV : ContinuousOn
       (fun s => (riemannianVolumeMeasure I M (g s) univ).toReal) (Icc a t) := by
-    have h := SolutionOn.continuousOn_volume S hS
+    have h := SolutionFamily.continuousOn_volume S hS
     change ContinuousOn
       (fun s => (riemannianVolumeMeasure I M (g s) univ).toReal) (Icc a t) at h
     exact h
@@ -47,7 +47,7 @@ theorem volume_le_exp_mul_volume_of_scalar_lower_bound
     · intro s hs
       have hsi : s ∈ Ioo a t := by simpa only [interior_Icc] using hs
       have hreg : s ∈ (RealTimeInterval.closed a t ha).regular := ⟨hsi.1, hsi.2⟩
-      exact (SolutionOn.hasDerivAt_exp_mul_volume S hS K hreg).hasDerivWithinAt
+      exact (SolutionFamily.hasDerivAt_exp_mul_volume S hS K hreg).hasDerivWithinAt
     · intro s hs
       have hsi : s ∈ Ioo a t := by simpa only [interior_Icc] using hs
       apply integral_nonpos

@@ -87,8 +87,8 @@ theorem exists_ancientKappa_metric_inner_le_exp_mul_sq
     ∃ C : ℝ, 0 ≤ C ∧ ∀ b c a : ℝ, 1 ≤ c →
       (c ^ 2 - 1) * a ^ 2 ≤ -b → ∀ s ∈ Icc 0 a,
       ∀ x : F.M, ∀ v : TangentSpace I x,
-      (F.S.base.metric (b - s ^ 2)).inner x v v ≤
-        Real.exp (C * (-b)) * (F.S.base.metric (-((c * s) ^ 2))).inner x v v := by
+      (F.S.metric (b - s ^ 2)).inner x v v ≤
+        Real.exp (C * (-b)) * (F.S.metric (-((c * s) ^ 2))).inner x v v := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K, hK, hmetric⟩ := exists_ancientKappa_metric_inner_le_exp F hF
   refine ⟨2 * K, mul_nonneg (by norm_num) hK, ?_⟩
@@ -275,9 +275,9 @@ theorem exists_poleRescaledFlowSeq_tail_of_terminal_redLength_bound
       (∀ i, redLength F.S b p (q (i + N)) (tau (i + N) + b) ≤ C) ∧
       (∀ i, (S.term i).basepoint = q (i + N)) ∧
       (∀ i, IsAncientKappaSolution kappa (S.term i)) ∧
-      ∀ i, (S.term i).S.base.metric (-1) =
+      ∀ i, (S.term i).S.metric (-1) =
         scaleMetric (tau (i + N) + b)⁻¹ (inv_pos.mpr (hsigma i))
-          (F.S.base.metric (-tau (i + N))) := by
+          (F.S.metric (-tau (i + N))) := by
   obtain ⟨b, hb, x, hx⟩ := exists_neg_time_rmNormSq_ne_zero_of_ancient F hF
   have hbmem : b ∈ ancientTimeInterval.carrier := hb.le
   obtain ⟨C, hC, hbound⟩ := exists_ancientKappa_eventually_redLength_shift_le
@@ -327,9 +327,9 @@ theorem exists_poleRescaledFlowSeq_tail_with_terminal_redLength_bound
         (∀ i, redLength F.S b p (q (i + N)) (tau (i + N) + b) ≤ C) ∧
         (∀ i, (S.term i).basepoint = q (i + N)) ∧
         (∀ i, IsAncientKappaSolution kappa (S.term i)) ∧
-        ∀ i, (S.term i).S.base.metric (-1) =
+        ∀ i, (S.term i).S.metric (-1) =
           scaleMetric (tau (i + N) + b)⁻¹ (inv_pos.mpr (hsigma i))
-            (F.S.base.metric (-tau (i + N))) := by
+            (F.S.metric (-tau (i + N))) := by
   classical
   choose q hq using fun i => exists_redLength_le_half_finrank_of_ancient F hF p (htau i)
   refine ⟨q, hq, ?_⟩

@@ -32,7 +32,7 @@ theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup
     (hgradient : ∀ n, ∀ x : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (p : ∀ n, (G n).terminalRegularOpen)
     (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
@@ -108,7 +108,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup
     (hgradient : ∀ n, ∀ x : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint p : ∀ n, (G n).terminalRegularOpen)
     (hp : Tendsto (fun n => metricScalarAt (L n).metric (p n) / Q n) atTop atTop)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
@@ -180,7 +180,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments
     (hgradient : ∀ n, ∀ x : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
     (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)
@@ -324,7 +324,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape
     (hgradient : ∀ n, ∀ x : (P n).Carrier, ∀ t ∈ Ioo (a n) (s n),
       q n < (G n).flow.scalar t x → ∀ v : TangentSpace ThreeModel x,
       |scalarDifferential (G n).flow t x v| ≤ C * (G n).flow.scalar t x *
-        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.base.metric t).inner x v v))
+        Real.sqrt ((G n).flow.scalar t x) * Real.sqrt (((G n).flow.metric t).inner x v v))
     (basepoint : ∀ n, (G n).terminalRegularOpen)
     (limit : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (σ : ℕ → ℕ) (hσ : StrictMono σ)

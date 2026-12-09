@@ -22,10 +22,10 @@ variable {E H M : Type*}
   [T2Space M] {D : RealTimeInterval}
 
 theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C R T a : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic b))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
     (hscalarTime : ∀ s ≤ b, ∀ t ≤ b, ∀ x : M,
       |S.scalar s x - S.scalar t x| ≤ C * |s - t|)
     (hRT : R ≤ T) (hT : T ≤ b) (ha : 0 ≤ a)
@@ -40,7 +40,7 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
     fun_prop
   have hTint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
-          (S.base.metric (T - t ^ 2)).inner (alpha t)
+          (S.metric (T - t ^ 2)).inner (alpha t)
             (lVelocity alpha t) (lVelocity alpha t) +
         2 * t ^ 2 * S.scalar (T - t ^ 2) (alpha t)) volume 0 a := by
     have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
@@ -50,7 +50,7 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
       hc.intervalIntegrable_of_Icc ha
   have hRint : IntervalIntegrable
       (fun t : ℝ => (1 / 2 : ℝ) *
-          (S.base.metric (R - t ^ 2)).inner (alpha t)
+          (S.metric (R - t ^ 2)).inner (alpha t)
             (lVelocity alpha t) (lVelocity alpha t) +
         2 * t ^ 2 * S.scalar (R - t ^ 2) (alpha t)) volume 0 a := by
     have h := lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha
@@ -70,8 +70,8 @@ theorem lRegularizedAction_le_add_of_metric_antitone_of_scalar_time_lipschitz
     linarith [le_abs_self (S.scalar (T - t ^ 2) (alpha t) -
       S.scalar (R - t ^ 2) (alpha t))]
   have h := action_le_mul_add_of_metric_le_of_potential_le
-    (g₁ := fun t : ℝ => S.base.metric (T - t ^ 2))
-    (g₂ := fun t : ℝ => S.base.metric (R - t ^ 2))
+    (g₁ := fun t : ℝ => S.metric (T - t ^ 2))
+    (g₂ := fun t : ℝ => S.metric (R - t ^ 2))
     (V₁ := fun t : ℝ => S.scalar (T - t ^ 2))
     (V₂ := fun t : ℝ => S.scalar (R - t ^ 2))
     (γ := alpha) (v := fun t : ℝ => lVelocity (I := I) alpha t)

@@ -31,16 +31,16 @@ open DifferentialGeometry.RicciFlow.Perelman (FlowMetricBall KappaNoncollapsedBe
   SpatiallyKappaNoncollapsedBelowScale kappaNoncollapsedBelowScale_of_metric_eqOn
   spatiallyKappaNoncollapsedBelowScale_of_metric_eqOn)
 
-def surgeryRegion (S S' : SolutionOn (I := I) (M := M) D) : Set (Real × M) :=
+def surgeryRegion (S S' : SolutionFamily (I := I) (M := M)) : Set (Real × M) :=
   {p | ∃ V W : TangentSpace I p.2,
-    (S'.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W}
+    (S'.metric p.1).inner p.2 V W ≠ (S.metric p.1).inner p.2 V W}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem not_mem_surgeryRegion_iff (S S' : SolutionOn (I := I) (M := M) D) (p : Real × M) :
+theorem not_mem_surgeryRegion_iff (S S' : SolutionFamily (I := I) (M := M)) (p : Real × M) :
     p ∉ surgeryRegion S S' ↔ ∀ V W : TangentSpace I p.2,
-      (S'.base.metric p.1).inner p.2 V W = (S.base.metric p.1).inner p.2 V W := by
+      (S'.metric p.1).inner p.2 V W = (S.metric p.1).inner p.2 V W := by
   rw [show p ∈ surgeryRegion S S' ↔ ∃ V W : TangentSpace I p.2,
-      (S'.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W from Set.mem_ofPred]
+      (S'.metric p.1).inner p.2 V W ≠ (S.metric p.1).inner p.2 V W from Set.mem_ofPred]
   constructor
   · intro h V W
     by_contra hne
@@ -49,32 +49,32 @@ theorem not_mem_surgeryRegion_iff (S S' : SolutionOn (I := I) (M := M) D) (p : R
     exact hne (h V W)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem metric_eq_of_forall_not_mem_surgeryRegion (S S' : SolutionOn (I := I) (M := M) D)
+theorem metric_eq_of_forall_not_mem_surgeryRegion (S S' : SolutionFamily (I := I) (M := M))
     {s : Real} (h : ∀ x : M, (s, x) ∉ surgeryRegion S S') :
-    S'.base.metric s = S.base.metric s := by
+    S'.metric s = S.metric s := by
   refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
   exact ((not_mem_surgeryRegion_iff S S' (s, x)).1 (h x)) v w
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegion_self (S : SolutionOn (I := I) (M := M) D) :
+theorem surgeryRegion_self (S : SolutionFamily (I := I) (M := M)) :
     surgeryRegion S S = ∅ := by
   ext p
   rw [show p ∈ surgeryRegion S S ↔ ∃ V W : TangentSpace I p.2,
-      (S.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W from Set.mem_ofPred]
+      (S.metric p.1).inner p.2 V W ≠ (S.metric p.1).inner p.2 V W from Set.mem_ofPred]
   simp
 
-def surgeryRegionMissesParabolicBalls (S S' : SolutionOn (I := I) (M := M) D)
+def surgeryRegionMissesParabolicBalls (S S' : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
     (rho : Real) : Prop :=
   ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
     ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real), ∀ x : M, (s, x) ∉ surgeryRegion S S'
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_iff (S S' : SolutionOn (I := I) (M := M) D)
+theorem surgeryRegionMissesParabolicBalls_iff (S S' : SolutionFamily (I := I) (M := M))
     (rho : Real) :
-    surgeryRegionMissesParabolicBalls S S' rho ↔
+    surgeryRegionMissesParabolicBalls S S' D rho ↔
       ∀ (t : D.FlowTime) (r : Real), 0 < r → r ≤ rho →
         ∀ s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real),
-          S'.base.metric s = S.base.metric s := by
+          S'.metric s = S.metric s := by
   constructor
   · intro h t r hr hrle s hs
     exact metric_eq_of_forall_not_mem_surgeryRegion S S' fun x => h t r hr hrle s hs x
@@ -84,17 +84,17 @@ theorem surgeryRegionMissesParabolicBalls_iff (S S' : SolutionOn (I := I) (M := 
     rw [h t r hr hrle s hs]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_self (S : SolutionOn (I := I) (M := M) D)
+theorem surgeryRegionMissesParabolicBalls_self (S : SolutionFamily (I := I) (M := M))
     (rho : Real) :
-    surgeryRegionMissesParabolicBalls S S rho := by
+    surgeryRegionMissesParabolicBalls S S D rho := by
   intro t r hr hrle s hs x
   rw [surgeryRegion_self S]
   exact Set.notMem_empty (s, x)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_surgeryRegion_of_not_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) {rho : Real}
-    (h : ¬ surgeryRegionMissesParabolicBalls S S' rho) :
+    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (h : ¬ surgeryRegionMissesParabolicBalls S S' D rho) :
     ∃ (t : D.FlowTime) (r s : Real) (x : M), 0 < r ∧ r ≤ rho ∧
       s ∈ Set.Icc ((t : Real) - r ^ 2) (t : Real) ∧ (s, x) ∈ surgeryRegion S S' := by
   by_contra hc
@@ -106,52 +106,52 @@ theorem exists_surgeryRegion_of_not_surgeryRegionMissesParabolicBalls
   exact hc ⟨t, r, s, x, hr, hrle, hs, ⟨v, w, hne⟩⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_mono (S S' : SolutionOn (I := I) (M := M) D)
+theorem surgeryRegionMissesParabolicBalls_mono (S S' : SolutionFamily (I := I) (M := M))
     {rho rho' : Real} (h : rho ≤ rho')
-    (hmiss : surgeryRegionMissesParabolicBalls S S' rho') :
-    surgeryRegionMissesParabolicBalls S S' rho :=
+    (hmiss : surgeryRegionMissesParabolicBalls S S' D rho') :
+    surgeryRegionMissesParabolicBalls S S' D rho :=
   fun t r hr hrle => hmiss t r hr (le_trans hrle h)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem surgeryRegionMissesParabolicBalls_comp (S S' S'' : SolutionOn (I := I) (M := M) D)
-    (rho : Real) (h₁ : surgeryRegionMissesParabolicBalls S S' rho)
-    (h₂ : surgeryRegionMissesParabolicBalls S' S'' rho) :
-    surgeryRegionMissesParabolicBalls S S'' rho := by
+theorem surgeryRegionMissesParabolicBalls_comp (S S' S'' : SolutionFamily (I := I) (M := M))
+    (rho : Real) (h₁ : surgeryRegionMissesParabolicBalls S S' D rho)
+    (h₂ : surgeryRegionMissesParabolicBalls S' S'' D rho) :
+    surgeryRegionMissesParabolicBalls S S'' D rho := by
   have h₁' := (surgeryRegionMissesParabolicBalls_iff S S' rho).1 h₁
   have h₂' := (surgeryRegionMissesParabolicBalls_iff S' S'' rho).1 h₂
   exact (surgeryRegionMissesParabolicBalls_iff S S'' rho).2 fun t r hr hrle s hs => by
     rw [h₂' t r hr hrle s hs, h₁' t r hr hrle s hs]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem metric_eq_of_surgeryRegionMissesParabolicBalls (S S' : SolutionOn (I := I) (M := M) D)
-    {rho : Real} (hrho : 0 < rho) (h : surgeryRegionMissesParabolicBalls S S' rho)
+theorem metric_eq_of_surgeryRegionMissesParabolicBalls (S S' : SolutionFamily (I := I) (M := M))
+    {rho : Real} (hrho : 0 < rho) (h : surgeryRegionMissesParabolicBalls S S' D rho)
     (t : D.FlowTime) :
-    S'.base.metric (t : Real) = S.base.metric (t : Real) :=
+    S'.metric (t : Real) = S.metric (t : Real) :=
   ((surgeryRegionMissesParabolicBalls_iff S S' rho).1 h) t rho hrho le_rfl (t : Real)
     ⟨by linarith [sq_nonneg rho], le_rfl⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem metric_eq_of_surgeryRegionMissesParabolicBalls_of_mem
-    (S S' : SolutionOn (I := I) (M := M) D) {rho s : Real} (hrho : 0 < rho)
-    (h : surgeryRegionMissesParabolicBalls S S' rho)
+    (S S' : SolutionFamily (I := I) (M := M)) {rho s : Real} (hrho : 0 < rho)
+    (h : surgeryRegionMissesParabolicBalls S S' D rho)
     (hs : ∃ t : D.FlowTime, (t : Real) - rho ^ 2 ≤ s ∧ s ≤ (t : Real)) :
-    S'.base.metric s = S.base.metric s := by
+    S'.metric s = S.metric s := by
   obtain ⟨t, ht⟩ := hs
   exact ((surgeryRegionMissesParabolicBalls_iff S S' rho).1 h) t rho hrho le_rfl s ht
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem metricDomination_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) {rho : Real}
-    (h : surgeryRegionMissesParabolicBalls S S' rho) :
-    metricDomination S S' rho := by
+    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (h : surgeryRegionMissesParabolicBalls S S' D rho) :
+    metricDomination S S' D rho := by
   intro t r hr hrle s hs x v
   rw [((surgeryRegionMissesParabolicBalls_iff S S' rho).1 h) t r hr hrle s hs]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem surgeryRegionAgreesOnParabolicBalls_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) {rho : Real}
-    (h : surgeryRegionMissesParabolicBalls S S' rho) :
-    surgeryRegionAgreesOnParabolicBalls S S' rho := by
+    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (h : surgeryRegionMissesParabolicBalls S S' D rho) :
+    surgeryRegionAgreesOnParabolicBalls S S' D rho := by
   intro t B' hr s hs
   refine ⟨Set.univ, isOpen_univ, Set.subset_univ _, fun x _ v w => ?_⟩
   have hmetric := ((surgeryRegionMissesParabolicBalls_iff S S' rho).1 h) t B'.radius
@@ -160,16 +160,16 @@ theorem surgeryRegionAgreesOnParabolicBalls_of_surgeryRegionMissesParabolicBalls
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls
-    (S S' : SolutionOn (I := I) (M := M) D) {rho : Real}
-    (h : surgeryRegionMissesParabolicBalls S S' rho) :
-    isSurgeryNoncollapsingStep S S' rho :=
+    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (h : surgeryRegionMissesParabolicBalls S S' D rho) :
+    isSurgeryNoncollapsingStep S S' D rho :=
   ⟨metricDomination_of_surgeryRegionMissesParabolicBalls S S' h,
     surgeryRegionAgreesOnParabolicBalls_of_surgeryRegionMissesParabolicBalls S S' h⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem surgeryRegion_misses_parabolicBalls_of_agreesOn
-    (S S' : SolutionOn (I := I) (M := M) D) {rho : Real}
-    (h : surgeryRegionAgreesOnParabolicBalls S S' rho) :
+    (S S' : SolutionFamily (I := I) (M := M)) {rho : Real}
+    (h : surgeryRegionAgreesOnParabolicBalls S S' D rho) :
     ∀ (t : D.FlowTime) (B' : FlowMetricBall S' t), B'.radius ≤ rho →
       ∀ s ∈ Set.Icc ((t : Real) - B'.radius ^ 2) (t : Real),
         ∀ x ∈ B'.setAt s, (s, x) ∉ surgeryRegion S S' := by
@@ -178,18 +178,18 @@ theorem surgeryRegion_misses_parabolicBalls_of_agreesOn
   exact (not_mem_surgeryRegion_iff S S' (s, x)).2 (hagree x (hball hx))
 
 theorem kappaNoncollapsedBelowScale_of_surgeryRegionMisses
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : KappaNoncollapsedBelowScale S kappa rho)
-    (hmiss : surgeryRegionMissesParabolicBalls S S' rho) :
-    KappaNoncollapsedBelowScale S' kappa rho :=
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : KappaNoncollapsedBelowScale S D kappa rho)
+    (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
+    KappaNoncollapsedBelowScale S' D kappa rho :=
   kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho h
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
 theorem spatiallyKappaNoncollapsedBelowScale_of_surgeryRegionMisses
-    (S S' : SolutionOn (I := I) (M := M) D) (kappa rho : Real)
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho)
-    (hmiss : surgeryRegionMissesParabolicBalls S S' rho) :
-    SpatiallyKappaNoncollapsedBelowScale S' kappa rho :=
+    (S S' : SolutionFamily (I := I) (M := M)) (kappa rho : Real)
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho)
+    (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
+    SpatiallyKappaNoncollapsedBelowScale S' D kappa rho :=
   spatiallyKappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' kappa rho h
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
@@ -211,42 +211,42 @@ open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMe
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
 def OldData.noncollapsingBelowScale (d : OldData)
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real) : Prop :=
-  KappaNoncollapsedBelowScale S d.noncollapsing rho
+    (S : SolutionFamily (I := ThreeModel) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  KappaNoncollapsedBelowScale S D d.noncollapsing rho
 
 theorem OldData.noncollapsingBelowScale_iff (d : OldData)
-    (S : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real) :
-    d.noncollapsingBelowScale S rho ↔ KappaNoncollapsedBelowScale S d.noncollapsing rho :=
+    (S : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real) :
+    d.noncollapsingBelowScale S D rho ↔ KappaNoncollapsedBelowScale S D d.noncollapsing rho :=
   Iff.rfl
 
 theorem OldData.noncollapsingBelowScale_of_surgeryRegionMisses (d : OldData)
-    (S S' : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real)
-    (h : d.noncollapsingBelowScale S rho)
-    (hmiss : surgeryRegionMissesParabolicBalls S S' rho) :
-    d.noncollapsingBelowScale S' rho :=
+    (S S' : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real)
+    (h : d.noncollapsingBelowScale S D rho)
+    (hmiss : surgeryRegionMissesParabolicBalls S S' D rho) :
+    d.noncollapsingBelowScale S' D rho :=
   kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' d.noncollapsing rho h
     (isSurgeryNoncollapsingStep_of_surgeryRegionMissesParabolicBalls S S' hmiss)
 
 theorem OldData.noncollapsingBelowScale_of_isSurgeryNoncollapsingStep (d : OldData)
-    (S S' : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real)
-    (h : d.noncollapsingBelowScale S rho)
-    (hstep : isSurgeryNoncollapsingStep S S' rho) :
-    d.noncollapsingBelowScale S' rho :=
+    (S S' : SolutionFamily (I := ThreeModel) (M := M)) (rho : Real)
+    (h : d.noncollapsingBelowScale S D rho)
+    (hstep : isSurgeryNoncollapsingStep S S' D rho) :
+    d.noncollapsingBelowScale S' D rho :=
   kappaNoncollapsedBelowScale_of_isSurgeryNoncollapsingStep S S' d.noncollapsing rho h hstep
 
 theorem OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale (d : OldData)
-    (S : SolutionOn (I := ThreeModel) (M := M) D) {rho : Real}
-    (h : d.noncollapsingBelowScale S rho) {t : D.FlowTime} (B : FlowMetricBall S t)
+    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho : Real}
+    (h : d.noncollapsingBelowScale S D rho) {t : D.FlowTime} (B : FlowMetricBall S t)
     (hr : B.radius ≤ rho) (hB : B.IsRmControlled) (hvol : B.volume ≠ ⊤) :
     d.noncollapsing * B.radius ^ Module.finrank Real ThreeSpace ≤ (B.volume).toReal :=
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale S h B hr hB hvol
 
 theorem OldData.not_noncollapsingBelowScale_of_volume_toReal_lt (d : OldData)
-    (S : SolutionOn (I := ThreeModel) (M := M) D) {rho : Real} {t : D.FlowTime}
+    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho : Real} {t : D.FlowTime}
     (B : FlowMetricBall S t) (hr : B.radius ≤ rho) (hB : B.IsRmControlled)
     (hvol : B.volume ≠ ⊤)
     (hlt : (B.volume).toReal < d.noncollapsing * B.radius ^ Module.finrank Real ThreeSpace) :
-    ¬ d.noncollapsingBelowScale S rho := fun h =>
+    ¬ d.noncollapsingBelowScale S D rho := fun h =>
   absurd (OldData.mul_pow_le_volume_toReal_of_noncollapsingBelowScale d S h B hr hB hvol)
     (not_le_of_gt hlt)
 
@@ -289,11 +289,11 @@ open DifferentialGeometry.RicciFlow.Perelman (KappaNoncollapsedBelowScale FlowMe
   mul_pow_le_volume_toReal_of_kappaNoncollapsedBelowScale)
 
 theorem exists_oldData_noncollapsing_not_noncollapsingBelowScale
-    (S : SolutionOn (I := ThreeModel) (M := M) D) {rho v : Real} (hv : 0 < v)
+    (S : SolutionFamily (I := ThreeModel) (M := M)) {rho v : Real} (hv : 0 < v)
     {t : D.FlowTime} (B : FlowMetricBall S t) (hr : B.radius ≤ rho)
     (hB : B.IsRmControlled) (hvol : B.volume ≠ ⊤)
     (hlt : (B.volume).toReal < v * B.radius ^ Module.finrank Real ThreeSpace) :
-    ∃ d : OldData, d.noncollapsing = v ∧ ¬ d.noncollapsingBelowScale S rho := by
+    ∃ d : OldData, d.noncollapsing = v ∧ ¬ d.noncollapsingBelowScale S D rho := by
   obtain ⟨d, hd⟩ := exists_oldData_noncollapsing_eq v hv
   exact ⟨d, hd, fun h => d.not_noncollapsingBelowScale_of_volume_toReal_lt S
     B hr hB hvol (by rw [hd]; exact hlt) h⟩

@@ -82,10 +82,10 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
     {kappa : ℝ} (hK : KLim kappa F)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
     (Phi : PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
@@ -98,19 +98,19 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
   let _ : ConnectedSpace F.M := hK.connected
   have hzero : (0 : ℝ) ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
-  have hcompleteSource : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcompleteSource : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hK.complete 0 hzero⟩
-  have hsecSource : ∀ y : F.M, metricRm04At (I := I) (F.S.base.metric 0) y ∈
+  have hsecSource : ∀ y : F.M, metricRm04At (I := I) (F.S.metric 0) y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := F.M) := by
     intro y
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
-      (I := I) (F.S.base.metric 0) y).mpr
+      (I := I) (F.S.metric 0) y).mpr
     intro v w
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
       (fun _ => 1) (fun _ => v) (fun _ => w)
     simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
-  exact terminalLine_of_exact_sequence (F.S.base.metric 0) hcompleteSource hsecSource
+  exact terminalLine_of_exact_sequence (F.S.metric 0) hcompleteSource hsecSource
     p x (fun i => Real.sqrt (F.S.scalar 0 (x i))) (fun i => Real.sqrt_pos.mpr (hQ i))
     (terminalCurvatureNormalizedFlowSeq_atZero_eq F hK x hQ)
     hescape hscaled hpsi Phi C hreference hcomplete hconnected
@@ -119,10 +119,10 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     {kappa : ℝ} (hK : KLim kappa F) (hdim : 2 ≤ Module.finrank ℝ E)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
     (Phi : PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
@@ -157,7 +157,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     intro i y
     let g : SmoothRiemannianMetric I F.M :=
       scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-        (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+        (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
     change metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := F.M)
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I) g y).mpr

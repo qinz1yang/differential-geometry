@@ -42,11 +42,11 @@ private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : 
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {yStar : SpatialNeckSphere} {p : M} {t epsilon : ℝ}
 
 private theorem strongNeckTensorNorm_bound
-    (W : StrongNeckWitness S yStar p t epsilon)
+    (W : StrongNeckWitness S D yStar p t epsilon)
     (hKU : (univ ×ˢ Icc (-epsilon⁻¹) epsilon⁻¹ : Set Geometry.Neck.Cylinder) ⊆
       spatialNeckBuffer epsilon)
     (jet : ℕ → ℝ → Tensor0SField (I := Geometry.Neck.CylinderModel) (M := Geometry.Neck.Cylinder) (n := ∞) 2)
@@ -88,8 +88,8 @@ private theorem strongNeckTensorNorm_bound
     _ ≤ epsilon := hdelta.le
 
 theorem KappaSolutions.StrongNeckWitness.exists_strongNeck
-    (W : StrongNeckWitness S yStar p t epsilon) (hsmall : epsilon < 1 / 11) :
-    ∃ N : StrongNeck S epsilon p t,
+    (W : StrongNeckWitness S D yStar p t epsilon) (hsmall : epsilon < 1 / 11) :
+    ∃ N : StrongNeck S D epsilon p t,
       N.map.source = spatialNeckBuffer epsilon ∧
       N.map.target = range W.embedding ∧
       N.center = yStar ∧

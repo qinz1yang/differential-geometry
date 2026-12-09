@@ -55,14 +55,14 @@ private theorem lVelocity_pull
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace N] in
 theorem lRegularizedAccel_pull
-    (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T s : Real) (x : M) (A : TangentSpace I x) :
     mfderiv I I (Phi : M → N) x
         (lRegularizedAccel (solutionOnPullback (I := I) S Phi) T s x A) =
       lRegularizedAccel S T s (Phi x) (mfderiv I I (Phi : M → N) x A) := by
   let SP := solutionOnPullback (I := I) S Phi
   let t := T - s ^ 2
-  let g := S.base.metric t
+  let g := S.metric t
   let Yback : TangentSpace I (Phi x) → TangentSpace I x :=
     fun Y => mfderiv I I (Phi.symm : N → M) (Phi x) Y
   apply (metricFlatEquiv (I := I) g (Phi x)).injective
@@ -106,19 +106,19 @@ theorem lRegularizedAccel_pull
       g.inner (Phi x) Y
         (mfderiv I I (Phi : M → N) x
           (lRegularizedAccel SP T s x A)) := g.symm _ _ _
-    _ = (SP.base.metric t).inner x
+    _ = (SP.metric t).inner x
         (Yback Y) (lRegularizedAccel SP T s x A) := by
-          rw [show SP.base.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
+          rw [show SP.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
             Diffeomorph.pullbackMetric_inner, hY]
-    _ = 2 * s ^ 2 * (SP.base.metric t).inner x
-          (gradientFun (I := I) (SP.base.metric t) (SP.scalar t) x) (Yback Y) -
+    _ = 2 * s ^ 2 * (SP.metric t).inner x
+          (gradientFun (I := I) (SP.metric t) (SP.scalar t) x) (Yback Y) -
         4 * s * SP.ricciAt t x (vec2 (Yback Y) A) :=
       by simpa only [t] using lRegularizedAccel_inner SP T s x A (Yback Y)
     _ = 2 * s ^ 2 * g.inner (Phi x)
           (gradientFun (I := I) g (S.scalar t) (Phi x)) Y -
         4 * s * S.ricciAt t (Phi x)
           (vec2 Y (mfderiv I I (Phi : M → N) x A)) := by
-      rw [show SP.base.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
+      rw [show SP.metric t = Diffeomorph.pullbackMetric (I := I) g Phi from rfl,
         Diffeomorph.pullbackMetric_inner, hgradMap, hY, hric]
     _ = g.inner (Phi x)
         Y (lRegularizedAccel S T s (Phi x) (mfderiv I I (Phi : M → N) x A)) := by
@@ -131,11 +131,11 @@ theorem lRegularizedAccel_pull
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace N] in
 theorem isLRegularizedCurve_pull
-    (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (alpha : Real → M) (J : Set Real) (x : M)
     (Z : TangentSpace I x) (halpha :
-      IsLRegularizedCurveOn (solutionOnPullback (I := I) S Phi) T alpha J x Z) :
-    IsLRegularizedCurveOn S T (fun s => Phi (alpha s)) J (Phi x)
+      IsLRegularizedCurveOn (solutionOnPullback (I := I) S Phi) D T alpha J x Z) :
+    IsLRegularizedCurveOn S D T (fun s => Phi (alpha s)) J (Phi x)
       (mfderiv I I (Phi : M → N) x Z) := by
   refine ⟨?_, ?_, ?_⟩
   · change Phi (alpha 0) = Phi x
@@ -156,7 +156,7 @@ theorem isLRegularizedCurve_pull
       rw [heq]
       exact hmap
     · have hnat := covAlong_natMDiff (I := I)
-        (S.base.metric (T - s ^ 2)) Phi alpha
+        (S.metric (T - s ^ 2)) Phi alpha
         (fun r => lVelocity (I := I) alpha r) s hmd hvel
       have hvelEq :
           (fun r => mfderiv I I (Phi : M → N) (alpha r)
@@ -166,7 +166,7 @@ theorem isLRegularizedCurve_pull
         exact (lVelocity_pull (I := I) Phi alpha r).symm
       have hacc' :
           covDerivAlong (I := I)
-              (Diffeomorph.pullbackMetric (I := I) (S.base.metric (T - s ^ 2)) Phi)
+              (Diffeomorph.pullbackMetric (I := I) (S.metric (T - s ^ 2)) Phi)
               alpha (fun r => lVelocity (I := I) alpha r) s =
             lRegularizedAccel (solutionOnPullback (I := I) S Phi) T s (alpha s)
               (lVelocity (I := I) alpha s) := hacc
@@ -174,26 +174,24 @@ theorem isLRegularizedCurve_pull
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem solution_pull_inv
-    (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N) :
+    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N) :
     solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm = S := by
   cases S with
-  | mk base =>
-      cases base with
-      | mk metric =>
-          unfold solutionOnPullback
-          congr 2
-          funext t
-          change Diffeomorph.pullbackMetric
-              (Diffeomorph.pullbackMetric (metric t) Phi) Phi.symm = metric t
-          rw [Diffeomorph.pullbackMetric_trans, Phi.symm_trans_self,
-            Diffeomorph.pullbackMetric_refl]
+  | mk metric =>
+      unfold solutionOnPullback
+      congr 1
+      funext t
+      change Diffeomorph.pullbackMetric
+          (Diffeomorph.pullbackMetric (metric t) Phi) Phi.symm = metric t
+      rw [Diffeomorph.pullbackMetric_trans, Phi.symm_trans_self,
+        Diffeomorph.pullbackMetric_refl]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 theorem lRegularizedDomain_pull
-    (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (x : M) (Z : TangentSpace I x) :
-    lRegularizedDomain (solutionOnPullback (I := I) S Phi) T x Z =
-      lRegularizedDomain S T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
+    lRegularizedDomain (solutionOnPullback (I := I) S Phi) D T x Z =
+      lRegularizedDomain S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
   ext s
   constructor
   · rintro ⟨alpha, J, hJopen, hJconn, h0J, hsJ, halpha⟩
@@ -204,7 +202,7 @@ theorem lRegularizedDomain_pull
         solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm = S :=
       solution_pull_inv (I := I) S Phi
     have hbeta' : IsLRegularizedCurveOn
-        (solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm)
+        (solutionOnPullback (I := I) (solutionOnPullback (I := I) S Phi) Phi.symm) D
         T beta J (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
       rw [hdouble]
       exact hbeta
@@ -222,18 +220,18 @@ theorem lRegularizedDomain_pull
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedCurve_pull
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
     (Phi : M ≃ₘ⟮I, I⟯ N) (T : Real) (x : M) (Z : TangentSpace I x) (s : Real) :
-    lRegularizedCurve S T (Phi x) (mfderiv I I (Phi : M → N) x Z) s =
-      Phi (lRegularizedCurve (solutionOnPullback (I := I) S Phi) T x Z s) := by
-  by_cases hs : s ∈ lRegularizedDomain (solutionOnPullback (I := I) S Phi) T x Z
+    lRegularizedCurve S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) s =
+      Phi (lRegularizedCurve (solutionOnPullback (I := I) S Phi) D T x Z s) := by
+  by_cases hs : s ∈ lRegularizedDomain (solutionOnPullback (I := I) S Phi) D T x Z
   · obtain ⟨J, hJopen, hJconn, h0J, hsJ, hchosen⟩ :=
       lRegularizedChosen_spec (solutionOnPullback (I := I) S Phi) T x Z hs
     have hmap := isLRegularizedCurve_pull (I := I) S Phi T
       (lRegularizedChosen (solutionOnPullback (I := I) S Phi) T x Z hs) J x Z hchosen
     have heq := lRegularizedCurve_eqOn S hS T hJopen hJconn h0J hmap hsJ
     rw [heq, lRegularizedCurve_of_mem hs]
-  · have ht : s ∉ lRegularizedDomain S T (Phi x)
+  · have ht : s ∉ lRegularizedDomain S D T (Phi x)
         (mfderiv I I (Phi : M → N) x Z) := by
       rw [← lRegularizedDomain_pull (I := I) S Phi T x Z]
       exact hs
@@ -241,10 +239,10 @@ theorem lRegularizedCurve_pull
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] in
 theorem lExpDomain_pull
-    (S : SolutionOn (I := I) (M := N) D) (Phi : M ≃ₘ⟮I, I⟯ N)
+    (S : SolutionFamily (I := I) (M := N)) (Phi : M ≃ₘ⟮I, I⟯ N)
     (T : Real) (x : M) (Z : TangentSpace I x) :
-    lExpDomain (solutionOnPullback (I := I) S Phi) T x Z =
-      lExpDomain S T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
+    lExpDomain (solutionOnPullback (I := I) S Phi) D T x Z =
+      lExpDomain S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) := by
   ext tau
   simp only [lExpDomain, mem_ofPred_eq, and_congr_right_iff]
   intro _
@@ -253,10 +251,10 @@ theorem lExpDomain_pull
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExp_pull
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn (I := I) S D)
     (Phi : M ≃ₘ⟮I, I⟯ N) (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real) :
-    lExp S T (Phi x) (mfderiv I I (Phi : M → N) x Z) tau =
-      Phi (lExp (solutionOnPullback (I := I) S Phi) T x Z tau) := by
+    lExp S D T (Phi x) (mfderiv I I (Phi : M → N) x Z) tau =
+      Phi (lExp (solutionOnPullback (I := I) S Phi) D T x Z tau) := by
   exact lRegularizedCurve_pull (I := I) S hS Phi T x Z (Real.sqrt tau)
 
 end DifferentialGeometry.RicciFlow.Perelman
@@ -287,12 +285,12 @@ variable {E F H G M N : Type*}
   {D : RealTimeInterval}
 
 theorem lRegularizedAccel_pullback
-    (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     (T s : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I J Φ x (lRegularizedAccel (S.pullback Φ) T s x v) =
       lRegularizedAccel S T s (Φ x) (mfderiv I J Φ x v) := by
   let instCompleteF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
-  let g := S.base.metric (T - s ^ 2)
+  let g := S.metric (T - s ^ 2)
   have hscalar : (S.pullback Φ).scalar (T - s ^ 2) =
       S.scalar (T - s ^ 2) ∘ (Φ : M → N) := by
     funext y
@@ -338,35 +336,35 @@ variable {E F H G M N : Type*}
   {D : RealTimeInterval}
 
 theorem IsLRegularizedGeodesicOn.comp_diffeomorph
-    (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ}
-    (h : IsLRegularizedGeodesicOn (S.pullback Φ) T alpha K) :
-    IsLRegularizedGeodesicOn S T (Φ ∘ alpha) K := by
+    (h : IsLRegularizedGeodesicOn (S.pullback Φ) D T alpha K) :
+    IsLRegularizedGeodesicOn S D T (Φ ∘ alpha) K := by
   intro s hs
   obtain ⟨ht, hmd, hvel, hacc⟩ := h s hs
   refine ⟨ht, (Φ.contMDiff.mdifferentiableAt (by decide)).comp s hmd, ?_, ?_⟩
   · have hmap := chartRep_map_diff Φ alpha
       (fun r => lVelocity (I := I) alpha r) s hmd hvel
     simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hmap
-  · have hnat := covDerivAlong_pullback (S.base.metric (T - s ^ 2)) Φ alpha
+  · have hnat := covDerivAlong_pullback (S.metric (T - s ^ 2)) Φ alpha
       (fun r => lVelocity (I := I) alpha r) s hmd hvel
     change covDerivAlong
-      (Diffeomorph.pullbackMetricCross (S.base.metric (T - s ^ 2)) Φ) alpha
+      (Diffeomorph.pullbackMetricCross (S.metric (T - s ^ 2)) Φ) alpha
       (fun r => lVelocity (I := I) alpha r) s = _ at hacc
     rw [hacc, lRegularizedAccel_pullback] at hnat
     simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
 
 theorem isLRegularizedGeodesicOn_pullback_iff
-    (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
+    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ} :
-    IsLRegularizedGeodesicOn (S.pullback Φ) T alpha K ↔
-      IsLRegularizedGeodesicOn S T (Φ ∘ alpha) K := by
+    IsLRegularizedGeodesicOn (S.pullback Φ) D T alpha K ↔
+      IsLRegularizedGeodesicOn S D T (Φ ∘ alpha) K := by
   constructor
   · exact IsLRegularizedGeodesicOn.comp_diffeomorph S Φ
   · intro h
     have hsource : IsLRegularizedGeodesicOn
-        ((S.pullback Φ).pullback Φ.symm) T (Φ ∘ alpha) K := by
-      simpa only [SolutionOn.pullback_symm] using h
+        ((S.pullback Φ).pullback Φ.symm) D T (Φ ∘ alpha) K := by
+      simpa only [SolutionFamily.pullback_symm] using h
     have h' := IsLRegularizedGeodesicOn.comp_diffeomorph (S.pullback Φ) Φ.symm hsource
     have heq : Φ.symm ∘ (Φ ∘ alpha) = alpha := by
       funext s

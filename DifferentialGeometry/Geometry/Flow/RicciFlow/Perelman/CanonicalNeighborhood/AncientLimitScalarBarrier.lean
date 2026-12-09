@@ -67,7 +67,7 @@ theorem ancientKappa_scalar_strictLowerBound_of_compact
   let _ : Nonempty F.M := ⟨F.basepoint⟩
   have hcont : ContinuousOn (fun x : F.M => F.S.scalar 0 x) (Set.univ : Set F.M) :=
     (DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := F.M)
-      (F.S.base.metric 0)).continuous.continuousOn
+      (F.S.metric 0)).continuous.continuousOn
   obtain ⟨x0, -, hmin⟩ :=
     (isCompact_univ : IsCompact (Set.univ : Set F.M)).exists_isMinOn Set.univ_nonempty hcont
   exact ⟨F.S.scalar 0 x0, ancientKappa_scalar_pos F hF le_rfl x0,
@@ -98,8 +98,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem scalarLowerBarrier_strict_of_maximalPointSlabLimitSelection
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M) {kappa : Real}
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT)) (o : TangentOrientationSection M) {kappa : Real}
     (h : MaximalPointSlabLimitSelection.{u} hT S hS o kappa)
     {theta : Real} (htheta : 0 < theta)
     (x : Nat → M) (t : Nat → Real) (htpos : ∀ i, 0 < t i)

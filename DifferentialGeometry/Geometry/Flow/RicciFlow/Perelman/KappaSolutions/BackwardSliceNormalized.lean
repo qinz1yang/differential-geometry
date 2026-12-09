@@ -50,19 +50,19 @@ theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -73,10 +73,10 @@ theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
     {t : ℝ} (ht : t ∈ Ioo 1 T) :
     ∃ hf : ContMDiff I 𝓘(ℝ) ∞ (fun x => ell (x, projIcc 1 T hT.le t)),
       Geometry.normalizedGradientRicciSoliton
-        (scaleMetric t⁻¹ (inv_pos.mpr (zero_lt_one.trans ht.1)) (L.S.base.metric (1 - t)))
+        (scaleMetric t⁻¹ (inv_pos.mpr (zero_lt_one.trans ht.1)) (L.S.metric (1 - t)))
         ⟨(fun x => ell (x, projIcc 1 T hT.le t)), hf⟩ ∧
       normalizedShrinkerMass
-        (scaleMetric t⁻¹ (inv_pos.mpr (zero_lt_one.trans ht.1)) (L.S.base.metric (1 - t)))
+        (scaleMetric t⁻¹ (inv_pos.mpr (zero_lt_one.trans ht.1)) (L.S.metric (1 - t)))
         (fun x => ell (x, projIcc 1 T hT.le t)) = asymptoticReducedVolume F.S 0 p := by
   have htpos := zero_lt_one.trans ht.1
   have hs : 1 - t ∈ Icc (1 - T) (0 : ℝ) := ⟨by linarith [ht.2], by linarith [ht.1]⟩
@@ -84,7 +84,7 @@ theorem backward_flow_reducedLength_limit_normalized_shrinker_and_mass
     backward_flow_reducedLength_limit_gradientRicciSoliton_and_hamiltonNormalized
       F hF p tau htau q L Phi R G hG hmetric hT ell hell hLip hescape hconv hcomplete ht
   refine ⟨hf, ?_, ?_⟩
-  · have hc : RiemannianMetricComplete (L.S.base.metric (1 - t)) := ⟨hcomplete (1 - t) hs⟩
+  · have hc : RiemannianMetricComplete (L.S.metric (1 - t)) := ⟨hcomplete (1 - t) hs⟩
     simpa only [one_div] using Geometry.normalizedGradientRicciSoliton_scaleMetric_of_hamiltonNormalized
       hc hsol hham (one_div_pos.mpr htpos)
   · rw [normalizedShrinkerMass_scaleMetric_inv_eq_lintegral_perelmanDensity _ htpos]
@@ -114,19 +114,19 @@ theorem backward_flow_reducedLength_limit_scalar_pos
     (hG : ∀ K : Set L.M, IsCompact K → ∀ᶠ n in atTop,
       ∃ U : Set L.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Phi.source n ∧
         ∀ t : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
-          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.base.metric t).inner
+          (G n t).inner x v w = (((backwardFlowSequence F tau htau q).term (subseq n)).S.metric t).inner
             (Phi.map n x) (mfderiv I I (Phi.map n) x v) (mfderiv I I (Phi.map n) x w))
     (hmetric : ∀ a b : ℝ, Icc a b ⊆ Iic 0 → ∀ K : Set L.M, IsCompact K →
       ∀ r : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc a b,
-        metricDerivNormSupOn K r (G n t) (L.S.base.metric t) R < epsilon)
+        metricDerivNormSupOn K r (G n t) (L.S.metric t) R < epsilon)
     {T : ℝ} (hT : 1 < T) (ell : C(L.M × Icc (1 : ℝ) T, ℝ))
     (hell : ∀ Q : Set (L.M × Icc (1 : ℝ) T), IsCompact Q → TendstoUniformlyOn
       (fun n w => redLength F.S 0 p (Phi.map n w.1) (tau (subseq n) * w.2)) ell atTop Q)
     (hLip : ∀ B : ℝ, 0 ≤ B → ∃ K : ℝ≥0,
-      ∀ x ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
-      ∀ y ∈ riemannianClosedBallOf (L.S.base.metric 0) L.basepoint B,
+      ∀ x ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
+      ∀ y ∈ riemannianClosedBallOf (L.S.metric 0) L.basepoint B,
       ∀ s t : Icc (1 : ℝ) T, |ell (x, s) - ell (y, t)| ≤
-        (K : ℝ) * ((riemannianEDistOf (L.S.base.metric 0) x y).toReal + |(s : ℝ) - t|))
+        (K : ℝ) * ((riemannianEDistOf (L.S.metric 0) x y).toReal + |(s : ℝ) - t|))
     (hescape : Tendsto (tau ∘ subseq) atTop atTop)
     (hconv : ∀ t ∈ Icc (1 - T) (0 : ℝ),
       ∃ C : MetricConvergenceData (Phi.atTime
@@ -135,7 +135,7 @@ theorem backward_flow_reducedLength_limit_scalar_pos
         (Phi.atTime (X := backwardFlowSequence F tau htau q) (L := L) t) i)
     (hcomplete : ∀ t ∈ Icc (1 - T) (0 : ℝ), MetricComplete (L.atTime t))
     {t : ℝ} (ht : t ∈ Ioo 1 T) (x : L.M) :
-    0 < metricScalarAt (L.S.base.metric (1 - t)) x := by
+    0 < metricScalarAt (L.S.metric (1 - t)) x := by
   have hmass : asymptoticReducedVolume F.S 0 p ≠ 1 :=
     (ancient_asymptoticReducedVolume_lt_one F hF p).ne
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := neZero_finrank_of_isAncientKappaSolution F hF
@@ -221,14 +221,14 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     F hF p sigma hsigma q L Phi R G hG hmetric (by norm_num : (1 : ℝ) < 3)
     ell hell hLip hsescape hconv' hcomp' (t := 2) (by norm_num)
   let P : PointedRiemannianManifold.{u, 0, uH} (I := I) :=
-    { L.atTime (-1) with metric := scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1)) }
+    { L.atTime (-1) with metric := scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.metric (-1)) }
   let Psi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi := {
     partialDiffeomorph := Phi.partialDiffeomorph
     source_exhausts := Phi.source_exhausts
     base_mem := Phi.base_mem
     basepoint_map := Phi.basepoint_map }
   have hmetric' : MetricCInfConvergenceOnCompacts (fun i => G i (-1))
-      (L.S.base.metric (-1)) R := by
+      (L.S.metric (-1)) R := by
     as_aux_lemma =>
       intro K hK r epsilon hepsilon
       obtain ⟨N, hN⟩ := hmetric (-1) (-1) (fun _ ht => ht.2.trans (by norm_num)) K hK r epsilon hepsilon
@@ -236,7 +236,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
   let GS := fun i => scaleMetric (2 : ℝ)⁻¹ (by norm_num) (G i (-1))
   have hscaled : MetricCInfConvergenceOnCompacts GS P.metric P.metric :=
     (metricCInfConvOnCompacts_scale_all (2 : ℝ)⁻¹ (by norm_num)
-      (fun i => G i (-1)) (L.S.base.metric (-1)) R hmetric').change_reference P.metric
+      (fun i => G i (-1)) (L.S.metric (-1)) R hmetric').change_reference P.metric
   have hscaledG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Psi.source i ∧
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
@@ -253,9 +253,9 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
       have htime : sigma (phi i) * ((-1 : ℝ) - 1) = -tau (phi i) := by dsimp [sigma]; ring
       rw [htime]
       change (2 : ℝ)⁻¹ * ((sigma (phi i))⁻¹ *
-        (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
+        (F.S.metric (-tau (phi i))).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) =
-        (tau (phi i))⁻¹ * (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
+        (tau (phi i))⁻¹ * (F.S.metric (-tau (phi i))).inner (Phi.map i x)
           (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)
       dsimp only [sigma]
       have hscale (s : ℝ) : (2 : ℝ)⁻¹ * (s / 2)⁻¹ = s⁻¹ := by
@@ -273,7 +273,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
       intro y _hy _hysrc
       change metricAlgebraicCurvatureTensorAt
         (scaleMetric (tau (phi i))⁻¹ (inv_pos.mpr (htau _))
-          (F.S.base.metric (-tau (phi i)))) (Psi.map i y) ∈ _
+          (F.S.metric (-tau (phi i)))) (Psi.map i y) ∈ _
       rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
       apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau _)).le
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff _ _).mpr
@@ -283,21 +283,21 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
           (Psi.map i y) m c v w
   have hcomplete : MetricComplete P := by
     as_aux_lemma =>
-      have hc : RiemannianMetricComplete (L.S.base.metric (-1)) := ⟨hcomp (-1) (by norm_num)⟩
+      have hc : RiemannianMetricComplete (L.S.metric (-1)) := ⟨hcomp (-1) (by norm_num)⟩
       exact (hc.of_lower (by norm_num : (0 : ℝ) < 2⁻¹) (fun _ _ => le_rfl)).complete
   refine ⟨P, phi, hphi, Psi, C, hcanonical, href, hcomplete, hconn, ?_, hcone,
     ⟨fun x => ell (x, projIcc 1 3 (by norm_num) 2), hf⟩, ?_, ?_, ?_⟩
   · intro x
     change L.M at x
-    change 0 < metricScalarAt (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1))) x
+    change 0 < metricScalarAt (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.metric (-1))) x
     rw [metricScalarAt_scaleMetric, inv_inv]
     exact mul_pos (by norm_num) (by simpa only [show (1 : ℝ) - 2 = -1 by norm_num] using hpos x)
   · change Geometry.normalizedGradientRicciSoliton
-      (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1)))
+      (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.metric (-1)))
       ⟨fun x => ell (x, projIcc 1 3 (by norm_num) 2), hf⟩
     simpa only [show (1 : ℝ) - 2 = -1 by norm_num] using hsol
   · change normalizedShrinkerMass
-      (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1)))
+      (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.metric (-1)))
       (fun x => ell (x, projIcc 1 3 (by norm_num) 2)) = _
     simpa only [show (1 : ℝ) - 2 = -1 by norm_num] using hmass
   · intro K hK

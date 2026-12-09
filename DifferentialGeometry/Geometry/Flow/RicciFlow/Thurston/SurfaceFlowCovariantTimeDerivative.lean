@@ -62,8 +62,8 @@ private theorem hasDerivAt_apply_update {r : ℕ} {x : M}
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
 
-theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {r : ℕ}
+theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {r : ℕ}
     (A Ad : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (hA : ∀ V : Fin r → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
@@ -72,9 +72,9 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
     (hAd : ∀ t ∈ D.regular, ∀ x (v : Fin r → TangentSpace I x),
       HasDerivAt (fun s => A s x v) (Ad t x v) t)
     {t : ℝ} (ht : t ∈ D.regular) (x : M) (w : TangentSpace I x) (v : Fin r → TangentSpace I x) :
-    HasDerivAt (fun s => covStep (S.family.metric s) r (A s) x (Fin.cons w v))
-      (covStep (S.family.metric t) r (Ad t) x (Fin.cons w v) -
-        ∑ i, A t x (Function.update v i (leviCivitaVariation S.family.metric t x (v i) w))) t := by
+    HasDerivAt (fun s => covStep (S.metric s) r (A s) x (Fin.cons w v))
+      (covStep (S.metric t) r (Ad t) x (Fin.cons w v) -
+        ∑ i, A t x (Function.update v i (leviCivitaVariation S.metric t x (v i) w))) t := by
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
     (n := (⊤ : ℕ∞)) x w
@@ -82,10 +82,10 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (v a)
   have hv : v = fun q => V q x := funext fun q => (hV q).symm
   subst hv hX
-  have hfun : (fun s => covStep (S.family.metric s) r (A s) x (Fin.cons (X x) fun q => V q x)) =
+  have hfun : (fun s => covStep (S.metric s) r (A s) x (Fin.cons (X x) fun q => V q x)) =
       fun s => mvfderiv I (fun y => A s y (fun q => V q y)) x (X x) -
         ∑ q : Fin r, A s x (Function.update (fun b => V b x) q
-          ((leviCivitaConnection (S.family.metric s)) (fun y => V q y) x (X x))) :=
+          ((leviCivitaConnection (S.metric s)) (fun y => V q y) x (X x))) :=
     funext fun s => covStep_eval_smooth_slots _ r (A s) X V x
   rw [hfun, covStep_eval_smooth_slots _ r (Ad t) X V x]
   have hint : I.IsInteriorPoint x := BoundarylessManifold.isInteriorPoint
@@ -102,11 +102,11 @@ theorem flow_covStep_hasDerivAt {D : RealTimeInterval} (S : SolutionOn (I := I) 
     (fun y => hAd t ht y _) (X x)
   have h2 : ∀ q ∈ (Finset.univ : Finset (Fin r)), HasDerivAt
       (fun s => A s x (Function.update (fun b => V b x) q
-        ((leviCivitaConnection (S.family.metric s)) (fun y => V q y) x (X x))))
+        ((leviCivitaConnection (S.metric s)) (fun y => V q y) x (X x))))
       (Ad t x (Function.update (fun b => V b x) q
-          ((leviCivitaConnection (S.family.metric t)) (fun y => V q y) x (X x))) +
+          ((leviCivitaConnection (S.metric t)) (fun y => V q y) x (X x))) +
         A t x (Function.update (fun b => V b x) q
-          (leviCivitaVariation S.family.metric t x (V q x) (X x)))) t := fun q _ =>
+          (leviCivitaVariation S.metric t x (V q x) (X x)))) t := fun q _ =>
     hasDerivAt_apply_update (hAd t ht x) _ q
       (leviCivita_hasDerivAt_of_solution S hS ⟨t, ht⟩
         ((V q).contMDiff x |>.mdifferentiableAt (by simp)) (X x))

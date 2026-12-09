@@ -23,11 +23,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_boundary_diffeomorph_of_core_ball_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     (A : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
@@ -56,7 +56,7 @@ theorem LocalCap.exists_boundary_diffeomorph_of_core_ball_chart
     exact ⟨(q, 0), ⟨mem_univ q, rfl⟩, rfl⟩
 
 theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :
@@ -87,7 +87,7 @@ theorem LocalCap.exists_ball_chart_eqOn_tube_neighborhood_of_core_ball_chart
   rw [hBU, hcore, cap.tube_eq, ← cap.union_eq]
 
 theorem LocalCap.exists_ball_chart_of_core_ball_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     (A : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
     (hA : Metric.closedBall (0 : ThreeSpace) 1 ⊆ A.source)
     (hcore : A '' Metric.closedBall (0 : ThreeSpace) 1 = cap.core.carrier) :

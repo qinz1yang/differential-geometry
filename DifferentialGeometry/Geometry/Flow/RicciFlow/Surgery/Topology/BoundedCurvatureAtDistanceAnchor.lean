@@ -64,7 +64,7 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
   let U : TopologicalSpace.Opens ThreeSpace := standardCapWindow D₂
   have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
   refine DifferentialGeometry.RicciFlow.scalar_le_of_capWindow_dichotomy
-    g CWP U Geometry.Neck.StandardCap.metric (Rn := Rn) (A := A) (D := D) (QB := QB) (AB := AB)
+    g CWP U Geometry.Neck.StandardCap.metric (Rn := Rn) (A := A) (QB := QB) (AB := AB)
     (D1 := D₁) (r := r) (eta3 := η₃) (Cup := Cup) (Lc := Lc)
     hRn hA hD hQB hCup hLc hAB hr ?_ ?_ z x hz hzx
   · exact hB3e
@@ -132,7 +132,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
         Λ ≤ (G n).flow.scalar (t n) (y n) * τ →
         ∀ z x : ((H n).stage (Fin.last (H n).eventCount)).Carrier,
           (G n).flow.scalar τ z ≤ A * (G n).flow.scalar (t n) (y n) →
-          riemannianEDistOf ((G n).flow.base.metric τ) z x <
+          riemannianEDistOf ((G n).flow.metric τ) z x <
             ENNReal.ofReal (Dd / Real.sqrt ((G n).flow.scalar (t n) (y n))) →
           (G n).flow.scalar τ x ≤ C * (G n).flow.scalar (t n) (y n)) ∧
       (∀ (j : Fin (H n).eventCount) (τ : ℝ), (H n).time j.castSucc < τ →
@@ -140,7 +140,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
         ∀ z x : ((H n).stage j.castSucc).Carrier,
           ((H n).toHistory.event j).incoming.flow.scalar τ z ≤
             A * (G n).flow.scalar (t n) (y n) →
-          riemannianEDistOf (((H n).toHistory.event j).incoming.flow.base.metric τ) z x <
+          riemannianEDistOf (((H n).toHistory.event j).incoming.flow.metric τ) z x <
             ENNReal.ofReal (Dd / Real.sqrt ((G n).flow.scalar (t n) (y n))) →
           ((H n).toHistory.event j).incoming.flow.scalar τ x ≤
             C * (G n).flow.scalar (t n) (y n)) := by
@@ -226,7 +226,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
     (hslabs n).2.1 j (Fin.castSucc_lt_last j)
   refine ⟨fun τ hτ hτ₀ hΛτ z x hz hzx => ?_, fun j τ hτ hτj hΛτ z x hz hzx => ?_⟩
   · have hτs : τ < s n := hτ₀.trans_le (hbefore n).1.2.le
-    refine scalar_le_of_rebase_capWindow_dichotomy ((G n).flow.base.metric τ)
+    refine scalar_le_of_rebase_capWindow_dichotomy ((G n).flow.metric τ)
       (fun w => (H n).CapWindowPoint (records n) (Fin.last _) w τ Dcap (1 / 2))
       (Rn := Rn) (A := A) (D := Dd) (QB := QB) (AB := AB) (D₁ := Dcap) (D₂ := D₂) (r := r)
       (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD hQB0 hCup hLc hABle
@@ -247,7 +247,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
   · have hjl : (H n).time j.succ ≤ (H n).time (Fin.last _) :=
       (H n).time_strictMono.monotone (Fin.le_last _)
     refine scalar_le_of_rebase_capWindow_dichotomy
-      (((H n).toHistory.event j).incoming.flow.base.metric τ)
+      (((H n).toHistory.event j).incoming.flow.metric τ)
       (fun w => (H n).CapWindowPoint (records n) j.castSucc w τ Dcap (1 / 2))
       (Rn := Rn) (A := A) (D := Dd) (QB := QB) (AB := AB) (D₁ := Dcap) (D₂ := D₂) (r := r)
       (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD hQB0 hCup hLc hABle
@@ -279,10 +279,10 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
     (hA : A + 1 ≤ A') (hD : 0 < Dd) (hD' : Dd + 1 ≤ D') (he : 0 < e)
     (hbound : ∀ τ, v < τ → τ < v + e → τ < b → ∀ z x : P.Carrier,
       S.flow.scalar τ z ≤ A' * Rn →
-      riemannianEDistOf (S.flow.base.metric τ) z x < ENNReal.ofReal (D' / Real.sqrt Rn) →
+      riemannianEDistOf (S.flow.metric τ) z x < ENNReal.ofReal (D' / Real.sqrt Rn) →
       S.flow.scalar τ x ≤ C₁ * Rn)
     (z x : P.Carrier) (hz : S.flow.scalar v z ≤ A * Rn)
-    (hzx : riemannianEDistOf (S.flow.base.metric v) z x < ENNReal.ofReal (Dd / Real.sqrt Rn)) :
+    (hzx : riemannianEDistOf (S.flow.metric v) z x < ENNReal.ofReal (Dd / Real.sqrt Rn)) :
     S.flow.scalar v x ≤ (C₁ + 1) * Rn := by
   set ζ : ℝ := min 1 (1 / Dd) with hζdef
   have hζ : 0 < ζ := lt_min one_pos (by positivity)
@@ -307,7 +307,7 @@ private theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ
     intro t ht
     exact ⟨max_le (hv.1.trans ht.1) (by linarith [ht.1]), by linarith [ht.2, he'δ]⟩
   refine DifferentialGeometry.RicciFlow.scalar_le_of_forward_ball_bound
-    (S.flow.base.metric) (S.flow.scalar) (v := v) (b := b) (e := e') (Rn := Rn)
+    (S.flow.metric) (S.flow.scalar) (v := v) (b := b) (e := e') (Rn := Rn)
     (A := A) (A' := A') (Dd := Dd) (D' := D') (C1 := C₁) (Q := 1 + ζ) (η := ζ)
     hRn hA hQ (hDq.trans hD') he' (by linarith) ?_ (le_trans (min_le_left _ _) hRn) ?_ ?_ z x hz hzx
   · intro t ht x
@@ -347,10 +347,10 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
       (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
         |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
         ∀ v : TangentSpace ThreeModel x,
-          ((G n).flow.base.metric t').inner x v v ≤
-            Real.exp 1 * ((G n).flow.base.metric (t₀ n)).inner x v v ∧
-          ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-            Real.exp 1 * ((G n).flow.base.metric t').inner x v v) ∧
+          ((G n).flow.metric t').inner x v v ≤
+            Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
+          ((G n).flow.metric (t₀ n)).inner x v v ≤
+            Real.exp 1 * ((G n).flow.metric t').inner x v v) ∧
       ∀ i b, ((records n i).static b).neck.scale * η n ≤ 1 / ((n : ℝ) + 2))
     (hbad : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n ∧ t₀ n ≤ t n ∧
       t n < t₀ n + η n ∧ qcan n < (G n).flow.scalar (t n) (y n) ∧
@@ -417,7 +417,7 @@ theorem eventually_scalar_le_at_normalized_distance_of_anchor
     | last =>
       intro hmem z x hz hzx
       simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hmem
-      have hmet : (K n).toHistory.stageMetric (Fin.last _) v = (G n).flow.base.metric v :=
+      have hmet : (K n).toHistory.stageMetric (Fin.last _) v = (G n).flow.metric v :=
         (H n).stageMetric_extendHorizon_last _ _ _ (hbad n).1 v
       rw [hmet] at hz hzx ⊢
       have h := scalar_le_of_right_shift (G n) (v := v) (Rn := Rn) (A := max A 1)

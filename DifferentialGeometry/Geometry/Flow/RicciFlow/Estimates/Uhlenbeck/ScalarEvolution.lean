@@ -67,19 +67,19 @@ private theorem hasDerivWithinAt_of_trace_add
     (congrArg₂ (fun u v : ℝ => u + v) hA hB)
 
 theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) {J : Set ℝ} (ht : (t : ℝ) ∈ J)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap))
-    (hmetric : ∀ s ∈ J, ∀ x v w, (S.family.metric s).inner x (ι s x v) (ι s x w) = ⟪v, w⟫)
+    (hmetric : ∀ s ∈ J, ∀ x v w, (S.metric s).inner x (ι s x v) (ι s x w) = ⟪v, w⟫)
     (x : M) (hdim : Module.finrank ℝ F = 3)
     (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
-      (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
-    HasDerivWithinAt (fun s => metricScalarAt (S.family.metric s) x)
-      (laplacian (leviCivitaConnection (S.family.metric t)) (S.family.metric t)
-        (metricScalarAt (S.family.metric t)) x +
-        2 * Tensor0SBundle.normSq0S (S.family.metric t) x 2 (metricRicciAt (S.family.metric t) x)) J t := by
+      (ricciSharp (I := I) (S.metric t) x (ι t x v)) J t) :
+    HasDerivWithinAt (fun s => metricScalarAt (S.metric s) x)
+      (laplacian (leviCivitaConnection (S.metric t)) (S.metric t)
+        (metricScalarAt (S.metric t)) x +
+        2 * Tensor0SBundle.normSq0S (S.metric t) x 2 (metricRicciAt (S.metric t) x)) J t := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -92,24 +92,24 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
   have hd := metricScalarAt_traceNormalizedCurvatureEndomorphism_hasDerivWithinAt
     S hS t ι hι hmetric_t x hdimV hode
   have htrace (s : ℝ) (hs : s ∈ J) :=
-    trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric s)
+    trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.metric s)
       hV (ι s) (hmetric s hs) x hdimV
   have hlap := trace_rawBundleEndomorphismConnLap_metric_pullback
-    (F := F) (V := V) (S.family.metric t) (ι t) hι hmetric_t hdim x
-  have hreact := trace_curvatureOperatorReactionEndomorphism3_metric_pullback (S.family.metric t)
+    (F := F) (V := V) (S.metric t) (ι t) hι hmetric_t hdim x
+  have hreact := trace_curvatureOperatorReactionEndomorphism3_metric_pullback (S.metric t)
     hV (ι t) hmetric_t x hdimV
   exact hasDerivWithinAt_of_trace_add ht hd htrace hlap hreact
 where
   metricScalarAt_traceNormalizedCurvatureEndomorphism_hasDerivWithinAt
-      {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-      (hS : IsSolutionOn S) (t : D.RegularTime)
+      {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+      (hS : IsSolutionOn S D) (t : D.RegularTime)
       (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
       (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
         (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap))
-      (hmetric : ∀ x v w, (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
+      (hmetric : ∀ x v w, (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫)
       (x : M) (hdim : Module.finrank ℝ (V x) = 3)
       (hode : ∀ v, HasDerivWithinAt (fun s => ι s x v)
-        (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) :
+        (ricciSharp (I := I) (S.metric t) x (ι t x v)) J t) :
       letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
       letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
       letI := Bundle.ExteriorPower.fiberBundle F V 2
@@ -117,15 +117,15 @@ where
       letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
       let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.family.metric t))
+        (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.metric t))
       let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
-        ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
+        ((S.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
         (by
           have hT := mem_algebraicCurvatureTensorSubmodule.mp
-            (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric s) y)
+            (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric s) y)
           exact hT.compContinuousLinearMap (ι s y).toContinuousLinearMap)
       HasDerivWithinAt (fun s => R s x)
-        (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
+        (rawBundleEndomorphismConnLap (S.metric t) (cov.exteriorPower 2) (R t) x +
           (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t := by
     let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     let := Bundle.ExteriorPower.totalSpaceTopology F V 2

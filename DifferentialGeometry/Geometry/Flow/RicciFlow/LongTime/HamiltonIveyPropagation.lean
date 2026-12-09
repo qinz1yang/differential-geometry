@@ -52,10 +52,10 @@ end Pointwise
 
 theorem hiIncoming_of_start {P : OrientedThreeStage.{u}} {a s : ℝ} (I : P.IncomingSlab a s)
     {a₀ : ℝ} (hA : 0 < a₀ + a)
-    (h0 : ∀ x, InFixedHamiltonIveyRegion (I.flow.base.metric a) (a₀ + a) x ∧
-      -3 / (a₀ + a) ≤ metricScalarAt (I.flow.base.metric a) x)
+    (h0 : ∀ x, InFixedHamiltonIveyRegion (I.flow.metric a) (a₀ + a) x ∧
+      -3 / (a₀ + a) ≤ metricScalarAt (I.flow.metric a) x)
     (t : ℝ) (ht : t ∈ Ico a s) (x : P.Carrier) :
-    InFixedHamiltonIveyRegion (I.flow.base.metric t) (a₀ + t) x := by
+    InFixedHamiltonIveyRegion (I.flow.metric t) (a₀ + t) x := by
   have h := I.fixedHamiltonIveyRegion_and_scalar_lower hA (fun y => (h0 y).1)
     (fun y => (h0 y).2) t ht x
   have heq : a₀ + a + t - a = a₀ + t := by ring
@@ -79,7 +79,7 @@ theorem ObservedHistory.hiActive_of_records (τ : Icc (0 : ℝ) H.horizon)
 
 theorem ObservedHistory.hiEvent_of_records (i : Fin H.eventCount) (t : ℝ)
     (ht : t ∈ Ico (H.time i.castSucc) (H.time i.succ)) (x : (H.stage i.castSucc).Carrier) :
-    InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t) (a₀ + t) x := by
+    InFixedHamiltonIveyRegion ((H.event i).incoming.flow.metric t) (a₀ + t) x := by
   have hd : t ∈ H.stageDomain i.castSucc := by
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
   have h := ((H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ (fun x => (hHI x).1)
@@ -101,11 +101,11 @@ theorem ObservedHistory.hiLast_of_records (x : (H.stage (Fin.last H.eventCount))
 
 theorem ObservedHistory.hiSlab_of_records {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG0 : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG0 : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (t : ℝ) (ht : t ∈ Ico (H.time (Fin.last H.eventCount)) s)
     (x : (H.stage (Fin.last H.eventCount)).Carrier) :
-    InFixedHamiltonIveyRegion (G.flow.base.metric t) (a₀ + t) x := by
+    InFixedHamiltonIveyRegion (G.flow.metric t) (a₀ + t) x := by
   have hlast := H.hiLast_of_records records ha₀ hHI
   refine hiIncoming_of_start G (add_pos_of_pos_of_nonneg ha₀ (H.time_nonneg _)) ?_ t ht x
   intro y
@@ -118,7 +118,7 @@ theorem finalSlab_restrictIncoming_initial (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
     (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) :
-    G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+    G.flow.metric (K.time (Fin.last K.eventCount)) =
       K.initialMetric (Fin.last K.eventCount) := by
   rw [hG]
   exact K.horizon_slab_initial_metric hfin
@@ -127,7 +127,7 @@ theorem hpinX_of_initial {H : ℕ → RetainedCoreHistory.{u}} {s t : ℕ → �
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
     (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
       ((H n).time (Fin.last (H n).eventCount)) (s n))
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
     {pF : ℕ → CutoffParameters}
@@ -181,7 +181,7 @@ theorem hpinch_of_initial {A : ℝ} (hA : 0 < A) :
         (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀ n)) Phi) ∧
       ∀ (s : ℕ → ℝ) (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
           ((K n).time (Fin.last (K n).eventCount)) (s n)),
-        (∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+        (∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
           (K n).initialMetric (Fin.last (K n).eventCount)) →
         ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
           (Ico ((K n).time (Fin.last (K n).eventCount)) (s n) ∩ Ici (T₀ n)) Phi := by
@@ -191,11 +191,11 @@ theorem hpinch_of_initial {A : ℝ} (hA : 0 < A) :
   refine ⟨Phi, hPhi, ?_⟩
   intro K pF recordsF a₀ T₀ ha₀ hAT hHI
   refine ⟨fun n i => ?_, fun s G hG n => ?_⟩
-  · exact hP _ _ _ _ (fun t => a₀ n + t)
+  · exact hP _ _ _ (fun t => a₀ n + t)
       (fun t ht => (hAT n).trans (add_le_add le_rfl ht.2))
       (fun t ht x => (K n).toHistory.hiEvent_of_records (recordsF n) (ha₀ n) (hHI n) i t
         ht.1 x)
-  · exact hP _ _ _ _ (fun t => a₀ n + t)
+  · exact hP _ _ _ (fun t => a₀ n + t)
       (fun t ht => (hAT n).trans (add_le_add le_rfl ht.2))
       (fun t ht x => (K n).toHistory.hiSlab_of_records (recordsF n) (ha₀ n) (hHI n) (G n)
         (hG n) t ht.1 x)
@@ -217,7 +217,7 @@ theorem hpinch_anchor_of_initial {a₀ : ℝ} (ha₀ : 0 < a₀) :
   refine ⟨Phi, hPhi, ?_⟩
   intro K j pF recordsF hHI n
   refine ⟨fun i => ?_, ?_⟩
-  · exact hP _ _ _ _ (fun t => a₀ + t)
+  · exact hP _ _ _ (fun t => a₀ + t)
       (fun t ht => le_add_of_nonneg_right
         ((((K n).prefixAt (j n).castSucc).toHistory.time_nonneg _).trans ht.1))
       (fun t ht x => ((K n).prefixAt (j n).castSucc).toHistory.hiEvent_of_records
@@ -225,15 +225,15 @@ theorem hpinch_anchor_of_initial {a₀ : ℝ} (ha₀ : 0 < a₀) :
   · have hlast := ((K n).prefixAt (j n).castSucc).toHistory.hiLast_of_records
       (recordsF n) ha₀ (hHI n)
     have h0 : ∀ x, InFixedHamiltonIveyRegion
-        (((K n).toHistory.event (j n)).incoming.flow.base.metric ((K n).time (j n).castSucc))
+        (((K n).toHistory.event (j n)).incoming.flow.metric ((K n).time (j n).castSucc))
         (a₀ + (K n).time (j n).castSucc) x ∧ -3 / (a₀ + (K n).time (j n).castSucc) ≤
         metricScalarAt
-          (((K n).toHistory.event (j n)).incoming.flow.base.metric ((K n).time (j n).castSucc))
+          (((K n).toHistory.event (j n)).incoming.flow.metric ((K n).time (j n).castSucc))
           x := by
       intro x
       rw [(K n).toHistory.event_initial (j n)]
       exact hlast x
-    exact hP _ _ _ _ (fun t => a₀ + t)
+    exact hP _ _ _ (fun t => a₀ + t)
       (fun t ht => le_add_of_nonneg_right (((K n).toHistory.time_nonneg _).trans ht.1))
       (fun t ht x => hiIncoming_of_start ((K n).toHistory.event (j n)).incoming
         (add_pos_of_pos_of_nonneg ha₀ ((K n).toHistory.time_nonneg _)) h0 t ht x)
@@ -251,7 +251,7 @@ theorem exists_admissiblePinchingFunction_of_initialMetric_finalSlab {A : ℝ} (
           x) →
       ∀ (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
           ((K n).time (Fin.last (K n).eventCount)) (K n).horizon),
-        (∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+        (∀ n, (G n).flow.metric ((K n).time (Fin.last (K n).eventCount)) =
           (K n).initialMetric (Fin.last (K n).eventCount)) →
       ∀ n, (∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
           Perelman.PhiAlmostNonnegative

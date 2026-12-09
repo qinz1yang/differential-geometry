@@ -81,9 +81,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
-    IsSolutionOn ({ base.metric := strongNeckBackgroundMetric ε } :
-      SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)
-        (RealTimeInterval.closed a 0 ha)) := by
+    IsSolutionOn ({ metric := strongNeckBackgroundMetric ε } :
+      SolutionFamily (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε)) (RealTimeInterval.closed a 0 ha) := by
   have h1 := _root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_isSolutionOn_interval
     (E := EuclideanSpace ℝ (Fin 3)) (show a < 1 by linarith) le_rfl
   have h2 := isSolutionOn_timeRestrict h1 (D' := RealTimeInterval.closed a 0 ha)
@@ -105,16 +104,16 @@ theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
 
 theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hμ : 0 < μ) :
-    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionOn (I := SpatialNeckCylinderModel)
-        (M := spatialNeckBuffer ε) (RealTimeInterval.closed (-(1 + μ)) 0 (by linarith)),
-      IsSolutionOn S →
+    ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ S : SolutionFamily (I := SpatialNeckCylinderModel)
+        (M := spatialNeckBuffer ε),
+      IsSolutionOn S (RealTimeInterval.closed (-(1 + μ)) 0 (by linarith)) →
       (∀ s ∈ Icc (-1 : ℝ) 0, ∀ q ≤ p, ∀ x : spatialNeckBuffer ε,
-        metricDerivNorm q (S.base.metric s) (strongNeckBackgroundMetric ε s)
+        metricDerivNorm q (S.metric s) (strongNeckBackgroundMetric ε s)
           (strongNeckBackgroundMetric ε 0) x < δ) →
       ∃ jet : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
           (M := spatialNeckBuffer ε) (n := ∞) 2,
         (∀ s x (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x), jet 0 s x v =
-          (S.base.metric s).inner x (v 0) (v 1) -
+          (S.metric s).inner x (v 0) (v 1) -
             (strongNeckBackgroundMetric ε s).inner x (v 0) (v 1)) ∧
         (∀ b s, s ∈ Icc (-1 : ℝ) 0 → ∀ x (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x),
           HasDerivWithinAt (fun r => jet b r x v) (jet (b + 1) s x v) (Icc (-1 : ℝ) 0) s) ∧
@@ -123,9 +122,9 @@ theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε
   have hle : -(1 + μ) ≤ (0 : ℝ) := by linarith
   let D := RealTimeInterval.closed (-(1 + μ)) 0 hle
   let U := spatialNeckBuffer ε
-  let S₀ : SolutionOn (I := SpatialNeckCylinderModel) (M := U) D :=
-    { base.metric := strongNeckBackgroundMetric ε }
-  have hS₀ : IsSolutionOn S₀ := isSolutionOn_strongNeckBackground ε (-(1 + μ)) hle
+  let S₀ : SolutionFamily (I := SpatialNeckCylinderModel) (M := U) :=
+    { metric := strongNeckBackgroundMetric ε }
+  have hS₀ : IsSolutionOn S₀ D := isSolutionOn_strongNeckBackground ε (-(1 + μ)) hle
   have hac : -(1 + μ) < (-1 : ℝ) := by linarith
   have hcb : (-1 : ℝ) < 0 := by norm_num
   have hcarrier : D.carrier = Icc (-(1 + μ)) 0 := rfl
@@ -137,14 +136,14 @@ theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε
   let R := strongNeckBackgroundMetric ε 0
   let order := ⌈ε⁻¹⌉₊
   by_contra hcon
-  have key : ∀ n : ℕ, ∃ S : SolutionOn (I := SpatialNeckCylinderModel) (M := U) D,
-      IsSolutionOn S ∧
+  have key : ∀ n : ℕ, ∃ S : SolutionFamily (I := SpatialNeckCylinderModel) (M := U),
+      IsSolutionOn S D ∧
       (∀ s ∈ Icc (-1 : ℝ) 0, ∀ q ≤ n, ∀ x : U,
-        metricDerivNorm q (S.base.metric s) (strongNeckBackgroundMetric ε s) R x <
+        metricDerivNorm q (S.metric s) (strongNeckBackgroundMetric ε s) R x <
           1 / ((n : ℝ) + 1)) ∧
       ¬ ∃ jet : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2,
         (∀ s x (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x), jet 0 s x v =
-          (S.base.metric s).inner x (v 0) (v 1) -
+          (S.metric s).inner x (v 0) (v 1) -
             (strongNeckBackgroundMetric ε s).inner x (v 0) (v 1)) ∧
         (∀ b s, s ∈ Icc (-1 : ℝ) 0 → ∀ x (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x),
           HasDerivWithinAt (fun r => jet b r x v) (jet (b + 1) s x v) (Icc (-1 : ℝ) 0) s) ∧
@@ -159,11 +158,11 @@ theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε
     exists_ordinary_metric_time_jets_on_closed_interval (S n) (hS n) hac hcb hcarrier hregular
   have hconv : ∀ L : Set U, IsCompact L → ∀ r : ℕ, ∀ η : ℝ, 0 < η →
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0,
-        metricDerivNormSupOn L r ((S n).base.metric t) (S₀.base.metric t) R < η := by
+        metricDerivNormSupOn L r ((S n).metric t) (S₀.metric t) R < η := by
     intro L _ r η hη
     obtain ⟨N₀, hN₀⟩ := exists_nat_one_div_lt hη
     refine ⟨max r N₀, fun n hn t ht => ?_⟩
-    have hle' : metricDerivNormSupOn L r ((S n).base.metric t) (S₀.base.metric t) R ≤
+    have hle' : metricDerivNormSupOn L r ((S n).metric t) (S₀.metric t) R ≤
         1 / ((n : ℝ) + 1) :=
       metricDerivNormSupOn_le_of_forall L r _ _ R _ (by positivity) fun q hq x _ =>
         (hclose n t ht q (hq.trans ((le_max_left r N₀).trans hn)) x).le
@@ -172,7 +171,7 @@ theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε
       gcongr
     linarith
   have hbound (i j : ℕ) : ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ K,
-      tensor02CovDerivNormWith i (B n j t - C j t) (S₀.base.metric t) (S₀.base.metric t) x ≤
+      tensor02CovDerivNormWith i (B n j t - C j t) (S₀.metric t) (S₀.metric t) x ≤
         ε / 2 :=
     metric_time_jet_errors_uniform_on_compacts_of_closed_interval
       S hS S₀ hS₀ hac hcb hcarrier hregular R hconv B C hBzero hCzero
@@ -202,7 +201,7 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
       ∀ (t : ℝ) (yStar : SpatialNeckSphere) (f : C(spatialNeckBuffer ε, M))
         (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f) (x₀ : M),
         f (spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
@@ -211,7 +210,7 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
       (∀ s ∈ Icc (-1 : ℝ) 0, ∀ q ≤ p, ∀ x : spatialNeckBuffer ε,
         metricDerivNorm q (strongNeckNormalizedMetric S x₀ t hQ hf s)
           (strongNeckBackgroundMetric ε s) (strongNeckBackgroundMetric ε 0) x < δ) →
-      Nonempty (StrongNeck S ε x₀ t) := by
+      Nonempty (StrongNeck S D ε x₀ t) := by
   obtain ⟨δ, hδ, p, hcore⟩ := exists_strongNeckJets_of_uniform_close hε (by linarith) hμ
   refine ⟨δ, hδ, p, ?_⟩
   intro M _ _ _ _ _ D S hS t yStar f hf x₀ hx₀ hQ hwin hreg hclose
@@ -238,20 +237,20 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
       hf.contMDiff (fun x => Geometry.Metric.immersionAt_mfderiv_injective (hf.isImmersion.isImmersionAt x))
       (by simp [Module.finrank_prod])
   have hP2 := hP.localPullback f hloc
-  let S' : SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε) D₀ :=
-    { base.metric := fun s => strongNeckNormalizedMetric S x₀ t hQ hf s }
-  have hS' : IsSolutionOn S' := by
+  let S' : SolutionFamily (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε) :=
+    { metric := fun s => strongNeckNormalizedMetric S x₀ t hQ hf s }
+  have hS' : IsSolutionOn S' D₀ := by
     refine IsSolutionOn.congr_metric hP2 ?_
     intro s _
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [strongNeckNormalizedMetric_inner]
     change (localPullMetric (scaleMetric (S.scalar t x₀) hQ
-      (S.base.metric (parabolicTime t (S.scalar t x₀) s))) f hloc).inner x v w = _
+      (S.metric (parabolicTime t (S.scalar t x₀) s))) f hloc).inner x v w = _
     rw [localPullMetric_inner, scaleMetric_inner]
     rfl
   obtain ⟨jet, hjet0, hjet1, hctrl⟩ := hcore S' hS' hclose
-  let W : StrongNeckWitness S yStar x₀ t ε :=
+  let W : StrongNeckWitness S D yStar x₀ t ε :=
     { dimension_three := by simp
       isSolution := hS
       epsilon_pos := hε

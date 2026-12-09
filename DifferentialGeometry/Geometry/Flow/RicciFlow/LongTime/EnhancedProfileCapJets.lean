@@ -94,7 +94,7 @@ def capWindowJets (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
         (G : ((F.tower.history n).toHistory.stage last).IncomingSlab
           ((F.tower.history n).toHistory.time last) s)
         (L : G.TerminalLimitMetric),
-      G.flow.base.metric ((F.tower.history n).toHistory.time last) =
+      G.flow.metric ((F.tower.history n).toHistory.time last) =
         (F.tower.history n).toHistory.initialMetric last →
       ∀ (q₀ a₀ : ℝ), 0 < q₀ → q₀ ≤ C₀ * ((Hp.records n i).static b).neck.scale →
         1 ≤ a₀ * ((Hp.records n i).static b).neck.scale →

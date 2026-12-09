@@ -33,30 +33,30 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem mem_regular_of_mem_lRegularizedDomain
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x : M) (Z : TangentSpace I x) {s : ℝ}
-    (hs : s ∈ lRegularizedDomain S T x Z) : T ∈ D.regular := by
+    (hs : s ∈ lRegularizedDomain S D T x Z) : T ∈ D.regular := by
   obtain ⟨alpha, J, _hJopen, _hJconn, h0J, _hsJ, halpha⟩ := hs
   have h := (halpha.2.2 0 h0J).1
   simpa using h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem zero_mem_lRegularizedDomain_iff_mem_regular
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) (Z : TangentSpace I x) :
-    (0 : ℝ) ∈ lRegularizedDomain S T x Z ↔ T ∈ D.regular :=
+    (0 : ℝ) ∈ lRegularizedDomain S D T x Z ↔ T ∈ D.regular :=
   ⟨fun h => mem_regular_of_mem_lRegularizedDomain S T x Z h,
     fun h => zero_mem_lRegularizedDomain S hS T x Z h⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem lInjDomain_eq_empty_of_not_mem_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hT : T ∉ D.regular) (tau : ℝ) : lInjDomain S T x tau = ∅ := by
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    (hT : T ∉ D.regular) (tau : ℝ) : lInjDomain S D T x tau = ∅ := by
   ext Z
   simp only [Set.mem_empty_iff_false, iff_false]
   intro hZ
   obtain ⟨sigma, _hsigma, hmin⟩ := hZ
-  have hmem : (Z, sigma) ∈ lMinDomain S T x := hmin
+  have hmem : (Z, sigma) ∈ lMinDomain S D T x := hmin
   rw [DifferentialGeometry.RicciFlow.Perelman.lMinDomain_eq_empty_of_notMem_regular S T x hT] at hmem
   exact Set.notMem_empty _ hmem
 
@@ -73,10 +73,10 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem setLIntegral_lInjDomain_eq_zero_of_not_mem_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ)
     (hT : T ∉ D.regular) :
-    ∫⁻ Z in lInjDomain S T x tau,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+    ∫⁻ Z in lInjDomain S D T x tau,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂DifferentialGeometry.Integral.Measure.modelHaar (E := E) = 0 := by
   rw [lInjDomain_eq_empty_of_not_mem_regular S T x hT tau]
   simp
@@ -93,9 +93,9 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 
 private theorem redVolume_anti_Ico_of_base_eq_of_mem_regular
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := I) (M := M) D')
-    (hbase : S'.base = S.base) (hS' : IsSolutionOn (I := I) S')
+    {D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionFamily (I := I) (M := M)) (S' : SolutionFamily (I := I) (M := M))
+    (hbase : S' = S) (hS' : IsSolutionOn (I := I) S' D')
     (T : ℝ) (x : M) {tau₁ tau₂ : ℝ}
     (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂) (hT : T ∈ D'.regular)
     (hslab : Set.Ico (T - tau₂) T ⊆ D'.regular) :
@@ -134,7 +134,7 @@ local instance ancientReducedVolumeTerminalTangentT2 : T2Space (TangentBundle I 
 local instance ancientReducedVolumeTerminalSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 private theorem ancientTimeInterval_terminal_lInjDomain_eq_empty (x : F.M) (tau : ℝ) :
-    lInjDomain F.S 0 x tau = ∅ :=
+    lInjDomain F.S ancientTimeInterval 0 x tau = ∅ :=
   lInjDomain_eq_empty_of_not_mem_regular F.S 0 x
     not_ancientTimeInterval_zero_mem_regular tau
 
@@ -181,15 +181,15 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 private theorem intrinsicReducedVolume_eq_of_metric_eq_const
-    (S : SolutionOn (I := I) (M := M) D) (g : SmoothRiemannianMetric I M)
-    (hS : S.base.metric = fun _ => g) (T : ℝ) (p : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (g : SmoothRiemannianMetric I M)
+    (hS : S.metric = fun _ => g) (T : ℝ) (p : M) (tau : ℝ) :
     intrinsicReducedVolume S T p tau = intrinsicReducedVolume S 0 p tau := by
   simp only [intrinsicReducedVolume, lCost, lLength, lDensity, lSpeedSq,
-    SolutionOn.scalar, SolutionFamily.scalar, hS]
+    SolutionFamily.scalar, SolutionFamily.scalar, hS]
 
 theorem tendsto_intrinsicReducedVolume_of_metric_eq_const
-    (S : SolutionOn (I := I) (M := M) D) (g : SmoothRiemannianMetric I M)
-    (hS : S.base.metric = fun _ => g) (p : M) (tau : ℝ) :
+    (S : SolutionFamily (I := I) (M := M)) (g : SmoothRiemannianMetric I M)
+    (hS : S.metric = fun _ => g) (p : M) (tau : ℝ) :
     Tendsto (fun T : ℝ => intrinsicReducedVolume S T p tau) (𝓝[<] (0 : ℝ))
       (𝓝 (intrinsicReducedVolume S 0 p tau)) := by
   have hfun : (fun T : ℝ => intrinsicReducedVolume S T p tau) =
@@ -238,22 +238,22 @@ private theorem exists_terminal_rmNormSq_le
     (hC : PointedFlowScalarBounded (I := I) F C)
     {a b : ℝ} (hb : b ≤ 0) :
     ∃ K : ℝ, ∀ t ∈ Set.Icc a b, ∀ z : F.M,
-      normSq0S (I := I) (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (F.S.metric t) z 4 (F.S.rm04 t z) ≤ K := by
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
   intro t ht z
   have htc : t ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]
     exact ht.2.trans hb
   have hnonnegC : 0 ≤ C := (hC t htc z).1.trans (hC t htc z).2
-  have hop : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric t) z ∈
+  have hop : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric t) z ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (F.S.base.metric t) z).mpr
+      (F.S.metric t) z).mpr
     intro n c a b
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hF.nonnegativeCurvatureOperator t htc z n c a b
-  have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I) (F.S.base.metric t) z hop
-  have hscalar : metricScalarAt (I := I) (F.S.base.metric t) z ≤ C := (hC t htc z).2
+  have hsqrt := sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I) (F.S.metric t) z hop
+  have hscalar : metricScalarAt (I := I) (F.S.metric t) z ≤ C := (hC t htc z).2
   have hn2 : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 := sq_nonneg _
   have hs := hsqrt.trans (mul_le_mul_of_nonneg_left hscalar hn2)
   exact (Real.sqrt_le_left (mul_nonneg hn2 hnonnegC)).mp hs
@@ -262,8 +262,8 @@ private theorem redVolume_anti_terminal_of_slab_extension
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (D' : RealTimeInterval) (hzero : (0 : ℝ) ∈ D'.regular)
-    (S' : SolutionOn (I := I) (M := F.M) D')
-    (hbase : S'.base = F.S.base) (hS' : IsSolutionOn (I := I) S')
+    (S' : SolutionFamily (I := I) (M := F.M))
+    (hbase : S' = F.S) (hS' : IsSolutionOn (I := I) S' D')
     {tau₁ tau₂ : ℝ} (htau₁ : 0 < tau₁) (h₁₂ : tau₁ ≤ tau₂)
     (hslab : Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ D'.regular) :
     DifferentialGeometry.RicciFlow.Perelman.redVolume F.S 0 p tau₂ ≤
@@ -276,7 +276,7 @@ private theorem redVolume_anti_terminal_of_slab_extension
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     change (0 : ℝ) ≤ 0
     exact le_rfl
-  have hcomplete : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hF.complete 0 h0⟩
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   have htau₂ : 0 < tau₂ := htau₁.trans_le h₁₂
@@ -285,7 +285,7 @@ private theorem redVolume_anti_terminal_of_slab_extension
     (Set.Icc_subset_iff_Ico_subset_and_mem (sub_nonpos.mpr htau₂_nonneg)).mpr
       ⟨hslab, hzero⟩
   exact DifferentialGeometry.RicciFlow.Perelman.redVolume_anti_of_rm_Ico_of_base_eq
-    (I := I) (M := F.M) (D := ancientTimeInterval) (D' := D')
+    (I := I) (M := F.M) (D' := D')
     F.S S' hbase hS' 0 p hcomplete
     (fun sigma _ _ => exists_terminal_rmNormSq_le F hF hC le_rfl)
     htau₁ h₁₂ hslabIcc
@@ -295,8 +295,8 @@ private theorem ancient_reducedVolume_antitone_of_terminal_slab_extension
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
     (D' : RealTimeInterval) (hzero : (0 : ℝ) ∈ D'.regular)
     (hslab : ∀ {tau₂ : ℝ}, 0 < tau₂ → Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ D'.regular)
-    (S' : SolutionOn (I := I) (M := F.M) D')
-    (hbase : S'.base = F.S.base) (hS' : IsSolutionOn (I := I) S') :
+    (S' : SolutionFamily (I := I) (M := F.M))
+    (hbase : S' = F.S) (hS' : IsSolutionOn (I := I) S' D') :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   intro tau₁ h₁ tau₂ h₂ h₁₂
   exact redVolume_anti_terminal_of_slab_extension F hF p D' hzero S' hbase hS'
@@ -305,10 +305,10 @@ private theorem ancient_reducedVolume_antitone_of_terminal_slab_extension
 private theorem ancient_reducedVolume_antitone_of_exists_terminal_slab_extension
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
-    (hext : ∃ (D' : RealTimeInterval) (S' : SolutionOn (I := I) (M := F.M) D'),
+    (hext : ∃ (D' : RealTimeInterval) (S' : SolutionFamily (I := I) (M := F.M)),
       (0 : ℝ) ∈ D'.regular ∧
       (∀ {tau₂ : ℝ}, 0 < tau₂ → Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ D'.regular) ∧
-      S'.base = F.S.base ∧ IsSolutionOn (I := I) S') :
+      S' = F.S ∧ IsSolutionOn (I := I) S' D') :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   obtain ⟨D', S', hzero, hslab, hbase, hS'⟩ := hext
   exact ancient_reducedVolume_antitone_of_terminal_slab_extension F hF p D' hzero hslab S' hbase hS'
@@ -316,7 +316,7 @@ private theorem ancient_reducedVolume_antitone_of_exists_terminal_slab_extension
 theorem ancient_reducedVolume_antitone_of_metric_eq_const
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
-    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.base.metric = fun _ => g) :
+    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.metric = fun _ => g) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
   let : TopologicalSpace.MetrizableSpace F.M :=
     Manifold.metrizableSpace I F.M
@@ -328,14 +328,14 @@ theorem ancient_reducedVolume_antitone_of_metric_eq_const
 omit [I.Boundaryless] in
 private theorem contDiffAt_zero_of_terminal_extension
     (D' : RealTimeInterval) (hcover : Set.Iic (0 : ℝ) ⊆ D'.regular)
-    (S' : SolutionOn (I := I) (M := F.M) D')
-    (hbase : S'.base = F.S.base) (hS' : IsSolutionOn (I := I) S')
+    (S' : SolutionFamily (I := I) (M := F.M))
+    (hbase : S' = F.S) (hS' : IsSolutionOn (I := I) S' D')
     (x : F.M) (v w : TangentSpace I x) :
-    ContDiffAt ℝ ∞ (fun t : ℝ => (F.S.base.metric t).inner x v w) 0 := by
+    ContDiffAt ℝ ∞ (fun t : ℝ => (F.S.metric t).inner x v w) 0 := by
   have hzero : (0 : ℝ) ∈ D'.regular := hcover (by simp)
   have hcoeff := (hS'.smoothMetric.coeff x v w).contDiffAt
     (D'.regular_isOpen.mem_nhds hzero)
-  simpa only [SolutionOn.family_metric, hbase] using hcoeff
+  simpa only [SolutionFamily.family_metric, hbase] using hcoeff
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -399,7 +399,7 @@ theorem ancient_reducedVolume_antitone_of_terminal_semicontinuity
 omit [I.Boundaryless] in
 theorem terminalReducedVolume_lowerSemicontinuous_of_metric_eq_const
     (p : F.M)
-    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.base.metric = fun _ => g) :
+    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.metric = fun _ => g) :
     TerminalReducedVolumeLowerSemicontinuous F p := by
   let : TopologicalSpace.MetrizableSpace F.M :=
     Manifold.metrizableSpace I F.M
@@ -412,7 +412,7 @@ theorem terminalReducedVolume_lowerSemicontinuous_of_metric_eq_const
 omit [I.Boundaryless] in
 theorem terminalReducedVolume_upperSemicontinuous_of_metric_eq_const
     (p : F.M)
-    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.base.metric = fun _ => g) :
+    (g : SmoothRiemannianMetric I F.M) (hconst : F.S.metric = fun _ => g) :
     TerminalReducedVolumeUpperSemicontinuous F p := by
   let : TopologicalSpace.MetrizableSpace F.M :=
     Manifold.metrizableSpace I F.M
@@ -425,9 +425,9 @@ theorem terminalReducedVolume_upperSemicontinuous_of_metric_eq_const
 omit [I.Boundaryless] in
 private theorem not_exists_terminal_extension_of_not_contDiffAt_zero
     (x : F.M) (v w : TangentSpace I x)
-    (hbad : ¬ ContDiffAt ℝ ∞ (fun t : ℝ => (F.S.base.metric t).inner x v w) 0) :
-    ¬ ∃ (D' : RealTimeInterval) (S' : SolutionOn (I := I) (M := F.M) D'),
-      Set.Iic (0 : ℝ) ⊆ D'.regular ∧ S'.base = F.S.base ∧ IsSolutionOn (I := I) S' := by
+    (hbad : ¬ ContDiffAt ℝ ∞ (fun t : ℝ => (F.S.metric t).inner x v w) 0) :
+    ¬ ∃ (D' : RealTimeInterval) (S' : SolutionFamily (I := I) (M := F.M)),
+      Set.Iic (0 : ℝ) ⊆ D'.regular ∧ S' = F.S ∧ IsSolutionOn (I := I) S' D' := by
   rintro ⟨D', S', hcover, hbase, hS'⟩
   exact hbad (contDiffAt_zero_of_terminal_extension F D' hcover S' hbase hS' x v w)
 

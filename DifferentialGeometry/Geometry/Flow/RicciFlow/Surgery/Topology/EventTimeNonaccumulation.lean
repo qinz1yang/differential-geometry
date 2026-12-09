@@ -16,7 +16,7 @@ universe u
 variable (time : ℕ → ℝ) (hzero : time 0 = 0)
   (stage : ℕ → OrientedThreeStage.{u}) (metric : (j : ℕ) → (stage j).Metric)
   (event : (j : ℕ) → MetricCutCapEvent (stage j) (stage (j + 1)) (time j) (time (j + 1)))
-  (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j) = metric j)
+  (hinitial : ∀ j, (event j).incoming.flow.metric (time j) = metric j)
   (houtput : ∀ j, (event j).outputMetric = metric (j + 1))
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
@@ -46,7 +46,7 @@ private def eventPrefix (n : ℕ) : ObservedHistory.{u} where
 include hzero hinitial houtput in
 theorem event_index_le_of_volume_debit {v K T : ℝ} (hv : 0 < v) (hK : 0 ≤ K)
     (hscalar : ∀ j : ℕ, time (j + 1) ≤ T → ∀ t ∈ Ico (time j) (time (j + 1)),
-      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x)
+      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.metric t) x)
     (hdebit : ∀ j : ℕ, time (j + 1) ≤ T →
       ∃ F : Set (event j).incoming.terminalRegularOpen, IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (stage (j + 1)).Carrier (event j).outputMetric univ +
@@ -66,7 +66,7 @@ theorem event_index_le_of_volume_debit {v K T : ℝ} (hv : 0 < v) (hK : 0 ≤ K)
 include hzero hinitial houtput in
 theorem finite_eventTimes_le_of_volume_debit {v K T : ℝ} (hv : 0 < v) (hK : 0 ≤ K)
     (hscalar : ∀ j : ℕ, time (j + 1) ≤ T → ∀ t ∈ Ico (time j) (time (j + 1)),
-      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x)
+      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.metric t) x)
     (hdebit : ∀ j : ℕ, time (j + 1) ≤ T →
       ∃ F : Set (event j).incoming.terminalRegularOpen, IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (stage (j + 1)).Carrier (event j).outputMetric univ +
@@ -88,7 +88,7 @@ include hzero hinitial houtput in
 theorem tendsto_eventTime_atTop_of_volume_debit
     (hcontrolled : ∀ T : ℝ, ∃ v K : ℝ, 0 < v ∧ 0 ≤ K ∧
       (∀ j : ℕ, time (j + 1) ≤ T → ∀ t ∈ Ico (time j) (time (j + 1)),
-        ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x) ∧
+        ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.metric t) x) ∧
       ∀ j : ℕ, time (j + 1) ≤ T →
         ∃ F : Set (event j).incoming.terminalRegularOpen, IsCompact F ∧
           riemannianVolumeMeasure ThreeModel (stage (j + 1)).Carrier (event j).outputMetric univ +
@@ -114,7 +114,7 @@ theorem event_index_le_of_cut_scale_upper_bound
     (scale : ℕ → ℝ) {Qmax K T : ℝ} (hQmax : 0 < Qmax) (hK : 0 ≤ K)
     (hscale : ∀ j : ℕ, time (j + 1) ≤ T → 0 < scale j ∧ scale j ≤ Qmax)
     (hscalar : ∀ j : ℕ, time (j + 1) ≤ T → ∀ t ∈ Ico (time j) (time (j + 1)),
-      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x)
+      ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.metric t) x)
     (hdebit : ∀ j : ℕ, time (j + 1) ≤ T →
       ∃ F : Set (event j).incoming.terminalRegularOpen, IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (stage (j + 1)).Carrier (event j).outputMetric univ +
@@ -149,7 +149,7 @@ theorem incoming_scalar_lower_of_event_preservation
       (∀ x, B ≤ metricScalarAt (event j).terminal.metric x) →
       ∀ x, B ≤ metricScalarAt (event j).outputMetric x)
     (j : ℕ) {t : ℝ} (ht : t ∈ Ico (time j) (time (j + 1))) (x : (stage j).Carrier) :
-    -(3 / a₀) ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x := by
+    -(3 / a₀) ≤ metricScalarAt ((event j).incoming.flow.metric t) x := by
   let H := eventPrefix time hzero stage metric event hinitial houtput (j + 1)
   have hall := H.fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
     (fun k => hcurvature k.val) (fun k => hpreserve k.val) ha₀ hfixed hlower
@@ -158,7 +158,7 @@ theorem incoming_scalar_lower_of_event_preservation
       Fin.val_last, Fin.val_castSucc, Fin.val_succ]
     exact ht
   have hmetric : H.stageMetric (Fin.last j).castSucc t =
-      (event j).incoming.flow.base.metric t := by
+      (event j).incoming.flow.metric t := by
     dsimp only [H, eventPrefix, ObservedHistory.stageMetric]
     rw [Fin.lastCases_castSucc]
     rfl
@@ -219,7 +219,7 @@ theorem not_tendsto_eventTime_of_volume_debit
     {T : ℝ}
     (hscalar : ∃ K : ℝ, 0 ≤ K ∧
       ∀ j : ℕ, ∀ t ∈ Ico (time j) (time (j + 1)),
-        ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.base.metric t) x)
+        ∀ x : (stage j).Carrier, -K ≤ metricScalarAt ((event j).incoming.flow.metric t) x)
     (hdebit : ∃ v : ℝ, 0 < v ∧ ∀ j : ℕ,
       ∃ F : Set (event j).incoming.terminalRegularOpen, IsCompact F ∧
         riemannianVolumeMeasure ThreeModel (stage (j + 1)).Carrier (event j).outputMetric univ +

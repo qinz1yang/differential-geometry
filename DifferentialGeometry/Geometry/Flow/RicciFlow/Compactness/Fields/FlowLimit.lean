@@ -18,7 +18,7 @@ noncomputable section
 open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
-open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn)
+open DifferentialGeometry.RicciFlow (SolutionFamily IsSolutionOn)
 
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
@@ -276,7 +276,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       forall t : Real, t ∈ Set.Icc β ψ ->
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))
@@ -298,7 +298,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
   letI : T2Space (L.atTime 0).M := L.t2
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
   letI : SigmaCompactSpace (L.atTime 0).M := L.sigmaCompact
-  have hLm : forall t : Real, t ∈ Set.Icc β ψ -> L.S.family.metric t = co.gInf t :=
+  have hLm : forall t : Real, t ∈ Set.Icc β ψ -> L.S.metric t = co.gInf t :=
     fun t ht => eq_of_heq (hLmetric t ht)
   have hmetricRaw : MetricInnerPullbackTendsto (I := I)
       (Φ.compSubseq co.φ co.strictMono) co.gInf :=
@@ -339,7 +339,7 @@ noncomputable def smoothFlowLimitSubsequenceOfMaps
   · intro K hK p a b hab ε hε
     have hbridge := restrictPullback_derivNormSupOn_tendsto_zero (I := I) (Φ) R bf hsrc β ψ
       co (letI : TopologicalSpace L.M := L.topology; letI : ChartedSpace H L.M := L.charted; letI :
-                                                                                               IsManifold I ∞ L.M := L.smooth; letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := (by change IsManifold I ∞ L.M; infer_instance); letI : SigmaCompactSpace L.M := L.sigmaCompact; letI : T2Space L.M := L.t2; L.S.family.metric) hLm K hK p ε hε
+                                                                                               IsManifold I ∞ L.M := L.smooth; letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.M := (by change IsManifold I ∞ L.M; infer_instance); letI : SigmaCompactSpace L.M := L.sigmaCompact; letI : T2Space L.M := L.t2; L.S.metric) hLm K hK p ε hε
     obtain ⟨k0, hk0⟩ := hbridge
     refine ⟨k0, fun k hk t ht => ?_⟩
     have htβψ : t ∈ Set.Icc β ψ := hcarrier (hab ht)
@@ -371,7 +371,7 @@ theorem smoothFlowLimitSubsequenceOfMaps_limit
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       ∀ t : Real, t ∈ Set.Icc β ψ →
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))
@@ -410,7 +410,7 @@ theorem flowLimit_of_maps
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       forall t : Real, t ∈ Set.Icc β ψ ->
-        HEq (L.S.family.metric t) (co.gInf t))
+        HEq (L.S.metric t) (co.gInf t))
     (scalar : ScalarPullbackTendsto (I := I)
       (hPL.symm ▸ (Φ.compSubseq co.φ co.strictMono) :
         PointedCGHMaps (I := I) X (L.atTime 0) (mc.subseq ∘ co.φ)))
@@ -444,7 +444,7 @@ theorem flowLimit_of_co
       letI : T2Space L.M := L.t2
       letI : IsManifold I ∞ L.M := L.smooth
       letI : SigmaCompactSpace L.M := L.sigmaCompact
-      forall t : Real, t ∈ Set.Icc β ψ -> L.S.family.metric t = co.gInf t)
+      forall t : Real, t ∈ Set.Icc β ψ -> L.S.metric t = co.gInf t)
     (scalar : ScalarPullbackTendsto (I := I)
       ((endgamePhi (I := I) mc L hL0).compSubseq co.φ co.strictMono))
     (ricci : MetricRicciPullbackTendsto (I := I)
@@ -487,8 +487,8 @@ noncomputable def smoothFlowLimitSubsequenceOfMetricLimit
         change IsManifold I ∞ mc.limit.M
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
-        ({ base := { metric := co.gInf } } :
-          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+        ({ metric := co.gInf } :
+          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := mc.limit.M)) (X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero).symm ▸
         (Φ₀.compSubseq co.φ co.strictMono) :
@@ -543,8 +543,8 @@ theorem flowLimit_of_mc
         change IsManifold I ∞ mc.limit.M
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
-        ({ base := { metric := co.gInf } } :
-          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+        ({ metric := co.gInf } :
+          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := mc.limit.M)) (X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero).symm ▸
         (Φ₀.compSubseq co.φ co.strictMono) :
@@ -586,7 +586,7 @@ noncomputable def endgameCo
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -604,7 +604,7 @@ noncomputable def endgameCo
         letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
         letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Φ.target k) β ψ
-          (fun _ t => (X.term (subseq k)).S.family.metric t) N KShi)
+          (fun _ t => (X.term (subseq k)).S.metric t) N KShi)
     (hcovSource : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
@@ -668,7 +668,7 @@ theorem endgameCo_zero
       letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
       letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
@@ -686,7 +686,7 @@ theorem endgameCo_zero
         letI : IsManifold I ∞ (X.term (subseq k)).M := (X.term (subseq k)).smooth
         letI : SigmaCompactSpace (X.term (subseq k)).M := (X.term (subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Φ.target k) β ψ
-          (fun _ t => (X.term (subseq k)).S.family.metric t) N KShi)
+          (fun _ t => (X.term (subseq k)).S.metric t) N KShi)
     (hcovSource : letI : TopologicalSpace P.M := P.topology;
         letI : ChartedSpace H P.M := P.charted; letI : T2Space P.M := P.t2;
         letI : IsManifold I ∞ P.M := P.smooth; letI : SigmaCompactSpace P.M := P.sigmaCompact;
@@ -770,7 +770,7 @@ theorem flowLimit_endgame
       letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ₀.target k) β ψ (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) B)
+        (fun _ t => (X.term (mc.subseq k)).S.metric t) B)
     (hrel : forall k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ₀ k) := sourceDomTop (I := I) Φ₀ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ₀ k) := sourceDomCharted (I := I) Φ₀ k
@@ -788,7 +788,7 @@ theorem flowLimit_endgame
         letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
         letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Φ₀.target k) β ψ
-          (fun _ t => (X.term (mc.subseq k)).S.family.metric t) N KShi)
+          (fun _ t => (X.term (mc.subseq k)).S.metric t) N KShi)
     (hcovSource : letI : TopologicalSpace mc.limit.M := mc.limit.topology;
         letI : ChartedSpace H mc.limit.M := mc.limit.charted; letI : T2Space mc.limit.M :=
           mc.limit.t2;
@@ -855,10 +855,10 @@ theorem flowLimit_endgame
         change IsManifold I ∞ mc.limit.M
         infer_instance
       DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
-        ({ base := {
+        ({
           metric := (endgameCo Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1
-          hBmax1 hequivT hrel hShiT hcovSource hlipG).gInf } } :
-          DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) X.D))
+          hBmax1 hequivT hrel hShiT hcovSource hlipG).gInf } :
+          DifferentialGeometry.RicciFlow.SolutionFamily (I := I) (M := mc.limit.M)) (X.D))
     (scalar : ScalarPullbackTendsto (I := I)
       ((flowOfMetric_atTime (I := I) X.D mc.limit
         (endgameCo Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax hCrel1 hBmax1 hequivT
@@ -989,7 +989,7 @@ theorem flowLimit_of_regularity
       letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
       MetricUniformEquivalentOnWindow (I := I) (Φ₀.target k) β ψ (gRefT k)
-        (fun _ t ↦ (X.term (mc.subseq k)).S.family.metric t) B)
+        (fun _ t ↦ (X.term (mc.subseq k)).S.metric t) B)
     (hrel : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Φ₀ k) := sourceDomTop (I := I) Φ₀ k
       letI : ChartedSpace H (SourceDomain (I := I) Φ₀ k) := sourceDomCharted (I := I) Φ₀ k
@@ -1007,7 +1007,7 @@ theorem flowLimit_of_regularity
         letI : IsManifold I ∞ (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).smooth
         letI : SigmaCompactSpace (X.term (mc.subseq k)).M := (X.term (mc.subseq k)).sigmaCompact
         MovingShiBoundOn (I := I) (Φ₀.target k) β ψ
-          (fun _ t ↦ (X.term (mc.subseq k)).S.family.metric t) N KShi)
+          (fun _ t ↦ (X.term (mc.subseq k)).S.metric t) N KShi)
     (hcovSource : letI : TopologicalSpace mc.limit.M := mc.limit.topology;
         letI : ChartedSpace H mc.limit.M := mc.limit.charted;
         letI : T2Space mc.limit.M := mc.limit.t2;
@@ -1075,8 +1075,8 @@ theorem flowLimit_of_regularity
     let co := endgameCo Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax
       hCrel1 hBmax1 hequivT hrel hShiT hcovSource hlipG
     ∀ (_hsmooth : MetricFamilySmoothOn (I := I) (M := mc.limit.M) X.D
-          ({ base := { metric := co.gInf } } :
-            SolutionOn (I := I) (M := mc.limit.M) X.D).family.metric)
+          ({ metric := co.gInf } :
+            SolutionFamily (I := I) (M := mc.limit.M)).metric)
       (_hscalarCont : ContinuousOn
         (fun q : Real × mc.limit.M ↦ metricScalarAt (I := I) (co.gInf q.1) q.2)
         (X.D.carrier ×ˢ (Set.univ : Set mc.limit.M)))
@@ -1119,7 +1119,7 @@ theorem flowLimit_of_regularity
       (covTail_of_bounds (I := I) (Φ := Φ₀) R bf hsrc β ψ hcovSource)
       co x v w htIcc).hasDerivAt hIcc
   have hsol : IsSolutionOn (I := I)
-      ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := mc.limit.M) X.D) :=
+      ({ metric := co.gInf } : SolutionFamily (I := I) (M := mc.limit.M)) (X.D) :=
     DifferentialGeometry.RicciFlow.isSolutionOn_of_reg
       (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
   have hzero : co.gInf 0 = mc.limit.metric :=

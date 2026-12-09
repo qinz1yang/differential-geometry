@@ -70,65 +70,65 @@ private theorem riemannOp_eq_zero_of_metricRm04At_zero
   linarith
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_terminal_rank_one
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3) {a b : ℝ}
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Icc a b, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (I := I) (S.metric t))
     (hbound : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ x,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
-    (x₀ : M) (hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x₀
-      (metricAlgebraicCurvatureTensorAt (S.family.metric b) x₀)) = 1) :
-    ∀ t ∈ Ioc a b, ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) = 1 := by
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
+    (x₀ : M) (hrank : Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x₀
+      (metricAlgebraicCurvatureTensorAt (S.metric b) x₀)) = 1) :
+    ∀ t ∈ Ioc a b, ∀ x, Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)) = 1 := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨K,hK,hbound⟩ := hbound
   intro t ht x
   have hab : a < b := ht.1.trans_le ht.2
-  have hrankb (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) y
-      (metricAlgebraicCurvatureTensorAt (S.family.metric b) y)) = 1 :=
+  have hrankb (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) y
+      (metricAlgebraicCurvatureTensorAt (S.metric b) y)) = 1 :=
     (curvatureOperatorImageAt_finrank_eq_at_right_endpoint S hS hdim hab hcar hreg hR y x₀).trans hrank
   rcases ht.2.lt_or_eq with htb | rfl
   swap
   · exact hrankb x
-  have hle : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) ≤ 1 := by
+  have hle : Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)) ≤ 1 := by
     have h := curvatureOperatorImageAt_finrank_le_at_later_time_on_closed_interval S hS hdim
       ht.1 htb hcar hreg (fun r hr => hR r ⟨ht.1.le.trans hr.1,hr.2⟩) x x
     exact h.trans_eq (hrankb x)
-  have hpos : 0 < Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      (metricAlgebraicCurvatureTensorAt (S.family.metric t) x)) := by
+  have hpos : 0 < Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      (metricAlgebraicCurvatureTensorAt (S.metric t) x)) := by
     by_contra hz
     have hzero := Nat.eq_zero_of_not_pos hz
     let c := (a+t)/2
     have hac : a < c := by dsimp [c]; linarith [ht.1]
     have hct : c < t := by dsimp [c]; linarith [ht.1]
-    have hzall (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) y
-        (metricAlgebraicCurvatureTensorAt (S.family.metric t) y)) = 0 := by
+    have hzall (y : M) : Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) y
+        (metricAlgebraicCurvatureTensorAt (S.metric t) y)) = 0 := by
       have heq := curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim hct
         (fun r hr => hreg ⟨hac.trans_le hr.1,hr.2.trans_lt htb⟩)
         (fun r hr => hR r ⟨hac.le.trans hr.1,hr.2.trans ht.2⟩) y x
       exact heq.trans hzero
     have hriem := riemannOp_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
-      (S.base.metric t) hzall
-    have hflat : ∀ y : M, normSq0S (S.base.metric t) y 4 (S.base.rm04 t y) = 0 := by
+      (S.metric t) hzall
+    have hflat : ∀ y : M, normSq0S (S.metric t) y 4 (S.rm04 t y) = 0 := by
       intro y
-      apply (normSq0S_eq_zero_iff (S.base.metric t) y 4 _).mpr
-      exact metricRm04At_eq_zero_of_riemannOp_zero (S.base.metric t) y (hriem y)
+      apply (normSq0S_eq_zero_iff (S.metric t) y 4 _).mpr
+      exact metricRm04At_eq_zero_of_riemannOp_zero (S.metric t) y (hriem y)
     have hprop := curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left S hS htb
       (fun r hr => hcar ⟨ht.1.le.trans hr.1,hr.2⟩)
       (fun r hr => hreg ⟨ht.1.trans_le hr.1,hr.2⟩)
       (hcomplete t ⟨ht.1,htb⟩)
       ⟨K,hK,fun r hr y => hbound r ⟨ht.1.le.trans hr.1,hr.2⟩ y⟩ hflat
-    have hterminal (y : M) : metricRm04At (S.base.metric b) y = 0 :=
-      (normSq0S_eq_zero_iff (S.base.metric b) y 4 _).mp (hprop b ⟨htb.le,le_rfl⟩ y)
+    have hterminal (y : M) : metricRm04At (S.metric b) y = 0 :=
+      (normSq0S_eq_zero_iff (S.metric b) y 4 _).mp (hprop b ⟨htb.le,le_rfl⟩ y)
     have hrankzero := curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
-      (S.base.metric b) (fun y => riemannOp_eq_zero_of_metricRm04At_zero
-        (S.base.metric b) y (hterminal y)) x
-    change Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric b) x
-      (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) = 0 at hrankzero
+      (S.metric b) (fun y => riemannOp_eq_zero_of_metricRm04At_zero
+        (S.metric b) y (hterminal y)) x
+    change Module.finrank ℝ (curvatureOperatorImageAt (S.metric b) x
+      (metricAlgebraicCurvatureTensorAt (S.metric b) x)) = 0 at hrankzero
     have hcontra : (1 : ℕ) = 0 := (hrankb x).symm.trans hrankzero
     exact Nat.noConfusion hcontra
   omega

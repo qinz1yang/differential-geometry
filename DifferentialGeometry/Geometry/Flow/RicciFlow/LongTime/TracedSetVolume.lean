@@ -65,7 +65,7 @@ theorem traced_set_volume
       endpoint_eq := hlast x
       crossing := fun i hi hl => hcross i hi hl x }
   have hRic' : ∀ v ∈ Icc (a : ℝ) t, ∀ x ∈ B', ∀ w : TangentSpace ThreeModel x,
-      -k * (S.base.metric v).inner x w w ≤ ricciTensor (S.base.metric v) x w w := by
+      -k * (S.metric v).inner x w w ≤ ricciTensor (S.metric v) x w w := by
     intro v hv x hx w
     let v' : Icc (0 : ℝ) H.horizon :=
       ⟨v, a.property.1.trans hv.1, hv.2.trans t.property.2⟩
@@ -83,11 +83,11 @@ theorem traced_set_volume
   let jt : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage t, H.activeStage_mono hat.le, le_rfl⟩
   have hvola := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    (S.base.metric a) (H.stageMetric (H.activeStage a) a) (f ja) (hf ja) (hinj ja)
+    (S.metric a) (H.stageMetric (H.activeStage a) a) (f ja) (hf ja) (hinj ja)
     (fun x v w => by
       rw [hmetric ja a ⟨le_rfl, hat.le⟩ (H.activeStage_mem a), localPullMetric_inner]) hB'
   have hvolt := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-    (S.base.metric t) (H.stageMetric (H.activeStage t) t) (f jt) (hf jt) (hinj jt)
+    (S.metric t) (H.stageMetric (H.activeStage t) t) (f jt) (hf jt) (hinj jt)
     (fun x v w => by
       rw [hmetric jt t ⟨hat.le, le_rfl⟩ (H.activeStage_mem t), localPullMetric_inner]) hB'
   have himt : f jt '' B' = B := by

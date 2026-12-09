@@ -118,7 +118,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
       T₀ ≤ K.time j.succ - 3 * Bw / Rk →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
         ∀ (first : Fin (K.eventCount + 1)) (hfl : first ≤ j.castSucc),
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ (B : BackwardPointTrace K.toHistory first j.castSucc hfl z)
           (i : Fin K.eventCount) (hf : first ≤ i.castSucc) (hij : i.castSucc < j.castSucc),
@@ -131,7 +131,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
             Cder * (K.toHistory.event i).incoming.flow.scalar v'
               (B.point i.castSucc hf hij.le) ^ 2) →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ v' ∈ Ioo (K.time j.castSucc) t, t - 3 * Bw / Rk ≤ v' →
           q < (K.toHistory.event j).incoming.flow.scalar v' z →
@@ -140,7 +140,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
           |derivWithin (fun w' => (K.toHistory.event j).incoming.flow.scalar w' z) (Iic v') v'| ≤
             Cder * (K.toHistory.event j).incoming.flow.scalar v' z ^ 2) →
       (∀ᶠ t in 𝓝[<] K.time j.succ,
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ v' ∈ Ioo (K.time j.castSucc) t, t - 3 * Bw / Rk ≤ v' →
           q < (K.toHistory.event j).incoming.flow.scalar v' z →
@@ -150,11 +150,11 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
             |scalarDifferential (K.toHistory.event j).incoming.flow v' z ξ| ≤
               Cgrad * (K.toHistory.event j).incoming.flow.scalar v' z *
                 Real.sqrt ((K.toHistory.event j).incoming.flow.scalar v' z) *
-                Real.sqrt (((K.toHistory.event j).incoming.flow.base.metric v').inner z ξ ξ)) →
+                Real.sqrt (((K.toHistory.event j).incoming.flow.metric v').inner z ξ ξ)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon),
         t - 3 * Bw / Rk ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
         K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
-        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+        ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
             (2 * Rad / Real.sqrt Rk),
         ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
         ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -163,10 +163,10 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
               (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
               (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b)) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ∀ x' : (K.stage j.castSucc).Carrier,
-        riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 x' <
+        riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 x' <
             ENNReal.ofReal (2 * Rad / Real.sqrt Rk) →
         q < (K.toHistory.event j).incoming.flow.scalar t x' →
-        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : Geometry.Neck.SpatialCanonicalWitness ((K.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x', W.capTubeHasNeckChart ε) →
       (∀ᶠ t in 𝓝[<] K.time j.succ, ¬ ∃ (i : Fin K.eventCount) (hT : T₀ ≤ K.time i.succ)
         (hl : i.succ ≤ j.castSucc) (B : BackwardPointTrace K.toHistory i.succ j.castSucc hl x.1)
@@ -208,20 +208,20 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hpinchW := hpinch
-  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
-        ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
+        ((K.toHistory.event j).incoming.flow.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
     intro w hw
     rcases le_or_gt 0 Rad with hRad | hRad
     · refine lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal ?_)
       exact div_le_two_mul_div_P6HS hsRt hsRk hkt hRad
     · have h0 : ENNReal.ofReal (Rad / Real.sqrt Rt) = 0 :=
         ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hRad.le hsRt.le)
-      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 w <
+      have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.metric t) x.1 w <
           ENNReal.ofReal (Rad / Real.sqrt Rt) := hw
       rw [h0] at hw'
       exact absurd hw' (not_lt_zero)
-  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * A / Real.sqrt Rt) := by
     refine lt_of_lt_of_le hdt (ENNReal.ofReal_le_ofReal ?_)
     exact div_le_two_mul_div_P6HS hsRk hsRt htk hA.le
@@ -233,7 +233,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
   have hC0 : (0 : ℝ) < ((max Cder 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
   have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
     hΛRt hΛt' hΛρ'
-    (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
+    (riemannianBallOf ((K.toHistory.event j).incoming.flow.metric t) x.1
       (2 * Rad / Real.sqrt Rk)) hU
     (fun w hw hqw => hWt w hw hqw)
     (fun first hfl z' hz' B i hf hij v' hv' hwin hqv hg => DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq
@@ -434,7 +434,7 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
             (∀ (first : Fin ((Kh k).eventCount + 1)) (hfl : first ≤ (i k).castSucc),
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (B : BackwardPointTrace (Kh k) first (i k).castSucc hfl z)
                 (i' : Fin (Kh k).eventCount) (hf : first ≤ i'.castSucc)
@@ -448,7 +448,7 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
                     (B.point i'.castSucc hf hij.le)) (Iic v') v'| ≤
                   Cder * ((Kh k).event i').incoming.flow.scalar v'
                     (B.point i'.castSucc hf hij.le) ^ 2) ∧
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -497,7 +497,7 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ,
-            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+            ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                 (r / Real.sqrt (R k)),
               ∀ v' ∈ Ioo ((Kh k).time (i k).castSucc) t, t - T / R k ≤ v' →
                 Cg * R k < ((Kh k).event (i k)).incoming.flow.scalar v' z →
@@ -508,7 +508,7 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
                     Cgrad * ((Kh k).event (i k)).incoming.flow.scalar v' z *
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
-                        ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ))
+                        ((((Kh k).event (i k)).incoming.flow.metric v').inner z ξ ξ))
     (hkappaL :
       ∀ (T r : ℝ), 0 < T → 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -565,7 +565,7 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
             ∀ᶠ t in 𝓝[<] (Kh k).time (i k).succ, ∀ τ : Icc (0 : ℝ) (Kh k).horizon,
               t - T / R k ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
               (Kh k).time (i k).castSucc < τ → (τ : ℝ) < (Kh k).time (i k).succ →
-              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+              ∀ z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
                   (r / Real.sqrt (R k)),
               ∀ (zz : ((Kh k).stageAt τ).Carrier), HEq zz z →
               ∀ (b : ℝ), 0 < b → b ≤ ρ k →
@@ -705,9 +705,9 @@ theorem terminal_scalar_bound_of_guarded_local_supplies_on_crossing {P : Oriente
     rw [← hσs]
     exact hR4.trans (le_mul_of_one_le_right hRk.le hσ1)
   have hball : ∀ (t : ℝ) (z' : ((Kh k).stage (i k).castSucc).Carrier),
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (2 * Rad / Real.sqrt (R k)) →
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.metric t) p'
         (max (2 * Rad) 1 / Real.sqrt (R k)) := fun t z' hz' =>
     lt_of_lt_of_le hz' (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le))

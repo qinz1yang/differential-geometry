@@ -70,15 +70,14 @@ theorem bornPatch_commonFlow (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.hori
           (∀ (x : U) (B : BackwardPointTrace H (H.activeStage ustar) (H.activeStage t)
               (H.activeStage_mono hut) x.val) (j : H.StageInterval (H.activeStage ustar)
                 (H.activeStage t)), f j x = B.point j.val j.property.1 j.property.2) ∧
-          ∃ S : SolutionOn (I := ThreeModel) (M := U)
-              (RealTimeInterval.closed ustar.val t.val hut),
-            IsSolutionOn S ∧
+          ∃ S : SolutionFamily (I := ThreeModel) (M := U),
+            IsSolutionOn S (RealTimeInterval.closed ustar.val t.val hut) ∧
             (∀ j : H.StageInterval (H.activeStage ustar) (H.activeStage t),
               ∀ v ∈ Icc ustar.val t.val, v ∈ H.stageDomain j.val →
-                S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
+                S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
             (∀ v ∈ Icc ustar.val t.val, ∀ x : U,
-              normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) ∧
-            S.base.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
+              normSq0S (S.metric v) x 4 (S.rm04 v x) ≤ K ^ 2) ∧
+            S.metric t = (H.stageMetric (H.activeStage t) t).restrictOpen U := by
   have htr := bornPatch_isTracedRegion H t w hρ a ustar hat hau hut hlt hall
   obtain ⟨a', hat', ha', U, hU, f, hf, -, hcross, hlast, S, hS, hmetric, hRm, hcurrent, -⟩ :=
     H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t w htr

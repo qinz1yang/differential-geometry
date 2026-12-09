@@ -65,24 +65,24 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_uniform_metric_first_order_bound_on_slab
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {alphaMinus alpha b C : Real}
     (hbuffer : alphaMinus < alpha)
     (halphaB : alpha < b)
     (hslab : Set.Icc alphaMinus b ⊆ D.carrier)
     (hreg : Set.Ioc alphaMinus b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric alphaMinus))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric alphaMinus))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) :
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C) :
     ∃ Lambda C1 : Real, 1 ≤ Lambda ∧ 0 ≤ C1 ∧
       (∀ t ∈ Set.Icc alpha b,
         MetricUniformEquivalentOn (I := I) Set.univ
-          (S.base.metric alpha) (S.base.metric t) Lambda) ∧
+          (S.metric alpha) (S.metric t) Lambda) ∧
       (∀ t ∈ Set.Icc alpha b,
         MetricCovDerivOrderBoundOn (I := I) Set.univ 1
-          (S.base.metric t) (S.base.metric alpha) C1) := by
+          (S.metric t) (S.metric alpha) C1) := by
   classical
   cases isEmpty_or_nonempty M with
   | inl hEmpty =>
@@ -100,8 +100,8 @@ theorem exists_uniform_metric_first_order_bound_on_slab
       have hK : 0 ≤ K := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
       have hric : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
           ∀ v : TangentSpace I x,
-            |ricciTensor (I := I) (S.base.metric t) x v v| ≤
-              K * (S.base.metric t).inner x v v := by
+            |ricciTensor (I := I) (S.metric t) x v v| ≤
+              K * (S.metric t).inner x v v := by
         intro t ht x v
         exact ricci_quadratic_form_bound_of_solution_curvature_bound
           (I := I) S x v (hcurv t ht x)
@@ -119,11 +119,11 @@ theorem exists_uniform_metric_first_order_bound_on_slab
           (mul_nonneg (mul_nonneg (by norm_num) hK) (sub_nonneg.mpr halphaB.le))
       have hequiv : ∀ t ∈ Set.Icc alpha b,
           MetricUniformEquivalentOn (I := I) Set.univ
-            (S.base.metric alpha) (S.base.metric t) Lambda := by
+            (S.metric alpha) (S.metric t) Lambda := by
         intro t ht
         refine ⟨hLambda, ?_⟩
         intro x hx v
-        have hpair := metric_equiv_Icc_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s) hpde
+        have hpair := metric_equiv_Icc_of_abs_ricciTensor_le (I := I) (fun s => S.metric s) hpde
           (fun s hs y w => hric s ⟨hbuffer.le.trans hs.1, hs.2⟩ y w) t ht x v
         have htime : 0 ≤ t - alpha ∧ t - alpha ≤ b - alpha := by
           constructor <;> linarith [ht.1, ht.2]
@@ -136,12 +136,12 @@ theorem exists_uniform_metric_first_order_bound_on_slab
                 (mul_nonneg (by norm_num) hK)))
           exact (mul_le_mul_of_nonneg_right hfactor
             (DifferentialGeometry.metric_inner_self_nonneg
-              (I := I) (S.base.metric alpha) x v)).trans hpair.1
+              (I := I) (S.metric alpha) x v)).trans hpair.1
         · exact hpair.2.trans (mul_le_mul_of_nonneg_right
             (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htime.2
               (mul_nonneg (by norm_num) hK)))
             (DifferentialGeometry.metric_inner_self_nonneg
-              (I := I) (S.base.metric alpha) x v))
+              (I := I) (S.metric alpha) x v))
       let F : CheegerGromovCompactness.PointedFlowData (I := I) D := {
         M := M
         topology := inferInstance
@@ -157,8 +157,8 @@ theorem exists_uniform_metric_first_order_bound_on_slab
       obtain ⟨KShi, hKShi, hShi⟩ := CheegerGromovCompactness.movingShi_complete
         (I := I) F hbuffer halphaB.le hslab hreg hcomplete.complete hC hcurv 1
       let gSeq : Nat → Real → SmoothRiemannianMetric I M :=
-        fun _ t => S.base.metric t
-      let gRef : SmoothRiemannianMetric I M := S.base.metric alpha
+        fun _ t => S.metric t
+      let gRef : SmoothRiemannianMetric I M := S.metric alpha
       have hShi' : MovingShiBoundOn (I := I) Set.univ alpha b gSeq 1 KShi := by
         simpa [F, gSeq] using hShi
       have hDreg : ∀ {t : Real}, t ∈ D.regular → D.regular ∈ nhds t :=

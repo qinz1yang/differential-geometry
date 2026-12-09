@@ -21,18 +21,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M]
 
 theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
-    (hS : IsSolutionOn S) {ε : ℝ} (hε : 0 < ε) (k : ℝ → SmoothRiemannianMetric I M)
-    (hk : ∀ t ∈ Ico 0 Tm, k t = S.family.metric t)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 Tm hTm)) {ε : ℝ} (hε : 0 < ε) (k : ℝ → SmoothRiemannianMetric I M)
+    (hk : ∀ t ∈ Ico 0 Tm, k t = S.metric t)
     (hksmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (k p.1).inner p.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ioo 0 (Tm + ε) ×ˢ (univ : Set M))) :
-    extendsPastTerminalTime (I := I) hTm S := by
+    extendsPastTerminalTime (I := I) S 0 Tm := by
   obtain ⟨d, hd, Q, hQ0, -, hQjoint, hQpde⟩ :=
     exists_completeBoundedCurvatureSolutionOn_of_compact (I := I) (M := M) (k Tm)
-  set r := Q.solution.base.metric with hr
+  set r := Q.solution.metric with hr
   set c : ℝ := min (d / 2) ε with hc
   have hc0 : 0 < c := lt_min (by linarith) hε
   have hcd : c < d := lt_of_le_of_lt (min_le_left _ _) (by linarith)
@@ -83,7 +83,6 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
       refine h.congr_of_eventuallyEq ?_
       filter_upwards [Ioo_mem_nhds ht0 ht2] with s hs
       rw [hk s ⟨hs.1.le, hs.2⟩]
-      rfl
     · intro t ht x v w
       have ht1 : Tm < t := ht.1
       have ht2 : t < Tm + c := ht.2
@@ -104,7 +103,7 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
     intro t ht x v w
     have h := metricDerivAt (I := I) _ hGsol ⟨t, ht⟩ x v w
     rwa [show ((⟨t, ht⟩ : RealTimeInterval.RegularTime _) : ℝ) = t from rfl,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] at h
+      SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] at h
   have hGgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (G p.1) x₀ p.2 i j)
@@ -136,36 +135,36 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
     have ht2 : t < TT := ht.2
     exact ((hGpde (Tm / 2 + t) ⟨by linarith, by linarith⟩ x v w).comp_const_add
       (Tm / 2) t).hasDerivWithinAt
-  have hagree_overlap : ∀ s ∈ Ico (Tm / 2) Tm, rr (s - Tm / 2) = S.base.metric s := by
+  have hagree_overlap : ∀ s ∈ Ico (Tm / 2) Tm, rr (s - Tm / 2) = S.metric s := by
     intro s hs
     have hs1 : Tm / 2 ≤ s := hs.1
     have hs2 : s < Tm := hs.2
-    change G (Tm / 2 + (s - Tm / 2)) = S.base.metric s
+    change G (Tm / 2 + (s - Tm / 2)) = S.metric s
     rw [add_sub_cancel, hGeq 0 s ⟨by change Tm / 3 ≤ s; linarith, hs2.le⟩]
     exact hk s ⟨by linarith, hs2⟩
   obtain ⟨ε₁, hε₁, g_ext, hagree, hsmooth_ext, hcont_ext, hpde_ext⟩ :=
-    extend_construction_of_restart (I := I) S.base.metric hleft
+    extend_construction_of_restart (I := I) S.metric hleft
       (fun x₀ i j => chartGram_smooth_of_solution (I := I) hS x₀ i j)
       (fun x₀ i j => chartGram_cont_of_solution (I := I) hS x₀ i j)
       (t_star := Tm / 2) (TT := TT) (by linarith) (by linarith) (by linarith) rr
       (fun x₀ i j => (hrr_gram x₀ i j).mono (prod_mono Ioo_subset_Ico_self subset_rfl))
       (fun x₀ i j => (hrr_gram x₀ i j).continuousOn) hrr_pde hagree_overlap
   have hwide : 0 < Tm + ε₁ := by linarith
-  let Shat : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 (Tm + ε₁) hwide) :=
-    { base := { metric := g_ext } }
+  let Shat : SolutionFamily (I := I) (M := M) :=
+    { metric := g_ext }
   refine ⟨ε₁, hε₁, hwide, Shat, ?_, ?_⟩
   · exact isSolutionOn_of_metric_extension hwide hTm g_ext S hS hagree hsmooth_ext hcont_ext
       hpde_ext
   · intro t ht
-    have hteq : g_ext t = S.base.metric t := hagree t ht.2
+    have hteq : g_ext t = S.metric t := hagree t ht.2
     refine ⟨?_, ?_, ?_⟩
-    · change S.base.metric t = g_ext t
+    · change S.metric t = g_ext t
       exact hteq.symm
-    · change S.base.connection t = (SolutionFamily.connection { metric := g_ext }) t
+    · change S.connection t = (SolutionFamily.connection { metric := g_ext }) t
       simp only [SolutionFamily.connection]
       congr 1
       exact hteq.symm
-    · change S.base.ricci t = SolutionFamily.ricci { metric := g_ext } t
+    · change S.ricci t = SolutionFamily.ricci { metric := g_ext } t
       simp only [SolutionFamily.ricci]
       congr 1
       exact hteq.symm

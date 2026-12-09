@@ -32,7 +32,7 @@ theorem exists_eventually_isTracedRegion_extendAt_of_anchor
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)
@@ -53,7 +53,7 @@ theorem exists_eventually_isTracedRegion_extendAt_of_anchor
     (hstep : 4 * (Ctime : ℝ) * Q * T ≤ 1)
     (hdepth : ∀ n, T ≤ (G n).flow.scalar (t n) (y n) * t n)
     (hanchor : ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n)) :
     ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ᶠ n in atTop,

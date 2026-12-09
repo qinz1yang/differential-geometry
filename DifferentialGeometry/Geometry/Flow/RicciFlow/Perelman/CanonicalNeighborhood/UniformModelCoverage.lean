@@ -24,13 +24,13 @@ private theorem high_curvature_model_threshold_of_connected
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
         ∀ (o : TangentOrientationSection M) (a b : ℝ),
         Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
         PhiAlmostNonnegative S (Icc a b) Phi →
-        ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma →
+        ParabolicallyKappaNoncollapsedBelowScale S D (modelNoncollapseFactor * kappa) sigma →
         ∀ x t, t ∈ Icc (a+eta) b → Q₀ ≤ S.scalar t x →
-          OrientedWitness S o eps kappa x t := by
+          OrientedWitness S D o eps kappa x t := by
   let A := eta⁻¹
   have hA : 0 < A := inv_pos.mpr heta
   obtain ⟨r,hr,hrsmall,hmodel⟩ := abstract_model_theorem (eps := eps) (kappa := kappa)
@@ -40,14 +40,14 @@ private theorem high_curvature_model_threshold_of_connected
   intro M _ _ _ _ _ _ D S hS o a b hcarrier hregular hpinch hnoncollapse x t ht hhigh
   have hab : a < b := by linarith [ht.1,ht.2]
   have ha : a ∈ D.carrier := hcarrier ⟨le_rfl,hab.le⟩
-  let P := parabolicSolution S a A hA ha
+  let P := parabolicSolution S a A hA
   let T := A*(b-a)
   have hT : 1 ≤ T := by
     have he : A*eta = 1 := inv_mul_cancel₀ heta.ne'
     have hh := mul_le_mul_of_nonneg_left (by linarith [ht.1,ht.2] : eta ≤ b-a) hA.le
     rwa [he] at hh
   let D' := RealTimeInterval.closed 0 T (zero_le_one.trans hT)
-  let L := P.timeRestrict D'
+  let L := P
   have htime : ∀ s ∈ Icc 0 T, a+s/A ∈ Icc a b := by
     intro s hs
     refine ⟨by linarith [div_nonneg hs.1 hA.le],?_⟩
@@ -62,13 +62,13 @@ private theorem high_curvature_model_threshold_of_connected
     refine ⟨by linarith [div_pos hs.1 hA],?_⟩
     have hh := (div_lt_iff₀ hA).mpr (show s < (b-a)*A by simpa only [T,mul_comm] using hs.2)
     linarith
-  have hL : IsSolutionOn L :=
+  have hL : IsSolutionOn L D' :=
     isSolutionOn_timeRestrict (parabolicSolution_isSolutionOn S hS a A hA ha) hsub hreg
-  have hnoncol : ParabolicallyKappaNoncollapsedBelowScale L (modelNoncollapseFactor * kappa)
+  have hnoncol : ParabolicallyKappaNoncollapsedBelowScale L D' (modelNoncollapseFactor * kappa)
       (Real.sqrt A*sigma) :=
     parabolicallyKappaNoncollapsedBelowScale_timeRestrict hsub
       (parabolicallyKappaNoncollapsedBelowScale_parabolicSolution S a A hA ha _ sigma hnoncollapse)
-  have hpin := phiAlmostNonnegative_paraSolution S hA ha hpinch
+  have hpin := phiAlmostNonnegative_paraSolution (tau := a) S hA hpinch
   have hpinL : PhiAlmostNonnegative L D'.carrier (DifferentialGeometry.Analysis.rescalePinchingFunction A Phi) := by
     intro s hs y
     exact hpin s (htime s hs) y
@@ -79,8 +79,8 @@ private theorem high_curvature_model_threshold_of_connected
     refine ⟨C,?_⟩
     intro s hs y
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply,
-      SolutionOn.family_metric] using hC s hs y
-  have hhyp : ClosedModelHypotheses L kappa (Real.sqrt A*sigma) (DifferentialGeometry.Analysis.rescalePinchingFunction A Phi) :=
+      SolutionFamily.family_metric] using hC s hs y
+  have hhyp : ClosedModelHypotheses L D' kappa (Real.sqrt A*sigma) (DifferentialGeometry.Analysis.rescalePinchingFunction A Phi) :=
     ⟨hL,fun _ _ => RiemannianMetricComplete.of_compact _,hcurv,hpinL,hnoncol⟩
   have hnormtime : parabolicTime a A (A*(t-a)) = t := by
     unfold parabolicTime
@@ -109,7 +109,7 @@ private theorem high_curvature_model_threshold_of_connected
 private theorem pinching_restrict_open
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
     {W : Set ℝ} {Phi : ℝ → ℝ} (hpin : PhiAlmostNonnegative S W Phi)
     (U : TopologicalSpace.Opens M) :
     PhiAlmostNonnegative (solutionOnRestrictOpen S U) W Phi := by
@@ -117,8 +117,8 @@ private theorem pinching_restrict_open
   have h := (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt _ _ _ (by simp [ThreeSpace])).mp hpin
   intro t ht x
   change -Phi ((solutionOnRestrictOpen S U).scalar t x) ≤
-    leastCurvatureOperatorEigenvalueAt ((S.base.metric t).restrictOpen U) x
-      (metricAlgebraicCurvatureTensorAt ((S.base.metric t).restrictOpen U) x)
+    leastCurvatureOperatorEigenvalueAt ((S.metric t).restrictOpen U) x
+      (metricAlgebraicCurvatureTensorAt ((S.metric t).restrictOpen U) x)
   rw [scalar_restrictOpen,leastCurvatureOperatorEigenvalueAt_restrictOpen]
   exact h t ht x.val
 
@@ -129,13 +129,13 @@ theorem exists_uniform_high_curvature_model_threshold
     ∃ Q₀ : ℝ, 0 < Q₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
         ∀ (o : TangentOrientationSection M) (a b : ℝ),
         Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
         PhiAlmostNonnegative S (Icc a b) Phi →
-        ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma →
+        ParabolicallyKappaNoncollapsedBelowScale S D (modelNoncollapseFactor * kappa) sigma →
         ∀ x t, t ∈ Icc (a+eta) b → Q₀ ≤ S.scalar t x →
-          OrientedWitness S o eps kappa x t := by
+          OrientedWitness S D o eps kappa x t := by
   obtain ⟨Q₀,hQ₀,hmodel⟩ := high_curvature_model_threshold_of_connected
     heps heps1 hkappa hsigma heta hPhi
   refine ⟨Q₀,hQ₀,?_⟩
@@ -146,8 +146,8 @@ theorem exists_uniform_high_curvature_model_threshold
   let y : U := connectedComponentPoint (I := Topology.Manifold.ThreeSpaceModel) x
   have hU : IsClosed (U : Set M) := isClosed_connectedComponent
   let L := solutionOnRestrictOpen S U
-  have hL : IsSolutionOn L := isSolutionOn_restrictOpen S hS U
-  have hncL : ParabolicallyKappaNoncollapsedBelowScale L (modelNoncollapseFactor * kappa) sigma :=
+  have hL : IsSolutionOn L D := isSolutionOn_restrictOpen S hS U
+  have hncL : ParabolicallyKappaNoncollapsedBelowScale L D (modelNoncollapseFactor * kappa) sigma :=
     parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed hnc U hU
   have hpinL : PhiAlmostNonnegative L (Icc a b) Phi := pinching_restrict_open hpin U
   have hhighL : Q₀ ≤ L.scalar t y := by rw [scalar_restrictOpen]; exact hhigh
@@ -161,12 +161,12 @@ theorem exists_uniform_incoming_high_curvature_model_threshold
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M],
       ∀ (a b : ℝ) (hab : a < b),
-        ∀ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen a b hab),
-        IsSolutionOn S → ∀ o : TangentOrientationSection M,
+        ∀ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M),
+        IsSolutionOn S (RealTimeInterval.closedOpen a b hab) → ∀ o : TangentOrientationSection M,
         PhiAlmostNonnegative S (Ico a b) Phi →
-        ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma →
+        ParabolicallyKappaNoncollapsedBelowScale S (RealTimeInterval.closedOpen a b hab) (modelNoncollapseFactor * kappa) sigma →
         ∀ x t, t ∈ Ico (a+eta) b → Q₀ ≤ S.scalar t x →
-          OrientedWitness S o eps kappa x t := by
+          OrientedWitness S (RealTimeInterval.closedOpen a b hab) o eps kappa x t := by
   obtain ⟨Q₀,hQ₀,hmodel⟩ := exists_uniform_high_curvature_model_threshold
     heps heps1 hkappa hsigma heta hPhi
   refine ⟨Q₀,hQ₀,?_⟩

@@ -43,7 +43,7 @@ theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_
     ∃ C Q₀ : ℝ, 1 ≤ C ∧ 0 < Q₀ ∧ ∀ (S : PartialStandardSolution)
       (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ), t ∈ S.domain → τ ≤ t → t < 1 →
         Q₀ ≤ S.toSolutionOn.scalar t x →
-          ∃ K : CanonicalWitness S.toSolutionOn eps C C x t, K.capTubeHasNeckChart eps := by
+          ∃ K : CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C C x t, K.capTubeHasNeckChart eps := by
   obtain ⟨C, delta, hC, hd, hd1, htransfer⟩ :=
     exists_uniform_windowed_bufferedCanonical_with_cap_neck_charts.{0} heps hsmall 1
   obtain ⟨Q₀, hQ₀, hmodel⟩ := exists_standard_high_scalar_model_threshold hd hd1 hτ
@@ -65,7 +65,7 @@ theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_
     ∃ C τmin : ℝ, 1 ≤ C ∧ 0 < τmin ∧ ∀ (S : PartialStandardSolution)
       (x : EuclideanSpace ℝ (Fin 3)) (t : ℝ), t ∈ S.domain → t < 1 →
         τmin ≤ t * S.toSolutionOn.scalar t x →
-          ∃ K : CanonicalWitness S.toSolutionOn eps C C x t, K.capTubeHasNeckChart eps := by
+          ∃ K : CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C C x t, K.capTubeHasNeckChart eps := by
   obtain ⟨α, hα, K, hK, hcurv⟩ := standard_uniform_initial_curvature_control
   obtain ⟨C, Q₀, hC, hQ₀, hlate⟩ :=
     exists_canonicalWitness_with_cap_neck_charts_of_high_scalar heps hsmall hα

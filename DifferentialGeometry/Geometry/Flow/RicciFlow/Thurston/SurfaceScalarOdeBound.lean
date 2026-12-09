@@ -29,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [CompactSpace M] in
 theorem surfaceFlow_scalar_heatSubsolution (hdim : Module.finrank ℝ E = 2)
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) :
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) :
     IsHeatPotSubsolutionOn D (flowG S) (fun s x => S.scalar s x) (fun s x => S.scalar s x) where
   jointSmooth := scalar_joint S hS
   jointCont := hS.scalarCont
@@ -39,20 +39,20 @@ theorem surfaceFlow_scalar_heatSubsolution (hdim : Module.finrank ℝ E = 2)
     intro t ht x
     rw [(surfaceScalar_hasDerivAt S hS hdim ht x).deriv]
     have hlap : laplacianAt (flowG S) t (S.scalar t) x =
-        ΔG (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
-      laplacian_levi_eq (S.family.metric t) (scalarSmoothOfSolution S t) x
+        ΔG (S.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
+      laplacian_levi_eq (S.metric t) (scalarSmoothOfSolution S t) x
     rw [hlap]
     nlinarith
 
 theorem surfaceFlow_scalar_le_of_ode (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     {a t q : ℝ} (ha : 0 < a) (hat : a < t) (htT : t < T) (hq : ∀ x, S.scalar a x ≤ q)
     (hq0 : 0 < q) (hqt : q * (t - a) < 1) (x : M) :
     S.scalar t x ≤ q / (1 - q * (t - a)) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Dsub := RealTimeInterval.closed a t hat.le
-  let U := S.timeRestrict Dsub
-  have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS
+  let U := S
+  have hU : IsSolutionOn U Dsub := isSolutionOn_timeRestrict hS
     (fun s hs => (⟨ha.le.trans hs.1, lt_of_le_of_lt hs.2 htT⟩ : s ∈ Ico 0 T))
     (fun s hs => (⟨ha.trans hs.1, hs.2.trans htT⟩ : s ∈ Ioo 0 T))
   have hT' : (0 : ℝ) ≤ t - a := sub_nonneg.mpr hat.le

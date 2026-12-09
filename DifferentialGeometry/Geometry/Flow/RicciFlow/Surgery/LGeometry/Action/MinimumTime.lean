@@ -31,13 +31,13 @@ theorem exists_lipschitz_spatial_minimum_of_joint_metric_of_action_lt_compact_ba
     {T b₀ b₁ : ℝ} (hb₀ : 0 < b₀)
     (hupper : T ∈ H.stageDomain last)
     (hlower : ∀ b ∈ Icc b₀ b₁, T-b^2 ∈ H.stageDomain (first b))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 b₁, T-t^2 ∈ J)
     (hreg : ∀ t ∈ Ioo 0 b₁, T-t^2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
@@ -45,9 +45,9 @@ theorem exists_lipschitz_spatial_minimum_of_joint_metric_of_action_lt_compact_ba
     {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ b ∈ Icc b₀ b₁, ∀ j : H.StageInterval (first b) last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f b j) (hf b j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f b j) (hf b j))
     (hcompare : ∀ t ∈ Ioo 0 b₁, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ*g.inner z w w ≤ (S.base.metric (T-t^2)).inner z w w)
+      μ*g.inner z w w ≤ (S.metric (T-t^2)).inner z w w)
     (hscalar : ∀ b ∈ Icc b₀ b₁, ∀ j : H.StageInterval (first b) last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -175,20 +175,20 @@ theorem exists_short_negative_continuous_spatial_minimum_of_joint_history_metric
     {T bmax : ℝ} (hbmax : 0 < bmax)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - bmax ^ 2 ∈ H.stageDomain first₀)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 bmax, T-t^2 ∈ J)
     (hreg : ∀ t ∈ Ioo 0 bmax, T-t^2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (K : Set X) (hK : IsCompact K) (B : ℝ)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -226,7 +226,7 @@ theorem exists_short_negative_continuous_spatial_minimum_of_joint_history_metric
       (sub_le_sub_left (pow_le_pow_left₀ (hb₀.trans_le hb.1).le (hb.2.trans hδmax) 2) T)) T
   have hmet : ∀ b ∈ Icc b₀ δ, ∀ j : H.StageInterval (first b) last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (fb b j) (hfb b j) := by
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (fb b j) (hfb b j) := by
     intro b hb j t ht
     exact hmetric ⟨j.val,(hfirst b).trans j.property.1,j.property.2⟩ t
       ⟨ht.1,ht.2.trans_le (hend b hb j.val)⟩
@@ -235,7 +235,7 @@ theorem exists_short_negative_continuous_spatial_minimum_of_joint_history_metric
     (fun b i hi hl z => hcross i ((hfirst b).trans hi) hl z) hb₀ hupper
     (fun b hb => hfirstclock b ⟨(hb₀.trans_le hb.1).le,hb.2.trans hδmax⟩)
     S hS J hJ (fun t ht => hclock t ⟨ht.1,ht.2.trans hδmax⟩)
-    (fun t ht => hreg t ⟨ht.1,ht.2.trans_le hδmax⟩) hsmooth K hK (S.base.metric T) hμ.le hr hmet
+    (fun t ht => hreg t ⟨ht.1,ht.2.trans_le hδmax⟩) hsmooth K hK (S.metric T) hμ.le hr hmet
     (fun t ht => hcompare t ⟨ht.1.le,ht.2.le.trans hδmax⟩)
     (fun b hb j t ht => hscalar ⟨j.val,(hfirst b).trans j.property.1,j.property.2⟩ t
       ⟨ht.1,ht.2.trans_le (hend b hb j.val)⟩)
@@ -328,20 +328,20 @@ theorem exists_continuous_spatial_cost_minimum_near_pole
     {T bmax : ℝ} (hbmax : 0 < bmax)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - bmax ^ 2 ∈ H.stageDomain first₀)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 bmax, T-t^2 ∈ J)
     (hreg : ∀ t ∈ Ioo 0 bmax, T-t^2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (K : Set X) (hK : IsCompact K) (B : ℝ)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -452,13 +452,13 @@ private theorem action_le_of_spatial_cost_lower_bound
     (hcross : ∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last), ∀ z : X,
       (H.event i).RegularCrossing (f ⟨i.castSucc, hi, i.castSucc_le_succ.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_le_succ, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     {T B b c : ℝ} (hb : 0 ≤ b)
     (hupper : T ∈ H.stageDomain last) (hlower : T-b^2 ∈ H.stageDomain first)
     (hclock : ∀ t ∈ Icc 0 b, T-t^2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -490,11 +490,11 @@ private theorem exists_free_endpoint_minimizers_of_spatial_cost_minima
     (hlast : ∀ b, first b ≤ last)
     {T B δ : ℝ} (hupper : T ∈ H.stageDomain last)
     (hlower : ∀ b ∈ Ioc 0 δ, T-b^2 ∈ H.stageDomain (first b))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hclock : ∀ t ∈ Icc 0 δ, T-t^2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -553,11 +553,11 @@ theorem exists_time_upper_support_of_spatial_cost_minima
     (hlast : ∀ b, first b ≤ last)
     {T B δ : ℝ} (hδ : 0 < δ) (hupper : T ∈ H.stageDomain last)
     (hlower : ∀ b ∈ Ioc 0 δ, T-b^2 ∈ H.stageDomain (first b))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hreg : ∀ t ∈ Icc 0 δ, T-t^2 ∈ D.regular)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -617,11 +617,11 @@ theorem antitoneOn_scaled_spatial_cost_minimum
     (hlast : ∀ b, first b ≤ last)
     {T B δ : ℝ} (hδ : 0 < δ) (hupper : T ∈ H.stageDomain last)
     (hlower : ∀ b ∈ Ioc 0 δ, T-b^2 ∈ H.stageDomain (first b))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (hreg : ∀ t ∈ Icc 0 δ, T-t^2 ∈ D.regular)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T δ j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -666,20 +666,20 @@ theorem exists_antitone_spatial_cost_minimum_near_pole
     {T bmax : ℝ} (hbmax : 0 < bmax)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - bmax ^ 2 ∈ H.stageDomain first₀)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 bmax, T-t^2 ∈ J)
     (hreg : ∀ t ∈ Icc 0 bmax, T-t^2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (K : Set X) (hK : IsCompact K) (B : ℝ)
     (hmetric : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
-      S.base.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
+      S.metric (T-t^2) = localPullMetric (H.stageMetric j.val (T-t^2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first₀ last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T bmax j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T-t^2)) z)
@@ -745,22 +745,22 @@ theorem exists_regularizedCost_spatial_minimum_of_tendsto_time_of_compact_barrie
     {T v : ℝ} (hv : 0 < v)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ J)
     (hreg : ∀ t ∈ Ioo 0 v, T - t ^ 2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) z)
@@ -848,11 +848,11 @@ private theorem mapsTo_of_common_curve_stage_action_sublevels
     {T b L : ℝ} (hb : 0 ≤ b)
     (hupper : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - b ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (htime : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (x : X)
     (hconf : ∀ α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
       (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j)) →
@@ -898,20 +898,20 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_history_action_subleve
     {T v : ℝ} (hv : 0 < v)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ J)
     (hreg : ∀ t ∈ Ico 0 v, T - t ^ 2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (B : ℝ)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) z)
@@ -1013,22 +1013,22 @@ theorem exists_regularizedCost_spatial_minimum_of_uniform_history_escape_barrier
     {T v : ℝ} (hv : 0 < v)
     (hupper : T ∈ H.stageDomain last)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (J : Set ℝ) (hJ : J ⊆ D.carrier)
     (hclock : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ J)
     (hreg : ∀ t ∈ Ico 0 v, T - t ^ 2 ∈ D.regular)
     (hsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun z : ℝ × X => (⟨z.2, (S.base.metric z.1).inner z.2⟩ :
+      (fun z : ℝ × X => (⟨z.2, (S.metric z.1).inner z.2⟩ :
         Bundle.TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
           (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
       (J ×ˢ (univ : Set X)))
     (g : SmoothRiemannianMetric ThreeModel X) {μ B r : ℝ} (hμ : 0 ≤ μ) (hB : 0 ≤ B) (hr : 0 < r)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
     (hcompare : ∀ t ∈ Ioo 0 v, ∀ z ∈ K, ∀ w : TangentSpace ThreeModel z,
-      μ * g.inner z w w ≤ (S.base.metric (T - t ^ 2)).inner z w w)
+      μ * g.inner z w w ≤ (S.metric (T - t ^ 2)).inner z w w)
     (hscalar : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ z : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) z)

@@ -21,19 +21,19 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps C1 C2 t : ℝ}
 
 variable {epsc : ℝ} {x : M}
 
 private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
-    (witness : CanonicalWitness S epsc C1 C2 x t)
+    (witness : CanonicalWitness S D epsc C1 C2 x t)
     (hchart : witness.capTubeHasNeckChart eps)
-    (cap : LocalCap S epsc x t witness.domain.carrier)
+    (cap : LocalCap S D epsc x t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x z)
+      10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x z)
     (htag : witness.alternative = CanonicalAlternative.cap cap hdepth) :
-    ∃ (V : Geometry.Neck.CompactDomain M) (v : M) (neck : Geometry.Neck.SpatialNeck (S.base.metric t) eps v),
+    ∃ (V : Geometry.Neck.CompactDomain M) (v : M) (neck : Geometry.Neck.SpatialNeck (S.metric t) eps v),
       Nonempty (Geometry.Neck.CapCore V.carrier) ∧
       V.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       x ∈ interior V.carrier ∧ V.carrier ⊆ witness.domain.carrier ∧
@@ -63,16 +63,16 @@ private theorem CanonicalWitness.exists_cap_core_with_spatial_neck_frontier
 
 theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
     [PreconnectedSpace M] {x : M}
-    (W : CanonicalWitness S eps C1 C2 x t)
+    (W : CanonicalWitness S D eps C1 C2 x t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps x)) :
+    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps x)) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
       (∃ z : M, Nonempty (RoundComponent S eps z t univ)) ∨
-      ∃ (K : Geometry.Neck.CompactDomain M) (v : M) (nk : Geometry.Neck.SpatialNeck (S.base.metric t) eps v) (a : ℝ),
-        0 < metricScalarAt (S.base.metric t) x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
+      ∃ (K : Geometry.Neck.CompactDomain M) (v : M) (nk : Geometry.Neck.SpatialNeck (S.metric t) eps v) (a : ℝ),
+        0 < metricScalarAt (S.metric t) x ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧ |a| ≤ 4 ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
-        riemannianBallOf (S.base.metric t) x
-          (1000 / Real.sqrt (metricScalarAt (S.base.metric t) x)) ⊆ interior K.carrier := by
+        riemannianBallOf (S.metric t) x
+          (1000 / Real.sqrt (metricScalarAt (S.metric t) x)) ⊆ interior K.carrier := by
   cases htag : W.alternative with
   | neck data => exact (hx ⟨data.strong.toSpatialNeck⟩).elim
   | positive whole data sec =>
@@ -89,7 +89,7 @@ theorem CanonicalWitness.spatial_cap_or_whole_of_not_spatial_neck
     refine Or.inr (Or.inr ⟨K, v, nk, 1 / 2, W.Q_pos, hmodel, by norm_num, hfront, ?_⟩)
     have hcore : data.core.carrier ⊆ K.carrier := by rw [hK]; exact subset_union_left
     have hball := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-      (S.base.metric t) data.center_inside
+      (S.metric t) data.center_inside
       (r := ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x))) (by
         intro z hz
         have hztube : z ∈ data.tube := (data.overlap_eq.symm ▸ hz).2
@@ -103,13 +103,13 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [PreconnectedSpace M]
-        {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (C1 C2 t : ℝ)
-        (W : ∀ x : M, CanonicalWitness S eps C1 C2 x t),
+        {D : RealTimeInterval} (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (C1 C2 t : ℝ)
+        (W : ∀ x : M, CanonicalWitness S D eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
-        (∀ x : M, Nonempty (Geometry.Neck.SpatialNeck (S.base.metric t) eps x)) ∨
+        (∀ x : M, Nonempty (Geometry.Neck.SpatialNeck (S.metric t) eps x)) ∨
           Nonempty (Geometry.Neck.PositiveComponent (M := M) univ) ∨
           (∃ x : M, Nonempty (RoundComponent S eps x t univ)) ∨
-          ∃ (K L : Set M) (p : M) (neck : Geometry.Neck.SpatialNeck (S.base.metric t) eps p) (level : ℝ),
+          ∃ (K L : Set M) (p : M) (neck : Geometry.Neck.SpatialNeck (S.metric t) eps p) (level : ℝ),
             Nonempty (Geometry.Neck.CapCore K) ∧ Nonempty (Geometry.Neck.CapCore L) ∧ |level| ≤ 4 ∧
             frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             L ∩ K = frontier K ∧ frontier L = frontier K ∧ K ∪ L = univ := by
@@ -121,7 +121,7 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
   · exact Or.inr (Or.inl hpositive)
   by_cases hround : ∃ x : M, Nonempty (RoundComponent S eps x t univ)
   · exact Or.inr (Or.inr (Or.inl hround))
-  rcases hcover eps heps M (S.base.metric t) (fun x hx =>
+  rcases hcover eps heps M (S.metric t) (fun x hx =>
       (((W x).spatial_cap_or_whole_of_not_spatial_neck (hchart x) hx).resolve_left hpositive).resolve_left hround)
       with hn | hc
   · exact Or.inl hn
@@ -227,9 +227,9 @@ private def roundComponentRestrictOpen
     scalar_restrictOpen S U t x
   have hQ : 0 < (solutionOnRestrictOpen S U).scalar t x := hscalar.symm ▸ R.Q_pos
   have hinner (z : R.Z) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel (F z)) :
-      ((solutionOnRestrictOpen S U).base.metric t).inner (F z) v w =
-        (S.base.metric t).inner (R.map z) v w := by
-    change ((S.base.metric t).restrictOpen U).inner (F z) v w = _
+      ((solutionOnRestrictOpen S U).metric t).inner (F z) v w =
+        (S.metric t).inner (R.map z) v w := by
+    change ((S.metric t).restrictOpen U).inner (F z) v w = _
     rw [SmoothRiemannianMetric.restrictOpen_inner, hval]
   refine {
     Z := R.Z
@@ -271,19 +271,19 @@ private def roundComponentRestrictOpen
 private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     (U : TopologicalSpace.Opens M) (xU : U)
     (hU : (U : Set M) = connectedComponent (xU : M))
-    (W : CanonicalWitness S eps C1 C2 (xU : M) t)
+    (W : CanonicalWitness S D eps C1 C2 (xU : M) t)
     (hchart : W.capTubeHasNeckChart eps)
-    (cap : LocalCap S eps (xU : M) t W.domain.carrier)
+    (cap : LocalCap S D eps (xU : M) t W.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ Geometry.Metric.metricDistance (S.base.metric t) (xU : M) z)
+      10000 / Real.sqrt (S.scalar t (xU : M)) ≤ Geometry.Metric.metricDistance (S.metric t) (xU : M) z)
     (htag : W.alternative = CanonicalAlternative.cap cap hdepth) :
-    ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps v),
+    ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.metric t).restrictOpen U) eps v),
       Nonempty (Geometry.Neck.CapCore K.carrier) ∧
       Subtype.val '' K.carrier = cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) ∧
       frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, 1 / 2)) ∧
       (∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (nk.map z : M) = cap.tubeMap z) ∧
-      riemannianBallOf ((S.base.metric t).restrictOpen U) xU
-        (1000 / Real.sqrt (metricScalarAt ((S.base.metric t).restrictOpen U) xU)) ⊆
+      riemannianBallOf ((S.metric t).restrictOpen U) xU
+        (1000 / Real.sqrt (metricScalarAt ((S.metric t).restrictOpen U) xU)) ⊆
           interior K.carrier := by
   obtain ⟨K, v, nk, hmodel, hK, hxK, hKW, hfront, hmap, houtside⟩ :=
     W.exists_cap_core_with_spatial_neck_frontier hchart cap hdepth htag
@@ -321,7 +321,7 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     exact (hmapU z hz).trans (hmap z)
   · have hcore : cap.core.carrier ⊆ K.carrier := by rw [hK]; exact subset_union_left
     have hball := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-      (S.base.metric t) cap.center_inside
+      (S.metric t) cap.center_inside
       (r := ENNReal.ofReal (10000 / Real.sqrt (S.scalar t (xU : M)))) (by
         intro z hz
         have hztube : z ∈ cap.tube := (cap.overlap_eq.symm ▸ hz).2
@@ -329,27 +329,27 @@ private theorem CanonicalWitness.exists_cap_core_on_connectedComponent
     intro z hz
     rw [K.interior_restrictOpen_carrier U hKU]
     apply interior_mono hcore (hball ?_)
-    have hscalar : metricScalarAt ((S.base.metric t).restrictOpen U) xU = S.scalar t (xU : M) :=
+    have hscalar : metricScalarAt ((S.metric t).restrictOpen U) xU = S.scalar t (xU : M) :=
       hscalarU xU
-    change riemannianEDistOf ((S.base.metric t).restrictOpen U) xU z <
-      ENNReal.ofReal (1000 / Real.sqrt (metricScalarAt ((S.base.metric t).restrictOpen U) xU)) at hz
+    change riemannianEDistOf ((S.metric t).restrictOpen U) xU z <
+      ENNReal.ofReal (1000 / Real.sqrt (metricScalarAt ((S.metric t).restrictOpen U) xU)) at hz
     rw [hscalar] at hz
-    exact ((riemannianEDistOf_le_restrictOpen (S.base.metric t) U xU z).trans_lt hz).trans_le
+    exact ((riemannianEDistOf_le_restrictOpen (S.metric t) U xU z).trans_lt hz).trans_le
       (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)))
 
 theorem CanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
     (U : TopologicalSpace.Opens M) (xU : U)
     (hU : (U : Set M) = connectedComponent (xU : M))
-    (W : CanonicalWitness S eps C1 C2 (xU : M) t)
+    (W : CanonicalWitness S D eps C1 C2 (xU : M) t)
     (hchart : W.capTubeHasNeckChart eps)
-    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps xU)) :
+    (hx : ¬ Nonempty (Geometry.Neck.SpatialNeck ((S.metric t).restrictOpen U) eps xU)) :
     Nonempty (Geometry.Neck.PositiveComponent (M := U) univ) ∨
       (∃ z : U, Nonempty (RoundComponent (solutionOnRestrictOpen S U) eps z t univ)) ∨
-      ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.base.metric t).restrictOpen U) eps v) (a : ℝ),
-        0 < metricScalarAt ((S.base.metric t).restrictOpen U) xU ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧
+      ∃ (K : Geometry.Neck.CompactDomain U) (v : U) (nk : Geometry.Neck.SpatialNeck ((S.metric t).restrictOpen U) eps v) (a : ℝ),
+        0 < metricScalarAt ((S.metric t).restrictOpen U) xU ∧ Nonempty (Geometry.Neck.CapCore K.carrier) ∧
         |a| ≤ 4 ∧ frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
-        riemannianBallOf ((S.base.metric t).restrictOpen U) xU
-          (1000 / Real.sqrt (metricScalarAt ((S.base.metric t).restrictOpen U) xU)) ⊆
+        riemannianBallOf ((S.metric t).restrictOpen U) xU
+          (1000 / Real.sqrt (metricScalarAt ((S.metric t).restrictOpen U) xU)) ⊆
             interior K.carrier := by
   cases htag : W.alternative with
   | neck data =>

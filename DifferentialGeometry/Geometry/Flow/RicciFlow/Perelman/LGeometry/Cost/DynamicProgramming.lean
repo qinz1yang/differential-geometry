@@ -19,11 +19,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [PreconnectedSpace M] {D : RealTimeInterval}
 
 theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (K T : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a < b)
     (hcarrier : Icc (T - b ^ 2) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K)
+      normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K)
     (p : M) (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lCost S T p (alpha b) (b ^ 2) ≤
       lCost S T p (alpha a) (a ^ 2) + lRegularizedAction S T alpha a b := by
@@ -32,7 +32,7 @@ theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
       lRegularizedAction S T beta 0 a = r}
   have hne : Sset.Nonempty := by
     obtain ⟨beta, hbeta, hbeta0, hbetaa⟩ :=
-      exists_contMDiff_curve_endpoints (S.base.metric 0) p (alpha a) (a := 0) (b := a) ha.ne
+      exists_contMDiff_curve_endpoints (S.metric 0) p (alpha a) (a := 0) (b := a) ha.ne
     exact ⟨_, beta, hbeta, hbeta0, hbetaa, rfl⟩
   have hbacka : ∀ s ∈ Icc (0 : ℝ) a, T - s ^ 2 ∈ D.carrier := by
     intro s hs
@@ -41,7 +41,7 @@ theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
     · nlinarith [hs.1, hs.2, ha.le, hab.le]
     · exact sub_le_self T (sq_nonneg s)
   have hRma : ∀ t ∈ Icc (T - a ^ 2) T, ∀ y : M,
-      normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K := by
+      normSq0S (I := I) (S.metric t) y 4 (S.rm04 t y) ≤ K := by
     intro t ht y
     apply hRm
     exact ⟨by nlinarith [ht.1, ha.le, hab.le], ht.2⟩

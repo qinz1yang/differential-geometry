@@ -80,14 +80,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [BoundarylessManifold I M]
   {D : RealTimeInterval}
 
-def smoothCurveRicciEnergy (S : SolutionOn (I := I) (M := M) D)
+def smoothCurveRicciEnergy (S : SolutionFamily (I := I) (M := M))
     (gamma : ℝ → M) (q : ℝ × ℝ) : ℝ :=
-  ricciTensor (I := I) (S.base.metric q.1) (gamma q.2)
+  ricciTensor (I := I) (S.metric q.1) (gamma q.2)
     (mfderiv 𝓘(ℝ, ℝ) I gamma q.2 (1 : ℝ))
     (mfderiv 𝓘(ℝ, ℝ) I gamma q.2 (1 : ℝ))
 
 theorem smoothCurveRicciEnergy_continuousOn
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma) :
     ContinuousOn (smoothCurveRicciEnergy S gamma) (D.carrier ×ˢ (univ : Set ℝ)) := by
   classical
@@ -115,10 +115,10 @@ theorem smoothCurveRicciEnergy_continuousOn
       S.ricciAt (q : ℝ × ℝ).1 (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))) := by
     refine heval.congr (fun q => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
-    change metricRicciAt (I := I) (S.base.metric (q : ℝ × ℝ).1)
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    change metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2) (fun _i : Fin 2 => v (q : ℝ × ℝ).2) =
-      metricRicciAt (I := I) (S.base.metric (q : ℝ × ℝ).1)
+      metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))
     congr 1
@@ -126,11 +126,11 @@ theorem smoothCurveRicciEnergy_continuousOn
     fin_cases i <;> rfl
   refine hRicAt.congr (fun q => ?_)
   exact (metricRicciAt_apply_eq_ricciTensor (I := I)
-    (S.base.metric (q : ℝ × ℝ).1) (gamma (q : ℝ × ℝ).2)
+    (S.metric (q : ℝ × ℝ).1) (gamma (q : ℝ × ℝ).2)
     (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))
 
 theorem smoothCurveRicciEnergy_short_intervalIntegrable
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     {tau h : ℝ} (hh : 0 ≤ h) (hslab : Icc (tau - h) tau ⊆ D.carrier) :
     IntervalIntegrable (fun s => smoothCurveRicciEnergy S gamma (s, s - (tau - h)))
@@ -145,7 +145,7 @@ theorem smoothCurveRicciEnergy_short_intervalIntegrable
   exact ContinuousOn.intervalIntegrable_of_Icc (sub_le_self _ hh) hc
 
 theorem smoothCurveRicciEnergy_short_average_tendsto
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma)
     {tau : ℝ} (hcarrier : Iic tau ⊆ D.carrier) :
     Tendsto (fun h => (∫ s in tau - h..tau,
@@ -182,7 +182,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem locallySmoothCurveRicciEnergy_continuousOn
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (gamma : ℝ → M) {U : Set ℝ} (hU : IsOpen U)
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma U) :
     ContinuousOn (smoothCurveRicciEnergy S gamma) (D.carrier ×ˢ U) := by
@@ -223,10 +223,10 @@ theorem locallySmoothCurveRicciEnergy_continuousOn
       S.ricciAt (q : ℝ × ℝ).1 (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))) := by
     refine heval.congr (fun q => ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
-    change metricRicciAt (I := I) (S.base.metric (q : ℝ × ℝ).1)
+    simp only [SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
+    change metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2) (fun _i : Fin 2 => v (q : ℝ × ℝ).2) =
-      metricRicciAt (I := I) (S.base.metric (q : ℝ × ℝ).1)
+      metricRicciAt (I := I) (S.metric (q : ℝ × ℝ).1)
         (gamma (q : ℝ × ℝ).2)
         (vec2 (I := I) (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2))
     congr 1
@@ -234,7 +234,7 @@ theorem locallySmoothCurveRicciEnergy_continuousOn
     fin_cases i <;> rfl
   refine hRicAt.congr (fun q => ?_)
   exact metricRicciAt_apply_eq_ricciTensor (I := I)
-    (S.base.metric (q : ℝ × ℝ).1) (gamma (q : ℝ × ℝ).2)
+    (S.metric (q : ℝ × ℝ).1) (gamma (q : ℝ × ℝ).2)
     (v (q : ℝ × ℝ).2) (v (q : ℝ × ℝ).2)
 
 end LocalEnergy
@@ -286,8 +286,8 @@ private theorem klimit_curve_scalar_hasDerivAt
     (ht : t < 0) (htU : t ∈ U) :
     HasDerivAt (fun s => F.S.scalar s (gamma s))
       (deriv (fun s => F.S.scalar s (gamma t)) t +
-        (F.S.base.metric t).inner (gamma t)
-          (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))
+        (F.S.metric t).inner (gamma t)
+          (gradientFun (I := I) (F.S.metric t) (F.S.scalar t) (gamma t))
           (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))) t := by
   have htreg : t ∈ D.regular := by simpa only [hK.regular_eq, mem_Iio] using ht
   have hscalar : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
@@ -301,14 +301,14 @@ private theorem klimit_curve_scalar_hasDerivAt
       (deriv (fun s => F.S.scalar s (gamma t)) t) t :=
     ((F.isSolution.scalarTime (K := D.carrier) (D.regular_subset htreg)
       subset_rfl (gamma t)).differentiableAt (D.regular_mem_nhds htreg)).hasDerivAt
-  exact hasDerivAt_along_curve (F.S.base.metric t) hscalar hg htime
+  exact hasDerivAt_along_curve (F.S.metric t) hscalar hg htime
 
 private theorem klimit_curve_harnack_nonnegative
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa t : ℝ}
     (hK : KLim kappa F) (gamma : ℝ → F.M) (ht : t < 0) :
     0 ≤ deriv (fun s => F.S.scalar s (gamma t)) t +
-      (F.S.base.metric t).inner (gamma t)
-        (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))
+      (F.S.metric t).inner (gamma t)
+        (gradientFun (I := I) (F.S.metric t) (F.S.scalar t) (gamma t))
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) +
       (1 / 2 : ℝ) * smoothCurveRicciEnergy F.S gamma (t, t) := by
   have htreg : t ∈ D.regular := by simpa only [hK.regular_eq, mem_Iio] using ht
@@ -316,17 +316,17 @@ private theorem klimit_curve_harnack_nonnegative
   have htrace := hK.traceHarnack t (D.regular_subset htreg) (gamma t) ((1 / 2 : ℝ) • v)
   rw [derivWithin_of_mem_nhds (D.regular_mem_nhds htreg)] at htrace
   change 0 ≤ deriv (fun s => F.S.scalar s (gamma t)) t +
-    2 * (F.S.base.metric t).inner (gamma t)
-      (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))
+    2 * (F.S.metric t).inner (gamma t)
+      (gradientFun (I := I) (F.S.metric t) (F.S.scalar t) (gamma t))
       ((1 / 2 : ℝ) • v) +
-    2 * metricRicciAt (I := I) (F.S.base.metric t) (gamma t)
+    2 * metricRicciAt (I := I) (F.S.metric t) (gamma t)
       (vec2 ((1 / 2 : ℝ) • v) ((1 / 2 : ℝ) • v)) at htrace
   rw [metricRicciAt_apply_eq_ricciTensor] at htrace
   simp only [map_smul, smul_apply, smul_eq_mul] at htrace
   change 0 ≤ deriv (fun s => F.S.scalar s (gamma t)) t +
-    (F.S.base.metric t).inner (gamma t)
-      (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t)) v +
-    (1 / 2 : ℝ) * ricciTensor (I := I) (F.S.base.metric t) (gamma t) v v
+    (F.S.metric t).inner (gamma t)
+      (gradientFun (I := I) (F.S.metric t) (F.S.scalar t) (gamma t)) v +
+    (1 / 2 : ℝ) * ricciTensor (I := I) (F.S.metric t) (gamma t) v v
   linarith
 
 theorem KLim.compensated_scalar_monotoneOn
@@ -349,8 +349,8 @@ theorem KLim.compensated_scalar_monotoneOn
     klimit_curve_scalar_continuousOn (F := F) gamma hgamma hcar hcurve
   apply DifferentialGeometry.Analysis.monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg hab hs he
     (derivative := fun t => deriv (fun s => F.S.scalar s (gamma t)) t +
-      (F.S.base.metric t).inner (gamma t)
-        (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))
+      (F.S.metric t).inner (gamma t)
+        (gradientFun (I := I) (F.S.metric t) (F.S.scalar t) (gamma t))
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)))
   · intro t ht
     exact klimit_curve_scalar_hasDerivAt hK gamma hU hgamma
@@ -392,16 +392,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section CurveTools
 
-variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+variable {D : RealTimeInterval} {S : SolutionFamily (I := I) (M := M)}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem curve_scalar_hasDerivAt (hS : IsSolutionOn S)
+private theorem curve_scalar_hasDerivAt (hS : IsSolutionOn S D)
     (hregular : D.regular = Set.Iio 0) {t : ℝ} (ht : t < 0) (gamma : ℝ → M)
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma t) :
     HasDerivAt (fun s : ℝ => S.scalar s (gamma s))
       (deriv (fun s : ℝ => S.scalar s (gamma t)) t +
-        (S.base.metric t).inner (gamma t)
-          (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+        (S.metric t).inner (gamma t)
+          (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
           (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))) t := by
   have htreg : t ∈ D.regular := by
     rw [hregular]
@@ -415,21 +415,21 @@ private theorem curve_scalar_hasDerivAt (hS : IsSolutionOn S)
       (deriv (fun s : ℝ => S.scalar s (gamma t)) t) t :=
     ((hS.scalarTime (K := D.carrier) (D.regular_subset htreg) subset_rfl
       (gamma t)).differentiableAt (D.regular_mem_nhds htreg)).hasDerivAt
-  exact hasDerivAt_along_curve (I := I) (S.base.metric t) hscalar hgamma htime
+  exact hasDerivAt_along_curve (I := I) (S.metric t) hscalar hgamma htime
 
-private theorem curve_harnack_nonneg (hS : IsSolutionOn S)
+private theorem curve_harnack_nonneg (hS : IsSolutionOn S D)
     (hregular : D.regular = Set.Iio 0)
-    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (gamma : ℝ → M) {t : ℝ} (ht : t < 0) :
     0 ≤ deriv (fun s : ℝ => S.scalar s (gamma t)) t +
-      (S.base.metric t).inner (gamma t)
-        (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+      (S.metric t).inner (gamma t)
+        (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) +
       (1 / 2 : ℝ) * smoothCurveRicciEnergy S gamma (t, t) := by
   have hpast : Set.Iic t ⊆ D.regular := by
@@ -442,30 +442,30 @@ private theorem curve_harnack_nonneg (hS : IsSolutionOn S)
     (fun s hs y => hR s (D.regular_subset hs) y) hpast (gamma t)
     ((1 / 2 : ℝ) • mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
   change 0 ≤ deriv (fun s : ℝ => S.scalar s (gamma t)) t +
-    2 * (S.base.metric t).inner (gamma t)
-      (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+    2 * (S.metric t).inner (gamma t)
+      (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
       ((1 / 2 : ℝ) • mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) +
-    2 * metricRicciAt (I := I) (S.base.metric t) (gamma t)
+    2 * metricRicciAt (I := I) (S.metric t) (gamma t)
       (vec2 ((1 / 2 : ℝ) • mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
         ((1 / 2 : ℝ) • mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))) at htrace
   rw [metricRicciAt_apply_eq_ricciTensor] at htrace
   simp only [map_smul, smul_apply, smul_eq_mul] at htrace
   change 0 ≤ deriv (fun s : ℝ => S.scalar s (gamma t)) t +
-    (S.base.metric t).inner (gamma t)
-      (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+    (S.metric t).inner (gamma t)
+      (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
       (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) +
-    (1 / 2 : ℝ) * ricciTensor (I := I) (S.base.metric t) (gamma t)
+    (1 / 2 : ℝ) * ricciTensor (I := I) (S.metric t) (gamma t)
       (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ))
   linarith
 
-private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
+private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Set.Iic 0) (hregular : D.regular = Set.Iio 0)
-    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete : ∀ t ∈ D.carrier, RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (gamma : ℝ → M) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I 1 gamma) {a : ℝ} (ha : a ≤ 0) :
     S.scalar a (gamma a) ≤ S.scalar 0 (gamma 0) +
@@ -487,8 +487,8 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
     simpa only [Function.comp_def] using hS.scalarCont.comp hmap hmaps
   have hmono := DifferentialGeometry.Analysis.monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg (a := a) (b := 0) ha hs he
     (derivative := fun t => deriv (fun s : ℝ => S.scalar s (gamma t)) t +
-      (S.base.metric t).inner (gamma t)
-        (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))
+      (S.metric t).inner (gamma t)
+        (gradientFun (I := I) (S.metric t) (S.scalar t) (gamma t))
         (mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)))
     (fun t ht => curve_scalar_hasDerivAt (S := S) hS hregular ht.2 gamma
       (hgamma.mdifferentiableAt (x := t) (by norm_num)))
@@ -499,23 +499,23 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
 end CurveTools
 
 theorem hamilton_ancient_trace_harnack_at_terminal
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Set.Iic 0) (hregular : D.regular = Set.Iio 0)
     (hcomplete : ∀ t ∈ D.carrier,
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : M,
-        Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+        Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
     (hR : ∀ t ∈ D.carrier, ∀ x : M,
-      metricAlgebraicCurvatureTensorAt (I := I) (S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
     (x : M) (V : TangentSpace I x) :
     0 ≤ derivWithin (fun s : ℝ => S.scalar s x) D.carrier 0 +
-      2 * (S.base.metric 0).inner x
+      2 * (S.metric 0).inner x
         (gradientAt (I := I) (flowG (I := I) S) 0 (S.scalar 0) x) V +
-      2 * metricRicci (I := I) (M := M) (S.base.metric 0) x (vec2 V V) := by
-  let g := S.base.metric 0
+      2 * metricRicci (I := I) (M := M) (S.metric 0) x (vec2 V V) := by
+  let g := S.metric 0
   have hzero : (0 : ℝ) ∈ D.carrier := by
     rw [hcarrier]
     simp only [Set.mem_Iic]

@@ -71,33 +71,33 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+  {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
 
 private local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem abs_deriv_scalar_le_of_curvature_jets
-    (hS : IsSolutionOn S) {t B₀ B₂ : ℝ} (ht : t ∈ D.regular) (x : M)
-    (hzero : curvDerivNormSq 0 (S.base.metric t) x ≤ B₀)
-    (hsecond : curvDerivNormSq 2 (S.base.metric t) x ≤ B₂) :
+    (hS : IsSolutionOn S D) {t B₀ B₂ : ℝ} (ht : t ∈ D.regular) (x : M)
+    (hzero : curvDerivNormSq 0 (S.metric t) x ≤ B₀)
+    (hsecond : curvDerivNormSq 2 (S.metric t) x ≤ B₂) :
     |deriv (fun s => S.scalar s x) t| ≤ (Module.finrank ℝ E : ℝ) ^ 6 * Real.sqrt B₂ + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * B₀ := by
   by_cases hdim : Module.finrank ℝ E = 0
   · have hscalar : (fun s => S.scalar s x) = fun _ => (0 : ℝ) := by
       funext s
-      exact metricScalarAt_eq_zero_of_finrank_eq_zero (S.base.metric s) hdim x
+      exact metricScalarAt_eq_zero_of_finrank_eq_zero (S.metric s) hdim x
     simp only [hscalar, deriv_const, abs_zero, hdim, Nat.cast_zero,
       zero_pow (by decide : 6 ≠ 0), zero_pow (by decide : 4 ≠ 0), zero_mul, mul_zero, add_zero, le_refl]
   · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
     have hd := (scalar_curvature_evolution S hS ⟨t, ht⟩ x).hasDerivAt (D.regular_mem_nhds ht)
     have hlap := abs_laplacian_scalar_le_second_curvature S t x
     have hric := ricTower_normSq_le S t 0 x
-    have hric0 := normSq0S_nonneg (I := I) (S.family.metric t) x 2 (S.ricci t x)
+    have hric0 := normSq0S_nonneg (I := I) (S.metric t) x 2 (S.ricci t x)
     have htwo : Real.sqrt (nablaKRm04NormSqIntrinsic S 2 t x) ≤ Real.sqrt B₂ := by
       rw [← curvNormSq_eq]
       exact Real.sqrt_le_sqrt hsecond
     have hzero' : nablaKRm04NormSqIntrinsic S 0 t x ≤ B₀ := by
       rw [← curvNormSq_eq]
       exact hzero
-    have hric' : normSq0S (S.family.metric t) x 2 (S.ricci t x) ≤ (Module.finrank ℝ E : ℝ) ^ 4 * B₀ :=
+    have hric' : normSq0S (S.metric t) x 2 (S.ricci t x) ≤ (Module.finrank ℝ E : ℝ) ^ 4 * B₀ :=
       hric.trans (mul_le_mul_of_nonneg_left hzero' (by positivity))
     rw [hd.deriv]
     refine (abs_add_le _ _).trans ?_
@@ -107,14 +107,14 @@ theorem abs_deriv_scalar_le_of_curvature_jets
 
 omit [I.Boundaryless] in
 theorem abs_scalarDifferential_le_of_curvature_jet
-    {t B : ℝ} (x : M) (hfirst : curvDerivNormSq 1 (S.base.metric t) x ≤ B)
+    {t B : ℝ} (x : M) (hfirst : curvDerivNormSq 1 (S.metric t) x ≤ B)
     (v : TangentSpace I x) :
     |scalarDifferential S t x v| ≤ (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B *
-      Real.sqrt ((S.base.metric t).inner x v v) := by
-  have hg := scalar_gradient_abs_le_nabla_rm (S.base.metric t) x v
+      Real.sqrt ((S.metric t).inner x v v) := by
+  have hg := scalar_gradient_abs_le_nabla_rm (S.metric t) x v
   rw [DifferentialGeometry.Geometry.Operator.inner_gradientFun] at hg
   change |scalarDifferential S t x v| ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
-    Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) * Real.sqrt ((S.base.metric t).inner x v v) at hg
+    Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) * Real.sqrt ((S.metric t).inner x v v) at hg
   have hroot : Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) ≤ Real.sqrt B := by
     rw [← curvNormSq_eq]
     exact Real.sqrt_le_sqrt hfirst
@@ -122,11 +122,11 @@ theorem abs_scalarDifferential_le_of_curvature_jet
     (mul_le_mul_of_nonneg_left hroot (by positivity)) (Real.sqrt_nonneg _))
 
 theorem abs_derivWithin_scalar_le_on_Ioc_of_curvature_jets
-    (hS : IsSolutionOn S) {a b B : ℝ} (hB : 0 ≤ B)
+    (hS : IsSolutionOn S D) {a b B : ℝ} (hB : 0 ≤ B)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (U : Set M)
-    (hzero : ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq 0 (S.base.metric t) x ≤ B)
-    (hsecond : ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq 2 (S.base.metric t) x ≤ B) :
+    (hzero : ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq 0 (S.metric t) x ≤ B)
+    (hsecond : ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq 2 (S.metric t) x ≤ B) :
     ∀ t ∈ Ioc a b, ∀ x ∈ U,
       |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤
         (Module.finrank ℝ E : ℝ) ^ 6 * Real.sqrt B + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * B := by
@@ -146,13 +146,13 @@ theorem abs_derivWithin_scalar_le_on_Ioc_of_curvature_jets
 theorem exists_relative_scalar_derivative_bounds_of_curvature_jets
     (B : ℝ) (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+      (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (a b : ℝ), Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
       ∀ U : Set M,
-      (∀ j ≤ 2, ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq j (S.base.metric t) x ≤ B) →
+      (∀ j ≤ 2, ∀ t ∈ Icc a b, ∀ x ∈ U, curvDerivNormSq j (S.metric t) x ≤ B) →
       (∀ t ∈ Icc a b, ∀ x ∈ U, 1 / 2 ≤ S.scalar t x → ∀ v : TangentSpace I x,
         |scalarDifferential S t x v| ≤ C * S.scalar t x * Real.sqrt (S.scalar t x) *
-          Real.sqrt ((S.base.metric t).inner x v v)) ∧
+          Real.sqrt ((S.metric t).inner x v v)) ∧
       (∀ t ∈ Ioc a b, ∀ x ∈ U, 1 / 2 ≤ S.scalar t x →
         |derivWithin (fun s => S.scalar s x) (Iic t) t| ≤ C * S.scalar t x ^ 2) := by
   let A := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B
@@ -205,16 +205,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 theorem abs_derivWithin_scalar_le_of_terminal_curvature_jets
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b B : ℝ} (hab : a < b) (hB : 0 ≤ B)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular) (x : M)
-    (hzero : curvDerivNormSq 0 (S.base.metric b) x ≤ B)
-    (hsecond : curvDerivNormSq 2 (S.base.metric b) x ≤ B) :
+    (hzero : curvDerivNormSq 0 (S.metric b) x ≤ B)
+    (hsecond : curvDerivNormSq 2 (S.metric b) x ≤ B) :
     |derivWithin (fun t => S.scalar t x) (Iic b) b| ≤
       (Module.finrank ℝ E : ℝ) ^ 6 * Real.sqrt (B + 1) +
         2 * (Module.finrank ℝ E : ℝ) ^ 4 * (B + 1) := by
-  have hnear (k : ℕ) (hk : curvDerivNormSq k (S.base.metric b) x ≤ B) :
-      ∀ᶠ t in 𝓝[≤] b, curvDerivNormSq k (S.base.metric t) x < B + 1 := by
+  have hnear (k : ℕ) (hk : curvDerivNormSq k (S.metric b) x ≤ B) :
+      ∀ᶠ t in 𝓝[≤] b, curvDerivNormSq k (S.metric t) x < B + 1 := by
     have hc := solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
       S hS hab hcarrier hregular k x
     have hh : nablaKRm04NormSqIntrinsic S k b x < B + 1 := by
@@ -246,13 +246,13 @@ theorem exists_relative_scalar_derivative_bounds_of_terminal_curvature_jets
     ∃ C : ℝ, 0 < C ∧
       ∀ {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M],
-      ∀ (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D), IsSolutionOn S →
+      ∀ (D : RealTimeInterval) (S : SolutionFamily (I := I) (M := M)), IsSolutionOn S D →
       ∀ (a b : ℝ), a < b → Icc a b ⊆ D.carrier → Ioo a b ⊆ D.regular →
-      ∀ x : M, (∀ j ≤ 2, curvDerivNormSq j (S.base.metric b) x ≤ B) →
+      ∀ x : M, (∀ j ≤ 2, curvDerivNormSq j (S.metric b) x ≤ B) →
       1 / 2 ≤ S.scalar b x →
       (∀ v : TangentSpace I x,
         |Perelman.CanonicalNeighborhood.scalarDifferential S b x v| ≤ C * S.scalar b x * Real.sqrt (S.scalar b x) *
-          Real.sqrt ((S.base.metric b).inner x v v)) ∧
+          Real.sqrt ((S.metric b).inner x v v)) ∧
       (|derivWithin (fun s => S.scalar s x) (Iic b) b| ≤ C * S.scalar b x ^ 2) := by
   let A := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B
   let T := (Module.finrank ℝ E : ℝ) ^ 6 * Real.sqrt (B + 1) + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * (B + 1)

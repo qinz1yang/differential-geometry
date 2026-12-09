@@ -73,8 +73,8 @@ theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :
 @[expose] def IncomingSlab.closedPrefix {a s : ℝ} (G : P.IncomingSlab a s)
     (b : ℝ) (hab : a < b) (hbs : b < s) : P.ClosedSlab a b where
   lt := hab
-  flow := G.flow.timeRestrict _
-  equation := isSolutionOn_timeRestrict G.equation
+  flow := G.flow
+  equation := isSolutionOn_timeRestrict (D' := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed a b hab.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans hbs⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
@@ -82,8 +82,8 @@ theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :
 def ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (c : ℝ) (hac : a < c) (hcb : c ≤ b) : P.ClosedSlab a c where
   lt := hac
-  flow := G.flow.timeRestrict _
-  equation := isSolutionOn_timeRestrict G.equation
+  flow := G.flow
+  equation := isSolutionOn_timeRestrict (D' := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed a c hac.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans_le hcb⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
@@ -104,9 +104,9 @@ variable (H : ObservedHistory.{u})
 @[expose] def stageMetric (j : Fin (H.eventCount + 1)) : ℝ → (H.stage j).Metric :=
   Fin.lastCases
     (if h : H.time (Fin.last H.eventCount) < H.horizon then
-      (H.finalSlab h).flow.base.metric
+      (H.finalSlab h).flow.metric
     else fun _ => H.initialMetric (Fin.last H.eventCount))
-    (fun i => (H.event i).incoming.flow.base.metric) j
+    (fun i => (H.event i).incoming.flow.metric) j
 
 private def closedPrefixOnStage (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) :
@@ -154,17 +154,17 @@ private theorem closedPrefixOnStage_castSucc (t : Icc (0 : ℝ) H.horizon)
 private theorem closedPrefixOnStage_initial (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) (hleft : H.time k < t.1)
     (hright : ∀ i : Fin H.eventCount, k = i.castSucc → t.1 < H.time i.succ) :
-    (H.closedPrefixOnStage t k hleft hright).flow.base.metric (H.time k) =
+    (H.closedPrefixOnStage t k hleft hright).flow.metric (H.time k) =
       H.initialMetric k := by
   cases k using Fin.lastCases with
   | last =>
     rw [H.closedPrefixOnStage_last]
-    change (H.finalSlab (hleft.trans_le t.2.2)).flow.base.metric
+    change (H.finalSlab (hleft.trans_le t.2.2)).flow.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)
     exact H.final_initial (hleft.trans_le t.2.2)
   | cast i =>
     rw [H.closedPrefixOnStage_castSucc]
-    change (H.event i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc
+    change (H.event i).incoming.flow.metric (H.time i.castSucc) = H.initialMetric i.castSucc
     exact H.event_initial i
 
 def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) < t.1) :
@@ -181,7 +181,7 @@ def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) <
 
 theorem closedPrefixAt_initial (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) :
-    (H.closedPrefixAt t h).flow.base.metric (H.time (H.activeStage t)) =
+    (H.closedPrefixAt t h).flow.metric (H.time (H.activeStage t)) =
       H.initialMetric (H.activeStage t) :=
   H.closedPrefixOnStage_initial t (H.activeStage t) h _
 
@@ -189,7 +189,7 @@ private theorem closedPrefixOnStage_metric (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) (hleft : H.time k < t.1)
     (hright : ∀ i : Fin H.eventCount, k = i.castSucc → t.1 < H.time i.succ)
     (τ : ℝ) :
-    (H.closedPrefixOnStage t k hleft hright).flow.base.metric τ = H.stageMetric k τ := by
+    (H.closedPrefixOnStage t k hleft hright).flow.metric τ = H.stageMetric k τ := by
   cases k using Fin.lastCases with
   | last =>
     have hf : H.time (Fin.last H.eventCount) < H.horizon := hleft.trans_le t.2.2
@@ -203,7 +203,7 @@ private theorem closedPrefixOnStage_metric (t : Icc (0 : ℝ) H.horizon)
 
 theorem closedPrefixAt_metric (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) (τ : ℝ) :
-    (H.closedPrefixAt t h).flow.base.metric τ = H.stageMetric (H.activeStage t) τ :=
+    (H.closedPrefixAt t h).flow.metric τ = H.stageMetric (H.activeStage t) τ :=
   H.closedPrefixOnStage_metric t (H.activeStage t) h _ τ
 
 @[expose] def restrict (t : Icc (0 : ℝ) H.horizon) : ObservedHistory.{u} := by

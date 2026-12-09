@@ -34,26 +34,26 @@ variable [IsManifold I 1 M] [T2Space M]
 variable {D : RealTimeInterval}
 
 theorem scalar_le_on_ball_of_gradient_bound_on_region
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (U : Set M)
-    (hU : riemannianBallOf (I := I) (S.base.metric s) z
+    (hU : riemannianBallOf (I := I) (S.metric s) z
       (2 * (localPropagationRadius CStar / Real.sqrt Q)) ⊆ U)
     (hgrad : ∀ w ∈ U, 2 * Q ≤ S.scalar s w → ∀ v : TangentSpace I w,
       |scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
-          Real.sqrt ((S.base.metric s).inner w v v))
+          Real.sqrt ((S.metric s).inner w v v))
     (hz : S.scalar s z ≤ Q)
-    (hy : y ∈ riemannianClosedBallOf (S.base.metric s) z
+    (hy : y ∈ riemannianClosedBallOf (S.metric s) z
       (localPropagationRadius CStar / Real.sqrt Q)) :
     S.scalar s y ≤ 3 * Q := by
   exact DifferentialGeometry.Geometry.Comparison.scalar_le_on_ball_of_gradient_bound
-    (I := I) (S.base.metric s) (S.scalar s)
+    (I := I) (S.metric s) (S.scalar s)
     ((scalarSmoothOfSolution (I := I) S s).of_le (by norm_num))
     hCStar hQ U hU
     (fun w hwU hw v => by
       change |scalarDifferential (I := I) S s w v| ≤
         2 * CStar * (S.scalar s w * Real.sqrt (S.scalar s w)) *
-          Real.sqrt ((S.base.metric s).inner w v v)
+          Real.sqrt ((S.metric s).inner w v v)
       exact hgrad w hwU hw v)
     hz hy
 

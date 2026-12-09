@@ -88,13 +88,13 @@ variable {E H M : Type*}
   {D : RealTimeInterval}
 
 private theorem lCost_le_sqrt_mul_lRegularizedAction_add
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Iic 0)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic 0))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic 0))
     {R : ℝ} (hscalar : ∀ t ≤ 0, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ R)
     (hRm : ∃ K : ℝ, ∀ t ≤ 0, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     {d a c : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (hac : a < c)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lCost S 0 (alpha 0) (alpha c) (c ^ 2 + d) ≤
@@ -192,13 +192,13 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
 
 theorem lCost_le_sqrt_mul_lCost_add_of_metric_antitone
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hcarrier : D.carrier = Iic 0)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic 0))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic 0))
     {R : ℝ} (hscalar : ∀ t ≤ 0, ∀ x : M, 0 ≤ S.scalar t x ∧ S.scalar t x ≤ R)
     (hRm : ∃ K : ℝ, ∀ t ≤ 0, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ K)
+      Tensor0SBundle.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ K)
     {d a tau : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (htau : a ^ 2 + d < tau)
     (p q : M) :
     lCost S 0 p q tau ≤
@@ -264,14 +264,14 @@ theorem exists_ancientKappa_lCost_terminal_le_sqrt_mul_add
     (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).1.trans
       (hR 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl]) F.basepoint).2
   have hmetric (x : F.M) (v : TangentSpace I x) :
-      AntitoneOn (fun t => (F.S.base.metric t).inner x v v) (Iic 0) := by
+      AntitoneOn (fun t => (F.S.metric t).inner x v v) (Iic 0) := by
     intro s hs t ht hst
     have hRic : ∀ r ∈ Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
         0 ≤ F.S.ricciAt r y (vec2 w w) := by
       intro r hr y w
       apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) (F.S.base.metric r) y).mpr
+        (I := I) (F.S.metric r) y).mpr
       intro n c a b
       simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b

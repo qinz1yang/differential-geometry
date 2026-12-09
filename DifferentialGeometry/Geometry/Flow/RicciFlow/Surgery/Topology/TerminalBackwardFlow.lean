@@ -19,7 +19,7 @@ universe u
 theorem backward_traces_on_set_or_recent_presented_cap
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hθsmall : θ ≤ 1 / 4) (hbudget : 6 * C * θ ≤ 1)
@@ -87,7 +87,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -140,7 +140,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -182,9 +182,8 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / Q) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by
@@ -226,7 +225,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound_on_time_wi
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -279,7 +278,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_wind
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
         (s : ℝ) (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric),
-      G.flow.base.metric (H.time last) = H.initialMetric last →
+      G.flow.metric (H.time last) = H.initialMetric last →
       ∀ (K : Set G.terminalRegularOpen) (q Q θ : ℝ) (C : ℝ≥0),
       0 < q → q ≤ Q → Q ≤ Qbar → θ ≤ 1 / 4 → 6 * C * θ ≤ 1 →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -321,9 +320,8 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_wind
         gflow s = localPullMetric L.metric
           (H.backwardSurvivorIncomingFootprintMap first last hle G K)
           (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-        IsSolutionOn ({ base := { metric := gflow } } :
-          SolutionOn (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-            (RealTimeInterval.closed (s - θ / Q) s hcs)) ∧
+        IsSolutionOn ({ metric := gflow } :
+          SolutionFamily (I := ThreeModel) (M := H.backwardSurvivorIncomingFootprint first last hle G K)) (RealTimeInterval.closed (s - θ / Q) s hcs) ∧
         ∀ t ∈ Icc (s - θ / Q) s, ∀ z : H.backwardSurvivorIncomingFootprint first last hle G K,
           normSq0S (gflow t) z 4 (metricRm04At (gflow t) z) ≤
             (4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0)) ^ 2 := by

@@ -68,9 +68,9 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_poleEndpoint_scalar
   have hscalar : ((Y).term (phi (co.φ k))).S.scalar (1 - t)
         (Phi.map (co.φ k) x) =
       ((U).term (phi (co.φ k))).S.scalar (-t) (Phi.map (co.φ k) x) := by
-    change metricScalarAt (((Y).term (phi (co.φ k))).S.base.metric (1 - t))
+    change metricScalarAt (((Y).term (phi (co.φ k))).S.metric (1 - t))
         (Phi.map (co.φ k) x) =
-      metricScalarAt (((U).term (phi (co.φ k))).S.base.metric (-t))
+      metricScalarAt (((U).term (phi (co.φ k))).S.metric (-t))
         (Phi.map (co.φ k) x)
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
     have htime : 1 - t - 1 = -t := by ring

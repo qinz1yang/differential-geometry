@@ -156,7 +156,7 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v)) :
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v)) :
     H.toHistory.isParabolicallyRmControlledBall t y r₀ := by
   have hMpos : 0 < M := by linarith
   let u : Icc (0 : ℝ) H.toHistory.horizon :=
@@ -206,7 +206,7 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab
         |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
-            Real.sqrt (((H.finalSlab h).flow.base.metric t).inner w v v)) :
+            Real.sqrt (((H.finalSlab h).flow.metric t).inner w v v)) :
     H.toHistory.isParabolicallyRmControlledBall t y r₀ := by
   have hMpos : 0 < M := by linarith
   let u : Icc (0 : ℝ) H.toHistory.horizon :=

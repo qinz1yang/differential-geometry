@@ -21,9 +21,9 @@ variable {N : Type u} [UniformSpace N] [ChartedSpace H N]
 variable {D : RealTimeInterval}
 
 theorem lRegularizedAction_chart_of_carrier
-    (S : SolutionOn (I := I) (M := N) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := N) D S.family.metric)
-    (hSc : ScalarContinuousOn (I := I) (M := N) S)
+    (S : SolutionFamily (I := I) (M := N))
+    (hMet : MetricFamilySmoothOn (I := I) (M := N) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := N) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -38,7 +38,7 @@ theorem lRegularizedAction_chart_of_carrier
     lRegularizedAction S T gamma a b =
       ∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
           ((u i).deriv r)) +
         (∫ s in (t i.castSucc)..(t i.succ),
@@ -68,7 +68,7 @@ theorem lRegularizedAction_chart_of_carrier
     curve_cont_local I (p i) gamma (u i) (hseg i) (hsrc i) (hrep i)
   have hkinInt (i : Fin m) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (gamma s)
+        (S.metric (T - s ^ 2)).inner (gamma s)
           (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s))
       volume (t i.castSucc) (t i.succ) :=
     intervalIntegrable_lKinetic_of_chartH1_of_carrier S hMet T gamma (p i) (t i.castSucc) (t i.succ)
@@ -81,7 +81,7 @@ theorem lRegularizedAction_chart_of_carrier
         simpa only [uIcc_of_le (hseg i)] using hcont i)
   let kin : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ, (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (gamma s)
+      (S.metric (T - s ^ 2)).inner (gamma s)
         (lVelocity (I := I) gamma s) (lVelocity (I := I) gamma s)
   let pot : Fin m → Real := fun i ↦
     ∫ s in t i.castSucc..t i.succ,
@@ -92,7 +92,7 @@ theorem lRegularizedAction_chart_of_carrier
       intervalIntegral.integral_add (hkinInt i) (hpotInt i)
   have hkinChart (i : Fin m) : kin i =
       ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i).toFun r) ((u i).deriv r))
         ((u i).deriv r) := by
     simpa only [kin, partitionIntervalLength, smul_apply, real_inner_smul_left] using

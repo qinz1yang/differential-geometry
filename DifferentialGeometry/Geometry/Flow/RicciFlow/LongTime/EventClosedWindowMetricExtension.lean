@@ -55,7 +55,7 @@ theorem localPull_extendedMetric_ident {P : OrientedThreeStage.{u}} {a s : ℝ}
     (hψ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ψ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel N) {c : ℝ}
     (hbefore : ∀ v, c ≤ v → v < s →
-      g v = localPullMetric ((G.flow.base.metric v).restrictOpen G.terminalRegularOpen) ψ hψ)
+      g v = localPullMetric ((G.flow.metric v).restrictOpen G.terminalRegularOpen) ψ hψ)
     (hterm : g s = localPullMetric L.metric ψ hψ) :
     ∀ v ∈ Icc c s, g v = localPullMetric (L.extendedMetric v) ψ hψ := by
   intro v hv
@@ -71,7 +71,7 @@ theorem chartGramMatrix_closedWindow_extended {P : OrientedThreeStage.{u}} {a s 
     (hψ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ψ)
     (g : ℝ → SmoothRiemannianMetric ThreeModel N) {c : ℝ} (hac : a ≤ c) (hcs : c < s)
     (hbefore : ∀ v, c ≤ v → v < s →
-      g v = localPullMetric ((G.flow.base.metric v).restrictOpen G.terminalRegularOpen) ψ hψ)
+      g v = localPullMetric ((G.flow.metric v).restrictOpen G.terminalRegularOpen) ψ hψ)
     (hterm : g s = localPullMetric L.metric ψ hψ)
     (x₀ : N) (i k : Fin (Module.finrank ℝ ThreeSpace)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞

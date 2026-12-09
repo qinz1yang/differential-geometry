@@ -38,7 +38,7 @@ theorem metricAlgebraicCurvatureTensorAt_mem_cone_of_pointedFlowNonnegativeCurva
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : ℝ)
     (h : PointedFlowNonnegativeCurvatureOperator (I := I) F t) (x : F.M) :
-    metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric t) x ∈
+    metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
   rw [mem_algebraicCurvatureOperatorNonnegativeCone]
   intro n c v w
@@ -55,9 +55,9 @@ theorem ricciAt_nonnegative_of_pointedFlowNonnegativeCurvatureOperator
     0 ≤ F.S.ricciAt t x (vec2 (I := I) v v) := by
   have hcone :=
     metricAlgebraicCurvatureTensorAt_mem_cone_of_pointedFlowNonnegativeCurvatureOperator F t h x
-  simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using
+  simpa only [SolutionFamily.ricciAt] using
     metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := I) (M := F.M)
-      (F.S.base.metric t) x hcone v
+      (F.S.metric t) x hcone v
 
 theorem pointedFlowScalarBounded_of_scalarUpperBound_and_pointedFlowNonnegativeCurvatureOperator
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -74,9 +74,9 @@ theorem pointedFlowScalarBounded_of_scalarUpperBound_and_pointedFlowNonnegativeC
       (hcone t ht) x
   refine ⟨?_, hscal t ht x⟩
   have hscalar := metricScalarAt_nonnegative_of_ricci_nonnegative (I := I) (M := F.M)
-    (F.S.base.metric t) x hdim
+    (F.S.metric t) x hdim
     (fun v => ricciAt_nonnegative_of_pointedFlowNonnegativeCurvatureOperator F t (hcone t ht) x v)
-  simpa only [SolutionOn.scalar, SolutionFamily.scalar] using hscalar
+  simpa only [SolutionFamily.scalar] using hscalar
 
 abbrev UniformNonnegativeCurvatureOperatorShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -113,29 +113,28 @@ theorem
   have hwin := (normalizedSequence_modelDepth_window X heps i).1 hs
   have hscal' : (X.term i).S.scalar s x ≤ C :=
     (hb eps heps (hle.trans (min_le_left epsStar epsStar')) X i s hwin x).2
-  have hv : 0 ≤ ((X.term i).S.base.metric s).inner x v v := by
+  have hv : 0 ≤ ((X.term i).S.metric s).inner x v v := by
     by_cases hv0 : v = 0
     · simp [hv0]
-    · exact (((X.term i).S.base.metric s).pos x v hv0).le
+    · exact (((X.term i).S.metric s).pos x v hv0).le
   have hricNonneg : ∀ w : TangentSpace Topology.Manifold.ThreeSpaceModel x,
       0 ≤ (X.term i).S.ricciAt s x (vec2 w w) := fun w =>
     ricciAt_nonnegative_of_pointedFlowNonnegativeCurvatureOperator (X.term i) s
       (hcone' eps heps (hle.trans (min_le_right epsStar epsStar')) X i s hwin) x w
   have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric s) x (by simp [ThreeSpace]) hricNonneg v
+    ((X.term i).S.metric s) x (by simp [ThreeSpace]) hricNonneg v
   have hdim : ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) = C := by
     have h3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [h3]
     ring
   refine ⟨hricNonneg v, ?_⟩
   calc (X.term i).S.ricciAt s x (vec2 v v)
-      ≤ (X.term i).S.scalar s x * ((X.term i).S.base.metric s).inner x v v := by
-        simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt, SolutionOn.scalar,
-          SolutionFamily.scalar] using hup
-    _ ≤ C * ((X.term i).S.base.metric s).inner x v v :=
+      ≤ (X.term i).S.scalar s x * ((X.term i).S.metric s).inner x v v := by
+        simpa only [SolutionFamily.ricciAt, SolutionFamily.scalar] using hup
+    _ ≤ C * ((X.term i).S.metric s).inner x v v :=
         mul_le_mul_of_nonneg_right hscal' hv
     _ = ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) *
-          ((X.term i).S.base.metric s).inner x v v := by rw [hdim]
+          ((X.term i).S.metric s).inner x v v := by rw [hdim]
 
 theorem
     terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_uniformNonnegativeCurvatureOperatorShell
@@ -203,7 +202,7 @@ abbrev TerminalWindowCurvatureOperatorConeShell.{v} (kappa sigma : ℝ)
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, ∀ i : ℕ,
       ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
         metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
-          ((X.term i).S.base.metric s) x ∈
+          ((X.term i).S.metric s) x ∈
             algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
 
 def TerminalRicciTensorBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -213,7 +212,7 @@ def TerminalRicciTensorBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
       0 ≤ (X.term i).S.ricciAt s x (vec2 v v) ∧
         (X.term i).S.ricciAt s x (vec2 v v) ≤
           ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * K *
-            ((X.term i).S.base.metric s).inner x v v
+            ((X.term i).S.metric s).inner x v v
 
 abbrev TerminalRicciTensorBoundShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -259,7 +258,7 @@ theorem terminalWindowRicciNonnegativeShell_of_curvatureOperatorConeShell
   obtain ⟨epsStar, hepsStar, hcone⟩ := h
   refine ⟨epsStar, hepsStar, fun eps heps hle X i s hs x v => ?_⟩
   exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric s) x (hcone eps heps hle X i s hs x) v
+    ((X.term i).S.metric s) x (hcone eps heps hle X i s hs x) v
 
 theorem terminalWindowShells_of_uniformScalarBoundAndRicciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -282,20 +281,20 @@ theorem terminalRicciTensorBound_of_scalarUpperBound_and_ricciNonnegative
     rw [h3]
     ring
   refine ⟨C / 2, by linarith, fun i s hs x v => ⟨hric i s hs x v, ?_⟩⟩
-  have hv : 0 ≤ ((X.term i).S.base.metric s).inner x v v := by
+  have hv : 0 ≤ ((X.term i).S.metric s).inner x v v := by
     by_cases hv0 : v = 0
     · simp [hv0]
-    · exact (((X.term i).S.base.metric s).pos x v hv0).le
+    · exact (((X.term i).S.metric s).pos x v hv0).le
   have hup := metricRicciAt_le_scalar_mul_inner_of_ricci_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric s) x (by simp [ThreeSpace])
+    ((X.term i).S.metric s) x (by simp [ThreeSpace])
     (fun w => hric i s hs x w) v
   calc (X.term i).S.ricciAt s x (vec2 v v)
-      ≤ metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x *
-          ((X.term i).S.base.metric s).inner x v v := hup
-    _ ≤ C * ((X.term i).S.base.metric s).inner x v v :=
+      ≤ metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) x *
+          ((X.term i).S.metric s).inner x v v := hup
+    _ ≤ C * ((X.term i).S.metric s).inner x v v :=
         mul_le_mul_of_nonneg_right (hscal i s hs x) hv
     _ = ((Module.finrank ℝ ThreeSpace : ℝ) - 1) * (C / 2) *
-          ((X.term i).S.base.metric s).inner x v v := by rw [hdim]
+          ((X.term i).S.metric s).inner x v v := by rw [hdim]
 
 theorem terminalRicciTensorBoundShell_of_scalarUpperBoundShell_and_ricciNonnegativeShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -376,7 +375,7 @@ theorem ricciAt_nonnegative {kappa : ℝ} (hK : KLim (I := I) kappa F) :
     ∀ t ∈ D.carrier, ∀ x : F.M, ∀ v : TangentSpace I x,
       0 ≤ F.S.ricciAt t x (vec2 v v) := by
   intro t ht x v
-  have hR : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.base.metric t) x ∈
+  have hR : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v' w'
@@ -384,7 +383,7 @@ theorem ricciAt_nonnegative {kappa : ℝ} (hK : KLim (I := I) kappa F) :
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
       tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
   exact metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := I)
-    (F.S.base.metric t) x hR v
+    (F.S.metric t) x hR v
 
 end KLim
 
@@ -461,14 +460,14 @@ private theorem terminalWindowRmNormSqLe_of_scalarUpperBound_and_pinching
       2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1)) :=
     le_trans hrm hle
   have hnonneg : 0 ≤ FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S s y :=
-    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) y 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) y)
+    Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) y 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) y)
   have hsq : FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S s y ≤
       (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := by
     rw [← Real.sq_sqrt hnonneg]
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) hsqrt 2
   calc (X.term i).rmNormSq s y
-      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric s) y :=
+      = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric s) y :=
         rmNormSq_eq_curvDerivNormSq X i s y
     _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S s y := rfl
     _ ≤ (2 * (2 * Real.sqrt 3) * (max C 1 / 4 + 2 * (Phi 1 * max C 1))) ^ 2 := hsq
@@ -514,17 +513,17 @@ theorem terminalWindowRmNormSqBound_of_scalarUpperBound_and_curvatureOperatorCon
       (X.term i).S.scalar s x ≤ C)
     (hcone : ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)
-          ((X.term i).S.base.metric s) x ∈
+          ((X.term i).S.metric s) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := (X.term i).M)) :
     ∀ i : ℕ, ∀ s ∈ Set.Icc (-(modelDepth eps)) 0, ∀ x : (X.term i).M,
       (X.term i).rmNormSq s x ≤ ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * C) ^ 2 := by
   intro i s hs x
   have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := Topology.Manifold.ThreeSpaceModel)
-    ((X.term i).S.base.metric s) x (hcone i s hs x)
+    ((X.term i).S.metric s) x (hcone i s hs x)
   have hsqrt : Real.sqrt ((X.term i).rmNormSq s x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (X.term i).S.scalar s x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
-      metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound
+    simpa only [PointedFlowData.rmNormSq, SolutionFamily.family, SolutionFamily.rm04,
+      metricRm04_apply, SolutionFamily.scalar, SolutionFamily.scalar] using hbound
   have hle : Real.sqrt ((X.term i).rmNormSq s x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * C :=
     le_trans hsqrt (mul_le_mul_of_nonneg_left (hscal i s hs x) (by positivity))
@@ -532,12 +531,12 @@ theorem terminalWindowRmNormSqBound_of_scalarUpperBound_and_curvatureOperatorCon
     have h : (X.term i).rmNormSq s x =
         FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S s x := by
       calc (X.term i).rmNormSq s x
-          = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric s) x :=
+          = curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric s) x :=
             rmNormSq_eq_curvDerivNormSq X i s x
         _ = FlowMetricBall.rmNormSq (I := Topology.Manifold.ThreeSpaceModel) (X.term i).S s x := rfl
     rw [h]
-    exact Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x 4
-      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric s) x)
+    exact Tensor0SBundle.normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) x 4
+      (metricRm04At (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.metric s) x)
   calc (X.term i).rmNormSq s x = (Real.sqrt ((X.term i).rmNormSq s x)) ^ 2 :=
         (Real.sq_sqrt hnn).symm
     _ ≤ ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * C) ^ 2 :=
@@ -575,7 +574,7 @@ theorem bounded_curvature_at_distance_of_terminalWindowScalarUpperBoundShell_and
   obtain ⟨K', hK', hric'⟩ := terminalRicciTensorBound_of_scalarUpperBound_and_ricciNonnegative
     X hC hscal fun i s hs' x v =>
       metricRicciAt_nonnegative_of_curvatureOperator_nonnegative (I := Topology.Manifold.ThreeSpaceModel)
-        ((X.term i).S.base.metric s) x (hconeX i s hs' x) v
+        ((X.term i).S.metric s) x (hconeX i s hs' x) v
   exact terminalParabolicCurvatureBound_of_scale_windows X (-(modelDepth eps)) hrm
     (terminalParabolicBallNesting_modelDepth_of_ricciTensorBound X hp hK' hric')
 

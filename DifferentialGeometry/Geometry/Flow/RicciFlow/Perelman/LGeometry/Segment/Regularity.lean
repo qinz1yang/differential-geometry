@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [RegularSpace M] [PreconnectedSpace M] in
 theorem intervalIntegrable_lDensity_piecewise_Iic
-    (S : SolutionOn (I := I) (M := M) D) (T a c b : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T a c b : Real)
     (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
     (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
     (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
@@ -33,7 +33,7 @@ theorem intervalIntegrable_lDensity_piecewise_Iic
 
 omit [RegularSpace M] [PreconnectedSpace M] in
 theorem lLength_piecewise_Iic
-    (S : SolutionOn (I := I) (M := M) D) (T a c b : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T a c b : Real)
     (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
     (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
     (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
@@ -45,7 +45,7 @@ theorem lLength_piecewise_Iic
       (fun gamma delta s h => lDensity_congr S T s h) hac hcb gamma0 gamma1 h0 h1).2
 
 theorem isFiniteActionLCurve.mono
-    {S : SolutionOn (I := I) (M := M) D} {T : ℝ}
+    {S : SolutionFamily (I := I) (M := M)} {T : ℝ}
     {Ω : Set (M × ℝ)} {a b c d : ℝ} {gamma : ℝ → M}
     (hgamma : isFiniteActionLCurve S T Ω a b gamma)
     (hcd : c ≤ d) (hsub : Icc c d ⊆ Icc a b) :
@@ -55,11 +55,11 @@ theorem isFiniteActionLCurve.mono
     simpa only [uIcc_of_le hcd, uIcc_of_le hab] using hsub
   refine ⟨?_, ae_mono (Measure.restrict_mono hsub le_rfl) hgamma.2.1,
     hgamma.2.2.1.mono_set hsub', fun s hs => hgamma.2.2.2 s (hsub hs)⟩
-  let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
   exact hgamma.1.mono hsub'
 
 theorem isFiniteActionLCurve.piecewise_Iic
-    {S : SolutionOn (I := I) (M := M) D} {T : ℝ}
+    {S : SolutionFamily (I := I) (M := M)} {T : ℝ}
     {Ω : Set (M × ℝ)} {a b c : ℝ} {gamma eta : ℝ → M}
     (hgamma : isFiniteActionLCurve S T Ω a b gamma)
     (heta : isFiniteActionLCurve S T Ω b c eta)
@@ -70,7 +70,7 @@ theorem isFiniteActionLCurve.piecewise_Iic
   rcases heta with ⟨hetaAC, hetaDiff, hetaInt, hetaΩ⟩
   refine ⟨?_, ?_, intervalIntegrable_lDensity_piecewise_Iic S T a b c gamma eta
     hab hbc hgammaInt hetaInt, ?_⟩
-  · let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
+  · let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace
     exact AbsolutelyContinuousOnInterval.piecewise_Iic hab hbc hgammaAC hetaAC hnode
   · have hgammaDiff' :
         ∀ᵐ s ∂volume, s ∈ Icc a b → MDifferentiableAt 𝓘(ℝ, ℝ) I gamma s :=

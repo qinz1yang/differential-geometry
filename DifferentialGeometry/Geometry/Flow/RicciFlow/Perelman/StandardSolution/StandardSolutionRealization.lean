@@ -75,12 +75,11 @@ theorem PartialStandardSolution.rm04FamilyContinuous (S : PartialStandardSolutio
     (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) S.smooth
 
 def PartialStandardSolution.toSolutionOn (S : PartialStandardSolution) :
-    SolutionOn (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3))
-      (lifetimeInterval S.lifetime S.lifetime_pos) where
-  base := { metric := S.metric }
+    SolutionFamily (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) :=
+  { metric := S.metric }
 
 @[simp] theorem PartialStandardSolution.toSolutionOn_metric (S : PartialStandardSolution) (t : ℝ) :
-    S.toSolutionOn.base.metric t = S.metric t := rfl
+    S.toSolutionOn.metric t = S.metric t := rfl
 
 private theorem actualRicciNorm_smooth (S : PartialStandardSolution) (t : ℝ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (ricciNorm S.toSolutionOn t) := by
@@ -89,7 +88,7 @@ private theorem actualRicciNorm_smooth (S : PartialStandardSolution) (t : ℝ) :
   exact h.congr (fun _ => rfl)
 
 theorem PartialStandardSolution.isSolutionOn (S : PartialStandardSolution) :
-    IsSolutionOn S.toSolutionOn := by
+    IsSolutionOn S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) := by
   refine
     { smoothMetric := S.metricFamilySmoothOn
       smoothConnection := ?_
@@ -108,8 +107,8 @@ theorem PartialStandardSolution.isSolutionOn (S : PartialStandardSolution) :
     have heq := (S.equation t.val ht x v w).mono
       (fun s hs => ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hs).1)
     simpa only [MetricVariationEquationOn, MetricConnectionFamilyVariationEquationOn,
-      PartialStandardSolution.toSolutionOn, SolutionOn.family, RicciAtFamily.toTensorField,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using heq
+      PartialStandardSolution.toSolutionOn, SolutionFamily.family, RicciAtFamily.toTensorField,
+      SolutionFamily.ricciAt, SolutionFamily.ricciAt, metricRicciAt_apply_eq_ricciTensor] using heq
   · intro K t ht hK x
     exact S.scalarTime ht hK x
   · exact S.ricciFamilyContinuous.congr (fun _ _ _ => rfl)

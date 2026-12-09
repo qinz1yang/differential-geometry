@@ -37,7 +37,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     (t : ℝ) (ht : t ≤ 0)
     (G : ℕ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V) (g r : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V)
     (hmetric : ∀ i (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-      (G i).inner x v w = ((X.term (f i)).S.base.metric t).inner (F i x)
+      (G i).inner x v w = ((X.term (f i)).S.metric t).inner (F i x)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) x w))
     (hconv : MetricCInfConvergenceOnCompacts G g r) :
     SecLower g 0 univ ∧ (t = 0 → metricScalarAt g ⟨L.basepoint, hp⟩ = 1) := by
@@ -63,7 +63,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
           rfl⟩)
   have hlocal (i : ℕ) : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ (fun x : V => F i x) :=
     isLocalDiffeomorph_restrict_open V (fun x => ⟨F i, hsource i x.property, fun _ _ => rfl⟩)
-  have hg (i : ℕ) : G i = localPullMetric ((X.term (f i)).S.base.metric t)
+  have hg (i : ℕ) : G i = localPullMetric ((X.term (f i)).S.metric t)
       (fun x : V => F i x) (hlocal i) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -78,7 +78,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     rw [localPullMetric_inner, hd, hd]
     exact hmetric i x v w
   have hscalar (i : ℕ) (x : V) : metricScalarAt (G i) x =
-      metricScalarAt ((X.term (f i)).S.base.metric t) (F i x) := by
+      metricScalarAt ((X.term (f i)).S.metric t) (F i x) := by
     rw [hg, metricScalarAt_localPull]
   have htime : ∀ᶠ i in atTop, t ∈ (X.interval (f i)).carrier := by
     filter_upwards [(X.depth_tendsto.comp hf.tendsto_atTop).eventually_ge_atTop (-t)] with i hi
@@ -93,7 +93,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     rw [hscalar, hg, curvatureOperatorLowerBoundAt_localPullMetric_iff]
     have hh := X.pinching (f i) t hi (F i x)
     simpa only [PhiAlmostNonnegative, SolutionFamily.rm04, metricRm04_apply,
-      SolutionOn.scalar, SolutionFamily.scalar, metricAlgebraicCurvatureTensorAt] using hh
+      SolutionFamily.scalar, SolutionFamily.scalar, metricAlgebraicCurvatureTensorAt] using hh
   have hsec := sectional_nonnegative_of_pointed_admissible_pinching_eventually
     C hcanonical hPhi (fun i => X.scale (f i)) (fun i => X.scale_pos (f i))
     (X.scale_tendsto.comp hf.tendsto_atTop) hpin
@@ -121,32 +121,31 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
             ∃ V : TopologicalSpace.Opens L.M, ∃ hp : L.basepoint ∈ V,
             ∃ F : ∀ i, PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L.M (X.term (f i)).M ∞,
             ∃ htau : -tau ≤ 0,
-            ∃ S : ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) (RealTimeInterval.closed (-tau) 0 htau),
+            ∃ S : ℕ → SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V),
             IsCompact (closure (V : Set L.M)) ∧
             (∀ i, closure (V : Set L.M) ⊆ (F i).source) ∧
             (∀ i, F i L.basepoint = (X.term (f i)).basepoint) ∧
-            (∀ i, riemannianClosedBallOf ((X.term (f i)).S.base.metric 0)
+            (∀ i, riemannianClosedBallOf ((X.term (f i)).S.metric 0)
                 (X.term (f i)).basepoint (r / 2) ⊆ (F i) '' (V : Set L.M)) ∧
             (∀ i, (F i) '' closure (V : Set L.M) ⊆
-              riemannianBallOf ((X.term (f i)).S.base.metric 0) (X.term (f i)).basepoint r) ∧
-            (∀ i, IsSolutionOn (S i)) ∧
+              riemannianBallOf ((X.term (f i)).S.metric 0) (X.term (f i)).basepoint r) ∧
+            (∀ i, IsSolutionOn (S i) (RealTimeInterval.closed (-tau) 0 htau)) ∧
             (∀ i t (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
-              ((S i).base.metric t).inner x v w =
-                ((X.term (f i)).S.base.metric t).inner (F i x)
+              ((S i).metric t).inner x v w =
+                ((X.term (f i)).S.metric t).inner (F i x)
                   (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F i) x w)) ∧
-            MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
+            MetricCInfConvergenceOnCompacts (fun i => (S i).metric 0)
               (L.metric.restrictOpen V) (L.metric.restrictOpen V) ∧
             (∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧ ∀ i m t, t ∈ Icc (-tau) 0 →
-              ∀ x : V, curvDerivNorm m ((S i).base.metric t) x ≤ B m) ∧
+              ∀ x : V, curvDerivNorm m ((S i).metric t) x ≤ B m) ∧
             ∃ rho : ℕ → ℕ, StrictMono rho ∧ ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel V,
               g 0 = L.metric.restrictOpen V ∧
-              IsSolutionOn ({base.metric := g} : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V)
-                (RealTimeInterval.closed (-tau / 2) 0 (by linarith))) ∧
+              IsSolutionOn ({metric := g} : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V)) (RealTimeInterval.closed (-tau / 2) 0 (by linarith)) ∧
               (∀ t ∈ Icc (-tau / 2) 0, SecLower (g t) 0 univ) ∧
               metricScalarAt (g 0) ⟨L.basepoint, hp⟩ = 1 ∧
               ∀ K : Set V, IsCompact K → ∀ p : ℕ, ∀ eta : ℝ, 0 < eta →
                 ∃ N : ℕ, ∀ i ≥ N, ∀ t ∈ Icc (-tau / 2) 0,
-                  metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t)
+                  metricDerivNormSupOn K p ((S (rho i)).metric t) (g t)
                     (L.metric.restrictOpen V) < eta := by
   obtain ⟨epsCyl, tau, r, hepsCyl, htau, hr, B, hB, hprop⟩ :=
     exists_curvDerivNorm_bound_on_terminal_cylinder.{u}
@@ -163,12 +162,12 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     apply X.complete i 0
     rw [X.carrier_eq]
     exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
-  have hbound : ∀ᶠ i in atTop, ∀ y, Geometry.Metric.metricDistance ((X.term i).S.base.metric 0)
-      (X.term i).basepoint y < r → curvDerivNorm 0 ((X.term i).S.base.metric 0) y ≤ B 0 := by
+  have hbound : ∀ᶠ i in atTop, ∀ y, Geometry.Metric.metricDistance ((X.term i).S.metric 0)
+      (X.term i).basepoint y < r → curvDerivNorm 0 ((X.term i).S.metric 0) y ≤ B 0 := by
     filter_upwards [hb] with i hi y hy
     apply hi.2.2 0 0 ⟨neg_nonpos.mpr htau.le, le_rfl⟩ y
     let _ := X.connected i
-    have hfinite := riemannianEDistOf_ne_top ((X.term i).S.base.metric 0)
+    have hfinite := riemannianEDistOf_ne_top ((X.term i).S.metric 0)
       (X.term i).basepoint y
     exact (ENNReal.le_ofReal_iff_toReal_le hfinite hr.le).mpr hy.le
   obtain ⟨eta, heta, hinj⟩ := X.eventually_hasInjRadiusAt_on_closed_ball_of_curvature_bound
@@ -208,19 +207,19 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   have hsrc (i : ℕ) : (V : Set Q) ⊆ (Psi i).source :=
     fun x hx => hsource i (subset_closure (hVU' hx))
   let D := RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)
-  have hpull (i : ℕ) : ∃ S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := V) D, IsSolutionOn S ∧
-      ∀ t (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), (S.base.metric t).inner x v w =
-        ((X.term (f i)).S.base.metric t).inner (Psi i x)
+  have hpull (i : ℕ) : ∃ S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := V), IsSolutionOn S D ∧
+      ∀ t (x : V) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), (S.metric t).inner x v w =
+        ((X.term (f i)).S.metric t).inner (Psi i x)
           (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Psi i) x v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Psi i) x w) := by
     obtain ⟨S, hS, hmetric⟩ := KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (X.term (f i)).S (X.term (f i)).isSolution (Psi i) V (hsrc i)
-    refine ⟨S.timeRestrict D, isSolutionOn_timeRestrict hS ?_ ?_, hmetric⟩
+    refine ⟨S, isSolutionOn_timeRestrict hS ?_ ?_, hmetric⟩
     · exact (Icc_subset_Icc (by linarith only [htau]) le_rfl).trans
         (hN (i + N) (Nat.le_add_left N i)).2.1
     · exact (Ioo_subset_Ico_self.trans (Ico_subset_Ico (by linarith only [htau]) le_rfl)).trans
         (hN (i + N) (Nat.le_add_left N i)).2.2.1
   choose S hS hmetric using hpull
-  have hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
+  have hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).metric 0)
       (L.metric.restrictOpen V) (L.metric.restrictOpen V) := by
     have hc := (hconv.comp_subseq (show StrictMono (fun i : ℕ => i + N) from fun _ _ h => Nat.add_lt_add_right h N)).restrictOpenOfSubset hVU'
     have he : (gQ.restrictOpen U).restrictOpenOfSubset hVU' = gQ.restrictOpen V := by
@@ -238,10 +237,10 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     erw [(hN (i + N) (Nat.le_add_left N i)).1.2, hmetric, hnear.self_of_nhds, hv]
     rfl
   have hjets (i m : ℕ) (t : ℝ) (ht : t ∈ Icc (-tau) 0) (x : V) :
-      curvDerivNorm m ((S i).base.metric t) x ≤ B m := by
+      curvDerivNorm m ((S i).metric t) x ≤ B m := by
     rw [curvDerivNorm_eq_of_partialDiffeomorph_restriction (Psi i) V (hsrc i)
-      ((S i).base.metric t) ((X.term (f i)).S.base.metric t) (hmetric i t)]
-    have hx : riemannianEDistOf ((X.term (f i)).S.base.metric 0)
+      ((S i).metric t) ((X.term (f i)).S.metric t) (hmetric i t)]
+    have hx : riemannianEDistOf ((X.term (f i)).S.metric 0)
         (X.term (f i)).basepoint (Psi i x) < ENNReal.ofReal r :=
       hupper i ⟨x, subset_closure x.property, rfl⟩
     exact (hN (i + N) (Nat.le_add_left N i)).2.2.2 m t ht (Psi i x) hx.le
@@ -269,7 +268,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   have hgeometry (t : ℝ) (ht : t ∈ Icc (-tau / 2) 0) :=
     secLower_zero_of_local_normalized_metric_convergence X hPhi (f ∘ rho) (hf.comp hrho)
       L V hq (fun i => Psi (rho i)) (fun i => hsrc (rho i)) (fun i => hbase (rho i))
-      t ht.2 (fun i => (S (rho i)).base.metric t) (g t) (L.metric.restrictOpen V)
+      t ht.2 (fun i => (S (rho i)).metric t) (g t) (L.metric.restrictOpen V)
       (fun i => hmetric (rho i) t) (by
         intro K hK m epsilon hepsilon
         obtain ⟨N, hN⟩ := hg K hK m epsilon hepsilon

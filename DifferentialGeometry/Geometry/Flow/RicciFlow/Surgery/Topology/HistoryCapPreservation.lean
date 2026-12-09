@@ -106,7 +106,7 @@ variable (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
   (hs : H.time (Fin.last H.eventCount) < s)
   (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
     (H.time (Fin.last H.eventCount)) s)
-  (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem appendEvent_event_castSucc_heq (j : Fin H.eventCount) :
@@ -201,7 +201,7 @@ variable (H : RetainedCoreHistory.{u})
   (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
     (H.time (Fin.last H.eventCount)) s)
   (hOld : E.old = E.transition.trace.retainedCore)
-  (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem appendMetricCutCapEvent_isPrefixOf
@@ -259,7 +259,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_cap_scalar_lower_bou
         HEq (K.coreEvent j) (E.toRetainedCoreEvent hOld) := by
   let F : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s := E.toRetainedCoreEvent hOld
-  have hinitF : F.toMetricCutCapEvent.incoming.flow.base.metric
+  have hinitF : F.toMetricCutCapEvent.incoming.flow.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) := hinit
   let J : RetainedCoreHistory.{u} := H.appendEvent E.incoming.lt F hinitF
   have hJs : J.time (Fin.last J.eventCount) = s := H.appendEvent_time_last E.incoming.lt F hinit
@@ -350,7 +350,7 @@ theorem RetainedCoreHistory.appendEvent_boundaryFrameReversing_and_poincareStand
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hbfr : ∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing)
     (hctrl : ∀ i : Fin H.eventCount,
@@ -405,7 +405,7 @@ theorem RetainedCoreHistory.appendEvent_scalar_time_derivative_bound
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {q C : ℝ}
     (hbound : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),

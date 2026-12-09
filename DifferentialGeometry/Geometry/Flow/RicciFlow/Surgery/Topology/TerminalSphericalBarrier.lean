@@ -28,14 +28,14 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_incoming_strongNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, StrongNeck G.flow eps x.val (τ n)) :
+    (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n)) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).val = (neck n).map z.val := by
   obtain ⟨epsCan, hepsCan, hm⟩ := G.exists_all_point_canonical_neighborhoods
   obtain ⟨C1, C2, q, _, hC2, hq, hc⟩ := hm epsCan hepsCan le_rfl
   have hcanonical : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
-      Nonempty (CanonicalWitness G.flow epsCan C1 C2 y t) :=
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCan C1 C2 y t) :=
     fun y t ht hy => hc y t ⟨ht.1.le, ht.2⟩ hy.le
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
@@ -51,7 +51,7 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_incoming_spatialNecks_of_s
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 11) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ n)) eps x.val) :
+    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.metric (τ n)) eps x.val) :
     ∀ᶠ n in atTop, ∃ nk : Geometry.Neck.SpatialNeck L.metric δ x,
       nk.center = (neck n).center ∧
         ∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val := by
@@ -78,7 +78,7 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_incoming_strongNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 11) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, StrongNeck G.flow eps x.val (τ n)) :
+    (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n)) :
     ∀ᶠ n in atTop, ∃ nk : Geometry.Neck.SpatialNeck L.metric δ x,
       nk.center = (neck n).center ∧
         ∀ z : neckBuffer δ, (nk.map z.val).val = (neck n).map z.val := by
@@ -99,7 +99,7 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_spatialNec
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2)
     (x : G.terminalRegularOpen) {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 8646)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.base.metric (τ n)) eps x.val)
+    (neck : ∀ n, Geometry.Neck.SpatialNeck (G.flow.metric (τ n)) eps x.val)
     (A C2 : ℝ) (hA : 0 < A) (hC2 : 1 ≤ C2)
     (hscale : metricScalarAt L.metric x = 4 * C2 * A) :
     ∃ (n : ℕ) (nk : Geometry.Neck.SpatialNeck L.metric δ x) (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
@@ -134,7 +134,7 @@ theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_strongNeck
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) {eps δ : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 8646)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (neck : ∀ n, StrongNeck G.flow eps x.val (τ n))
+    (neck : ∀ n, StrongNeck G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n))
     (A C2 : ℝ) (hA : 0 < A) (hC2 : 1 ≤ C2)
     (hscale : metricScalarAt L.metric x = 4 * C2 * A) :
     ∃ (n : ℕ) (nk : Geometry.Neck.SpatialNeck L.metric δ x) (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
@@ -170,11 +170,11 @@ theorem TerminalLimitMetric.eventually_spatialNeck_of_canonical_caps
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {epsCanonical eps δ C1 C2 : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 11)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (W : ∀ n, CanonicalWitness G.flow epsCanonical C1 C2 x.val (τ n))
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
-    (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck L.metric δ v),
       v.val ∈ (cap n).tube ∧
@@ -201,11 +201,11 @@ theorem TerminalLimitMetric.eventually_cap_spherical_barrier
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {epsCanonical eps δ C1 C2 : ℝ} (hδ : 0 < δ) (hδsmall : δ < 1 / 20000)
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
-    (W : ∀ n, CanonicalWitness G.flow epsCanonical C1 C2 x.val (τ n))
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val (τ n))
     (hW : ∀ n, (W n).capTubeHasNeckChart eps)
-    (cap : ∀ n, LocalCap G.flow epsCanonical x.val (τ n) (W n).domain.carrier)
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
-      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.base.metric (τ n)) x.val y)
+      10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤ Geometry.Metric.metricDistance (G.flow.metric (τ n)) x.val y)
     (hcap : ∀ n, (W n).alternative = CanonicalAlternative.cap (cap n) (depth n)) :
     ∀ᶠ n in atTop, ∃ (v : G.terminalRegularOpen) (nk : Geometry.Neck.SpatialNeck L.metric δ v)
       (K : Geometry.Neck.CompactDomain G.terminalRegularOpen),
@@ -330,9 +330,9 @@ private theorem neck_boundary_edist_le_of_scalar_comparison
 private theorem canonical_domain_edist_lt
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow eps C1 C2 x.val (τ n)) :
+    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n)) :
     ∀ᶠ n in atTop, ∀ y ∈ (W n).domain.carrier,
-      riemannianEDistOf (G.flow.base.metric (τ n)) x.val y <
+      riemannianEDistOf (G.flow.metric (τ n)) x.val y <
         ENNReal.ofReal (4 * C1 / Real.sqrt (metricScalarAt L.metric x)) := by
   have hlower := hτ.eventually ((L.tendsto_metricScalarAt x).eventually
     (Ioi_mem_nhds (show metricScalarAt L.metric x / 4 < metricScalarAt L.metric x by linarith)))
@@ -365,21 +365,21 @@ private theorem eventually_canonical_domain_metric_lower
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     {K : Set G.terminalRegularOpen} (hK : IsCompact K) :
     ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace ThreeModel y,
-      L.metric.inner y v v ≤ (2 : ℝ) ^ 2 * (G.flow.base.metric (τ n)).inner y.val v v := by
+      L.metric.inner y v v ≤ (2 : ℝ) ^ 2 * (G.flow.metric (τ n)).inner y.val v v := by
   obtain ⟨d, hd, hclose⟩ := L.converges K hK 0 (1 / 2) (by norm_num)
   filter_upwards [hτ.eventually (Ioo_mem_nhdsLT hd.2)] with n hn
   intro y hy v
   have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le L.metric
-    ((G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen) y (hclose (τ n) hn y hy).le v).1
+    ((G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen) y (hclose (τ n) hn y hy).le v).1
   have hnonneg := DifferentialGeometry.metric_inner_self_nonneg L.metric y v
   change (1 - 1 / 2 : ℝ) * L.metric.inner y v v ≤
-    (G.flow.base.metric (τ n)).inner y.val v v at hb
+    (G.flow.metric (τ n)).inner y.val v v at hb
   nlinarith
 
 private theorem eventually_canonical_region_subset_ball_of_neck_boundary
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
-    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow eps C1 C2 x.val (τ n))
+    {eps C1 C2 : ℝ} (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n))
     {K₀ : Set G.terminalRegularOpen} (hK₀ : IsCompact K₀)
     (hcapture : ∀ᶠ n in atTop, (W n).domain.carrier ⊆ Subtype.val '' K₀) :
     ∀ᶠ n in atTop, ∀ {δ : ℝ} {v : G.terminalRegularOpen}
@@ -403,7 +403,7 @@ private theorem eventually_canonical_region_subset_ball_of_neck_boundary
   have hfrontbound := neck_boundary_edist_le_of_scalar_comparison L hC2 hx nk hscalar K hfront
   intro y hy
   have hbound := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_subtype_le_mul_add_of_frontier_bound
-    (G.flow.base.metric (τ n)) G.terminalRegularOpen L.metric K.compact
+    (G.flow.metric (τ n)) G.terminalRegularOpen L.metric K.compact
     (by norm_num : (0 : ℝ) < 2)
     (ENNReal.ofReal (56 * C2 / Real.sqrt (metricScalarAt L.metric x)))
     (fun z hz => hm z (hKsub hz)) hfrontbound hxK hy
@@ -434,7 +434,7 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_of_canonical_neighborhoods
     (hepsδ : eps < δ) (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (hq : 0 < q)
     (x y : G.terminalRegularOpen)
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 x.val t, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t, W.capTubeHasNeckChart eps)
     (hx : q < metricScalarAt L.metric x)
     (hy : y.val ∈ connectedComponent x.val)
     (hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x) :
@@ -517,7 +517,7 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
     (hy : y.val ∈ connectedComponent x.val)
     (hyA : metricScalarAt L.metric y ≤ A)
     (hcanonical : ∀ t ∈ Ioo a s, q < G.flow.scalar t x.val →
-      ∃ W : CanonicalWitness G.flow (δ / 4) C1 C2 x.val t,
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) (δ / 4) C1 C2 x.val t,
         W.capTubeHasNeckChart (δ / 4)) :
     ∃ (K : Geometry.Neck.CompactDomain G.terminalRegularOpen) (v : G.terminalRegularOpen)
       (nk : Geometry.Neck.SpatialNeck L.metric δ v),
@@ -699,7 +699,7 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
     (hmin : ∀ u ∈ Icc l r, ∀ v ∈ Icc l r,
       riemannianEDistOf L.metric (γ u) (γ v) = ENNReal.ofReal |u - v|)
     (hcanonical : ∀ u ∈ Ioo a s, q < G.flow.scalar u (γ t).val →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 (γ t).val u, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 (γ t).val u, W.capTubeHasNeckChart eps)
     (hx : q < metricScalarAt L.metric (γ t))
     (hleft : 2 * C2 * metricScalarAt L.metric (γ l) < metricScalarAt L.metric (γ t))
     (hright : 2 * C2 * metricScalarAt L.metric (γ t) ≤ metricScalarAt L.metric (γ r)) :
@@ -747,7 +747,7 @@ theorem TerminalLimitMetric.exists_neck_chain_along_minimizer
     (hmin : ∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
       riemannianEDistOf L.metric (gamma t) (gamma v) = ENNReal.ofReal |t - v|)
     (hcanonical : ∀ t ∈ Ioo 0 ell, ∀ time ∈ Ioo a s, q < G.flow.scalar time (gamma t).val →
-      ∃ W : CanonicalWitness G.flow eps C1 C2 (gamma t).val time, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 (gamma t).val time, W.capTubeHasNeckChart eps)
     (hbase : 2 * C2 * metricScalarAt L.metric (gamma 0) < A)
     (hAq : q < A) (hAB : A < B)
     (hend : 2 * C2 * B ≤ metricScalarAt L.metric (gamma ell))
@@ -832,7 +832,7 @@ theorem exists_eventually_neck_chains_along_scalar_escape
       riemannianEDistOf (L i).metric (gamma i t) (gamma i v) = ENNReal.ofReal |t - v|)
     (hcanonical : ∀ i, ∀ t ∈ Ioo 0 (ell i), ∀ time ∈ Ioo (a i) (s i),
       q i < (G i).flow.scalar time (gamma i t).val →
-      ∃ W : CanonicalWitness (G i).flow eps C1 C2 (gamma i t).val time, W.capTubeHasNeckChart eps)
+      ∃ W : CanonicalWitness (G i).flow (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen _ _ (G i).lt) eps C1 C2 (gamma i t).val time, W.capTubeHasNeckChart eps)
     (hbase : ∀ i, metricScalarAt (L i).metric (gamma i 0) ≤ Q i)
     (hhigh : Filter.Tendsto (fun i => metricScalarAt (L i).metric (gamma i (ell i)) / Q i)
       Filter.atTop Filter.atTop) (N : ℕ) :

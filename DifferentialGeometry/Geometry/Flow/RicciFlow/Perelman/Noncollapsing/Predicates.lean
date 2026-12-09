@@ -31,7 +31,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
 namespace FlowMetricBall
 
-variable {S : SolutionOn (I := I) (M := M) D}
+variable {S : SolutionFamily (I := I) (M := M)}
 variable {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
 
 def IsSpatiallyRmControlled (B : FlowMetricBall S time) : Prop :=
@@ -58,35 +58,35 @@ theorem isSpatiallyRmControlled_of_isRmControlled (B : FlowMetricBall S time)
 end FlowMetricBall
 
 def SpatiallyKappaNoncollapsedBelowScale
-    (S : SolutionOn (I := I) (M := M) D) (kappa rho : Real) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : Real) : Prop :=
   0 < rho ∧ ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
     (B : FlowMetricBall S t), B.radius ≤ rho →
     B.IsSpatiallyKappaNoncollapsed kappa
 
 def SpatialNoLocalCollapsing
-    (S : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
-  ∃ kappa : Real, 0 < kappa ∧ SpatiallyKappaNoncollapsedBelowScale S kappa rho
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  ∃ kappa : Real, 0 < kappa ∧ SpatiallyKappaNoncollapsedBelowScale S D kappa rho
 
 def StronglyScalarKappaNoncollapsedBelowScale
-    (S : SolutionOn (I := I) (M := M) D) (kappa rho : Real) : Prop :=
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (kappa rho : Real) : Prop :=
   0 < rho ∧ ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
     (B : FlowMetricBall S t), B.radius ≤ rho →
     B.IsStronglyScalarKappaNoncollapsed kappa
 
 def StrongScalarNoLocalCollapsing
-    (S : SolutionOn (I := I) (M := M) D) (rho : Real) : Prop :=
-  ∃ kappa : Real, 0 < kappa ∧ StronglyScalarKappaNoncollapsedBelowScale S kappa rho
+    (S : SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (rho : Real) : Prop :=
+  ∃ kappa : Real, 0 < kappa ∧ StronglyScalarKappaNoncollapsedBelowScale S D kappa rho
 
 theorem kappaNoncollapsedBelowScale_of_spatially
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : Real}
-    (h : SpatiallyKappaNoncollapsedBelowScale S kappa rho) :
-    KappaNoncollapsedBelowScale S kappa rho :=
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : Real}
+    (h : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) :
+    KappaNoncollapsedBelowScale S D kappa rho :=
   ⟨h.1, fun t B hr hB =>
     h.2 t B hr (B.isSpatiallyRmControlled_of_isRmControlled hB)⟩
 
 theorem noLocalCollapsing_of_spatial
-    {S : SolutionOn (I := I) (M := M) D} {rho : Real}
-    (h : SpatialNoLocalCollapsing S rho) : NoLocalCollapsing S rho := by
+    {S : SolutionFamily (I := I) (M := M)} {rho : Real}
+    (h : SpatialNoLocalCollapsing S D rho) : NoLocalCollapsing S D rho := by
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa, hkappa, kappaNoncollapsedBelowScale_of_spatially hbelow⟩
 
@@ -105,21 +105,21 @@ theorem scalarFromRmRadius_pos (n : Nat) : 0 < scalarFromRmRadius n :=
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_spatial_rm
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsSpatiallyRmControlled)
     {x : M} (hx : x ∈ B.set) :
     B.radius ^ 2 * S.scalar (time : Real) x ≤ (Module.finrank Real E : Real) ^ 2 := by
   have hscalar' :
       |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-          (I := I) (M := M) (S.base.metric (time : Real)) x| ≤
+          (I := I) (M := M) (S.metric (time : Real)) x| ≤
         (Module.finrank Real E : Real) ^ 2 *
           Real.sqrt (FlowMetricBall.rmNormSq S (time : Real) x) := by
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04,
       DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
       show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl] using
         DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-          (I := I) (M := M) (S.base.metric (time : Real)) x
+          (I := I) (M := M) (S.metric (time : Real)) x
   have hr4 : Real.sqrt (B.radius ^ 4) = B.radius ^ 2 := by
     rw [show B.radius ^ 4 = (B.radius ^ 2) ^ 2 by ring,
       Real.sqrt_sq (sq_nonneg B.radius)]
@@ -135,7 +135,7 @@ theorem scalar_le_of_spatial_rm
   calc B.radius ^ 2 * S.scalar (time : Real) x
       ≤ B.radius ^ 2 *
           |DifferentialGeometry.Geometry.Curvature.metricScalarAt
-            (I := I) (M := M) (S.base.metric (time : Real)) x| :=
+            (I := I) (M := M) (S.metric (time : Real)) x| :=
         mul_le_mul_of_nonneg_left (le_abs_self _) (sq_nonneg _)
     _ ≤ B.radius ^ 2 * ((Module.finrank Real E : Real) ^ 2 *
           Real.sqrt (FlowMetricBall.rmNormSq S (time : Real) x)) :=
@@ -149,7 +149,7 @@ theorem scalar_le_of_spatial_rm
 
 omit [SigmaCompactSpace M] in
 theorem FlowMetricBall.isScalarControlled_shrink
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : SolutionFamily (I := I) (M := M)}
     {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsSpatiallyRmControlled)
     (hq : 0 < 1 / scalarFromRmRadius (Module.finrank Real E)) :
@@ -180,9 +180,9 @@ theorem FlowMetricBall.isScalarControlled_shrink
   exact (div_le_one (by positivity)).2 hle
 
 theorem spatiallyKappaNoncollapsedBelowScale_of_stronglyScalar
-    {S : SolutionOn (I := I) (M := M) D} {kappa rho : Real}
-    (hS : StronglyScalarKappaNoncollapsedBelowScale S kappa rho) :
-    SpatiallyKappaNoncollapsedBelowScale S
+    {S : SolutionFamily (I := I) (M := M)} {kappa rho : Real}
+    (hS : StronglyScalarKappaNoncollapsedBelowScale S D kappa rho) :
+    SpatiallyKappaNoncollapsedBelowScale S D
       (kappa / scalarFromRmRadius (Module.finrank Real E) ^ Module.finrank Real E)
       (scalarFromRmRadius (Module.finrank Real E) * rho) := by
   refine ⟨mul_pos (scalarFromRmRadius_pos _) hS.1, ?_⟩
@@ -233,18 +233,18 @@ theorem spatiallyKappaNoncollapsedBelowScale_of_stronglyScalar
     _ ≤ B.volume := hvol
 
 theorem spatialNoLocalCollapsing_of_strongScalar
-    {S : SolutionOn (I := I) (M := M) D} {rho : Real}
-    (h : StrongScalarNoLocalCollapsing S rho) :
-    SpatialNoLocalCollapsing S (scalarFromRmRadius (Module.finrank Real E) * rho) := by
+    {S : SolutionFamily (I := I) (M := M)} {rho : Real}
+    (h : StrongScalarNoLocalCollapsing S D rho) :
+    SpatialNoLocalCollapsing S D (scalarFromRmRadius (Module.finrank Real E) * rho) := by
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa / scalarFromRmRadius (Module.finrank Real E) ^ Module.finrank Real E,
     div_pos hkappa (pow_pos (scalarFromRmRadius_pos _) _),
     spatiallyKappaNoncollapsedBelowScale_of_stronglyScalar hbelow⟩
 
 theorem noLocalCollapsing_of_strongScalar
-    {S : SolutionOn (I := I) (M := M) D} {rho : Real}
-    (h : StrongScalarNoLocalCollapsing S rho) :
-    NoLocalCollapsing S (scalarFromRmRadius (Module.finrank Real E) * rho) :=
+    {S : SolutionFamily (I := I) (M := M)} {rho : Real}
+    (h : StrongScalarNoLocalCollapsing S D rho) :
+    NoLocalCollapsing S D (scalarFromRmRadius (Module.finrank Real E) * rho) :=
   noLocalCollapsing_of_spatial (spatialNoLocalCollapsing_of_strongScalar h)
 
 section Scaling
@@ -253,7 +253,7 @@ variable [CompleteSpace E]
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBall_spatial_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -274,24 +274,24 @@ theorem parabolicBall_spatial_rm
       _ = B.radius ^ 4 := by field_simp [ne_of_gt hR]
   calc (Real.sqrt R * B.radius) ^ 4 *
         (R⁻¹ ^ 2 * Tensor0SBundle.normSq0S (I := I)
-          (S.base.metric (parabolicTime tau R (s : Real))) x 4
-          (S.base.rm04 (parabolicTime tau R (s : Real)) x))
+          (S.metric (parabolicTime tau R (s : Real))) x 4
+          (S.rm04 (parabolicTime tau R (s : Real)) x))
       = ((Real.sqrt R * B.radius) ^ 4 * R⁻¹ ^ 2) *
           Tensor0SBundle.normSq0S (I := I)
-            (S.base.metric (parabolicTime tau R (s : Real))) x 4
-            (S.base.rm04 (parabolicTime tau R (s : Real)) x) := by ring
+            (S.metric (parabolicTime tau R (s : Real))) x 4
+            (S.rm04 (parabolicTime tau R (s : Real)) x) := by ring
     _ = B.radius ^ 4 *
           Tensor0SBundle.normSq0S (I := I)
-            (S.base.metric (parabolicTime tau R (s : Real))) x 4
-            (S.base.rm04 (parabolicTime tau R (s : Real)) x) := by rw [hscale]
+            (S.metric (parabolicTime tau R (s : Real))) x 4
+            (S.rm04 (parabolicTime tau R (s : Real)) x) := by rw [hscale]
     _ ≤ 1 := hold
 
 omit [SigmaCompactSpace M] in
 theorem backBall_spatial_rm
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (hB : B.IsSpatiallyRmControlled) :
     (backBall S tau R hR htau s B).IsSpatiallyRmControlled := by
   intro x hx
@@ -304,8 +304,8 @@ theorem backBall_spatial_rm
   rw [parabolicRmNormSq] at hold
   change (B.radius / Real.sqrt R) ^ 4 *
     Tensor0SBundle.normSq0S (I := I)
-      (S.base.metric (parabolicTime tau R (s : Real))) x 4
-      (S.base.rm04 (parabolicTime tau R (s : Real)) x) ≤ 1
+      (S.metric (parabolicTime tau R (s : Real))) x 4
+      (S.rm04 (parabolicTime tau R (s : Real)) x) ≤ 1
   have hscale : (B.radius / Real.sqrt R) ^ 4 = B.radius ^ 4 * R⁻¹ ^ 2 := by
     rw [div_pow]
     have hsqrt : Real.sqrt R ^ 4 = R ^ 2 := by
@@ -316,12 +316,12 @@ theorem backBall_spatial_rm
   simpa only [mul_assoc] using hold
 
 theorem parabolic_spatial_noncollapse
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (kappa rho : Real)
-    (hS : SpatiallyKappaNoncollapsedBelowScale S kappa rho) :
+    (hS : SpatiallyKappaNoncollapsedBelowScale S D kappa rho) :
     SpatiallyKappaNoncollapsedBelowScale
-      (parabolicSolution (I := I) S tau R hR htau) kappa (Real.sqrt R * rho) := by
+      (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau) kappa (Real.sqrt R * rho) := by
   refine ⟨mul_pos (Real.sqrt_pos.2 hR) hS.1, ?_⟩
   intro s B hscale hRm
   have hradius : (backBall S tau R hR htau s B).radius ≤ rho := by
@@ -338,10 +338,10 @@ theorem parabolic_spatial_noncollapse
   exact hk
 
 theorem parabolic_spatial_no_local
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
-    (rho : Real) (hS : SpatialNoLocalCollapsing S rho) :
-    SpatialNoLocalCollapsing (parabolicSolution (I := I) S tau R hR htau)
+    (rho : Real) (hS : SpatialNoLocalCollapsing S D rho) :
+    SpatialNoLocalCollapsing (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau)
       (Real.sqrt R * rho) := by
   obtain ⟨kappa, hkappa, hbelow⟩ := hS
   exact ⟨kappa, hkappa,
@@ -349,7 +349,7 @@ theorem parabolic_spatial_no_local
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem parabolicBall_scalar_controlled
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
     (B : FlowMetricBall S (parabolicFlowTime tau R htau s))
@@ -360,11 +360,11 @@ theorem parabolicBall_scalar_controlled
     rw [← parabolicBall_set (I := I) S tau R hR htau s B]
     exact hx
   have hold := hB x hx_old
-  have hsc : (parabolicSolution (I := I) S tau R hR htau).scalar (s : Real) x =
+  have hsc : (parabolicSolution (I := I) S tau R hR).scalar (s : Real) x =
       R⁻¹ * S.scalar (parabolicTime tau R (s : Real)) x :=
-    congrFun (congrFun (parabolicSolution_scalar (I := I) S tau R hR htau) (s : Real)) x
+    congrFun (congrFun (parabolicSolution_scalar (I := I) S tau R hR) (s : Real)) x
   change (Real.sqrt R * B.radius) ^ 2 *
-    (parabolicSolution (I := I) S tau R hR htau).scalar (s : Real) x ≤ 1
+    (parabolicSolution (I := I) S tau R hR).scalar (s : Real) x ≤ 1
   rw [hsc, mul_pow, Real.sq_sqrt hR.le,
     show R * B.radius ^ 2 * (R⁻¹ * S.scalar (parabolicTime tau R (s : Real)) x) =
       (R * R⁻¹) * (B.radius ^ 2 * S.scalar (parabolicTime tau R (s : Real)) x) by ring,
@@ -373,10 +373,10 @@ theorem parabolicBall_scalar_controlled
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem backBall_scalar_controlled
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (s : (parabolicInterval D tau R htau).FlowTime)
-    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR htau) s)
+    (B : FlowMetricBall (parabolicSolution (I := I) S tau R hR) s)
     (hB : B.IsScalarControlled) :
     (backBall S tau R hR htau s B).IsScalarControlled := by
   intro x hx
@@ -385,9 +385,9 @@ theorem backBall_scalar_controlled
       (parabolicTime tau R (s : Real)) := hx
   rw [hset] at hx0
   have hold := hB x hx0
-  have hsc : (parabolicSolution (I := I) S tau R hR htau).scalar (s : Real) x =
+  have hsc : (parabolicSolution (I := I) S tau R hR).scalar (s : Real) x =
       R⁻¹ * S.scalar (parabolicTime tau R (s : Real)) x :=
-    congrFun (congrFun (parabolicSolution_scalar (I := I) S tau R hR htau) (s : Real)) x
+    congrFun (congrFun (parabolicSolution_scalar (I := I) S tau R hR) (s : Real)) x
   rw [hsc] at hold
   change (B.radius / Real.sqrt R) ^ 2 *
     S.scalar (parabolicTime tau R (s : Real)) x ≤ 1
@@ -399,12 +399,12 @@ theorem backBall_scalar_controlled
   exact hold
 
 theorem parabolic_strong_scalar_noncollapse
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
     (kappa rho : Real)
-    (hS : StronglyScalarKappaNoncollapsedBelowScale S kappa rho) :
+    (hS : StronglyScalarKappaNoncollapsedBelowScale S D kappa rho) :
     StronglyScalarKappaNoncollapsedBelowScale
-      (parabolicSolution (I := I) S tau R hR htau) kappa (Real.sqrt R * rho) := by
+      (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau) kappa (Real.sqrt R * rho) := by
   refine ⟨mul_pos (Real.sqrt_pos.2 hR) hS.1, ?_⟩
   intro s B hscale hsc B' hcenter hradius'
   have hradius : (backBall S tau R hR htau s B).radius ≤ rho := by
@@ -426,10 +426,10 @@ theorem parabolic_strong_scalar_noncollapse
   exact hk
 
 theorem parabolic_strong_scalar_no_local
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (tau R : Real) (hR : 0 < R) (htau : tau ∈ D.carrier)
-    (rho : Real) (hS : StrongScalarNoLocalCollapsing S rho) :
-    StrongScalarNoLocalCollapsing (parabolicSolution (I := I) S tau R hR htau)
+    (rho : Real) (hS : StrongScalarNoLocalCollapsing S D rho) :
+    StrongScalarNoLocalCollapsing (parabolicSolution (I := I) S tau R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D tau R htau)
       (Real.sqrt R * rho) := by
   obtain ⟨kappa, hkappa, hbelow⟩ := hS
   exact ⟨kappa, hkappa,

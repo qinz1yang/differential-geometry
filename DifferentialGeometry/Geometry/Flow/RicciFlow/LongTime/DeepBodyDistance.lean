@@ -84,13 +84,13 @@ theorem hstopE_body_deep_fixT :
             (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
               (H.activeStage_mono hsT)) y +
           ENNReal.ofReal (L / 2 / Real.sqrt R))
-    (_ : ∀ z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p' (ρb / Real.sqrt R),
-        metricScalarAt ((H.event i).incoming.flow.base.metric t) z ≤ Cball * R)
+    (_ : ∀ z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p' (ρb / Real.sqrt R),
+        metricScalarAt ((H.event i).incoming.flow.metric t) z ≤ Cball * R)
     (_ : ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t → tt ≤ σ →
       ∀ (a : Icc (0 : ℝ) H.horizon), aSeed ≤ a → ∀ (hat : a ≤ tt), t - T / R ≤ (a : ℝ) →
       ∀ z' : (H.stageAt tt).Carrier,
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
-          z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p'
+          z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
       ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (j : ℕ), 1 ≤ j → ∀ (w : Icc (0 : ℝ) H.horizon) (haw : a ≤ w) (hwt : w ≤ tt),
@@ -102,7 +102,7 @@ theorem hstopE_body_deep_fixT :
         (a : Icc (0 : ℝ) H.horizon) (haS' : aSeed ≤ a) (hat : a ≤ tt), t - T / R ≤ (a : ℝ) →
       ∀ z' : (H.stageAt tt).Carrier,
         (∀ z : (H.stage i.castSucc).Carrier, HEq z' z →
-          z ∈ riemannianBallOf ((H.event i).incoming.flow.base.metric t) p'
+          z ∈ riemannianBallOf ((H.event i).incoming.flow.metric t) p'
             (ρb / Real.sqrt R)) →
       ∀ (A : BackwardPointTrace H (H.activeStage a) (H.activeStage tt) (H.activeStage_mono hat) z')
         (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ tt),

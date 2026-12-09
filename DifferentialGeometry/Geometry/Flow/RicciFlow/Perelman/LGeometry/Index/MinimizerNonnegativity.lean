@@ -37,10 +37,10 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_nonneg_of_variation_isLocalMin
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (Set.uIcc a b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z)
     (hfixa : ∀ u : Real, f u a = f 0 a)
     (hfixb : ∀ u : Real, f u b = f 0 b)
     (hmin : IsLocalMin (fun u : Real ↦ lRegularizedAction S T (f u) a b) 0) :
@@ -59,10 +59,10 @@ theorem lRegularizedIndex_nonneg_of_variation_isLocalMin
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (gamma : Real → M) (a b : Real) (x : M)
     (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T gamma (Set.uIcc a b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T gamma (Set.uIcc a b) x Z)
     (Y : Real → E)
     (hY : ContMDiff 𝓘(Real, Real) I.tangent (8 : Nat)
       (fun s => (⟨gamma s, Y s⟩ : TangentBundle I M)))
@@ -74,7 +74,7 @@ theorem lRegularizedIndex_nonneg
       IsLocalMin (fun u => lRegularizedAction S T (f u) a b) 0) :
     0 ≤ lRegularizedIndex S T gamma Y Y a b := by
   obtain ⟨f, hf, hfzero, hfield, hfixa, hfixb⟩ :=
-    exists_var_fix_ends (I := I) (S.base.metric T) gamma Y a b hY hYa hYb
+    exists_var_fix_ends (I := I) (S.metric T) gamma Y a b hY hYa hYb
   have hcenter : f 0 = gamma := funext hfzero
   subst gamma
   have hnonneg := lRegularizedIndex_nonneg_of_variation_isLocalMin (I := I) S hS T f hf a b x Z hgeo
@@ -122,21 +122,21 @@ variable {ι : Type uι} [Fintype ι]
   {D : ι → RealTimeInterval}
 
 theorem sum_lRegularizedIndex_nonneg_of_isLocalMin_sum_action
-    (S : (i : ι) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ) (a b : ι → ℝ)
+    (S : (i : ι) → SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ) (a b : ι → ℝ)
     (f : (i : ι) → ℝ → ℝ → M i)
     (hf : ∀ i, IsSmoothVariation (I := I) (f i))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (f i 0) (uIcc (a i) (b i)))
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (f i 0) (uIcc (a i) (b i)))
     (hmin : IsLocalMin
       (fun e => ∑ i, lRegularizedAction (S i) T (f i e) (a i) (b i)) 0)
     (hboundary : (∑ i,
-      (((S i).base.metric (T - (b i) ^ 2)).inner (f i 0 (b i))
-        (covDerivAlong (I := I) ((S i).base.metric (T - (b i) ^ 2))
+      (((S i).metric (T - (b i) ^ 2)).inner (f i 0 (b i))
+        (covDerivAlong (I := I) ((S i).metric (T - (b i) ^ 2))
           (fun e => f i e (b i))
           (fun e => lVelocity (I := I) (fun z => f i z (b i)) e) 0)
         (lVelocity (I := I) (f i 0) (b i)) -
-      ((S i).base.metric (T - (a i) ^ 2)).inner (f i 0 (a i))
-        (covDerivAlong (I := I) ((S i).base.metric (T - (a i) ^ 2))
+      ((S i).metric (T - (a i) ^ 2)).inner (f i 0 (a i))
+        (covDerivAlong (I := I) ((S i).metric (T - (a i) ^ 2))
           (fun e => f i e (a i))
           (fun e => lVelocity (I := I) (fun z => f i z (a i)) e) 0)
         (lVelocity (I := I) (f i 0) (a i)))) = 0) :
@@ -147,8 +147,8 @@ theorem sum_lRegularizedIndex_nonneg_of_isLocalMin_sum_action
   let Q (i : ι) := lRegularizedIndex (S i) T (f i 0)
     (fun r => lVelocity (I := I) (fun e => f i e r) 0)
     (fun r => lVelocity (I := I) (fun e => f i e r) 0) (a i) (b i)
-  let A (i : ι) (r : ℝ) := ((S i).base.metric (T - r ^ 2)).inner (f i 0 r)
-    (covDerivAlong (I := I) ((S i).base.metric (T - r ^ 2))
+  let A (i : ι) (r : ℝ) := ((S i).metric (T - r ^ 2)).inner (f i 0 r)
+    (covDerivAlong (I := I) ((S i).metric (T - r ^ 2))
       (fun e => f i e r) (fun e => lVelocity (I := I) (fun z => f i z r) e) 0)
     (lVelocity (I := I) (f i 0) r)
   let F (e : ℝ) := ∑ i, L i e

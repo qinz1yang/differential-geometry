@@ -36,14 +36,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 noncomputable def lKTail
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b : Real) : Real :=
   2 * ∫ s in a..b, ((s - a) / s) ^ 2 * lHamSq S T alpha s
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
     [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lKTail_sq
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : SolutionFamily (I := I) (M := M)) (T : Real)
     (gamma : Real → M) (a b : Real) (ha : 0 ≤ a) (hab : a ≤ b) :
     lKTail S T (squareReparametrization gamma) a b =
       ∫ rho in a ^ 2..b ^ 2,
@@ -94,63 +94,63 @@ theorem lKTail_sq
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lKTail_tendsto
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
     Tendsto
-      (fun a ↦ lKTail S T (lRegularizedCurve S T x Z) a b)
+      (fun a ↦ lKTail S T (lRegularizedCurve S D T x Z) a b)
       (𝓝[>] 0)
-      (𝓝 (lK S T (lRegularizedCurve S T x Z) b)) := by
-  have hHam : IntervalIntegrable (lHamSq S T (lRegularizedCurve S T x Z))
+      (𝓝 (lK S T (lRegularizedCurve S D T x Z) b)) := by
+  have hHam : IntervalIntegrable (lHamSq S T (lRegularizedCurve S D T x Z))
       volume 0 b := lRayHam_int S hS T x Z hb hbdom
   have h := DifferentialGeometry.Analysis.Integration.tendsto_intervalIntegral_weighted_truncation
-    (H := lHamSq S T (lRegularizedCurve S T x Z)) hb hHam
+    (H := lHamSq S T (lRegularizedCurve S D T x Z)) hb hHam
   have h2 : Tendsto
       (fun a => 2 * ∫ s in a..b,
-        ((s - a) / s) ^ 2 * lHamSq S T (lRegularizedCurve S T x Z) s)
+        ((s - a) / s) ^ 2 * lHamSq S T (lRegularizedCurve S D T x Z) s)
       (𝓝[>] 0)
-      (𝓝 (2 * ∫ s in 0..b, lHamSq S T (lRegularizedCurve S T x Z) s)) :=
+      (𝓝 (2 * ∫ s in 0..b, lHamSq S T (lRegularizedCurve S D T x Z) s)) :=
     tendsto_const_nhds.mul h
   simpa only [lKTail, lK] using h2
 
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 private theorem lTraceInt_data
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (hP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / b) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 b) :
     IntervalIntegrable
-        (fun s ↦ lHamSq S T (lRegularizedCurve S T x Z) s)
+        (fun s ↦ lHamSq S T (lRegularizedCurve S D T x Z) s)
         MeasureTheory.volume 0 b ∧
       ∫ s in (0 : Real)..b,
           ((s / b) ^ 2 * ∑ i : Fin (Module.finrank Real E),
-              lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s) -
+              lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s) -
             (2 * s ^ 2 / b ^ 2) *
-              S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s) =
-        -b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-          lK S T (lRegularizedCurve S T x Z) b / (2 * b ^ 2) := by
+              S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s) =
+        -b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+          lK S T (lRegularizedCurve S D T x Z) b / (2 * b ^ 2) := by
   classical
-  let U : Set Real := lRegularizedDomain S T x Z
-  let alpha : Real → M := lRegularizedCurve S T x Z
+  let U : Set Real := lRegularizedDomain S D T x Z
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   let R : Real → Real := fun s ↦ S.scalar (T - s ^ 2) (alpha s)
   let F : Real → Real := fun s ↦ s ^ 3 * R s
   let Q : Real → Real := fun s ↦
@@ -168,7 +168,7 @@ private theorem lTraceInt_data
       simpa only [Set.uIcc_of_le hb.le] using hs)).2.1
   have hONs (s : Real) (hs : s ∈ Set.Icc (0 : Real) b)
       (i j : Fin (Module.finrank Real E)) :
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0 := by
     rw [metric_inner_eq_of_isLAdapted (I := I) S hS T alpha (P i) (P j) hs.2
       (fun r hr ↦ ht r ⟨le_trans hs.1 hr.1, hr.2⟩)
@@ -188,12 +188,12 @@ private theorem lTraceInt_data
     contMDiff_const.prodMk contMDiff_id
   have halphaInf : ContMDiffOn (modelWithCornersSelf Real Real) I ∞ alpha U := by
     change ContMDiffOn (modelWithCornersSelf Real Real) I ∞
-      ((fun q : E × Real ↦ lRegularizedCurve S T x q.1 q.2) ∘
+      ((fun q : E × Real ↦ lRegularizedCurve S D T x q.1 q.2) ∘
         fun s : Real ↦ (z, s)) U
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s (hs : s ∈ U) ↦ by
-        change s ∈ lRegularizedDomain S T x z
-        change s ∈ lRegularizedDomain S T x Z at hs
+        change s ∈ lRegularizedDomain S D T x z
+        change s ∈ lRegularizedDomain S D T x Z at hs
         exact hs)
   have htime : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞
@@ -331,43 +331,43 @@ private theorem lTraceInt_data
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 private theorem lTracePos_data
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {a b : Real}
-    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (hP : ∀ i s, s ∈ Set.Icc a b →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc a b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ ((s - a) / (b - a)) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume a b) :
     IntervalIntegrable
         (fun s ↦ ((s - a) / s) ^ 2 *
-          lHamSq S T (lRegularizedCurve S T x Z) s)
+          lHamSq S T (lRegularizedCurve S D T x Z) s)
         MeasureTheory.volume a b ∧
       ∫ s in a..b,
           (((s - a) / (b - a)) ^ 2 *
               ∑ i : Fin (Module.finrank Real E),
-                lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s -
+                lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s -
             (2 * s * (s - a) / (b - a) ^ 2) *
-              S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s)) =
-        -b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-          lKTail S T (lRegularizedCurve S T x Z) a b /
+              S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s)) =
+        -b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+          lKTail S T (lRegularizedCurve S D T x Z) a b /
             (2 * (b - a) ^ 2) := by
   classical
-  let U : Set Real := lRegularizedDomain S T x Z
-  let alpha : Real → M := lRegularizedCurve S T x Z
+  let U : Set Real := lRegularizedDomain S D T x Z
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   let R : Real → Real := fun s ↦ S.scalar (T - s ^ 2) (alpha s)
   let F : Real → Real := fun s ↦ s ^ 3 * R s
   let c : Real → Real := fun s ↦ ((s - a) / s) ^ 2
@@ -397,7 +397,7 @@ private theorem lTracePos_data
       exact ⟨ha.le.trans hs.1, hs.2⟩)).2.1
   have hONs (s : Real) (hs : s ∈ Set.Icc a b)
       (i j : Fin (Module.finrank Real E)) :
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0 := by
     rw [metric_inner_eq_of_isLAdapted (I := I) S hS T alpha (P i) (P j) hs.2
       (fun r hr ↦ ht r ⟨le_trans hs.1 hr.1, hr.2⟩)
@@ -417,12 +417,12 @@ private theorem lTracePos_data
     contMDiff_const.prodMk contMDiff_id
   have halphaInf : ContMDiffOn (modelWithCornersSelf Real Real) I ∞ alpha U := by
     change ContMDiffOn (modelWithCornersSelf Real Real) I ∞
-      ((fun q : E × Real ↦ lRegularizedCurve S T x q.1 q.2) ∘
+      ((fun q : E × Real ↦ lRegularizedCurve S D T x q.1 q.2) ∘
         fun s : Real ↦ (z, s)) U
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s (hs : s ∈ U) ↦ by
-        change s ∈ lRegularizedDomain S T x z
-        change s ∈ lRegularizedDomain S T x Z at hs
+        change s ∈ lRegularizedDomain S D T x z
+        change s ∈ lRegularizedDomain S D T x Z at hs
         exact hs)
   have htime : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞
@@ -554,97 +554,97 @@ private theorem lTracePos_data
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lHamSq_int
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (hP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / b) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 b) :
     IntervalIntegrable
-      (fun s ↦ lHamSq S T (lRegularizedCurve S T x Z) s)
+      (fun s ↦ lHamSq S T (lRegularizedCurve S D T x Z) s)
       MeasureTheory.volume 0 b :=
   (lTraceInt_data S hS T x Z hb hbdom P hP hDP hON hIint).1
 
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lTraceInt_eq
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (hP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc (0 : Real) b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / b) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume 0 b) :
     ∫ s in (0 : Real)..b,
         ((s / b) ^ 2 * ∑ i : Fin (Module.finrank Real E),
-            lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s) -
+            lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s) -
           (2 * s ^ 2 / b ^ 2) *
-            S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s) =
-      -b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-        lK S T (lRegularizedCurve S T x Z) b / (2 * b ^ 2) :=
+            S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s) =
+      -b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+        lK S T (lRegularizedCurve S D T x Z) b / (2 * b ^ 2) :=
   (lTraceInt_data S hS T x Z hb hbdom P hP hDP hON hIint).2
 
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lTraceInt_pos
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {a b : Real}
-    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     (hP : ∀ i s, s ∈ Set.Icc a b →
       DifferentiableAt Real
-        (chartRepAt (I := I) (lRegularizedCurve S T x Z) (P i) s) s)
+        (chartRepAt (I := I) (lRegularizedCurve S D T x Z) (P i) s) s)
     (hDP : ∀ i s, s ∈ Set.Icc a b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z) (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
-          (lRegularizedCurve S T x Z s) (P i s))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z) (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
+          (lRegularizedCurve S D T x Z s) (P i s))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
           (P i b) (P j b) = if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ ((s - a) / (b - a)) ^ 2 *
-        lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s)
+        lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s)
       MeasureTheory.volume a b) :
     ∫ s in a..b,
         (((s - a) / (b - a)) ^ 2 *
             ∑ i : Fin (Module.finrank Real E),
-              lRegularizedIndexIntegrand S T (lRegularizedCurve S T x Z) (P i) (P i) s -
+              lRegularizedIndexIntegrand S T (lRegularizedCurve S D T x Z) (P i) (P i) s -
           (2 * s * (s - a) / (b - a) ^ 2) *
-            S.scalar (T - s ^ 2) (lRegularizedCurve S T x Z s)) =
-      -b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-        lKTail S T (lRegularizedCurve S T x Z) a b /
+            S.scalar (T - s ^ 2) (lRegularizedCurve S D T x Z s)) =
+      -b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+        lKTail S T (lRegularizedCurve S D T x Z) a b /
           (2 * (b - a) ^ 2) :=
   (lTracePos_data S hS T x Z ha hab hbdom P hP hDP hON hIint).2
 

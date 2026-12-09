@@ -78,7 +78,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
       H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
       (∀ i b, ((records i).static b).witness.HasRadialCoordinates) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
     ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s →
     ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
@@ -160,7 +160,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   have hΞ' := H.isLocalDiffeomorph_incoming_val d.hl hΞ
   have hP' := H.toHistory.nonempty_survivorNeckPackage Gk d.j.succ d.hl hGk
   obtain ⟨P'⟩ := hP'
-  have hSw : ∀ τ ∈ Icc 0 T, S.base.metric τ = localPullMetric (scaleMetric q hq
+  have hSw : ∀ τ ∈ Icc 0 T, S.metric τ = localPullMetric (scaleMetric q hq
       (P'.gflow (H.time d.j.succ + τ / q))) (fun w => (Ξ w).val) hΞ' := fun τ hτ => by
     rw [hS5 τ]
     exact H.window_model_metric_eq Gk d.hl P' hts hG hL' hΞ hS1 hS2 hq hτ.1 hτ.2
@@ -168,13 +168,13 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
     have hcoreT := hcore Q T ⟨hT0, hTΘ⟩ d.x.val hxD₁ (Dw + L + 3) hfit
     obtain ⟨f, hf, -, hcl⟩ := hcoreT
     have hxw : d.x.val ∈ standardCapWindow (Dw + L + 3) := hxD'
-    have h2 := (hcl (S.base.metric T) fun i hi v => (hclose T hTmem).1 i hi v).2 hxw
+    have h2 := (hcl (S.metric T) fun i hi v => (hclose T hTmem).1 i hi v).2 hxw
     have hz : (⟨d.x.val, hxw⟩ : standardCapWindow (Dw + L + 3)) = z := Subtype.ext hzx.symm
     have hST := H.capWindow_flow_metric_eq Gk d.hl hΞ hq hG hL' hS2 hS5 T hTmem
       (by rw [htT]; linarith only [hkt])
     rw [htT] at hST
     have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
-    have hRS : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
+    have hRS : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
       rw [hST, metricScalarAt_localPullMetric_scaleMetric, hyz]
       rfl
     rw [hz, hRS] at h2
@@ -194,7 +194,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   have hτ1 : τ < 1 := hτΘ.2.trans_lt hΘ1
   have hcoretau := hcore Q τ hτΘ d.x.val hxD₁ (Dw + L + 3) hfit
   obtain ⟨f, hf, hform, hcl⟩ := hcoretau
-  have hcl1 := (hcl (S.base.metric τ) fun i hi v => (hclose τ hτ).1 i hi v).1
+  have hcl1 := (hcl (S.metric τ) fun i hi v => (hclose τ hτ).1 i hi v).1
   rw [hSw τ hτ] at hcl1
   have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s :=
     splicePost_rescaled_interval hq hτ hts

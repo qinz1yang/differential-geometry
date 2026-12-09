@@ -35,17 +35,17 @@ theorem exists_spherical_cover_of_compact_ancientKappa
       ∀ x : F.M, Finite (FundamentalGroup F.M x) := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hpos := ancientKappa_curvatureOperatorPositive_of_compact F hF hdim
-  have hric : positiveRicciMetric (F.S.base.metric 0) := by
+  have hric : positiveRicciMetric (F.S.metric 0) := by
     intro x v hv
     rw [metricRicciAt_apply_eq_ricciTensor]
     apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_pos_of_sec
-      (F.S.base.metric 0) x (by rw [hdim]; norm_num) ?_ hv
+      (F.S.metric 0) x (by rw [hdim]; norm_num) ?_ hv
     intro a b ha hb hab
-    apply (curvatureOperatorPositiveAt_iff_sectional (F.S.base.metric 0) x hdim).mp (hpos 0 le_rfl x)
+    apply (curvatureOperatorPositiveAt_iff_sectional (F.S.metric 0) x hdim).mp (hpos 0 le_rfl x)
     rw [hab, zero_pow (by norm_num), sub_zero]
-    exact mul_pos ((F.S.base.metric 0).pos x a ha) ((F.S.base.metric 0).pos x b hb)
+    exact mul_pos ((F.S.metric 0).pos x a ha) ((F.S.metric 0).pos x b hb)
   exact DifferentialGeometry.Geometry.exists_spherical_cover_of_admits_positive_ricci
-    ⟨inferInstance, hF.connected, inferInstance, hdim⟩ ⟨F.S.base.metric 0, hric⟩
+    ⟨inferInstance, hF.connected, inferInstance, hdim⟩ ⟨F.S.metric 0, hric⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

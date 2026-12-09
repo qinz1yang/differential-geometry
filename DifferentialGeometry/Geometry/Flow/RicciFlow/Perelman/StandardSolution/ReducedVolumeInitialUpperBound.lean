@@ -37,13 +37,13 @@ omit [I.Boundaryless] [T2Space M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lCost_competitors_nonempty
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 < tau) :
     Set.Nonempty {r : ℝ | ∃ alpha : ℝ → M,
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 alpha ∧
         alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
         lLength S T (squareRootReparametrization alpha) 0 tau = r} := by
-  let g := S.base.metric T
+  let g := S.metric T
   let : RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
@@ -69,11 +69,11 @@ theorem lCost_competitors_nonempty
 
 omit [I.Boundaryless] in
 theorem lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (x y : M) (tau : ℝ) (htau : 0 < tau)
     (hcarrier : Icc (T - tau) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B) :
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B) :
     UpperSemicontinuousWithinAt
       (fun r : ℝ ↦ lCost S T x y r) (Ioc 0 tau) tau := by
   let Φ : ℝ → (ℝ → M) → M → ℝ :=
@@ -155,11 +155,11 @@ theorem lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
 
 omit [I.Boundaryless] in
 theorem redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (x y : M) (tau : ℝ) (htau : 0 < tau)
     (hcarrier : Icc (T - tau) T ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B) :
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B) :
     LowerSemicontinuousWithinAt
       (fun r : ℝ ↦ ENNReal.ofReal (redDensity S T x y r)) (Ioc 0 tau) tau := by
   have hcost := lCost_upperSemicontinuousWithinAt_of_rm_on_carrier
@@ -218,12 +218,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [ConnectedSpace M] in
 private theorem original_redDensity_measurable_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (B T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (B T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M) (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B) :
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B) :
     Measurable (fun y : M ↦ ENNReal.ofReal (redDensity S T x y tau)) := by
   have hlocal (p : M) : ContinuousOn (fun y : M ↦ lCost S T x y tau)
       (extChartAt I p).source := by
@@ -246,37 +246,37 @@ private theorem original_redDensity_measurable_of_rm
 
 omit [ConnectedSpace M] [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] in
 private theorem original_initial_measure_le_evolved
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hreg : Ioc (0 : ℝ) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
-    riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) ≤
+    riemannianVolumeMeasure (I := I) (M := M) (S.metric 0) ≤
       ENNReal.ofReal (Real.exp ((Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B * t)) •
-        riemannianVolumeMeasure (I := I) (M := M) (S.base.metric t) := by
+        riemannianVolumeMeasure (I := I) (M := M) (S.metric t) := by
   let k : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B
   have hric : ∀ s ∈ Icc (0 : ℝ) T, ∀ z : M, ∀ v : TangentSpace I z,
-      |ricciTensor (I := I) (S.base.metric s) z v v| ≤
-        k * (S.base.metric s).inner z v v := by
+      |ricciTensor (I := I) (S.metric s) z v v| ≤
+        k * (S.metric s).inner z v v := by
     intro s hs z v
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S z v (hRm s hs z)
-  have hequiv := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
+  have hequiv := metric_equiv_Icc_of_abs_ricciTensor_le S.metric
     (metricPDE_Icc S hS hcarrier (fun _ ht ↦ hreg ⟨ht.1, ht.2.le⟩)) hric
   have hcomp : ∀ z : M, ∀ v : TangentSpace I z,
-      (S.base.metric 0).inner z v v ≤
-        Real.exp (2 * k * t) * (S.base.metric t).inner z v v := by
+      (S.metric 0).inner z v v ≤
+        Real.exp (2 * k * t) * (S.metric t).inner z v v := by
     intro z v
     have hlow := (hequiv t ht z v).1
     simp only [sub_zero] at hlow
     calc
-      (S.base.metric 0).inner z v v =
+      (S.metric 0).inner z v v =
           Real.exp (2 * k * t) *
-            (Real.exp (-(2 * k * t)) * (S.base.metric 0).inner z v v) := by
+            (Real.exp (-(2 * k * t)) * (S.metric 0).inner z v v) := by
         rw [Real.exp_neg, ← mul_assoc, mul_inv_cancel₀ (Real.exp_ne_zero _), one_mul]
-      _ ≤ Real.exp (2 * k * t) * (S.base.metric t).inner z v v :=
+      _ ≤ Real.exp (2 * k * t) * (S.metric t).inner z v v :=
         mul_le_mul_of_nonneg_left hlow (Real.exp_pos _).le
-  have hmeasure := volumeMeasure_le (I := I) (S.base.metric t) (S.base.metric 0)
+  have hmeasure := volumeMeasure_le (I := I) (S.metric t) (S.metric 0)
     (Real.exp_pos (2 * k * t)) hcomp
   have hpow : (Real.exp (2 * k * t)) ^ Module.finrank ℝ E =
       (Real.exp ((Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B * t)) ^ 2 := by
@@ -289,18 +289,18 @@ private theorem original_initial_measure_le_evolved
   exact hmeasure
 
 theorem redVolume_initial_le_liminf_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hT : 0 < T)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T)) (x : M)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hreg : Ioc (0 : ℝ) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (tau : ℕ → ℝ) (htau : ∀ j, 0 < tau j ∧ tau j < T)
     (hlim : Tendsto tau atTop (𝓝 T)) :
     DifferentialGeometry.RicciFlow.redVolume S T x T ≤
       liminf (fun j ↦ DifferentialGeometry.RicciFlow.redVolume S T x (tau j)) atTop := by
-  let mu0 := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0)
+  let mu0 := riemannianVolumeMeasure (I := I) (M := M) (S.metric 0)
   let F : ℝ → M → ℝ≥0∞ := fun r y ↦ ENNReal.ofReal (redDensity S T x y r)
   let c : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B
   let q : ℕ → ℝ≥0∞ := fun j ↦ ENNReal.ofReal (Real.exp (c * (T - tau j)))
@@ -318,7 +318,7 @@ theorem redVolume_initial_le_liminf_of_rm
     exact hlsc.le_liminf.trans hclock.liminf_le_liminf_comp
   have hcomparison (j : ℕ) : (∫⁻ y : M, F (tau j) y ∂mu0) ≤
       q j * ∫⁻ y : M, F (tau j) y ∂
-        riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau j)) := by
+        riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau j)) := by
     have hmeasure := original_initial_measure_le_evolved S hS B T hcarrier hreg hRm
       (T - tau j) ⟨(sub_pos.mpr (htau j).2).le, sub_le_self T (htau j).1.le⟩
     have hlin := lintegral_mono' hmeasure (le_refl (F (tau j)))
@@ -331,22 +331,22 @@ theorem redVolume_initial_le_liminf_of_rm
     simpa only [q, Function.comp_def, sub_self, mul_zero, Real.exp_zero, ENNReal.ofReal_one] using
       hc.continuousAt.tendsto.comp hlim
   have hmain := lintegral_le_liminf_of_le_measure
-    (fun j ↦ riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau j))) mu0 q
+    (fun j ↦ riemannianVolumeMeasure (I := I) (M := M) (S.metric (T - tau j))) mu0 q
     (fun j ↦ F (tau j)) (fun y ↦ ENNReal.ofReal (redDensity S T x y T))
     (fun j ↦ (hmeas j).aemeasurable) hq (Eventually.of_forall hpoint) hcomparison
   simpa only [redVolume, F, mu0, sub_self] using hmain
 
 theorem redVolume_initial_le_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (B T : ℝ) (hT : 0 < T)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T)) (x : M)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hreg : Ioc (0 : ℝ) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hRmQual : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
     DifferentialGeometry.RicciFlow.redVolume S T x T ≤
       DifferentialGeometry.RicciFlow.redVolume S T x tau := by
@@ -375,13 +375,13 @@ theorem redVolume_initial_le_of_rm
       (liminf_le_of_frequently_le (Eventually.of_forall hanti).frequently)
 
 theorem redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.base.metric T)) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (T : ℝ) (hg : RiemannianMetricComplete (I := I) (S.metric T)) (x : M)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) T ⊆ D.carrier)
     (hreg : Ioc (0 : ℝ) T ⊆ D.regular)
     (hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (tau : ℝ) (htau : 0 < tau) (htauT : tau < T) :
     DifferentialGeometry.RicciFlow.redVolume S T x T ≤
       DifferentialGeometry.RicciFlow.redVolume S T x tau := by

@@ -42,9 +42,8 @@ def PinchEstimateOn
     tracefreeRicciNormSq t x / scalar t x ^ 2 ≤ C * weight t x
 
 def pinchQuotient
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (epsilon : Real) :
+    (S : SolutionFamily (I := I) (M := M)) (epsilon : Real) :
     Real -> M -> Real :=
   DifferentialGeometry.Analysis.Parabolic.quotField (M := M)
     (traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S))
@@ -172,9 +171,8 @@ theorem pinchReactTerm_nonpos
 omit [Module.Finite ℝ E] in
 theorem cubic_reaction_sub_pinching_term_nonneg
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {T delta epsilon t : Real} {x : M}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hdelta0 : 0 < delta)
@@ -186,7 +184,7 @@ theorem cubic_reaction_sub_pinching_term_nonneg
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
+        (fun t : Real => S.metric t)
         (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     0 <=
@@ -200,27 +198,25 @@ theorem cubic_reaction_sub_pinching_term_nonneg
 omit [Module.Finite ℝ E] in
 theorem scalar_gradient_norm_sq_nonneg
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     0 <= scalarGradientNormSq (I := I) S t x := by
   let v :=
     DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) (flowG (I := I) S) t (S.scalar t) x
-  change 0 <= (S.family.metric t).inner x v v
+  change 0 <= (S.metric t).inner x v v
   by_cases hv : v = 0
   · simp [hv]
-  · exact le_of_lt ((S.family.metric t).pos x v hv)
+  · exact le_of_lt ((S.metric t).pos x v hv)
 
 omit [Module.Finite ℝ E] in
 theorem ricci_gradient_coupling_norm_sq_nonneg
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     0 <= ricciGradientCouplingNormSq (I := I) S t x := by
   simpa [ricciGradientCouplingNormSq, ricciGradCoupleSq, normSq0S, inner0S] using
-    (tensor0SMetricData (I := I) (S.family.metric t) x 3).inner_nonneg
+    (tensor0SMetricData (I := I) (S.metric t) x 3).inner_nonneg
       (ricciGradCoupleAt (I := I)
         (S.scalar t x) (S.ricci t x)
         (ricciCovariantDerivativeSection (I := I) S t x)
@@ -255,9 +251,8 @@ theorem pinch_evolution_rhs_le_drift
 omit [Module.Finite ℝ E] in
 theorem pinch_evolution_rhs_le_drift_of_solution
     [Module.Finite ℝ E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     {T delta epsilon t : Real} {x : M}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hR : 0 < S.scalar t x)
@@ -271,7 +266,7 @@ theorem pinch_evolution_rhs_le_drift_of_solution
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
+        (fun t : Real => S.metric t)
         (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     pinchEvolutionRHS (I := I) (flowG (I := I) S)
@@ -299,8 +294,8 @@ theorem pinchQuotient_parabolic_nonpos
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega T delta epsilon : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hTω : T < omega)
@@ -315,7 +310,7 @@ theorem pinchQuotient_parabolic_nonpos
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
+        (fun t : Real => S.metric t)
         (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
@@ -379,8 +374,8 @@ theorem pinchQuotient_initial_continuous
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (epsilon : Real)
     (h0D : (0 : Real) ∈ D.carrier)
     (hscalar0 : ∀ x : M, 0 < S.scalar 0 x) :
@@ -409,8 +404,8 @@ theorem pinchQuotient_initial_bound
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (epsilon : Real)
     (h0D : (0 : Real) ∈ D.carrier)
     (hscalar0 : ∀ x : M, 0 < S.scalar 0 x) :
@@ -426,8 +421,8 @@ private theorem ricciComp_coordCont
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (x0 : M) (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
     ContinuousOn
       (fun p : Real × M =>
@@ -478,7 +473,7 @@ private theorem ricciComp_coordCont
         · simpa using hframe_i
         · simpa using hframe_j)
     change Continuous (fun q : P =>
-      S.base.ricciAt q.1.1 q.1.2 (fun a : Fin 2 =>
+      S.ricciAt q.1.1 q.1.2 (fun a : Fin 2 =>
         if a = 0 then frame i q.1.2 else frame j q.1.2))
     exact heval
   simpa [K, u, P, frame] using
@@ -502,8 +497,8 @@ private theorem ricciNorm_coordCont
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (x0 : M) :
     ContinuousOn (fun p : Real × M => ricciNorm (I := I) S p.1 p.2)
       (D.carrier ×ˢ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
@@ -551,7 +546,7 @@ private theorem ricciNorm_coordCont
       (basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x0 hp.2)
       (hinv := by
         simpa [gInv, coordInv] using
-          DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) (S.family.metric p.1) x0
+          DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) (S.metric p.1) x0
             hp.2)
       hbasis
   simpa [ricciNorm, U] using hnorm.symm
@@ -561,8 +556,8 @@ private theorem ricciNorm_slabCont
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega T : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hTω : T < omega) :
@@ -593,8 +588,8 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
     [Module.Finite ℝ E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega T epsilon C : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hTω : T < omega)
@@ -608,7 +603,7 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
   have hscalar_cont : ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
     unfold DifferentialGeometry.Analysis.Parabolic.spacetimeSlab
-    exact SolutionOn.scalar_continuousOn (I := I) (M := M) S
+    exact SolutionFamily.scalar_continuousOn (I := I) (M := M) S
       hS.scalarContinuousOn T
       (by
         intro t ht
@@ -653,8 +648,8 @@ theorem pinchQuotient_space_pos
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (epsilon : Real)
     (hscalar : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
       0 < S.scalar (t : Real) x) :
@@ -689,8 +684,8 @@ theorem pinchQuotient_grad_pos
     [CompleteSpace E] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     (epsilon : Real)
     (hscalar : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x,
       0 < S.scalar (t : Real) x) :
@@ -763,8 +758,8 @@ theorem pinchQuot_slab_bound
     [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega T delta epsilon C : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hTω : T < omega)
@@ -779,7 +774,7 @@ theorem pinchQuot_slab_bound
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
+        (fun t : Real => S.metric t)
         (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta)
     (hinit : ∀ x : M, pinchQuotient (I := I) S epsilon 0 x <= C)
@@ -990,8 +985,8 @@ theorem exists_pinching_estimate_of_smooth_solution
     [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -1001,7 +996,7 @@ theorem exists_pinching_estimate_of_smooth_solution
         0 < delta ∧ delta < (1 : Real) / 3 ∧
           ∀ T : Real, 0 ≤ T -> T < omega ->
             PinchPres (I := I) (M := M)
-              (fun t : Real => S.base.metric t)
+              (fun t : Real => S.metric t)
               (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
                 S.ricci)
               S.scalar T delta)
@@ -1076,8 +1071,8 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
     [CompleteSpace E] [CompactSpace M] [T2Space M]
     [I.Boundaryless]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {omega : Real} (h0ω : 0 < omega)
     (hD : D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
@@ -1087,7 +1082,7 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
         0 < delta ∧ delta < (1 : Real) / 3 ∧
           ∀ T : Real, 0 ≤ T -> T < omega ->
             PinchPres (I := I) (M := M)
-              (fun t : Real => S.base.metric t)
+              (fun t : Real => S.metric t)
               (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
                 S.ricci)
               S.scalar T delta)

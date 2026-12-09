@@ -45,11 +45,11 @@ def completeBoundedCurvatureSolutionOfJointRicciFlow
     CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
       (D := RealTimeInterval.closedOpen a b hab) := by
   have hsol : IsSolutionOn (I := I)
-      ({ base := { metric := g } } :
-        SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a b hab)) :=
+      ({ metric := g } :
+        SolutionFamily (I := I) (M := M)) (RealTimeInterval.closedOpen a b hab) :=
     solutionOn_of_joint (I := I) (M := M) hab g hjoint hpde
   refine
-    { solution := { base := { metric := g } }
+    { solution := { metric := g }
       isSolution := hsol
       complete := ?_
       curvatureBound := ?_ }
@@ -67,7 +67,7 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_forward_restart
     (hregular : ∀ s ∈ Set.Ioo (0 : Real) T, s + t₀ ∈ D.regular) :
     ∃ S' : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen 0 T hT),
-      S'.solution.base.metric 0 = S.solution.base.metric t₀ := by
+      S'.solution.metric 0 = S.solution.metric t₀ := by
   let D' := RealTimeInterval.closedOpen 0 T hT
   let Dshift := D.timeShift t₀
   have hcarrier' : D'.carrier ⊆ Dshift.carrier := by
@@ -80,28 +80,27 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_forward_restart
     change s + t₀ ∈ D.regular
     change 0 < s ∧ s < T at hs
     exact hregular s hs
-  let Sshift : SolutionOn (I := I) (M := M) Dshift := S.solution.timeShift t₀
-  have hSshift : IsSolutionOn (I := I) Sshift :=
+  let Sshift : SolutionFamily (I := I) (M := M) := S.solution.timeShift t₀
+  have hSshift : IsSolutionOn (I := I) Sshift Dshift :=
     isSolutionOn_timeShift S.isSolution t₀
   let S' : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D') :=
-    { solution := Sshift.timeRestrict D'
+    { solution := Sshift
       isSolution := isSolutionOn_timeRestrict hSshift hcarrier' hregular'
       complete := by
         intro s hs
         change DifferentialGeometry.RiemannianMetricComplete (I := I)
-          (S.solution.base.metric (s + t₀))
+          (S.solution.metric (s + t₀))
         change 0 ≤ s ∧ s < T at hs
         exact S.complete (s + t₀) (hcarrier s hs)
       curvatureBound := by
         intro s hs
         change ∃ C : Real, 0 ≤ C ∧ ∀ x : M,
-          normSq0S (I := I) (S.solution.base.metric (s + t₀)) x 4
-            (metricRm04At (I := I) (S.solution.base.metric (s + t₀)) x) ≤ C
+          normSq0S (I := I) (S.solution.metric (s + t₀)) x 4
+            (metricRm04At (I := I) (S.solution.metric (s + t₀)) x) ≤ C
         change 0 ≤ s ∧ s < T at hs
         exact S.curvatureBound (s + t₀) (hcarrier s hs) }
   refine ⟨S', ?_⟩
-  dsimp [S', Sshift, SolutionOn.timeRestrict, SolutionOn.timeShift,
-    SolutionFamily.timeShift]
+  dsimp [S', Sshift, SolutionFamily.timeShift]
   simp only [zero_add]
 
 theorem ricci_flow_short_time_existence_of_ricci_flat
@@ -114,7 +113,7 @@ theorem ricci_flow_short_time_existence_of_ricci_flat
     ∃ (T : Real) (hT : 0 < T),
       ∃ S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M)
         (D := RealTimeInterval.closedOpen 0 T hT),
-        S.solution.base.metric 0 = g₀ := by
+        S.solution.metric 0 = g₀ := by
   let g : Real → SmoothRiemannianMetric I M := fun _ => g₀
   have hjoint : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞

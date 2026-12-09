@@ -106,21 +106,21 @@ open DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+  {D : RealTimeInterval} {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M}
 
-private def StrongNeck.domainMap (nk : StrongNeck S eps x t) : cylinderDomain eps → M :=
+private def StrongNeck.domainMap (nk : StrongNeck S D eps x t) : cylinderDomain eps → M :=
   fun z => nk.map z.val
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem StrongNeck.domainMap_isLocalDiffeomorph (nk : StrongNeck S eps x t) :
+private theorem StrongNeck.domainMap_isLocalDiffeomorph (nk : StrongNeck S D eps x t) :
     IsLocalDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel ∞ nk.domainMap := by
   intro z
   exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (cylinderDomain eps) z).comp
     Topology.Manifold.ThreeSpaceModel M (nk.map.isLocalDiffeomorphAt CylinderModel Topology.Manifold.ThreeSpaceModel ∞ (nk.domain z.property))
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S eps x t)
+private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S D eps x t)
     (z : cylinderDomain eps) (v : TangentSpace CylinderModel z) :
     mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.domainMap z v = mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel nk.map z.val v := by
   change mfderiv CylinderModel Topology.Manifold.ThreeSpaceModel (nk.map ∘ (Subtype.val : cylinderDomain eps → Cylinder)) z v = _
@@ -132,10 +132,9 @@ private theorem StrongNeck.domainMap_mfderiv (nk : StrongNeck S eps x t)
   simp only [ContinuousLinearMap.comp_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
 
 private theorem StrongNeck.scalar_derivWithin_normalized_ge
-    (hS : IsSolutionOn S) (nk : StrongNeck S eps x t)
+    (hS : IsSolutionOn S D) (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular) :
-    ∃ P : SolutionOn (I := CylinderModel) (M := cylinderDomain eps)
-        (RealTimeInterval.closed (-1) 0 (by norm_num)),
+    ∃ P : SolutionFamily (I := CylinderModel) (M := cylinderDomain eps),
       (∀ r (z : cylinderDomain eps), P.scalar r z =
         (S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map z.val)) ∧
       ∀ (z : cylinderDomain eps),
@@ -143,7 +142,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
           (derivWithin (fun r => P.scalar r z) (Iic 0) 0 + 2 * eps) := by
   let Q := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
-  let T := S.parabolicClosedWindow t Q 1 hQ (by norm_num)
+  let T := parabolicSolution S t Q hQ
   have hcarrier : Icc (t - 1 / Q) t ⊆ D.carrier := by
     simpa only [one_div] using nk.time_domain
   have hregular : Ioo (t - 1 / Q) t ⊆ D.regular := by
@@ -157,30 +156,30 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
       field_simp
       ring
     rwa [heq] at hh
-  have hT : IsSolutionOn T := isSolutionOn_parabolicClosedWindow S hS hQ (by norm_num)
+  have hT : IsSolutionOn T _ := isSolutionOn_parabolicClosedWindow S hS hQ (by norm_num)
     hcarrier hregular
   generalize hPdef : T.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph = P
-  have hP : IsSolutionOn P := by
+  have hP : IsSolutionOn P (RealTimeInterval.closed (-1) 0 (by norm_num)) := by
     rw [← hPdef]
     exact hT.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph
   have hscalar (r : ℝ) (z : cylinderDomain eps) : P.scalar r z =
       Q⁻¹ * S.scalar (t + r / Q) (nk.map z.val) := by
-    rw [← hPdef, SolutionOn.localPullback_scalar]
-    change metricScalarAt (scaleMetric Q hQ (S.base.metric (t + r / Q))) (nk.map z.val) = _
+    rw [← hPdef, SolutionFamily.localPullback_scalar]
+    change metricScalarAt (scaleMetric Q hQ (S.metric (t + r / Q))) (nk.map z.val) = _
     rw [metricScalarAt_scaleMetric]
     rfl
   refine ⟨P, hscalar, ?_⟩
   intro z
   have hinner (r : ℝ) (v : Fin 2 → TangentSpace CylinderModel z) :
-      (P.base.metric r).inner z (v 0) (v 1) = nk.comparison.pullback r z.val v := by
+      (P.metric r).inner z (v 0) (v 1) = nk.comparison.pullback r z.val v := by
     rw [nk.comparison.pullback_eq r z.val z.property v]
     rw [← hPdef]
-    change (localPullMetric (T.base.metric r) nk.domainMap
+    change (localPullMetric (T.metric r) nk.domainMap
       nk.domainMap_isLocalDiffeomorph).inner z (v 0) (v 1) = _
     rw [localPullMetric_inner, nk.domainMap_mfderiv, nk.domainMap_mfderiv]
     rfl
   have hmetric (r : ℝ) (hr : r ∈ Icc (-1 : ℝ) 0) (v w : TangentSpace CylinderModel z) :
-      HasDerivWithinAt (fun s => (P.base.metric s).inner z v w)
+      HasDerivWithinAt (fun s => (P.metric s).inner z v w)
         (-2 * P.ricciAt r z (vec2 v w)) (Icc (-1) 0) r :=
     metric_inner_hasDerivWithinAt_on_closed_interval P hP (by norm_num)
       Subset.rfl Subset.rfl hr z v w
@@ -206,12 +205,12 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
       exact nk.comparison.jet_succ 0 r hr z.val z.property v
     · rw [← hBdef]
       exact nk.hasDerivWithinAt_comparison_jet hS hreg 1 (by norm_num) z.val z.property v
-  have htrace : |metricTracePair0SAt (x := z) (P.base.metric 0) B| ≤ 4 * eps := by
+  have htrace : |metricTracePair0SAt (x := z) (P.metric 0) B| ≤ 4 * eps := by
     generalize hCdef : ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) = C
     have hcmp := nk.comparison.equivalence 0 (by norm_num) z.val z.property
     have hlo (v : TangentSpace CylinderModel z) :
         (1 - eps) * C.inner z v v ≤
-          (P.base.metric 0).inner z v v := by
+          (P.metric 0).inner z v v := by
       rw [← hCdef, SmoothRiemannianMetric.restrictOpen_inner, hinner 0 (fun _ => v)]
       exact (hcmp v).1
     have hb : Real.sqrt (normSq0S C z 2 B) ≤ eps := by
@@ -225,7 +224,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
           linarith [nk.eps_small]
         exact_mod_cast hh.trans (Nat.le_ceil eps⁻¹)) 0 (by norm_num) z.val z.property
     have hden : 0 < 1 - eps := by linarith [nk.eps_small]
-    have hn := abs_metricTracePair0SAt_le_of_metric_lower_bound (P.base.metric 0)
+    have hn := abs_metricTracePair0SAt_le_of_metric_lower_bound (P.metric 0)
       C z hden hlo B
     have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by
       simp [Module.finrank_prod]
@@ -245,7 +244,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
   simpa only [hdim, Nat.cast_ofNat, show (4 : ℝ) * eps / 2 = 2 * eps by ring] using hh
 
 theorem StrongNeck.scalar_sq_mul_third_lt_derivWithin
-    (hS : IsSolutionOn S) (nk : StrongNeck S eps x t)
+    (hS : IsSolutionOn S D) (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular) :
     (1 / 3 : ℝ) * S.scalar t x ^ 2 <
       derivWithin (fun r => S.scalar r x) (Iic t) t := by
@@ -286,16 +285,16 @@ theorem StrongNeck.scalar_sq_mul_third_lt_derivWithin
   nlinarith
 
 theorem StrongNeck.scalar_derivWithin_pos
-    (hS : IsSolutionOn S) (nk : StrongNeck S eps x t)
+    (hS : IsSolutionOn S D) (nk : StrongNeck S D eps x t)
     (hreg : ∀ s ∈ Ioo (-1 : ℝ) 0, parabolicTime t (S.scalar t x) s ∈ D.regular) :
     0 < derivWithin (fun r => S.scalar r x) (Iic t) t :=
   (mul_pos (by norm_num : (0 : ℝ) < 1 / 3) (sq_pos_of_pos nk.Q_pos)).trans
     (nk.scalar_sq_mul_third_lt_derivWithin hS hreg)
 
 theorem scalar_le_max_terminal_of_strongNeck_above
-    (hS : IsSolutionOn S) {a b q : ℝ} (x : M)
+    (hS : IsSolutionOn S D) {a b q : ℝ} (x : M)
     (hslab : Icc a b ⊆ D.carrier)
-    (hneck : ∀ t ∈ Ioo a b, q < S.scalar t x → ∃ eps : ℝ, Nonempty (StrongNeck S eps x t))
+    (hneck : ∀ t ∈ Ioo a b, q < S.scalar t x → ∃ eps : ℝ, Nonempty (StrongNeck S D eps x t))
     (hregular : ∀ t ∈ Ioo a b, q < S.scalar t x → ∀ s ∈ Ioo (-1 : ℝ) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     {t : ℝ} (ht : t ∈ Icc a b) : S.scalar t x ≤ max q (S.scalar b x) := by
@@ -311,9 +310,9 @@ theorem scalar_le_max_terminal_of_strongNeck_above
   exact (nk.scalar_derivWithin_pos hS (hregular s hs hhigh)).le
 
 theorem scalar_le_terminal_of_strongNeck_above
-    (hS : IsSolutionOn S) {a b q : ℝ} (x : M)
+    (hS : IsSolutionOn S D) {a b q : ℝ} (x : M)
     (hslab : Icc a b ⊆ D.carrier)
-    (hneck : ∀ t ∈ Ioo a b, q < S.scalar t x → ∃ eps : ℝ, Nonempty (StrongNeck S eps x t))
+    (hneck : ∀ t ∈ Ioo a b, q < S.scalar t x → ∃ eps : ℝ, Nonempty (StrongNeck S D eps x t))
     (hregular : ∀ t ∈ Ioo a b, q < S.scalar t x → ∀ s ∈ Ioo (-1 : ℝ) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (hterminal : q ≤ S.scalar b x) {t : ℝ} (ht : t ∈ Icc a b) :

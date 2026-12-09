@@ -24,21 +24,21 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompactSpace M] [ConnectedSpace M]
 
 theorem surfaceFlow_shi_iterCov_bound (hdim : Module.finrank ℝ E = 2) {T : ℝ} {hT : 0 < T}
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (RealTimeInterval.closedOpen 0 T hT))
     (hscal : ∀ x, 0 < S.scalar 0 x) :
     ∀ t₀ ∈ Ioo 0 T, ∀ q : ℕ, ∃ B : ℝ, ∀ t ∈ Ico t₀ T, ∀ x,
-      normSq0S (S.family.metric t) x (4 + q)
-          (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) ≤
-        B * (surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) - t) ^
+      normSq0S (S.metric t) x (4 + q)
+          (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) ≤
+        B * (surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0) - t) ^
           (-(2 + q : ℝ)) := by
   intro t₀ ht₀ q
   obtain ⟨C, hC⟩ := surfaceFlow_normalized_curvatureDerivative_bound hdim hT S hS hscal ht₀.1 q
-  set Tst := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
+  set Tst := surfaceArea (S.metric 0) / totalScalarCurvature (S.metric 0)
   have hTT : T ≤ Tst := surfaceFlow_le_extinctionTime hT S hS hdim hscal
   refine ⟨max C 0 / 2 ^ (q + 2), fun t ht x => ?_⟩
   have hd : 0 < Tst - t := by linarith [ht.2]
-  have hN : normSq0S (S.family.metric t) x (4 + q)
-      (iterCov (S.family.metric t) 4 (metricRm04 (S.family.metric t)) q x) =
+  have hN : normSq0S (S.metric t) x (4 + q)
+      (iterCov (S.metric t) 4 (metricRm04 (S.metric t)) q x) =
       nablaKRm04NormSqIntrinsic S q t x := by
     rw [nablaKRm04NormSqIntrinsic, nablaKRm_eq_iterCov]
     rfl

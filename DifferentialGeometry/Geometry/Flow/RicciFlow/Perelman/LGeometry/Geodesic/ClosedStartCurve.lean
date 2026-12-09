@@ -23,11 +23,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionOn (I := I) (M := M) D)
+theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionFamily (I := I) (M := M))
     (T : ℝ) (x0 : M) {z : ℝ → E × E} {K : Set ℝ} (hK : IsOpen K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target) :
-    IsLRegularizedGeodesicOn S T (lPhaseCurve (I := I) x0 z) K := by
+    IsLRegularizedGeodesicOn S D T (lPhaseCurve (I := I) x0 z) K := by
   have hq : ∀ s ∈ K, HasDerivAt (fun r : ℝ => (z r).1) (z s).2 s := fun s hs => by
     simpa [lPhaseField, Function.comp_def] using
       hasFDerivAt_fst.comp_hasDerivAt s (hz s hs).1
@@ -45,9 +45,9 @@ theorem isLRegularizedGeodesicOn_lPhaseCurve (S : SolutionOn (I := I) (M := M) D
       hv.differentiableAt hint).congr_of_eventuallyEq
       (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) (lPhaseCurve (I := I) x0 z) hfield)
   · calc
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
           (fun r => lVelocity (I := I) (lPhaseCurve (I := I) x0 z) r) s =
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) (lPhaseCurve (I := I) x0 z)
           (lPhaseVelocity (I := I) x0 z) s :=
         covDerivAlong_congr_of_eventuallyEq (I := I) _ _ hfield
       _ = lRegularizedAccel S T s (lPhaseCurve (I := I) x0 z s)
@@ -73,24 +73,24 @@ private theorem contDiffAt_chartSeed {α : E × ℝ → M} {Z0 : E} {s0 : ℝ} (
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {a c : ℝ} (hac : a < c)
+theorem exists_lRegularizedFamily_of_start (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ico a c ×ˢ (univ : Set M)))
     {T v : ℝ} (hv : 0 < v) (hstart : T - v ^ 2 = a) (x : M) {Z0 : TangentSpace I x}
-    (hdom : Ico 0 v ⊆ lRegularizedDomain S T x Z0) {ξ : TangentBundle I M}
-    (hlim : Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S T x Z0 s)
-      (lVelocity (I := I) (lRegularizedCurve S T x Z0) s) : TangentBundle I M))
+    (hdom : Ico 0 v ⊆ lRegularizedDomain S D T x Z0) {ξ : TangentBundle I M}
+    (hlim : Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S D T x Z0 s)
+      (lVelocity (I := I) (lRegularizedCurve S D T x Z0) s) : TangentBundle I M))
       (𝓝[<] v) (𝓝 ξ)) :
     ∃ V : Set E, IsOpen V ∧ Z0 ∈ V ∧ ∃ δ : ℝ, 0 < δ ∧ ∃ β : E × ℝ → M,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) I ∞ β (V ×ˢ Ioo (v - δ) (v + δ)) ∧
-      ∀ Z ∈ V, Ico 0 v ⊆ lRegularizedDomain S T x Z ∧
-        EqOn (fun s => β (Z, s)) (lRegularizedCurve S T x Z) (Ioo (v - δ) v) := by
+      ∀ Z ∈ V, Ico 0 v ⊆ lRegularizedDomain S D T x Z ∧
+        EqOn (fun s => β (Z, s)) (lRegularizedCurve S D T x Z) (Ioo (v - δ) v) := by
   classical
-  let γ : ℝ → M := lRegularizedCurve S T x Z0
+  let γ : ℝ → M := lRegularizedCurve S D T x Z0
   let x0 : M := ξ.proj
   let e := trivializationAt E (TangentSpace I) x0
   let z0 : E × E := (extChartAt I x0 x0, (e ξ).2)
@@ -237,7 +237,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
     · exact Or.inr ⟨by linarith [not_le.mp h], by linarith [hs.2]⟩
   let z : ℝ → E × E := fun s => ph (Z, s)
   have hsdU : sd Z ∈ U := hZ₁.1.2
-  have hηreg : IsLRegularizedGeodesicOn S T (lPhaseCurve (I := I) x0 z) L :=
+  have hηreg : IsLRegularizedGeodesicOn S D T (lPhaseCurve (I := I) x0 z) L :=
     isLRegularizedGeodesicOn_lPhaseCurve S T x0 isOpen_Ioo fun s hs =>
       ⟨(hΨd (s₁, sd Z) hsdU s (hwin s hs).1).1,
         hregs s (hwin s hs).2.1.le (hwin s hs).2.2,
@@ -283,22 +283,22 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
   have hsL : s ∈ L := ⟨by linarith [hs.1], by linarith [hs.2]⟩
   have hsKf : s ∈ Kf := Or.inr hsL
   calc η (Z, s) = β₁ (Z, s) := (hβη ⟨hsKf, hsL⟩).symm
-    _ = lRegularizedCurve S T x Z s :=
+    _ = lRegularizedCurve S D T x Z s :=
       (lRegularizedCurve_eqOn S hS T hKfo hKfc h0Kf hcurveZ hsKf).symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {a c : ℝ} (hac : a < c)
+theorem isOpen_setOf_tendsto_lRegularizedCurve_of_start (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ico a c ×ˢ (univ : Set M)))
     {T v : ℝ} (hv : 0 < v) (hstart : T - v ^ 2 = a) (x : M) :
-    IsOpen {Z : E | Ico 0 v ⊆ lRegularizedDomain S T x Z ∧ ∃ ξ : TangentBundle I M,
-      Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S T x Z s)
-        (lVelocity (I := I) (lRegularizedCurve S T x Z) s) : TangentBundle I M))
+    IsOpen {Z : E | Ico 0 v ⊆ lRegularizedDomain S D T x Z ∧ ∃ ξ : TangentBundle I M,
+      Tendsto (fun s => (TotalSpace.mk' E (lRegularizedCurve S D T x Z s)
+        (lVelocity (I := I) (lRegularizedCurve S D T x Z) s) : TangentBundle I M))
         (𝓝[<] v) (𝓝 ξ)} := by
   rw [isOpen_iff_mem_nhds]
   rintro Z0 ⟨hdom, ξ, hlim⟩

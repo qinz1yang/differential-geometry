@@ -157,8 +157,7 @@ structure SmoothMetricWindow (D : RealTimeInterval) (a b : ℝ) where
 
 structure RicciBackground (D : RealTimeInterval) (a b : ℝ) extends
     SmoothMetricWindow (I := I) (M := M) D a b where
-  equation : DifferentialGeometry.RicciFlow.IsSolutionOn
-    (show SolutionOn (I := I) (M := M) D from ⟨family⟩)
+  equation : DifferentialGeometry.RicciFlow.IsSolutionOn family D
   B₀ : ℝ
   B₁ : ℝ
   B₂ : ℝ

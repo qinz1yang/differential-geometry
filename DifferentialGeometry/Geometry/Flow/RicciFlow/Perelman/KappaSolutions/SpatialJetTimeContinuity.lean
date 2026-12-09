@@ -75,16 +75,16 @@ private local instance spatialTimeC2 : IsManifold I 2 M :=
 
 omit [SigmaCompactSpace M] in
 theorem solution_chartGram_jets_tendsto_regular {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (p : M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I p).target) (r : ℕ) (i j : Fin (Module.finrank ℝ E)) :
     TendstoUniformlyOn (fun s => iteratedFDeriv ℝ r
-      (chartGramOnE (I := I) (S.base.metric s) p i j))
-      (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝 t) K := by
+      (chartGramOnE (I := I) (S.metric s) p i j))
+      (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.metric t) p i j)) (𝓝 t) K := by
   have hG := MetricFamilySmoothOn.chartGramOnE_contDiffOn (I := I)
     hS.smoothMetric (J := D.regular) (fun _ h => h) p i j
   have h := hG.tendstoUniformlyOn_iteratedFDeriv_snd
-    (G := fun s y => chartGramOnE (I := I) (S.base.metric s) p i j y) isOpen_interior hK
+    (G := fun s y => chartGramOnE (I := I) (S.metric s) p i j y) isOpen_interior hK
     (fun y hy => (isOpen_extChartAt_target (I := I) p).interior_eq.symm ▸ hKt hy) r
     (by exact_mod_cast le_top) ht
   simpa only [nhdsWithin_eq_nhds.mpr (D.regular_isOpen.mem_nhds ht)] using h
@@ -92,15 +92,15 @@ theorem solution_chartGram_jets_tendsto_regular {D : RealTimeInterval}
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
 theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p x : M)
     (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ E),
         TendstoUniformlyOn (fun t => iteratedFDeriv ℝ r
-          (chartGramOnE (I := I) (S.base.metric t) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric b) p i j)) (𝓝[<] b) W := by
+          (chartGramOnE (I := I) (S.metric t) p i j))
+          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.metric b) p i j)) (𝓝[<] b) W := by
   classical
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨V, c, L, hV, hpV, _hVc, _hac, hcb, hL, hlip⟩ :=
@@ -121,8 +121,8 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
   refine ⟨W, hW, hpW, fun _ hx => hx.1, ?_⟩
   intro r i j
   have hcauchy (q : ℕ) : UniformCauchySeqOn (fun t => iteratedFDeriv ℝ q
-      (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝[<] b) W := by
-    obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.base.metric c) p hK hKchart q
+      (chartGramOnE (I := I) (S.metric t) p i j)) (𝓝[<] b) W := by
+    obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.metric c) p hK hKchart q
     let B : ℝ≥0 := ⟨C * ∑ k ∈ Finset.range (q + 1), L k,
       mul_nonneg hC (Finset.sum_nonneg fun k _ => hL k)⟩
     apply DifferentialGeometry.Analysis.uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
@@ -134,26 +134,26 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
     have hxy : extChartAt I p x = y := (extChartAt I p).right_inv hy.1
     rw [dist_eq_norm, Real.dist_eq]
     have hsum : (∑ k ∈ Finset.range (q + 1),
-        metricDerivNorm (I := I) k (S.base.metric s) (S.base.metric t) (S.base.metric c) x)
+        metricDerivNorm (I := I) k (S.metric s) (S.metric t) (S.metric c) x)
         ≤ (∑ k ∈ Finset.range (q + 1), L k) * |s - t| := by
       rw [Finset.sum_mul]
       exact Finset.sum_le_sum fun k _ => hlip k s ⟨hs.1.le, hs.2⟩
         t ⟨ht.1.le, ht.2⟩ x (subset_closure (hKV hxK).1)
-    have hh := (hchart (S.base.metric s) (S.base.metric t) x hxK i j).trans
+    have hh := (hchart (S.metric s) (S.metric t) x hxK i j).trans
       (mul_le_mul_of_nonneg_left hsum hC)
     change _ ≤ (C * ∑ k ∈ Finset.range (q + 1), L k) * |s - t|
     simpa only [hxy, mul_assoc] using hh
   apply DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
-    (fun t => chartGramOnE (I := I) (S.base.metric t) p i j)
-    (chartGramOnE (I := I) (S.base.metric b) p i j) r
-    (fun t => (chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono
+    (fun t => chartGramOnE (I := I) (S.metric t) p i j)
+    (chartGramOnE (I := I) (S.metric b) p i j) r
+    (fun t => (chartGramOnE_contDiffOn (I := I) (S.metric t) p i j).mono
       (fun _ hy => hy.1)) (fun q _ => hcauchy q) ?_ r le_rfl
   intro y _hy
   have hnear : ∀ᶠ t in 𝓝[<] b, t ∈ Set.Ioo a b := Ioo_mem_nhdsLT hab
   have htime : Tendsto (fun t : ℝ => t) (𝓝[<] b) (𝓝[D.carrier] b) :=
     tendsto_nhdsWithin_iff.mpr ⟨nhdsWithin_le_nhds,
       hnear.mono fun t ht => hslab ⟨ht.1.le, ht.2.le⟩⟩
-  simpa only [chartGramOnE, chartGramMatrix_apply, Function.comp_def, SolutionOn.family] using
+  simpa only [chartGramOnE, chartGramMatrix_apply, Function.comp_def, SolutionFamily.family] using
     (hS.smoothMetric.coeff_cont ((extChartAt I p).symm y)
       (chartBasisVecFiber (I := I) p i ((extChartAt I p).symm y))
       (chartBasisVecFiber (I := I) p j ((extChartAt I p).symm y))
@@ -161,14 +161,14 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
       (hslab ⟨hab.le, le_rfl⟩)).tendsto.comp htime
 
 theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p x : M) (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ W →
         TendstoUniformlyOn (fun s => iteratedFDeriv ℝ r
-          (chartGramOnE (I := I) (S.base.metric s) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝[Iic b] t) K := by
+          (chartGramOnE (I := I) (S.metric s) p i j))
+          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.metric t) p i j)) (𝓝[Iic b] t) K := by
   rcases ht.lt_or_eq with htb | htb
   · refine ⟨(extChartAt I p).target, isOpen_extChartAt_target p,
       (extChartAt I p).map_source hx, subset_rfl, ?_⟩
@@ -190,22 +190,22 @@ theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval
     · exact (Metric.tendstoUniformlyOn_iff.mp ((htime r i j).mono hKW)) ε hε
 
 theorem solution_chartGram_mapCInf_of_time_tendsto {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p x : M) (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ τ : ℕ → ℝ, (∀ n, τ n ≤ b) → Tendsto τ atTop (𝓝 t) →
       ∀ i j : Fin (Module.finrank ℝ E), MapCInfConvergenceOnCompacts W
-        (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S.base.metric t) p i j) := by
+        (fun n => chartGramOnE (I := I) (S.metric (τ n)) p i j)
+        (chartGramOnE (I := I) (S.metric t) p i j) := by
   obtain ⟨W, hW, hpW, hWt, htime⟩ :=
     solution_chartGram_jets_tendsto_on_ancient_carrier S hS hcarrier hregular ht p x hx
   refine ⟨W, hW, hpW, hWt, ?_⟩
   intro τ hτ hτt i j K hK hKW m
   apply mapCPConvergenceOn_of_tendstoUniformlyOn hW hKW
-    (fun n => ((chartGramOnE_contDiffOn (I := I) (S.base.metric (τ n)) p i j).mono hWt).of_le
+    (fun n => ((chartGramOnE_contDiffOn (I := I) (S.metric (τ n)) p i j).mono hWt).of_le
       (by exact_mod_cast le_top))
-    (((chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono hWt).of_le
+    (((chartGramOnE_contDiffOn (I := I) (S.metric t) p i j).mono hWt).of_le
       (by exact_mod_cast le_top))
   intro r _hr
   exact (htime r i j K hK hKW).seq_tendstoUniformlyOn τ

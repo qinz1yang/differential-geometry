@@ -60,7 +60,7 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
       ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
         ∃ d ∈ Ico (a / r) (b / r), ∀ t ∈ Ioo d (b / r), ∀ y ∈ K,
           DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
-            (((E.incoming.rescale r hr).flow.base.metric t).restrictOpen U) gbar gbar y < ε
+            (((E.incoming.rescale r hr).flow.metric t).restrictOpen U) gbar gbar y < ε
     let old : {gbar : SmoothRiemannianMetric ThreeModel E.incoming.terminalRegularOpen //
         q E.incoming.terminalRegularOpen gbar} :=
       ⟨scaleMetric r⁻¹ (inv_pos.mpr hr) E.terminal.metric, E.terminal.rescale_converges r hr⟩

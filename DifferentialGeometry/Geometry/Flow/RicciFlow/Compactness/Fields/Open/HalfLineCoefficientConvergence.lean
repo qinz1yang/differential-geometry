@@ -83,8 +83,8 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_chart_coefficients_at_z
           chartChristoffel (co.gInf 0) α ijk.1 ijk.2.1 ijk.2.2 y))
       atTop K := by
   classical
-  let S : SolutionOn (I := I) (M := P.M) X.D := { base := { metric := co.gInf } }
-  have hS : IsSolutionOn S := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
+  let S : SolutionFamily (I := I) (M := P.M) := { metric := co.gInf }
+  have hS : IsSolutionOn S (X.D) := co.isSolutionOn (htgt := htgt) Phi hcarrier hregular
   have hslab : Icc (a - 1) 0 ⊆ X.D.carrier := by
     rw [hcarrier]
     exact Icc_subset_Iic_self

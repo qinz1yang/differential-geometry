@@ -34,7 +34,7 @@ theorem pickedCenterNeighborhood_of_nonpos {Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 :
     PickedCenterNeighborhood Dw Dc Tc θ Rn qthr ρ κ ε C1 C2 Cgrad K σ' y' := by
   intro j' v _ _ _ _ x₁ _ hjσ tr x hx
   exfalso
-  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.base.metric v)
+  have hx' : riemannianEDistOf ((K.toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) x < ENNReal.ofReal (Dc / Real.sqrt Rn) := hx
   rw [ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hDc (Real.sqrt_nonneg _))] at hx'
   exact ENNReal.not_lt_zero hx'
@@ -100,11 +100,11 @@ theorem seed_dist_slice_le (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 �
     (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
-    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt (R n)))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) :
-    riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+    riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
         ((seedTrace n).point j'.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n))
@@ -145,11 +145,11 @@ theorem seed_dist_slice_le (n : ℕ) {Dw Dc Tc : ℝ} (hRn : 0 < R n) (hL0 : 0 �
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have ha0 : 0 ≤ L n / 4 / Real.sqrt (R n) := div_nonneg (div_nonneg hL0 (by norm_num)) hs.le
   have hb0 : 0 ≤ Dc / Real.sqrt (R n) := div_nonneg hDc hs.le
-  calc riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+  calc riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
         ((seedTrace n).point j'.castSucc h1 h2) x
-      ≤ riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+      ≤ riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) (tr.point j'.castSucc le_rfl hjσ) +
-        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
           (tr.point j'.castSucc le_rfl hjσ) x := riemannianEDistOf_triangle _ _ _ _
     _ ≤ (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
               (σ n))
@@ -174,7 +174,7 @@ theorem witness_of_seedDist
     (hav : aSeed n ≤ τ) (hvs : τ ≤ σ n) (hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (x : ((K n).stage j'.castSucc).Carrier)
-    (hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
+    (hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n))
@@ -183,7 +183,7 @@ theorem witness_of_seedDist
           ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
         ENNReal.ofReal (L n / Real.sqrt (R n)))
     (hR : Cg * R n ≤ ((K n).toHistory.event j').incoming.flow.scalar τ x) :
-    ∃ W : SpatialCanonicalWitness (((K n).toHistory.event j').incoming.flow.base.metric τ)
+    ∃ W : SpatialCanonicalWitness (((K n).toHistory.event j').incoming.flow.metric τ)
       eps C1 C2 x, W.capTubeHasNeckChart eps := by
   have hact := (K n).activeStage_eq_castSucc j' τ hτ1 hτ2
   have key : ∀ (k : Fin ((K n).toHistory.eventCount + 1))
@@ -229,7 +229,7 @@ theorem hasSpatialCanonicalTimeControl_of_seedDistance
     (hav : aSeed n ≤ τ) (hvs : τ ≤ σ n) (hvL : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (x : ((K n).stage j'.castSucc).Carrier)
-    (hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
+    (hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n))
@@ -342,7 +342,7 @@ theorem pickedCenterStepOne_of_hgood
   have hRz' : Cg * R n ≤
       metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v') v') z :=
     (mul_le_mul_of_nonneg_right hΛ hRn.le).trans hRz
-  have hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v')
+  have hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v')
       ((seedTrace n).point j'.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n))
@@ -394,7 +394,7 @@ theorem pickedCenterStepOne_slice_of_hgood
     (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
-    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt (R n)))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
@@ -415,7 +415,7 @@ theorem pickedCenterStepOne_slice_of_hgood
     change (v' : ℝ) ≤ σ n
     linarith
   have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤ (v' : ℝ) := by linarith
-  have hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v')
+  have hd : riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v')
       ((seedTrace n).point j'.castSucc h1 h2) x ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
           (σ n))
@@ -468,20 +468,20 @@ theorem pickedCenterFootprint (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 0 < R
     (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
-    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt (R n)))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
     (hRic : ∀ t : ℝ, v - θ / R n < t → t < v → (K n).time j'.castSucc < t →
       ∀ (yy : ((K n).stage j'.castSucc).Carrier) (ξ : TangentSpace ThreeModel yy),
-        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t)
+        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t)
             ((seedTrace n).point j'.castSucc h1 h2) yy < ENNReal.ofReal ℓ ∨
-          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t) x yy <
+          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t) x yy <
             ENNReal.ofReal ℓ) →
-        ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
-          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ)
+        ricciTensor (((K n).toHistory.event j').incoming.flow.metric t) yy ξ ξ ≤
+          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.metric t).inner yy ξ ξ)
     (τ : ℝ) (hτ1 : v - θ / R n ≤ τ) (hτ2 : τ ≤ v) (hτ3 : (K n).time j'.castSucc < τ) :
-    riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
+    riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have hX0 : 0 ≤ 8 * θ / (ℓ * Real.sqrt (R n)) :=
@@ -530,9 +530,9 @@ theorem pickedCenterFootprint (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 0 < R
       8 * θ / (ℓ * Real.sqrt (R n)) / Real.sqrt (R n) < (L n + 1) / Real.sqrt (R n) := by
     rw [← add_div]
     exact div_lt_div_of_pos_right (by linarith only [hLR]) hs
-  calc riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
+  calc riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x
-      ≤ riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+      ≤ riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric v)
           ((seedTrace n).point j'.castSucc h1 h2) x + ENNReal.ofReal (8 / ℓ * (v - τ)) := hdist
     _ ≤ (riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
               (σ n))
@@ -607,18 +607,18 @@ theorem pickedCenterKappa_of_fresh (n : ℕ) {Dw Dc Tc θ ρ κ ℓ A r Tκ : �
     (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage (σ n)) hjσ
       x₁)
     (x : ((K n).stage j'.castSucc).Carrier)
-    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+    (hx : x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
       (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt (R n)))
     (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
     (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n))
     (hRic : ∀ t : ℝ, v - θ / R n < t → t < v → (K n).time j'.castSucc < t →
       ∀ (yy : ((K n).stage j'.castSucc).Carrier) (ξ : TangentSpace ThreeModel yy),
-        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t)
+        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t)
             ((seedTrace n).point j'.castSucc h1 h2) yy < ENNReal.ofReal ℓ ∨
-          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t) x yy <
+          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t) x yy <
             ENNReal.ofReal ℓ) →
-        ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
-          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
+        ricciTensor (((K n).toHistory.event j').incoming.flow.metric t) yy ξ ξ ≤
+          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.metric t).inner yy ξ ξ) :
     ∀ (τ : Icc (0 : ℝ) (K n).toHistory.horizon),
       v - θ / R n ≤ (τ : ℝ) → (τ : ℝ) ≤ v →
       (K n).time j'.castSucc < τ → (τ : ℝ) < (K n).time j'.succ →
@@ -727,18 +727,18 @@ theorem pickedCenterNeighborhood_of_hgood_fresh
       ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
         (tr : BackwardPointTrace (K n).toHistory j'.castSucc
           ((K n).toHistory.activeStage (σ n)) hjσ x₁),
-      ∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+      ∀ x ∈ riemannianBallOf (((K n).toHistory.event j').incoming.flow.metric v)
           (tr.point j'.castSucc le_rfl hjσ) (Dc / Real.sqrt (R n)),
       ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
         (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)),
       ∀ t : ℝ, v - θ / R n < t → t < v → (K n).time j'.castSucc < t →
       ∀ (yy : ((K n).stage j'.castSucc).Carrier) (ξ : TangentSpace ThreeModel yy),
-        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t)
+        (riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t)
             ((seedTrace n).point j'.castSucc h1 h2) yy < ENNReal.ofReal ℓ ∨
-          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric t) x yy <
+          riemannianEDistOf (((K n).toHistory.event j').incoming.flow.metric t) x yy <
             ENNReal.ofReal ℓ) →
-        ricciTensor (((K n).toHistory.event j').incoming.flow.base.metric t) yy ξ ξ ≤
-          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.base.metric t).inner yy ξ ξ) :
+        ricciTensor (((K n).toHistory.event j').incoming.flow.metric t) yy ξ ξ ≤
+          (3 / ℓ ^ 2) * (((K n).toHistory.event j').incoming.flow.metric t).inner yy ξ ξ) :
     PickedCenterNeighborhood Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
       (y n) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx

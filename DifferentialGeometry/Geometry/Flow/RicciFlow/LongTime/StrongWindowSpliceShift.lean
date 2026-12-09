@@ -146,7 +146,7 @@ theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε
     (hμ : 0 < μ) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ p : ℕ, ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-      (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D), IsSolutionOn S →
+      (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)), IsSolutionOn S D →
       ∀ (t : ℝ) (yStar : SpatialNeckSphere) (f : C(spatialNeckBuffer ε, M))
         (hf : _root_.Manifold.IsSmoothEmbedding SpatialNeckCylinderModel Topology.Manifold.ThreeSpaceModel ∞ f) (x₀ : M),
         f (spatialNeckCentralPoint ε hε yStar) = x₀ → ∀ hQ : 0 < S.scalar t x₀,
@@ -157,7 +157,7 @@ theorem exists_strongNeck_of_cyl2_close {ε μ : ℝ} (hε : 0 < ε) (hε11 : ε
         metricDerivNorm q (strongNeckNormalizedMetric S x₀ t hQ hf s)
           ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε))
           ((cyl2 (s + e s) (c s)).restrictOpen (spatialNeckBuffer ε)) x < δ) →
-      Nonempty (StrongNeck S ε x₀ t) := by
+      Nonempty (StrongNeck S D ε x₀ t) := by
   obtain ⟨δb, hδb, pb, hwrap⟩ :=
     DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_strongNeck_of_uniform_close.{u}
       hε hε11 hμ

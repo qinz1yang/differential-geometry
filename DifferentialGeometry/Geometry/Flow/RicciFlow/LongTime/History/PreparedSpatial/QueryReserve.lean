@@ -442,22 +442,22 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     have hgradNow : ∀ z, M < G.flow.scalar τ z → ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
         |Perelman.CanonicalNeighborhood.scalarDifferential G.flow τ z v| ≤
           C.Cgrad * G.flow.scalar τ z * Real.sqrt (G.flow.scalar τ z) *
-            Real.sqrt ((G.flow.base.metric τ).inner z v v) := by
+            Real.sqrt ((G.flow.metric τ).inner z v v) := by
       intro z hz
       have hz' : M < metricScalarAt gN z := by
-        change M < metricScalarAt (G.flow.base.metric τ) z at hz
+        change M < metricScalarAt (G.flow.metric τ) z at hz
         rwa [hG τ] at hz
       change ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel z,
-        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.base.metric τ)) z v)| ≤
-          C.Cgrad * metricScalarAt (G.flow.base.metric τ) z *
-            Real.sqrt (metricScalarAt (G.flow.base.metric τ) z) *
-            Real.sqrt ((G.flow.base.metric τ).inner z v v)
+        |(show ℝ from mfderiv Topology.Manifold.ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt (G.flow.metric τ)) z v)| ≤
+          C.Cgrad * metricScalarAt (G.flow.metric τ) z *
+            Real.sqrt (metricScalarAt (G.flow.metric τ) z) *
+            Real.sqrt ((G.flow.metric τ).inner z v v)
       rw [hG τ]
       exact (hpointGrad z hz').2
     have hlowN : metricScalarAt gN y ≤ M := hscalar.symm.le.trans hlow
     have hmax : max (G.flow.scalar τ y) M = M := by
       apply max_eq_right
-      change metricScalarAt (G.flow.base.metric τ) y ≤ M
+      change metricScalarAt (G.flow.metric τ) y ≤ M
       rw [hG τ]
       exact hlowN
     have hmaxPos : 0 < max (G.flow.scalar τ y) M := by
@@ -468,13 +468,13 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       exact hgradScale
     have hspace : ∀ z ∈ riemannianClosedBallOf gN y r, metricScalarAt gN z ≤ 4 * M := by
       intro z hz
-      have hzG : z ∈ riemannianClosedBallOf (G.flow.base.metric τ) y r := by
+      have hzG : z ∈ riemannianClosedBallOf (G.flow.metric τ) y r := by
         rw [hG τ]
         exact hz
       have h := G.scalar_le_four_mul_max_of_gradient_bound_at_time_of_max_pos
         hgradNow hmaxPos hgradMax hzG
       rw [hmax] at h
-      change metricScalarAt (G.flow.base.metric τ) z ≤ 4 * M at h
+      change metricScalarAt (G.flow.metric τ) z ≤ 4 * M at h
       rwa [hG τ] at h
     have hnearN : ∀ z ∈ riemannianClosedBallOf gN y r,
         r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) ≤ (1 : ℝ) / 4 := by

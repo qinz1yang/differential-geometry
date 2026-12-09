@@ -330,7 +330,7 @@ private theorem cap_scale_age_bounds_of_scalar_lt_two
 theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hθsmall : θ ≤ 1 / 4) (hbudget : 6 * C * θ ≤ 1)
@@ -397,7 +397,7 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
 theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (hinit : G.flow.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen)
     {q Q θ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hθsmall : θ ≤ 1 / 4) (hbudget : 6 * C * θ ≤ 1)
@@ -526,7 +526,7 @@ theorem BackwardPointTrace.max_scalar_initial_le_terminal_of_deriv_nonneg
     (by simpa only [A.endpoint_eq] using hderiv i hle le_rfl)
     (show H.time i.castSucc ∈ Ico (H.time i.castSucc) (H.time i.succ) from
       ⟨le_rfl,(H.event i).incoming.lt⟩)
-  change max q (metricScalarAt ((H.event i).incoming.flow.base.metric
+  change max q (metricScalarAt ((H.event i).incoming.flow.metric
     (H.time i.castSucc)) x.val) ≤ _ at hfinal
   rw [H.event_initial i] at hfinal
   exact hbefore.trans hfinal

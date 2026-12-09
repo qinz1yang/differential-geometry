@@ -32,7 +32,7 @@ theorem FiniteControlledRadius.exists_scalar_upper_bound_on_closedBall
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (F : FiniteControlledRadius X) {r : ℝ} (hr : 0 ≤ r) (hrF : r < F.radius) :
     ∃ A : ℝ, 0 < A ∧ ∀ i, ∀ y ∈
-      riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
+      riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint r,
         (X.term i).S.scalar 0 y ≤ A := by
   obtain ⟨A, hA⟩ := F.inner_bound ((r + F.radius) / 2) (by linarith) (by linarith)
   refine ⟨max A 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
@@ -40,8 +40,8 @@ theorem FiniteControlledRadius.exists_scalar_upper_bound_on_closedBall
   apply (hA i y ?_).trans (le_max_left _ _)
   have hdist := ENNReal.toReal_mono ENNReal.ofReal_ne_top hy
   rw [ENNReal.toReal_ofReal hr] at hdist
-  change Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y < _
-  change (riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint y).toReal < _
+  change Geometry.Metric.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y < _
+  change (riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint y).toReal < _
   linarith
 
 theorem exists_eventually_curvature_bound_below_controlled_radius
@@ -54,8 +54,8 @@ theorem exists_eventually_curvature_bound_below_controlled_radius
               Icc (-delta) 0 ⊆ (X.interval i).carrier ∧
               Ioo (-delta) 0 ⊆ (X.interval i).regular ∧
               ∀ t ∈ Icc (-delta) 0, ∀ y ∈
-                riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
-                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.base.metric t) y ≤ K := by
+                riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint r,
+                curvDerivNormSq (I := Topology.Manifold.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ K := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_eventually_curvature_bound_of_terminal_scalar_le hmod
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -83,8 +83,8 @@ theorem exists_eventually_curvDerivNorm_bound_below_controlled_radius
           ∀ F : FiniteControlledRadius X, ∀ r : ℝ, 0 ≤ r → r < F.radius →
             ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ᶠ i in atTop,
               ∀ m : ℕ, ∀ y ∈
-                riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
-                curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C m := by
+                riemannianClosedBallOf ((X.term i).S.metric 0) (X.term i).basepoint r,
+                curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.metric 0) y ≤ C m := by
   obtain ⟨epsStar, hepsStar, hbound⟩ :=
     exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le hmod
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -132,7 +132,7 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
     (hrF : r < F.radius) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ᶠ i in atTop,
       ∀ y ∈ riemannianClosedBallOf
-        ((X.term i).S.base.metric 0) (X.term i).basepoint r,
+        ((X.term i).S.metric 0) (X.term i).basepoint r,
         HasInjRadiusAt ((X.term i).atTime 0) y eta := by
   let s : ℝ := (r + F.radius) / 2
   have hrs : r < s := by dsimp [s]; linarith
@@ -180,34 +180,34 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
   filter_upwards [hnc.2] with i hnc_i
   intro y hy
   let B : FlowMetricBall (X.term i).S ⟨0, hzero i⟩ := ⟨y, rho, hrho⟩
-  have hcurv : ∀ z ∈ riemannianBallOf ((X.term i).S.base.metric 0) y rho,
-      rho ^ 4 * Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) z 4
-        (metricRm04At ((X.term i).S.base.metric 0) z) ≤ 1 := by
+  have hcurv : ∀ z ∈ riemannianBallOf ((X.term i).S.metric 0) y rho,
+      rho ^ 4 * Tensor0SBundle.normSq0S ((X.term i).S.metric 0) z 4
+        (metricRm04At ((X.term i).S.metric 0) z) ≤ 1 := by
     intro z hz
     have hzs : z ∈ riemannianClosedBallOf
-        ((X.term i).S.base.metric 0) (X.term i).basepoint s := by
+        ((X.term i).S.metric 0) (X.term i).basepoint s := by
       calc
-        _ ≤ riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint y +
-            riemannianEDistOf ((X.term i).S.base.metric 0) y z :=
+        _ ≤ riemannianEDistOf ((X.term i).S.metric 0) (X.term i).basepoint y +
+            riemannianEDistOf ((X.term i).S.metric 0) y z :=
           riemannianEDistOf_triangle _ _ _ _
         _ ≤ ENNReal.ofReal r + ENNReal.ofReal rho := add_le_add hy hz.le
         _ = ENNReal.ofReal (r + rho) := (ENNReal.ofReal_add hr hrho.le).symm
         _ ≤ ENNReal.ofReal s := ENNReal.ofReal_le_ofReal (by linarith)
-    have hbound : Tensor0SBundle.normSq0S ((X.term i).S.base.metric 0) z 4
-        (metricRm04At ((X.term i).S.base.metric 0) z) ≤ K :=
+    have hbound : Tensor0SBundle.normSq0S ((X.term i).S.metric 0) z 4
+        (metricRm04At ((X.term i).S.metric 0) z) ≤ K :=
       hcurvature i 0 ⟨le_rfl, le_rfl⟩ z hzs
     exact (mul_le_mul_of_nonneg_left hbound (pow_nonneg hrho.le 4)).trans hscaled
   have hcontrol : B.IsSpatiallyRmControlled := hcurv
   have hvol := (hnc_i ⟨0, hzero i⟩ rfl B hrho1 hcontrol).2
   have hvol' : ENNReal.ofReal (kappa' * rho ^ Module.finrank ℝ ThreeSpace) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term i).M ((X.term i).S.base.metric 0)
-        (riemannianBallOf ((X.term i).S.base.metric 0) y rho) := by
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel (X.term i).M ((X.term i).S.metric 0)
+        (riemannianBallOf ((X.term i).S.metric 0) y rho) := by
     rw [ENNReal.ofReal_mul hnc.1.le, ENNReal.ofReal_pow hrho.le]
     exact hvol
-  have hcomplete : RiemannianMetricComplete ((X.term i).S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete ((X.term i).S.metric 0) :=
     ⟨X.complete i 0 (hzero i)⟩
   exact hasInjRadiusAt_of_expMap_injOn ((X.term i).atTime 0) y (mul_pos hiota hrho)
-    (hinj (X.term i).M ((X.term i).S.base.metric 0) hcomplete y rho hrho hcurv hvol')
+    (hinj (X.term i).M ((X.term i).S.metric 0) hcomplete y rho hrho hcurv hvol')
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

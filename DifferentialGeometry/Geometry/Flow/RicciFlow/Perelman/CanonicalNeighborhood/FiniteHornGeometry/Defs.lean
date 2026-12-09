@@ -28,8 +28,8 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-structure WindowedModelWitness {D : RealTimeInterval}
-    (eps kappa : ℝ) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (x : M) (t : ℝ) where
+structure WindowedModelWitness
+    (eps kappa : ℝ) (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval) (x : M) (t : ℝ) where
   eps_pos : 0 < eps
   eps_lt_one : eps < 1
   time_mem : t ∈ D.carrier
@@ -48,7 +48,7 @@ structure WindowedModelWitness {D : RealTimeInterval}
     letI := model.smooth
     letI := model.t2
     letI := model.sigmaCompact
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (model.S.base.metric 0)
+    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (model.S.metric 0)
       model.basepoint (modelRadius eps + 1) ⊆ embedding.source
   base_map : embedding model.basepoint = x
   comparison :
@@ -57,17 +57,17 @@ structure WindowedModelWitness {D : RealTimeInterval}
     letI := model.smooth
     letI := model.t2
     letI := model.sigmaCompact
-    Geometry.Metric.Comparison.MetricComparisonOn (fun s => model.S.base.metric s)
+    Geometry.Metric.Comparison.MetricComparisonOn (fun s => model.S.metric s)
       (rescaledMetric S t (S.scalar t x) scalar_pos) embedding
-      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (model.S.base.metric 0) model.basepoint (modelRadius eps))
+      (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (model.S.metric 0) model.basepoint (modelRadius eps))
       (Set.Icc (-modelDepth eps) 0) (modelOrder eps) eps
   source_capture : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel)
     (rescaledMetric S t (S.scalar t x) scalar_pos 0) x (modelRadius eps - 1) ⊆
       embedding '' embedding.source
 
-def OrientedWitness {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+def OrientedWitness (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval)
     (o : TangentOrientationSection M) (eps kappa : ℝ) (x : M) (t : ℝ) : Prop :=
-  ∃ W : WindowedModelWitness eps kappa S x t,
+  ∃ W : WindowedModelWitness eps kappa S D x t,
     letI : TopologicalSpace W.model.M := W.model.topology
     letI : ChartedSpace ThreeSpace W.model.M := W.model.charted
     letI : IsManifold Topology.Manifold.ThreeSpaceModel ∞ W.model.M := W.model.smooth
@@ -76,7 +76,7 @@ def OrientedWitness {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifo
         ∃ hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel W.embedding y),
           PreservesTangentOrientationAt oN o W.embedding y hf
 
-structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure StrongNeck (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval)
     (eps : ℝ) (x : M) (t : ℝ) where
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
@@ -92,18 +92,18 @@ structure StrongNeck {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manif
     (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) (Set.Icc (-1) 0)
     (⌈eps⁻¹⌉₊) eps
 
-structure LocalNeck {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure LocalNeck (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where
-  strong : StrongNeck S eps x t
+  strong : StrongNeck S D eps x t
   region_eq : U = strong.map '' (Set.univ ×ˢ Set.Icc (-10) 10)
   boundary_eq : frontier U = strong.map '' (Set.univ ×ˢ ({-10, 10} : Set ℝ))
 
-structure OrderedNeckChain {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps t : ℝ) (V : Set M) where
+structure OrderedNeckChain
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval) (eps t : ℝ) (V : Set M) where
   count : ℕ
   count_pos : 0 < count
   centers : Fin count → M
-  necks : ∀ i, StrongNeck S eps (centers i) t
+  necks : ∀ i, StrongNeck S D eps (centers i) t
   lo : Fin count → ℝ
   hi : Fin count → ℝ
   lo_lt_hi : ∀ i, lo i < hi i
@@ -114,7 +114,7 @@ structure OrderedNeckChain {D : RealTimeInterval}
       0 < fderiv ℝ (fun a : ℝ =>
         ((necks j).map.symm ((necks i).map (z.1, a))).2) z.2 1
 
-structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure LocalCap (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval)
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where
   core : Geometry.Neck.CompactDomain M
   core_inside : core.carrier ⊆ interior U
@@ -130,11 +130,11 @@ structure LocalCap {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifol
   outer_boundary : tubeMap '' (Set.univ ×ˢ ({1} : Set ℝ)) = frontier U
   boundary_eq : frontier tube = frontier core.carrier ∪ frontier U
   boundaries_disjoint : Disjoint (frontier core.carrier) (frontier U)
-  chain : OrderedNeckChain S eps t tube
+  chain : OrderedNeckChain S D eps t tube
   coreBoundaryMap : Sphere 2 → M
   core_boundary_eq : ∀ z, coreBoundaryMap z = tubeMap (z, 0)
 
-structure RoundComponent {D : RealTimeInterval} (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+structure RoundComponent (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M))
     (eps : ℝ) (x : M) (t : ℝ) (U : Set M) where
   Z : Type u
   [topology : TopologicalSpace Z]
@@ -155,36 +155,36 @@ structure RoundComponent {D : RealTimeInterval} (S : SolutionOn (I := Topology.M
   center_eq : map p = x
   Q_pos : 0 < S.scalar t x
   comparison : Geometry.Metric.Comparison.MetricComparisonOn (fun _ => metric)
-    (fun _ => scaleMetric (S.scalar t x) Q_pos (S.base.metric t)) map Set.univ {0} (⌈eps⁻¹⌉₊) eps
+    (fun _ => scaleMetric (S.scalar t x) Q_pos (S.metric t)) map Set.univ {0} (⌈eps⁻¹⌉₊) eps
   metric_bounds : ∀ z (v : TangentSpace Topology.Manifold.ThreeSpaceModel z),
     (1 / 2 : ℝ) * metric.inner z v v ≤
-      S.scalar t x * (S.base.metric t).inner (map z)
+      S.scalar t x * (S.metric t).inner (map z)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) ∧
-    S.scalar t x * (S.base.metric t).inner (map z)
+    S.scalar t x * (S.metric t).inner (map z)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel map z v) ≤ 2 * metric.inner z v v
 
-inductive CanonicalAlternative {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps C : ℝ) (x : M) (t : ℝ) (U : Set M)
+inductive CanonicalAlternative
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval) (eps C : ℝ) (x : M) (t : ℝ) (U : Set M)
     : Type (u + 1)
-  | neck (data : LocalNeck S eps x t U) : CanonicalAlternative S eps C x t U
-  | cap (data : LocalCap S eps x t U)
+  | neck (data : LocalNeck S D eps x t U) : CanonicalAlternative S D eps C x t U
+  | cap (data : LocalCap S D eps x t U)
       (deep : ∀ y ∈ data.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.base.metric t) x y) :
-      CanonicalAlternative S eps C x t U
+        10000 / Real.sqrt (S.scalar t x) ≤ Geometry.Metric.metricDistance (S.metric t) x y) :
+      CanonicalAlternative S D eps C x t U
   | positive (whole : U = connectedComponent x) (data : Geometry.Neck.PositiveComponent U)
-      (sec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) U) :
-      CanonicalAlternative S eps C x t U
+      (sec : SecLower (S.metric t) (C⁻¹ * S.scalar t x) U) :
+      CanonicalAlternative S D eps C x t U
   | round (whole : U = connectedComponent x) (data : RoundComponent S eps x t U) :
-      CanonicalAlternative S eps C x t U
+      CanonicalAlternative S D eps C x t U
 
 def CanonicalAlternative.requiresVolume {D : RealTimeInterval}
-    {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} :
-    CanonicalAlternative S eps C x t U → Prop
+    {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} :
+    CanonicalAlternative S D eps C x t U → Prop
   | .round _ _ => False
   | _ => True
 
-structure CanonicalWitness {D : RealTimeInterval}
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (eps C1 C2 : ℝ) (x : M) (t : ℝ) where
+structure CanonicalWitness
+    (S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)) (D : RealTimeInterval) (eps C1 C2 : ℝ) (x : M) (t : ℝ) where
   Q_pos : 0 < S.scalar t x
   time_mem : t ∈ D.carrier
   eps_pos : 0 < eps
@@ -194,19 +194,19 @@ structure CanonicalWitness {D : RealTimeInterval}
   radius : ℝ
   radius_lower : (Real.sqrt (S.scalar t x))⁻¹ ≤ radius
   radius_upper : radius ≤ C1 / Real.sqrt (S.scalar t x)
-  ball_inside : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x radius ⊆ domain.carrier
-  inside_ball : domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.base.metric t) x (2 * radius)
+  ball_inside : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x radius ⊆ domain.carrier
+  inside_ball : domain.carrier ⊆ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (S.metric t) x (2 * radius)
   scalar_bounds : ∀ y ∈ domain.carrier,
     C2⁻¹ * S.scalar t x ≤ S.scalar t y ∧ S.scalar t y ≤ C2 * S.scalar t x
   rm_bound : ∀ y ∈ domain.carrier,
     Real.sqrt (FlowMetricBall.rmNormSq S t y) ≤ C2 * S.scalar t x
-  alternative : CanonicalAlternative S eps C2 x t domain.carrier
+  alternative : CanonicalAlternative S D eps C2 x t domain.carrier
   volume : alternative.requiresVolume →
     ENNReal.ofReal (C2⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
-      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.base.metric t) domain.carrier
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M (S.metric t) domain.carrier
   gradient : ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel x,
     |scalarDifferential S t x v| ≤ C2 * S.scalar t x * Real.sqrt (S.scalar t x) *
-      Real.sqrt ((S.base.metric t).inner x v v)
+      Real.sqrt ((S.metric t).inner x v v)
   time_derivative : |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C2 * S.scalar t x ^ 2
 
 abbrev ConeChart (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) :=

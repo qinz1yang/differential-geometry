@@ -30,23 +30,23 @@ omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelEvolutionDiffInFrameOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S₁ S₂ : SolutionOn (I := I) (M := M) D)
+    (S₁ S₂ : SolutionFamily (I := I) (M := M))
     (gInv₁ gInv₂ : Real -> DifferentialGeometry.Integral.Connection.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (nablaRic₁ nablaRic₂ : Real -> M -> Idx -> Idx -> Idx -> Real)
     (h₁ : ChristoffelEvolutionEquationInFrameOn
-      (I := I) S₁ gInv₁ frame hframe nablaRic₁)
+      (I := I) S₁ D gInv₁ frame hframe nablaRic₁)
     (h₂ : ChristoffelEvolutionEquationInFrameOn
-      (I := I) S₂ gInv₂ frame hframe nablaRic₂) :
+      (I := I) S₂ D gInv₂ frame hframe nablaRic₂) :
     ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈ u →
       ∀ i j k : Idx,
         HasDerivWithinAt
           (fun s : Real =>
             DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-                (S₁.family.connection s) frame hframe x i j k -
+                (S₁.connection s) frame hframe x i j k -
               DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-                (S₂.family.connection s) frame hframe x i j k)
+                (S₂.connection s) frame hframe x i j k)
           (christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ (t : Real) x i j k -
             christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ (t : Real) x i j k)
           D.carrier
@@ -57,18 +57,17 @@ theorem christoffelEvolutionDiffInFrameOn
 omit [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem christoffelDiff_coeff
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S₁ S₂ : SolutionOn (I := I) (M := M) D)
+    (S₁ S₂ : SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (s : Real) (x : M) (i j k : Idx) :
     DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S₁.family.connection s) frame hframe x i j k -
+        (S₁.connection s) frame hframe x i j k -
       DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S₂.family.connection s) frame hframe x i j k =
+        (S₂.connection s) frame hframe x i j k =
     hframe.coeff k x
-      ((S₁.family.connection s (frame j) x) (frame i x) -
-        (S₂.family.connection s (frame j) x) (frame i x)) := by
+      ((S₁.connection s (frame j) x) (frame i x) -
+        (S₂.connection s (frame j) x) (frame i x)) := by
   simp [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame, map_sub]
 
 end Components

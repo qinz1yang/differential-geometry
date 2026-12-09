@@ -42,7 +42,7 @@ theorem ancientKappaSurface_fixed_smooth_models
     ∃ T : ℝ, 0 < T ∧ ∃ pi : SphereTwo → F.M,
       IsLocalDiffeomorph (𝓡 2) I ∞ pi ∧ IsCoveringMap pi ∧ Function.Surjective pi ∧
       (∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (v w : TangentSpace (𝓡 2) x),
-        (F.S.family.metric t).inner (pi x)
+        (F.S.metric t).inner (pi x)
             (mfderiv (𝓡 2) I pi x v) (mfderiv (𝓡 2) I pi x w) =
           (2 * (T - t)) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
             x v w) ∧

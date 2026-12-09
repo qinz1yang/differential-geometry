@@ -23,7 +23,7 @@ universe u
 theorem riemannianEDist_lt_near_left_at_extendAt_horizon (Hb : RetainedCoreHistory.{u})
     (hend : Hb.time (Fin.last Hb.eventCount) = Hb.horizon) {sb : ℝ}
     (Gb : (Hb.stage (Fin.last Hb.eventCount)).IncomingSlab (Hb.time (Fin.last Hb.eventCount)) sb)
-    (hG : Gb.flow.base.metric (Hb.time (Fin.last Hb.eventCount)) =
+    (hG : Gb.flow.metric (Hb.time (Fin.last Hb.eventCount)) =
       Hb.initialMetric (Fin.last Hb.eventCount))
     {tb : ℝ} (hat : Hb.time (Fin.last Hb.eventCount) < tb) (hts : tb < sb)
     (σ : Icc (0 : ℝ) (Hb.extendAt hend Gb hG hat hts).toHistory.horizon) :
@@ -33,11 +33,11 @@ theorem riemannianEDist_lt_near_left_at_extendAt_horizon (Hb : RetainedCoreHisto
           (Hb.extendAt hend Gb hG hat hts).toHistory.horizon)
       (p q : ((Hb.extendAt hend Gb hG hat hts).toHistory.stage
         (Fin.last (Hb.extendAt hend Gb hG hat hts).toHistory.eventCount)).Carrier) (X' : ℝ≥0∞),
-      riemannianEDistOf (((Hb.extendAt hend Gb hG hat hts).toHistory.finalSlab hfT).flow.base.metric
+      riemannianEDistOf (((Hb.extendAt hend Gb hG hat hts).toHistory.finalSlab hfT).flow.metric
         σ) p q < X' →
       ∃ s₁ : ℝ, s₁ < σ ∧ ∀ s' ∈ Icc s₁ (σ : ℝ),
         riemannianEDistOf (((Hb.extendAt hend Gb hG hat hts).toHistory.finalSlab
-          hfT).flow.base.metric s') p q < X' := by
+          hfT).flow.metric s') p q < X' := by
   intro hσ _ p q X' hX
   have hσt : (σ : ℝ) = tb := hσ
   have hlo : (Hb.time (Fin.last Hb.eventCount) + tb) / 2 < (σ : ℝ) := by rw [hσt]; linarith
@@ -55,7 +55,7 @@ theorem exists_extendAt_ceiling :
     (Hb : RetainedCoreHistory.{u})
     (hend : Hb.time (Fin.last Hb.eventCount) = Hb.horizon) {sb : ℝ}
     (Gb : (Hb.stage (Fin.last Hb.eventCount)).IncomingSlab (Hb.time (Fin.last Hb.eventCount)) sb)
-    (hG : Gb.flow.base.metric (Hb.time (Fin.last Hb.eventCount)) = Hb.initialMetric (Fin.last
+    (hG : Gb.flow.metric (Hb.time (Fin.last Hb.eventCount)) = Hb.initialMetric (Fin.last
       Hb.eventCount))
     {tb : ℝ} (hat : Hb.time (Fin.last Hb.eventCount) < tb) (hts : tb < sb)
     {Tn aSeed a σ : Icc (0 : ℝ) (Hb.extendAt hend Gb hG hat hts).toHistory.horizon}
@@ -354,7 +354,7 @@ theorem hceil_of_firstExit_extendAt {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg C
       ((H n).time (Fin.last (H n).eventCount)) (s n)}
     (hC2 : 0 ≤ C2') (hr : 0 < r)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n) (hts : ∀ n, t n < s n)
     (Kh : ℕ → ObservedHistory.{u})
@@ -463,7 +463,7 @@ theorem exists_isTracedRegion_of_firstExit_ceiling
     {a₀ : ℕ → ℝ} (hHI : ∀ n x, InFixedHamiltonIveyRegion ((H n).initialMetric 0) (a₀ n) x ∧
       -3 / a₀ n ≤ metricScalarAt ((H n).initialMetric 0) x)
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hcan : ∀ n i hi b, ((records n i hi).static b).hasCanonicalWindow)
     (hδF : ∀ n (i : Fin (H n).eventCount), T₀ n ≤ (H n).time i.succ →

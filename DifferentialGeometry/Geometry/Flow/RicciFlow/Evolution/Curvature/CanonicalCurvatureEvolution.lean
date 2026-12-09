@@ -21,14 +21,14 @@ variable [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [BoundarylessManifold I M]
 
 theorem covariantTimeDerivWithin_curvature_canonical_residual {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (k : ℕ) (t : RealTimeInterval.RegularTime D) (x : M) :
-    covariantTimeDerivWithin S.base.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
-      metricTraceFirstTwo0STensor (S.base.metric (t : ℝ))
+    covariantTimeDerivWithin S.metric (fun r => nablaKRm04Field S r k x) D.carrier (t : ℝ) =
+      metricTraceFirstTwo0STensor (S.metric (t : ℝ))
         (nablaKRm04Field S (t : ℝ) (k + 2) x) + rmResidualField S t k x +
-      ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
+      ricciTimeCorrection (S.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x) := by
   have hd := (hasDerivWithinAt_curvature_canonical_residual S hS k t x).derivWithin
     (uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2))
   exact congrArg (fun V : Tensor0SSpace (4 + k) I x =>
-    V + ricciTimeCorrection (S.base.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x)) hd
+    V + ricciTimeCorrection (S.metric (t : ℝ)) (nablaKRm04Field S (t : ℝ) k x)) hd
 end DifferentialGeometry.RicciFlow

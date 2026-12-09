@@ -21,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M]
 
-theorem mvfderiv_nablaKRm04Field_frameComp {D : RealTimeInterval} {n : ℕ}
-    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (k : ℕ) (x : M) (w : TangentSpace I x)
+theorem mvfderiv_nablaKRm04Field_frameComp {n : ℕ}
+    (S : SolutionFamily (I := I) (M := M)) (t : ℝ) (k : ℕ) (x : M) (w : TangentSpace I x)
     (V : Fin n → (y : M) → TangentSpace I y) (τ : Fin (4 + k) → Fin n)
-    (hVpar : ∀ a, ((S.family.connection t) (V a) x) w = 0)
+    (hVpar : ∀ a, ((S.connection t) (V a) x) w = 0)
     (hVs : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
       (fun y => (⟨y, V a y⟩ : TotalSpace E (TangentSpace I : M → Type _))) x) :
     mvfderiv I (fun p => nablaKRm04Field (I := I) S t k p (fun a => V (τ a) p)) x w =
@@ -34,7 +34,7 @@ theorem mvfderiv_nablaKRm04Field_frameComp {D : RealTimeInterval} {n : ℕ}
     (F := E) (V := TangentSpace I) x w
   have hstep := TotalNabla0SRealizes.eval_C1_slots
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (cov := S.family.connection t) (α := nablaKRm04Field (I := I) S t k)
+    (cov := S.connection t) (α := nablaKRm04Field (I := I) S t k)
     (nablaAlpha := nablaKRm04Field (I := I) S t (k + 1))
     (nablaKRm04Field_realizes (I := I) S t k) X
     (fun a : Fin (4 + k) => V (τ a)) x
@@ -43,7 +43,7 @@ theorem mvfderiv_nablaKRm04Field_frameComp {D : RealTimeInterval} {n : ℕ}
   have hzero : ∀ a : Fin (4 + k),
       (nablaKRm04Field (I := I) S t k x)
         (Function.update (fun b : Fin (4 + k) => V (τ b) x) a
-          (((S.family.connection t) (V (τ a)) x) w)) = 0 := by
+          (((S.connection t) (V (τ a)) x) w)) = 0 := by
     intro a
     rw [hVpar (τ a)]
     exact MultilinearMap.map_update_zero

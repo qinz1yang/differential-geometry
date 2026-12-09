@@ -25,22 +25,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-namespace SolutionOn
-
-theorem hasDerivAt_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (α c : ℝ) {t : ℝ} (ht : t ∈ D.regular)
+namespace SolutionFamily
+theorem hasDerivAt_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (α c : ℝ) {t : ℝ} (ht : t ∈ D.regular)
     (hpos : 0 < t + c) :
     HasDerivAt
       (fun s : ℝ => (s + c) ^ (-α) *
-        (riemannianVolumeMeasure I M (S.family.metric s) univ).toReal)
+        (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
       (-(t + c) ^ (-α) *
         ∫ x, (S.scalar t x + α / (t + c))
-          ∂riemannianVolumeMeasure I M (S.family.metric t)) t := by
-  let μ := riemannianVolumeMeasure I M (S.family.metric t)
+          ∂riemannianVolumeMeasure I M (S.metric t)) t := by
+  let μ := riemannianVolumeMeasure I M (S.metric t)
   let : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (S.family.metric t)
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (S.metric t)
   have hscalar : Integrable (S.scalar t) μ :=
-    (metricScalar_smooth (S.family.metric t)).continuous.integrable_of_hasCompactSupport
+    (metricScalar_smooth (S.metric t)).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hpower : HasDerivAt (fun s : ℝ => (s + c) ^ (-α))
       ((-α) * (t + c) ^ (-α - 1)) t := by
@@ -55,24 +54,24 @@ theorem hasDerivAt_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
   simp only [smul_eq_mul, Measure.real_def, Real.rpow_sub_one hpos.ne']
   ring
 
-theorem antitoneOn_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (α c : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
+theorem antitoneOn_rpow_mul_volume (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (α c : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hcarrier : J ⊆ D.carrier) (hregular : interior J ⊆ D.regular)
     (hpos : ∀ t ∈ J, 0 < t + c)
     (hscalar : ∀ t ∈ interior J, ∀ x : M, -α / (t + c) ≤ S.scalar t x) :
     AntitoneOn
       (fun t : ℝ => (t + c) ^ (-α) *
-        (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal) J := by
+        (riemannianVolumeMeasure I M (S.metric t) univ).toReal) J := by
   apply DifferentialGeometry.Integral.Measure.antitoneOn_rpow_mul_volume_of_scalar_lower_bound
-    (mu := fun t => riemannianVolumeMeasure I M (S.family.metric t))
+    (mu := fun t => riemannianVolumeMeasure I M (S.metric t))
     (V := fun t =>
-      (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal)
+      (riemannianVolumeMeasure I M (S.metric t) univ).toReal)
     (s := fun t x => S.scalar t x) hJ
   · exact (S.continuousOn_volume hS).mono hcarrier
   · exact hpos
   · intro t ht
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (S.family.metric t)
+      (S.metric t)
   · intro t ht
     simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
   · intro t ht
@@ -80,12 +79,11 @@ theorem antitoneOn_rpow_mul_volume (S : SolutionOn (I := I) (M := M) D)
   · exact hscalar
   · intro t ht
     let : IsFiniteMeasure
-        (riemannianVolumeMeasure I M (S.family.metric t)) :=
+        (riemannianVolumeMeasure I M (S.metric t)) :=
       riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-        (S.family.metric t)
-    exact (metricScalar_smooth (S.family.metric t)).continuous.integrable_of_hasCompactSupport
+        (S.metric t)
+    exact (metricScalar_smooth (S.metric t)).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
-end SolutionOn
-
+end SolutionFamily
 end DifferentialGeometry.RicciFlow

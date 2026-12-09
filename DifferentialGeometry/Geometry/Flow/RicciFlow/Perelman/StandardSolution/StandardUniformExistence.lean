@@ -25,17 +25,16 @@ abbrev StandardInitialExistence.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev StandardInitialExistence.S3 := Metric.sphere (0 : StandardInitialExistence.E4) 1
 
 private theorem cap_ricciNorm_bound
-    (τ : ℝ) (hτ : 0 ≤ τ)
-    (S : SolutionOn (I := 𝓡 3) (M := StandardInitialExistence.S3) (RealTimeInterval.closed 0 τ hτ))
+    (S : SolutionFamily (I := 𝓡 3) (M := StandardInitialExistence.S3))
     (t : ℝ) (y : StandardInitialExistence.S3) (B : ℝ)
-    (hR : Real.sqrt (normSq0S (S.base.metric t) y 4 (nablaKRm04Field S t 0 y)) ≤ B) :
+    (hR : Real.sqrt (normSq0S (S.metric t) y 4 (nablaKRm04Field S t 0 y)) ≤ B) :
     ricciNorm S t y ≤ 81 * B ^ 2 := by
   have hRsq := (Real.sqrt_le_iff.mp hR).2
   have hh := ricTower_normSq_le S t 0 y
   norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
     Nat.reduceAdd, pow_succ, pow_zero] at hh
   change ricciNorm S t y ≤ 81 *
-    normSq0S (S.base.metric t) y 4 (nablaKRm04Field S t 0 y) at hh
+    normSq0S (S.metric t) y 4 (nablaKRm04Field S t 0 y) at hh
   exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
 
 theorem exists_uniform_bounded_complete_cap_limit :
@@ -57,7 +56,7 @@ theorem exists_uniform_bounded_complete_cap_limit :
     hbound, hcovTail, hzero, hc, hg, hpde, _⟩ := hdata north
   refine ⟨co.gInf, hzero, hc, hg, hpde, ?_⟩
   have hRicSeq (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : StandardInitialExistence.S3) :=
-    cap_ricciNorm_bound τ hτ.le (S j) t y (B 0)
+    cap_ricciNorm_bound (S j) t y (B 0)
       (hRm 0 j 0 0 (by norm_num) t ht y)
   intro t ht x
   have hconv := co.ricNorm_convergence_at (compactCapPointedMaps north S hS)

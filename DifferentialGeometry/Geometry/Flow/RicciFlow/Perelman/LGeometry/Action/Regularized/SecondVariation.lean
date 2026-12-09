@@ -38,10 +38,10 @@ variable {D : RealTimeInterval}
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasDerivAt_integral_lRegularizedEulerPair_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (Set.uIcc a b) x Z) :
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z) :
     HasDerivAt
       (fun u : Real ↦
         ∫ s in a..b,
@@ -172,7 +172,7 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
     have hpoint := lRegularizedEuler_deriv (I := I) S T s f W hfAt hW
     have hzero :
         lRegularizedEulerPair S T (f 0) s
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (fun u : Real ↦ f u s) W 0) = 0 := by
       simp only [lRegularizedEulerPair]
       rw [(hgeo.2.2 s hs).2.2.2, sub_self, map_zero]
@@ -188,10 +188,10 @@ theorem hasDerivAt_integral_lRegularizedEulerPair_variation
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem hasDerivAt_deriv_lRegularizedAction
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (Set.uIcc a b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z)
     (hfixa : ∀ u : Real, f u a = f 0 a)
     (hfixb : ∀ u : Real, f u b = f 0 b) :
     HasDerivAt
@@ -259,10 +259,10 @@ private theorem hasDerivAt_deriv_lRegularizedAction
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem continuousOn_lRegularizedJacobiPair_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (Set.uIcc a b) x Z) :
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z) :
     ContinuousOn
       (fun s : Real ↦
         lRegularizedJacobiPair S T (f 0)
@@ -332,7 +332,7 @@ theorem continuousOn_lRegularizedJacobiPair_variation
     have hpoint := lRegularizedEuler_deriv (I := I) S T s f W hfAt hW
     have hzero :
         lRegularizedEulerPair S T (f 0) s
-          (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+          (covDerivAlong (I := I) (S.metric (T - s ^ 2))
             (fun u : Real ↦ f u s) W 0) = 0 := by
       simp only [lRegularizedEulerPair]
       rw [(hgeo.2.2 s hs).2.2.2, sub_self, map_zero]
@@ -345,10 +345,10 @@ theorem continuousOn_lRegularizedJacobiPair_variation
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem lRegularizedAction_second_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
     (a b : Real) (x : M) (Z : TangentSpace I x)
-    (hgeo : IsLRegularizedCurveOn S T (f 0) (Set.uIcc a b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T (f 0) (Set.uIcc a b) x Z)
     (hfixa : ∀ u : Real, f u a = f 0 a)
     (hfixb : ∀ u : Real, f u b = f 0 b) :
     HasDerivAt
@@ -363,8 +363,8 @@ theorem lRegularizedAction_second_variation
   let Y : (s : Real) → TangentSpace I (alpha s) := fun s ↦
     lVelocity (I := I) (fun u : Real ↦ f u s) 0
   let B : Real → Real := fun s ↦
-    (S.base.metric (T - s ^ 2)).inner (alpha s)
-      (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)
+    (S.metric (T - s ^ 2)).inner (alpha s)
+      (covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha Y s)
       (Y s)
   let J : Real → Real := fun s ↦
     lRegularizedJacobiPair S T alpha Y s (Y s)
@@ -373,7 +373,7 @@ theorem lRegularizedAction_second_variation
   let W : Set (Real × Real) :=
     {p : Real × Real | T - p.1 ∈ D.regular}
   let Q : Real × Real → Real := fun p ↦
-    (S.base.metric (T - p.1)).inner (alpha p.2) (Y p.2) (Y p.2)
+    (S.metric (T - p.1)).inner (alpha p.2) (Y p.2) (Y p.2)
   let dQ : Real × Real → Real := fun p ↦
     fderiv Real Q p (0, 1)
   let Braw : Real → Real := fun s ↦ dQ (s ^ 2, s) / 2
@@ -400,7 +400,7 @@ theorem lRegularizedAction_second_variation
   have hZ : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
         (fun r : Real ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) alpha Y r) s) s := by
+          (S.metric (T - s ^ 2)) alpha Y r) s) s := by
     intro s _
     simpa only [alpha, Y] using
       (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.2
@@ -446,14 +446,14 @@ theorem lRegularizedAction_second_variation
         (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.1
     have hinner := inner_deriv_at
       (I := I) (n := (8 : WithTop ENat)) (by norm_num)
-      (S.base.metric (T - s ^ 2)) alpha Y Y s
+      (S.metric (T - s ^ 2)) alpha Y Y s
       halphaAll.contMDiffAt hYs hYs
     have hdQEq : dQ (s ^ 2, s) = 2 * B s := by
       have heq := hslice.unique (by
         simpa only [Q] using hinner)
       rw [heq]
       simp only [B]
-      rw [(S.base.metric (T - s ^ 2)).symm]
+      rw [(S.metric (T - s ^ 2)).symm]
       ring
     dsimp only [Braw]
     rw [hdQEq]

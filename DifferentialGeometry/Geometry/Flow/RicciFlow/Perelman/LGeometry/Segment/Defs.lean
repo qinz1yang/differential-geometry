@@ -21,16 +21,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
 
-def isFiniteActionLCurve (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
+def isFiniteActionLCurve (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     (Ω : Set (M × ℝ)) (a b : ℝ) (gamma : ℝ → M) : Prop :=
-  (let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace;
+  (let _ : PseudoMetricSpace M := (S.metric T).toPseudoMetricSpace;
     AbsolutelyContinuousOnInterval gamma a b) ∧
     (∀ᵐ s ∂volume.restrict (Icc a b), MDifferentiableAt 𝓘(ℝ, ℝ) I gamma s) ∧
     IntervalIntegrable (lDensity S T gamma) volume a b ∧
     ∀ s ∈ Icc a b, (gamma s, T - s) ∈ Ω
 
 theorem isFiniteActionLCurve_congr_region
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
+    (S : SolutionFamily (I := I) (M := M)) (T : ℝ)
     {Ω Ω' : Set (M × ℝ)} {a b : ℝ} (gamma : ℝ → M)
     (hΩ : ∀ r ∈ Icc a b, (gamma r, T - r) ∈ Ω ↔ (gamma r, T - r) ∈ Ω') :
     isFiniteActionLCurve S T Ω a b gamma ↔ isFiniteActionLCurve S T Ω' a b gamma := by

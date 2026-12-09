@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (compact_ricciFlow_volumeVariation_on_regular)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.SolutionOn
+namespace DifferentialGeometry.RicciFlow.SolutionFamily
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -36,17 +36,17 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_sq_of_heat_potential
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (flowG S) V u)
     {t : ℝ} (ht : t ∈ D.regular) (hV : Continuous (V t)) :
     HasDerivAt
       (fun s : ℝ => ∫ x, (u s x) ^ 2
-        ∂riemannianVolumeMeasure I M (S.family.metric s))
-      (-2 * (∫ x, normGradSqFun (S.family.metric t) (u t) x
-          ∂riemannianVolumeMeasure I M (S.family.metric t)) +
+        ∂riemannianVolumeMeasure I M (S.metric s))
+      (-2 * (∫ x, normGradSqFun (S.metric t) (u t) x
+          ∂riemannianVolumeMeasure I M (S.metric t)) +
         ∫ x, (2 * V t x - S.scalar t x) * (u t x) ^ 2
-          ∂riemannianVolumeMeasure I M (S.family.metric t)) t := by
-  let g := S.family.metric t
+          ∂riemannianVolumeMeasure I M (S.metric t)) t := by
+  let g := S.metric t
   let μ := riemannianVolumeMeasure I M g
   let volumeFinite : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
@@ -92,7 +92,7 @@ theorem hasDerivAt_integral_sq_of_heat_potential
       rw [integral_add (hULint.const_mul 2) hpotentialInt, integral_const_mul, hGreen]
       ring
 
-end DifferentialGeometry.RicciFlow.SolutionOn
+end DifferentialGeometry.RicciFlow.SolutionFamily
 
 noncomputable section
 
@@ -120,7 +120,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2)
     {u : ℝ → M → ℝ} {ut : M → ℝ} {t : ℝ} (ht : t ∈ D.regular)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -128,11 +128,11 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
     (hut : ContMDiff I 𝓘(ℝ, ℝ) ∞ ut)
     (htime : ∀ x, HasDerivAt (fun s => u s x) (ut x) t) :
     HasDerivAt
-      (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
+      (fun s => ∫ x, normGradSqFun (I := I) (S.metric s) (u s) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s)))
       (-2 * ∫ x, ut x * laplacian (I := I)
-          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
+          (leviCivitaConnection (I := I) (S.metric t)) (S.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) t := by
   have hgen := DifferentialGeometry.RicciFlow.hasDerivAt_integral_normGradSqFun_of_ricciFlow
     S hS ht hu hut htime
   refine hgen.congr_deriv ?_
@@ -143,57 +143,57 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
       ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨hs, mem_univ x⟩)).comp x
         (contMDiffAt_const.prodMk contMDiffAt_id)
   have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
-    (I := I) (S.family.metric t) hut (hslice t ht) (HasCompactSupport.of_compactSpace _)
-  change (∫ x, (S.family.metric t).inner x
-      (gradientFun (I := I) (S.family.metric t) ut x)
-      (gradientFun (I := I) (S.family.metric t) (u t) x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
-    -∫ x, ut x * ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x
-      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) at hgreen
+    (I := I) (S.metric t) hut (hslice t ht) (HasCompactSupport.of_compactSpace _)
+  change (∫ x, (S.metric t).inner x
+      (gradientFun (I := I) (S.metric t) ut x)
+      (gradientFun (I := I) (S.metric t) (u t) x)
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) =
+    -∫ x, ut x * ΔG (I := I) (S.metric t) ⟨u t, hslice t ht⟩ x
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) at hgreen
   calc
-    (∫ x, 2 * (S.family.metric t).inner x
-        (gradientFun (I := I) (S.family.metric t) ut x)
-        (gradientFun (I := I) (S.family.metric t) (u t) x) +
-        2 * ricciTensor (I := I) (S.family.metric t) x
-          (gradientFun (I := I) (S.family.metric t) (u t) x)
-          (gradientFun (I := I) (S.family.metric t) (u t) x) -
-        S.scalar t x * normGradSqFun (I := I) (S.family.metric t) (u t) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) =
-        ∫ x, 2 * (S.family.metric t).inner x
-          (gradientFun (I := I) (S.family.metric t) ut x)
-          (gradientFun (I := I) (S.family.metric t) (u t) x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
+    (∫ x, 2 * (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t) ut x)
+        (gradientFun (I := I) (S.metric t) (u t) x) +
+        2 * ricciTensor (I := I) (S.metric t) x
+          (gradientFun (I := I) (S.metric t) (u t) x)
+          (gradientFun (I := I) (S.metric t) (u t) x) -
+        S.scalar t x * normGradSqFun (I := I) (S.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) =
+        ∫ x, 2 * (S.metric t).inner x
+          (gradientFun (I := I) (S.metric t) ut x)
+          (gradientFun (I := I) (S.metric t) (u t) x)
+          ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) := by
       apply integral_congr_ae
       filter_upwards [] with x
-      have hzero : 2 * ricciTensor (I := I) (S.family.metric t) x
-            (gradientFun (I := I) (S.family.metric t) (u t) x)
-            (gradientFun (I := I) (S.family.metric t) (u t) x) -
-          S.scalar t x * normGradSqFun (I := I) (S.family.metric t) (u t) x = 0 := by
+      have hzero : 2 * ricciTensor (I := I) (S.metric t) x
+            (gradientFun (I := I) (S.metric t) (u t) x)
+            (gradientFun (I := I) (S.metric t) (u t) x) -
+          S.scalar t x * normGradSqFun (I := I) (S.metric t) (u t) x = 0 := by
         rw [ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two
-          (S.family.metric t) hdim x]
-        rw [show (S.family.metric t).inner x
-            (gradientFun (I := I) (S.family.metric t) (u t) x)
-            (gradientFun (I := I) (S.family.metric t) (u t) x) =
-          normGradSqFun (I := I) (S.family.metric t) (u t) x from rfl]
-        rw [show S.scalar t x = metricScalarAt (I := I) (S.family.metric t) x from rfl]
+          (S.metric t) hdim x]
+        rw [show (S.metric t).inner x
+            (gradientFun (I := I) (S.metric t) (u t) x)
+            (gradientFun (I := I) (S.metric t) (u t) x) =
+          normGradSqFun (I := I) (S.metric t) (u t) x from rfl]
+        rw [show S.scalar t x = metricScalarAt (I := I) (S.metric t) x from rfl]
         ring
       linarith
-    _ = 2 * ∫ x, (S.family.metric t).inner x
-        (gradientFun (I := I) (S.family.metric t) ut x)
-        (gradientFun (I := I) (S.family.metric t) (u t) x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) :=
+    _ = 2 * ∫ x, (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t) ut x)
+        (gradientFun (I := I) (S.metric t) (u t) x)
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) :=
       integral_const_mul _ _
     _ = -2 * ∫ x, ut x * laplacian (I := I)
-          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)) := by
+          (leviCivitaConnection (I := I) (S.metric t)) (S.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t)) := by
       rw [hgreen]
       have hlap : ∀ x : M,
-          laplacian (I := I) (leviCivitaConnection (I := I) (S.family.metric t))
-            (S.family.metric t) (u t) x =
-          ΔG (I := I) (S.family.metric t) ⟨u t, hslice t ht⟩ x := by
+          laplacian (I := I) (leviCivitaConnection (I := I) (S.metric t))
+            (S.metric t) (u t) x =
+          ΔG (I := I) (S.metric t) ⟨u t, hslice t ht⟩ x := by
         intro x
         exact
-          laplacian_levi_eq (I := I) (S.family.metric t) (hslice t ht) x
+          laplacian_levi_eq (I := I) (S.metric t) (hslice t ht) x
       simp_rw [hlap]
       ring
 
@@ -225,27 +225,27 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2)
     {V u : ℝ → M → ℝ} (hu : IsHeatPotOn D (flowG S) V u)
     {t : ℝ} (ht : t ∈ D.regular)
     (hV : ContMDiff I 𝓘(ℝ, ℝ) ∞ (V t)) :
     HasDerivAt
-      (fun s => ∫ x, normGradSqFun (I := I) (S.family.metric s) (u s) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric s)))
+      (fun s => ∫ x, normGradSqFun (I := I) (S.metric s) (u s) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric s)))
       (-2 * (∫ x, (laplacian (I := I)
-          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x) ^ 2
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) -
+          (leviCivitaConnection (I := I) (S.metric t)) (S.metric t) (u t) x) ^ 2
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) -
         2 * ∫ x, V t x * u t x * laplacian (I := I)
-          (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
+          (leviCivitaConnection (I := I) (S.metric t)) (S.metric t) (u t) x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) (S.metric t))) t := by
   let L : M → ℝ := laplacian (I := I)
-    (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t)
-  let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t)
+    (leviCivitaConnection (I := I) (S.metric t)) (S.metric t) (u t)
+  let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) (S.metric t)
   have husmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) :=
     hu.sliceSmooth t (D.regular_subset ht)
   have hL : ContMDiff I 𝓘(ℝ, ℝ) ∞ L :=
-    contMDiff_laplacian_leviCivita (S.family.metric t) husmooth
+    contMDiff_laplacian_leviCivita (S.metric t) husmooth
   have hut : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => L x + V t x * u t x) :=
     hL.add (hV.mul husmooth)
   have htime (x : M) :
@@ -253,10 +253,10 @@ theorem hasDerivAt_integral_normGradSqFun_of_isHeatPotOn_of_finrank_eq_two
     hu.equation t ht x
   have hLL : Integrable (fun x => (L x) ^ 2) μ :=
     DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (S.family.metric t) (hL.continuous.pow 2) (HasCompactSupport.of_compactSpace _)
+      (S.metric t) (hL.continuous.pow 2) (HasCompactSupport.of_compactSpace _)
   have hVuL : Integrable (fun x => V t x * u t x * L x) μ :=
     DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (S.family.metric t) ((hV.continuous.mul husmooth.continuous).mul hL.continuous)
+      (S.metric t) ((hV.continuous.mul husmooth.continuous).mul hL.continuous)
       (HasCompactSupport.of_compactSpace _)
   have hsplit : (∫ x, (L x + V t x * u t x) * L x ∂μ) =
       (∫ x, (L x) ^ 2 ∂μ) + ∫ x, V t x * u t x * L x ∂μ := by

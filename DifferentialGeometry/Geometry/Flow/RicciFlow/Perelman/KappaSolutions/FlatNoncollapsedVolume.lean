@@ -43,9 +43,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
     (time : D.FlowTime)
-    (hcomplete : RiemannianMetricComplete (S.base.metric (time : ℝ)))
+    (hcomplete : RiemannianMetricComplete (S.metric (time : ℝ)))
     (hflat : ∀ y : M, FlowMetricBall.rmNormSq S (time : ℝ) y = 0)
     {κ : ℝ} (hκ : 0 < κ)
     (hNC : ∀ B : FlowMetricBall S time, B.IsSpatiallyKappaNoncollapsed κ)
@@ -53,18 +53,18 @@ theorem flowMetricBall_volume_eq_euclidean_of_flat_noncollapsed
     B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
       ENNReal.ofReal (B.radius ^ Module.finrank ℝ E) := by
   have hflatMetric : ∀ y : M, Tensor0SBundle.normSq0S (I := I)
-      (S.base.metric (time : ℝ)) y 4
-      (metricRm04At (I := I) (S.base.metric (time : ℝ)) y) = 0 := hflat
-  change riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : ℝ))
-      (riemannianBallOf (S.base.metric (time : ℝ)) B.center B.radius) = _
+      (S.metric (time : ℝ)) y 4
+      (metricRm04At (I := I) (S.metric (time : ℝ)) y) = 0 := hflat
+  change riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ))
+      (riemannianBallOf (S.metric (time : ℝ)) B.center B.radius) = _
   apply _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianBallOf_volume_eq_euclidean_of_flat_of_noncollapsed
-    (S.base.metric (time : ℝ)) hcomplete hflatMetric hκ _ B.center B.radius_pos
+    (S.metric (time : ℝ)) hcomplete hflatMetric hκ _ B.center B.radius_pos
   intro p r hr hcurv
   let ball : FlowMetricBall S time := ⟨p, r, hr⟩
   have hcontrolled : ball.IsSpatiallyRmControlled := hcurv
   have hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
-      riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (time : ℝ))
-        (riemannianBallOf (S.base.metric (time : ℝ)) p r) := (hNC ball hcontrolled).2
+      riemannianVolumeMeasure (I := I) (M := M) (S.metric (time : ℝ))
+        (riemannianBallOf (S.metric (time : ℝ)) p r) := (hNC ball hcontrolled).2
   simpa only [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hr.le] using hvolume
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

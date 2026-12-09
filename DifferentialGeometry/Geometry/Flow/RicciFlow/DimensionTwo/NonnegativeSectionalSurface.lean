@@ -51,14 +51,14 @@ theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace 
   set Bs : ℝ := Real.sqrt (2 * B ^ 2 + 1) with hBs
   have hBpos : 0 < Bs := Real.sqrt_pos.mpr (by positivity)
   have hcurv : ∀ k t, t ∈ Icc 0 T → ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S ((F k).S.base.metric t) x 4
-        (metricRm04 ((F k).S.base.metric t) x)) ≤ Bs := fun k t ht => (hF k t ht).1
+      Real.sqrt (Tensor0SBundle.normSq0S ((F k).S.metric t) x 4
+        (metricRm04 ((F k).S.metric t) x)) ≤ Bs := fun k t ht => (hF k t ht).1
   have hhalf : T / 2 ∈ Icc 0 T := ⟨by linarith, by linarith⟩
   obtain ⟨hcomplete, -, ⟨hgeom⟩, ⟨hinj⟩⟩ :=
     positiveTimeSlice_canonical_compactness_hypotheses_of_bilipschitz (I := I) gSeq T Bs hT hBpos
       τ hτ F hcurv gRef hΛ hbil p
   exact exists_sectional_nonneg_of_bounded_geometry_limit p
-    (fun k => (F k).S.base.metric (T / 2)) hcomplete hgeom hinj
+    (fun k => (F k).S.metric (T / 2)) hcomplete hgeom hinj
     (Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * Bs * (T / 2)) * (max d₀ 0 + 1))
     (fun k x y => riemannianEDistOf_le_of_flowTo (F k) (hτ k) hBpos (hcurv k) (hdiam k) hhalf
       x y)

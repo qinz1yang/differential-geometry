@@ -70,13 +70,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem solution_chartGramOp_spatial_fderiv_continuousOn_closed
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular) (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (S.family D) p (z.1, y)) z.2)
       (Icc c b ×ˢ (extChartAt I p).target) := by
-  exact chartGramOp_spatial_fderiv_continuousOn S.family p (fun _ hz => hz.2)
+  exact chartGramOp_spatial_fderiv_continuousOn (S.family D) p (fun _ hz => hz.2)
     (solution_chartGram_jets_continuousOn_closed S hS hac hcb hslab hreg p 1)
 
 end DifferentialGeometry.RicciFlow.Perelman
@@ -100,10 +100,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval}
 
 theorem solution_chartGramOp_spatial_fderiv_continuousOn_carrier
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
-      (fun y : E => chartGramOp S.family p (z.1, y)) z.2)
+      (fun y : E => chartGramOp (S.family D) p (z.1, y)) z.2)
       (Iic b ×ˢ (extChartAt I p).target) := by
   let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rintro ⟨t, x⟩ ⟨ht, hx⟩
@@ -305,7 +305,7 @@ theorem exists_lRegularizedMin_of_ancient
   rintro r ⟨alpha, _, _, _, rfl⟩
   apply intervalIntegral.integral_nonneg (Real.sqrt_nonneg tau)
   intro s hs
-  change 0 ≤ (1 / 2 : ℝ) * (F.S.base.metric (0 - s ^ 2)).inner (alpha s)
+  change 0 ≤ (1 / 2 : ℝ) * (F.S.metric (0 - s ^ 2)).inner (alpha s)
     (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
     2 * s ^ 2 * F.S.scalar (0 - s ^ 2) (alpha s)
   exact add_nonneg (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha s))
@@ -353,7 +353,7 @@ theorem exists_lRegularizedMin_contMDiffOn_one_of_ancient
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   obtain ⟨gamma, m, t, p, u, hgamma, hga, hgb, ht, ht0, htl, hsrc, hrep,
@@ -412,7 +412,7 @@ theorem exists_lRegularizedMin_contMDiffOn_one_regularizedGeodesicOn_of_ancient
     ∃ (gamma : ℝ → F.M) (m : ℕ) (t : Fin (m + 1) → ℝ) (p : Fin m → F.M)
       (u : (i : Fin m) → timeH1 E (partitionIntervalLength t i)),
       ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc 0 (Real.sqrt tau)) ∧
-      IsLRegularizedGeodesicOn F.S 0 gamma (Ioo 0 (Real.sqrt tau)) ∧
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Ioo 0 (Real.sqrt tau)) ∧
       Continuous gamma ∧ gamma 0 = x ∧ gamma (Real.sqrt tau) = y ∧
       Monotone t ∧ t 0 = 0 ∧ t (Fin.last m) = Real.sqrt tau ∧
       (∀ i, MapsTo gamma (Icc (t i.castSucc) (t i.succ)) (chartAt H (p i)).source) ∧
@@ -428,7 +428,7 @@ theorem exists_lRegularizedMin_contMDiffOn_one_regularizedGeodesicOn_of_ancient
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, ht, z, hz⟩ := hF.notFlat
     exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   let : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I F.M
   let : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   obtain ⟨gamma, m, t, p, u, hc1, hgamma, hga, hgb, ht, ht0, htl, hsrc, hrep,
@@ -439,7 +439,7 @@ theorem exists_lRegularizedMin_contMDiffOn_one_regularizedGeodesicOn_of_ancient
         lRegularizedAction F.S 0 delta 0 (Real.sqrt tau) := by
     intro delta hd hda hdb
     exact hmin delta hd (hda.trans hga) (hdb.trans hgb)
-  have hgeo : IsLRegularizedGeodesicOn F.S 0 gamma (Ioo 0 (Real.sqrt tau)) := by
+  have hgeo : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 gamma (Ioo 0 (Real.sqrt tau)) := by
     apply lMinCurve_regularizedGeodesicOn_of_spatial_derivatives F.S F.isSolution 0 0 (Real.sqrt tau)
       t ht ht0 htl p gamma hgamma u hsrc hrep
       (Iic 0) (by simpa only [ancientTimeInterval_carrier] using (Subset.rfl : Iic (0 : ℝ) ⊆ Iic 0))
@@ -486,7 +486,7 @@ theorem exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient
     (x y : F.M) {tau : ℝ} (htau : 0 < tau) :
     ∃ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)) ∧ alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
+      IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)) ∧ alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 x y tau ∧
       ∀ delta : ℝ → F.M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
         delta 0 = x → delta (Real.sqrt tau) = y →
@@ -502,7 +502,7 @@ theorem exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient
     intro s hs
     rw [uIoo_of_le (Real.sqrt_nonneg tau)] at hs
     exact heqOn ⟨hs.1.le, hs.2.le⟩
-  have hgeoAlpha : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)) := by
+  have hgeoAlpha : IsLRegularizedGeodesicOn F.S ancientTimeInterval 0 alpha (Ioo 0 (Real.sqrt tau)) := by
     apply hgeo.congr_of_eventuallyEq
     intro r hr
     exact heqOn.eventuallyEq_of_mem (mem_of_superset (isOpen_Ioo.mem_nhds hr) Ioo_subset_Icc_self)

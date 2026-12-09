@@ -19,7 +19,7 @@ universe u
 theorem OrientedThreeStage.IncomingSlab.one_div_le_endpoint_sub_of_scalar_bound
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (hsing : G.SingularEndpoint) {a₀ h B : ℝ} (ha₀ : 0 < a₀) (hh : a₀ ≤ h)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.base.metric a) h x)
+    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.metric a) h x)
     (hscalar : ∀ x, G.flow.scalar a x ≤ B) :
     1 / (2592 * (2 * Real.sqrt 3 * (max B 0 / 2 + max B (Real.exp 4 / a₀)))) ≤ s - a := by
   apply G.one_div_le_endpoint_sub_of_initial_curvature_bound hsing
@@ -28,7 +28,7 @@ theorem OrientedThreeStage.IncomingSlab.one_div_le_endpoint_sub_of_scalar_bound
     have hn : 0 ≤ max B 0 := le_max_right _ _
     positivity
   · intro x
-    exact sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric a) x
+    exact sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric a) x
       ha₀ hh (hfixed x) (hscalar x)
 
 namespace ObservedHistory
@@ -55,8 +55,8 @@ theorem riemannNorm_initial_le_of_scalar_upper_bound
   have hmetric : H.stageMetric i.castSucc (H.time i.castSucc) = H.initialMetric i.castSucc := by
     simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using H.event_initial i
   intro x
-  change Real.sqrt (normSq0S ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x 4
-    (metricRm04At ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x)) ≤ _
+  change Real.sqrt (normSq0S ((H.event i).incoming.flow.metric (H.time i.castSucc)) x 4
+    (metricRm04At ((H.event i).incoming.flow.metric (H.time i.castSucc)) x)) ≤ _
   rw [H.event_initial]
   apply sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (H.initialMetric i.castSucc) x
     (a := a₀ + H.time i.castSucc) ha₀ (by linarith [H.time_nonneg i.castSucc]) ?_ (hreset x)

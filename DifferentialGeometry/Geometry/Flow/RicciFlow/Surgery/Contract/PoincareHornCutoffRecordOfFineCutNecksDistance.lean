@@ -51,7 +51,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
       (L : G.TerminalLimitMetric) (hsing : G.SingularEndpoint)
       (stepParameters : CutoffParameters)
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
     a ≤ s →
     let D : OneStepIncoming := {
@@ -137,7 +137,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
         (∃ (Eappend : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qout
             (H.time (Fin.last H.eventCount)) D.endTime)
           (hOldAppend : Eappend.old = Eappend.transition.trace.retainedCore)
-          (hInitial : Eappend.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+          (hInitial : Eappend.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
             H.initialMetric (Fin.last H.eventCount)),
           HEq Eappend E ∧ K = H.appendEvent Eappend.incoming.lt
             (Eappend.toRetainedCoreEvent hOldAppend) hInitial) ∧

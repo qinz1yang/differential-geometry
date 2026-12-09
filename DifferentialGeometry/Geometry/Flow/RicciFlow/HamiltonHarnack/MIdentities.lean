@@ -55,34 +55,33 @@ variable [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 private theorem metricNabla2Ric_coordinateFrameAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     (d a i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx
       (𝕜 := Real) E) :
-    metricNabla2Ric (I := I) (M := M) (S.family.metric t) x
+    metricNabla2Ric (I := I) (M := M) (S.metric t) x
         (vec4
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x d x)
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) =
       coordNab2Ric (I := I) S x t x d a i j := by
-  let cov := S.family.connection t
+  let cov := S.connection t
   let Ric := S.ricci t
-  let nablaRic := metricNablaRic (I := I) (M := M) (S.family.metric t)
-  let nabla2Ric := metricNabla2Ric (I := I) (M := M) (S.family.metric t)
+  let nablaRic := metricNablaRic (I := I) (M := M) (S.metric t)
+  let nabla2Ric := metricNabla2Ric (I := I) (M := M) (S.metric t)
   have hsecond :
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 3 cov nablaRic nabla2Ric := by
     simpa [cov, Ric, nablaRic, nabla2Ric, metricNablaRic, metricNabla2Ric,
-      SolutionFamily.connection, SolutionFamily.ricci, SolutionOn.ricci,
-      SolutionOn.family, metricCov, metricRicci] using
+      SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
+      SolutionFamily.family, metricCov, metricRicci] using
       (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 3 cov nablaRic
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           3 cov (by
-            simpa [cov, SolutionFamily.connection, SolutionOn.family, metricCov] using
-              metricCov_smooth (I := I) (M := M) (S.family.metric t)) nablaRic))
+            simpa [cov, SolutionFamily.connection, SolutionFamily.family, metricCov] using
+              metricCov_smooth (I := I) (M := M) (S.metric t)) nablaRic))
   have hnabla : ∀ y a i j,
       nablaRic y
           (vec3
@@ -94,8 +93,8 @@ private theorem metricNabla2Ric_coordinateFrameAt
           t y a i j := by
     intro y p q r
     simp [nablaRic, metricNablaRic, nablaRicComp,
-      SolutionFamily.connection, SolutionFamily.ricci, SolutionOn.ricci,
-      SolutionOn.family, metricCov, metricRicci]
+      SolutionFamily.connection, SolutionFamily.ricci, SolutionFamily.ricci,
+      metricCov, metricRicci]
   exact coordNab2Can (I := I) S t x nablaRic nabla2Ric hsecond hnabla d a i j
 
 noncomputable def hamiltonDivPAt
@@ -450,20 +449,20 @@ private theorem hamiltonCurvatureRicciAt_eq_rmRicciContraction
 omit [SigmaCompactSpace M] in
 theorem hamiltonDivPAt_eq_rough_laplacian
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : RealTimeInterval.RegularTime D) (x : M) :
-    hamiltonDivPAt (I := I) (S.family.metric (t : Real)) x =
-      roughLap0STensor (I := I) (S.family.metric (t : Real))
-          (metricNabla2Ric (I := I) (M := M) (S.family.metric (t : Real)) x) -
+    hamiltonDivPAt (I := I) (S.metric (t : Real)) x =
+      roughLap0STensor (I := I) (S.metric (t : Real))
+          (metricNabla2Ric (I := I) (M := M) (S.metric (t : Real)) x) -
         (1 / 2 : Real) •
-          hamiltonScalarHessianAt (I := I) (S.family.metric (t : Real)) x -
-        hamiltonRicciSquareAt (I := I) (S.family.metric (t : Real)) x +
-        hamiltonCurvatureRicciAt (I := I) (S.family.metric (t : Real)) x := by
-  let _ : IsSolutionOn (I := I) S := hS
+          hamiltonScalarHessianAt (I := I) (S.metric (t : Real)) x -
+        hamiltonRicciSquareAt (I := I) (S.metric (t : Real)) x +
+        hamiltonCurvatureRicciAt (I := I) (S.metric (t : Real)) x := by
+  let _ : IsSolutionOn (I := I) S D := hS
   rw [hamiltonDivPAt,
     metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvatureRicci
-      (I := I) (M := M) (S.family.metric (t : ℝ)) x,
+      (I := I) (M := M) (S.metric (t : ℝ)) x,
     hamiltonScalarHessianAt_eq_hessianScalar,
     hamiltonRicciSquareAt_eq_ricciSquare,
     hamiltonCurvatureRicciAt_eq_rmRicciContraction]
@@ -472,41 +471,41 @@ theorem hamiltonDivPAt_eq_rough_laplacian
 omit [SigmaCompactSpace M] in
 theorem hamiltonMbarAt_eq_hamiltonDivPAt_add
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (t : RealTimeInterval.RegularTime D) (x : M) :
-    hamiltonMbarAt (I := I) (S.family.metric (t : Real)) x =
-      hamiltonDivPAt (I := I) (S.family.metric (t : Real)) x +
-        hamiltonCurvatureRicciAt (I := I) (S.family.metric (t : Real)) x := by
+    hamiltonMbarAt (I := I) (S.metric (t : Real)) x =
+      hamiltonDivPAt (I := I) (S.metric (t : Real)) x +
+        hamiltonCurvatureRicciAt (I := I) (S.metric (t : Real)) x := by
   rw [hamiltonMbarAt, hamiltonDivPAt_eq_rough_laplacian (I := I) S hS t x]
   module
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_eq_hamiltonDivPAt_add
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M) :
-    hamiltonMAt (I := I) clock (S.family.metric clock.time) x =
-      hamiltonDivPAt (I := I) (S.family.metric clock.time) x +
-          hamiltonCurvatureRicciAt (I := I) (S.family.metric clock.time) x +
+    hamiltonMAt (I := I) clock (S.metric clock.time) x =
+      hamiltonDivPAt (I := I) (S.metric clock.time) x +
+          hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x +
         (1 / (2 * clock.elapsed) : Real) •
-          metricRicci (I := I) (M := M) (S.family.metric clock.time) x := by
+          metricRicci (I := I) (M := M) (S.metric clock.time) x := by
   rw [hamiltonMAt,
     hamiltonMbarAt_eq_hamiltonDivPAt_add (I := I) S hS ⟨clock.time, ht⟩ x]
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_apply
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
     (A B : TangentSpace I x) :
-    hamiltonMAt (I := I) clock (S.family.metric clock.time) x (vec2 A B) =
-      hamiltonDivPAt (I := I) (S.family.metric clock.time) x (vec2 A B) +
-        hamiltonCurvatureRicciAt (I := I) (S.family.metric clock.time) x (vec2 A B) +
+    hamiltonMAt (I := I) clock (S.metric clock.time) x (vec2 A B) =
+      hamiltonDivPAt (I := I) (S.metric clock.time) x (vec2 A B) +
+        hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x (vec2 A B) +
         (1 / (2 * clock.elapsed) : Real) *
-          metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 A B) := by
+          metricRicci (I := I) (M := M) (S.metric clock.time) x (vec2 A B) := by
   have h := hamiltonMAt_eq_hamiltonDivPAt_add (I := I) S hS clock ht x
   have hAB := congrArg (fun T => T (vec2 A B)) h
   simpa only [add_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hAB
@@ -515,51 +514,51 @@ omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_apply_basis
     {D : RealTimeInterval}
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) (M := M)
-      (S.family.metric clock.time) x basis gInv)
+      (S.metric clock.time) x basis gInv)
     (a b : Idx) :
-    hamiltonMAt (I := I) clock (S.family.metric clock.time) x
+    hamiltonMAt (I := I) clock (S.metric clock.time) x
         (vec2 (basis a) (basis b)) =
       (∑ i : Idx, ∑ j : Idx,
         gInv i j * metricNabla2Ric (I := I) (M := M)
-          (S.family.metric clock.time) x
+          (S.metric clock.time) x
           (vec4 (basis i) (basis j) (basis a) (basis b))) -
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * metricNabla2Ric (I := I) (M := M)
-          (S.family.metric clock.time) x
+          (S.metric clock.time) x
           (vec4 (basis i) (basis a) (basis b) (basis j)) +
       ∑ i : Idx, ∑ j : Idx,
         gInv i j *
           (∑ k : Idx, ∑ l : Idx,
             gInv k l *
-              (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x
+              (metricRm04 (I := I) (M := M) (S.metric clock.time) x
                   (vec4 (basis a) (basis k) (basis i) (basis b)) *
-                metricRicci (I := I) (M := M) (S.family.metric clock.time) x
+                metricRicci (I := I) (M := M) (S.metric clock.time) x
                   (vec2 (basis l) (basis j)))) +
       (1 / (2 * clock.elapsed) : Real) *
-        metricRicci (I := I) (M := M) (S.family.metric clock.time) x
+        metricRicci (I := I) (M := M) (S.metric clock.time) x
           (vec2 (basis a) (basis b)) := by
   rw [hamiltonMAt_apply (I := I) S hS clock ht x
       (basis a) (basis b),
-    hamiltonDivPAt_apply (I := I) (S.family.metric clock.time)
+    hamiltonDivPAt_apply (I := I) (S.metric clock.time)
       basis gInv hinv (basis a) (basis b),
     hamiltonCurvatureRicciAt_apply (I := I)
-      (S.family.metric clock.time) basis gInv hinv (basis a) (basis b)]
+      (S.metric clock.time) basis gInv hinv (basis a) (basis b)]
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_metricTrace_eq
     [I.Boundaryless]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (clock : HarnackClock) (ht : clock.time ∈ D.regular) (x : M) :
-    metricTracePair0SAt (I := I) (S.family.metric clock.time)
-        (hamiltonMAt (I := I) clock (S.family.metric clock.time) x) =
+    metricTracePair0SAt (I := I) (S.metric clock.time)
+        (hamiltonMAt (I := I) clock (S.metric clock.time) x) =
       (1 / 2 : Real) *
         (deriv (fun s : Real => S.scalar s x) clock.time +
           S.scalar clock.time x / clock.elapsed) := by
@@ -568,23 +567,23 @@ theorem hamiltonMAt_metricTrace_eq
   let gInv : CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → Real :=
     fun i j => coordInv (I := I) S x clock.time x i j
   have hinv : MetricInverseInBasis (I := I) (M := M)
-      (S.family.metric clock.time) x basis gInv := by
+      (S.metric clock.time) x basis gInv := by
     simpa [basis, gInv] using coordInvReal (I := I) S x clock.time
   have hrough :
-      metricTracePair0SAt (I := I) (S.family.metric clock.time)
-          (roughLap0STensor (I := I) (S.family.metric clock.time)
-            (metricNabla2Ric (I := I) (M := M) (S.family.metric clock.time) x)) =
+      metricTracePair0SAt (I := I) (S.metric clock.time)
+          (roughLap0STensor (I := I) (S.metric clock.time)
+            (metricNabla2Ric (I := I) (M := M) (S.metric clock.time) x)) =
         scalarLaplacianTraceInFrame (M := M) (coordInv (I := I) S x)
           (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
           clock.time x := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I)
-      (S.family.metric clock.time) basis gInv hinv]
+      (S.metric clock.time) basis gInv hinv]
     unfold scalarLaplacianTraceInFrame coordRoughRic
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     rw [roughLap0STensor_apply,
       metricTraceFirstTwo0SAt_eq_sum_basis (I := I)
-        (S.family.metric clock.time) basis gInv hinv]
+        (S.metric clock.time) basis gInv hinv]
     unfold metricTrace0S2InBasis
     simp only [gInv, basis, coordinateFrameAt_toBasis_apply]
     congr 1
@@ -607,16 +606,16 @@ theorem hamiltonMAt_metricTrace_eq
       fin_cases q <;> rfl
     rw [hinput, metricNabla2Ric_coordinateFrameAt (I := I) S clock.time x]
   have hhess :
-      metricTracePair0SAt (I := I) (S.family.metric clock.time)
-          (hamiltonScalarHessianAt (I := I) (S.family.metric clock.time) x) =
+      metricTracePair0SAt (I := I) (S.metric clock.time)
+          (hamiltonScalarHessianAt (I := I) (S.metric clock.time) x) =
         scalarLaplacianTraceInFrame (M := M) (coordInv (I := I) S x)
           (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
           clock.time x := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I)
-      (S.family.metric clock.time) basis gInv hinv]
+      (S.metric clock.time) basis gInv hinv]
     calc
       (∑ a, ∑ b, gInv a b *
-          hamiltonScalarHessianAt (I := I) (S.family.metric clock.time) x
+          hamiltonScalarHessianAt (I := I) (S.metric clock.time) x
             (vec2 (basis a) (basis b))) =
           ∑ a, ∑ b, coordInv (I := I) S x clock.time x a b *
             scalarHessianFromNabla2RicInFrame (M := M)
@@ -625,7 +624,7 @@ theorem hamiltonMAt_metricTrace_eq
         refine Finset.sum_congr rfl fun a _ => ?_
         refine Finset.sum_congr rfl fun b _ => ?_
         rw [hamiltonScalarHessianAt_apply (I := I)
-          (S.family.metric clock.time) basis gInv hinv (basis a) (basis b)]
+          (S.metric clock.time) basis gInv hinv (basis a) (basis b)]
         unfold scalarHessianFromNabla2RicInFrame
         simp only [gInv, basis, coordinateFrameAt_toBasis_apply]
         congr 1
@@ -644,7 +643,7 @@ theorem hamiltonMAt_metricTrace_eq
   have hnorm :
       ricciNormSqInFrame (I := I) S (coordInv (I := I) S x)
           (coordinateFrameAt (I := I) x) clock.time x =
-        normSq0S (I := I) (S.family.metric clock.time) x 2
+        normSq0S (I := I) (S.metric clock.time) x 2
           (S.ricci clock.time x) := by
     exact ricciNormSq_basis (I := I) S (coordInv (I := I) S x)
       (coordinateFrameAt (I := I) x) basis hinv
@@ -652,7 +651,7 @@ theorem hamiltonMAt_metricTrace_eq
   have hInvSym : ∀ i j : CoordinateIdx (𝕜 := Real) E,
       coordInv (I := I) S x clock.time x i j =
         coordInv (I := I) S x clock.time x j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric clock.time) x
+    MetricInverseInBasis.symmetric (I := I) (M := M) (S.metric clock.time) x
       basis gInv hinv
   have hRicSym : ∀ i j : CoordinateIdx (𝕜 := Real) E,
       ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x)
@@ -661,43 +660,43 @@ theorem hamiltonMAt_metricTrace_eq
           clock.time x j i := by
     intro i j
     have h := metricRicciSymm (I := I) (M := M)
-      (S.family.metric clock.time) basis gInv hinv i j
-    simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt,
+      (S.metric clock.time) basis gInv hinv i j
+    simpa [ricciCompInFrame, SolutionFamily.ricciAt,
       basis, coordinateFrameAt_toBasis_apply] using h
   have hsquareComp : ∀ a b : CoordinateIdx (𝕜 := Real) E,
-      hamiltonRicciSquareAt (I := I) (S.family.metric clock.time) x
+      hamiltonRicciSquareAt (I := I) (S.metric clock.time) x
           (vec2 (basis a) (basis b)) =
         ricciQuadraticCompInFrame (I := I) S (coordInv (I := I) S x)
           (coordinateFrameAt (I := I) x) clock.time x a b := by
     intro a b
-    rw [hamiltonRicciSquareAt_apply (I := I) (S.family.metric clock.time)
+    rw [hamiltonRicciSquareAt_apply (I := I) (S.metric clock.time)
       basis gInv hinv (basis a) (basis b)]
     simp only [ricciQuadraticCompInFrame, ricciOneUpCompInFrame,
       ricciCompInFrame, gInv, basis, Finset.sum_mul,
-      coordinateFrameAt_toBasis_apply, SolutionOn.ricciAt, SolutionFamily.ricciAt]
+      coordinateFrameAt_toBasis_apply, SolutionFamily.ricciAt, SolutionFamily.ricciAt]
     calc
       (∑ i, ∑ j,
           coordInv (I := I) S x clock.time x i j *
-            (metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+            (metricRicciAt (I := I) (M := M) (S.metric clock.time) x
                 (vec2 (coordinateFrameAt (I := I) x a x)
                   (coordinateFrameAt (I := I) x i x)) *
-              metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+              metricRicciAt (I := I) (M := M) (S.metric clock.time) x
                 (vec2 (coordinateFrameAt (I := I) x j x)
                   (coordinateFrameAt (I := I) x b x)))) =
         ∑ j, ∑ i,
           coordInv (I := I) S x clock.time x i j *
-            (metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+            (metricRicciAt (I := I) (M := M) (S.metric clock.time) x
                 (vec2 (coordinateFrameAt (I := I) x a x)
                   (coordinateFrameAt (I := I) x i x)) *
-              metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+              metricRicciAt (I := I) (M := M) (S.metric clock.time) x
                 (vec2 (coordinateFrameAt (I := I) x j x)
                   (coordinateFrameAt (I := I) x b x))) := by rw [Finset.sum_comm]
       _ = ∑ i, ∑ j,
           coordInv (I := I) S x clock.time x i j *
-              metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+              metricRicciAt (I := I) (M := M) (S.metric clock.time) x
                 (vec2 (coordinateFrameAt (I := I) x a x)
                   (coordinateFrameAt (I := I) x j x)) *
-            metricRicciAt (I := I) (M := M) (S.base.metric clock.time) x
+            metricRicciAt (I := I) (M := M) (S.metric clock.time) x
               (vec2 (coordinateFrameAt (I := I) x i x)
                 (coordinateFrameAt (I := I) x b x)) := by
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -705,82 +704,82 @@ theorem hamiltonMAt_metricTrace_eq
         rw [hInvSym j i]
         ring
   have hsquare :
-      metricTracePair0SAt (I := I) (S.family.metric clock.time)
-          (hamiltonRicciSquareAt (I := I) (S.family.metric clock.time) x) =
-        normSq0S (I := I) (S.family.metric clock.time) x 2
+      metricTracePair0SAt (I := I) (S.metric clock.time)
+          (hamiltonRicciSquareAt (I := I) (S.metric clock.time) x) =
+        normSq0S (I := I) (S.metric clock.time) x 2
           (S.ricci clock.time x) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I)
-      (S.family.metric clock.time) basis gInv hinv]
+      (S.metric clock.time) basis gInv hinv]
     simp_rw [hsquareComp]
     rw [scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_at
       (I := I) S (coordInv (I := I) S x) (coordinateFrameAt (I := I) x)
         clock.time x hInvSym hRicSym]
     exact hnorm
   have hcurv :
-      metricTracePair0SAt (I := I) (S.family.metric clock.time)
-          (hamiltonCurvatureRicciAt (I := I) (S.family.metric clock.time) x) =
-        normSq0S (I := I) (S.family.metric clock.time) x 2
+      metricTracePair0SAt (I := I) (S.metric clock.time)
+          (hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x) =
+        normSq0S (I := I) (S.metric clock.time) x 2
           (S.ricci clock.time x) := by
-    let K := metricCurvatureSections (I := I) (M := M) (S.family.metric clock.time)
-    have hLower : Rm04LowersRm13At (I := I) (S.family.metric clock.time) x
-        (metricRm13 (I := I) (M := M) (S.family.metric clock.time) x)
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x) :=
-      rm04LowersRm13At_of_realizes (I := I) (S.family.metric clock.time)
-        (metricCov (I := I) (M := M) (S.family.metric clock.time))
-        (metricRm13 (I := I) (M := M) (S.family.metric clock.time))
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time))
+    let K := metricCurvatureSections (I := I) (M := M) (S.metric clock.time)
+    have hLower : Rm04LowersRm13At (I := I) (S.metric clock.time) x
+        (metricRm13 (I := I) (M := M) (S.metric clock.time) x)
+        (metricRm04 (I := I) (M := M) (S.metric clock.time) x) :=
+      rm04LowersRm13At_of_realizes (I := I) (S.metric clock.time)
+        (metricCov (I := I) (M := M) (S.metric clock.time))
+        (metricRm13 (I := I) (M := M) (S.metric clock.time))
+        (metricRm04 (I := I) (M := M) (S.metric clock.time))
         K.rm13Realizes K.rm04Realizes x
     have hTrace : RicciRealizesRm04FirstTraceAt (I := I)
-        (metricRicci (I := I) (M := M) (S.family.metric clock.time) x)
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x)
+        (metricRicci (I := I) (M := M) (S.metric clock.time) x)
+        (metricRm04 (I := I) (M := M) (S.metric clock.time) x)
         gInv basis := by
       exact ricciFirstTraceAt_of_curvatureTensor_section (I := I)
-        (S.family.metric clock.time) basis gInv hinv
-        (metricRicci (I := I) (M := M) (S.family.metric clock.time))
-        (metricRm13 (I := I) (M := M) (S.family.metric clock.time))
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time))
+        (S.metric clock.time) basis gInv hinv
+        (metricRicci (I := I) (M := M) (S.metric clock.time))
+        (metricRm13 (I := I) (M := M) (S.metric clock.time))
+        (metricRm04 (I := I) (M := M) (S.metric clock.time))
         K.ricciRealizes hLower
     have hOutput : Rm04OutputSkewAt (I := I)
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x) := by
+        (metricRm04 (I := I) (M := M) (S.metric clock.time) x) := by
       exact DifferentialGeometry.Geometry.Connection.rm04OutputSkewAt_of_leviCivita_realizes
-        (I := I) (S.family.metric clock.time)
-        (metricRm04 (I := I) (M := M) (S.family.metric clock.time))
+        (I := I) (S.metric clock.time)
+        (metricRm04 (I := I) (M := M) (S.metric clock.time))
         K.rm04Realizes
     have hmain := metricTrace_rm04RicciContractionAt_eq_neg_inner
       (I := I) basis
-      (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x)
-      gInv (metricRicci (I := I) (M := M) (S.family.metric clock.time) x)
+      (metricRm04 (I := I) (M := M) (S.metric clock.time) x)
+      gInv (metricRicci (I := I) (M := M) (S.metric clock.time) x)
       hTrace hOutput
     have hmain' :
         (∑ a, ∑ b, gInv a b *
           rm04RicciContractionAt (I := I) basis
-            (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x)
-            gInv (metricRicci (I := I) (M := M) (S.family.metric clock.time) x)
+            (metricRm04 (I := I) (M := M) (S.metric clock.time) x)
+            gInv (metricRicci (I := I) (M := M) (S.metric clock.time) x)
             a b) =
           -ricciNormSqInFrame (I := I) S (coordInv (I := I) S x)
             (coordinateFrameAt (I := I) x) clock.time x := by
       simpa [gInv, basis, raised02CompAt, raisedRicciCompInFrame,
         DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
         ricciNormSqInFrame, ricciCompInFrame, ricciTwoTensorField,
-        SolutionOn.ricciAt, SolutionFamily.ricciAt,
+        SolutionFamily.ricciAt, SolutionFamily.ricciAt,
         coordinateFrameAt_toBasis_apply] using hmain
     rw [metricTracePair0SAt_eq_sum_basis (I := I)
-      (S.family.metric clock.time) basis gInv hinv]
+      (S.metric clock.time) basis gInv hinv]
     calc
       (∑ a, ∑ b, gInv a b *
-          hamiltonCurvatureRicciAt (I := I) (S.family.metric clock.time) x
+          hamiltonCurvatureRicciAt (I := I) (S.metric clock.time) x
             (vec2 (basis a) (basis b))) =
         -(∑ a, ∑ b, gInv a b *
           rm04RicciContractionAt (I := I) basis
-            (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x)
-            gInv (metricRicci (I := I) (M := M) (S.family.metric clock.time) x)
+            (metricRm04 (I := I) (M := M) (S.metric clock.time) x)
+            gInv (metricRicci (I := I) (M := M) (S.metric clock.time) x)
             a b) := by
           simp_rw [hamiltonCurvatureRicciAt_eq_neg_rm04RicciContractionAt
-            (I := I) (S.family.metric clock.time) basis gInv hinv]
+            (I := I) (S.metric clock.time) basis gInv hinv]
           simp only [mul_neg, Finset.sum_neg_distrib]
       _ = ricciNormSqInFrame (I := I) S (coordInv (I := I) S x)
           (coordinateFrameAt (I := I) x) clock.time x := by rw [hmain']; ring
-      _ = normSq0S (I := I) (S.family.metric clock.time) x 2
+      _ = normSq0S (I := I) (S.metric clock.time) x 2
           (S.ricci clock.time x) := hnorm
   have hlap := scalarLaplacianTraceInFrame_coord_eq_laplacianAt
     (I := I) S x (⟨clock.time, ht⟩)
@@ -791,17 +790,17 @@ theorem hamiltonMAt_metricTrace_eq
       deriv (fun s : Real => S.scalar s x) clock.time =
         laplacianAt (I := I) (flowG (I := I) S) clock.time
             (S.scalar clock.time) x +
-          2 * normSq0S (I := I) (S.family.metric clock.time) x 2
+          2 * normSq0S (I := I) (S.metric clock.time) x 2
             (S.ricci clock.time x) := hevol.deriv
   have hric :
-      metricRicci (I := I) (M := M) (S.family.metric clock.time) x =
+      metricRicci (I := I) (M := M) (S.metric clock.time) x =
         S.ricciAt clock.time x := by
     rfl
   unfold hamiltonMAt hamiltonMbarAt
   simp only [two_smul, metricTracePair0SAt_add, metricTracePair0SAt_sub,
     metricTracePair0SAt_smul]
   rw [hrough, hhess, hcurv, hsquare, hlap, hderiv, hric,
-    SolutionOn.scalar_eq_metricTrace]
+    SolutionFamily.scalar_apply]
   ring
 
 omit [SigmaCompactSpace M] in
@@ -945,17 +944,16 @@ theorem hamiltonMbarAt_symm
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_symm
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (clock : HarnackClock) (x : M)
     (A B : TangentSpace I x) :
-    hamiltonMAt (I := I) clock (S.family.metric clock.time) x (vec2 A B) =
-      hamiltonMAt (I := I) clock (S.family.metric clock.time) x (vec2 B A) := by
+    hamiltonMAt (I := I) clock (S.metric clock.time) x (vec2 A B) =
+      hamiltonMAt (I := I) clock (S.metric clock.time) x (vec2 B A) := by
   have hRic :
-      metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 A B) =
-        metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 B A) := by
+      metricRicci (I := I) (M := M) (S.metric clock.time) x (vec2 A B) =
+        metricRicci (I := I) (M := M) (S.metric clock.time) x (vec2 B A) := by
     simpa using
-      metricRicciAt_symm (I := I) (M := M) (S.family.metric clock.time) x A B
+      metricRicciAt_symm (I := I) (M := M) (S.metric clock.time) x A B
   simp only [hamiltonMAt, add_apply, Tensor0SSpace.smul_apply]
   rw [hamiltonMbarAt_symm (I := I), hRic]
 

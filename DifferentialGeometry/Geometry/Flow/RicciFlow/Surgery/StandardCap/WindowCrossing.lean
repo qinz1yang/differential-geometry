@@ -230,13 +230,12 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_b
         (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ζ),
       D₀ ≤ D → m₀ ≤ m → ζ ≤ ε₀ →
       ∀ (T : ℝ) (hT : 0 < T), T ≤ θ →
-      ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
-          (RealTimeInterval.closed 0 T hT.le),
-      IsSolutionOn S → S.base.metric 0 = w.windowMetric →
+      ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+      IsSolutionOn S (RealTimeInterval.closed 0 T hT.le) → S.metric 0 = w.windowMetric →
       (∀ (y : standardCapWindow D) (j l : Fin (Module.finrank ℝ ThreeSpace)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
           (fun z : ℝ × standardCapWindow D =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric z.1) y z.2 j l)
+            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric z.1) y z.2 j l)
           (Icc 0 T ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet)) →
       (∀ t ∈ Icc 0 T, ∀ y : standardCapWindow D, nablaKRm04NormSqIntrinsic S 0 t y ≤ K) →
       ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
@@ -246,7 +245,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_b
       ∀ (Ψ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
         (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ), Injective Ψ →
       ∀ (q : ℝ) (hq : 0 < q),
-      S.base.metric T = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ →
+      S.metric T = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ →
       ∀ (x : standardCapWindow D), ‖x.val‖ ≤ b → ∀ y : (H.stage i.succ).Carrier,
       (H.event i).RegularCrossing (Ψ x).val y →
       ∃ F : PartialDiffeomorph ThreeModel ThreeModel
@@ -283,7 +282,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_b
   have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ := isLocalDiffeomorph_comp hΨ hinc
   have hΦinj : Injective Φ := hinj.comp (fun _ _ h => Subtype.ext (congrArg (fun z : standardCapWindow D => z.val) h))
   have hlocal : localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ =
-      (S.base.metric T).restrictOpenOfSubset hsub := by
+      (S.metric T).restrictOpenOfSubset hsub := by
     rw [hterminal]
     exact (localPullMetric_restrictOpenOfSubset_eq _ hsub Ψ hΨ Φ hΦ rfl).symm
   have hcompact : IsCompact {y : standardCapWindow D | ‖y.val‖ ≤ b + 2} := by
@@ -321,10 +320,10 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
     ∀ D : ℝ, 0 < D + 1 → ∃ η : ℝ, 0 < η ∧
       ∀ (J : RealTimeInterval) (θ : ℝ), θ ≤ T →
       Icc 0 θ ⊆ J.carrier → Ioo 0 θ ⊆ J.regular →
-      ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
-      IsSolutionOn S →
+      ∀ S : SolutionFamily (I := ThreeModel) (M := standardCapWindow D),
+      IsSolutionOn S J →
       (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v) →
+        (S.metric 0).inner x v v ≤ (3 / 2 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ τ ∈ Icc 0 θ,
       ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)
@@ -334,10 +333,10 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
       ∀ (Ψ : standardCapWindow D → (H.event i).incoming.terminalRegularOpen)
         (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ),
       ∀ (q : ℝ) (hq : 0 < q),
-      S.base.metric τ = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ →
+      S.metric τ = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ →
       ∀ z : standardCapWindow D,
       (∀ v : TangentSpace ThreeModel z,
-        κ * (S.base.metric τ).inner z v v ≤ ricciTensor (S.base.metric τ) z v v) →
+        κ * (S.metric τ).inner z v v ≤ ricciTensor (S.metric τ) z v v) →
       ∀ x : standardCapWindow D, ∀ y : (H.stage i.succ).Carrier,
       (H.event i).RegularCrossing (Ψ x).val y →
       ∃ F : PartialDiffeomorph ThreeModel ThreeModel
@@ -364,8 +363,8 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
   let h := scaleMetric q hq g
   have hscalar : ∀ w ∈ range Ψ, metricScalarAt g w ≤ C * q := by
     rintro _ ⟨w, rfl⟩
-    have hb := scalar_abs_le_rm (S.base.metric τ) w
-    have hn : Real.sqrt (normSq0S (S.base.metric τ) w 4 (metricRm04At (S.base.metric τ) w)) ≤
+    have hb := scalar_abs_le_rm (S.metric τ) w
+    have hn : Real.sqrt (normSq0S (S.metric τ) w 4 (metricRm04At (S.metric τ) w)) ≤
         Real.sqrt K := by
       apply Real.sqrt_le_sqrt
       exact hcurv τ hτ w
@@ -374,7 +373,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
       simp [ThreeSpace]
     rw [hdim] at hb
     norm_num only [Nat.cast_ofNat, show (3 : ℝ)^2=9 by norm_num] at hb
-    have hb' : metricScalarAt (S.base.metric τ) w ≤ C := by
+    have hb' : metricScalarAt (S.metric τ) w ≤ C := by
       dsimp only [C]
       have hh := (le_abs_self _).trans hb
       nlinarith
@@ -384,7 +383,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
   have hdiam : ∀ v ∈ range Ψ, ∀ w ∈ range Ψ,
       riemannianEDistOf h v w ≤ ENNReal.ofReal (2 * L * (D + 1)) := by
     rintro _ ⟨v, rfl⟩ _ ⟨w, rfl⟩
-    have hp := edistOf_le_of_quad_of_localDiffeomorph (S.base.metric τ) h Ψ hΨ
+    have hp := edistOf_le_of_quad_of_localDiffeomorph (S.metric τ) h Ψ hΨ
       (by norm_num : (0 : ℝ) < 1) (by
         intro a z
         rw [hmetric, localPullMetric_inner]

@@ -19,9 +19,9 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ}
 
-theorem StrongNeck.exists_compactDomain_region (nk : StrongNeck S eps x t) :
+theorem StrongNeck.exists_compactDomain_region (nk : StrongNeck S D eps x t) :
     ∃ K : Geometry.Neck.CompactDomain M, K.carrier = nk.region ∧ x ∈ interior K.carrier := by
   have hsmall : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     (by linarith [nk.eps_small])
@@ -55,10 +55,10 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-  {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
+  {S : SolutionFamily (I := Topology.Manifold.ThreeSpaceModel) (M := M)} {eps : ℝ} {x : M} {t : ℝ} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-theorem LocalCap.exists_compactDomain (cap : LocalCap S eps x t U) :
+theorem LocalCap.exists_compactDomain (cap : LocalCap S D eps x t U) :
     ∃ K : Geometry.Neck.CompactDomain M, K.carrier = U ∧ x ∈ interior K.carrier := by
   obtain ⟨T, hT⟩ := DifferentialGeometry.Geometry.Neck.exists_compactDomain_of_cylinder_slab cap.tubeMap
     (by norm_num : (0 : ℝ) < 1) cap.tube_domain
