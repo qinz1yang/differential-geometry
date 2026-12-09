@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
