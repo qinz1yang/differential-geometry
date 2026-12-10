@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

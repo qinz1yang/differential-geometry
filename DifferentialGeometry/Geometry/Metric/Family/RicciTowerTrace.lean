@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Family.IteratedCovariantDerivativeTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Metric.Family.IteratedCovariantCurvatureFields
 public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

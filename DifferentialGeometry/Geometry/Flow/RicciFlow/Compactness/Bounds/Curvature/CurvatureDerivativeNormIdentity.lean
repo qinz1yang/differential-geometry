@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 

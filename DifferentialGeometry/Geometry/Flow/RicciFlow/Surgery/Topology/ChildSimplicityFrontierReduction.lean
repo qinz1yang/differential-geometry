@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildSimplicityFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RfsTopologyFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
 public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
@@ -21,15 +22,6 @@ universe u v
 namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
-
-theorem pathConnectedSpace_childCore (c : ConnectedComponents Q.Carrier) :
-    PathConnectedSpace (E.ChildCore c) := by
-  let _ : LocallyPathConnectedSpace (EuclideanHalfSpace 3) :=
-    (EuclideanHalfSpace.convex (n := 3)).locallyPathConnectedSpace
-  let _ : ChartedSpace (EuclideanHalfSpace 3) ↥E.trace.tubes.core := E.coreCharts
-  let _ : LocallyPathConnectedSpace ↥E.trace.tubes.core :=
-    ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 3) ↥E.trace.tubes.core
-  exact pathConnectedSpace_componentCarrier_of_locallyPathConnected (E.childCoreComponent c)
 
 open DifferentialGeometry.Topology.VanKampen in
 theorem childCore_simplyConnected_of_childCarrierSimplyConnected

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspMeridianRetraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortMeridianRetractH
@@ -199,13 +200,6 @@ theorem isCompact_collarSet (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2
   refine IsCompact.image_of_continuousOn ?_
     ((continuousOn_map i t (hc_of_deep E hb ht)).mono (collar_subset_domain E hb ht i))
   exact isCompact_iUnion fun q => isCompact_cuspCollar (E.truncation i) q
-
-theorem rho_of_not_mem_ext {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
-    (b : ℝ) {x : H.Carrier} (hx : x ∉ extSet T) : rho T b x = x := by
-  classical
-  rw [rho, dite_eq_right]
-  rintro ⟨q, c, h⟩
-  exact hx (mem_iUnion.mpr ⟨q, c, h⟩)
 
 theorem retr_ne_mem_collarSet (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) {p : (postStage F.observation t).Carrier}

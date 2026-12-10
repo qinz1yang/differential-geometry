@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdpBloc
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainLater
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainReplacement
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainSubmersionInputs
-public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudManifoldTangent
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 
 public section
 

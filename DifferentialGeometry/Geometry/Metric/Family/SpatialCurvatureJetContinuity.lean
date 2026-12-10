@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+public import DifferentialGeometry.Geometry.Metric.Family.IteratedCovariantCurvatureFields
 
 public section
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.SolutionFamilyPullbackSymm
 public import DifferentialGeometry.Geometry.Metric.Family.SolutionFamilyPullback
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
@@ -416,17 +417,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   {D : Geometry.Curvature.RealTimeInterval}
-
-@[simp] theorem SolutionFamily.pullback_symm
-    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    (S.pullback Φ).pullback Φ.symm = S := by
-  cases S with
-  | mk metric =>
-    unfold SolutionFamily.pullback
-    congr 1
-    funext t
-    rw [Diffeomorph.pullbackMetricCross_trans, Φ.symm_trans_self,
-      Diffeomorph.pullbackMetricCross_refl]
 
 end DifferentialGeometry.RicciFlow
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.DehnFilling
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
@@ -240,9 +241,5 @@ theorem primitiveFillingCorrection_preserves_meridian
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Topology
-
-theorem circlePowerMap_eq_zpow (k : ℤ) : circlePowerMap k = ContinuousMap.id Circle ^ k := by
-  ext z
-  simp [circlePowerMap]
 
 end DifferentialGeometry.Topology

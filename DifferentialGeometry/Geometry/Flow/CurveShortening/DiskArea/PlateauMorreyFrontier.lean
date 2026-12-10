@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauMorreyFrontier
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauMorreyFrontier.Defs
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauUpperComparisonVariation
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
@@ -160,40 +161,6 @@ theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
   dsimp only at hmain
   exact DifferentialGeometry.Analysis.slope_le_add_of_upper_bound ⟨ht₀.1.le, ht₀.2⟩ hmain.2.2.2.2.1 hupper
     hmain.2.2.1 hmain.2.2.2.1
-
-omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-theorem density_family_at_constantDiskCompetitor (g : SmoothRiemannianMetric I Q) (q : Q) :
-    ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
-      (∀ j theta, (w j).map (diskBoundary theta) = constantLoops q theta) ∧
-        Tendsto (fun j => diskArea g (w j).map) atTop
-          (𝓝 (diskArea g (constantDiskCompetitor g q).1.map)) := by
-  simpa only [constantDiskCompetitor] using
-    exists_smoothDiskApproximation_of_constant (I := I) (Q := Q) g q
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] hT2 hCompact hBoundary hSigma in
-theorem SmoothDisk.const_trace (q : Q) (sigma : SmoothWeaklyMonotoneCircleMap) :
-    ∀ theta, (SmoothDisk.const (I := I) (Q := Q) q).map (diskBoundary theta) =
-      constantLoops q (sigma.map theta) := by
-  intro theta
-  simp only [SmoothDisk.const]
-  rfl
-
-omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-theorem SmoothDisk.const_isConformal (g : SmoothRiemannianMetric I Q) (q : Q) :
-    (SmoothDisk.const (I := I) (Q := Q) q).IsConformal g := by
-  have hmap : DifferentialGeometry.Geometry.Measure.diskExtension (⇑(SmoothDisk.const (I := I) (Q := Q) q).map) = fun _ => q := by
-    funext w
-    rw [DifferentialGeometry.Geometry.Measure.diskExtension]
-    split_ifs <;> rfl
-  intro z
-  have hzero (v : ℂ) : (SmoothDisk.const (I := I) (Q := Q) q).differential z v = 0 := by
-    rw [SmoothDisk.differential, hmap]
-    exact congrArg (fun (L : ℂ →L[ℝ] TangentSpace I q) => L v)
-      (mfderivWithin_const (𝕜 := ℝ) (E := ℂ) (H := ℂ) (I := 𝓘(ℝ, ℂ)) (M := ℂ)
-        (E' := E) (H' := H) (I' := I) (M' := Q) (s := Metric.closedBall (0 : ℂ) 1)
-        (x := (z : ℂ)) (c := q))
-  rw [hzero 1, hzero Complex.I]
-  simp
 
 theorem transportedAreaFirstVariation_refl
     (W : SmoothMetricWindow (I := I) (M := Q) D a b) (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)

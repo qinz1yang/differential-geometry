@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCont
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceSupWeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TimeIntegrability
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 
 public section
 

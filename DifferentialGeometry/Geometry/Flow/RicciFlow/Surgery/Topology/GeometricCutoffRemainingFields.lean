@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CapPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction.Defs
@@ -299,24 +300,6 @@ theorem twoBallRetainedCutCap_retainedBoundary_false (z : Sphere 2) :
       twoBallRetainedCutCap.retainedCore := by
   rw [twoBallRetainedCutCap_retainedCore_eq_univ]
   exact Set.mem_univ _
-
-theorem twoBallCutCap_retainedBoundary_true (z : Sphere 2) :
-    twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∉ twoBallCutCap.retainedCore :=
-  twoBallCutCap.capDiscarded_coreBoundarySphere_not_mem_retainedCore (PUnit.unit, true)
-    twoBallCutCap_capDiscarded z
-
-theorem twoBallCutCap_retainedBoundary_false (z : Sphere 2) :
-    twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈ twoBallCutCap.retainedCore :=
-  twoBallCutCap.capRetained_coreBoundarySphere_mem_retainedCore (PUnit.unit, false)
-    twoBallCutCap_capRetained z
-
-theorem twoBallCutCap_one_retained_side :
-    (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
-        twoBallCutCap.retainedCore) ↔
-      ¬ (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
-        twoBallCutCap.retainedCore) :=
-  ⟨fun h => absurd h (fun h' => twoBallCutCap_retainedBoundary_true Topology.SphericalCapping.sphereNorth (h' Topology.SphericalCapping.sphereNorth)),
-    fun h => absurd (fun z => twoBallCutCap_retainedBoundary_false z) h⟩
 
 theorem not_twoBallRetainedCutCap_one_retained_side :
     ¬ ((∀ z : Sphere 2, twoBallRetainedCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈

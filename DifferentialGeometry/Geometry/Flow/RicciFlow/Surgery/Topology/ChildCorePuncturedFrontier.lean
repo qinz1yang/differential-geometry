@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCorePuncturedFrontier
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
@@ -56,12 +57,6 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 def ComponentwisePuncturedCoreSimpleConnected : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
-theorem nonempty_puncturedCoreComponent_childCoreComponent (c : ConnectedComponents Q.Carrier) :
-    (E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)).Nonempty := by
-  obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
-  exact ⟨⟨(x : E.trace.tubes.core), E.trace.tubes.core_subset_puncturedCore x.2⟩,
-    E.trace.tubes.mem_puncturedCoreComponent_of_mem_connectedComponents hx⟩
 
 theorem componentwisePuncturedCore_of_childCoreSimplyConnected
     (h : ∀ c : ConnectedComponents Q.Carrier, SimplyConnectedSpace (E.ChildCore c)) :

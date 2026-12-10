@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.LeastAreaAttainment
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.LeastAreaAttainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDisk
 

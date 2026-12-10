@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
-public import DifferentialGeometry.Geometry.Collapse.Fibration.StageSmooth
+public import DifferentialGeometry.Geometry.Metric.StageStepBall
 
 public section
 

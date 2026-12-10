@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.ProductIteratedCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.ScaledEuclidean
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
@@ -127,13 +128,6 @@ private theorem coverVerticalUnit_eq_orbit_derivative (A : QuotientProductAtlas 
   simpa only [zero_apply, ContinuousLinearMap.id_apply] using! hv.symm
 
 variable [SigmaCompactSpace M] [T2Space M]
-
-omit [SigmaCompactSpace M] in
-theorem nablaKRm04Field_eq_iterCov
-    (F : SolutionFamily (I := I) (M := M)) (t : ℝ) (m : ℕ) :
-    nablaKRm04Field F t m = iterCov (F.metric t) 4 (metricRm04 (F.metric t)) m := by
-  simpa only [SolutionFamily.rm04] using nablaKRm_eq_iterCov F t m
-
 
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)

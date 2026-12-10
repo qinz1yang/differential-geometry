@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudManifoldTangent
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Analysis.FiniteDimensional.RankContinuity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim

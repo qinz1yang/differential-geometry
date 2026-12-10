@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimizingDisk
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.AreaError.Boundary
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.AreaError.Congruence
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.AreaError.Diffeomorphism
@@ -49,27 +50,6 @@ theorem SmoothDisk.integrableOn_scalar_mul_conformalFactor
       u.conformalFactor g ⟨z, hz⟩ from dite_eq_left hz]
   rw [SmoothDisk.conformalFactor_eq_diskMapConformalCoefficient u g ⟨hUeq, N, hN, hDN, hUN⟩,
     hUeq ⟨z, hz⟩]
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] [T2Space Q] [CompactSpace Q] in
-theorem SmoothDisk.nonconstant_of_embedded_trace
-    (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
-    (htrace : ∀ theta, u.map (diskBoundary theta) = gamma (sigma.map theta))
-    (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q)) :
-    ¬ ∃ q : Q, ∀ z : Disk, u.map z = q := by
-  have hσ : DifferentialGeometry.Geometry.IsWeaklyMonotoneOnce sigma.map :=
-    ⟨sigma.lift, sigma.smooth_lift.continuous,
-      fun t => (sigma.lift_eq t).symm, Or.inl ⟨sigma.monotone_lift, sigma.increment⟩⟩
-  rintro ⟨q, hq⟩
-  have hconst (theta : Surgery.Topology.Circle) : gamma theta = q := by
-    obtain ⟨x, hx⟩ := hσ.surjective theta
-    rw [← hx, ← htrace x]
-    exact hq _
-  have heq : (((1 / 2 : ℝ) : Surgery.Topology.Circle)) = 0 :=
-    hemb.injective ((hconst _).trans (hconst _).symm)
-  have hreal := (AddCircle.coe_eq_zero_iff_of_mem_Ico
-    (p := (1 : ℝ)) (a := (1 / 2 : ℝ)) (by norm_num)).mp heq
-  norm_num at hreal
 
 theorem SmoothDisk.intervalIntegrable_boundaryNormalVelocityError_isotopy
     {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q)

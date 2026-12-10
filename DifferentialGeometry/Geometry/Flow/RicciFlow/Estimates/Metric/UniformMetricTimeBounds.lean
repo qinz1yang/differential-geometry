@@ -2,10 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.ClosedIntervalLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
 public section
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryAreaError
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.AreaEvolution.Basic.Defs
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Connection
@@ -135,21 +136,6 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
     simp only [SmoothDisk.boundaryNormalVelocityErrorDensity, CurveMap.normSq]
     rw [hsqrt, hsp, ha, hc]
     ring
-
-theorem intervalIntegral_comp_lift_mul_deriv_eq (sigma : SmoothWeaklyMonotoneCircleMap)
-    (F : ℝ → ℝ) (hF : Continuous F) (hper : Function.Periodic F 1) :
-    (∫ x in (0 : ℝ)..1, F (sigma.lift x) * deriv (sigma.lift) x) =
-      ∫ y in (0 : ℝ)..1, F y := by
-  have hderiv : ∀ x ∈ uIcc (0 : ℝ) 1, HasDerivAt (sigma.lift) (deriv (sigma.lift) x) x :=
-    fun x _ => (sigma.smooth_lift.differentiable (by simp) x).hasDerivAt
-  have hcont : ContinuousOn (deriv (sigma.lift)) (uIcc (0 : ℝ) 1) :=
-    (sigma.smooth_lift.continuous_deriv (by simp)).continuousOn
-  have hmain := intervalIntegral.integral_comp_mul_deriv (a := (0 : ℝ)) (b := 1) hderiv hcont hF
-  have hinc : sigma.lift 1 = sigma.lift 0 + 1 := by simpa using sigma.increment 0
-  rw [hinc] at hmain
-  simp only [Function.comp_apply] at hmain
-  rw [hmain]
-  simpa using hper.intervalIntegral_add_eq (sigma.lift 0) 0
 
 theorem SmoothDisk.integral_boundaryNormalVelocityErrorDensity_eq_areaError
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))

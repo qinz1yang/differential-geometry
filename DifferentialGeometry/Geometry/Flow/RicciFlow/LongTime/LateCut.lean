@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspEndChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreEnd
 public import DifferentialGeometry.Analysis.Calculus.OpenCoreStretch
@@ -138,21 +139,6 @@ theorem endCompression_surjective_core {y : H.Carrier} (hy : y ∈ E.chart.targe
   rw [hpq]
   exact E.chart.right_inv' hy
 
-theorem cusp_range_subset_chart : range (T.cuspMap i) ⊆ E.chart.target := by
-  rintro _ ⟨q, rfl⟩
-  have hs : (q.1, q.2.val 0) ∈ E.chart.source := by
-    rw [E.source_eq]
-    exact ⟨trivial, (neg_lt_zero.mpr E.radius_pos).trans_le q.2.property⟩
-  have he : E.chart (q.1, q.2.val 0) = T.cuspMap i q := by
-    rw [E.on_cusp _ q.2.property]
-    congr 1
-    refine Prod.ext rfl ?_
-    apply Subtype.ext
-    ext j
-    rw [Subsingleton.elim j 0]
-    exact max_eq_left q.2.property
-  exact he ▸ E.chart.map_source hs
-
 end DifferentialGeometry.RicciFlow.LongTime
 end
 end
@@ -173,12 +159,6 @@ universe u
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {T : HyperbolicTruncation H}
   (E : ∀ i : Fin T.count, CuspEndChart T i)
-
-theorem endChart_unique {i j : Fin T.count} {x : H.Carrier}
-    (hi : x ∈ (E i).chart.target) (hj : x ∈ (E j).chart.target) : i = j := by
-  by_contra hij
-  exact Set.disjoint_left.mp (endNeighborhood_disjoint T hij)
-    ((E i).end_subset hi) ((E j).end_subset hj)
 
 def globalCompression (x : H.Carrier) : H.Carrier :=
   open Classical in

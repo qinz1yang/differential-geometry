@@ -1,7 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.RiemannCompositionField
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
@@ -889,28 +889,6 @@ theorem e0Field_cost (S : SolutionFamily (I := I) (M := M)) (t : Real) :
 section ComponentIdentity
 
 open DifferentialGeometry.Dim3Reaction
-
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem rmComp_eq_rm
-    [Module.Finite ℝ E]
-    (S : SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (basis : Fin 3 → TangentSpace I x)
-    (horth : ∀ i j : Fin 3,
-      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (R : Fin 3 → Fin 3 → Real)
-    (hR : ∀ i j : Fin 3, R i j = S.ricciAt t x (vec2 (I := I) (basis i) (basis j)))
-    (htr : S.scalar t x = sc R)
-    (n : Fin 4 → Fin 3) :
-    nablaKRm04Field (I := I) S t 0 x (fun p => basis (n p))
-      = rm R (n 0) (n 1) (n 2) (n 3) := by
-  have : NeZero (Module.finrank Real E) :=
-    ⟨by have h : Module.finrank Real E = 3 := hdim; omega⟩
-  rw [nablaKRm04Field_zero,
-    rm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x hdim (fun p => basis (n p))]
-  simp only [← hR, horth, htr, rm, sc, kd]
 
 section TermIdentities
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

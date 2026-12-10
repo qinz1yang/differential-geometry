@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Metric.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
 
 public section
 

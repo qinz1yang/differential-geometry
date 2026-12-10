@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauDiskDensitySmoothTrace
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDiskDensity
 public import DifferentialGeometry.Analysis.Complex.ChordLength
 
@@ -19,15 +20,6 @@ section General
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem SmoothDisk.contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
-    ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => u.map (diskBoundary (t : Surgery.Topology.Circle))) := by
-  have h := (u.contMDiffOn_extension).comp_contMDiff contMDiff_diskBoundary_coe
-    (fun t => (diskBoundary (t : Surgery.Topology.Circle)).property)
-  exact h.congr fun t =>
-    (diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem contMDiff_loopLift_of_plateauDiskDensity

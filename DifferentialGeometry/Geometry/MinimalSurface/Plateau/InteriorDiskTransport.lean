@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.DiffeomorphismTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiffeomorphismTransport
 
 public section
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.DiscardedSideGeometryWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransitionInstance
 import all Mathlib.Algebra.Group.Action.Units
@@ -221,10 +222,6 @@ theorem discardedComponentsRoundOrSphereProduct_sphereStage :
   exact Or.inl (admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
     (sphereThreeStage.toClosedOrientedManifold.component C)
     (sphereStageConnected.componentOrientedDiffeomorph C).1)
-
-theorem nonempty_connectedComponents_sphereStage :
-    Nonempty (ConnectedComponents sphereThreeStage.toClosedOrientedManifold.Carrier) :=
-  ⟨ConnectedComponents.mk (⟨EuclideanSpace.single 0 1, by simp⟩ : Sphere 3)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

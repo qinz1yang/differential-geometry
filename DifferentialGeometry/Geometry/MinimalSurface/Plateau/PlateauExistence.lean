@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.DiffeomorphismTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiffeomorphismTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic

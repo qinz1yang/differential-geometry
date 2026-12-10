@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.GeometricCutoffGeometryReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CapPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapReduction
@@ -78,20 +79,6 @@ theorem pairwise_disjoint_chart_range_central {H : ObservedHistory.{u}} {i : Fin
   obtain ⟨w', hw'⟩ := tube_eq_of_abs_snd_le_two G β z' z'.2
   refine Set.disjoint_left.mp ((H.event i).transition.trace.tubes.disjoint h) ⟨w, hw⟩ ?_
   exact ⟨w', hw'.trans (congrArg Subtype.val hz')⟩
-
-theorem standardNeckCutCap_one_retained_side :
-    (∀ z : Sphere 2, standardNeckCutCap.tubes.coreBoundarySphere (PUnit.unit, true) z ∈
-        standardNeckCutCap.retainedCore) ↔
-      ¬ (∀ z : Sphere 2,
-        standardNeckCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
-          standardNeckCutCap.retainedCore) := by
-  constructor
-  · intro h
-    exact absurd (h Topology.SphericalCapping.sphereNorth)
-      (standardNeckCutCap_coreBoundarySphere_true_not_mem_retainedCore Topology.SphericalCapping.sphereNorth)
-  · intro h
-    exact absurd (fun z =>
-      standardNeckCutCap_coreBoundarySphere_false_mem_retainedCore z) h
 
 namespace GeometricCutoffGeometryFrontier
 

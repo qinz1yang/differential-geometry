@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Inverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.MetricForm
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.SpatialCurvatureJetContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.SpatialCurvatureJetContinuity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Topology.Order.Interval

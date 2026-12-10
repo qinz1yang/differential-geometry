@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SlidingRegularWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.TerminalLocalBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 
 public section
 

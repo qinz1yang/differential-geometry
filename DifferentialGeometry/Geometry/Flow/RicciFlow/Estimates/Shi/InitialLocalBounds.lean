@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
 public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 
 public section
 

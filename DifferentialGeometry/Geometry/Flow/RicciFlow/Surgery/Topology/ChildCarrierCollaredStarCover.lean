@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierCollaredStarCover
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
@@ -37,22 +38,6 @@ universe u
 namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
-
-theorem disjoint_range_childCap {c : ConnectedComponents Q.Carrier}
-    {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂) :
-    Disjoint (Set.range (E.childCap c b₁)) (Set.range (E.childCap c b₂)) := by
-  refine Set.disjoint_left.mpr fun x hx₁ hx₂ => ?_
-  obtain ⟨z₁, rfl⟩ := hx₁
-  obtain ⟨z₂, hz⟩ := hx₂
-  have hne' : b₁.1 ≠ b₂.1 := fun h => hne (Subtype.ext h)
-  have hpres : E.trace.presentation (E.trace.capping.cap b₂.1 z₂) =
-      E.trace.presentation (E.trace.capping.cap b₁.1 z₁) := by
-    rw [E.childCapFun_eq c b₁ z₁, E.childCapFun_eq c b₂ z₂]
-    exact congrArg Sum.inl (congrArg Subtype.val hz)
-  have hcap : E.trace.capping.cap b₂.1 z₂ = E.trace.capping.cap b₁.1 z₁ :=
-    E.trace.presentation.injective hpres
-  exact Set.disjoint_left.mp (E.trace.capping.cap_disjoint hne')
-    (Set.mem_range_self z₁) ⟨z₂, hcap⟩
 
 theorem isClosed_range_childCap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) : IsClosed (Set.range (E.childCap c b)) :=
@@ -212,13 +197,6 @@ def ComponentwisePuncturedCoreOfParent : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
-theorem simplyConnectedSpace_puncturedCoreComponent_iff_childCore
-    (c : ConnectedComponents Q.Carrier) :
-    SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) ↔
-      SimplyConnectedSpace (E.ChildCore c) :=
-  E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_iff_coreComponent
-    (fun a => E.tube_smooth a) (E.childCoreComponent c)
 
 theorem componentwisePuncturedCore_iff_childCoreSimplyConnected :
     E.ComponentwisePuncturedCoreSimpleConnected ↔ E.ChildCoreSimplyConnected :=

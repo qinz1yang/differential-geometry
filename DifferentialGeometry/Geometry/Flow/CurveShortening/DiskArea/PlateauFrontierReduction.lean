@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauFrontierReduction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskFromMorrey
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDensityTransport
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDiskDensityEquivalence
@@ -181,19 +182,5 @@ theorem transported_area_first_variation_of_isOpen_isotopy
         (Icc a b) t₀ := hDerivT.hasDerivWithinAt
     convert hb using 1
     rw [hdensInt, hvel]
-
-theorem classical_plateau_morrey_iff_has_conformal_minimizing_interior_disk
-    [FiniteDimensional ℝ E]
-    (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) :
-    (∃ u : InteriorSmoothDisk (I := I) (Q := Q),
-      u.IsConformal g ∧ u.IsHarmonic g ∧
-      IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g w.map) ∧
-      ∀ w : SmoothDisk (I := I) (Q := Q), (∀ theta, w.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g w.map) ↔
-      HasConformalMinimizingInteriorDisk (I := I) (Q := Q) g γ :=
-  Iff.rfl
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassicalReduction
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.InteriorConstDiskWitness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauClassicalExistence
 
@@ -41,22 +42,6 @@ theorem hasConformalMinimizingInteriorDisk_of_hasMinimizingSpanningConformalDisk
   exact ⟨u, hconf, hharm, htrace, hfinite,
     fun w hw => hminL w (isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw),
     fun w hw => hminS w (isSignedWeaklyMonotoneTrace_of_diskTrace_eq (u := ⇑w.map) hw)⟩
-
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
-theorem diskLocalTension_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
-    diskLocalTension g (fun _ : ℂ => q) z = 0 := by
-  have heq (v : ℂ) :
-      covDerivAlong g (fun _ : ℝ => q)
-        (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I (fun _ : ℂ => q) (z + t • v) v) 0 = 0 := by
-    have hfield : (fun t : ℝ =>
-        (mfderiv 𝓘(ℝ, ℂ) I (fun _ : ℂ => q) (z + t • v) v : TangentSpace I q)) =
-        fun _ : ℝ => (0 : TangentSpace I q) :=
-      funext fun t => congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L v) mfderiv_const
-    rw [hfield]
-    exact covDerivAlong_zero g (fun _ : ℝ => q) 0
-  change _ + _ = (0 : TangentSpace I q)
-  rw [heq 1, heq Complex.I]
-  simp
 
 theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q : Q) :
     (interiorSmoothDiskConst (I := I) (Q := Q) q).IsHarmonic g := by

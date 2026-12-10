@@ -4,7 +4,7 @@ public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.ParallelFrameJetDerivative
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent

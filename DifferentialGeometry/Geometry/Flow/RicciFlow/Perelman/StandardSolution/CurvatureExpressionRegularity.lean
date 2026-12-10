@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureExpressionRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
 public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TimeExpression
@@ -70,26 +71,6 @@ variable {D : RealTimeInterval} (S : SolutionFamily (I := I) (M := M))
         (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.metric p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 include hJ hgram
-
-theorem curvature_tensor_contDiffOn (a : ℕ) (x : M) :
-    ContDiffOn ℝ ∞ (fun t => nablaKRm04Field S t a x) J := by
-  let basis := coordinateFrameAtToBasis (I := I) x
-  apply tensor0S_contDiffOn_of_components basis
-  intro m
-  have hh := covariantRiemannComponents_contMDiffOn S.metric J hJ hgram x a m
-  have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
-    (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
-  have he : (fun r => component0S basis (nablaKRm04Field S r a x) m) =
-      (fun r => iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x
-        (frameTuple (coordinateFrameAt (I := I) x) x m)) := by
-    funext r
-    unfold component0S
-    rw [nablaKRm_eq_iterCov]
-    apply congrArg (iterCov (S.metric r) 4 (metricRm04 (S.metric r)) a x)
-    funext q
-    exact coordinateFrameAt_toBasis_apply (I := I) x (m q)
-  rw [he]
-  exact hs.contDiffOn
 
 theorem CurvatureExpression.eval_contDiffOn {s : ℕ} (A : CurvatureExpression s) (x : M) :
     ContDiffOn ℝ ∞ (fun t => A.eval S t x) J := by

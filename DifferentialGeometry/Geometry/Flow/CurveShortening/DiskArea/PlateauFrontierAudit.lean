@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PlateauFrontierAudit
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauDiskDensitySmoothTrace
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauMorreyFrontier
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
@@ -66,12 +67,6 @@ section StandardEuclideanConstDisk
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℝ, F) ∞ M]
-
-theorem SmoothDisk.const_isHarmonic (g : SmoothRiemannianMetric 𝓘(ℝ, F) M) (q : M) :
-    (SmoothDisk.const (I := 𝓘(ℝ, F)) (Q := M) q).IsHarmonic g :=
-  SmoothDisk.isHarmonic_of_diskMapTension_eq_zero_on_ball
-    (SmoothDisk.const (I := 𝓘(ℝ, F)) (Q := M) q) g (Geometry.smoothDiskExtension_const q)
-    (fun z _ => Geometry.diskMapTension_const g q z)
 
 theorem plateauSpanningFrontier_constLoops (g : SmoothRiemannianMetric 𝓘(ℝ, F) M) (q : M) :
     Nonempty (PlateauSpanningFrontier (I := 𝓘(ℝ, F)) (Q := M) g

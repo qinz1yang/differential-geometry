@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskFromMorrey
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.InteriorDiskTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.InteriorDiskTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 public section

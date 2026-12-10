@@ -1,11 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.RoughLaplacian
+public import DifferentialGeometry.Geometry.Metric.Family.RoughLaplacian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
 @[expose] public section
 

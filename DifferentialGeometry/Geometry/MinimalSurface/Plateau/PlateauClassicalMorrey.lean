@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousCoordinatesTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousChartRegularity
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.MinimizingDiskTransport
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.MorreyInteriorRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimizingDiskTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyInteriorRegularity
 public import DifferentialGeometry.Geometry.Metric.Completeness.Transport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelChartedSpace

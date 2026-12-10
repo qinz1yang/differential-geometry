@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.Fibration.AdjustmentChoiceA
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageSmooth
 public import DifferentialGeometry.Geometry.Collapse.Fibration.StageStepApplications
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
-public import DifferentialGeometry.Geometry.Collapse.Fibration.CloudManifoldTangent
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 
 public section
 

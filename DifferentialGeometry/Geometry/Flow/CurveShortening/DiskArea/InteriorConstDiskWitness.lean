@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.InteriorConstDiskWitness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskFromMorrey
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.DiskArea.PlateauUpperComparisonAttainment
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
@@ -60,18 +61,6 @@ theorem interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace (q : Q) :
     IsSignedWeaklyMonotoneTrace (⇑(interiorSmoothDiskConst (I := I) (Q := Q) q).map)
       (constantLoops q) :=
   ⟨id, continuous_id, Or.inl ⟨monotone_id, fun _ => rfl⟩, fun _ => rfl⟩
-
-theorem diskArea_le_of_smoothDisk_of_constantLoops
-    [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
-    (g : SmoothRiemannianMetric I Q) (q : Q)
-    (w : SmoothDisk (I := I) (Q := Q))
-    (hw : ∀ theta, w.map (diskBoundary theta) = constantLoops q theta) :
-    diskArea g (fun _ : Disk => q) ≤ diskArea g w.map := by
-  obtain ⟨v, hv⟩ := SmoothDisk.exists_lipschitz g w
-  rw [← hv]
-  exact diskArea_const_le_diskCompetitor g q ⟨v, fun theta => by
-    rw [hv]
-    exact hw theta⟩
 
 omit [FiniteDimensional ℝ E] in
 def regularLoopConst (q : Q) : RegularLoop I Q where
